@@ -1,0 +1,21 @@
+const puppeteer = require('puppeteer');
+const fs = require('fs');
+const SP = process.env.SP;
+const html = fs.readFileSync(SP + '/honesty-offline.html', 'utf8');
+const t0 = Date.now();
+const log = (...a) => console.log(((Date.now()-t0)/1000).toFixed(1) + 's', ...a);
+(async () => {
+  log('launching');
+  const b = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox','--disable-dev-shm-usage'], protocolTimeout: 60000 });
+  const p = await b.newPage();
+  p.on('pageerror', e => log('PAGEERROR', e.message.slice(0,160)));
+  log('offline');
+  await p.setOfflineMode(true);
+  log('setContent start, bytes=' + html.length);
+  await p.setContent(html, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(e => log('setContent ERR', e.message.slice(0,80)));
+  log('setContent done');
+  const r = await p.evaluate(() => typeof window.showStatTip).catch(e => 'EVALFAIL ' + e.message.slice(0,80));
+  log('showStatTip typeof =', r);
+  await b.close();
+  log('closed');
+})().catch(e => log('FATAL', e.message));

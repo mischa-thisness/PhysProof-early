@@ -1471,4 +1471,73 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .vz-updown { grid-template-columns: 1fr; }
   .vz-uparrow { transform: rotate(90deg); justify-self: center; }
 }
+/* Honesty self-test modal (session 740) — the two-sided ledger, the run
+   pipeline, the trust stack and the per-detector corpus ledger. Laid out in
+   HTML/CSS rather than SVG on purpose: the report modal collapses to one
+   column under 760px, and a scaled-down SVG would drop its type below the
+   legibility floor exactly where it is hardest to read. */
+.hst-h { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text2); margin: 20px 0 9px; }
+.hst-cap { font-size: 9.5px; color: var(--text3); line-height: 1.6; margin-top: 8px; max-width: 78ch; }
+.hst-cap strong { color: var(--text2); }
+.hst-cm { display: grid; grid-template-columns: minmax(76px, auto) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin-top: 2px; }
+.hst-cm-head { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); text-align: center; align-self: end; padding-bottom: 4px; line-height: 1.35; }
+.hst-cm-side { font-size: 10px; color: var(--text2); display: flex; flex-direction: column; justify-content: center; line-height: 1.35; font-weight: 600; }
+.hst-cm-side span { font-size: 8.5px; color: var(--text3); font-weight: 400; margin-top: 2px; }
+.hst-cm-cell { border: 1px solid var(--border); border-radius: 5px; padding: 11px 8px 10px; text-align: center; }
+.hst-cm-ok { background: color-mix(in srgb, var(--green) 10%, transparent); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+.hst-cm-fail { border-style: dashed; border-color: color-mix(in srgb, var(--red) 42%, transparent); background: color-mix(in srgb, var(--red) 4%, transparent); }
+.hst-cm-hot { background: color-mix(in srgb, var(--red) 20%, transparent); border-style: solid; }
+.hst-cm-n { font-size: 22px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text3); }
+.hst-cm-ok .hst-cm-n { color: var(--green); }
+.hst-cm-hot .hst-cm-n { color: var(--red); }
+.hst-cm-l { font-size: 8.5px; color: var(--text3); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4; }
+.hst-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hst-step { background: var(--bg2); border: 1px solid var(--border); border-top: 2px solid var(--cyan); border-radius: 5px; padding: 9px 11px 11px; min-width: 0; }
+.hst-step-n { font-size: 8.5px; font-weight: 700; letter-spacing: 0.09em; color: var(--cyan); text-transform: uppercase; }
+.hst-step-t { font-size: 10.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
+.hst-step-c { font-size: 9px; color: var(--green); margin-top: 5px; word-break: break-word; line-height: 1.4; }
+.hst-step-d { font-size: 9.5px; color: var(--text3); line-height: 1.55; margin-top: 6px; }
+.hst-step-d code { color: var(--green); }
+.hst-stack { display: grid; }
+.hst-layer { border: 1px solid var(--border); border-radius: 5px; padding: 9px 13px 10px; background: var(--bg2); }
+.hst-layer-you { border-color: color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--green) 8%, transparent); }
+.hst-layer-t { font-size: 10.5px; font-weight: 700; color: var(--text); }
+.hst-layer-d { font-size: 9.5px; color: var(--text3); margin-top: 4px; line-height: 1.55; }
+.hst-layer-d code { color: var(--green); }
+.hst-here { font-size: 8px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 50%, transparent); border-radius: 9px; padding: 1px 7px; margin-left: 5px; vertical-align: 1px; }
+.hst-up { font-size: 9px; color: var(--text3); text-align: center; padding: 5px 0; letter-spacing: 0.06em; }
+.hst-limits { border: 1px solid color-mix(in srgb, var(--amber) 38%, transparent); border-left: 3px solid var(--amber); border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--amber) 5%, transparent); padding: 12px 15px 13px; }
+.hst-limits li { font-size: 10.5px; line-height: 1.65; color: var(--text2); margin: 0 0 7px 16px; }
+.hst-limits li:last-child { margin-bottom: 0; }
+.hst-limits strong { color: var(--text); }
+.hst-limits code { color: var(--green); background: var(--bg2); padding: 1px 5px; border-radius: 3px; font-size: 10px; }
+.hst-led { border: 1px solid var(--border); border-radius: 6px; padding: 11px 14px 12px; margin-bottom: 8px; background: var(--bg2); }
+.hst-led-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.hst-led-name { font-size: 11.5px; font-weight: 700; color: var(--text); }
+.hst-led-cnt { font-size: 9px; color: var(--text3); margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hst-chip { font-size: 8px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid; border-radius: 9px; padding: 1px 7px; }
+.hst-bar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; margin: 8px 0 7px; background: color-mix(in srgb, var(--text3) 15%, transparent); }
+.hst-bar span { display: block; height: 100%; }
+.hst-ask { font-size: 10.5px; color: var(--text2); line-height: 1.55; }
+.hst-code { font-size: 10px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-left: 2px solid var(--green); border-radius: 4px; padding: 8px 10px; margin: 8px 0; line-height: 1.65; overflow-x: auto; white-space: nowrap; }
+.hst-why { font-size: 10px; color: var(--text3); line-height: 1.65; }
+.hst-why code { color: var(--green); }
+.hst-why strong { color: var(--text2); }
+.hst-why em { color: var(--text2); font-style: normal; border-bottom: 1px dotted color-mix(in srgb, var(--text3) 55%, transparent); }
+.hst-det { margin-top: 9px; }
+.hst-det > summary { font-size: 9.5px; color: var(--text3); cursor: pointer; list-style: none; line-height: 1.5; }
+.hst-det > summary::-webkit-details-marker { display: none; }
+.hst-det > summary::before { content: "+"; display: inline-block; width: 12px; color: var(--text2); font-weight: 700; }
+.hst-det[open] > summary::before { content: "-"; }
+.hst-det > summary:hover { color: var(--text2); }
+.hst-det > summary code { color: var(--text3); }
+.hst-fix { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.hst-fix span { font-size: 9px; border: 1px solid; border-radius: 3px; padding: 1px 6px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .hst-flow { grid-template-columns: 1fr; }
+  .hst-cm { grid-template-columns: minmax(56px, auto) minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+  .hst-cm-n { font-size: 18px; }
+  .hst-cm-cell { padding: 9px 5px 8px; }
+  .hst-led-cnt { margin-left: 0; }
+}
 `;

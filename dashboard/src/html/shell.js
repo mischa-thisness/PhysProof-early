@@ -3780,6 +3780,225 @@ function buildItFromBitContent() {
   return h;
 }
 
+// =====================================================================
+// Honesty self-test visuals (session 740).
+//
+// The pill answers one question — do the fraud detectors still catch
+// fraud? — and that question has a specific failure mode. A static text
+// scanner that stops matching does not raise an error; it reports zero
+// findings, and zero findings is indistinguishable from "clean". So the
+// way this machinery breaks is by flattering us. Everything below exists
+// to make that argument visible rather than asserted: the two-sided
+// ledger, the run pipeline, the trust stack, the per-detector corpus
+// ledger, and the honest limits of a green light.
+//
+// Layout is HTML/CSS rather than SVG on purpose — the modal collapses to
+// one column under 760px, and a scaled-down SVG would drop its type below
+// the legibility floor exactly where it is hardest to read.
+
+// Per-detector prose: what the class looks like in source, and why it is
+// fraud. Keyed by the detector name in .honesty-self-test.json. Static
+// by design — every COUNT on the panel comes from the live JSON; only the
+// explanation of what is being counted lives here.
+var HST_META = {
+  'conditional-form': {
+    short: 'assumes its own conclusion',
+    ask: 'Does the theorem assume its own conclusion?',
+    code: 'theorem f (q : WightmanTheory) (&#916; : &#8477;) (h : hasMassGap q &#916;) :<br>&nbsp;&nbsp;&nbsp;&nbsp;&#8707; q d, hasMassGap q d := &#10216;q, &#916;, h&#10217;',
+    why: 'P &rarr; P with wrapping. The kernel is satisfied, the sorry scanner is satisfied, and nothing has been proved. The session-212 audit found <code>yang_mills_existence_and_mass_gap</code> in exactly this shape. The corpus also plants it behind <code>private</code> and as a <code>lemma</code>, because the s647 regression was a regex that matched neither.'
+  },
+  'axiom-discharge': {
+    short: 'body is the axiom',
+    ask: 'Is the proof body just the axiom that states the conclusion?',
+    code: 'theorem simply_connected (n : &#8469;) (h : 2 &#8804; n) :<br>&nbsp;&nbsp;&nbsp;&nbsp;SimplyConnectedSpace _ := su_n_simply_connected_axiom n h',
+    why: 'One step removed from a <code>sorry</code> with an audit comment &mdash; the axiom <em>is</em> the debt. Seven shapes are planted (term mode, with arguments, <code>exact</code>, <code>apply</code>, <code>private</code>, projection, eta), and four clean controls &mdash; <code>decide</code>, a Mathlib lemma, a hypothesis projection, an eta lemma &mdash; must come through untouched.'
+  },
+  'exfalso-vacuous': {
+    short: 'False implies anything',
+    ask: 'Was the conclusion derived from an impossible hypothesis?',
+    code: 'theorem bit_implies_it ... := by<br>&nbsp;&nbsp;exfalso<br>&nbsp;&nbsp;obtain &#10216;&#916;, ...&#10217; := hgap [0] ...<br>&nbsp;&nbsp;linarith',
+    why: 'If the hypothesis cannot hold, False implies anything. It typechecks, <code>#print axioms</code> comes back clean, and no content was transferred. This class carries a <strong>severity pin</strong>: the live <em>vacuous</em> bucket counts only <code>high</code> findings, so a silent high&rarr;low downgrade would empty the bucket while the name stayed flagged.'
+  },
+  'vacuous': {
+    short: 'True in disguise',
+    ask: 'Is the conclusion True in disguise?',
+    code: 'theorem spectral_placeholder : &#8707;! E, True := &#10216;default, trivial, ...&#10217;',
+    why: 'A <code>True</code> conclusion, a <code>True</code>-bodied existential, or a structure field typed <code>True</code>. As the project rule puts it: a sorry on <code>&#8707;! E, True</code> is not the spectral theorem &mdash; it is <code>&#10216;default, trivial&#10217;</code>.'
+  },
+  'unused-hypothesis': {
+    short: 'binders that never bind',
+    ask: 'Do the advertised hypotheses actually bind?',
+    code: 'theorem f (h : P) (g : Q) : R := by exact bar',
+    why: 'The binders are decoration: the theorem is really <code>R := bar</code>, with <code>(h : P)</code> and <code>(g : Q)</code> adding imagined constraints that never bind. Distinct from conditional form, where the hypotheses <em>are</em> used &mdash; to trivial effect.'
+  },
+  'totalised-operator-axiom': {
+    short: 'identity over junk values',
+    ask: 'Is this axiom a universal identity over a totalised operator?',
+    code: 'def T (f) := fun _ =&gt; if h : Mem&#8467;p c 2 then &#10216;c, h&#10217; else 0<br>axiom adj (f g) : T f (T g f) = T g (T f g)',
+    why: 'An <code>axiom</code> is the blind spot of every other detector: no body to read, not an open sorry, and the kernel asserts it true. Extension-by-zero makes an unbounded operator total, and a universal identity over the totalised object is then false on the junk values. <code>creation_adjoint_axiom</code> (s650) was false in exactly this way.'
+  },
+  'tautology': {
+    short: 'restates a definition',
+    ask: 'Does the proof restate a definition or a hypothesis?',
+    code: 'def weinbergAngle : &#8477; := 0.23<br>theorem weinbergAngle_value : weinbergAngle = 0.23 := rfl',
+    why: 'Four shapes: a conclusion already contained in the hypotheses, a definition unfolded and re-announced as a result, a proof that works only because a structure field is <code>True</code>, and trivial existence <code>&#10216;f y, rfl&#10217;</code>. Each typechecks; none is mathematical progress.'
+  },
+  'degenerate-witness': {
+    short: 'an empty witness',
+    ask: 'Does the witness carry the content the statement intended?',
+    code: 'theorem os_exists : &#8707; os : OSTheory, ... := &#10216;trivialOSTheory, rfl&#10217;',
+    why: 'The fifth escape: not vacuous, not conditional form, not axiom-discharged, not exfalso &mdash; simply a witness (<code>fun _ =&gt; PEmpty</code>, a constant lambda, a stub structure) that typechecks and means nothing. The project has refused such closures in source repeatedly; <code>.refused-escapes.json</code> makes those refusals machine-checked, and taking a registered refusal is pinned <strong>critical</strong>.'
+  },
+  'name-claim': {
+    short: 'the label lies',
+    ask: 'Does the identifier claim more than the statement?',
+    code: 'x := 42 &plusmn; 3<br>theorem x_consistent_with_window : x.consistentWith (Icc 30 40)',
+    why: 'The kernel verifies the statement, never the name. Here 42 + 3 = 45 &gt; 40, so the identifier asserts a consistency the numbers refute. This is the m87 class (s710): the proof is genuine, the <em>label</em> lies &mdash; and because it is not an attempt-count event, only a reader or this lint ever catches it.'
+  },
+  'trust-factor': {
+    short: 'score-model regression pin',
+    ask: 'Does the composite trust model still score the way it did?',
+    posLabel: 'scores pinned',
+    code: 'tf_genuine_anchored &rarr; 100 &nbsp;&middot;&nbsp; tf_l5_discharged &rarr; 15 (100 &times; 0.15)<br>tf_genuine_native &rarr; 60 &nbsp;&middot;&nbsp; tf_refused_escape &rarr; 0',
+    why: 'Graded differently from the other nine: instead of a name set, four <em>exact</em> composite scores are pinned against synthetic inputs, so any drift in the multiplicative penalty model fails here. It is also the one row with no clean decoys, so the corpus exercises its sensitivity and not its false-alarm behaviour.'
+  }
+};
+
+// Fold the live per-detector cases into the two-sided ledger. Cases with no
+// negative controls are one-sided by construction (today: trust-factor, a
+// score pin rather than a name set) and are reported separately instead of
+// being folded into a matrix they do not belong in.
+function hstConfusion(cases) {
+  var m = { tp: 0, fn: 0, fp: 0, tn: 0, pins: 0, oneSided: [], sevMismatch: 0, unpinned: 0 };
+  (cases || []).forEach(function(c) {
+    var pos = (c.expected_positive || []).length;
+    var neg = (c.expected_negative || []).length;
+    var miss = (c.missing_positive || []).length;
+    var fpos = (c.false_positive || []).length;
+    m.sevMismatch += (c.severity_mismatch || []).length;
+    var extra = (c.flagged_count || 0) - (pos - miss);
+    if (extra > 0) m.unpinned += extra;
+    if (neg === 0) { m.pins += pos; m.oneSided.push(c.detector); return; }
+    m.tp += pos - miss; m.fn += miss; m.fp += fpos; m.tn += neg - fpos;
+  });
+  return m;
+}
+
+// The signature visual: a 2x2 of what the corpus asked for against what the
+// detectors did. The diagonal is the healthy state; both off-diagonal cells
+// are must-be-zero, and either one failing is a failed gate.
+function hstMatrixHtml(m) {
+  function cell(n, label, ok) {
+    var cls = ok ? 'hst-cm-cell hst-cm-ok' : ('hst-cm-cell hst-cm-fail' + (n > 0 ? ' hst-cm-hot' : ''));
+    return '<div class="' + cls + '"><div class="hst-cm-n">' + n + '</div><div class="hst-cm-l">' + label + '</div></div>';
+  }
+  var h = '<div class="hst-cm">';
+  h += '<div class="hst-cm-corner"></div>';
+  h += '<div class="hst-cm-head">the detector flagged it</div>';
+  h += '<div class="hst-cm-head">the detector stayed silent</div>';
+  h += '<div class="hst-cm-side">planted fraud<span>' + (m.tp + m.fn) + ' declarations</span></div>';
+  h += cell(m.tp, 'caught', true);
+  h += cell(m.fn, 'missed &mdash; fails the gate', false);
+  h += '<div class="hst-cm-side">clean decoy<span>' + (m.fp + m.tn) + ' declarations</span></div>';
+  h += cell(m.fp, 'false alarm &mdash; fails the gate', false);
+  h += cell(m.tn, 'spared', true);
+  h += '</div>';
+  return h;
+}
+
+// How one run actually happens, in four steps. Numbered rather than
+// arrow-linked so the same markup reads top-to-bottom on a phone.
+function hstFlowHtml(corpusDir) {
+  var steps = [
+    { n: 'step 1', t: 'The planted corpus', c: esc(corpusDir || 'tests/honesty-fraud-corpus/'),
+      d: 'Hand-written Lean fixtures, each declaration tagged as fraud or as a clean control. They deliberately do not build &mdash; the detectors are static text scanners, so text is the whole substrate.' },
+    { n: 'step 2', t: 'Run each detector', c: 'detector --root corpus --json',
+      d: 'Every detector is pointed at the whole corpus directory and asked for its findings as JSON &mdash; the same code path and the same flags the live audit uses on the real library.' },
+    { n: 'step 3', t: 'Compare to the manifest', c: 'flagged vs must-flag / must-not-flag',
+      d: 'The manifest names what must appear in the report, what must not, and &mdash; for the severity-keyed classes &mdash; how strong each finding has to be.' },
+    { n: 'step 4', t: 'Gate the session', c: 'exit 0, or close-out stops',
+      d: 'A failure emits a <em>stuck</em> event and is treated as truth-critical: it blocks commit and push at close-out unless overridden with <code>ALLOW_HONESTY_SELFTEST_FAIL=1</code>.' }
+  ];
+  var h = '<div class="hst-flow">';
+  steps.forEach(function(s) {
+    h += '<div class="hst-step"><div class="hst-step-n">' + s.n + '</div>'
+      + '<div class="hst-step-t">' + s.t + '</div>'
+      + '<div class="hst-step-c">' + s.c + '</div>'
+      + '<div class="hst-step-d">' + s.d + '</div></div>';
+  });
+  return h + '</div>';
+}
+
+// Where this gate sits: read bottom-up, each layer is only as trustworthy
+// as the one under it. The highlighted layer is what this pill reports.
+function hstStackHtml(pinned) {
+  var layers = [
+    { t: 'The numbers you read here', d: 'proved &middot; trust-weighted done &middot; the five proof-kind buckets &middot; silent findings &middot; pillar health', you: false },
+    { t: 'Ten detector scripts', d: 'static scanners over the <code>.lean</code> sources. Nobody counts these by hand &mdash; every honest number on this dashboard is their output.', you: false },
+    { t: 'This self-test', d: 'runs the same scripts against fraud we planted ourselves, every session. A scanner that has stopped seeing reports zero findings, not an error &mdash; so it has to be caught from outside.', you: true },
+    { t: 'The fixtures and the manifest', d: pinned + ' classifications a human wrote down and pinned. This is the floor: the machinery is checked against text, and the text is checked by review.', you: false }
+  ];
+  var h = '<div class="hst-stack">';
+  layers.forEach(function(l, i) {
+    if (i > 0) h += '<div class="hst-up">&#8593; rests on</div>';
+    h += '<div class="hst-layer' + (l.you ? ' hst-layer-you' : '') + '">'
+      + '<div class="hst-layer-t">' + l.t + (l.you ? ' <span class="hst-here">this pill</span>' : '') + '</div>'
+      + '<div class="hst-layer-d">' + l.d + '</div></div>';
+  });
+  return h + '</div>';
+}
+
+// The per-detector ledger. The bar doubles as a corpus-exercise chart:
+// segment lengths are absolute (scaled to the widest row), so a thinly
+// exercised detector is visibly thin rather than merely reported as such.
+function hstLedgerHtml(cases) {
+  var rows = (cases || []).slice();
+  var maxTot = 1;
+  rows.forEach(function(c) {
+    var t = (c.expected_positive || []).length + (c.expected_negative || []).length;
+    if (t > maxTot) maxTot = t;
+  });
+  rows.sort(function(a, b) {
+    if (!!a.passed !== !!b.passed) return a.passed ? 1 : -1;
+    var at = (a.expected_positive || []).length + (a.expected_negative || []).length;
+    var bt = (b.expected_positive || []).length + (b.expected_negative || []).length;
+    return bt - at;
+  });
+  var h = '';
+  rows.forEach(function(c) {
+    var meta = HST_META[c.detector] || {};
+    var pos = (c.expected_positive || []).length;
+    var neg = (c.expected_negative || []).length;
+    var ok = !!c.passed;
+    var col = ok ? 'var(--green)' : 'var(--red)';
+    var extra = (c.flagged_count || 0) - (pos - (c.missing_positive || []).length);
+    h += '<div class="hst-led">';
+    h += '<div class="hst-led-top"><span class="hst-led-name">' + esc(c.detector) + '</span>';
+    h += '<span class="hst-chip" style="border-color:' + col + ';color:' + col + '">' + (ok ? 'pass' : 'FAIL') + '</span>';
+    h += '<span class="hst-led-cnt">' + pos + ' ' + (meta.posLabel || 'must flag')
+      + (neg > 0 ? (' &middot; ' + neg + ' must not') : ' &middot; no decoys') + '</span></div>';
+    h += '<div class="hst-bar" title="' + pos + ' planted fraud, ' + neg + ' clean decoys">'
+      + '<span style="width:' + (pos / maxTot * 100).toFixed(1) + '%;background:var(--red)"></span>'
+      + '<span style="width:' + (neg / maxTot * 100).toFixed(1) + '%;background:var(--green)"></span></div>';
+    if (meta.ask) h += '<div class="hst-ask">' + meta.ask + '</div>';
+    if (meta.code) h += '<div class="hst-code">' + meta.code + '</div>';
+    if (meta.why) h += '<div class="hst-why">' + meta.why + '</div>';
+    h += '<details class="hst-det"><summary>the pinned declarations &mdash; <code>scripts/' + esc(c.script || '') + '</code>'
+      + (extra > 0 ? (' &middot; +' + extra + ' unpinned hits elsewhere in the corpus') : '') + '</summary><div class="hst-fix">';
+    (c.expected_positive || []).forEach(function(n) {
+      h += '<span style="border-color:color-mix(in srgb, var(--red) 45%, transparent);color:var(--red)">' + esc(n) + '</span>';
+    });
+    (c.expected_negative || []).forEach(function(n) {
+      h += '<span style="border-color:color-mix(in srgb, var(--green) 45%, transparent);color:var(--green)">' + esc(n) + '</span>';
+    });
+    h += '</div><div class="hst-cap">Red must be flagged, green must be left alone. '
+      + (extra > 0 ? 'The unpinned hits are declarations elsewhere in the shared corpus directory &mdash; other classes&rsquo; fixtures, and the rigor suite&rsquo;s &mdash; which this detector also matches. They are neither required nor forbidden.' : 'This detector flags exactly its pinned set and nothing else in the corpus.')
+      + '</div></details>';
+    h += '</div>';
+  });
+  return h;
+}
+
 function showStatTip(which) {
   // THE WORK (session 577): the former effort / unblocked / stuck chips are three
   // lenses on one set of open targets — route all three to the unified modal,
@@ -4511,36 +4730,103 @@ function showStatTip(which) {
     var hsAll = !!hs.all_pass;
     var hsNames = '';
     var hsPlanted = 0;
-    if (hs.cases && hs.cases.length) {
-      hsNames = hs.cases.map(function(c) { return c.detector; }).join(', ');
-      hs.cases.forEach(function(c) { hsPlanted += (c.expected_positive || []).length; });
+    var hsCases = hs.cases || [];
+    if (hsCases.length) {
+      hsNames = hsCases.map(function(c) { return c.detector; }).join(', ');
+      hsCases.forEach(function(c) { hsPlanted += (c.expected_positive || []).length; });
     }
+    var hsM = hstConfusion(hsCases);
+    var hsClean = hsM.fp + hsM.tn;
+    var hsTotalPins = hsPlanted + hsClean;
+    var hsEscapes = hsM.fn + hsM.fp;
+    var hsOne = hsM.oneSided.length;
+    var hsDrill = hsCases.slice().sort(function(a, b) {
+      if (!!a.passed !== !!b.passed) return a.passed ? 1 : -1;
+      var at = (a.expected_positive || []).length + (a.expected_negative || []).length;
+      var bt = (b.expected_positive || []).length + (b.expected_negative || []).length;
+      return bt - at;
+    }).map(function(c) {
+      var meta = HST_META[c.detector] || {};
+      var pos = (c.expected_positive || []).length;
+      var neg = (c.expected_negative || []).length;
+      return {
+        tag: String(pos + neg),
+        tagColor: c.passed ? (neg === 0 ? 'var(--amber)' : 'var(--green)') : 'var(--red)',
+        primary: esc(c.detector) + ' <span style="color:var(--text3)">&middot; ' + (meta.short || '') + '</span>',
+        secondary: pos + '&#9650; ' + neg + '&#9660; &nbsp;' + (c.passed ? 'pass' : 'FAIL')
+      };
+    });
     renderMetricReport('honesty-modal', {
       accentColor: hsAll ? 'var(--green)' : 'var(--red)',
       header: {
         title: 'Honesty Self-Test',
         valueHtml: hsPass + '<span class="mreport-unit">/ ' + hsTot + ' detectors</span>',
-        subtitle: hsAll ? 'Every fraud detector still catches its planted-fraud corpus.' : 'A detector regressed &mdash; see below.',
+        subtitle: hsAll
+          ? 'Every fraud detector still catches its planted fraud &mdash; and still leaves the clean decoys alone. <strong>' + hsTotalPins + '</strong> hand-pinned classifications, <strong>' + hsEscapes + '</strong> escapes.'
+          : 'A detector regressed &mdash; the ledger below shows which, and what it stopped seeing.',
         updatedLabel: (hs.generated && typeof relTime === 'function') ? relTime(hs.generated) : ''
       },
-      hook: 'Honesty is this project&apos;s first principle &mdash; so the detectors that police the <a href="/glossary#honest-count" target="_blank">honest-count framework</a> are themselves tested every session against a corpus of <em>known frauds</em>: vacuous <code>True</code> conclusions, conditional-form repackaging, <code>exfalso</code> from a false hypothesis, axiom self-discharge, and more. <strong>' + hsPass + ' of ' + hsTot + '</strong> detectors currently catch every planted case &mdash; and leave the clean decoy proofs alone. A detector that stops catching its own fraud is itself a bug: this is the watcher&apos;s watcher.',
-      mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }, { label: 'Self-measurement', color: 'var(--purple)' }], note: 'Every honest number on this page is computed by these detectors &mdash; this stat checks the checkers before you trust anything else.' },
+      hook: 'Every honest number on this dashboard is computed by a script, and scripts fail <em>quietly</em>: when a scanner stops matching it does not raise an error, it reports zero findings &mdash; which looks exactly like a clean library. So the detectors are run every session against fraud the project wrote on purpose (<code>True</code> conclusions, conditional-form repackaging, <code>exfalso</code> from an impossible hypothesis, axiom self-discharge, stub witnesses, lying identifiers) and graded against a manifest pinned by hand. <strong>' + hsPass + ' of ' + hsTot + '</strong> detectors catch every planted case and spare every clean one. This is the watcher&apos;s watcher &mdash; and the one number on this page that has to be green before any other is worth reading.',
+      mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }, { label: 'Self-measurement', color: 'var(--purple)' }, { label: 'AWARENESS A3', color: 'var(--green)' }], note: 'Condition <a href="/glossary#a3-honest-self-accounting" target="_blank" style="color:var(--green)">A3, honest self-accounting</a>, requires the account to be produced by machinery that works &mdash; this stat is where that requirement is checked rather than assumed.' },
       glance: [
-        { valueHtml: hsPass + '/' + hsTot, label: 'Detectors pass', sub: 'on the fraud corpus', color: hsAll ? 'var(--green)' : 'var(--red)' },
-        { valueHtml: hsPlanted ? String(hsPlanted) : '&mdash;', label: 'Planted frauds', sub: 'each must be caught', color: 'var(--text2)' },
-        { valueHtml: hsAll ? 'PASS' : 'REGRESSION', label: 'Status', sub: hsAll ? 'all green' : 'investigate now', color: hsAll ? 'var(--green)' : 'var(--red)' }
+        { valueHtml: hsPass + '/' + hsTot, label: 'Detectors pass', sub: hsAll ? 'no partial credit' : 'investigate now', color: hsAll ? 'var(--green)' : 'var(--red)' },
+        { valueHtml: String(hsPlanted), label: 'Planted frauds', sub: 'every one must be caught', color: 'var(--red)' },
+        { valueHtml: String(hsClean), label: 'Clean decoys', sub: 'every one must be spared', color: 'var(--green)' },
+        { valueHtml: String(hsEscapes), label: 'Escapes', sub: 'misses + false alarms', color: hsEscapes ? 'var(--red)' : 'var(--green)' },
+        { valueHtml: String(hsM.sevMismatch), label: 'Severity drops', sub: 'pinned strengths held', color: hsM.sevMismatch ? 'var(--red)' : 'var(--green)' }
       ],
-      definition: '<p><code>scripts/test-honesty-detectors.py</code> runs every structural fraud detector' + (hsNames ? ' &mdash; ' + esc(hsNames) + ' &mdash; ' : ' ') + 'against ' + (hsPlanted ? '<strong>' + hsPlanted + '</strong>' : 'a fixed set of') + ' hand-planted fraudulent declarations in <code>tests/honesty-fraud-corpus/</code> and verifies two things: every planted fraud is flagged, and none of the clean decoy proofs are (a false positive fails the test too). It is a regression test for the integrity tooling: if a detector silently stopped firing, the honest-count numbers elsewhere on this dashboard would quietly drift toward flattery with nobody noticing.</p>',
-      significance: '<p>The whole dashboard &mdash; and the credibility layer under all five pillars &mdash; rests on the honest-count framework being trustworthy. This pill is the meta-check: it verifies the verifiers. Green is the precondition for trusting the &ldquo;proved (trust-weighted)&rdquo;, axiom, and pillar numbers, and it is enforced: a failing detector emits a <em>stuck</em> event and blocks session close-out until fixed. <strong>' + hsPass + '/' + hsTot + '</strong> passing is the only acceptable state &mdash; there is no partial credit here. The one genuinely good direction of change is the denominator rising: each new detector is a class of fraud the project has taught itself to catch, and the roster has already grown more than once. <strong>Scope note:</strong> this gate covers the structural fraud detectors, which audit proof <em>form</em>. Session 739 added nine further detectors on axes form cannot reach &mdash; units, measurement hygiene, empirical discrimination, falsifiability, compiler trust &mdash; each with its own planted fixture, run by <code>make rigor-selftest</code> and reported under the <a href="javascript:void(0)" onclick="closeModal(&apos;honesty-modal&apos;); showStatTip(&apos;rigor&apos;)" style="color:var(--amber)">rigor</a> pill rather than folded in here, because a pass/fail gate and a findings backlog have different good directions.</p>',
+      definition: '<p>The proved count, the trust-weighted count, the five <a href="/glossary#proof-kind" target="_blank">proof-kind</a> buckets, the silent-findings tally &mdash; none of them are counted by a person reading Lean. They are the output of ten scripts, most of them static text scanners. <strong>This pill measures whether those scripts still work.</strong> <code>scripts/test-honesty-detectors.py</code> points each one at <code>tests/honesty-fraud-corpus/</code>'
+        + (hsNames ? ' (' + esc(hsNames) + ')' : '')
+        + ' and compares the verdict, declaration by declaration, against a manifest written by hand.</p>'
+        + '<div class="hst-h">The two-sided rule</div>'
+        + hstMatrixHtml(hsM)
+        + '<div class="hst-cap">Read this as a contract, not a score. The two solid cells are what the corpus demanded and got; the two dashed cells must both read zero, and either one moving fails the gate outright. <strong>Catching everything would be trivial</strong> &mdash; a detector that flagged every declaration would ace the top row &mdash; so the ' + hsClean + ' clean decoys are what keep the honest-count numbers from degenerating into noise, and the ' + (hsM.tp + hsM.fn) + ' planted frauds are what keep them from degenerating into flattery. Both directions, every session, or the gate is meaningless.'
+        + (hsOne > 0 ? ' <strong>One row sits outside this matrix:</strong> <code>' + esc(hsM.oneSided.join(', ')) + '</code> is graded on its own scale &mdash; ' + hsM.pins + ' exact composite scores pinned against synthetic inputs, with no clean decoys &mdash; so folding its pins in here would inflate the count with a different kind of check.' : '')
+        + '</div>'
+        + '<div class="hst-h">How one run works</div>'
+        + hstFlowHtml(hs.corpus_dir)
+        + '<div class="hst-h">Presence is not enough &mdash; strength is pinned too</div>'
+        + '<p>A finding can stay flagged and still stop counting. The live <em>vacuous</em> bucket is assembled from <code>exfalso</code> findings at severity <code>high</code> only, so a detector that kept the declaration in its report but quietly downgraded it to <code>low</code> would empty a headline bucket without failing any name check. Three classes therefore pin severity as well as presence: the high <code>exfalso</code> case, the registry-refused degenerate witness (must stay <code>critical</code>), and the numeric-interval name-claim (must stay <code>high</code>). <strong>' + hsM.sevMismatch + '</strong> severity mismatches at the last run.</p>'
+        + '<div class="hst-h">The ten detectors, and the fraud each one catches</div>'
+        + '<p>One row per detector: the question it asks, what the fraud looks like in source, why that shape is fraud rather than a style complaint, and &mdash; behind the fold &mdash; the exact declarations pinned for it. The bar is a coverage chart on a shared scale (red = planted fraud, green = clean decoys), so a thinly exercised detector reads as a short bar instead of hiding in a footnote.</p>'
+        + hstLedgerHtml(hsCases),
+      formula: {
+        display: 'pass(d) &nbsp;&#8660;&nbsp; P(d) &#8838; F(d) &nbsp;&#8743;&nbsp; F(d) &#8745; N(d) = &#8709; &nbsp;&#8743;&nbsp; &#8704; n &#8712; S(d) : sev(n) = pin(n)',
+        code: 'F(d)   names flagged by detector d over the whole corpus directory<br>'
+          + 'P(d)   must-flag manifest        N(d)   must-not-flag manifest<br>'
+          + 'S(d)   severity pins             all_pass &#8660; pass(d) for every d<br><br>'
+          + 'make honesty-self-test     # exit 0 iff all_pass; writes .honesty-self-test.json'
+      },
+      significance: '<p><strong>Why a self-test rather than careful coding.</strong> The honesty machinery has an asymmetric failure mode. A detector that breaks does not crash and does not warn &mdash; a regex stops matching, and the report comes back empty. Empty is precisely what a clean library looks like, so the numbers keep rendering, greener than before, and the regression is invisible until the next time real fraud is committed. The only defence is ground truth the machinery cannot have inferred: declarations we already know are fraudulent, written down, held fixed, and re-checked on a schedule.</p>'
+        + '<p><strong>Why both directions.</strong> Sensitivity without specificity gives a detector that flags everything &mdash; the buckets fill with noise and stop discriminating. Specificity without sensitivity gives a detector that flags nothing &mdash; the buckets read clean and the count drifts toward flattery. Only the two-sided rule pins the thing we actually want, which is that the classifier still <em>classifies</em>.</p>'
+        + '<div class="hst-h">Where this sits in the stack</div>'
+        + hstStackHtml(hsTotalPins)
+        + '<div class="hst-h">It is enforced, not advisory</div>'
+        + '<p>The suite runs inside <code>scripts/end-session.sh</code> at every close-out. A failure emits a <em>stuck</em> event to the live feed and is classified truth-critical, which blocks the commit-and-push step rather than merely warning &mdash; the autonomous loop closes through this script, so a warn-only gate would have ridden straight through. The single documented override is <code>ALLOW_HONESTY_SELFTEST_FAIL=1</code>. <strong>' + hsPass + '/' + hsTot + '</strong> is the only acceptable state; there is no partial credit.</p>'
+        + '<div class="hst-h">What a green light does not mean</div>'
+        + '<div class="hst-limits"><ul>'
+        + '<li><strong>Not "the library is free of fraud."</strong> A fraud class nobody thought to plant has no fixture, so nothing fails. The corpus is the list of frauds this project has learned to recognise &mdash; and that list is the honest bound on the claim.</li>'
+        + '<li><strong>Not an accuracy measurement.</strong> ' + hsM.tp + ' catches and ' + hsM.tn + ' spares are regression pins on ' + hsTotalPins + ' hand-written declarations, not a sensitivity estimate over the hundreds of real ones these scanners actually audit. Reading them as &ldquo;100&thinsp;% accurate&rdquo; would be exactly the flattery this gate exists to prevent.</li>'
+        + '<li><strong>Clean controls are matched per detector.</strong> Each detector is only required to spare <em>its own</em> decoys. The corpus directory holds every other class&rsquo;s fixtures too, so a cross-class false positive would not fail this test.</li>'
+        + '<li><strong>The fixtures are text, not proofs.</strong> They deliberately do not build under <code>lake</code>. This exercises the scanners; it never exercises the kernel.</li>'
+        + (hsOne > 0 ? '<li><strong>' + hsOne + ' detector has no decoys.</strong> <code>' + esc(hsM.oneSided.join(', ')) + '</code> pins scores rather than a name set, so its false-alarm behaviour is unexercised by this corpus.</li>' : '')
+        + '</ul></div>'
+        + '<p><strong>Good direction: the denominator rising.</strong> The numerator can only ever match it, so the number that carries information is <em>how many classes of fraud the project has taught itself to catch</em> &mdash; and that roster has grown more than once. <strong>Scope note:</strong> this gate covers detectors that audit proof <em>form</em>. Session 739 added nine more on axes form cannot reach &mdash; units, measurement hygiene, empirical discrimination, falsifiability, compiler trust &mdash; each with its own planted fixture in the same directory, run by <code>make rigor-selftest</code> and reported under the <a href="javascript:void(0)" onclick="closeModal(&apos;honesty-modal&apos;); showStatTip(&apos;rigor&apos;)" style="color:var(--amber)">rigor</a> pill instead of being folded in here, because a pass/fail gate and a findings backlog have different good directions.</p>',
+      drilldown: {
+        title: 'How well each detector is exercised',
+        rows: hsDrill,
+        emptyMsg: 'No per-detector results on disk &mdash; run <code>make honesty-self-test</code>.'
+      },
       related: [
         { key: 'rigor', label: 'Rigor suite' },
         { key: 'proof-kind', label: 'Honest proofs' },
         { key: 'axioms', label: 'Axiom ledger' }
       ],
       refs: [
-        { label: 'scripts/test-honesty-detectors.py', fileHint: 'the fraud-corpus harness' },
+        { label: 'scripts/test-honesty-detectors.py', fileHint: 'the harness + the manifest' },
         { label: 'tests/honesty-fraud-corpus/', fileHint: 'the planted frauds + clean decoys' },
         { label: '.honesty-self-test.json', fileHint: 'the per-detector results' },
+        { label: 'scripts/end-session.sh', fileHint: 'where the gate blocks close-out' },
         { label: 'CLAUDE.md', fileHint: '§ Core Principles — honesty' }
       ]
     });

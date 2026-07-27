@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/prune-worktrees.sh",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/prune-worktrees.sh\"",
             "timeout": 15,
             "statusMessage": "Pruning stale worktrees..."
           }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/auto-emit-build.sh",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/auto-emit-build.sh\"",
             "timeout": 8,
             "statusMessage": "Auto-emitting build status..."
           }
@@ -41,7 +41,7 @@
           },
           {
             "type": "command",
-            "command": "bash .claude/hooks/cognitive-nudge.sh",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/cognitive-nudge.sh\"",
             "timeout": 10,
             "statusMessage": "Live-feed cognition check..."
           }
@@ -54,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/sorry-db-guard.sh",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/sorry-db-guard.sh\"",
             "timeout": 5,
             "statusMessage": "Checking sorry-db guard..."
           }
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/enforce-briefing-ingestion.js",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/enforce-briefing-ingestion.js\"",
             "timeout": 5,
             "statusMessage": "Checking briefing status..."
           }
