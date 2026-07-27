@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T16:59:01.776780",
+  "generated": "2026-07-27T17:37:03.277191",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31752,6 +31752,41 @@
       "type": "strategy",
       "context": "process_experiment_ledger",
       "description": "Chose to READ the six overdue manual metrics rather than add a seventh. Recorded 4 that were genuinely measurable this session; deliberately left 2 unrecorded (pexp-739-01 needs a structure sweep I did not run; pexp-743-01 had no two-convergence match arise, so a 0 would falsely read as 'the change "
+    },
+    {
+      "type": "discovery",
+      "context": "pushforwardPVM",
+      "description": "Why the pushforward direction bug survived three prior investigations: it is not an arithmetic slip, it is a NAMING inversion. 'fwd' names the inverse map and 'inv' names the forward map, so the code reads correctly to anyone who trusts the identifiers \u2014 'push forward through the inverse transform' "
+    },
+    {
+      "type": "strategy",
+      "context": "session_747",
+      "description": "session 747: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "honest_count",
+      "description": "THIRD 'right verdict, wrong stated reason' of the day. meta-review flagged FAIL 'vacuous count non-zero: 1 (should always be 0)'. Traced it: the single vacuous entry is gluonRep_dim, a DISCLOSED definitional rfl (DynkinType.dim (.A 2) = 8) carrying three tags and a full s647 honesty note naming the "
+    },
+    {
+      "type": "discovery",
+      "context": "pushforwardPVM",
+      "description": "The verified Stage-2 finding, stated correctly this time: pushforwardPVM computes E_B(psi^{-1}(S)) where psi maps R -> (-1,1). Since psi's range is (-1,1), psi^{-1}(S) is EMPTY whenever S misses (-1,1), so E_T(S) = 0 for every set outside the unit interval \u2014 the documented s095/s148 'mass concentrat"
+    },
+    {
+      "type": "pattern",
+      "context": "detector_design",
+      "description": "Reusable: TURN A DIAGNOSED BUG INTO A THEOREM ABOUT ITS MECHANISM, not a comment about the site. The s095/s148 'mass concentrates in (-1,1)' defect had been diagnosed in prose three times across sessions and stayed live. pushforward_collapses_outside_bound states the general mechanism (bounded-range"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage2",
+      "description": "Iteration 2 objective: Stage 2's first brick, chosen from my own s746 carry-forward rather than the ranked pool (all 7 ranked sorrys remain FATIGUED charter walls off the RED ladder). Scoped deliberately to the FOUNDATION \u2014 the measurable pushforward \u2014 rather than the full spectral instance, because"
+    },
+    {
+      "type": "discovery",
+      "context": "detector_design",
+      "description": "THREE instances in two sessions of the same class \u2014 a defensible verdict carrying a wrong stated reason: (1) s739's all-sets lint flagged SpectralMeasure correctly but diagnosed the wrong defect; (2) process-experiment.py recorded a successful outcome as 'regressed' from a silent direction default; "
     }
   ],
   "effectiveness": [
@@ -36981,7 +37016,7 @@
     "journal_insights": 3817,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 30,
+    "activity_events": 37,
     "effectiveness_scored": 341
   },
   "by_module": {
