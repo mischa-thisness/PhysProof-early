@@ -1078,6 +1078,85 @@ theorem specProj_union_disjoint {S U : Set ℝ} (hU : MeasurableSet U)
 
 end SpecProj
 
+/-! ## §10 — The form-vs-calculus bridge
+
+The hinge on which Stage 1c (multiplicativity) will swing. `spectralForm` is
+the polarization of four diagonal *masses*; running the same polarization over
+the four diagonal *integrals* against a test symbol `f` returns exactly the
+off-diagonal calculus sandwich `⟨x, f(T)y⟩`. In the language of the program
+bank this is `∫ f dμ_{x,y} = ⟨x, f(T)y⟩`, written without ever forming
+`μ_{x,y}` as a complex measure — the four positive measures carry it.
+
+Multiplicativity `E(S ∩ U) = E(S)E(U)` becomes, through this bridge, the
+statement `∫ fg dμ_{x,y} = ∫ g dμ_{f(T)x, y}` — which is `cfc_mul` plus
+self-adjointness on the calculus side — followed by the monotone-class step
+from continuous symbols to indicators. This file supplies the bridge; the
+monotone-class step is the next Stage-1 session. -/
+
+section Bridge
+
+variable (T : BoundedSelfAdjoint H)
+
+/-- The polarization combination of the four diagonal *integrals* — the
+"`∫ f dμ_{x,y}`" of the classical account, carried by the four positive
+measures instead of a complex one. -/
+def formIntegral (f : C_c(ℝ, ℝ)) (x y : H) : ℂ :=
+  (((∫ t, f t ∂(diagMeasure T (x + y))) -
+      ∫ t, f t ∂(diagMeasure T (x - y))) / 4 : ℝ) +
+  Complex.I *
+    ((((∫ t, f t ∂(diagMeasure T (x + (-Complex.I) • y))) -
+        ∫ t, f t ∂(diagMeasure T (x - (-Complex.I) • y))) / 4 : ℝ))
+
+/-- **The bridge**: `∫ f dμ_{x,y} = ⟨x, f(T)y⟩`. The real leg is s738's
+`re_inner_cfc_pair`, the imaginary leg its `im_inner_cfc_pair`; the Riesz–
+Markov representation `diagMeasure_integral` supplies each of the four
+diagonal integrals. No measurability side conditions and no complex measure
+are needed — the identity is an equality of two numbers per test symbol. -/
+theorem formIntegral_eq_inner (f : C_c(ℝ, ℝ)) (x y : H) :
+    formIntegral T f x y = @inner ℂ H _ x ((T.cfcApply ⇑f).toClm y) := by
+  have hm : x + (-Complex.I) • y = x - Complex.I • y := by module
+  have hp : x - (-Complex.I) • y = x + Complex.I • y := by module
+  simp only [formIntegral, hm, hp, diagMeasure_integral]
+  have hre := re_inner_cfc_pair T (⇑f) x y
+  have him := im_inner_cfc_pair T (⇑f) x y
+  have hgoal : ((Complex.re (@inner ℂ H _ (x + y) ((T.cfcApply ⇑f).toClm (x + y))) -
+        Complex.re (@inner ℂ H _ (x - y) ((T.cfcApply ⇑f).toClm (x - y)))) / 4 : ℝ)
+      = Complex.re (@inner ℂ H _ x ((T.cfcApply ⇑f).toClm y)) := by linarith
+  have hgoal' : ((Complex.re (@inner ℂ H _ (x - Complex.I • y)
+          ((T.cfcApply ⇑f).toClm (x - Complex.I • y))) -
+        Complex.re (@inner ℂ H _ (x + Complex.I • y)
+          ((T.cfcApply ⇑f).toClm (x + Complex.I • y)))) / 4 : ℝ)
+      = Complex.im (@inner ℂ H _ x ((T.cfcApply ⇑f).toClm y)) := by linarith
+  rw [hgoal, hgoal']
+  linear_combination Complex.re_add_im (@inner ℂ H _ x ((T.cfcApply ⇑f).toClm y))
+
+/-- Sesquilinearity of the bridge value is inherited from the calculus side:
+`f(T)` is a `ℂ`-linear operator, so `∫ f dμ_{x,y}` is linear in `y` and
+conjugate-linear in `x`. Recorded here as the shape Stage 1c consumes. -/
+theorem formIntegral_add_right (f : C_c(ℝ, ℝ)) (x y z : H) :
+    formIntegral T f x (y + z) = formIntegral T f x y + formIntegral T f x z := by
+  rw [formIntegral_eq_inner, formIntegral_eq_inner, formIntegral_eq_inner,
+    map_add, inner_add_right]
+
+theorem formIntegral_smul_right (f : C_c(ℝ, ℝ)) (c : ℂ) (x y : H) :
+    formIntegral T f x (c • y) = c * formIntegral T f x y := by
+  rw [formIntegral_eq_inner, formIntegral_eq_inner, map_smul, inner_smul_right]
+
+/-- **The multiplicative law on the calculus side** — the identity Stage 1c
+will transport across the bridge. For continuous symbols `f`, `g`,
+`⟨x, (fg)(T)y⟩ = ⟨f(T)x, g(T)y⟩`; combined with `formIntegral_eq_inner` this
+says `∫ fg dμ_{x,y} = ∫ g dμ_{f(T)x, y}`, whose indicator specialization is
+`E(S ∩ U) = E(S)E(U)`. -/
+theorem inner_cfc_mul_split (f g : ℝ → ℝ) (hf : ContinuousOn f (spectrum ℝ T.toClm))
+    (hg : ContinuousOn g (spectrum ℝ T.toClm)) (x y : H) :
+    @inner ℂ H _ x ((T.cfcApply (fun t => f t * g t)).toClm y) =
+      @inner ℂ H _ ((T.cfcApply f).toClm x) ((T.cfcApply g).toClm y) := by
+  rw [T.cfcApply_mul f g hf hg, ContinuousLinearMap.mul_apply,
+    (T.cfcApply f).self_adjoint]
+
+end Bridge
+
+
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
 
 section Probes
