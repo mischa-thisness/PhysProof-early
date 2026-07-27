@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" width="460" height="820" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale=360/460=0.78  body>=14  fine>=11
+  (24, 40, 277, 18, "Session 741")
+  (300, 40, 118, 12, "PROVED")
+  (24, 66, 300, 14, "two filters compose into one")
+  (24, 88, 292, 14, "E(S n U) = E(S) . E(U)")
+  (24, 130, 300, 15, "YESTERDAY: S = U")
+  (36, 158, 200, 14, "1_S . 1_S = 1_S")
+  (36, 180, 316, 14, "The square is invisible at an")
+  (36, 202, 300, 14, "indicator. One family, twice.")
+  (24, 240, 300, 15, "TODAY: S =/= U")
+  (36, 268, 246, 14, "1_S . 1_U = 1_{S n U}")
+  (36, 290, 331, 14, "True, but no square is removed. So")
+  (36, 312, 316, 14, "the argument needs TWO different")
+  (36, 334, 254, 14, "approximating families.")
+  (24, 372, 361, 14, "Enabling move: the transport had its")
+  (24, 394, 346, 14, "limit hard-wired to an indicator, and")
+  (24, 416, 354, 14, "the product of a test symbol with an")
+  (24, 438, 331, 14, "indicator is neither of those things.")
+  (24, 476, 300, 15, "AND NEXT: DYNKIN")
+  (36, 504, 254, 14, "ok  E(S^c) = I - E(S)")
+  (36, 528, 277, 14, "ok  sigma-additive masses")
+  (36, 560, 300, 14, "open  lambda-system to Borel")
+  (36, 582, 277, 14, "open  the dyadic tie")
+  (24, 624, 385, 13, "The summability surprise: adding infinitely")
+  (24, 644, 361, 13, "many band-energies cannot run away,")
+  (24, 664, 385, 13, "because any finite batch of disjoint bands")
+  (24, 684, 316, 13, "is itself a band, and no band holds")
+  (24, 704, 292, 13, "more than the whole line.")
+  (24, 746, 385, 13, "a family of filters is an instrument only")
+  (24, 766, 346, 13, "if applying two in a row is applying one")
+  (24, 802, 331, 13, "+213 LOC . 67 assert_no_sorry")
+-->
+  <defs>
+    <linearGradient id="bgm741" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#151f2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bgm741)"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#e8eeff">Session 741</text>
+  <rect x="294" y="26" width="142" height="20" rx="10" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="318" y="41" font-size="12" font-weight="bold" fill="#7fe3b4" letter-spacing="1.2">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#b9c8e8">two filters compose into one</text>
+  <text x="24" y="88" font-size="14" fill="#7fe3b4">E(S ∩ U) = E(S) ∘ E(U)</text>
+
+  <line x1="24" y1="106" x2="436" y2="106" stroke="#2c4870"/>
+
+  <text x="24" y="130" font-size="15" font-weight="bold" fill="#8fa0c4" letter-spacing="0.8">YESTERDAY: S = U</text>
+  <rect x="24" y="140" width="412" height="76" rx="5" fill="#12203a" stroke="#2c4870"/>
+  <text x="36" y="158" font-size="14" fill="#7fe3b4">1_S · 1_S = 1_S</text>
+  <text x="36" y="180" font-size="14" fill="#cfe0ff">The square is invisible at an</text>
+  <text x="36" y="202" font-size="14" fill="#cfe0ff">indicator. One family, twice.</text>
+
+  <text x="24" y="240" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">TODAY: S ≠ U</text>
+  <rect x="24" y="250" width="412" height="98" rx="5" fill="#12203a" stroke="#3fa87a" stroke-width="1.4"/>
+  <text x="36" y="268" font-size="14" fill="#7fe3b4">1_S · 1_U = 1_{S ∩ U}</text>
+  <text x="36" y="290" font-size="14" fill="#e2a97f">True, but no square is removed. So</text>
+  <text x="36" y="312" font-size="14" fill="#cfe0ff">the argument needs TWO different</text>
+  <text x="36" y="334" font-size="14" fill="#cfe0ff">approximating families.</text>
+
+  <text x="24" y="372" font-size="14" fill="#e2a97f">Enabling move: the transport had its</text>
+  <text x="24" y="394" font-size="14" fill="#e2a97f">limit hard-wired to an indicator, and</text>
+  <text x="24" y="416" font-size="14" fill="#e2a97f">the product of a test symbol with an</text>
+  <text x="24" y="438" font-size="14" fill="#e2a97f">indicator is neither of those things.</text>
+
+  <line x1="24" y1="456" x2="436" y2="456" stroke="#2c4870"/>
+
+  <text x="24" y="476" font-size="15" font-weight="bold" fill="#6fa8ff" letter-spacing="0.8">AND NEXT: DYNKIN</text>
+  <text x="36" y="504" font-size="14" fill="#7fe3b4">✓  E(Sᶜ) = I − E(S)</text>
+  <text x="36" y="528" font-size="14" fill="#7fe3b4">✓  σ-additive masses</text>
+  <rect x="24" y="544" width="412" height="52" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="36" y="560" font-size="14" fill="#9fc4ff">open  λ-system to Borel</text>
+  <text x="36" y="582" font-size="14" fill="#9fc4ff">open  the dyadic tie</text>
+
+  <text x="24" y="624" font-size="13" fill="#cfe0ff">The summability surprise: adding infinitely</text>
+  <text x="24" y="644" font-size="13" fill="#cfe0ff">many band-energies cannot run away,</text>
+  <text x="24" y="664" font-size="13" fill="#cfe0ff">because any finite batch of disjoint bands</text>
+  <text x="24" y="684" font-size="13" fill="#cfe0ff">is itself a band, and no band holds</text>
+  <text x="24" y="704" font-size="13" fill="#cfe0ff">more than the whole line.</text>
+
+  <line x1="24" y1="726" x2="436" y2="726" stroke="#2c4870"/>
+  <text x="24" y="746" font-size="13" font-style="italic" fill="#b9c8e8">a family of filters is an instrument only</text>
+  <text x="24" y="766" font-size="13" font-style="italic" fill="#b9c8e8">if applying two in a row is applying one</text>
+
+  <text x="24" y="802" font-size="13" fill="#7f90b4">+213 LOC · 67 assert_no_sorry</text>
+</svg>

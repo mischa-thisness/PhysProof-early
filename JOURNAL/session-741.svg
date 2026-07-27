@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (36, 22, 484, 16, "Session 741 - two filters compose into one")
+  (766, 23, 40, 10, "PROVED")
+  (36, 47, 437, 9.5, "E(S n U) = E(S) . E(U) on the pi-system, axiom-clean")
+  (36, 78, 200, 10.5, "S = U (session 740)")
+  (44, 102, 173, 9, "1_S . 1_S = 1_S")
+  (44, 124, 218, 9, "the square is invisible")
+  (44, 150, 232, 9, "one family, used twice")
+  (330, 78, 190, 10.5, "S =/= U (today)")
+  (338, 102, 178, 9, "1_S . 1_U = 1_{S n U}")
+  (338, 124, 218, 9, "no square to remove")
+  (338, 150, 246, 9, "TWO families, nested limits")
+  (620, 78, 200, 10.5, "AND NEXT: DYNKIN")
+  (628, 102, 173, 9, "ok  E(S^c) = I - E(S)")
+  (628, 124, 178, 9, "ok  sigma-additive masses")
+  (628, 150, 178, 9, "open  lambda -> all Borel")
+  (36, 186, 425, 9, "enabling move: the limit target had been hard-wired to an indicator")
+  (36, 218, 550, 10.5, "a family of filters is an instrument only if applying two in a row is applying one")
+  (36, 250, 401, 10, "<E(S)x, E(U)y> = <x, E(S n U) y>   then self-adjointness")
+  (620, 250, 173, 9, "RMKSpectralConstruction:1900")
+  (36, 268, 424, 9, "+213 LOC . axiom closure {propext, Classical.choice, Quot.sound}")
+  (620, 268, 173, 9, "67 assert_no_sorry")
+  (36, 295, 380, 8.5, "session 741 . spectral general-case program, Stage 1c")
+-->
+  <defs>
+    <linearGradient id="bg741" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#151f2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg741)"/>
+
+  <text x="36" y="22" font-size="16" font-style="italic" fill="#e8eeff">Session 741 · two filters compose into one</text>
+  <rect x="736" y="8" width="118" height="22" rx="11" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="766" y="23" font-size="10" font-weight="bold" fill="#7fe3b4" letter-spacing="1.4">PROVED</text>
+  <text x="36" y="47" font-size="9.5" fill="#8fa0c4">E(S ∩ U) = E(S) ∘ E(U) on the π-system, axiom-clean</text>
+
+  <!-- column 1: the diagonal case -->
+  <rect x="30" y="60" width="272" height="106" rx="5" fill="#12203a" stroke="#2c4870"/>
+  <text x="36" y="78" font-size="10.5" font-weight="bold" fill="#6ad3a8">S = U  (session 740)</text>
+  <text x="44" y="102" font-size="9" fill="#7fe3b4">1_S · 1_S = 1_S</text>
+  <text x="44" y="124" font-size="9" fill="#cfe0ff">the square is invisible</text>
+  <text x="44" y="150" font-size="9" fill="#8fa0c4">one family, used twice</text>
+
+  <!-- column 2: the mixed case -->
+  <rect x="324" y="60" width="272" height="106" rx="5" fill="#12203a" stroke="#3fa87a" stroke-width="1.4"/>
+  <text x="330" y="78" font-size="10.5" font-weight="bold" fill="#6ad3a8">S ≠ U  (today)</text>
+  <text x="338" y="102" font-size="9" fill="#7fe3b4">1_S · 1_U = 1_{S ∩ U}</text>
+  <text x="338" y="124" font-size="9" fill="#e2a97f">no square to remove</text>
+  <text x="338" y="150" font-size="9" fill="#cfe0ff">TWO families, nested limits</text>
+
+  <!-- column 3: what's next -->
+  <rect x="614" y="60" width="256" height="106" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="620" y="78" font-size="10.5" font-weight="bold" fill="#6fa8ff">AND NEXT: DYNKIN</text>
+  <text x="628" y="102" font-size="9" fill="#7fe3b4">✓  E(Sᶜ) = I − E(S)</text>
+  <text x="628" y="124" font-size="9" fill="#7fe3b4">✓  σ-additive masses</text>
+  <text x="628" y="150" font-size="9" fill="#9fc4ff">open  λ-system → all Borel</text>
+
+  <text x="36" y="186" font-size="9" fill="#e2a97f">enabling move: the limit target had been hard-wired to an indicator</text>
+
+  <text x="36" y="218" font-size="10.5" font-style="italic" fill="#b9c8e8">a family of filters is an instrument only if applying two in a row is applying one</text>
+
+  <text x="36" y="250" font-size="10" fill="#dce7ff">⟨E(S)x, E(U)y⟩ = ⟨x, E(S ∩ U) y⟩   then self-adjointness</text>
+  <text x="620" y="250" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean" data-lean-line="1900">RMKSpectralConstruction:1900 ↗</text>
+  <text x="36" y="268" font-size="9" fill="#7f90b4">+213 LOC · axiom closure {propext, Classical.choice, Quot.sound}</text>
+  <text x="620" y="268" font-size="9" fill="#7f90b4">67 assert_no_sorry</text>
+
+  <text x="36" y="295" font-size="8.5" font-style="italic" fill="#5f6d8c">session 741 · spectral general-case program, Stage 1c</text>
+</svg>
