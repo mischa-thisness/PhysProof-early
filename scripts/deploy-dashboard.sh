@@ -689,13 +689,34 @@ for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:x
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
 done
-# Latest session route — skipped (not silently passed) if .session-number is unreadable
-LATEST_SESSION=$(tr -cd '0-9' < "$PROJECT_DIR/.session-number" 2>/dev/null || true)
+# Latest session route. Keyed on the newest journal that actually EXISTS on
+# disk, not on .session-number.
+#
+# .session-number holds the CURRENT, in-flight session, whose journal is written
+# at close-out. Probing it mid-session asserted that a file nobody has written
+# yet is live, so every deploy during a running session failed Layer 4 and made
+# `make deploy` exit non-zero — with a message telling the operator the site may
+# be broken and to consider rolling back. The deploy was always fine; the check
+# was asking the wrong question. A cried-wolf gate is worse than no gate,
+# because the next real Layer 4 failure reads as the usual noise.
+#
+# The journal-file question is the one worth asking: push-dashboard.sh ran just
+# above and pushed whatever journals exist, so the newest of those must now be
+# retrievable. If it isn't, the sync genuinely failed.
+LATEST_SESSION=$(ls "$PROJECT_DIR"/JOURNAL/session-*.md 2>/dev/null \
+    | sed -n 's#.*/session-0*\([0-9][0-9]*\)\.md$#\1#p' \
+    | sort -n | tail -1)
 if [ -n "$LATEST_SESSION" ]; then
     probe_route "/api/session/${LATEST_SESSION}" "json" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
+    # Informational only: an in-flight session with no journal yet is the normal
+    # mid-session state, never a deploy failure.
+    CUR_SESSION=$(tr -cd '0-9' < "$PROJECT_DIR/.session-number" 2>/dev/null || true)
+    if [ -n "$CUR_SESSION" ] && [ "$CUR_SESSION" != "$LATEST_SESSION" ]; then
+        echo "  ℹ Layer 4 (API): probed session ${LATEST_SESSION} (newest journal on disk); session ${CUR_SESSION} is still in flight"
+    fi
 else
-    echo "  ⚠ Layer 4 (API): .session-number unreadable — skipping /api/session/<latest> probe"
+    echo "  ⚠ Layer 4 (API): no JOURNAL/session-N.md found — skipping /api/session/<latest> probe"
 fi
 
 if [ "$LAYER4_OK" = true ]; then

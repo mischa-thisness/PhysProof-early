@@ -100,6 +100,19 @@ while [ $# -ge 1 ]; do
         --session)    SESSION="${2:-}"; shift 2 ;;
         --plg-conf)   PLG_CONF="${2:-}"; shift 2 ;;
         --plg-breaks) PLG_BREAKS="${2:-}"; shift 2 ;;
+        --)           shift; break ;;   # explicit end-of-flags, for a body that starts with a dash
+        # An unrecognized --flag used to fall through to the positional body
+        # argument, which then SILENTLY displaced the heredoc/stdin prose — the
+        # emitted heartbeat was the flag text itself and the real reflection was
+        # discarded with no warning (session 745). Fail loudly instead.
+        --*)
+            echo "emit-heartbeat: unknown flag '$1'" >&2
+            echo "  known flags here: --title, --session, --plg-conf, --plg-breaks" >&2
+            echo "  (--subagent is also valid but must come FIRST, before the label)" >&2
+            echo "  the plain-language analogy is BODY text, not a flag — write it inline as" >&2
+            echo "  \"**In plain language:** …\"; --plg-conf/--plg-breaks only annotate it." >&2
+            echo "  to pass a body that really begins with a dash, put -- before it." >&2
+            exit 2 ;;
         *) break ;;
     esac
 done
