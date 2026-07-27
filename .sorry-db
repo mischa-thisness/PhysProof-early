@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-26T18:30:14.677602",
+  "generated": "2026-07-26T18:35:38.974357",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -41316,6 +41316,51 @@
           "title": "Nerve of a cover (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Nerve_complex",
           "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Combinatorics/MoserSpindle.lean",
+      "id": "moser_spindle",
+      "label": "Moser Spindle (chromatic number of the plane, lower bound)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "combinatorics",
+      "desc": "A fully in-house lower bound for constant C27a of the optimization-constants database Tao lists on ICM-2026 slide 52 as infrastructure for the age of proof abundance. Two halves, both kernel-checked. COMBINATORIAL \u2014 the Moser spindle, an eleven-edge graph on seven vertices, admits no proper 3-colouring (by decide over all 3^7 = 2187 colourings) and does admit a proper 4-colouring, so its chromatic number is exactly 4. GEOMETRIC \u2014 an explicit realization of those seven vertices as points of the Euclidean plane with algebraic coordinates over sqrt(3) and sqrt(11), in which every one of the eleven edges has length exactly 1, verified as a polynomial identity rather than numerically. Together: the chromatic number of the plane is at least 4 (Nelson 1950; Moser & Moser 1961).",
+      "relevance": "Tao's slide 52 lists a shared database of optimization constants among the \"new workflows and infrastructures\" the community needs once proofs become abundant. This is what a contribution to such a database looks like when the contribution is machine-checked rather than asserted: not the current record (that is 5, de Grey 2018, via a 1581-vertex graph well beyond this scale) but a small classical bound whose ENTIRE argument \u2014 combinatorics and geometry both \u2014 fits in one kernel-checkable file. The honest-count point is that a database entry has two independently falsifiable halves, and separating them is what makes the entry auditable.",
+      "diffRationale": "Explicit edge list on Fin 7 + decidable properness predicate closed by decide (2187 and 16384 cases); seven explicit points of \u211d \u00d7 \u211d over sqrt(3), sqrt(11); eleven squared-distance identities discharged by expanding the surds (the sqrt(33) cross terms cancel exactly, which is why the construction closes at all). Zero sorrys, zero axioms.",
+      "ref": "Nelson (1950, via Soifer, The Mathematical Coloring Book, 2009); Moser & Moser, Canad. Math. Bull. 4 (1961), 187-189; de Grey, \"The chromatic number of the plane is at least 5\", Geombinatorics 28 (2018), arXiv:1804.02385; Davis, Ivanisvili & Tao, optimization-constants database, constant C27a",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-26",
+      "links": [
+        {
+          "title": "Proof Indigestion, Compiled (paper)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Mathematics in the age of AI (ICM 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Optimization constants database (Davis, Ivanisvili & Tao)",
+          "url": "https://github.com/teorth/optimizationproblems",
+          "type": "node"
+        },
+        {
+          "title": "de Grey 2018, The chromatic number of the plane is at least 5",
+          "url": "https://arxiv.org/abs/1804.02385",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,

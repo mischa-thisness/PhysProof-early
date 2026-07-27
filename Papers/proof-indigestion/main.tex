@@ -481,6 +481,38 @@ the right form for the normative half: adopted rather than derived, and open to
 argument, revision and signature. The compiled form says only that the
 derivation route is closed, not that the adoption route is.
 
+\subsection*{11.1\quad What a machine-checked database entry looks like (V1.1)}
+
+Slide 52 is a list rather than an argument: Mathlib, Mathematical Discourse,
+the Erd\H{o}s problems site, a database of optimization constants, the SAIR
+competitions. If the binding constraint moves to digestion, the things worth
+building are the ones that help a community \emph{absorb} results, and a
+constants database is exactly that --- a canonicalization device. It is candid
+about its weak point: unchecked entries carry an asterisk and ``require
+independent validation before research use.''
+
+So we asked what an entry looks like when the validation is mechanical, and
+took the smallest constant whose whole argument fits in one kernel-checkable
+file: \textbf{C27a}, the chromatic number of the plane.
+\code{Combinatorics/MoserSpindle.lean} proves $\chi(\mathbb{R}^2)\ge4$ in two
+halves that fail separately. Combinatorial: the Moser spindle's eleven edges on
+seven vertices admit no proper 3-colouring (decided over all $3^7=2187$
+colourings) and do admit a 4-colouring. Geometric: seven explicit points with
+coordinates in $\mathbb{Q}(\sqrt3,\sqrt{11})$, all eleven edges at distance
+exactly 1, verified as polynomial identities. The rotation angle is forced
+($\cos\theta=5/6$, $\sin\theta=\sqrt{11}/6$) and the $\sqrt{33}$ cross terms
+cancel exactly --- that cancellation \emph{is} the construction. A regression
+theorem drops the eleventh edge and shows the rest \emph{is} 3-colourable, so
+the load-bearing edge is load-bearing in the kernel too.
+
+What it does not do, stated in Lean rather than prose: the database's lower
+bound is \textbf{5} (de Grey 2018, a 1581-vertex graph two orders of magnitude
+beyond this scale) and the upper bound 7 is not formalized here either.
+\code{recorded\_bounds\_are\_not\_tight} states the gap as a theorem, so a
+reader cannot mistake the entry for a closed bracket. That is the discipline a
+machine-checked entry buys: not that the number is right, but that \emph{which
+part of it has been checked} is itself checkable.
+
 \section{What this paper does not claim}
 
 We do not claim the network model is the right model of mathematics; that the

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-26T18:30:14.780084",
+  "generated": "2026-07-26T18:35:39.072001",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3083,6 +3083,69 @@
         "confidence": 78,
         "breaks": "The analogy shows degree 0 and 1 faithfully but hides that our \"relabelings\" are constant per district-pair rather than varying street-by-street, and degree 2 (the triple-overlap obstruction) has no everyday stitching counterpart in the district-map picture \u2014 its nontrivial example (four districts arranged as a hollow tetrahedron whose global twist cannot be undone) is checked in the kernel but the map analogy genuinely runs out there.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"16\" r=\"7\" stroke=\"var(--green)\"/>\n  <circle cx=\"22\" cy=\"52\" r=\"7\" stroke=\"var(--green)\"/>\n  <circle cx=\"58\" cy=\"52\" r=\"7\" stroke=\"var(--green)\"/>\n  <line x1=\"35\" y1=\"22\" x2=\"27\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"45\" y1=\"22\" x2=\"53\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"29\" y1=\"54\" x2=\"51\" y2=\"54\" stroke=\"var(--text2)\"/>\n  <path d=\"M36 34 L42 40 M42 34 L36 40\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <circle cx=\"40\" cy=\"42\" r=\"26\" stroke=\"var(--amber)\" stroke-dasharray=\"3 4\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Combinatorics/MoserSpindle.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Moser & Moser, \"Solution to problem 10\", Canad. Math. Bull. 4 (1961), 187-189",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The seven-vertex unit-distance graph formalized here, and the lower bound chi(plane) >= 4.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "de Grey, \"The chromatic number of the plane is at least 5\", Geombinatorics 28 (2018), 18-31",
+          "url": "https://arxiv.org/abs/1804.02385",
+          "doi": null,
+          "arxiv": "1804.02385",
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The current record, via a 1581-vertex unit-distance graph. Out of reach at this scale; recorded here as the gap this file does NOT close.",
+          "urls": [
+            "https://arxiv.org/abs/1804.02385"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Soifer, The Mathematical Coloring Book, Springer (2009)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "History of the Hadwiger-Nelson problem, including Nelson's 1950 formulation and the 4-7 bracket that stood until 2018.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tao, \"Mathematics in the age of AI\", ICM 2026 public lecture (2026-07-24)",
+          "url": "https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Slide 52 lists the optimization-constants database among the new infrastructures for an era of proof abundance. This module is one machine-checked entry for constant C27a.",
+          "urls": [
+            "https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf"
+          ]
+        }
+      ],
+      "narrative": "Slide 52 of Tao's ICM 2026 lecture is a list, not an argument: \"Some new\nworkflows and infrastructures\" \u2014 Mathlib, Mathematical Discourse, the Erd\u0151s\nproblems site, a database of optimization constants, the SAIR competitions.\nIt is the slide that answers the rest of the talk. If proofs become abundant\nand the binding constraint moves to digestion, then the things worth building\nare the ones that help a community absorb results rather than produce them.\n\nA database of constants is such a thing. It is a canonicalization device: it\ntakes scattered bounds out of scattered papers and puts them where the next\nperson can find them. The database Tao lists (Davis, Ivanisvili and Tao,\n85-odd constants with crowdsourced upper and lower bounds) is explicit that\nunverified entries carry an asterisk and \"require independent validation before\nresearch use.\"\n\nThis module asks what a database entry looks like when the validation is\nmechanical, and picks the smallest constant where the whole argument fits in\none file: C27a, the chromatic number of the plane.\n\nTHE PROBLEM. Colour every point of the Euclidean plane so that no two points at\ndistance exactly 1 share a colour. How few colours suffice? The answer has been\nknown to lie between 4 and 7 since 1961, and the lower bound moved to 5 only in\n2018, when Aubrey de Grey exhibited a 1581-vertex unit-distance graph needing\nfive colours. That graph is far beyond what this file can carry. The 1961 lower\nbound is not: it is a seven-vertex graph.\n\nTHE MOSER SPINDLE. Take a rhombus made of two unit equilateral triangles; its\nfar vertices lie at distance \u221a3. Take two such rhombi sharing an apex, and\nrotate one until its far vertex is at distance exactly 1 from the other's. Join\nthem. Seven points, eleven unit distances, and no proper 3-colouring.\n\nThe file proves both halves separately, because they fail separately.\n\nCOMBINATORIAL HALF. `moser_spindle_not_3_colorable` runs `decide` over all\n3^7 = 2187 colourings of the abstract graph and finds none proper.\n`moser_spindle_4_colorable` exhibits one over 4^7. So the abstract graph's\nchromatic number is exactly 4 \u2014 a fact about a list of eleven pairs, with no\ngeometry in it at all.\n\nGEOMETRIC HALF. `moserPoints` gives seven explicit points of \u211d \u00d7 \u211d. The\nrotation angle is the one that makes the construction close: `cos \u03b8 = 5/6`,\n`sin \u03b8 = \u221a11/6`, forced by requiring a chord of length 1 on a circle of radius\n\u221a3. Coordinates therefore live in \u211a(\u221a3, \u221a11), and the eleven squared distances\nare polynomial identities in those surds \u2014 verified by expansion, not by\nfloating point. The identity worth pointing at is the last one: in\n`|V\u2081 \u2212 V\u2082|\u00b2 = 1` the \u221a33 cross terms cancel exactly, and that cancellation IS\nthe construction. Change the angle and the spindle does not close.\n\nOnly together do they bound the plane. `chromatic_number_of_plane_ge_four`\nstates the conjunction: seven points of the plane, eleven pairs at distance\nexactly 1, and no way to 3-colour them.\n\nWHAT THIS IS NOT. It is not the current record \u2014 that is 5, and this file\nrecords the gap rather than papering over it (`recorded_bounds_are_not_tight`).\nIt is not a formalization of de Grey's result, which would need a different\ntechnique at a hundred times the scale. And the upper bound 7, which needs a\nhexagonal tiling argument, is not here either; the database entry's other half\nremains an in-house build-queue item.",
+      "plain": {
+        "text": "Suppose you want to colour every point of an infinite sheet of paper so that any two points exactly one inch apart get different colours. How few colours could possibly work? This file proves you need **at least four**, by building a specific little constellation of seven pins \u2014 two diamond shapes sharing a corner, tilted against each other by exactly the right angle so that their outer tips land one inch apart \u2014 and then checking, by brute force over all 2187 ways of using three colours, that three is never enough. The tilt is the whole trick: get it wrong by a hair and the two tips are not an inch apart and the constellation falls apart. The best known answer today is that you need at least five, which takes a constellation of 1581 pins \u2014 far too big for this file, and the file says so rather than pretending otherwise.",
+        "confidence": 94,
+        "breaks": "the \"pins on paper\" picture hides that the seven points have irrational coordinates chosen so the distances come out exactly right \u2014 nothing here is approximate, and a picture drawn by hand would not satisfy the theorem.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"16\" y1=\"58\" x2=\"40\" y2=\"58\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"58\" x2=\"28\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"58\" x2=\"28\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"58\" x2=\"52\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"28\" y1=\"38\" x2=\"52\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"58\" x2=\"34\" y2=\"68\" stroke=\"var(--text3)\"/>\n  <line x1=\"34\" y1=\"68\" x2=\"46\" y2=\"52\" stroke=\"var(--text3)\"/>\n  <line x1=\"16\" y1=\"58\" x2=\"46\" y2=\"52\" stroke=\"var(--text3)\"/>\n  <line x1=\"34\" y1=\"68\" x2=\"62\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <line x1=\"46\" y1=\"52\" x2=\"62\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <line x1=\"52\" y1=\"38\" x2=\"62\" y2=\"60\" stroke=\"var(--red)\" stroke-width=\"2.2\"/>\n  <circle cx=\"16\" cy=\"58\" r=\"2.6\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"58\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"none\"/>\n  <circle cx=\"28\" cy=\"38\" r=\"2.6\" fill=\"var(--red)\" stroke=\"none\"/>\n  <circle cx=\"52\" cy=\"38\" r=\"2.6\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"34\" cy=\"68\" r=\"2.6\" fill=\"var(--red)\" stroke=\"none\"/>\n  <circle cx=\"46\" cy=\"52\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"none\"/>\n  <circle cx=\"62\" cy=\"60\" r=\"2.6\" fill=\"var(--text1)\" stroke=\"var(--text2)\"/>\n  <text x=\"8\" y=\"18\" font-size=\"8\" fill=\"var(--text3)\" stroke=\"none\">4 colours</text>\n  <text x=\"8\" y=\"28\" font-size=\"8\" fill=\"var(--text3)\" stroke=\"none\">needed</text>\n</svg>"
       }
     },
     "PhysProof/Computable/HydrogenSpectrum.lean": {
@@ -18772,13 +18835,13 @@
     }
   },
   "stats": {
-    "files_with_references": 239,
-    "files_with_narratives": 299,
-    "files_with_plain": 310,
-    "total_entries": 1113,
+    "files_with_references": 240,
+    "files_with_narratives": 300,
+    "files_with_plain": 311,
+    "total_entries": 1117,
     "by_type": {
-      "PAPER": 919,
-      "TEXTBOOK": 184,
+      "PAPER": 922,
+      "TEXTBOOK": 185,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

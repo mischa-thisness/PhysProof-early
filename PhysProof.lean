@@ -307,6 +307,9 @@ import PhysProof.Foundations.ProofEconomy.ExpositionChannel
 import PhysProof.Foundations.Metatheory.TaoICM
 import PhysProof.Validation.ProofEconomyTest
 import PhysProof.Validation.ExpositionChannelTest
+-- Combinatorics: machine-checked entries for the optimization-constants database
+-- (Tao ICM 2026 slide 52) — see Papers/proof-indigestion
+import PhysProof.Combinatorics.MoserSpindle
 
 -- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
 import PhysProof.Wheeler.Basic
