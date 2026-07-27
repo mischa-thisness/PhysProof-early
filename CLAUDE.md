@@ -324,12 +324,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-27T13:34:14-06:00 -->
+<!-- Last updated: 2026-07-27T16:59:44-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 8
@@ -355,15 +355,7 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       745 sessions
+       746 sessions
 
 ### Next Priority
-1. **The dyadic grid algebra** — the only thing between here and Stage 1's
-   close. Expand `‖Sₙx − Tx‖²` over `Finset.range (2*n*2^n)` with
-   `ik = -(n:ℤ)*2^n + k`; `dyadic_cell_disjoint` for the diagonal term,
-   `inner_specProj_T` for the cross term; collapse to `∫ (sₙ − t)² dμ_x`; bound
-   by `4⁻ⁿ‖x‖²`. *Derived* — every ingredient is proved. No tail step
-   (*checked*, s744). Estimate 200–350 LOC (*assumed*).
-2. **Then the control pair and the supersession claim**, and the Stage-1
-   close-out report against the bank's pricing test.
-- …(truncated — see latest journal)
+(check latest journal)

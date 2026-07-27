@@ -4667,3 +4667,10 @@
 [16:58:22] context |  | 511005/1000000
 [16:58:23] limits |  | 5h:5/100/4896,7d:69/100/169296,ts:1785193103
 [16:58:24] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 8,   "sorrys_done": 682,   "build_status": "clean",   "build_age_s": 964,   "tokens_per_proof": 379432,   "proof_velocity_h": 1.6,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8   ],   "session_elapsed_min": 37,   "ts": "2026-07-27T16:58:24" }
+[16:58:58] pipeline_step | reset_countdown | 81m until refresh, 5% of window elapsed — informational; the loop gates on content, not window time
+[16:59:27] context |  | 516707/1000000
+[16:59:28] limits |  | 5h:5/100/4831,7d:69/100/169231,ts:1785193168
+[16:59:28] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 8,   "sorrys_done": 682,   "build_status": "clean",   "build_age_s": 1028,   "tokens_per_proof": 394717,   "proof_velocity_h": 1.6,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8   ],   "session_elapsed_min": 38,   "ts": "2026-07-27T16:59:28" }
+[16:59:39] pipeline_step | honesty | counts: 589g / 20s / 73a / 1v (+0 silent-axd, 0 stuck)
+[16:59:42] pipeline_step | phase_a | end: scan complete — 8 open, 682 done (+0), 7 ready
+[16:59:43] insight | meta_review_drift | meta-review detected 1 drift finding(s) — see .state/cache/meta-review-close.log
