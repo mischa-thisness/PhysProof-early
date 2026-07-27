@@ -94,9 +94,14 @@ formalisation requires only the weaker continuity assumptions
 Mathlib's measure-theoretic and topological infrastructure
 guarantees out of the box.
 
-\Lean{lattice\_to\_wightman\_unconditional\_strong} is declared as
-an open companion to its proved partner and carries an
-\Lean{in-house-build-queue} tag. The retirement plan names a
+\Lean{lattice\_to\_wightman\_unconditional\_strong} was declared as
+an open companion to its proved partner, carrying an
+\Lean{in-house-build-queue} tag. \textbf{V0.2 correction (session 738):}
+it closed in session 450 (\Lean{status=done}, \Lean{proof\_kind=genuine})
+after publication --- the third conjunct follows from \Lean{qft.isNontrivial}
+by inner-product positivity. What remains open is not the statement but its
+\emph{intended} witness, a substantive Yang--Mills Euclidean measure, which is
+the witness-depth gap this section tracks rather than a missing proof. The retirement plan names a
 specific target file (\Lean{PhysProof/Physics/QFT/Axioms/Reconstruction.lean})
 and identifies the missing component as the strong-continuity
 estimates Brydges and Federbush developed for two-dimensional
