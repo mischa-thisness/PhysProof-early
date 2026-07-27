@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-27T11:17:54-06:00 -->
+<!-- Last updated: 2026-07-27T11:46:11-06:00 -->
 
 ## Current Project State
 
@@ -355,15 +355,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       742 sessions
+       743 sessions
 
 ### Next Priority
-1. **The dyadic tie.** Decomposition in §10.11, brick 1 landed. Remaining: the
-   L² estimate over the dyadic grid and the tail `E([−n,n)) → I`. Estimated
-   300–500 LOC. **Only when this lands** does supersession get claimed and the
-   `assert_uses_axiom_matching` control pair go in.
-2. **Then Stage 2** — the unbounded lift via the bounded transform, per the
-   program bank. The direction bug in the legacy `pushforwardPVM` (φ⁻¹ vs ψ⁻¹)
-   is documented in bank §1(d) and is the first thing to get right.
-3. **Mischa — seven open proposals**, unchanged. `prop-2026-07-05-002` is at its
+1. **The dyadic algebra and the tail.** Expand `‖Sₙx − Tx‖²` over
+   `stepApprox`'s `Finset.range (2*n*2^n)` indexing with `ik = -(n:ℤ)*2^n + k`,
+   apply §10.12's disjointness and §10.13's pairing termwise, and collapse to
+   `∫ (sₙ − t)² dμ_x ≤ 4⁻ⁿ‖x‖²`. Then `E([−n,n)) → I` from monotone
+   convergence of the masses. Estimated 300–500 LOC — s742's figure, unchanged,
+   since none of it was spent today.
+2. **The cutoff bridge for the identity symbol** — §10.12's second named gap;
+   cosmetic, and worth doing against the concrete symbol the tie uses rather
+   than in general.
 - …(truncated — see latest journal)

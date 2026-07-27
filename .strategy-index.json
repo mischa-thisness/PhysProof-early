@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T11:17:13.034820",
+  "generated": "2026-07-27T11:45:29.323660",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -27565,6 +27565,85 @@
       "session": 742,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 taking the cheap terms first to isolate the expensive one.** This",
+      "session": 743,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 matching two convergences as limits of the same partial sums.**",
+      "session": 743,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 `Set.Ico_disjoint_Ico_consecutive`.** Guessed; does not",
+      "session": 743,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Set.Ico_disjoint_Ico_consecutive"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 `div_add_div_same` as a rewrite target.** Not in scope under",
+      "session": 743,
+      "heading": "What worked",
+      "sorry_refs": [
+        "div_add_div_same"
+      ]
+    },
+    {
+      "description": "**Rejected \u2014 starting the dyadic algebra today.** With all ingredients newly",
+      "session": 743,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Match limits, not sums, when only one side has a `HasSum`.** A `HasSum`",
+      "session": 743,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "HasSum",
+        "HasSum"
+      ]
+    },
+    {
+      "description": "**Point an existing lemma at the plainest possible input before writing a",
+      "session": 743,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Isolate before attacking.** Landing the two cheap terms of a three-term",
+      "session": 743,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. The textbook estimate is one line because it uses a tool we do not have.**",
+      "session": 743,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. Structural weakness is worth respecting rather than repairing.** \u00a710.9",
+      "session": 743,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**3. A lemma written for one purpose covered a different one exactly.**",
+      "session": 743,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. Guessed Mathlib names cost a build in every session of this arc.**",
+      "session": 743,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31443,6 +31522,21 @@
       "type": "discovery",
       "context": "spectral_general_case_stage1",
       "description": "\u00a710.11: the tie's decomposition is now on record in the module, and its only genuinely new ingredient landed. \u2016S\u2099x\u2212Tx\u2016\u00b2 splits into three terms; two are already available (orthogonality of the dyadic cells from \u00a710.9, and \u2016Tx\u2016\u00b2=\u222bt\u00b2d\u03bc from the cut-off calculus in \u00a710.4), and the third \u2014 the cross ter"
+    },
+    {
+      "type": "strategy",
+      "context": "session_743",
+      "description": "session 743: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage1",
+      "description": "Objective s743: the dyadic tie. \u00a710.11 recorded the decomposition; today I take its cheap terms first and find out where the expensive one really is. Cheap: \u2016Tx\u2016\u00b2 = \u222bt\u00b2\u00b7\u03c7 d\u03bc_x should fall straight out of \u00a710.1's isometry identity at f := id, since cfcApply_id gives id(T) = T; and disjointness of the"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage1",
+      "description": "\u00a710.12 \u2014 the tie's two cheap terms landed and the expensive one is now ISOLATED, which was the point of taking them first. \u2016Tx\u2016\u00b2=\u222bt\u00b2\u00b7\u03c7 d\u03bc_x needed no new work at all: it is \u00a710.1's isometry identity at f:=id, since cfcApply_id gives id(T)=T. Dyadic-cell disjointness is set arithmetic (a shared point"
     }
   ],
   "effectiveness": [
@@ -36669,10 +36763,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3780,
+    "journal_insights": 3792,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 17,
+    "activity_events": 20,
     "effectiveness_scored": 341
   },
   "by_module": {
