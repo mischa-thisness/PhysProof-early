@@ -1751,6 +1751,208 @@ theorem specProj_idem_Icc (c a : ℝ) :
 
 end Idempotence
 
+section MixedLaw
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.6 — The mixed law `E(S ∩ U) = E(S)E(U)` (s741)
+
+§10.5 closed the *diagonal* case `S = U`, where the trick was `1_S² = 1_S`.
+For `S ≠ U` that collapse is unavailable, and the fact doing the work instead
+is `1_S · 1_U = 1_{S∩U}` — true, but it no longer removes a square, so the
+argument needs two *different* approximating families rather than one used
+twice.
+
+The enabling refactor is `formIntegralOf`: §10.2's transport hard-wired its
+limit to an indicator, and the two-family argument feeds it products of a test
+symbol with an indicator, which is neither continuous nor an indicator. Stating
+the polarization for an arbitrary measurable symbol makes both steps instances
+of one lemma.
+
+Then the §10.5 nesting runs unchanged, with `h` in place of the second `g`:
+
+1. `⟨gₙ(T)x, hₘ(T)y⟩ = ∫ gₙ·hₘ dμ_{x,y}` — `inner_cfc_mul_split` plus the
+   §10 bridge.
+2. Fix `n`, let `m → ∞`: `⟨gₙ(T)x, E(U)y⟩ = ∫ gₙ·1_U dμ_{x,y}`.
+3. Release `n`: `⟨E(S)x, E(U)y⟩ = ∫ 1_S·1_U dμ_{x,y} = ∫ 1_{S∩U} dμ_{x,y}
+   = ⟨x, E(S∩U)y⟩`.
+
+Self-adjointness of `E(S)` turns that into the operator identity. Note that
+`specProj_idem_Icc` (§10.5) is now the special case `S = U`; it is kept, since
+its proof is the shorter one and it is what motivated this one.
+
+Still open: the Dynkin extension from this π-system to all Borel sets,
+σ-additivity in the strong topology, and the dyadic tie. No supersession is
+claimed. -/
+
+/-- The polarization of four diagonal integrals of an arbitrary real symbol —
+the generalization of `formIntegral` off `C_c`. -/
+def formIntegralOf (φ : ℝ → ℝ) (x y : H) : ℂ :=
+  (((∫ t, φ t ∂(diagMeasure T (x + y))) -
+      ∫ t, φ t ∂(diagMeasure T (x - y))) / 4 : ℝ) +
+  Complex.I *
+    ((((∫ t, φ t ∂(diagMeasure T (x + (-Complex.I) • y))) -
+        ∫ t, φ t ∂(diagMeasure T (x - (-Complex.I) • y))) / 4 : ℝ))
+
+theorem formIntegralOf_coe (f : C_c(ℝ, ℝ)) (x y : H) :
+    formIntegralOf T (fun t => f t) x y = formIntegral T f x y := rfl
+
+/-- At an indicator, the generalized polarization IS the spectral form. -/
+theorem formIntegralOf_indicator {S : Set ℝ} (hS : MeasurableSet S) (x y : H) :
+    formIntegralOf T (S.indicator (fun _ => (1 : ℝ))) x y
+      = spectralForm T S x y := by
+  have hint : ∀ v : H, (∫ t, S.indicator (fun _ => (1 : ℝ)) t ∂(diagMeasure T v))
+      = diagMass T v S := by
+    intro v
+    rw [integral_indicator_const _ hS]
+    simp [measureReal_def, diagMass]
+  simp only [formIntegralOf, spectralForm, polarRe, hint]
+
+/-- **Generalized transport**: a uniformly bounded, measurable sequence of
+symbols converging pointwise to `φ` transports the polarization. Stated for
+arbitrary measurable functions rather than `C_c`, because the two-family
+argument below feeds it products of a test symbol with an indicator. -/
+theorem tendsto_formIntegralOf {φ : ℝ → ℝ}
+    (fn : ℕ → ℝ → ℝ) (hmeas : ∀ n, Measurable (fn n))
+    (hbdd : ∀ n t, ‖fn n t‖ ≤ 1)
+    (hconv : ∀ t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (φ t)))
+    (x y : H) :
+    Filter.Tendsto (fun n => formIntegralOf T (fn n) x y) Filter.atTop
+      (nhds (formIntegralOf T φ x y)) := by
+  have key : ∀ v : H, Filter.Tendsto
+      (fun n => ∫ t, fn n t ∂(diagMeasure T v)) Filter.atTop
+      (nhds (∫ t, φ t ∂(diagMeasure T v))) := by
+    intro v
+    exact tendsto_integral_of_dominated_convergence (fun _ => (1 : ℝ))
+      (fun n => (hmeas n).aestronglyMeasurable)
+      (integrable_const 1)
+      (fun n => Filter.Eventually.of_forall (fun t => hbdd n t))
+      (Filter.Eventually.of_forall hconv)
+  have h1 := key (x + y)
+  have h2 := key (x - y)
+  have h3 := key (x + (-Complex.I) • y)
+  have h4 := key (x - (-Complex.I) • y)
+  simp only [formIntegralOf]
+  refine Filter.Tendsto.add ?_ (Filter.Tendsto.const_mul Complex.I ?_)
+  · exact (Complex.continuous_ofReal.tendsto _).comp ((h1.sub h2).div_const 4)
+  · exact (Complex.continuous_ofReal.tendsto _).comp ((h3.sub h4).div_const 4)
+
+/-- Indicators multiply to the indicator of the intersection. -/
+theorem indicator_mul_indicator (S U : Set ℝ) (t : ℝ) :
+    S.indicator (fun _ => (1 : ℝ)) t * U.indicator (fun _ => (1 : ℝ)) t
+      = (S ∩ U).indicator (fun _ => (1 : ℝ)) t := by
+  by_cases hs : t ∈ S <;> by_cases hu : t ∈ U <;>
+    simp [Set.indicator_of_mem, Set.indicator_of_notMem, hs, hu,
+      Set.mem_inter_iff]
+
+/-- **Step A** — fix `n`, run `m`: pairing `gₙ(T)x` against `E(U)y`. -/
+theorem inner_cfc_specProj_mixed (c a d b : ℝ) (n : ℕ) (x y : H) :
+    @inner ℂ H _ ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+      ((specProj T (Set.Icc d b)) y)
+    = formIntegralOf T (fun t => intervalApprox c a n t *
+        (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t) x y := by
+  have hleft : Filter.Tendsto (fun m => @inner ℂ H _
+      ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+      ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)) Filter.atTop
+      (nhds (@inner ℂ H _ ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+        ((specProj T (Set.Icc d b)) y))) :=
+    tendsto_inner_cfc_specProj T (Set.Icc d b) measurableSet_Icc
+      (intervalApprox d b) (fun k t => intervalApprox_norm_le d b k t)
+      (fun t => intervalApprox_tendsto d b t)
+      ((T.cfcApply ⇑(intervalApprox c a n)).toClm x) y
+  have hpair : ∀ m, @inner ℂ H _
+      ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+      ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)
+      = formIntegralOf T
+        (fun t => intervalApprox c a n t * intervalApprox d b m t) x y := by
+    intro m
+    have hmul : (⇑((intervalApprox c a n) * (intervalApprox d b m)) : ℝ → ℝ)
+        = fun t => intervalApprox c a n t * intervalApprox d b m t := by
+      ext t; simp
+    calc @inner ℂ H _ ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+          ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)
+        = @inner ℂ H _ x ((T.cfcApply (fun t => intervalApprox c a n t *
+            intervalApprox d b m t)).toClm y) :=
+          (inner_cfc_mul_split T ⇑(intervalApprox c a n) ⇑(intervalApprox d b m)
+            (intervalApprox c a n).continuous.continuousOn
+            (intervalApprox d b m).continuous.continuousOn x y).symm
+      _ = @inner ℂ H _ x ((T.cfcApply
+            ⇑((intervalApprox c a n) * (intervalApprox d b m))).toClm y) := by
+            rw [hmul]
+      _ = formIntegral T ((intervalApprox c a n) * (intervalApprox d b m)) x y :=
+            (formIntegral_eq_inner T _ x y).symm
+      _ = formIntegralOf T (fun t => intervalApprox c a n t *
+            intervalApprox d b m t) x y := by
+            rw [← formIntegralOf_coe T
+              ((intervalApprox c a n) * (intervalApprox d b m)) x y]
+            exact congrArg (fun φ : ℝ → ℝ => formIntegralOf T φ x y) hmul
+  simp only [hpair] at hleft
+  have hright := tendsto_formIntegralOf T
+    (φ := fun t => intervalApprox c a n t *
+      (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
+    (fun m t => intervalApprox c a n t * intervalApprox d b m t)
+    (fun m => (intervalApprox c a n).continuous.mul
+      (intervalApprox d b m).continuous |>.measurable)
+    (fun m t => by
+      have h1 := intervalApprox_mem_Icc c a n t
+      have h2 := intervalApprox_mem_Icc d b m t
+      rw [Real.norm_eq_abs, abs_le]
+      constructor
+      · nlinarith [h1.1, h1.2, h2.1, h2.2]
+      · nlinarith [h1.1, h1.2, h2.1, h2.2])
+    (fun t => tendsto_const_nhds.mul (intervalApprox_tendsto d b t)) x y
+  exact tendsto_nhds_unique hleft hright
+
+/-- **The mixed law on the π-system**: `⟨E(S)x, E(U)y⟩ = ⟨x, E(S∩U)y⟩` for two
+closed bounded intervals. Step B — release `n`. -/
+theorem inner_specProj_mixed (c a d b : ℝ) (x y : H) :
+    @inner ℂ H _ ((specProj T (Set.Icc c a)) x) ((specProj T (Set.Icc d b)) y)
+      = spectralForm T (Set.Icc c a ∩ Set.Icc d b) x y := by
+  have hleft : Filter.Tendsto (fun n => @inner ℂ H _
+      ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+      ((specProj T (Set.Icc d b)) y)) Filter.atTop
+      (nhds (@inner ℂ H _ ((specProj T (Set.Icc c a)) x)
+        ((specProj T (Set.Icc d b)) y))) :=
+    tendsto_inner_cfc_specProj_left T (Set.Icc c a) measurableSet_Icc
+      (intervalApprox c a) (fun k t => intervalApprox_norm_le c a k t)
+      (fun t => intervalApprox_tendsto c a t) x
+      ((specProj T (Set.Icc d b)) y)
+  simp only [inner_cfc_specProj_mixed T c a d b] at hleft
+  have hright := tendsto_formIntegralOf T
+    (φ := fun t => (Set.Icc c a ∩ Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
+    (fun n t => intervalApprox c a n t *
+      (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
+    (fun n => (intervalApprox c a n).continuous.measurable.mul
+      (measurable_const.indicator measurableSet_Icc))
+    (fun n t => by
+      have h1 := intervalApprox_mem_Icc c a n t
+      have h2 : (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t ∈ Set.Icc (0:ℝ) 1 := by
+        by_cases h : t ∈ Set.Icc d b <;>
+          simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+      rw [Real.norm_eq_abs, abs_le]
+      constructor
+      · nlinarith [h1.1, h1.2, h2.1, h2.2]
+      · nlinarith [h1.1, h1.2, h2.1, h2.2])
+    (fun t => by
+      have hlim := (intervalApprox_tendsto c a t).mul
+        (tendsto_const_nhds (x := (Set.Icc d b).indicator (fun _ => (1:ℝ)) t))
+      simpa only [indicator_mul_indicator] using hlim) x y
+  have huniq := tendsto_nhds_unique hleft hright
+  rw [huniq, formIntegralOf_indicator T
+    (measurableSet_Icc.inter measurableSet_Icc)]
+
+/-- **`E(S ∩ U) = E(S) ∘ E(U)`** on the π-system — `proj_inter` of the
+`BorelPVM` interface at closed bounded intervals. -/
+theorem specProj_inter_Icc (c a d b : ℝ) :
+    specProj T (Set.Icc c a ∩ Set.Icc d b)
+      = (specProj T (Set.Icc c a)).comp (specProj T (Set.Icc d b)) := by
+  ext y
+  refine ext_inner_left ℂ (fun v => ?_)
+  rw [inner_specProj_right, ← inner_specProj_mixed,
+    ContinuousLinearMap.comp_apply, specProj_isSelfAdjoint]
+
+end MixedLaw
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1897,3 +2099,9 @@ assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj_left
 assert_no_sorry PhysProof.RMKSpectral.re_inner_cfc_specProj_Icc
 assert_no_sorry PhysProof.RMKSpectral.norm_specProj_sq_Icc
 assert_no_sorry PhysProof.RMKSpectral.specProj_idem_Icc
+assert_no_sorry PhysProof.RMKSpectral.formIntegralOf
+assert_no_sorry PhysProof.RMKSpectral.formIntegralOf_indicator
+assert_no_sorry PhysProof.RMKSpectral.tendsto_formIntegralOf
+assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_mixed
+assert_no_sorry PhysProof.RMKSpectral.inner_specProj_mixed
+assert_no_sorry PhysProof.RMKSpectral.specProj_inter_Icc
