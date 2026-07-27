@@ -1,7 +1,76 @@
 {
-  "generated": "2026-07-27T08:29:02.847798",
-  "previous_snapshot": "2026-07-26T15:35:24.886789",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-07-27T13:33:29.566974",
+  "previous_snapshot": "2026-07-27T08:29:02.848084",
+  "total_findings": 6,
+  "by_severity": {
+    "medium": 6
+  },
+  "findings": [
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration Quantity.smul was removed",
+      "name": "Quantity.smul",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 391,
+      "old_sig": "def Quantity.smul {d : Dimension} (r : \u211d) (q : Quantity d) : Quantity d",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration Quantity.mul was removed",
+      "name": "Quantity.mul",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 396,
+      "old_sig": "def Quantity.mul {d e : Dimension} (q : Quantity d) (r : Quantity e) : Quantity (d + e)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration Quantity.div was removed",
+      "name": "Quantity.div",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 401,
+      "old_sig": "noncomputable def Quantity.div {d e : Dimension} (q : Quantity d) (r : Quantity e) : Quantity (d + (-e))",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration Quantity.zpow was removed",
+      "name": "Quantity.zpow",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 406,
+      "old_sig": "noncomputable def Quantity.zpow {d : Dimension} (q : Quantity d) (n : \u2124) : Quantity (n \u2022 d)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration Quantity.zero was removed",
+      "name": "Quantity.zero",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 411,
+      "old_sig": "def Quantity.zero (d : Dimension) : Quantity d := (0 : \u211d) /",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration Quantity.add was removed",
+      "name": "Quantity.add",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 414,
+      "old_sig": "def Quantity.add {d : Dimension} (q r : Quantity d) : Quantity d",
+      "new_sig": "(removed)"
+    }
+  ]
 }

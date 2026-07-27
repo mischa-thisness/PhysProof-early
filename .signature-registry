@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T08:29:02.848084",
+  "generated": "2026-07-27T13:33:29.567269",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4411,7 +4411,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::instIsScalarTowerRealComplexHRMK": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 99,
+      "line": 118,
       "name": "instIsScalarTowerRealComplexHRMK",
       "kind": "instance",
       "signature": "noncomputable instance instIsScalarTowerRealComplexHRMK : IsScalarTower \u211d \u2102 H := IsScalarTower.complexToReal",
@@ -4419,7 +4419,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_real_smul_right": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 107,
+      "line": 126,
       "name": "inner_real_smul_right",
       "kind": "theorem",
       "signature": "private theorem inner_real_smul_right (v w : H) (t : \u211d) : @inner \u2102 H _ v (t \u2022 w) = (t : \u2102) * @inner \u2102 H _ v w",
@@ -4427,7 +4427,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_real_smul_left": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 113,
+      "line": 132,
       "name": "inner_real_smul_left",
       "kind": "theorem",
       "signature": "private theorem inner_real_smul_left (v w : H) (t : \u211d) : @inner \u2102 H _ (t \u2022 v) w = (t : \u2102) * @inner \u2102 H _ v w",
@@ -4435,7 +4435,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagFunctionalAux": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 127,
+      "line": 146,
       "name": "diagFunctionalAux",
       "kind": "def",
       "signature": "def diagFunctionalAux (v : H) : C_c(\u211d, \u211d) \u2192\u2097[\u211d] \u211d where toFun f",
@@ -4443,7 +4443,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagFunctionalAux_apply": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 145,
+      "line": 164,
       "name": "diagFunctionalAux_apply",
       "kind": "theorem",
       "signature": "theorem diagFunctionalAux_apply (v : H) (f : C_c(\u211d, \u211d)) : diagFunctionalAux T v f = Complex.re (@inner \u2102 H _ v ((T.cfcApply \u21d1f).toClm v))",
@@ -4451,7 +4451,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagFunctionalAux_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 153,
+      "line": 172,
       "name": "diagFunctionalAux_nonneg",
       "kind": "theorem",
       "signature": "theorem diagFunctionalAux_nonneg (v : H) {f : C_c(\u211d, \u211d)} (hf : 0 \u2264 f) : 0 \u2264 diagFunctionalAux T v f",
@@ -4459,7 +4459,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagPLM": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 179,
+      "line": 198,
       "name": "diagPLM",
       "kind": "def",
       "signature": "def diagPLM (v : H) : C_c(\u211d, \u211d) \u2192\u209a[\u211d] \u211d := PositiveLinearMap.mk\u2080 (diagFunctionalAux T v) (fun _ hf => diagFunctionalAux_nonneg T v hf) @[simp]",
@@ -4467,7 +4467,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagPLM_apply": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 184,
+      "line": 203,
       "name": "diagPLM_apply",
       "kind": "theorem",
       "signature": "theorem diagPLM_apply (v : H) (f : C_c(\u211d, \u211d)) : diagPLM T v f = Complex.re (@inner \u2102 H _ v ((T.cfcApply \u21d1f).toClm v))",
@@ -4475,7 +4475,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 193,
+      "line": 212,
       "name": "diagMeasure",
       "kind": "def",
       "signature": "def diagMeasure (v : H) : Measure \u211d := RealRMK.rieszMeasure (diagPLM T v) /",
@@ -4483,7 +4483,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_integral": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 198,
+      "line": 217,
       "name": "diagMeasure_integral",
       "kind": "theorem",
       "signature": "theorem diagMeasure_integral (v : H) (f : C_c(\u211d, \u211d)) : \u222b t, f t \u2202(diagMeasure T v) = Complex.re (@inner \u2102 H _ v ((T.cfcApply \u21d1f).toClm v))",
@@ -4491,7 +4491,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_regular": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 203,
+      "line": 222,
       "name": "diagMeasure_regular",
       "kind": "instance",
       "signature": "instance diagMeasure_regular (v : H) : (diagMeasure T v).Regular := RealRMK.regular_rieszMeasure _",
@@ -4499,7 +4499,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specRadius": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 216,
+      "line": 235,
       "name": "specRadius",
       "kind": "def",
       "signature": "def specRadius : \u211d := \u2016T.toClm\u2016 + 1 theorem norm_le_specRadius : \u2016T.toClm\u2016 \u2264 specRadius T",
@@ -4507,7 +4507,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_le_specRadius": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 218,
+      "line": 237,
       "name": "norm_le_specRadius",
       "kind": "theorem",
       "signature": "theorem norm_le_specRadius : \u2016T.toClm\u2016 \u2264 specRadius T := by simp [specRadius] theorem specRadius_nonneg : 0 \u2264 specRadius T",
@@ -4515,7 +4515,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specRadius_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 221,
+      "line": 240,
       "name": "specRadius_nonneg",
       "kind": "theorem",
       "signature": "theorem specRadius_nonneg : 0 \u2264 specRadius T := le_trans (norm_nonneg _) (norm_le_specRadius T) /",
@@ -4523,7 +4523,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectrum_subset_closedBall": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 225,
+      "line": 244,
       "name": "spectrum_subset_closedBall",
       "kind": "theorem",
       "signature": "theorem spectrum_subset_closedBall [Nontrivial H] : spectrum \u211d T.toClm \u2286 Metric.closedBall (0 : \u211d) (specRadius T)",
@@ -4531,7 +4531,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cfcApply_eq_zero_of_ball_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 236,
+      "line": 255,
       "name": "cfcApply_eq_zero_of_ball_zero",
       "kind": "theorem",
       "signature": "theorem cfcApply_eq_zero_of_ball_zero [Nontrivial H] {f : \u211d \u2192 \u211d} (hf : \u2200 t \u2208 Metric.closedBall (0 : \u211d) (specRadius T), f t = 0) : (T.cfcApply f).toClm = 0",
@@ -4539,7 +4539,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_compl_closedBall": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 248,
+      "line": 267,
       "name": "diagMeasure_compl_closedBall",
       "kind": "theorem",
       "signature": "theorem diagMeasure_compl_closedBall [Nontrivial H] (v : H) : diagMeasure T v (Metric.closedBall (0 : \u211d) (specRadius T))\u1d9c = 0",
@@ -4547,7 +4547,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_isFiniteMeasure": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 278,
+      "line": 297,
       "name": "diagMeasure_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance diagMeasure_isFiniteMeasure [Nontrivial H] (v : H) : IsFiniteMeasure (diagMeasure T v)",
@@ -4555,7 +4555,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cutoffSpec": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 299,
+      "line": 318,
       "name": "cutoffSpec",
       "kind": "def",
       "signature": "def cutoffSpec : \u2203 g : C(\u211d, \u211d), Set.EqOn g 1 (Metric.closedBall (0 : \u211d) (specRadius T)) \u2227 IsCompact (tsupport g) \u2227 tsupport g \u2286 Metric.ball (0 : \u211d) (specRadius T + 1) \u2227 \u2200 x, g x \u2208 Set.Icc (0 : \u211d) 1",
@@ -4563,7 +4563,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cutoff": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 308,
+      "line": 327,
       "name": "cutoff",
       "kind": "def",
       "signature": "def cutoff : C_c(\u211d, \u211d) := \u27e8(cutoffSpec T).choose, (cutoffSpec T).choose_spec.2.1\u27e9",
@@ -4571,7 +4571,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cutoff_eqOn_ball": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 310,
+      "line": 329,
       "name": "cutoff_eqOn_ball",
       "kind": "theorem",
       "signature": "theorem cutoff_eqOn_ball : Set.EqOn (cutoff T) 1 (Metric.closedBall (0 : \u211d) (specRadius T))",
@@ -4579,7 +4579,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cutoff_mem_Icc": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 314,
+      "line": 333,
       "name": "cutoff_mem_Icc",
       "kind": "theorem",
       "signature": "theorem cutoff_mem_Icc (t : \u211d) : cutoff T t \u2208 Set.Icc (0 : \u211d) 1 := (cutoffSpec T).choose_spec.2.2.2 t /",
@@ -4587,7 +4587,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cutoff_eqOn_spectrum": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 318,
+      "line": 337,
       "name": "cutoff_eqOn_spectrum",
       "kind": "theorem",
       "signature": "theorem cutoff_eqOn_spectrum [Nontrivial H] : \u2200 t \u2208 spectrum \u211d T.toClm, cutoff T t = 1",
@@ -4595,7 +4595,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cutoff_cfcApply_toClm": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 324,
+      "line": 343,
       "name": "cutoff_cfcApply_toClm",
       "kind": "theorem",
       "signature": "theorem cutoff_cfcApply_toClm [Nontrivial H] : (T.cfcApply \u21d1(cutoff T)).toClm = 1",
@@ -4603,7 +4603,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_univ": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 332,
+      "line": 351,
       "name": "diagMeasure_univ",
       "kind": "theorem",
       "signature": "theorem diagMeasure_univ [Nontrivial H] (v : H) : diagMeasure T v univ = ENNReal.ofReal (\u2016v\u2016 * \u2016v\u2016)",
@@ -4611,7 +4611,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_le_norm": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 364,
+      "line": 383,
       "name": "diagMeasure_le_norm",
       "kind": "theorem",
       "signature": "theorem diagMeasure_le_norm [Nontrivial H] (v : H) (S : Set \u211d) : (diagMeasure T v S).toReal \u2264 \u2016v\u2016 * \u2016v\u2016",
@@ -4619,7 +4619,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::cc_integrable": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 382,
+      "line": 401,
       "name": "cc_integrable",
       "kind": "theorem",
       "signature": "theorem cc_integrable (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (f : C_c(\u211d, \u211d)) : Integrable (fun t => f t) \u03bc",
@@ -4627,7 +4627,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::engine_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 390,
+      "line": 409,
       "name": "engine_eq",
       "kind": "theorem",
       "signature": "theorem engine_eq {\u03bc \u03c1 : Measure \u211d} [IsFiniteMeasure \u03bc] [IsFiniteMeasure \u03c1] (h : \u2200 f : C_c(\u211d, \u211d), \u222b t, f t \u2202\u03bc = \u222b t, f t \u2202\u03c1) : \u03bc = \u03c1",
@@ -4635,7 +4635,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::engine_add": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 398,
+      "line": 417,
       "name": "engine_add",
       "kind": "theorem",
       "signature": "theorem engine_add {\u03bc\u2081 \u03bc\u2082 \u03c1\u2081 \u03c1\u2082 : Measure \u211d} [IsFiniteMeasure \u03bc\u2081] [IsFiniteMeasure \u03bc\u2082] [IsFiniteMeasure \u03c1\u2081] [IsFiniteMeasure \u03c1\u2082] (h : \u2200 f : C_c(\u211d, \u211d), (\u222b t, f t \u2202\u03bc\u2081) + \u222b t, f t \u2202\u03c1\u2082 = (\u222b t, f t \u2202\u03c1\u2081) + \u222b t, f t \u2202\u03bc\u2082) : \u03bc\u2081 + \u03c1\u2082 = \u03c1\u2081 + \u03bc\u2082",
@@ -4643,7 +4643,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::engine_toReal": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 411,
+      "line": 430,
       "name": "engine_toReal",
       "kind": "theorem",
       "signature": "theorem engine_toReal {\u03bc\u2081 \u03bc\u2082 \u03c1\u2081 \u03c1\u2082 : Measure \u211d} [IsFiniteMeasure \u03bc\u2081] [IsFiniteMeasure \u03bc\u2082] [IsFiniteMeasure \u03c1\u2081] [IsFiniteMeasure \u03c1\u2082] (h : \u2200 f : C_c(\u211d, \u211d), (\u222b t, f t \u2202\u03bc\u2081) + \u222b t, f t \u2202\u03c1\u2082 = (\u222b t, f t \u2202\u03c1\u2081) + \u222b t, f t \u2202\u03bc\u2082) (S : Set \u211d) : (\u03bc\u2081 S).toReal - (\u03bc\u2082 S).toReal = (\u03c1\u2081 S).toReal - (\u03c1\u2082 S).toReal",
@@ -4651,7 +4651,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_cfc_conj": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 439,
+      "line": 458,
       "name": "inner_cfc_conj",
       "kind": "theorem",
       "signature": "theorem inner_cfc_conj (f : \u211d \u2192 \u211d) (x y : H) : @inner \u2102 H _ y ((T.cfcApply f).toClm x) = (starRingEnd \u2102) (@inner \u2102 H _ x ((T.cfcApply f).toClm y))",
@@ -4659,7 +4659,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::re_inner_cfc_pair": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 446,
+      "line": 465,
       "name": "re_inner_cfc_pair",
       "kind": "theorem",
       "signature": "theorem re_inner_cfc_pair (f : \u211d \u2192 \u211d) (x y : H) : Complex.re (@inner \u2102 H _ (x + y) ((T.cfcApply f).toClm (x + y))) - Complex.re (@inner \u2102 H _ (x - y) ((T.cfcApply f).toClm (x - y))) = 4 * Complex.re (@inner \u2102 H _ x ((T.cfcApply f).toClm y))",
@@ -4667,7 +4667,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::im_inner_cfc_pair": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 459,
+      "line": 478,
       "name": "im_inner_cfc_pair",
       "kind": "theorem",
       "signature": "theorem im_inner_cfc_pair (f : \u211d \u2192 \u211d) (x y : H) : Complex.re (@inner \u2102 H _ (x - Complex.I \u2022 y) ((T.cfcApply f).toClm (x - Complex.I \u2022 y))) - Complex.re (@inner \u2102 H _ (x + Complex.I \u2022 y) ((T.cfcApply f).toClm (x + Complex.I \u2022 y))) = 4 * Complex.im (@inner \u2102 H _ x ((T.cfcApply f).toClm y))",
@@ -4675,7 +4675,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_parallelogram": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 486,
+      "line": 505,
       "name": "diagMeasure_parallelogram",
       "kind": "theorem",
       "signature": "theorem diagMeasure_parallelogram (x y : H) : diagMeasure T (x + y) + diagMeasure T (x - y) = (2 : \u211d\u22650) \u2022 diagMeasure T x + (2 : \u211d\u22650) \u2022 diagMeasure T y",
@@ -4683,7 +4683,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_smul": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 501,
+      "line": 520,
       "name": "diagMeasure_smul",
       "kind": "theorem",
       "signature": "theorem diagMeasure_smul (c : \u2102) (v : H) : diagMeasure T (c \u2022 v) = (\u2016c\u2016\u208a * \u2016c\u2016\u208a : \u211d\u22650) \u2022 diagMeasure T v",
@@ -4691,11 +4691,1011 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_real_homog": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 517,
+      "line": 536,
       "name": "diagMeasure_real_homog",
       "kind": "theorem",
       "signature": "theorem diagMeasure_real_homog (x w : H) {t : \u211d} (ht : 0 \u2264 t) : diagMeasure T (x + t \u2022 w) + t.toNNReal \u2022 diagMeasure T (x - w) = t.toNNReal \u2022 diagMeasure T (x + w) + diagMeasure T (x - t \u2022 w)",
       "hash": "4e259898621bb62c"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 567,
+      "name": "diagMass",
+      "kind": "def",
+      "signature": "def diagMass (v : H) (S : Set \u211d) : \u211d := (diagMeasure T v S).toReal /",
+      "hash": "eb7b3b5ee5edb64f"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_nonneg": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 570,
+      "name": "diagMass_nonneg",
+      "kind": "theorem",
+      "signature": "theorem diagMass_nonneg (v : H) (S : Set \u211d) : 0 \u2264 diagMass T v S := ENNReal.toReal_nonneg /",
+      "hash": "aedf00f247c5d51b"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_le_norm_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 574,
+      "name": "diagMass_le_norm_sq",
+      "kind": "theorem",
+      "signature": "theorem diagMass_le_norm_sq (v : H) (S : Set \u211d) : diagMass T v S \u2264 \u2016v\u2016 * \u2016v\u2016 := diagMeasure_le_norm T v S /",
+      "hash": "bff51398b1736f89"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_parallelogram": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 579,
+      "name": "diagMass_parallelogram",
+      "kind": "theorem",
+      "signature": "theorem diagMass_parallelogram (x y : H) (S : Set \u211d) : diagMass T (x + y) S + diagMass T (x - y) S = 2 * diagMass T x S + 2 * diagMass T y S",
+      "hash": "d471f853ed7a3253"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_smul": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 592,
+      "name": "diagMass_smul",
+      "kind": "theorem",
+      "signature": "theorem diagMass_smul (c : \u2102) (v : H) (S : Set \u211d) : diagMass T (c \u2022 v) S = \u2016c\u2016 * \u2016c\u2016 * diagMass T v S",
+      "hash": "4a9d76f0ac4e52e6"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_real_homog": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 603,
+      "name": "diagMass_real_homog",
+      "kind": "theorem",
+      "signature": "theorem diagMass_real_homog (x w : H) {t : \u211d} (ht : 0 \u2264 t) (S : Set \u211d) : diagMass T (x + t \u2022 w) S + t * diagMass T (x - w) S = t * diagMass T (x + w) S + diagMass T (x - t \u2022 w) S",
+      "hash": "bf3a05deef827533"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_smul_unit": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 616,
+      "name": "diagMass_smul_unit",
+      "kind": "theorem",
+      "signature": "theorem diagMass_smul_unit {c : \u2102} (hc : \u2016c\u2016 = 1) (v : H) (S : Set \u211d) : diagMass T (c \u2022 v) S = diagMass T v S",
+      "hash": "bf761086123e5af6"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_neg": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 621,
+      "name": "diagMass_neg",
+      "kind": "theorem",
+      "signature": "theorem diagMass_neg (v : H) (S : Set \u211d) : diagMass T (-v) S = diagMass T v S := by have : (-v : H) = (-1 : \u2102) \u2022 v",
+      "hash": "1e9656e811c3addd"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_zero": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 626,
+      "name": "diagMass_zero",
+      "kind": "theorem",
+      "signature": "theorem diagMass_zero (S : Set \u211d) : diagMass T (0 : H) S = 0 := by have h : ((0 : \u2102) \u2022 (0 : H)) = (0 : H)",
+      "hash": "7b231d14a027560f"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 641,
+      "name": "polarRe",
+      "kind": "def",
+      "signature": "def polarRe (x y : H) : \u211d := (diagMass T (x + y) S - diagMass T (x - y) S) / 4 /",
+      "hash": "7f30a23cb0f44490"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_symm": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 645,
+      "name": "polarRe_symm",
+      "kind": "theorem",
+      "signature": "theorem polarRe_symm (x y : H) : polarRe T S y x = polarRe T S x y := by simp only [polarRe] rw [add_comm y x, show y - x = -(x - y) by module, diagMass_neg] /",
+      "hash": "8c9f545f343e68e8"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_neg_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 650,
+      "name": "polarRe_neg_right",
+      "kind": "theorem",
+      "signature": "theorem polarRe_neg_right (x y : H) : polarRe T S x (-y) = -polarRe T S x y := by simp only [polarRe] rw [show x + -y = x - y by module, show x - -y = x + y by module] ring /",
+      "hash": "1256b11bdd451a05"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_zero_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 656,
+      "name": "polarRe_zero_right",
+      "kind": "theorem",
+      "signature": "theorem polarRe_zero_right (x : H) : polarRe T S x 0 = 0 := by simp [polarRe] /",
+      "hash": "8f0b5eae540f9bdc"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_zero_left": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 660,
+      "name": "polarRe_zero_left",
+      "kind": "theorem",
+      "signature": "theorem polarRe_zero_left (y : H) : polarRe T S 0 y = 0 := by simp only [polarRe, zero_add, zero_sub] rw [diagMass_neg] ring /",
+      "hash": "a646b3b89ff2eb3e"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_smul_nonneg": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 667,
+      "name": "polarRe_smul_nonneg",
+      "kind": "theorem",
+      "signature": "theorem polarRe_smul_nonneg (x y : H) {t : \u211d} (ht : 0 \u2264 t) : polarRe T S x (t \u2022 y) = t * polarRe T S x y",
+      "hash": "aa29d5e8c5060117"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_add_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 676,
+      "name": "polarRe_add_right",
+      "kind": "theorem",
+      "signature": "theorem polarRe_add_right (x y z : H) : polarRe T S x (y + z) = polarRe T S x y + polarRe T S x z",
+      "hash": "ed2a904cdc5d53f2"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_smul_real": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 698,
+      "name": "polarRe_smul_real",
+      "kind": "theorem",
+      "signature": "theorem polarRe_smul_real (x y : H) (t : \u211d) : polarRe T S x (t \u2022 y) = t * polarRe T S x y",
+      "hash": "621581c0c6a3134c"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_smul_unit": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 708,
+      "name": "polarRe_smul_unit",
+      "kind": "theorem",
+      "signature": "theorem polarRe_smul_unit {c : \u2102} (hc : \u2016c\u2016 = 1) (x y : H) : polarRe T S (c \u2022 x) (c \u2022 y) = polarRe T S x y",
+      "hash": "6c096eb948190fd8"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_crude_bound": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 717,
+      "name": "polarRe_crude_bound",
+      "kind": "theorem",
+      "signature": "theorem polarRe_crude_bound (x y : H) : |polarRe T S x y| \u2264 (\u2016x\u2016 * \u2016x\u2016 + \u2016y\u2016 * \u2016y\u2016) / 2",
+      "hash": "280f21e5d49b73e6"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_abs_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 730,
+      "name": "polarRe_abs_le",
+      "kind": "theorem",
+      "signature": "theorem polarRe_abs_le (x y : H) : |polarRe T S x y| \u2264 \u2016x\u2016 * \u2016y\u2016 := by rcases eq_or_ne y 0 with rfl | hy \u00b7 simp [polarRe_zero_right] rcases eq_or_ne x 0 with rfl | hx \u00b7 simp [polarRe_zero_left] have hnx : 0 < \u2016x\u2016",
+      "hash": "aeebb63ccf990d89"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 763,
+      "name": "spectralForm",
+      "kind": "def",
+      "signature": "def spectralForm (x y : H) : \u2102 := (polarRe T S x y : \u2102) + Complex.I * (polarRe T S x ((-Complex.I) \u2022 y) : \u2102) /",
+      "hash": "7869c0425e8154f0"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_add_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 767,
+      "name": "spectralForm_add_right",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_add_right (x y z : H) : spectralForm T S x (y + z) = spectralForm T S x y + spectralForm T S x z",
+      "hash": "8fd51633a4d03ae2"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_smul_real": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 774,
+      "name": "spectralForm_smul_real",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_smul_real (x y : H) (t : \u211d) : spectralForm T S x (t \u2022 y) = (t : \u2102) * spectralForm T S x y",
+      "hash": "dee1821e734d82cb"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_smul_I": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 784,
+      "name": "spectralForm_smul_I",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_smul_I (x y : H) : spectralForm T S x (Complex.I \u2022 y) = Complex.I * spectralForm T S x y",
+      "hash": "6f9e2d4b654def35"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_smul_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 796,
+      "name": "spectralForm_smul_right",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_smul_right (c : \u2102) (x y : H) : spectralForm T S x (c \u2022 y) = c * spectralForm T S x y",
+      "hash": "b027063c4e210521"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_conj_symm": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 815,
+      "name": "spectralForm_conj_symm",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_conj_symm (x y : H) : spectralForm T S y x = (starRingEnd \u2102) (spectralForm T S x y)",
+      "hash": "ac6f76299719bd2f"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_diag": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 835,
+      "name": "spectralForm_diag",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_diag (x : H) : spectralForm T S x x = (diagMass T x S : \u2102)",
+      "hash": "c895649b63f85f04"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_diag_nonneg": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 858,
+      "name": "spectralForm_diag_nonneg",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_diag_nonneg (x : H) : 0 \u2264 (spectralForm T S x x).re := by rw [spectralForm_diag] simpa using diagMass_nonneg T x S /",
+      "hash": "08385b1f12bbe6ac"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_norm_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 863,
+      "name": "spectralForm_norm_le",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_norm_le (x y : H) : \u2016spectralForm T S x y\u2016 \u2264 2 * (\u2016x\u2016 * \u2016y\u2016)",
+      "hash": "60f9bdebac71a186"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_add_left": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 880,
+      "name": "spectralForm_add_left",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_add_left (x x' y : H) : spectralForm T S (x + x') y = spectralForm T S x y + spectralForm T S x' y",
+      "hash": "9a24acd15a1a6701"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_smul_left": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 889,
+      "name": "spectralForm_smul_left",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_smul_left (c : \u2102) (x y : H) : spectralForm T S (c \u2022 x) y = (starRingEnd \u2102) c * spectralForm T S x y",
+      "hash": "94b0386d50e15ed6"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralFormRight": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 906,
+      "name": "spectralFormRight",
+      "kind": "def",
+      "signature": "def spectralFormRight (x : H) : H \u2192L[\u2102] \u2102 := LinearMap.mkContinuous { toFun",
+      "hash": "b34391db25305c78"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralFormRight_apply": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 916,
+      "name": "spectralFormRight_apply",
+      "kind": "theorem",
+      "signature": "theorem spectralFormRight_apply (x y : H) : spectralFormRight T S x y = spectralForm T S x y",
+      "hash": "e512cc39f55699e0"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralFormBilin": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 921,
+      "name": "spectralFormBilin",
+      "kind": "def",
+      "signature": "def spectralFormBilin : H \u2192L\u22c6[\u2102] (H \u2192L[\u2102] \u2102) := LinearMap.mkContinuous { toFun",
+      "hash": "7abd07a3c9bc7e2f"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralFormBilin_apply": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 935,
+      "name": "spectralFormBilin_apply",
+      "kind": "theorem",
+      "signature": "theorem spectralFormBilin_apply (x y : H) : spectralFormBilin T S x y = spectralForm T S x y",
+      "hash": "b5a881a17dfca16f"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 942,
+      "name": "specProj",
+      "kind": "def",
+      "signature": "def specProj : H \u2192L[\u2102] H := InnerProductSpace.continuousLinearMapOfBilin (spectralFormBilin T S)",
+      "hash": "408796559b2072fd"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_left": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 945,
+      "name": "inner_specProj_left",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_left (x y : H) : @inner \u2102 H _ ((specProj T S) x) y = spectralForm T S x y",
+      "hash": "5908e5de3b782a56"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 951,
+      "name": "inner_specProj_right",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_right (x y : H) : @inner \u2102 H _ x ((specProj T S) y) = spectralForm T S x y",
+      "hash": "1f1fbabef985e685"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_diag": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 958,
+      "name": "inner_specProj_diag",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_diag (x : H) : @inner \u2102 H _ x ((specProj T S) x) = (diagMass T x S : \u2102)",
+      "hash": "4bd2eb2aa87356e3"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 963,
+      "name": "specProj_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem specProj_isSelfAdjoint (x y : H) : @inner \u2102 H _ ((specProj T S) x) y = @inner \u2102 H _ x ((specProj T S) y)",
+      "hash": "702d341b94a3e8bd"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_nonneg": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 968,
+      "name": "specProj_nonneg",
+      "kind": "theorem",
+      "signature": "theorem specProj_nonneg (x : H) : 0 \u2264 (@inner \u2102 H _ x ((specProj T S) x)).re := by rw [inner_specProj_diag] simpa using diagMass_nonneg T x S /",
+      "hash": "aa02f9aebe698892"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_norm_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 974,
+      "name": "specProj_norm_le",
+      "kind": "theorem",
+      "signature": "theorem specProj_norm_le : \u2016specProj T S\u2016 \u2264 2 := by refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun x => ?_) set z : H",
+      "hash": "67861f9b20b83101"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_empty": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 994,
+      "name": "diagMass_empty",
+      "kind": "theorem",
+      "signature": "theorem diagMass_empty (v : H) : diagMass T v \u2205 = 0 := by simp [diagMass] /",
+      "hash": "6c762ff3c8207129"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_univ": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 998,
+      "name": "diagMass_univ",
+      "kind": "theorem",
+      "signature": "theorem diagMass_univ (v : H) : diagMass T v univ = \u2016v\u2016 * \u2016v\u2016 := by simp only [diagMass, diagMeasure_univ] exact ENNReal.toReal_ofReal (mul_self_nonneg _) /",
+      "hash": "3bea4d000aca1434"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_empty": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1003,
+      "name": "polarRe_empty",
+      "kind": "theorem",
+      "signature": "theorem polarRe_empty (x y : H) : polarRe T \u2205 x y = 0 := by simp [polarRe, diagMass_empty] /",
+      "hash": "a951a8a847aefe0d"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_univ": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1008,
+      "name": "polarRe_univ",
+      "kind": "theorem",
+      "signature": "theorem polarRe_univ (x y : H) : polarRe T univ x y = RCLike.re (@inner \u2102 H _ x y)",
+      "hash": "547c568fcf5885f2"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_empty": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1020,
+      "name": "spectralForm_empty",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_empty (x y : H) : spectralForm T \u2205 x y = 0 := by simp [spectralForm, polarRe_empty] /",
+      "hash": "cf12716fe2883051"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_univ": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1025,
+      "name": "spectralForm_univ",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_univ (x y : H) : spectralForm T univ x y = @inner \u2102 H _ x y",
+      "hash": "f0fa4d9774e2a057"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_empty": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1033,
+      "name": "specProj_empty",
+      "kind": "theorem",
+      "signature": "theorem specProj_empty : specProj T (\u2205 : Set \u211d) = 0 := by ext y refine ext_inner_left \u2102 (fun v => ?_) rw [inner_specProj_right, spectralForm_empty] simp /",
+      "hash": "718478f469eff9bb"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_univ": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1040,
+      "name": "specProj_univ",
+      "kind": "theorem",
+      "signature": "theorem specProj_univ : specProj T (univ : Set \u211d) = 1 := by ext y refine ext_inner_left \u2102 (fun v => ?_) rw [inner_specProj_right, spectralForm_univ] simp /",
+      "hash": "9650d4281dfb9354"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_union_disjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1047,
+      "name": "diagMass_union_disjoint",
+      "kind": "theorem",
+      "signature": "theorem diagMass_union_disjoint (v : H) {S U : Set \u211d} (hU : MeasurableSet U) (hd : Disjoint S U) : diagMass T v (S \u222a U) = diagMass T v S + diagMass T v U",
+      "hash": "72eebf05618c06b5"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_union_disjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1055,
+      "name": "polarRe_union_disjoint",
+      "kind": "theorem",
+      "signature": "theorem polarRe_union_disjoint (x y : H) {S U : Set \u211d} (hU : MeasurableSet U) (hd : Disjoint S U) : polarRe T (S \u222a U) x y = polarRe T S x y + polarRe T U x y",
+      "hash": "ced1a6d1448fb830"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_union_disjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1062,
+      "name": "spectralForm_union_disjoint",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_union_disjoint (x y : H) {S U : Set \u211d} (hU : MeasurableSet U) (hd : Disjoint S U) : spectralForm T (S \u222a U) x y = spectralForm T S x y + spectralForm T U x y",
+      "hash": "37944daf9a6fb235"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_union_disjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1071,
+      "name": "specProj_union_disjoint",
+      "kind": "theorem",
+      "signature": "theorem specProj_union_disjoint {S U : Set \u211d} (hU : MeasurableSet U) (hd : Disjoint S U) : specProj T (S \u222a U) = specProj T S + specProj T U",
+      "hash": "5f3bd4ce747e5603"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegral": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1103,
+      "name": "formIntegral",
+      "kind": "def",
+      "signature": "def formIntegral (f : C_c(\u211d, \u211d)) (x y : H) : \u2102 := (((\u222b t, f t \u2202(diagMeasure T (x + y))) - \u222b t, f t \u2202(diagMeasure T (x - y))) / 4 : \u211d) + Complex.I * ((((\u222b t, f t \u2202(diagMeasure T (x + (-Complex.I) \u2022 y))) - \u222b t, f t \u2202(diagMeasure T (x - (-Complex.I) \u2022 y))) / 4 : \u211d)) /",
+      "hash": "b0e25958b655f859"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegral_eq_inner": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1115,
+      "name": "formIntegral_eq_inner",
+      "kind": "theorem",
+      "signature": "theorem formIntegral_eq_inner (f : C_c(\u211d, \u211d)) (x y : H) : formIntegral T f x y = @inner \u2102 H _ x ((T.cfcApply \u21d1f).toClm y)",
+      "hash": "a3239f60f16b3e0c"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegral_add_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1136,
+      "name": "formIntegral_add_right",
+      "kind": "theorem",
+      "signature": "theorem formIntegral_add_right (f : C_c(\u211d, \u211d)) (x y z : H) : formIntegral T f x (y + z) = formIntegral T f x y + formIntegral T f x z",
+      "hash": "d5381ca5d099fd4c"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegral_smul_right": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1141,
+      "name": "formIntegral_smul_right",
+      "kind": "theorem",
+      "signature": "theorem formIntegral_smul_right (f : C_c(\u211d, \u211d)) (c : \u2102) (x y : H) : formIntegral T f x (c \u2022 y) = c * formIntegral T f x y",
+      "hash": "e223313b4e6ce8c8"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_cfc_mul_split": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1150,
+      "name": "inner_cfc_mul_split",
+      "kind": "theorem",
+      "signature": "theorem inner_cfc_mul_split (f g : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) (hg : ContinuousOn g (spectrum \u211d T.toClm)) (x y : H) : @inner \u2102 H _ x ((T.cfcApply (fun t => f t * g t)).toClm y) = @inner \u2102 H _ ((T.cfcApply f).toClm x) ((T.cfcApply g).toClm y)",
+      "hash": "3177595745d83db1"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegral_mul": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1179,
+      "name": "formIntegral_mul",
+      "kind": "theorem",
+      "signature": "theorem formIntegral_mul (f g : C_c(\u211d, \u211d)) (x y : H) : formIntegral T (f * g) x y = formIntegral T g ((T.cfcApply \u21d1f).toClm x) y",
+      "hash": "672e0762d9076fe6"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_integral_cfc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1192,
+      "name": "diagMeasure_integral_cfc",
+      "kind": "theorem",
+      "signature": "theorem diagMeasure_integral_cfc (f : C(\u211d, \u211d)) (g : C_c(\u211d, \u211d)) (x : H) : \u222b t, g t \u2202(diagMeasure T ((T.cfcApply \u21d1f).toClm x)) = \u222b t, ((f * f) \u2022 g) t \u2202(diagMeasure T x)",
+      "hash": "b78c2332e2c300ee"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_cfcApply_sq_eq_integral": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1219,
+      "name": "norm_cfcApply_sq_eq_integral",
+      "kind": "theorem",
+      "signature": "theorem norm_cfcApply_sq_eq_integral [Nontrivial H] (f : C(\u211d, \u211d)) (x : H) : \u2016(T.cfcApply \u21d1f).toClm x\u2016 * \u2016(T.cfcApply \u21d1f).toClm x\u2016 = \u222b t, ((f * f) \u2022 cutoff T) t \u2202(diagMeasure T x)",
+      "hash": "882f7c037fe71c6d"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_diagMeasure_integral": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1255,
+      "name": "tendsto_diagMeasure_integral",
+      "kind": "theorem",
+      "signature": "theorem tendsto_diagMeasure_integral (S : Set \u211d) (hS : MeasurableSet S) (fn : \u2115 \u2192 C_c(\u211d, \u211d)) (hbdd : \u2200 n t, \u2016fn n t\u2016 \u2264 1) (hconv : \u2200 t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (S.indicator (fun _ => (1 : \u211d)) t))) (v : H) : Filter.Tendsto (fun n => \u222b t, fn n t \u2202(diagMeasure T v)) Filter.atTop (nhds (diagMass T v S))",
+      "hash": "4695e301a47863da"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_formIntegral_spectralForm": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1278,
+      "name": "tendsto_formIntegral_spectralForm",
+      "kind": "theorem",
+      "signature": "theorem tendsto_formIntegral_spectralForm (S : Set \u211d) (hS : MeasurableSet S) (fn : \u2115 \u2192 C_c(\u211d, \u211d)) (hbdd : \u2200 n t, \u2016fn n t\u2016 \u2264 1) (hconv : \u2200 t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (S.indicator (fun _ => (1 : \u211d)) t))) (x y : H) : Filter.Tendsto (fun n => formIntegral T (fn n) x y) Filter.atTop (nhds (spectralForm T S x y))",
+      "hash": "3c5bb4d45bc83e49"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_inner_cfc_specProj": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1297,
+      "name": "tendsto_inner_cfc_specProj",
+      "kind": "theorem",
+      "signature": "theorem tendsto_inner_cfc_specProj (S : Set \u211d) (hS : MeasurableSet S) (fn : \u2115 \u2192 C_c(\u211d, \u211d)) (hbdd : \u2200 n t, \u2016fn n t\u2016 \u2264 1) (hconv : \u2200 t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (S.indicator (fun _ => (1 : \u211d)) t))) (x y : H) : Filter.Tendsto (fun n => @inner \u2102 H _ x ((T.cfcApply \u21d1(fn n)).toClm y)) Filter.atTop (nhds (@inner \u2102 H _ x ((specProj T S) y)))",
+      "hash": "02cabfe63339d4ae"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApproxSpec": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1329,
+      "name": "intervalApproxSpec",
+      "kind": "theorem",
+      "signature": "theorem intervalApproxSpec (c a : \u211d) (n : \u2115) : \u2203 g : C(\u211d, \u211d), Set.EqOn g 1 (Set.Icc c a) \u2227 IsCompact (tsupport g) \u2227 tsupport g \u2286 Set.Ioo (c - 1 / (n + 1 : \u211d)) (a + 1 / (n + 1 : \u211d)) \u2227 \u2200 x, g x \u2208 Set.Icc (0 : \u211d) 1",
+      "hash": "93870999b02d37b0"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1341,
+      "name": "intervalApprox",
+      "kind": "def",
+      "signature": "def intervalApprox (c a : \u211d) (n : \u2115) : C_c(\u211d, \u211d) := \u27e8(intervalApproxSpec c a n).choose, (intervalApproxSpec c a n).choose_spec.2.1\u27e9",
+      "hash": "2b68c03f066ee8db"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox_eqOn": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1344,
+      "name": "intervalApprox_eqOn",
+      "kind": "theorem",
+      "signature": "theorem intervalApprox_eqOn (c a : \u211d) (n : \u2115) : Set.EqOn (intervalApprox c a n) 1 (Set.Icc c a)",
+      "hash": "2ec0a9568d2b15a3"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox_mem_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1348,
+      "name": "intervalApprox_mem_Icc",
+      "kind": "theorem",
+      "signature": "theorem intervalApprox_mem_Icc (c a : \u211d) (n : \u2115) (t : \u211d) : intervalApprox c a n t \u2208 Set.Icc (0 : \u211d) 1",
+      "hash": "8d7a269b156193c8"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox_tsupport": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1352,
+      "name": "intervalApprox_tsupport",
+      "kind": "theorem",
+      "signature": "theorem intervalApprox_tsupport (c a : \u211d) (n : \u2115) : tsupport (intervalApprox c a n) \u2286 Set.Ioo (c - 1 / (n + 1 : \u211d)) (a + 1 / (n + 1 : \u211d))",
+      "hash": "b25d4c5065b34681"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox_norm_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1357,
+      "name": "intervalApprox_norm_le",
+      "kind": "theorem",
+      "signature": "theorem intervalApprox_norm_le (c a : \u211d) (n : \u2115) (t : \u211d) : \u2016intervalApprox c a n t\u2016 \u2264 1",
+      "hash": "5450526e74cf4490"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox_eventually_zero": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1364,
+      "name": "intervalApprox_eventually_zero",
+      "kind": "theorem",
+      "signature": "theorem intervalApprox_eventually_zero (c a : \u211d) {t : \u211d} (ht : t \u2209 Set.Icc c a) : \u2200\u1da0 n : \u2115 in Filter.atTop, intervalApprox c a n t = 0",
+      "hash": "9966b836332628e8"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::intervalApprox_tendsto": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1399,
+      "name": "intervalApprox_tendsto",
+      "kind": "theorem",
+      "signature": "theorem intervalApprox_tendsto (c a : \u211d) (t : \u211d) : Filter.Tendsto (fun n => intervalApprox c a n t) Filter.atTop (nhds ((Set.Icc c a).indicator (fun _ => (1 : \u211d)) t))",
+      "hash": "8733197641a389ab"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_inner_cfc_specProj_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1416,
+      "name": "tendsto_inner_cfc_specProj_Icc",
+      "kind": "theorem",
+      "signature": "theorem tendsto_inner_cfc_specProj_Icc {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : BoundedSelfAdjoint H) [Nontrivial H] (c a : \u211d) (x y : H) : Filter.Tendsto (fun n => @inner \u2102 H _ x ((T.cfcApply \u21d1(intervalApprox c a n)).toClm y)) Filter.atTop (nhds (@inner \u2102 H _ x ((specProj T (Set.Icc c a)) y)))",
+      "hash": "af14a803aff5edd0"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMeasure_integral_congr_ball": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1456,
+      "name": "diagMeasure_integral_congr_ball",
+      "kind": "theorem",
+      "signature": "theorem diagMeasure_integral_congr_ball (v : H) {f g : \u211d \u2192 \u211d} (h : \u2200 t \u2208 Metric.closedBall (0 : \u211d) (specRadius T), f t = g t) : \u222b t, f t \u2202(diagMeasure T v) = \u222b t, g t \u2202(diagMeasure T v)",
+      "hash": "ecc8b3f1bba64543"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::integral_indicator_mul_cutoff": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1471,
+      "name": "integral_indicator_mul_cutoff",
+      "kind": "theorem",
+      "signature": "theorem integral_indicator_mul_cutoff (v : H) {S : Set \u211d} (hS : MeasurableSet S) : \u222b t, (S.indicator (fun _ => (1 : \u211d)) t) * (cutoff T t) \u2202(diagMeasure T v) = diagMass T v S",
+      "hash": "c2b622ed727f1b22"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_norm_cfc_sq_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1494,
+      "name": "tendsto_norm_cfc_sq_Icc",
+      "kind": "theorem",
+      "signature": "theorem tendsto_norm_cfc_sq_Icc (c a : \u211d) (x : H) : Filter.Tendsto (fun n => \u2016(T.cfcApply \u21d1(intervalApprox c a n)).toClm x\u2016 * \u2016(T.cfcApply \u21d1(intervalApprox c a n)).toClm x\u2016) Filter.atTop (nhds (diagMass T x (Set.Icc c a)))",
+      "hash": "8de38f8d61bb27b3"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::re_inner_cfc_cfc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1577,
+      "name": "re_inner_cfc_cfc",
+      "kind": "theorem",
+      "signature": "theorem re_inner_cfc_cfc (f g : C_c(\u211d, \u211d)) (x : H) : Complex.re (@inner \u2102 H _ ((T.cfcApply \u21d1f).toClm x) ((T.cfcApply \u21d1g).toClm x)) = \u222b t, (f t * g t) \u2202(diagMeasure T x)",
+      "hash": "4448f6df651da9a5"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_inner_cfc_specProj_left": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1592,
+      "name": "tendsto_inner_cfc_specProj_left",
+      "kind": "theorem",
+      "signature": "theorem tendsto_inner_cfc_specProj_left (S : Set \u211d) (hS : MeasurableSet S) (fn : \u2115 \u2192 C_c(\u211d, \u211d)) (hbdd : \u2200 n t, \u2016fn n t\u2016 \u2264 1) (hconv : \u2200 t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (S.indicator (fun _ => (1 : \u211d)) t))) (x z : H) : Filter.Tendsto (fun n => @inner \u2102 H _ ((T.cfcApply \u21d1(fn n)).toClm x) z) Filter.atTop (nhds (@inner \u2102 H _ ((specProj T S) x) z))",
+      "hash": "a261e7413726b315"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::re_inner_cfc_specProj_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1605,
+      "name": "re_inner_cfc_specProj_Icc",
+      "kind": "theorem",
+      "signature": "theorem re_inner_cfc_specProj_Icc (c a : \u211d) (n : \u2115) (x : H) : Complex.re (@inner \u2102 H _ ((T.cfcApply \u21d1(intervalApprox c a n)).toClm x) ((specProj T (Set.Icc c a)) x)) = \u222b t, (intervalApprox c a n t * (Set.Icc c a).indicator (fun _ => (1 : \u211d)) t) \u2202(diagMeasure T x)",
+      "hash": "0a76e2dc2093df3d"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_specProj_sq_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1655,
+      "name": "norm_specProj_sq_Icc",
+      "kind": "theorem",
+      "signature": "theorem norm_specProj_sq_Icc (c a : \u211d) (x : H) : \u2016(specProj T (Set.Icc c a)) x\u2016 * \u2016(specProj T (Set.Icc c a)) x\u2016 = diagMass T x (Set.Icc c a)",
+      "hash": "208bf4c3c12b2dad"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_idem_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1717,
+      "name": "specProj_idem_Icc",
+      "kind": "theorem",
+      "signature": "theorem specProj_idem_Icc (c a : \u211d) : (specProj T (Set.Icc c a)).comp (specProj T (Set.Icc c a)) = specProj T (Set.Icc c a)",
+      "hash": "dfd32486687f49bc"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegralOf": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1790,
+      "name": "formIntegralOf",
+      "kind": "def",
+      "signature": "def formIntegralOf (\u03c6 : \u211d \u2192 \u211d) (x y : H) : \u2102 := (((\u222b t, \u03c6 t \u2202(diagMeasure T (x + y))) - \u222b t, \u03c6 t \u2202(diagMeasure T (x - y))) / 4 : \u211d) + Complex.I * ((((\u222b t, \u03c6 t \u2202(diagMeasure T (x + (-Complex.I) \u2022 y))) - \u222b t, \u03c6 t \u2202(diagMeasure T (x - (-Complex.I) \u2022 y))) / 4 : \u211d))",
+      "hash": "5c1cc1dedb231cf9"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegralOf_coe": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1797,
+      "name": "formIntegralOf_coe",
+      "kind": "theorem",
+      "signature": "theorem formIntegralOf_coe (f : C_c(\u211d, \u211d)) (x y : H) : formIntegralOf T (fun t => f t) x y = formIntegral T f x y",
+      "hash": "1efb82a9262da15b"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegralOf_indicator": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1801,
+      "name": "formIntegralOf_indicator",
+      "kind": "theorem",
+      "signature": "theorem formIntegralOf_indicator {S : Set \u211d} (hS : MeasurableSet S) (x y : H) : formIntegralOf T (S.indicator (fun _ => (1 : \u211d))) x y = spectralForm T S x y",
+      "hash": "385290eb3451ef52"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::tendsto_formIntegralOf": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1815,
+      "name": "tendsto_formIntegralOf",
+      "kind": "theorem",
+      "signature": "theorem tendsto_formIntegralOf {\u03c6 : \u211d \u2192 \u211d} {C : \u211d} (fn : \u2115 \u2192 \u211d \u2192 \u211d) (hmeas : \u2200 n, Measurable (fn n)) (hbdd : \u2200 n t, \u2016fn n t\u2016 \u2264 C) (hconv : \u2200 t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (\u03c6 t))) (x y : H) : Filter.Tendsto (fun n => formIntegralOf T (fn n) x y) Filter.atTop (nhds (formIntegralOf T \u03c6 x y))",
+      "hash": "3e21399b127bd493"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::indicator_mul_indicator": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1841,
+      "name": "indicator_mul_indicator",
+      "kind": "theorem",
+      "signature": "theorem indicator_mul_indicator (S U : Set \u211d) (t : \u211d) : S.indicator (fun _ => (1 : \u211d)) t * U.indicator (fun _ => (1 : \u211d)) t = (S \u2229 U).indicator (fun _ => (1 : \u211d)) t",
+      "hash": "30e89bfda9ab1741"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_cfc_specProj_mixed": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1849,
+      "name": "inner_cfc_specProj_mixed",
+      "kind": "theorem",
+      "signature": "theorem inner_cfc_specProj_mixed (c a d b : \u211d) (n : \u2115) (x y : H) : @inner \u2102 H _ ((T.cfcApply \u21d1(intervalApprox c a n)).toClm x) ((specProj T (Set.Icc d b)) y) = formIntegralOf T (fun t => intervalApprox c a n t * (Set.Icc d b).indicator (fun _ => (1 : \u211d)) t) x y",
+      "hash": "aaf8b034a2a0db92"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_mixed": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1908,
+      "name": "inner_specProj_mixed",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_mixed (c a d b : \u211d) (x y : H) : @inner \u2102 H _ ((specProj T (Set.Icc c a)) x) ((specProj T (Set.Icc d b)) y) = spectralForm T (Set.Icc c a \u2229 Set.Icc d b) x y",
+      "hash": "26dd2d3c3ffcbfac"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_inter_Icc": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1946,
+      "name": "specProj_inter_Icc",
+      "kind": "theorem",
+      "signature": "theorem specProj_inter_Icc (c a d b : \u211d) : specProj T (Set.Icc c a \u2229 Set.Icc d b) = (specProj T (Set.Icc c a)).comp (specProj T (Set.Icc d b))",
+      "hash": "6462f32cec1e40ea"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_compl": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1980,
+      "name": "specProj_compl",
+      "kind": "theorem",
+      "signature": "theorem specProj_compl {S : Set \u211d} (hS : MeasurableSet S) : specProj T S\u1d9c = 1 - specProj T S",
+      "hash": "cb172bb4264c1b99"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::diagMass_iUnion": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1988,
+      "name": "diagMass_iUnion",
+      "kind": "theorem",
+      "signature": "theorem diagMass_iUnion (v : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) : diagMass T v (\u22c3 i, f i) = \u2211' i, diagMass T v (f i)",
+      "hash": "7a01126a9dbc4fe8"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::polarRe_iUnion": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 1996,
+      "name": "polarRe_iUnion",
+      "kind": "theorem",
+      "signature": "theorem polarRe_iUnion (x y : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) : polarRe T (\u22c3 i, f i) x y = \u2211' i, polarRe T (f i) x y",
+      "hash": "d28139e51702f5f6"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::summable_diagMass": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2060,
+      "name": "summable_diagMass",
+      "kind": "theorem",
+      "signature": "theorem summable_diagMass (v : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) : Summable (fun i => diagMass T v (f i))",
+      "hash": "6398fdb3f3cededa"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::summable_polarRe": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2085,
+      "name": "summable_polarRe",
+      "kind": "theorem",
+      "signature": "theorem summable_polarRe (x y : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) : Summable (fun i => polarRe T (f i) x y)",
+      "hash": "fdcf5acf034be137"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralForm_iUnion": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2094,
+      "name": "spectralForm_iUnion",
+      "kind": "theorem",
+      "signature": "theorem spectralForm_iUnion (x y : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) : spectralForm T (\u22c3 i, f i) x y = \u2211' i, spectralForm T (f i) x y",
+      "hash": "a9cdf38fe76c40ea"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::borelIcc_eq": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2112,
+      "name": "borelIcc_eq",
+      "kind": "theorem",
+      "signature": "theorem borelIcc_eq : (inferInstance : MeasurableSpace \u211d) = MeasurableSpace.generateFrom { S : Set \u211d | \u2203 l u : \u211d, l \u2264 u \u2227 Set.Icc l u = S }",
+      "hash": "c72a1fdc0f6e1fc4"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::isPiSystem_Icc'": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2118,
+      "name": "isPiSystem_Icc'",
+      "kind": "theorem",
+      "signature": "theorem isPiSystem_Icc' : IsPiSystem { S : Set \u211d | \u2203 l u : \u211d, l \u2264 u \u2227 Set.Icc l u = S }",
+      "hash": "52dd7f30611a8285"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_inter_borel_left": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2128,
+      "name": "specProj_inter_borel_left",
+      "kind": "theorem",
+      "signature": "theorem specProj_inter_borel_left (d b : \u211d) {S : Set \u211d} (hS : MeasurableSet S) : \u2200 x y : H, spectralForm T (S \u2229 Set.Icc d b) x y = @inner \u2102 H _ x (((specProj T S).comp (specProj T (Set.Icc d b))) y)",
+      "hash": "f00219aff9a3b879"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_inter_borel": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2183,
+      "name": "specProj_inter_borel",
+      "kind": "theorem",
+      "signature": "theorem specProj_inter_borel {S U : Set \u211d} (hS : MeasurableSet S) (hU : MeasurableSet U) : \u2200 x y : H, spectralForm T (S \u2229 U) x y = @inner \u2102 H _ x (((specProj T S).comp (specProj T U)) y)",
+      "hash": "0a8884ac0000eb21"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_inter": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2233,
+      "name": "specProj_inter",
+      "kind": "theorem",
+      "signature": "theorem specProj_inter {S U : Set \u211d} (hS : MeasurableSet S) (hU : MeasurableSet U) : specProj T (S \u2229 U) = (specProj T S).comp (specProj T U)",
+      "hash": "491bfffb10703100"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_idem": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2271,
+      "name": "specProj_idem",
+      "kind": "theorem",
+      "signature": "theorem specProj_idem {S : Set \u211d} (hS : MeasurableSet S) : (specProj T S).comp (specProj T S) = specProj T S",
+      "hash": "7d92fb121e5888ab"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_specProj_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2278,
+      "name": "norm_specProj_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_specProj_sq {S : Set \u211d} (hS : MeasurableSet S) (x : H) : \u2016(specProj T S) x\u2016 * \u2016(specProj T S) x\u2016 = diagMass T x S",
+      "hash": "6eca78aaa8b48594"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_orthogonal": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2297,
+      "name": "inner_specProj_orthogonal",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_orthogonal {S U : Set \u211d} (hS : MeasurableSet S) (hU : MeasurableSet U) (hd : Disjoint S U) (x y : H) : @inner \u2102 H _ ((specProj T S) x) ((specProj T U) y) = 0",
+      "hash": "251ef982f55d40f1"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_partial_sum_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2310,
+      "name": "norm_partial_sum_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_partial_sum_sq {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) (x : H) (n : \u2115) : \u2016\u2211 i \u2208 Finset.range n, (specProj T (f i)) x\u2016 * \u2016\u2211 i \u2208 Finset.range n, (specProj T (f i)) x\u2016 = \u2211 i \u2208 Finset.range n, diagMass T x (f i)",
+      "hash": "df5cebd037bf36dc"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_iUnion_term": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2342,
+      "name": "inner_specProj_iUnion_term",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_iUnion_term {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (x : H) (i : \u2115) : @inner \u2102 H _ ((specProj T (\u22c3 j, f j)) x) ((specProj T (f i)) x) = ((diagMass T x (f i) : \u211d) : \u2102)",
+      "hash": "3759ca4af39ea2e3"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_sub_partial_sum_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2359,
+      "name": "norm_sub_partial_sum_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_sub_partial_sum_sq {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) (x : H) (n : \u2115) : \u2016(specProj T (\u22c3 i, f i)) x - \u2211 i \u2208 Finset.range n, (specProj T (f i)) x\u2016 ^ 2 = diagMass T x (\u22c3 i, f i) - \u2211 i \u2208 Finset.range n, diagMass T x (f i)",
+      "hash": "eac76d382db65486"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_iUnion_disjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2385,
+      "name": "specProj_iUnion_disjoint",
+      "kind": "theorem",
+      "signature": "theorem specProj_iUnion_disjoint {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) (x : H) : Filter.Tendsto (fun n => \u2211 i \u2208 Finset.range n, (specProj T (f i)) x) Filter.atTop (nhds ((specProj T (\u22c3 i, f i)) x))",
+      "hash": "cc361b38971ee8f3"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::borelSpectralProj": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2445,
+      "name": "borelSpectralProj",
+      "kind": "def",
+      "signature": "def borelSpectralProj (S : Set \u211d) (hS : MeasurableSet S) : OrthogonalProjection H where toClm",
+      "hash": "0fa0b1d477ff9d6f"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::borelSpectralProj_toClm": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2452,
+      "name": "borelSpectralProj_toClm",
+      "kind": "theorem",
+      "signature": "theorem borelSpectralProj_toClm (S : Set \u211d) (hS : MeasurableSet S) : (borelSpectralProj T S hS).toClm = specProj T S",
+      "hash": "a6760f82decf721e"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::orthProj_ext": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2455,
+      "name": "orthProj_ext",
+      "kind": "theorem",
+      "signature": "theorem orthProj_ext {P Q : OrthogonalProjection H} (h : P.toClm = Q.toClm) : P = Q",
+      "hash": "f59399429b272549"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralBorelPVM": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2464,
+      "name": "spectralBorelPVM",
+      "kind": "def",
+      "signature": "def spectralBorelPVM : BorelPVM H where proj S hS",
+      "hash": "3fbd4093305f2281"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::spectralBorelPVM_proj": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2476,
+      "name": "spectralBorelPVM_proj",
+      "kind": "theorem",
+      "signature": "theorem spectralBorelPVM_proj (S : Set \u211d) (hS : MeasurableSet S) : ((spectralBorelPVM T).proj S hS).toClm = specProj T S",
+      "hash": "da92a0557f8e6d33"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_cfc_specProj_symbol": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2514,
+      "name": "inner_cfc_specProj_symbol",
+      "kind": "theorem",
+      "signature": "theorem inner_cfc_specProj_symbol (g : C_c(\u211d, \u211d)) {C : \u211d} (hg : \u2200 t, \u2016g t\u2016 \u2264 C) (d b : \u211d) (x y : H) : @inner \u2102 H _ ((T.cfcApply \u21d1g).toClm x) ((specProj T (Set.Icc d b)) y) = formIntegralOf T (fun t => g t * (Set.Icc d b).indicator (fun _ => (1 : \u211d)) t) x y",
+      "hash": "305b442267bc5682"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::norm_T_sq_eq_integral": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2592,
+      "name": "norm_T_sq_eq_integral",
+      "kind": "theorem",
+      "signature": "theorem norm_T_sq_eq_integral (x : H) : \u2016T.toClm x\u2016 * \u2016T.toClm x\u2016 = \u222b t, ((ContinuousMap.id \u211d * ContinuousMap.id \u211d) \u2022 cutoff T) t \u2202(diagMeasure T x)",
+      "hash": "ab5e642e7390d140"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::dyadic_cell_disjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2604,
+      "name": "dyadic_cell_disjoint",
+      "kind": "theorem",
+      "signature": "theorem dyadic_cell_disjoint (n : \u2115) {j k : \u2124} (h : j \u2260 k) : Disjoint (Set.Ico ((j : \u211d) / 2^n) ((j : \u211d) / 2^n + 1 / 2^n)) (Set.Ico ((k : \u211d) / 2^n) ((k : \u211d) / 2^n + 1 / 2^n))",
+      "hash": "0c206c0d8180ab11"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::integrable_of_bdd": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2664,
+      "name": "integrable_of_bdd",
+      "kind": "theorem",
+      "signature": "theorem integrable_of_bdd {\u03c6 : \u211d \u2192 \u211d} (hm : Measurable \u03c6) {C : \u211d} (hb : \u2200 t, \u2016\u03c6 t\u2016 \u2264 C) (v : H) : Integrable \u03c6 (diagMeasure T v)",
+      "hash": "68874a9bce2faeca"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::symbol_mul_indicator": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2670,
+      "name": "symbol_mul_indicator",
+      "kind": "theorem",
+      "signature": "theorem symbol_mul_indicator (g : \u211d \u2192 \u211d) (S : Set \u211d) : (fun t => g t * S.indicator (fun _ => (1 : \u211d)) t) = S.indicator (fun t => g t)",
+      "hash": "97130cf49e796ae5"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::formIntegralOf_symbol_setIntegral": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2678,
+      "name": "formIntegralOf_symbol_setIntegral",
+      "kind": "theorem",
+      "signature": "theorem formIntegralOf_symbol_setIntegral (g : \u211d \u2192 \u211d) {S : Set \u211d} (hS : MeasurableSet S) (x y : H) : formIntegralOf T (fun t => g t * S.indicator (fun _ => (1 : \u211d)) t) x y = ((((\u222b t in S, g t \u2202(diagMeasure T (x + y))) - \u222b t in S, g t \u2202(diagMeasure T (x - y))) / 4 : \u211d) : \u2102) + Complex.I * ((((\u222b t in S, g t \u2202(diagMeasure T (x + (-Complex.I) \u2022 y))) - \u222b t in S, g t \u2202(diagMeasure T (x - (-Complex.I) \u2022 y))) / 4 : \u211d))",
+      "hash": "d2146943740f025d"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_cfc_specProj_borel": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2691,
+      "name": "inner_cfc_specProj_borel",
+      "kind": "theorem",
+      "signature": "theorem inner_cfc_specProj_borel (g : C_c(\u211d, \u211d)) {C : \u211d} (hg : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) : \u2200 x y : H, @inner \u2102 H _ ((T.cfcApply \u21d1g).toClm x) ((specProj T S) y) = formIntegralOf T (fun t => g t * S.indicator (fun _ => (1 : \u211d)) t) x y",
+      "hash": "d74b4451004249d4"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::idCut": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2799,
+      "name": "idCut",
+      "kind": "def",
+      "signature": "def idCut : C_c(\u211d, \u211d) := (ContinuousMap.id \u211d) \u2022 cutoff T @[simp] theorem idCut_apply (t : \u211d) : idCut T t = t * cutoff T t",
+      "hash": "6894596a6ab52422"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::idCut_apply": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2802,
+      "name": "idCut_apply",
+      "kind": "theorem",
+      "signature": "theorem idCut_apply (t : \u211d) : idCut T t = t * cutoff T t := by simp [idCut] /",
+      "hash": "8a099e2b18217ffa"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::idCut_cfcApply": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2807,
+      "name": "idCut_cfcApply",
+      "kind": "theorem",
+      "signature": "theorem idCut_cfcApply : (T.cfcApply \u21d1(idCut T)).toClm = T.toClm := by have hcong : (T.cfcApply \u21d1(idCut T)).toClm = (T.cfcApply (id : \u211d \u2192 \u211d)).toClm",
+      "hash": "b6e5a35c3e124212"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::idCut_bdd": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2817,
+      "name": "idCut_bdd",
+      "kind": "theorem",
+      "signature": "theorem idCut_bdd (t : \u211d) : \u2016idCut T t\u2016 \u2264 specRadius T + 1 := by rw [idCut_apply, Real.norm_eq_abs, abs_mul] have hc",
+      "hash": "6a78977ea7862f43"
+    },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::inner_specProj_T": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2841,
+      "name": "inner_specProj_T",
+      "kind": "theorem",
+      "signature": "theorem inner_specProj_T {S : Set \u211d} (hS : MeasurableSet S) (x y : H) : @inner \u2102 H _ (T.toClm x) ((specProj T S) y) = formIntegralOf T (fun t => idCut T t * S.indicator (fun _ => (1 : \u211d)) t) x y",
+      "hash": "9535e42499a15db4"
     },
     "PhysProof/Analysis/UnboundedOperator/Adjoint.lean::adjointDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -10779,7 +11779,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::SpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4681,
+      "line": 4712,
       "name": "SpectralMeasure",
       "kind": "structure",
       "signature": "structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H /",
@@ -10787,15 +11787,15 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4701,
+      "line": 4732,
       "name": "ProjectionValuedMeasure4",
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
-      "hash": "31eb8dd33aeeba9e"
+      "hash": "508f9a6f4a78ee97"
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::JointSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4713,
+      "line": 4752,
       "name": "JointSpectralMeasure",
       "kind": "structure",
       "signature": "structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (P : Fin 4 \u2192 UnboundedOperator H) (hsa : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) where pvm : ProjectionValuedMeasure4 H",
@@ -11056,6 +12056,30 @@
       "kind": "theorem",
       "signature": "theorem approx_ident_in_generator_domain (x : H) (t : \u211d) (ht : 0 < t) : let f : \u211d \u2192 H",
       "hash": "44c2a7a80cf559ad"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::spectralMeasure_param_decorative": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 325,
+      "name": "spectralMeasure_param_decorative",
+      "kind": "def",
+      "signature": "def spectralMeasure_param_decorative {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) : SpectralMeasure T\u2081 h\u2081 \u2243 SpectralMeasure T\u2082 h\u2082 where toFun E",
+      "hash": "5993dbba0a71bf8e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::hasMassGap_param_decorative": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 339,
+      "name": "hasMassGap_param_decorative",
+      "kind": "theorem",
+      "signature": "theorem hasMassGap_param_decorative {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) (E : SpectralMeasure T\u2081 h\u2081) (\u0394 : \u211d) : HasMassGap T\u2081 h\u2081 E \u0394 \u2194 HasMassGap T\u2082 h\u2082 (spectralMeasure_param_decorative h\u2081 h\u2082 E) \u0394",
+      "hash": "f76fcc3892521fd7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::jointSpectralMeasure_param_decorative": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 347,
+      "name": "jointSpectralMeasure_param_decorative",
+      "kind": "def",
+      "signature": "def jointSpectralMeasure_param_decorative {P Q : Fin 4 \u2192 UnboundedOperator H} (hP : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) (hQ : \u2200 \u03bc, (Q \u03bc).IsSelfAdjoint) : JointSpectralMeasure P hP \u2243 JointSpectralMeasure Q hQ where toFun E",
+      "hash": "d5dcc549df3f270e"
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::OrthogonalProjection": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -25755,39 +26779,39 @@
     },
     "PhysProof/Foundations/PhysicalConstants.lean::hbar": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 135,
+      "line": 152,
       "name": "hbar",
       "kind": "def",
-      "signature": "def hbar : Quantity action := 1 /",
-      "hash": "81416fe16f616094"
+      "signature": "def hbar : Quantity action := Quantity.ofReal action 1 /",
+      "hash": "0a1d9b8d9ae7194a"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::hbar_pos": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 138,
+      "line": 155,
       "name": "hbar_pos",
       "kind": "theorem",
-      "signature": "theorem hbar_pos : (0 : \u211d) < hbar := by norm_num [hbar] /-! ### Speed of light -/ /",
-      "hash": "7a1ba3648be198b0"
+      "signature": "theorem hbar_pos : (0 : \u211d) < hbar.val := by norm_num [hbar] /-! ### Speed of light -/ /",
+      "hash": "2f7b9795047e7eff"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::c": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 146,
+      "line": 163,
       "name": "c",
       "kind": "def",
-      "signature": "def c : Quantity velocity := 1 /",
-      "hash": "ad75918526e0edf3"
+      "signature": "def c : Quantity velocity := Quantity.ofReal velocity 1 /",
+      "hash": "7ac2b27f5195617d"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::c_pos": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 149,
+      "line": 166,
       "name": "c_pos",
       "kind": "theorem",
-      "signature": "theorem c_pos : (0 : \u211d) < c := by norm_num [c] /-! ### Gravitational constant -/ /",
-      "hash": "3a61ab4e9739408f"
+      "signature": "theorem c_pos : (0 : \u211d) < c.val := by norm_num [c] /-! ### Gravitational constant -/ /",
+      "hash": "371f35a49ea66e06"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::G_dim": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 156,
+      "line": 173,
       "name": "G_dim",
       "kind": "def",
       "signature": "def G_dim : Dimension := \u27e83, -1, -2, 0, 0, 0, 0\u27e9 /",
@@ -25795,31 +26819,31 @@
     },
     "PhysProof/Foundations/PhysicalConstants.lean::G": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 159,
+      "line": 176,
       "name": "G",
       "kind": "def",
-      "signature": "def G : Quantity G_dim := 1 /",
-      "hash": "7fd09d600829d4e9"
+      "signature": "def G : Quantity G_dim := Quantity.ofReal G_dim 1 /",
+      "hash": "2cbead428d19bee8"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::G_pos": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 162,
+      "line": 179,
       "name": "G_pos",
       "kind": "theorem",
-      "signature": "theorem G_pos : (0 : \u211d) < G := by norm_num [G] /-! ### Elementary charge -/ /",
-      "hash": "fd0a638bafbbebf9"
+      "signature": "theorem G_pos : (0 : \u211d) < G.val := by norm_num [G] /-! ### Elementary charge -/ /",
+      "hash": "176ff35d9d087537"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::e_charge": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 169,
+      "line": 186,
       "name": "e_charge",
       "kind": "def",
-      "signature": "def e_charge : Quantity charge := 1 /-! ### Boltzmann constant -/ /",
-      "hash": "2251d86a9f64ac38"
+      "signature": "def e_charge : Quantity charge := Quantity.ofReal charge 1 /-! ### Boltzmann constant -/ /",
+      "hash": "917bc4434d417272"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::kB_dim": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 176,
+      "line": 193,
       "name": "kB_dim",
       "kind": "def",
       "signature": "def kB_dim : Dimension := \u27e82, 1, -2, 0, -1, 0, 0\u27e9 /",
@@ -25827,15 +26851,15 @@
     },
     "PhysProof/Foundations/PhysicalConstants.lean::kB": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 179,
+      "line": 196,
       "name": "kB",
       "kind": "def",
-      "signature": "def kB : Quantity kB_dim := 1",
-      "hash": "7a863dbcd00eafe1"
+      "signature": "def kB : Quantity kB_dim := Quantity.ofReal kB_dim 1",
+      "hash": "0c75eb6588aee75d"
     },
     "PhysProof/Foundations/PhysicalConstants.lean::NaturalUnits": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 190,
+      "line": 207,
       "name": "NaturalUnits",
       "kind": "class",
       "signature": "class NaturalUnits where /",
@@ -25843,7 +26867,7 @@
     },
     "PhysProof/Foundations/PhysicalConstants.lean::PlanckUnits": {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
-      "line": 197,
+      "line": 214,
       "name": "PlanckUnits",
       "kind": "class",
       "signature": "class PlanckUnits extends NaturalUnits where /",
@@ -29611,59 +30635,107 @@
     },
     "PhysProof/Foundations/Units.lean::Quantity": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 383,
+      "line": 423,
       "name": "Quantity",
-      "kind": "abbrev",
-      "signature": "abbrev Quantity (_d : Dimension) : Type := \u211d /",
-      "hash": "ab250a8734eaf307"
+      "kind": "structure",
+      "signature": "structure Quantity (d : Dimension) where /",
+      "hash": "77675ff209adff33"
     },
-    "PhysProof/Foundations/Units.lean::Quantity.smul": {
+    "PhysProof/Foundations/Units.lean::ofReal": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 391,
-      "name": "Quantity.smul",
+      "line": 433,
+      "name": "ofReal",
       "kind": "def",
-      "signature": "def Quantity.smul {d : Dimension} (r : \u211d) (q : Quantity d) : Quantity d",
-      "hash": "d5ffbd3a69528c1b"
+      "signature": "def ofReal (d : Dimension) (r : \u211d) : Quantity d := \u27e8r\u27e9 @[simp] theorem val_ofReal (d : Dimension) (r : \u211d) : (ofReal d r).val = r",
+      "hash": "f4614564126be948"
     },
-    "PhysProof/Foundations/Units.lean::Quantity.mul": {
+    "PhysProof/Foundations/Units.lean::val_zero": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 396,
-      "name": "Quantity.mul",
-      "kind": "def",
-      "signature": "def Quantity.mul {d e : Dimension} (q : Quantity d) (r : Quantity e) : Quantity (d + e)",
-      "hash": "0082788730610546"
+      "line": 455,
+      "name": "val_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_zero (d : Dimension) : (0 : Quantity d).val = 0 := rfl @[simp] theorem val_add {d : Dimension} (q r : Quantity d) : (q + r).val = q.val + r.val",
+      "hash": "4e56b6feb1cfb65d"
     },
-    "PhysProof/Foundations/Units.lean::Quantity.div": {
+    "PhysProof/Foundations/Units.lean::val_neg": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 401,
-      "name": "Quantity.div",
-      "kind": "def",
-      "signature": "noncomputable def Quantity.div {d e : Dimension} (q : Quantity d) (r : Quantity e) : Quantity (d + (-e))",
-      "hash": "3b791fd9a9f50648"
+      "line": 458,
+      "name": "val_neg",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_neg {d : Dimension} (q : Quantity d) : (-q).val = -q.val",
+      "hash": "c4fe11d7f8b576f0"
     },
-    "PhysProof/Foundations/Units.lean::Quantity.zpow": {
+    "PhysProof/Foundations/Units.lean::val_sub": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 406,
-      "name": "Quantity.zpow",
-      "kind": "def",
-      "signature": "noncomputable def Quantity.zpow {d : Dimension} (q : Quantity d) (n : \u2124) : Quantity (n \u2022 d)",
-      "hash": "2bb8049e9e4b191f"
+      "line": 460,
+      "name": "val_sub",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_sub {d : Dimension} (q r : Quantity d) : (q - r).val = q.val - r.val",
+      "hash": "46c893c5b6f0bebc"
     },
-    "PhysProof/Foundations/Units.lean::Quantity.zero": {
+    "PhysProof/Foundations/Units.lean::val_smul": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 411,
-      "name": "Quantity.zero",
-      "kind": "def",
-      "signature": "def Quantity.zero (d : Dimension) : Quantity d := (0 : \u211d) /",
-      "hash": "f0c8a01440a66954"
+      "line": 462,
+      "name": "val_smul",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_smul {d : Dimension} (r : \u211d) (q : Quantity d) : (r \u2022 q).val = r * q.val",
+      "hash": "7a31f776d3e5d5cf"
     },
-    "PhysProof/Foundations/Units.lean::Quantity.add": {
+    "PhysProof/Foundations/Units.lean::mul": {
       "file": "PhysProof/Foundations/Units.lean",
-      "line": 414,
-      "name": "Quantity.add",
+      "line": 466,
+      "name": "mul",
       "kind": "def",
-      "signature": "def Quantity.add {d : Dimension} (q r : Quantity d) : Quantity d",
-      "hash": "71d88faa6e0b5aa8"
+      "signature": "def mul {d e : Dimension} (q : Quantity d) (r : Quantity e) : Quantity (d + e)",
+      "hash": "288d58e8826d7b76"
+    },
+    "PhysProof/Foundations/Units.lean::val_mul": {
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 470,
+      "name": "val_mul",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_mul {d e : Dimension} (q : Quantity d) (r : Quantity e) : (q.mul r).val = q.val * r.val",
+      "hash": "ca7342c5bfc8d68c"
+    },
+    "PhysProof/Foundations/Units.lean::div": {
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 474,
+      "name": "div",
+      "kind": "def",
+      "signature": "noncomputable def div {d e : Dimension} (q : Quantity d) (r : Quantity e) : Quantity (d + (-e))",
+      "hash": "220b7d65bbcebb5e"
+    },
+    "PhysProof/Foundations/Units.lean::val_div": {
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 478,
+      "name": "val_div",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_div {d e : Dimension} (q : Quantity d) (r : Quantity e) : (q.div r).val = q.val / r.val",
+      "hash": "028a32ce7d83691a"
+    },
+    "PhysProof/Foundations/Units.lean::zpow": {
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 482,
+      "name": "zpow",
+      "kind": "def",
+      "signature": "noncomputable def zpow {d : Dimension} (q : Quantity d) (n : \u2124) : Quantity (n \u2022 d)",
+      "hash": "1a80da1c1aca6a2f"
+    },
+    "PhysProof/Foundations/Units.lean::val_zpow": {
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 486,
+      "name": "val_zpow",
+      "kind": "theorem",
+      "signature": "@[simp] theorem val_zpow {d : Dimension} (q : Quantity d) (n : \u2124) : (q.zpow n).val = q.val ^ n",
+      "hash": "4f6b23db8c60bb04"
+    },
+    "PhysProof/Foundations/Units.lean::cast": {
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 492,
+      "name": "cast",
+      "kind": "def",
+      "signature": "def cast {d e : Dimension} (_h : d = e) (q : Quantity d) : Quantity e := \u27e8q.val\u27e9 @[simp] theorem val_cast {d e : Dimension} (h : d = e) (q : Quantity d) : (q.cast h).val = q.val",
+      "hash": "460472e008ba7ab6"
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::AssocTotalSpace": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
