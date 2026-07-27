@@ -1426,6 +1426,122 @@ theorem tendsto_inner_cfc_specProj_Icc {H : Type*} [NormedAddCommGroup H]
 
 end IntervalApprox
 
+section CutoffHarmless
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.4 — The cutoff is harmless, and norm convergence (s740)
+
+Two steps that together give the *second* half of the strong-convergence
+argument (§10.3 gave the first, weak, half).
+
+`integral_indicator_mul_cutoff` is pure bookkeeping with real consequences:
+`μ_v` vanishes off the closed ball where the spectral `cutoff` is
+identically `1`, so multiplying an integrand by the cutoff changes nothing.
+§10.1's isometry identity carries that cutoff for integrability reasons the
+limit does not care about, and this lemma is what lets the limit forget it.
+
+`tendsto_norm_cfc_sq_Icc` is the payoff: `‖gₙ(T)x‖² → μ_x([c,a])`. So along
+the interval approximations the *norms* converge to the right number, and
+§10.3 says the *weak limit* is `E([c,a])`. What is still missing to conclude
+`‖E([c,a])x‖² = μ_x([c,a])` — i.e. idempotence — is that weak convergence
+plus norm convergence do not by themselves give strong convergence here,
+because the norm limit is the candidate answer rather than a known one. The
+honest remaining step is a Cauchy estimate over a genuine double limit
+(`n, m → ∞` independently), which §10.1 supplies the integrand for
+(`‖(gₙ−gₘ)(T)x‖² = ∫ (gₙ−gₘ)²χ dμ_x`) and which is not attempted here. -/
+
+/-- The diagonal measure is carried by the spectral ball, so any function
+agreeing with `f` there integrates to the same value. -/
+theorem diagMeasure_integral_congr_ball (v : H) {f g : ℝ → ℝ}
+    (h : ∀ t ∈ Metric.closedBall (0 : ℝ) (specRadius T), f t = g t) :
+    ∫ t, f t ∂(diagMeasure T v) = ∫ t, g t ∂(diagMeasure T v) := by
+  refine integral_congr_ae ?_
+  have hnull : diagMeasure T v
+      (Metric.closedBall (0 : ℝ) (specRadius T))ᶜ = 0 :=
+    diagMeasure_compl_closedBall T v
+  filter_upwards [compl_mem_ae_iff.mpr hnull] with t ht
+  exact h t (by simpa using ht)
+
+/-- **The cutoff is harmless**: `∫ 1_S · χ dμ_v = μ_v(S)`. The spectral
+cutoff `χ` is `≡ 1` on the closed ball that carries `μ_v`, so multiplying by
+it changes no integral. This is the bookkeeping lemma every step downstream
+of §10.1 needs, since the isometry identity carries `χ` for integrability
+reasons that the limit does not care about. -/
+theorem integral_indicator_mul_cutoff (v : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    ∫ t, (S.indicator (fun _ => (1 : ℝ)) t) * (cutoff T t)
+      ∂(diagMeasure T v) = diagMass T v S := by
+  have hbdd : ∀ t, |S.indicator (fun _ => (1 : ℝ)) t * cutoff T t| ≤ 1 := by
+    intro t
+    rw [abs_mul]
+    have h1 : |S.indicator (fun _ => (1 : ℝ)) t| ≤ 1 := by
+      by_cases h : t ∈ S <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+    have h2 : |cutoff T t| ≤ 1 := by
+      have := cutoff_mem_Icc T t
+      rw [abs_le]; exact ⟨by linarith [this.1], this.2⟩
+    nlinarith [abs_nonneg (S.indicator (fun _ => (1:ℝ)) t), abs_nonneg (cutoff T t)]
+  rw [diagMeasure_integral_congr_ball T v (g := fun t =>
+    S.indicator (fun _ => (1 : ℝ)) t) (fun t ht => by
+    rw [cutoff_eqOn_ball T ht]; simp)]
+  rw [integral_indicator_const _ hS]
+  simp [measureReal_def, diagMass]
+
+/-- **Norm convergence along the interval approximations.** Combining §10.1's
+isometry identity with dominated convergence and the cutoff-harmless lemma:
+`‖gₙ(T)x‖² → μ_x([c,a])`. Together with §10.3's weak convergence this is one
+of the two halves of the strong-convergence argument that closes idempotence
+(the other being a Cauchy estimate over a genuine double limit). -/
+theorem tendsto_norm_cfc_sq_Icc (c a : ℝ) (x : H) :
+    Filter.Tendsto (fun n =>
+        ‖(T.cfcApply ⇑(intervalApprox c a n)).toClm x‖ *
+        ‖(T.cfcApply ⇑(intervalApprox c a n)).toClm x‖)
+      Filter.atTop (nhds (diagMass T x (Set.Icc c a))) := by
+  have hSm : MeasurableSet (Set.Icc c a) := measurableSet_Icc
+  -- rewrite each term by the isometry identity
+  have hrw : ∀ n, ‖(T.cfcApply ⇑(intervalApprox c a n)).toClm x‖ *
+      ‖(T.cfcApply ⇑(intervalApprox c a n)).toClm x‖ =
+      ∫ t, (intervalApprox c a n t * intervalApprox c a n t * cutoff T t)
+        ∂(diagMeasure T x) := by
+    intro n
+    have h := norm_cfcApply_sq_eq_integral T
+      (intervalApprox c a n).toContinuousMap x
+    simpa using h
+  simp only [hrw]
+  -- dominated convergence to the indicator integral
+  have hdct := tendsto_integral_of_dominated_convergence
+    (μ := diagMeasure T x)
+    (F := fun n t => intervalApprox c a n t * intervalApprox c a n t * cutoff T t)
+    (f := fun t => (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t * cutoff T t)
+    (fun _ => (1 : ℝ))
+    (fun n => (((intervalApprox c a n).continuous.mul
+      (intervalApprox c a n).continuous).mul
+        (cutoff T).continuous).aestronglyMeasurable)
+    (integrable_const 1)
+    (fun n => Filter.Eventually.of_forall (fun t => by
+      have h1 := intervalApprox_mem_Icc c a n t
+      have h2 := cutoff_mem_Icc T t
+      have hnn : 0 ≤ intervalApprox c a n t * intervalApprox c a n t
+          * cutoff T t := mul_nonneg (mul_nonneg h1.1 h1.1) h2.1
+      have hsq1 : intervalApprox c a n t * intervalApprox c a n t ≤ 1 :=
+        mul_le_one₀ h1.2 h1.1 h1.2
+      have hle : intervalApprox c a n t * intervalApprox c a n t
+          * cutoff T t ≤ 1 := by nlinarith [h2.1, h2.2, mul_nonneg h1.1 h1.1]
+      rw [Real.norm_eq_abs, abs_le]
+      exact ⟨by linarith, hle⟩))
+    (Filter.Eventually.of_forall (fun t => by
+      have hg := intervalApprox_tendsto c a t
+      have hsq : ∀ u : ℝ, (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t *
+          (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t * u
+          = (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t * u := by
+        intro u
+        by_cases h : t ∈ Set.Icc c a <;>
+          simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+      have hlim := (hg.mul hg).mul (tendsto_const_nhds (x := cutoff T t))
+      simpa only [hsq] using hlim))
+  rwa [integral_indicator_mul_cutoff T x hSm] at hdct
+
+end CutoffHarmless
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1564,3 +1680,6 @@ assert_no_sorry PhysProof.RMKSpectral.intervalApprox
 assert_no_sorry PhysProof.RMKSpectral.intervalApprox_tendsto
 assert_no_sorry PhysProof.RMKSpectral.intervalApprox_eventually_zero
 assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj_Icc
+assert_no_sorry PhysProof.RMKSpectral.diagMeasure_integral_congr_ball
+assert_no_sorry PhysProof.RMKSpectral.integral_indicator_mul_cutoff
+assert_no_sorry PhysProof.RMKSpectral.tendsto_norm_cfc_sq_Icc
