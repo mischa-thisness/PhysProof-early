@@ -1230,6 +1230,84 @@ theorem norm_cfcApply_sq_eq_integral [Nontrivial H] (f : C(ℝ, ℝ)) (x : H) :
 
 end Bridge
 
+section WeakLimitSection
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.2 — `E(S)` as the weak limit of the continuous calculus (s740)
+
+The hinge for BOTH remaining `BorelPVM` fields. `spectralForm` is defined as
+a polarization of four diagonal *masses*; `formIntegral` is the same
+polarization of four diagonal *integrals*. Dominated convergence on each of
+the four finite measures therefore transports any uniformly-bounded
+continuous approximation of `1_S` straight through the polarization, giving
+`fₙ(T) → E(S)` weakly.
+
+Note what this does and does not assume. The approximating sequence is a
+*hypothesis*, not a construction: no such sequence exists for a general
+Borel `S`, which is exactly why the remaining step is a π-λ argument over a
+generating π-system (intervals, where ramp functions do the job) rather than
+a direct approximation. What is proved here is the transport — once you have
+the sequence, the limit is `E(S)` and nothing else. -/
+
+/-- Each diagonal mass is the DCT limit of the diagonal integrals of any
+uniformly-bounded continuous sequence converging pointwise to `1_S`. -/
+theorem tendsto_diagMeasure_integral (S : Set ℝ) (hS : MeasurableSet S)
+    (fn : ℕ → C_c(ℝ, ℝ)) (hbdd : ∀ n t, ‖fn n t‖ ≤ 1)
+    (hconv : ∀ t, Filter.Tendsto (fun n => fn n t) Filter.atTop
+      (nhds (S.indicator (fun _ => (1 : ℝ)) t)))
+    (v : H) :
+    Filter.Tendsto (fun n => ∫ t, fn n t ∂(diagMeasure T v)) Filter.atTop
+      (nhds (diagMass T v S)) := by
+  have hdct := tendsto_integral_of_dominated_convergence
+    (μ := diagMeasure T v) (F := fun n t => fn n t)
+    (f := fun t => S.indicator (fun _ => (1 : ℝ)) t) (fun _ => (1 : ℝ))
+    (fun n => (fn n).continuous.aestronglyMeasurable)
+    (integrable_const 1)
+    (fun n => Filter.Eventually.of_forall (fun t => hbdd n t))
+    (Filter.Eventually.of_forall hconv)
+  have hind : (∫ t, S.indicator (fun _ => (1 : ℝ)) t ∂(diagMeasure T v))
+      = diagMass T v S := by
+    rw [integral_indicator_const _ hS]
+    simp [measureReal_def, diagMass]
+  rwa [hind] at hdct
+
+/-- **`E(S)` is the weak limit of the continuous functional calculus.** For
+any uniformly-bounded continuous sequence converging pointwise to `1_S`, the
+calculus sandwiches `⟨x, fₙ(T)y⟩` converge to `⟨x, E(S)y⟩`. -/
+theorem tendsto_formIntegral_spectralForm (S : Set ℝ) (hS : MeasurableSet S)
+    (fn : ℕ → C_c(ℝ, ℝ)) (hbdd : ∀ n t, ‖fn n t‖ ≤ 1)
+    (hconv : ∀ t, Filter.Tendsto (fun n => fn n t) Filter.atTop
+      (nhds (S.indicator (fun _ => (1 : ℝ)) t)))
+    (x y : H) :
+    Filter.Tendsto (fun n => formIntegral T (fn n) x y) Filter.atTop
+      (nhds (spectralForm T S x y)) := by
+  have h1 := tendsto_diagMeasure_integral T S hS fn hbdd hconv (x + y)
+  have h2 := tendsto_diagMeasure_integral T S hS fn hbdd hconv (x - y)
+  have h3 := tendsto_diagMeasure_integral T S hS fn hbdd hconv
+    (x + (-Complex.I) • y)
+  have h4 := tendsto_diagMeasure_integral T S hS fn hbdd hconv
+    (x - (-Complex.I) • y)
+  simp only [formIntegral, spectralForm, polarRe]
+  refine Filter.Tendsto.add ?_ (Filter.Tendsto.const_mul Complex.I ?_)
+  · exact (Complex.continuous_ofReal.tendsto _).comp ((h1.sub h2).div_const 4)
+  · exact (Complex.continuous_ofReal.tendsto _).comp ((h3.sub h4).div_const 4)
+
+/-- The same statement in operator form: `fₙ(T) → E(S)` weakly. -/
+theorem tendsto_inner_cfc_specProj (S : Set ℝ) (hS : MeasurableSet S)
+    (fn : ℕ → C_c(ℝ, ℝ)) (hbdd : ∀ n t, ‖fn n t‖ ≤ 1)
+    (hconv : ∀ t, Filter.Tendsto (fun n => fn n t) Filter.atTop
+      (nhds (S.indicator (fun _ => (1 : ℝ)) t)))
+    (x y : H) :
+    Filter.Tendsto (fun n => @inner ℂ H _ x ((T.cfcApply ⇑(fn n)).toClm y)) Filter.atTop
+      (nhds (@inner ℂ H _ x ((specProj T S) y))) := by
+  have h := tendsto_formIntegral_spectralForm T S hS fn hbdd hconv x y
+  rw [← inner_specProj_right] at h
+  simpa only [formIntegral_eq_inner] using h
+
+end WeakLimitSection
+
+
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
 
@@ -1360,3 +1438,6 @@ assert_no_sorry PhysProof.RMKSpectral.inner_cfc_mul_split
 assert_no_sorry PhysProof.RMKSpectral.formIntegral_mul
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure_integral_cfc
 assert_no_sorry PhysProof.RMKSpectral.norm_cfcApply_sq_eq_integral
+assert_no_sorry PhysProof.RMKSpectral.tendsto_diagMeasure_integral
+assert_no_sorry PhysProof.RMKSpectral.tendsto_formIntegral_spectralForm
+assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj
