@@ -5,7 +5,7 @@ Read during integrity checks or when investigating audit failures.
 
 ## Automated Integrity System (22 documented dimensions)
 
-The session briefing (`make session`) runs the integrity checks in parallel waves (Wave 1: read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity` (which runs every check in the Makefile's `INTEGRITY_CHECKS`). **Count note (canonicalized s580; hand-recounts retired s713 — the Makefile's closing line now prints `$(words $(INTEGRITY_CHECKS))`, so the list itself is the source of truth):** this table's 22 dimensions match `integrity-summary.py`'s `CHECKS` list exactly (the reported integrity dimensions). `make integrity` runs **33** standalone targets (as of s713) = these 22, minus the build-embedded `axiom-trace`, plus twelve standalone-only checks (`glossary-semantic`, `glossary-coverage`, `doc-freshness`, `check-bounds`, `honesty-self-test`, `test-bound-widening`, `plg-coverage`, `admission-tags`, `axiom-gate`, `degenerate-witness`, `name-claim-lint`, `trust-factor` — five wired s711: `admission-tags`/`axiom-gate` per prop-2026-07-05-003 / prop-2026-06-15-001, the last three from Mischa's s711 honesty-detectors directive; degenerate-witness runs report-form in the suite — its `--gate` form waits on the 8-site mode-b triage; `plg-coverage` is the advisory PLG backfill ramp). Three of those are gates (no `|| true` — a red one fails the suite): `glossary-coverage --gate` (fires when a dashboard `glossary#slug` link has no `<h3 id>` entry — the coverage companion to the link-target check `glossary-semantic`), plus the two regression harnesses wired in by the 2026-06-10 audit — the honesty-machinery self-test (five detectors vs. the planted-fraud corpus in `tests/honesty-fraud-corpus/`) and the bound-widening checker's smoke test (throwaway git repo under mktemp). The old "23-dimension" branding was stale and has been retired across the docs — use **22** (reported dimensions) or the live `$(words $(INTEGRITY_CHECKS))` target count (33 at s713), never 23. `make test` is the fail-fast umbrella outside the suite: paradigm-data schema test + the three gate self-tests in sequence.
+The session briefing (`make session`) runs the integrity checks in parallel waves (Wave 1: read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity` (which runs every check in the Makefile's `INTEGRITY_CHECKS`). **Count note (canonicalized s580; hand-recounts retired s713 — the Makefile's closing line now prints `$(words $(INTEGRITY_CHECKS))`, so the list itself is the source of truth):** this table's 22 dimensions match `integrity-summary.py`'s `CHECKS` list exactly (the reported integrity dimensions). `make integrity` runs **34** standalone targets (as of s738) = these 22, minus the build-embedded `axiom-trace`, plus thirteen standalone-only checks (`glossary-semantic`, `glossary-coverage`, `doc-freshness`, `check-bounds`, `honesty-self-test`, `test-bound-widening`, `plg-coverage`, `admission-tags`, `axiom-gate`, `degenerate-witness`, `name-claim-lint`, `trust-factor`, `name-exists-lint` — five wired s711: `admission-tags`/`axiom-gate` per prop-2026-07-05-003 / prop-2026-06-15-001, the last three from Mischa's s711 honesty-detectors directive; degenerate-witness runs report-form in the suite — its `--gate` form waits on the 8-site mode-b triage; `plg-coverage` is the advisory PLG backfill ramp). Three of those are gates (no `|| true` — a red one fails the suite): `glossary-coverage --gate` (fires when a dashboard `glossary#slug` link has no `<h3 id>` entry — the coverage companion to the link-target check `glossary-semantic`), plus the two regression harnesses wired in by the 2026-06-10 audit — the honesty-machinery self-test (five detectors vs. the planted-fraud corpus in `tests/honesty-fraud-corpus/`) and the bound-widening checker's smoke test (throwaway git repo under mktemp). The old "23-dimension" branding was stale and has been retired across the docs — use **22** (reported dimensions) or the live `$(words $(INTEGRITY_CHECKS))` target count (34 at s738), never 23. **s738 addition:** `name-exists-lint` (`scripts/lint-name-existence.py`) is standalone-only check #13 — the fabrication axis, documented below under Detailed Script Descriptions. It is deliberately *not* a 23rd dimension: the table's 22 rows must keep their exact alignment with `integrity-summary.py`'s `CHECKS`, the same treatment the s711 honesty detectors received. `make test` is the fail-fast umbrella outside the suite: paradigm-data schema test + the three gate self-tests in sequence.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -238,6 +238,59 @@ Sorry'd typeclass instances propagate via silent resolution. Different from axio
 1. **Translation Problems** — Does formalization faithfully capture physics? Check against Reed & Simon, Streater & Wightman, Kobayashi-Nomizu.
 2. **Simp Attribute Exhaustion** — Check for simp loops (LHS matches subterm of RHS).
 3. **Typeclass Resolution Lag** — Trace with `set_option trace.Meta.synthInstance true`. Watch for `NormedAddCommGroup` + `LieRing` diamond.
+
+### `lint-name-existence.py` — fabrication lint (s738, standalone-only #13)
+
+`make name-exists-lint` · report: `.name-existence-report.json` ·
+allowlist: `.name-existence-allowlist.json` · self-test:
+`make name-exists-selftest`
+
+Asks the question the other detectors do not: **does the referent the prose
+names exist?** The s738 all-papers audit found four shipped instances —
+23 axiom names in the Yang-Mills §7 table attributed to
+`PhysProof/Foundations/Pregeometry/RPI.lean`, a file that has never existed
+at any commit; `sun_restEnergy_suffices_wholeEarth_quantum` listed in the
+Aware Sun's anchor table as *genuine*; and two nonexistent Yang-Mills
+identifiers. Each reached the live dashboard.
+
+Why the existing detectors could not see it. `detect-modesty-drift.py`
+scans `Papers/` but only for the *under*-claim direction (an axiom narrated
+as live after retirement). `lint-name-claim.py` catches
+name-vs-statement contradictions, but only inside Lean and never in
+`Papers/`. `verify-paper-quotes.py` checks quotations against dated
+sources. Fabrication is a distinct failure class from staleness, vacuity,
+conditional form, axiom discharge, and a lying identifier — the referent
+is simply absent.
+
+Buckets: `fabricated-name` (identifier-shaped token absent from the whole
+implementation) · `fabricated-path` (`.lean` path that does not exist and
+never did, per `git log --all`) · `moved-path` (existed once — honest
+staleness, advisory) · `planned` (planning vocabulary in the left context:
+"a future X.lean module" is a plan, and the construction charter *requires*
+naming unbuilt target files) · `advisory` (predraft / chapter-plan
+scaffolding).
+
+Four design constraints, each learned from a false negative during
+ground-truth validation rather than from theory:
+
+1. **Head, not tail, discriminates a dotted name.**
+   `WilsonActionGaugeInvariant.placeholder` otherwise passes on the
+   strength of `placeholder`, which occurs in dozens of real
+   `*.placeholder` axioms.
+2. **The universe is the whole implementation, not just Lean.** A
+   Lean-only token set produced 759 false positives — JSON keys, Makefile
+   variables, Python helpers. The question is language-agnostic.
+3. **The prose surfaces are excluded from the universe** — otherwise a
+   fabricated name certifies itself by appearing in the paper that invented
+   it. This bites twice: the lint's own source (docstring + self-test
+   fixtures) and `dashboard/src/assets/*-paper.js`, which are bundled
+   copies of the prose.
+4. **A named future file is a plan, not a claim.** Flagging it would
+   punish the build-queue discipline of
+   `docs/YANG-MILLS-CONSTRUCTION.md`.
+
+`--self-test` replays the s738 fabrications plus a control set that must
+*not* be flagged; run it after touching any filter. Stdlib only.
 
 ## Database Layer
 

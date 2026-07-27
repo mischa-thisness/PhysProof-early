@@ -203,7 +203,9 @@ detail):
   `export-module-import-graph.py`. Non-fatal — surface-only.
 
 Manual aggregators: `make governance-full` (all 6 governance scripts),
-`make integrity` (all 23 standalone integrity checks). Neither needs to
+`make integrity` (all 34 standalone integrity checks; the live figure is
+`$(words $(INTEGRITY_CHECKS))` — never 23, which is retired branding per
+`docs/AUDIT-PROTOCOL.md`). Neither needs to
 be invoked by hand in the normal flow — `make end` now reaches them.
 
 ### Doc-freshness enforcement (session 646)

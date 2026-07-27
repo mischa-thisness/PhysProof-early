@@ -197,6 +197,7 @@ Five analysis tools exposing structural fraud the token-counter cannot see. All 
 | `make axiom-discharge` | Theorems whose body is `some_axiom args`. |
 | `make exfalso` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. |
 | `make unused-hyp` | Cosmetic binders never referenced in conclusion or body. |
+| `make name-exists-lint` | Names and `.lean` paths the prose claims exist but which are absent from the implementation (the s738 *fabrication* axis — distinct from staleness; see `docs/AUDIT-PROTOCOL.md`). |
 | `make proof-kind` · `make honest` · `make honesty` | Classifier + markdown breakdown + aggregate of all five detectors. |
 
 **Dashboard integration:** Click the "proved" pill → opens proof-kind modal with five bucket cards (genuine / specified / axiom-discharged / vacuous / stuck), headline→honest delta, and silent findings.

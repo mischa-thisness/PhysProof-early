@@ -168,14 +168,24 @@ bootstrap now carries the observed output instead.
   awareness paragraphs no one has fact-checked; the proton-mass 4.4σ
   CODATA-2022 provenance gap.
 
-**In plain language.** This was a museum re-checking every plaque against
-the objects in the cases. Most plaques were accurate. A few described a
-repair the restoration lab finished months ago but never came back to
-relabel. One named an artifact that was never in the collection. And twice,
-the inspector's own clipboard turned out to be the thing that was out of
-date — including once when the inspector wrote a wrong label while fixing a
-wrong label. *Confidence: 88* — the analogy holds for the citation and
-staleness findings, which really are label-vs-object mismatches. It is
-weaker for the three criticals in aware-sun, where the "object" is a chain
-of physical reasoning and the mismatch changed what the paper was entitled
-to assert, not merely how it was described.
+## In plain language
+
+This session was a museum re-checking every plaque against the objects in the
+cases. Most plaques were accurate. A few described a repair the restoration
+lab finished months ago but never came back to relabel. One named an artifact
+that was never in the collection at all — and that one is the important
+finding, because a wrong label can be compared against the object while a
+label with no object behind it defeats every check that works by comparison.
+Twice the inspector's own clipboard turned out to be the out-of-date thing,
+including once when the inspector wrote a wrong label while fixing a wrong
+label.
+
+Analogy confidence: 88/100
+
+Breaks down where: the analogy holds for the citation and staleness findings,
+which really are label-vs-object mismatches. It is weaker for the three
+criticals in aware-sun, where the "object" is a chain of physical reasoning
+and the mismatch changed what the paper was entitled to assert, not merely
+how it was described. It breaks entirely for the fabrication class — there is
+no object behind the plaque, so "mislabelled" is the wrong shape for it, which
+is exactly why a new detector was needed rather than a tweak to an old one.
