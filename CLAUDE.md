@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-27T09:18:25-06:00 -->
+<!-- Last updated: 2026-07-27T10:05:43-06:00 -->
 
 ## Current Project State
 
@@ -355,14 +355,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       739 sessions
+       740 sessions
 
 ### Next Priority
-1. **Stage 1c — multiplicativity.** `E(S∩U) = E(S)E(U)` via the §10 bridge:
-   transport `inner_cfc_mul_split` across `formIntegral_eq_inner` to get
-   `∫ fg dμ_{x,y} = ∫ g dμ_{f(T)x,y}`, then a monotone-class / Dynkin argument
-   from continuous symbols to indicators. Idempotence and the
-   `OrthogonalProjection` packaging follow; σ-additivity in the strong topology
-   follows from orthogonality plus the already-available weak σ-additivity of the
-   polarization; then the dyadic tie. Estimate 400–800 LOC, 1–2 sessions. **Only
+1. **The mixed law `E(S ∩ U) = E(S)E(U)` for `S ≠ U`.** The §10.5 nesting
+   should generalize: run two *different* approximating families through the
+   same two-single-limits structure, using `1_S · 1_U = 1_{S∩U}` where §10.5
+   used `1_S² = 1_S`. Estimate 150–250 LOC. This is the natural next brick and
+   I expect it to work.
+2. **Dynkin from the interval π-system to all Borel sets.** With the mixed law
+   in hand on intervals, the set of `S` satisfying the density law should be a
+   λ-system; `MeasurableSpace.induction_on_inter` or
 - …(truncated — see latest journal)
