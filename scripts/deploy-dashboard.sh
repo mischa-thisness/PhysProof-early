@@ -423,6 +423,10 @@ else
         # Changed since marker (committed + working-tree) ∪ untracked .lean.
         { git -C "$PROJECT_DIR" diff --name-only "$LEAN_PREV" -- PhysProof PhysProof.lean 2>/dev/null || true
           git -C "$PROJECT_DIR" ls-files --others --exclude-standard -- 'PhysProof/*.lean' 2>/dev/null || true
+          # Always re-push the root import file. It is one small file, it is the
+          # header logo's target, and because it was excluded from the sync for
+          # this long a diff-driven pass would never notice it is absent from KV.
+          [ -f "$PROJECT_DIR/PhysProof.lean" ] && echo "PhysProof.lean"
         } | grep '\.lean$' | sort -u > "$LEAN_TMP" || true
     fi
     LEAN_FAIL_BEFORE=$KV_FAIL
