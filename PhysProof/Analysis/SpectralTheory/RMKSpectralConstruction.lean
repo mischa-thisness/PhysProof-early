@@ -134,6 +134,23 @@ private theorem inner_real_smul_left (v w : H) (t : ℝ) :
   rw [show t • v = (t : ℂ) • v from (IsScalarTower.algebraMap_smul ℂ t v).symm,
     inner_smul_left, Complex.conj_ofReal]
 
+/-- **The `C_c` product coercion, in the lambda form the calculus wants.**
+
+Mathlib has `CompactlySupportedContinuousMap.coe_mul : ⇑(f * g) = ⇑f * ⇑g`,
+whose right-hand side is the `Pi` product — not the applied form
+`fun t => f t * g t` that `cfcApply` / `formIntegralOf` take as their symbol
+argument. Three sites in this file (§10.1, §10.6, §10.11) each re-derived the
+applied form inline by `ext t; simp`, and every session of the s738-s746 arc
+lost a build to guessing the name of a lemma that turns out not to exist in
+this shape. It exists here now.
+
+**Deliberately not `@[simp]`.** Mathlib's `coe_mul` already fires on
+`⇑(f * g)`, so a competing simp lemma would rarely match and would only make
+the normal form ambiguous. The five carried journal entries all asked for a
+`@[simp]` bridge; the right answer is a named rewrite. -/
+theorem coe_ccMul (f g : C_c(ℝ, ℝ)) : (⇑(f * g) : ℝ → ℝ) = fun t => f t * g t :=
+  rfl
+
 /-! ## §1 — The diagonal functional and its Riesz measure -/
 
 section DiagonalMeasure
@@ -1179,7 +1196,7 @@ the §10 bridge plus `inner_cfc_mul_split`. -/
 theorem formIntegral_mul (f g : C_c(ℝ, ℝ)) (x y : H) :
     formIntegral T (f * g) x y =
       formIntegral T g ((T.cfcApply ⇑f).toClm x) y := by
-  have hfg : (⇑(f * g) : ℝ → ℝ) = fun t => f t * g t := by ext t; simp
+  have hfg : (⇑(f * g) : ℝ → ℝ) = fun t => f t * g t := coe_ccMul f g
   rw [formIntegral_eq_inner, formIntegral_eq_inner, hfg]
   exact inner_cfc_mul_split T ⇑f ⇑g f.continuous.continuousOn
     g.continuous.continuousOn x y
@@ -1867,8 +1884,8 @@ theorem inner_cfc_specProj_mixed (c a d b : ℝ) (n : ℕ) (x y : H) :
         (fun t => intervalApprox c a n t * intervalApprox d b m t) x y := by
     intro m
     have hmul : (⇑((intervalApprox c a n) * (intervalApprox d b m)) : ℝ → ℝ)
-        = fun t => intervalApprox c a n t * intervalApprox d b m t := by
-      ext t; simp
+        = fun t => intervalApprox c a n t * intervalApprox d b m t :=
+      coe_ccMul _ _
     calc @inner ℂ H _ ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
           ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)
         = @inner ℂ H _ x ((T.cfcApply (fun t => intervalApprox c a n t *
@@ -2532,8 +2549,8 @@ theorem inner_cfc_specProj_symbol (g : C_c(ℝ, ℝ)) {C : ℝ}
         (fun t => g t * intervalApprox d b m t) x y := by
     intro m
     have hmul : (⇑(g * (intervalApprox d b m)) : ℝ → ℝ)
-        = fun t => g t * intervalApprox d b m t := by
-      ext t; simp
+        = fun t => g t * intervalApprox d b m t :=
+      coe_ccMul _ _
     calc @inner ℂ H _ ((T.cfcApply ⇑g).toClm x)
           ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)
         = @inner ℂ H _ x ((T.cfcApply (fun t => g t *
@@ -3575,6 +3592,7 @@ assert_no_sorry PhysProof.RMKSpectral.idCut_bdd
 assert_no_sorry PhysProof.RMKSpectral.inner_specProj_T
 
 -- §10.15 — the dyadic tie (s746), Stage 1's closing brick.
+assert_no_sorry PhysProof.RMKSpectral.coe_ccMul
 assert_no_sorry PhysProof.RMKSpectral.gridPt
 assert_no_sorry PhysProof.RMKSpectral.gridCell
 assert_no_sorry PhysProof.RMKSpectral.gridPt_eq
