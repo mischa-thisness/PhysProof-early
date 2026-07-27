@@ -260,27 +260,48 @@ export const LEAN_REFS_JS = String.raw`
   // and sorry are enough to make the structure legible.
   var KW = /\b(theorem|lemma|def|abbrev|structure|class|instance|axiom|inductive|opaque|noncomputable|private|protected|partial|where|with|match|fun|let|have|show|from|by|do|if|then|else|at|in|open|import|namespace|end|section|variable|universe|deriving|attribute|example|calc|exact|apply|intro|intros|simp|rw|ring|linarith|norm_num|omega|constructor|refine|cases|rcases|obtain|induction|use|rfl|trivial|decide|sorry)\b/g;
 
-  function highlight(line) {
-    var s = esc(line);
-    var c = s.indexOf('--');
-    var tail = '';
-    if (c >= 0) { tail = '<span class="lrv-c">' + s.slice(c) + '</span>'; s = s.slice(0, c); }
-    s = s.replace(KW, function (m) {
+  function keywords(s) {
+    return s.replace(KW, function (m) {
       return '<span class="lrv-' + (m === 'sorry' ? 'sorry' : 'k') + '">' + m + '</span>';
     });
-    return s + tail;
+  }
+
+  // Every module here opens with a long /- @dashboard ... -/ metadata block, so
+  // a tokenizer that only knows -- comments paints ordinary English prose ("in",
+  // "by", "with", "open") as Lean keywords. depth is carried across lines.
+  function highlight(line, state) {
+    var s = esc(line);
+    if (state.depth > 0) {
+      var close = s.indexOf('-/');
+      if (close < 0) return '<span class="lrv-c">' + s + '</span>';
+      state.depth--;
+      return '<span class="lrv-c">' + s.slice(0, close + 2) + '</span>' + highlight(line.slice(close + 2), state);
+    }
+    var openB = s.indexOf('/-');
+    var lineC = s.indexOf('--');
+    if (openB >= 0 && (lineC < 0 || openB < lineC)) {
+      var head = keywords(s.slice(0, openB));
+      var rest = s.slice(openB);
+      var end = rest.indexOf('-/', 2);
+      if (end < 0) { state.depth++; return head + '<span class="lrv-c">' + rest + '</span>'; }
+      return head + '<span class="lrv-c">' + rest.slice(0, end + 2) + '</span>'
+        + highlight(line.slice(openB + end + 2), state);
+    }
+    if (lineC >= 0) return keywords(s.slice(0, lineC)) + '<span class="lrv-c">' + s.slice(lineC) + '</span>';
+    return keywords(s);
   }
 
   function render(code, file, line) {
     overlayRaw = code;
     var lines = code.split('\n');
     var out = [];
+    var state = { depth: 0 };
     for (var i = 0; i < lines.length; i++) {
       var num = i + 1;
       var cls = 'lrv-line' + (num === line ? ' lrv-hit' : '');
       out.push('<div class="' + cls + '" id="lrv-L' + num + '">'
         + '<span class="lrv-n">' + num + '</span>'
-        + '<span class="lrv-t">' + highlight(lines[i]) + '</span></div>');
+        + '<span class="lrv-t">' + highlight(lines[i], state) + '</span></div>');
     }
     overlayBody.innerHTML = out.join('');
     if (line) {
