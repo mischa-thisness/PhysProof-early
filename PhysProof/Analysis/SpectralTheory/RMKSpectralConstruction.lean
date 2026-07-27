@@ -1542,6 +1542,215 @@ theorem tendsto_norm_cfc_sq_Icc (c a : ℝ) (x : H) :
 
 end CutoffHarmless
 
+section Idempotence
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.5 — Idempotence on the π-system (s740)
+
+The step §10.4 said it was not attempting, reached by a different road.
+
+The obstacle was that weak convergence plus norm convergence do not give
+strong convergence when the norm limit is the unknown. The standard fix is a
+Cauchy estimate over a joint limit `n, m → ∞`. It is avoidable: nest two
+*single* limits instead.
+
+1. `re⟨gₙ(T)x, gₘ(T)x⟩ = ∫ gₙ·gₘ dμ_x` — `cfc_mul` and self-adjointness.
+2. Fix `n`, let `m → ∞`. The left side converges to `⟨gₙ(T)x, E(S)x⟩` by
+   §10.2; the right to `∫ gₙ·1_S dμ_x` by dominated convergence. So
+   `re⟨gₙ(T)x, E(S)x⟩ = ∫ gₙ·1_S dμ_x`.
+3. Now let `n → ∞`. The left converges to `⟨E(S)x, E(S)x⟩` (§10.2 conjugated
+   into the first slot); the right to `∫ 1_S·1_S dμ_x = ∫ 1_S dμ_x = μ_x(S)`,
+   because `1_S² = 1_S`.
+
+That is `‖E(S)x‖² = μ_x(S) = ⟨x, E(S)x⟩`, and complex polarization
+(`ext_inner_map`) upgrades the agreement of quadratic forms to equality of
+operators: **`E([c,a])² = E([c,a])`**. The construction's operator is a
+genuine idempotent — `proj_inter` of the `BorelPVM` interface at `S = U`,
+on the π-system that generates the Borel σ-algebra.
+
+Still open: the Dynkin extension from this π-system to all Borel sets, the
+mixed law `E(S ∩ U) = E(S)E(U)` for `S ≠ U`, σ-additivity in the strong
+topology, and the dyadic tie. No supersession is claimed. -/
+
+/-- The two-symbol sandwich: `re⟨f(T)x, g(T)x⟩ = ∫ f·g dμ_x`. -/
+theorem re_inner_cfc_cfc (f g : C_c(ℝ, ℝ)) (x : H) :
+    Complex.re (@inner ℂ H _ ((T.cfcApply ⇑f).toClm x)
+      ((T.cfcApply ⇑g).toClm x)) = ∫ t, (f t * g t) ∂(diagMeasure T x) := by
+  have hmul : ∀ t, (f * g) t = f t * g t := fun t => by simp
+  have hsplit := inner_cfc_mul_split T ⇑f ⇑g f.continuous.continuousOn
+    g.continuous.continuousOn x x
+  have hcoe : (∫ t, (f t * g t) ∂(diagMeasure T x))
+      = ∫ t, (f * g) t ∂(diagMeasure T x) := by
+    simp only [hmul]
+  have hcong : (T.cfcApply ⇑(f * g)).toClm
+      = (T.cfcApply (fun t => f t * g t)).toClm :=
+    T.cfcApply_congr (fun t _ => hmul t)
+  rw [hcoe, diagMeasure_integral T x (f * g), hcong, hsplit]
+
+/-- Weak convergence in the FIRST slot (the conjugate of §10.2). -/
+theorem tendsto_inner_cfc_specProj_left (S : Set ℝ) (hS : MeasurableSet S)
+    (fn : ℕ → C_c(ℝ, ℝ)) (hbdd : ∀ n t, ‖fn n t‖ ≤ 1)
+    (hconv : ∀ t, Filter.Tendsto (fun n => fn n t) Filter.atTop
+      (nhds (S.indicator (fun _ => (1 : ℝ)) t)))
+    (x z : H) :
+    Filter.Tendsto (fun n => @inner ℂ H _ ((T.cfcApply ⇑(fn n)).toClm x) z)
+      Filter.atTop (nhds (@inner ℂ H _ ((specProj T S) x) z)) := by
+  have h := tendsto_inner_cfc_specProj T S hS fn hbdd hconv z x
+  have hconj := (Complex.continuous_conj.tendsto _).comp h
+  simpa only [Function.comp_def, inner_conj_symm] using hconj
+
+/-- **Step 2** — fix `n`, let `m → ∞`: the left side converges weakly to
+`⟨gₙ(T)x, E(S)x⟩`, the right by dominated convergence to `∫ gₙ·1_S dμ_x`. -/
+theorem re_inner_cfc_specProj_Icc (c a : ℝ) (n : ℕ) (x : H) :
+    Complex.re (@inner ℂ H _ ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+        ((specProj T (Set.Icc c a)) x))
+      = ∫ t, (intervalApprox c a n t *
+          (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T x) := by
+  -- LHS as a limit in m
+  have hleft : Filter.Tendsto (fun m => Complex.re (@inner ℂ H _
+        ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+        ((T.cfcApply ⇑(intervalApprox c a m)).toClm x)))
+      Filter.atTop (nhds (Complex.re (@inner ℂ H _
+        ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+        ((specProj T (Set.Icc c a)) x)))) := by
+    have h := tendsto_inner_cfc_specProj T (Set.Icc c a) measurableSet_Icc
+      (intervalApprox c a) (fun k t => intervalApprox_norm_le c a k t)
+      (fun t => intervalApprox_tendsto c a t)
+      ((T.cfcApply ⇑(intervalApprox c a n)).toClm x) x
+    exact (Complex.continuous_re.tendsto _).comp h
+  -- RHS as the same limit in m
+  have hright : Filter.Tendsto (fun m => ∫ t,
+        (intervalApprox c a n t * intervalApprox c a m t) ∂(diagMeasure T x))
+      Filter.atTop (nhds (∫ t, (intervalApprox c a n t *
+        (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T x))) := by
+    refine tendsto_integral_of_dominated_convergence (fun _ => (1 : ℝ))
+      (fun m => ((intervalApprox c a n).continuous.mul
+        (intervalApprox c a m).continuous).aestronglyMeasurable)
+      (integrable_const 1)
+      (fun m => Filter.Eventually.of_forall (fun t => ?_))
+      (Filter.Eventually.of_forall (fun t => ?_))
+    · have h1 := intervalApprox_mem_Icc c a n t
+      have h2 := intervalApprox_mem_Icc c a m t
+      rw [Real.norm_eq_abs, abs_le]
+      constructor
+      · nlinarith [h1.1, h1.2, h2.1, h2.2]
+      · nlinarith [h1.1, h1.2, h2.1, h2.2]
+    · exact tendsto_const_nhds.mul (intervalApprox_tendsto c a t)
+  have heq : ∀ m, Complex.re (@inner ℂ H _
+      ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+      ((T.cfcApply ⇑(intervalApprox c a m)).toClm x))
+      = ∫ t, (intervalApprox c a n t * intervalApprox c a m t)
+        ∂(diagMeasure T x) := fun m =>
+    re_inner_cfc_cfc T (intervalApprox c a n) (intervalApprox c a m) x
+  simp only [heq] at hleft
+  exact tendsto_nhds_unique hleft hright
+
+/-- **Idempotence on the π-system** — `‖E([c,a])x‖² = μ_x([c,a])`. Let
+`n → ∞` in step 2: the left side converges to `⟨E(S)x, E(S)x⟩` by weak
+convergence in the first slot, the right to `∫ 1_S dμ_x = μ_x(S)` by
+dominated convergence. Since `E(S)` is self-adjoint this is
+`⟨x, E(S)²x⟩ = ⟨x, E(S)x⟩` on the diagonal — the idempotence of the spectral
+projection at every closed bounded interval. -/
+theorem norm_specProj_sq_Icc (c a : ℝ) (x : H) :
+    ‖(specProj T (Set.Icc c a)) x‖ * ‖(specProj T (Set.Icc c a)) x‖
+      = diagMass T x (Set.Icc c a) := by
+  have hleft : Filter.Tendsto (fun n => Complex.re (@inner ℂ H _
+        ((T.cfcApply ⇑(intervalApprox c a n)).toClm x)
+        ((specProj T (Set.Icc c a)) x)))
+      Filter.atTop (nhds (Complex.re (@inner ℂ H _
+        ((specProj T (Set.Icc c a)) x) ((specProj T (Set.Icc c a)) x)))) := by
+    have h := tendsto_inner_cfc_specProj_left T (Set.Icc c a) measurableSet_Icc
+      (intervalApprox c a) (fun k t => intervalApprox_norm_le c a k t)
+      (fun t => intervalApprox_tendsto c a t) x
+      ((specProj T (Set.Icc c a)) x)
+    exact (Complex.continuous_re.tendsto _).comp h
+  have hright : Filter.Tendsto (fun n => ∫ t, (intervalApprox c a n t *
+        (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T x))
+      Filter.atTop (nhds (diagMass T x (Set.Icc c a))) := by
+    have hdct := tendsto_integral_of_dominated_convergence
+      (μ := diagMeasure T x)
+      (F := fun n t => intervalApprox c a n t *
+        (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t)
+      (f := fun t => (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t)
+      (fun _ => (1 : ℝ))
+      (fun n => ((intervalApprox c a n).continuous.aestronglyMeasurable.mul
+        (measurable_const.indicator measurableSet_Icc).aestronglyMeasurable))
+      (integrable_const 1)
+      (fun n => Filter.Eventually.of_forall (fun t => by
+        have h1 := intervalApprox_mem_Icc c a n t
+        have h2 : (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t ∈ Set.Icc (0:ℝ) 1 := by
+          by_cases h : t ∈ Set.Icc c a <;>
+            simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+        rw [Real.norm_eq_abs, abs_le]
+        constructor
+        · nlinarith [h1.1, h1.2, h2.1, h2.2]
+        · nlinarith [h1.1, h1.2, h2.1, h2.2]))
+      (Filter.Eventually.of_forall (fun t => by
+        have hsq : (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t *
+            (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t
+            = (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t := by
+          by_cases h : t ∈ Set.Icc c a <;>
+            simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+        have := (intervalApprox_tendsto c a t).mul
+          (tendsto_const_nhds (x := (Set.Icc c a).indicator (fun _ => (1:ℝ)) t))
+        simpa only [hsq] using this))
+    have hind : (∫ t, (Set.Icc c a).indicator (fun _ => (1 : ℝ)) t
+        ∂(diagMeasure T x)) = diagMass T x (Set.Icc c a) := by
+      rw [integral_indicator_const _ measurableSet_Icc]
+      simp [measureReal_def, diagMass]
+    rwa [hind] at hdct
+  simp only [re_inner_cfc_specProj_Icc T c a] at hleft
+  have huniq := tendsto_nhds_unique hleft hright
+  rw [← huniq]
+  rw [show Complex.re (@inner ℂ H _ ((specProj T (Set.Icc c a)) x)
+      ((specProj T (Set.Icc c a)) x))
+      = RCLike.re (@inner ℂ H _ ((specProj T (Set.Icc c a)) x)
+        ((specProj T (Set.Icc c a)) x)) from rfl,
+    inner_self_eq_norm_mul_norm]
+
+/-- **`E([c,a])` is idempotent** — a genuine orthogonal projection at every
+closed bounded interval. From `norm_specProj_sq_Icc` the quadratic forms of
+`E(S)²` and `E(S)` agree; complex polarization (`LinearMap.ext_inner_map`)
+upgrades that to equality of the operators. This is `proj_inter` of the
+`BorelPVM` interface at `S = U`, on the π-system that generates Borel. -/
+theorem specProj_idem_Icc (c a : ℝ) :
+    (specProj T (Set.Icc c a)).comp (specProj T (Set.Icc c a))
+      = specProj T (Set.Icc c a) := by
+  have hquad : ∀ x : H,
+      @inner ℂ H _ (((specProj T (Set.Icc c a)).comp
+        (specProj T (Set.Icc c a))) x) x
+      = @inner ℂ H _ ((specProj T (Set.Icc c a)) x) x := by
+    intro x
+    have hsa := specProj_isSelfAdjoint T (Set.Icc c a)
+      ((specProj T (Set.Icc c a)) x) x
+    have hdiag := inner_specProj_diag T (Set.Icc c a) x
+    have hnorm := norm_specProj_sq_Icc T c a x
+    have hleft : @inner ℂ H _ (((specProj T (Set.Icc c a)).comp
+        (specProj T (Set.Icc c a))) x) x
+        = @inner ℂ H _ ((specProj T (Set.Icc c a)) x)
+          ((specProj T (Set.Icc c a)) x) := by
+      rw [ContinuousLinearMap.comp_apply, ← specProj_isSelfAdjoint]
+    have hself : @inner ℂ H _ ((specProj T (Set.Icc c a)) x)
+        ((specProj T (Set.Icc c a)) x)
+        = ((‖(specProj T (Set.Icc c a)) x‖ *
+            ‖(specProj T (Set.Icc c a)) x‖ : ℝ) : ℂ) := by
+      have := inner_self_eq_norm_mul_norm (𝕜 := ℂ) ((specProj T (Set.Icc c a)) x)
+      have him := inner_self_im (𝕜 := ℂ) ((specProj T (Set.Icc c a)) x)
+      apply Complex.ext
+      · simpa using this
+      · simpa using him
+    have hright : @inner ℂ H _ ((specProj T (Set.Icc c a)) x) x
+        = ((diagMass T x (Set.Icc c a) : ℝ) : ℂ) := by
+      rw [← inner_conj_symm, hdiag, Complex.conj_ofReal]
+    rw [hleft, hself, hright, hnorm]
+  have hlin := (ext_inner_map
+    (((specProj T (Set.Icc c a)).comp (specProj T (Set.Icc c a))) : H →ₗ[ℂ] H)
+    ((specProj T (Set.Icc c a)) : H →ₗ[ℂ] H)).mp hquad
+  exact ContinuousLinearMap.coe_injective hlin
+
+end Idempotence
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1683,3 +1892,8 @@ assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj_Icc
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure_integral_congr_ball
 assert_no_sorry PhysProof.RMKSpectral.integral_indicator_mul_cutoff
 assert_no_sorry PhysProof.RMKSpectral.tendsto_norm_cfc_sq_Icc
+assert_no_sorry PhysProof.RMKSpectral.re_inner_cfc_cfc
+assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj_left
+assert_no_sorry PhysProof.RMKSpectral.re_inner_cfc_specProj_Icc
+assert_no_sorry PhysProof.RMKSpectral.norm_specProj_sq_Icc
+assert_no_sorry PhysProof.RMKSpectral.specProj_idem_Icc
