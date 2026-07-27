@@ -588,6 +588,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-27-001",
+      "created_at": "2026-07-27T15:03:04Z",
+      "expires_at": "2026-08-26T15:03:04Z",
+      "session": 739,
+      "level": 2,
+      "title": "Add a `represents` field to SpectralMeasure / JointSpectralMeasure \u2014 the operator parameter is currently decorative (s739 triage finding)",
+      "rationale": "Triaging the eleven carried findings of detect-allsets-quantification.py (s736-s738) surfaced a defect the all-sets lint names but mis-diagnoses. `structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H` mentions T and hsa in NO field type; likewise JointSpectralMeasure. Kernel-checked exhibits in SpectralGeneralCaseAudit.lean \u00a711: spectralMeasure_param_decorative transports a spectral measure between two ARBITRARY self-adjoint operators (rfl both ways) and hasMassGap_param_decorative closes by Iff.rfl, because HasMassGap's body reads only E.pvm. CONSEQUENCE: constructive_yang_mills_existence_axiom's conclusion is a claim about whichever PVM a WightmanTheory happens to carry, not about the spectrum of energyMomentumOp 0 \u2014 the axiom is weaker than the Clay statement it is named for. Nothing false is proved (it is an axiom), and the finding is now recorded in the SpectralMeasure/JointSpectralMeasure docstrings and in the lint's TRIAGED_S739 dict. PROPOSAL: add a `represents` field tying pvm to T \u2014 the pattern BerryKeatingOperator (Targets/RiemannHypothesis.lean) already uses and RepresentsC (ClampedIntegral.lean) supplies at operator grade \u2014 before or alongside the BorelPVM migration, since migrating set-quantification alone leaves the decorative parameter untouched. Level 2 because it changes a public structure used across the Wightman/Clay road (WightmanTheory, WickRotation, HaagKastler bridge, YangMillsMassGap). NOTE the ordering interaction: prop-2026-07-23-002 (BerryKeating represents -> RepresentsC) and this proposal touch the same represents-field design question and should be decided together. SECONDARY: detect-phantom-enforcement.py classifies every `structure` as RIGID by fiat and so never checks whether a parameter occurs in the field types \u2014 a mechanically checkable sub-case its own 'a rigid verdict is not a proof of safety' caveat anticipates. Extending it is a cheap follow-up.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

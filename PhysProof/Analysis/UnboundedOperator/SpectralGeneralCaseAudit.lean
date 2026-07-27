@@ -263,3 +263,97 @@ assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
 -- record alongside the controls above.
 #print axioms bounded_spectral_theorem
 #print axioms spectral_theorem
+
+/-! ## §11 — Triage finding (session 739): the operator parameter is decorative
+
+Triaging the eleven NEW findings of `scripts/detect-allsets-quantification.py`
+(carried untriaged since s736) surfaced a defect the all-sets lint names but
+**mis-diagnoses**, and which no detector in the honesty battery catches.
+
+Ten of the eleven findings are wrappers or axioms that inherit the disclosed
+all-sets typing transitively from `ProjectionValuedMeasure`. For those the
+lint's diagnosis is inherited-and-real. But the two wrapper *structures* at
+the head of that chain,
+
+    structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
+      pvm : ProjectionValuedMeasure H
+
+    structure JointSpectralMeasure (P : Fin 4 → UnboundedOperator H)
+        (hsa : ∀ μ, (P μ).IsSelfAdjoint) where
+      pvm : ProjectionValuedMeasure4 H
+
+mention their operator parameters **in no field type**. The parameters are
+decorative: a `SpectralMeasure T hsa` value constrains `T` not at all, and the
+`WightmanTheory.spectralMeasureH` docstring's claim that it is "the spectral
+measure E of the Hamiltonian P_0, obtained from the spectral theorem" is a
+claim the type does not make.
+
+The three theorems below exhibit this by construction, not by assertion.
+`spectralMeasure_param_decorative` transports a `SpectralMeasure` between two
+*arbitrary* self-adjoint operators; `hasMassGap_param_decorative` closes by
+`Iff.rfl`, because `HasMassGap`'s body mentions only `E.pvm`.
+
+**What this does and does not say.** It does NOT say any theorem in the repo
+is false; every declaration here typechecks and the Clay statement is an
+`axiom`, not a proof. It says the axiom is **weaker than the Clay statement
+it is named for**: `constructive_yang_mills_existence_axiom` asserts a
+`WightmanTheory` carrying *some* PVM with a gap, not that the *energy-momentum
+operator's* spectrum has one. Discharging it as typed would not yield the
+Clay theorem.
+
+**Why the battery missed it.** `detect-phantom-enforcement.py` classifies
+every `structure` as RIGID by fiat ("`structure` introduces a genuinely new
+type; its parameters cannot be erased by unification"). That is true about
+*unification* and irrelevant to *information*: a rigid type former can still
+carry a parameter that occurs in none of its fields. The detector's own
+caveat — "A RIGID VERDICT IS NOT A PROOF OF SAFETY … checked structurally,
+not semantically" — anticipates the gap; this is the sub-case that is
+mechanically checkable and was not being checked.
+
+Fixing this is a level-2 change (it alters a public structure used across the
+Wightman/Clay road), so it is recorded here and proposed, not executed. -/
+
+section DecorativeParameterAudit
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H]
+
+/-- **The operator parameter of `SpectralMeasure` is decorative.** A spectral
+measure for `T₁` is *the same data* as a spectral measure for any other
+self-adjoint `T₂`; the round trip is `rfl` in both directions. Nothing in the
+type ties the carried PVM to the operator it is named for. -/
+def spectralMeasure_param_decorative {T₁ T₂ : UnboundedOperator H}
+    (h₁ : T₁.IsSelfAdjoint) (h₂ : T₂.IsSelfAdjoint) :
+    SpectralMeasure T₁ h₁ ≃ SpectralMeasure T₂ h₂ where
+  toFun E := ⟨E.pvm⟩
+  invFun E := ⟨E.pvm⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- **The mass-gap predicate does not mention its operator.** Transporting a
+spectral measure to an arbitrary other self-adjoint operator preserves
+`HasMassGap` — by `Iff.rfl`, since the predicate's body reads only `E.pvm`.
+This is the Clay-road consequence: `qft.hasMassGap Δ` is a statement about the
+PVM a `WightmanTheory` happens to carry, not about the spectrum of
+`energyMomentumOp 0`. -/
+theorem hasMassGap_param_decorative {T₁ T₂ : UnboundedOperator H}
+    (h₁ : T₁.IsSelfAdjoint) (h₂ : T₂.IsSelfAdjoint)
+    (E : SpectralMeasure T₁ h₁) (Δ : ℝ) :
+    HasMassGap T₁ h₁ E Δ ↔
+      HasMassGap T₂ h₂ (spectralMeasure_param_decorative h₁ h₂ E) Δ :=
+  Iff.rfl
+
+/-- The same defect in the joint (4-momentum) wrapper. -/
+def jointSpectralMeasure_param_decorative {P Q : Fin 4 → UnboundedOperator H}
+    (hP : ∀ μ, (P μ).IsSelfAdjoint) (hQ : ∀ μ, (Q μ).IsSelfAdjoint) :
+    JointSpectralMeasure P hP ≃ JointSpectralMeasure Q hQ where
+  toFun E := ⟨E.pvm⟩
+  invFun E := ⟨E.pvm⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+end DecorativeParameterAudit
+
+assert_no_sorry spectralMeasure_param_decorative
+assert_no_sorry hasMassGap_param_decorative
+assert_no_sorry jointSpectralMeasure_param_decorative

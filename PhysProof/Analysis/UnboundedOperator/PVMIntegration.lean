@@ -4678,6 +4678,37 @@ theorem integralUnbounded_apply_eq_of_tendsto (E : ProjectionValuedMeasure H)
 
 end ProjectionValuedMeasure
 
+/-- **The spectral measure of a self-adjoint operator.**
+
+**AUDIT NOTE (session 739) — the operator parameters are decorative.**
+`T` and `hsa` occur in *no field type* of this structure. A
+`SpectralMeasure T hsa` value therefore constrains `T` not at all: it is
+the same data as a bare `ProjectionValuedMeasure H`, and transports freely
+between any two self-adjoint operators. Kernel-checked exhibits live in
+`PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean` §11
+(`spectralMeasure_param_decorative`, `hasMassGap_param_decorative` — the
+latter closes by `Iff.rfl`).
+
+Consequences, stated plainly so no reader has to rediscover them:
+* `HasMassGap T hsa E Δ` (below) reads only `E.pvm`, so it is a property of
+  the carried PVM, not of `T`'s spectrum.
+* `WightmanTheory.spectralMeasureH`'s docstring calls its value "the
+  spectral measure of the Hamiltonian P_0, obtained from the spectral
+  theorem". That is a claim about provenance which this type does not make.
+* `constructive_yang_mills_existence_axiom` therefore asserts the existence
+  of a Wightman theory carrying *some* PVM with a gap — weaker than the
+  Clay statement it is named for. Nothing false is proved (it is an axiom),
+  but discharging it as typed would not yield the Clay theorem.
+
+The honest fix is a `represents` field tying `pvm` to `T` (the pattern
+`BerryKeatingOperator` in `Targets/RiemannHypothesis.lean` already uses, and
+which `RepresentsC` in `ClampedIntegral.lean` supplies at operator grade).
+That is a level-2 change — it alters a public structure across the
+Wightman/Clay road — so it is recorded here and proposed, not executed
+unilaterally. Found by triaging the eleven carried findings of
+`scripts/detect-allsets-quantification.py`; missed by
+`detect-phantom-enforcement.py`, which classifies every `structure` as
+rigid by fiat and so never checks whether a parameter occurs in the fields. -/
 structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
   pvm : ProjectionValuedMeasure H
 
@@ -4710,6 +4741,14 @@ structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H]
       (fun n => Finset.sum (Finset.range n) (fun i => (proj (f i)).toClm x))
       Filter.atTop (nhds ((proj (⋃ i, f i)).toClm x))
 
+/-- **The joint spectral measure of four commuting self-adjoint operators.**
+
+**AUDIT NOTE (session 739).** Same decorative-parameter defect as
+`SpectralMeasure` above: `P` and `hsa` occur in no field type, so this is
+the same data as a bare `ProjectionValuedMeasure4 H` for every choice of
+`P`. Exhibit: `jointSpectralMeasure_param_decorative` in
+`SpectralGeneralCaseAudit.lean` §11. Same level-2 fix (add a `represents`
+field), same proposal. -/
 structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : Fin 4 → UnboundedOperator H)

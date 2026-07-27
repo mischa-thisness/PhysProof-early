@@ -64,9 +64,16 @@ Usage:
 Output:
   .allsets-quantification-report.json
 
+KNOWN vs TRIAGED vs NEW (session 739): the eleven findings of the s736 first
+run are now triaged, each with a recorded per-site disposition in
+`TRIAGED_S739`. They are deliberately NOT merged into `KNOWN_LEGACY` — that
+would make the report read "nothing new here" about sites whose disposition
+is a decision, not a fact about the disclosed root. With NEW at zero, the
+`--gate` flip that `prop-2026-07-24-001` asks for is now safe.
+
 NOT yet wired into Makefile / INTEGRITY_CHECKS — that wiring is a level-2
 proposal per AUTONOMY.md (new lifecycle-called script); this file is the
-standalone diagnostic. See proposal queue.
+standalone diagnostic. See proposal queue (prop-2026-07-24-001).
 """
 
 import argparse
@@ -100,7 +107,14 @@ KNOWN_LEGACY = {
     "ProjectionValuedMeasure4": (
         "PVMIntegration.lean sibling of the same shape (4-interval variant)"),
     "SpectralMeasure": (
-        "wrapper: field pvm : ProjectionValuedMeasure (one-hop transitive)"),
+        "wrapper: field pvm : ProjectionValuedMeasure (one-hop transitive). "
+        "s739 TRIAGE AMENDMENT: the all-sets inheritance is real but NOT the "
+        "binding defect here — this structure's operator parameters (T, hsa) "
+        "occur in NO field type, so migrating it to BorelPVM would fix the "
+        "set-quantification and leave a decorative parameter untouched. "
+        "Kernel-checked exhibit: spectralMeasure_param_decorative / "
+        "hasMassGap_param_decorative in SpectralGeneralCaseAudit.lean §11. "
+        "Level-2 fix: add a `represents` field tying pvm to T, THEN migrate."),
     "spectralPVM_exists_axiom": (
         "existence over the all-sets structure — not provable in ZFC as "
         "quantified, false under CH at continuous-spectrum instances "
@@ -136,6 +150,87 @@ KNOWN_LEGACY = {
     "nelson_analytic_vector_ess_self_adjoint_axiom": (
         "names the family via essential-self-adjointness plumbing; "
         "orthogonal to the set-quantification defect itself"),
+}
+
+# ── TRIAGED (session 739) ────────────────────────────────────────────────
+# The eleven NEW findings the s736 first run produced, carried untriaged
+# across s736-s738, each resolved to a per-site disposition. Kept in a
+# SEPARATE dict from KNOWN_LEGACY on purpose: these are not the disclosed
+# root family, they are downstream sites whose disposition was decided and
+# recorded. Merging them into KNOWN_LEGACY would have made the report read
+# "nothing new here" about eleven sites nobody had looked at — the
+# alarm-that-cannot-shut-up failure mode (hb-457 / s713 RSI audit).
+#
+# The triage verdict, in one line: **ten of the eleven are transitive
+# inheritance from the disclosed root, and for the two head wrappers the
+# all-sets diagnosis is REAL BUT NOT BINDING** — `SpectralMeasure` and
+# `JointSpectralMeasure` mention their operator parameters in no field
+# type, so migrating them to `BorelPVM` would fix the set-quantification
+# and leave the decorative parameter untouched. Kernel-checked exhibits:
+# `spectralMeasure_param_decorative` / `hasMassGap_param_decorative` /
+# `jointSpectralMeasure_param_decorative` in
+# PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean §11.
+TRIAGED_S739 = {
+    # -- structures (4) --
+    "JointSpectralMeasure": (
+        "TRANSITIVE + DECORATIVE-PARAM. Wraps ProjectionValuedMeasure4 "
+        "(the 4-interval sibling of the disclosed root). Its operator "
+        "parameters (P, hsa) occur in no field type — see "
+        "jointSpectralMeasure_param_decorative. Migration target: a Borel "
+        "4-dim PVM *plus* a represents-field; the set-quantification fix "
+        "alone does not close the site."),
+    "WightmanTheory": (
+        "TRANSITIVE (2 hops). Fields spectralMeasureH / jointSpectralMeasure "
+        "carry the wrappers above. No independent over-quantification in "
+        "the structure itself. Disposition: follows SpectralMeasure's fix; "
+        "the spectralMeasureH docstring's 'obtained from the spectral "
+        "theorem' claim is not made by the type and should be either "
+        "enforced or softened in the same change."),
+    "WickRotation": (
+        "TRANSITIVE (3 hops, via WightmanTheory). No independent defect. "
+        "Follows WightmanTheory."),
+    "BerryKeatingOperator": (
+        "TRANSITIVE (via SpectralMeasure) and DECISION-GATED: "
+        "prop-2026-07-23-002 already proposes retargeting its `represents` "
+        "field to RepresentsC. Note the contrast that makes the finding "
+        "sharp — BerryKeatingOperator DOES carry a represents field, so it "
+        "is the one site in this family that ties its PVM to its operator. "
+        "Disposition: no new action; the open proposal covers it."),
+    # -- axioms (7) --
+    "wightman_forward_tube_analyticity_axiom": (
+        "TRANSITIVE via WightmanTheory. Statement is about analytic "
+        "continuation of Wightman functions; the spectral typing enters "
+        "only through the bound theory. No independent defect."),
+    "wightman_reconstruction_antiunitary_axiom": (
+        "TRANSITIVE via WightmanTheory. Same disposition."),
+    "borchers_wightman_hk_net": (
+        "TRANSITIVE via WightmanTheory (HaagKastler bridge). Same."),
+    "borchers_wightman_hk_gap_transfer": (
+        "TRANSITIVE via WightmanTheory. Note: this one transfers a GAP "
+        "claim, so it inherits the decorative-parameter weakening as well "
+        "as the set-quantification — it transfers a property of a carried "
+        "PVM, not of an energy-momentum spectrum."),
+    "WickTwoPointCompatible.placeholder": (
+        "TRANSITIVE via WightmanTheory (frontier placeholder, Tier-4 "
+        "honest-opaque pattern). No independent defect."),
+    "mathlib_debt_spectralMeasure_vanishes_off_spectrum": (
+        "TRANSITIVE via SpectralMeasure. Its own statement is about "
+        "vanishing off the spectrum — which is exactly the tie the "
+        "decorative parameter fails to impose, so this axiom is currently "
+        "carrying by assumption what the type should carry by "
+        "construction. Disposition: revisit when SpectralMeasure gains a "
+        "represents field."),
+    "constructive_yang_mills_existence_axiom": (
+        "TRANSITIVE via WightmanTheory — and the site where the "
+        "decorative-parameter defect is most consequential. Its "
+        "conclusion `∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ` is, by "
+        "hasMassGap_param_decorative, a claim about whichever PVM the "
+        "theory happens to carry, NOT about the spectrum of "
+        "energyMomentumOp 0. Nothing false is proved (it is an axiom), but "
+        "the axiom is weaker than the Clay statement it is named for. "
+        "Disposition: level-2 — recorded in the audit module and proposed; "
+        "not executed unilaterally, since the fix changes a public "
+        "structure across the Wightman/Clay road."),
 }
 
 # ── Token patterns ───────────────────────────────────────────────────────
@@ -331,11 +426,14 @@ def main() -> int:
     def split(found: dict):
         known = {k: {**v, "note": KNOWN_LEGACY[k]}
                  for k, v in found.items() if k in KNOWN_LEGACY}
-        new = {k: v for k, v in found.items() if k not in KNOWN_LEGACY}
-        return known, new
+        triaged = {k: {**v, "note": TRIAGED_S739[k]}
+                   for k, v in found.items() if k in TRIAGED_S739}
+        new = {k: v for k, v in found.items()
+               if k not in KNOWN_LEGACY and k not in TRIAGED_S739}
+        return known, triaged, new
 
-    ks, ns = split(all_structs)
-    ka, na = split(all_axioms)
+    ks, ts, ns = split(all_structs)
+    ka, ta, na = split(all_axioms)
     detector_ok = "ProjectionValuedMeasure" in ks and \
         "spectralPVM_exists_axiom" in ka
 
@@ -344,8 +442,10 @@ def main() -> int:
         "positive_controls_present": detector_ok,
         "known_structures": ks, "new_structures": ns,
         "known_axioms": ka, "new_axioms": na,
+        "triaged_structures": ts, "triaged_axioms": ta,
         "summary": {
             "known": len(ks) + len(ka),
+            "triaged": len(ts) + len(ta),
             "new": len(ns) + len(na),
         },
     }
@@ -357,10 +457,14 @@ def main() -> int:
         print("ALL-SETS QUANTIFICATION LINT")
         print(f"  known (disclosed legacy family): {len(ks)} structures, "
               f"{len(ka)} axioms")
+        print(f"  triaged (s739, disposition recorded): {len(ts)} structures, "
+              f"{len(ta)} axioms")
         print(f"  NEW findings: {len(ns)} structures, {len(na)} axioms")
         if not detector_ok:
             print("  !! POSITIVE CONTROLS MISSING — detector broke, "
                   "do not trust the empty NEW list")
+        for k, v in {**ts, **ta}.items():
+            print(f"  [TRIAGED] {k}: {v['note'].split('.')[0]}.")
         for k, v in {**ns, **na}.items():
             print(f"  [NEW] {k} ({v['file']}): {v['reason']}")
         print(f"  Report: {REPORT.name}")
