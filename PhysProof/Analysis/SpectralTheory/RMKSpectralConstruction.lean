@@ -2628,6 +2628,142 @@ theorem dyadic_cell_disjoint (n : ℕ) {j k : ℤ} (h : j ≠ k) :
 
 end TieBrick
 
+section SymbolBorel
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.13 — The symbol pairing at full Borel grade (s743)
+
+§10.12 isolated the tie's remaining cost to one statement:
+`⟨g(T)x, E(S)y⟩ = ∫ g·1_S dμ_{x,y}` for arbitrary Borel `S`, where §10.11
+proved it only for closed bounded intervals. This is that extension — the
+third and last Dynkin induction of the arc.
+
+The λ-conditions are the same shape as §10.8's and use the same discipline
+(read each as a *dependency*, not a check):
+
+* complement — needs `E(Sᶜ) = I − E(S)` (§10.7) on the operator side and
+  `∫_S g + ∫_{Sᶜ} g = ∫ g` (`integral_add_compl`) on the integral side, the
+  latter requiring integrability of `g`, which is free: a bounded measurable
+  symbol against a finite measure;
+* countable union — needs strong σ-additivity of the projections (§10.9) on
+  the operator side and `hasSum_integral_iUnion` on the integral side. The two
+  are matched by *limits of the same partial sums* rather than by comparing
+  `tsum`s, which avoids having to produce summability on the operator side.
+
+With this, all three ingredients of the tie's decomposition (§10.11) are
+available at the grade the tie needs. What remains for Stage 1 is the dyadic
+bookkeeping itself: the `L²` algebra
+`Σ λ_k² μ(I_k) − 2 Σ λ_k ∫_{I_k} t dμ + ∫ t² dμ = ∫ (sₙ−t)² dμ ≤ 4⁻ⁿ‖x‖²`
+over the grid, and the tail `E([−n,n)) → I`. -/
+
+/-- A bounded measurable symbol is integrable against every diagonal measure
+(which is finite). -/
+theorem integrable_of_bdd {φ : ℝ → ℝ} (hm : Measurable φ) {C : ℝ}
+    (hb : ∀ t, ‖φ t‖ ≤ C) (v : H) : Integrable φ (diagMeasure T v) :=
+  Integrable.mono' (integrable_const C) hm.aestronglyMeasurable
+    (Filter.Eventually.of_forall hb)
+
+/-- `g · 1_S = S.indicator g` — the shape Mathlib's set-integral API wants. -/
+theorem symbol_mul_indicator (g : ℝ → ℝ) (S : Set ℝ) :
+    (fun t => g t * S.indicator (fun _ => (1 : ℝ)) t)
+      = S.indicator (fun t => g t) := by
+  ext t
+  by_cases h : t ∈ S <;>
+    simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+/-- The polarization of the four set-integrals of `g` over `S`. -/
+theorem formIntegralOf_symbol_setIntegral (g : ℝ → ℝ) {S : Set ℝ}
+    (hS : MeasurableSet S) (x y : H) :
+    formIntegralOf T (fun t => g t * S.indicator (fun _ => (1 : ℝ)) t) x y
+      = ((((∫ t in S, g t ∂(diagMeasure T (x + y))) -
+            ∫ t in S, g t ∂(diagMeasure T (x - y))) / 4 : ℝ) : ℂ)
+        + Complex.I *
+          ((((∫ t in S, g t ∂(diagMeasure T (x + (-Complex.I) • y))) -
+              ∫ t in S, g t ∂(diagMeasure T (x - (-Complex.I) • y))) / 4 : ℝ)) := by
+  simp only [formIntegralOf, symbol_mul_indicator, integral_indicator hS]
+
+/-- **§10.11 extended to all Borel sets** — the third and last Dynkin
+induction. For a fixed compactly supported symbol `g`, pairing `g(T)x`
+against `E(S)y` integrates `g` over `S`, for *every* Borel `S`. -/
+theorem inner_cfc_specProj_borel (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤ 1)
+    {S : Set ℝ} (hS : MeasurableSet S) :
+    ∀ x y : H, @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) ((specProj T S) y)
+      = formIntegralOf T
+          (fun t => g t * S.indicator (fun _ => (1 : ℝ)) t) x y := by
+  have hint : ∀ v : H, Integrable (fun t => g t) (diagMeasure T v) :=
+    fun v => integrable_of_bdd T g.continuous.measurable hg v
+  refine MeasurableSpace.induction_on_inter
+    (C := fun S _ => ∀ x y : H,
+      @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) ((specProj T S) y)
+        = formIntegralOf T
+            (fun t => g t * S.indicator (fun _ => (1 : ℝ)) t) x y)
+    borelIcc_eq isPiSystem_Icc' ?_ ?_ ?_ ?_ S hS
+  · intro x y
+    simp [specProj_empty, formIntegralOf]
+  · rintro t ⟨l, u, _, rfl⟩ x y
+    exact inner_cfc_specProj_symbol T g hg l u x y
+  · -- complement
+    intro t htm ih x y
+    have hfull : @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) y
+        = formIntegralOf T (fun s => g s) x y := by
+      rw [formIntegralOf_coe, formIntegral_eq_inner]
+      exact ((T.cfcApply ⇑g).self_adjoint x y)
+    have hsplit : ∀ v : H,
+        (∫ s in t, g s ∂(diagMeasure T v))
+          + (∫ s in tᶜ, g s ∂(diagMeasure T v))
+        = ∫ s, g s ∂(diagMeasure T v) := by
+      intro v
+      rw [← integral_add_compl htm (hint v)]
+    rw [specProj_compl T htm]
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
+      inner_sub_right]
+    rw [hfull, ih x y]
+    rw [formIntegralOf_symbol_setIntegral T ⇑g htm,
+      formIntegralOf_symbol_setIntegral T ⇑g htm.compl]
+    simp only [formIntegralOf]
+    have e1 := hsplit (x + y)
+    have e2 := hsplit (x - y)
+    have e3 := hsplit (x + (-Complex.I) • y)
+    have e4 := hsplit (x - (-Complex.I) • y)
+    push_cast
+    rw [← e1, ← e2, ← e3, ← e4]
+    push_cast
+    ring
+  · -- countable disjoint union
+    intro f hfd hfm ih x y
+    have hstrong := specProj_iUnion_disjoint T hfm hfd y
+    have hL : Filter.Tendsto (fun n => ∑ i ∈ Finset.range n,
+        @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) ((specProj T (f i)) y))
+        Filter.atTop
+        (nhds (@inner ℂ H _ ((T.cfcApply ⇑g).toClm x)
+          ((specProj T (⋃ i, f i)) y))) := by
+      have := ((innerSL ℂ ((T.cfcApply ⇑g).toClm x)).continuous.tendsto
+        ((specProj T (⋃ i, f i)) y)).comp hstrong
+      simpa only [Function.comp_def, innerSL_apply, map_sum] using this
+    have hsum : ∀ v : H, HasSum (fun i => ∫ s in f i, g s ∂(diagMeasure T v))
+        (∫ s in ⋃ i, f i, g s ∂(diagMeasure T v)) := by
+      intro v
+      exact hasSum_integral_iUnion hfm hfd ((hint v).integrableOn)
+    have hRsum : HasSum (fun i => formIntegralOf T
+        (fun s => g s * (f i).indicator (fun _ => (1 : ℝ)) s) x y)
+        (formIntegralOf T
+          (fun s => g s * (⋃ i, f i).indicator (fun _ => (1 : ℝ)) s) x y) := by
+      have h1 := (((hsum (x + y)).sub (hsum (x - y))).div_const 4)
+      have h2 := (((hsum (x + (-Complex.I) • y)).sub
+        (hsum (x - (-Complex.I) • y))).div_const 4)
+      have hc1 := (Complex.ofRealCLM.hasSum h1)
+      have hc2 := (Complex.ofRealCLM.hasSum h2)
+      have := hc1.add (hc2.mul_left Complex.I)
+      simpa only [formIntegralOf_symbol_setIntegral T ⇑g (hfm _),
+        formIntegralOf_symbol_setIntegral T ⇑g (MeasurableSet.iUnion hfm),
+        Complex.ofRealCLM_apply] using this
+    have hR := hRsum.tendsto_sum_nat
+    simp only [ih _ x y] at hL
+    exact tendsto_nhds_unique hL hR
+
+end SymbolBorel
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -2799,3 +2935,6 @@ assert_no_sorry PhysProof.RMKSpectral.spectralBorelPVM
 assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_symbol
 assert_no_sorry PhysProof.RMKSpectral.norm_T_sq_eq_integral
 assert_no_sorry PhysProof.RMKSpectral.dyadic_cell_disjoint
+assert_no_sorry PhysProof.RMKSpectral.integrable_of_bdd
+assert_no_sorry PhysProof.RMKSpectral.formIntegralOf_symbol_setIntegral
+assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_borel
