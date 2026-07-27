@@ -165,6 +165,7 @@ def cmd_log(args: argparse.Namespace) -> int:
     metric = args.metric
     registered = metric in METRICS
     direction = args.direction or (METRICS[metric][1] if registered else "lower")
+    unstated_direction = args.direction is None and not registered
 
     if args.baseline is not None:
         baseline: Optional[float] = args.baseline
@@ -203,6 +204,17 @@ def cmd_log(args: argparse.Namespace) -> int:
     print(f"logged {entry['id']}: '{entry['change']}'")
     print(f"  metric={metric} ({auto}, {direction} is better)  baseline={baseline}  "
           f"horizon={args.horizon} sessions (recheck at s{(session or 0) + args.horizon})")
+    if unstated_direction:
+        # s746: three experiments (pexp-705-01, pexp-707-01, pexp-742-01) were
+        # logged without --direction on a metric whose polarity is HIGHER, and
+        # the silent "lower" default made a successful outcome read as
+        # "regressed". Silence at log time is what let that through; say it out
+        # loud instead of defaulting quietly.
+        print(f"  ** direction NOT stated and '{metric}' has no built-in reader — "
+              f"assuming LOWER is better.", file=sys.stderr)
+        print(f"  ** if a HIGHER reading of '{metric}' is the success case, "
+              f"re-log with --direction higher (a wrong direction inverts the "
+              f"verdict silently at measure time).", file=sys.stderr)
     return 0
 
 
