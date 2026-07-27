@@ -133,8 +133,6 @@ PAPER: Doplicher, Haag & Roberts 1971
 
 PAPER: Borchers 1962
   url: https://doi.org/10.1007/BF02731446
-  doi: 10.1007/bf02733211
-  cited_by: 2
   "On the structure of the algebra of field operators — Wightman to Haag-Kastler construction"
 
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That

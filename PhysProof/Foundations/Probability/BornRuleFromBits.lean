@@ -137,10 +137,6 @@ import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 /- REFERENCES
 PAPER: Born 1926
   url: https://doi.org/10.1007/BF01397477
-  doi: 10.1093/ww/9780199540884.013.38853
-  arxiv: 2502.08545v3
-  abstract: Details of the contents and the formulations of the Born rule changed considerably from its inception by Born in 1926 to the present day. This paper traces the early history of the Born rule 100 years ago, its generalization (essential for today's...
-  open_access: https://arxiv.org/pdf/2502.08545v3
   "Zur Quantenmechanik der Stossvorgaenge. Z. Phys. 37: 863-867. Original statement of the Born rule: p = |<phi|psi>|^2."
 
 PAPER: Zurek 2005
@@ -153,10 +149,6 @@ PAPER: Zurek 2005
 
 PAPER: Deutsch 1999
   url: https://doi.org/10.1098/rspa.1999.0443
-  doi: 10.37307/j.2194-1823.1999.20.06
-  arxiv: astro-ph/9810202v1
-  abstract: Four high-latitude slow variable stars have been noted by Meinunger (1972) as "nicht rote" ("not red") objects and thus curious. We have previously reported (Margon & Deutsch 1997) that one of these objects, CC Boo, is in fact a QSO. Here we prese...
-  open_access: https://doi.org/10.1086/316297
   "Quantum Theory of Probability and Decisions. Proc. R. Soc. A 455: 3129-3137. Decision-theoretic derivation of Born rule in many-worlds."
 
 TEXTBOOK: Wallace, The Emergent Multiverse (2012)

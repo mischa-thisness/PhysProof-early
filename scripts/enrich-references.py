@@ -13,10 +13,26 @@ Usage:
     python3 scripts/enrich-references.py --dry-run        # Parse only, no API calls
     python3 scripts/enrich-references.py --stats          # Show enrichment stats
     python3 scripts/enrich-references.py --force          # Re-enrich everything
+
+Title-check guard (session 738):
+    python3 scripts/enrich-references.py --self-test      # pin the guard (exit 0/2)
+    python3 scripts/enrich-references.py --audit-untitled # OFFLINE blast-radius list
+    python3 scripts/enrich-references.py --audit-untitled --verify-suspects
+                                                          # resolve each against Crossref
+    python3 scripts/enrich-references.py --audit-untitled --verify-suspects --strip-bad
+                                                          # delete the false enrichment
+
+A text search may only be accepted when the citation's title claim genuinely
+overlaps the candidate's title (symmetric Dice >= 0.60 over content words, with
+author surnames excluded from BOTH sides, and >= 2 shared tokens). Author
+agreement can only REORDER candidates that already passed; it can never admit
+one. See the TITLE-CHECK GUARD note above _best_match for the two live false
+matches this prevents.
 """
 
 import argparse
 import json
+import pathlib
 import os
 import re
 import sys
@@ -29,6 +45,9 @@ from importlib import import_module
 
 LEAN_DIR = "PhysProof"
 SORRY_DB = ".sorry-db"
+TITLE_GUARD_REPORT = ".enrich-title-guard.json"
+UNTITLED_AUDIT_REPORT = ".enrich-untitled-audit.json"
+SUSPECT_VERIFY_REPORT = ".enrich-suspect-verify.json"
 
 # ── Citation Parsing ──────────────────────────────────────────
 
@@ -381,33 +400,187 @@ def _merge_arxiv(result, paper):
         result['year'] = int(pub[:4]) if len(pub) >= 4 else None
 
 
+# ── Title-check guard (session 738) ───────────────────────────
+#
+# WHY THIS EXISTS. The pre-s738 `_best_match` scored a candidate by
+# word-overlap against the WHOLE citation string and then added a flat +0.3
+# for any author-surname hit, accepting anything above 0.20. Two consequences,
+# both observed live in PhysProof/Targets/NeuralVerification.lean:
+#
+#   1. The author bonus alone (0.30) cleared the threshold (0.20), so a match
+#      with ZERO title overlap could be accepted. The citation
+#      "Cybenko (1989); Hornik (1991); George et al. (2026), App. E" was
+#      enriched with doi:10.1109/msmc.2016.2520069 — an IEEE SMC *Magazine*
+#      masthead item titled "Transactions on Computational Social Systems
+#      Editor George Cybenko Meet Our Volunteers". It matched on the surname.
+#
+#   2. Scoring against the whole citation let two generic keywords carry a
+#      match. "Reed & Simon Vol. IV, perturbation theory for eigenvalues" was
+#      enriched with doi:10.1016/s0001-8708(71)80005-1 — "Determination of
+#      eigenvalues by divergent perturbation series", Adv. Math. 1971. Overlap
+#      {eigenvalues, perturbation} / 7 words = 0.29 > 0.20.
+#
+# THE GUARD. A text search may only be accepted when the citation makes an
+# explicit TITLE claim — a quoted span — and that claimed title shares enough
+# content words with the candidate's title. Author surnames are excluded from
+# the overlap computation (a surname appearing in a title is the false-match
+# signal, not evidence). The author bonus can now only REORDER candidates that
+# already passed the gate; it can never admit one.
+#
+# A citation with no quoted title (a LABEL like "Reed & Simon Vol. IV" or
+# "Kato, Perturbation Theory for Linear Operators, Ch. II") is rejected
+# outright and logged. Such entries can still be enriched by an explicit
+# DOI/arXiv id already present in the entry — Strategies 1 and 2 in
+# `research_citation` are authoritative lookups, not searches, and the guard
+# does not touch them.
+
+TITLE_QUOTE_RES = [
+    re.compile(r'"([^"]{8,})"'),
+    re.compile(r'[“]([^”]{8,})[”]'),
+    re.compile(r'\*([^*]{8,})\*'),
+]
+
+# Words that carry no discriminating power in a title comparison.
+TITLE_STOPWORDS = {
+    'the', 'and', 'for', 'with', 'from', 'into', 'onto', 'over', 'under',
+    'that', 'this', 'these', 'those', 'their', 'its', 'via', 'per', 'not',
+    'are', 'was', 'were', 'been', 'being', 'has', 'have', 'had', 'can',
+    'new', 'some', 'any', 'all', 'about', 'toward', 'towards', 'between',
+    'vol', 'volume', 'chapter', 'section', 'appendix', 'app', 'part',
+    'preprint', 'arxiv', 'doi', 'http', 'https', 'pages', 'edition',
+}
+
+MIN_TITLE_TOKENS = 2      # absolute floor on shared content words
+MIN_TITLE_DICE = 0.60     # SYMMETRIC overlap: 2|A∩B| / (|A|+|B|)
+#
+# Why Dice and not "shared / claimed": a one-directional fraction still admits
+# the Reed & Simon false match. The citation
+# "Reed & Simon Vol. IV, perturbation theory for eigenvalues" names a TOPIC,
+# not a title; its content tokens {perturbation, theory, eigenvalues} are 2/3
+# covered by "Determination of eigenvalues by divergent perturbation series"
+# — 0.67, which clears any one-sided floor. But the candidate's own title has
+# five content tokens, so Dice = 2·2/(3+5) = 0.50 and it fails.
+# Genuine book citations survive comfortably: "Knapp, Lie Groups Beyond an
+# Introduction" vs the real title scores 1.00; "Wilson, Confinement of quarks,
+# Phys. Rev. D 10 (1974)" vs "Confinement of quarks" scores 0.67.
+
+# Trailing locators that are not part of a title and must not inflate the
+# denominator: "Ch. VI", "Thm IV.8", "§5.1", "Cor. 3.47", "App. E", ...
+LOCATOR_RE = re.compile(
+    r'[,;]?\s*(?:Ch\.|Chap\.|Chapter|Thm|Theorem|Prop\.|Proposition|Lemma|'
+    r'Cor\.|Corollary|Sec\.|Section|App\.|Appendix|Part|§)\s*[\w\d\.\-]*\s*$',
+    re.I)
+
+# Rejections recorded for the audit report. Each is
+# (citation_text, candidate_title, reason, frac, n_shared).
+TITLE_GUARD_REJECTIONS = []
+
+
+def extract_claimed_title(citation_text):
+    """The title the citation asserts: a quoted span if present, else the
+    citation with URLs, identifiers, years and trailing locators stripped.
+
+    Most legitimate entries in this repository are book citations that state
+    the title unquoted ("Knapp, Lie Groups Beyond an Introduction"), so
+    demanding quotes would block enrichment that currently works correctly.
+    What matters is that SOMETHING title-shaped is compared — author surnames
+    are removed downstream, so a citation that is only names and locators
+    reduces to nothing and is rejected on the token floor.
+    """
+    for rx in TITLE_QUOTE_RES:
+        m = rx.search(citation_text)
+        if m:
+            t = m.group(1).strip()
+            if _title_tokens(t):
+                return t
+    t = citation_text
+    t = MARKDOWN_LINK_RE.sub(r'\1', t)
+    t = URL_RE.sub('', t)
+    t = re.sub(r'arXiv:\S+', '', t, flags=re.I)
+    t = re.sub(r'doi:\s*\S+', '', t, flags=re.I)
+    t = re.sub(r'\(?\b(1[6-9]|20)\d{2}\b\)?', '', t)      # years
+    t = re.sub(r'\b\d+(?:st|nd|rd|th)\s+ed\.?\b', '', t, flags=re.I)
+    prev = None
+    while prev != t:                                       # nested locators
+        prev = t
+        t = LOCATOR_RE.sub('', t).strip(' ,;.')
+    t = re.sub(r'\s+', ' ', t).strip(' ,;.')
+    return t or None
+
+
+def _title_tokens(text, drop=()):
+    """Content words of a title: >=3 chars, not a stopword, not a bare year."""
+    words = re.findall(r"[a-z][a-z0-9'\-]{2,}", (text or '').lower())
+    drop_l = {d.lower() for d in drop}
+    return {w for w in words if w not in TITLE_STOPWORDS and w not in drop_l}
+
+
+def _author_surnames(result):
+    """Surnames from a candidate record, for exclusion from title overlap."""
+    names = set()
+    for a in result.get('authors', []) or []:
+        name = a.get('name', a) if isinstance(a, dict) else a
+        if isinstance(name, str) and name.strip():
+            parts = [p for p in re.split(r'[\s,]+', name.strip()) if p]
+            if parts:
+                names.add(parts[-1].lower())
+    return names
+
+
+def title_match_score(claimed_title, candidate, drop_surnames=True):
+    """(passes, dice, n_shared) for a claimed title vs a candidate record.
+
+    Author surnames are removed from BOTH sides: a surname appearing in a
+    candidate's title is the false-match signal, not evidence for the match.
+    """
+    cand_title = candidate.get('title') or ''
+    if not cand_title:
+        return False, 0.0, 0
+    drop = _author_surnames(candidate) if drop_surnames else set()
+    claimed = _title_tokens(claimed_title, drop=drop)
+    cand = _title_tokens(cand_title, drop=drop)
+    if not claimed or not cand:
+        return False, 0.0, 0
+    shared = claimed & cand
+    dice = 2 * len(shared) / (len(claimed) + len(cand))
+    ok = len(shared) >= MIN_TITLE_TOKENS and dice >= MIN_TITLE_DICE
+    return ok, dice, len(shared)
+
+
 def _best_match(results, citation_text):
-    """Pick the best matching result by title similarity."""
-    citation_lower = citation_text.lower()
-    best = None
-    best_score = 0
+    """Pick the best matching result, gated on genuine title overlap.
+
+    Returns None (and records a rejection) when the citation asserts no title,
+    or when no candidate's title overlaps the claimed one enough. See the
+    TITLE-CHECK GUARD note above for the two live false matches this prevents.
+    """
+    claimed = extract_claimed_title(citation_text)
+    if not claimed:
+        TITLE_GUARD_REJECTIONS.append(
+            (citation_text, results[0].get('title') if results else None,
+             'no-title-claim', 0.0, 0))
+        return None
+
+    best, best_score, near_miss = None, 0.0, (None, 0.0, 0)
     for r in results:
-        title = (r.get('title') or '').lower()
-        if not title:
+        ok, frac, n = title_match_score(claimed, r)
+        if frac > near_miss[1]:
+            near_miss = (r.get('title'), frac, n)
+        if not ok:
             continue
-        # Simple word overlap score
-        citation_words = set(re.findall(r'\w{3,}', citation_lower))
-        title_words = set(re.findall(r'\w{3,}', title))
-        if not citation_words:
-            continue
-        overlap = len(citation_words & title_words)
-        score = overlap / max(len(citation_words), 1)
-        # Bonus for author name match
-        authors = r.get('authors', [])
-        for a in authors:
-            name = a.get('name', a) if isinstance(a, dict) else a
-            if isinstance(name, str) and any(w in citation_lower for w in name.lower().split()[-1:]):
-                score += 0.3
-                break
+        # Author agreement REORDERS passing candidates. It cannot admit one.
+        score = frac
+        citation_lower = citation_text.lower()
+        if any(s in citation_lower for s in _author_surnames(r)):
+            score += 0.15
         if score > best_score:
-            best_score = score
-            best = r
-    return best if best_score > 0.2 else None
+            best_score, best = score, r
+
+    if best is None:
+        TITLE_GUARD_REJECTIONS.append(
+            (citation_text, near_miss[0], 'title-overlap-below-threshold',
+             near_miss[1], near_miss[2]))
+    return best
 
 
 # ── Write-Back to Lean Files ─────────────────────────────────
@@ -580,7 +753,21 @@ def main():
     parser.add_argument('--stats', action='store_true', help='Show enrichment stats')
     parser.add_argument('--force', action='store_true', help='Re-enrich already enriched entries')
     parser.add_argument('--verbose', '-v', action='store_true', help='Verbose output')
+    parser.add_argument('--audit-untitled', action='store_true',
+                        help='OFFLINE: list enriched entries whose citation asserts no quoted title '
+                             '(blast radius of the pre-s738 ungated matcher)')
+    parser.add_argument('--verify-suspects', action='store_true',
+                        help='With --audit-untitled: resolve each suspect identifier and\n'
+                             'compare the real work to the citation (network)')
+    parser.add_argument('--strip-bad', action='store_true',
+                        help='With --audit-untitled --verify-suspects: delete identifier lines\n'
+                             'judged CONFIRMED-BAD or LIKELY-BAD (citation text preserved)')
+    parser.add_argument('--self-test', action='store_true',
+                        help='Run the title-check guard self-test (exit 0/2)')
     args = parser.parse_args()
+
+    if args.self_test:
+        sys.exit(_self_test())
 
     # Gather all citations
     print("Gathering citations from 3 sources...")
@@ -590,6 +777,15 @@ def main():
     total_entries = sum(len(v) for v in all_citations.values())
     enriched_count = sum(1 for entries in all_citations.values() for e in entries if is_enriched(e))
     unenriched_count = total_entries - enriched_count
+
+    if args.audit_untitled:
+        suspects = audit_untitled_enrichments(all_citations)
+        if args.verify_suspects:
+            print('\nResolving suspect identifiers against Crossref...')
+            rows = verify_suspects(suspects, limit=args.limit)
+            if args.strip_bad:
+                strip_bad_identifiers(rows, dry_run=args.dry_run)
+        return
 
     if args.stats:
         print(f"\nEnrichment Stats:")
@@ -709,6 +905,324 @@ def main():
                     print(f"  Updated: {filepath}")
 
     print(f"\nDone: researched {researched}, updated {updated_files} files, skipped {skipped} already-enriched")
+    report_title_guard_rejections(verbose=args.verbose)
+
+
+def report_title_guard_rejections(verbose=False):
+    """Print (and persist) what the title-check guard refused to graft."""
+    if not TITLE_GUARD_REJECTIONS:
+        print("title-guard: no rejections")
+        return
+    untitled = [r for r in TITLE_GUARD_REJECTIONS if r[2] == 'no-title-claim']
+    weak = [r for r in TITLE_GUARD_REJECTIONS if r[2] == 'title-overlap-below-threshold']
+    print(f"\ntitle-guard: REJECTED {len(TITLE_GUARD_REJECTIONS)} search match(es) "
+          f"({len(untitled)} with no title claim at all, {len(weak)} below the "
+          f"{MIN_TITLE_DICE:.2f} Dice / {MIN_TITLE_TOKENS}-token floor)")
+    print("  These are NOT failures — each is an identifier that would previously")
+    print("  have been grafted onto a citation it does not belong to.")
+    show = TITLE_GUARD_REJECTIONS if verbose else TITLE_GUARD_REJECTIONS[:10]
+    for cite, cand, reason, frac, n in show:
+        print(f"    [{reason}] {cite[:72]}")
+        if cand:
+            print(f"        best candidate: {str(cand)[:72]} (Dice {frac:.2f}, {n} shared)")
+    if not verbose and len(TITLE_GUARD_REJECTIONS) > 10:
+        print(f"    … +{len(TITLE_GUARD_REJECTIONS) - 10} more (-v for all)")
+    try:
+        with open(TITLE_GUARD_REPORT, 'w') as fh:
+            json.dump({
+                'generated': datetime.now().isoformat(timespec='seconds'),
+                'min_title_dice': MIN_TITLE_DICE,
+                'min_title_tokens': MIN_TITLE_TOKENS,
+                'rejections': [
+                    {'citation': c, 'candidate_title': t, 'reason': r,
+                     'overlap_dice': f, 'shared_tokens': n}
+                    for c, t, r, f, n in TITLE_GUARD_REJECTIONS
+                ],
+            }, fh, indent=2)
+        print(f"  → wrote {TITLE_GUARD_REPORT}")
+    except OSError as e:
+        print(f"  (could not write {TITLE_GUARD_REPORT}: {e})", file=sys.stderr)
+
+
+def audit_untitled_enrichments(all_citations):
+    """OFFLINE blast-radius audit for the pre-s738 matcher. No network calls.
+
+    An entry is a SUSPECT when it carries a `doi:`/`arxiv:` but its citation
+    reduces to fewer than MIN_TITLE_TOKENS content words once URLs, years and
+    trailing locators are stripped. Such a citation cannot pass the new gate
+    against ANY candidate, so its identifier was either hand-written or grafted
+    by the old ungated matcher — and every instance found by hand in session
+    738 was the latter.
+
+    This deliberately does NOT flag ordinary book citations ("Knapp, Lie Groups
+    Beyond an Introduction"), which state a real title without quotes and
+    enrich correctly.
+    """
+    suspects = []
+    for filepath in sorted(all_citations):
+        for e in all_citations[filepath]:
+            cite = e.get('citation', '')
+            ident = e.get('doi') or e.get('arxiv')
+            if not ident:
+                continue
+            claimed = extract_claimed_title(cite)
+            toks = _title_tokens(claimed or '')
+            if len(toks) >= MIN_TITLE_TOKENS:
+                continue
+            suspects.append((filepath, cite, ident, sorted(toks)))
+
+    print("\nUntitled-enrichment audit (offline, no API calls)")
+    print(f"  entries whose citation cannot support ANY title match, yet carry "
+          f"an identifier: {len(suspects)}")
+    print("  Each is a probable mis-graft from the pre-s738 matcher. Verify by")
+    print("  resolving the identifier and comparing the real title to the citation.")
+    by_file = {}
+    for fp, cite, ident, toks in suspects:
+        by_file.setdefault(fp, []).append((cite, ident, toks))
+    for fp in sorted(by_file, key=lambda f: (-len(by_file[f]), f)):
+        print(f"\n  {fp}  ({len(by_file[fp])})")
+        for cite, ident, toks in by_file[fp]:
+            print(f"    {ident}")
+            print(f"      \u2190 {cite[:88]}")
+            print(f"        title tokens: {toks or '(none)'}")
+    try:
+        with open(UNTITLED_AUDIT_REPORT, 'w') as fh:
+            json.dump({
+                'generated': datetime.now().isoformat(timespec='seconds'),
+                'min_title_tokens': MIN_TITLE_TOKENS,
+                'count': len(suspects),
+                'suspects': [{'file': f, 'citation': c, 'identifier': i,
+                              'title_tokens': tk}
+                             for f, c, i, tk in suspects],
+            }, fh, indent=2)
+        print(f"\n  \u2192 wrote {UNTITLED_AUDIT_REPORT}")
+    except OSError as e:
+        print(f"  (could not write {UNTITLED_AUDIT_REPORT}: {e})", file=sys.stderr)
+    return suspects
+
+
+def verify_suspects(suspects, limit=None, sleep_s=0.25):
+    """Resolve each suspect identifier and compare the REAL title to the citation.
+
+    Turns suspicion into evidence. A suspect citation is surname + year, so the
+    check is: does the resolved work's author list contain the surname, and does
+    its year match? Neither is conclusive alone; both failing is damning.
+
+    Verdicts: CONFIRMED-BAD (surname absent AND year mismatched),
+              LIKELY-BAD    (surname absent, year unknown/matched),
+              PLAUSIBLE     (surname present),
+              UNRESOLVED    (identifier does not resolve).
+    """
+    import time
+    import urllib.request
+    import urllib.error
+
+    def crossref(doi):
+        url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='')}"
+        req = urllib.request.Request(
+            url, headers={'User-Agent': 'PhysProof-citation-audit/1.0 (mailto:noreply@thisness.us)'})
+        with urllib.request.urlopen(req, timeout=20) as fh:
+            return json.load(fh)['message']
+
+    import urllib.parse
+    rows = []
+    items = suspects[:limit] if limit else suspects
+    for i, (fp, cite, ident, toks) in enumerate(items, 1):
+        surname = (toks[0] if toks else '').lower()
+        year = None
+        ym = re.search(r'\b(1[6-9]\d{2}|20\d{2})\b', cite)
+        if ym:
+            year = int(ym.group(1))
+        title = real_year = None
+        authors = []
+        verdict = 'UNRESOLVED'
+        if ident.startswith('10.'):
+            try:
+                msg = crossref(ident)
+                title = (msg.get('title') or [''])[0]
+                dp = (msg.get('issued', {}).get('date-parts') or [[None]])[0]
+                real_year = dp[0] if dp else None
+                authors = [(a.get('family') or a.get('name') or '').lower()
+                           for a in (msg.get('author') or [])]
+                name_hit = any(surname and surname in a for a in authors)
+                year_hit = (year is not None and real_year is not None
+                            and abs(int(real_year) - year) <= 1)
+                if name_hit:
+                    verdict = 'PLAUSIBLE'
+                elif year is not None and real_year is not None and not year_hit:
+                    verdict = 'CONFIRMED-BAD'
+                else:
+                    verdict = 'LIKELY-BAD'
+            except (urllib.error.HTTPError, urllib.error.URLError,
+                    KeyError, ValueError, TimeoutError):
+                verdict = 'UNRESOLVED'
+        rows.append({'file': fp, 'citation': cite, 'identifier': ident,
+                     'claimed_surname': surname, 'claimed_year': year,
+                     'resolved_title': title, 'resolved_year': real_year,
+                     'resolved_authors': authors[:6], 'verdict': verdict})
+        print(f"  [{i}/{len(items)}] {verdict:14s} {ident}")
+        print(f"        cite: {cite[:70]}")
+        if title:
+            print(f"        real: {title[:70]} ({real_year})")
+        time.sleep(sleep_s)
+
+    counts = {}
+    for r in rows:
+        counts[r['verdict']] = counts.get(r['verdict'], 0) + 1
+    print("\n  verdicts: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+    try:
+        with open(SUSPECT_VERIFY_REPORT, 'w') as fh:
+            json.dump({'generated': datetime.now().isoformat(timespec='seconds'),
+                       'counts': counts, 'rows': rows}, fh, indent=2)
+        print(f"  \u2192 wrote {SUSPECT_VERIFY_REPORT}")
+    except OSError as e:
+        print(f"  (could not write {SUSPECT_VERIFY_REPORT}: {e})", file=sys.stderr)
+    return rows
+
+
+def strip_bad_identifiers(verify_rows, dry_run=False):
+    """Remove FALSE ENRICHMENT from entries the verifier judged bad.
+
+    A wrong DOI is worse than no DOI: it is an affirmative false claim that
+    resolves, so a reader who follows it lands on a real document and has no
+    reason to doubt it. The same goes for the fields that arrived in the same
+    merge — a bad match contributes its abstract, its arXiv id, its open-access
+    link and its citation count together. The audit found `Deutsch 1999`
+    carrying an abstract about "four high-latitude slow variable stars".
+
+    Scoped per ENTRY: for a bad entry we drop `doi:`, `arxiv:`, `abstract:`,
+    `open_access:` and `cited_by:`, and drop `url:` only when it embeds the bad
+    identifier (a hand-written url is usually the correct one). The citation
+    line and the trailing quoted description are never touched.
+
+    PLAUSIBLE rows are left alone even though some are certainly wrong (the
+    audit found "Wilson 1974" pointing at *Engineering Hydrology* — right
+    surname, right year, wrong Wilson). Those need a human eye; this function
+    only acts where the evidence is unambiguous.
+    """
+    DROP_KEYS = ('doi:', 'arxiv:', 'abstract:', 'open_access:', 'cited_by:')
+    bad = [r for r in verify_rows if r['verdict'] in ('CONFIRMED-BAD', 'LIKELY-BAD')]
+    by_file = {}
+    for r in bad:
+        by_file.setdefault(r['file'], []).append(r)
+
+    removed, touched, entries_cleaned = 0, 0, 0
+    for fp, rows in sorted(by_file.items()):
+        try:
+            text = pathlib.Path(fp).read_text()
+        except OSError:
+            continue
+        lines = text.split('\n')
+        cites = {r['citation'].strip() for r in rows}
+        idents = {r['identifier'].lower() for r in rows}
+        out, i, changed = [], 0, False
+        while i < len(lines):
+            line = lines[i]
+            m = ENTRY_START_RE.match(line.strip())
+            if not m or m.group(2).strip() not in cites:
+                out.append(line)
+                i += 1
+                continue
+            # Inside a bad entry: copy the header, filter its enrichment lines.
+            out.append(line)
+            i += 1
+            entries_cleaned += 1
+            while i < len(lines):
+                s = lines[i].strip()
+                if ENTRY_START_RE.match(s) or s.startswith('-/') or not s:
+                    break
+                key_hit = any(s.lower().startswith(k) for k in DROP_KEYS)
+                url_hit = (s.lower().startswith('url:')
+                           and any(d in s.lower() for d in idents))
+                if key_hit or url_hit:
+                    removed += 1
+                    changed = True
+                    i += 1
+                    continue
+                out.append(lines[i])
+                i += 1
+        if changed:
+            touched += 1
+            if not dry_run:
+                pathlib.Path(fp).write_text('\n'.join(out))
+    verb = 'would remove' if dry_run else 'removed'
+    print(f"\nstrip-bad: {verb} {removed} false-enrichment line(s) from "
+          f"{entries_cleaned} entries across {touched} file(s) "
+          f"({len(bad)} bad entries; PLAUSIBLE/UNRESOLVED left untouched)")
+    return removed, touched
+
+
+def _self_test():
+    """Pin the guard on the s738 false matches AND on legitimate enrichments.
+
+    A guard that only rejects is not a guard, it is a switch. Cases 3-6 exist
+    so that tightening the gate cannot silently break book enrichment, which
+    is the majority of this repository's references and currently works.
+    """
+    failures = []
+
+    def check(name, cond):
+        if not cond:
+            failures.append(name)
+
+    masthead = {'title': 'Transactions on Computational Social Systems Editor '
+                         'George Cybenko Meet Our Volunteers',
+                'authors': [{'name': 'George Cybenko'}]}
+    cybenko = {'title': 'Approximation by superpositions of a sigmoidal function',
+               'authors': [{'name': 'George Cybenko'}]}
+    advmath = {'title': 'Determination of eigenvalues by divergent perturbation series',
+               'authors': [{'name': 'Barry Simon'}]}
+    knapp = {'title': 'Lie Groups Beyond an Introduction',
+             'authors': [{'name': 'Anthony W. Knapp'}]}
+    wilson = {'title': 'Confinement of quarks',
+              'authors': [{'name': 'Kenneth G. Wilson'}]}
+    golub = {'title': 'Matrix Computations',
+             'authors': [{'name': 'Gene H. Golub'}, {'name': 'Charles F. Van Loan'}]}
+
+    def m(cands, cite):
+        TITLE_GUARD_REJECTIONS.clear()
+        return _best_match(cands, cite)
+
+    # ── must REJECT (the live s738 mis-grafts) ──────────────────
+    check('surname-only match rejected',
+          m([masthead], 'Cybenko (1989); Hornik (1991); George et al. (2026), App. E') is None)
+    check('topic-keyword match rejected',
+          m([advmath], 'Reed & Simon Vol. IV, perturbation theory for eigenvalues') is None)
+    check('bare locator citation rejected',
+          m([{'title': 'Some Appendix', 'authors': []}], 'George et al. (2026), Appendix E') is None)
+    check('single shared token rejected',
+          m([{'title': 'Approximation of continuous mappings', 'authors': []}],
+            '"Robust interval approximation for floating-point networks"') is None)
+
+    # ── must ACCEPT (legitimate, currently-correct enrichment) ──
+    check('quoted title accepted',
+          m([cybenko], 'Cybenko, "Approximation by superpositions of a sigmoidal '
+                       'function", Math. Control Signals Systems 2 (1989)') is cybenko)
+    check('unquoted book title accepted',
+          m([knapp], 'Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002')
+          is knapp)
+    check('book title with trailing locator accepted',
+          m([knapp], 'Knapp, Lie Groups Beyond an Introduction, Thm IV.8') is knapp)
+    check('article with journal tail accepted',
+          m([wilson], 'Wilson, Confinement of quarks, Phys. Rev. D 10 (1974)') is wilson)
+    check('two-author book with section locator accepted',
+          m([golub], 'Golub & Van Loan, Matrix Computations, \u00a75.1') is golub)
+
+    # ── ranking: the real paper must beat the masthead ──────────
+    check('real paper beats masthead',
+          m([masthead, cybenko],
+            'Cybenko, "Approximation by superpositions of a sigmoidal function" (1989)')
+          is cybenko)
+
+    total = 10
+    if failures:
+        print(f"enrich-references self-test: FAILED ({total - len(failures)}/{total})")
+        for f in failures:
+            print(f"  \u2717 {f}")
+        return 2
+    print(f"enrich-references self-test: {total}/{total} OK "
+          "(rejects the s738 mis-grafts, keeps legitimate book enrichment)")
+    return 0
 
 
 if __name__ == '__main__':

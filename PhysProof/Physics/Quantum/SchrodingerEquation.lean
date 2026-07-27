@@ -93,10 +93,6 @@ TEXTBOOK: Sakurai, Modern Quantum Mechanics
 
 PAPER: Stone 1932
   url: https://doi.org/10.1073/pnas.18.1.83
-  doi: 10.5962/bhl.title.96216
-  arxiv: 2101.01059v1
-  abstract: This is an English translation of Nikolai Chebotaryov's paper "Die Probleme der modernen Galoisschen Theorie" from 1932. An excerpt from this paper was given as a lecture at the International Congress of Mathematicians in Zürich in 1932. With the ...
-  open_access: https://arxiv.org/pdf/2101.01059v1
   "On one-parameter unitary groups in Hilbert space — Stone's theorem: U(t) = e^{-iHt} iff H is self-adjoint"
 
 TEXTBOOK: Griffiths, Introduction to Quantum Mechanics

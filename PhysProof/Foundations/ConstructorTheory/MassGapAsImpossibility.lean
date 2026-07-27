@@ -91,8 +91,6 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Deutsch 2013
   url: https://doi.org/10.1007/s11229-013-0279-z
-  doi: 10.37307/j.2194-1823.2013.48.03
-  cited_by: 2
   "Constructor Theory. Synthese 190(18): 4331-4359. Section 4: possible vs impossible tasks as the fundamental dichotomy of physical law."
 
 OPEN: Jaffe & Witten 2000

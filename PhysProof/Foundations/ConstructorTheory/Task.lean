@@ -100,8 +100,6 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Deutsch 2013
   url: https://arxiv.org/abs/1210.7439
-  doi: 10.37307/j.2194-1823.2013.48.03
-  cited_by: 2
   "Constructor Theory. Synthese 190(18): 4331-4359. Definitions 1-3: Task, Constructor, Possible/Impossible. Section 3.1: task composition and category structure."
 
 PAPER: Deutsch & Marletto 2015

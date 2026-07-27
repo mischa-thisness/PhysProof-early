@@ -96,8 +96,6 @@ TEXTBOOK: Wolfram, A New Kind of Science (2002)
 
 PAPER: Toffoli 1977
   url: https://doi.org/10.1016/0022-0000(77)90033-1
-  doi: 10.1093/benz/9780199773787.article.b00183461
-  cited_by: 6289
   "Computation and Construction Universality of Reversible Cellular Automata. JCSS 15: 213-231. Proves reversible CAs are universal for computation."
 
 PAPER: Hedlund 1969
@@ -108,10 +106,6 @@ PAPER: Hedlund 1969
 
 PAPER: Bennett 1973
   url: https://doi.org/10.1147/rd.176.0525
-  doi: 10.25291/vr/1973-vr-239
-  arxiv: astro-ph/9601059v1
-  abstract: The angular power spectrum estimator developed by Peebles (1973) and Hauser & Peebles (1973) has been modified and applied to the 4 year maps produced by the COBE DMR. The power spectrum of the observed sky has been compared to the power spectra o...
-  open_access: https://doi.org/10.1086/310073
   "Logical Reversibility of Computation. IBM J. Res. Dev. 17(6): 525-532. Connects reversible CAs to thermodynamics via information conservation."
 
 PAPER: Landauer 1961

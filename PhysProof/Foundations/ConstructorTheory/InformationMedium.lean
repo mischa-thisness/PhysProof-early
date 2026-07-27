@@ -107,8 +107,6 @@ PAPER: Wootters & Zurek 1982
 
 PAPER: Deutsch 2013
   url: https://doi.org/10.1007/s11229-013-0279-z
-  doi: 10.37307/j.2194-1823.2013.48.03
-  cited_by: 2
   "Constructor Theory. Synthese 190(18): 4331-4359. The general framework in which information media are defined."
 
 PAPER: Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5

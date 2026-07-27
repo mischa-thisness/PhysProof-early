@@ -134,10 +134,6 @@ PAPER: Zurek 2003
 
 PAPER: Barnum 2003
   url: https://doi.org/10.1007/s10701-004-1941-6
-  doi: 10.18261/issn1500-1989-2003-04-07
-  arxiv: quant-ph/0403035v2
-  abstract: Characterizing and quantifying quantum correlations in states of many-particle systems is at the core of a full understanding of phase transitions in matter. In this work, we continue our investigation of the notion of generalized entanglement [Ba...
-  open_access: https://doi.org/10.1103/PhysRevA.70.042311
   "No-signalling-based version of Zurek's derivation of quantum"
 
 TEXTBOOK: Zurek 2025

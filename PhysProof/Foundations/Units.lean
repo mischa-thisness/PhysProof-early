@@ -81,7 +81,6 @@ import Mathlib
 /- REFERENCES
 PAPER: Buckingham 1914
   url: https://doi.org/10.1103/PhysRev.4.345
-  doi: 10.1093/ww/9780199540884.013.u158406
   "On Physically Similar Systems; Illustrations of the Use of Dimensional Equations. Phys. Rev. 4: 345-376. The Buckingham Pi theorem: dimensional analysis constrains physical laws."
 
 PAPER: Gibbings, Dimensional Analysis (2011)

@@ -127,48 +127,34 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: George, Cruden, Zhong, Zhang & Anandkumar 2026
   url: https://arxiv.org/abs/2602.22631
-  doi: 10.1108/eum0000000003211
-  "TorchLean: Formalizing Neural Networks in Lean. Theorem 2.1: backpropagation computes the adjoint Frechet derivative. Section 2.4: Interval Bound Propagation for certified bounds. Appendix E: universal approximation."
+  arxiv: 2602.22631
+  "TorchLean: Formalizing Neural Networks in Lean. Theorem 2.1: backpropagation computes the adjoint Frechet derivative. Section 2.4: Interval Bound Propagation for certified bounds. Appendix E: universal approximation. NO DOI — arXiv preprint. (s738: a doi:10.1108/eum0000000003211 Emerald identifier had been mis-grafted here.)"
 
-PAPER: Cybenko 1989
+PAPER: Cybenko, "Approximation by superpositions of a sigmoidal function", Math. Control Signals Systems 2 (1989), 303-314
   url: https://doi.org/10.1007/BF02551274
-  doi: 10.1007/bf02551274
+  doi: 10.1007/BF02551274
   cited_by: 10554
-  "Approximation by Superpositions of a Sigmoidal Function. Math. Control Signals Systems 2: 303-314. The Universal Approximation Theorem for single-hidden-layer networks."
+  "The Universal Approximation Theorem for single-hidden-layer networks. DOI verified against Crossref, s738."
 
-PAPER: Hornik 1991
+PAPER: Hornik, "Approximation capabilities of multilayer feedforward networks", Neural Networks 4 (1991), 251-257
   url: https://doi.org/10.1016/0893-6080(91)90009-T
-  doi: 10.1553/0x0001d233
-  cited_by: 6321
-  "Approximation Capabilities of Multilayer Feedforward Networks. Neural Networks 4(2): 251-257. Extends the UAT to show density of MLPs in C(K) for compact K."
+  doi: 10.1016/0893-6080(91)90009-T
+  "Extends the UAT to density of MLPs in C(K) for compact K. DOI verified against Crossref, s738; a doi:10.1553/0x0001d233 record (an Austrian Academy PERSON entry, 'Hornik, Gottfried') had been mis-grafted here."
 
-PAPER: Hwang, Shin, Kim, Park & Cho 2025
+PAPER: Hwang, Lee, Park, Park & Saad, "Floating-Point Neural Networks are Provably Robust Universal Approximators", CAV 2025, LNCS
   url: https://doi.org/10.1007/978-3-031-98679-6_14
-  doi: 10.21203/rs.3.rs-5817799/v1
-  "Robust Universal Approximators. Extends UAT to networks with certified robustness properties relevant to IBP verification."
+  doi: 10.1007/978-3-031-98679-6_14
+  "A floating-point analogue of the interval universal approximation theorem — directly relevant to IBP-certified verification. s738 correction: the entry previously read 'Hwang, Shin, Kim, Park & Cho 2025' with title 'Robust Universal Approximators' and carried doi:10.21203/rs.3.rs-5817799/v1 (a Research Square preprint). Authors, title and DOI all verified against Crossref."
 
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIPQ
-  abstract: This report reviews what quantum physics and information theory have to tell us about the age-old question, How come existence? No escape is evident from four conclusions: (1) The world cannot be a giant machine, ruled by any preestablished continuum ph...
   "Information, Physics, Quantum: The Search for Links. Proc. 3rd Int. Symposium on Foundations of Quantum Mechanics, Tokyo 1989, pp. 354-368; reprinted in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley 1990. No DOI or arXiv identifier exists for this paper. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection."
 
-PAPER: Cybenko (1989); Hornik (1991); George et al. (2026), App. E
-  url: https://doi.org/10.1109/msmc.2016.2520069
-  doi: 10.1109/msmc.2016.2520069
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics IV: Analysis of Operators, Academic Press (1978)
+  "Perturbation theory for eigenvalues — the source behind the spectralGapMatrix sorry label. NO DOI: this is a 1978 Academic Press volume. s738 correction: doi:10.1016/s0001-8708(71)80005-1 had been mis-grafted here — that identifier is 'Determination of eigenvalues by divergent perturbation series', Adv. Math. 1971, matched on the two generic words 'perturbation' and 'eigenvalues'."
 
-PAPER: Reed & Simon Vol. IV, perturbation theory for eigenvalues
-  url: https://doi.org/10.1016/s0001-8708(71)80005-1
-  doi: 10.1016/s0001-8708(71)80005-1
-  cited_by: 19
-
-PAPER: Kato, Perturbation Theory for Linear Operators, Ch. II
-  url: https://doi.org/10.1007/978-3-662-12678-3_9
-  doi: 10.1007/978-3-662-12678-3_9
-  cited_by: 11
-
-PAPER: George et al. (2026), Appendix E
-  url: https://doi.org/10.55023/issn.1786-271x.2023-001.app1
-  doi: 10.55023/issn.1786-271x.2023-001.app1
+TEXTBOOK: Kato, Perturbation Theory for Linear Operators, Springer Grundlehren 132 (2nd ed., 1976), Ch. II
+  "Analytic perturbation theory for eigenvalues of finite matrices — the source behind the spectralGapMatrix_continuous sorry label. NO chapter DOI recorded: s738 correction: doi:10.1007/978-3-662-12678-3_9 had been mis-grafted here, and that identifier is chapter IX ('Perturbation theory for semigroups of operators'), not chapter II."
 -/
 
 /- NARRATIVE

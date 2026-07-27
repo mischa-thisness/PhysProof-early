@@ -112,7 +112,6 @@ PAPER: Wilson 1974
 
 PAPER: Symanzik 1983
   url: https://doi.org/10.1016/0550-3213(83)90468-6
-  doi: 10.1002/phbl.19840400210
   "Continuum limit and improved action — classical limit of Wilson action"
 
 PAPER: Osterwalder & Schrader 1973

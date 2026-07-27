@@ -943,6 +943,17 @@ sorry-ready: ; @python3 scripts/update-sorry.py --list-ready
 scan-references: ; @python3 scripts/scan-references.py
 research: ; @echo "Enriching references from scholarly APIs..." && python3 scripts/enrich-references.py
 research-stats: ; @python3 scripts/enrich-references.py --stats
+
+# Citation-graft audit (s738). The pre-s738 enricher could accept a scholarly
+# match on an author surname alone, grafting real-but-wrong DOIs onto label
+# citations ("Born 1926" -> a Who's Who entry). `research-guard` pins the fix;
+# `research-audit` lists the blast radius offline; add VERIFY=1 to resolve each
+# suspect against Crossref, and STRIP=1 to delete the false enrichment.
+.PHONY: research-guard research-audit
+research-guard: ; @python3 scripts/enrich-references.py --self-test
+research-audit:
+	@python3 scripts/enrich-references.py --audit-untitled \
+	  $(if $(VERIFY),--verify-suspects,) $(if $(STRIP),--verify-suspects --strip-bad,)
 narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-narratives.py
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 papers-coverage: ; @python3 scripts/papers-coverage-audit.py

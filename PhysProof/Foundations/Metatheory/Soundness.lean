@@ -101,9 +101,6 @@ TEXTBOOK: Church 1936
   "An Unsolvable Problem of Elementary Number Theory. The Church-Turing \"
 
 PAPER: Cutland, "Computability" (1980), Chapter 4
-  url: https://doi.org/10.1017/cbo9781139171496
-  doi: 10.1017/cbo9781139171496
-  cited_by: 174
 -/
 -- s647 enrichment scrub: the auto-enricher had attached metadata from
 -- UNRELATED papers to the two entries above (a LiDAR semantic-segmentation

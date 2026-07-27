@@ -91,10 +91,6 @@ PAPER: Fredkin & Toffoli 1982
 
 PAPER: Bennett 1973
   url: https://doi.org/10.1147/rd.176.0525
-  doi: 10.25291/vr/1973-vr-239
-  arxiv: astro-ph/9601059v1
-  abstract: The angular power spectrum estimator developed by Peebles (1973) and Hauser & Peebles (1973) has been modified and applied to the 4 year maps produced by the COBE DMR. The power spectrum of the observed sky has been compared to the power spectra o...
-  open_access: https://doi.org/10.1086/310073
   "Logical Reversibility of Computation. IBM J. Res. Dev. 17(6): 525-532. Proves any computation can be made reversible at the cost of extra memory (the 3-stage forward-copy-reverse construction)."
 
 PAPER: Landauer 1961
@@ -107,15 +103,10 @@ PAPER: Landauer 1961
 
 PAPER: Toffoli 1980
   url: https://doi.org/10.1007/3-540-10003-2_104
-  doi: 10.1093/benz/9780199773787.article.b00183461
   "Reversible Computing. Automata, Languages and Programming, LNCS 85: 632-644. Introduces the Toffoli gate (controlled-controlled-NOT) and proves its universality."
 
 PAPER: Bennett 1989
   url: https://doi.org/10.1137/0218053
-  doi: 10.1093/odnb/9780192683120.013.39926
-  arxiv: 1703.01721v1
-  abstract: Lederer and van de Geer (2013) introduced a new Orlicz norm, the Bernstein-Orlicz norm, which is connected to Bernstein type inequalities. Here we introduce another Orlicz norm, the Bennett-Orlicz norm, which is connected to Bennett type inequalit...
-  open_access: https://arxiv.org/pdf/1703.01721v1
   "Time/Space Trade-Offs for Reversible Computation. SIAM J. Comput. 18(4): 766-776. Optimizes the reversible simulation to use O(T^{1+epsilon}) time and O(S log T) space."
 
 PAPER: Bennett (1973), "Logical Reversibility of Computation"

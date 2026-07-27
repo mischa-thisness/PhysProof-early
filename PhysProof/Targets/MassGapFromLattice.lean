@@ -145,11 +145,6 @@ PAPER: Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)
   cited_by: 5
 
 PAPER: Seiler (1982);
-  url: https://doi.org/10.1093/benz/9780199773787.article.b00167208
-  doi: 10.1093/benz/9780199773787.article.b00167208
-  arxiv: 1811.00682v1
-  abstract: The observation of the non-Keplerian behavior of propeller structures in Saturn's outer A ring (Tiscareno et al. 2010, Seiler et al. 2017, Spahn et al. 2018) raises the question, how the propeller responds to the wandering of the central embedded ...
-  open_access: https://doi.org/10.3847/1538-4365/ab26b0
 
 PAPER: Reed & Simon, Vol. I, Prop. VI.1
   url: https://doi.org/10.6028/nbs.ir.83-1690
@@ -162,11 +157,6 @@ PAPER: Reed & Simon, Vol. I, Thm VI.15
   cited_by: 5
 
 PAPER: Seiler (1982), Theorem 2.1
-  url: https://doi.org/10.1093/benz/9780199773787.article.b00167208
-  doi: 10.1093/benz/9780199773787.article.b00167208
-  arxiv: 1811.00682v1
-  abstract: The observation of the non-Keplerian behavior of propeller structures in Saturn's outer A ring (Tiscareno et al. 2010, Seiler et al. 2017, Spahn et al. 2018) raises the question, how the propeller responds to the wandering of the central embedded ...
-  open_access: https://doi.org/10.3847/1538-4365/ab26b0
 
 PAPER: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
   url: https://doi.org/10.33196/9783704679406

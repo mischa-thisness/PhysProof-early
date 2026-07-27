@@ -91,8 +91,6 @@ PAPER: [Kogut, Rev. Mod. Phys. 51, Section IV.A](https://scholar.google.com/scho
   cited_by: 1703
 
 PAPER: [Creutz, Ch. 8](https://doi.org/10.1017/CBO9780511564048)
-  url: https://doi.org/10.1017/CBO9780511564048
-  doi: 10.1017/CBO9780511564048
 
 PAPER: [Kogut, Section IV.B](https://scholar.google.com/scholar?q=Kogut%2C%20Section%20IV.B)
   url: https://scholar.google.com/scholar?q=Kogut%2C%20Section%20IV.B

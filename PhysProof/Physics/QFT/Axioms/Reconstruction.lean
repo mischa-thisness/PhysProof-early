@@ -107,8 +107,6 @@ TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
 
 PAPER: Nelson 1973
   url: https://doi.org/10.1063/1.1666011
-  doi: 10.1093/ww/9780199540884.013.246020
-  cited_by: 1
   "Construction of quantum fields from Markoff fields — Euclidean approach to constructive QFT"
 
 PAPER: Glimm & Jaffe, Ch. 6
@@ -141,8 +139,6 @@ PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.spring
 
 PAPER: [Osterwalder-Schrader (1975) Thm 4.3](https://scholar.google.com/scholar?q=Osterwalder-Schrader%20%281975%29%20Thm%204.3)
   url: https://scholar.google.com/scholar?q=Osterwalder-Schrader%20%281975%29%20Thm%204.3
-  doi: 10.1007/bf01645738
-  cited_by: 787
 
 PAPER: [Glimm & Jaffe, Ch. 7](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
   url: https://link.springer.com/book/10.1007/978-1-4612-4728-9

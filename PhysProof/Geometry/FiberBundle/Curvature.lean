@@ -151,11 +151,6 @@ PAPER: [Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118
   doi: 10.1002/9781118165584
 
 PAPER: Nakahara, Ch. 7.9
-  url: https://doi.org/10.1093/gao/9781884446054.article.t060798
-  doi: 10.1093/gao/9781884446054.article.t060798
-  arxiv: hep-lat/9909137v1
-  abstract: Using the maximum entropy method, spectral functions of the pseudo-scalar and vector mesons are extracted from lattice Monte Carlo data of the imaginary time Green's functions. The resonance and continuum structures as well as the ground state pea...
-  open_access: https://doi.org/10.1016/S0920-5632(00)91620-7
 
 PAPER: Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2
   url: https://doi.org/10.1515/9781400881826

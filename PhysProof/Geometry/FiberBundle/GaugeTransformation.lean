@@ -86,7 +86,6 @@ TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
 
 PAPER: Singer 1978
   url: https://doi.org/10.1007/BF01609471
-  doi: 10.1093/anb/9780198606697.article.1801639
   "Some Remarks on the Gribov Ambiguity. Commun. Math. Phys. 60: 7-12. Proves no continuous global gauge slice exists for non-abelian theories (Singer's theorem / Gribov problem)."
 
 PAPER: Atiyah & Bott 1983

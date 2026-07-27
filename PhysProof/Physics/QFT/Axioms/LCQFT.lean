@@ -64,19 +64,10 @@ PAPER: Brunetti-Fredenhagen-Verch (2003), Def 2.4
   cited_by: 305
 
 PAPER: Brunetti-Fredenhagen-Verch, §5.1
-  url: https://doi.org/10.1007/s00220-003-0815-7
-  doi: 10.1007/s00220-003-0815-7
-  cited_by: 305
 
 PAPER: Brunetti-Fredenhagen-Verch (2003), §6
-  url: https://doi.org/10.1007/s00220-003-0815-7
-  doi: 10.1007/s00220-003-0815-7
-  cited_by: 305
 
 PAPER: Brunetti-Fredenhagen-Verch (2003), §3
-  url: https://doi.org/10.1007/s00220-003-0815-7
-  doi: 10.1007/s00220-003-0815-7
-  cited_by: 305
 -/
 
 import Mathlib.CategoryTheory.Functor.Basic

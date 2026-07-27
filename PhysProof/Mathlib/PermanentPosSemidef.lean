@@ -56,8 +56,6 @@ breaks: Over complex entries 'never below the zero line' is really 'real part >=
 
 /- REFERENCES
 PAPER: Marcus & Minc, "Permanents", Amer. Math. Monthly 72, 577 (1965)
-  url: https://doi.org/10.2307/2313846
-  doi: 10.2307/2313846
   "Classical exposition of permanent non-negativity for PSD matrices"
 
 TEXTBOOK: Bapat, Nonnegative Matrices and Applications, Cambridge (1997)
@@ -66,8 +64,6 @@ TEXTBOOK: Bapat, Nonnegative Matrices and Applications, Cambridge (1997)
   "Thm 2.6.4: permanent-of-PSD theorem with a constructive proof"
 
 PAPER: Minc, "Permanents", Encyclopedia of Mathematics and its Applications 6, Addison-Wesley (1978)
-  url: https://doi.org/10.1017/CBO9781107340688
-  doi: 10.1017/CBO9781107340688
   "Comprehensive monograph on permanents; the canonical reference"
 -/
 

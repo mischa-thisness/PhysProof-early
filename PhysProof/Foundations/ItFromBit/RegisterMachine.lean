@@ -91,10 +91,6 @@ TEXTBOOK: Jones, Computability and Complexity from a Programming \
 
 PAPER: Turing 1936
   url: https://doi.org/10.1112/plms/s2-42.1.230
-  doi: 10.1007/2-287-28099-5_2
-  arxiv: 1308.0497v4
-  abstract: By closely rereading the original Turing's 1936 article, we can gain insight about that it is based on the claim to have defined a number which is not computable, arguing that there can be no machine computing the diagonal on the enumeration of th...
-  open_access: https://arxiv.org/pdf/1308.0497v4
   "On Computable Numbers, with an Application to the \"
 -/
 

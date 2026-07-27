@@ -96,11 +96,6 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Kolmogorov 1965
   url: https://doi.org/10.1016/S0019-9958(65)90225-8
-  doi: 10.1063/1.1761346
-  arxiv: 2303.13185v2
-  abstract: The last theme of Kolmogorov's mathematics research was algorithmic theory of information, now often called Kolmogorov complexity theory. There are only two main publications of Kolmogorov (1965 and 1968-1969) on this topic. So Kolmogorov's ideas ...
-  cited_by: 25
-  open_access: https://arxiv.org/pdf/2303.13185v2
   "Three Approaches to the Quantitative Definition of Information. Problems of Information Transmission 1(1): 1-7. Defines K(x) as the shortest description length."
 
 PAPER: Chaitin 1966

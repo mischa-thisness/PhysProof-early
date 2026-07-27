@@ -109,8 +109,6 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Martin-Loef 1966
   url: https://doi.org/10.1016/S0019-9958(66)80018-9
-  doi: 10.1016/0031-9163(66)91140-1
-  cited_by: 73
   "The Definition of Random Sequences. Information and Control 9(6): 602-619. Defines ML-randomness: a sequence is random iff it passes every effective statistical test (Definition 2)."
 
 PAPER: Schnorr 1971

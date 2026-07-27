@@ -111,7 +111,6 @@ TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Fie
 
 PAPER: Hormander 1971
   url: https://doi.org/10.1007/BF02392052
-  doi: 10.26577/jmmcs202512738
   "Fourier integral operators I — the distribution extension theorem underlying Epstein-Glaser renormalization"
 
 PAPER: [Epstein & Glaser (1973), Def. 4](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Def.%204)

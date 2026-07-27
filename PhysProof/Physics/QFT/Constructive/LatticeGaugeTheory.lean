@@ -169,7 +169,6 @@ PAPER: Jaffe & Witten 2000
 
 PAPER: Kogut 1979
   url: https://doi.org/10.1103/RevModPhys.51.659
-  doi: 10.1016/0375-9601(79)90540-1
   "An introduction to lattice gauge theory and spin systems — comprehensive review of lattice methods"
 
 PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)

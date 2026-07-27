@@ -103,7 +103,6 @@ TEXTBOOK: Kirillov, An Introduction to Lie Groups and Lie Algebras, Cambridge 20
 
 PAPER: [Fulton-Harris, §1.1](https://link.springer.com/book/10.1007/978-1-4612-0979-9)
   url: https://link.springer.com/book/10.1007/978-1-4612-0979-9
-  doi: 10.1093/anb/9780198606697.article.1300573
 
 PAPER: [Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)
   url: https://link.springer.com/book/10.1007/978-3-319-13467-3
