@@ -1953,6 +1953,76 @@ theorem specProj_inter_Icc (c a d b : ℝ) :
 
 end MixedLaw
 
+section LambdaIngredients
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.7 — The two λ-system ingredients (s741)
+
+§10.6 established `proj_inter` on the π-system of closed bounded intervals.
+Extending it to all Borel sets is a Dynkin argument, and a Dynkin argument
+needs the collection of good sets to be a λ-system: closed under complement
+and under countable disjoint union. These are the two ingredients.
+
+`specProj_compl` is nearly free — finite additivity on the disjoint pair
+`S ⊔ Sᶜ = ℝ` plus `E(ℝ) = I`, both already proved in s739.
+
+`polarRe_iUnion` is the substantive one, and the work is *summability* rather
+than additivity. σ-additivity of the underlying measures is immediate; what
+has to be shown is that the real-valued masses sum, and they do for a reason
+specific to this construction: every finite partial sum is a mass of a
+sub-union, hence bounded by `μ_v(ℝ) = ‖v‖²`. A nonnegative sequence with
+uniformly bounded partial sums is summable. -/
+
+/-- **Complement law** `E(Sᶜ) = I − E(S)` — from finite additivity on the
+disjoint pair `S ⊔ Sᶜ = ℝ` together with `E(ℝ) = I`. One of the two
+λ-system ingredients the Dynkin extension will consume. -/
+theorem specProj_compl {S : Set ℝ} (hS : MeasurableSet S) :
+    specProj T Sᶜ = 1 - specProj T S := by
+  have hpair := specProj_union_disjoint T (S := S) (U := Sᶜ) hS.compl
+    disjoint_compl_right
+  rw [Set.union_compl_self, specProj_univ] at hpair
+  exact eq_sub_of_add_eq' hpair.symm
+
+/-- **σ-additivity of the diagonal mass** on a disjoint measurable family. -/
+theorem diagMass_iUnion (v : H) {f : ℕ → Set ℝ} (hf : ∀ i, MeasurableSet (f i))
+    (hd : Pairwise (Function.onFun Disjoint f)) :
+    diagMass T v (⋃ i, f i) = ∑' i, diagMass T v (f i) := by
+  simp only [diagMass]
+  rw [measure_iUnion hd hf]
+  exact ENNReal.tsum_toReal_eq (fun i => (measure_lt_top _ _).ne)
+
+/-- **σ-additivity of the polarization kernel.** -/
+theorem polarRe_iUnion (x y : H) {f : ℕ → Set ℝ}
+    (hf : ∀ i, MeasurableSet (f i)) (hd : Pairwise (Function.onFun Disjoint f)) :
+    polarRe T (⋃ i, f i) x y = ∑' i, polarRe T (f i) x y := by
+  have hsummable : ∀ v : H, Summable (fun i => diagMass T v (f i)) := by
+    intro v
+    have hnn : ∀ i, 0 ≤ diagMass T v (f i) := fun i => diagMass_nonneg T v (f i)
+    have hbdd : ∀ n : Finset ℕ, ∑ i ∈ n, diagMass T v (f i) ≤ ‖v‖ * ‖v‖ := by
+      intro n
+      have hdisj : ∀ i ∈ n, ∀ j ∈ n, i ≠ j → Disjoint (f i) (f j) :=
+        fun i _ j _ hij => hd hij
+      have hsum : ∑ i ∈ n, diagMeasure T v (f i)
+          = diagMeasure T v (⋃ i ∈ n, f i) :=
+        (measure_biUnion_finset hdisj (fun i _ => hf i)).symm
+      have hle : diagMeasure T v (⋃ i ∈ n, f i) ≤ ENNReal.ofReal (‖v‖ * ‖v‖) := by
+        rw [← diagMeasure_univ T v]
+        exact measure_mono (Set.subset_univ _)
+      calc ∑ i ∈ n, diagMass T v (f i)
+          = (∑ i ∈ n, diagMeasure T v (f i)).toReal := by
+            simp only [diagMass]
+            exact (ENNReal.toReal_sum (fun i _ => (measure_lt_top _ _).ne)).symm
+        _ = (diagMeasure T v (⋃ i ∈ n, f i)).toReal := by rw [hsum]
+        _ ≤ (ENNReal.ofReal (‖v‖ * ‖v‖)).toReal :=
+            ENNReal.toReal_mono ENNReal.ofReal_ne_top hle
+        _ = ‖v‖ * ‖v‖ := ENNReal.toReal_ofReal (mul_self_nonneg _)
+    exact summable_of_sum_le (fun i => hnn i) hbdd
+  simp only [polarRe, diagMass_iUnion T _ hf hd]
+  rw [tsum_div_const, (hsummable (x + y)).tsum_sub (hsummable (x - y))]
+
+end LambdaIngredients
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -2105,3 +2175,6 @@ assert_no_sorry PhysProof.RMKSpectral.tendsto_formIntegralOf
 assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_mixed
 assert_no_sorry PhysProof.RMKSpectral.inner_specProj_mixed
 assert_no_sorry PhysProof.RMKSpectral.specProj_inter_Icc
+assert_no_sorry PhysProof.RMKSpectral.specProj_compl
+assert_no_sorry PhysProof.RMKSpectral.diagMass_iUnion
+assert_no_sorry PhysProof.RMKSpectral.polarRe_iUnion
