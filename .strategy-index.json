@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T11:45:29.323660",
+  "generated": "2026-07-27T12:13:15.010939",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -27644,6 +27644,89 @@
       "session": 743,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the cutoff a third time.** `\u03c7` was built in s738 to control the",
+      "session": 744,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u03c7"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 noticing that `idCut(T) = T` is an equality, not an",
+      "session": 744,
+      "heading": "What worked",
+      "sorry_refs": [
+        "idCut(T) = T"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 generalizing a hypothesis without generalizing its",
+      "session": 744,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 `positivity` on `|t| * |0| \u2264 specRadius T + 1`.** It cannot",
+      "session": 744,
+      "heading": "What worked",
+      "sorry_refs": [
+        "positivity",
+        "|t| * |0| \u2264 specRadius T + 1"
+      ]
+    },
+    {
+      "description": "**Rejected \u2014 starting the grid algebra.** With ~70 minutes to the window",
+      "session": 744,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When a symbol is out of the required class, check whether the class already",
+      "session": 744,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Generalize leaves before callers.** A hypothesis loosened in a theorem",
+      "session": 744,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A covering grid can absorb a tail.** The dyadic grid `[\u2212n,n)` eventually",
+      "session": 744,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "[\u2212n,n)"
+      ]
+    },
+    {
+      "description": "**1. The obstruction was in the type, and so was the escape.** \"The identity is",
+      "session": 744,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. A support theorem keeps paying.** `diagMeasure_compl_closedBall` was proved",
+      "session": 744,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "diagMeasure_compl_closedBall"
+      ]
+    },
+    {
+      "description": "**3. Generalizing a hypothesis is a graph operation, not a local edit.** The",
+      "session": 744,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. Two journals scheduled work that does not exist.** s742 and s743 both list",
+      "session": 744,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31537,6 +31620,16 @@
       "type": "discovery",
       "context": "spectral_general_case_stage1",
       "description": "\u00a710.12 \u2014 the tie's two cheap terms landed and the expensive one is now ISOLATED, which was the point of taking them first. \u2016Tx\u2016\u00b2=\u222bt\u00b2\u00b7\u03c7 d\u03bc_x needed no new work at all: it is \u00a710.1's isometry identity at f:=id, since cfcApply_id gives id(T)=T. Dyadic-cell disjointness is set arithmetic (a shared point"
+    },
+    {
+      "type": "strategy",
+      "context": "session_744",
+      "description": "session 744: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage1",
+      "description": "Objective s744: the dyadic grid algebra \u2014 the last piece of Stage 1. Every ingredient exists (s743); what remains is expanding \u2016S\u2099x\u2212Tx\u2016\u00b2 over stepApprox's Finset.range(2\u00b7n\u00b72\u207f) indexing with ik = \u2212(n:\u2124)\u00b72\u207f + k, applying \u00a710.12's disjointness and \u00a710.13's pairing termwise, and collapsing to \u222b(s\u2099\u2212t)\u00b2d\u03bc"
     }
   ],
   "effectiveness": [
@@ -36763,10 +36856,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3792,
+    "journal_insights": 3804,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 20,
+    "activity_events": 22,
     "effectiveness_scored": 341
   },
   "by_module": {

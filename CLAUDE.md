@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-27T11:46:11-06:00 -->
+<!-- Last updated: 2026-07-27T12:13:57-06:00 -->
 
 ## Current Project State
 
@@ -355,16 +355,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       743 sessions
+       744 sessions
 
 ### Next Priority
-1. **The dyadic algebra and the tail.** Expand `‖Sₙx − Tx‖²` over
-   `stepApprox`'s `Finset.range (2*n*2^n)` indexing with `ik = -(n:ℤ)*2^n + k`,
-   apply §10.12's disjointness and §10.13's pairing termwise, and collapse to
-   `∫ (sₙ − t)² dμ_x ≤ 4⁻ⁿ‖x‖²`. Then `E([−n,n)) → I` from monotone
-   convergence of the masses. Estimated 300–500 LOC — s742's figure, unchanged,
-   since none of it was spent today.
-2. **The cutoff bridge for the identity symbol** — §10.12's second named gap;
-   cosmetic, and worth doing against the concrete symbol the tie uses rather
-   than in general.
+1. **The dyadic grid algebra**, and it is now the only thing. Expand
+   `‖Sₙx − Tx‖²` over `Finset.range (2*n*2^n)` with `ik = -(n:ℤ)*2^n + k`;
+   apply `dyadic_cell_disjoint` for the diagonal term and `inner_specProj_T`
+   for the cross term; collapse to `∫ (sₙ − t)² dμ_x`; bound by `4⁻ⁿ‖x‖²` using
+   `|sₙ(t) − t| ≤ 2⁻ⁿ` on the grid and the fact that for `n > specRadius T` the
+   grid covers the support. No tail step. Estimated 200–350 LOC — revised down
+   from s742's 300–500 because the tail turned out vacuous.
+2. **Then the `assert_uses_axiom_matching` control pair**, and only then the
 - …(truncated — see latest journal)
