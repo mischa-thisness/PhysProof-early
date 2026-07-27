@@ -110,6 +110,36 @@ def ensure_fresh_reports():
     return failures
 
 
+
+def _vac_breakdown(sets) -> str:
+    """Describe the vacuous bucket by its actual sources (s747).
+
+    The bucket used to be printed as "N exfalso" regardless of provenance, so a
+    hand-tagged disclosed tautology read as an exfalso-on-a-false-hypothesis
+    finding — a wrong reason attached to a defensible verdict, and the shape
+    that made `vacuous: 1` look like an undisclosed defect in meta-review.
+    """
+    by = sets.get("vacuous_by_source") or {}
+    ex, tg = len(by.get("exfalso", ())), len(by.get("tagged", ()))
+    if ex and tg:
+        return f"{ex} exfalso, {tg} tagged-tautology"
+    if ex:
+        return f"{ex} exfalso"
+    if tg:
+        return f"{tg} tagged-tautology (disclosed, not exfalso)"
+    return "0 vacuous"
+
+
+def _vac_meaning(sets) -> str:
+    by = sets.get("vacuous_by_source") or {}
+    ex, tg = len(by.get("exfalso", ())), len(by.get("tagged", ()))
+    if ex and not tg:
+        return "Exfalso on a false hypothesis"
+    if tg and not ex:
+        return "Tagged tautology (definitional `rfl` / True-conclusion), disclosed in-source"
+    return "Exfalso on a false hypothesis, or a tagged tautology / True-conclusion"
+
+
 def build_classifier():
     conditional = load_json(CONDITIONAL_REPORT, {"conditional_form": []})
     axiom_disc = load_json(AXIOM_DISCHARGE_REPORT, {"findings": []})
@@ -132,8 +162,16 @@ def build_classifier():
         if e.get("counted_as_done")
     }
     axiom_discharged = {e["theorem"] for e in axiom_disc.get("findings", [])}
-    # Vacuous from exfalso (high severity only)
+    # Vacuous has TWO sources and they mean different things (s747 fix): a
+    # high-severity exfalso finding, OR a `vacuous` flag carried on the
+    # .sorry-db entry itself (detect-vacuous.py's True-conclusion pattern, or a
+    # hand-tagged tautology such as `gluonRep_dim`, a disclosed definitional
+    # `rfl`). Both belong in the bucket; reporting the whole bucket as
+    # "exfalso" mislabels the tagged ones, which is how the count came to be
+    # read as an exfalso finding it never was.
     vacuous = {e["name"] for e in exfalso.get("findings", []) if e.get("severity") == "high"}
+
+    vacuous_by_source = {"exfalso": set(), "tagged": set()}
 
     def classify(entry):
         name = entry.get("decl_name") or entry.get("name", "")
@@ -150,9 +188,12 @@ def build_classifier():
         if prov is not None and prov not in ("present", "unverifiable"):
             return "stale"
         if name in vacuous:
+            vacuous_by_source["exfalso"].add(name)
             return "vacuous"
-        # Existing `vacuous` tag from detect-vacuous.py
+        # Existing `vacuous` tag from detect-vacuous.py or a hand-tagged
+        # disclosed tautology.
         if entry.get("vacuous"):
+            vacuous_by_source["tagged"].add(name)
             return "vacuous"
         if name in specified:
             return "specified"
@@ -165,6 +206,7 @@ def build_classifier():
         "specified_headline_set": specified_headline,
         "axiom_discharged_set": axiom_discharged,
         "vacuous_set": vacuous,
+        "vacuous_by_source": vacuous_by_source,
     }
 
 
@@ -331,7 +373,8 @@ def main():
         print(f"| Genuine | **{gen}** | — | Proof does real mathematical work |")
         print(f"| Specified | {spec} | {sil['specified']} | Conditional-form: hypotheses include the conclusion |")
         print(f"| Axiom-discharged | {axd} | {sil['axiom_discharged']} | Body is `some_axiom args` |")
-        print(f"| Vacuous | {vac} | {sil['vacuous']} | Exfalso on false hypothesis or True-conclusion |")
+        print(f"| Vacuous | {vac} | {sil['vacuous']} | "
+              f"{_vac_meaning(sets)} |")
         print(f"| Stale | {stale} | — | Done entry whose decl no longer exists as a proof (vanished/missing/axiomatized) |")
         print(f"| Stuck | {counts['stuck']} | — | Open sorry marked stuck |")
         print("")
@@ -359,7 +402,8 @@ def main():
     print()
     if spec + axd + vac > 0:
         print(f"  Honest adjustment: {spec + axd + vac} of the 'done' count is not a real proof")
-        print(f"    ({spec} repackage hypotheses, {axd} invoke an axiom, {vac} exfalso)")
+        print(f"    ({spec} repackage hypotheses, {axd} invoke an axiom, "
+              f"{_vac_breakdown(sets)})")
     if stale > 0:
         print(f"  Stale exclusion: {stale} former 'done' entries have no live proof in the tree")
         print(f"    (declaration vanished, file deleted, or converted to an axiom)")
