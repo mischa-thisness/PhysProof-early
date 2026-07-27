@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (36, 22, 458, 16, "Sessions 738-745 - an axiom replaced by a construction")
+  (750, 23, 55, 10, "CONSTRUCTED")
+  (36, 47, 466, 9.5, "spectralBorelPVM : BorelPVM H - built, not assumed. 2357 LOC.")
+  (36, 76, 200, 10.5, "WHAT THE AXIOM ASKED")
+  (44, 100, 250, 9, "a filter for ANY set of energies")
+  (44, 122, 246, 9, "Banach-Kuratowski 1929, Ulam 1930:")
+  (44, 144, 232, 9, "not provable in ZFC as quantified")
+  (44, 166, 218, 9, "false under CH at continuous spectra")
+  (360, 76, 200, 10.5, "WHAT WAS BUILT")
+  (368, 100, 187, 9, "ok  E(empty) = 0")
+  (368, 122, 187, 9, "ok  E(R) = I")
+  (368, 144, 200, 9, "ok  E(S n U) = E(S)E(U)")
+  (368, 166, 200, 9, "ok  sum E(f_i) -> E(U f_i)")
+  (640, 76, 200, 10.5, "WHAT IS NOT CLAIMED")
+  (648, 100, 190, 9, "the tie: stepApprox -> T")
+  (648, 122, 200, 9, "certificate WITHHELD since s739")
+  (648, 148, 200, 9, "a PVM unrelated to T would")
+  (648, 168, 190, 9, "satisfy all four laws")
+  (36, 200, 561, 10.5, "from re<v, f(T)v> and Riesz-Markov: one real kernel, read twice, then Lax-Milgram")
+  (36, 218, 512, 10.5, "sorry-free throughout; axiom closure {propext, Classical.choice, Quot.sound}")
+  (36, 250, 401, 10, "8 open sorrys at the start, 8 at the end - none of this was sorry-shaped")
+  (620, 250, 173, 9, "RMKSpectralConstruction.lean")
+  (36, 268, 442, 9, "89 assert_no_sorry . 0 errors in 9250 declarations . 6 linters")
+  (36, 295, 400, 8.5, "session 745 . loop teardown . spectral general-case program, Stage 1")
+-->
+  <defs>
+    <linearGradient id="bg745" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090f1c"/>
+      <stop offset="1" stop-color="#16202e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg745)"/>
+
+  <text x="36" y="22" font-size="16" font-style="italic" fill="#e8eeff">Sessions 738–745 · an axiom replaced by a construction</text>
+  <rect x="738" y="8" width="120" height="22" rx="11" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="750" y="23" font-size="10" font-weight="bold" fill="#7fe3b4" letter-spacing="1.1">CONSTRUCTED</text>
+  <text x="36" y="47" font-size="9.5" fill="#8fa0c4">spectralBorelPVM : BorelPVM H — built, not assumed. 2357 LOC.</text>
+
+  <rect x="30" y="60" width="300" height="122" rx="5" fill="#221a10" stroke="#8a6a35"/>
+  <text x="36" y="76" font-size="10.5" font-weight="bold" fill="#e0a35c">WHAT THE AXIOM ASKED</text>
+  <text x="44" y="100" font-size="9" fill="#f0d9ae">a filter for ANY set of energies</text>
+  <text x="44" y="122" font-size="9" fill="#e2a97f">Banach–Kuratowski 1929, Ulam 1930:</text>
+  <text x="44" y="144" font-size="9" fill="#e2674a">not provable in ZFC as quantified</text>
+  <text x="44" y="166" font-size="9" fill="#e2674a">false under CH at continuous spectra</text>
+
+  <rect x="354" y="60" width="272" height="122" rx="5" fill="#12203a" stroke="#3fa87a" stroke-width="1.4"/>
+  <text x="360" y="76" font-size="10.5" font-weight="bold" fill="#6ad3a8">WHAT WAS BUILT</text>
+  <text x="368" y="100" font-size="9" fill="#7fe3b4">✓  E(∅) = 0</text>
+  <text x="368" y="122" font-size="9" fill="#7fe3b4">✓  E(ℝ) = I</text>
+  <text x="368" y="144" font-size="9" fill="#7fe3b4">✓  E(S ∩ U) = E(S)E(U)</text>
+  <text x="368" y="166" font-size="9" fill="#7fe3b4">✓  Σ E(fᵢ) → E(⋃ fᵢ)</text>
+
+  <rect x="642" y="60" width="228" height="122" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="648" y="76" font-size="10.5" font-weight="bold" fill="#6fa8ff">WHAT IS NOT CLAIMED</text>
+  <text x="648" y="100" font-size="9" fill="#9fc4ff">the tie: stepApprox → T</text>
+  <text x="648" y="122" font-size="9" fill="#9fc4ff">certificate WITHHELD since s739</text>
+  <text x="648" y="148" font-size="9" fill="#8fa0c4">a PVM unrelated to T would</text>
+  <text x="648" y="168" font-size="9" fill="#8fa0c4">satisfy all four laws</text>
+
+  <text x="36" y="200" font-size="10.5" font-style="italic" fill="#b9c8e8">from re⟨v, ƒ(T)v⟩ and Riesz–Markov: one real kernel, read twice, then Lax–Milgram</text>
+  <text x="36" y="218" font-size="10.5" font-style="italic" fill="#b9c8e8">sorry-free throughout; axiom closure {propext, Classical.choice, Quot.sound}</text>
+
+  <text x="36" y="250" font-size="10" fill="#dce7ff">8 open sorrys at the start, 8 at the end — none of this was sorry-shaped</text>
+  <text x="620" y="250" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean" data-lean-line="1">RMKSpectralConstruction.lean ↗</text>
+  <text x="36" y="268" font-size="9" fill="#7f90b4">89 assert_no_sorry · 0 errors in 9250 declarations · 6 linters</text>
+
+  <text x="36" y="295" font-size="8.5" font-style="italic" fill="#5f6d8c">session 745 · loop teardown · spectral general-case program, Stage 1</text>
+</svg>
