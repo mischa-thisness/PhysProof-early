@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" width="460" height="820" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale=360/460=0.78  body>=14  fine>=11
+  (24, 40, 277, 18, "Session 742")
+  (290, 40, 130, 12, "CONSTRUCTED")
+  (24, 66, 254, 14, "the structure exists")
+  (24, 88, 316, 14, "spectralBorelPVM : BorelPVM H")
+  (24, 130, 300, 15, "THE FOUR LAWS")
+  (36, 158, 246, 14, "ok  E(empty) = 0        s739")
+  (36, 182, 246, 14, "ok  E(R) = I            s739")
+  (36, 206, 262, 14, "ok  E(S n U) = E(S)E(U) today")
+  (36, 230, 262, 14, "ok  sum E(f_i) -> E(Uf) today")
+  (24, 268, 331, 15, "WHY THE LAST ONE IS FREE")
+  (24, 296, 354, 14, "Disjoint bands give orthogonal")
+  (24, 318, 331, 14, "pieces, so the error is not an")
+  (24, 340, 246, 14, "estimate but an identity:")
+  (36, 372, 316, 14, "||E(Uf)x - S_n||^2")
+  (36, 396, 300, 14, "  = mu(Uf) - sum mu(f_i)")
+  (24, 428, 246, 14, "No epsilon anywhere.")
+  (24, 466, 300, 15, "STILL OPEN")
+  (36, 494, 232, 14, "the dyadic tie")
+  (36, 518, 246, 14, "stepApprox -> T")
+  (36, 542, 300, 14, "decomposition on record")
+  (36, 564, 277, 14, "brick 1 landed today")
+  (24, 606, 385, 13, "The axiom asked for filters answering ANY")
+  (24, 626, 361, 13, "question about frequency - including")
+  (24, 646, 385, 13, "questions about sets so wild they have no")
+  (24, 666, 331, 13, "measure. Set theory says that is too")
+  (24, 686, 385, 13, "much to ask: under one standard extra")
+  (24, 706, 361, 13, "assumption, no such filter bank exists.")
+  (24, 734, 385, 13, "Asking only the answerable questions, the")
+  (24, 754, 346, 13, "object exists - and today it was built.")
+  (24, 796, 385, 13, "+429 LOC . 80 assert_no_sorry . axiom-clean")
+-->
+  <defs>
+    <linearGradient id="bgm742" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#16212f"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bgm742)"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#e8eeff">Session 742</text>
+  <rect x="282" y="26" width="154" height="20" rx="10" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="294" y="41" font-size="12" font-weight="bold" fill="#7fe3b4" letter-spacing="0.9">CONSTRUCTED</text>
+  <text x="24" y="66" font-size="14" fill="#b9c8e8">the structure exists</text>
+  <text x="24" y="88" font-size="14" fill="#7fe3b4">spectralBorelPVM : BorelPVM H</text>
+
+  <line x1="24" y1="106" x2="436" y2="106" stroke="#2c4870"/>
+
+  <text x="24" y="130" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">THE FOUR LAWS</text>
+  <rect x="24" y="140" width="412" height="104" rx="5" fill="#12203a" stroke="#3fa87a" stroke-width="1.4"/>
+  <text x="36" y="158" font-size="14" fill="#7fe3b4">✓  E(∅) = 0            s739</text>
+  <text x="36" y="182" font-size="14" fill="#7fe3b4">✓  E(ℝ) = I              s739</text>
+  <text x="36" y="206" font-size="14" fill="#7fe3b4">✓  E(S ∩ U) = E(S)E(U) today</text>
+  <text x="36" y="230" font-size="14" fill="#7fe3b4">✓  Σ E(fᵢ) → E(⋃f)  today</text>
+
+  <text x="24" y="268" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">WHY THE LAST ONE IS FREE</text>
+  <text x="24" y="296" font-size="14" fill="#cfe0ff">Disjoint bands give orthogonal</text>
+  <text x="24" y="318" font-size="14" fill="#cfe0ff">pieces, so the error is not an</text>
+  <text x="24" y="340" font-size="14" fill="#cfe0ff">estimate but an identity:</text>
+  <rect x="24" y="356" width="412" height="52" rx="5" fill="#12203a" stroke="#2c4870"/>
+  <text x="36" y="372" font-size="14" fill="#7fe3b4">‖E(⋃f)x − Sₙ‖²</text>
+  <text x="36" y="396" font-size="14" fill="#7fe3b4">  = μ(⋃f) − Σ μ(fᵢ)</text>
+  <text x="24" y="428" font-size="14" fill="#e2a97f">No epsilon anywhere.</text>
+
+  <line x1="24" y1="446" x2="436" y2="446" stroke="#2c4870"/>
+
+  <text x="24" y="466" font-size="15" font-weight="bold" fill="#6fa8ff" letter-spacing="0.8">STILL OPEN</text>
+  <rect x="24" y="478" width="412" height="100" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="36" y="494" font-size="14" fill="#9fc4ff">the dyadic tie</text>
+  <text x="36" y="518" font-size="14" fill="#9fc4ff">stepApprox → T</text>
+  <text x="36" y="542" font-size="14" fill="#8fa0c4">decomposition on record</text>
+  <text x="36" y="564" font-size="14" fill="#8fa0c4">brick 1 landed today</text>
+
+  <text x="24" y="606" font-size="13" fill="#e2a97f">The axiom asked for filters answering ANY</text>
+  <text x="24" y="626" font-size="13" fill="#e2a97f">question about frequency — including</text>
+  <text x="24" y="646" font-size="13" fill="#e2a97f">questions about sets so wild they have no</text>
+  <text x="24" y="666" font-size="13" fill="#e2a97f">measure. Set theory says that is too</text>
+  <text x="24" y="686" font-size="13" fill="#e2a97f">much to ask: under one standard extra</text>
+  <text x="24" y="706" font-size="13" fill="#e2a97f">assumption, no such filter bank exists.</text>
+
+  <text x="24" y="734" font-size="13" font-style="italic" fill="#b9c8e8">Asking only the answerable questions, the</text>
+  <text x="24" y="754" font-size="13" font-style="italic" fill="#b9c8e8">object exists — and today it was built.</text>
+
+  <line x1="24" y1="774" x2="436" y2="774" stroke="#2c4870"/>
+  <text x="24" y="796" font-size="13" fill="#7f90b4">+429 LOC · 80 assert_no_sorry · axiom-clean</text>
+</svg>

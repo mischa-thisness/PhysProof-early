@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (36, 22, 449, 16, "Session 742 - the structure exists")
+  (750, 23, 55, 10, "CONSTRUCTED")
+  (36, 47, 466, 9.5, "spectralBorelPVM : BorelPVM H - all four fields are theorems")
+  (36, 76, 220, 10.5, "THE FOUR LAWS")
+  (44, 100, 218, 9, "ok  E(empty) = 0            s739")
+  (44, 122, 218, 9, "ok  E(R) = I                s739")
+  (44, 144, 232, 9, "ok  E(S n U) = E(S)E(U)     today")
+  (44, 166, 232, 9, "ok  sum E(f_i) -> E(U f_i)  today")
+  (330, 76, 250, 10.5, "WHY THE LAST ONE IS FREE")
+  (338, 100, 246, 9, "disjoint sets -> orthogonal ranges")
+  (338, 122, 262, 9, "so the error is an IDENTITY, not a bound:")
+  (338, 148, 267, 9, "||E(Uf)x - S_n||^2 = mu(Uf) - sum mu(f_i)")
+  (338, 174, 218, 9, "no epsilon anywhere")
+  (630, 76, 200, 10.5, "STILL OPEN")
+  (638, 100, 178, 9, "the dyadic tie")
+  (638, 122, 190, 9, "stepApprox -> T")
+  (638, 148, 178, 9, "decomposition on record")
+  (638, 170, 173, 9, "brick 1 landed today")
+  (36, 200, 561, 10.5, "the axiom asked for filters answering ANY question; set theory says that is too much to ask")
+  (36, 218, 484, 10.5, "asking only the answerable ones, the object exists - and today it was built")
+  (36, 250, 401, 10, "constructed from re<v, f(T)v>, Riesz-Markov, one kernel, Lax-Milgram")
+  (620, 250, 173, 9, "RMKSpectralConstruction:2480")
+  (36, 268, 442, 9, "+429 LOC . 80 assert_no_sorry . {propext, Classical.choice, Quot.sound}")
+  (36, 295, 400, 8.5, "session 742 . spectral general-case program, Stage 1")
+-->
+  <defs>
+    <linearGradient id="bg742" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#16212f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg742)"/>
+
+  <text x="36" y="22" font-size="16" font-style="italic" fill="#e8eeff">Session 742 · the structure exists</text>
+  <rect x="738" y="8" width="120" height="22" rx="11" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="750" y="23" font-size="10" font-weight="bold" fill="#7fe3b4" letter-spacing="1.1">CONSTRUCTED</text>
+  <text x="36" y="47" font-size="9.5" fill="#8fa0c4">spectralBorelPVM : BorelPVM H — all four fields are theorems</text>
+
+  <rect x="30" y="60" width="272" height="122" rx="5" fill="#12203a" stroke="#3fa87a" stroke-width="1.4"/>
+  <text x="36" y="76" font-size="10.5" font-weight="bold" fill="#6ad3a8">THE FOUR LAWS</text>
+  <text x="44" y="100" font-size="9" fill="#7fe3b4">✓  E(∅) = 0                s739</text>
+  <text x="44" y="122" font-size="9" fill="#7fe3b4">✓  E(ℝ) = I                  s739</text>
+  <text x="44" y="144" font-size="9" fill="#7fe3b4">✓  E(S ∩ U) = E(S)E(U)   today</text>
+  <text x="44" y="166" font-size="9" fill="#7fe3b4">✓  Σ E(fᵢ) → E(⋃ fᵢ)      today</text>
+
+  <rect x="324" y="60" width="286" height="122" rx="5" fill="#12203a" stroke="#2c4870"/>
+  <text x="330" y="76" font-size="10.5" font-weight="bold" fill="#6ad3a8">WHY THE LAST ONE IS FREE</text>
+  <text x="338" y="100" font-size="9" fill="#cfe0ff">disjoint sets → orthogonal ranges</text>
+  <text x="338" y="122" font-size="9" fill="#cfe0ff">so the error is an IDENTITY, not a bound:</text>
+  <text x="338" y="148" font-size="9" fill="#7fe3b4">‖E(⋃f)x − Sₙ‖² = μ(⋃f) − Σ μ(fᵢ)</text>
+  <text x="338" y="174" font-size="9" fill="#e2a97f">no epsilon anywhere</text>
+
+  <rect x="624" y="60" width="246" height="122" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="630" y="76" font-size="10.5" font-weight="bold" fill="#6fa8ff">STILL OPEN</text>
+  <text x="638" y="100" font-size="9" fill="#9fc4ff">the dyadic tie</text>
+  <text x="638" y="122" font-size="9" fill="#9fc4ff">stepApprox → T</text>
+  <text x="638" y="148" font-size="9" fill="#8fa0c4">decomposition on record</text>
+  <text x="638" y="170" font-size="9" fill="#8fa0c4">brick 1 landed today</text>
+
+  <text x="36" y="200" font-size="10.5" font-style="italic" fill="#e2a97f">the axiom asked for filters answering ANY question; set theory says that is too much to ask</text>
+  <text x="36" y="218" font-size="10.5" font-style="italic" fill="#b9c8e8">asking only the answerable ones, the object exists — and today it was built</text>
+
+  <text x="36" y="250" font-size="10" fill="#dce7ff">constructed from re⟨v, ƒ(T)v⟩, Riesz–Markov, one kernel, Lax–Milgram</text>
+  <text x="620" y="250" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean" data-lean-line="2480">RMKSpectralConstruction:2480 ↗</text>
+  <text x="36" y="268" font-size="9" fill="#7f90b4">+429 LOC · 80 assert_no_sorry · {propext, Classical.choice, Quot.sound}</text>
+
+  <text x="36" y="295" font-size="8.5" font-style="italic" fill="#5f6d8c">session 742 · spectral general-case program, Stage 1</text>
+</svg>
