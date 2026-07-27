@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" width="460" height="820" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale=360/460=0.78  body>=14  fine>=11
+  (24, 40, 277, 18, "Session 743")
+  (300, 40, 118, 12, "PROVED")
+  (24, 66, 292, 14, "every part on the bench")
+  (24, 130, 361, 15, "THE RECONSTRUCTION CHECK")
+  (36, 160, 300, 14, "||S_n x - Tx||^2  =")
+  (36, 184, 246, 14, "   <S_n x, S_n x>")
+  (36, 208, 262, 14, "   - 2 re<S_n x, Tx>")
+  (36, 232, 200, 14, "   + ||Tx||^2")
+  (24, 272, 331, 15, "WHERE EACH CAME FROM")
+  (36, 300, 292, 14, "ok  orthogonal dyadic cells")
+  (36, 324, 300, 14, "ok  symbol pairing, all Borel")
+  (36, 348, 262, 14, "ok  ||Tx||^2 = int t^2 . chi")
+  (24, 386, 361, 14, "The third was the whole remaining")
+  (24, 408, 331, 14, "cost. It is a Dynkin induction.")
+  (24, 448, 300, 15, "THE TECHNIQUE")
+  (24, 476, 354, 14, "On the operator side you only ever")
+  (24, 498, 331, 14, "get a limit of partial sums, never")
+  (24, 520, 254, 14, "a HasSum.")
+  (24, 550, 361, 14, "So match the two sides as limits of")
+  (24, 572, 316, 14, "the SAME sums, not as tsums.")
+  (24, 612, 300, 15, "STILL OPEN")
+  (36, 640, 277, 14, "the dyadic grid algebra")
+  (36, 664, 232, 14, "the tail E([-n,n)) -> I")
+  (24, 706, 385, 13, "Every part the reassembly check needs is")
+  (24, 726, 361, 13, "now on the bench. What is left is the")
+  (24, 746, 331, 13, "arithmetic of laying out the grid.")
+  (24, 796, 385, 13, "+147 LOC . 85 assert_no_sorry . axiom-clean")
+-->
+  <defs>
+    <linearGradient id="bgm743" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#151e2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bgm743)"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#e8eeff">Session 743</text>
+  <rect x="294" y="26" width="142" height="20" rx="10" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="318" y="41" font-size="12" font-weight="bold" fill="#7fe3b4" letter-spacing="1.2">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#b9c8e8">every part on the bench</text>
+
+  <line x1="24" y1="106" x2="436" y2="106" stroke="#2c4870"/>
+
+  <text x="24" y="130" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">THE RECONSTRUCTION CHECK</text>
+  <rect x="24" y="142" width="412" height="104" rx="5" fill="#12203a" stroke="#2c4870"/>
+  <text x="36" y="160" font-size="14" fill="#cfe0ff">‖Sₙx − Tx‖²  =</text>
+  <text x="36" y="184" font-size="14" fill="#cfe0ff">   ⟨Sₙx, Sₙx⟩</text>
+  <text x="36" y="208" font-size="14" fill="#cfe0ff">   − 2 re⟨Sₙx, Tx⟩</text>
+  <text x="36" y="232" font-size="14" fill="#cfe0ff">   + ‖Tx‖²</text>
+
+  <text x="24" y="272" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">WHERE EACH CAME FROM</text>
+  <text x="36" y="300" font-size="14" fill="#7fe3b4">✓  orthogonal dyadic cells</text>
+  <text x="36" y="324" font-size="14" fill="#7fe3b4">✓  symbol pairing, all Borel</text>
+  <text x="36" y="348" font-size="14" fill="#7fe3b4">✓  ‖Tx‖² = ∫ t²·χ</text>
+
+  <text x="24" y="386" font-size="14" fill="#e2a97f">The third was the whole remaining</text>
+  <text x="24" y="408" font-size="14" fill="#e2a97f">cost. It is a Dynkin induction.</text>
+
+  <line x1="24" y1="426" x2="436" y2="426" stroke="#2c4870"/>
+
+  <text x="24" y="448" font-size="15" font-weight="bold" fill="#f0d9ae" letter-spacing="0.8">THE TECHNIQUE</text>
+  <rect x="18" y="460" width="418" height="126" rx="5" fill="#221a10" stroke="#8a6a35"/>
+  <text x="24" y="476" font-size="14" fill="#f0d9ae">On the operator side you only ever</text>
+  <text x="24" y="498" font-size="14" fill="#f0d9ae">get a limit of partial sums, never</text>
+  <text x="24" y="520" font-size="14" fill="#f0d9ae">a HasSum.</text>
+  <text x="24" y="550" font-size="14" fill="#cfe0ff">So match the two sides as limits of</text>
+  <text x="24" y="572" font-size="14" fill="#cfe0ff">the SAME sums, not as tsums.</text>
+
+  <text x="24" y="612" font-size="15" font-weight="bold" fill="#6fa8ff" letter-spacing="0.8">STILL OPEN</text>
+  <rect x="24" y="624" width="412" height="52" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="36" y="640" font-size="14" fill="#9fc4ff">the dyadic grid algebra</text>
+  <text x="36" y="664" font-size="14" fill="#9fc4ff">the tail E([−n,n)) → I</text>
+
+  <line x1="24" y1="690" x2="436" y2="690" stroke="#2c4870"/>
+  <text x="24" y="706" font-size="13" font-style="italic" fill="#b9c8e8">Every part the reassembly check needs is</text>
+  <text x="24" y="726" font-size="13" font-style="italic" fill="#b9c8e8">now on the bench. What is left is the</text>
+  <text x="24" y="746" font-size="13" font-style="italic" fill="#b9c8e8">arithmetic of laying out the grid.</text>
+
+  <text x="24" y="796" font-size="13" fill="#7f90b4">+147 LOC · 85 assert_no_sorry · axiom-clean</text>
+</svg>
