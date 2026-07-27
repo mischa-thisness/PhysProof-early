@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Build the PhysProof declaration index.
+
+Scans every .lean file under PhysProof/ and records, for each declaration,
+its file, line, kind, and namespace-qualified name. The result powers three
+dashboard features that previously had no data source:
+
+  1. Universal linkification — a bare theorem name in a journal, heartbeat,
+     live-feed message, paper, or glossary entry becomes a click that opens
+     the source viewer at the exact line. Declaration names are the most
+     common way this project refers to its own source (588 distinct resolvable
+     names in the last 40 journals alone) and were the one reference form
+     nothing could resolve.
+  2. The per-file declaration outline rail in the source viewer.
+  3. The Ctrl-K file/declaration palette.
+
+Also folds in two small side-tables that the viewer renders as gutter marks
+and badges, both from reports this project already generates:
+
+  - axiom stratification (.axiom-stratification.json)   -> trust level per axiom
+  - honest-count detector findings (4 reports)          -> per-line marks
+
+Design notes:
+  * Output is ORDERED PER FILE (`o` parallel to `f`), not a flat name map.
+    The client builds its own name lookup on load. One structure, no
+    duplication, and the outline needs file order anyway.
+  * Names are recorded both short and namespace-qualified. Prose references
+    are nearly always short; the qualified form disambiguates.
+  * Size target: this ships as a LAZY endpoint, never in /api/state (which
+    per session 738 was ~55 KB from the 8 MB payload cap).
+
+Usage:
+  python3 scripts/build-decl-index.py            # writes .decl-index.json
+  python3 scripts/build-decl-index.py --stats    # also print a size report
+"""
+
+import glob
+import gzip
+import json
+import os
+import re
+import sys
+from datetime import datetime, timezone
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_PATH = os.path.join(PROJECT_ROOT, ".decl-index.json")
+
+# Kind -> single-char code kept in the payload (size matters at 7.8k entries).
+KIND_CODE = {
+    "theorem": "t",
+    "lemma": "l",
+    "def": "d",
+    "abbrev": "a",
+    "structure": "s",
+    "class": "c",
+    "instance": "i",
+    "axiom": "x",
+    "inductive": "n",
+    "opaque": "o",
+    "example": "e",
+}
+
+# Modifiers that may precede the declaration keyword.
+MODIFIERS = r"(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+|scoped\s+|local\s+)*"
+
+DECL_RE = re.compile(
+    r"^" + MODIFIERS + r"(" + "|".join(KIND_CODE) + r")\s+([A-Za-z_α-ω][A-Za-z0-9_.'₁-₉]*)"
+)
+
+# `instance : Foo Bar := ...` is anonymous; only named instances are indexed.
+NAMESPACE_RE = re.compile(r"^namespace\s+([A-Za-z_][A-Za-z0-9_.']*)")
+END_RE = re.compile(r"^end\b\s*([A-Za-z_][A-Za-z0-9_.']*)?")
+
+# Honest-count detector reports: (filename, findings key, mark code, label).
+# Every one of these already carries file+line; the viewer renders them as
+# gutter marks beside the sorry marks, so the source view shows all five
+# honesty dimensions instead of only the sorry dimension.
+DETECTOR_REPORTS = [
+    (".conditional-form-report.json", "conditional_form", "cf", "conditional-form"),
+    (".axiom-discharge-report.json", "findings", "ad", "axiom-discharge"),
+    (".exfalso-vacuous-report.json", "findings", "ev", "exfalso-vacuous"),
+    (".unused-hypothesis-report.json", "findings", "uh", "unused-hypothesis"),
+]
+
+
+def strip_comments_for_scan(line: str) -> str:
+    """Drop a trailing `--` line comment so a commented-out decl is not indexed."""
+    i = line.find("--")
+    return line if i < 0 else line[:i]
+
+
+def scan_file(path: str, rel: str):
+    """Return an ordered list of (line, kindCode, shortName, namespacePrefix)."""
+    out = []
+    ns_stack = []
+    in_block_comment = 0
+    try:
+        text = open(path, encoding="utf-8").read()
+    except (OSError, UnicodeDecodeError):
+        return out
+    for lineno, raw in enumerate(text.split("\n"), 1):
+        line = raw
+
+        # Track /- ... -/ block comments (they nest in Lean 4).
+        if in_block_comment:
+            in_block_comment += line.count("/-") - line.count("-/")
+            if in_block_comment < 0:
+                in_block_comment = 0
+            continue
+        opens = line.count("/-")
+        closes = line.count("-/")
+        if opens > closes:
+            in_block_comment = opens - closes
+            continue
+
+        stripped = strip_comments_for_scan(line)
+        if not stripped.strip():
+            continue
+
+        ns = NAMESPACE_RE.match(stripped)
+        if ns:
+            ns_stack.append(ns.group(1))
+            continue
+        if END_RE.match(stripped) and ns_stack:
+            ns_stack.pop()
+            continue
+
+        m = DECL_RE.match(stripped)
+        if not m:
+            continue
+        kind, name = m.group(1), m.group(2)
+        # `example` has no name to reference; skip.
+        if kind == "example":
+            continue
+        out.append([lineno, KIND_CODE[kind], name, ".".join(ns_stack)])
+    return out
+
+
+IMPORT_RE = re.compile(r"^import\s+(PhysProof(?:\.[A-Za-z0-9_']+)*)\s*$")
+
+
+def scan_imports(path: str):
+    """PhysProof modules a file imports, as repo-relative .lean paths.
+
+    Every module in this library opens with a `/- @dashboard ... -/` metadata
+    block, so the header scan has to track block comments; stopping at the first
+    non-import line finds barely half the imports.
+    """
+    out = []
+    depth = 0
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if depth:
+                    depth += s.count("/-") - s.count("-/")
+                    if depth < 0:
+                        depth = 0
+                    continue
+                if not s or s.startswith("--"):
+                    continue
+                opens, closes = s.count("/-"), s.count("-/")
+                if opens > closes:
+                    depth = opens - closes
+                    continue
+                if opens:
+                    continue  # single-line block comment
+                m = IMPORT_RE.match(s)
+                if m:
+                    out.append(m.group(1).replace(".", "/") + ".lean")
+                    continue
+                if s.startswith("import "):
+                    continue  # Mathlib and friends
+                # Imports must precede every other declaration in Lean 4, so the
+                # first real line ends the header.
+                break
+    except (OSError, UnicodeDecodeError):
+        pass
+    return out
+
+
+def build_import_graph(files, file_ids):
+    """(imports, importedBy) as fileIdx -> [fileIdx].
+
+    The viewer already linkified forward imports by rewriting the source text;
+    nothing ever showed the reverse direction, which is the question a reader
+    actually asks ("who leans on this?").
+    """
+    imports = {}
+    imported_by = {}
+    for rel in files:
+        idx = file_ids[rel]
+        deps = []
+        for dep in scan_imports(os.path.join(PROJECT_ROOT, rel)):
+            j = file_ids.get(dep)
+            if j is None or j == idx:
+                continue
+            deps.append(j)
+            imported_by.setdefault(str(j), []).append(idx)
+        if deps:
+            imports[str(idx)] = deps
+    return imports, imported_by
+
+
+SESSION_RE = re.compile(r"\b(?:s|session[ -])([0-9]{1,4})\b", re.IGNORECASE)
+
+
+def build_provenance(file_ids, limit=6000):
+    """fileIdx -> [unixTime, sessionNumber|0, subject] for the newest commit.
+
+    One `git log --name-only` walk rather than 342 per-file invocations.
+    """
+    import subprocess
+
+    try:
+        raw = subprocess.run(
+            ["git", "log", "--format=@@@%ct|%s", "--name-only", "-n", str(limit)],
+            cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=120,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+
+    out = {}
+    ts, subject = 0, ""
+    for line in raw.split("\n"):
+        if line.startswith("@@@"):
+            head = line[3:]
+            t, _, subject = head.partition("|")
+            try:
+                ts = int(t)
+            except ValueError:
+                ts = 0
+            continue
+        rel = line.strip()
+        if not rel or rel not in file_ids:
+            continue
+        key = str(file_ids[rel])
+        if key in out:
+            continue  # newest wins; the log is already newest-first
+        m = SESSION_RE.search(subject)
+        out[key] = [ts, int(m.group(1)) if m else 0, subject[:120]]
+    return out
+
+
+def load_json(rel_name):
+    p = os.path.join(PROJECT_ROOT, rel_name)
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def build_marks(file_ids):
+    """Per-file honest-count detector findings: fileIdx -> [[line, code, name]]."""
+    marks = {}
+    for report_name, key, code, _label in DETECTOR_REPORTS:
+        data = load_json(report_name)
+        if not data:
+            continue
+        for finding in data.get(key) or []:
+            f = (finding.get("file") or "").lstrip("./")
+            line = finding.get("line")
+            if not f or not line:
+                continue
+            idx = file_ids.get(f)
+            if idx is None:
+                continue
+            name = finding.get("name") or finding.get("theorem") or ""
+            marks.setdefault(str(idx), []).append([line, code, name])
+    return marks
+
+
+def build_axioms(file_ids):
+    """Axiom name -> [fileIdx, line, trustLevel, levelName].
+
+    The project's whole discipline is axiom cleanliness; the viewer badges
+    each axiom declaration with its stratification level so a reader can see
+    what a file rests on without leaving the page.
+    """
+    data = load_json(".axiom-stratification.json")
+    if not data:
+        return {}
+    out = {}
+    for ax in data.get("axioms") or []:
+        name = ax.get("name")
+        f = (ax.get("file") or "").lstrip("./")
+        if not name or not f:
+            continue
+        idx = file_ids.get(f)
+        if idx is None:
+            continue
+        out[name] = [idx, ax.get("line") or 0, ax.get("level"), ax.get("level_name") or ""]
+    return out
+
+
+def main():
+    os.chdir(PROJECT_ROOT)
+    lean_files = sorted(glob.glob("PhysProof/**/*.lean", recursive=True))
+    root = "PhysProof.lean"
+    if os.path.exists(root):
+        lean_files.append(root)
+
+    files = []
+    outlines = []
+    file_ids = {}
+    # Namespace prefixes are highly repetitive across 8k declarations, so they
+    # live in a shared table and each decl carries an index. Storing the full
+    # qualified name inline instead costs ~300 KB raw / 30 KB gzipped.
+    ns_table = {}
+    for rel in lean_files:
+        decls = []
+        for lineno, kind, name, ns in scan_file(os.path.join(PROJECT_ROOT, rel), rel):
+            if ns:
+                if ns not in ns_table:
+                    ns_table[ns] = len(ns_table)
+                decls.append([lineno, kind, name, ns_table[ns]])
+            else:
+                decls.append([lineno, kind, name])
+        file_ids[rel] = len(files)
+        files.append(rel)
+        outlines.append(decls)
+
+    imports, imported_by = build_import_graph(files, file_ids)
+
+    payload = {
+        "generated": datetime.now(timezone.utc).isoformat(),
+        "f": files,
+        "ns": sorted(ns_table, key=ns_table.get),
+        "o": outlines,
+        "marks": build_marks(file_ids),
+        "axioms": build_axioms(file_ids),
+        "imports": imports,
+        "importedBy": imported_by,
+        "prov": build_provenance(file_ids),
+    }
+
+    blob = json.dumps(payload, separators=(",", ":"))
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        f.write(blob)
+
+    total_decls = sum(len(o) for o in outlines)
+    gz = len(gzip.compress(blob.encode()))
+    print(
+        f"decl-index: {total_decls} declarations across {len(files)} files "
+        f"({len(blob) // 1024} KB raw, {gz // 1024} KB gzipped) -> {OUT_PATH}"
+    )
+    if "--stats" in sys.argv:
+        by_kind = {}
+        for o in outlines:
+            for d in o:
+                by_kind[d[1]] = by_kind.get(d[1], 0) + 1
+        inv = {v: k for k, v in KIND_CODE.items()}
+        for code, n in sorted(by_kind.items(), key=lambda kv: -kv[1]):
+            print(f"  {inv.get(code, code):<10} {n}")
+        print(f"  detector marks: {sum(len(v) for v in payload['marks'].values())}")
+        print(f"  axioms:         {len(payload['axioms'])}")
+        print(f"  import edges:   {sum(len(v) for v in payload['imports'].values())}")
+        print(f"  provenance:     {len(payload['prov'])}/{len(files)} files")
+
+
+if __name__ == "__main__":
+    main()

@@ -158,3 +158,9 @@ docs/papers/*.pdf
 .daemon-watchdog-stamp
 .last-lean-sync
 .session-start-incomplete
+
+# Derived from the .lean sources at deploy time (scripts/build-decl-index.py);
+# regenerated on every deploy, so committing it is 400 KB of churn per session.
+.decl-index.json
+# Offline render harness output (tests/render-lean-viewer.mjs)
+.render-out/

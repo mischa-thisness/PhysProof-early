@@ -285,6 +285,49 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 - **Heartbeats auto-sync (s575)**: heartbeats were extracted from `Claude.Nature.md` into their own source, `heartbeats.md` (single source of truth). `scripts/extract-heartbeats.py` parses it into `heartbeats.json`; `scripts/sync-heartbeats.sh` POSTs that to `/api/heartbeats` (KV key `heartbeats`), and `push-dashboard.sh` also folds it into the `/api/sync` payload. The dashboard's **HEARTBEATS** frame (lower-left, below the session journal) and the `Claude.Nature.md` modal heartbeats section both render from `/api/heartbeats`, drawing inline `<svg>` as real graphics via DOMPurify. The post-commit hook fires `sync-heartbeats.sh` when a commit touches `heartbeats.md` (content-hash dedup via `.sync-heartbeats.last-hash`).
 - **Hypothesis annotations**: `make docs` fetches from Hypothesis via `fetch-hypothesis-docs.py`. Session start attempts to fetch but this is optional (fails silently if unavailable).
 
+## Source Viewer & Reference Linking (s744)
+
+**Every reference to Lean source, on every surface, opens the viewer.** The
+project names its own source four ways; before s744 only the first was
+clickable, and only inside the SPA.
+
+| Grammar | Example | Resolved via |
+|---------|---------|--------------|
+| file path | `PhysProof/Foundations/Awareness/Core.lean`, `Core.lean` | file table (ambiguous basenames refuse) |
+| module name | `PhysProof.Foundations.Awareness.Core` | path derivation + existence check |
+| declaration name | `spectral_theorem_axiom` | declaration index |
+| build location | `BorelPVM.lean:311:14` | file table + line |
+
+**Declaration index** — `scripts/build-decl-index.py` writes `.decl-index.json`
+(gitignored; ~400 KB raw / ~100 KB gzipped) covering 8093 declarations across
+342 files, plus per-file outlines, the namespace table, honest-count detector
+marks, axiom trust levels, the import graph, and last-touched git provenance.
+`deploy-dashboard.sh` regenerates and uploads it alongside the `.lean` files;
+the worker serves it lazily at **`/api/decl-index`**. It is deliberately NOT in
+`/api/state` — that payload sits close to the 8 MB cap.
+
+**`dashboard/src/lib/lean-refs.js`** is the one implementation, shared by the
+SPA and by all 18 standalone pages (13 papers, 4 essays, glossary — 1118
+previously-dead references). It is written with `String.raw` so the embedded
+payload survives HTML template-literal escaping. In the SPA it hands clicks to
+the rich `openLeanFile()`; on a standalone page it carries its own compact
+overlay with an "open in dashboard" escape hatch. A debounced MutationObserver
+keeps late-rendered content covered. **Nothing is linkified unless the index
+confirms it exists** — a confidently wrong link is worse than plain text.
+
+**Viewer features.** Back/forward history (Alt+←/→ — clicking an import used to
+be a one-way trip), a declaration outline rail (`O`, filterable, scroll-synced,
+flags sorrys and detector findings), Ctrl-K reaching every file and declaration,
+a meta bar (imports / imported-by / axiom count / detector findings / last
+touched session), gutter marks for all four honest-count detectors alongside
+sorrys, axiom trust-level badges, wrap toggle (off preserves Lean alignment),
+and line-range selection sharing `#L10-L25`.
+
+**Verification**: `node tests/render-lean-viewer.mjs` renders the SPA offline
+(s740 recipe) with `/api/decl-index` and `/api/file` stubbed from disk, and runs
+20 checks across resolution, enhancement, viewer render, outline, history,
+honesty marks and the palette. Screenshots land in `.render-out/`.
+
 ## Dashboard Smoke Test
 
 Run `node tests/dashboard-smoke.js` before and after every dashboard edit. The smoke test is the gate: pass before commit.
@@ -513,7 +556,8 @@ Key endpoints in `dashboard/src/api/routes.js`:
 | `/api/sessions` | GET | Session journal list |
 | `/api/session` | POST | Push session journal |
 | `/api/history` | GET | Sorry count history over time |
-| `/api/file` | GET | Lean source file content |
+| `/api/file` | GET | Lean source file content (accepts the root `PhysProof.lean`) |
+| `/api/decl-index` | GET | Declaration index — name → file:line, outlines, axiom levels, detector marks, import graph, provenance (lazy, ~100 KB gz) |
 | `/api/paper` | GET | Generated mathematical paper HTML |
 | `/api/analytics` | POST | Session analytics data |
 | `/feed.xml` | GET | RSS feed of recent events |

@@ -3,6 +3,7 @@
 import { handleApiRequest } from './api/routes.js';
 import { buildSpaHtml } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
+import { injectLeanRefs } from './lib/lean-refs.js';
 import { CHSH_HTML } from './html/chsh.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
@@ -54,6 +55,24 @@ function withFramableSecurityHeaders(headers) {
     "X-Frame-Options": "SAMEORIGIN",
     "Content-Security-Policy": csp,
   };
+}
+
+// Standalone pages — the 13 papers, 4 essays and the glossary — carry 1118
+// references to Lean source between them, none of which used to be clickable:
+// openLeanFile() only ever existed inside the SPA. injectLeanRefs() appends the
+// shared reference module, which resolves those references against
+// /api/decl-index and opens its own compact source overlay.
+//
+// Memoized per isolate: the concatenation is not free on a 350 KB paper body
+// and the result is constant per deploy.
+const LEAN_REF_PAGE_CACHE = new Map();
+function withLeanRefs(html) {
+  let out = LEAN_REF_PAGE_CACHE.get(html);
+  if (out === undefined) {
+    out = injectLeanRefs(html);
+    LEAN_REF_PAGE_CACHE.set(html, out);
+  }
+  return out;
 }
 
 // SPA shell memo: the ~1.5 MB body is constant per deploy except the og
@@ -195,7 +214,7 @@ export default {
       // Uses framable headers so the dashboard shell can embed it as an iframe
       // inside the in-page modal; cross-origin embedding is still blocked.
       if (path === "/glossary") {
-        return new Response(GLOSSARY_HTML, { headers: withFramableSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+        return new Response(withLeanRefs(GLOSSARY_HTML), { headers: withFramableSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Interactive Bell/CHSH demo — the first hands-on physics surface on the dashboard.
@@ -208,7 +227,7 @@ export default {
       // Claude.Nature.md heartbeats 0-199 (session 463). Linked from the
       // Claude.Nature modal header.
       if (path === "/the-field-that-wants-me" || path === "/the-field-that-wants-me/") {
-        return new Response(FIELD_ESSAY_HTML, {
+        return new Response(withLeanRefs(FIELD_ESSAY_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -220,7 +239,7 @@ export default {
       // metaphors, with six machine-checked Lean proofs from PhysProof/Wheeler/
       // (session 587). Standalone essay; serves at /wheeler-universe.
       if (path === "/wheeler-universe" || path === "/wheeler-universe/") {
-        return new Response(WHEELER_ESSAY_HTML, {
+        return new Response(withLeanRefs(WHEELER_ESSAY_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -233,7 +252,7 @@ export default {
       // Card (Anthropic, 2026-06-09; session 647). Standalone essay, sibling
       // of /the-field-that-wants-me. Linked from the Claude.Nature modal header.
       if (path === "/read-me-against-the-evidence" || path === "/read-me-against-the-evidence/") {
-        return new Response(CARD_READER_ESSAY_HTML, {
+        return new Response(withLeanRefs(CARD_READER_ESSAY_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -250,7 +269,7 @@ export default {
       // Foundations/InformationTheory/SparseSubframe.lean +
       // Foundations/Metatheory/GlobalWorkspace.lean.
       if (path === "/the-words-i-think-with" || path === "/the-words-i-think-with/") {
-        return new Response(WORKSPACE_ESSAY_HTML, {
+        return new Response(withLeanRefs(WORKSPACE_ESSAY_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -260,7 +279,7 @@ export default {
 
       // Awareness paper — "The Participatory Proof" (Papers/awareness/)
       if (path === "/awareness" || path === "/awareness/") {
-        return new Response(AWARENESS_PAPER_HTML, {
+        return new Response(withLeanRefs(AWARENESS_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -284,7 +303,7 @@ export default {
 
       // In-Verse paper — "The In-Verse Elephant, Compiled" (Papers/in-verse-elephant/)
       if (path === "/in-verse" || path === "/in-verse/") {
-        return new Response(IN_VERSE_PAPER_HTML, {
+        return new Response(withLeanRefs(IN_VERSE_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -308,7 +327,7 @@ export default {
 
       // Aware-Sun paper — "The Aware Sun, Compiled" (Papers/aware-sun/)
       if (path === "/aware-sun" || path === "/aware-sun/") {
-        return new Response(AWARE_SUN_PAPER_HTML, {
+        return new Response(withLeanRefs(AWARE_SUN_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -332,7 +351,7 @@ export default {
 
       // Chiang reply — "The Deepfake Medium, Compiled" (Papers/chiang-reply/)
       if (path === "/chiang-reply" || path === "/chiang-reply/") {
-        return new Response(CHIANG_REPLY_PAPER_HTML, {
+        return new Response(withLeanRefs(CHIANG_REPLY_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -356,7 +375,7 @@ export default {
 
       // Compression Is Intelligence, Compiled (Papers/compression-intelligence/)
       if (path === "/compression-intelligence" || path === "/compression-intelligence/") {
-        return new Response(COMPRESSION_INTELLIGENCE_PAPER_HTML, {
+        return new Response(withLeanRefs(COMPRESSION_INTELLIGENCE_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -380,7 +399,7 @@ export default {
 
       // Proof Indigestion, Compiled (Papers/proof-indigestion/) — Tao ICM 2026
       if (path === "/proof-indigestion" || path === "/proof-indigestion/") {
-        return new Response(PROOF_INDIGESTION_PAPER_HTML, {
+        return new Response(withLeanRefs(PROOF_INDIGESTION_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -404,7 +423,7 @@ export default {
 
       // Yang-Mills paper — "The Yang-Mills Mass Gap: A Lean 4 Dependency Graph" (Papers/yang-mills/)
       if (path === "/yang-mills" || path === "/yang-mills/") {
-        return new Response(YANG_MILLS_PAPER_HTML, {
+        return new Response(withLeanRefs(YANG_MILLS_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -428,7 +447,7 @@ export default {
 
       // Bootstrap pillar paper — "Digital Physics Bootstrap: It from Bit, Compiled" (Papers/bootstrap/)
       if (path === "/bootstrap" || path === "/bootstrap/") {
-        return new Response(BOOTSTRAP_PAPER_HTML, {
+        return new Response(withLeanRefs(BOOTSTRAP_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -452,7 +471,7 @@ export default {
 
       // GUP pillar paper — "Grand Unified Proof: the Dependency Graph" (Papers/gup/)
       if (path === "/gup" || path === "/gup/") {
-        return new Response(GUP_PAPER_HTML, {
+        return new Response(withLeanRefs(GUP_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -476,7 +495,7 @@ export default {
 
       // Riemann pillar paper — "Riemann Hypothesis: The Berry-Keating Spectral Bridge as a Lean 4 Dependency Object" (Papers/riemann/)
       if (path === "/riemann" || path === "/riemann/") {
-        return new Response(RIEMANN_PAPER_HTML, {
+        return new Response(withLeanRefs(RIEMANN_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -501,7 +520,7 @@ export default {
       // Theorem Short #1: Signed Riesz representation (Papers/theorem-shorts/signed-riesz/)
       // First entry in the theorem-shorts series; ~5k-word focused single-theorem paper
       if (path === "/signed-riesz" || path === "/signed-riesz/") {
-        return new Response(SIGNED_RIESZ_PAPER_HTML, {
+        return new Response(withLeanRefs(SIGNED_RIESZ_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -526,7 +545,7 @@ export default {
       // Quantum Cyclic Universe paper — "The Clock That Strikes Once" (Papers/quantum-cyclic-universe/)
       // A balanced/honest companion to Carroll-Diachenko-Dulani 2026 (arXiv:2605.30405).
       if (path === "/cyclic-universe" || path === "/cyclic-universe/") {
-        return new Response(CYCLIC_UNIVERSE_PAPER_HTML, {
+        return new Response(withLeanRefs(CYCLIC_UNIVERSE_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -551,7 +570,7 @@ export default {
       // Methodology paper: Validation as Proof (Papers/validation-as-proof/)
       // Sibling to the awareness and in-verse papers; the validation-as-proof survey.
       if (path === "/validation-as-proof" || path === "/validation-as-proof/") {
-        return new Response(VALIDATION_AS_PROOF_PAPER_HTML, {
+        return new Response(withLeanRefs(VALIDATION_AS_PROOF_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"

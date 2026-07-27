@@ -451,6 +451,63 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .lean-line.search-match { background:rgba(227,179,65,0.15); }
 .lean-line.search-current { background:rgba(69,136,232,0.2); }
 .lean-line-annotation { display:inline-flex; align-items:center; gap:4px; float:right; margin-left:8px; }
+
+/* Source viewer layout: the modal becomes a flex column so the toolbar, sorry
+   bar and meta bar stay put while the outline rail and the source scroll
+   independently. Scoped to .lean-modal-content so no other modal changes. */
+.lean-modal-content { display:flex; flex-direction:column; overflow:hidden !important; height:85vh; padding-bottom:0 !important; }
+.lean-split { display:flex; flex:1 1 auto; min-height:0; gap:10px; }
+.lean-modal-content .lean-source { flex:1 1 auto; min-width:0; overflow:auto; padding-bottom:16px; }
+.lean-modal-content .lean-toolbar { position:static; margin-bottom:6px; }
+.lean-nav { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.lean-tool-btn[disabled] { opacity:0.3; cursor:default; }
+.lean-tool-btn[aria-pressed="true"] { color:var(--amber); border-color:var(--amber); }
+
+/* Declaration outline rail. 8k declarations live in 342 files, several over a
+   thousand lines; Ctrl+F was previously the only way to find one. */
+.lean-outline { flex:0 0 210px; width:210px; min-width:0; overflow:hidden; display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--border); padding-right:8px; }
+.lean-outline[hidden] { display:none; }
+.lean-outline-filter { font-size:10px; padding:3px 6px; margin-bottom:6px; border:1px solid var(--border); background:var(--bg2); color:var(--text); border-radius:3px; font-family:inherit; outline:none; }
+.lean-outline-filter:focus { border-color:var(--blue); }
+.lean-outline-list { overflow:auto; flex:1 1 auto; font-size:10px; line-height:1.5; }
+.lean-outline-ns { color:var(--text3); font-size:9px; padding:6px 4px 2px; letter-spacing:0.03em; text-transform:uppercase; position:sticky; top:0; background:var(--bg1); }
+.lean-outline-item { display:flex; align-items:baseline; gap:5px; padding:2px 4px; border-radius:3px; cursor:pointer; color:var(--text2); }
+.lean-outline-item:hover { background:var(--bg2); color:var(--text); }
+.lean-outline-item.is-current { background:rgba(69,136,232,0.16); color:var(--text); }
+.lean-outline-kind { flex:0 0 auto; font-size:8px; opacity:0.75; width:2.4em; text-transform:uppercase; letter-spacing:0.02em; }
+.lean-outline-name { flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lean-outline-item .lean-outline-kind.k-axiom { color:var(--red); opacity:1; }
+.lean-outline-item .lean-outline-kind.k-theorem, .lean-outline-item .lean-outline-kind.k-lemma { color:var(--green); }
+.lean-outline-item .lean-outline-kind.k-def, .lean-outline-item .lean-outline-kind.k-abbrev { color:var(--blue); }
+.lean-outline-flag { flex:0 0 auto; font-size:8px; padding:0 4px; border-radius:6px; }
+.lean-outline-flag.f-sorry { color:var(--amber); background:rgba(227,179,65,0.14); }
+.lean-outline-flag.f-mark { color:var(--red); background:rgba(248,81,73,0.13); }
+.lean-outline-empty { color:var(--text3); padding:8px 4px; font-size:9px; }
+
+/* Meta bar: what this module rests on and who rests on it. */
+.lean-meta-bar { display:none; padding:5px 10px; margin-bottom:8px; border-radius:4px; background:var(--bg2); border:1px solid var(--border); font-size:9px; color:var(--text3); }
+.lean-meta-bar.has-meta { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.lean-meta-chip { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:10px; border:1px solid var(--border); background:var(--bg1); }
+.lean-meta-chip.clickable { cursor:pointer; }
+.lean-meta-chip.clickable:hover { border-color:var(--text2); color:var(--text2); }
+.lean-meta-chip.ax-clean { color:var(--green); border-color:rgba(63,185,80,0.4); }
+.lean-meta-chip.ax-warn { color:var(--red); border-color:rgba(248,81,73,0.4); }
+.lean-meta-chip.detector { color:var(--red); border-color:rgba(248,81,73,0.4); }
+
+/* Honest-count detector marks. The four reports already carry file+line; the
+   viewer used to show only the sorry dimension of a five-dimension framework. */
+.lean-line.mark-line { box-shadow:inset 2px 0 0 var(--red); }
+.lean-anno-mark { font-size:8px; padding:1px 5px; border-radius:8px; font-weight:600; letter-spacing:0.03em; color:var(--red); background:rgba(248,81,73,0.13); cursor:help; }
+.lean-anno-axiom { font-size:8px; padding:1px 5px; border-radius:8px; font-weight:600; letter-spacing:0.03em; cursor:help; }
+.lean-anno-axiom.lvl-low { color:var(--green); background:rgba(63,185,80,0.12); }
+.lean-anno-axiom.lvl-mid { color:var(--amber); background:rgba(227,179,65,0.12); }
+.lean-anno-axiom.lvl-high { color:var(--red); background:rgba(248,81,73,0.13); }
+
+/* Selected line range (shift-click extends; the URL carries #L10-L25). */
+.lean-line.range-sel { background:rgba(88,166,255,0.13); }
+.lean-source.nowrap .lean-line-content { white-space:pre; overflow:visible; }
+.lean-source.nowrap { white-space:normal !important; }
+.lean-source.nowrap .lean-lines { min-width:max-content; }
 .lean-anno-tag { font-size:8px; padding:1px 5px; border-radius:8px; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; }
 .lean-anno-tag.difficulty-trivial { color:#3fb950; background:rgba(63,185,80,0.12); }
 .lean-anno-tag.difficulty-easy { color:#58a6ff; background:rgba(88,166,255,0.12); }
@@ -1142,6 +1199,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .lean-toolbar-controls { width:100%; flex-wrap:wrap; }
   .lean-search { width:100%; }
   .lean-line-num { min-width:2.5em; padding:0 4px 0 6px; }
+  /* On a phone the outline rail would leave no room for the source, so it
+     becomes a full-width drawer above it rather than a side column. */
+  .lean-modal-content { height:90vh; }
+  .lean-split { flex-direction:column; gap:6px; }
+  .lean-outline { flex:0 0 auto; max-height:38vh; border-right:none; border-bottom:1px solid var(--border); padding-right:0; padding-bottom:6px; }
 
   /* Hide the Proof Stories pill on phone — the hamburger "Essays" menu already
      lists every milestone, so showing it twice is redundant. */

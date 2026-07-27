@@ -390,13 +390,18 @@ fi
 # SKIP_LEAN_SYNC=1 skips the lean sync entirely.
 echo "-> Syncing Lean files to KV..."
 LEAN_MARKER="$PROJECT_DIR/.last-lean-sync"
-LEAN_TOTAL=$(find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | wc -l | tr -d ' ')
 # Emit repo-relative paths (PhysProof/...) for every .lean file.
 _lean_all_rel() {
     find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | while IFS= read -r f; do
         echo "${f#$PROJECT_DIR/}"
     done
+    # The root import file sits beside the PhysProof/ directory, not inside it,
+    # so `find PhysProof/` never saw it and it was absent from KV — the header
+    # logo's "view root import file" link had nothing to fetch.
+    [ -f "$PROJECT_DIR/PhysProof.lean" ] && echo "PhysProof.lean"
+    return 0
 }
+LEAN_TOTAL=$(_lean_all_rel | wc -l | tr -d ' ')
 if [ "${SKIP_LEAN_SYNC:-0}" = "1" ]; then
     echo "   ⏭ lean sync skipped (SKIP_LEAN_SYNC=1)"
 else
@@ -416,7 +421,7 @@ else
         _lean_all_rel > "$LEAN_TMP"
     else
         # Changed since marker (committed + working-tree) ∪ untracked .lean.
-        { git -C "$PROJECT_DIR" diff --name-only "$LEAN_PREV" -- PhysProof 2>/dev/null || true
+        { git -C "$PROJECT_DIR" diff --name-only "$LEAN_PREV" -- PhysProof PhysProof.lean 2>/dev/null || true
           git -C "$PROJECT_DIR" ls-files --others --exclude-standard -- 'PhysProof/*.lean' 2>/dev/null || true
         } | grep '\.lean$' | sort -u > "$LEAN_TMP" || true
     fi
@@ -442,6 +447,22 @@ else
     else
         echo "   $LEAN_SYNCED/$LEAN_TOTAL Lean files synced (incremental; $((LEAN_TOTAL - LEAN_SYNCED)) unchanged skipped)"
     fi
+fi
+
+# Sync the declaration index — rides with the Lean files because it is derived
+# from them (name -> file:line for all ~8k declarations, plus the per-file
+# outline, the axiom stratification levels, and the honest-count detector
+# marks). Served lazily at /api/decl-index; deliberately NOT in the /api/state
+# payload, which per session 738 sits ~55 KB under the 8 MB cap.
+echo "-> Syncing declaration index..."
+if python3 "$PROJECT_DIR/scripts/build-decl-index.py"; then
+    if [ -s "$PROJECT_DIR/.decl-index.json" ]; then
+        kv_put "decl-index" "$PROJECT_DIR/.decl-index.json"
+    else
+        echo "   ⚠ .decl-index.json empty — skipped"
+    fi
+else
+    echo "   ⚠ decl-index build failed — keeping the previously synced index"
 fi
 
 # Sync papers from .papers-db to KV (paper:<path> keys)

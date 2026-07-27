@@ -885,12 +885,32 @@ export async function handleApiRequest(request, env, path, url) {
 
       if (path === "/api/file") {
         const filePath = url.searchParams.get("path");
-        if (!filePath || !/^PhysProof\/[\w/]+\.lean$/.test(filePath)) {
+        // The old guard required a slash after "PhysProof", so the root import
+        // file — which the header logo links to — always 400'd. Hyphens are
+        // allowed in path segments now too; "." stays out of the character
+        // class, so ".." traversal remains unrepresentable.
+        if (!filePath || !/^PhysProof(\.lean|\/[\w/-]+\.lean)$/.test(filePath)) {
           return new Response("Invalid path", { status: 400, headers: apiHeaders });
         }
         const content = await env.PHYSPROOF.get("lean-file:" + filePath);
         if (!content) return new Response("File not found", { status: 404, headers: apiHeaders });
         return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      // Declaration index: name -> file:line for every declaration in the
+      // library, plus per-file outlines, axiom trust levels, and honest-count
+      // detector marks. Lazy by design — ~350 KB raw / ~90 KB gzipped, fetched
+      // once on first use and cached client-side, never in /api/state.
+      if (path === "/api/decl-index") {
+        const idx = await env.PHYSPROOF.get("decl-index");
+        if (!idx) return new Response("Index not built", { status: 404, headers: apiHeaders });
+        return new Response(idx, {
+          headers: {
+            ...apiHeaders,
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=300",
+          },
+        });
       }
 
       if (path === "/api/paper") {

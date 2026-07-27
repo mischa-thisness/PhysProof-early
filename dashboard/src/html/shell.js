@@ -10,6 +10,7 @@ import { PAPER_CSS } from '../styles/paper.js';
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
+import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
 
 // HTML head section (before <style> tag)
 const HTML_HEAD = `<!DOCTYPE html>
@@ -183,10 +184,16 @@ const HTML_BODY = `
 <div id="lean-file-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content lean-modal-content" style="position:relative">
     <div class="lean-toolbar">
+      <div class="lean-nav">
+        <button class="lean-tool-btn" id="lean-nav-back" title="Back (Alt+Left)" aria-label="Back">&#8592;</button>
+        <button class="lean-tool-btn" id="lean-nav-fwd" title="Forward (Alt+Right)" aria-label="Forward">&#8594;</button>
+        <button class="lean-tool-btn" id="lean-outline-toggle" title="Declaration outline" aria-label="Toggle declaration outline" aria-pressed="false">&#9776;</button>
+      </div>
       <div id="lean-file-title" class="lean-title"></div>
       <div class="lean-toolbar-controls">
         <input type="text" id="lean-search-input" class="lean-search" placeholder="Search... (Ctrl+F)" autocomplete="off" />
         <span id="lean-search-count" class="lean-search-count"></span>
+        <button class="lean-tool-btn" id="lean-wrap-toggle" title="Wrap long lines (off preserves Lean alignment)" aria-pressed="true">&#8617;</button>
         <button class="lean-tool-btn" id="lean-font-minus" title="Decrease font size">A-</button>
         <button class="lean-tool-btn" id="lean-font-plus" title="Increase font size">A+</button>
         <button class="lean-copy" id="lean-copy-btn" title="Copy to clipboard">Copy</button>
@@ -194,7 +201,14 @@ const HTML_BODY = `
       </div>
     </div>
     <div id="lean-sorry-bar" class="lean-sorry-bar"></div>
-    <div class="modal-body lean-source" id="lean-file-body" style="font-size:12px;line-height:1.6">Loading...</div>
+    <div id="lean-meta-bar" class="lean-meta-bar"></div>
+    <div class="lean-split">
+      <div id="lean-outline" class="lean-outline" hidden>
+        <input type="text" id="lean-outline-filter" class="lean-outline-filter" placeholder="Filter declarations" autocomplete="off" aria-label="Filter declarations" />
+        <div id="lean-outline-list" class="lean-outline-list"></div>
+      </div>
+      <div class="modal-body lean-source" id="lean-file-body" style="font-size:12px;line-height:1.6">Loading...</div>
+    </div>
   </div>
 </div>
 
@@ -2204,7 +2218,9 @@ function renderInline(s) {
       i = pe + 1;
     }
   }
-  return out;
+  // Sorry descriptions and PLG analogies routinely name their own source file;
+  // they used to render it as dead text.
+  return (typeof linkifyLeanProse === 'function') ? linkifyLeanProse(out) : out;
 }
 
 // Render one session's body (svg + markdown) into a content element.
@@ -6677,46 +6693,83 @@ function inlineMd(s) {
       i = pe + 1;
     }
   }
-  s = out;
-  // Make .lean file paths clickable — opens the file viewer modal
-  // Build lookup from bare filename → full path using NODES data
-  if (!inlineMd._fileMap) {
-    inlineMd._fileMap = {};
+  return linkifyLeanProse(out);
+}
+
+// ===// Prose-level .lean reference linking.
+// Code spans are handled in the DOM by the shared lean-refs module (which can
+// also resolve declaration names and module names). This covers the other case:
+// a path written in running text, optionally carrying a build-error location.
+// A .lean suffix is distinctive enough to linkify outside a code span without
+// risking a false positive on ordinary prose.
+
+// Bare filename -> full path. Seeded from NODES + the pushed lean-file index,
+// then upgraded by the declaration index once it loads. Basenames claimed by
+// two different files resolve to nothing rather than to a coin flip.
+function _leanBaseMap() {
+  if (!_leanBaseMap._m) {
+    var m = {};
+    function claim(base, full) {
+      if (m[base] === undefined) m[base] = full;
+      else if (m[base] !== full) m[base] = null;
+    }
     NODES.forEach(function(n) {
-      if (n.file) {
-        var basename = n.file.split('/').pop();
-        inlineMd._fileMap[basename] = 'PhysProof/' + n.file;
-      }
+      if (n.file) claim(n.file.split('/').pop(), 'PhysProof/' + n.file);
     });
     if (appData && appData.leanFileIndex) {
-      Object.keys(appData.leanFileIndex).forEach(function(basename) {
-        if (!inlineMd._fileMap[basename]) {
-          inlineMd._fileMap[basename] = appData.leanFileIndex[basename];
-        }
+      Object.keys(appData.leanFileIndex).forEach(function(b) {
+        claim(b, appData.leanFileIndex[b]);
       });
     }
+    _leanBaseMap._m = m;
   }
-  var leanPathRe = new RegExp('((?:PhysProof)?' + '[A-Z][A-Za-z0-9]*(?:[/\\\\\\\\][A-Za-z0-9]+)*\\\\.lean)', 'g');
-  s = s.replace(leanPathRe, function(m, _cap, offset) {
-    var before = s.substring(0, offset);
-    // Skip if inside an HTML tag attribute (between < and >)
-    if (before.lastIndexOf('<') > before.lastIndexOf('>')) return m;
-    // Skip if inside an <a>...</a> element (already linkified text)
-    var openA = before.split('<a ').length - 1;
-    var closeA = before.split('</a>').length - 1;
-    if (openA > closeA) return m;
-    var p;
-    if (m.indexOf('PhysProof') === 0) {
-      p = m;
-    } else if (m.indexOf('/') === -1 && inlineMd._fileMap[m]) {
-      // Bare filename like "Semigroup.lean" — resolve via node lookup
-      p = inlineMd._fileMap[m];
-    } else {
-      p = 'PhysProof/' + m;
-    }
-    return '<a href="#" onclick="openLeanFile(&apos;' + p + '&apos;);return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + m + '</a>';
+  return _leanBaseMap._m;
+}
+
+// Path segments admit underscores and hyphens. The previous character class was
+// [A-Za-z0-9] only, so any such path silently stayed plain text.
+var _LEAN_PROSE_RE = new RegExp(
+  '((?:PhysProof/)?(?:[A-Za-z][A-Za-z0-9_-]*/)*[A-Z][A-Za-z0-9_-]*\\\\.lean)(?::([0-9]+))?(?::[0-9]+)?',
+  'g');
+
+// Copy tags through untouched and apply fn only to text runs that are not
+// already inside an anchor. Replaces the old lastIndexOf('<') heuristic, which
+// mis-scoped on any nested markup.
+function _mapTextRuns(html, fn) {
+  var out = '', i = 0, inA = 0;
+  while (i < html.length) {
+    var lt = html.indexOf('<', i);
+    if (lt < 0) { out += inA ? html.substring(i) : fn(html.substring(i)); break; }
+    out += inA ? html.substring(i, lt) : fn(html.substring(i, lt));
+    var gt = html.indexOf('>', lt);
+    if (gt < 0) { out += html.substring(lt); break; }
+    var tag = html.substring(lt, gt + 1);
+    var low = tag.toLowerCase();
+    if (low.indexOf('<a') === 0 && low.charAt(2) !== 'b') inA++;
+    else if (low.indexOf('</a') === 0 && inA > 0) inA--;
+    out += tag;
+    i = gt + 1;
+  }
+  return out;
+}
+
+function linkifyLeanProse(html) {
+  if (!html || html.indexOf('.lean') < 0) return html;
+  var bases = _leanBaseMap();
+  return _mapTextRuns(html, function(text) {
+    if (text.indexOf('.lean') < 0) return text;
+    return text.replace(_LEAN_PROSE_RE, function(m, path, line) {
+      var p = null;
+      if (path.indexOf('PhysProof/') === 0 || path === 'PhysProof.lean') p = path;
+      else if (path.indexOf('/') >= 0) p = 'PhysProof/' + path;
+      else p = bases[path] || null;
+      if (!p) return m;
+      return '<a href="#" class="lean-ref" data-lean-file="' + esc(p) + '"'
+        + (line ? ' data-lean-line="' + line + '"' : '')
+        + ' title="View Lean source file"'
+        + ' style="color:var(--amber);text-decoration:underline;cursor:pointer">' + m + '</a>';
+    });
   });
-  return s;
 }
 
 function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
@@ -6822,29 +6875,57 @@ function getNodeExperiments(node) {
 
 // Target -> source file resolution (shared by graph + live views)
 var _sorryFileMap = {};
+var _sorryLineMapByName = {};
 var _nodeIdFileMap = {};
+var _nodeBaseFileMap = {};
 function rebuildTargetFileMaps(allSorrys) {
   _sorryFileMap = {};
+  _sorryLineMapByName = {};
   (allSorrys || []).forEach(function(s) {
-    if (s.decl_name) _sorryFileMap[s.decl_name] = (s.file || '').replace('PhysProof' + '/', '');
-    if (s.name) _sorryFileMap[s.name] = (s.file || '').replace('PhysProof' + '/', '');
+    var f = (s.file || '').replace('PhysProof' + '/', '');
+    if (!f) return;
+    if (s.decl_name) { _sorryFileMap[s.decl_name] = f; if (s.line) _sorryLineMapByName[s.decl_name] = s.line; }
+    if (s.name) { _sorryFileMap[s.name] = f; if (s.line) _sorryLineMapByName[s.name] = s.line; }
   });
   _nodeIdFileMap = {};
+  _nodeBaseFileMap = {};
   NODES.forEach(function(n) {
-    _nodeIdFileMap[n.id.replace(/_/g, '').toLowerCase()] = n.file;
+    _nodeIdFileMap[n.id.split('_').join('').toLowerCase()] = n.file;
+    if (n.file) {
+      var base = n.file.split('/').pop().replace('.lean', '').toLowerCase();
+      // A basename shared by two nodes is not a resolution; drop both rather
+      // than let whichever loaded last win.
+      _nodeBaseFileMap[base] = (_nodeBaseFileMap[base] === undefined) ? n.file : null;
+    }
   });
 }
-function resolveTargetFile(target) {
+
+// Resolve a live-feed target (usually a declaration name) to {file, line}.
+// Order: the sorry db, then a node id, then the declaration index, then an
+// EXACT node basename.
+//
+// The old last resort was a substring scan over full node paths, which linked
+// the loop-control target "loop" to HardwareInTheLoop.lean and "complete" to
+// TuringComplete.lean — confidently wrong, and silent. Nothing here guesses now.
+function resolveTargetRef(target) {
   if (!target) return null;
-  if (_sorryFileMap[target]) return _sorryFileMap[target];
-  var tgt = target.replace(/_/g, '').toLowerCase();
-  if (_nodeIdFileMap[tgt]) return _nodeIdFileMap[tgt];
-  for (var ni = 0; ni < NODES.length; ni++) {
-    if (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0) {
-      return NODES[ni].file;
+  if (_sorryFileMap[target]) return { file: _sorryFileMap[target], line: _sorryLineMapByName[target] || 0 };
+  var tgt = target.split('_').join('').toLowerCase();
+  if (_nodeIdFileMap[tgt]) return { file: _nodeIdFileMap[tgt], line: 0 };
+  var refs = window.PPLeanRefs;
+  if (refs && refs.isReady()) {
+    var d = refs.resolveDecl(target);
+    if (d) {
+      var rel = d.file.indexOf('PhysProof' + '/') === 0 ? d.file.substring(10) : d.file;
+      return { file: rel, line: d.line || 0 };
     }
   }
+  if (_nodeBaseFileMap[tgt]) return { file: _nodeBaseFileMap[tgt], line: 0 };
   return null;
+}
+function resolveTargetFile(target) {
+  var r = resolveTargetRef(target);
+  return r ? r.file : null;
 }
 
 // =====================================================// Header & Stats rendering (static shell — rendered once, updated on data refresh)
@@ -12035,7 +12116,7 @@ function sec_combined_prose(ctx) {
   var hasProseContent = narrative || (nref && nref.desc) || cleanBody;
   if (hasProseContent) {
     html += '<div class="detail-narrative">';
-    if (narrative) html += '<p>' + esc(narrative) + '</p>';
+    if (narrative) html += '<p>' + linkifyLeanProse(esc(narrative)) + '</p>';
     if (nref && nref.desc) html += '<p>' + renderInline(nref.desc) + '</p>';
     if (cleanBody) html += renderMd(cleanBody);
     html += '</div>';
@@ -12743,6 +12824,16 @@ var _cmdkOpen = false;
 function openCommandPalette() {
   if (_cmdkOpen) return;
   _cmdkOpen = true;
+  // Warm the declaration index so files and declarations are searchable here
+  // too, not just nodes and open sorrys.
+  if (window.PPLeanRefs && !window.PPLeanRefs.isReady()) {
+    window.PPLeanRefs.load(function(ok) {
+      if (ok && _cmdkOpen) {
+        var inp = document.getElementById('cmdk-input');
+        renderCommandPaletteResults(inp ? inp.value : '');
+      }
+    });
+  }
   var overlay = document.createElement('div');
   overlay.id = 'cmdk-overlay';
   overlay.className = 'modal-overlay';
@@ -12753,7 +12844,7 @@ function openCommandPalette() {
   overlay.innerHTML =
     '<div role="combobox" aria-haspopup="listbox" aria-expanded="true" style="background:var(--bg1);border:1px solid var(--border2);border-radius:10px;box-shadow:var(--modal-shadow);width:min(640px,92vw);max-height:70vh;display:flex;flex-direction:column;overflow:hidden">'
     + '<div style="display:flex;align-items:center;border-bottom:1px solid var(--border)">'
-    + '<input id="cmdk-input" type="search" autocomplete="off" placeholder="Jump to anything — node, sorry, route, glossary term…" aria-label="Command palette search" style="flex:1;border:0;outline:0;padding:14px 18px;font-size:15px;background:transparent;color:var(--text)">'
+    + '<input id="cmdk-input" type="search" autocomplete="off" placeholder="Jump to anything — declaration, file, node, sorry, route…" aria-label="Command palette search" style="flex:1;border:0;outline:0;padding:14px 18px;font-size:15px;background:transparent;color:var(--text)">'
     + '<button type="button" id="cmdk-close" aria-label="Close search" style="flex:0 0 auto;width:40px;height:40px;margin-right:6px;border:none;background:transparent;color:var(--text3);font-size:20px;cursor:pointer;border-radius:8px;font-family:inherit">×</button>'
     + '</div>'
     + '<div id="cmdk-results" role="listbox" aria-label="Search results" style="overflow:auto;max-height:60vh"></div>'
@@ -12839,6 +12930,39 @@ function renderCommandPaletteResults(query) {
       items.push({ kind: 'sorry', label: s.name || s.id, sub: 'sorry · ' + (s.file || '') + (s.difficulty ? ' · ' + s.difficulty : ''), sorryName: s.name || s.id });
     }
   }
+  // Source files and declarations. The palette previously reached routes,
+  // graph nodes and open sorrys — but a node is not a file (many files have no
+  // node) and a sorry is not a declaration (682 proved ones are invisible to
+  // it). With the declaration index there is one place to type any of the 8093
+  // declaration names or 342 file names and land on the line.
+  var refs = window.PPLeanRefs;
+  if (refs && refs.isReady() && q.length >= 2) {
+    var idx = refs.index();
+    var files = idx.f || [], nsTable = idx.ns || [];
+    for (var fi = 0; fi < files.length; fi++) {
+      var leaf = files[fi].split('/').pop();
+      if (leaf.toLowerCase().indexOf(q) < 0 && files[fi].toLowerCase().indexOf(q) < 0) continue;
+      items.push({ kind: 'file', label: leaf, sub: files[fi], leanFile: files[fi] });
+    }
+    // Cap the declaration sweep: 8093 entries scored on every keystroke would
+    // stutter, and nobody reads past the first screenful.
+    var declHits = 0;
+    for (var oi = 0; oi < (idx.o || []).length && declHits < 120; oi++) {
+      var rows = idx.o[oi];
+      for (var di = 0; di < rows.length && declHits < 120; di++) {
+        var d = rows[di];
+        if (d[2].toLowerCase().indexOf(q) < 0) continue;
+        items.push({
+          kind: 'decl', label: d[2],
+          sub: (d.length > 3 && nsTable[d[3]] ? nsTable[d[3]] + ' · ' : '')
+             + files[oi].split('/').pop() + ':' + d[0],
+          leanFile: files[oi], leanLine: d[0]
+        });
+        declHits++;
+      }
+    }
+  }
+
   function score(item) {
     var hay = (item.label + ' ' + (item.sub || '')).toLowerCase();
     if (!q) return item.kind === 'route' ? 100 : 50;
@@ -12857,7 +12981,9 @@ function renderCommandPaletteResults(query) {
   var KIND_BADGE = {
     route: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Route</span>',
     node: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--blue);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Node</span>',
-    sorry: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--amber);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Sorry</span>'
+    sorry: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--amber);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Sorry</span>',
+    file: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--green);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">File</span>',
+    decl: '<span style="background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:9px;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:0.5px">Decl</span>'
   };
   var html = '';
   for (var ri = 0; ri < ranked.length; ri++) {
@@ -12867,6 +12993,10 @@ function renderCommandPaletteResults(query) {
     if (it.kind === 'route') dataAttr = 'data-href="' + esc(it.href) + '"';
     else if (it.kind === 'node') dataAttr = 'data-node="' + esc(it.nodeId) + '"';
     else if (it.kind === 'sorry') dataAttr = 'data-sorry="' + esc(it.sorryName) + '"';
+    else if (it.kind === 'file' || it.kind === 'decl') {
+      dataAttr = 'data-leanfile="' + esc(it.leanFile) + '"'
+        + (it.leanLine ? ' data-leanline="' + it.leanLine + '"' : '');
+    }
     html += '<div role="option" aria-selected="' + sel + '" ' + dataAttr
       + ' style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)"'
       + ' data-cmdk-row="1">'
@@ -12896,7 +13026,13 @@ function renderCommandPaletteResults(query) {
       var href = el.getAttribute('data-href');
       var nodeId = el.getAttribute('data-node');
       var sorryName = el.getAttribute('data-sorry');
+      var leanFile = el.getAttribute('data-leanfile');
+      var leanLine = el.getAttribute('data-leanline');
       closeCommandPalette();
+      if (leanFile && typeof openLeanFile === 'function') {
+        openLeanFile(leanFile, leanLine ? parseInt(leanLine, 10) : undefined);
+        return;
+      }
       if (href) { window.location.href = href; return; }
       if (nodeId && typeof NODE_MAP !== 'undefined' && NODE_MAP[nodeId]) {
         selectedNode = NODE_MAP[nodeId];
@@ -12909,9 +13045,11 @@ function renderCommandPaletteResults(query) {
         return;
       }
       if (sorryName) {
-        // Resolve to file then open
-        var f = (typeof resolveTargetFile === 'function') ? resolveTargetFile(sorryName) : null;
-        if (f && typeof openLeanFile === 'function') openLeanFile(f);
+        // Resolve to file:line then open
+        var r = (typeof resolveTargetRef === 'function') ? resolveTargetRef(sorryName) : null;
+        if (r && typeof openLeanFile === 'function') {
+          openLeanFile(r.file.indexOf('PhysProof' + '/') === 0 ? r.file : 'PhysProof/' + r.file, r.line || undefined);
+        }
       }
     });
   });
@@ -13104,6 +13242,7 @@ function loadAutoRender(cb) {
 }
 
 var shikiHighlighter = null;
+var shikiFailed = false;
 function shikiTheme() {
   var t = document.documentElement.getAttribute('data-theme');
   if (t === 'light') return 'github-light';
@@ -13256,6 +13395,105 @@ function getNodeForFile(filePath) {
   return NODES.find(function(n) { return n.file === fp; });
 }
 
+// ===// Which lines carry a REAL sorry token.
+// The old test was a word match on the raw line, which fired on every comment
+// or docstring that merely says the word: 1152 lines in the library match, but
+// only ~690 are sorry tokens. A prose mention of a permanent admission was
+// rendering with the same amber "unproved" gutter bar as an actual gap.
+function computeSorryLines(rawCode) {
+  var out = {};
+  var lines = rawCode.split(String.fromCharCode(10));
+  var depth = 0;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    var j = 0, inStr = false, found = false;
+    while (j < line.length) {
+      var two = line.substr(j, 2);
+      if (depth > 0) {
+        if (two === '-/') { depth--; j += 2; continue; }
+        if (two === '/-') { depth++; j += 2; continue; }
+        j++; continue;
+      }
+      if (inStr) {
+        if (line.charAt(j) === '"') inStr = false;
+        else if (line.charAt(j) === String.fromCharCode(92)) j++;
+        j++; continue;
+      }
+      if (two === '/-') { depth++; j += 2; continue; }
+      if (two === '--') break;               // line comment: nothing after counts
+      if (line.charAt(j) === '"') { inStr = true; j++; continue; }
+      if (line.substr(j, 5) === 'sorry') {
+        var before = j > 0 ? line.charAt(j - 1) : ' ';
+        var after = line.charAt(j + 5) || ' ';
+        // A sorry token is not part of a longer identifier (sorryAx, my_sorry).
+        if (!_isIdentChar(before) && !_isIdentChar(after)) { found = true; break; }
+      }
+      j++;
+    }
+    if (found) out[i + 1] = true;
+  }
+  return out;
+}
+
+function _isIdentChar(c) {
+  return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+    || c === '_' || c === String.fromCharCode(39);
+}
+
+// Honest-count detector findings for this file, as line -> [{code, name}].
+// The four reports (conditional-form, axiom-discharge, exfalso-vacuous,
+// unused-hypothesis) already carry file+line and ship inside the declaration
+// index; nothing rendered them before.
+var MARK_LABEL = {
+  cf: 'conditional-form', ad: 'axiom-discharge',
+  ev: 'exfalso-vacuous', uh: 'unused-hypothesis'
+};
+var MARK_EXPLAIN = {
+  cf: 'Takes its own conclusion as a hypothesis and repackages it — a specification, not a proof.',
+  ad: 'Body is the axiom it claims to discharge — circular.',
+  ev: 'Closed by exfalso from an unsatisfiable hypothesis — yields no information.',
+  uh: 'Declares hypotheses the proof never uses — the statement may be weaker than it looks.'
+};
+function getMarksForFile(filePath) {
+  var refs = window.PPLeanRefs;
+  if (!refs || !refs.isReady()) return {};
+  var rows = refs.marksFor(filePath) || [];
+  var out = {};
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (!out[r[0]]) out[r[0]] = [];
+    out[r[0]].push({ code: r[1], name: r[2] });
+  }
+  return out;
+}
+
+// Axioms declared in this file, as line -> {name, level, levelName}. Axiom
+// cleanliness is the project's central discipline; the stratification levels
+// were computed and then never shown anywhere near the source.
+function getAxiomsForFile(filePath) {
+  var refs = window.PPLeanRefs;
+  if (!refs || !refs.isReady()) return {};
+  var all = refs.axioms() || {};
+  var idx = refs.index();
+  if (!idx) return {};
+  var fi = idx.f.indexOf(filePath);
+  if (fi < 0) return {};
+  var out = {};
+  Object.keys(all).forEach(function(name) {
+    var a = all[name];
+    if (a[0] !== fi || !a[1]) return;
+    out[a[1]] = { name: name, level: a[2], levelName: a[3] };
+  });
+  return out;
+}
+
+function axiomLevelClass(level) {
+  var n = typeof level === 'number' ? level : 99;
+  if (n <= 1) return 'lvl-low';
+  if (n <= 3) return 'lvl-mid';
+  return 'lvl-high';
+}
+
 function annotateLeanHtml(shikiHtml, rawCode, filePath) {
   var lines = rawCode.split('\\n');
   var fileSorrys = getSorrysForFile(filePath);
@@ -13275,6 +13513,10 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
   var code = pre ? pre.querySelector('code') : null;
   var shikiLines = code ? code.querySelectorAll('.line') : [];
 
+  var realSorryLines = computeSorryLines(rawCode);
+  var markMap = getMarksForFile(filePath);
+  var axiomMap = getAxiomsForFile(filePath);
+
   // Build annotated HTML
   var out = '<div class="lean-lines">';
   var numLines = Math.max(lines.length, shikiLines.length);
@@ -13282,7 +13524,7 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
     var lineNum = i + 1;
     var rawLine = lines[i] || '';
     var sorryEntries = sorryLineMap[lineNum];
-    var hasSorry = rawLine.indexOf('sorry') >= 0 && /\\bsorry\\b/.test(rawLine);
+    var hasSorry = realSorryLines[lineNum] === true;
     var isDoneSorry = hasSorry && sorryEntries && sorryEntries.some(function(s) { return s.status === 'done'; });
 
     var lineClass = 'lean-line';
@@ -13363,8 +13605,36 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
       annotation += '</span>';
     }
 
-    out += '<div class="lean-line" data-line="' + lineNum + '">'
-      + '<span class="lean-line-num" onclick="copyLineRef(' + lineNum + ')" title="Line ' + lineNum + '">' + lineNum + '</span>'
+    // Honest-count detector findings render beside the sorry badges, so the
+    // source view shows all five honesty dimensions rather than only sorrys.
+    var lineMarks = markMap[lineNum];
+    if (lineMarks && lineMarks.length) {
+      lineClass += ' mark-line';
+      if (!annotation) annotation = '<span class="lean-line-annotation">';
+      else annotation = annotation.replace('</span>', '');
+      lineMarks.forEach(function(mk) {
+        annotation += '<span class="lean-anno-mark" title="' + esc(MARK_LABEL[mk.code] || mk.code)
+          + (mk.name ? ' \\u2014 ' + esc(mk.name) : '')
+          + (MARK_EXPLAIN[mk.code] ? '. ' + esc(MARK_EXPLAIN[mk.code]) : '') + '">'
+          + esc(MARK_LABEL[mk.code] || mk.code) + '</span>';
+      });
+      annotation += '</span>';
+    }
+
+    // Axiom trust level, from .axiom-stratification.
+    var ax = axiomMap[lineNum];
+    if (ax) {
+      if (!annotation) annotation = '<span class="lean-line-annotation">';
+      else annotation = annotation.replace('</span>', '');
+      annotation += '<span class="lean-anno-axiom ' + axiomLevelClass(ax.level)
+        + '" title="Axiom trust level ' + esc(String(ax.level)) + ' \\u2014 ' + esc(ax.levelName || '') + '">L'
+        + esc(String(ax.level)) + '</span></span>';
+    }
+
+    // lineClass was computed and then discarded: the emitted markup hard-coded
+    // "lean-line", so the sorry gutter bars this function builds never rendered.
+    out += '<div class="' + lineClass + '" data-line="' + lineNum + '">'
+      + '<span class="lean-line-num" data-lnum="' + lineNum + '" title="Line ' + lineNum + ' \\u2014 click to copy a reference, shift-click to extend a range">' + lineNum + '</span>'
       + '<span class="lean-line-content">' + lineContent + annotation + '</span>'
       + '</div>';
   }
@@ -13458,6 +13728,7 @@ function scrollToLeanLine(lineNum) {
 
 function copyLineRef(lineNum) {
   var ref = leanViewerCurrentFile + ':' + lineNum;
+  if (!navigator.clipboard) return;
   navigator.clipboard.writeText(ref).then(function() {
     var el = document.querySelector('.lean-line[data-line="' + lineNum + '"] .lean-line-num');
     if (el) {
@@ -13468,6 +13739,188 @@ function copyLineRef(lineNum) {
       setTimeout(function() { el.textContent = orig; el.style.color = ''; el.style.opacity = ''; }, 1200);
     }
   });
+}
+
+// ===// Line-range selection.
+// Click a line number to copy a file:line reference; shift-click a second one
+// to select the span between them. The URL then carries #L10-L25, so a range
+// can be shared the way a single line already could.
+var leanRangeAnchor = 0;
+var leanRangeEnd = 0;
+
+function leanSetRange(a, b) {
+  leanRangeAnchor = a;
+  leanRangeEnd = b || a;
+  var lo = Math.min(leanRangeAnchor, leanRangeEnd), hi = Math.max(leanRangeAnchor, leanRangeEnd);
+  var all = document.querySelectorAll('#lean-file-body .lean-line');
+  for (var i = 0; i < all.length; i++) {
+    var n = parseInt(all[i].getAttribute('data-line'), 10);
+    all[i].classList.toggle('range-sel', n >= lo && n <= hi);
+  }
+  leanUpdateHash(lo, hi);
+}
+
+function leanClearRange() {
+  leanRangeAnchor = 0; leanRangeEnd = 0;
+  var all = document.querySelectorAll('#lean-file-body .lean-line.range-sel');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('range-sel');
+}
+
+function leanUpdateHash(lo, hi) {
+  if (!history.replaceState) return;
+  var h = lo ? ('#L' + lo + (hi && hi !== lo ? '-L' + hi : '')) : '';
+  // replaceState throws a SecurityError on an opaque origin (about:blank, a
+  // sandboxed frame, the offline render harness). A shareable URL is a nicety;
+  // it must never take the viewer down with it.
+  try { history.replaceState(null, '', location.pathname + location.search + h); } catch (_) {}
+}
+
+function leanCopyRangeRef() {
+  if (!leanRangeAnchor || !navigator.clipboard) return;
+  var lo = Math.min(leanRangeAnchor, leanRangeEnd), hi = Math.max(leanRangeAnchor, leanRangeEnd);
+  var url = location.origin + '/?file=' + encodeURIComponent(leanViewerCurrentFile)
+    + '#L' + lo + (hi !== lo ? '-L' + hi : '');
+  navigator.clipboard.writeText(url);
+}
+
+// ===// Declaration outline.
+// 8093 declarations across 342 files, several over a thousand lines; Ctrl+F was
+// the only way to find one. Built from the declaration index, grouped by
+// namespace, flagged where a declaration sits on a sorry or a detector finding.
+var leanOutlineRows = [];
+// Readable abbreviations; slicing the first three letters gave THE / AXI / OPA.
+var OUTLINE_KIND_ABBR = {
+  theorem: 'thm', lemma: 'lem', def: 'def', abbrev: 'abb', structure: 'str',
+  class: 'cls', instance: 'inst', axiom: 'ax', inductive: 'ind', opaque: 'opq'
+};
+
+function renderLeanOutline(filePath) {
+  var listEl = document.getElementById('lean-outline-list');
+  var railEl = document.getElementById('lean-outline');
+  if (!listEl || !railEl) return;
+  var refs = window.PPLeanRefs;
+  leanOutlineRows = (refs && refs.isReady() && refs.outlineFor(filePath)) || [];
+  if (!leanOutlineRows.length) {
+    listEl.innerHTML = '<div class="lean-outline-empty">'
+      + (refs && refs.isReady() ? 'No declarations indexed for this file.' : 'Loading the declaration index...')
+      + '</div>';
+    return;
+  }
+  var sorryLines = {};
+  getSorrysForFile(filePath).forEach(function(s) { if (s.line) sorryLines[s.line] = s.status || 'open'; });
+  var marks = getMarksForFile(filePath);
+  var filter = (document.getElementById('lean-outline-filter') || {}).value || '';
+  var q = filter.trim().toLowerCase();
+  var html = '', lastNs = null, shown = 0;
+  for (var i = 0; i < leanOutlineRows.length; i++) {
+    var d = leanOutlineRows[i];
+    if (q && d.name.toLowerCase().indexOf(q) < 0) continue;
+    if (d.ns !== lastNs) {
+      lastNs = d.ns;
+      html += '<div class="lean-outline-ns">' + esc(d.ns || '(root)') + '</div>';
+    }
+    var flags = '';
+    // A sorry near the declaration line is the honest signal a reader wants
+    // first; the index has exact declaration lines, sorrys land a few lines in.
+    var nearSorry = null;
+    for (var k = d.line; k <= d.line + 40; k++) { if (sorryLines[k]) { nearSorry = sorryLines[k]; break; } }
+    if (nearSorry) flags += '<span class="lean-outline-flag f-sorry">' + esc(nearSorry) + '</span>';
+    var nearMark = null;
+    for (var k2 = d.line; k2 <= d.line + 3; k2++) { if (marks[k2]) { nearMark = marks[k2][0].code; break; } }
+    if (nearMark) flags += '<span class="lean-outline-flag f-mark" title="' + esc(MARK_LABEL[nearMark] || nearMark) + '">!</span>';
+    html += '<div class="lean-outline-item" data-outline-line="' + d.line + '" title="'
+      + esc(d.kind + ' ' + d.name) + ' (line ' + d.line + ')">'
+      + '<span class="lean-outline-kind k-' + esc(d.kind) + '">' + esc(OUTLINE_KIND_ABBR[d.kind] || d.kind.slice(0, 3)) + '</span>'
+      + '<span class="lean-outline-name">' + esc(d.name) + '</span>' + flags + '</div>';
+    shown++;
+  }
+  if (!shown) html = '<div class="lean-outline-empty">No declaration matches "' + esc(filter) + '".</div>';
+  listEl.innerHTML = html;
+}
+
+function leanOutlineVisible() {
+  var rail = document.getElementById('lean-outline');
+  return rail && !rail.hasAttribute('hidden');
+}
+
+function toggleLeanOutline(force) {
+  var rail = document.getElementById('lean-outline');
+  var btn = document.getElementById('lean-outline-toggle');
+  if (!rail) return;
+  var show = (force === undefined) ? rail.hasAttribute('hidden') : !!force;
+  if (show) rail.removeAttribute('hidden'); else rail.setAttribute('hidden', '');
+  if (btn) btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+  try { localStorage.setItem('physproof.lean.outline', show ? '1' : '0'); } catch (_) {}
+  if (show) renderLeanOutline(leanViewerCurrentFile);
+}
+
+// Keep the outline in step with the source as it scrolls.
+function syncLeanOutlineToScroll() {
+  if (!leanOutlineVisible() || !leanOutlineRows.length) return;
+  var body = document.getElementById('lean-file-body');
+  if (!body) return;
+  var lines = body.querySelectorAll('.lean-line');
+  var top = body.getBoundingClientRect().top;
+  var first = 0;
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].getBoundingClientRect().bottom >= top) { first = parseInt(lines[i].getAttribute('data-line'), 10); break; }
+  }
+  var current = null;
+  for (var k = 0; k < leanOutlineRows.length; k++) {
+    if (leanOutlineRows[k].line <= first) current = leanOutlineRows[k].line; else break;
+  }
+  var items = document.querySelectorAll('.lean-outline-item');
+  for (var j = 0; j < items.length; j++) {
+    items[j].classList.toggle('is-current', parseInt(items[j].getAttribute('data-outline-line'), 10) === current);
+  }
+}
+
+// ===// Meta bar: what this module rests on, and who rests on it.
+// Forward imports were already linkified inside the source text; the reverse
+// direction — the question a reader actually asks — was nowhere.
+function renderLeanMeta(filePath) {
+  var bar = document.getElementById('lean-meta-bar');
+  if (!bar) return;
+  var refs = window.PPLeanRefs;
+  if (!refs || !refs.isReady()) { bar.className = 'lean-meta-bar'; bar.innerHTML = ''; return; }
+  var idx = refs.index();
+  var fi = idx && idx.f ? idx.f.indexOf(filePath) : -1;
+  if (fi < 0) { bar.className = 'lean-meta-bar'; bar.innerHTML = ''; return; }
+
+  var chips = [];
+  var imports = (idx.imports && idx.imports[String(fi)]) || [];
+  var importedBy = (idx.importedBy && idx.importedBy[String(fi)]) || [];
+  chips.push('<span class="lean-meta-chip" title="In-project modules this file imports">imports ' + imports.length + '</span>');
+  if (importedBy.length) {
+    var names = importedBy.slice(0, 12).map(function(x) { return idx.f[x].split('/').pop(); }).join(', ');
+    chips.push('<span class="lean-meta-chip clickable" id="lean-rdeps-chip" title="Imported by: ' + esc(names)
+      + (importedBy.length > 12 ? ' and ' + (importedBy.length - 12) + ' more' : '') + '">imported by ' + importedBy.length + '</span>');
+  } else {
+    chips.push('<span class="lean-meta-chip" title="Nothing in the project imports this module yet">imported by 0</span>');
+  }
+
+  var axCount = Object.keys(getAxiomsForFile(filePath)).length;
+  chips.push(axCount
+    ? '<span class="lean-meta-chip ax-warn" title="Axioms declared in this file, with trust levels marked in the gutter">' + axCount + ' axiom' + (axCount === 1 ? '' : 's') + '</span>'
+    : '<span class="lean-meta-chip ax-clean" title="This file declares no axioms of its own">no axioms declared</span>');
+
+  var markRows = refs.marksFor(filePath) || [];
+  if (markRows.length) {
+    var kinds = {};
+    markRows.forEach(function(r) { kinds[MARK_LABEL[r[1]] || r[1]] = (kinds[MARK_LABEL[r[1]] || r[1]] || 0) + 1; });
+    var label = Object.keys(kinds).map(function(k) { return kinds[k] + ' ' + k; }).join(', ');
+    chips.push('<span class="lean-meta-chip detector" title="Honest-count detector findings in this file, marked in the gutter">' + esc(label) + '</span>');
+  }
+
+  var prov = idx.prov && idx.prov[String(fi)];
+  if (prov) {
+    var when = prov[0] ? relTime(new Date(prov[0] * 1000).toISOString()) : '';
+    chips.push('<span class="lean-meta-chip" title="' + esc(prov[2] || '') + '">last touched'
+      + (prov[1] ? ' s' + prov[1] : '') + (when ? ' \\u00b7 ' + esc(when) : '') + '</span>');
+  }
+
+  bar.className = 'lean-meta-bar has-meta';
+  bar.innerHTML = chips.join('');
 }
 
 function leanSearchInFile(query) {
@@ -13516,16 +13969,32 @@ function renderLeanFile(code, filePath) {
   function finishRender(shikiHtml) {
     body.innerHTML = annotateLeanHtml(shikiHtml, code, filePath);
     body.style.fontSize = leanViewerFontSize + 'px';
+    body.classList.toggle('nowrap', !leanWrapOn);
     renderSorryBar(filePath);
-    // Check URL hash for line jump
-    var hashLine = parseInt(location.hash.replace('#L', ''), 10);
-    if (hashLine > 0) scrollToLeanLine(hashLine);
+    renderLeanMeta(filePath);
+    if (leanOutlineVisible()) renderLeanOutline(filePath);
+    // Honour a shared #L10 or #L10-L25 in the URL.
+    var range = parseLeanHash();
+    if (range) {
+      if (range.hi > range.lo) leanSetRange(range.lo, range.hi);
+      scrollToLeanLine(range.lo);
+    }
+    syncLeanOutlineToScroll();
+  }
+
+  function plainFallback() {
+    return '<pre><code>' + code.split(String.fromCharCode(10)).map(function(l) {
+      return '<span class="line">' + esc(l) + '</span>';
+    }).join(String.fromCharCode(10)) + '</code></pre>';
   }
 
   if (shikiHighlighter) {
     finishRender(shikiHighlighter.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));
     return;
   }
+  // Once the CDN import has failed, stop paying for it on every subsequent
+  // open — go straight to the monochrome render instead of a fresh timeout.
+  if (shikiFailed) { finishRender(plainFallback()); return; }
   body.innerHTML = '<span style="color:var(--text3)">Loading syntax highlighter...</span>';
   // Use cdn.jsdelivr.net (already in CSP script-src); esm.sh is CSP-blocked, which would silently drop us to the monochrome fallback.
   import('https://cdn.jsdelivr.net/npm/shiki@3.4.2/+esm').then(function(mod) {
@@ -13534,35 +14003,107 @@ function renderLeanFile(code, filePath) {
     shikiHighlighter = hl;
     finishRender(hl.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));
   }).catch(function(err) {
+    shikiFailed = true;
     if (window.console && console.warn) console.warn('[lean-viewer] Shiki load failed, falling back to plain text:', err);
-    var fallbackHtml = '<pre><code>' + code.split('\\n').map(function(l) { return '<span class="line">' + esc(l) + '</span>'; }).join('\\n') + '</code></pre>';
-    finishRender(fallbackHtml);
+    finishRender(plainFallback());
   });
 }
 
+// ===// Viewer history.
+// Clicking an import used to replace the file with no way back, which made the
+// viewer a dead end: the one navigation it offered also destroyed your place.
+var leanHistory = [];
+var leanHistoryIdx = -1;
+var leanWrapOn = true;
+
+function parseLeanHash() {
+  var h = location.hash || '';
+  if (h.indexOf('#L') !== 0) return null;
+  var parts = h.substring(2).split('-L');
+  var lo = parseInt(parts[0], 10);
+  if (!(lo > 0)) return null;
+  var hi = parts.length > 1 ? parseInt(parts[1], 10) : lo;
+  return { lo: lo, hi: hi > 0 ? hi : lo };
+}
+
+function updateLeanNav() {
+  var back = document.getElementById('lean-nav-back');
+  var fwd = document.getElementById('lean-nav-fwd');
+  if (back) {
+    back.disabled = leanHistoryIdx <= 0;
+    back.title = leanHistoryIdx > 0
+      ? 'Back to ' + leanHistory[leanHistoryIdx - 1].file.split('/').pop() + ' (Alt+Left)'
+      : 'Back (Alt+Left)';
+  }
+  if (fwd) fwd.disabled = leanHistoryIdx >= leanHistory.length - 1;
+}
+
+function leanGo(delta) {
+  var next = leanHistoryIdx + delta;
+  if (next < 0 || next >= leanHistory.length) return;
+  leanHistoryIdx = next;
+  var entry = leanHistory[next];
+  loadLeanFileInto(entry.file, entry.line);
+  updateLeanNav();
+}
+
 function openLeanFile(filePath, jumpToLine) {
+  if (!filePath) return;
+  // Re-opening the file already on screen is a jump, not a new history entry.
+  var cur = leanHistory[leanHistoryIdx];
+  if (!cur || cur.file !== filePath) {
+    leanHistory = leanHistory.slice(0, leanHistoryIdx + 1);
+    leanHistory.push({ file: filePath, line: jumpToLine || 0 });
+    if (leanHistory.length > 50) { leanHistory.shift(); }
+    leanHistoryIdx = leanHistory.length - 1;
+  } else {
+    cur.line = jumpToLine || 0;
+    if (jumpToLine) scrollToLeanLine(jumpToLine);
+    updateLeanNav();
+    if (history.replaceState) leanUpdateHash(jumpToLine || 0, jumpToLine || 0);
+    return;
+  }
+  loadLeanFileInto(filePath, jumpToLine);
+  updateLeanNav();
+}
+
+function loadLeanFileInto(filePath, jumpToLine) {
   var body = document.getElementById('lean-file-body');
   var title = document.getElementById('lean-file-title');
   title.textContent = filePath;
   body.innerHTML = '<span style="color:var(--text3)">Loading...</span>';
   document.getElementById('lean-sorry-bar').className = 'lean-sorry-bar';
   document.getElementById('lean-sorry-bar').innerHTML = '';
+  var metaBar = document.getElementById('lean-meta-bar');
+  if (metaBar) { metaBar.className = 'lean-meta-bar'; metaBar.innerHTML = ''; }
   document.getElementById('lean-search-input').value = '';
   document.getElementById('lean-search-count').textContent = '';
   leanSearchMatches = [];
   leanSearchIdx = -1;
+  leanClearRange();
   openModal('lean-file-modal');
 
-  // Update URL hash for shareable link
+  // The declaration index drives the outline, the axiom badges, the detector
+  // marks and the reverse-dependency chips; warm it on first open.
+  if (window.PPLeanRefs && !window.PPLeanRefs.isReady()) {
+    window.PPLeanRefs.load(function(ok) {
+      if (ok && leanViewerCurrentFile === filePath) {
+        renderLeanMeta(filePath);
+        if (leanOutlineVisible()) renderLeanOutline(filePath);
+      }
+    });
+  }
+
+  // Update URL for a shareable link
   if (history.replaceState) {
     var hashVal = '?file=' + encodeURIComponent(filePath);
     if (jumpToLine) hashVal += '#L' + jumpToLine;
-    history.replaceState(null, '', hashVal);
+    try { history.replaceState(null, '', hashVal); } catch (_) {}
   }
 
   fetch('/api/file?path=' + encodeURIComponent(filePath))
     .then(function(r) {
-      if (!r.ok) throw new Error('File not found');
+      if (!r.ok) throw new Error(r.status === 404 ? 'Not synced to the dashboard yet' : 'Could not load this file');
       return r.text();
     })
     .then(function(code) {
@@ -13604,6 +14145,69 @@ if (leanCopyBtn) leanCopyBtn.addEventListener('click', function() {
   });
 })();
 
+// Navigation, outline and wrap controls
+(function() {
+  var back = document.getElementById('lean-nav-back');
+  var fwd = document.getElementById('lean-nav-fwd');
+  var outlineBtn = document.getElementById('lean-outline-toggle');
+  var wrapBtn = document.getElementById('lean-wrap-toggle');
+  var filter = document.getElementById('lean-outline-filter');
+  var listEl = document.getElementById('lean-outline-list');
+  var bodyEl = document.getElementById('lean-file-body');
+
+  if (back) back.addEventListener('click', function() { leanGo(-1); });
+  if (fwd) fwd.addEventListener('click', function() { leanGo(1); });
+  if (outlineBtn) outlineBtn.addEventListener('click', function() { toggleLeanOutline(); });
+
+  // Lean proofs are alignment-sensitive; pre-wrap mangles long tactic blocks.
+  if (wrapBtn) {
+    try { leanWrapOn = localStorage.getItem('physproof.lean.wrap') !== '0'; } catch (_) {}
+    wrapBtn.setAttribute('aria-pressed', leanWrapOn ? 'true' : 'false');
+    wrapBtn.addEventListener('click', function() {
+      leanWrapOn = !leanWrapOn;
+      wrapBtn.setAttribute('aria-pressed', leanWrapOn ? 'true' : 'false');
+      if (bodyEl) bodyEl.classList.toggle('nowrap', !leanWrapOn);
+      try { localStorage.setItem('physproof.lean.wrap', leanWrapOn ? '1' : '0'); } catch (_) {}
+    });
+  }
+
+  if (filter) {
+    var fdeb = null;
+    filter.addEventListener('input', function() {
+      clearTimeout(fdeb);
+      fdeb = setTimeout(function() { renderLeanOutline(leanViewerCurrentFile); }, 120);
+    });
+  }
+  if (listEl) listEl.addEventListener('click', function(e) {
+    var item = e.target.closest ? e.target.closest('.lean-outline-item') : null;
+    if (!item) return;
+    var ln = parseInt(item.getAttribute('data-outline-line'), 10);
+    if (ln > 0) { scrollToLeanLine(ln); leanUpdateHash(ln, ln); }
+  });
+
+  // Line numbers: click copies file:line, shift-click extends a range.
+  if (bodyEl) {
+    bodyEl.addEventListener('click', function(e) {
+      var num = e.target.closest ? e.target.closest('.lean-line-num') : null;
+      if (!num) return;
+      var ln = parseInt(num.getAttribute('data-lnum'), 10);
+      if (!(ln > 0)) return;
+      if (e.shiftKey && leanRangeAnchor) { leanSetRange(leanRangeAnchor, ln); leanCopyRangeRef(); }
+      else { leanSetRange(ln, ln); copyLineRef(ln); }
+    });
+    var sdeb = null;
+    bodyEl.addEventListener('scroll', function() {
+      clearTimeout(sdeb);
+      sdeb = setTimeout(syncLeanOutlineToScroll, 90);
+    });
+  }
+
+  try {
+    if (localStorage.getItem('physproof.lean.outline') === '1') toggleLeanOutline(true);
+  } catch (_) {}
+  updateLeanNav();
+})();
+
 // Search handler
 (function() {
   var input = document.getElementById('lean-search-input');
@@ -13623,14 +14227,23 @@ if (leanCopyBtn) leanCopyBtn.addEventListener('click', function() {
   });
 })();
 
-// Ctrl+F override inside lean modal
+// Keyboard shortcuts inside the lean modal
 document.addEventListener('keydown', function(e) {
   var modal = document.getElementById('lean-file-modal');
-  if (modal && modal.style.display === 'flex' && e.ctrlKey && e.key === 'f') {
+  if (!modal || modal.style.display !== 'flex') return;
+  if (e.ctrlKey && e.key === 'f') {
     e.preventDefault();
     var input = document.getElementById('lean-search-input');
     if (input) input.focus();
+    return;
   }
+  if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); leanGo(-1); return; }
+  if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); leanGo(1); return; }
+  // Bare letters only when focus is not in one of the two text inputs.
+  var t = e.target;
+  var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA');
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'o' || e.key === 'O') { e.preventDefault(); toggleLeanOutline(); }
 });
 
 // URL-based file opening on page load
@@ -13638,10 +14251,9 @@ document.addEventListener('keydown', function(e) {
   var params = new URLSearchParams(window.location.search);
   var fileParam = params.get('file');
   if (fileParam) {
-    var lineMatch = window.location.hash.match(/^#L(\\d+)$/);
-    var jumpLine = lineMatch ? parseInt(lineMatch[1], 10) : null;
+    var range = parseLeanHash();
     // Delay to let app initialize
-    setTimeout(function() { openLeanFile(fileParam, jumpLine); }, 1000);
+    setTimeout(function() { openLeanFile(fileParam, range ? range.lo : null); }, 1000);
   }
 })();
 
@@ -13653,7 +14265,7 @@ document.addEventListener('keydown', function(e) {
     mutations.forEach(function(m) {
       if (m.attributeName === 'style' && leanModal.style.display === 'none') {
         if (history.replaceState && window.location.search.indexOf('file=') >= 0) {
-          history.replaceState(null, '', window.location.pathname);
+          try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
         }
       }
     });
@@ -14615,7 +15227,7 @@ function confidencePlgBadge(conf, breaks) {
 function ppPlainCard(e) {
   if (!e || !e.analogy) return '';
   var html = '<div class="plg-card">';
-  html += '<span class="plg-analogy">' + esc(e.analogy) + '</span>';
+  html += '<span class="plg-analogy">' + linkifyLeanProse(esc(e.analogy)) + '</span>';
   html += confidencePlgBadge(e.analogy_conf, e.analogy_breaks);
   html += '</div>';
   return html;
@@ -14855,7 +15467,7 @@ function formatEventMessage(e) {
     var beforeSvg = msg.substring(0, svgStart).trim();
     var afterSvg = truncated ? '' : msg.substring(svgEnd + 6).trim();
     var html = '';
-    if (beforeSvg) html += '<div style="margin-bottom:4px">' + esc(beforeSvg) + '</div>';
+    if (beforeSvg) html += '<div style="margin-bottom:4px">' + linkifyLeanProse(esc(beforeSvg)) + '</div>';
     // Parse [EXPLAIN]narrative||math[/EXPLAIN] from afterSvg
     var explainHtml = '';
     var exTag0 = afterSvg.indexOf('[EXPLAIN]');
@@ -14878,10 +15490,12 @@ function formatEventMessage(e) {
       html += '<div class="event-svg-render" style="background:var(--bg2);border-radius:6px;padding:8px;margin:4px 0;overflow-x:auto;max-width:100%">' + safeSvg + '</div>';
     }
     if (truncated) html += '<div style="font-size:8px;color:var(--text4);opacity:0.6;margin-top:2px">(truncated)</div>';
-    if (afterSvg) html += '<div style="margin-top:4px">' + esc(afterSvg) + '</div>';
+    if (afterSvg) html += '<div style="margin-top:4px">' + linkifyLeanProse(esc(afterSvg)) + '</div>';
     return html;
   }
-  if (e.type !== 'hypothesis') return esc(msg);
+  // Build failures carry "File.lean:31:11" locations and prose names its
+  // modules; both were dead text until now.
+  if (e.type !== 'hypothesis') return linkifyLeanProse(esc(msg));
   // Split on em-dash separator: source — "quote" — comment
   var parts = msg.split(' \u2014 ');
   if (parts.length < 2) return esc(msg);
@@ -14903,7 +15517,7 @@ function formatEventMessage(e) {
   }
   var html = '<div style="color:var(--text3);font-size:10px;margin-bottom:3px">' + esc(source) + '</div>';
   if (quote) html += '<div style="border-left:2px solid color-mix(in srgb, var(--warning-text) 27%, transparent);padding-left:8px;color:var(--text2);font-style:italic;font-size:10px;margin-bottom:3px">' + esc(quote) + '</div>';
-  if (comment) html += '<div>' + esc(comment) + '</div>';
+  if (comment) html += '<div>' + linkifyLeanProse(esc(comment)) + '</div>';
   return html;
 }
 
@@ -16038,10 +16652,17 @@ function renderLiveView() {
       + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
       + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
       + (displayTarget ? (function() {
-          var tf = resolveTargetFile(displayTarget);
-          if (tf) {
-            var fp = 'PhysProof/' + tf;
-            return '<div class="event-target"><a href="#" onclick="openLeanFile(&apos;' + fp + '&apos;);return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(displayTarget) + '</a></div>';
+          var tr = resolveTargetRef(displayTarget);
+          if (tr) {
+            var fp = 'PhysProof/' + tr.file;
+            var leaf = tr.file.split('/').pop();
+            // Delegation (data-lean-file) rather than an inline handler: the
+            // same markup then works after renderDetailInDrawer() copies
+            // innerHTML, which strips listeners but keeps attributes.
+            return '<div class="event-target"><a href="#" class="lean-ref" data-lean-file="' + esc(fp) + '"'
+              + (tr.line ? ' data-lean-line="' + tr.line + '"' : '')
+              + ' title="View source: ' + esc(leaf) + (tr.line ? ':' + tr.line : '') + '"'
+              + ' style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(displayTarget) + '</a></div>';
           }
           return '<div class="event-target">' + esc(displayTarget) + '</div>';
         })() : '')
@@ -21502,6 +22123,10 @@ window.addEventListener('resize', function() {
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1bdcf9e4c8474019a89b508e0f635c6d", "spa": true}'></script>
 
+<script>
+${LEAN_REFS_JS}
+</script>
+
 <button class="theme-toggle" onclick="cycleTheme()" title="Switch to dark" aria-label="Toggle color theme">
   <span class="theme-icon">&#9680;</span>
 </button>
@@ -21534,6 +22159,7 @@ export function buildSpaHtml(opts) {
     + LIVE_CSS + '\n'
     + COMPONENT_CSS + '\n'
     + PAPER_CSS + '\n'
+    + LEAN_REFS_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;

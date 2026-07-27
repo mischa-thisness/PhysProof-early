@@ -1,0 +1,431 @@
+// Universal Lean source-reference linking.
+//
+// The project refers to its own source four ways, and until now only the first
+// was ever clickable:
+//
+//   1. file paths          PhysProof/Analysis/Spectral/BorelPVM.lean, Core.lean
+//   2. module names        PhysProof.Foundations.Awareness.Core
+//   3. declaration names   spectral_theorem_axiom, norm_cfcApply_sq_eq_integral
+//   4. build locations     BorelPVM.lean:311:14
+//
+// Declaration names dominate: 579 distinct resolvable ones appear in the last
+// 40 journals, 311 more in the heartbeats, and 1118 file references sit dead in
+// the papers, essays and glossary — which are standalone pages that never even
+// had openLeanFile() in scope.
+//
+// This module is the one implementation, shared by both surfaces. In the SPA it
+// upgrades references in place and hands clicks to the rich viewer already
+// there; on a standalone page it carries its own compact viewer overlay. Every
+// resolution is confirmed against /api/decl-index first — a confidently wrong
+// link is worse than plain text in a project whose subject is honesty about
+// what a claim points at.
+//
+// String.raw is deliberate: this source is embedded into HTML template
+// literals, where ordinary backslash escapes are consumed at build time (see
+// the shell.js hazard notes). String.raw makes the payload immune to that.
+
+export const LEAN_REFS_JS = String.raw`
+(function () {
+  'use strict';
+  if (window.PPLeanRefs) return;
+
+  var idx = null;          // raw /api/decl-index payload
+  var state = 'idle';      // idle | loading | ready | failed
+  var byName = null;       // name -> [fileIdx, line, kindCode, distinctFileCount]
+  var byBase = null;       // "Core.lean" -> full path, or null when ambiguous
+  var pathSet = null;      // full path -> 1
+  var waiters = [];
+
+  var KIND_LABEL = {
+    t: 'theorem', l: 'lemma', d: 'def', a: 'abbrev', s: 'structure',
+    c: 'class', i: 'instance', x: 'axiom', n: 'inductive', o: 'opaque'
+  };
+
+  // ---------------------------------------------------------------- index
+
+  function addName(name, fi, line, kind) {
+    var cur = byName[name];
+    if (cur === undefined) { byName[name] = [fi, line, kind, 1]; return; }
+    if (cur[0] !== fi) cur[3]++;   // seen in another file: ambiguous
+  }
+
+  function buildMaps(j) {
+    byName = {};
+    byBase = {};
+    pathSet = {};
+    var files = j.f || [], ns = j.ns || [], outlines = j.o || [];
+    for (var i = 0; i < files.length; i++) {
+      pathSet[files[i]] = 1;
+      var base = files[i].split('/').pop();
+      // A basename shared by two files is not resolvable; refuse rather than
+      // pick one. Three currently collide (Basic, Spectrum, QuantumInfoBridge).
+      byBase[base] = (byBase[base] === undefined) ? files[i] : null;
+    }
+    for (var fi = 0; fi < outlines.length; fi++) {
+      var list = outlines[fi];
+      for (var k = 0; k < list.length; k++) {
+        var d = list[k];
+        addName(d[2], fi, d[0], d[1]);
+        if (d.length > 3 && ns[d[3]]) addName(ns[d[3]] + '.' + d[2], fi, d[0], d[1]);
+      }
+    }
+  }
+
+  function flush(ok) {
+    var w = waiters; waiters = [];
+    for (var i = 0; i < w.length; i++) { try { w[i](ok); } catch (e) {} }
+  }
+
+  function load(cb) {
+    if (state === 'ready') { if (cb) cb(true); return; }
+    if (state === 'failed') { if (cb) cb(false); return; }
+    if (cb) waiters.push(cb);
+    if (state === 'loading') return;
+    state = 'loading';
+    fetch('/api/decl-index').then(function (r) {
+      if (!r.ok) throw new Error('decl-index ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      idx = j; buildMaps(j); state = 'ready';
+      flush(true);
+      try { enhance(document.body); } catch (e) {}
+    }).catch(function () {
+      state = 'failed';
+      if (window.console && console.warn) console.warn('[lean-refs] index unavailable; references stay plain text');
+      flush(false);
+    });
+  }
+
+  // ------------------------------------------------------------- resolving
+
+  // A path with no directory part, resolved through the basename table.
+  function resolveBare(base) {
+    if (!byBase) return null;
+    var hit = byBase[base];
+    return hit || null;    // null covers both "unknown" and "ambiguous"
+  }
+
+  // "PhysProof/A/B.lean" | "A/B.lean" | "B.lean" -> a path /api/file accepts.
+  function resolvePath(p) {
+    if (!p) return null;
+    if (p === 'PhysProof.lean') return p;
+    if (p.indexOf('PhysProof/') === 0) return pathSet && pathSet[p] ? p : null;
+    if (p.indexOf('/') >= 0) {
+      var full = 'PhysProof/' + p;
+      return pathSet && pathSet[full] ? full : null;
+    }
+    return resolveBare(p);
+  }
+
+  // "PhysProof.Foundations.Awareness.Core" -> the module's file.
+  function resolveModule(m) {
+    if (!m || m.indexOf('PhysProof.') !== 0) return null;
+    if (m === 'PhysProof.lean') return null;
+    var p = m.split('.').join('/') + '.lean';
+    return pathSet && pathSet[p] ? p : null;
+  }
+
+  function resolveDecl(name) {
+    if (!byName || !name) return null;
+    var d = byName[name];
+    if (!d) return null;
+    return {
+      file: idx.f[d[0]], line: d[1],
+      kind: KIND_LABEL[d[2]] || '', ambiguous: d[3] > 1
+    };
+  }
+
+  // The single entry point: given the text of a code span, decide whether it
+  // names something in the library and where that something lives.
+  var PATH_RE = /^((?:[A-Za-z][A-Za-z0-9_-]*\/)*[A-Za-z][A-Za-z0-9_.'-]*\.lean)(?::([0-9]+))?(?::[0-9]+)?$/;
+
+  function resolveToken(text) {
+    var t = (text || '').trim();
+    if (!t || t.length > 200 || t.indexOf(' ') >= 0) return null;
+
+    var pm = PATH_RE.exec(t);
+    if (pm) {
+      var f = resolvePath(pm[1]);
+      if (!f) return null;
+      return { file: f, line: pm[2] ? parseInt(pm[2], 10) : 0, what: 'file' };
+    }
+
+    var mod = resolveModule(t);
+    if (mod) return { file: mod, line: 0, what: 'module' };
+
+    var d = resolveDecl(t);
+    if (d) {
+      return {
+        file: d.file, line: d.line, what: d.kind || 'declaration',
+        ambiguous: d.ambiguous
+      };
+    }
+    return null;
+  }
+
+  // -------------------------------------------------------------- enhancing
+
+  function titleFor(hit) {
+    var leaf = hit.file.split('/').pop();
+    var where = leaf + (hit.line ? ':' + hit.line : '');
+    var t = 'View source: ' + where;
+    if (hit.what && hit.what !== 'file' && hit.what !== 'module') t = hit.what + ' in ' + where;
+    if (hit.ambiguous) t += ' (name appears in more than one file; showing the first)';
+    return t;
+  }
+
+  // Walk code spans under root and mark the ones that name library source.
+  // Elements are stamped so repeated passes (MutationObserver, re-render) stay
+  // cheap and idempotent.
+  function enhance(root) {
+    if (!root || state !== 'ready') return 0;
+    var nodes;
+    try { nodes = root.querySelectorAll('code:not([data-lr]), .lean-ref-scan:not([data-lr])'); }
+    catch (e) { return 0; }
+    var n = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      el.setAttribute('data-lr', '1');
+      if (el.querySelector('a')) continue;          // already linked
+      if (el.closest && el.closest('a')) continue;  // inside a link
+      // Never rewrite inside a source view: the code there IS the source, and
+      // a rendered line is not a reference to itself.
+      if (el.closest && el.closest('.lean-source, .lrv-body, .lean-lines')) continue;
+      var hit = resolveToken(el.textContent);
+      if (!hit) continue;
+      el.classList.add('lean-ref');
+      el.setAttribute('data-lean-file', hit.file);
+      if (hit.line) el.setAttribute('data-lean-line', String(hit.line));
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('title', titleFor(hit));
+      n++;
+    }
+    return n;
+  }
+
+  // ---------------------------------------------------------------- opening
+
+  function open(file, line) {
+    // In the dashboard the rich viewer already exists — use it, so the sorry
+    // bar, outline, honesty marks and history stack all apply.
+    if (typeof window.openLeanFile === 'function') { window.openLeanFile(file, line || undefined); return; }
+    openOverlay(file, line);
+  }
+
+  var overlay = null, overlayBody = null, overlayTitle = null, overlayRaw = '';
+
+  function buildOverlay() {
+    overlay = document.createElement('div');
+    overlay.className = 'lrv-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML =
+      '<div class="lrv-panel">'
+    +   '<div class="lrv-bar">'
+    +     '<span class="lrv-title" id="lrv-title"></span>'
+    +     '<span class="lrv-spacer"></span>'
+    +     '<a class="lrv-btn lrv-open" target="_blank" rel="noopener">open in dashboard</a>'
+    +     '<button class="lrv-btn lrv-copy" type="button">copy</button>'
+    +     '<button class="lrv-btn lrv-close" type="button" aria-label="Close">&times;</button>'
+    +   '</div>'
+    +   '<div class="lrv-body" id="lrv-body"></div>'
+    + '</div>';
+    document.body.appendChild(overlay);
+    overlayBody = overlay.querySelector('#lrv-body');
+    overlayTitle = overlay.querySelector('#lrv-title');
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    overlay.querySelector('.lrv-close').addEventListener('click', close);
+    overlay.querySelector('.lrv-copy').addEventListener('click', function () {
+      if (!overlayRaw || !navigator.clipboard) return;
+      var b = overlay.querySelector('.lrv-copy');
+      navigator.clipboard.writeText(overlayRaw).then(function () {
+        b.textContent = 'copied'; setTimeout(function () { b.textContent = 'copy'; }, 1200);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('lrv-on')) close();
+    });
+  }
+
+  function close() { if (overlay) overlay.classList.remove('lrv-on'); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');
+  }
+
+  // Minimal Lean tokenizer. Shiki is 1 MB from a CDN and this overlay is a
+  // reading aid on a paper page, not an editor — keywords, comments, strings
+  // and sorry are enough to make the structure legible.
+  var KW = /\b(theorem|lemma|def|abbrev|structure|class|instance|axiom|inductive|opaque|noncomputable|private|protected|partial|where|with|match|fun|let|have|show|from|by|do|if|then|else|at|in|open|import|namespace|end|section|variable|universe|deriving|attribute|example|calc|exact|apply|intro|intros|simp|rw|ring|linarith|norm_num|omega|constructor|refine|cases|rcases|obtain|induction|use|rfl|trivial|decide|sorry)\b/g;
+
+  function highlight(line) {
+    var s = esc(line);
+    var c = s.indexOf('--');
+    var tail = '';
+    if (c >= 0) { tail = '<span class="lrv-c">' + s.slice(c) + '</span>'; s = s.slice(0, c); }
+    s = s.replace(KW, function (m) {
+      return '<span class="lrv-' + (m === 'sorry' ? 'sorry' : 'k') + '">' + m + '</span>';
+    });
+    return s + tail;
+  }
+
+  function render(code, file, line) {
+    overlayRaw = code;
+    var lines = code.split('\n');
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var num = i + 1;
+      var cls = 'lrv-line' + (num === line ? ' lrv-hit' : '');
+      out.push('<div class="' + cls + '" id="lrv-L' + num + '">'
+        + '<span class="lrv-n">' + num + '</span>'
+        + '<span class="lrv-t">' + highlight(lines[i]) + '</span></div>');
+    }
+    overlayBody.innerHTML = out.join('');
+    if (line) {
+      var el = document.getElementById('lrv-L' + line);
+      if (el) el.scrollIntoView({ block: 'center' });
+    } else {
+      overlayBody.scrollTop = 0;
+    }
+  }
+
+  function openOverlay(file, line) {
+    if (!overlay) buildOverlay();
+    overlay.classList.add('lrv-on');
+    overlayTitle.textContent = file + (line ? ':' + line : '');
+    overlay.querySelector('.lrv-open').href = '/?file=' + encodeURIComponent(file) + (line ? '#L' + line : '');
+    overlayBody.innerHTML = '<div class="lrv-msg">Loading ' + esc(file) + '...</div>';
+    fetch('/api/file?path=' + encodeURIComponent(file)).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 404 ? 'Not synced to the dashboard yet' : 'Could not load this file');
+      return r.text();
+    }).then(function (code) {
+      render(code, file, line);
+    }).catch(function (err) {
+      overlayBody.innerHTML = '<div class="lrv-msg lrv-err">' + esc(err.message) + '</div>';
+    });
+  }
+
+  // ------------------------------------------------------------- delegation
+
+  function hitFor(target) {
+    return target && target.closest ? target.closest('[data-lean-file]') : null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = hitFor(e.target);
+    if (!el || !el.classList.contains('lean-ref')) return;
+    e.preventDefault();
+    var ln = el.getAttribute('data-lean-line');
+    open(el.getAttribute('data-lean-file'), ln ? parseInt(ln, 10) : 0);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var el = hitFor(e.target);
+    if (!el || !el.classList.contains('lean-ref')) return;
+    e.preventDefault();
+    var ln = el.getAttribute('data-lean-line');
+    open(el.getAttribute('data-lean-file'), ln ? parseInt(ln, 10) : 0);
+  });
+
+  // New content arrives constantly in the SPA and lazily in papers; a debounced
+  // observer keeps "every reference is clickable" true without wiring a call
+  // into each of the twenty-odd render paths.
+  var pending = null;
+  function scheduleScan() {
+    if (pending) return;
+    pending = setTimeout(function () { pending = null; enhance(document.body); }, 120);
+  }
+
+  function start() {
+    load(function () { enhance(document.body); });
+    try {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          if (muts[i].addedNodes && muts[i].addedNodes.length) { scheduleScan(); return; }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  window.PPLeanRefs = {
+    load: load, enhance: enhance, resolveToken: resolveToken,
+    resolveDecl: resolveDecl, resolvePath: resolvePath, open: open,
+    isReady: function () { return state === 'ready'; },
+    index: function () { return idx; },
+    outlineFor: function (file) {
+      if (state !== 'ready') return null;
+      var i = idx.f.indexOf(file);
+      if (i < 0) return null;
+      var ns = idx.ns || [];
+      return (idx.o[i] || []).map(function (d) {
+        return { line: d[0], kind: KIND_LABEL[d[1]] || d[1], name: d[2],
+                 ns: d.length > 3 ? ns[d[3]] : '' };
+      });
+    },
+    marksFor: function (file) {
+      if (state !== 'ready' || !idx.marks) return [];
+      var i = idx.f.indexOf(file);
+      if (i < 0) return [];
+      return idx.marks[String(i)] || [];
+    },
+    axioms: function () { return (state === 'ready' && idx.axioms) || {}; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+`;
+
+export const LEAN_REFS_CSS = String.raw`
+.lean-ref { cursor: pointer; border-bottom: 1px dotted currentColor; }
+.lean-ref:hover { filter: brightness(1.25); text-decoration: none; }
+.lean-ref:focus-visible { outline: 2px solid #e3b341; outline-offset: 2px; }
+code.lean-ref::after { content: " \2197"; font-size: 0.8em; opacity: 0.55; }
+
+.lrv-overlay { display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.62); padding: 4vh 3vw; }
+.lrv-overlay.lrv-on { display: flex; align-items: stretch; justify-content: center; }
+.lrv-panel { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d;
+  border-radius: 8px; width: min(1100px, 100%); max-height: 92vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.lrv-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border-bottom: 1px solid #30363d; background: #161b22; flex-wrap: wrap; }
+.lrv-title { font-size: 12px; color: #e3b341; word-break: break-all; }
+.lrv-spacer { flex: 1 1 auto; }
+.lrv-btn { font: inherit; font-size: 11px; background: #21262d; color: #c9d1d9;
+  border: 1px solid #30363d; border-radius: 4px; padding: 3px 9px;
+  cursor: pointer; text-decoration: none; }
+.lrv-btn:hover { background: #30363d; }
+.lrv-close { font-size: 15px; line-height: 1; padding: 2px 8px; }
+.lrv-body { overflow: auto; padding: 8px 0 16px; font-size: 12px; line-height: 1.55; }
+.lrv-line { display: flex; }
+.lrv-line:hover { background: rgba(255,255,255,0.035); }
+.lrv-hit { background: rgba(227,179,65,0.16); }
+.lrv-n { flex: 0 0 4em; text-align: right; padding-right: 12px; color: #6e7681;
+  user-select: none; }
+.lrv-t { flex: 1 1 auto; white-space: pre-wrap; word-break: break-word;
+  padding-right: 14px; }
+.lrv-k { color: #ff7b72; }
+.lrv-c { color: #8b949e; font-style: italic; }
+.lrv-sorry { color: #e3b341; font-weight: 700; }
+.lrv-msg { padding: 24px; color: #8b949e; font-size: 12px; }
+.lrv-err { color: #f85149; }
+@media (max-width: 600px) {
+  .lrv-overlay { padding: 0; }
+  .lrv-panel { border-radius: 0; max-height: 100vh; }
+  .lrv-n { flex-basis: 3em; padding-right: 8px; }
+}
+`;
+
+// Inject the module into a standalone HTML page (papers, essays, glossary).
+// Appends before </body> so it never delays first paint; falls back to
+// appending at the end when the page has no closing body tag.
+export function injectLeanRefs(html) {
+  const block = "<style>" + LEAN_REFS_CSS + "</style><script>" + LEAN_REFS_JS + "<\/script>";
+  const i = html.lastIndexOf("</body>");
+  return i < 0 ? html + block : html.slice(0, i) + block + html.slice(i);
+}
