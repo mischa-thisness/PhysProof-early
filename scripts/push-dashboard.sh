@@ -556,6 +556,33 @@ if os.path.isfile('.honesty-self-test.json'):
         'cases': hst.get('cases', []),
     }
 
+# Rigor suite — the nine physics-rigor + honesty detectors (session 739).
+# Distinct from honesty_self_test: that is a pass/fail gate on the fraud
+# corpus, this is the visible rigor backlog. `actionable` (critical + high) is
+# the number the pill shows; `total_findings` sums heterogeneous detectors and
+# is carried only so the modal can show the per-detector table honestly.
+if os.path.isfile('.rigor-suite.json'):
+    with open('.rigor-suite.json') as f:
+        rs = json.load(f)
+    intelligence['rigor_suite'] = {
+        'generated': rs.get('generated'),
+        'detector_count': rs.get('detector_count'),
+        'reports_present': rs.get('reports_present'),
+        'by_severity': rs.get('by_severity', {}),
+        'total_findings': rs.get('total_findings'),
+        'actionable': rs.get('actionable'),
+        'families': rs.get('families', {}),
+        'selftests_passed': rs.get('selftests_passed'),
+        'selftests_total': rs.get('selftests_total'),
+        'native_scale_detectors': rs.get('native_scale_detectors', []),
+        'detectors': [
+            {k: d.get(k) for k in ('key', 'label', 'family', 'asks', 'script',
+                                   'scale', 'counts', 'total', 'actionable',
+                                   'native', 'present')}
+            for d in rs.get('detectors', [])
+        ],
+    }
+
 # Witness-depth report — `_unconditional` companion ladder (session 319)
 if os.path.isfile('.witness-depth-report.json'):
     with open('.witness-depth-report.json') as f:

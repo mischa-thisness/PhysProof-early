@@ -306,9 +306,9 @@ def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
   ∀ t : ℝ, ∀ x : EuclideanSpace ℝ (Fin 3),
     HasDerivAt (fun s => ψ s x) (
       (-Complex.I) * (
-        (-(PhysConst.hbar ^ 2 / (2 * m)) : ℝ) • (Laplacian.laplacian (ψ t) x) +
+        (-(PhysConst.hbar.val ^ 2 / (2 * m)) : ℝ) • (Laplacian.laplacian (ψ t) x) +
         (V x : ℂ) * ψ t x
-      ) / (PhysConst.hbar : ℝ)
+      ) / PhysConst.hbar.val
     ) t
 
 /-- Born interpretation: ∫ |ψ(x)|² dx = 1 is preserved by the Schrödinger equation.

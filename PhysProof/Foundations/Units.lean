@@ -375,44 +375,151 @@ theorem Dimension.current_add_time :
 -- Typed physical quantities
 -- ============================================================
 
-/-- A physical quantity: a real number together with its dimension.
+/-- A physical quantity: a real magnitude together with its dimension.
 
-    `Quantity d` is the type of real numbers that carry dimension `d`.
-    Arithmetic operations are defined only when dimensions match or
-    combine correctly. -/
-abbrev Quantity (_d : Dimension) : Type := ℝ
+    The dimension index is **load-bearing**. `Quantity` is a `structure`,
+    not an abbreviation, so `Quantity Dimension.energy` and
+    `Quantity Dimension.length_` are genuinely different types and any
+    expression mixing them fails to elaborate.
 
-/-- Every `Quantity d` inherits the real-number field structure. -/
-noncomputable instance (d : Dimension) : Field (Quantity d) :=
-  inferInstanceAs (Field ℝ)
+    ## Why this is a structure (session 739)
 
-/-- Scalar multiplication: a dimensionless number times a quantity of
-    dimension `d` yields a quantity of dimension `d`. -/
-def Quantity.smul {d : Dimension} (r : ℝ) (q : Quantity d) :
-    Quantity d :=
-  r * q
+    Until session 739 the definition read
 
-/-- Multiplication of quantities adds their dimensions. -/
-def Quantity.mul {d e : Dimension} (q : Quantity d)
-    (r : Quantity e) : Quantity (d + e) :=
-  (q : ℝ) * (r : ℝ)
+        abbrev Quantity (_d : Dimension) : Type := ℝ
 
-/-- Division of quantities subtracts dimensions. -/
-noncomputable def Quantity.div {d e : Dimension} (q : Quantity d)
-    (r : Quantity e) : Quantity (d + (-e)) :=
-  (q : ℝ) / (r : ℝ)
+    whose parameter never occurred in the body — a phantom index. Every
+    dimension was therefore the same type, and all four of these probes
+    elaborated with **no error**:
 
-/-- Raising a quantity to an integer power scales the dimension. -/
-noncomputable def Quantity.zpow {d : Dimension} (q : Quantity d) (n : ℤ) :
-    Quantity (n • d) :=
-  (q : ℝ) ^ n
+    1. `(e : Quantity energy) + (l : Quantity length_)`
+    2. `example (e : Quantity energy) : Quantity length_ := e`
+    3. `Quantity.add e l` — the hand-guarded operation, on mismatched dimensions
+    4. `example : Quantity energy := (3 : ℝ)`
+
+    Meanwhile `PhysicalConstants.lean` stated that these values carry their
+    dimensions "at the type level, so that dimensional errors are caught at
+    compile time" and are "all enforced by the type system". Neither
+    sentence was true. Wrapping the magnitude in a structure rejects all
+    four probes; the two claims were corrected in the same change.
+    `scripts/detect-phantom-enforcement.py` (`make phantom-enforcement`)
+    keeps the defect class machine-checked corpus-wide.
+
+    ## What is deliberately NOT provided
+
+    * **No `Field (Quantity d)` instance.** The old one made `1 : Quantity d`
+      and `q * r : Quantity d` well-typed, both of which are dimensionally
+      meaningless — squaring an energy yields an energy². Multiplication is
+      graded instead: `Quantity.mul : Quantity d → Quantity e → Quantity (d + e)`.
+    * **No coercion `Quantity d → ℝ`.** Forgetting a dimension is
+      mathematically harmless, but Lean's `binop%` elaborator inserts
+      coercions on *both* operands of `+`, which would silently re-admit
+      probe 1 at expected type `ℝ`. Write `.val` explicitly.
+    * **No `AddCommGroup` / `Module ℝ` instance yet.** `Quantity d` is a
+      one-dimensional real vector space and both are sound; they are simply
+      not needed by any current caller. Adding them is ordinary future work,
+      not a gap in the guarantee above. -/
+@[ext]
+structure Quantity (d : Dimension) where
+  /-- The magnitude, expressed in the coherent SI unit of dimension `d`. -/
+  val : ℝ
+
+namespace Quantity
+
+/-- Build a quantity of dimension `d` from a bare real magnitude.
+
+    This is the ONLY way in, and it is deliberately explicit about `d`:
+    the old `abbrev` let any real silently become any quantity. -/
+def ofReal (d : Dimension) (r : ℝ) : Quantity d := ⟨r⟩
+
+@[simp] theorem val_ofReal (d : Dimension) (r : ℝ) :
+    (ofReal d r).val = r := rfl
 
 /-- The zero quantity of any dimension. -/
-def Quantity.zero (d : Dimension) : Quantity d := (0 : ℝ)
+instance (d : Dimension) : Zero (Quantity d) := ⟨⟨0⟩⟩
 
-/-- Two quantities of the same dimension can be added. -/
-def Quantity.add {d : Dimension} (q r : Quantity d) :
-    Quantity d :=
-  (q : ℝ) + (r : ℝ)
+/-- Two quantities of the SAME dimension can be added. -/
+instance (d : Dimension) : Add (Quantity d) :=
+  ⟨fun q r => ⟨q.val + r.val⟩⟩
+
+instance (d : Dimension) : Neg (Quantity d) := ⟨fun q => ⟨-q.val⟩⟩
+
+instance (d : Dimension) : Sub (Quantity d) :=
+  ⟨fun q r => ⟨q.val - r.val⟩⟩
+
+/-- Scalar multiplication: a dimensionless real times a quantity of
+    dimension `d` yields a quantity of dimension `d`. -/
+instance (d : Dimension) : SMul ℝ (Quantity d) :=
+  ⟨fun r q => ⟨r * q.val⟩⟩
+
+@[simp] theorem val_zero (d : Dimension) : (0 : Quantity d).val = 0 := rfl
+@[simp] theorem val_add {d : Dimension} (q r : Quantity d) :
+    (q + r).val = q.val + r.val := rfl
+@[simp] theorem val_neg {d : Dimension} (q : Quantity d) :
+    (-q).val = -q.val := rfl
+@[simp] theorem val_sub {d : Dimension} (q r : Quantity d) :
+    (q - r).val = q.val - r.val := rfl
+@[simp] theorem val_smul {d : Dimension} (r : ℝ) (q : Quantity d) :
+    (r • q).val = r * q.val := rfl
+
+/-- Multiplication of quantities ADDS their dimensions. -/
+def mul {d e : Dimension} (q : Quantity d) (r : Quantity e) :
+    Quantity (d + e) :=
+  ⟨q.val * r.val⟩
+
+@[simp] theorem val_mul {d e : Dimension} (q : Quantity d) (r : Quantity e) :
+    (q.mul r).val = q.val * r.val := rfl
+
+/-- Division of quantities SUBTRACTS dimensions. -/
+noncomputable def div {d e : Dimension} (q : Quantity d) (r : Quantity e) :
+    Quantity (d + (-e)) :=
+  ⟨q.val / r.val⟩
+
+@[simp] theorem val_div {d e : Dimension} (q : Quantity d) (r : Quantity e) :
+    (q.div r).val = q.val / r.val := rfl
+
+/-- Raising a quantity to an integer power scales the dimension. -/
+noncomputable def zpow {d : Dimension} (q : Quantity d) (n : ℤ) :
+    Quantity (n • d) :=
+  ⟨q.val ^ n⟩
+
+@[simp] theorem val_zpow {d : Dimension} (q : Quantity d) (n : ℤ) :
+    (q.zpow n).val = q.val ^ n := rfl
+
+/-- Transport along a PROVED dimension equality — the only way to change
+    the index. `Dimension` derives `DecidableEq`, so the obligation closes
+    by `decide` whenever both sides are concrete. -/
+def cast {d e : Dimension} (_h : d = e) (q : Quantity d) : Quantity e :=
+  ⟨q.val⟩
+
+@[simp] theorem val_cast {d e : Dimension} (h : d = e) (q : Quantity d) :
+    (q.cast h).val = q.val := rfl
+
+end Quantity
+
+/-! ### The guarantee, exercised
+
+    Positive controls: dimensionally sound expressions must still elaborate.
+    The four NEGATIVE probes cannot be written as `example`s (a rejected
+    term is a compile error, not a theorem); they live in the module
+    docstring above and are regenerated on demand by
+    `python3 scripts/detect-phantom-enforcement.py --emit-probes DIR`. -/
+
+/-- Energy times time is action — the index arithmetic really computes. -/
+example (E : Quantity Dimension.energy) (t : Quantity Dimension.time_) :
+    Quantity Dimension.action :=
+  (E.mul t).cast Dimension.energy_add_time
+
+/-- Same-dimension addition is fine; the magnitudes just add. -/
+example (a b : Quantity Dimension.energy) :
+    (a + b).val = a.val + b.val := by simp
+
+/-- A dimensionless scalar rescales without touching the dimension. -/
+example (r : ℝ) (E : Quantity Dimension.energy) :
+    (r • E).val = r * E.val := by simp
+
+#check (Quantity.ofReal Dimension.energy 1 : Quantity Dimension.energy)
+#check @Quantity.mul
+#check @Quantity.cast
 
 end PhysProof

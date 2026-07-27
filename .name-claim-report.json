@@ -1,23 +1,61 @@
 {
-  "generated": "2026-07-12T22:25:39.501010+00:00",
+  "generated": "2026-07-26T21:35:33.468013+00:00",
   "advisory": true,
-  "files_scanned": 320,
-  "total_findings": 2,
+  "files_scanned": 339,
+  "total_findings": 11,
   "by_check": {
-    "doc-contradiction": 2
+    "polarity": 3,
+    "doc-contradiction": 8
   },
   "by_severity": {
-    "info": 2
+    "medium": 3,
+    "info": 8
   },
   "findings": [
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+      "line": 355,
+      "decl_name": "diagProj_iUnion_disjoint",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['disjoint'] but the statement is a bare positive membership: `Tendsto (fun n => \u2211 k \u2208 Finset.range n, (diagProj b lam (f k)).toClm x) atTop (nhds ((diagProj b lam`",
+      "conclusion_preview": "Tendsto (fun n => \u2211 k \u2208 Finset.range n, (diagProj b lam (f k)).toClm x) atTop (nhds ((diagProj b lam (\u22c3 k, f k)).toClm x"
+    },
+    {
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 403,
+      "line": 482,
       "decl_name": "bcs_weak_coupling_band_matches_derived",
       "check": "doc-contradiction",
       "severity": "info",
       "detail": "docstring says 'excludes' while the name carries token(s) ['matches']",
-      "conclusion_preview": "bcsGapRatio \u2208 Set.Icc (3 : \u211d) 4 \u2227 (bcs_ratio_tin.value : \u211d) \u2208 Set.Icc (3 : \u211d) 4 \u2227 Disjoint (Set.Icc (58 / 10 : \u211d) (62 / "
+      "conclusion_preview": "bcsGapRatio \u2208 Set.Icc (3 : \u211d) 4 \u2227 (bcs_ratio_tin.value : \u211d) \u2208 Set.Icc (3 : \u211d) 4 \u2227 (bcs_ratio_aluminum.value : \u211d) \u2208 Set.I"
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 369,
+      "decl_name": "josephson_cgpm_literal_encloses_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['encloses']",
+      "conclusion_preview": "josephsonConstantGHzPerVolt \u2208 Set.Icc ((josephson_cgpm_1988.value : \u211d) - josephson_cgpm_1988.uncertainty) ((josephson_cg"
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 431,
+      "decl_name": "flux_quantum_literal_encloses_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['encloses']",
+      "conclusion_preview": "fluxQuantumFemtoWeber \u2208 Set.Icc ((flux_quantum_deaver_fairbank.value : \u211d) - flux_quantum_deaver_fairbank.uncertainty) (("
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 517,
+      "decl_name": "shapiro_step_literal_encloses_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['encloses']",
+      "conclusion_preview": "shapiroStepMicroVolt \u2208 Set.Icc ((shapiro_step_10ghz.value : \u211d) - shapiro_step_10ghz.uncertainty) ((shapiro_step_10ghz.va"
     },
     {
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
@@ -27,6 +65,51 @@
       "severity": "info",
       "detail": "docstring says 'excludes' while the name carries token(s) ['consistent']",
       "conclusion_preview": "m87_bh_mass.consistentWith (Set.Icc (4 : \u211d) 10)"
+    },
+    {
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "line": 247,
+      "decl_name": "planck_length_band_matches_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['matches']",
+      "conclusion_preview": "((662607015/10^42 : \u211d) * (66743/10^15)) / (2 * Real.pi * (299792458 : \u211d)^3) \u2208 Set.Icc ((1600000/10^41 : \u211d)^2) ((1700000/"
+    },
+    {
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "line": 268,
+      "decl_name": "planck_length_1sigma_matches_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'Excludes' while the name carries token(s) ['matches']",
+      "conclusion_preview": "((662607015/10^42 : \u211d) * (66743/10^15)) / (2 * Real.pi * (299792458 : \u211d)^3) \u2208 Set.Icc ((1616237/10^41 : \u211d)^2) ((1616273/"
+    },
+    {
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 568,
+      "decl_name": "shannon_ratio_matches_derived",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['matches']",
+      "conclusion_preview": "(53000 : \u211d) / (3000 * Real.logb 2 100001) \u2208 shannon_hartley_v92.interval"
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 338,
+      "decl_name": "naive_pion_below_sigma_false",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "'below/under' name but conclusion negates a \u2264/</\u2208 shape: `\u00ac (((pion_mass_pdg.value : \u211d) + pion_mass_pdg.uncertainty) < (string_tension.value : \u211d) - string_ten`",
+      "conclusion_preview": "\u00ac (((pion_mass_pdg.value : \u211d) + pion_mass_pdg.uncertainty) < (string_tension.value : \u211d) - string_tension.uncertainty)"
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "line": 666,
+      "decl_name": "mm_window_excludes_neighbor_integer_dims",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['excludes'] but the statement is a bare positive membership: `f_obs \u2260 ((mmRatio 3 : \u211a) : \u211d) \u2227 f_obs \u2260 ((mmRatio 5 : \u211a) : \u211d) \u2227 ((mmRatio 4 : \u211a) : \u211d) \u2208 Set.Icc (1 /`",
+      "conclusion_preview": "f_obs \u2260 ((mmRatio 3 : \u211a) : \u211d) \u2227 f_obs \u2260 ((mmRatio 5 : \u211a) : \u211d) \u2227 ((mmRatio 4 : \u211a) : \u211d) \u2208 Set.Icc (1 / 70 : \u211d) (1 / 50)"
     }
   ]
 }

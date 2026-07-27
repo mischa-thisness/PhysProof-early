@@ -1,0 +1,308 @@
+# RIGOR-DETECTORS — nine new axes of machine-checked honesty
+
+> Session 739. Nine detectors, each with a planted-fraud fixture and a
+> passing self-test, wired to `make rigor` / `make rigor-selftest`.
+> Companion to **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** (the existing
+> 22-dimension integrity system) and **[WITNESS-DEPTH.md](WITNESS-DEPTH.md)**
+> (the fifth honest-count dimension). This file documents the sixth through
+> fourteenth.
+
+---
+
+## The gap these close
+
+The existing honesty machinery answers one question extremely well: **is
+this "done" declaration really a proof?** Four detectors partition `done`
+into genuine / specified / axiom-discharged / vacuous, `detect-witness-depth`
+adds the declared-vs-rich axis, and `detect-degenerate-witness` catches
+trivial inhabitants.
+
+Every one of those is a check on *logical form*. None of them can see:
+
+| Blind spot | Why the existing detectors miss it |
+|---|---|
+| A theorem comparing a **temperature to an energy** | Both are `ℝ`. It typechecks; the form is genuine. |
+| A measurement quoting **more digits than its error bar supports** | The numbers are opaque data, not proof structure. |
+| A consistency proof whose bound is **11 orders of magnitude** too wide | `M ⊆ B` is a real theorem. It just could never have failed. |
+| A prediction whose falsifier has **no reachable violator** | `falsify` is a genuine modus-tollens theorem. |
+| A correspondence that was **stipulated, then closed by `rfl`** | `rfl` is a real proof — of a definitional identity. |
+| A result closed by `native_decide`, which **never reaches the kernel** | Zero sorrys, zero project axioms, and yet not kernel-checked. |
+| A "four-condition" predicate whose four conditions are **not independent** | Each conjunct is separately proved. |
+| A premise **nothing in the corpus can supply** | The theorem is proved; it is simply unreachable. |
+| Prose claiming "the type system enforces this" over a **phantom index** | The type checks. It just does not constrain anything. |
+
+Nine detectors, two families.
+
+---
+
+## The suite
+
+```
+make rigor            # run all nine
+make rigor-selftest   # every planted-fraud fixture (positives AND controls)
+make rigor-gate       # opt-in; red today by design (see Triage below)
+```
+
+### Physics rigor — Lean typechecks everything and checks no physics
+
+| Target | Script | Asks |
+|---|---|---|
+| `dimension-lint` | `detect-dimensional-inconsistency.py` | Are units homogeneous, and do `Measurement` tags match reality? |
+| `measurement-hygiene` | `detect-measurement-hygiene.py` | Is the experimental data metrologically coherent? |
+| `empirical-slack` | `detect-empirical-slack.py` | How many decades of room did this "test" have before it failed? |
+| `falsifier-lint` | `detect-unfalsifiable-prediction.py` | Could any experimental outcome trigger this falsifier? |
+
+### Honesty — new axes
+
+| Target | Script | Asks |
+|---|---|---|
+| `construction-tautology` | `detect-construction-tautology.py` | Was the correspondence proved, or stipulated and then read back? |
+| `kernel-trust` | `detect-kernel-trust-extension.py` | Machine-checked, or *kernel*-checked? |
+| `conjunct-independence` | `detect-conjunct-dependence.py` | Has an n-condition predicate earned its advertised arity? |
+| `orphan-premise` | `detect-orphan-premise.py` | Can anything in the corpus supply this hypothesis? |
+| `phantom-enforcement` | `detect-phantom-enforcement.py` | Does "the type system enforces this" have a mechanism behind it? |
+
+Live counts at introduction:
+
+```
+Dimensional homogeneity  111 findings [0 crit / 16 high / 36 med / 59 info]  over 257 Measurements (69.7% tagged dimensionless)
+Measurement hygiene       51 findings [2 crit /  5 high /  0 med / 21 low / 23 info]  over 257/262 parsed (98.1%)
+Empirical discrimination  42 findings over 344/356 claims parsed (96.63% coverage); median approach margin 0.76 decades
+                          DISCRIMINATING 120 / WEAK 68 / NON_DISCRIMINATING 17 / UNFALSIFIABLE_BY_WIDTH 2
+Unfalsifiable prediction  17 findings + 27 informational  over 195 TestablePrediction instances
+Construction tautology   190 findings (99 undisclosed [24 high] / 91 disclosed)
+Kernel trust             106 escape sites / 103 findings; modules 76.5% kernel-pure, 4.7% direct, 18.8% transitive
+Conjunct independence     arity EARNED 1 / unaudited 60 of 67 predicates with n ≥ 3
+Orphan premise            58 findings over 2663 premise-bearing theorems
+Phantom enforcement        2 crit / 1 high / 15 med / 12 info  over 504 type formers, 22 enforcement claims
+```
+
+---
+
+## What they found
+
+Every finding below was opened in the Lean source and read before being
+written down. Findings not read are marked as such in the JSON reports.
+
+### The dimensional layer enforced nothing — found, verified, and fixed
+
+`PhysProof/Foundations/Units.lean` defined
+`abbrev Quantity (_d : Dimension) : Type := ℝ`. The index was a phantom, so
+every dimension was the same type. Four probes, run with `lake env lean`:
+
+| Probe | `Quantity` | prototype `structure Qty (d) where val : ℝ` |
+|---|---|---|
+| `(e : Quantity energy) + (l : Quantity length_)` | **accepted** | rejected |
+| `example (e : Quantity energy) : Quantity length_ := e` | **accepted** | rejected |
+| `Quantity.add e l` — the *hand-guarded* operation | **accepted** | rejected |
+| `example : Quantity energy := (3 : ℝ)` | **accepted** | rejected |
+
+`PhysicalConstants.lean:68` stated these were "typed `Quantity` values
+carrying their SI dimensions at the type level, **so that dimensional
+errors are caught at compile time**" and "all enforced by the type system".
+Neither sentence was true.
+
+**Both are now fixed** (session 739). `Quantity` is a `structure`, the two
+claims were rewritten to state exactly what is enforced — same-dimension
+addition, graded multiplication, `cast` along a proved `Dimension` equality —
+and `make phantom-enforcement` went from **2 critical to 0**. The full library
+rebuilds clean: 0 errors in 9122 declarations. The migration also surfaced a
+call site the original grep missed: `SchrodingerEquation.lean` was writing
+`PhysConst.hbar ^ 2` and relying on the reduction to `ℝ`, which is precisely
+the class of latent dimensional slip the phantom index was concealing.
+
+The contrast case is what makes this checkable rather than a matter of
+taste: `Geometry/FiberBundle/GaugeQuotient.lean` makes a near-identical
+claim ("an observable that accidentally depends on the gauge choice simply
+won't typecheck") and that claim is **earned** — the backing type is a real
+`Quotient`, so functions out of it genuinely are gauge-invariant. Prose
+cannot tell the two apart. `phantom-enforcement` can.
+
+### Mis-tagged units are a house convention, not a slip
+
+Fifteen `Measurement` records tag a dimensionful quantity
+`Dimension.dimensionless`, most with an in-source excuse. A representative
+sample:
+
+- `nb_critical_temp` (9.25 K) — *"temperature in K, not in our dimension system"*.
+  `Dimension.temperature_` is defined at `Units.lean:274`. **The excuse is a
+  false claim about the codebase.** `cmb_temperature` (2.7255 K) repeats it verbatim.
+- `hubble_planck` and `hubble_shoes` — the Hubble-tension pair, both dimensionally
+  T⁻¹, both tagged dimensionless. Because *both* operands are wrong the same way,
+  a homogeneity check cannot catch it; only the tag audit can.
+- `von_klitzing_constant_RK_2019`, `josephson_constant_KJ_2019` — the two 2019-SI
+  defining electrical constants, in the file whose subject *is* metrology, both
+  claiming to be pure numbers.
+- `shapiro_step_10ghz` (µV), `flux_quantum_deaver_fairbank` (fWb) —
+  *"voltage in scaled units"*. Rescaling does not remove a dimension.
+
+### A test that could not have failed
+
+`gwSpeedTest_consistent` checks GW170817's v_GW/c = 1 ± 3×10⁻¹⁵ — one of the
+tightest measurements in physics — against a bound of ±10⁻³. **Approach margin
+11.22 decades.** The measurement would have had to be wrong by a factor of
+10¹¹ relative to its own error bar for the theorem to break.
+
+Sharper still, `hom_1987_within_observation_window` and `hom_modern_near_unity`
+use a bound that is *exactly* the measurement's own ±σ window. The theorem is
+`M ⊆ M`; both margins are exactly zero. 23 such self-banded claims exist.
+
+The corpus is not uniformly weak — median approach margin is 0.76 decades and
+120 of 344 parsed claims are genuinely DISCRIMINATING. That distribution is the
+deliverable: it makes "our benchmarks are validated" a number instead of a mood.
+
+### An error bar off by 10×
+
+`proton_charge_radius`: `value := 84075/100000` (0.84075 fm) with
+`uncertainty := 640/100000`. CODATA's concise form is 0.84075(64) — the error
+bar should be 0.00064, not 0.00640. Also 42 records carry `uncertainty := 0`;
+only seven constants have been exact since the 2019 SI redefinition, and
+`entanglement_distance` (1400 km, real Science DOI) is not one of them.
+
+### Not kernel-checked: the compiler-trust chain
+
+`native_decide` discharges a goal by running the **compiled** evaluator and
+adds `Lean.ofReduceBool` — a trust assumption on the Lean compiler and the CPU,
+strictly outside the kernel. 104 sites live under `PhysProof/`.
+
+The project already discloses this for `it_from_bit` (`ItFromBit.lean:344`
+names `Lean.ofReduceBool` explicitly). What is **not** disclosed anywhere is
+the second link:
+
+```lean
+attribute [implemented_by bfRunImplFast]        bfRun
+attribute [implemented_by bfRunOnInputImplFast] bfRunOnInput
+```
+
+Every `native_decide` in the ItFromBit subtree — 94 comment-stripped escape
+sites across 10 files, 90% of the corpus total —
+evaluates `bfRunImplFast`, a hand-written ByteArray reimplementation, **not**
+`bfRun`, the interpreter the theorems are about. `@[implemented_by]` carries no
+proof obligation (`@[csimp]` would have), and a repo-wide grep finds **no
+theorem, lemma, or `@[csimp]` anywhere establishing that the two agree.** The
+trust chain is: kernel → Lean compiler → an unverified replacement implementation.
+
+The honest framing this suggests for publication: *sorry-free and
+project-axiom-free is not the same as kernel-checked.* `make kernel-trust`
+reports the split — 76.5% of modules kernel-pure, 4.7% directly
+compiler-trusted, 18.8% transitively.
+
+### Stipulated, then read back
+
+`bianchi_identity_bundle` proves `D_ω F_ω = 0`. Its docstring gives the real
+physics argument (*"D_ω² = [F_ω, ·] by the structure equation, and
+D_ω F_ω = [F_ω, F_ω] = 0 by antisymmetry"*). The actual proof is `rfl`, because
+`covariantExteriorDerivative` twenty lines above returns
+`LieAlgValued2Form.zero` unconditionally. The placeholder **is** disclosed in a
+code comment; the docstring nonetheless reads as though the argument were
+formalized. Disclosed placeholder + undisclosed docstring is its own category.
+
+`total_proved_count : totalProved = 5 := by rfl` — the project's own DAG
+progress metric is 5 because `.proved` is written five times in the same file.
+
+`task_composition_assoc` presents Deutsch's constructor-theory associativity as
+categorical structure; `Task.compose` is defined so that it holds definitionally.
+
+48% of the 190 findings are already **disclosed** — this is the project's honest
+idiom working. The actionable half is the 99 undisclosed, and the recommended
+fix is one sentence, not a deletion.
+
+### A class with no instances, under eleven theorems
+
+`class PolymerType (γ : Type*)` in `ClusterExpansion.lean:199` has no `instance`
+anywhere in the repo. Eleven theorems — including
+`cluster_expansion_convergence` — take it as an instance-implicit premise, so
+typeclass resolution can never discharge them. Similarly
+`hilbertSchmidt_isCompact` and `born_rule_preserved` rest on predicates nothing
+in the corpus ever exhibits.
+
+---
+
+## Two methods, not just detectors
+
+**1. Make the dimension index load-bearing.** *(Applied in session 739.)*
+The core is three lines:
+
+```lean
+structure Qty (d : Dimension) where val : ℝ
+def Qty.add {d : Dimension} (q r : Qty d) : Qty d := ⟨q.val + r.val⟩
+def Qty.cast {d e : Dimension} (h : d = e) (q : Qty d) : Qty e := ⟨q.val⟩
+```
+
+All four probes flip from accepted to rejected. `Dimension` already derives
+`DecidableEq`, so `Quantity.cast` obligations close by `decide`. Two design
+choices are load-bearing and worth restating: the old `Field (Quantity d)`
+instance is **gone** (it made `1 : Quantity d` and `q * r : Quantity d`
+well-typed, both dimensionally meaningless), and there is deliberately **no
+coercion `Quantity d → ℝ`**, because Lean's `binop%` elaborator inserts
+coercions on both operands of `+` and would silently re-admit probe 1 at
+expected type `ℝ`. Call sites write `.val`. Total blast radius: 11 sites in
+`PhysicalConstants.lean` and 2 in `SchrodingerEquation.lean`.
+
+**2. Report discrimination, not just consistency.** `empirical-slack` turns
+"the measurement is consistent with the bound" into a number: how many
+measurement-widths of room the data had. A validation suite's honest headline
+is its *distribution* of approach margins, not its pass count. This also
+supplies the mechanical version of what `MutationTest.lean` does by hand for
+five mutants and already admits in prose: *"interval containment against wide
+bands is a weak mutation killer."*
+
+---
+
+## Calibration, and what is still wrong with these
+
+Each detector was implemented by one agent and then adversarially audited by a
+second, whose brief was to refute it. Every one came back **SHIP_WITH_FIXES** —
+none clean. The audits are the reason the numbers above are trustworthy, and
+the residual defects below are stated because a detector that oversells is the
+exact failure this suite exists to catch.
+
+- **`empirical-slack` originally reported 70 findings. It was 42**, over 356
+  claims — 28 duplicate rows from a dead de-duplication path. Any text quoting
+  70 is wrong.
+- **`dimension-lint` silently skipped `Dimension.dimensionless`** — the tag on
+  179 of 257 measurements — because its tuple regex required one line. Fixed
+  during the audit; the docstring's "20 named dimensions" should read 21.
+- **`construction-tautology`'s top HIGH findings were 3-of-5 false positives**:
+  `native_decide` over a local `def foo_check := (List.range 256).all …` is a
+  real exhaustive computation, not a stipulation. A new `opaque_computation`
+  class now de-escalates these (HIGH 37 → 24) and the two auditor-confirmed
+  genuine findings rose to the top. The residual complaint about them is
+  statement *opacity*, which is a different and milder defect.
+- **`kernel-trust`: all 32 spot-checked sites were real escapes** — the census
+  layer has no false positives — but only 11 findings were fully correct as
+  reported; the rest differ in attribution or severity, not existence.
+- **`orphan-premise` is the weakest of the nine.** 5 of 5 spot-checked findings
+  were genuinely zero-producer and **0 of 5 were actionable** — ∃-shaped
+  predicates that any caller supplies inline. A suppression rule for that class
+  was written and **reverted**: it collapsed findings 58 → 14 with
+  `unreachable 0` and broke the fixture. Over-suppression is worse than
+  documented noise. Treat this one as a ranked reading list, never a gate.
+- **`construction-tautology` and `kernel-trust` overlap** on 21 of 99
+  undisclosed findings (both see `native_decide`). Disclosed in both docstrings.
+
+### Triage state
+
+| Detector | Gate | Why |
+|---|---|---|
+| `dimension-lint` | available, **not wired** | 16 high findings (15 mis-tagged measurements + 1 inhomogeneous comparison; 5 comparison findings overall) need author triage: retag, or acknowledge with `dimensionless-by-design` |
+| `measurement-hygiene` | available, not wired | 2 criticals are real data defects; fix before gating |
+| `falsifier-lint`, `kernel-trust`, `phantom-enforcement` | available, not wired | red today by design |
+| `empirical-slack`, `construction-tautology`, `conjunct-independence`, `orphan-premise` | advisory only | ranked reading lists; gating them would punish honest scaffolding |
+
+None are folded into `INTEGRITY_CHECKS` — that list's size is asserted
+elsewhere (see memory `project_doc_count_traps`).
+
+### Suppression idioms
+
+Each detector honours an in-source comment within 4 lines above the
+declaration, recording a human verdict rather than silencing a class:
+`dimensionless-by-design`, `exact-by-definition`, `slack-by-design`,
+`unfalsifiable-by-design`, `tautology-of-construction`,
+`compiler-trusted-by-design`, `orphan-premise-by-design`, `phantom-by-design`.
+
+### Fixtures
+
+Every detector ships a planted-fraud fixture in `tests/honesty-fraud-corpus/`
+carrying **both** positives and negative controls, and `make rigor-selftest`
+runs all nine. An unvalidated detector is an unsupported claim.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-24T14:33:33.714643+00:00",
+  "generated": "2026-07-27T14:44:19.040437+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -67,7 +67,7 @@
     {
       "name": "exponential_decay_implies_spectral_gap",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 983,
+      "line": 984,
       "unused": [
         "hxi",
         "hOmega"
@@ -90,7 +90,7 @@
     {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 329,
+      "line": 321,
       "unused": [
         "h\u03c6"
       ],
@@ -101,7 +101,7 @@
     {
       "name": "compactSelfAdjoint_spectralDecomp",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 424,
+      "line": 425,
       "unused": [
         "hcompact"
       ],
@@ -123,13 +123,24 @@
     {
       "name": "envariance_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 903,
+      "line": 899,
       "unused": [
         "hd"
       ],
       "total_hypotheses": 2,
       "confidence": "high",
       "proof_preview": "perm_invariant_is_constant sd.coefficients h_coeff_inv"
+    },
+    {
+      "name": "flattening_carries_no_signal",
+      "file": "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
+      "line": 260,
+      "unused": [
+        "d'"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "high",
+      "proof_preview": "by   rw [readingCost_flat, readingCost_flat]"
     },
     {
       "name": "killingForm_negative_definite",
@@ -145,7 +156,7 @@
     {
       "name": "mem_gaugeOrbit_iff",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 593,
+      "line": 592,
       "unused": [
         "\u03c9'"
       ],
@@ -156,7 +167,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1247,
+      "line": 1233,
       "unused": [
         "h\u03b4"
       ],
@@ -178,7 +189,7 @@
     {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 461,
+      "line": 462,
       "unused": [
         "hcompact"
       ],
@@ -222,7 +233,7 @@
     {
       "name": "yangMills_constant_on_orbit",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 564,
+      "line": 563,
       "unused": [
         "\u03c9'"
       ],
@@ -261,7 +272,7 @@
     {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1019,
+      "line": 1015,
       "unused": [
         "hd",
         "hprob_nonneg",
@@ -540,7 +551,7 @@
     {
       "name": "universal_approximation_scalar_unconditional",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 642,
+      "line": 628,
       "unused": [
         "hab",
         "h\u03b5"
@@ -603,6 +614,17 @@
       "total_hypotheses": 2,
       "confidence": "low",
       "proof_preview": "by   unfold correlationBound   apply mul_le_mul_of_nonneg_left _ img.prefactor_nn   apply Real.exp_le_exp_of_le   nlinarith [img.gap_pos]"
+    },
+    {
+      "name": "Net.speedup_le_amdahl",
+      "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+      "line": 297,
+      "unused": [
+        "hpos"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   have hden : (Net.series a b).capacity = a.capacity := by     simp only [Net.capacity]; exact min_eq_left hle   rw [hden]   gcongr   exact Net.saturation b "
     },
     {
       "name": "areaSpectrum_discrete",
@@ -706,7 +728,7 @@
     {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 939,
+      "line": 935,
       "unused": [
         "hprob_nonneg"
       ],
@@ -739,7 +761,7 @@
     {
       "name": "compressibleAtLength_eq",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 436,
+      "line": 434,
       "unused": [
         "hmn"
       ],
@@ -827,7 +849,7 @@
     {
       "name": "cybenkoMLP_eq_PL_of_le",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 402,
+      "line": 388,
       "unused": [
         "hx"
       ],
@@ -838,7 +860,7 @@
     {
       "name": "cybenkoPL_linear_on_subinterval",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 446,
+      "line": 432,
       "unused": [
         "hi"
       ],
@@ -849,7 +871,7 @@
     {
       "name": "cybenkoSegment_succ",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 422,
+      "line": 408,
       "unused": [
         "hh"
       ],
@@ -981,7 +1003,7 @@
     {
       "name": "gramResolvent_pow_maps_to_domain",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 920,
+      "line": 948,
       "unused": [
         "hn"
       ],
@@ -1014,7 +1036,7 @@
     {
       "name": "hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1387,
+      "line": 1388,
       "unused": [
         "h\u03b1"
       ],
@@ -1080,7 +1102,7 @@
     {
       "name": "latticeMassGap_pos",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 498,
+      "line": 497,
       "unused": [
         "hev\u2081"
       ],
@@ -1091,7 +1113,7 @@
     {
       "name": "linear_interp_error_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 497,
+      "line": 483,
       "unused": [
         "ht\u2081"
       ],
@@ -1190,7 +1212,7 @@
     {
       "name": "normalized_T_images_orthonormal",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 414,
+      "line": 410,
       "unused": [
         "hk"
       ],
@@ -1223,7 +1245,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1178,
+      "line": 1176,
       "unused": [
         "hm"
       ],
@@ -1234,7 +1256,7 @@
     {
       "name": "plaquetteVariable_gauge_transform",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 359,
+      "line": 358,
       "unused": [
         "config'"
       ],
@@ -1256,7 +1278,7 @@
     {
       "name": "reluMLP_cybenko_eq",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 544,
+      "line": 530,
       "unused": [
         "hN"
       ],
@@ -1311,7 +1333,7 @@
     {
       "name": "rmTraceSmall_tail",
       "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
-      "line": 233,
+      "line": 229,
       "unused": [
         "s'"
       ],
@@ -1399,7 +1421,7 @@
     {
       "name": "timeTranslateTestFn_preserves_positiveTime",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 541,
+      "line": 537,
       "unused": [
         "h\u03c4"
       ],
@@ -1498,7 +1520,7 @@
     {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 463,
+      "line": 462,
       "unused": [
         "hdim"
       ],
@@ -1519,10 +1541,10 @@
     }
   ],
   "stats": {
-    "total_findings": 134,
+    "total_findings": 136,
     "findings_with_3plus": 8,
-    "high_confidence": 20,
-    "low_confidence": 114,
+    "high_confidence": 21,
+    "low_confidence": 115,
     "high_confidence_3plus": 3
   }
 }

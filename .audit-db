@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-24T08:22:48.476505",
+  "generated": "2026-07-27T08:29:03.931935",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 333,
+    "files_audited": 341,
     "files_with_findings": 8,
-    "files_clean": 325,
+    "files_clean": 333,
     "integrity_avg": 96
   },
   "findings": [
@@ -22,17 +22,17 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 262,
+      "line": 261,
       "declaration": "gauge_invariance_is_exact"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 289,
+      "line": 288,
       "declaration": "wilsonAction_classical_limit"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 511,
+      "line": 510,
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
@@ -59,7 +59,7 @@
     {
       "session": "197",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 406,
+      "line": 402,
       "declaration": "coulombPotential"
     },
     {
@@ -94,7 +94,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1532,
+      "line": 1522,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
@@ -272,6 +272,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "id": "signed_riesz",
+      "label": "Signed Riesz-Markov-Kakutani (SignedRiesz)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
       "id": "perron_frobenius",
       "label": "Perron-Frobenius",
@@ -302,6 +311,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "id": "rmk_spectral_construction",
+      "label": "Bounded spectral PVM via Riesz\u2013Markov (Stage 1)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
       "id": "adjoint",
       "label": "Adjoint & Self-Adjoint",
@@ -320,6 +338,24 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-05-07"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+      "id": "antiunitary_conjugation",
+      "label": "Antiunitary conjugation of PVMs (AntiunitaryConjugation)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "id": "antiunitary_functional_calculus",
+      "label": "Antiunitary conjugation of the calculus (AntiunitaryFunctionalCalculus)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
@@ -341,6 +377,168 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "id": "bounded_multiplication",
+      "label": "Bounded multiplication on Hilbert sums (BoundedMultiplication)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+      "id": "clamped_integral",
+      "label": "Clamp-based unbounded calculus (ClampedIntegral)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "id": "operator_closure",
+      "label": "Closure of a closable operator (Closure)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "id": "continuous_multiplication_l2",
+      "label": "Continuum multiplication spectrum (ContinuousMultiplicationOnL2)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "id": "diagonal_adjoint_hb",
+      "label": "Diagonal adjoint + self-adjointness (DiagonalAdjointOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean",
+      "id": "diagonal_cpt_instance",
+      "label": "CPT Ladder Worked in the Diagonal Model (DiagonalCPTInstance)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "id": "diagonal_eigenstates_hb",
+      "label": "Diagonal eigenstates + point spectrum (DiagonalEigenstatesOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+      "id": "diagonal_functional_calculus",
+      "label": "Diagonal functional calculus (DiagonalFunctionalCalculus)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "id": "diagonal_gap_hb",
+      "label": "Diagonal spectral gap \u2014 mass-gap shape (DiagonalGapOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean",
+      "id": "diagonal_mass_gap",
+      "label": "First HasMassGap Witness (DiagonalMassGap)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "id": "diagonal_on_hb",
+      "label": "Abstract diagonal operator (DiagonalOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "id": "diagonal_operator",
+      "label": "Diagonal Operator on \u2113\u00b2 (DiagonalOperator)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "id": "diagonal_operator_maximal",
+      "label": "Maximal Multiplication Operator (DiagonalOperatorMaximal)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "id": "diagonal_operator_spectrum",
+      "label": "Diagonal Spectrum \u03c3(D_max) = closure{\u03bb\u2096} (DiagonalOperatorSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+      "id": "diagonal_pvm_hb",
+      "label": "Diagonal PVM (DiagonalPVMOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "id": "diagonal_point_spectrum",
+      "label": "Countable Sets as Point Spectra + Zeta-Ordinate Operator (DiagonalPointSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "id": "diagonal_represents",
+      "label": "Diagonal PVM Represents bridge (DiagonalRepresents)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "id": "diagonal_spectrum_hb",
+      "label": "Diagonal operator spectrum (DiagonalSpectrumOnHilbertBasis)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "id": "hille_yosida",
       "label": "Hille-Yosida Theorem",
@@ -349,6 +547,24 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-04"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "id": "mass_gap_toy_model",
+      "label": "Mass-gap toy model (MassGapToyModel)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+      "id": "momentum_operator_spectrum",
+      "label": "Momentum operator spectrum (MomentumOperatorSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -378,6 +594,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-14"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "id": "position_operator_spectrum",
+      "label": "Position operator spectrum (PositionOperatorSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -439,6 +664,42 @@
       "auditDate": "2026-03-18"
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "id": "unbounded_multiplication_l2",
+      "label": "Maximal multiplication operator: domain + LinearPMap (UnboundedMultiplicationOnL2)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "id": "unbounded_multiplication_selfadjoint",
+      "label": "Self-adjointness of the maximal multiplication operator (UnboundedMultiplicationSelfAdjoint)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "id": "unbounded_multiplication_spectrum",
+      "label": "Unbounded multiplication spectrum: \u03c3(M_\u03c6) = essRange \u03c6 (UnboundedMultiplicationSpectrum)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
+      "id": "unitary_conjugation",
+      "label": "Unitary conjugation and spectral transport (UnitaryConjugation)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
       "id": "mathlib_debt",
       "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
@@ -463,6 +724,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-11"
+    },
+    {
+      "file": "PhysProof/Combinatorics/MoserSpindle.lean",
+      "id": "moser_spindle",
+      "label": "Moser Spindle (chromatic number of the plane, lower bound)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
     },
     {
       "file": "PhysProof/Computable/HydrogenSpectrum.lean",
@@ -635,6 +906,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "id": "cybenko_lemma1",
+      "label": "ReLU discriminatory property (CybenkoLemma1)",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
@@ -1080,6 +1360,16 @@
       "auditDate": "2026-03-31"
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
+      "id": "tao_icm_compiled",
+      "label": "Tao ICM 2026 (Proof Indigestion, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
       "id": "metatheory_vexpr",
       "label": "Lean4Lean VExpr",
@@ -1215,6 +1505,36 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
+      "id": "exposition_channel",
+      "label": "Exposition as a Difficulty Channel",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+      "id": "goodhart_divergence",
+      "label": "Goodhart Divergence (proxies and goals)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+      "id": "proof_pipeline",
+      "label": "Proof Pipeline (capacity algebra)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -1390,6 +1710,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-06-18"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+      "id": "killing_form",
+      "label": "su(3) Killing form (KillingForm)",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
@@ -2165,7 +2494,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-24"
+      "auditDate": "2026-07-27"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2278,7 +2607,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-24"
+      "auditDate": "2026-07-27"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -2495,6 +2824,16 @@
       "phase": 10,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "id": "exposition_channel_test",
+      "label": "Exposition Channel Measured (on this corpus)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
     },
     {
       "file": "PhysProof/Validation/Falsifiability.lean",
@@ -2735,6 +3074,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "id": "proof_economy_test",
+      "label": "Proof Economy Validation (First Proof + self-measurement)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-26"
     },
     {
       "file": "PhysProof/Validation/QuantumCloningTest.lean",

@@ -1,0 +1,1222 @@
+{
+  "generated": "2026-07-27T02:26:07.469926+00:00",
+  "root": "PhysProof",
+  "base_table_findings": [],
+  "measurement_findings": [
+    {
+      "decl": "qhe_resistance",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "line": 199,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean) AND a dimensionless cue (a ratio of like quantities; a normalised or relative quantity; explicitly relative / in units of another quantity) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": null,
+      "experimentName": "\"Quantum Hall resistance quantization (NIST standard)\"",
+      "context_cue": "resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean"
+    },
+    {
+      "decl": "josephson_constant_KJ_2019",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+      "line": 236,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: Hz/V \u2014 compound unit, no named Dimension covers it; a frequency T\u207b\u00b9 (a rate) \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Josephson constant K_J (2019 SI definition)\"",
+      "context_cue": "Hz/V \u2014 compound unit, no named Dimension covers it; a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "von_klitzing_constant_RK_2019",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+      "line": 257,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"von Klitzing constant R_K (2019 SI definition)\"",
+      "context_cue": "resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean"
+    },
+    {
+      "decl": "von_klitzing_1980_original",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 345,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean; an energy \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Original 1980 von Klitzing measurement R_K = h/e\u00b2\"",
+      "context_cue": "resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean; an energy"
+    },
+    {
+      "decl": "graphene_rxy_nu2",
+      "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+      "line": 238,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": null,
+      "experimentName": "\"Graphene R_xy at filling factor \u03bd = 2 (Novoselov 2005)\"",
+      "context_cue": "resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean"
+    },
+    {
+      "decl": "graphene_rxy_nu6",
+      "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+      "line": 251,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Graphene R_xy at filling factor \u03bd = 6 (Zhang 2005)\"",
+      "context_cue": "resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean"
+    },
+    {
+      "decl": "graphene_rxy_nu10",
+      "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+      "line": 263,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Graphene R_xy at filling factor \u03bd = 10\"",
+      "context_cue": "resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean"
+    },
+    {
+      "decl": "josephson_cgpm_1988",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 205,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (Hz/V \u2014 compound unit, no named Dimension covers it; electric potential L\u00b2MT\u207b\u00b3I\u207b\u00b9 has no named Dimension in Units.lean; a frequency T\u207b\u00b9 (a rate)) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": null,
+      "experimentName": "\"Josephson constant K_J (CGPM 1988 recommendation)\"",
+      "context_cue": "Hz/V \u2014 compound unit, no named Dimension covers it; electric potential L\u00b2MT\u207b\u00b3I\u207b\u00b9 has no named Dimension in Units.lean; a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "josephson_si_2019",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 221,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: Hz/V \u2014 compound unit, no named Dimension covers it; a frequency T\u207b\u00b9 (a rate) \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Josephson constant K_J (SI 2019 exact)\"",
+      "context_cue": "Hz/V \u2014 compound unit, no named Dimension covers it; a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "flux_quantum_deaver_fairbank",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 237,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: magnetic flux L\u00b2MT\u207b\u00b2I\u207b\u00b9 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Flux quantum Phi_0 (Deaver-Fairbank 1961)\"",
+      "context_cue": "magnetic flux L\u00b2MT\u207b\u00b2I\u207b\u00b9 has no named Dimension in Units.lean"
+    },
+    {
+      "decl": "shapiro_step_10ghz",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "line": 261,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: electric potential L\u00b2MT\u207b\u00b3I\u207b\u00b9 has no named Dimension in Units.lean; a frequency T\u207b\u00b9 (a rate) \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
+      "suggested_dimension": null,
+      "experimentName": "\"Shapiro step voltage at idealized 10 GHz drive\"",
+      "context_cue": "electric potential L\u00b2MT\u207b\u00b3I\u207b\u00b9 has no named Dimension in Units.lean; a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "nb_critical_temp",
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "line": 222,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: thermodynamic temperature \u0398; T_c / T_CMB symbol \u2014 use `Dimension.temperature_`",
+      "suggested_dimension": "temperature_",
+      "experimentName": "\"Niobium critical temperature T_c\"",
+      "context_cue": "thermodynamic temperature \u0398; T_c / T_CMB symbol"
+    },
+    {
+      "decl": "ybco_critical_temp",
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "line": 236,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: thermodynamic temperature \u0398; T_c / T_CMB symbol \u2014 use `Dimension.temperature_`",
+      "suggested_dimension": "temperature_",
+      "experimentName": "\"YBCO critical temperature T_c\"",
+      "context_cue": "thermodynamic temperature \u0398; T_c / T_CMB symbol"
+    },
+    {
+      "decl": "bbn_helium4_observed",
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "line": 245,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Primordial helium-4 mass fraction Yp (Aver 2021)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "bbn_helium4_predicted",
+      "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "line": 261,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities; an index / density parameter) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"SBBN-predicted helium-4 Yp at Planck \u03a9_b (Pitrou 2018)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "eht_m87_2019_ring_diameter_uas",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 227,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"EHT 2019 M87* ring angular diameter (\u03bcas)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "eht_sgr_a_2022_ring_diameter_uas",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 242,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"EHT 2022 Sgr A* ring angular diameter (\u03bcas)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "cmb_temperature",
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "line": 159,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: thermodynamic temperature \u0398 \u2014 use `Dimension.temperature_`",
+      "suggested_dimension": "temperature_",
+      "experimentName": "\"CMB temperature (Planck 2018)\"",
+      "context_cue": "thermodynamic temperature \u0398"
+    },
+    {
+      "decl": "hubble_planck",
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "line": 172,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: expansion rate H\u2080 (km/s/Mpc) is dimensionally T\u207b\u00b9; H\u2080 symbol (expansion rate, T\u207b\u00b9) \u2014 use `Dimension.frequency`",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"Hubble constant H\u2080 (Planck 2018)\"",
+      "context_cue": "expansion rate H\u2080 (km/s/Mpc) is dimensionally T\u207b\u00b9; H\u2080 symbol (expansion rate, T\u207b\u00b9)"
+    },
+    {
+      "decl": "hubble_shoes",
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "line": 186,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: expansion rate H\u2080 (km/s/Mpc) is dimensionally T\u207b\u00b9; H\u2080 symbol (expansion rate, T\u207b\u00b9) \u2014 use `Dimension.frequency`",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"Hubble constant H\u2080 (SH0ES 2022)\"",
+      "context_cue": "expansion rate H\u2080 (km/s/Mpc) is dimensionally T\u207b\u00b9; H\u2080 symbol (expansion rate, T\u207b\u00b9)"
+    },
+    {
+      "decl": "dark_energy_density",
+      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "line": 199,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy) AND a dimensionless cue (an index / density parameter) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "energy",
+      "experimentName": "\"Dark energy density \u03a9_\u039b (Planck 2018)\"",
+      "context_cue": "an energy"
+    },
+    {
+      "decl": "gw170817_chirp_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 210,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (an index / density parameter) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"GW170817 binary neutron star chirp mass\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "de_sitter_temperature_log10_eV",
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 168,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (H\u2080 symbol (expansion rate, T\u207b\u00b9); thermodynamic temperature \u0398; an energy; the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)) AND a dimensionless cue (the logarithm of a quantity is a pure number) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "temperature_",
+      "experimentName": "\"de Sitter temperature (log10 T_dS/eV)\"",
+      "context_cue": "H\u2080 symbol (expansion rate, T\u207b\u00b9); thermodynamic temperature \u0398; an energy; the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)"
+    },
+    {
+      "decl": "speed_of_gravity",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 291,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a time) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "time_",
+      "experimentName": "\"Speed of gravity c_g/c (GW170817)\"",
+      "context_cue": "a time"
+    },
+    {
+      "decl": "sin2_theta_w",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 244,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy; a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1; a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "energy",
+      "experimentName": "\"Weak mixing angle sin^2(theta_W) MS-bar (PDG 2024)\"",
+      "context_cue": "an energy; a mass"
+    },
+    {
+      "decl": "proton_electron_mass_ratio",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 259,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities; stated dimensionless) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Proton-to-electron mass ratio (CODATA 2022)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "rydberg_constant",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 272,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (inverse length L\u207b\u00b9 has no named Dimension in Units.lean; an energy) AND a dimensionless cue (stated dimensionless) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": null,
+      "experimentName": "\"Rydberg constant R_infinity (CODATA 2022)\"",
+      "context_cue": "inverse length L\u207b\u00b9 has no named Dimension in Units.lean; an energy"
+    },
+    {
+      "decl": "proton_charge_radius",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 302,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a length) AND a dimensionless cue (stated dimensionless) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "length_",
+      "experimentName": "\"Proton charge radius (CODATA 2022)\"",
+      "context_cue": "a length"
+    },
+    {
+      "decl": "toyabe_info_engine_work_ratio",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "line": 227,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy) AND a dimensionless cue (a ratio of like quantities; explicitly relative / in units of another quantity) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "energy",
+      "experimentName": "\"Toyabe 2010 info-to-energy conversion (W/kT)\"",
+      "context_cue": "an energy"
+    },
+    {
+      "decl": "shannon_hartley_v92",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 244,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a frequency T\u207b\u00b9 (a rate); the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)) AND a dimensionless cue (a ratio of like quantities; a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"V.92 modem throughput / Shannon-Hartley ceiling (3 kHz, ~50 dB SNR)\"",
+      "context_cue": "a frequency T\u207b\u00b9 (a rate); the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)"
+    },
+    {
+      "decl": "alpha_s_tau",
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "line": 204,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Strong coupling \u03b1_s(m_\u03c4)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "alpha_s_mz",
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "line": 216,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Strong coupling \u03b1_s(M_Z) world average\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "alpha_s_1tev",
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "line": 228,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "energy",
+      "experimentName": "\"Strong coupling \u03b1_s(1 TeV) from CMS jets\"",
+      "context_cue": "an energy"
+    },
+    {
+      "decl": "weak_mixing_angle_pdg",
+      "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+      "line": 166,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1; a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Weak mixing angle sin^2 theta_W(M_Z)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "delta_m21_squared",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "line": 162,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (explicitly relative / in units of another quantity) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Neutrino \u0394m\u00b2\u2082\u2081 (solar)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "strong_coupling_mz",
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 162,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Strong coupling alpha_s(M_Z)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "smbh_entropy_dominance_fraction",
+      "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "line": 258,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"SMBH fraction of universe entropy (Egan-Lineweaver 2010)\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "schwarzschild_bousso_saturation_ratio",
+      "file": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "line": 274,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"Schwarzschild BH Bousso saturation ratio\"",
+      "context_cue": "a mass"
+    },
+    {
+      "decl": "bec_analog_hawking_agreement_ratio",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 288,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (thermodynamic temperature \u0398) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "temperature_",
+      "experimentName": "\"BEC analog Hawking temperature agreement ratio (Steinhauer 2016) \u2014 ANALOG\"",
+      "context_cue": "thermodynamic temperature \u0398"
+    },
+    {
+      "decl": "immirzi_dreyer_2003",
+      "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "line": 214,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: a frequency T\u207b\u00b9 (a rate) \u2014 use `Dimension.frequency`",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"Immirzi-Barbero \u03b3 (Dreyer 2003 QNM, superseded)\"",
+      "context_cue": "a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "hbt_coherent_g2_zero",
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "line": 233,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; the only dimensionful cue is a bare symbol (the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)), which is weak evidence \u2014 confirm by hand",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"HBT coherent-state g\u00b2(0) = 1 (Poisson)\"",
+      "context_cue": "the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)"
+    },
+    {
+      "decl": "beveratos_2002_nv_g2_zero",
+      "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "line": 249,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (thermodynamic temperature \u0398) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "temperature_",
+      "experimentName": "\"Beveratos 2002 N-V single-photon g\u00b2(0)\"",
+      "context_cue": "thermodynamic temperature \u0398"
+    },
+    {
+      "decl": "margolus_levitin_saturation_coefficient",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 217,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy) AND a dimensionless cue (a coefficient / prefactor) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "energy",
+      "experimentName": "\"Margolus-Levitin QSL coefficient (\u03c4<E>/\u210f min = \u03c0/2)\"",
+      "context_cue": "an energy"
+    },
+    {
+      "decl": "lloyd_computation_ceiling_coefficient",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 231,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a frequency T\u207b\u00b9 (a rate)) AND a dimensionless cue (stated dimensionless; a coefficient / prefactor) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"Lloyd computation ceiling ops/(<E>\u00b7\u03c4/\u210f) max = 2/\u03c0\"",
+      "context_cue": "a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "commodity_laptop_2003_ops_per_second",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "line": 190,
+      "check": "mistagged-dimensionless",
+      "severity": "high",
+      "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: a frequency T\u207b\u00b9 (a rate) \u2014 use `Dimension.frequency`",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"2003 commodity laptop ops/sec \u2014 Moore's law anchor\"",
+      "context_cue": "a frequency T\u207b\u00b9 (a rate)"
+    },
+    {
+      "decl": "apple_m4_max_2025_ops_per_second",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "line": 206,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a frequency T\u207b\u00b9 (a rate); the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "frequency",
+      "experimentName": "\"Apple M4 Max 2025 effective ops/sec \u2014 Moore's law anchor\"",
+      "context_cue": "a frequency T\u207b\u00b9 (a rate); the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)"
+    },
+    {
+      "decl": "lloyd_2000_ultimate_ceiling_ops_per_second",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "line": 232,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy; a frequency T\u207b\u00b9 (a rate)) AND a dimensionless cue (a normalised quantum figure of merit; a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "energy",
+      "experimentName": "\"Lloyd 2000 ultimate-laptop ceiling (1 kg / 1 L)\"",
+      "context_cue": "an energy; a frequency T\u207b\u00b9 (a rate)"
+    }
+  ],
+  "comparison_findings": [
+    {
+      "decl": "triangle_numeric_hierarchy",
+      "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "line": 295,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: landauer_erasure_berut [energy], mandelstam_tamm_saturation_coefficient [dimensionless]",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "(landauer_erasure_berut.value : \u211d) < (mandelstam_tamm_saturation_coefficient.value : \u211d)"
+    },
+    {
+      "decl": "proton_mass_chain_exact_gap",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 562,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "proton_electron_mass_ratio.value * electron_mass_mev.value - proton_mass_mev.value = -133787631803 / (5 * 10 ^ 19)"
+    },
+    {
+      "decl": "proton_mass_chain_within_sigma",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 572,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "|proton_electron_mass_ratio.value * electron_mass_mev.value - proton_mass_mev.value| < proton_mass_mev.uncertainty"
+    },
+    {
+      "decl": "rydberg_mInverse_c_exact_gap",
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "line": 540,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: rydbergFrequency [frequency], rydberg_constant [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "rydbergFrequency.value - rydberg_constant.value * 299792458 = 409220047 / 500000"
+    },
+    {
+      "decl": "rydberg_mInverse_c_within_sigma",
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "line": 550,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: rydbergFrequency [frequency], rydberg_constant [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "|rydbergFrequency.value - rydberg_constant.value * 299792458| < rydbergFrequency.uncertainty"
+    }
+  ],
+  "bound_findings": [
+    {
+      "decl": "awareness_A2_temperature",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "line": 448,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `awareness_A2_temperature` is tagged `temperature_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1 5"
+    },
+    {
+      "decl": "helium4_lambda_temperature",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 493,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `helium4_lambda_temperature` is tagged `temperature_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (217 / 100 : \u211d) (218 / 100)"
+    },
+    {
+      "decl": "helium4_lambda_temperature",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 498,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `helium4_lambda_temperature` is tagged `temperature_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (258120 / 10 : \u211d) (258136 / 10)"
+    },
+    {
+      "decl": "debye_temperature_copper",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 508,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `debye_temperature_copper` is tagged `temperature_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1 : \u211d) (15 / 10)"
+    },
+    {
+      "decl": "bkt_universal_jump_temperature",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 513,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `bkt_universal_jump_temperature` is tagged `temperature_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1400 : \u211d) 1800"
+    },
+    {
+      "decl": "london_penetration_al",
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "line": 418,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `london_penetration_al` is tagged `length_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (30 : \u211d) 70"
+    },
+    {
+      "decl": "m87_bh_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "line": 388,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `m87_bh_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 4 10"
+    },
+    {
+      "decl": "gw150914_final_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 434,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw150914_final_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 50 80"
+    },
+    {
+      "decl": "gw150914_final_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 441,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw150914_final_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 20 80"
+    },
+    {
+      "decl": "gw150914_primary_initial_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 448,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw150914_primary_initial_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 20 80"
+    },
+    {
+      "decl": "gw150914_secondary_initial_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 454,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw150914_secondary_initial_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Ioo 0 10"
+    },
+    {
+      "decl": "gw150914_energy_radiated",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 461,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw150914_energy_radiated` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 10 500"
+    },
+    {
+      "decl": "gw250114_initial_total_area",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 473,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw250114_initial_total_area` is tagged `area` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 216000 800000"
+    },
+    {
+      "decl": "landauer_erasure_jun",
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "line": 286,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `landauer_erasure_jun` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (93/100) 2"
+    },
+    {
+      "decl": "landauer_erasure_jun",
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "line": 291,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `landauer_erasure_jun` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (93/100) 2"
+    },
+    {
+      "decl": "proton_lifetime_limit",
+      "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+      "line": 200,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `proton_lifetime_limit` is tagged `time_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Ici (10 ^ 34 : \u211d)"
+    },
+    {
+      "decl": "glueball_0pp",
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 351,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `glueball_0pp` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Ioi 0"
+    },
+    {
+      "decl": "pion_mass_pdg",
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 368,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `pion_mass_pdg` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 100 200"
+    },
+    {
+      "decl": "string_tension",
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 389,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `string_tension` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Ioo 0 1"
+    },
+    {
+      "decl": "higgs_mass_combined",
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 200,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `higgs_mass_combined` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 100 200"
+    },
+    {
+      "decl": "higgs_vev",
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 274,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `higgs_vev` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 200 300"
+    },
+    {
+      "decl": "lamb_shift_2s_2p",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 263,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `lamb_shift_2s_2p` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1050 1065"
+    },
+    {
+      "decl": "lamb_shift_qed_prediction",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 287,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `lamb_shift_qed_prediction` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1050 1065"
+    },
+    {
+      "decl": "neutrino_mass_katrin",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "line": 339,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `neutrino_mass_katrin` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 0 2"
+    },
+    {
+      "decl": "proton_mass_pdg",
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 208,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `proton_mass_pdg` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Ioi 0"
+    },
+    {
+      "decl": "up_quark_mass",
+      "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "line": 403,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `up_quark_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1 5"
+    },
+    {
+      "decl": "bottom_quark_mass",
+      "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "line": 420,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `bottom_quark_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 4 5"
+    },
+    {
+      "decl": "down_quark_mass",
+      "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "line": 439,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `down_quark_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 3 7"
+    },
+    {
+      "decl": "strange_quark_mass",
+      "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "line": 457,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `strange_quark_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 80 120"
+    },
+    {
+      "decl": "charm_quark_mass",
+      "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "line": 477,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `charm_quark_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1 2"
+    },
+    {
+      "decl": "hydrogen_1s_2s",
+      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "line": 455,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `hydrogen_1s_2s` is tagged `frequency` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 2465000000000000 2468000000000000"
+    },
+    {
+      "decl": "top_mass_world",
+      "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+      "line": 354,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `top_mass_world` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 150 200"
+    },
+    {
+      "decl": "w_boson_mass_cms",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "line": 229,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `w_boson_mass_cms` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (802/10) (805/10)"
+    },
+    {
+      "decl": "z_boson_mass_pdg",
+      "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "line": 289,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `z_boson_mass_pdg` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 91 (913/10)"
+    },
+    {
+      "decl": "z_boson_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 699,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `z_boson_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 88 95"
+    },
+    {
+      "decl": "z_boson_width",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 715,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `z_boson_width` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 2 3"
+    },
+    {
+      "decl": "electron_mass_mev",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 731,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `electron_mass_mev` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1/10) 1"
+    },
+    {
+      "decl": "muon_mass_mev",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 747,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `muon_mass_mev` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 100 120"
+    },
+    {
+      "decl": "tau_lepton_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 763,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `tau_lepton_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1700 1900"
+    },
+    {
+      "decl": "proton_mass_mev",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 779,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `proton_mass_mev` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 900 980"
+    },
+    {
+      "decl": "neutron_mass_mev",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 795,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `neutron_mass_mev` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 900 980"
+    },
+    {
+      "decl": "pion_charged_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 811,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `pion_charged_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 130 150"
+    },
+    {
+      "decl": "pion_neutral_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 827,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `pion_neutral_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 130 145"
+    },
+    {
+      "decl": "kaon_charged_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 843,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `kaon_charged_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 480 510"
+    },
+    {
+      "decl": "jpsi_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 859,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `jpsi_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 3000 3200"
+    },
+    {
+      "decl": "upsilon_mass",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 875,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `upsilon_mass` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 9300 9600"
+    },
+    {
+      "decl": "neutron_lifetime",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 894,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `neutron_lifetime` is tagged `time_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 870 890"
+    },
+    {
+      "decl": "muon_lifetime_us",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "line": 910,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `muon_lifetime_us` is tagged `time_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 2 (5/2)"
+    },
+    {
+      "decl": "sgrA_mass",
+      "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "line": 418,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `sgrA_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 0 100"
+    },
+    {
+      "decl": "m87_mass",
+      "file": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "line": 448,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `m87_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 0 100"
+    },
+    {
+      "decl": "bmv_test_mass",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 305,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `bmv_test_mass` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (0 : \u211d) 100"
+    },
+    {
+      "decl": "bmv_superposition_separation",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 323,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `bmv_superposition_separation` is tagged `length_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (10 : \u211d) 1000"
+    },
+    {
+      "decl": "bmv_required_coherence_time",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 341,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `bmv_required_coherence_time` is tagged `time_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (0 : \u211d) 10"
+    },
+    {
+      "decl": "graviton_mass_upper_limit",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 222,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `graviton_mass_upper_limit` is tagged `mass_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 0 2"
+    },
+    {
+      "decl": "eqg_lower_bound_linear",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 348,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `eqg_lower_bound_linear` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 1 1000"
+    },
+    {
+      "decl": "grb221009a_photon_energy",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 380,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `grb221009a_photon_energy` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 0.2 300"
+    },
+    {
+      "decl": "grb221009a_photon_energy_high",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 402,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `grb221009a_photon_energy_high` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 10 400"
+    },
+    {
+      "decl": "grb221009a_time_lag_bound",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 422,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `grb221009a_time_lag_bound` is tagged `time_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (-2) 2"
+    },
+    {
+      "decl": "biosphere_neuronal_rate_measurement",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 282,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `biosphere_neuronal_rate_measurement` is tagged `frequency` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc 0 ((69 : \u211a) * 10 ^ 44)"
+    }
+  ],
+  "coverage": {
+    "measurements_parsed": 257,
+    "by_dimension": {
+      "dimensionless": 179,
+      "energy": 50,
+      "mass_": 7,
+      "time_": 5,
+      "frequency": 4,
+      "length_": 4,
+      "temperature_": 4,
+      "area": 2,
+      "power": 2
+    },
+    "dimensionless_count": 179,
+    "dimensionless_fraction": 0.6965,
+    "dimensionless_breakdown": {
+      "allowlisted": 99,
+      "flagged": 47,
+      "unclassified": 33,
+      "suppressed": 0
+    },
+    "suppressed": 0
+  },
+  "stats": {
+    "files_scanned": 341,
+    "named_dimensions_parsed": 21,
+    "si_table_entries": 21,
+    "measurements_parsed": 257,
+    "statements_scanned": 5585,
+    "testable_prediction_instances": 201,
+    "ambiguous_measurement_names": [],
+    "findings_total": 111,
+    "by_severity": {
+      "medium": 36,
+      "high": 16,
+      "informational": 59
+    },
+    "gating_findings": 16
+  }
+}

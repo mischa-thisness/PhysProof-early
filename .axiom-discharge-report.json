@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-24T14:33:35.133462+00:00",
+  "generated": "2026-07-27T14:44:17.425313+00:00",
   "total_axioms": 163,
   "total_findings": 72,
   "findings": [
@@ -54,15 +54,15 @@
     {
       "theorem": "spectralPVM_exists",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 474,
+      "line": 502,
       "axiom": "spectralPVM_exists_axiom",
-      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:459",
+      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:487",
       "proof_preview": "spectralPVM_exists_axiom T"
     },
     {
       "theorem": "diagOp_isEssSelfAdjoint",
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
-      "line": 341,
+      "line": 372,
       "axiom": "nelson_analytic_vector_ess_self_adjoint_axiom",
       "axiom_location": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:239",
       "proof_preview": "nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam)     (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)"
@@ -358,9 +358,9 @@
     {
       "theorem": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 681,
+      "line": 680,
       "axiom": "gribov_no_global_gauge_axiom",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:657",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:656",
       "proof_preview": "gribov_no_global_gauge_axiom \u03c4 hG"
     },
     {
@@ -414,25 +414,25 @@
     {
       "theorem": "wilsonAction_classical_limit",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 283,
+      "line": 282,
       "axiom": "WilsonActionClassicalLimitHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:281",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:280",
       "proof_preview": "WilsonActionClassicalLimitHolds.placeholder                                                                                                 "
     },
     {
       "theorem": "continuum_limit_implies_poincare",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 312,
+      "line": 311,
       "axiom": "ContinuumLimitImpliesPoincareHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:309",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:308",
       "proof_preview": "ContinuumLimitImpliesPoincareHolds.placeholder"
     },
     {
       "theorem": "it_from_bit_handles_continuous_symmetries",
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 537,
+      "line": 536,
       "axiom": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:534",
+      "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:533",
       "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder                                                            example : hypercubicGroupOr"
     },
     {
@@ -574,9 +574,9 @@
     {
       "theorem": "finite_lattice_gap_decidable",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 1183,
+      "line": 1179,
       "axiom": "finite_lattice_gap_decidable_axiom",
-      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1179",
+      "axiom_location": "PhysProof/Targets/SpectralGapUndecidability.lean:1175",
       "proof_preview": "finite_lattice_gap_decidable_axiom L _hL"
     }
   ]

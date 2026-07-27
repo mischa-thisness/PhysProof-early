@@ -1,0 +1,287 @@
+{
+  "generated": "2026-07-27T14:43:55.213645+00:00",
+  "detectors": [
+    {
+      "key": "dimensional-homogeneity",
+      "label": "Dimensional homogeneity",
+      "script": "scripts/detect-dimensional-inconsistency.py",
+      "report": ".dimensional-consistency-report.json",
+      "family": "physics",
+      "asks": "Are units homogeneous, and do Measurement tags match reality?",
+      "present": true,
+      "generated": "2026-07-27T02:26:07.469926+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 16,
+        "medium": 36,
+        "low": 0,
+        "informational": 59
+      },
+      "total": 111,
+      "actionable": 16,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "severity",
+      "native": null
+    },
+    {
+      "key": "measurement-hygiene",
+      "label": "Measurement hygiene",
+      "script": "scripts/detect-measurement-hygiene.py",
+      "report": ".measurement-hygiene-report.json",
+      "family": "physics",
+      "asks": "Is the experimental data metrologically coherent?",
+      "present": true,
+      "generated": "2026-07-27T02:26:07.816422+00:00",
+      "counts": {
+        "critical": 2,
+        "high": 5,
+        "medium": 0,
+        "low": 21,
+        "informational": 23
+      },
+      "total": 51,
+      "actionable": 7,
+      "scope": null,
+      "scale": "severity",
+      "native": null
+    },
+    {
+      "key": "empirical-slack",
+      "label": "Empirical discrimination",
+      "script": "scripts/detect-empirical-slack.py",
+      "report": ".empirical-slack-report.json",
+      "family": "physics",
+      "asks": "How many decades of room did this test have before it failed?",
+      "present": true,
+      "generated": "2026-07-27T02:26:11.416559+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "informational": 0
+      },
+      "total": 42,
+      "actionable": 0,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "native",
+      "native": {
+        "count": 42,
+        "terms": {
+          "DISCRIMINATING": 120,
+          "WEAK": 68,
+          "NON_DISCRIMINATING": 17,
+          "UNFALSIFIABLE_BY_WIDTH": 2,
+          "SELF_BANDED_TAUTOLOGY": 23,
+          "UNDEFINED_ZERO_WIDTH": 30,
+          "NEGATED_CLAIM": 62,
+          "HYPOTHESIS_POSITION": 22
+        },
+        "median_approach_margin_decades": 0.7597,
+        "scored_claims": 207,
+        "note": "findings = claims flagged on the discrimination spectrum; see `profile` for the DISCRIMINATING/WEAK/NON_DISCRIMINATING split"
+      }
+    },
+    {
+      "key": "unfalsifiable-prediction",
+      "label": "Unfalsifiable prediction",
+      "script": "scripts/detect-unfalsifiable-prediction.py",
+      "report": ".unfalsifiable-prediction-report.json",
+      "family": "physics",
+      "asks": "Could any experimental outcome trigger this falsifier?",
+      "present": true,
+      "generated": "2026-07-27T02:26:13.851203+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 2,
+        "medium": 14,
+        "low": 1,
+        "informational": 27
+      },
+      "total": 44,
+      "actionable": 2,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "severity",
+      "native": null
+    },
+    {
+      "key": "construction-tautology",
+      "label": "Construction tautology",
+      "script": "scripts/detect-construction-tautology.py",
+      "report": ".construction-tautology-report.json",
+      "family": "honesty",
+      "asks": "Was the correspondence proved, or stipulated and read back?",
+      "present": true,
+      "generated": "2026-07-27T02:26:16.375944+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 24,
+        "medium": 11,
+        "low": 64,
+        "informational": 91
+      },
+      "total": 190,
+      "actionable": 24,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "severity",
+      "native": null
+    },
+    {
+      "key": "kernel-trust",
+      "label": "Kernel trust",
+      "script": "scripts/detect-kernel-trust-extension.py",
+      "report": ".kernel-trust-report.json",
+      "family": "honesty",
+      "asks": "Machine-checked, or kernel-checked?",
+      "present": true,
+      "generated": "2026-07-27T02:26:20.892795+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 93,
+        "medium": 6,
+        "low": 4,
+        "informational": 0
+      },
+      "total": 103,
+      "actionable": 93,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "severity",
+      "native": null
+    },
+    {
+      "key": "conjunct-independence",
+      "label": "Conjunct independence",
+      "script": "scripts/detect-conjunct-dependence.py",
+      "report": ".conjunct-independence-report.json",
+      "family": "honesty",
+      "asks": "Has an n-condition predicate earned its advertised arity?",
+      "present": true,
+      "generated": "2026-07-27T02:26:22.078070+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "informational": 0
+      },
+      "total": 12,
+      "actionable": 0,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "native",
+      "native": {
+        "count": 12,
+        "terms": {
+          "predicates_audited": 67,
+          "arity_earned": 1,
+          "arity_partially_earned": 0,
+          "arity_unaudited": 60,
+          "predicates_with_suspicious_pairs": 3,
+          "theorem_conjunctions_flagged": 6,
+          "instance_duplicates": 3
+        },
+        "note": "evidence_strength is weak/moderate by design; this detector never asserts dependence, so it has no critical/high tier"
+      }
+    },
+    {
+      "key": "orphan-premise",
+      "label": "Orphan premise",
+      "script": "scripts/detect-orphan-premise.py",
+      "report": ".orphan-premise-report.json",
+      "family": "honesty",
+      "asks": "Can anything in the corpus supply this hypothesis?",
+      "present": true,
+      "generated": "2026-07-27T02:26:25.008475+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 10,
+        "medium": 37,
+        "low": 11,
+        "informational": 0
+      },
+      "total": 58,
+      "actionable": 10,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 341
+      },
+      "scale": "severity",
+      "native": null
+    },
+    {
+      "key": "phantom-enforcement",
+      "label": "Phantom enforcement",
+      "script": "scripts/detect-phantom-enforcement.py",
+      "report": ".phantom-enforcement-report.json",
+      "family": "honesty",
+      "asks": "Does \"the type system enforces this\" have a mechanism behind it?",
+      "present": true,
+      "generated": "2026-07-27T14:43:15.510297+00:00",
+      "counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 15,
+        "low": 0,
+        "informational": 15
+      },
+      "total": 31,
+      "actionable": 1,
+      "scope": {
+        "metric": "files_scanned",
+        "value": 342
+      },
+      "scale": "severity",
+      "native": null
+    }
+  ],
+  "detector_count": 9,
+  "reports_present": 9,
+  "by_severity": {
+    "critical": 2,
+    "high": 151,
+    "medium": 119,
+    "low": 101,
+    "informational": 215
+  },
+  "total_findings": 588,
+  "actionable": 153,
+  "families": {
+    "physics": 25,
+    "honesty": 128
+  },
+  "selftests": {
+    "dimensional-homogeneity": true,
+    "measurement-hygiene": true,
+    "empirical-slack": true,
+    "unfalsifiable-prediction": true,
+    "construction-tautology": true,
+    "kernel-trust": true,
+    "conjunct-independence": true,
+    "orphan-premise": true,
+    "phantom-enforcement": true
+  },
+  "selftests_passed": 9,
+  "selftests_total": 9,
+  "native_scale_detectors": [
+    "empirical-slack",
+    "conjunct-independence"
+  ],
+  "caveat": "total_findings sums heterogeneous detectors and is not a quality score; `actionable` (critical + high) is the number to read. See docs/RIGOR-DETECTORS.md."
+}

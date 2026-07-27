@@ -4531,8 +4531,9 @@ function showStatTip(which) {
         { valueHtml: hsAll ? 'PASS' : 'REGRESSION', label: 'Status', sub: hsAll ? 'all green' : 'investigate now', color: hsAll ? 'var(--green)' : 'var(--red)' }
       ],
       definition: '<p><code>scripts/test-honesty-detectors.py</code> runs every structural fraud detector' + (hsNames ? ' &mdash; ' + esc(hsNames) + ' &mdash; ' : ' ') + 'against ' + (hsPlanted ? '<strong>' + hsPlanted + '</strong>' : 'a fixed set of') + ' hand-planted fraudulent declarations in <code>tests/honesty-fraud-corpus/</code> and verifies two things: every planted fraud is flagged, and none of the clean decoy proofs are (a false positive fails the test too). It is a regression test for the integrity tooling: if a detector silently stopped firing, the honest-count numbers elsewhere on this dashboard would quietly drift toward flattery with nobody noticing.</p>',
-      significance: '<p>The whole dashboard &mdash; and the credibility layer under all five pillars &mdash; rests on the honest-count framework being trustworthy. This pill is the meta-check: it verifies the verifiers. Green is the precondition for trusting the &ldquo;proved (trust-weighted)&rdquo;, axiom, and pillar numbers, and it is enforced: a failing detector emits a <em>stuck</em> event and blocks session close-out until fixed. <strong>' + hsPass + '/' + hsTot + '</strong> passing is the only acceptable state &mdash; there is no partial credit here. The one genuinely good direction of change is the denominator rising: each new detector is a class of fraud the project has taught itself to catch, and the roster has already grown more than once.</p>',
+      significance: '<p>The whole dashboard &mdash; and the credibility layer under all five pillars &mdash; rests on the honest-count framework being trustworthy. This pill is the meta-check: it verifies the verifiers. Green is the precondition for trusting the &ldquo;proved (trust-weighted)&rdquo;, axiom, and pillar numbers, and it is enforced: a failing detector emits a <em>stuck</em> event and blocks session close-out until fixed. <strong>' + hsPass + '/' + hsTot + '</strong> passing is the only acceptable state &mdash; there is no partial credit here. The one genuinely good direction of change is the denominator rising: each new detector is a class of fraud the project has taught itself to catch, and the roster has already grown more than once. <strong>Scope note:</strong> this gate covers the structural fraud detectors, which audit proof <em>form</em>. Session 739 added nine further detectors on axes form cannot reach &mdash; units, measurement hygiene, empirical discrimination, falsifiability, compiler trust &mdash; each with its own planted fixture, run by <code>make rigor-selftest</code> and reported under the <a href="javascript:void(0)" onclick="closeModal(&apos;honesty-modal&apos;); showStatTip(&apos;rigor&apos;)" style="color:var(--amber)">rigor</a> pill rather than folded in here, because a pass/fail gate and a findings backlog have different good directions.</p>',
       related: [
+        { key: 'rigor', label: 'Rigor suite' },
         { key: 'proof-kind', label: 'Honest proofs' },
         { key: 'axioms', label: 'Axiom ledger' }
       ],
@@ -4541,6 +4542,83 @@ function showStatTip(which) {
         { label: 'tests/honesty-fraud-corpus/', fileHint: 'the planted frauds + clean decoys' },
         { label: '.honesty-self-test.json', fileHint: 'the per-detector results' },
         { label: 'CLAUDE.md', fileHint: '§ Core Principles — honesty' }
+      ]
+    });
+  } else if (which === 'rigor') {
+    if (!intelData || !intelData.rigor_suite) {
+      ensureReportModal('rigor-modal');
+      var _rgz = document.getElementById('rigor-modal-body');
+      if (_rgz) _rgz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Loading rigor suite…</div>';
+      openModal('rigor-modal');
+      loadIntelData().then(function(d) { if (d && d.rigor_suite) showStatTip('rigor'); else { var b = document.getElementById('rigor-modal-body'); if (b) b.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">Rigor suite unavailable.</div>'; } });
+      return;
+    }
+    ensureReportModal('rigor-modal');
+    var rg = intelData.rigor_suite;
+    var rgSev = rg.by_severity || {};
+    var rgAct = rg.actionable || 0;
+    var rgCrit = rgSev.critical || 0;
+    var rgAccent = rgCrit > 0 ? 'var(--red)' : (rgAct > 0 ? 'var(--amber)' : 'var(--green)');
+    var rgDets = rg.detectors || [];
+    var rgFam = rg.families || {};
+    // Drilldown rows: one per detector, most actionable first. Native-scale
+    // detectors are shown with their own vocabulary rather than a fabricated
+    // zero — the aggregator tags them scale:"native" for exactly this.
+    var rgRows = rgDets.slice().sort(function(a, b) {
+      return (b.actionable || 0) - (a.actionable || 0) || (b.total || 0) - (a.total || 0);
+    }).map(function(d) {
+      var native = d.scale === 'native';
+      var sec;
+      if (native && d.native && d.native.terms) {
+        sec = Object.keys(d.native.terms).map(function(k) {
+          return esc(k.replace(/_/g, ' ')) + ' ' + d.native.terms[k];
+        }).join(' &middot; ');
+      } else {
+        var c = d.counts || {};
+        sec = (c.critical || 0) + ' critical &middot; ' + (c.high || 0) + ' high &middot; '
+            + (c.medium || 0) + ' medium &middot; ' + (c.low || 0) + ' low &middot; '
+            + (c.informational || 0) + ' info';
+      }
+      return {
+        tag: native ? 'own scale' : String(d.actionable || 0),
+        tagColor: native ? 'var(--text3)' : ((d.counts && d.counts.critical) ? 'var(--red)' : ((d.actionable || 0) > 0 ? 'var(--amber)' : 'var(--green)')),
+        primary: esc(d.label || d.key) + ' &mdash; <span style="color:var(--text3)">' + esc(d.asks || '') + '</span>',
+        secondary: sec + ' &nbsp;&middot;&nbsp; <code>' + esc(d.script || '') + '</code>'
+      };
+    });
+    renderMetricReport('rigor-modal', {
+      accentColor: rgAccent,
+      header: {
+        title: 'Rigor Suite',
+        valueHtml: rgAct + '<span class="mreport-unit">actionable / ' + (rg.detector_count || 0) + ' detectors</span>',
+        subtitle: 'What the honest-count framework cannot see: units, metrology, empirical discrimination, falsifiability, compiler trust, arity, premise reachability, and type-level claims.',
+        updatedLabel: (rg.generated && typeof relTime === 'function') ? relTime(rg.generated) : ''
+      },
+      hook: 'The four honest-count detectors ask <em>is this &ldquo;done&rdquo; declaration really a proof?</em> &mdash; a question about logical <strong>form</strong>. None of them can see a theorem comparing a temperature to an energy (both are <code>&#8477;</code>), a measurement quoting more digits than its error bar supports, a consistency proof whose bound is eleven orders of magnitude too wide to ever fail, or a result closed by <code>native_decide</code>, which never reaches the kernel at all. These nine detectors cover those axes. <strong>' + rgAct + '</strong> findings are currently actionable (critical + high).',
+      mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }, { label: 'Validation-as-proof', color: 'var(--cyan)' }, { label: 'AWARENESS A3', color: 'var(--green)' }], note: 'Every one of these is a way a declaration can typecheck and still not carry the physics it claims &mdash; the operational content of <a href="/glossary#a3-honest-self-accounting" target="_blank" style="color:var(--green)">condition A3</a> applied to units and data rather than to sorrys.' },
+      glance: [
+        { valueHtml: String(rgAct), label: 'Actionable', sub: 'critical + high', color: rgAccent },
+        { valueHtml: String(rgCrit), label: 'Critical', sub: rgCrit ? 'read these first' : 'none open', color: rgCrit ? 'var(--red)' : 'var(--green)' },
+        { valueHtml: (rgFam.physics || 0) + ' / ' + (rgFam.honesty || 0), label: 'Physics / honesty', sub: 'actionable split', color: 'var(--cyan)' },
+        { valueHtml: String(rg.total_findings || 0), label: 'All findings', sub: 'incl. informational', color: 'var(--text2)' }
+      ],
+      definition: '<p>Nine standalone detectors, run by <code>make rigor</code> and aggregated by <code>scripts/rigor-summary.py</code> into <code>.rigor-suite.json</code>. Four are <strong>physics rigor</strong> &mdash; Lean typechecks everything and checks no physics, so these audit dimensional homogeneity, measurement hygiene, empirical discrimination, and falsifiability. Five are <strong>honesty</strong> axes the existing framework misses &mdash; stipulated-then-<code>rfl</code>&rsquo;d correspondences, compiler-trust escapes, advertised-but-unearned arity, unsuppliable premises, and prose claiming type-level enforcement over a phantom index.</p><p><strong>The headline number is <em>actionable</em>, not total.</strong> Summing findings across nine detectors with different scales produces a figure that moves for the wrong reasons: roughly half of <code>construction-tautology</code>&rsquo;s findings are <em>disclosed</em>, which is the project&rsquo;s honest idiom working as intended, while <code>measurement-hygiene</code>&rsquo;s criticals are real data defects. Two detectors grade on their own scale entirely and are shown with their own vocabulary below rather than a fabricated zero.</p>',
+      significance: '<p>This suite exists because the honest-count framework has a blind spot with a shape: it audits <em>proof structure</em> and is silent about <em>physical content</em>. A declaration can be genuine, non-vacuous, non-conditional, axiom-free, and still compare a length to an energy or rest on a bound no measurement could violate. The sharpest single finding: <code>native_decide</code> discharges a goal through the <strong>compiled evaluator</strong>, adding <code>Lean.ofReduceBool</code> &mdash; a trust assumption on the compiler and the CPU that sits strictly outside the kernel. Sorry-free and axiom-free is not the same as kernel-checked, and this page now reports the difference rather than eliding it.</p><p>Good direction: actionable falling, and the detector count rising. Each new detector is a class of defect the project has taught itself to see &mdash; the same logic under the honesty self-test&rsquo;s growing denominator.</p>',
+      drilldown: {
+        title: 'Per-detector findings',
+        rows: rgRows,
+        emptyMsg: 'No detector reports on disk &mdash; run <code>make rigor</code>.'
+      },
+      related: [
+        { key: 'honesty', label: 'Honesty self-test' },
+        { key: 'proof-kind', label: 'Honest proofs' },
+        { key: 'axioms', label: 'Axiom ledger' }
+      ],
+      refs: [
+        { label: 'docs/RIGOR-DETECTORS.md', fileHint: 'what each detector asks, and what it found' },
+        { label: 'scripts/rigor-summary.py', fileHint: 'the aggregator behind this panel' },
+        { label: 'Makefile', fileHint: '§ RIGOR SUITE — make rigor / rigor-selftest / rigor-gate' },
+        { label: 'tests/honesty-fraud-corpus/', fileHint: 'one planted fixture per detector' }
       ]
     });
   } else if (which === 'heartbeats') {
@@ -7504,6 +7582,18 @@ function renderStats() {
     var _hcol = _hst.all_pass ? 'var(--green)' : 'var(--red)';
     var _hglyph = _hst.all_pass ? '✓' : '✗';
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;honesty&quot;)" title="Honesty self-test: ' + (_hst.detectors_passed || 0) + ' of ' + _hst.detectors_total + ' fraud detectors still catch every planted fraud in the test corpus. Click for the per-detector report."><div class="pp-stat-value" style="color:' + _hcol + ';font-size:13px">' + (_hst.detectors_passed || 0) + '/' + _hst.detectors_total + ' ' + _hglyph + '</div><div class="pp-stat-label">honesty</div></div>';
+  }
+  // Rigor suite (s739): nine detectors on axes the honest-count framework
+  // cannot see — units, metrology, empirical discrimination, falsifiability,
+  // stipulated correspondences, compiler trust, arity, premise reachability,
+  // phantom type-level claims. The pill shows ACTIONABLE (critical + high),
+  // never the raw total, which sums heterogeneous scales.
+  if (intelData && intelData.rigor_suite && intelData.rigor_suite.detector_count) {
+    var _rg = intelData.rigor_suite;
+    var _rgAct = _rg.actionable || 0;
+    var _rgCrit = (_rg.by_severity && _rg.by_severity.critical) || 0;
+    var _rgCol = _rgCrit > 0 ? 'var(--red)' : (_rgAct > 0 ? 'var(--amber)' : 'var(--green)');
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;rigor&quot;)" title="Rigor suite: ' + _rgAct + ' actionable findings (critical + high) across ' + _rg.detector_count + ' detectors that check what typechecking cannot — units, measurement hygiene, empirical discrimination, falsifiability, compiler trust. Click for the per-detector table."><div class="pp-stat-value" style="color:' + _rgCol + ';font-size:13px">' + _rgAct + '<span style="font-size:10px;color:var(--text3)">/' + _rg.detector_count + '</span></div><div class="pp-stat-label">rigor</div></div>';
   }
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;

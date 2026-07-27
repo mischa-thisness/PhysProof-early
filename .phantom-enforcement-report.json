@@ -1,0 +1,636 @@
+{
+  "generated": "2026-07-27T14:43:15.510297+00:00",
+  "root": "PhysProof",
+  "findings": [
+    {
+      "severity": "high",
+      "kind": "latent_decorative_type",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1382,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "Carrier",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:1382",
+      "backing_kind": "def",
+      "backing_body": "Fin n \u2192 \u211d",
+      "why": "parameter(s) _v do not occur in the body",
+      "hedged": false,
+      "disclosed": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 173,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "ive `t = radius`. This is the standard \"analytic vector\" data of Nelson 1959 / Reed-Simon X.39, decomposed into orbit + radius + summability so that no recursive iterated-domain bookkeeping is needed at the type level. -/",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "line": 104,
+      "claim_phrase": "cannot be expressed",
+      "claim_excerpt": "c`) supplies continuity of `A \u21a6 cfc f A` for *fixed continuous* `f` \u2014 NOT continuity of `A \u21a6 k-th eigenvalue of A`. * Eigenvalue extraction from a Hermitian matrix as a function of the matrix entries cannot be expressed as `cfc f` for any single continuous `f` (because a `f` returning the k-th eigenvalue would need to ",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "line": 361,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "ction\"; the fourth vertex says \"time is at most this coherent per clock reading.\" They are distinct operators on the same time-quantum-information nexus \u2014 which is exactly what \"tetrahedron\" captures at the type level: a shape with four vertices and four triangular faces, where each face pairs three of the bounds. Sess",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+      "line": 406,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "/-- **Projection theorem.** The tetrahedron's `toTriangle` projection recovers the canonical triangle exactly. This is the structural witness that \"tetrahedron contains triangle\" at the type level: any fact proved about `canonicalTriangle` lifts automatically to the triangle sub-structure of the tetrahedron. -/",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+      "line": 42,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "trate temperature. Lloyd's synthesis adds the *rate* side: the Margolus-Levitin ops/sec bound is the speed at which any awareness-bearing system can update its bits. This file makes that rate visible at the type level. - **It-from-Bit** (Wheeler / `Foundations/ItFromBit/`): the universe as bit-processor is bounded by `",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 100,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "ll algebraic laws -- associativity, commutativity, inverses, and scalar multiplication -- discharged by extensionality and ring automation. Physical quantities are then defined as real numbers tagged at the type level by their dimension, so that multiplication adds exponents, division subtracts them, and integer powers",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+      "line": 109,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "te \ud835\udd24-valued 2-form on `Fin 4`-indexed spacetime: a `Fin 4 \u00d7 Fin 4` family of Lie-algebra coordinate tuples, intended to be antisymmetric in its two spacetime indices (the antisymmetry is not enforced at the type level so that `dAt` and `Fcurv` may be defined first and have their antisymmetry derived). -/",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": true
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "line": 1,
+      "claim_phrase": "type system enforces",
+      "claim_excerpt": "eSetoid` : the gauge equivalence as a `Setoid` ## Physics context Any physical observable (Hamiltonian, Wilson loops, etc.) defined on `GaugeQuotientSpace` is automatically gauge-invariant \u2014 the Lean type system enforces this. An observable that accidentally depends on the gauge choice simply won't typecheck as a funct",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "line": 49,
+      "claim_phrase": "won't typecheck",
+      "claim_excerpt": "retic quotient enforces gauge invariance at the type level: any function defined on GaugeQuotientSpace is automatically gauge- invariant, and a function that accidentally depends on gauge choice will fail to typecheck. The moduli space A/G has rich geometric structure (singularities at reducible connections, Donaldson ",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Linter.lean",
+      "line": 6,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "pechecker for Lean, in Lean | https://arxiv.org/abs/2403.14064 | paper integrity: 100 findings: 0 contagion: 0 --- # PhysProof Compile-Time Linters Three build-gated linters that catch fraud patterns at compile time. -/",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Linter.lean",
+      "line": 40,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "tion instead of just filing a memo, so a hollow proof can never quietly leave the building. confidence: 80 breaks: The conveyor image doesn't convey that these checks run inside the Lean type checker at compile time, nor the bare-Prop-vs-caller-filled-relation nuance the real linter preserves. <svg viewBox=\"0 0 80 80\" ",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Linter.lean",
+      "line": 78,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "/-! # PhysProof Compile-Time Linters Three linters for catching integrity issues at compile time: ## `vacuousDecl` (enabled by default) Catches declarations with vacuous conclusions: - Conclusion is literally `True` - Existential with `True` body: `\u2203 x, True` - Structure field typed as `True` Ma",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Targets/CapstoneVacuityAudit.lean",
+      "line": 43,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "at the contract still **says something** \u2014 stamping the ones whose terms are intact and rejecting any one quietly blanked down to \"I promise that something exists.\" This file runs exactly that check, at compile time, on the project's four headline results: it fails the whole build if any of their conclusions has been s",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 141,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "/- NARRATIVE This file formalizes the Bose-Marletto-Vedral (BMV) tabletop proposal to test the quantum nature of gravity, with the proposal's status held honest at the type level. Four rational-literal Measurements encode the design parameters (test mass ~10^-14 kg, superposition separation 250 \u00b5m, required coherence t",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "line": 463,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "g \u2014 remains cited, not derived: Fearn & Loudon, \"Theory of two-photon interference\", JOSA B 6, 917 (1989). Flip test: any drift of the value literal (e.g. 0.05 or 0.55 digit slip) fails this equality at compile time; the derived side is a mathematical constant with no external-data drift. Mirrors `mandelstam_tamm_match",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 1,
+      "claim_phrase": "cannot be expressed",
+      "claim_excerpt": "nian and applying this theorem. diffRationale: Mathlib has bounded power series (formalAddSeries, HasFPowerSeriesAt) but no notion of an analytic vector for an unbounded operator. The recursion T^n x cannot be expressed without iterated-domain bookkeeping, which Mathlib's LinearPMap does not carry. PhysProof builds the",
+      "backing_type": "UnboundedOperator",
+      "backing_type_site": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
+      "backing_kind": "structure",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 47,
+      "claim_phrase": "type-level guarantee",
+      "claim_excerpt": "oncomputable) true real number. Every physical prediction in the library ultimately produces a CertifiedApprox -- an instrument reading plus uncertainty bound -- making \"good enough for experiment\" a type-level guarantee rather than a hand-waving claim. The file proves that CertifiedApprox is closed under addition, neg",
+      "backing_type": "CertifiedApprox",
+      "backing_type_site": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean:123",
+      "backing_kind": "structure",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+      "line": 302,
+      "claim_phrase": "won't typecheck",
+      "claim_excerpt": "-- (above) will not typecheck until a 6th `Phenomenon` case is added",
+      "backing_type": "Phenomenon",
+      "backing_type_site": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean:141",
+      "backing_kind": "inductive",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
+      "line": 866,
+      "claim_phrase": "won't typecheck",
+      "claim_excerpt": "-- If TaoClaim gains a 17th constructor, `classifyTaoClaim` will not typecheck",
+      "backing_type": "TaoClaim",
+      "backing_type_site": "PhysProof/Foundations/Metatheory/TaoICM.lean:221",
+      "backing_kind": "inductive",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/PhysicalConstants.lean",
+      "line": 1,
+      "claim_phrase": "type system enforces",
+      "claim_excerpt": "yped constants carry these dimensions in their types, and since session 739 that typing is load-bearing: `Quantity` is a structure, so an expression mixing two dimensions does not elaborate. What the type system enforces is narrow and worth stating exactly, because the earlier wording here overstated it. It enforces th",
+      "backing_type": "Quantity",
+      "backing_type_site": "PhysProof/Foundations/Units.lean:423",
+      "backing_kind": "structure",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/PhysicalConstants.lean",
+      "line": 75,
+      "claim_phrase": "at the type level",
+      "claim_excerpt": "hysical constants -- reduced Planck constant hbar, speed of light c, gravitational constant G, elementary charge e, and Boltzmann constant k_B -- as typed Quantity values carrying their SI dimensions at the type level. Since session 739 that phrase is literally true: Quantity is a structure, so mixing an energy with a ",
+      "backing_type": "Quantity",
+      "backing_type_site": "PhysProof/Foundations/Units.lean:423",
+      "backing_kind": "structure",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": true
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 1,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "dimension L^{-2} - The action S[A] = (1/4g^2) integral Tr(F wedge *F) must be dimensionless - The mass gap Delta has dimension of energy = M L^2 T^{-2} Type-safe units catch sign and dimension errors at compile time. ## Proved results The `Dimension` type forms a complete `AddCommGroup`, with all algebraic laws (associ",
+      "backing_type": "Dimension",
+      "backing_type_site": "PhysProof/Foundations/Units.lean:127",
+      "backing_kind": "structure",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": false
+    },
+    {
+      "severity": "informational",
+      "kind": "claim_over_rigid_type",
+      "file": "PhysProof/Foundations/Units.lean",
+      "line": 378,
+      "claim_phrase": "enforced by the type system",
+      "claim_excerpt": "Quantity energy := (3 : \u211d)` Meanwhile `PhysicalConstants.lean` stated that these values carry their dimensions \"at the type level, so that dimensional errors are caught at compile time\" and are \"all enforced by the type system\". Neither sentence was true. Wrapping the magnitude in a structure rejects all four probes; t",
+      "backing_type": "Quantity",
+      "backing_type_site": "PhysProof/Foundations/Units.lean:423",
+      "backing_kind": "structure",
+      "backing_body": "",
+      "why": "backing type has a plausible enforcement mechanism (structural check only \u2014 not a proof of safety)",
+      "hedged": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "line": 164,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "AssocTotalSpace",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean:164",
+      "backing_kind": "def",
+      "backing_body": "P \u00d7 F",
+      "why": "parameter(s) G, M, _PB, _rho do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "line": 430,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "CovariantDerivativeAssoc",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean:430",
+      "backing_kind": "def",
+      "backing_body": "(M \u2192 F) \u2192 M \u2192 TangentData M \u2192 F",
+      "why": "parameter(s) G, P, PB, _rho, _omega do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "line": 465,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "FrameBundle",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean:465",
+      "backing_kind": "def",
+      "backing_body": "M \u00d7 (Fin n \u2192 Fin n \u2192 \u211d)",
+      "why": "parameter(s) _E do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 613,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "RiemannianMetricPlaceholder",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:613",
+      "backing_kind": "def",
+      "backing_body": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d",
+      "why": "parameter(s) _M do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 619,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "KillingFormPlaceholder",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:619",
+      "backing_kind": "def",
+      "backing_body": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d",
+      "why": "parameter(s) _G do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "line": 236,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "ymLieAlgebra",
+      "backing_type_site": "PhysProof/Physics/Classical/YangMillsClassical.lean:236",
+      "backing_kind": "def",
+      "backing_body": "\u2115 \u2192 \u211d",
+      "why": "parameter(s) G do not occur in the body `\u2115 \u2192 \u211d`, so every instantiation is the same type (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    },
+    {
+      "severity": "informational",
+      "kind": "disclosed_placeholder_type",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 182,
+      "claim_phrase": null,
+      "claim_excerpt": null,
+      "backing_type": "YMConfigSpace",
+      "backing_type_site": "PhysProof/Targets/MassGapFromOS.lean:182",
+      "backing_kind": "def",
+      "backing_body": "GaugeField (EuclideanSpace \u211d (Fin 4))",
+      "why": "parameter(s) G do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
+      "hedged": false,
+      "disclosed": true
+    }
+  ],
+  "decorative_type_formers": [
+    {
+      "name": "AssocTotalSpace",
+      "kind": "def",
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "line": 164,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "G",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        },
+        {
+          "param": "M",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        },
+        {
+          "param": "_PB",
+          "signal": "declared-unused (leading underscore)"
+        },
+        {
+          "param": "_rho",
+          "signal": "declared-unused (leading underscore)"
+        }
+      ],
+      "body": "P \u00d7 F",
+      "reason": "parameter(s) G, M, _PB, _rho do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    },
+    {
+      "name": "CovariantDerivativeAssoc",
+      "kind": "def",
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "line": 430,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "G",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        },
+        {
+          "param": "P",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        },
+        {
+          "param": "PB",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        },
+        {
+          "param": "_rho",
+          "signal": "declared-unused (leading underscore)"
+        },
+        {
+          "param": "_omega",
+          "signal": "declared-unused (leading underscore)"
+        }
+      ],
+      "body": "(M \u2192 F) \u2192 M \u2192 TangentData M \u2192 F",
+      "reason": "parameter(s) G, P, PB, _rho, _omega do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    },
+    {
+      "name": "FrameBundle",
+      "kind": "def",
+      "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "line": 465,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "_E",
+          "signal": "declared-unused (leading underscore)"
+        }
+      ],
+      "body": "M \u00d7 (Fin n \u2192 Fin n \u2192 \u211d)",
+      "reason": "parameter(s) _E do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    },
+    {
+      "name": "RiemannianMetricPlaceholder",
+      "kind": "def",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 613,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "_M",
+          "signal": "declared-unused (leading underscore)"
+        }
+      ],
+      "body": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d",
+      "reason": "parameter(s) _M do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    },
+    {
+      "name": "KillingFormPlaceholder",
+      "kind": "def",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 619,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "_G",
+          "signal": "declared-unused (leading underscore)"
+        }
+      ],
+      "body": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d",
+      "reason": "parameter(s) _G do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    },
+    {
+      "name": "Carrier",
+      "kind": "def",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 1382,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "_v",
+          "signal": "declared-unused (leading underscore)"
+        }
+      ],
+      "body": "Fin n \u2192 \u211d",
+      "reason": "parameter(s) _v do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": false
+    },
+    {
+      "name": "ymLieAlgebra",
+      "kind": "def",
+      "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "line": 236,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "G",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        }
+      ],
+      "body": "\u2115 \u2192 \u211d",
+      "reason": "parameter(s) G do not occur in the body `\u2115 \u2192 \u211d`, so every instantiation is the same type",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    },
+    {
+      "name": "YMConfigSpace",
+      "kind": "def",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 182,
+      "rigidity": "decorative",
+      "phantom_params": [
+        {
+          "param": "G",
+          "signal": "absent from body and from the type of every binder reaching the body"
+        }
+      ],
+      "body": "GaugeField (EuclideanSpace \u211d (Fin 4))",
+      "reason": "parameter(s) G do not occur in the body",
+      "suppressed": false,
+      "reducible": false,
+      "disclosed": true
+    }
+  ],
+  "stats": {
+    "files_scanned": 342,
+    "type_formers_found": 504,
+    "decorative_type_formers": 8,
+    "enforcement_claims_found": 23,
+    "claims_corroborated_by_rigid_type": 8,
+    "claims_unresolvable": 15,
+    "parse_failures": 58,
+    "parse_failures_typelike": 2,
+    "critical": 0,
+    "high": 1,
+    "medium": 15,
+    "informational": 15
+  }
+}

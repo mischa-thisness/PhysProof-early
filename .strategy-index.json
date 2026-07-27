@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-24T08:33:00.121997",
+  "generated": "2026-07-27T08:28:53.859313",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -27141,6 +27141,89 @@
       "session": 737,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**The RMK toolkit was richer than banked.** The bank (\u00a73 D11) assumed the",
+      "session": 738,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The \u221af\u00b7\u221af positivity trick avoided the operator-order rabbit hole.** I never",
+      "session": 738,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two interface walls, both matching the pre-registered risk KIND.** (a) The",
+      "session": 738,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected:** working the polarization form directly at the operator level",
+      "session": 738,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Diagonal-measure-via-RMK positive functional.** To build a spectral measure",
+      "session": 738,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The 2-vs-2 signed uniqueness engine.** A signed measure identity `\u03bc\u2081\u2212\u03bc\u2082 =",
+      "session": 738,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Bundle-lemma-in-the-declaring-file for instance-sensitive raw lemmas.** When",
+      "session": 738,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Support control by Urysohn cutoff + inner regularity.** To show a Riesz",
+      "session": 738,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be precise about:**",
+      "session": 738,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A typeclass instance can be available yet unresolvable across a file",
+      "session": 738,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*derivable* from the `CStarAlgebra (H \u2192L[\u2102] H)` instance, and that instance is",
+      "session": 738,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "CStarAlgebra (H \u2192L[\u2102] H)"
+      ]
+    },
+    {
+      "description": "**Real scalars on a complex Hilbert space are not free.** `t \u2022 w` for `t : \u211d`,",
+      "session": 738,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "t \u2022 w",
+        "t : \u211d"
+      ]
+    },
+    {
+      "description": "**(b) What was revealing:**",
+      "session": 738,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31414,6 +31497,61 @@
       "type": "discovery",
       "context": "reference_enrichment_mismatch",
       "description": "Wheeler 1990's doi resolved to 'Water resources review: Wheeler Reservoir' (a TVA dam study) and its arXiv/abstract to an SN 1987A Hubble paper \u2014 author-year enrichment with no title check, 7 files affected + a radiology DOI on the Brainfuck spec's Mueller 1993"
+    },
+    {
+      "type": "strategy",
+      "context": "session_738",
+      "description": "session 738: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage1",
+      "description": "Objective: Stage 1 (bounded RMK) \u2014 regime PROOF, pillar riemann. Fallbacks: allsets-lint triage, enricher guard. All 7 ranked sorrys are FATIGUED charter walls (wall-rotation: no tactical re-swings; visibility is the rotation). Landing a genuine brick on the spectral supersession road IS the wall wo"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage1",
+      "description": "\u00a78 land-time re-verification PASSED: 11-row axiom table exact (lines drifted from s736 docstring additions, names+visibility identical), Mathlib rev 0c154d67 unchanged, spectral_theorem zero-live-consumer holds (all hits are docstrings or Mathlib's finite-dim namesake), prop-2026-07-23-002 still OPE"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage1",
+      "description": "RISK TERM DEFLATING: pinned Mathlib RieszMarkovKakutani/Real.lean carries the FULL toolkit \u2014 RealRMK.rieszMeasure (positive functional on C_c(X,R) -> measure), integral_rieszMeasure (representation), rieszMeasure_regular, AND Measure.ext_of_integral_eq_on_compactlySupported (two regular measures agr"
+    },
+    {
+      "type": "strategy",
+      "context": "papers-audit",
+      "description": "Session 738 directed audit: auditing all Papers/ for accuracy \u2014 7 read-only research agents fanned out over LIVE papers (citations via web, numbers recomputed, Lean-anchor claims vs repo); modesty-drift + quote audits run as mechanical baseline"
+    },
+    {
+      "type": "discovery",
+      "context": "papers-audit",
+      "description": "Baseline findings: Papers/README.md ledger stale (missing aware-sun row; awareness V3.1 vs shipped V4.0; compression V1.1 vs shipped V2.0); in-verse-elephant main.tex+index.html still describe SheafOfSorries as five live axioms though s711 \u010cech brick closed H0+H1"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage1",
+      "description": "Architecture locked after 2 probe rounds (P1-P20): (1) diagonal measures mu_v := RealRMK.rieszMeasure of f -> re<v, cfcApply f v> (positivity via sqrt-trick, no order instances); (2) uniqueness ENGINE = Measure.ext_of_integral_eq_on_compactlySupported (finite measures on R are Regular by instance \u2014 "
+    },
+    {
+      "type": "discovery",
+      "context": "papers-audit",
+      "description": "Quote-audit root cause found and fixed: awareness V4.0 already corrected the printed heartbeat attributions; the quotes.json manifest lagged the paper, so every audit re-reported stale-pending. Manifest synced, re-run clean (6 FOUND / 0 failing). Bonus catch: in-verse prints particle_physics 66 vs p"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage1",
+      "description": "Bitten by the s696 gotcha mid-build: my inner_real_smul helpers assumed IsScalarTower \u211d \u2102 H, but an abstract \u2102-Hilbert space has no global instance (real scalar t\u2022w does not auto-relate to (\u2191t:\u2102)\u2022w). Fix is the Semigroup.lean idiom \u2014 hand-supply 'noncomputable instance : IsScalarTower \u211d \u2102 H := IsSca"
+    },
+    {
+      "type": "discovery",
+      "context": "tao_icm_compiled",
+      "description": "Compiling Tao's ICM 2026 lecture surfaced a structural finding the talk does not state: the Working Hypothesis supplies the ANTECEDENT of the proof-indigestion argument, never the implication. indigestion_under_WH genuinely consumes the hypothesis (it produces the time at which a stage becomes over-"
+    },
+    {
+      "type": "discovery",
+      "context": "tao_icm_compiled",
+      "description": "Compiling Tao's ICM 2026 lecture surfaced a structural finding the talk does not state: the Working Hypothesis supplies the ANTECEDENT of the proof-indigestion argument, never the implication. indigestion_under_WH genuinely consumes the hypothesis (it produces the time at which a stage becomes over-"
     }
   ],
   "effectiveness": [
@@ -36640,10 +36778,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3716,
+    "journal_insights": 3729,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 96,
+    "activity_events": 107,
     "effectiveness_scored": 341
   },
   "by_module": {

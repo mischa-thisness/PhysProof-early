@@ -46,8 +46,18 @@ Fundamental physical constants encoded as typed `Quantity` values.
 The Yang-Mills coupling constant g has dimension depending on spacetime
 dimension. In 4D with natural units, g is dimensionless and runs under
 the renormalization group. The mass gap Delta has dimension of energy
-(= mass in natural units). Typed constants ensure these dimensional
-relationships are enforced at the type level.
+(= mass in natural units). Typed constants carry these dimensions in their
+types, and since session 739 that typing is load-bearing: `Quantity` is a
+structure, so an expression mixing two dimensions does not elaborate.
+
+What the type system enforces is narrow and worth stating exactly, because
+the earlier wording here overstated it. It enforces that addition happens
+only within one dimension, that multiplication is graded, and that the index
+moves only by `Quantity.cast` along a proved `Dimension` equality. It does
+NOT check the dimension of any `Measurement` record (those carry `dimension`
+as plain data -- see `make dimension-lint`), and it does not know that the
+Yang-Mills action is dimensionless; that remains a statement about the
+physics, not a fact the elaborator can refuse.
 
 ## Natural units
 
@@ -65,8 +75,13 @@ in docstrings.
 /- NARRATIVE
 This file encodes the fundamental physical constants -- reduced Planck constant hbar, speed of
 light c, gravitational constant G, elementary charge e, and Boltzmann constant k_B -- as typed
-Quantity values carrying their SI dimensions at the type level, so that dimensional errors are
-caught at compile time rather than discovered in a failed experiment. The constants are set to 1
+Quantity values carrying their SI dimensions at the type level. Since session 739 that phrase is
+literally true: Quantity is a structure, so mixing an energy with a length fails to elaborate.
+Before session 739 it was not -- Quantity was an abbrev to R with a phantom index, every
+dimension was the same type, and this narrative claimed a compile-time guarantee the elaborator
+never provided. What IS enforced is exactly this: two quantities add only at a shared dimension,
+multiplication is graded (Quantity.mul : Quantity d -> Quantity e -> Quantity (d + e)), and the
+index changes only by Quantity.cast along a proved Dimension equality. The constants are set to 1
 (natural/Planck units) since only their positivity properties (hbar_pos, c_pos, G_pos) are
 load-bearing for downstream proofs; SI numerical values are recorded in docstrings for reference.
 The NaturalUnits typeclass captures the standard QFT convention hbar = c = 1 where energy, mass,
@@ -74,8 +89,10 @@ and inverse length become interchangeable, and PlanckUnits extends this with G =
 regime where quantum gravity effects become order-one. These typeclasses propagate through the
 library: the Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F) must be dimensionless,
 the mass gap Delta carries dimension of energy (M L^2 T^{-2}), and the gauge coupling constant's
-running under the renormalization group is constrained by its dimension -- all enforced by the
-type system defined in Units.lean and instantiated here. The file is entirely sorry-free.
+running under the renormalization group is constrained by its dimension. Those three are
+physics facts recorded in prose here, NOT obligations the elaborator checks -- the type system
+in Units.lean enforces same-dimension addition, graded multiplication, and cast-along-a-proof,
+and nothing beyond that. The file is entirely sorry-free.
 -/
 
 /- PLAIN
@@ -132,10 +149,10 @@ open Dimension
 
     Dimension: action = M L² T⁻¹.
     SI value: ℏ ≈ 1.054571817 × 10⁻³⁴ J·s. -/
-def hbar : Quantity action := 1
+def hbar : Quantity action := Quantity.ofReal action 1
 
 /-- ℏ is strictly positive. -/
-theorem hbar_pos : (0 : ℝ) < hbar := by norm_num [hbar]
+theorem hbar_pos : (0 : ℝ) < hbar.val := by norm_num [hbar]
 
 /-! ### Speed of light -/
 
@@ -143,10 +160,10 @@ theorem hbar_pos : (0 : ℝ) < hbar := by norm_num [hbar]
 
     Dimension: velocity = L T⁻¹.
     SI value: c = 299 792 458 m/s (exact by definition). -/
-def c : Quantity velocity := 1
+def c : Quantity velocity := Quantity.ofReal velocity 1
 
 /-- c is strictly positive. -/
-theorem c_pos : (0 : ℝ) < c := by norm_num [c]
+theorem c_pos : (0 : ℝ) < c.val := by norm_num [c]
 
 /-! ### Gravitational constant -/
 
@@ -156,17 +173,17 @@ theorem c_pos : (0 : ℝ) < c := by norm_num [c]
 def G_dim : Dimension := ⟨3, -1, -2, 0, 0, 0, 0⟩
 
 /-- Newton's gravitational constant G ≈ 6.674 × 10⁻¹¹ m³ kg⁻¹ s⁻². -/
-def G : Quantity G_dim := 1
+def G : Quantity G_dim := Quantity.ofReal G_dim 1
 
 /-- G is strictly positive. -/
-theorem G_pos : (0 : ℝ) < G := by norm_num [G]
+theorem G_pos : (0 : ℝ) < G.val := by norm_num [G]
 
 /-! ### Elementary charge -/
 
 /-- Elementary charge e ≈ 1.602 × 10⁻¹⁹ C.
 
     Dimension: charge = I T. -/
-def e_charge : Quantity charge := 1
+def e_charge : Quantity charge := Quantity.ofReal charge 1
 
 /-! ### Boltzmann constant -/
 
@@ -176,7 +193,7 @@ def e_charge : Quantity charge := 1
 def kB_dim : Dimension := ⟨2, 1, -2, 0, -1, 0, 0⟩
 
 /-- Boltzmann constant k_B ≈ 1.381 × 10⁻²³ J/K. -/
-def kB : Quantity kB_dim := 1
+def kB : Quantity kB_dim := Quantity.ofReal kB_dim 1
 
 end PhysConst
 
@@ -189,13 +206,13 @@ end PhysConst
     constants are numerically equal to 1. -/
 class NaturalUnits where
   /-- ℏ = 1 in natural units. -/
-  hbar_eq_one : (PhysConst.hbar : ℝ) = 1
+  hbar_eq_one : PhysConst.hbar.val = 1
   /-- c = 1 in natural units. -/
-  c_eq_one    : (PhysConst.c : ℝ) = 1
+  c_eq_one    : PhysConst.c.val = 1
 
 /-- In Planck units additionally G = 1. -/
 class PlanckUnits extends NaturalUnits where
   /-- G = 1 in Planck units. -/
-  G_eq_one : (PhysConst.G : ℝ) = 1
+  G_eq_one : PhysConst.G.val = 1
 
 end PhysProof

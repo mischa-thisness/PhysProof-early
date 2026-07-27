@@ -1034,3 +1034,122 @@ honesty:
 	  || echo "  FAIL: see .honesty-self-test.json"
 	@echo ""
 	@bash scripts/emit-honesty-events.sh 2>/dev/null || true
+
+# ============================================================
+# RIGOR SUITE (session 739) — nine new detectors
+#
+# Two families that the pre-existing honesty machinery did not cover.
+#
+#   PHYSICS RIGOR — Lean typechecks everything but checks no physics.
+#     dimension-lint      units homogeneity: named-Dimension tuples vs the
+#                         SI table, Measurement tags vs their own prose,
+#                         cross-dimension comparisons
+#     measurement-hygiene metrology of the 257 Measurement records: sig-fig
+#                         coherence, the 2019-SI exact-constant allowlist for
+#                         `uncertainty := 0`, citation/DOI coherence,
+#                         duplicate-quantity drift
+#     empirical-slack     discrimination index — how many decades of room a
+#                         consistency proof had before it would have failed.
+#                         A bound 44 OOM wider than the data cannot fail.
+#     falsifier-lint      Popper gate — TestablePrediction instances whose
+#                         bound admits no reachable violator
+#
+#   HONESTY —
+#     construction-tautology  rfl/decide-closed theorems over same-file defs:
+#                             the correspondence was stipulated, not proved.
+#                             Split disclosed (the project's honest idiom) vs
+#                             undisclosed (actionable).
+#     kernel-trust        `native_decide` discharges via the COMPILED
+#                         evaluator and adds `Lean.ofReduceBool` — machine-
+#                         checked, not kernel-checked. Census + blast radius.
+#     conjunct-independence  predicates advertised by arity (IsAware = A1∧A2∧
+#                         A3∧A4) whose conjuncts have no independence witness
+#     orphan-premise      automates Statement-Verification check #1: premises
+#                         no declaration in the corpus can supply
+#     phantom-enforcement prose claiming "the type system enforces this" over
+#                         a type whose index is a phantom
+#
+# NOT folded into INTEGRITY_CHECKS: that list's size is asserted elsewhere
+# (memory project_doc_count_traps), and several of these are advisory or
+# still need author triage. `make rigor` runs them all; `make rigor-selftest`
+# runs every planted-fraud fixture; the `-gate` forms are opt-in.
+# ============================================================
+.PHONY: rigor rigor-selftest rigor-gate \
+        dimension-lint dimension-lint-full dimension-lint-gate \
+        measurement-hygiene measurement-hygiene-full measurement-hygiene-gate \
+        empirical-slack empirical-slack-full \
+        falsifier-lint falsifier-lint-full falsifier-lint-gate \
+        construction-tautology construction-tautology-full \
+        kernel-trust kernel-trust-full kernel-trust-gate \
+        conjunct-independence conjunct-independence-full \
+        orphan-premise orphan-premise-full \
+        phantom-enforcement phantom-enforcement-full phantom-enforcement-gate
+
+dimension-lint:            ; @python3 scripts/detect-dimensional-inconsistency.py --summary
+dimension-lint-full:       ; @python3 scripts/detect-dimensional-inconsistency.py
+dimension-lint-gate:       ; @python3 scripts/detect-dimensional-inconsistency.py --gate --summary
+
+measurement-hygiene:       ; @python3 scripts/detect-measurement-hygiene.py --summary
+measurement-hygiene-full:  ; @python3 scripts/detect-measurement-hygiene.py
+measurement-hygiene-gate:  ; @python3 scripts/detect-measurement-hygiene.py --gate --summary
+
+empirical-slack:           ; @python3 scripts/detect-empirical-slack.py --summary
+empirical-slack-full:      ; @python3 scripts/detect-empirical-slack.py
+
+falsifier-lint:            ; @python3 scripts/detect-unfalsifiable-prediction.py --summary
+falsifier-lint-full:       ; @python3 scripts/detect-unfalsifiable-prediction.py
+falsifier-lint-gate:       ; @python3 scripts/detect-unfalsifiable-prediction.py --gate --summary
+
+construction-tautology:      ; @python3 scripts/detect-construction-tautology.py --summary
+construction-tautology-full: ; @python3 scripts/detect-construction-tautology.py
+
+kernel-trust:              ; @python3 scripts/detect-kernel-trust-extension.py --summary
+kernel-trust-full:         ; @python3 scripts/detect-kernel-trust-extension.py
+kernel-trust-gate:         ; @python3 scripts/detect-kernel-trust-extension.py --gate --summary
+
+conjunct-independence:      ; @python3 scripts/detect-conjunct-dependence.py --summary
+conjunct-independence-full: ; @python3 scripts/detect-conjunct-dependence.py
+
+orphan-premise:            ; @python3 scripts/detect-orphan-premise.py --summary
+orphan-premise-full:       ; @python3 scripts/detect-orphan-premise.py
+
+phantom-enforcement:       ; @python3 scripts/detect-phantom-enforcement.py --summary
+phantom-enforcement-full:  ; @python3 scripts/detect-phantom-enforcement.py
+phantom-enforcement-gate:  ; @python3 scripts/detect-phantom-enforcement.py --gate --summary
+
+rigor:
+	@echo "── Physics rigor ──────────────────────────────────────────"
+	@$(MAKE) --no-print-directory dimension-lint
+	@$(MAKE) --no-print-directory measurement-hygiene
+	@$(MAKE) --no-print-directory empirical-slack
+	@$(MAKE) --no-print-directory falsifier-lint
+	@echo ""
+	@echo "── Honesty (new axes) ─────────────────────────────────────"
+	@$(MAKE) --no-print-directory construction-tautology
+	@$(MAKE) --no-print-directory kernel-trust
+	@$(MAKE) --no-print-directory conjunct-independence
+	@$(MAKE) --no-print-directory orphan-premise
+	@$(MAKE) --no-print-directory phantom-enforcement
+
+# Every new detector ships a planted-fraud fixture with BOTH positives and
+# negative controls. An unvalidated detector is an unsupported claim, so this
+# is the gate that protects the nine claims above.
+rigor-selftest:
+	@fail=0; for s in detect-dimensional-inconsistency detect-measurement-hygiene \
+	    detect-empirical-slack detect-unfalsifiable-prediction \
+	    detect-construction-tautology detect-kernel-trust-extension \
+	    detect-conjunct-dependence detect-orphan-premise \
+	    detect-phantom-enforcement; do \
+	  if python3 scripts/$$s.py --self-test >/dev/null 2>&1; then \
+	    printf "  PASS  %s\n" "$$s"; \
+	  else printf "  FAIL  %s\n" "$$s"; fail=1; fi; done; \
+	  [ $$fail -eq 0 ] && echo "  All 9 rigor detectors pass their fixtures." || exit 1
+
+# Opt-in gate. Reports red today by design — see docs/RIGOR-DETECTORS.md
+# for the triage state of each family.
+rigor-gate:
+	@python3 scripts/detect-dimensional-inconsistency.py --gate --summary
+	@python3 scripts/detect-measurement-hygiene.py --gate --summary
+	@python3 scripts/detect-unfalsifiable-prediction.py --gate --summary
+	@python3 scripts/detect-kernel-trust-extension.py --gate --summary
+	@python3 scripts/detect-phantom-enforcement.py --gate --summary
