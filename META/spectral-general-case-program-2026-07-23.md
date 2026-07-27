@@ -371,4 +371,30 @@ Mathlib supplies the rest: `borel_eq_generateFrom_Icc ℝ` and
 `isPiSystem_Icc`, whose set-description `{S | ∃ l u, l ≤ u ∧ Icc l u = S}`
 matches §10.3's base case verbatim.
 
-**Estimate: 300-400 LOC across the two stages.** Not built as of s742.
+**Estimate: 300-400 LOC across the two stages.** BUILT in s742 at 184 LOC —
+under the low end, because the recon fixed the predicate before any code was
+written.
+
+### Stage 1 status after s742 — the structure exists
+
+| `BorelPVM` field | status | where |
+|---|---|---|
+| `proj_empty` | **theorem** | §9.1 (s739) |
+| `proj_univ` | **theorem** | §9.1 (s739) |
+| `proj_inter` | **theorem**, all Borel | §10.8 (s742) |
+| `proj_iUnion_disjoint` | **theorem**, strong | §10.9 (s742) |
+
+⇒ `spectralBorelPVM : BorelPVM H` is **constructed** (§10.10), axiom-clean.
+
+**Remaining for Stage 1: the dyadic tie only.** `stepApprox E id n x → T x`.
+Decomposition recorded in §10.11 with its first brick
+(`inner_cfc_specProj_symbol`) landed; what is left is the dyadic L² estimate
+`Σ λ_k² μ(I_k) − 2 Σ λ_k ∫_{I_k} t dμ + ∫ t² dμ = ∫ (sₙ−t)² dμ ≤ 4⁻ⁿ‖x‖²`
+plus the tail `E([−n,n)) → I`. Estimated 300-500 LOC.
+
+**Supersession is NOT claimed** and the `assert_uses_axiom_matching` control
+pair stays withheld until the tie lands — the axiom's content is the tie, not
+the structure.
+
+**Running LOC:** s738 503 · s739 545 · s740 470 · s741 213 · s742 429 =
+**2,160**, past the (i) ceiling of 1,800. Report at Stage-1 close.
