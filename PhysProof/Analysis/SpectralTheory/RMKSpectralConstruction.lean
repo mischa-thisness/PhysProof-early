@@ -2240,6 +2240,244 @@ theorem specProj_inter {S U : Set ℝ} (hS : MeasurableSet S)
 
 end DynkinExtension
 
+section StrongSigma
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.9 — `proj_iUnion_disjoint`: the fourth and last `BorelPVM` field (s742)
+
+With `proj_inter` in hand at full Borel grade (§10.8), strong σ-additivity is
+Pythagoras. Disjoint sets give orthogonal ranges — `⟨E(S)x, E(U)y⟩ = ⟨x,
+E(S∩U)y⟩ = ⟨x, E(∅)y⟩ = 0` — so the partial sums are honest orthogonal
+decompositions, and the squared error is *exactly* the mass the family has not
+yet exhausted:
+
+    ‖E(⋃f)x − Σ_{i<n} E(fᵢ)x‖² = μ_x(⋃f) − Σ_{i<n} μ_x(fᵢ)
+
+which tends to `0` by §10.7's σ-additivity of the masses. No estimate, no
+epsilon: an identity, and the convergence is read off it.
+
+Note also `specProj_idem` — full idempotence at Borel grade — which is simply
+`proj_inter` at `S = U` composed with `S ∩ S = S`. §10.5's `specProj_idem_Icc`
+is now doubly subsumed; it is kept for its shorter proof and because it is the
+result that motivated the whole chain.
+
+**All four `BorelPVM` fields are now theorems**: `proj_empty` and `proj_univ`
+(s739), `proj_inter` (§10.8), and `proj_iUnion_disjoint` here. What remains of
+Stage 1 is the packaging into the structure and the dyadic tie
+`stepApprox → T`. -/
+
+/-- **Idempotence at full Borel grade** — the `S = U` case of `proj_inter`. -/
+theorem specProj_idem {S : Set ℝ} (hS : MeasurableSet S) :
+    (specProj T S).comp (specProj T S) = specProj T S := by
+  have h := specProj_inter T hS hS
+  rw [Set.inter_self] at h
+  exact h.symm
+
+/-- `⟨E(S)x, E(S)x⟩ = μ_x(S)` at full Borel grade. -/
+theorem norm_specProj_sq {S : Set ℝ} (hS : MeasurableSet S) (x : H) :
+    ‖(specProj T S) x‖ * ‖(specProj T S) x‖ = diagMass T x S := by
+  have hsa := specProj_isSelfAdjoint T S ((specProj T S) x) x
+  have hid : (specProj T S) ((specProj T S) x) = (specProj T S) x := by
+    have := specProj_idem T hS
+    calc (specProj T S) ((specProj T S) x)
+        = ((specProj T S).comp (specProj T S)) x := rfl
+      _ = (specProj T S) x := by rw [this]
+  have hinner : @inner ℂ H _ ((specProj T S) x) ((specProj T S) x)
+      = @inner ℂ H _ x ((specProj T S) x) := by
+    rw [specProj_isSelfAdjoint, hid]
+  have hdiag := inner_specProj_diag T S x
+  rw [← inner_self_eq_norm_mul_norm (𝕜 := ℂ)]
+  rw [show RCLike.re (@inner ℂ H _ ((specProj T S) x) ((specProj T S) x))
+      = Complex.re (@inner ℂ H _ ((specProj T S) x) ((specProj T S) x)) from rfl,
+    hinner, hdiag]
+  simp
+
+/-- **Orthogonal ranges on disjoint sets** — immediate from `proj_inter`. -/
+theorem inner_specProj_orthogonal {S U : Set ℝ} (hS : MeasurableSet S)
+    (hU : MeasurableSet U) (hd : Disjoint S U) (x y : H) :
+    @inner ℂ H _ ((specProj T S) x) ((specProj T U) y) = 0 := by
+  have hinter : S ∩ U = (∅ : Set ℝ) := Set.disjoint_iff_inter_eq_empty.mp hd
+  have h := specProj_inter T hS hU
+  rw [hinter, specProj_empty] at h
+  calc @inner ℂ H _ ((specProj T S) x) ((specProj T U) y)
+      = @inner ℂ H _ x ((specProj T S) ((specProj T U) y)) := by
+        rw [specProj_isSelfAdjoint]
+    _ = @inner ℂ H _ x (((specProj T S).comp (specProj T U)) y) := rfl
+    _ = 0 := by rw [← h]; simp
+
+/-- Cross terms vanish: the partial sums are orthogonal decompositions. -/
+theorem norm_partial_sum_sq {f : ℕ → Set ℝ} (hf : ∀ i, MeasurableSet (f i))
+    (hd : Pairwise (Function.onFun Disjoint f)) (x : H) (n : ℕ) :
+    ‖∑ i ∈ Finset.range n, (specProj T (f i)) x‖ *
+      ‖∑ i ∈ Finset.range n, (specProj T (f i)) x‖
+      = ∑ i ∈ Finset.range n, diagMass T x (f i) := by
+  rw [← inner_self_eq_norm_mul_norm (𝕜 := ℂ)]
+  rw [show RCLike.re (@inner ℂ H _ (∑ i ∈ Finset.range n, (specProj T (f i)) x)
+        (∑ i ∈ Finset.range n, (specProj T (f i)) x))
+      = Complex.re (@inner ℂ H _ (∑ i ∈ Finset.range n, (specProj T (f i)) x)
+        (∑ i ∈ Finset.range n, (specProj T (f i)) x)) from rfl]
+  rw [sum_inner]
+  have hrow : ∀ i ∈ Finset.range n,
+      @inner ℂ H _ ((specProj T (f i)) x)
+        (∑ j ∈ Finset.range n, (specProj T (f j)) x)
+      = ((diagMass T x (f i) : ℝ) : ℂ) := by
+    intro i hi
+    rw [inner_sum]
+    rw [Finset.sum_eq_single i]
+    · have hid : (specProj T (f i)) ((specProj T (f i)) x)
+          = (specProj T (f i)) x := by
+        calc (specProj T (f i)) ((specProj T (f i)) x)
+            = ((specProj T (f i)).comp (specProj T (f i))) x := rfl
+          _ = (specProj T (f i)) x := by rw [specProj_idem T (hf i)]
+      rw [specProj_isSelfAdjoint, hid, inner_specProj_diag]
+    · intro j _ hji
+      exact inner_specProj_orthogonal T (hf i) (hf j) (hd (Ne.symm hji)) x x
+    · intro hcon
+      exact absurd hi hcon
+  rw [Finset.sum_congr rfl hrow]
+  simp
+
+/-- The cross term: `⟨E(⋃f)x, E(fᵢ)x⟩ = μ_x(fᵢ)`, since `(⋃f) ∩ fᵢ = fᵢ`. -/
+theorem inner_specProj_iUnion_term {f : ℕ → Set ℝ}
+    (hf : ∀ i, MeasurableSet (f i)) (x : H) (i : ℕ) :
+    @inner ℂ H _ ((specProj T (⋃ j, f j)) x) ((specProj T (f i)) x)
+      = ((diagMass T x (f i) : ℝ) : ℂ) := by
+  have hinter : (⋃ j, f j) ∩ f i = f i :=
+    Set.inter_eq_self_of_subset_right (Set.subset_iUnion f i)
+  have h := specProj_inter T (MeasurableSet.iUnion hf) (hf i)
+  rw [hinter] at h
+  calc @inner ℂ H _ ((specProj T (⋃ j, f j)) x) ((specProj T (f i)) x)
+      = @inner ℂ H _ x ((specProj T (⋃ j, f j)) ((specProj T (f i)) x)) := by
+        rw [specProj_isSelfAdjoint]
+    _ = @inner ℂ H _ x (((specProj T (⋃ j, f j)).comp (specProj T (f i))) x) := rfl
+    _ = @inner ℂ H _ x ((specProj T (f i)) x) := by rw [← h]
+    _ = ((diagMass T x (f i) : ℝ) : ℂ) := inner_specProj_diag T (f i) x
+
+/-- **The Pythagoras estimate**: the error of the `n`-th partial sum is
+exactly the mass the family has not yet exhausted. -/
+theorem norm_sub_partial_sum_sq {f : ℕ → Set ℝ} (hf : ∀ i, MeasurableSet (f i))
+    (hd : Pairwise (Function.onFun Disjoint f)) (x : H) (n : ℕ) :
+    ‖(specProj T (⋃ i, f i)) x - ∑ i ∈ Finset.range n, (specProj T (f i)) x‖ ^ 2
+      = diagMass T x (⋃ i, f i) - ∑ i ∈ Finset.range n, diagMass T x (f i) := by
+  set v : H := (specProj T (⋃ i, f i)) x with hv
+  set Sn : H := ∑ i ∈ Finset.range n, (specProj T (f i)) x with hSn
+  have hcross : RCLike.re (@inner ℂ H _ v Sn)
+      = ∑ i ∈ Finset.range n, diagMass T x (f i) := by
+    rw [hSn, inner_sum]
+    rw [show RCLike.re (∑ i ∈ Finset.range n,
+        @inner ℂ H _ v ((specProj T (f i)) x))
+        = ∑ i ∈ Finset.range n, Complex.re
+          (@inner ℂ H _ v ((specProj T (f i)) x)) from by simp]
+    exact Finset.sum_congr rfl (fun i _ => by
+      rw [hv, inner_specProj_iUnion_term T hf x i]; simp)
+  have hvv : ‖v‖ ^ 2 = diagMass T x (⋃ i, f i) := by
+    rw [sq, hv, norm_specProj_sq T (MeasurableSet.iUnion hf) x]
+  have hss : ‖Sn‖ ^ 2 = ∑ i ∈ Finset.range n, diagMass T x (f i) := by
+    rw [sq, hSn, norm_partial_sum_sq T hf hd x n]
+  rw [norm_sub_sq (𝕜 := ℂ) v Sn, hvv, hss, hcross]
+  ring
+
+/-- **`proj_iUnion_disjoint`** — the fourth and last `BorelPVM` field. The
+partial sums of the projections converge *strongly* to the projection on the
+union, because the squared error is exactly the unexhausted mass, and the
+masses are σ-additive (§10.7). -/
+theorem specProj_iUnion_disjoint {f : ℕ → Set ℝ} (hf : ∀ i, MeasurableSet (f i))
+    (hd : Pairwise (Function.onFun Disjoint f)) (x : H) :
+    Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, (specProj T (f i)) x)
+      Filter.atTop (nhds ((specProj T (⋃ i, f i)) x)) := by
+  have hsum := summable_diagMass T x hf hd
+  have hmass := diagMass_iUnion T x hf hd
+  -- the tail of a convergent series goes to zero
+  have htail : Filter.Tendsto
+      (fun n => diagMass T x (⋃ i, f i)
+        - ∑ i ∈ Finset.range n, diagMass T x (f i))
+      Filter.atTop (nhds 0) := by
+    have := hsum.hasSum.tendsto_sum_nat
+    rw [← hmass] at this
+    simpa using (tendsto_const_nhds (x := diagMass T x (⋃ i, f i))).sub this
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hsq : ∀ n, ‖∑ i ∈ Finset.range n, (specProj T (f i)) x
+      - (specProj T (⋃ i, f i)) x‖ ^ 2
+      = diagMass T x (⋃ i, f i)
+        - ∑ i ∈ Finset.range n, diagMass T x (f i) := by
+    intro n
+    rw [← norm_neg, neg_sub]
+    exact norm_sub_partial_sum_sq T hf hd x n
+  have hconv : Filter.Tendsto
+      (fun n => ‖∑ i ∈ Finset.range n, (specProj T (f i)) x
+        - (specProj T (⋃ i, f i)) x‖ ^ 2) Filter.atTop (nhds 0) := by
+    simpa only [hsq] using htail
+  have := hconv.sqrt
+  simpa [Real.sqrt_sq (norm_nonneg _)] using this
+
+end StrongSigma
+
+section Assembly
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.10 — The structure, assembled (s742)
+
+All four `BorelPVM` fields are theorems of this file, so the structure itself
+can be built rather than assumed:
+
+    spectralBorelPVM : BorelPVM H
+
+This is the object `spectralPVM_exists_axiom` asserts into existence — at the
+all-sets grade, where by the program bank's §0 finding (Banach–Kuratowski
+1929, Ulam 1930) no such object can be proved to exist in ZFC, and none can
+exist under CH at a continuous-spectrum instance. Here it exists at the Borel
+grade, where the classical theorem actually lives, and it exists because it
+was constructed: from `re⟨v, f(T)v⟩`, Riesz–Markov, one real polarization
+kernel, and Lax–Milgram.
+
+**Scope, stated precisely.** This is the *structure*, not yet the
+supersession. `spectralPVM_exists_axiom` asserts a PVM whose dyadic Riemann
+sums converge strongly to `T`; the tie `stepApprox → T` is not proved here,
+so nothing in this file yet replaces the axiom, and the
+`assert_uses_axiom_matching` positive/negative control pair stays withheld —
+as it has since s739. What is claimed is exactly what is proved: the
+Borel-grade projection-valued measure of a bounded self-adjoint operator
+exists, constructively. -/
+
+/-- The spectral projection as a bundled `OrthogonalProjection`. -/
+def borelSpectralProj (S : Set ℝ) (hS : MeasurableSet S) :
+    OrthogonalProjection H where
+  toClm := specProj T S
+  idempotent := specProj_idem T hS
+  self_adjoint := specProj_isSelfAdjoint T S
+
+@[simp]
+theorem borelSpectralProj_toClm (S : Set ℝ) (hS : MeasurableSet S) :
+    (borelSpectralProj T S hS).toClm = specProj T S := rfl
+
+theorem orthProj_ext {P Q : OrthogonalProjection H} (h : P.toClm = Q.toClm) :
+    P = Q := by
+  cases P; cases Q; simp_all
+
+/-- **THE STRUCTURE.** For a bounded self-adjoint `T`, the Borel-grade
+projection-valued measure, CONSTRUCTED — every field a theorem of this file,
+none of them assumed. This is the object `spectralPVM_exists_axiom` asserts
+into existence at the all-sets grade where (s733 §0) no such object can be
+proved to exist in ZFC. -/
+def spectralBorelPVM : BorelPVM H where
+  proj S hS := borelSpectralProj T S hS
+  proj_empty := orthProj_ext (by simp [specProj_empty]; rfl)
+  proj_univ := orthProj_ext (by simp [specProj_univ]; rfl)
+  proj_inter S U hS hU := by
+    simp only [borelSpectralProj_toClm]
+    exact specProj_inter T hS hU
+  proj_iUnion_disjoint f hf hd x := by
+    simp only [borelSpectralProj_toClm]
+    exact specProj_iUnion_disjoint T hf hd x
+
+@[simp]
+theorem spectralBorelPVM_proj (S : Set ℝ) (hS : MeasurableSet S) :
+    ((spectralBorelPVM T).proj S hS).toClm = specProj T S := rfl
+
+end Assembly
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -2400,3 +2638,11 @@ assert_no_sorry PhysProof.RMKSpectral.spectralForm_iUnion
 assert_no_sorry PhysProof.RMKSpectral.specProj_inter_borel_left
 assert_no_sorry PhysProof.RMKSpectral.specProj_inter_borel
 assert_no_sorry PhysProof.RMKSpectral.specProj_inter
+assert_no_sorry PhysProof.RMKSpectral.specProj_idem
+assert_no_sorry PhysProof.RMKSpectral.norm_specProj_sq
+assert_no_sorry PhysProof.RMKSpectral.inner_specProj_orthogonal
+assert_no_sorry PhysProof.RMKSpectral.norm_partial_sum_sq
+assert_no_sorry PhysProof.RMKSpectral.norm_sub_partial_sum_sq
+assert_no_sorry PhysProof.RMKSpectral.specProj_iUnion_disjoint
+assert_no_sorry PhysProof.RMKSpectral.borelSpectralProj
+assert_no_sorry PhysProof.RMKSpectral.spectralBorelPVM
