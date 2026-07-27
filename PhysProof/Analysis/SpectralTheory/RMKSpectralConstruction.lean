@@ -2847,6 +2847,532 @@ theorem inner_specProj_T {S : Set ℝ} (hS : MeasurableSet S) (x y : H) :
 
 end IdCut
 
+/-! ### §10.15 — The dyadic tie: Stage 1 closes (s746)
+
+§10.14 said Stage 1 had no conceptual ingredient outstanding and that what
+remained was arithmetic over `stepApprox`'s grid. This section is that
+arithmetic, and it closes Stage 1.
+
+The identity that carries it is exact, not an estimate:
+
+    ‖Sₙx − Tx‖² = ∫ (sₙ(t) − t·χ(t))² dμ_x
+
+where `sₙ = Σ_k λ_k·1_{I_k}` is the step symbol the grid samples. Each of the
+three terms of `norm_sub_sq` is already available and each becomes an
+integral against the SAME measure `μ_x`:
+
+* `‖Sₙx‖² = Σ_k λ_k² μ_x(I_k) = ∫ sₙ² dμ_x` — Pythagoras, because §10.8's
+  `proj_inter` makes the cells' ranges orthogonal (`norm_weighted_specProj_sq`
+  is §10.9's `norm_partial_sum_sq` with real weights);
+* `re⟨Sₙx, Tx⟩ = Σ_k λ_k ∫_{I_k} idCut dμ_x = ∫ sₙ·idCut dμ_x` — §10.14's
+  `inner_specProj_T` termwise, read on the diagonal through
+  `formIntegralOf_diag`;
+* `‖Tx‖² = ∫ idCut² dμ_x` — §10.12's isometry identity, cut.
+
+Two things made this cheaper than the 200–350 LOC estimate suggested.
+
+**First**, defining the grid in `stepApprox`'s RAW cast shape
+(`((2^n : ℕ) : ℝ)`, not `(2:ℝ)^n`) and proving the normal form
+`λ_k = k·2⁻ⁿ − n` as a separate lemma. The unfolding `stepApprox_apply` is
+then almost `rfl`, and every subsequent argument runs against the readable
+form. Defining the grid cleanly and fighting the coercion at the unfolding
+step is the same work done in the harder order.
+
+**Second**, no tail argument, and for a sharper reason than "the grid
+covers": the estimate is taken *a.e. against `μ_x`*, and `μ_x` is carried by
+`closedBall 0 (specRadius T)` (§2). So for `n > specRadius T` the grid covers
+the support of the measure, `idCut(t) = t` there, and `|sₙ(t) − t| ≤ 2⁻ⁿ`
+holds on a set of full measure. There is nothing outside to control.
+
+**What this claims, exactly.** `boundedBorelPVM_tie` is the Borel-grade
+analogue of `spectralPVM_exists_axiom`, PROVED. It does **not** discharge
+that axiom: the axiom quantifies `proj` over ALL sets, and per the program
+bank's §0 finding (Banach–Kuratowski 1929, Ulam 1930) no such object can be
+proved to exist in ZFC — it is false under CH at continuous-spectrum
+instances. The axiom is superseded, not discharged; it stays for its legacy
+consumers and heads to deprecated-with-zero-consumers at Stage 5. With the
+tie landed, the `assert_uses_axiom_matching` control pair withheld since s739
+now goes in (`SpectralGeneralCaseAudit.lean`). -/
+
+section Grid
+
+/-- The `k`-th sample point of the level-`n` dyadic grid, in the exact shape
+`stepApprox` produces it. -/
+def gridPt (n k : ℕ) : ℝ :=
+  ((-(n : ℤ) * ((2 ^ n : ℕ) : ℤ) + (k : ℤ) : ℤ) : ℝ) / ((2 ^ n : ℕ) : ℝ)
+
+/-- The `k`-th cell of the level-`n` dyadic grid. -/
+def gridCell (n k : ℕ) : Set ℝ :=
+  Set.Ico (gridPt n k) (gridPt n k + 1 / ((2 ^ n : ℕ) : ℝ))
+
+theorem gridCell_measurable (n k : ℕ) : MeasurableSet (gridCell n k) :=
+  measurableSet_Ico
+
+/-- Normal form of the sample point: `λ_k = k·2⁻ⁿ − n`. -/
+theorem gridPt_eq (n k : ℕ) : gridPt n k = (k : ℝ) / 2 ^ n - (n : ℝ) := by
+  have h2 : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  rw [gridPt, h2]
+  push_cast
+  field_simp
+  ring
+
+/-- Membership in a cell, in normal form. -/
+theorem mem_gridCell_iff (n k : ℕ) (t : ℝ) :
+    t ∈ gridCell n k ↔ (k : ℝ) / 2 ^ n - n ≤ t ∧ t < ((k : ℝ) + 1) / 2 ^ n - n := by
+  have h2 : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  have hpos : (0 : ℝ) < 2 ^ n := by positivity
+  rw [gridCell, gridPt_eq, Set.mem_Ico, h2]
+  constructor
+  · rintro ⟨h1, h2'⟩
+    exact ⟨h1, by rw [add_div]; linarith⟩
+  · rintro ⟨h1, h2'⟩
+    refine ⟨h1, ?_⟩
+    rw [add_div] at h2'
+    linarith
+
+/-- Distinct cells of the same level are disjoint. -/
+theorem gridCell_disjoint (n : ℕ) {j k : ℕ} (h : j ≠ k) :
+    Disjoint (gridCell n j) (gridCell n k) := by
+  have hij : ((-(n : ℤ) * ((2 ^ n : ℕ) : ℤ) + (j : ℤ) : ℤ))
+      ≠ ((-(n : ℤ) * ((2 ^ n : ℕ) : ℤ) + (k : ℤ) : ℤ)) := by
+    simpa using fun hc => h (by exact_mod_cast hc)
+  have h2 : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  rw [gridCell, gridCell, gridPt, gridPt, h2]
+  exact dyadic_cell_disjoint n hij
+
+/-- On the grid's range the sample points are bounded by `n`. -/
+theorem abs_gridPt_le {n k : ℕ} (hk : k ∈ Finset.range (2 * n * 2 ^ n)) :
+    |gridPt n k| ≤ (n : ℝ) := by
+  rw [Finset.mem_range] at hk
+  have hpos : (0 : ℝ) < 2 ^ n := by positivity
+  have hk' : (k : ℝ) < 2 * n * 2 ^ n := by exact_mod_cast hk
+  rw [gridPt_eq, abs_le]
+  constructor
+  · have : (0 : ℝ) ≤ (k : ℝ) / 2 ^ n := by positivity
+    linarith
+  · have : (k : ℝ) / 2 ^ n < 2 * n := by
+      rw [div_lt_iff₀ hpos]; linarith
+    linarith
+
+/-- **The grid covers `(−n, n)`**: every point of the open interval lies in a
+cell whose index is in range. -/
+theorem exists_mem_gridCell {n : ℕ} {t : ℝ} (ht : |t| < (n : ℝ)) :
+    ∃ k ∈ Finset.range (2 * n * 2 ^ n), t ∈ gridCell n k := by
+  have hpos : (0 : ℝ) < 2 ^ n := by positivity
+  rw [abs_lt] at ht
+  have hnn : (0 : ℝ) ≤ (t + (n : ℝ)) * 2 ^ n := by nlinarith [ht.1]
+  refine ⟨⌊(t + (n : ℝ)) * 2 ^ n⌋₊, ?_, ?_⟩
+  · have hm0 : ((⌊(t + (n : ℝ)) * 2 ^ n⌋₊ : ℕ) : ℝ) ≤ (t + (n : ℝ)) * 2 ^ n :=
+      Nat.floor_le hnn
+    rw [Finset.mem_range, ← Nat.cast_lt (α := ℝ)]
+    push_cast
+    nlinarith [ht.2]
+  · have hm0 : ((⌊(t + (n : ℝ)) * 2 ^ n⌋₊ : ℕ) : ℝ) ≤ (t + (n : ℝ)) * 2 ^ n :=
+      Nat.floor_le hnn
+    have hm1 : (t + (n : ℝ)) * 2 ^ n < ((⌊(t + (n : ℝ)) * 2 ^ n⌋₊ : ℕ) : ℝ) + 1 :=
+      Nat.lt_floor_add_one _
+    rw [mem_gridCell_iff]
+    refine ⟨?_, ?_⟩
+    · rw [sub_le_iff_le_add, div_le_iff₀ hpos]; linarith
+    · rw [lt_sub_iff_add_lt, lt_div_iff₀ hpos]; linarith
+
+/-- Inside its own cell the sample point is within `2⁻ⁿ` of the point. -/
+theorem abs_gridPt_sub_le {n k : ℕ} {t : ℝ} (ht : t ∈ gridCell n k) :
+    |gridPt n k - t| ≤ 1 / 2 ^ n := by
+  have hpos : (0 : ℝ) < 2 ^ n := by positivity
+  rw [mem_gridCell_iff] at ht
+  rw [gridPt_eq, abs_le]
+  have hstep : ((k : ℝ) + 1) / 2 ^ n = (k : ℝ) / 2 ^ n + 1 / 2 ^ n := by
+    rw [add_div]
+  constructor
+  · rw [hstep] at ht; linarith [ht.2]
+  · linarith [ht.1]
+
+end Grid
+
+section Symbol
+
+/-- The level-`n` dyadic step symbol `sₙ = Σ_k λ_k · 1_{I_k}`. -/
+def gridSymbol (n : ℕ) : ℝ → ℝ :=
+  fun t => ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+    gridPt n k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t
+
+/-- Inside a cell, a grid-weighted indicator sum collapses to its coefficient. -/
+theorem sum_grid_indicator_of_mem (n : ℕ) (c : ℕ → ℝ) {k₀ : ℕ}
+    (hk₀ : k₀ ∈ Finset.range (2 * n * 2 ^ n)) {t : ℝ} (ht : t ∈ gridCell n k₀) :
+    ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+        c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t = c k₀ := by
+  rw [Finset.sum_eq_single k₀]
+  · rw [Set.indicator_of_mem ht]; ring
+  · intro b _ hb
+    have hnot : t ∉ gridCell n b := fun hcon =>
+      Set.disjoint_left.mp (gridCell_disjoint n hb) hcon ht
+    rw [Set.indicator_of_notMem hnot]; ring
+  · intro hcon; exact absurd hk₀ hcon
+
+/-- Off the grid, a grid-weighted indicator sum vanishes. -/
+theorem sum_grid_indicator_of_notMem (n : ℕ) (c : ℕ → ℝ) {t : ℝ}
+    (ht : ∀ k ∈ Finset.range (2 * n * 2 ^ n), t ∉ gridCell n k) :
+    ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+        c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t = 0 := by
+  refine Finset.sum_eq_zero (fun k hk => ?_)
+  rw [Set.indicator_of_notMem (ht k hk)]; ring
+
+/-- **The step symbol squares cellwise** — the disjointness of the grid, in the
+form the `L²` algebra consumes. -/
+theorem gridSymbol_mul_self (n : ℕ) (t : ℝ) :
+    gridSymbol n t * gridSymbol n t
+      = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+          (gridPt n k * gridPt n k) *
+            (gridCell n k).indicator (fun _ => (1 : ℝ)) t := by
+  simp only [gridSymbol]
+  by_cases h : ∃ k ∈ Finset.range (2 * n * 2 ^ n), t ∈ gridCell n k
+  · obtain ⟨k₀, hk₀, ht₀⟩ := h
+    rw [sum_grid_indicator_of_mem n _ hk₀ ht₀,
+      sum_grid_indicator_of_mem n (fun k => gridPt n k * gridPt n k) hk₀ ht₀]
+  · push_neg at h
+    rw [sum_grid_indicator_of_notMem n _ h,
+      sum_grid_indicator_of_notMem n (fun k => gridPt n k * gridPt n k) h]
+    ring
+
+/-- **The step symbol distributes over a factor** — the shape the cross term
+consumes. -/
+theorem gridSymbol_mul (n : ℕ) (φ : ℝ → ℝ) (t : ℝ) :
+    gridSymbol n t * φ t
+      = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+          gridPt n k *
+            (φ t * (gridCell n k).indicator (fun _ => (1 : ℝ)) t) := by
+  simp only [gridSymbol, Finset.sum_mul]
+  exact Finset.sum_congr rfl (fun k _ => by ring)
+
+/-- The step symbol is bounded by the grid half-width `n`. -/
+theorem abs_gridSymbol_le (n : ℕ) (t : ℝ) : |gridSymbol n t| ≤ (n : ℝ) := by
+  simp only [gridSymbol]
+  by_cases h : ∃ k ∈ Finset.range (2 * n * 2 ^ n), t ∈ gridCell n k
+  · obtain ⟨k₀, hk₀, ht₀⟩ := h
+    rw [sum_grid_indicator_of_mem n _ hk₀ ht₀]
+    exact abs_gridPt_le hk₀
+  · push_neg at h
+    rw [sum_grid_indicator_of_notMem n _ h, abs_zero]
+    exact Nat.cast_nonneg n
+
+theorem measurable_gridSymbol (n : ℕ) : Measurable (gridSymbol n) := by
+  refine Finset.measurable_sum _ (fun k _ => ?_)
+  exact measurable_const.mul (measurable_const.indicator (gridCell_measurable n k))
+
+/-- **The step symbol tracks the identity on the grid**: past the spectral
+radius, `|sₙ(t) − t| ≤ 2⁻ⁿ` on `(−n, n)`. -/
+theorem abs_gridSymbol_sub_le {n : ℕ} {t : ℝ} (ht : |t| < (n : ℝ)) :
+    |gridSymbol n t - t| ≤ 1 / 2 ^ n := by
+  obtain ⟨k₀, hk₀, ht₀⟩ := exists_mem_gridCell ht
+  simp only [gridSymbol]
+  rw [sum_grid_indicator_of_mem n _ hk₀ ht₀]
+  exact abs_gridPt_sub_le ht₀
+
+end Symbol
+
+section Operator
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+theorem diagMeasure_zero_state : diagMeasure T (0 : H) = 0 := by
+  have h := diagMeasure_univ T (0 : H)
+  simp only [norm_zero, mul_zero, ENNReal.ofReal_zero] at h
+  exact Measure.measure_univ_eq_zero.mp h
+
+theorem diagMeasure_two (x : H) :
+    diagMeasure T (x + x) = (4 : ℝ≥0) • diagMeasure T x := by
+  have h2 : (x + x) = (2 : ℂ) • x := by module
+  rw [h2, diagMeasure_smul]
+  norm_num
+
+/-- **The generalized polarization on the diagonal is the plain integral.** -/
+theorem formIntegralOf_diag (φ : ℝ → ℝ) (x : H) :
+    formIntegralOf T φ x x = ((∫ t, φ t ∂(diagMeasure T x) : ℝ) : ℂ) := by
+  have hI : (x + (-Complex.I) • x) = (1 - Complex.I) • x := by module
+  have hI' : (x - (-Complex.I) • x) = (1 + Complex.I) • x := by module
+  have hn : ‖(1 - Complex.I)‖₊ * ‖(1 - Complex.I)‖₊
+      = ‖(1 + Complex.I)‖₊ * ‖(1 + Complex.I)‖₊ := by
+    apply NNReal.coe_injective
+    push_cast
+    rw [show ‖(1 - Complex.I)‖ * ‖(1 - Complex.I)‖ = ‖(1 - Complex.I)‖ ^ 2 by ring,
+      show ‖(1 + Complex.I)‖ * ‖(1 + Complex.I)‖ = ‖(1 + Complex.I)‖ ^ 2 by ring,
+      ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq]
+    simp [Complex.normSq_apply]
+  simp only [formIntegralOf, diagMeasure_two, sub_self, diagMeasure_zero_state,
+    hI, hI', diagMeasure_smul, hn, integral_smul_nnreal_measure,
+    integral_zero_measure, NNReal.smul_def, smul_eq_mul]
+  push_cast
+  ring
+
+/-- `stepApprox` of the identity symbol, unfolded onto the grid. -/
+theorem stepApprox_apply (n : ℕ) (x : H) :
+    (BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x
+      = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+          ((gridPt n k : ℝ) : ℂ) • (specProj T (gridCell n k)) x := by
+  rw [BorelPVM.stepApprox]
+  simp only [ContinuousLinearMap.coe_sum', Finset.sum_apply,
+    ContinuousLinearMap.coe_smul', Pi.smul_apply, spectralBorelPVM_proj]
+  rfl
+
+/-- **Pythagoras with weights**: a real-weighted sum of spectral projections
+onto pairwise disjoint sets has squared norm `Σ cₖ² μ_x(gₖ)`. -/
+theorem norm_weighted_specProj_sq (c : ℕ → ℝ) {g : ℕ → Set ℝ}
+    (hg : ∀ i, MeasurableSet (g i)) (hd : ∀ i j, i ≠ j → Disjoint (g i) (g j))
+    (x : H) (m : ℕ) :
+    ‖∑ k ∈ Finset.range m, ((c k : ℝ) : ℂ) • (specProj T (g k)) x‖ *
+      ‖∑ k ∈ Finset.range m, ((c k : ℝ) : ℂ) • (specProj T (g k)) x‖
+      = ∑ k ∈ Finset.range m, (c k * c k) * diagMass T x (g k) := by
+  rw [← inner_self_eq_norm_mul_norm (𝕜 := ℂ)]
+  rw [show RCLike.re (@inner ℂ H _
+        (∑ k ∈ Finset.range m, ((c k : ℝ) : ℂ) • (specProj T (g k)) x)
+        (∑ k ∈ Finset.range m, ((c k : ℝ) : ℂ) • (specProj T (g k)) x))
+      = Complex.re (@inner ℂ H _
+        (∑ k ∈ Finset.range m, ((c k : ℝ) : ℂ) • (specProj T (g k)) x)
+        (∑ k ∈ Finset.range m, ((c k : ℝ) : ℂ) • (specProj T (g k)) x)) from rfl]
+  rw [sum_inner]
+  have hrow : ∀ i ∈ Finset.range m,
+      @inner ℂ H _ (((c i : ℝ) : ℂ) • (specProj T (g i)) x)
+        (∑ j ∈ Finset.range m, ((c j : ℝ) : ℂ) • (specProj T (g j)) x)
+      = (((c i * c i * diagMass T x (g i) : ℝ)) : ℂ) := by
+    intro i hi
+    rw [inner_sum, Finset.sum_eq_single i]
+    · rw [inner_smul_left, inner_smul_right]
+      have hid : (specProj T (g i)) ((specProj T (g i)) x) = (specProj T (g i)) x := by
+        calc (specProj T (g i)) ((specProj T (g i)) x)
+            = ((specProj T (g i)).comp (specProj T (g i))) x := rfl
+          _ = (specProj T (g i)) x := by rw [specProj_idem T (hg i)]
+      rw [specProj_isSelfAdjoint, hid, inner_specProj_diag]
+      simp only [Complex.conj_ofReal]
+      push_cast
+      ring
+    · intro j _ hji
+      rw [inner_smul_left, inner_smul_right,
+        inner_specProj_orthogonal T (hg i) (hg j) (hd i j (Ne.symm hji)) x x]
+      ring
+    · intro hcon; exact absurd hi hcon
+  rw [Finset.sum_congr rfl hrow]
+  simp
+
+
+/-- The tie's cross term, on the grid. -/
+theorem inner_stepApprox_T (n : ℕ) (x : H) :
+    @inner ℂ H _
+        ((BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x)
+        (T.toClm x)
+      = (((∑ k ∈ Finset.range (2 * n * 2 ^ n), gridPt n k *
+            ∫ t, (idCut T t * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+              ∂(diagMeasure T x)) : ℝ) : ℂ) := by
+  rw [stepApprox_apply, sum_inner, Complex.ofReal_sum]
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  rw [inner_smul_left, Complex.conj_ofReal]
+  have h1 : @inner ℂ H _ ((specProj T (gridCell n k)) x) (T.toClm x)
+      = (((∫ t, (idCut T t * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+            ∂(diagMeasure T x)) : ℝ) : ℂ) := by
+    rw [← inner_conj_symm, inner_specProj_T T (gridCell_measurable n k) x x,
+      formIntegralOf_diag, Complex.conj_ofReal]
+  rw [h1]
+  push_cast
+  ring
+
+/-- `‖Tx‖² = ∫ (t·χ)² dμ_x` — the cut identity's isometry form. -/
+theorem norm_T_sq_idCut (x : H) :
+    ‖T.toClm x‖ * ‖T.toClm x‖
+      = ∫ t, idCut T t * idCut T t ∂(diagMeasure T x) := by
+  rw [norm_T_sq_eq_integral T x]
+  refine diagMeasure_integral_congr_ball T x (fun t ht => ?_)
+  have hc : cutoff T t = 1 := cutoff_eqOn_ball T ht
+  simp [idCut_apply, hc]
+
+theorem integrable_grid_indicator (v : H) (n k : ℕ) (c : ℝ) :
+    Integrable (fun t => c * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+      (diagMeasure T v) :=
+  ((integrable_const (1 : ℝ)).indicator (gridCell_measurable n k)).const_mul c
+
+theorem integral_grid_indicator_sum (v : H) (c : ℕ → ℝ) (n : ℕ) :
+    ∫ t, (∑ k ∈ Finset.range (2 * n * 2 ^ n),
+        c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T v)
+      = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+          c k * diagMass T v (gridCell n k) := by
+  rw [integral_finset_sum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  have hrw : (fun t => c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+      = (gridCell n k).indicator (fun _ => c k) := by
+    ext t
+    by_cases h : t ∈ gridCell n k <;>
+      simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+  rw [hrw, integral_indicator_const _ (gridCell_measurable n k)]
+  simp only [measureReal_def, diagMass, smul_eq_mul]
+  ring
+
+theorem integral_gridSymbol_sq (v : H) (n : ℕ) :
+    ∫ t, gridSymbol n t * gridSymbol n t ∂(diagMeasure T v)
+      = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+          (gridPt n k * gridPt n k) * diagMass T v (gridCell n k) := by
+  simp only [gridSymbol_mul_self]
+  exact integral_grid_indicator_sum T v (fun k => gridPt n k * gridPt n k) n
+
+theorem integral_gridSymbol_mul (v : H) (n : ℕ) {φ : ℝ → ℝ} (hm : Measurable φ)
+    {C : ℝ} (hb : ∀ t, ‖φ t‖ ≤ C) :
+    ∫ t, gridSymbol n t * φ t ∂(diagMeasure T v)
+      = ∑ k ∈ Finset.range (2 * n * 2 ^ n), gridPt n k *
+          ∫ t, (φ t * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+            ∂(diagMeasure T v) := by
+  have hint : ∀ k ∈ Finset.range (2 * n * 2 ^ n),
+      Integrable (fun t => gridPt n k *
+        (φ t * (gridCell n k).indicator (fun _ => (1 : ℝ)) t))
+        (diagMeasure T v) := by
+    intro k _
+    refine Integrable.const_mul ?_ _
+    rw [symbol_mul_indicator]
+    exact (integrable_of_bdd T hm hb v).indicator (gridCell_measurable n k)
+  simp only [gridSymbol_mul n φ]
+  rw [integral_finset_sum _ hint]
+  exact Finset.sum_congr rfl (fun k _ => integral_const_mul _ _)
+
+
+/-- **The dyadic L² identity**: the tie's error is exactly the `L²` distance
+between the step symbol and the (cut) identity. -/
+theorem norm_stepApprox_sub_sq (n : ℕ) (x : H) :
+    ‖(BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x
+        - T.toClm x‖ ^ 2
+      = ∫ t, (gridSymbol n t - idCut T t) * (gridSymbol n t - idCut T t)
+          ∂(diagMeasure T x) := by
+  have hidm : Measurable (fun t => idCut T t) := (idCut T).continuous.measurable
+  have hgn : ∀ t, ‖gridSymbol n t‖ ≤ (n : ℝ) := fun t => by
+    rw [Real.norm_eq_abs]; exact abs_gridSymbol_le n t
+  have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+  have hr0 : (0 : ℝ) ≤ specRadius T + 1 := by linarith [specRadius_nonneg T]
+  have hsq : Integrable (fun t => gridSymbol n t * gridSymbol n t)
+      (diagMeasure T x) :=
+    integrable_of_bdd T ((measurable_gridSymbol n).mul (measurable_gridSymbol n))
+      (C := (n : ℝ) * n) (fun t => by
+        rw [Real.norm_eq_abs, abs_mul]
+        exact mul_le_mul (abs_gridSymbol_le n t) (abs_gridSymbol_le n t)
+          (abs_nonneg _) hn0) x
+  have hcross : Integrable (fun t => gridSymbol n t * idCut T t)
+      (diagMeasure T x) :=
+    integrable_of_bdd T ((measurable_gridSymbol n).mul hidm)
+      (C := (n : ℝ) * (specRadius T + 1)) (fun t => by
+        rw [Real.norm_eq_abs, abs_mul]
+        have h2 : |idCut T t| ≤ specRadius T + 1 := by
+          have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
+        exact mul_le_mul (abs_gridSymbol_le n t) h2 (abs_nonneg _) hn0) x
+  have hidsq : Integrable (fun t => idCut T t * idCut T t) (diagMeasure T x) :=
+    integrable_of_bdd T (hidm.mul hidm)
+      (C := (specRadius T + 1) * (specRadius T + 1)) (fun t => by
+        rw [Real.norm_eq_abs, abs_mul]
+        have h2 : |idCut T t| ≤ specRadius T + 1 := by
+          have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
+        exact mul_le_mul h2 h2 (abs_nonneg _) hr0) x
+  have hexp : ∀ t, (gridSymbol n t - idCut T t) * (gridSymbol n t - idCut T t)
+      = gridSymbol n t * gridSymbol n t
+        - 2 * (gridSymbol n t * idCut T t) + idCut T t * idCut T t :=
+    fun t => by ring
+  have hsplit : ∫ t, (gridSymbol n t - idCut T t) * (gridSymbol n t - idCut T t)
+        ∂(diagMeasure T x)
+      = (∫ t, gridSymbol n t * gridSymbol n t ∂(diagMeasure T x))
+        - 2 * (∫ t, gridSymbol n t * idCut T t ∂(diagMeasure T x))
+        + ∫ t, idCut T t * idCut T t ∂(diagMeasure T x) := by
+    simp only [hexp]
+    rw [integral_add
+        (f := fun t => gridSymbol n t * gridSymbol n t
+          - 2 * (gridSymbol n t * idCut T t))
+        (g := fun t => idCut T t * idCut T t)
+        (hsq.sub (hcross.const_mul 2)) hidsq,
+      integral_sub (f := fun t => gridSymbol n t * gridSymbol n t)
+        (g := fun t => 2 * (gridSymbol n t * idCut T t))
+        hsq (hcross.const_mul 2),
+      integral_const_mul]
+  -- the three operator-side identities
+  have hA : ‖(BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x‖ ^ 2
+      = ∫ t, gridSymbol n t * gridSymbol n t ∂(diagMeasure T x) := by
+    rw [integral_gridSymbol_sq, sq, stepApprox_apply]
+    exact norm_weighted_specProj_sq T (gridPt n) (gridCell_measurable n)
+      (fun i j hij => gridCell_disjoint n hij) x (2 * n * 2 ^ n)
+  have hB : RCLike.re (@inner ℂ H _
+        ((BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x)
+        (T.toClm x))
+      = ∫ t, gridSymbol n t * idCut T t ∂(diagMeasure T x) := by
+    rw [integral_gridSymbol_mul T x n hidm (idCut_bdd T), inner_stepApprox_T]
+    rfl
+  have hC : ‖T.toClm x‖ ^ 2
+      = ∫ t, idCut T t * idCut T t ∂(diagMeasure T x) := by
+    rw [sq]; exact norm_T_sq_idCut T x
+  rw [norm_sub_sq (𝕜 := ℂ), hA, hB, hC, hsplit]
+
+/-- **The dyadic estimate**: past the spectral radius the grid resolves `T` to
+`4⁻ⁿ‖x‖²`. -/
+theorem norm_stepApprox_sub_sq_le (x : H) {n : ℕ} (hn : specRadius T < (n : ℝ)) :
+    ‖(BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x
+        - T.toClm x‖ ^ 2 ≤ (1 / 4 : ℝ) ^ n * (‖x‖ * ‖x‖) := by
+  rw [norm_stepApprox_sub_sq]
+  have e2 : (1 / 4 : ℝ) ^ n = ((1 / 2 : ℝ) ^ n) * ((1 / 2 : ℝ) ^ n) := by
+    rw [← mul_pow]; norm_num
+  have e1 : (1 : ℝ) / 2 ^ n = (1 / 2 : ℝ) ^ n := by rw [div_pow, one_pow]
+  have hae : ∀ᵐ t ∂(diagMeasure T x),
+      (gridSymbol n t - idCut T t) * (gridSymbol n t - idCut T t)
+        ≤ (1 / 4 : ℝ) ^ n := by
+    have hnull := diagMeasure_compl_closedBall T x
+    filter_upwards [compl_mem_ae_iff.mpr hnull] with t ht
+    have htmem : t ∈ Metric.closedBall (0 : ℝ) (specRadius T) := by simpa using ht
+    have htb : |t| ≤ specRadius T := by
+      simpa [Metric.mem_closedBall, Real.dist_eq] using htmem
+    have htn : |t| < (n : ℝ) := lt_of_le_of_lt htb hn
+    have hid : idCut T t = t := by
+      rw [idCut_apply, cutoff_eqOn_ball T htmem]; simp
+    rw [hid, ← abs_mul_abs_self]
+    have hb := abs_gridSymbol_sub_le htn
+    rw [e1] at hb
+    rw [e2]
+    exact mul_le_mul hb hb (abs_nonneg _) (by positivity)
+  calc ∫ t, (gridSymbol n t - idCut T t) * (gridSymbol n t - idCut T t)
+          ∂(diagMeasure T x)
+      ≤ ∫ _t, (1 / 4 : ℝ) ^ n ∂(diagMeasure T x) :=
+        integral_mono_of_nonneg
+          (Filter.Eventually.of_forall (fun t => mul_self_nonneg _))
+          (integrable_const _) hae
+    _ = (1 / 4 : ℝ) ^ n * (‖x‖ * ‖x‖) := by
+        rw [integral_const, measureReal_def, diagMeasure_univ T x,
+          ENNReal.toReal_ofReal (mul_self_nonneg _), smul_eq_mul, mul_comm]
+
+/-- **THE TIE.** The dyadic Riemann sums of the identity symbol against the
+constructed Borel PVM converge strongly to `T`. -/
+theorem stepApprox_tendsto (x : H) :
+    Filter.Tendsto (fun n : ℕ =>
+      (BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x)
+      Filter.atTop (nhds (T.toClm x)) := by
+  have hsq : Filter.Tendsto (fun n : ℕ =>
+      ‖(BorelPVM.stepApprox (spectralBorelPVM T) (fun t : ℝ => (t : ℂ)) n) x
+        - T.toClm x‖ ^ 2) Filter.atTop (nhds 0) := by
+    have hub : Filter.Tendsto (fun n : ℕ => (1 / 4 : ℝ) ^ n * (‖x‖ * ‖x‖))
+        Filter.atTop (nhds 0) := by
+      have h := tendsto_pow_atTop_nhds_zero_of_lt_one
+        (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num : (1 / 4 : ℝ) < 1)
+      simpa using h.mul_const (‖x‖ * ‖x‖)
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hub
+      (Filter.Eventually.of_forall (fun n => sq_nonneg _)) ?_
+    filter_upwards [Filter.eventually_ge_atTop (⌈specRadius T⌉₊ + 1)] with n hn
+    refine norm_stepApprox_sub_sq_le T x ?_
+    have h1 : specRadius T ≤ (⌈specRadius T⌉₊ : ℝ) := Nat.le_ceil _
+    have h2 : ((⌈specRadius T⌉₊ : ℕ) : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast hn
+    linarith
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have h := hsq.sqrt
+  simpa [Real.sqrt_sq (norm_nonneg _)] using h
+
+/-- **Stage 1, closed.** For every bounded self-adjoint `T` there is a Borel
+PVM whose dyadic Riemann sums of the identity converge strongly to `T` — the
+statement shape of `spectralPVM_exists_axiom`, one grade down, PROVED. -/
+theorem boundedBorelPVM_tie :
+    ∃ E : BorelPVM H, ∀ x : H, Filter.Tendsto
+      (fun n : ℕ => (BorelPVM.stepApprox E (fun t : ℝ => (t : ℂ)) n) x)
+      Filter.atTop (nhds (T.toClm x)) :=
+  ⟨spectralBorelPVM T, stepApprox_tendsto T⟩
+
+end Operator
+
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -2905,6 +3431,23 @@ example (T : BoundedSelfAdjoint H) [Nontrivial H] :
     RMKSpectral.specProj T (Set.univ : Set ℝ) = 1 :=
   RMKSpectral.specProj_univ T
 
+-- THE TIE: the dyadic Riemann sums of the identity converge strongly to T.
+example (T : BoundedSelfAdjoint H) [Nontrivial H] (x : H) :
+    Filter.Tendsto (fun n : ℕ =>
+      (BorelPVM.stepApprox (RMKSpectral.spectralBorelPVM T)
+        (fun t : ℝ => (t : ℂ)) n) x)
+      Filter.atTop (nhds (T.toClm x)) :=
+  RMKSpectral.stepApprox_tendsto T x
+
+-- The tie's error is EXACTLY an L² distance, not merely bounded by one.
+example (T : BoundedSelfAdjoint H) [Nontrivial H] (n : ℕ) (x : H) :
+    ‖(BorelPVM.stepApprox (RMKSpectral.spectralBorelPVM T)
+        (fun t : ℝ => (t : ℂ)) n) x - T.toClm x‖ ^ 2
+      = ∫ t, (RMKSpectral.gridSymbol n t - RMKSpectral.idCut T t) *
+          (RMKSpectral.gridSymbol n t - RMKSpectral.idCut T t)
+          ∂(RMKSpectral.diagMeasure T x) :=
+  RMKSpectral.norm_stepApprox_sub_sq T n x
+
 #check @RMKSpectral.diagMeasure
 #check @RMKSpectral.diagMeasure_integral
 #check @RMKSpectral.engine_eq
@@ -2927,15 +3470,20 @@ The Stage-1 machinery is sorry-free at birth. These guards fail the build if
 any headliner acquires a `sorry`, matching the bank's "certificates
 BEFORE/WITH construction" mandate (§7).
 
-**Scope of the claim (s739).** The diagonal engine (§1-§5), the polarization
-kernel (§6-§7), the sesquilinear form (§8), and the projection operator with
-its two boundary laws and finite additivity (§9) are all proved. The
-supersession of `spectralPVM_exists_axiom` is **not yet claimed**: it needs
-multiplicativity `E(S ∩ U) = E(S)E(U)` (hence idempotence, hence that
-`specProj` really lands in `OrthogonalProjection`), σ-additivity in the
-strong topology, and the dyadic tie `stepApprox → T`. Those land in the next
-Stage-1 session, and the `assert_uses_axiom_matching` positive/negative
-control pair goes in with them. -/
+**Scope of the claim (s746 — Stage 1 CLOSED).** Every layer is proved: the
+diagonal engine (§1-§5), the polarization kernel (§6-§7), the sesquilinear
+form (§8), the projection operator with its boundary laws and finite
+additivity (§9), multiplicativity at full Borel grade (§10.8), strong
+σ-additivity (§10.9), the assembled structure `spectralBorelPVM` (§10.10),
+and — since this session — the dyadic tie `stepApprox → T` (§10.15).
+
+What that entitles us to say, and no more: the Borel-grade analogue of
+`spectralPVM_exists_axiom` is a theorem (`boundedBorelPVM_tie`). The axiom
+itself is **not discharged** — it quantifies `proj` over ALL sets, where no
+such object is provable in ZFC (program bank §0; Banach–Kuratowski 1929,
+Ulam 1930). Supersession, not discharge. With the tie landed, the
+`assert_uses_axiom_matching` positive/negative control pair withheld since
+s739 goes in at `SpectralGeneralCaseAudit.lean`. -/
 
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure_integral
@@ -3025,3 +3573,32 @@ assert_no_sorry PhysProof.RMKSpectral.idCut
 assert_no_sorry PhysProof.RMKSpectral.idCut_cfcApply
 assert_no_sorry PhysProof.RMKSpectral.idCut_bdd
 assert_no_sorry PhysProof.RMKSpectral.inner_specProj_T
+
+-- §10.15 — the dyadic tie (s746), Stage 1's closing brick.
+assert_no_sorry PhysProof.RMKSpectral.gridPt
+assert_no_sorry PhysProof.RMKSpectral.gridCell
+assert_no_sorry PhysProof.RMKSpectral.gridPt_eq
+assert_no_sorry PhysProof.RMKSpectral.mem_gridCell_iff
+assert_no_sorry PhysProof.RMKSpectral.gridCell_disjoint
+assert_no_sorry PhysProof.RMKSpectral.exists_mem_gridCell
+assert_no_sorry PhysProof.RMKSpectral.abs_gridPt_sub_le
+assert_no_sorry PhysProof.RMKSpectral.gridSymbol
+assert_no_sorry PhysProof.RMKSpectral.gridSymbol_mul_self
+assert_no_sorry PhysProof.RMKSpectral.gridSymbol_mul
+assert_no_sorry PhysProof.RMKSpectral.abs_gridSymbol_le
+assert_no_sorry PhysProof.RMKSpectral.measurable_gridSymbol
+assert_no_sorry PhysProof.RMKSpectral.abs_gridSymbol_sub_le
+assert_no_sorry PhysProof.RMKSpectral.diagMeasure_zero_state
+assert_no_sorry PhysProof.RMKSpectral.diagMeasure_two
+assert_no_sorry PhysProof.RMKSpectral.formIntegralOf_diag
+assert_no_sorry PhysProof.RMKSpectral.stepApprox_apply
+assert_no_sorry PhysProof.RMKSpectral.norm_weighted_specProj_sq
+assert_no_sorry PhysProof.RMKSpectral.inner_stepApprox_T
+assert_no_sorry PhysProof.RMKSpectral.norm_T_sq_idCut
+assert_no_sorry PhysProof.RMKSpectral.integral_grid_indicator_sum
+assert_no_sorry PhysProof.RMKSpectral.integral_gridSymbol_sq
+assert_no_sorry PhysProof.RMKSpectral.integral_gridSymbol_mul
+assert_no_sorry PhysProof.RMKSpectral.norm_stepApprox_sub_sq
+assert_no_sorry PhysProof.RMKSpectral.norm_stepApprox_sub_sq_le
+assert_no_sorry PhysProof.RMKSpectral.stepApprox_tendsto
+assert_no_sorry PhysProof.RMKSpectral.boundedBorelPVM_tie

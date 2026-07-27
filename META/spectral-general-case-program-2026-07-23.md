@@ -398,3 +398,68 @@ the structure.
 
 **Running LOC:** s738 503 · s739 545 · s740 470 · s741 213 · s742 429 =
 **2,160**, past the (i) ceiling of 1,800. Report at Stage-1 close.
+
+### Stage 1 CLOSE-OUT (s746) — the tie landed, and the pricing test answered
+
+`boundedBorelPVM_tie` is proved (§10.15, RMKSpectralConstruction.lean):
+
+    ∃ E : BorelPVM H, ∀ x, Tendsto (fun n => BorelPVM.stepApprox E id n x) atTop (nhds (T x))
+
+sorry-free, axiom closure exactly `{propext, Classical.choice, Quot.sound}`.
+The `assert_uses_axiom_matching` control pair, **withheld since s739 across
+seven sessions**, went in this session (`SpectralGeneralCaseAudit.lean`
+Group 3): positive control `bounded_spectral_theorem` USES
+`spectralPVM_exists_axiom`; negative controls `boundedBorelPVM_tie` /
+`stepApprox_tendsto` / `norm_stepApprox_sub_sq` / `spectralBorelPVM` use
+NONE of the four axioms.
+
+**Supersession is now claimed, and only at the grade proved.** The axiom is
+the all-sets statement and stays undischarged — bank §0 says no such object
+is provable in ZFC. What is proved is its Borel-grade analogue. "Superseded,
+not discharged" is the whole claim.
+
+| session | landed LOC | what landed |
+|---|---:|---|
+| s738 | 503 | §1-§5 diagonal RMK engine |
+| s739 | 545 | §6-§10 form, `specProj`, `E(∅)=0`, `E(ℝ)=I`, the bridge |
+| s740 | 470 | §10.1-§10.5 density law → `E([c,a])² = E([c,a])` |
+| s741 | 213 | §10.6 `E(S∩U)=E(S)E(U)`, §10.7 λ-system ingredients |
+| s742 | 429 | §10.8 Dynkin, §10.9 strong σ-additivity, §10.10 the structure |
+| s743-s744 | (see s745 commit) | §10.12-§10.14 tie terms, cut identity |
+| s745 | 0 | arc-review teardown; no brick |
+| **s746** | **480** | §10.15 **the dyadic tie** — 440 code + 40 certificates |
+
+**Answer to §6's pre-registered pricing test — Stage 1 blew through BOTH
+columns.** Stage-1 aggregate ≈ 2,837 landed lines (s745's own arc accounting
+of 2,357 through s744, plus s746's 480 — the base is s745's figure, not a
+fresh recount). Priced (i) all-new 1,200-1,800 / (ii) archaeology 700-1,100.
+Actual ≈ **1.6× the (i) ceiling** and ≈ 2.6× the (ii) ceiling. Sessions:
+priced 1.5-2.5, actual **8 working sessions** (s738-s746 less s745) — a 3-5×
+overrun. The bank's judgment rule offered three verdicts (≈(i), ≈(ii),
+between); the actual outcome is a fourth the rule did not anticipate:
+*substantially past (i)*. Record it as such rather than rounding it into
+"tracks (i)".
+
+**The risk-term-selection error streak extends to its full length.** The
+pre-registered Stage-1 risk was the RMK API shape (C_c vs C(compact)
+plumbing). It never fired — not once across eight sessions. Every session
+that walled, walled somewhere else. That is now the pattern for this bank:
+the named risk term has not predicted a single actual obstruction.
+
+**s746's own estimate missed on the axis nobody was watching.** s744
+predicted the tie flatly: *one session*, 200-350 LOC, on the grounds that
+every ingredient was already proved. The session count was **right** — the
+tie landed in one session, and five of the six build attempts compiled
+first try, because the ingredients genuinely were all proved. The LOC was
+**wrong by ~37%** (480 vs a 350 ceiling), and the reason is diagnostic: the
+estimate priced *the argument* (expand `‖Sₙx − Tx‖²`, three terms, collapse)
+and not *the vocabulary the argument needs*. `stepApprox`'s dyadic indexing
+had never been given a named API, so ~180 lines of grid layer — `gridPt`,
+`gridCell`, `gridSymbol`, disjointness, the cover of `(−n,n)`, the sample
+bounds — had to be built before the three-term algebra could be written at
+all. **Estimates that price the argument systematically under-price the
+naming.**
+
+**Stage 2 is next** (unbounded lift via the bounded transform). The direction
+bug in the legacy `pushforwardPVM` (φ⁻¹ vs ψ⁻¹, bank §1(d)) is the first
+thing to get right.

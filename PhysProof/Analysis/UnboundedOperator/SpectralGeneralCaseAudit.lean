@@ -67,6 +67,7 @@ breaks: The alarm fires at build time, not on a schedule; "carrying load" means 
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
+import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Util.AssertNotAxiom
 
 open PhysProof ProjectionValuedMeasure
@@ -263,6 +264,62 @@ assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
 -- record alongside the controls above.
 #print axioms bounded_spectral_theorem
 #print axioms spectral_theorem
+
+/-! ## Group 3 — the Stage-1 supersession pair (s746, withheld since s739)
+
+The bank (§7) and every Stage-1 journal from s739 on said the same thing: the
+control pair goes in **when the tie lands, not when the structure does**. A
+`BorelPVM` bearing no relationship to `T` satisfies all four PVM laws, so the
+structure alone superseded nothing. §10.15 landed the tie this session, so the
+pair goes in now.
+
+Read the two halves together — neither is worth much alone:
+
+* the POSITIVE control at the top of this file asserts that
+  `bounded_spectral_theorem` **does** ride `spectralPVM_exists_axiom`. If that
+  line ever passes silently after a rename, every string pin here is vacuous.
+* the NEGATIVE controls below assert that the replacement —
+  `boundedBorelPVM_tie` and the whole §10.15 chain under it — rides **none**
+  of the four axioms. A construction that quietly re-imported the axiom it
+  claims to supersede would be caught here rather than in a docstring.
+
+**What the pair does not certify.** It does not say the axiom is discharged.
+`boundedBorelPVM_tie` is the *Borel-grade* statement; the axiom is the
+*all-sets* statement, which is not provable in ZFC (bank §0). The pins record
+independence of the construction from the axiom, which is the checkable half
+of "superseded". -/
+
+assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
+  "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
+  "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.RMKSpectral.boundedBorelPVM_tie uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+assert_not_axiom_matching PhysProof.RMKSpectral.stepApprox_tendsto uses
+  "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.RMKSpectral.stepApprox_tendsto uses
+  "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.RMKSpectral.stepApprox_tendsto uses
+  weighted_stepFun_L2_convergence
+
+assert_not_axiom_matching PhysProof.RMKSpectral.norm_stepApprox_sub_sq uses
+  "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom PhysProof.RMKSpectral.norm_stepApprox_sub_sq uses
+  weighted_stepFun_L2_convergence
+
+assert_not_axiom_matching PhysProof.RMKSpectral.spectralBorelPVM uses
+  "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.RMKSpectral.spectralBorelPVM uses
+  "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.RMKSpectral.spectralBorelPVM uses
+  weighted_stepFun_L2_convergence
+
+-- Audit trail: the replacement's actual footprint, next to the axiom-backed
+-- original's above.
+#print axioms PhysProof.RMKSpectral.boundedBorelPVM_tie
 
 /-! ## §11 — Triage finding (session 739): the operator parameter is decorative
 
