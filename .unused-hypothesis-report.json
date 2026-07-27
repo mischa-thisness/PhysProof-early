@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T16:50:47.616680+00:00",
+  "generated": "2026-07-27T17:17:47.888366+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -174,6 +174,17 @@
       "total_hypotheses": 6,
       "confidence": "high",
       "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
+    },
+    {
+      "name": "orthProj_ext",
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2455,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "high",
+      "proof_preview": "by   cases P; cases Q; simp_all"
     },
     {
       "name": "polyEvalBound_pointwise",
@@ -1541,9 +1552,9 @@
     }
   ],
   "stats": {
-    "total_findings": 136,
+    "total_findings": 137,
     "findings_with_3plus": 8,
-    "high_confidence": 21,
+    "high_confidence": 22,
     "low_confidence": 115,
     "high_confidence_3plus": 3
   }

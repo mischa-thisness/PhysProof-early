@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-27T10:36:33-06:00 -->
+<!-- Last updated: 2026-07-27T11:17:54-06:00 -->
 
 ## Current Project State
 
@@ -355,14 +355,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       741 sessions
+       742 sessions
 
 ### Next Priority
-1. **The Dynkin extension.** `MeasurableSpace.induction_on_inter` over the
-   interval π-system, with the good-set predicate phrased for fixed measurable
-   `U` and fixed `x, y`. §10.7 supplies both λ-system closure properties. First
-   thing to settle: whether this needs a two-stage induction (extend in `S` with
-   `U` an interval, then extend in `U`). Estimate 150–300 LOC.
-2. **σ-additivity of the projections in the strong topology.** Distinct from
-   §10.7's σ-additivity of the *masses*. With multiplicativity in hand the
+1. **The dyadic tie.** Decomposition in §10.11, brick 1 landed. Remaining: the
+   L² estimate over the dyadic grid and the tail `E([−n,n)) → I`. Estimated
+   300–500 LOC. **Only when this lands** does supersession get claimed and the
+   `assert_uses_axiom_matching` control pair go in.
+2. **Then Stage 2** — the unbounded lift via the bounded transform, per the
+   program bank. The direction bug in the legacy `pushforwardPVM` (φ⁻¹ vs ψ⁻¹)
+   is documented in bank §1(d) and is the first thing to get right.
+3. **Mischa — seven open proposals**, unchanged. `prop-2026-07-05-002` is at its
 - …(truncated — see latest journal)
