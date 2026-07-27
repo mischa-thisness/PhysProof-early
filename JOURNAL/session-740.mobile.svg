@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" width="460" height="820" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale=360/460=0.78  body>=14  fine>=11
+  (24, 40, 277, 18, "Session 740")
+  (300, 40, 118, 12, "PROVED")
+  (24, 66, 292, 14, "the operator becomes a projection")
+  (24, 88, 254, 14, "E([c,a])^2 = E([c,a])")
+  (24, 130, 300, 15, "THE OBSTACLE")
+  (24, 156, 354, 14, "Weak convergence plus norm convergence")
+  (24, 178, 361, 14, "give strong convergence only when the norm")
+  (24, 200, 316, 14, "limit is already known. Here it was the")
+  (24, 222, 254, 14, "very number in question.")
+  (24, 260, 300, 15, "THE TRICK")
+  (24, 286, 354, 14, "Do not chase both indices at once. Freeze")
+  (24, 308, 346, 14, "n, let m run to its limit, then release n.")
+  (36, 342, 316, 14, "re<g_n(T)x, g_m(T)x> = int g_n.g_m")
+  (36, 372, 331, 14, "m to inf:  <g_n(T)x, E(S)x> = int g_n.1_S")
+  (36, 402, 316, 14, "n to inf:  ||E(S)x||^2 = mu_x(S)")
+  (24, 440, 361, 14, "The last step turns on one small fact:")
+  (24, 462, 254, 15, "1_S squared IS 1_S.")
+  (24, 500, 300, 15, "WHAT E(S) NOW IS")
+  (36, 528, 232, 14, "ok  built, not asserted")
+  (36, 552, 254, 14, "ok  self-adjoint, positive")
+  (36, 576, 232, 14, "ok  E(empty)=0, E(R)=I")
+  (36, 600, 254, 14, "ok  idempotent on [c,a]")
+  (36, 636, 300, 14, "open  Dynkin to all Borel sets")
+  (36, 658, 300, 14, "open  sigma-additivity, the tie")
+  (24, 700, 385, 13, "a filter you pass a signal through twice does")
+  (24, 720, 331, 13, "what passing it once does - that is what")
+  (24, 740, 200, 13, "makes it a filter")
+  (24, 782, 385, 13, "+470 LOC . 6 commits . axiom-clean")
+  (24, 802, 300, 13, "58 assert_no_sorry certificates")
+-->
+  <defs>
+    <linearGradient id="bgm740" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#14202e"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bgm740)"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#e8eeff">Session 740</text>
+  <rect x="294" y="26" width="142" height="20" rx="10" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="318" y="41" font-size="12" font-weight="bold" fill="#7fe3b4" letter-spacing="1.2">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#b9c8e8">the operator becomes a projection</text>
+  <text x="24" y="88" font-size="14" fill="#7fe3b4">E([c,a])² = E([c,a])</text>
+
+  <line x1="24" y1="106" x2="436" y2="106" stroke="#2c4870"/>
+
+  <text x="24" y="130" font-size="15" font-weight="bold" fill="#e0a35c" letter-spacing="0.8">THE OBSTACLE</text>
+  <rect x="18" y="140" width="418" height="98" rx="5" fill="#221a10" stroke="#8a6a35"/>
+  <text x="24" y="156" font-size="14" fill="#f0d9ae">Weak convergence plus norm convergence</text>
+  <text x="24" y="178" font-size="14" fill="#f0d9ae">give strong convergence only when the norm</text>
+  <text x="24" y="200" font-size="14" fill="#f0d9ae">limit is already known. Here it was the</text>
+  <text x="24" y="222" font-size="14" fill="#f0d9ae">very number in question.</text>
+
+  <text x="24" y="260" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">THE TRICK</text>
+  <text x="24" y="286" font-size="14" fill="#cfe0ff">Do not chase both indices at once. Freeze</text>
+  <text x="24" y="308" font-size="14" fill="#cfe0ff">n, let m run to its limit, then release n.</text>
+
+  <rect x="24" y="328" width="412" height="24" rx="4" fill="#12203a" stroke="#2c4870"/>
+  <text x="36" y="342" font-size="14" fill="#cfe0ff">re⟨gₙ(T)x, gₘ(T)x⟩ = ∫ gₙ·gₘ</text>
+  <rect x="24" y="358" width="412" height="24" rx="4" fill="#12203a" stroke="#2c4870"/>
+  <text x="36" y="372" font-size="14" fill="#cfe0ff">m→∞:  ⟨gₙ(T)x, E(S)x⟩ = ∫ gₙ·1_S</text>
+  <rect x="24" y="388" width="412" height="24" rx="4" fill="#12203a" stroke="#3fa87a"/>
+  <text x="36" y="402" font-size="14" fill="#7fe3b4">n→∞:  ‖E(S)x‖² = μ_x(S)</text>
+
+  <text x="24" y="440" font-size="14" fill="#cfe0ff">The last step turns on one small fact:</text>
+  <text x="24" y="462" font-size="15" fill="#f0d9ae">1_S squared IS 1_S.</text>
+
+  <line x1="24" y1="480" x2="436" y2="480" stroke="#2c4870"/>
+
+  <text x="24" y="500" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">WHAT E(S) NOW IS</text>
+  <text x="36" y="528" font-size="14" fill="#7fe3b4">✓  built, not asserted</text>
+  <text x="36" y="552" font-size="14" fill="#7fe3b4">✓  self-adjoint, positive</text>
+  <text x="36" y="576" font-size="14" fill="#7fe3b4">✓  E(∅)=0, E(ℝ)=I</text>
+  <text x="36" y="600" font-size="14" fill="#7fe3b4">✓  idempotent on [c,a]</text>
+
+  <rect x="24" y="620" width="412" height="54" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="36" y="636" font-size="14" fill="#9fc4ff">open  Dynkin to all Borel sets</text>
+  <text x="36" y="658" font-size="14" fill="#9fc4ff">open  σ-additivity, the tie</text>
+
+  <line x1="24" y1="686" x2="436" y2="686" stroke="#2c4870"/>
+  <text x="24" y="700" font-size="13" font-style="italic" fill="#b9c8e8">a filter you pass a signal through twice does</text>
+  <text x="24" y="720" font-size="13" font-style="italic" fill="#b9c8e8">what passing it once does — that is what</text>
+  <text x="24" y="740" font-size="13" font-style="italic" fill="#b9c8e8">makes it a filter</text>
+
+  <line x1="24" y1="762" x2="436" y2="762" stroke="#2c4870"/>
+  <text x="24" y="782" font-size="13" fill="#7f90b4">+470 LOC · 6 commits · axiom-clean</text>
+  <text x="24" y="802" font-size="13" fill="#7f90b4">58 assert_no_sorry certificates</text>
+</svg>
