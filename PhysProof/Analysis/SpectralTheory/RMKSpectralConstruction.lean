@@ -1307,6 +1307,125 @@ theorem tendsto_inner_cfc_specProj (S : Set ℝ) (hS : MeasurableSet S)
 
 end WeakLimitSection
 
+section IntervalApprox
+
+/-! ### §10.3 — The π-system base case: closed intervals (s740)
+
+§10.2 proves the *transport* (any bounded continuous approximation of `1_S`
+has `E(S)` as its weak limit) but takes the approximating sequence as a
+hypothesis. For a general Borel `S` no such sequence exists. For a closed
+bounded interval it does, and Urysohn builds it: the `n`-th approximation is
+`≡ 1` on `[c,a]`, supported inside the `1/(n+1)`-fattening, and valued in
+`[0,1]`. Pointwise convergence is then immediate in both directions — on the
+interval every term is `1`; off it, every term is eventually `0`, because
+the fattening eventually excludes the point.
+
+Closed bounded intervals are a π-system generating the Borel σ-algebra on
+`ℝ`, so `tendsto_inner_cfc_specProj_Icc` is the base case a Dynkin argument
+extends to all Borel sets. That extension is the one step Stage 1c still
+owes. -/
+
+/-- Urysohn data for a closed interval inside its `ε`-fattening. -/
+theorem intervalApproxSpec (c a : ℝ) (n : ℕ) :
+    ∃ g : C(ℝ, ℝ), Set.EqOn g 1 (Set.Icc c a) ∧ IsCompact (tsupport g) ∧
+      tsupport g ⊆ Set.Ioo (c - 1 / (n + 1 : ℝ)) (a + 1 / (n + 1 : ℝ)) ∧
+      ∀ x, g x ∈ Set.Icc (0 : ℝ) 1 := by
+  have hpos : 0 < 1 / (n + 1 : ℝ) := by positivity
+  refine exists_continuousMap_one_of_isCompact_subset_isOpen isCompact_Icc isOpen_Ioo ?_
+  intro t ht
+  rcases ht with ⟨h1, h2⟩
+  exact ⟨by linarith, by linarith⟩
+
+/-- The `n`-th continuous approximation to `1_{[c,a]}`: `≡ 1` on the interval,
+supported inside its `1/(n+1)`-fattening, valued in `[0,1]`. -/
+def intervalApprox (c a : ℝ) (n : ℕ) : C_c(ℝ, ℝ) :=
+  ⟨(intervalApproxSpec c a n).choose, (intervalApproxSpec c a n).choose_spec.2.1⟩
+
+theorem intervalApprox_eqOn (c a : ℝ) (n : ℕ) :
+    Set.EqOn (intervalApprox c a n) 1 (Set.Icc c a) :=
+  (intervalApproxSpec c a n).choose_spec.1
+
+theorem intervalApprox_mem_Icc (c a : ℝ) (n : ℕ) (t : ℝ) :
+    intervalApprox c a n t ∈ Set.Icc (0 : ℝ) 1 :=
+  (intervalApproxSpec c a n).choose_spec.2.2.2 t
+
+theorem intervalApprox_tsupport (c a : ℝ) (n : ℕ) :
+    tsupport (intervalApprox c a n) ⊆
+      Set.Ioo (c - 1 / (n + 1 : ℝ)) (a + 1 / (n + 1 : ℝ)) :=
+  (intervalApproxSpec c a n).choose_spec.2.2.1
+
+theorem intervalApprox_norm_le (c a : ℝ) (n : ℕ) (t : ℝ) :
+    ‖intervalApprox c a n t‖ ≤ 1 := by
+  have h := intervalApprox_mem_Icc c a n t
+  rw [Real.norm_eq_abs, abs_le]
+  exact ⟨by linarith [h.1], h.2⟩
+
+/-- Off the interval, the approximations vanish from some index on. -/
+theorem intervalApprox_eventually_zero (c a : ℝ) {t : ℝ} (ht : t ∉ Set.Icc c a) :
+    ∀ᶠ n : ℕ in Filter.atTop, intervalApprox c a n t = 0 := by
+  have hd : 0 < (if t < c then c - t else t - a) := by
+    by_cases h : t < c
+    · rw [if_pos h]; linarith
+    · rw [if_neg h]
+      have hta : a < t := by
+        by_contra hc
+        exact ht ⟨not_lt.mp h, not_lt.mp hc⟩
+      linarith
+  set d : ℝ := (if t < c then c - t else t - a) with hd_def
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / d)
+  filter_upwards [Filter.eventually_ge_atTop N] with n hn
+  have hNpos : (0 : ℝ) < N + 1 := by positivity
+  have hlt : 1 / (n + 1 : ℝ) < d := by
+    have h1 : (1 : ℝ) / d < (n : ℝ) + 1 := by
+      have : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn
+      linarith
+    rw [div_lt_iff₀ (by positivity)]
+    rw [div_lt_iff₀ hd] at h1
+    linarith
+  by_contra hne
+  have hts : t ∈ tsupport (intervalApprox c a n) :=
+    subset_tsupport _ (by simpa using hne)
+  have hio := intervalApprox_tsupport c a n hts
+  rcases lt_or_ge t c with h | h
+  · simp only [hd_def, if_pos h] at hlt
+    exact absurd hio.1 (by linarith)
+  · have hta : a < t := by
+      by_contra hc
+      exact ht ⟨h, by linarith [not_lt.mp hc]⟩
+    simp only [hd_def, if_neg (not_lt.mpr h)] at hlt
+    exact absurd hio.2 (by linarith)
+
+/-- **Pointwise convergence to the indicator**, everywhere on `ℝ`. -/
+theorem intervalApprox_tendsto (c a : ℝ) (t : ℝ) :
+    Filter.Tendsto (fun n => intervalApprox c a n t) Filter.atTop
+      (nhds ((Set.Icc c a).indicator (fun _ => (1 : ℝ)) t)) := by
+  by_cases ht : t ∈ Set.Icc c a
+  · rw [Set.indicator_of_mem ht]
+    have : ∀ n, intervalApprox c a n t = 1 := fun n => intervalApprox_eqOn c a n ht
+    simpa [this] using tendsto_const_nhds
+  · rw [Set.indicator_of_notMem ht]
+    refine Filter.Tendsto.congr' ?_ (tendsto_const_nhds (x := (0 : ℝ)))
+    filter_upwards [intervalApprox_eventually_zero c a ht] with n hn
+    exact hn.symm
+
+/-- **The π-system base case, unconditionally.** On a closed interval the
+approximating family exists, so `E([c,a])` really *is* the weak limit of the
+continuous functional calculus — no hypothesis left standing. Closed bounded
+intervals are a π-system generating the Borel σ-algebra on `ℝ`, so this is
+the base case a Dynkin argument extends. -/
+theorem tendsto_inner_cfc_specProj_Icc {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] (T : BoundedSelfAdjoint H)
+    [Nontrivial H] (c a : ℝ) (x y : H) :
+    Filter.Tendsto
+      (fun n => @inner ℂ H _ x
+        ((T.cfcApply ⇑(intervalApprox c a n)).toClm y)) Filter.atTop
+      (nhds (@inner ℂ H _ x ((specProj T (Set.Icc c a)) y))) :=
+  tendsto_inner_cfc_specProj T (Set.Icc c a) measurableSet_Icc
+    (intervalApprox c a) (fun n t => intervalApprox_norm_le c a n t)
+    (fun t => intervalApprox_tendsto c a t) x y
+
+end IntervalApprox
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1441,3 +1560,7 @@ assert_no_sorry PhysProof.RMKSpectral.norm_cfcApply_sq_eq_integral
 assert_no_sorry PhysProof.RMKSpectral.tendsto_diagMeasure_integral
 assert_no_sorry PhysProof.RMKSpectral.tendsto_formIntegral_spectralForm
 assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj
+assert_no_sorry PhysProof.RMKSpectral.intervalApprox
+assert_no_sorry PhysProof.RMKSpectral.intervalApprox_tendsto
+assert_no_sorry PhysProof.RMKSpectral.intervalApprox_eventually_zero
+assert_no_sorry PhysProof.RMKSpectral.tendsto_inner_cfc_specProj_Icc
