@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" width="460" height="820" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale=360/460=0.78  body>=14  fine>=11
+  (24, 40, 277, 18, "Session 744")
+  (300, 40, 118, 12, "PROVED")
+  (24, 66, 331, 14, "nothing conceptual left")
+  (24, 88, 254, 14, "only arithmetic")
+  (24, 130, 300, 15, "THE PROBLEM")
+  (36, 158, 331, 14, "T = id(T), but the identity has no")
+  (36, 180, 316, 14, "compact support - and §10.13 wants")
+  (36, 202, 232, 14, "a C_c symbol.")
+  (24, 240, 300, 15, "THE REPAIR")
+  (36, 268, 262, 14, "idCut = t . chi(t)")
+  (36, 292, 300, 14, "This IS compactly supported,")
+  (36, 314, 316, 14, "and idCut(T) = T outright - not")
+  (36, 336, 331, 14, "approximately - because chi = 1 on")
+  (36, 358, 331, 14, "the spectrum and the calculus")
+  (36, 380, 316, 14, "cannot tell such symbols apart.")
+  (24, 418, 361, 14, "Cost: three lemmas generalized from")
+  (24, 440, 292, 14, "bound 1 to arbitrary C.")
+  (24, 478, 300, 15, "A BONUS")
+  (24, 506, 354, 14, "The tail argument dissolves. For a")
+  (24, 528, 361, 14, "fine enough grid, [-n,n) already covers")
+  (24, 550, 346, 14, "the ball the measure lives on, so")
+  (24, 572, 300, 14, "there are no leftovers.")
+  (24, 610, 300, 15, "WHAT REMAINS")
+  (36, 638, 300, 14, "expand the grid sum")
+  (36, 662, 254, 14, "collapse it")
+  (36, 686, 262, 14, "bound by 4^-n ||x||^2")
+  (24, 728, 385, 13, "Every part is machined. What is left is")
+  (24, 748, 300, 13, "putting them together.")
+  (24, 796, 385, 13, "+50 LOC . 89 assert_no_sorry . axiom-clean")
+-->
+  <defs>
+    <linearGradient id="bgm744" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#141d2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#bgm744)"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#e8eeff">Session 744</text>
+  <rect x="294" y="26" width="142" height="20" rx="10" fill="#173d2c" stroke="#3fa87a"/>
+  <text x="318" y="41" font-size="12" font-weight="bold" fill="#7fe3b4" letter-spacing="1.2">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#b9c8e8">nothing conceptual left</text>
+  <text x="24" y="88" font-size="14" fill="#7fe3b4">only arithmetic</text>
+
+  <line x1="24" y1="106" x2="436" y2="106" stroke="#2c4870"/>
+
+  <text x="24" y="130" font-size="15" font-weight="bold" fill="#e0a35c" letter-spacing="0.8">THE PROBLEM</text>
+  <rect x="24" y="140" width="412" height="76" rx="5" fill="#221a10" stroke="#8a6a35"/>
+  <text x="36" y="158" font-size="14" fill="#f0d9ae">T = id(T), but the identity has no</text>
+  <text x="36" y="180" font-size="14" fill="#f0d9ae">compact support — and §10.13 wants</text>
+  <text x="36" y="202" font-size="14" fill="#f0d9ae">a C_c symbol.</text>
+
+  <text x="24" y="240" font-size="15" font-weight="bold" fill="#6ad3a8" letter-spacing="0.8">THE REPAIR</text>
+  <rect x="24" y="250" width="412" height="148" rx="5" fill="#12203a" stroke="#3fa87a" stroke-width="1.3"/>
+  <text x="36" y="268" font-size="14" fill="#7fe3b4">idCut = t · χ(t)</text>
+  <text x="36" y="292" font-size="14" fill="#cfe0ff">This IS compactly supported,</text>
+  <text x="36" y="314" font-size="14" fill="#cfe0ff">and idCut(T) = T outright — not</text>
+  <text x="36" y="336" font-size="14" fill="#cfe0ff">approximately — because χ = 1 on</text>
+  <text x="36" y="358" font-size="14" fill="#cfe0ff">the spectrum and the calculus</text>
+  <text x="36" y="380" font-size="14" fill="#cfe0ff">cannot tell such symbols apart.</text>
+
+  <text x="24" y="418" font-size="14" fill="#8fa0c4">Cost: three lemmas generalized from</text>
+  <text x="24" y="440" font-size="14" fill="#8fa0c4">bound 1 to arbitrary C.</text>
+
+  <line x1="24" y1="458" x2="436" y2="458" stroke="#2c4870"/>
+
+  <text x="24" y="478" font-size="15" font-weight="bold" fill="#f0d9ae" letter-spacing="0.8">A BONUS</text>
+  <text x="24" y="506" font-size="14" fill="#cfe0ff">The tail argument dissolves. For a</text>
+  <text x="24" y="528" font-size="14" fill="#cfe0ff">fine enough grid, [−n,n) already covers</text>
+  <text x="24" y="550" font-size="14" fill="#cfe0ff">the ball the measure lives on, so</text>
+  <text x="24" y="572" font-size="14" fill="#cfe0ff">there are no leftovers.</text>
+
+  <text x="24" y="610" font-size="15" font-weight="bold" fill="#6fa8ff" letter-spacing="0.8">WHAT REMAINS</text>
+  <rect x="24" y="622" width="412" height="76" rx="5" fill="none" stroke="#6fa8ff" stroke-dasharray="5 4"/>
+  <text x="36" y="638" font-size="14" fill="#9fc4ff">expand the grid sum</text>
+  <text x="36" y="662" font-size="14" fill="#9fc4ff">collapse it</text>
+  <text x="36" y="686" font-size="14" fill="#9fc4ff">bound by 4⁻ⁿ‖x‖²</text>
+
+  <line x1="24" y1="712" x2="436" y2="712" stroke="#2c4870"/>
+  <text x="24" y="728" font-size="13" font-style="italic" fill="#b9c8e8">Every part is machined. What is left is</text>
+  <text x="24" y="748" font-size="13" font-style="italic" fill="#b9c8e8">putting them together.</text>
+
+  <text x="24" y="796" font-size="13" fill="#7f90b4">+50 LOC · 89 assert_no_sorry · axiom-clean</text>
+</svg>
