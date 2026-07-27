@@ -951,6 +951,116 @@ theorem stepApprox_sub' (E : BorelPVM H)
     stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n := by
   simp only [sub_eq_add_neg, stepApprox_add, stepApprox_neg]
 
+/-! ## The measurable pushforward (Stage 2 foundation, s747)
+
+Stage 2 lifts the bounded spectral measure to the unbounded case through the
+bounded transform `B = T(I+T²)^{-1/2}`, and the lift is a pushforward. The
+legacy all-sets version (`pushforwardPVM`, SpectralTheorem.lean) carries a
+live direction defect that the program bank (§1(d)) names as the root of the
+s095/s148 "mass concentrates in (−1,1)" false-statement history. This section
+is the Borel-grade replacement, built so the defect cannot recur silently.
+
+**The design choice: the direction is a PARAMETER, not a buried constant.**
+`pushforward E f hf` takes the map explicitly and is `E.proj (f ⁻¹' S)`. The
+caller must name which map it is pushing along, and the two theorems below
+make the consequence of naming the wrong one a mechanically checkable fact
+rather than a fact about a comment.
+
+**Why the legacy site got it wrong** — worth recording precisely, because the
+obvious diagnosis is wrong. The file's two transform maps are *not* misnamed:
+`invBoundedTransformFun` (`λ ↦ λ/√(1+λ²)`, ℝ → (−1,1)) and
+`fwdBoundedTransformFun` (`t ↦ t/√(1−t²)`, (−1,1) → ℝ) are each consistent
+with the B-centric convention their own docstrings declare, where "forward"
+runs from the bounded picture onward to `T`. Nor is the docstring wrong: it
+states `E_T(S) = E_B(ψ(S))` — the **image** — which is correct. The defect is
+that the code writes the **preimage** `ψ ⁻¹' S` instead. Since `ψ`'s range is
+`(−1,1)`, that preimage is empty for every `S` clear of the unit interval, so
+`E_T(S) = 0` there and all the mass collapses inward. One symbol, and the
+whole unbounded lift rests on it.
+
+`pushforward_collapses_outside_bound` states that failure in general, and
+`pushforward_boundedTransformSymbol_collapses` exhibits it at the actual
+symbol — a kernel-checked witness that the legacy direction is wrong,
+replacing three sessions of prose diagnosis. -/
+
+/-- **Pushforward of a Borel PVM along a measurable map.**
+
+`(E.pushforward f hf).proj S = E.proj (f ⁻¹' S)`. -/
+def pushforward (E : BorelPVM H) (f : ℝ → ℝ) (hf : Measurable f) : BorelPVM H where
+  proj S hS := E.proj (f ⁻¹' S) (hf hS)
+  proj_empty := by
+    have : f ⁻¹' (∅ : Set ℝ) = (∅ : Set ℝ) := Set.preimage_empty
+    rw [proj_congr E this (hf MeasurableSet.empty) MeasurableSet.empty]
+    exact E.proj_empty
+  proj_univ := by
+    have : f ⁻¹' (univ : Set ℝ) = (univ : Set ℝ) := Set.preimage_univ
+    rw [proj_congr E this (hf MeasurableSet.univ) MeasurableSet.univ]
+    exact E.proj_univ
+  proj_inter := by
+    intro S U hS hU
+    have hpre : f ⁻¹' (S ∩ U) = (f ⁻¹' S) ∩ (f ⁻¹' U) := Set.preimage_inter
+    rw [proj_congr E hpre (hf (hS.inter hU)) ((hf hS).inter (hf hU))]
+    exact E.proj_inter _ _ (hf hS) (hf hU)
+  proj_iUnion_disjoint := by
+    intro g hg hd x
+    have hpre : f ⁻¹' (⋃ i, g i) = ⋃ i, f ⁻¹' (g i) := Set.preimage_iUnion
+    have hdis : Pairwise (Function.onFun Disjoint (fun i => f ⁻¹' (g i))) := by
+      intro i j hij
+      simp only [Function.onFun]
+      rw [Set.disjoint_iff_inter_eq_empty, ← Set.preimage_inter]
+      have h := hd hij
+      simp only [Function.onFun] at h
+      rw [h.inter_eq, Set.preimage_empty]
+    have hmain := E.proj_iUnion_disjoint (fun i => f ⁻¹' (g i)) (fun i => hf (hg i)) hdis x
+    rw [proj_congr E hpre (hf (MeasurableSet.iUnion hg))
+      (MeasurableSet.iUnion (fun i => hf (hg i)))]
+    exact hmain
+
+@[simp]
+theorem pushforward_proj (E : BorelPVM H) (f : ℝ → ℝ) (hf : Measurable f)
+    (S : Set ℝ) (hS : MeasurableSet S) :
+    (E.pushforward f hf).proj S hS = E.proj (f ⁻¹' S) (hf hS) := rfl
+
+/-- **Nothing outside the range survives the pushforward.** -/
+theorem pushforward_proj_eq_zero_of_disjoint_range (E : BorelPVM H) (f : ℝ → ℝ)
+    (hf : Measurable f) {S : Set ℝ} (hS : MeasurableSet S)
+    (h : Disjoint (Set.range f) S) :
+    (E.pushforward f hf).proj S hS = OrthogonalProjection.zero := by
+  have hemp : f ⁻¹' S = (∅ : Set ℝ) := by
+    rw [Set.eq_empty_iff_forall_notMem]
+    intro t ht
+    exact Set.disjoint_left.mp h ⟨t, rfl⟩ ht
+  rw [pushforward_proj]
+  exact (proj_congr E hemp (hf hS) MeasurableSet.empty).trans E.proj_empty
+
+/-- **The direction trap, as a theorem.** Pushing forward along a map whose
+values are confined to `(−r, r)` sends EVERY measurable set outside that
+window to the zero projection. -/
+theorem pushforward_collapses_outside_bound (E : BorelPVM H) (f : ℝ → ℝ)
+    (hf : Measurable f) {r : ℝ} (hr : ∀ t, |f t| < r)
+    {S : Set ℝ} (hS : MeasurableSet S) (hS' : ∀ s ∈ S, r ≤ |s|) :
+    (E.pushforward f hf).proj S hS = OrthogonalProjection.zero := by
+  refine pushforward_proj_eq_zero_of_disjoint_range E f hf hS ?_
+  rw [Set.disjoint_left]
+  rintro s ⟨t, rfl⟩ hmem
+  exact absurd (hS' _ hmem) (not_le.mpr (hr t))
+
+/-- The bounded-transform symbol `λ ↦ λ/√(1+λ²)` never reaches `±1`. -/
+theorem abs_boundedTransformSymbol_lt_one (t : ℝ) :
+    |t / Real.sqrt (1 + t ^ 2)| < 1 := by
+  have hpos : (0 : ℝ) < Real.sqrt (1 + t ^ 2) := Real.sqrt_pos.mpr (by positivity)
+  rw [abs_div, abs_of_pos hpos, div_lt_one hpos, Real.lt_sqrt (abs_nonneg t), sq_abs]
+  linarith
+
+/-- **The live defect, exhibited.** -/
+theorem pushforward_boundedTransformSymbol_collapses (E : BorelPVM H)
+    (hm : Measurable (fun t : ℝ => t / Real.sqrt (1 + t ^ 2)))
+    {S : Set ℝ} (hS : MeasurableSet S) (hS' : ∀ s ∈ S, 1 ≤ |s|) :
+    (E.pushforward (fun t : ℝ => t / Real.sqrt (1 + t ^ 2)) hm).proj S hS
+      = OrthogonalProjection.zero :=
+  pushforward_collapses_outside_bound E _ hm
+    (fun t => abs_boundedTransformSymbol_lt_one t) hS hS'
+
 end BorelPVM
 
 /-- **Restriction of an all-sets PVM to Borel grade.** Every
@@ -1032,5 +1142,13 @@ assert_no_sorry BorelPVM.hasSum_norm_sq_proj
 assert_no_sorry BorelPVM.hasSum_inner_proj
 assert_no_sorry BorelPVM.stepApprox
 assert_no_sorry ProjectionValuedMeasure.toBorelPVM
+
+-- s747 — the Stage-2 measurable pushforward and the direction exhibits.
+assert_no_sorry BorelPVM.pushforward
+assert_no_sorry BorelPVM.pushforward_proj
+assert_no_sorry BorelPVM.pushforward_proj_eq_zero_of_disjoint_range
+assert_no_sorry BorelPVM.pushforward_collapses_outside_bound
+assert_no_sorry BorelPVM.abs_boundedTransformSymbol_lt_one
+assert_no_sorry BorelPVM.pushforward_boundedTransformSymbol_collapses
 
 end PhysProof
