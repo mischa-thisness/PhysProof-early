@@ -20,7 +20,7 @@
 capacity --- and what the Working Hypothesis actually buys}
 \author{Mischa \quad\textit{with co-authorship by} Claude Opus 5\\
 \small PhysProof: Physics, Computation, and Information --- Formalised}
-\date{Version 1.0 \quad 2026-07-26}
+\date{Version 1.1 \quad 2026-07-26}
 
 \begin{document}
 \maketitle
@@ -64,6 +64,14 @@ elsewhere, so by our own saturation theorem this project's rate of contributing
 claims: \textbf{9 proven in house $\cdot$ 1 partial analogy $\cdot$ 1
 empirically anchored $\cdot$ 2 self-applied $\cdot$ 3 permanent gaps}. The three
 gaps are one gap: a descriptive property failing to fix a normative one.
+\textbf{Version 1.1} builds the instrument \S12 said it was not building and
+points it at this corpus: estimating $d$ two independent ways (recorded proof
+attempts; proof-body length) and $a$ from docstring characters, our docstrings
+beat a per-file permutation null by \textbf{29.0\%} and \textbf{30.2\%} --- two
+proxies sharing no input data agreeing to within 1.2 points --- and yet sit
+\emph{above} the flat baseline on both. The emphasis in this library genuinely
+tracks difficulty and is still misallocated enough to cost a trusting reader
+more than silence.
 \end{abstract}
 
 \tableofcontents
@@ -322,7 +330,44 @@ more.
 identifying ``where the words are'' with ``where the reader is told to look.''
 No rereading, no recalibration, no expertise prior --- and recalibrating is
 precisely what a referee does, which is one reason refereeing is expensive.
-Nothing here measures any actual proof.
+
+\subsection*{7.1\quad The model, measured on this corpus (V1.1)}
+
+V1.0 said the instrument estimating $d$ for a real proof ``is not attempted
+here.'' V1.1 attempts it. A file is the proof, its declarations the steps;
+$a$ is docstring characters; $d$ is estimated two independent ways ---
+\code{attempts} (recorded proof attempts; 27 files, 161 declarations) and
+\code{prooflen} (proof-body lines; 324 files, 7338 declarations), which share
+no input data. For each file the emphasis is permuted across its own
+declarations 400 times at a fixed seed, giving a ``the writing knows nothing''
+null.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+proxy & observed & shuffled & flat\\
+\midrule
+\code{attempts} & 0.4968 & 0.6993 & 0.2862\\
+\code{prooflen} & 0.7632 & 1.0926 & 0.3726\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The docstrings beat chance, and not marginally}: the emphasis recovers
+29.0\% and 30.2\% of the null --- two instruments with no shared input, over
+corpora differing by a factor of forty-five, agreeing to 1.2 points.
+\emph{And they are still worse than silence}: both observed values sit above
+the flat baseline $\log n - H(d)$, so a reader who followed our emphasis paid
+more than one told nothing. Informative and misallocated at once --- the
+\code{misleading\_worse\_than\_flat} regime, measured.
+
+One caveat weakens the second half: the flat excess is small precisely because
+it \emph{is} the distance from $d$ to uniform, and a near-uniform $d$ makes a
+flat writeup near-optimal by construction. The shuffled baseline is
+load-bearing; the flat one is context. Neither proxy has been validated
+against a human judgement of where a proof is hard --- that remains the
+genuine research problem. Recorded as six \code{Measurement} values with five
+theorems in \code{Validation/ExpositionChannelTest.lean}; falsifier stated.
 
 \section{The empirical anchor: First Proof}
 
@@ -439,7 +484,7 @@ derivation route is closed, not that the adoption route is.
 \section{What this paper does not claim}
 
 We do not claim the network model is the right model of mathematics; that the
-pipeline theorems are hard; that any real exposition was measured; that the
+pipeline theorems are hard; that any real exposition was measured WELL (\S7.1 measures this corpus with two crude, unvalidated proxies); that the
 register-sort is a discovery; that the Working Hypothesis is true or false; or
 that PhysProof is a counterexample to the lecture. On the last: \S9 records it
 as an instance of exactly the phenomenon the lecture warns about, with the

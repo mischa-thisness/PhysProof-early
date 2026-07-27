@@ -3,7 +3,7 @@
 **Terence Tao's ICM 2026 lecture as a theorem about series capacity — and what
 the Working Hypothesis actually buys.**
 
-Version 1.0 · 2026-07-26 · session 738
+Version 1.1 · 2026-07-26 · session 738
 Published at <https://physproof.thisness.us/proof-indigestion>
 
 ---
@@ -27,6 +27,30 @@ all sixteen of the lecture's claims into five verdicts.
 **Distribution — the thesis:** 9 provenInHouse · 1 partialAnalogy ·
 1 empiricallyAnchored · 2 selfApplied · 3 permanentGap
 (`TaoICM.tao_claims_audit`, checked by `decide`).
+
+## V1.1 — the model, measured
+
+§12 of V1.0 said building an instrument to estimate the difficulty profile `d`
+"is not attempted here." V1.1 attempts it, on this corpus.
+`scripts/exposition-channel.py` estimates `d` two independent ways — recorded
+proof attempts (27 files / 161 declarations) and proof-body length (324 files /
+7338 declarations) — and `a` from docstring characters, then permutes the
+emphasis 400 times per file at a fixed seed to build a null.
+
+**Both halves matter.** The docstrings beat the shuffled null by **29.0%** and
+**30.2%** — two proxies sharing no input data, over corpora differing 45-fold,
+agreeing to 1.2 points — so the emphasis genuinely tracks difficulty. And both
+observed values sit **above** the flat baseline, so a reader who followed our
+emphasis paid more than one told nothing. Informative and misallocated at once.
+
+Caveat stated in the paper: the flat excess is small because `d` is itself
+near-uniform, which makes a flat writeup near-optimal by construction. The
+shuffled baseline is load-bearing; the flat one is context. Neither proxy has
+been validated against a human judgement of where a proof is hard — that
+remains the genuine research problem.
+
+Recorded in `PhysProof/Validation/ExpositionChannelTest.lean` (six Measurements,
+five theorems, falsifier). Re-run: `make exposition-channel`.
 
 ## The three findings
 
@@ -69,8 +93,9 @@ is stated: one external referee report refutes it.
 | `PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean` | `readingCost` as cross-entropy; faithful-is-uniquely-optimal; `friction_value_eq_klDiv`; `flattening_carries_no_signal`; `misleading_worse_than_flat`; `slick_exposition_unbounded` |
 | `PhysProof/Foundations/Metatheory/TaoICM.lean` | The sixteen claims, five verdicts, sixteen exhibits, omnibus distribution; `CapabilitySpec` partial order + non-totality; the conditional/unconditional pair; **three permanent sorrys** |
 | `PhysProof/Validation/ProofEconomyTest.lean` | First Proof second-batch Measurements with sources; PhysProof's own stage profile; `physproof_definitive_rate_eq_zero`; the falsifier |
+| `PhysProof/Validation/ExpositionChannelTest.lean` | **(V1.1)** the §7.1 measurement: six Measurements, `docstrings_beat_chance`, `docstrings_worse_than_flat`, `proxies_agree_on_both_signs`, `signal_fraction_bracket`, `exposition_measurement_falsifier` |
 
-All five modules are sorry-free and axiom-free except for the three permanent
+All six modules are sorry-free and axiom-free except for the three permanent
 `sorry`s in `TaoICM.lean`, which are permanent **by design**:
 
 - `community_acceptance_not_author_optimizable` (slides 38–39)
@@ -84,7 +109,7 @@ open, not the literal one. This is the `HonestGaps.lean` idiom.
 
 ## Figures
 
-Seven hand-authored SVGs in `figures/`:
+Eight hand-authored SVGs in `figures/`:
 
 1. `fig1-pipeline-network.svg` — the slide-43 topology as a capacity graph
 2. `fig2-saturation.svg` — throughput vs generation capacity; the flat segment
@@ -93,6 +118,7 @@ Seven hand-authored SVGs in `figures/`:
 5. `fig5-exposition-ladder.svg` — the four-rung reading-cost ladder
 6. `fig6-verdict-sort.svg` — sixteen claims fanning into five verdicts
 7. `fig7-physproof-profile.svg` — the self-measurement, ending in two zeros
+8. `fig8-measured-channel.svg` — the exposition channel measured, both proxies (V1.1)
 
 ## Sources verified
 

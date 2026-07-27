@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-26T18:20:30.079467",
+  "generated": "2026-07-26T18:30:14.780084",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -15683,6 +15683,71 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"10\" width=\"64\" height=\"58\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <circle cx=\"28\" cy=\"10\" r=\"1.8\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"52\" cy=\"10\" r=\"1.8\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"28\" x2=\"64\" y2=\"28\" stroke=\"var(--text2)\"/>\n  <line x1=\"32\" y1=\"22\" x2=\"32\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <line x1=\"52\" y1=\"22\" x2=\"52\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <circle cx=\"42\" cy=\"28\" r=\"3.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"20\" y1=\"52\" x2=\"60\" y2=\"52\" stroke=\"var(--amber)\"/>\n  <line x1=\"20\" y1=\"47\" x2=\"20\" y2=\"57\" stroke=\"var(--amber)\"/>\n  <line x1=\"60\" y1=\"47\" x2=\"60\" y2=\"57\" stroke=\"var(--amber)\"/>\n  <circle cx=\"40\" cy=\"52\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <path d=\"M60 57 C 63 66, 17 66, 20 57\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/ExpositionChannelTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Shannon, \"A Mathematical Theory of Communication\", Bell Syst. Tech. J. 27 (1948), 379-423",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Cross-entropy as expected cost under a mismatched model. The in-house layer is Foundations/InformationTheory/.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Kullback & Leibler, \"On Information and Sufficiency\", Ann. Math. Statist. 22 (1951), 79-86",
+          "url": "https://doi.org/10.1214/aoms/1177729694",
+          "doi": "10.1214/aoms/1177729694",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The divergence measured here. friction_value_eq_klDiv identifies it with the excess attention a reader pays.",
+          "urls": [
+            "https://doi.org/10.1214/aoms/1177729694"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tao, \"Mathematics in the age of AI\", ICM 2026 public lecture (2026-07-24)",
+          "url": "https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Slides 30-32, the claims this file measures: writing that dwells on trivialities and hurries past the novel parts, and the natural friction a polished writeup removes.",
+          "urls": [
+            "https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Abouzaid, Srivastava, Ward & Williams, \"First Proof Second Batch\", arXiv:2606.18119 (2026)",
+          "url": "https://arxiv.org/abs/2606.18119",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The external instance of the same failure mode, in the referees' words (section 1.3). This file is the internal one.",
+          "urls": [
+            "https://arxiv.org/abs/2606.18119"
+          ]
+        }
+      ],
+      "narrative": "Section 12 of *Proof Indigestion, Compiled* says: \"Building an instrument that\nestimates d for a real proof would be a genuine research problem, and is not\nattempted here.\" This file is that instrument at the crudest honest resolution,\npointed at the only corpus we have standing to measure \u2014 our own.\n\nTHE MODEL. A file is the proof; its declarations are the steps. The difficulty\nprofile `d` says where a competent reader's effort has to go; the\napparent-difficulty profile `a` says where the writing spends its words. The\nreader who trusts the writing pays `H(d,a)`, and the excess over the optimum is\n`D_KL(d\u2016a)` \u2014 the theorem `friction_value_eq_klDiv` in\n`ProofEconomy/ExpositionChannel.lean`.\n\nTHE PROXIES. Two, deliberately, because neither is good. **attempts**: recorded\nproof attempts from `.sorry-db` \u2014 direct evidence of struggle, but it only\nexists for declarations that were once open, and 81% of those record exactly\none attempt, so the signal lives in a thin tail. **prooflen**: non-blank lines\nof the proof body \u2014 available for every declaration, but it measures work done,\nnot where a reader's confusion lands. Reporting both means agreement is\nevidence and disagreement would have been a finding.\n\nTHE NULL IS THE POINT. A raw divergence is uninterpretable; any two profiles\ndiffer. So for each file the emphasis is permuted across its own declarations\n400 times at a fixed seed, and the observed divergence is compared to that\nbaseline. This asks the only question worth asking: does the writing know\nanything about the difficulty, or are the same words merely attached to\narbitrary steps?\n\nTHE RESULT, both halves of which matter.\n\nFirst: **the docstrings beat chance, and not marginally.** Attempts proxy,\n0.4968 observed against a 0.6993 shuffled baseline \u2014 the emphasis recovers 29.0%\nof the null. Prooflen proxy, 0.7632 against 1.0926 \u2014 30.2%. Two proxies that\nshare no input data land within 1.2 points of each other. The docstrings in this\nlibrary are genuinely pointed at the hard parts more often than not.\n\nSecond, and less comfortable: **they are nonetheless worse than silence.** Both\nobserved values sit above the flat baseline `log n \u2212 H(d)` (0.2862 and 0.3726).\nA reader who followed our emphasis paid more than a reader who was told nothing\nand fell back on a uniform prior. Informative and misallocated at the same\ntime \u2014 which is exactly the regime `misleading_worse_than_flat` describes, now\nmeasured rather than constructed.\n\nHONEST SCOPE, and it is wide. The flat comparison is the weaker of the two: the\nflat excess is small precisely because `d` is itself close to uniform, and when\n`d` is near-uniform a flat writeup is near-optimal almost by construction. The\nshuffled baseline is the load-bearing number. Neither proxy has been validated\nagainst a human judgement of where a proof is hard \u2014 that validation is the\nactual research problem, and this is an instrument, not an answer. Docstring\ncharacters cannot distinguish a long *statement* from a long *explanation*. And\nthe attempts corpus is selected for difficulty by construction, since only\ndeclarations that once carried a `sorry` have attempt data at all.\n\nWhat the file records, then, is not \"our docstrings are bad\". It is: on two\nindependent crude proxies, this library's docstring emphasis carries real signal\nabout difficulty and is still misallocated enough to cost a trusting reader more\nthan saying nothing would. Both halves are surprising; neither is flattering.",
+      "plain": {
+        "text": "Imagine checking whether a guidebook's warnings actually land where the trail is hard. You can't ask the trail, so you use two rough stand-ins for \"hard\": how many times somebody had to restart that stretch, and how long the stretch is. Then you compare the guidebook to a **scrambled version of itself** \u2014 same words, shuffled onto the wrong stretches. Our guidebook beats the scrambled one clearly, on both stand-ins, by almost exactly the same margin (29% and 30%) \u2014 so the warnings are genuinely aimed at something real. But it still loses to a guidebook that says nothing at all and lets you spread your attention evenly. The words are pointed in roughly the right direction and still cost a trusting reader more than silence would.",
+        "confidence": 86,
+        "breaks": "the \"trail\" picture implies difficulty is an objective property somebody measured; nobody did \u2014 restart-counts and stretch-length are crude stand-ins that have never been checked against a real reader, and the \"loses to silence\" half is softened by the fact that the true profile is itself close to even.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"66\" x2=\"74\" y2=\"66\" stroke=\"var(--text2)\"/>\n  <line x1=\"10\" y1=\"66\" x2=\"10\" y2=\"10\" stroke=\"var(--text2)\"/>\n  <rect x=\"18\" y=\"30\" width=\"10\" height=\"36\" fill=\"var(--amber)\" opacity=\"0.75\" stroke=\"var(--amber)\"/>\n  <rect x=\"34\" y=\"16\" width=\"10\" height=\"50\" fill=\"var(--red)\" opacity=\"0.5\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <rect x=\"50\" y=\"46\" width=\"10\" height=\"20\" fill=\"var(--green)\" opacity=\"0.75\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"30\" x2=\"66\" y2=\"30\" stroke=\"var(--text3)\" stroke-dasharray=\"2 3\"/>\n  <text x=\"16\" y=\"76\" font-size=\"6.5\" fill=\"var(--text3)\" stroke=\"none\">ours</text>\n  <text x=\"31\" y=\"76\" font-size=\"6.5\" fill=\"var(--text3)\" stroke=\"none\">shuf</text>\n  <text x=\"49\" y=\"76\" font-size=\"6.5\" fill=\"var(--text3)\" stroke=\"none\">flat</text>\n  <text x=\"62\" y=\"27\" font-size=\"6.5\" fill=\"var(--text3)\" stroke=\"none\">cost</text>\n</svg>"
+      }
+    },
     "PhysProof/Validation/Falsifiability.lean": {
       "references": [
         {
@@ -18707,12 +18772,12 @@
     }
   },
   "stats": {
-    "files_with_references": 238,
-    "files_with_narratives": 298,
-    "files_with_plain": 309,
-    "total_entries": 1109,
+    "files_with_references": 239,
+    "files_with_narratives": 299,
+    "files_with_plain": 310,
+    "total_entries": 1113,
     "by_type": {
-      "PAPER": 915,
+      "PAPER": 919,
       "TEXTBOOK": 184,
       "EXPERIMENT": 3,
       "OPEN": 7

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 700 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The exposition channel measured on the PhysProof corpus: on both difficulty proxies the observed divergence is below the shuffled baseline but above the flat baseline">
+<!-- LAYOUT
+  two panels side by side, each 300 wide: attempts x=40..330, prooflen x=380..670
+  bar baseline y=232; scale 150px per 1.2 nats
+  bars per panel at x_off+20 (observed), +90 (shuffled), +160 (flat), width 46
+  value labels ABOVE each bar (y = bar_top - 6); category labels below baseline y=248
+  panel captions y=266 ; verdict strip y=284 full width
+-->
+  <style>
+    .hd{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.07em;fill:#3A3A3A}
+    .sub{font-family:'Inter',sans-serif;font-size:9.5px;fill:#6A6A6A}
+    .val{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600}
+    .cat{font-family:'Inter',sans-serif;font-size:9.5px;fill:#3A3A3A}
+    .ax{stroke:#3A3A3A;stroke-width:1.2}
+  </style>
+  <rect width="700" height="312" fill="#FBF9F3"/>
+
+  <text x="40" y="26" class="hd">PROXY: RECORDED ATTEMPTS</text>
+  <text x="40" y="40" class="sub">27 files · 161 declarations</text>
+  <text x="380" y="26" class="hd">PROXY: PROOF-BODY LENGTH</text>
+  <text x="380" y="40" class="sub">324 files · 7338 declarations</text>
+
+  <!-- panel 1 -->
+  <line x1="40" y1="232" x2="330" y2="232" class="ax"/>
+  <rect x="60" y="170" width="46" height="62" fill="#B23A2B" opacity="0.8"/>
+  <text x="83" y="164" class="val" fill="#B23A2B" text-anchor="middle">0.497</text>
+  <text x="83" y="248" class="cat" text-anchor="middle">ours</text>
+  <rect x="130" y="145" width="46" height="87" fill="#6A6A6A" opacity="0.55"/>
+  <text x="153" y="139" class="val" fill="#3A3A3A" text-anchor="middle">0.699</text>
+  <text x="153" y="248" class="cat" text-anchor="middle">shuffled</text>
+  <rect x="200" y="196" width="46" height="36" fill="#1F6E43" opacity="0.75"/>
+  <text x="223" y="190" class="val" fill="#1F6E43" text-anchor="middle">0.286</text>
+  <text x="223" y="248" class="cat" text-anchor="middle">flat</text>
+  <text x="40" y="268" class="sub">signal = 29.0% of the null</text>
+
+  <!-- panel 2 -->
+  <line x1="380" y1="232" x2="670" y2="232" class="ax"/>
+  <rect x="400" y="137" width="46" height="95" fill="#B23A2B" opacity="0.8"/>
+  <text x="423" y="131" class="val" fill="#B23A2B" text-anchor="middle">0.763</text>
+  <text x="423" y="248" class="cat" text-anchor="middle">ours</text>
+  <rect x="470" y="96" width="46" height="136" fill="#6A6A6A" opacity="0.55"/>
+  <text x="493" y="90" class="val" fill="#3A3A3A" text-anchor="middle">1.093</text>
+  <text x="493" y="248" class="cat" text-anchor="middle">shuffled</text>
+  <rect x="540" y="186" width="46" height="46" fill="#1F6E43" opacity="0.75"/>
+  <text x="563" y="180" class="val" fill="#1F6E43" text-anchor="middle">0.373</text>
+  <text x="563" y="248" class="cat" text-anchor="middle">flat</text>
+  <text x="380" y="268" class="sub">signal = 30.2% of the null</text>
+
+  <line x1="40" y1="276" x2="670" y2="276" stroke="#D7D0BE" stroke-width="1"/>
+  <text x="40" y="289" class="sub">Reading cost above the optimum, nats per step. Lower is better.</text>
+  <text x="40" y="299" class="sub">Below &quot;shuffled&quot; = the emphasis tracks difficulty. Above &quot;flat&quot; = it still costs more than silence.</text>
+</svg>

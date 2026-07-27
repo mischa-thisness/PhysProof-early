@@ -951,6 +951,13 @@ research-stats: ; @python3 scripts/enrich-references.py --stats
 # suspect against Crossref, and STRIP=1 to delete the false enrichment.
 .PHONY: research-guard research-audit
 research-guard: ; @python3 scripts/enrich-references.py --self-test
+
+# Exposition-channel measurement (s738, Papers/proof-indigestion section 7.1).
+# Estimates where a file's difficulty was (attempts / proof length) against
+# where its docstrings spend words, versus a per-file permutation null.
+.PHONY: exposition-channel exposition-channel-test
+exposition-channel: ; @python3 scripts/exposition-channel.py --top $(if $(TOP),$(TOP),12)
+exposition-channel-test: ; @python3 scripts/exposition-channel.py --self-test
 research-audit:
 	@python3 scripts/enrich-references.py --audit-untitled \
 	  $(if $(VERIFY),--verify-suspects,) $(if $(STRIP),--verify-suspects --strip-bad,)
