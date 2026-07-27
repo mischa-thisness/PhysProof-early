@@ -1198,6 +1198,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .lean-toolbar { flex-direction:column; align-items:flex-start; }
   .lean-toolbar-controls { width:100%; flex-wrap:wrap; }
   .lean-search { width:100%; }
+  /* Stacked into a column the title is no longer width-constrained by its
+     siblings, so a long path (PhysProof/Foundations/Metatheory/…) pushed the
+     modal 32px wider than the viewport instead of ellipsizing. */
+  .lean-title { width:100%; max-width:100%; }
+  .lean-meta-bar { max-width:100%; }
   .lean-line-num { min-width:2.5em; padding:0 4px 0 6px; }
   /* On a phone the outline rail would leave no room for the source, so it
      becomes a full-width drawer above it rather than a side column. */
