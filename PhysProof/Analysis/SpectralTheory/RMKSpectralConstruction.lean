@@ -10,7 +10,7 @@ phase: 1
 difficulty: hard
 blocks:
 blockedBy: borel_pvm
-desc: Stage 1 of the spectral general-case program — the bounded self-adjoint spectral theorem at Borel grade, PROVED (not axiomatized) via CFC + Riesz–Markov–Kakutani. Constructs the diagonal scalar measures f ↦ re⟨v, f(T)v⟩ → μ_v, polarizes to the sesquilinear form, packages the projections via Lax–Milgram, and ties T = ∫ λ dE(λ) in the dyadic stepApprox statement shape of spectralPVM_exists_axiom.
+desc: Stage 1 of the spectral general-case program — the bounded self-adjoint spectral theorem at Borel grade, PROVED (not axiomatized) via CFC + Riesz–Markov–Kakutani. Constructs the diagonal scalar measures f ↦ re⟨v, f(T)v⟩ → μ_v (s738), polarizes to the bounded sesquilinear form B_S and packages E(S) via Lax–Milgram, with the boundary laws E(∅)=0, E(ℝ)=I and finite additivity (s739). Remaining: multiplicativity → idempotence, σ-additivity, and the dyadic tie T = ∫ λ dE(λ).
 relevance: Supersedes the existence half of spectralPVM_exists_axiom (not provable in ZFC at the all-sets grade, s733 recon) with a genuine theorem over BorelPVM — the grade where Reed–Simon VII.7-8 is actually true. The construction engine is positive-measure uniqueness against C_c test functions (Mathlib RMK), applied through the continuous functional calculus.
 ref: META/spectral-general-case-program-2026-07-23.md, PVMBridge.lean, BorelPVM.lean
 integrity: 100
@@ -53,10 +53,29 @@ The construction is the classical Riesz–Markov route, driven by one engine:
    bounded sesquilinear form (Jordan–von Neumann additivity from the
    parallelogram law, homogeneity from the measure identities), packaged into
    an operator by `InnerProductSpace.continuousLinearMapOfBilin`.
+   Two economies show up here and are worth naming, because they removed most
+   of the anticipated work. First, the imaginary leg of the polarization is
+   not a second construction: `Im B_S(x,y) = R_S(x, −i·y)`, so the entire
+   complex form is ONE real kernel read twice. Second, the Jordan–von Neumann
+   additivity — normally the delicate step, requiring a rational-homogeneity
+   induction plus a continuity argument — collapses here because the
+   real-homogeneity ladder `diagMass_real_homog` already contains the doubling
+   identity `R_S(x, 2u) = 2 R_S(x, u)`, which is exactly the rung the two
+   half-vector parallelogram instances need.
 5. Multiplicativity `E(S∩U) = E(S)E(U)` falls to the engine applied twice
    through `cfc_mul`; σ-additivity is inherited from the σ-additivity of the
    diagonal measures; the strong tie `stepApprox → T` is the estimate
    `‖(S_n - T)x‖² = ∫ (s_n(t) - t)² dμ_x ≤ 4⁻ⁿ‖x‖²` on the dyadic grid.
+
+**State (session 739).** Steps 1-4 are complete and axiom-clean: `specProj T S`
+exists as a genuine bounded self-adjoint positive operator with
+`⟨x, E(S)y⟩ = B_S(x,y)`, `⟨x, E(S)x⟩ = μ_x(S)`, `E(∅) = 0`, `E(ℝ) = I`, and
+finite additivity on disjoint measurable sets — i.e. two of the four `BorelPVM`
+fields are already discharged. Step 5 (multiplicativity, hence idempotence and
+the `OrthogonalProjection` packaging; σ-additivity in the strong topology; the
+dyadic tie) is the remaining Stage-1 work. Until it lands, this file
+constructs the operator but does NOT yet claim to supersede
+`spectralPVM_exists_axiom`.
 
 No new axioms; no all-sets extension anywhere (none can exist, program bank
 §0). The axiom is superseded, not discharged: it remains for its legacy
@@ -538,6 +557,527 @@ theorem diagMeasure_real_homog (x w : H) {t : ℝ} (ht : 0 ≤ t) :
 
 end MeasureIdentities
 
+/-! ## §6 — The set-level diagonal mass -/
+
+section DiagMass
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-- The diagonal mass of the state `v` on the set `S`. -/
+def diagMass (v : H) (S : Set ℝ) : ℝ := (diagMeasure T v S).toReal
+
+/-- Masses are nonnegative. -/
+theorem diagMass_nonneg (v : H) (S : Set ℝ) : 0 ≤ diagMass T v S :=
+  ENNReal.toReal_nonneg
+
+/-- Every mass is bounded by the total mass `‖v‖²`. -/
+theorem diagMass_le_norm_sq (v : H) (S : Set ℝ) : diagMass T v S ≤ ‖v‖ * ‖v‖ :=
+  diagMeasure_le_norm T v S
+
+/-- The parallelogram law at the level of masses (s738's measure identity
+evaluated at `S`). -/
+theorem diagMass_parallelogram (x y : H) (S : Set ℝ) :
+    diagMass T (x + y) S + diagMass T (x - y) S =
+      2 * diagMass T x S + 2 * diagMass T y S := by
+  have h := congrArg (fun m : Measure ℝ => m S) (diagMeasure_parallelogram T x y)
+  simp only [Measure.coe_add, Pi.add_apply, Measure.smul_apply, ENNReal.smul_def,
+    smul_eq_mul] at h
+  have h2 := congrArg ENNReal.toReal h
+  rw [ENNReal.toReal_add (by finiteness) (by finiteness),
+    ENNReal.toReal_add (by finiteness) (by finiteness),
+    ENNReal.toReal_mul, ENNReal.toReal_mul] at h2
+  simpa [diagMass] using h2
+
+/-- `|c|²`-homogeneity at the level of masses. -/
+theorem diagMass_smul (c : ℂ) (v : H) (S : Set ℝ) :
+    diagMass T (c • v) S = ‖c‖ * ‖c‖ * diagMass T v S := by
+  have h := congrArg (fun m : Measure ℝ => m S) (diagMeasure_smul T c v)
+  simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] at h
+  simp only [diagMass]
+  rw [h, ENNReal.toReal_mul]
+  simp
+
+/-- The real-homogeneity ladder at the level of masses. Read as
+`μ_{x+tw}(S) − μ_{x−tw}(S) = t(μ_{x+w}(S) − μ_{x−w}(S))`, it is exactly
+the statement that the polarization kernel below is `t`-homogeneous. -/
+theorem diagMass_real_homog (x w : H) {t : ℝ} (ht : 0 ≤ t) (S : Set ℝ) :
+    diagMass T (x + t • w) S + t * diagMass T (x - w) S =
+      t * diagMass T (x + w) S + diagMass T (x - t • w) S := by
+  have h := congrArg (fun m : Measure ℝ => m S) (diagMeasure_real_homog T x w ht)
+  simp only [Measure.coe_add, Pi.add_apply, Measure.smul_apply, ENNReal.smul_def,
+    smul_eq_mul] at h
+  have h2 := congrArg ENNReal.toReal h
+  rw [ENNReal.toReal_add (by finiteness) (by finiteness),
+    ENNReal.toReal_add (by finiteness) (by finiteness),
+    ENNReal.toReal_mul, ENNReal.toReal_mul] at h2
+  simpa [diagMass, Real.coe_toNNReal t ht] using h2
+
+/-- `μ_{c•v} = μ_v` for unimodular `c`. -/
+theorem diagMass_smul_unit {c : ℂ} (hc : ‖c‖ = 1) (v : H) (S : Set ℝ) :
+    diagMass T (c • v) S = diagMass T v S := by
+  rw [diagMass_smul, hc]; ring
+
+/-- Masses are invariant under negation of the state. -/
+theorem diagMass_neg (v : H) (S : Set ℝ) : diagMass T (-v) S = diagMass T v S := by
+  have : (-v : H) = (-1 : ℂ) • v := by module
+  rw [this, diagMass_smul_unit T (by simp) v S]
+
+/-- The zero state carries no mass. -/
+theorem diagMass_zero (S : Set ℝ) : diagMass T (0 : H) S = 0 := by
+  have h : ((0 : ℂ) • (0 : H)) = (0 : H) := by simp
+  have := diagMass_smul T (0 : ℂ) (0 : H) S
+  rw [h] at this
+  simpa using this
+
+end DiagMass
+
+/-! ## §7 — The real polarization kernel -/
+
+section PolarRe
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H] (S : Set ℝ)
+
+/-- The real polarization kernel `R_S(x,y) = ¼(μ_{x+y}(S) − μ_{x−y}(S))`. -/
+def polarRe (x y : H) : ℝ :=
+  (diagMass T (x + y) S - diagMass T (x - y) S) / 4
+
+/-- The polarization kernel is symmetric. -/
+theorem polarRe_symm (x y : H) : polarRe T S y x = polarRe T S x y := by
+  simp only [polarRe]
+  rw [add_comm y x, show y - x = -(x - y) by module, diagMass_neg]
+
+/-- Negation in the second slot flips the sign. -/
+theorem polarRe_neg_right (x y : H) : polarRe T S x (-y) = -polarRe T S x y := by
+  simp only [polarRe]
+  rw [show x + -y = x - y by module, show x - -y = x + y by module]
+  ring
+
+/-- `R_S(x, 0) = 0`. -/
+theorem polarRe_zero_right (x : H) : polarRe T S x 0 = 0 := by
+  simp [polarRe]
+
+/-- `R_S(0, y) = 0`. -/
+theorem polarRe_zero_left (y : H) : polarRe T S 0 y = 0 := by
+  simp only [polarRe, zero_add, zero_sub]
+  rw [diagMass_neg]
+  ring
+
+/-- Nonnegative-real homogeneity in the second slot — the `diagMass`
+real-homogeneity ladder, divided by 4. -/
+theorem polarRe_smul_nonneg (x y : H) {t : ℝ} (ht : 0 ≤ t) :
+    polarRe T S x (t • y) = t * polarRe T S x y := by
+  have h := diagMass_real_homog T x y ht S
+  simp only [polarRe]
+  linarith
+
+/-- **Additivity in the second slot** — the Jordan–von Neumann step: two
+instances of the parallelogram law at the half-vectors `(y±z)/2`, combined
+with the `t = 2` rung of the real-homogeneity ladder. -/
+theorem polarRe_add_right (x y z : H) :
+    polarRe T S x (y + z) = polarRe T S x y + polarRe T S x z := by
+  set u : H := (1/2 : ℝ) • (y + z) with hu
+  set w : H := (1/2 : ℝ) • (y - z) with hw
+  have e1 : (x + u) + w = x + y := by rw [hu, hw]; module
+  have e2 : (x + u) - w = x + z := by rw [hu, hw]; module
+  have e3 : (x - u) + w = x - z := by rw [hu, hw]; module
+  have e4 : (x - u) - w = x - y := by rw [hu, hw]; module
+  have e5 : (2 : ℝ) • u = y + z := by rw [hu, smul_smul]; norm_num
+  have P1 := diagMass_parallelogram T (x + u) w S
+  have P2 := diagMass_parallelogram T (x - u) w S
+  rw [e1, e2] at P1
+  rw [e3, e4] at P2
+  -- the `t = 2` rung turns `polarRe x u` into `polarRe x (y+z)`
+  have hdouble : polarRe T S x (y + z) = 2 * polarRe T S x u := by
+    rw [← e5, polarRe_smul_nonneg T S x u (show (0:ℝ) ≤ 2 by norm_num)]
+  rw [hdouble]
+  simp only [polarRe] at *
+  linarith
+
+/-- Full real homogeneity in the second slot (the nonnegative rung plus
+the sign flip). -/
+theorem polarRe_smul_real (x y : H) (t : ℝ) :
+    polarRe T S x (t • y) = t * polarRe T S x y := by
+  rcases le_or_gt 0 t with ht | ht
+  · exact polarRe_smul_nonneg T S x y ht
+  · have hneg : (0:ℝ) ≤ -t := by linarith
+    have h := polarRe_smul_nonneg T S x (-y) hneg
+    rw [show (-t) • (-y) = t • y by module, polarRe_neg_right] at h
+    rw [h]; ring
+
+/-- Unimodular invariance: `R_S(c•x, c•y) = R_S(x,y)` for `‖c‖ = 1`. -/
+theorem polarRe_smul_unit {c : ℂ} (hc : ‖c‖ = 1) (x y : H) :
+    polarRe T S (c • x) (c • y) = polarRe T S x y := by
+  simp only [polarRe]
+  rw [show c • x + c • y = c • (x + y) by module,
+    show c • x - c • y = c • (x - y) by module,
+    diagMass_smul_unit T hc, diagMass_smul_unit T hc]
+
+
+/-- The crude two-square bound, direct from the parallelogram law. -/
+theorem polarRe_crude_bound (x y : H) :
+    |polarRe T S x y| ≤ (‖x‖ * ‖x‖ + ‖y‖ * ‖y‖) / 2 := by
+  have hpar := diagMass_parallelogram T x y S
+  have h1 := diagMass_nonneg T (x + y) S
+  have h2 := diagMass_nonneg T (x - y) S
+  have hx := diagMass_le_norm_sq T x S
+  have hy := diagMass_le_norm_sq T y S
+  rw [abs_le]
+  constructor <;> · simp only [polarRe]; linarith
+
+/-- **The product bound** `|R_S(x,y)| ≤ ‖x‖‖y‖`, obtained from the crude
+two-square bound by the homogeneity rescaling `y ↦ (‖x‖/‖y‖) • y` (the
+AM–GM optimum). -/
+theorem polarRe_abs_le (x y : H) : |polarRe T S x y| ≤ ‖x‖ * ‖y‖ := by
+  rcases eq_or_ne y 0 with rfl | hy
+  · simp [polarRe_zero_right]
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp [polarRe_zero_left]
+  have hnx : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have hny : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  set t : ℝ := ‖x‖ / ‖y‖ with htdef
+  have ht : 0 < t := div_pos hnx hny
+  have hnorm : ‖t • y‖ = ‖x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht, htdef]
+    field_simp
+  have hb := polarRe_crude_bound T S x (t • y)
+  rw [polarRe_smul_real, hnorm, abs_mul, abs_of_pos ht] at hb
+  -- hb : t * |R| ≤ (‖x‖‖x‖ + ‖x‖‖x‖)/2 = ‖x‖‖x‖
+  have hkey : ‖x‖ * |polarRe T S x y| ≤ ‖x‖ * (‖x‖ * ‖y‖) := by
+    have hmul := mul_le_mul_of_nonneg_left hb (le_of_lt hny)
+    rw [htdef] at hmul
+    field_simp at hmul
+    nlinarith [abs_nonneg (polarRe T S x y)]
+  exact le_of_mul_le_mul_left hkey hnx
+
+end PolarRe
+
+/-! ## §8 — The complex sesquilinear spectral form -/
+
+section SpectralForm
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H] (S : Set ℝ)
+
+/-- **The spectral form** `B_S(x,y) = R_S(x,y) + i·R_S(x, −i·y)` — the
+complex polarization of the diagonal masses. Conjugate-linear in `x`,
+linear in `y`, bounded by `2‖x‖‖y‖`, with `B_S(x,x) = μ_x(S) ≥ 0`. -/
+def spectralForm (x y : H) : ℂ :=
+  (polarRe T S x y : ℂ) + Complex.I * (polarRe T S x ((-Complex.I) • y) : ℂ)
+
+/-- Additivity in the second slot. -/
+theorem spectralForm_add_right (x y z : H) :
+    spectralForm T S x (y + z) = spectralForm T S x y + spectralForm T S x z := by
+  simp only [spectralForm, smul_add, polarRe_add_right]
+  push_cast
+  ring
+
+/-- Real homogeneity in the second slot. -/
+theorem spectralForm_smul_real (x y : H) (t : ℝ) :
+    spectralForm T S x (t • y) = (t : ℂ) * spectralForm T S x y := by
+  simp only [spectralForm]
+  rw [polarRe_smul_real, show ((-Complex.I) • (t • y)) = t • ((-Complex.I) • y) from
+      (smul_comm _ _ _), polarRe_smul_real]
+  push_cast
+  ring
+
+/-- `i`-homogeneity in the second slot — the step that turns the two real
+kernels into one complex form. -/
+theorem spectralForm_smul_I (x y : H) :
+    spectralForm T S x (Complex.I • y) = Complex.I * spectralForm T S x y := by
+  have hII : ((-Complex.I) • (Complex.I • y)) = y := by
+    rw [smul_smul]; norm_num
+  have hneg : ((-Complex.I) • y) = -(Complex.I • y) := by module
+  simp only [spectralForm, hII]
+  rw [hneg, polarRe_neg_right]
+  push_cast
+  linear_combination ((polarRe T S x (Complex.I • y) : ℝ) : ℂ) * Complex.I_mul_I
+
+/-- **Full `ℂ`-homogeneity in the second slot**, by splitting `c` into its
+real and imaginary parts. -/
+theorem spectralForm_smul_right (c : ℂ) (x y : H) :
+    spectralForm T S x (c • y) = c * spectralForm T S x y := by
+  have key : ∀ a b : ℝ, spectralForm T S x (((a : ℂ) + (b : ℂ) * Complex.I) • y)
+      = ((a : ℂ) + (b : ℂ) * Complex.I) * spectralForm T S x y := by
+    intro a b
+    have hdecomp : ((a : ℂ) + (b : ℂ) * Complex.I) • y
+        = (a : ℝ) • y + (b : ℝ) • (Complex.I • y) := by
+      rw [add_smul, mul_smul, ← IsScalarTower.algebraMap_smul ℂ a y,
+        ← IsScalarTower.algebraMap_smul ℂ b (Complex.I • y)]
+      rfl
+    rw [hdecomp, spectralForm_add_right, spectralForm_smul_real,
+      spectralForm_smul_real, spectralForm_smul_I]
+    ring
+  have hk := key c.re c.im
+  rwa [Complex.re_add_im c] at hk
+
+/-- **Conjugate symmetry** `B_S(y,x) = conj B_S(x,y)`. The imaginary leg uses
+the unimodular invariance `R_S(i·a, i·b) = R_S(a,b)` to rotate
+`R_S(−i·x, y)` into `R_S(x, i·y)`. -/
+theorem spectralForm_conj_symm (x y : H) :
+    spectralForm T S y x = (starRingEnd ℂ) (spectralForm T S x y) := by
+  have hIm : polarRe T S y ((-Complex.I) • x) = -polarRe T S x ((-Complex.I) • y) := by
+    have h1 : polarRe T S y ((-Complex.I) • x) = polarRe T S ((-Complex.I) • x) y :=
+      polarRe_symm T S ((-Complex.I) • x) y
+    have hnormI : ‖Complex.I‖ = 1 := by simp
+    have h2 : polarRe T S (Complex.I • ((-Complex.I) • x)) (Complex.I • y)
+        = polarRe T S ((-Complex.I) • x) y :=
+      polarRe_smul_unit T S hnormI _ _
+    have h3 : (Complex.I • ((-Complex.I) • x)) = x := by
+      rw [smul_smul]; norm_num
+    rw [h3] at h2
+    have h4 : ((-Complex.I) • y) = -(Complex.I • y) := by module
+    rw [h1, ← h2, h4, polarRe_neg_right]
+    ring
+  simp only [spectralForm, polarRe_symm T S y x, hIm]
+  push_cast
+  simp
+
+/-- **The diagonal value**: `B_S(x,x) = μ_x(S)`, real and nonnegative. -/
+theorem spectralForm_diag (x : H) :
+    spectralForm T S x x = (diagMass T x S : ℂ) := by
+  have hre : polarRe T S x x = diagMass T x S := by
+    simp only [polarRe]
+    rw [show x + x = (2 : ℂ) • x by module, show x - x = (0 : H) by module,
+      diagMass_smul, diagMass_zero]
+    simp
+    ring
+  have him : polarRe T S x ((-Complex.I) • x) = 0 := by
+    simp only [polarRe]
+    rw [show x + (-Complex.I) • x = (1 - Complex.I) • x by module,
+      show x - (-Complex.I) • x = (1 + Complex.I) • x by module,
+      diagMass_smul, diagMass_smul]
+    have h1 : ‖(1 - Complex.I)‖ * ‖(1 - Complex.I)‖ = 2 := by
+      rw [Complex.norm_mul_self_eq_normSq]; simp [Complex.normSq_apply]; norm_num
+    have h2 : ‖(1 + Complex.I)‖ * ‖(1 + Complex.I)‖ = 2 := by
+      rw [Complex.norm_mul_self_eq_normSq]; simp [Complex.normSq_apply]; norm_num
+    rw [h1, h2]
+    ring
+  rw [spectralForm, hre, him]
+  simp
+
+/-- The diagonal is nonnegative — `B_S` is a positive semidefinite form. -/
+theorem spectralForm_diag_nonneg (x : H) : 0 ≤ (spectralForm T S x x).re := by
+  rw [spectralForm_diag]
+  simpa using diagMass_nonneg T x S
+
+/-- **The bound** `‖B_S(x,y)‖ ≤ 2‖x‖‖y‖`. -/
+theorem spectralForm_norm_le (x y : H) :
+    ‖spectralForm T S x y‖ ≤ 2 * (‖x‖ * ‖y‖) := by
+  have hb1 := polarRe_abs_le T S x y
+  have hb2 := polarRe_abs_le T S x ((-Complex.I) • y)
+  have hny : ‖((-Complex.I) • y)‖ = ‖y‖ := by
+    rw [norm_smul]; simp
+  rw [hny] at hb2
+  calc ‖spectralForm T S x y‖
+      ≤ ‖((polarRe T S x y : ℝ) : ℂ)‖ +
+        ‖Complex.I * ((polarRe T S x ((-Complex.I) • y) : ℝ) : ℂ)‖ :=
+        norm_add_le _ _
+  _ = |polarRe T S x y| + |polarRe T S x ((-Complex.I) • y)| := by
+        rw [norm_mul]; simp
+  _ ≤ ‖x‖ * ‖y‖ + ‖x‖ * ‖y‖ := add_le_add hb1 hb2
+  _ = 2 * (‖x‖ * ‖y‖) := by ring
+
+/-- Additivity in the first slot (from conjugate symmetry). -/
+theorem spectralForm_add_left (x x' y : H) :
+    spectralForm T S (x + x') y = spectralForm T S x y + spectralForm T S x' y := by
+  have h := spectralForm_add_right T S y x x'
+  have := congrArg (starRingEnd ℂ) h
+  rw [← spectralForm_conj_symm, map_add, ← spectralForm_conj_symm,
+    ← spectralForm_conj_symm] at this
+  exact this
+
+/-- Conjugate-homogeneity in the first slot. -/
+theorem spectralForm_smul_left (c : ℂ) (x y : H) :
+    spectralForm T S (c • x) y = (starRingEnd ℂ) c * spectralForm T S x y := by
+  have h := spectralForm_smul_right T S c y x
+  have := congrArg (starRingEnd ℂ) h
+  rw [← spectralForm_conj_symm, map_mul, ← spectralForm_conj_symm] at this
+  exact this
+
+end SpectralForm
+
+/-! ## §9 — The spectral projection operator -/
+
+section SpecProj
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H] (S : Set ℝ)
+
+/-- The spectral form bundled as a continuous `ℂ`-linear functional in its
+second slot. -/
+def spectralFormRight (x : H) : H →L[ℂ] ℂ :=
+  LinearMap.mkContinuous
+    { toFun := fun y => spectralForm T S x y
+      map_add' := spectralForm_add_right T S x
+      map_smul' := fun c y => by
+        simpa using spectralForm_smul_right T S c x y }
+    (2 * ‖x‖) (fun y => by
+      simpa [mul_assoc] using spectralForm_norm_le T S x y)
+
+@[simp]
+theorem spectralFormRight_apply (x y : H) :
+    spectralFormRight T S x y = spectralForm T S x y := rfl
+
+/-- The spectral form bundled as a continuous conjugate-linear map into the
+strong dual — the exact input shape of `continuousLinearMapOfBilin`. -/
+def spectralFormBilin : H →L⋆[ℂ] (H →L[ℂ] ℂ) :=
+  LinearMap.mkContinuous
+    { toFun := fun x => spectralFormRight T S x
+      map_add' := fun x x' => by
+        ext y
+        simpa using spectralForm_add_left T S x x' y
+      map_smul' := fun c x => by
+        ext y
+        simpa using spectralForm_smul_left T S c x y }
+    2 (fun x => by
+      refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) (fun y => ?_)
+      simpa [mul_assoc] using spectralForm_norm_le T S x y)
+
+@[simp]
+theorem spectralFormBilin_apply (x y : H) :
+    spectralFormBilin T S x y = spectralForm T S x y := rfl
+
+/-- **The spectral projection operator** `E(S)` at Borel grade, obtained from
+the bounded sesquilinear form `B_S` by Lax–Milgram (`continuousLinearMapOfBilin`).
+This is the operator the all-sets axiom asserts into existence; here it is
+constructed. -/
+def specProj : H →L[ℂ] H :=
+  InnerProductSpace.continuousLinearMapOfBilin (spectralFormBilin T S)
+
+theorem inner_specProj_left (x y : H) :
+    @inner ℂ H _ ((specProj T S) x) y = spectralForm T S x y :=
+  InnerProductSpace.continuousLinearMapOfBilin_apply (spectralFormBilin T S) x y
+
+/-- The defining identity in the physics slot convention:
+`⟨x, E(S) y⟩ = B_S(x, y)`. -/
+theorem inner_specProj_right (x y : H) :
+    @inner ℂ H _ x ((specProj T S) y) = spectralForm T S x y := by
+  rw [← inner_conj_symm, inner_specProj_left, spectralForm_conj_symm,
+    RingHomCompTriple.comp_apply, RingHom.id_apply]
+
+/-- **The diagonal law**: `⟨x, E(S)x⟩ = μ_x(S)` — the spectral projection
+reproduces the Riesz–Markov diagonal mass. -/
+theorem inner_specProj_diag (x : H) :
+    @inner ℂ H _ x ((specProj T S) x) = (diagMass T x S : ℂ) := by
+  rw [inner_specProj_right, spectralForm_diag]
+
+/-- `E(S)` is self-adjoint. -/
+theorem specProj_isSelfAdjoint (x y : H) :
+    @inner ℂ H _ ((specProj T S) x) y = @inner ℂ H _ x ((specProj T S) y) := by
+  rw [inner_specProj_left, inner_specProj_right]
+
+/-- `E(S)` is a positive operator: `⟨x, E(S)x⟩` is real and nonnegative. -/
+theorem specProj_nonneg (x : H) : 0 ≤ (@inner ℂ H _ x ((specProj T S) x)).re := by
+  rw [inner_specProj_diag]
+  simpa using diagMass_nonneg T x S
+
+/-- `‖E(S)‖ ≤ 2` from the form bound (sharpened to `1` once idempotence
+lands). -/
+theorem specProj_norm_le : ‖specProj T S‖ ≤ 2 := by
+  refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun x => ?_)
+  set z : H := (specProj T S) x with hz
+  rcases eq_or_lt_of_le (norm_nonneg z) with hz0 | hzpos
+  · rw [← hz0]; positivity
+  have hsq : ‖z‖ * ‖z‖ = RCLike.re (@inner ℂ H _ z z) :=
+    (inner_self_eq_norm_mul_norm z).symm
+  have hform : @inner ℂ H _ z z = spectralForm T S x z := by
+    rw [hz, inner_specProj_left]
+  have hle : ‖z‖ * ‖z‖ ≤ 2 * ‖x‖ * ‖z‖ := by
+    calc ‖z‖ * ‖z‖ = RCLike.re (@inner ℂ H _ z z) := hsq
+    _ = RCLike.re (spectralForm T S x z) := by rw [hform]
+    _ ≤ ‖spectralForm T S x z‖ := RCLike.re_le_norm _
+    _ ≤ 2 * (‖x‖ * ‖z‖) := spectralForm_norm_le T S x z
+    _ = 2 * ‖x‖ * ‖z‖ := by ring
+  exact le_of_mul_le_mul_right (by linarith) hzpos
+
+/-! ### §9.1 — The boundary laws and finite additivity -/
+
+/-- No state carries mass on the empty set. -/
+theorem diagMass_empty (v : H) : diagMass T v ∅ = 0 := by
+  simp [diagMass]
+
+/-- Total mass, restated at the mass level. -/
+theorem diagMass_univ (v : H) : diagMass T v univ = ‖v‖ * ‖v‖ := by
+  simp only [diagMass, diagMeasure_univ]
+  exact ENNReal.toReal_ofReal (mul_self_nonneg _)
+
+/-- `R_∅ = 0`. -/
+theorem polarRe_empty (x y : H) : polarRe T ∅ x y = 0 := by
+  simp [polarRe, diagMass_empty]
+
+/-- On the whole line the polarization kernel is the real part of the inner
+product — the `E(ℝ) = I` half of the boundary laws. -/
+theorem polarRe_univ (x y : H) :
+    polarRe T univ x y = RCLike.re (@inner ℂ H _ x y) := by
+  simp only [polarRe, diagMass_univ]
+  have e1 : ‖x + y‖ * ‖x + y‖ =
+      ‖x‖ ^ 2 + 2 * RCLike.re (@inner ℂ H _ x y) + ‖y‖ ^ 2 := by
+    rw [← sq]; exact norm_add_sq (𝕜 := ℂ) x y
+  have e2 : ‖x - y‖ * ‖x - y‖ =
+      ‖x‖ ^ 2 - 2 * RCLike.re (@inner ℂ H _ x y) + ‖y‖ ^ 2 := by
+    rw [← sq]; exact norm_sub_sq (𝕜 := ℂ) x y
+  rw [e1, e2]; ring
+
+/-- `B_∅ = 0`. -/
+theorem spectralForm_empty (x y : H) : spectralForm T ∅ x y = 0 := by
+  simp [spectralForm, polarRe_empty]
+
+/-- **`B_ℝ` is the inner product itself** — the polarization identity, since
+`μ_v(ℝ) = ‖v‖²`. -/
+theorem spectralForm_univ (x y : H) :
+    spectralForm T univ x y = @inner ℂ H _ x y := by
+  have hI : @inner ℂ H _ x ((-Complex.I) • y) = (-Complex.I) * @inner ℂ H _ x y :=
+    inner_smul_right _ _ _
+  simp only [spectralForm, polarRe_univ, hI]
+  simp [Complex.ext_iff]
+
+/-- **`E(∅) = 0`** — the first `BorelPVM` field, proved. -/
+theorem specProj_empty : specProj T (∅ : Set ℝ) = 0 := by
+  ext y
+  refine ext_inner_left ℂ (fun v => ?_)
+  rw [inner_specProj_right, spectralForm_empty]
+  simp
+
+/-- **`E(ℝ) = I`** — the second `BorelPVM` field, proved. -/
+theorem specProj_univ : specProj T (univ : Set ℝ) = 1 := by
+  ext y
+  refine ext_inner_left ℂ (fun v => ?_)
+  rw [inner_specProj_right, spectralForm_univ]
+  simp
+
+/-- Finite additivity on disjoint measurable sets, at the mass level. -/
+theorem diagMass_union_disjoint (v : H) {S U : Set ℝ} (hU : MeasurableSet U)
+    (hd : Disjoint S U) :
+    diagMass T v (S ∪ U) = diagMass T v S + diagMass T v U := by
+  simp only [diagMass]
+  rw [measure_union hd hU,
+    ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)]
+
+/-- Finite additivity of the polarization kernel in the set argument. -/
+theorem polarRe_union_disjoint (x y : H) {S U : Set ℝ} (hU : MeasurableSet U)
+    (hd : Disjoint S U) :
+    polarRe T (S ∪ U) x y = polarRe T S x y + polarRe T U x y := by
+  simp only [polarRe, diagMass_union_disjoint T _ hU hd]
+  ring
+
+/-- Finite additivity of the spectral form in the set argument. -/
+theorem spectralForm_union_disjoint (x y : H) {S U : Set ℝ}
+    (hU : MeasurableSet U) (hd : Disjoint S U) :
+    spectralForm T (S ∪ U) x y = spectralForm T S x y + spectralForm T U x y := by
+  simp only [spectralForm, polarRe_union_disjoint T _ _ hU hd]
+  push_cast
+  ring
+
+/-- **Finite additivity of the spectral projection** on disjoint measurable
+sets: `E(S ∪ U) = E(S) + E(U)`. -/
+theorem specProj_union_disjoint {S U : Set ℝ} (hU : MeasurableSet U)
+    (hd : Disjoint S U) :
+    specProj T (S ∪ U) = specProj T S + specProj T U := by
+  ext y
+  refine ext_inner_left ℂ (fun v => ?_)
+  rw [inner_specProj_right, spectralForm_union_disjoint T v y hU hd]
+  simp [inner_add_right, inner_specProj_right]
+
+end SpecProj
+
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
 
 section Probes
@@ -571,11 +1111,38 @@ example (T : BoundedSelfAdjoint H) (f : ℝ → ℝ) (x y : H) :
     4 * Complex.re (@inner ℂ H _ x ((T.cfcApply f).toClm y)) :=
   RMKSpectral.re_inner_cfc_pair T f x y
 
+-- The Jordan-von Neumann additivity of the polarization kernel: the step
+-- that makes the four diagonal masses into a bilinear object.
+example (T : BoundedSelfAdjoint H) [Nontrivial H] (S : Set ℝ) (x y z : H) :
+    RMKSpectral.polarRe T S x (y + z) =
+      RMKSpectral.polarRe T S x y + RMKSpectral.polarRe T S x z :=
+  RMKSpectral.polarRe_add_right T S x y z
+
+-- The constructed operator reproduces the Riesz-Markov diagonal mass:
+-- <x, E(S) x> = mu_x(S).  This is the content the all-sets axiom asserts.
+example (T : BoundedSelfAdjoint H) [Nontrivial H] (S : Set ℝ) (x : H) :
+    @inner ℂ H _ x ((RMKSpectral.specProj T S) x) =
+      ((RMKSpectral.diagMass T x S : ℝ) : ℂ) :=
+  RMKSpectral.inner_specProj_diag T S x
+
+-- Both BorelPVM boundary laws, at the operator level.
+example (T : BoundedSelfAdjoint H) [Nontrivial H] :
+    RMKSpectral.specProj T (∅ : Set ℝ) = 0 :=
+  RMKSpectral.specProj_empty T
+
+example (T : BoundedSelfAdjoint H) [Nontrivial H] :
+    RMKSpectral.specProj T (Set.univ : Set ℝ) = 1 :=
+  RMKSpectral.specProj_univ T
+
 #check @RMKSpectral.diagMeasure
 #check @RMKSpectral.diagMeasure_integral
 #check @RMKSpectral.engine_eq
 #check @RMKSpectral.diagMeasure_parallelogram
 #check @RMKSpectral.diagMeasure_smul
+#check @RMKSpectral.polarRe
+#check @RMKSpectral.spectralForm
+#check @RMKSpectral.specProj
+#check @RMKSpectral.inner_specProj_right
 
 end Probes
 
@@ -585,12 +1152,19 @@ end PhysProof
 
 /-! ## Stage-1 certificates
 
-The Stage-1 diagonal machinery is sorry-free at birth. These guards fail the
-build if any headliner acquires a `sorry`, matching the bank's
-"certificates BEFORE/WITH construction" mandate (§7). The supersession of
-`spectralPVM_exists_axiom` itself is not yet claimed — it lands with the
-form → operator → tie in the next Stage-1 session — so no
-`assert_not_axiom_matching` positive/negative control is placed here yet. -/
+The Stage-1 machinery is sorry-free at birth. These guards fail the build if
+any headliner acquires a `sorry`, matching the bank's "certificates
+BEFORE/WITH construction" mandate (§7).
+
+**Scope of the claim (s739).** The diagonal engine (§1-§5), the polarization
+kernel (§6-§7), the sesquilinear form (§8), and the projection operator with
+its two boundary laws and finite additivity (§9) are all proved. The
+supersession of `spectralPVM_exists_axiom` is **not yet claimed**: it needs
+multiplicativity `E(S ∩ U) = E(S)E(U)` (hence idempotence, hence that
+`specProj` really lands in `OrthogonalProjection`), σ-additivity in the
+strong topology, and the dyadic tie `stepApprox → T`. Those land in the next
+Stage-1 session, and the `assert_uses_axiom_matching` positive/negative
+control pair goes in with them. -/
 
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure_integral
@@ -604,3 +1178,27 @@ assert_no_sorry PhysProof.RMKSpectral.diagMeasure_smul
 assert_no_sorry PhysProof.RMKSpectral.diagMeasure_real_homog
 assert_no_sorry PhysProof.RMKSpectral.re_inner_cfc_pair
 assert_no_sorry PhysProof.RMKSpectral.im_inner_cfc_pair
+assert_no_sorry PhysProof.RMKSpectral.diagMass_parallelogram
+assert_no_sorry PhysProof.RMKSpectral.diagMass_smul
+assert_no_sorry PhysProof.RMKSpectral.diagMass_real_homog
+assert_no_sorry PhysProof.RMKSpectral.polarRe_add_right
+assert_no_sorry PhysProof.RMKSpectral.polarRe_smul_real
+assert_no_sorry PhysProof.RMKSpectral.polarRe_smul_unit
+assert_no_sorry PhysProof.RMKSpectral.polarRe_abs_le
+assert_no_sorry PhysProof.RMKSpectral.spectralForm
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_add_right
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_smul_right
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_conj_symm
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_diag
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_norm_le
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_add_left
+assert_no_sorry PhysProof.RMKSpectral.spectralForm_smul_left
+assert_no_sorry PhysProof.RMKSpectral.specProj
+assert_no_sorry PhysProof.RMKSpectral.inner_specProj_right
+assert_no_sorry PhysProof.RMKSpectral.inner_specProj_diag
+assert_no_sorry PhysProof.RMKSpectral.specProj_isSelfAdjoint
+assert_no_sorry PhysProof.RMKSpectral.specProj_nonneg
+assert_no_sorry PhysProof.RMKSpectral.specProj_norm_le
+assert_no_sorry PhysProof.RMKSpectral.specProj_empty
+assert_no_sorry PhysProof.RMKSpectral.specProj_univ
+assert_no_sorry PhysProof.RMKSpectral.specProj_union_disjoint
