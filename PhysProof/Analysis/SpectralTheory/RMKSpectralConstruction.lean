@@ -2564,6 +2564,68 @@ theorem inner_cfc_specProj_symbol (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤
     (fun t => tendsto_const_nhds.mul (intervalApprox_tendsto d b t)) x y
   exact tendsto_nhds_unique hleft hright
 
+/-! ### §10.12 — Two of the tie's three terms (s743)
+
+§10.11 recorded the tie's decomposition. Two of its three terms fall out of
+machinery already in the file; this section lands them, so that what remains
+is isolated.
+
+`norm_T_sq_eq_integral` is §10.1's isometry identity at `f := id`: since
+`cfcApply_id` gives `id(T) = T`, the identity reads `‖Tx‖² = ∫ t²·χ dμ_x`
+with no new work at all.
+
+`dyadic_cell_disjoint` is set arithmetic: two half-open cells of width `2⁻ⁿ`
+with distinct integer indices cannot share a point, because a shared point
+would force `j < k+1` and `k < j+1` over `ℤ`.
+
+**What is left**, and it is the whole remaining cost: the cross term
+`re⟨Sₙx, Tx⟩` needs `⟨g(T)x, E(S)y⟩ = ∫ g·1_S dμ_{x,y}` for `S` a half-open
+dyadic cell and `g` the *identity* — while §10.11 proves it for `S` a closed
+bounded interval and `g` compactly supported. The second gap is cosmetic (the
+identity agrees with a `C_c` symbol on the ball carrying `μ_v`, §10.4); the
+first needs §10.11 extended to all Borel sets by a third Dynkin induction. -/
+
+/-- **`‖Tx‖² = ∫ t² dμ_x`** (cut off) — §10.1's isometry identity at the
+identity symbol, via `cfcApply_id`. -/
+theorem norm_T_sq_eq_integral (x : H) :
+    ‖T.toClm x‖ * ‖T.toClm x‖
+      = ∫ t, ((ContinuousMap.id ℝ * ContinuousMap.id ℝ) • cutoff T) t
+          ∂(diagMeasure T x) := by
+  have hid : (T.cfcApply ⇑(ContinuousMap.id ℝ)).toClm = T.toClm := by
+    simpa using T.cfcApply_id
+  rw [← hid]
+  exact norm_cfcApply_sq_eq_integral T (ContinuousMap.id ℝ) x
+
+/-- **The dyadic cells are pairwise disjoint** — the shape `stepApprox`
+samples on. Distinct integer indices give disjoint half-open cells of width
+`2⁻ⁿ`, since a shared point forces `j < k+1` and `k < j+1` over `ℤ`. -/
+theorem dyadic_cell_disjoint (n : ℕ) {j k : ℤ} (h : j ≠ k) :
+    Disjoint (Set.Ico ((j : ℝ) / 2^n) ((j : ℝ) / 2^n + 1 / 2^n))
+             (Set.Ico ((k : ℝ) / 2^n) ((k : ℝ) / 2^n + 1 / 2^n)) := by
+  have hpow : (0 : ℝ) < 2 ^ n := by positivity
+  rw [Set.disjoint_left]
+  rintro t ⟨h1, h2⟩ ⟨h3, h4⟩
+  apply h
+  have hjk : (j : ℝ) < (k : ℝ) + 1 := by
+    have h5 : (j : ℝ) / 2^n < ((k : ℝ) + 1) / 2^n := by
+      have := lt_of_le_of_lt h1 h4
+      rw [show ((k : ℝ) + 1) / 2^n = (k : ℝ) / 2^n + 1 / 2^n by ring]
+      exact this
+    have h6 := mul_lt_mul_of_pos_right h5 hpow
+    field_simp at h6
+    linarith
+  have hkj : (k : ℝ) < (j : ℝ) + 1 := by
+    have h5 : (k : ℝ) / 2^n < ((j : ℝ) + 1) / 2^n := by
+      have := lt_of_le_of_lt h3 h2
+      rw [show ((j : ℝ) + 1) / 2^n = (j : ℝ) / 2^n + 1 / 2^n by ring]
+      exact this
+    have h6 := mul_lt_mul_of_pos_right h5 hpow
+    field_simp at h6
+    linarith
+  have hjk' : j < k + 1 := by exact_mod_cast hjk
+  have hkj' : k < j + 1 := by exact_mod_cast hkj
+  omega
+
 end TieBrick
 
 
@@ -2735,3 +2797,5 @@ assert_no_sorry PhysProof.RMKSpectral.specProj_iUnion_disjoint
 assert_no_sorry PhysProof.RMKSpectral.borelSpectralProj
 assert_no_sorry PhysProof.RMKSpectral.spectralBorelPVM
 assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_symbol
+assert_no_sorry PhysProof.RMKSpectral.norm_T_sq_eq_integral
+assert_no_sorry PhysProof.RMKSpectral.dyadic_cell_disjoint
