@@ -82,6 +82,23 @@ and open hand-built report modals (no longer `renderMetricReport` specs):
   `/axiom-simulator` link. Data-source note: push-dashboard ships the list as
   `intelligence.axioms` (+ `axiom_stats`); a read of `axiom_stratification`
   alone never renders — that bug kept the pill invisible until s724.
+- **honesty** (s740 expansion) — `N/M detectors`, still a `renderMetricReport`
+  spec, but now an explanatory panel rather than a status line. Main column:
+  the **two-sided ledger** (a 2×2 of planted-fraud/clean-decoy × flagged/silent,
+  built by `hstConfusion` + `hstMatrixHtml`; the two off-diagonal cells are
+  must-be-zero and render dashed), the four-step **run pipeline**
+  (`hstFlowHtml`), the severity-pin explanation, and a **per-detector ledger**
+  (`hstLedgerHtml`) giving each detector's question, a one-line Lean sample of
+  the fraud, why that shape is fraud, and a `<details>` fold with the exact
+  pinned fixture names. Significance column adds the **trust stack**
+  (`hstStackHtml`) and a "what a green light does not mean" limits box. Static
+  per-detector prose lives in `HST_META` (keyed by the `detector` name in
+  `.honesty-self-test.json`); **every count is derived from the live JSON** —
+  keep it that way. `hstConfusion` treats a case with zero `expected_negative`
+  as one-sided and reports it outside the matrix (today: `trust-factor`, which
+  pins four exact scores instead of a name set). Styles are the `.hst-*` block
+  at the end of `styles/base.js` — HTML/CSS, not SVG, so the panel reflows on a
+  phone instead of scaling its type below the legibility floor.
 
 **Intelligence links** (pill buttons in the extra stats area):
 
