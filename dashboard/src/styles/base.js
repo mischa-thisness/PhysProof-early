@@ -1471,11 +1471,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .vz-updown { grid-template-columns: 1fr; }
   .vz-uparrow { transform: rotate(90deg); justify-self: center; }
 }
-/* Honesty self-test modal (session 740) — the two-sided ledger, the run
-   pipeline, the trust stack and the per-detector corpus ledger. Laid out in
-   HTML/CSS rather than SVG on purpose: the report modal collapses to one
-   column under 760px, and a scaled-down SVG would drop its type below the
-   legibility floor exactly where it is hardest to read. */
+/* Honesty self-test + rigor-suite modals (session 740) — the two-sided ledger,
+   the run pipeline, the trust stack, the gap table, the severity ladder and the
+   per-detector ledgers. The .hst-* block is SHARED by both modals (led / bar /
+   chip / code / why / det / cap / limits); .rg-* adds only what the rigor panel
+   needs on top. Laid out in HTML/CSS rather than SVG on purpose: the report
+   modal collapses to one column under 760px, and a scaled-down SVG would drop
+   its type below the legibility floor exactly where it is hardest to read. */
 .hst-h { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text2); margin: 20px 0 9px; }
 .hst-cap { font-size: 9.5px; color: var(--text3); line-height: 1.6; margin-top: 8px; max-width: 78ch; }
 .hst-cap strong { color: var(--text2); }
@@ -1533,11 +1535,30 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hst-det > summary code { color: var(--text3); }
 .hst-fix { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 .hst-fix span { font-size: 9px; border: 1px solid; border-radius: 3px; padding: 1px 6px; line-height: 1.6; }
+.rg-gap { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 2px; }
+.rg-gap th { text-align: left; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); font-weight: 700; padding: 0 10px 6px 0; border-bottom: 1px solid var(--border); }
+.rg-gap th em { font-style: normal; color: var(--text2); }
+.rg-gap td { padding: 7px 10px 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent); line-height: 1.5; vertical-align: top; }
+.rg-gap td:first-child { color: var(--text); width: 44%; }
+.rg-gap td:last-child { color: var(--text3); padding-right: 0; }
+.rg-gap tr:last-child td { border-bottom: none; }
+.rg-gap code { color: var(--green); }
+.rg-cut { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 8.5px; color: var(--text3); letter-spacing: 0.04em; }
+.rg-cut-mark { color: var(--amber); white-space: nowrap; overflow: visible; text-align: right; flex: none; }
+.rg-cut-rest { flex: 1; text-align: right; }
+.rg-terms { display: grid; gap: 4px; margin-top: 8px; }
+.rg-term { display: grid; grid-template-columns: minmax(120px, 30%) minmax(0, 1fr) auto; gap: 9px; align-items: center; font-size: 9.5px; color: var(--text3); }
+.rg-term-l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-term-n { font-variant-numeric: tabular-nums; color: var(--text2); }
 @media (max-width: 760px) {
   .hst-flow { grid-template-columns: 1fr; }
   .hst-cm { grid-template-columns: minmax(56px, auto) minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
   .hst-cm-n { font-size: 18px; }
   .hst-cm-cell { padding: 9px 5px 8px; }
   .hst-led-cnt { margin-left: 0; }
+  .rg-gap td:first-child { width: 48%; padding-right: 14px; }
+  .rg-gap th:first-child { padding-right: 14px; }
+  .rg-cut-rest { display: none; }
+  .rg-term { grid-template-columns: minmax(90px, 42%) minmax(0, 1fr) auto; gap: 6px; }
 }
 `;

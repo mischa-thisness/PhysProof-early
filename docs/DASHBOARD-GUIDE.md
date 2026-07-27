@@ -100,6 +100,25 @@ and open hand-built report modals (no longer `renderMetricReport` specs):
   at the end of `styles/base.js` — HTML/CSS, not SVG, so the panel reflows on a
   phone instead of scaling its type below the legibility floor.
 
+- **rigor** (s740 expansion) — `N actionable / 9 detectors`, the honesty pill's
+  complement: that gate asks whether the fraud detectors still work, this one
+  asks what they were never able to see. Main column: the **gap table**
+  (`rgGapTableHtml` — nine blind spots against why a check on proof *form*
+  cannot see them, one row per detector), the **severity ladder**
+  (`rgLadderHtml`) with the actionable cut marked, which is the whole argument
+  for why the headline reads 153 and not 588, and a **per-detector ledger**
+  (`rgLedgerHtml`) carrying each detector's question, a finding it actually
+  returned, a shared-scale severity bar, and a `<details>` fold with that
+  detector's own known weaknesses plus its gate status. Native-scale detectors
+  (`scale:"native"`) get `rgNativeHtml` — a labelled term distribution — instead
+  of a fabricated zero. Significance column adds the closed phantom-index case,
+  the deliberate no-gate policy, and a limits box led by "every detector was
+  audited adversarially and every one came back SHIP_WITH_FIXES". Static prose
+  lives in `RG_META` (keyed by detector `key`); counts are live.
+  **push-dashboard ships `scope`, `selftests` and `caveat` as of s740** — the
+  panel degrades cleanly without them (files-scanned shows `—`, the per-detector
+  self-test line is omitted), so an older KV payload still renders.
+
 **Intelligence links** (pill buttons in the extra stats area):
 
 | Button | Modal | Data source |

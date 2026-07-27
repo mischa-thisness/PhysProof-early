@@ -3999,6 +3999,218 @@ function hstLedgerHtml(cases) {
   return h;
 }
 
+// =====================================================================
+// Rigor-suite visuals (session 740).
+//
+// Sibling of the honesty self-test block above, and its complement: that
+// gate asks whether the fraud detectors still work, this suite asks what
+// they were never able to see. The honest-count framework audits proof
+// FORM; a declaration can be genuine, non-vacuous, non-conditional and
+// axiom-free while comparing a temperature to an energy, resting on a
+// bound no measurement could violate, or never reaching the kernel at all.
+//
+// Reuses the .hst-* style block (shared by both modals).
+
+// Static per-detector prose. Keyed by the detector key in .rigor-suite.json.
+// Counts are read live from the JSON; only the explanation of what is being
+// counted, the worked example, and the detector's own known weaknesses live
+// here. The caveat field is deliberately the least flattering one: every
+// was adversarially audited at introduction and every one came back
+// SHIP_WITH_FIXES, so a panel that omitted the residuals would be the exact
+// failure this suite exists to catch.
+var RG_META = {
+  'dimensional-homogeneity': {
+    short: 'units homogeneous?',
+    blind: 'A theorem comparing a temperature to an energy.',
+    missed: 'Both are <code>&#8477;</code>. It typechecks, and the proof form is genuine.',
+    example: '<code>nb_critical_temp</code> (9.25&nbsp;K) and <code>cmb_temperature</code> (2.7255&nbsp;K) are both tagged <code>Dimension.dimensionless</code>, each excused in source as &ldquo;temperature in K, not in our dimension system&rdquo; &mdash; but <code>Dimension.temperature_</code> is defined at <code>Units.lean:274</code>, so the excuse is a false claim about the codebase. The subtler case is the Hubble-tension pair: both operands are T&#8315;&#185; and both are mis-tagged the same way, so a homogeneity check <em>cannot</em> catch it. Only the tag audit can.',
+    caveat: 'The detector silently skipped <code>Dimension.dimensionless</code> &mdash; the tag on 179 of 257 measurements &mdash; because its tuple regex required a single line. Found and fixed during the adversarial audit; the docstring&rsquo;s &ldquo;20 named dimensions&rdquo; should read 21.',
+    gate: 'available, not wired'
+  },
+  'measurement-hygiene': {
+    short: 'metrologically coherent?',
+    blind: 'A measurement quoting more digits than its error bar supports.',
+    missed: 'The numbers are opaque data, not proof structure.',
+    example: '<code>proton_charge_radius</code> stores 0.84075&nbsp;fm with <code>uncertainty := 640/100000</code>. CODATA&rsquo;s concise form is 0.84075(64) &mdash; the error bar should be 0.00064, ten times smaller. Separately, 42 records carry <code>uncertainty := 0</code>; only seven constants have been exact since the 2019 SI redefinition, and a 1400&nbsp;km entanglement distance with a real <em>Science</em> DOI is not one of them.',
+    caveat: 'The two criticals are real data defects rather than detector noise &mdash; which is precisely why this one is not gated yet. Fix the data, then wire the gate.',
+    gate: 'available, not wired'
+  },
+  'empirical-slack': {
+    short: 'how much room to fail?',
+    blind: 'A consistency proof whose bound is eleven orders of magnitude too wide.',
+    missed: '<code>M &#8838; B</code> is a real theorem. It simply could never have failed.',
+    example: '<code>gwSpeedTest_consistent</code> checks GW170817&rsquo;s v<sub>GW</sub>/c = 1 &plusmn; 3&times;10&#8315;&#185;&#8309; &mdash; among the tightest measurements in physics &mdash; against a bound of &plusmn;10&#8315;&#179;. <strong>Approach margin 11.22 decades:</strong> the measurement would have had to be wrong by a factor of 10&#185;&#185; relative to its own error bar for the theorem to break. Sharper still, <code>hom_1987_within_observation_window</code> uses a bound that is <em>exactly</em> the measurement&rsquo;s own &plusmn;&sigma; window &mdash; the theorem is M&nbsp;&#8838;&nbsp;M, margin exactly zero. 23 such self-banded claims exist.',
+    caveat: 'It first reported 70 findings; the real number is 42 &mdash; 28 rows came from a dead de-duplication path. Any text quoting 70 is wrong. The corpus is <em>not</em> uniformly weak, and saying so is part of the honest reading: the distribution above is the deliverable, because it turns &ldquo;our benchmarks are validated&rdquo; into a number instead of a mood.',
+    gate: 'advisory only'
+  },
+  'unfalsifiable-prediction': {
+    short: 'could anything violate it?',
+    blind: 'A prediction whose falsifier has no reachable violator.',
+    missed: '<code>falsify</code> is a genuine modus-tollens theorem.',
+    example: 'Runs over 195 <code>TestablePrediction</code> instances and asks whether any experimental outcome could actually fire the falsifier. A falsifier no measurement can reach leaves the prediction unfalsifiable in Popper&rsquo;s sense while remaining a perfectly good theorem &mdash; which is the whole point: <a href="/glossary#falsifier" target="_blank">the falsifier is the load-bearing half</a> of a <a href="/validation-as-proof" target="_blank">validation-as-proof</a> node, and an unreachable one quietly removes it.',
+    caveat: 'Red today by design. The informational tier is much larger than the actionable one, so read it as a ranked list of predictions whose falsifiers deserve a second look, not as a defect count.',
+    gate: 'available, not wired'
+  },
+  'construction-tautology': {
+    short: 'proved, or stipulated?',
+    blind: 'A correspondence that was stipulated, then closed by <code>rfl</code>.',
+    missed: '<code>rfl</code> is a real proof &mdash; of a definitional identity.',
+    example: '<code>bianchi_identity_bundle</code> proves D<sub>&omega;</sub>F<sub>&omega;</sub> = 0, and its docstring gives the real physics argument. The actual proof is <code>rfl</code>, because <code>covariantExteriorDerivative</code> twenty lines above returns zero unconditionally. The placeholder <em>is</em> disclosed in a code comment; the docstring nonetheless reads as though the argument were formalized &mdash; disclosed placeholder plus undisclosed docstring is its own category. Sharpest of all: <code>total_proved_count : totalProved = 5 := by rfl</code>, the project&rsquo;s own progress metric, is 5 because <code>.proved</code> is written five times in one file.',
+    caveat: '48&thinsp;% of the findings are already <em>disclosed</em> &mdash; that is the project&rsquo;s honest idiom working, not a defect, and the actionable half is the undisclosed remainder. Its top HIGH findings were also 3-of-5 false positives (<code>native_decide</code> over an exhaustive local computation is a real computation, not a stipulation); a new opaque-computation class de-escalated those, HIGH 37&nbsp;&rarr;&nbsp;24. It overlaps <code>kernel-trust</code> on 21 findings &mdash; both see <code>native_decide</code>.',
+    gate: 'advisory only'
+  },
+  'kernel-trust': {
+    short: 'machine- or kernel-checked?',
+    blind: 'A result closed by <code>native_decide</code>, which never reaches the kernel.',
+    missed: 'Zero sorrys, zero project axioms &mdash; and yet not kernel-checked.',
+    example: '<code>native_decide</code> discharges a goal by running the <strong>compiled</strong> evaluator, adding <code>Lean.ofReduceBool</code>: a trust assumption on the Lean compiler and the CPU, strictly outside the kernel. 104 sites live under <code>PhysProof/</code>. The project already discloses this for <code>it_from_bit</code>. What is disclosed <em>nowhere</em> is the second link &mdash; <code>attribute [implemented_by bfRunImplFast] bfRun</code>. Every <code>native_decide</code> in the ItFromBit subtree (94 sites, ~90&thinsp;% of the corpus total) evaluates a hand-written ByteArray reimplementation, <strong>not</strong> the interpreter the theorems are about. <code>@[implemented_by]</code> carries no proof obligation &mdash; <code>@[csimp]</code> would have &mdash; and no theorem anywhere establishes that the two agree.',
+    caveat: 'All 32 spot-checked sites were real escapes, so the census layer has no false positives; only 11 findings were fully correct <em>as reported</em> &mdash; the rest differ in attribution or severity, not in existence. Module split: 76.5&thinsp;% kernel-pure, 4.7&thinsp;% directly compiler-trusted, 18.8&thinsp;% transitively.',
+    gate: 'available, not wired'
+  },
+  'conjunct-independence': {
+    short: 'has the arity been earned?',
+    blind: 'A &ldquo;four-condition&rdquo; predicate whose four conditions are not independent.',
+    missed: 'Each conjunct is separately proved.',
+    example: 'A predicate advertising four conditions has earned that arity only if some model satisfies three and fails the fourth; otherwise the headline count is decoration. Of 67 predicates with n&nbsp;&ge;&nbsp;3, exactly <strong>one</strong> has earned it &mdash; and it is <code>IsAware</code> (<a href="/glossary#awareness" target="_blank">Awareness/Core.lean:249</a>), where all four conjuncts carry an all-but-one countermodel in <code>Independence.lean</code>. Unflatteringly, its own siblings do not: <code>IsAwareRich</code> and <code>IsAwareEmpirical</code> come back <em>negation-only</em> or <em>none</em>, so the rich witness grade has not yet earned the arity the declared one has.',
+    caveat: 'Evidence strength is weak or moderate <em>by design</em>: this detector never asserts dependence, only the absence of a searchable independence witness, so it has no critical or high tier at all. 60 of the 67 are simply unaudited &mdash; a reading list, not an accusation.',
+    gate: 'advisory only'
+  },
+  'orphan-premise': {
+    short: 'can anything supply it?',
+    blind: 'A premise nothing in the corpus can supply.',
+    missed: 'The theorem is proved; it is simply unreachable.',
+    example: '<code>class PolymerType</code> at <code>ClusterExpansion.lean:199</code> has no <code>instance</code> anywhere in the repository, yet eleven theorems &mdash; <code>cluster_expansion_convergence</code> among them &mdash; take it as an instance-implicit premise, so typeclass resolution can never discharge them. <code>hilbertSchmidt_isCompact</code> and <code>born_rule_preserved</code> rest on predicates nothing in the corpus ever exhibits.',
+    caveat: '<strong>The weakest of the nine, and it says so itself.</strong> 5 of 5 spot-checked findings were genuinely zero-producer, but <strong>0 of 5 were actionable</strong> &mdash; &#8707;-shaped predicates that any caller supplies inline. A suppression rule for that class was written and then <em>reverted</em>: it collapsed 58 findings to 14 with <code>unreachable 0</code> and broke the fixture. Over-suppression is worse than documented noise. Treat this one as a ranked reading list, never a gate.',
+    gate: 'advisory only'
+  },
+  'phantom-enforcement': {
+    short: 'does the type constrain?',
+    blind: 'Prose claiming &ldquo;the type system enforces this&rdquo; over a phantom index.',
+    missed: 'The type checks. It just does not constrain anything.',
+    example: '<code>Units.lean</code> defined <code>abbrev Quantity (_d : Dimension) : Type := &#8477;</code>. The index was a phantom, so every dimension was the same type: <code>(e : Quantity energy) + (l : Quantity length_)</code> was <em>accepted</em>, and so was <code>example : Quantity energy := (3 : &#8477;)</code>. Meanwhile <code>PhysicalConstants.lean:68</code> stated that dimensional errors were &ldquo;caught at compile time&rdquo; and &ldquo;all enforced by the type system&rdquo;. Neither sentence was true. <strong>Both are now fixed (s739):</strong> <code>Quantity</code> is a <code>structure</code>, all four probes flip to rejected, and this detector went 2 critical &rarr; 0.',
+    caveat: 'What makes this checkable rather than a matter of taste is the contrast case: <code>GaugeQuotient.lean</code> makes a near-identical claim (&ldquo;an observable that accidentally depends on the gauge choice simply won&rsquo;t typecheck&rdquo;) and that claim is <strong>earned</strong>, because the backing type is a real <code>Quotient</code>. Prose cannot tell the two apart. This detector can.',
+    gate: 'available, not wired'
+  }
+};
+
+var RG_SEV = [
+  { k: 'critical', label: 'critical', color: 'var(--red)' },
+  { k: 'high', label: 'high', color: 'var(--amber)' },
+  { k: 'medium', label: 'medium', color: 'var(--cyan)' },
+  { k: 'low', label: 'low', color: 'var(--purple)' },
+  { k: 'informational', label: 'informational', color: 'var(--text3)' }
+];
+
+// The severity ladder: one proportional bar over all findings, with the
+// actionable cut (critical + high) marked. This is the whole argument for why
+// the headline reads 153 and not 588, made visible in one row.
+function rgLadderHtml(sev, total, actionable) {
+  if (!total) return '';
+  var h = '<div class="hst-bar" style="height:15px;border-radius:5px">';
+  RG_SEV.forEach(function(s) {
+    var n = sev[s.k] || 0;
+    if (!n) return;
+    h += '<span style="width:' + (n / total * 100).toFixed(2) + '%;background:' + s.color + '" title="' + n + ' ' + s.label + '"></span>';
+  });
+  h += '</div>';
+  // The marker spans the actionable share and right-aligns its label, so the
+  // glyph lands on the cut itself rather than at the origin. Overflow is left
+  // visible: on a phone the label is wider than the share and spilling left is
+  // the correct reading, where clipping it to "actionable (1" is not.
+  h += '<div class="rg-cut"><span class="rg-cut-mark" style="width:' + (actionable / total * 100).toFixed(2) + '%">'
+    + 'actionable ' + actionable + ' &#9472;&#9508;</span><span class="rg-cut-rest">' + (total - actionable) + ' below the cut &mdash; read, not fixed</span></div>';
+  h += '<div class="vz-legend">';
+  RG_SEV.forEach(function(s) {
+    h += '<span class="vz-key"><span class="vz-swatch" style="background:' + s.color + '"></span>' + s.label + ' ' + (sev[s.k] || 0) + '</span>';
+  });
+  h += '</div>';
+  return h;
+}
+
+// The gap table: what can go wrong, and why a check on proof form is
+// structurally unable to see it. This is the suite's reason to exist, so it
+// leads the panel rather than sitting in a footnote.
+function rgGapTableHtml(dets) {
+  var h = '<table class="rg-gap"><thead><tr><th>What can go wrong</th><th>Why a check on proof <em>form</em> cannot see it</th></tr></thead><tbody>';
+  (dets || []).forEach(function(d) {
+    var m = RG_META[d.key];
+    if (!m) return;
+    h += '<tr><td>' + m.blind + '</td><td>' + m.missed + '</td></tr>';
+  });
+  return h + '</tbody></table>';
+}
+
+// Native-scale detectors report in their own vocabulary. Rendering a zero for
+// them would be a fabricated number, so the aggregator tags them scale:"native"
+// and they get a labelled distribution instead of a severity bar.
+function rgNativeHtml(nat) {
+  if (!nat || !nat.terms) return '';
+  var keys = Object.keys(nat.terms);
+  var max = 1;
+  keys.forEach(function(k) { if (nat.terms[k] > max) max = nat.terms[k]; });
+  var h = '<div class="rg-terms">';
+  keys.forEach(function(k) {
+    var n = nat.terms[k];
+    h += '<div class="rg-term"><span class="rg-term-l">' + esc(k.replace(/_/g, ' ').toLowerCase()) + '</span>'
+      + '<span class="hst-bar" style="height:6px;margin:0"><span style="width:' + (n / max * 100).toFixed(1) + '%;background:var(--cyan)"></span></span>'
+      + '<span class="rg-term-n">' + n + '</span></div>';
+  });
+  h += '</div>';
+  if (nat.median_approach_margin_decades != null) {
+    h += '<div class="hst-cap">Median approach margin <strong>' + nat.median_approach_margin_decades.toFixed(2) + ' decades</strong> over ' + (nat.scored_claims || '?') + ' scored claims &mdash; the distribution, not the pass count, is the honest headline of a validation suite.</div>';
+  }
+  return h;
+}
+
+// Per-detector ledger. Severity bars share one scale across all rows, so a
+// detector's contribution is legible against the suite rather than only
+// against itself.
+function rgLedgerHtml(dets, selftests) {
+  var rows = (dets || []).slice().sort(function(a, b) {
+    return (b.actionable || 0) - (a.actionable || 0) || (b.total || 0) - (a.total || 0);
+  });
+  var maxTot = 1;
+  rows.forEach(function(d) { if ((d.total || 0) > maxTot) maxTot = d.total || 0; });
+  var h = '';
+  rows.forEach(function(d) {
+    var m = RG_META[d.key] || {};
+    var native = d.scale === 'native';
+    var c = d.counts || {};
+    var famCol = d.family === 'physics' ? 'var(--cyan)' : 'var(--purple)';
+    var actCol = (c.critical ? 'var(--red)' : ((d.actionable || 0) > 0 ? 'var(--amber)' : 'var(--green)'));
+    var st = selftests && Object.prototype.hasOwnProperty.call(selftests, d.key) ? selftests[d.key] : null;
+    h += '<div class="hst-led">';
+    h += '<div class="hst-led-top"><span class="hst-led-name">' + esc(d.label || d.key) + '</span>';
+    h += '<span class="hst-chip" style="border-color:' + famCol + ';color:' + famCol + '">' + esc(d.family || '') + '</span>';
+    h += '<span class="hst-chip" style="border-color:' + actCol + ';color:' + actCol + '">'
+      + (native ? 'own scale' : (d.actionable || 0) + ' actionable') + '</span>';
+    h += '<span class="hst-led-cnt">' + (d.total || 0) + ' findings'
+      + (d.scope && d.scope.value != null ? (' &middot; ' + d.scope.value + ' ' + esc(String(d.scope.metric || '').replace(/_/g, ' '))) : '') + '</span></div>';
+    if (native) {
+      h += '<div class="hst-cap" style="margin-top:6px">Graded on its own scale &mdash; no critical or high tier exists for this detector, so it contributes zero to the headline by construction.</div>';
+    } else {
+      h += '<div class="hst-bar" title="' + (d.total || 0) + ' findings">';
+      RG_SEV.forEach(function(s) {
+        var n = c[s.k] || 0;
+        if (!n) return;
+        h += '<span style="width:' + (n / maxTot * 100).toFixed(2) + '%;background:' + s.color + '"></span>';
+      });
+      h += '</div>';
+    }
+    if (d.asks) h += '<div class="hst-ask">' + esc(d.asks) + '</div>';
+    if (m.example) h += '<div class="hst-why" style="margin-top:6px">' + m.example + '</div>';
+    if (native && d.native) h += rgNativeHtml(d.native);
+    h += '<details class="hst-det"><summary>known weaknesses &amp; gate status &mdash; <code>' + esc(d.script || '') + '</code></summary>';
+    if (m.caveat) h += '<div class="hst-why" style="margin-top:7px">' + m.caveat + '</div>';
+    h += '<div class="hst-cap"><strong>Gate:</strong> ' + esc(m.gate || 'unclassified')
+      + (m.gate === 'advisory only' ? ' &mdash; gating it would punish honest scaffolding.' : ' &mdash; red today by design; wiring it before triage would only teach the team to override the gate.')
+      + (st === null ? '' : (' <strong>Self-test:</strong> its planted-fraud fixture ' + (st ? 'passes' : '<span style="color:var(--red)">FAILS</span>') + '.'))
+      + '</div></details>';
+    h += '</div>';
+  });
+  return h;
+}
+
 function showStatTip(which) {
   // THE WORK (session 577): the former effort / unblocked / stuck chips are three
   // lenses on one set of open targets — route all three to the unified modal,
@@ -4847,6 +5059,16 @@ function showStatTip(which) {
     var rgAccent = rgCrit > 0 ? 'var(--red)' : (rgAct > 0 ? 'var(--amber)' : 'var(--green)');
     var rgDets = rg.detectors || [];
     var rgFam = rg.families || {};
+    var rgTotal = rg.total_findings || 0;
+    var rgSelf = rg.selftests || null;
+    var rgSelfPass = rg.selftests_passed || 0, rgSelfTot = rg.selftests_total || 0;
+    var rgNative = (rg.native_scale_detectors || []).length;
+    var rgSevScaled = rgDets.filter(function(d) { return d.scale !== 'native'; }).length;
+    // Widest denominator any detector reports — the corpus it was run over.
+    var rgScope = 0;
+    rgDets.forEach(function(d) {
+      if (d.scope && d.scope.metric === 'files_scanned' && (d.scope.value || 0) > rgScope) rgScope = d.scope.value;
+    });
     // Drilldown rows: one per detector, most actionable first. Native-scale
     // detectors are shown with their own vocabulary rather than a fabricated
     // zero — the aggregator tags them scale:"native" for exactly this.
@@ -4854,22 +5076,13 @@ function showStatTip(which) {
       return (b.actionable || 0) - (a.actionable || 0) || (b.total || 0) - (a.total || 0);
     }).map(function(d) {
       var native = d.scale === 'native';
-      var sec;
-      if (native && d.native && d.native.terms) {
-        sec = Object.keys(d.native.terms).map(function(k) {
-          return esc(k.replace(/_/g, ' ')) + ' ' + d.native.terms[k];
-        }).join(' &middot; ');
-      } else {
-        var c = d.counts || {};
-        sec = (c.critical || 0) + ' critical &middot; ' + (c.high || 0) + ' high &middot; '
-            + (c.medium || 0) + ' medium &middot; ' + (c.low || 0) + ' low &middot; '
-            + (c.informational || 0) + ' info';
-      }
+      var meta = RG_META[d.key] || {};
+      var c = d.counts || {};
       return {
         tag: native ? 'own scale' : String(d.actionable || 0),
         tagColor: native ? 'var(--text3)' : ((d.counts && d.counts.critical) ? 'var(--red)' : ((d.actionable || 0) > 0 ? 'var(--amber)' : 'var(--green)')),
-        primary: esc(d.label || d.key) + ' &mdash; <span style="color:var(--text3)">' + esc(d.asks || '') + '</span>',
-        secondary: sec + ' &nbsp;&middot;&nbsp; <code>' + esc(d.script || '') + '</code>'
+        primary: esc(d.label || d.key) + ' <span style="color:var(--text3)">&middot; ' + (meta.short || '') + '</span>',
+        secondary: (native ? 'native' : (c.critical || 0) + 'c ' + (c.high || 0) + 'h') + ' &nbsp;&middot;&nbsp; ' + esc(d.family || '')
       };
     });
     renderMetricReport('rigor-modal', {
@@ -4877,21 +5090,60 @@ function showStatTip(which) {
       header: {
         title: 'Rigor Suite',
         valueHtml: rgAct + '<span class="mreport-unit">actionable / ' + (rg.detector_count || 0) + ' detectors</span>',
-        subtitle: 'What the honest-count framework cannot see: units, metrology, empirical discrimination, falsifiability, compiler trust, arity, premise reachability, and type-level claims.',
+        subtitle: 'What the honest-count framework cannot see: units, metrology, empirical discrimination, falsifiability, compiler trust, arity, premise reachability, and type-level claims. <strong>' + rgTotal + '</strong> findings over <strong>' + (rgScope || '?') + '</strong> files &mdash; of which ' + rgAct + ' are actionable and the rest are a reading list.',
         updatedLabel: (rg.generated && typeof relTime === 'function') ? relTime(rg.generated) : ''
       },
-      hook: 'The four honest-count detectors ask <em>is this &ldquo;done&rdquo; declaration really a proof?</em> &mdash; a question about logical <strong>form</strong>. None of them can see a theorem comparing a temperature to an energy (both are <code>&#8477;</code>), a measurement quoting more digits than its error bar supports, a consistency proof whose bound is eleven orders of magnitude too wide to ever fail, or a result closed by <code>native_decide</code>, which never reaches the kernel at all. These nine detectors cover those axes. <strong>' + rgAct + '</strong> findings are currently actionable (critical + high).',
+      hook: 'The honest-count detectors ask <em>is this &ldquo;done&rdquo; declaration really a proof?</em> &mdash; a question about logical <strong>form</strong>. None of them can see a theorem comparing a temperature to an energy (both are <code>&#8477;</code>), a measurement quoting more digits than its error bar supports, a consistency proof whose bound is eleven orders of magnitude too wide to ever fail, or a result closed by <code>native_decide</code>, which never reaches the kernel at all. These nine detectors cover those axes, each with its own planted-fraud fixture' + (rgSelfTot ? (' (<strong>' + rgSelfPass + '/' + rgSelfTot + '</strong> passing)') : '') + '. <strong>' + rgAct + '</strong> findings are currently actionable &mdash; and this panel is as interested in where the detectors are wrong as in what they found.',
       mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }, { label: 'Validation-as-proof', color: 'var(--cyan)' }, { label: 'AWARENESS A3', color: 'var(--green)' }], note: 'Every one of these is a way a declaration can typecheck and still not carry the physics it claims &mdash; the operational content of <a href="/glossary#a3-honest-self-accounting" target="_blank" style="color:var(--green)">condition A3</a> applied to units and data rather than to sorrys.' },
       glance: [
         { valueHtml: String(rgAct), label: 'Actionable', sub: 'critical + high', color: rgAccent },
         { valueHtml: String(rgCrit), label: 'Critical', sub: rgCrit ? 'read these first' : 'none open', color: rgCrit ? 'var(--red)' : 'var(--green)' },
         { valueHtml: (rgFam.physics || 0) + ' / ' + (rgFam.honesty || 0), label: 'Physics / honesty', sub: 'actionable split', color: 'var(--cyan)' },
-        { valueHtml: String(rg.total_findings || 0), label: 'All findings', sub: 'incl. informational', color: 'var(--text2)' }
+        { valueHtml: String(rgTotal), label: 'All findings', sub: 'not a score &mdash; see below', color: 'var(--text2)' },
+        { valueHtml: rgSelfTot ? (rgSelfPass + '/' + rgSelfTot) : '&mdash;', label: 'Self-tests', sub: 'each detector has a fixture', color: (rgSelfTot && rgSelfPass === rgSelfTot) ? 'var(--green)' : 'var(--red)' },
+        { valueHtml: rgScope ? String(rgScope) : '&mdash;', label: 'Files scanned', sub: 'the denominator', color: 'var(--text2)' }
       ],
-      definition: '<p>Nine standalone detectors, run by <code>make rigor</code> and aggregated by <code>scripts/rigor-summary.py</code> into <code>.rigor-suite.json</code>. Four are <strong>physics rigor</strong> &mdash; Lean typechecks everything and checks no physics, so these audit dimensional homogeneity, measurement hygiene, empirical discrimination, and falsifiability. Five are <strong>honesty</strong> axes the existing framework misses &mdash; stipulated-then-<code>rfl</code>&rsquo;d correspondences, compiler-trust escapes, advertised-but-unearned arity, unsuppliable premises, and prose claiming type-level enforcement over a phantom index.</p><p><strong>The headline number is <em>actionable</em>, not total.</strong> Summing findings across nine detectors with different scales produces a figure that moves for the wrong reasons: roughly half of <code>construction-tautology</code>&rsquo;s findings are <em>disclosed</em>, which is the project&rsquo;s honest idiom working as intended, while <code>measurement-hygiene</code>&rsquo;s criticals are real data defects. Two detectors grade on their own scale entirely and are shown with their own vocabulary below rather than a fabricated zero.</p>',
-      significance: '<p>This suite exists because the honest-count framework has a blind spot with a shape: it audits <em>proof structure</em> and is silent about <em>physical content</em>. A declaration can be genuine, non-vacuous, non-conditional, axiom-free, and still compare a length to an energy or rest on a bound no measurement could violate. The sharpest single finding: <code>native_decide</code> discharges a goal through the <strong>compiled evaluator</strong>, adding <code>Lean.ofReduceBool</code> &mdash; a trust assumption on the compiler and the CPU that sits strictly outside the kernel. Sorry-free and axiom-free is not the same as kernel-checked, and this page now reports the difference rather than eliding it.</p><p>Good direction: actionable falling, and the detector count rising. Each new detector is a class of defect the project has taught itself to see &mdash; the same logic under the honesty self-test&rsquo;s growing denominator.</p>',
+      definition: '<p>Nine standalone detectors, run by <code>make rigor</code> and aggregated by <code>scripts/rigor-summary.py</code> into <code>.rigor-suite.json</code>. Four are <strong>physics rigor</strong>: Lean typechecks everything and checks no physics, so these audit dimensional homogeneity, measurement hygiene, empirical discrimination and falsifiability. Five are <strong>honesty</strong> axes the existing framework cannot reach: stipulated-then-<code>rfl</code>&rsquo;d correspondences, compiler-trust escapes, advertised-but-unearned arity, unsuppliable premises, and prose claiming type-level enforcement over a phantom index.</p>'
+        + '<div class="hst-h">The gap these close</div>'
+        + '<p>The <a href="/glossary#honest-count" target="_blank">honest-count framework</a> answers one question extremely well &mdash; <em>is this &ldquo;done&rdquo; declaration really a proof?</em> Every detector in it is a check on logical <strong>form</strong>. Nine things a check on form is structurally unable to see:</p>'
+        + rgGapTableHtml(rgDets)
+        + '<div class="hst-h">Why the headline reads ' + rgAct + ' and not ' + rgTotal + '</div>'
+        + rgLadderHtml(rgSev, rgTotal, rgAct)
+        + '<div class="hst-cap">Summing findings across nine detectors with different scales gives a figure that moves for the wrong reasons: about half of <code>construction-tautology</code>&rsquo;s are <em>disclosed</em> &mdash; the project&rsquo;s honest idiom working as intended &mdash; while <code>measurement-hygiene</code>&rsquo;s two criticals are real data defects in real constants. Adding those together produces a number that is neither. <strong>Actionable = critical + high</strong> is the cut that survives the mixing; everything below it is a ranked reading list. '
+        + (rgNative ? ('And ' + rgNative + ' of the nine grade on their own scale entirely &mdash; they have no critical or high tier by construction, so they contribute exactly zero to the headline and are shown below in their own vocabulary rather than as a fabricated zero. The severity ladder above therefore covers the ' + rgSevScaled + ' severity-scaled detectors.') : '')
+        + '</div>'
+        // The aggregator states this itself; quoting it is stronger than the
+        // dashboard asserting the same thing in its own voice.
+        + (rg.caveat ? '<div class="hst-cap" style="margin-top:6px"><code>.rigor-suite.json</code> says so in its own <code>caveat</code> field: &ldquo;' + esc(rg.caveat) + '&rdquo;</div>' : '')
+        + '<div class="hst-h">The nine detectors</div>'
+        + '<p>Each row gives the question the detector asks, a finding it actually returned &mdash; every one below was opened in the Lean source and read before being written down &mdash; a severity bar on a scale shared across all rows, and behind the fold the detector&rsquo;s own known weaknesses and gate status.</p>'
+        + rgLedgerHtml(rgDets, rgSelf),
+      formula: {
+        display: 'actionable = &#8721;<sub>d</sub> [ critical(d) + high(d) ] &nbsp;&nbsp;over the severity-scaled detectors only',
+        code: 'make rigor           # run all nine, write .rigor-suite.json<br>'
+          + 'make rigor-selftest  # every planted-fraud fixture, positives AND controls<br>'
+          + 'make rigor-gate      # opt-in; red today by design<br><br>'
+          + 'native-scale detectors contribute 0 by construction (no critical/high tier)<br>'
+          + 'total_findings sums heterogeneous detectors and is NOT a quality score'
+      },
+      significance: '<p>A declaration can be genuine, non-vacuous, non-conditional and axiom-free &mdash; and still compare a length to an energy, or rest on a bound no measurement could ever violate. The existing framework would call it clean, because by its own lights it <em>is</em> clean. That is not a bug in the framework; it is the edge of what checking proof form can tell you, and the only fix is a second set of instruments pointed at content.</p>'
+        + '<div class="hst-h">The sharpest thing it found</div>'
+        + '<p><code>native_decide</code> discharges a goal through the <strong>compiled evaluator</strong>, adding <code>Lean.ofReduceBool</code> &mdash; a trust assumption on the Lean compiler and the CPU that sits strictly outside the kernel. Worse, in the ItFromBit subtree it evaluates <code>bfRunImplFast</code>, a hand-written ByteArray reimplementation attached with <code>@[implemented_by]</code>, which carries <em>no</em> proof obligation. The theorems are about <code>bfRun</code>; the machine ran something else, and nothing anywhere proves the two agree. <strong>Sorry-free and axiom-free is not the same as kernel-checked</strong> &mdash; and this page now reports the difference instead of eliding it.</p>'
+        + '<div class="hst-h">One of them has already been closed</div>'
+        + '<p><code>phantom-enforcement</code> found <code>Quantity</code> declared as <code>abbrev … := &#8477;</code>, making every dimension the same type while two sentences of prose claimed the type system caught dimensional errors at compile time. Four <code>lake env lean</code> probes confirmed it, the type became a real <code>structure</code>, and the detector went <strong>2 critical &rarr; 0</strong> with the full library rebuilding clean. The migration also surfaced a call site the original grep had missed. That is the intended lifecycle: detector finds it, a human reads the source, the claim is either earned or rewritten.</p>'
+        + '<div class="hst-h">Nothing here is a gate yet &mdash; and that is deliberate</div>'
+        + '<p>None of the nine are folded into <code>INTEGRITY_CHECKS</code>. <code>make rigor-gate</code> exists, is opt-in, and is <strong>red today by design</strong>. Four are advisory-only forever: gating a ranked reading list would punish honest scaffolding, and a gate the team routinely overrides teaches exactly the wrong reflex. Suppression is per-declaration and human: an in-source comment within four lines above the declaration &mdash; <code>dimensionless-by-design</code>, <code>slack-by-design</code>, <code>tautology-of-construction</code>, <code>compiler-trusted-by-design</code>, and their siblings &mdash; records a <em>verdict</em> rather than silencing a class.</p>'
+        + '<div class="hst-h">What is still wrong with these detectors</div>'
+        + '<div class="hst-limits"><ul>'
+        + '<li><strong>Every one was audited adversarially, and every one came back <em>SHIP_WITH_FIXES</em>.</strong> None came back clean. The residuals are stated here because a detector that oversells is precisely the failure this suite exists to catch &mdash; and each row&rsquo;s fold carries its own.</li>'
+        + '<li><strong>A finding is a reading, not a verdict.</strong> <code>orphan-premise</code> is the honest worst case: 5 of 5 spot-checked findings were genuinely zero-producer, and <strong>0 of 5 were actionable</strong>. A suppression rule for that class was written and then reverted &mdash; it collapsed 58 findings to 14 and broke the fixture.</li>'
+        + '<li><strong>The detectors overlap.</strong> <code>construction-tautology</code> and <code>kernel-trust</code> both see <code>native_decide</code> and share 21 findings, so the suite total double-counts. Another reason the sum is not a score.</li>'
+        + '<li><strong>Counts have been wrong before.</strong> <code>empirical-slack</code> first reported 70 findings against a true 42, from a dead de-duplication path; <code>dimension-lint</code> silently skipped the tag carried by 179 of 257 measurements. Both were caught by audit, not by the detector.</li>'
+        + '<li><strong>Zero findings would not mean zero defects.</strong> These nine cover nine axes that were thought of. The honest reading of a falling number is &ldquo;this class is being handled&rdquo;, never &ldquo;the physics is right&rdquo;.</li>'
+        + '</ul></div>'
+        + '<p><strong>Good direction: actionable falling and the detector count rising.</strong> Each new detector is a class of defect the project has taught itself to see &mdash; the same logic that makes a growing denominator the good news under the <a href="javascript:void(0)" onclick="closeModal(&apos;rigor-modal&apos;); showStatTip(&apos;honesty&apos;)" style="color:var(--green)">honesty self-test</a>. The two panels are complements: that one asks whether the fraud detectors still work, this one asks what they were never able to see.</p>',
       drilldown: {
-        title: 'Per-detector findings',
+        title: 'Detectors by actionable findings',
         rows: rgRows,
         emptyMsg: 'No detector reports on disk &mdash; run <code>make rigor</code>.'
       },

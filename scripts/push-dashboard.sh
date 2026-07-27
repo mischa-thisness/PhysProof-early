@@ -574,11 +574,20 @@ if os.path.isfile('.rigor-suite.json'):
         'families': rs.get('families', {}),
         'selftests_passed': rs.get('selftests_passed'),
         'selftests_total': rs.get('selftests_total'),
+        # Per-detector self-test map + the aggregator's own caveat: the modal
+        # states "each detector is itself validated" and "total_findings is not
+        # a score", and both claims should be sourced from the file rather than
+        # retyped in the dashboard (session 740).
+        'selftests': rs.get('selftests', {}),
+        'caveat': rs.get('caveat'),
         'native_scale_detectors': rs.get('native_scale_detectors', []),
         'detectors': [
+            # `scope` carries each detector's denominator (files scanned,
+            # claims parsed) — without it the modal can show findings but not
+            # what they were found over.
             {k: d.get(k) for k in ('key', 'label', 'family', 'asks', 'script',
                                    'scale', 'counts', 'total', 'actionable',
-                                   'native', 'present')}
+                                   'native', 'present', 'scope')}
             for d in rs.get('detectors', [])
         ],
     }
