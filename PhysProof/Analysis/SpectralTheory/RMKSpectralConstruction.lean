@@ -1154,6 +1154,80 @@ theorem inner_cfc_mul_split (f g : ℝ → ℝ) (hf : ContinuousOn f (spectrum �
   rw [T.cfcApply_mul f g hf hg, ContinuousLinearMap.mul_apply,
     (T.cfcApply f).self_adjoint]
 
+/-! ### §10.1 — The three Stage-1c bricks (session 740)
+
+Multiplicativity `E(S ∩ U) = E(S)E(U)` is what the remaining `BorelPVM`
+fields hang on, and it decomposes cleanly once the §10 bridge is in hand:
+
+* idempotence `E(S)² = E(S)` follows (for a self-adjoint operator, by
+  polarization) from `‖E(S)x‖² = ⟨x, E(S)x⟩ = μ_x(S)`;
+* `‖v‖² = μ_v(ℝ)` is already proved (`diagMeasure_univ`), so the target is
+  the **density law** `μ_{E(S)x} = 1_S · μ_x`;
+* that law has a *continuous-grade ancestor* — `μ_{f(T)x} = f² · μ_x` —
+  which needs no monotone class at all, because
+  `re⟨f(T)x, g(T)f(T)x⟩ = re⟨x, (f·g·f)(T)x⟩` is `cfc_mul` twice plus
+  self-adjointness.
+
+The three theorems below are that ancestor. What remains for Stage 1c is
+exactly one step: pass from a continuous symbol `f` to an indicator `1_S`
+— where `f · f = f`, which is why the `f²` in the density law becomes the
+plain `1_S` the projection needs — by a monotone-class / π-λ argument. -/
+
+/-- **Composition law at continuous grade**: multiplying the test symbol on
+the left is the same as moving `f(T)` onto the left state. Immediate from
+the §10 bridge plus `inner_cfc_mul_split`. -/
+theorem formIntegral_mul (f g : C_c(ℝ, ℝ)) (x y : H) :
+    formIntegral T (f * g) x y =
+      formIntegral T g ((T.cfcApply ⇑f).toClm x) y := by
+  have hfg : (⇑(f * g) : ℝ → ℝ) = fun t => f t * g t := by ext t; simp
+  rw [formIntegral_eq_inner, formIntegral_eq_inner, hfg]
+  exact inner_cfc_mul_split T ⇑f ⇑g f.continuous.continuousOn
+    g.continuous.continuousOn x y
+
+/-- **Density law at continuous grade** — `μ_{f(T)x} = f² · μ_x`, stated
+against a test symbol so that no `withDensity` finiteness side condition is
+needed. The proof is `cfc_mul` twice and self-adjointness: the sandwich
+`re⟨f(T)x, g(T) f(T)x⟩` rearranges to `re⟨x, (f · g · f)(T) x⟩`, and
+`f · g · f = f² · g` pointwise. -/
+theorem diagMeasure_integral_cfc (f : C(ℝ, ℝ)) (g : C_c(ℝ, ℝ)) (x : H) :
+    ∫ t, g t ∂(diagMeasure T ((T.cfcApply ⇑f).toClm x)) =
+      ∫ t, ((f * f) • g) t ∂(diagMeasure T x) := by
+  rw [diagMeasure_integral, diagMeasure_integral]
+  have hcong : (T.cfcApply ⇑((f * f) • g)).toClm
+      = (T.cfcApply (fun t => f t * (g t * f t))).toClm := by
+    refine T.cfcApply_congr (fun t _ => ?_)
+    have hst : ((f * f) • g) t = (f t * f t) * g t := by simp
+    rw [hst]; ring
+  rw [hcong,
+    T.cfcApply_mul ⇑f (fun t => g t * f t) f.continuous.continuousOn
+      ((g.continuous.mul f.continuous).continuousOn),
+    T.cfcApply_mul (fun t => g t) (fun t => f t) g.continuous.continuousOn
+      f.continuous.continuousOn]
+  simp only [ContinuousLinearMap.mul_apply]
+  rw [← (T.cfcApply ⇑f).self_adjoint]
+
+/-- **The isometry identity** `‖f(T)x‖² = ∫ f² dμ_x` — written with the
+`cutoff`, which is `≡ 1` on the support of `μ_x`, so no integrability side
+condition is needed either.
+
+This is the brick the rest of Stage 1c turns on. Its indicator
+specialization — at `f = 1_S`, where `f · f = f` — reads
+`‖E(S)x‖² = μ_x(S) = ⟨x, E(S)x⟩`, which for a self-adjoint operator is
+exactly idempotence `E(S)² = E(S)`, hence that `specProj` genuinely lands in
+`OrthogonalProjection`. The one missing step is the passage from continuous
+symbols to indicators. -/
+theorem norm_cfcApply_sq_eq_integral [Nontrivial H] (f : C(ℝ, ℝ)) (x : H) :
+    ‖(T.cfcApply ⇑f).toClm x‖ * ‖(T.cfcApply ⇑f).toClm x‖ =
+      ∫ t, ((f * f) • cutoff T) t ∂(diagMeasure T x) := by
+  have hnorm : ∀ v : H, ∫ t, (cutoff T) t ∂(diagMeasure T v) = ‖v‖ * ‖v‖ := by
+    intro v
+    rw [diagMeasure_integral, cutoff_cfcApply_toClm]
+    simp only [ContinuousLinearMap.one_apply]
+    rw [show Complex.re (@inner ℂ H _ v v) = RCLike.re (@inner ℂ H _ v v) from rfl,
+      inner_self_eq_norm_mul_norm]
+  rw [← hnorm ((T.cfcApply ⇑f).toClm x)]
+  exact diagMeasure_integral_cfc T f (cutoff T) x
+
 end Bridge
 
 
@@ -1281,3 +1355,8 @@ assert_no_sorry PhysProof.RMKSpectral.specProj_norm_le
 assert_no_sorry PhysProof.RMKSpectral.specProj_empty
 assert_no_sorry PhysProof.RMKSpectral.specProj_univ
 assert_no_sorry PhysProof.RMKSpectral.specProj_union_disjoint
+assert_no_sorry PhysProof.RMKSpectral.formIntegral_eq_inner
+assert_no_sorry PhysProof.RMKSpectral.inner_cfc_mul_split
+assert_no_sorry PhysProof.RMKSpectral.formIntegral_mul
+assert_no_sorry PhysProof.RMKSpectral.diagMeasure_integral_cfc
+assert_no_sorry PhysProof.RMKSpectral.norm_cfcApply_sq_eq_integral
