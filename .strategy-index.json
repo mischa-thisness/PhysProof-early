@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T08:28:53.859313",
+  "generated": "2026-07-27T09:16:06.916467",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -27224,6 +27224,99 @@
       "session": 738,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 developing in a 1.5-second scratch loop.** `PhysProof/Scratch739.lean`",
+      "session": 739,
+      "heading": "What worked",
+      "sorry_refs": [
+        "PhysProof/Scratch739.lean"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 probing the API shape before writing the mathematics.** The first",
+      "session": 739,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 guessing Mathlib names from memory.** Three of the session's",
+      "session": 739,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 `refine LinearMap.mkContinuous_norm_le _ ?_ _`.** Unification",
+      "session": 739,
+      "heading": "What worked",
+      "sorry_refs": [
+        "refine LinearMap.mkContinuous_norm_le _ ?_ _"
+      ]
+    },
+    {
+      "description": "**Rejected \u2014 proving Cauchy\u2013Schwarz for the form.** The classical route to",
+      "session": 739,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**One real kernel, read twice.** The imaginary leg of a complex polarization",
+      "session": 739,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Conjugate symmetry from unimodular invariance.** `B_S(y,x) = conj B_S(x,y)`",
+      "session": 739,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "B_S(y,x) = conj B_S(x,y)"
+      ]
+    },
+    {
+      "description": "**The homogeneity ladder IS the doubling identity, so Jordan\u2013von Neumann",
+      "session": 739,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A detector's verdict can be right and its diagnosis wrong.** The all-sets",
+      "session": 739,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. The restriction that looked like a limitation produced the better theorem.**",
+      "session": 739,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. `Iff.rfl` as an audit instrument.** `hasMassGap_param_decorative` says that",
+      "session": 739,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Iff.rfl",
+        "hasMassGap_param_decorative"
+      ]
+    },
+    {
+      "description": "**3. Rigidity is about unification; it is not about information.**",
+      "session": 739,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. Docstrings can make claims the type does not.**",
+      "session": 739,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**5. Concurrency discipline held, and cost something real.** A second instance",
+      "session": 739,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31552,6 +31645,31 @@
       "type": "discovery",
       "context": "tao_icm_compiled",
       "description": "Compiling Tao's ICM 2026 lecture surfaced a structural finding the talk does not state: the Working Hypothesis supplies the ANTECEDENT of the proof-indigestion argument, never the implication. indigestion_under_WH genuinely consumes the hypothesis (it produces the time at which a stage becomes over-"
+    },
+    {
+      "type": "strategy",
+      "context": "session_739",
+      "description": "session 739: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage1",
+      "description": "Objective s739: Stage 1 session 2 of the spectral general-case program \u2014 lift the s738 diagonal-measure engine (mu_v via Riesz-Markov) to the full complex form B_S(x,y) by polarization, then to E(S) via Lax-Milgram, then projection + multiplicativity + sigma-additivity, delivering boundedBorelPVM at"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage1",
+      "description": "\u00a78 land-time re-verification PASSED (2nd consecutive): 11-row axiom table exact by NAME (all 11 present, visibility unchanged \u2014 8 private / 3 public); Mathlib rev 0c154d67 unmoved; spectral_theorem zero-live-consumer HOLDS (every hit is a docstring, the audit file's own positive-control pins, or Mat"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage1",
+      "description": "\u00a710 bridge LANDED: \u222bf d\u03bc_{x,y} = \u27e8x,f(T)y\u27e9 \u2014 proved WITHOUT ever forming \u03bc_{x,y} as a complex measure. The four positive RMK measures carry it, so the statement has no measurability side conditions and no signed/complex measure theory at all; it is an equality of two numbers per test symbol. Paired "
+    },
+    {
+      "type": "pattern",
+      "context": "detector_design",
+      "description": "Reusable: A DETECTOR'S VERDICT CAN BE RIGHT AND ITS DIAGNOSIS WRONG. The all-sets lint correctly flagged SpectralMeasure \u2014 but for the inherited set-quantification, when the binding defect at that site is a decorative type parameter. Acting on the flag as stated (migrate to BorelPVM) would have fixe"
     }
   ],
   "effectiveness": [
@@ -36778,10 +36896,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3729,
+    "journal_insights": 3743,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 107,
+    "activity_events": 112,
     "effectiveness_scored": 341
   },
   "by_module": {
