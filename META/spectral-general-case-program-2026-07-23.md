@@ -323,3 +323,52 @@ prop expired; fresh proposal needed if wanted); Stone bijection retirement
 decomposition (optional corollary road); unilateral deletion of
 `spectral_theorem_axiom` (deprecation = level-2 proposal; Mischa decides
 deletions).
+
+## 10. Stage-1c execution log + the Dynkin design resolution (s739-s742)
+
+Appended at land time, per the bank's own rot rule. Stage 1 actuals:
+
+| session | LOC | what landed |
+|---|---:|---|
+| s738 | 503 | §1-§5 diagonal RMK engine |
+| s739 | 545 | §6-§10 form, operator `specProj`, `E(∅)=0`, `E(ℝ)=I`, the bridge |
+| s740 | 470 | §10.1-§10.5 density law → **`E([c,a])² = E([c,a])`** |
+| s741 | 213 | §10.6 **`E(S∩U) = E(S)E(U)`**, §10.7 λ-system ingredients |
+| **total** | **1,731** | vs §6 pricing (i) 1,200-1,800 / (ii) 700-1,100 → tracks **(i)** |
+
+The §6 judgment rule is answered for the mathematical-kind stage: actuals
+track the all-new column, not the archaeology column. Stage 0 (interface
+kind) also tracked (i) at 819 LOC, which **refutes** the bank's own
+"interface stages track (ii)" expectation. The pre-registered risk term
+(RMK API shape) never fired across four sessions.
+
+### The Dynkin design resolution (s742 recon, before building)
+
+`s741`'s journal flagged an open question: does the good-set predicate need
+`U` fixed measurable? **Answer: two-stage — and for a reason the question
+did not anticipate.**
+
+The natural phrasing `P S := ⟨E(S)x, E(U)y⟩ = ⟨x, E(S∩U)y⟩` is **circular**
+at the λ-system step: σ-additivity of `S ↦ ⟨E(S)x, z⟩` is σ-additivity of
+the projections in the *strong* topology, which is itself still open and
+scheduled *after* multiplicativity.
+
+The phrasing that works routes everything through the form:
+
+    P S := ∀ x y, spectralForm T (S ∩ U) x y = ⟨x, (E(S) ∘ E(U)) y⟩
+
+* RHS `= spectralForm T S x (E(U)y)` — σ-additive in `S` by §10.7's
+  `polarRe_iUnion`; complement by `specProj_compl`.
+* LHS σ-additive because `(⋃ fᵢ) ∩ U = ⋃ (fᵢ ∩ U)` and the family stays
+  disjoint; complement because `U = (S∩U) ⊔ (Sᶜ∩U)`.
+
+So both λ-conditions use **only** what §10.7 already proved, and no
+forward dependency on strong σ-additivity is incurred. Stage A extends in
+`S` with `U` an interval; Stage B extends in `U` with `S` now arbitrary
+measurable.
+
+Mathlib supplies the rest: `borel_eq_generateFrom_Icc ℝ` and
+`isPiSystem_Icc`, whose set-description `{S | ∃ l u, l ≤ u ∧ Icc l u = S}`
+matches §10.3's base case verbatim.
+
+**Estimate: 300-400 LOC across the two stages.** Not built as of s742.
