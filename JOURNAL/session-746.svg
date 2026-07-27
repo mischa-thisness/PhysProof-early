@@ -1,0 +1,117 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 24, 216, 14, "Session 746 - The dyadic tie")
+  (40, 46, 341, 10, "|S_n x - Tx|^2 = int (s_n - t)^2 dmu_x - exact, then one step")
+  (766, 20, 66, 10, "PROVED")
+  (40, 62, 198, 10, "s_n (staircase) against t (the value)")
+  (300, 66, 45, 9, "gap <= 2^-n")
+  (645, 62, 165, 10, "three terms, one measure")
+  (645, 84, 149, 10, "|S_n x|^2 = int s_n^2 dmu_x")
+  (645, 104, 176, 10, "-2 re<S_n x,Tx> = -2 int s_n t dmu_x")
+  (645, 124, 149, 10, "+ |Tx|^2 = + int t^2 dmu_x")
+  (645, 156, 132, 11, "= int (s_n - t)^2 dmu_x")
+  (645, 178, 178, 9, "exact - no hypothesis on n")
+  (88, 140, 6, 9, "0")
+  (148, 140, 6, 9, "0")
+  (208, 140, 6, 9, "0")
+  (268, 140, 6, 9, "0")
+  (328, 140, 6, 9, "1")
+  (388, 140, 6, 9, "0")
+  (448, 140, 6, 9, "0")
+  (508, 140, 6, 9, "0")
+  (568, 140, 6, 9, "0")
+  (40, 158, 407, 10, "mu_x lives on a compact ball - the grid runs out of work")
+  (95, 190, 40, 9, "mu_x = 0")
+  (530, 190, 40, 9, "mu_x = 0")
+  (40, 214, 561, 11, "Every projection answers one yes/no question about the value")
+  (40, 252, 380, 11, "|S_n x - Tx| <= 2^-n |x| once n > |T|+1 - Stage 1 closes")
+  (450, 252, 227, 10, "RMKSpectralConstruction.lean:3384")
+  (40, 292, 361, 9, "session 746 - axioms {propext, Classical.choice, Quot.sound}")
+-->
+  <defs>
+    <linearGradient id="carrier" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#4f8ef7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#4f8ef7" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="dead" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#7f90ad" stroke-width="1" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="300" fill="#0e1320"/>
+
+  <!-- ===================== title band (0-50) ===================== -->
+  <text x="40" y="24" font-size="14" font-style="italic" fill="#e8edf7">Session 746 · The dyadic tie</text>
+  <text x="40" y="46" font-size="10" fill="#9fb0cc">‖Sₙx − Tx‖² = ∫ (sₙ − t)² dμ_x — exact, then one step</text>
+  <rect x="758" y="10" width="82" height="16" rx="8" fill="#123a24" stroke="#3fbf7f" stroke-width="1"/>
+  <text x="766" y="20" font-size="10" fill="#5fe0a0" letter-spacing="1.2">PROVED</text>
+
+  <!-- ============ art body (60-225) · left column: the staircase ============ -->
+  <text x="40" y="62" font-size="10" fill="#7f90ad">sₙ (staircase) against t (the value)</text>
+  <text x="300" y="66" font-size="9" fill="#ff8f6b">gap ≤ 2⁻ⁿ</text>
+
+  <!-- the value t, as a diagonal -->
+  <line x1="60" y1="122" x2="600" y2="70" stroke="#ffcf6b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <!-- the staircase s_n: one flat level per dyadic cell -->
+  <path d="M60 122 H120 V116 H180 V110 H240 V104 H300 V98 H360 V92 H420 V86 H480 V80 H540 V74 H600"
+        fill="none" stroke="#5fe0a0" stroke-width="2"/>
+  <!-- the error: staircase minus value, never more than one step -->
+  <g stroke="#ff8f6b" stroke-width="1.5">
+    <line x1="119" y1="122" x2="119" y2="116"/>
+    <line x1="299" y1="104" x2="299" y2="98"/>
+    <line x1="479" y1="86"  x2="479" y2="80"/>
+    <line x1="599" y1="75"  x2="599" y2="70"/>
+  </g>
+  <!-- the spectral axis, ticked once per cell -->
+  <line x1="60" y1="126" x2="600" y2="126" stroke="#3a4560" stroke-width="1"/>
+  <g stroke="#3a4560" stroke-width="1">
+    <line x1="60" y1="126" x2="60" y2="132"/><line x1="120" y1="126" x2="120" y2="132"/>
+    <line x1="180" y1="126" x2="180" y2="132"/><line x1="240" y1="126" x2="240" y2="132"/>
+    <line x1="300" y1="126" x2="300" y2="132"/><line x1="360" y1="126" x2="360" y2="132"/>
+    <line x1="420" y1="126" x2="420" y2="132"/><line x1="480" y1="126" x2="480" y2="132"/>
+    <line x1="540" y1="126" x2="540" y2="132"/><line x1="600" y1="126" x2="600" y2="132"/>
+  </g>
+  <!-- one cell, one yes/no filter E(I_k): the bit the projection returns -->
+  <g font-size="9" fill="#7f90ad" text-anchor="middle">
+    <text x="90" y="140">0</text><text x="150" y="140">0</text><text x="210" y="140">0</text>
+    <text x="270" y="140">0</text>
+    <text x="330" y="140" fill="#5fe0a0" font-weight="bold">1</text>
+    <text x="390" y="140">0</text><text x="450" y="140">0</text><text x="510" y="140">0</text>
+    <text x="570" y="140">0</text>
+  </g>
+
+  <!-- ============ art body · left column: the carrier ============ -->
+  <text x="40" y="158" font-size="10" fill="#7f90ad">μ_x lives on a compact ball — the grid runs out of work, not out of room</text>
+  <rect x="60" y="168" width="110" height="28" fill="url(#dead)"/>
+  <rect x="490" y="168" width="110" height="28" fill="url(#dead)"/>
+  <path d="M170 196 Q212 166 254 176 Q310 190 366 172 Q432 158 490 196 Z"
+        fill="url(#carrier)" stroke="#7fb4ff" stroke-width="1.2"/>
+  <line x1="60" y1="196" x2="600" y2="196" stroke="#3a4560" stroke-width="1"/>
+  <line x1="170" y1="164" x2="170" y2="200" stroke="#7fb4ff" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="490" y1="164" x2="490" y2="200" stroke="#7fb4ff" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="95" y="190" font-size="9" fill="#7f90ad">μ_x = 0</text>
+  <text x="530" y="190" font-size="9" fill="#7f90ad">μ_x = 0</text>
+
+  <!-- ============ art body · right column: the three terms collapse ============ -->
+  <text x="645" y="62" font-size="10" fill="#7f90ad">three terms, one measure</text>
+  <text x="645" y="84"  font-size="10" fill="#c9d6ea">‖Sₙx‖² = ∫ sₙ² dμ_x</text>
+  <text x="645" y="104" font-size="10" fill="#c9d6ea">−2 re⟨Sₙx,Tx⟩ = −2∫ sₙ·t dμ_x</text>
+  <text x="645" y="124" font-size="10" fill="#c9d6ea">+ ‖Tx‖² = + ∫ t² dμ_x</text>
+  <path d="M645 134 H855" stroke="#3a4560" stroke-width="1"/>
+  <path d="M750 136 v8" stroke="#5fe0a0" stroke-width="1.4"/>
+  <path d="M746 141 l4 6 l4 -6" fill="none" stroke="#5fe0a0" stroke-width="1.4"/>
+  <text x="645" y="156" font-size="11" fill="#5fe0a0">= ∫ (sₙ − t)² dμ_x</text>
+  <text x="645" y="178" font-size="9" fill="#7f90ad">exact — no hypothesis on n</text>
+
+  <!-- ===================== principle caption (200-222) ===================== -->
+  <text x="40" y="214" font-size="11" fill="#b9c8e0">Every projection answers one yes/no question about the value; enough answers rebuild the operator.</text>
+
+  <!-- ===================== metrics footer (235-278) ===================== -->
+  <text x="40" y="252" font-size="11" fill="#e8edf7">‖Sₙx − Tx‖ ≤ 2⁻ⁿ‖x‖ once n &gt; ‖T‖+1 — Stage 1 closes</text>
+  <text x="450" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean"
+        data-lean-line="3384">RMKSpectralConstruction.lean:3384 ↗</text>
+
+  <!-- ===================== attribution (285-300) ===================== -->
+  <text x="40" y="292" font-size="9" font-style="italic" fill="#7f90ad">session 746 · axioms {propext, Classical.choice, Quot.sound} · sorry-free</text>
+</svg>
