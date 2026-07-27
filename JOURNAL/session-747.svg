@@ -1,0 +1,75 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 24, 300, 14, "Session 747 - The direction trap, made checkable")
+  (40, 46, 385, 10, "psi maps R into (-1,1); the preimage of a far-out S is empty")
+  (766, 20, 66, 10, "PROVED")
+  (40, 62, 193, 10, "psi compresses all of R into (-1,1)")
+  (60, 98, 79, 9, "R  (values of T)")
+  (508, 98, 6, 9, "S")
+  (430, 148, 84, 9, "psi inverse S = empty")
+  (60, 176, 104, 9, "(-1,1)  (values of B)")
+  (645, 62, 116, 10, "two readings, one map")
+  (645, 92, 79, 11, "image  psi(S)")
+  (645, 110, 163, 9, "correct - a real subset of (-1,1)")
+  (645, 146, 115, 11, "preimage  psi inverse S")
+  (645, 164, 149, 9, "empty out there - the live bug")
+  (40, 214, 581, 11, "Ask the mirror question and the answer is a real place")
+  (40, 252, 490, 11, "pushforward_collapses_outside_bound - the failure is a theorem now")
+  (560, 252, 176, 10, "BorelPVM.lean:1039")
+  (40, 292, 371, 9, "session 747 - Stage 2 foundation - direction is a parameter")
+-->
+  <rect width="900" height="300" fill="#0e1320"/>
+
+  <!-- ===================== title band ===================== -->
+  <text x="40" y="24" font-size="14" font-style="italic" fill="#e8edf7">Session 747 · The direction trap, made checkable</text>
+  <text x="40" y="46" font-size="10" fill="#9fb0cc">ψ maps ℝ into (−1,1); the preimage of a far-out S is empty</text>
+  <rect x="758" y="10" width="82" height="16" rx="8" fill="#123a24" stroke="#3fbf7f" stroke-width="1"/>
+  <text x="766" y="20" font-size="10" fill="#5fe0a0" letter-spacing="1.2">PROVED</text>
+
+  <!-- ============ left: the compression ============ -->
+  <text x="40" y="62" font-size="10" fill="#7f90ad">ψ compresses all of ℝ into (−1,1)</text>
+
+  <text x="60" y="98" font-size="9" fill="#7f90ad">ℝ  (values of T)</text>
+  <line x1="60" y1="110" x2="560" y2="110" stroke="#3a4560" stroke-width="1.2"/>
+  <g stroke="#3a4560" stroke-width="1">
+    <line x1="120" y1="106" x2="120" y2="114"/><line x1="220" y1="106" x2="220" y2="114"/>
+    <line x1="320" y1="106" x2="320" y2="114"/><line x1="420" y1="106" x2="420" y2="114"/>
+    <line x1="520" y1="106" x2="520" y2="114"/>
+  </g>
+  <rect x="440" y="102" width="60" height="16" rx="3" fill="none" stroke="#ff8f6b" stroke-width="1.5"/>
+  <text x="508" y="98" font-size="9" fill="#ff8f6b">S</text>
+
+  <!-- compression rays: everything lands inside the strip -->
+  <g stroke="#4f8ef7" stroke-width="1" stroke-opacity="0.5">
+    <line x1="70" y1="114" x2="236" y2="168"/>
+    <line x1="180" y1="114" x2="272" y2="168"/>
+    <line x1="300" y1="114" x2="318" y2="168"/>
+    <line x1="470" y1="120" x2="362" y2="168"/>
+    <line x1="556" y1="114" x2="386" y2="168"/>
+  </g>
+  <text x="430" y="148" font-size="9" fill="#ff8f6b">ψ⁻¹(S) = ∅</text>
+
+  <line x1="230" y1="172" x2="390" y2="172" stroke="#7fb4ff" stroke-width="3"/>
+  <text x="60" y="176" font-size="9" fill="#7f90ad">(−1,1)  (values of B)</text>
+  <line x1="230" y1="164" x2="230" y2="180" stroke="#7fb4ff" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="390" y1="164" x2="390" y2="180" stroke="#7fb4ff" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- ============ right: the two readings ============ -->
+  <text x="645" y="62" font-size="10" fill="#7f90ad">two readings, one map</text>
+  <text x="645" y="92" font-size="11" fill="#5fe0a0">image  ψ(S)</text>
+  <text x="645" y="110" font-size="9" fill="#7f90ad">correct — a real subset of (−1,1)</text>
+  <text x="645" y="146" font-size="11" fill="#ff8f6b">preimage  ψ⁻¹(S)</text>
+  <text x="645" y="164" font-size="9" fill="#7f90ad">empty out there — the live bug</text>
+
+  <!-- ===================== principle caption ===================== -->
+  <text x="40" y="214" font-size="11" fill="#b9c8e0">Ask the mirror question and the answer is a real place; ask it this way and it is always nothing.</text>
+
+  <!-- ===================== metrics footer ===================== -->
+  <text x="40" y="252" font-size="11" fill="#e8edf7">pushforward_collapses_outside_bound — the failure is a theorem now</text>
+  <text x="560" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/BorelPVM.lean"
+        data-lean-line="1039">BorelPVM.lean:1039 ↗</text>
+
+  <!-- ===================== attribution ===================== -->
+  <text x="40" y="292" font-size="9" font-style="italic" fill="#7f90ad">session 747 · Stage 2 foundation · the direction is a parameter, not a constant</text>
+</svg>
