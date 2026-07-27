@@ -324,12 +324,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-24T08:33:40-06:00 -->
+<!-- Last updated: 2026-07-27T09:18:25-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 8
@@ -355,15 +355,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       737 sessions
+       739 sessions
 
 ### Next Priority
-1. **Enricher title-check guard** (cheap, closes the bug class): before
-   accepting a scholarly-API match in `enrich-references.py`, require
-   token overlap between the entry's quoted title and the match's title;
-   reject and log otherwise. The Mueller entry (now unenriched) is the
-   live re-graft risk that motivates it.
-2. **`NeuralVerification.lean:158`** — the Cybenko/Hornik/George entry
-   carries an IEEE SMC *Magazine* 2016 DOI matching none of the three
-   works; same fingerprint, was outside this session's approved batch.
+1. **Stage 1c — multiplicativity.** `E(S∩U) = E(S)E(U)` via the §10 bridge:
+   transport `inner_cfc_mul_split` across `formIntegral_eq_inner` to get
+   `∫ fg dμ_{x,y} = ∫ g dμ_{f(T)x,y}`, then a monotone-class / Dynkin argument
+   from continuous symbols to indicators. Idempotence and the
+   `OrthogonalProjection` packaging follow; σ-additivity in the strong topology
+   follows from orthogonality plus the already-available weak σ-additivity of the
+   polarization; then the dyadic tie. Estimate 400–800 LOC, 1–2 sessions. **Only
 - …(truncated — see latest journal)

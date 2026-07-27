@@ -170,8 +170,8 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 333 |
-| Lines of Lean | 223214 |
+| Lean source files | 341 |
+| Lines of Lean | 228883 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 8 (precisely typed) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->682 = 589 genuine + 20 specified + 73 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline --> |
@@ -180,7 +180,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Experiments | <!-- AUTO-STATE:experiments -->227<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->65<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->223 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | 253 (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |
-| Development sessions | 737 |
+| Development sessions | 739 |
 | Integrity checks | 22 dimensions; 24 standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | v4.30.0-rc1 |
@@ -524,7 +524,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session <!-- AUTO-STATE:session -->739<!-- /AUTO-STATE:session -->: <!-- AUTO-STATE:counts:total -->841<!-- /AUTO-STATE:counts:total --> tracked declarations · <!-- AUTO-STATE:counts:headline -->682 = 589 genuine + 20 specified + 73 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline --> honest headline done · <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open (dominated by honest `_unconditional` companions) · <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions — paper-§8, chiang-reply, compression — do-not-discharge by policy) · 161 declared axioms across 59 files (<!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels 2–4) · <!-- AUTO-STATE:experiments -->227<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->65<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->223 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->) in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+Counts as of session <!-- AUTO-STATE:session -->739<!-- /AUTO-STATE:session -->: <!-- AUTO-STATE:counts:total -->844<!-- /AUTO-STATE:counts:total --> tracked declarations · <!-- AUTO-STATE:counts:headline -->682 = 589 genuine + 20 specified + 73 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline --> honest headline done · <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open (dominated by honest `_unconditional` companions) · <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions — paper-§8, chiang-reply, compression — do-not-discharge by policy) · 161 declared axioms across 59 files (<!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels 2–4) · <!-- AUTO-STATE:experiments -->227<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->65<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->223 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->) in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
 
 | Tier | Target | Status |
 |------|--------|--------|
