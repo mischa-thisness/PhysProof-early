@@ -2478,6 +2478,94 @@ theorem spectralBorelPVM_proj (S : Set ℝ) (hS : MeasurableSet S) :
 
 end Assembly
 
+section TieBrick
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.11 — First brick of the dyadic tie (s742)
+
+The remaining Stage-1 obligation is the tie
+`stepApprox E (fun t => (t:ℂ)) n x → T x`, the statement shape of
+`spectralPVM_exists_axiom`. Its decomposition, worked out and recorded here
+so the next session starts from a plan rather than a blank page:
+
+    ‖Sₙx − Tx‖² = ⟨Sₙx, Sₙx⟩ − 2 re⟨Sₙx, Tx⟩ + ‖Tx‖²
+
+* `⟨Sₙx, Sₙx⟩ = Σ λ_k² μ_x(I_k)` — orthogonality of the dyadic cells (§10.9).
+* `‖Tx‖² = ⟨x, T²x⟩ = ∫ t² dμ_x` — the calculus at `t²`, cut off (§10.4).
+* `re⟨Sₙx, Tx⟩ = Σ λ_k · re⟨E(I_k)x, Tx⟩` — needs a *mixed* pairing of an
+  indicator against a continuous symbol.
+
+The third is the only genuinely new ingredient, and it is §10.6's step A with
+the first family replaced by a fixed test symbol. That is what this section
+proves. The tie then reduces to the dyadic L² estimate
+`Σ λ_k² μ(I_k) − 2 Σ λ_k ∫_{I_k} t dμ + ∫ t² dμ = ∫ (sₙ(t) − t)² dμ ≤ 4⁻ⁿ‖x‖²`
+plus the tail `E([−n,n)) → I`, neither of which is attempted here. -/
+
+/-- **Mixed indicator × continuous pairing** — §10.6's step A with the first
+family replaced by a *fixed* test symbol. Pairing `g(T)x` against `E([d,b])y`
+integrates `g` against the indicator:
+
+    `⟨g(T)x, E(U)y⟩ = ∫ g · 1_U dμ_{x,y}`
+
+This is the first brick of the dyadic tie: the tie's cross term is exactly
+this identity at `g = id` (cut off), and its diagonal specialization gives
+`re⟨E(U)x, g(T)x⟩ = ∫ 1_U·g dμ_x`. -/
+theorem inner_cfc_specProj_symbol (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤ 1)
+    (d b : ℝ) (x y : H) :
+    @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) ((specProj T (Set.Icc d b)) y)
+    = formIntegralOf T (fun t => g t *
+        (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t) x y := by
+  have hleft : Filter.Tendsto (fun m => @inner ℂ H _
+      ((T.cfcApply ⇑g).toClm x)
+      ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)) Filter.atTop
+      (nhds (@inner ℂ H _ ((T.cfcApply ⇑g).toClm x)
+        ((specProj T (Set.Icc d b)) y))) :=
+    tendsto_inner_cfc_specProj T (Set.Icc d b) measurableSet_Icc
+      (intervalApprox d b) (fun k t => intervalApprox_norm_le d b k t)
+      (fun t => intervalApprox_tendsto d b t)
+      ((T.cfcApply ⇑g).toClm x) y
+  have hpair : ∀ m, @inner ℂ H _
+      ((T.cfcApply ⇑g).toClm x)
+      ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)
+      = formIntegralOf T
+        (fun t => g t * intervalApprox d b m t) x y := by
+    intro m
+    have hmul : (⇑(g * (intervalApprox d b m)) : ℝ → ℝ)
+        = fun t => g t * intervalApprox d b m t := by
+      ext t; simp
+    calc @inner ℂ H _ ((T.cfcApply ⇑g).toClm x)
+          ((T.cfcApply ⇑(intervalApprox d b m)).toClm y)
+        = @inner ℂ H _ x ((T.cfcApply (fun t => g t *
+            intervalApprox d b m t)).toClm y) :=
+          (inner_cfc_mul_split T ⇑g ⇑(intervalApprox d b m)
+            g.continuous.continuousOn
+            (intervalApprox d b m).continuous.continuousOn x y).symm
+      _ = @inner ℂ H _ x ((T.cfcApply
+            ⇑(g * (intervalApprox d b m))).toClm y) := by rw [hmul]
+      _ = formIntegral T (g * (intervalApprox d b m)) x y :=
+            (formIntegral_eq_inner T _ x y).symm
+      _ = formIntegralOf T (fun t => g t * intervalApprox d b m t) x y := by
+            rw [← formIntegralOf_coe T (g * (intervalApprox d b m)) x y]
+            exact congrArg (fun φ : ℝ → ℝ => formIntegralOf T φ x y) hmul
+  simp only [hpair] at hleft
+  have hright := tendsto_formIntegralOf T
+    (φ := fun t => g t * (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
+    (fun m t => g t * intervalApprox d b m t)
+    (fun m => g.continuous.mul (intervalApprox d b m).continuous |>.measurable)
+    (fun m t => by
+      have h1 := hg t
+      have h2 := intervalApprox_mem_Icc d b m t
+      rw [Real.norm_eq_abs] at h1 ⊢
+      rw [abs_mul]
+      have : |intervalApprox d b m t| ≤ 1 := by
+        rw [abs_le]; exact ⟨by linarith [h2.1], h2.2⟩
+      nlinarith [abs_nonneg (g t), abs_nonneg (intervalApprox d b m t)])
+    (fun t => tendsto_const_nhds.mul (intervalApprox_tendsto d b t)) x y
+  exact tendsto_nhds_unique hleft hright
+
+end TieBrick
+
 
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -2646,3 +2734,4 @@ assert_no_sorry PhysProof.RMKSpectral.norm_sub_partial_sum_sq
 assert_no_sorry PhysProof.RMKSpectral.specProj_iUnion_disjoint
 assert_no_sorry PhysProof.RMKSpectral.borelSpectralProj
 assert_no_sorry PhysProof.RMKSpectral.spectralBorelPVM
+assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_symbol
