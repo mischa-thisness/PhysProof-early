@@ -1812,9 +1812,9 @@ theorem formIntegralOf_indicator {S : Set ℝ} (hS : MeasurableSet S) (x y : H) 
 symbols converging pointwise to `φ` transports the polarization. Stated for
 arbitrary measurable functions rather than `C_c`, because the two-family
 argument below feeds it products of a test symbol with an indicator. -/
-theorem tendsto_formIntegralOf {φ : ℝ → ℝ}
+theorem tendsto_formIntegralOf {φ : ℝ → ℝ} {C : ℝ}
     (fn : ℕ → ℝ → ℝ) (hmeas : ∀ n, Measurable (fn n))
-    (hbdd : ∀ n t, ‖fn n t‖ ≤ 1)
+    (hbdd : ∀ n t, ‖fn n t‖ ≤ C)
     (hconv : ∀ t, Filter.Tendsto (fun n => fn n t) Filter.atTop (nhds (φ t)))
     (x y : H) :
     Filter.Tendsto (fun n => formIntegralOf T (fn n) x y) Filter.atTop
@@ -1823,9 +1823,9 @@ theorem tendsto_formIntegralOf {φ : ℝ → ℝ}
       (fun n => ∫ t, fn n t ∂(diagMeasure T v)) Filter.atTop
       (nhds (∫ t, φ t ∂(diagMeasure T v))) := by
     intro v
-    exact tendsto_integral_of_dominated_convergence (fun _ => (1 : ℝ))
+    exact tendsto_integral_of_dominated_convergence (fun _ => C)
       (fun n => (hmeas n).aestronglyMeasurable)
-      (integrable_const 1)
+      (integrable_const C)
       (fun n => Filter.Eventually.of_forall (fun t => hbdd n t))
       (Filter.Eventually.of_forall hconv)
   have h1 := key (x + y)
@@ -1887,7 +1887,7 @@ theorem inner_cfc_specProj_mixed (c a d b : ℝ) (n : ℕ) (x y : H) :
               ((intervalApprox c a n) * (intervalApprox d b m)) x y]
             exact congrArg (fun φ : ℝ → ℝ => formIntegralOf T φ x y) hmul
   simp only [hpair] at hleft
-  have hright := tendsto_formIntegralOf T
+  have hright := tendsto_formIntegralOf T (C := 1)
     (φ := fun t => intervalApprox c a n t *
       (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
     (fun m t => intervalApprox c a n t * intervalApprox d b m t)
@@ -1918,7 +1918,7 @@ theorem inner_specProj_mixed (c a d b : ℝ) (x y : H) :
       (fun t => intervalApprox_tendsto c a t) x
       ((specProj T (Set.Icc d b)) y)
   simp only [inner_cfc_specProj_mixed T c a d b] at hleft
-  have hright := tendsto_formIntegralOf T
+  have hright := tendsto_formIntegralOf T (C := 1)
     (φ := fun t => (Set.Icc c a ∩ Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
     (fun n t => intervalApprox c a n t *
       (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
@@ -2511,8 +2511,8 @@ integrates `g` against the indicator:
 This is the first brick of the dyadic tie: the tie's cross term is exactly
 this identity at `g = id` (cut off), and its diagonal specialization gives
 `re⟨E(U)x, g(T)x⟩ = ∫ 1_U·g dμ_x`. -/
-theorem inner_cfc_specProj_symbol (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤ 1)
-    (d b : ℝ) (x y : H) :
+theorem inner_cfc_specProj_symbol (g : C_c(ℝ, ℝ)) {C : ℝ}
+    (hg : ∀ t, ‖g t‖ ≤ C) (d b : ℝ) (x y : H) :
     @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) ((specProj T (Set.Icc d b)) y)
     = formIntegralOf T (fun t => g t *
         (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t) x y := by
@@ -2549,18 +2549,20 @@ theorem inner_cfc_specProj_symbol (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤
             rw [← formIntegralOf_coe T (g * (intervalApprox d b m)) x y]
             exact congrArg (fun φ : ℝ → ℝ => formIntegralOf T φ x y) hmul
   simp only [hpair] at hleft
-  have hright := tendsto_formIntegralOf T
+  have hright := tendsto_formIntegralOf T (C := C)
     (φ := fun t => g t * (Set.Icc d b).indicator (fun _ => (1 : ℝ)) t)
     (fun m t => g t * intervalApprox d b m t)
     (fun m => g.continuous.mul (intervalApprox d b m).continuous |>.measurable)
     (fun m t => by
-      have h1 := hg t
+      have hgt : |g t| ≤ C := by
+        have := hg t; rwa [Real.norm_eq_abs] at this
       have h2 := intervalApprox_mem_Icc d b m t
-      rw [Real.norm_eq_abs] at h1 ⊢
-      rw [abs_mul]
-      have : |intervalApprox d b m t| ≤ 1 := by
+      have hb : |intervalApprox d b m t| ≤ 1 := by
         rw [abs_le]; exact ⟨by linarith [h2.1], h2.2⟩
-      nlinarith [abs_nonneg (g t), abs_nonneg (intervalApprox d b m t)])
+      have hstep := mul_le_mul_of_nonneg_left hb (abs_nonneg (g t))
+      rw [mul_one] at hstep
+      rw [Real.norm_eq_abs, abs_mul]
+      linarith)
     (fun t => tendsto_const_nhds.mul (intervalApprox_tendsto d b t)) x y
   exact tendsto_nhds_unique hleft hright
 
@@ -2686,8 +2688,8 @@ theorem formIntegralOf_symbol_setIntegral (g : ℝ → ℝ) {S : Set ℝ}
 /-- **§10.11 extended to all Borel sets** — the third and last Dynkin
 induction. For a fixed compactly supported symbol `g`, pairing `g(T)x`
 against `E(S)y` integrates `g` over `S`, for *every* Borel `S`. -/
-theorem inner_cfc_specProj_borel (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤ 1)
-    {S : Set ℝ} (hS : MeasurableSet S) :
+theorem inner_cfc_specProj_borel (g : C_c(ℝ, ℝ)) {C : ℝ}
+    (hg : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S) :
     ∀ x y : H, @inner ℂ H _ ((T.cfcApply ⇑g).toClm x) ((specProj T S) y)
       = formIntegralOf T
           (fun t => g t * S.indicator (fun _ => (1 : ℝ)) t) x y := by
@@ -2763,6 +2765,87 @@ theorem inner_cfc_specProj_borel (g : C_c(ℝ, ℝ)) (hg : ∀ t, ‖g t‖ ≤ 
     exact tendsto_nhds_unique hL hR
 
 end SymbolBorel
+
+section IdCut
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-! ### §10.14 — The cut identity, and the tie's cross term (s744)
+
+§10.12's second named gap: the tie pairs `E(I_k)x` against `Tx`, and `T` is
+`id(T)` for a symbol that is not compactly supported, while §10.13 wants a
+`C_c` symbol.
+
+The repair is the cutoff again. `idCut T = t ↦ t·χ(t)` *is* compactly
+supported, and `idCut T (T) = T` outright — not approximately — because `χ`
+is identically `1` on the spectrum and the calculus cannot distinguish two
+symbols that agree there. Its bound is `specRadius T + 1`, which is why
+§10.11 and §10.13 were generalized this session from a hard-wired bound of
+`1` to an arbitrary constant.
+
+The result is `inner_specProj_T : ⟨Tx, E(S)y⟩ = ∫ idCut·1_S dμ_{x,y}` for
+every Borel `S` — the tie's cross term, in the generality the dyadic grid
+needs.
+
+**With this, Stage 1 has no conceptual ingredient outstanding.** What remains
+is arithmetic over `stepApprox`'s grid: expand `‖Sₙx − Tx‖²`, apply
+`dyadic_cell_disjoint` and this pairing termwise, collapse to
+`∫ (sₙ − t)² dμ_x`, and bound it by `4⁻ⁿ‖x‖²` — the last using that for
+`n > specRadius T` the grid `[−n, n)` already covers the ball carrying `μ_x`,
+so the uncovered part contributes nothing and no separate tail argument is
+needed. -/
+
+/-- The identity symbol, cut off: `t ↦ t · χ(t)`, compactly supported. -/
+def idCut : C_c(ℝ, ℝ) := (ContinuousMap.id ℝ) • cutoff T
+
+@[simp]
+theorem idCut_apply (t : ℝ) : idCut T t = t * cutoff T t := by
+  simp [idCut]
+
+/-- **The cut identity IS `T`**: `χ` is `≡ 1` on the spectrum, so `t·χ(t)`
+agrees with `t` there, and the calculus cannot tell them apart. -/
+theorem idCut_cfcApply : (T.cfcApply ⇑(idCut T)).toClm = T.toClm := by
+  have hcong : (T.cfcApply ⇑(idCut T)).toClm
+      = (T.cfcApply (id : ℝ → ℝ)).toClm := by
+    refine T.cfcApply_congr (fun t ht => ?_)
+    rw [idCut_apply, cutoff_eqOn_spectrum T t ht]
+    simp
+  rw [hcong, T.cfcApply_id]
+
+/-- The cut identity is bounded by `specRadius T + 1`: the cutoff is
+supported inside `ball 0 (specRadius T + 1)` and valued in `[0,1]`. -/
+theorem idCut_bdd (t : ℝ) : ‖idCut T t‖ ≤ specRadius T + 1 := by
+  rw [idCut_apply, Real.norm_eq_abs, abs_mul]
+  have hc := cutoff_mem_Icc T t
+  have hcabs : |cutoff T t| ≤ 1 := by
+    rw [abs_le]; exact ⟨by linarith [hc.1], hc.2⟩
+  by_cases hz : cutoff T t = 0
+  · rw [hz]
+    simp only [abs_zero, mul_zero]
+    have := specRadius_nonneg T
+    linarith
+  · -- t is in the support, hence inside ball 0 (specRadius T + 1)
+    have hts : t ∈ tsupport (cutoff T) := subset_tsupport _ (by simpa using hz)
+    have hball := (cutoffSpec T).choose_spec.2.2.1 hts
+    have htabs : |t| ≤ specRadius T + 1 := by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hball
+      linarith
+    have hnn : (0:ℝ) ≤ |t| := abs_nonneg _
+    calc |t| * |cutoff T t| ≤ |t| * 1 :=
+          mul_le_mul_of_nonneg_left hcabs hnn
+      _ = |t| := mul_one _
+      _ ≤ specRadius T + 1 := htabs
+
+/-- **The tie's cross term**: `⟨E(S)x, Tx⟩ = ∫_S t dμ_x` for every Borel `S`.
+Combining `idCut_cfcApply` with §10.13 at the cut identity. -/
+theorem inner_specProj_T {S : Set ℝ} (hS : MeasurableSet S) (x y : H) :
+    @inner ℂ H _ (T.toClm x) ((specProj T S) y)
+      = formIntegralOf T
+          (fun t => idCut T t * S.indicator (fun _ => (1 : ℝ)) t) x y := by
+  rw [← idCut_cfcApply T]
+  exact inner_cfc_specProj_borel T (idCut T) (idCut_bdd T) hS x y
+
+end IdCut
 
 
 
@@ -2938,3 +3021,7 @@ assert_no_sorry PhysProof.RMKSpectral.dyadic_cell_disjoint
 assert_no_sorry PhysProof.RMKSpectral.integrable_of_bdd
 assert_no_sorry PhysProof.RMKSpectral.formIntegralOf_symbol_setIntegral
 assert_no_sorry PhysProof.RMKSpectral.inner_cfc_specProj_borel
+assert_no_sorry PhysProof.RMKSpectral.idCut
+assert_no_sorry PhysProof.RMKSpectral.idCut_cfcApply
+assert_no_sorry PhysProof.RMKSpectral.idCut_bdd
+assert_no_sorry PhysProof.RMKSpectral.inner_specProj_T
