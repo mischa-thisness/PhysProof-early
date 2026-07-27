@@ -869,18 +869,21 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .explain-layer-body { font-size: 11px; color: var(--text2); line-height: 1.5; }
 /* Item 16: collapsed-connection "×N" badge */
 .ev-dup-badge { font-size: 8px; font-weight: 700; color: var(--ev-translation); border: 1px solid color-mix(in srgb, var(--ev-translation) 45%, transparent); background: color-mix(in srgb, var(--ev-translation) 10%, transparent); border-radius: 3px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
-/* Item 15: pinned "What's hard right now" card */
-.hardnow-card { margin: 0 0 8px; padding: 8px 10px 7px; background: color-mix(in srgb, var(--coral) 5%, var(--bg1)); border: 1px solid color-mix(in srgb, var(--coral) 30%, var(--border)); border-left: 3px solid var(--coral); border-radius: 0 6px 6px 0; }
-.hardnow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-.hardnow-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--coral); }
-.hardnow-count { font-size: 8px; color: var(--text3); white-space: nowrap; }
-.hardnow-rows { display: flex; flex-direction: column; gap: 3px; }
-.hardnow-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.hardnow-name { font-size: 10.5px; font-family: JetBrainsMono, monospace; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
-.hardnow-name a:hover { text-decoration: underline; }
-.hardnow-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-.hardnow-chip { font-size: 7.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid; border-radius: 3px; padding: 0 5px; opacity: 0.88; white-space: nowrap; }
-.hardnow-note { font-size: 8px; color: var(--text3); margin-top: 6px; opacity: 0.8; }
+/* Item 15 (s739): the hardest open target, folded into the header "the work" pill.
+   Was a ~110px pinned card at the top of the /live feed; it restated what that
+   pill's modal already shows, so it now rides along as a chip inside the pill —
+   ambient on every route, costing the event feed nothing. The decl name is the
+   only elastic part: it ellipsizes at a character cap rather than a pixel width,
+   so it truncates predictably regardless of the surrounding pill widths. */
+.hardnow-chip { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; margin-left: 1px; }
+.hardnow-chip:empty { display: none; }
+.hardnow-sep { color: var(--text3); opacity: 0.4; font-size: 10px; user-select: none; }
+.hardnow-decl { font-family: JetBrainsMono, monospace; font-size: 10px; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hardnow-stars { font-size: 8px; letter-spacing: -0.5px; opacity: 0.85; white-space: nowrap; }
+/* The attempt count carries its own multiplication sign from the JS side — a CSS
+   content: escape would need a backslash, which this template literal eats. */
+.hardnow-att { font-size: 8px; color: var(--text3); white-space: nowrap; }
+.hardnow-more { font-size: 8px; color: var(--text3); opacity: 0.75; white-space: nowrap; }
 /* Item 15: per-target reasoning threads */
 .thread { border-left: 2px solid color-mix(in srgb, var(--ev-pivot) 45%, transparent); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--bg2) 35%, transparent); margin: 2px 0; }
 .thread-bar { display: flex; align-items: center; gap: 7px; padding: 4px 8px; cursor: pointer; user-select: none; }
@@ -965,7 +968,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      desktop sidebar and are sub-legible on a tablet. Lift to an 8-9px floor. */
   .bs-labels span { font-size: 8px; }
   .spec-pct, .bs-pct, .univ-kname, .univ-kval, .univ-chain,
-  .explain-level-tag, .hardnow-chip, .hardnow-count, .hardnow-note,
+  .explain-level-tag, .hardnow-stars, .hardnow-att, .hardnow-more,
   .gauge-age, .gauge-reset, .thread-count, .feed-ctx-title, .feed-ctx-pct { font-size: 9px; }
   /* Touch targets: real hit area for the feed lens pills + thread expander. */
   .feed-lens-pill { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; padding: 2px 10px; }
@@ -1048,6 +1051,17 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .pp-stat-value { font-size: 13px !important; line-height: 1.1; }
   .pp-stat-label { font-size: 12px !important; line-height: 1.1; }
   .pp-stat-label span { font-size: 12px !important; }
+  /* The work pill's hardest-target chip is desktop/tablet only. At 320-390 the whole
+     .pp-stats container is 106-176px wide, and the chip grew the work pill by
+     ~150-190px — a single flex item wider than its line cannot wrap, so the pill ran
+     past the viewport and #header{overflow-x:hidden} silently CLIPPED it (measured:
+     clipped 0 -> 1 at all three phone widths; desktop and tablet stayed at 0).
+     Shrinking the pill instead crushed the name to 0-10px. There is no width here
+     worth spending on a 47-character Lean decl name, so hide it: the pill still
+     shows the attackable/open ratio and still opens The Work modal, whose Queue tab
+     is the full ranked list. Sizes/caps for the tiers where it DOES render live in
+     the base block and the <=1023 tablet floor. */
+  .hardnow-chip { display: none !important; }
   .pp-stat-clickable .pp-progress { align-items: center; gap: 5px; }
   .pp-progress-bar { width: 44px !important; }
   /* Separators stay gone — the pill borders ARE the separation now. */
@@ -1308,9 +1322,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      !important because several of these are set in per-view inline <style> or
      style="…" blocks (shell.js) that would otherwise win the cascade. Phone-only. */
   /* Live feed */
+  /* (.hardnow-* are absent here on purpose — the chip is display:none on phone.) */
   .feed-title, .feed-ctx-title, .feed-ctx-pct, .event-type, .event-session-sep,
-  .thread-count, .thread-label, .hardnow-count, .hardnow-note, .hardnow-chip,
-  .plg-conf { font-size: 12px !important; }
+  .thread-count, .thread-label, .plg-conf { font-size: 12px !important; }
   .feed-lens-pill {
     font-size: 12px !important;
     min-height: 44px; box-sizing: border-box; padding: 4px 14px;
