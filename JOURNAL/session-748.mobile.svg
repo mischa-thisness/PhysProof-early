@@ -1,0 +1,81 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: 360/460 = 0.78, so body 13u -> 10.1px, fine print 11u -> 8.6px (both clear the floor)
+  (28, 40, 109, 18, "Session 748")
+  (340, 40, 43, 13, "PROVED")
+  (28, 68, 236, 13, "the measure never charges the junk")
+  (28, 116, 244, 13, "sigma(T) - the values T can return")
+  (28, 152, 165, 11, "all the mass lives here")
+  (28, 320, 249, 11, "padded ball |T|+1 - the old bound")
+  (28, 348, 115, 11, "mu_x = 0 outside")
+  (28, 404, 172, 13, "three theorems")
+  (28, 444, 143, 14, "mu_v(sigma(T) c) = 0")
+  (28, 484, 150, 14, "E(S) = 0 off sigma(T)")
+  (28, 524, 118, 15, "E(sigma(T)) = I")
+  (28, 552, 200, 11, "a resolution of the identity")
+  (28, 576, 172, 11, "carried by the spectrum")
+  (28, 632, 336, 13, "Ask how much weight sits on values the")
+  (28, 656, 300, 13, "operator never takes; the answer is")
+  (28, 680, 143, 13, "exactly zero.")
+  (28, 726, 350, 13, "harmless for eight sessions,")
+  (28, 750, 250, 13, "then it was the obstacle")
+  (28, 786, 143, 12, "RMKSpectral...lean:3498")
+  (28, 812, 371, 11, "session 748 - sorry-free, axiom-clean")
+-->
+  <defs>
+    <linearGradient id="mmass" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#5fe0a0" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#5fe0a0" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="#0e1320"/>
+
+  <!-- ===== title ===== -->
+  <text x="28" y="40" font-size="18" font-style="italic" fill="#e8edf7">Session 748</text>
+  <rect x="332" y="26" width="100" height="20" rx="10" fill="#123a24" stroke="#3fbf7f" stroke-width="1"/>
+  <text x="340" y="40" font-size="13" fill="#5fe0a0" letter-spacing="1.2">PROVED</text>
+  <text x="28" y="68" font-size="13" fill="#9fb0cc">the measure never charges the junk</text>
+
+  <!-- ===== panel 1: the spectrum carries everything ===== -->
+  <text x="28" y="116" font-size="13" fill="#7f90ad">σ(T) — the values T can return</text>
+  <text x="28" y="152" font-size="11" fill="#5fe0a0">all the mass lives here</text>
+
+  <path d="M110 264 Q134 200 158 226 Q182 250 196 264 Z" fill="url(#mmass)" stroke="#5fe0a0" stroke-width="1.4"/>
+  <path d="M226 264 Q252 194 278 264 Z" fill="url(#mmass)" stroke="#5fe0a0" stroke-width="1.4"/>
+  <path d="M310 264 Q332 214 352 236 Q364 250 370 264 Z" fill="url(#mmass)" stroke="#5fe0a0" stroke-width="1.4"/>
+
+  <line x1="28" y1="264" x2="432" y2="264" stroke="#3a4560" stroke-width="1.4"/>
+  <g fill="#5fe0a0">
+    <rect x="110" y="259" width="86" height="10" rx="2"/>
+    <rect x="226" y="259" width="52" height="10" rx="2"/>
+    <rect x="310" y="259" width="60" height="10" rx="2"/>
+  </g>
+
+  <line x1="60" y1="296" x2="404" y2="296" stroke="#ffcf6b" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <line x1="60" y1="288" x2="60" y2="304" stroke="#ffcf6b" stroke-width="1.4"/>
+  <line x1="404" y1="288" x2="404" y2="304" stroke="#ffcf6b" stroke-width="1.4"/>
+  <text x="28" y="320" font-size="11" fill="#ffcf6b">padded ball ‖T‖+1 — the old bound</text>
+  <text x="28" y="348" font-size="11" fill="#7f90ad">μ_x = 0 outside</text>
+
+  <!-- ===== panel 2: the three theorems ===== -->
+  <text x="28" y="404" font-size="13" fill="#7f90ad">three theorems</text>
+  <text x="28" y="444" font-size="14" fill="#c9d6ea">μ_v(σ(T)ᶜ) = 0</text>
+  <text x="28" y="484" font-size="14" fill="#c9d6ea">E(S) = 0 off σ(T)</text>
+  <text x="28" y="524" font-size="15" fill="#5fe0a0">E(σ(T)) = I</text>
+  <text x="28" y="552" font-size="11" fill="#7f90ad">a resolution of the identity</text>
+  <text x="28" y="576" font-size="11" fill="#7f90ad">carried by the spectrum</text>
+
+  <!-- ===== caption ===== -->
+  <text x="28" y="632" font-size="13" fill="#b9c8e0">Ask how much weight sits on values the</text>
+  <text x="28" y="656" font-size="13" fill="#b9c8e0">operator never takes; the answer is</text>
+  <text x="28" y="680" font-size="13" fill="#b9c8e0">exactly zero.</text>
+
+  <!-- ===== metrics + attribution ===== -->
+  <text x="28" y="726" font-size="13" fill="#e8edf7">harmless for eight sessions,</text>
+  <text x="28" y="750" font-size="13" fill="#e8edf7">then it was the obstacle</text>
+  <text x="28" y="786" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean"
+        data-lean-line="3498">RMKSpectral…lean:3498 ↗</text>
+  <text x="28" y="812" font-size="11" font-style="italic" fill="#7f90ad">session 748 · sorry-free, axiom-clean</text>
+</svg>
