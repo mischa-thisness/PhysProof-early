@@ -3392,6 +3392,122 @@ end Operator
 
 
 
+/-! ### §10.16 — Support on the spectrum (Stage 2 hygiene, s748)
+
+Stage 2 lifts the bounded spectral measure through the bounded transform
+`B = T(I+T²)^{-1/2}`, and the lift is a pushforward along a map that is only
+a bijection on `(−1,1)`. Lean's `ψ(μ) = μ/√(1−μ²)` is *total*: `Real.sqrt` of
+a negative is `0` and division by zero is `0`, so every `|μ| ≥ 1` is sent to
+`0`. Image and preimage therefore come apart exactly on that junk set, and
+the textbook identification of the two — which every source performs silently
+— is a theorem here rather than a convention.
+
+The clean way to close that gap is not to reason about the junk set at all,
+but to show the measure never charges it. This section proves the sharp
+support statement:
+
+* `diagMeasure_compl_spectrum` — `μ_v(σ(T)ᶜ) = 0`;
+* `specProj_eq_zero_of_disjoint_spectrum` — `E(S) = 0` for `S` clear of the
+  spectrum;
+* `specProj_spectrum_eq_one` — `E(σ(T)) = I`.
+
+**Sharper than §2, and that is the point.** `diagMeasure_compl_closedBall`
+already gives support in `closedBall 0 (specRadius T)`, but `specRadius` is
+the *padded* radius `‖T‖ + 1`. For Stage 2 the padding is fatal: applied to
+`B` it would only say `E_B` is supported in `[−2,2]`, and the junk set to be
+killed starts at `1`. The proof is the §2 argument run against `σ(T)` itself
+— inner regularity, a Urysohn plateau on a compact `K ⊆ σ(T)ᶜ`, and the
+calculus killing any symbol that vanishes on the spectrum — with
+`cfcApply_eq_zero_of_spectrum_zero` replacing the ball-flavoured lemma.
+
+`specProj_spectrum_eq_one` then says the constructed PVM really is a
+*resolution of the identity carried by the spectrum*, which is the form the
+textbooks state and the form Stage 2's change of variables consumes.
+
+**Scope.** This is hygiene for the lift, not the lift. The spectral instance
+`pushforward E_B fwdBoundedTransformFun` still has to be assembled, and the
+scalar change of variables and the energy identity after it. -/
+
+section SpectrumSupport
+
+variable (T : BoundedSelfAdjoint H) [Nontrivial H]
+
+/-- A continuous symbol vanishing on the spectrum is killed by the calculus —
+the sharp form of `cfcApply_eq_zero_of_ball_zero` (§2), which only asks for
+vanishing on the padded ball. -/
+theorem cfcApply_eq_zero_of_spectrum_zero {f : ℝ → ℝ}
+    (hf : ∀ t ∈ spectrum ℝ T.toClm, f t = 0) :
+    (T.cfcApply f).toClm = 0 := by
+  rw [T.cfcApply_congr (g := fun _ => (0 : ℝ)) (fun t ht => hf t ht), T.cfcApply_zero]
+
+/-- **The diagonal measure is supported on the spectrum.** -/
+theorem diagMeasure_compl_spectrum (v : H) :
+    diagMeasure T v (spectrum ℝ T.toClm)ᶜ = 0 := by
+  set U : Set ℝ := (spectrum ℝ T.toClm)ᶜ with hU_def
+  have hU_open : IsOpen U := (spectrum.isClosed _).isOpen_compl
+  by_contra hne
+  have hpos : 0 < diagMeasure T v U := pos_iff_ne_zero.mpr hne
+  obtain ⟨K, hKU, hK_comp, hK_pos⟩ :=
+    (diagMeasure_regular T v).innerRegular hU_open 0 hpos
+  obtain ⟨g, hg_one, hg_supp_comp, hg_supp, hg_range⟩ :=
+    exists_continuousMap_one_of_isCompact_subset_isOpen hK_comp hU_open hKU
+  set gc : C_c(ℝ, ℝ) := ⟨g, hg_supp_comp⟩ with hgc_def
+  have hg_nonneg : ∀ t, 0 ≤ gc t := fun t => (hg_range t).1
+  have hcontent := RealRMK.rieszMeasure_le_of_eq_one (diagPLM T v)
+    hg_nonneg hK_comp (fun t ht => hg_one ht)
+  have hg_spec_zero : ∀ t ∈ spectrum ℝ T.toClm, gc t = 0 := by
+    intro t ht
+    by_contra htne
+    have hts : t ∈ tsupport gc := subset_tsupport _ (by simpa using htne)
+    exact (hU_def ▸ hg_supp hts) ht
+  have hzero : diagPLM T v gc = 0 := by
+    rw [diagPLM_apply, cfcApply_eq_zero_of_spectrum_zero T hg_spec_zero]
+    simp
+  have hle0 : diagMeasure T v K ≤ 0 := by
+    calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
+    _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
+    _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
+  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
+
+/-- No mass off the spectrum. -/
+theorem diagMass_eq_zero_of_disjoint_spectrum (v : H) {S : Set ℝ}
+    (h : Disjoint S (spectrum ℝ T.toClm)) : diagMass T v S = 0 := by
+  have hsub : S ⊆ (spectrum ℝ T.toClm)ᶜ := fun t ht => Set.disjoint_left.mp h ht
+  have hz : diagMeasure T v S = 0 :=
+    measure_mono_null hsub (diagMeasure_compl_spectrum T v)
+  simp [diagMass, hz]
+
+/-- **Junk-point hygiene, at its natural sharpness.** -/
+theorem specProj_eq_zero_of_disjoint_spectrum {S : Set ℝ} (hS : MeasurableSet S)
+    (h : Disjoint S (spectrum ℝ T.toClm)) : specProj T S = 0 := by
+  ext x
+  have hn := norm_specProj_sq T hS x
+  rw [diagMass_eq_zero_of_disjoint_spectrum T x h] at hn
+  have hz : ‖(specProj T S) x‖ = 0 := by
+    nlinarith [norm_nonneg ((specProj T S) x)]
+  simpa using norm_eq_zero.mp hz
+
+/-- The same, read off the constructed `BorelPVM`. -/
+theorem spectralBorelPVM_proj_eq_zero_of_disjoint_spectrum {S : Set ℝ}
+    (hS : MeasurableSet S) (h : Disjoint S (spectrum ℝ T.toClm)) :
+    ((spectralBorelPVM T).proj S hS).toClm = 0 := by
+  rw [spectralBorelPVM_proj]
+  exact specProj_eq_zero_of_disjoint_spectrum T hS h
+
+/-- **The total mass sits on the spectrum**: `E(σ(T)) = I`. -/
+theorem specProj_spectrum_eq_one : specProj T (spectrum ℝ T.toClm) = 1 := by
+  have hmeas : MeasurableSet (spectrum ℝ T.toClm) :=
+    (spectrum.isClosed _).measurableSet
+  have hcompl : specProj T (spectrum ℝ T.toClm)ᶜ = 0 :=
+    specProj_eq_zero_of_disjoint_spectrum T hmeas.compl
+      disjoint_compl_left
+  have h := specProj_compl T hmeas
+  rw [hcompl] at h
+  have : (1 : H →L[ℂ] H) - specProj T (spectrum ℝ T.toClm) = 0 := h.symm
+  linear_combination (norm := module) -this
+
+end SpectrumSupport
+
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
 
 section Probes
@@ -3620,3 +3736,9 @@ assert_no_sorry PhysProof.RMKSpectral.norm_stepApprox_sub_sq
 assert_no_sorry PhysProof.RMKSpectral.norm_stepApprox_sub_sq_le
 assert_no_sorry PhysProof.RMKSpectral.stepApprox_tendsto
 assert_no_sorry PhysProof.RMKSpectral.boundedBorelPVM_tie
+assert_no_sorry PhysProof.RMKSpectral.cfcApply_eq_zero_of_spectrum_zero
+assert_no_sorry PhysProof.RMKSpectral.diagMeasure_compl_spectrum
+assert_no_sorry PhysProof.RMKSpectral.diagMass_eq_zero_of_disjoint_spectrum
+assert_no_sorry PhysProof.RMKSpectral.specProj_eq_zero_of_disjoint_spectrum
+assert_no_sorry PhysProof.RMKSpectral.spectralBorelPVM_proj_eq_zero_of_disjoint_spectrum
+assert_no_sorry PhysProof.RMKSpectral.specProj_spectrum_eq_one
