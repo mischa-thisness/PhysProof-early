@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-27T18:06:37-06:00 -->
+<!-- Last updated: 2026-07-28T10:15:41-06:00 -->
 
 ## Current Project State
 
@@ -355,7 +355,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       748 sessions
+       749 sessions
 
 ### Next Priority
-(check latest journal)
+1. **Junk-set hygiene: `±1 ∉ σ(B)`.** Injectivity of `I − B²` (the bank prices
+   it at ~100–200 LOC, `gramResolvent` is the lever). With it,
+   `E_B({t : 1 ≤ |t|}) = 0` follows from §10.16, and image and preimage of the
+   transform finally agree on the nose. *Derived* from the bank.
+2. **The scalar change of variables**, then the **energy identity**
+   `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` and `‖Tx‖² = ∫ λ² dμ_x` — the content of
+   `constructSpectralPVM_domain_scalarMeasure_axiom`, re-proved at its honest
+   home.
+3. **`pexp-746-02` reads next session** (`unpriced_vocabulary_lines`,
+- …(truncated — see latest journal)
