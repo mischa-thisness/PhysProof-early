@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Goal
+## Goal
 
 Third loop iteration. Session 747 left Stage 2 with a foundation
 (`BorelPVM.pushforward`) and a named obstacle: `ψ(μ) = μ/√(1−μ²)` is *total*
@@ -22,7 +22,7 @@ the spectrum rather than on the padded ball. Sorry-free, axiom closure
 
 ---
 
-## 2. What we proved
+## What we proved
 
 §10.16, three theorems plus two helpers (~75 LOC):
 
@@ -41,7 +41,7 @@ The padding is harmless everywhere in Stage 1 and fatal in Stage 2.
 
 ---
 
-## 3. What we advanced but didn't complete
+## What we advanced but didn't complete
 
 - **The Stage-2 spectral instance is not assembled**, and the reason is
   architectural rather than mathematical. `SpectralTheorem.lean` does not
@@ -58,7 +58,7 @@ The padding is harmless everywhere in Stage 1 and fatal in Stage 2.
 
 ---
 
-## 4. What worked / what didn't
+## What worked / what didn't
 
 **Worked.**
 
@@ -77,7 +77,7 @@ The padding is harmless everywhere in Stage 1 and fatal in Stage 2.
 
 ---
 
-## 5. Proof patterns discovered
+## Proof patterns discovered
 
 **PATTERN — When a formalization gap sits on a junk set, prove the measure
 never charges it.** A total function that is only meaningful on a subdomain
@@ -94,7 +94,7 @@ ask which of its constants were chosen for convenience.
 
 ---
 
-## 6. Difficulty calibration
+## Difficulty calibration
 
 - `diagMeasure_compl_spectrum`: rated medium as a fresh inner-regularity argument, actually easy at ~28 lines — reason: §2's `diagMeasure_compl_closedBall` transfers verbatim with the closed set swapped; only `cfcApply_eq_zero_of_ball_zero` had to be replaced by a spectrum-flavoured twin.
 - `specProj_spectrum_eq_one`: rated easy as a complement argument, actually easy at 10 lines — reason: `specProj_compl` (§10.7) plus `spectrum.isClosed` gives it directly; the only friction was closing `1 - E = 0 ⊢ E = 1` in a `ContinuousLinearMap`, done with `linear_combination (norm := module)`.
@@ -110,7 +110,7 @@ useful part of the estimate.
 
 ---
 
-## 7. Literature
+## Literature
 
 The result is the standard support statement for the spectral measure of a
 bounded self-adjoint operator: `E` is concentrated on `σ(T)`, and
@@ -136,7 +136,7 @@ had asked for vanishing on a *padded ball*. The gap between "immediate" and
 
 ---
 
-## 8. Formalization insights
+## Formalization insights
 
 1. **Lean's totality is the whole difficulty, and the fix is measure-theoretic
    rather than type-theoretic.** `μ/√(1−μ²)` is a partial function that Lean
@@ -158,7 +158,7 @@ had asked for vanishing on a *padded ball*. The gap between "immediate" and
 
 ---
 
-## 9. How this connects to the mass gap
+## How this connects to the mass gap
 
 "There is a mass gap" is the statement that `σ(H)` has a gap above the vacuum
 — a statement about *where the spectral measure lives*. A PVM that satisfies
@@ -175,7 +175,7 @@ where the Hamiltonian actually is.
 
 ---
 
-## 10. What should happen next
+## What should happen next
 
 1. **Liberate the D1 bounded-transform drawer.** `SpectralTheorem.lean:338-655`
    is ~300 LOC of `private`, axiom-free real analysis, and Stage 2 cannot
@@ -195,7 +195,7 @@ where the Hamiltonian actually is.
 **Prediction, shape-only again:** the D1 liberation plus the lift module is
 one iteration; the energy identity is a separate one.
 
-## 11. Open questions
+## Open questions
 
 - **Is `specRadius`'s padding load-bearing anywhere, or is it uniformly
   replaceable by `σ(T)`?** §10.16 now gives the sharp statement. If the
@@ -203,13 +203,13 @@ one iteration; the energy identity is a separate one.
   lemmas are candidates for restatement — but "no remaining consumer" is a
   claim I have not checked, and checking it is cheap.
 
-## 12. Sorry status changes
+## Sorry status changes
 
 Unchanged: **8 open · 682 done**. ~75 lines of new sorry-free construction, 6
 new `assert_no_sorry` guards. The s738–s748 arc has closed zero sorrys and
 produced ~3,025 lines.
 
-## 13. Session audit
+## Session audit
 
 - `lake build` (full): **clean**, 8652 jobs, all linting checks passed.
 - `#print axioms specProj_spectrum_eq_one` and `diagMeasure_compl_spectrum` →
@@ -218,7 +218,7 @@ produced ~3,025 lines.
 - The s747→s748 cycle was killed once as a harness-tracked task and relaunched
   detached; state was checkpointed first and found consistent (see §15).
 
-## 14. Files modified
+## Files modified
 
 ```
 PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean | +122
@@ -227,7 +227,7 @@ PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean | +122
 
 Commit: `bd64ce406`.
 
-## 15. Activity log highlights
+## Activity log highlights
 
 - `proved` — §10.16's three theorems and the axiom closure.
 - `insight` — why the padded `specRadius` made the existing support lemma

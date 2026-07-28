@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Goal
+## Goal
 
 Lay the dyadic grid algebra — the single named brick between session 745 and
 the close of Stage 1 of the spectral general-case program
@@ -31,7 +31,7 @@ experiment ledger that had already published one false verdict.
 
 ---
 
-## 2. What we proved
+## What we proved
 
 ### §10.15 — `boundedBorelPVM_tie` (440 code LOC + 40 certificates)
 
@@ -142,7 +142,7 @@ naming its own assumption. Logged as `pexp-746-01`.
 
 ---
 
-## 3. What we advanced but didn't complete
+## What we advanced but didn't complete
 
 - **Stage 2 (the unbounded lift) is untouched.** It is next. The first thing
   to get right is the direction bug in the legacy `pushforwardPVM` (`φ⁻¹` vs
@@ -161,7 +161,7 @@ naming its own assumption. Logged as `pexp-746-01`.
 
 ---
 
-## 4. What worked / what didn't
+## What worked / what didn't
 
 **Worked.**
 
@@ -205,7 +205,7 @@ naming its own assumption. Logged as `pexp-746-01`.
 
 ---
 
-## 5. Proof patterns discovered
+## Proof patterns discovered
 
 **PATTERN — Separate the exact identity from the estimate.** When a plan says
 "the L² estimate", check whether an exact equality is available one step
@@ -232,7 +232,7 @@ estimate is against.
 
 ---
 
-## 6. Difficulty calibration
+## Difficulty calibration
 
 | Target | Predicted (s744) | Actual | Verdict |
 |---|---|---|---|
@@ -276,7 +276,7 @@ now failed to predict a single actual obstruction.
 
 ---
 
-## 7. Literature
+## Literature
 
 The construction this session completes is the classical Riesz–Markov route
 to the spectral theorem in projection-valued-measure form. The statement
@@ -316,7 +316,7 @@ was proved; it is a different and unprovable statement.
 
 ---
 
-## 8. Formalization insights
+## Formalization insights
 
 1. **Lean forced the exact/estimate split into the open.** On paper one
    writes "≈" and moves on. In Lean the identity and the bound are different
@@ -349,7 +349,7 @@ was proved; it is a different and unprovable statement.
 
 ---
 
-## 9. How this connects to the mass gap
+## How this connects to the mass gap
 
 The Yang-Mills road needs a spectral theorem for unbounded self-adjoint
 operators: the Hamiltonian's spectral projections are what "there is a gap
@@ -380,7 +380,7 @@ one link on the road is now a theorem instead of an unprovable assumption.
 
 ---
 
-## 10. What should happen next
+## What should happen next
 
 1. **Stage 2 — the unbounded lift** (bank §4). Correct-direction pushforward
    `pushforwardBorelPVM := S ↦ E_B(φ⁻¹S)`; junk-point hygiene
@@ -413,7 +413,7 @@ priced, vocabulary does not). Shape-only commitment, deliberately.
 
 ---
 
-## 11. Open questions
+## Open questions
 
 - **Does the tie's exact identity generalize off the identity symbol?**
   `norm_stepApprox_sub_sq` is stated for `f = id`. The same three-term
@@ -427,7 +427,7 @@ priced, vocabulary does not). Shape-only commitment, deliberately.
 
 ---
 
-## 12. Sorry status changes
+## Sorry status changes
 
 Unchanged: **8 open · 682 done**. This session closed no sorrys — it built
 ~480 sorry-free lines of new construction. That is now the normal shape of
@@ -437,7 +437,7 @@ output and sorry count have been decoupled for nine sessions.
 New declarations: 28 theorems/defs in `RMKSpectralConstruction.lean` (§10.15
 plus `coe_ccMul`), 13 certificate lines in `SpectralGeneralCaseAudit.lean`.
 
-## 13. Session audit
+## Session audit
 
 - `lake build` (full): **clean**, 8652 jobs, all linting checks passed.
 - `#print axioms boundedBorelPVM_tie` → `[propext, Classical.choice, Quot.sound]`.
@@ -448,7 +448,7 @@ plus `coe_ccMul`), 13 certificate lines in `SpectralGeneralCaseAudit.lean`.
 - Process ledger: 4 of 6 overdue metrics recorded, 2 deliberately left
   unmeasured, 3 inverted directions corrected, 1 new experiment logged.
 
-## 14. Files modified
+## Files modified
 
 ```
 PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean  | +598
@@ -461,7 +461,7 @@ scripts/process-experiment.py                                    | +15
 Commits: `daf59659c` (the tie), `ed33650b4` (the coercion bridge),
 `4ad6a330b` (the ledger fix).
 
-## 15. Activity log highlights
+## Activity log highlights
 
 - `session_start` — strategy: charter-brick construction, all ranked sorrys
   FATIGUED.

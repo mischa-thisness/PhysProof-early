@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Goal
+## Goal
 
 Second iteration of the autonomous loop after session 746 closed spectral
 Stage 1. Two things on the board: the meta-review's freshly auto-drafted
@@ -23,7 +23,7 @@ corrected it publicly, and re-recorded the metric that measures exactly that.
 
 ---
 
-## 2. What we proved
+## What we proved
 
 ### `BorelPVM.pushforward` — the Stage-2 foundation (~75 LOC)
 
@@ -74,7 +74,7 @@ Counts unchanged — 589 / 20 / 73 / 1 / 134, headline 682. Reporting only.
 
 ---
 
-## 3. What we advanced but didn't complete
+## What we advanced but didn't complete
 
 - **Stage 2 proper is not done.** What landed is the foundation. Still open:
   the spectral-transform instance (`pushforward E_B fwdBoundedTransformFun`,
@@ -93,7 +93,7 @@ Counts unchanged — 589 / 20 / 73 / 1 / 134, headline 682. Reporting only.
 
 ---
 
-## 4. What worked / what didn't
+## What worked / what didn't
 
 **Worked.**
 
@@ -114,7 +114,7 @@ Counts unchanged — 589 / 20 / 73 / 1 / 134, headline 682. Reporting only.
 
 ---
 
-## 5. Proof patterns discovered
+## Proof patterns discovered
 
 **PATTERN — Turn a diagnosed bug into a theorem about its mechanism, not a
 comment about its site.** The s095/s148 defect had been diagnosed in prose
@@ -133,7 +133,7 @@ can refute rather than a value you have to inspect.
 
 ---
 
-## 6. Difficulty calibration
+## Difficulty calibration
 
 - `BorelPVM.pushforward`: rated medium as a four-law port with dependent measurability witnesses, actually easy at ~75 LOC over two build attempts — reason: `proj_congr` already existed (s736, built precisely to transport the `MeasurableSet` witness under the dependent `proj`), so every law reduced to a `Set.preimage_*` identity. The only error in the iteration was `Disjoint on f` needing `Function.onFun` explicitly.
 - `pushforward_collapses_outside_bound`: rated easy as a corollary, actually trivial at 6 lines — reason: `Set.disjoint_left` on the range does all the work; the bound hypothesis never needs unfolding.
@@ -149,7 +149,7 @@ previous five LOC estimates missed, and I am keeping that discipline until
 
 ---
 
-## 7. Literature
+## Literature
 
 The bounded transform is the standard route from the bounded spectral theorem
 to the unbounded one: for self-adjoint `T`, `B = T(I+T²)^{-1/2}` is bounded
@@ -179,7 +179,7 @@ textbooks rely on is a theorem here, not a convention.
 
 ---
 
-## 8. Formalization insights
+## Formalization insights
 
 1. **Lean's totality turns a textbook identification into a proof
    obligation.** "Image under `φ`" = "preimage under `φ⁻¹`" holds for a
@@ -203,7 +203,7 @@ textbooks rely on is a theorem here, not a convention.
 
 ---
 
-## 9. How this connects to the mass gap
+## How this connects to the mass gap
 
 The Hamiltonian of a quantum field theory is unbounded; "there is a mass gap
 above the vacuum" is a claim about the spectral projections of an unbounded
@@ -222,7 +222,7 @@ extends them to the operator the physics actually cares about.
 
 ---
 
-## 10. What should happen next
+## What should happen next
 
 1. **Stage 2's spectral instance.** `pushforward E_B fwdBoundedTransformFun`
    in `SpectralTheorem.lean` (where the private maps live), paired with the
@@ -244,7 +244,7 @@ extends them to the operator the physics actually cares about.
    arc came from running a report whose correct output I could predict. That
    is cheap and it works; it should be a habit, not an accident.
 
-## 11. Open questions
+## Open questions
 
 - **How many other detectors have a right verdict and a wrong stated
   reason?** Three instances in two sessions: the s739 all-sets lint, the
@@ -252,13 +252,13 @@ extends them to the operator the physics actually cares about.
   by accident. Is there a cheap sweep — every detector run against one input
   whose classification is known — that would surface the rest?
 
-## 12. Sorry status changes
+## Sorry status changes
 
 Unchanged: **8 open · 682 done**. No sorrys closed; ~110 lines of new
 sorry-free construction (75 Lean + ~35 tooling). The s738–s747 arc has now
 closed zero sorrys and produced ~2,950 lines.
 
-## 13. Session audit
+## Session audit
 
 - `lake build` (full): **clean**, 8652 jobs, all linting checks passed.
 - 6 new `assert_no_sorry` guards on the pushforward layer, all passing.
@@ -266,7 +266,7 @@ closed zero sorrys and produced ~2,950 lines.
   (589/20/73/1/134, headline 682) — verified in all three output modes.
 - Heartbeat 474 lints clean (SVG overlap-free, PLG confidence 86).
 
-## 14. Files modified
+## Files modified
 
 ```
 PhysProof/Analysis/UnboundedOperator/BorelPVM.lean | +112
@@ -278,7 +278,7 @@ heartbeats.md                                      |  +1 entry (474)
 Commits: `ac16374e9` (vacuous bucket by source), `25adb8ea2` (the
 pushforward), `a6ed4a181` (heartbeat 474).
 
-## 15. Activity log highlights
+## Activity log highlights
 
 - `discovery` — the vacuous FAIL traced to a reporting mislabel, third
   "right verdict, wrong stated reason" of the arc.
