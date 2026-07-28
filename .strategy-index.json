@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T17:37:03.277191",
+  "generated": "2026-07-27T18:05:56.319101",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31787,6 +31787,36 @@
       "type": "discovery",
       "context": "detector_design",
       "description": "THREE instances in two sessions of the same class \u2014 a defensible verdict carrying a wrong stated reason: (1) s739's all-sets lint flagged SpectralMeasure correctly but diagnosed the wrong defect; (2) process-experiment.py recorded a successful outcome as 'regressed' from a silent direction default; "
+    },
+    {
+      "type": "strategy",
+      "context": "session_748",
+      "description": "session 748: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "The right way past the image-vs-preimage gap is not to reason about the junk set \u2014 it is to prove the measure never charges it. psi is TOTAL in Lean (sqrt of a negative is 0, division by zero is 0), so every |mu| >= 1 maps to 0 and image/preimage come apart exactly there. Every textbook identifies t"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage2",
+      "description": "Iteration 3: took Stage 2's junk-set obstacle from the MEASURE side rather than the map side. s747 left it as 'formalize image = preimage with side conditions on |mu| >= 1'. Instead prove mu_v(sigma(T)^c) = 0 and the junk set stops existing. Strictly less work AND a strictly more useful lemma \u2014 E(si"
+    },
+    {
+      "type": "pattern",
+      "context": "proof_strategy",
+      "description": "Reusable: WHEN A FORMALIZATION GAP SITS ON A JUNK SET, PROVE THE MEASURE NEVER CHARGES IT. A total function meaningful only on a subdomain splits image from preimage exactly off that subdomain. The expensive repair carries side conditions everywhere; the cheap one is a support theorem \u2014 zero mass on"
+    },
+    {
+      "type": "pattern",
+      "context": "proof_strategy",
+      "description": "Reusable: CHECK WHETHER A CONSTANT IN AN EXISTING LEMMA IS PADDED BEFORE RELYING ON IT. specRadius = |T| + 1 was chosen for convenience in section 2 and cost nothing for eight sessions; it became a wall the first time a consumer needed sharpness. The ARGUMENT transferred verbatim, the CONSTANT did n"
+    },
+    {
+      "type": "discovery",
+      "context": "mathlib_lookup",
+      "description": "FIFTH lemma-name miss of the arc, same class every time: disjoint_compl_left lives in the ROOT namespace, not Set. s740 flagged this habit as 'unchanged in frequency, which is itself the finding' and it is still unchanged five sessions later. The named cheap fix \u2014 grep the pinned Mathlib before typi"
     }
   ],
   "effectiveness": [
@@ -37016,7 +37046,7 @@
     "journal_insights": 3817,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 37,
+    "activity_events": 43,
     "effectiveness_scored": 341
   },
   "by_module": {
