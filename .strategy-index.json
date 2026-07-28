@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T18:05:56.319101",
+  "generated": "2026-07-27T18:23:36.040360",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -27809,6 +27809,218 @@
       "session": 745,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work / cost something.**",
+      "session": 746,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected alternatives.**",
+      "session": 746,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Per-cell set integrals.* The natural reading of the plan",
+      "session": 746,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Bounding `\u2016S\u2099x \u2212 Tx\u2016` directly.* Would need the operator norm of a",
+      "session": 746,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2016S\u2099x \u2212 Tx\u2016"
+      ]
+    },
+    {
+      "description": "**PATTERN \u2014 Separate the exact identity from the estimate.** When a plan says",
+      "session": 746,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PATTERN \u2014 Define in the consumer's raw shape; prove the normal form.**",
+      "session": 746,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PATTERN \u2014 A finite measure carried by a compact set deletes tail",
+      "session": 746,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**a carried item can be carried in the wrong form.**",
+      "session": 746,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Making the direction a parameter instead of fixing the constant.** The obvious repair was to flip one symbol at the legacy `pushforwardPVM` site. Turning the map into an argument of `BorelPVM.pushfo",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pushforwardPVM",
+        "BorelPVM.pushforward",
+        "pushforward_collapses_outside_bound"
+      ]
+    },
+    {
+      "description": "**Using an instrument on a case where I already knew the answer.** Both tooling findings of this arc \u2014 the `process-experiment.py` direction default and today's `classify-proof-kind.py` vacuous mislab",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": [
+        "process-experiment.py",
+        "classify-proof-kind.py"
+      ]
+    },
+    {
+      "description": "**`proj_congr` earned its keep two stages later.** Every one of the four laws (`proj_empty`, `proj_univ`, `proj_inter`, `proj_iUnion_disjoint`) routes through it, because a set equality cannot be `rw`",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": [
+        "proj_congr",
+        "proj_empty",
+        "proj_univ",
+        "proj_inter",
+        "proj_iUnion_disjoint",
+        "rw",
+        "proj"
+      ]
+    },
+    {
+      "description": "**I published a wrong mechanism claim.** Mid-iteration I emitted that `invBoundedTransformFun` and `fwdBoundedTransformFun` are \"named for the opposite of their roles\" and that the docstring \"compound",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": [
+        "invBoundedTransformFun",
+        "fwdBoundedTransformFun",
+        "E_T(S) = E_B(\u03c8(S))",
+        "\u03c8 \u207b\u00b9' S",
+        "BorelPVM.pushforward"
+      ]
+    },
+    {
+      "description": "**Rejected alternatives.**",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Editing the legacy `pushforwardPVM` in place.* Rejected: additive-only",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pushforwardPVM"
+      ]
+    },
+    {
+      "description": "*Deleting or weakening `gluonRep_dim` to make `vacuous` read 0.* Rejected",
+      "session": 747,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gluonRep_dim",
+        "vacuous"
+      ]
+    },
+    {
+      "description": "**PATTERN \u2014 Turn a diagnosed bug into a theorem about its mechanism, not a",
+      "session": 747,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PATTERN \u2014 Make the trap-prone choice an explicit parameter.** When a",
+      "session": 747,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*better story* than an image/preimage slip: it has a villain, it explains",
+      "session": 747,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Attacking the obstacle from the measure side instead of the map side.** The plan was to formalize \"image = preimage\" with side conditions on `|\u03bc| \u2265 1`. Proving `\u03bc_v(\u03c3(T)\u1d9c) = 0` instead makes the jun",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": [
+        "|\u03bc| \u2265 1",
+        "\u03bc_v(\u03c3(T)\u1d9c) = 0",
+        "specProj_spectrum_eq_one"
+      ]
+    },
+    {
+      "description": "**Probing the three ingredients before writing the block.** One scratch file with three `example`s \u2014 is `spectrum \u211d T.toClm` closed at this instance, does `cfcApply_congr` kill a spectrum-vanishing sy",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": [
+        "example",
+        "spectrum \u211d T.toClm",
+        "cfcApply_congr",
+        "E(S)x = 0",
+        "Set.disjoint_compl_left",
+        "disjoint_compl_left"
+      ]
+    },
+    {
+      "description": "**Reusing \u00a72's proof shape verbatim.** `diagMeasure_compl_spectrum` is `diagMeasure_compl_closedBall` with the closed set swapped and one lemma substituted. Recognising that the *argument* transfers w",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": [
+        "diagMeasure_compl_spectrum",
+        "diagMeasure_compl_closedBall"
+      ]
+    },
+    {
+      "description": "**Nothing failed mathematically this iteration**, which is worth saying plainly rather than inventing a struggle. The one build error was a lemma-name guess, the fifth of the arc \u2014 `disjoint_compl_lef",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": [
+        "disjoint_compl_left",
+        "Set"
+      ]
+    },
+    {
+      "description": "**Rejected alternatives.**",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Formalizing the image/preimage identification directly.* Rejected: it needs `\u03c8` restricted to `(\u22121,1)` as a bijection plus transport of measurability, and every downstream use would carry the side co",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u03c8",
+        "(\u22121,1)"
+      ]
+    },
+    {
+      "description": "*Using the padded-ball support lemma and shrinking later.* Rejected: `specRadius B = \u2016B\u2016 + 1 \u2265 1` can never reach below the junk threshold.",
+      "session": 748,
+      "heading": "What worked",
+      "sorry_refs": [
+        "specRadius B = \u2016B\u2016 + 1 \u2265 1"
+      ]
+    },
+    {
+      "description": "**PATTERN \u2014 When a formalization gap sits on a junk set, prove the measure",
+      "session": 748,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PATTERN \u2014 Check whether a constant in an existing lemma is padded before",
+      "session": 748,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31817,6 +32029,16 @@
       "type": "discovery",
       "context": "mathlib_lookup",
       "description": "FIFTH lemma-name miss of the arc, same class every time: disjoint_compl_left lives in the ROOT namespace, not Set. s740 flagged this habit as 'unchanged in frequency, which is itself the finding' and it is still unchanged five sessions later. The named cheap fix \u2014 grep the pinned Mathlib before typi"
+    },
+    {
+      "type": "discovery",
+      "context": "journal_validation",
+      "description": "FOURTH instruments-disagree instance of the arc, and this one I CAUSED. I wrote sessions 746, 747 and 748 with numbered headings (## 1. Goal). session_helpers.py \u2014 the validator end-session.sh actually runs \u2014 matches ^## Goal exactly, so it reported '1/13 sections present, MISSING: Goal, What we pro"
+    },
+    {
+      "type": "pattern",
+      "context": "process",
+      "description": "Reusable: WHEN TWO TOOLS GRADE THE SAME ARTIFACT, PASSING ONE IS NOT PASSING. journal-quality.py scores content; session_helpers.py checks structure; only the second gates end-session, and only the first is what I habitually ran. The failure is not that a tool was wrong \u2014 both were right about what "
     }
   ],
   "effectiveness": [
@@ -37043,10 +37265,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3817,
+    "journal_insights": 3844,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 43,
+    "activity_events": 45,
     "effectiveness_scored": 341
   },
   "by_module": {
