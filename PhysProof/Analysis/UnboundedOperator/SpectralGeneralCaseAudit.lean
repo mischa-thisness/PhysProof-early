@@ -68,6 +68,7 @@ import PhysProof.Analysis.SpectralTheory.PVMBridge
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
+import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Util.AssertNotAxiom
 
 open PhysProof ProjectionValuedMeasure
@@ -320,6 +321,35 @@ assert_not_axiom PhysProof.RMKSpectral.spectralBorelPVM uses
 -- Audit trail: the replacement's actual footprint, next to the axiom-backed
 -- original's above.
 #print axioms PhysProof.RMKSpectral.boundedBorelPVM_tie
+
+/-! ## Group 4 — the Stage-2 lift (s749)
+
+The lift is built ON TOP of the Stage-1 construction, so the interesting
+question is whether it quietly re-imports the axiom Stage 1 replaced. It does
+not, and these pins say so at every build.
+
+Note what the pins do NOT certify: that the lift *represents* `T`. The junk-set
+hygiene (`E_B({t : 1 ≤ |t|}) = 0`, needing `±1 ∉ σ(B)`), the scalar change of
+variables, and the energy identity are all still open. What is claimed here is
+narrower and checkable — the construction is independent of all four axioms. -/
+
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
+  uses "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
+  uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+assert_not_axiom_matching
+  PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj_eq_zero uses
+  "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom_matching
+  PhysProof.BoundedTransformLift.surjective_fwdBoundedTransformFun uses
+  "PhysProof.spectralPVM_exists_axiom"
+
+#print axioms PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
 
 /-! ## §11 — Triage finding (session 739): the operator parameter is decorative
 

@@ -130,6 +130,7 @@ import PhysProof.Analysis.UnboundedOperator.Semigroup
 import PhysProof.Analysis.UnboundedOperator.HilleYosida
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
+import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 
 -- Analysis: Distribution Pipeline (for Wightman Axioms)
 import PhysProof.Analysis.Distribution.SchwartzSpace

@@ -230,7 +230,7 @@ of the bounded transform B, the spectral PVM of T is
 
 The identity λ = φ(ψ(λ)) = ψ(λ) / √(1 - ψ(λ)²) gives the spectral
 representation: T = ∫ λ dE_T(λ) = ∫ φ(t) dE_B(t). -/
-private def invBoundedTransformFun : ℝ → ℝ :=
+def invBoundedTransformFun : ℝ → ℝ :=
   fun t => t / Real.sqrt (1 + t ^ 2)
 
 /-- The pushforward PVM through the inverse bounded transform map.
@@ -335,7 +335,7 @@ pushing forward the spectral PVM of B through ψ and then evaluating
 at φ recovers the original spectral data of T.
 
 Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9. -/
-private def fwdBoundedTransformFun : ℝ → ℝ :=
+def fwdBoundedTransformFun : ℝ → ℝ :=
   fun t => t / Real.sqrt (1 - t ^ 2)
 
 /-- Composing the forward and inverse bounded transforms gives the identity:
@@ -347,7 +347,7 @@ Proof: ψ(λ) = λ/√(1+λ²), so
            = (λ/√(1+λ²)) / √(1/(1+λ²))
            = (λ/√(1+λ²)) · √(1+λ²)
            = λ -/
-private theorem fwd_inv_compose_eq_id (lam : ℝ) :
+theorem fwd_inv_compose_eq_id (lam : ℝ) :
     fwdBoundedTransformFun (invBoundedTransformFun lam) = lam := by
   unfold fwdBoundedTransformFun invBoundedTransformFun
   -- Goal: (lam / √(1+lam²)) / √(1 - (lam / √(1+lam²))²) = lam
@@ -382,7 +382,7 @@ Proof: φ(t) = t/√(1-t²), so
            = (t/√(1-t²)) / √(1/(1-t²))
            = (t/√(1-t²)) · √(1-t²)
            = t -/
-private theorem inv_fwd_compose_eq_id {t : ℝ} (ht : |t| < 1) :
+theorem inv_fwd_compose_eq_id {t : ℝ} (ht : |t| < 1) :
     invBoundedTransformFun (fwdBoundedTransformFun t) = t := by
   unfold invBoundedTransformFun fwdBoundedTransformFun
   -- ψ(φ(t)) = (t/√(1-t²)) / √(1 + (t/√(1-t²))²) = (t/√(1-t²)) / (1/√(1-t²)) = t
@@ -414,7 +414,7 @@ private theorem inv_fwd_compose_eq_id {t : ℝ} (ht : |t| < 1) :
 /-- The `invBoundedTransformFun` ψ has range in (-1, 1): |ψ(λ)| < 1 for all λ.
 
 Since ψ(λ) = λ/√(1+λ²) and 1+λ² > λ², we have |ψ(λ)| = |λ|/√(1+λ²) < 1. -/
-private theorem invBoundedTransformFun_abs_lt_one (lam : ℝ) :
+theorem invBoundedTransformFun_abs_lt_one (lam : ℝ) :
     |invBoundedTransformFun lam| < 1 := by
   unfold invBoundedTransformFun
   have h1 : (0 : ℝ) < 1 + lam ^ 2 := by positivity
@@ -441,7 +441,7 @@ where `φ(t) = t/√(1-t²)` on `(-1,1)`. Since `φ(ψ(a)) = a` and `φ(ψ(b)) =
 
 For the direct proof: `ψ(a) < ψ(b)` iff `a/√(1+a²) < b/√(1+b²)`. We handle
 three cases based on signs. -/
-private theorem invBoundedTransformFun_strictMono :
+theorem invBoundedTransformFun_strictMono :
     StrictMono invBoundedTransformFun := by
   intro a b hab
   -- ψ(a) < ψ(b) follows from fwd_inv_compose_eq_id and injectivity.
