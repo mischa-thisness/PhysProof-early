@@ -1,0 +1,77 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: 360/460 = 0.78, so body 13u -> 10.1px, fine print 11u -> 8.6px (both clear the floor)
+  (28, 40, 109, 18, "Session 750")
+  (330, 40, 57, 13, "MEASURED")
+  (28, 68, 300, 13, "ten minutes a cycle, for eigenvalues")
+  (28, 90, 250, 13, "that never changed")
+  (28, 140, 215, 13, "the graph, unchanged")
+  (28, 300, 260, 11, "same 352x352 matrix, every cycle")
+  (28, 352, 143, 13, "fingerprint")
+  (28, 380, 216, 11, "sha256 of the matrix content")
+  (28, 404, 258, 11, "match means provably the same answer")
+  (28, 456, 172, 13, "cost per close-out")
+  (28, 496, 172, 13, "592s  cold, before")
+  (28, 540, 186, 13, "526s  no matrix copy")
+  (52, 586, 143, 15, "1s  cache hit")
+  (28, 648, 336, 13, "The answer depends on nothing but")
+  (28, 672, 320, 13, "the matrix, so a hash of the matrix")
+  (28, 696, 300, 13, "makes the stored answer right.")
+  (28, 744, 350, 12, "verified byte-identical to a baseline")
+  (28, 768, 300, 12, "taken before either change")
+  (28, 812, 371, 11, "session 750 - infrastructure, no Lean changed")
+-->
+  <rect width="460" height="820" fill="#0e1320"/>
+
+  <!-- ===== title ===== -->
+  <text x="28" y="40" font-size="18" font-style="italic" fill="#e8edf7">Session 750</text>
+  <rect x="322" y="26" width="110" height="20" rx="10" fill="#1a2a3f" stroke="#7fb4ff" stroke-width="1"/>
+  <text x="330" y="40" font-size="13" fill="#8fb4ff" letter-spacing="1.2">MEASURED</text>
+  <text x="28" y="68" font-size="13" fill="#9fb0cc">ten minutes a cycle, for eigenvalues</text>
+  <text x="28" y="90" font-size="13" fill="#9fb0cc">that never changed</text>
+
+  <!-- ===== panel 1: the static graph ===== -->
+  <text x="28" y="140" font-size="13" fill="#7f90ad">the graph, unchanged</text>
+  <g stroke="#4f8ef7" stroke-width="1.4" stroke-opacity="0.5">
+    <line x1="90" y1="200" x2="190" y2="176"/><line x1="190" y1="176" x2="300" y2="212"/>
+    <line x1="90" y1="200" x2="140" y2="266"/><line x1="140" y1="266" x2="250" y2="278"/>
+    <line x1="250" y1="278" x2="300" y2="212"/><line x1="190" y1="176" x2="250" y2="278"/>
+    <line x1="140" y1="266" x2="300" y2="212"/>
+  </g>
+  <g fill="#7fb4ff">
+    <circle cx="90" cy="200" r="6"/><circle cx="190" cy="176" r="6"/><circle cx="300" cy="212" r="6"/>
+    <circle cx="140" cy="266" r="6"/><circle cx="250" cy="278" r="6"/>
+  </g>
+  <text x="28" y="300" font-size="11" fill="#7f90ad">same 352×352 matrix, every cycle</text>
+
+  <path d="M28 322 V344" stroke="#5fe0a0" stroke-width="1.6"/>
+  <path d="M23 338 l5 8 l5 -8" fill="none" stroke="#5fe0a0" stroke-width="1.6"/>
+
+  <!-- ===== panel 2: the fingerprint ===== -->
+  <text x="28" y="352" font-size="13" fill="#5fe0a0">fingerprint</text>
+  <rect x="28" y="360" width="330" height="5" rx="2" fill="#5fe0a0" fill-opacity="0.35"/>
+  <text x="28" y="380" font-size="11" fill="#7f90ad">sha256 of the matrix content</text>
+  <text x="28" y="404" font-size="11" fill="#5fe0a0">match means provably the same answer</text>
+
+  <path d="M28 424 V448" stroke="#5fe0a0" stroke-width="1.6"/>
+  <path d="M23 442 l5 8 l5 -8" fill="none" stroke="#5fe0a0" stroke-width="1.6"/>
+
+  <!-- ===== panel 3: the cost ===== -->
+  <text x="28" y="456" font-size="13" fill="#7f90ad">cost per close-out</text>
+  <rect x="28" y="482" width="404" height="18" rx="3" fill="#ff8f6b" fill-opacity="0.30" stroke="#ff8f6b" stroke-width="1.2"/>
+  <text x="28" y="496" font-size="13" fill="#e8edf7">592s  cold, before</text>
+  <rect x="28" y="526" width="358" height="18" rx="3" fill="#ffcf6b" fill-opacity="0.28" stroke="#ffcf6b" stroke-width="1.2"/>
+  <text x="28" y="540" font-size="13" fill="#e8edf7">526s  no matrix copy</text>
+  <rect x="28" y="572" width="8" height="20" rx="2" fill="#5fe0a0"/>
+  <text x="52" y="586" font-size="15" fill="#5fe0a0">1s  cache hit</text>
+
+  <!-- ===== caption ===== -->
+  <text x="28" y="648" font-size="13" fill="#b9c8e0">The answer depends on nothing but</text>
+  <text x="28" y="672" font-size="13" fill="#b9c8e0">the matrix, so a hash of the matrix</text>
+  <text x="28" y="696" font-size="13" fill="#b9c8e0">makes the stored answer right.</text>
+
+  <!-- ===== metrics + attribution ===== -->
+  <text x="28" y="744" font-size="12" fill="#e8edf7">verified byte-identical to a baseline</text>
+  <text x="28" y="768" font-size="12" fill="#e8edf7">taken before either change</text>
+  <text x="28" y="812" font-size="11" font-style="italic" fill="#7f90ad">session 750 · infrastructure, no Lean changed</text>
+</svg>

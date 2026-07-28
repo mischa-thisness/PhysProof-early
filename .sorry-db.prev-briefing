@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T18:23:43.034670",
+  "generated": "2026-07-28T10:30:54.844662",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -39170,6 +39170,39 @@
           "title": "Reed & Simon Vol. I",
           "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
           "type": "book"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "body": "# The bounded-transform lift\n\nStage 2 of the spectral general-case program: `E_T` from `E_B`, in the right\ndirection.",
+      "id": "bounded_transform_lift",
+      "label": "The bounded-transform lift (Stage 2)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "rmk_spectral_construction"
+      ],
+      "desc": "Stage 2 of the spectral general-case program \u2014 lifting the Borel-grade bounded spectral measure to an unbounded self-adjoint operator through the bounded transform B = T(I+T\u00b2)^{-1/2}. Constructs E_T as the pushforward of E_B along the (\u22121,1)\u2192\u211d leg, in the direction the mathematics requires rather than the one the legacy all-sets pushforward took. Carries the surjectivity certificate that distinguishes the two.",
+      "relevance": "The Hamiltonian of a field theory is unbounded, so the mass-gap statement lives on the unbounded side. Session 746 constructed the bounded spectral measure and tied it to its operator; this module is the first half of carrying both facts across the transform. The legacy pushforward has pushed in the wrong direction since session 095, collapsing all spectral mass into (\u22121,1); the direction here is a named argument and the contrast is a theorem.",
+      "ref": "META/spectral-general-case-program-2026-07-23.md, RMKSpectralConstruction.lean, BorelPVM.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Prop. 5.9 and Prop. 10.2",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VIII.4",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
         }
       ],
       "axiom_count": 0,

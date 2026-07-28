@@ -1,0 +1,75 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 24, 300, 14, "Session 750 - Ten minutes a cycle, for eigenvalues that never changed")
+  (40, 46, 380, 10, "two Jacobi eigensolves over a 352-node graph, recomputed every close-out")
+  (760, 20, 72, 10, "MEASURED")
+  (40, 62, 165, 10, "the graph, unchanged")
+  (40, 176, 220, 9, "same 352x352 matrix, every cycle")
+  (330, 100, 110, 10, "fingerprint")
+  (330, 122, 176, 9, "sha256 of the matrix content")
+  (330, 150, 178, 9, "match means provably the same answer")
+  (560, 62, 132, 10, "cost per close-out")
+  (560, 96, 143, 11, "592s  cold, before")
+  (560, 124, 143, 11, "526s  no matrix copy")
+  (560, 152, 121, 13, "1s  cache hit")
+  (40, 214, 590, 11, "The answer depends on nothing but the matrix, so a hash of the matrix")
+  (40, 252, 424, 11, "output verified byte-identical to a baseline taken before either change")
+  (500, 252, 190, 10, "compute-universe-metrics.py")
+  (40, 292, 350, 9, "session 750 - infrastructure, not mathematics")
+-->
+  <rect width="900" height="300" fill="#0e1320"/>
+
+  <!-- ===================== title band ===================== -->
+  <text x="40" y="24" font-size="14" font-style="italic" fill="#e8edf7">Session 750 · Ten minutes a cycle, for eigenvalues that never changed</text>
+  <text x="40" y="46" font-size="10" fill="#9fb0cc">two Jacobi eigensolves over a 352-node graph, recomputed every close-out</text>
+  <rect x="752" y="10" width="88" height="16" rx="8" fill="#1a2a3f" stroke="#7fb4ff" stroke-width="1"/>
+  <text x="760" y="20" font-size="10" fill="#8fb4ff" letter-spacing="1.2">MEASURED</text>
+
+  <!-- ============ left: the graph that does not move ============ -->
+  <text x="40" y="62" font-size="10" fill="#7f90ad">the graph, unchanged</text>
+  <g stroke="#4f8ef7" stroke-width="1" stroke-opacity="0.5">
+    <line x1="90" y1="100" x2="150" y2="86"/><line x1="150" y1="86" x2="210" y2="106"/>
+    <line x1="90" y1="100" x2="120" y2="140"/><line x1="120" y1="140" x2="185" y2="150"/>
+    <line x1="185" y1="150" x2="210" y2="106"/><line x1="150" y1="86" x2="185" y2="150"/>
+    <line x1="120" y1="140" x2="210" y2="106"/>
+  </g>
+  <g fill="#7fb4ff">
+    <circle cx="90" cy="100" r="4"/><circle cx="150" cy="86" r="4"/><circle cx="210" cy="106" r="4"/>
+    <circle cx="120" cy="140" r="4"/><circle cx="185" cy="150" r="4"/>
+  </g>
+  <text x="40" y="176" font-size="9" fill="#7f90ad">same 352×352 matrix, every cycle</text>
+
+  <!-- arrow into the fingerprint -->
+  <path d="M250 118 H316" stroke="#5fe0a0" stroke-width="1.4"/>
+  <path d="M310 113 l8 5 l-8 5" fill="none" stroke="#5fe0a0" stroke-width="1.4"/>
+
+  <text x="330" y="100" font-size="10" fill="#5fe0a0">fingerprint</text>
+  <rect x="330" y="106" width="176" height="4" rx="2" fill="#5fe0a0" fill-opacity="0.35"/>
+  <text x="330" y="122" font-size="9" fill="#7f90ad">sha256 of the matrix content</text>
+  <text x="330" y="150" font-size="9" fill="#5fe0a0">match ⇒ provably the same answer</text>
+
+  <!-- arrow into the cost column -->
+  <path d="M516 118 H546" stroke="#5fe0a0" stroke-width="1.4"/>
+  <path d="M540 113 l8 5 l-8 5" fill="none" stroke="#5fe0a0" stroke-width="1.4"/>
+
+  <!-- ============ right: the cost ============ -->
+  <text x="560" y="62" font-size="10" fill="#7f90ad">cost per close-out</text>
+  <rect x="560" y="84" width="290" height="14" rx="3" fill="#ff8f6b" fill-opacity="0.30" stroke="#ff8f6b" stroke-width="1"/>
+  <text x="560" y="96" font-size="11" fill="#e8edf7">592s  cold, before</text>
+  <rect x="560" y="112" width="258" height="14" rx="3" fill="#ffcf6b" fill-opacity="0.28" stroke="#ffcf6b" stroke-width="1"/>
+  <text x="560" y="124" font-size="11" fill="#e8edf7">526s  no matrix copy</text>
+  <rect x="560" y="140" width="6" height="16" rx="2" fill="#5fe0a0"/>
+  <text x="576" y="152" font-size="13" fill="#5fe0a0">1s  cache hit</text>
+
+  <!-- ===================== principle caption ===================== -->
+  <text x="40" y="214" font-size="11" fill="#b9c8e0">The answer depends on nothing but the matrix, so a hash of the matrix makes the stored answer provably right.</text>
+
+  <!-- ===================== metrics footer ===================== -->
+  <text x="40" y="252" font-size="11" fill="#e8edf7">output verified byte-identical to a baseline taken before either change</text>
+  <text x="500" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean"
+        data-lean-line="3498">the arc's proof road ↗</text>
+
+  <!-- ===================== attribution ===================== -->
+  <text x="40" y="292" font-size="9" font-style="italic" fill="#7f90ad">session 750 · infrastructure, not mathematics · no Lean changed</text>
+</svg>
