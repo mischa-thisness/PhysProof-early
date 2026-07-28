@@ -317,7 +317,17 @@ For a projection operator P onto the state φ, the expectation value
 ⟨ψ, Pψ⟩ equals |⟨φ, ψ⟩|² when φ is a unit vector.
 
 This bridges the information-theoretic Born rule (this file) to the
-quantum mechanical Born rule (HilbertSpaceQM.lean). -/
+quantum mechanical Born rule (HilbertSpaceQM.lean).
+
+**Honesty note (unused-hypothesis audit, session 749).** Read the paragraph
+above as motivation, not as a description of what is proved below. The
+statement is `bornProbability φ ψ = ‖⟪φ, ψ⟫‖ ^ 2`, and `bornProbability` is
+*defined* as exactly that, so the proof is `rfl` and the equation holds for
+every `φ` — unit vector or not. `hφ : ‖φ‖ = 1` is **not consumed**: it records
+the regime in which the equation carries the physical reading, and nothing more.
+The projection-operator statement in the motivation — that `⟪ψ, Pψ⟫ = |⟪φ, ψ⟫|²`
+for `P` the projection onto `φ` — is a genuine theorem, and it is *not* this
+one; it is not proved in this file. -/
 theorem born_probability_consistent_with_QM
     (φ ψ : H) (hφ : ‖φ‖ = 1) :
     bornProbability φ ψ = ‖@inner ℂ _ _ φ ψ‖ ^ 2 := by

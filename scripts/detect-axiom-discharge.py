@@ -149,7 +149,7 @@ def extract_theorem_proofs(filepath):
             stripped = lines[k].strip()
             if re.match(
                 DECL_PREFIX +
-                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s|assert_no_sorry|#check|#eval|#print|axiom\b)",
+                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\\s(?![^\\n]*\\bin\\b)|assert_no_sorry|#check|#eval|#print|axiom\b)",
                 stripped,
             ):
                 break

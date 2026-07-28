@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T19:55:01.262485+00:00",
+  "generated": "2026-07-28T20:03:38.750857+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -12,6 +12,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by                           exact huniform 1 one_pos"
     },
     {
@@ -25,6 +26,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by         exact hOS 1 one_pos"
     },
     {
@@ -38,6 +40,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by         exact huniform 1 one_pos"
     },
     {
@@ -50,6 +53,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by   intro h; exact h"
     },
     {
@@ -62,40 +66,19 @@
       ],
       "total_hypotheses": 5,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by   exact hn"
-    },
-    {
-      "name": "exponential_decay_implies_spectral_gap",
-      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 984,
-      "unused": [
-        "hxi",
-        "hOmega"
-      ],
-      "total_hypotheses": 7,
-      "confidence": "high",
-      "proof_preview": "by"
-    },
-    {
-      "name": "AnalyticOrbit.summable_unitary_smul",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 5526,
-      "unused": [
-        "hs"
-      ],
-      "total_hypotheses": 3,
-      "confidence": "high",
-      "proof_preview": "by   refine o.summable_complex_smul (Complex.I * (s : \u2102)) ?_   rwa [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]"
     },
     {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 321,
+      "line": 331,
       "unused": [
         "h\u03c6"
       ],
       "total_hypotheses": 3,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by   rfl"
     },
     {
@@ -107,128 +90,68 @@
       ],
       "total_hypotheses": 1,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by      have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   set n := Module.finrank \u2102 H      exact \u27e8{     eigenvalues := hTsym.eigenvalues rfl     eigenvectors :="
     },
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1713,
+      "line": 1720,
       "unused": [
         "hv"
       ],
       "total_hypotheses": 7,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by      rw [\u2190 h\u0398_intertwines a w hw]      exact \u0398.antiunitary v (qft.poincareRep (a, 1) w)"
     },
     {
       "name": "envariance_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 899,
+      "line": 906,
       "unused": [
         "hd"
       ],
       "total_hypotheses": 2,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "perm_invariant_is_constant sd.coefficients h_coeff_inv"
-    },
-    {
-      "name": "flattening_carries_no_signal",
-      "file": "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
-      "line": 260,
-      "unused": [
-        "d'"
-      ],
-      "total_hypotheses": 2,
-      "confidence": "high",
-      "proof_preview": "by   rw [readingCost_flat, readingCost_flat]"
-    },
-    {
-      "name": "killingForm_negative_definite",
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1330,
-      "unused": [
-        "hn"
-      ],
-      "total_hypotheses": 2,
-      "confidence": "high",
-      "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
-    },
-    {
-      "name": "mem_gaugeOrbit_iff",
-      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 592,
-      "unused": [
-        "\u03c9'"
-      ],
-      "total_hypotheses": 2,
-      "confidence": "high",
-      "proof_preview": "Iff.rfl"
     },
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1233,
+      "line": 1241,
       "unused": [
         "h\u03b4"
       ],
       "total_hypotheses": 6,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
-    },
-    {
-      "name": "orthProj_ext",
-      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 2472,
-      "unused": [
-        "h"
-      ],
-      "total_hypotheses": 1,
-      "confidence": "high",
-      "proof_preview": "by   cases P; cases Q; simp_all"
     },
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5154,
+      "line": 5161,
       "unused": [
         "hM"
       ],
       "total_hypotheses": 5,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by   unfold polyEvalBound   rw [MvPolynomial.eval_eq]   calc |\u2211 s \u2208 p.support, MvPolynomial.coeff s p *           \u220f i \u2208 s.support, x i ^ s i|       \u2264 \u2211 s \u2208 p.su"
-    },
-    {
-      "name": "positiveSelfAdjoint_sqrtExists",
-      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 462,
-      "unused": [
-        "hcompact"
-      ],
-      "total_hypotheses": 1,
-      "confidence": "high",
-      "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
     },
     {
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1370,
+      "line": 1380,
       "unused": [
         "hG"
       ],
       "total_hypotheses": 4,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by         intro p hp   obtain \u27e8\u27e8x, hx\u27e9, hpx\u27e9 := hp      rw [\u2190 hpx]      have _hxE : x \u2208 (E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain := by     have h :="
-    },
-    {
-      "name": "star_dotProduct_hadamard_mulVec_eq_kronecker",
-      "file": "PhysProof/Mathlib/SchurHadamard.lean",
-      "line": 143,
-      "unused": [
-        "x'"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "high",
-      "proof_preview": "by   rw [dotProduct_hadamard_mulVec_eq_kronecker, \u2190 map_diagonal_star, star_vec]"
     },
     {
       "name": "workspace_monitoring_sufficiency_gap",
@@ -239,18 +162,8 @@
       ],
       "total_hypotheses": 1,
       "confidence": "high",
+      "self_annotated": true,
       "proof_preview": "by   sorry"
-    },
-    {
-      "name": "yangMills_constant_on_orbit",
-      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 563,
-      "unused": [
-        "\u03c9'"
-      ],
-      "total_hypotheses": 5,
-      "confidence": "high",
-      "proof_preview": "by   obtain \u27e8f, rfl\u27e9 := h\u03c9'   exact yangMills_gauge_invariant_bundle f \u03c9 g_metric killingForm"
     },
     {
       "name": "bfMultiStep_bfSplitR",
@@ -264,6 +177,7 @@
       ],
       "total_hypotheses": 8,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hbf : bfSplitR d1 d2 = [.loop (bfRight d1 ++ [.increment] ++       bfRight (d2 - d1) ++ [.increment] ++ bfLeft d2 ++ [.decrement])] := by     simp [bf"
     },
     {
@@ -278,12 +192,13 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hm1 : (0 : \u211d) < m1 := by linarith   have hm2 : (0 : \u211d) < m2 := by linarith   have hsum : (0 : \u211d) < m1 + m2 := by linarith   have hlow : m1 + m2 \u2264 (m1 "
     },
     {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1015,
+      "line": 1022,
       "unused": [
         "hd",
         "hprob_nonneg",
@@ -291,6 +206,7 @@
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      obtain \u27e8_, \u27e8c, hc\u27e9\u27e9 := hfine         have hsum_c : c = 1 := by     have h1 : \u2211 i, prob i = \u2211 i, c * sd.coefficients i ^ 2 :=       Finset.sum_congr rfl "
     },
     {
@@ -304,6 +220,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [livDispersion_deviation, livDispersion_deviation]   gcongr"
     },
     {
@@ -317,6 +234,7 @@
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hcheck := phases14_c8c9_expected_verified   unfold phases14_c8c9_expected_check at hcheck   rw [List.all_eq_true] at hcheck   have hbyte0_mem : byte0."
     },
     {
@@ -329,6 +247,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   simp only [interval, addValues, Set.mem_Icc] at *   push_cast   constructor <;> linarith"
     },
     {
@@ -341,6 +260,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   simp only [interval, subValues, Set.mem_Icc] at *   push_cast   constructor <;> linarith"
     },
     {
@@ -353,6 +273,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
     },
     {
@@ -365,6 +286,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
     },
     {
@@ -377,43 +299,8 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold bekensteinBound   have hpi : (0 : \u211d) < Real.pi := Real.pi_pos   positivity"
-    },
-    {
-      "name": "bfExecOne_implies_step",
-      "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
-      "line": 212,
-      "unused": [
-        "prog'",
-        "s'"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "low",
-      "proof_preview": "by   match prog with   | [] => simp [bfExecOne] at h   | BFInstruction.moveRight :: rest =>     simp [bfExecOne] at h     obtain \u27e8h1, h2\u27e9 := h     subst h1; sub"
-    },
-    {
-      "name": "bfExecOne_preserves_noInput",
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 479,
-      "unused": [
-        "p'",
-        "s'"
-      ],
-      "total_hypotheses": 5,
-      "confidence": "low",
-      "proof_preview": "by   cases prog with   | nil => simp [bfExecOne] at hexec   | cons instr rest =>     have hInstr := hnoInput instr (List.mem_cons_self ..)     have hRest : BFPr"
-    },
-    {
-      "name": "bhOutput_inner_map",
-      "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
-      "line": 248,
-      "unused": [
-        "\u03b1'",
-        "\u03b2'"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "low",
-      "proof_preview": "by   simp only [bhOutput, Fin.sum_univ_two, Matrix.cons_val_zero,     Matrix.cons_val_one, map_mul, map_ofNat, map_zero]   ring"
     },
     {
       "name": "cauchySeq_stepApprox_fixed",
@@ -425,6 +312,7 @@
       ],
       "total_hypotheses": 8,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      by_cases hy0 : y = 0   \u00b7 simp [hy0]; exact cauchySeq_const 0      have huc_raw : UniformContinuousOn f (Icc (-(N : \u211d)) N) :=     IsCompact.uniformContin"
     },
     {
@@ -437,6 +325,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   apply resolventSet_mem_of_dist_lt A (\u2191s : \u2102) hs_res (\u2191s' : \u2102)         have hdist : \u2016(\u2191s' : \u2102) - (\u2191s : \u2102)\u2016 = |s' - s| := by     rw [\u2190 Complex.ofReal_sub]; e"
     },
     {
@@ -449,6 +338,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
     },
     {
@@ -461,6 +351,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
     },
     {
@@ -473,6 +364,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hsum : (0 : \u211d) < m1 + m2 := by linarith   have hamgm : 4 * (m1 * m2) \u2264 (m1 + m2) ^ 2 := by     nlinarith [sq_nonneg (m1 - m2)]   have hprod_nn : (0 : "
     },
     {
@@ -485,6 +377,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold pumpedCharge hallConductanceNatural   field_simp"
     },
     {
@@ -497,18 +390,20 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold pumpedChargeHalfFlux hallConductanceNatural   field_simp <;> ring"
     },
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5898,
+      "line": 5905,
       "unused": [
         "hn",
         "h\u03b5"
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have h_approx := _cert.approx_bound x (Set.mem_univ x) 0      have h_lower : gap_fn x 0 \u2265 reluMLP _cert.W\u2081 _cert.b\u2081 _cert.W\u2082 _cert.b\u2082 x 0 - _cert.\u03b5 := b"
     },
     {
@@ -521,6 +416,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hxn : (0 : \u211d) \u2264 \u2016x\u2016 := norm_nonneg x   have hyn : (0 : \u211d) \u2264 \u2016y\u2016 := norm_nonneg y   calc \u2016x * y - y * x\u2016 \u2264 \u2016x * y\u2016 + \u2016y * x\u2016 := norm_sub_le _ _     _ \u2264"
     },
     {
@@ -533,6 +429,7 @@
       ],
       "total_hypotheses": 9,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN         obtain \u27e8x, hx_def\u27e9 : \u2203 x : \u211d, x = (1 - \u03b4) * setup.system_entropy / \u03b7 :=     \u27e8_, rfl\u27e9   have "
     },
     {
@@ -545,6 +442,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
     },
     {
@@ -557,6 +455,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos (by linarith)   have h2 : relu (x - 1/2) = x - 1/2 := relu_eq_of_pos (by linarith)   have h3 : relu ("
     },
     {
@@ -569,6 +468,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have hcpt : IsCompact (Set.Icc a b) := isCompact_Icc   have hunif : UniformContinuousOn f (Set.Icc a b) :=     hcpt.uniformContinuousOn_of_continuous hf"
     },
     {
@@ -580,6 +480,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [norm_smul, norm_div, norm_mul, norm_pow, RCLike.norm_natCast,       RCLike.norm_natCast]   have h_pow_le : \u2016z\u2016 ^ (n - 1) \u2264 r ^ (n - 1) :=     pow_le_po"
     },
     {
@@ -591,6 +492,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      set r0 : \u211d := (\u2016t\u2016 + o.radius / 2) / 2 with hr0_def   have h_radius_half_pos : 0 < o.radius / 2 := half_pos o.radius_pos   have hr0_pos : 0 < r0 := by  "
     },
     {
@@ -602,6 +504,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   apply (o.shift).hasDerivAt_expOrbit_general   show \u2016t\u2016 < (o.shift).radius / 2   have h_shift_radius : (o.shift).radius = o.radius / 2 := rfl   rw [h_shift_"
     },
     {
@@ -613,7 +516,20 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      set R : \u211d := \u2016t\u2016 + \u2016h\u2016 with hR_def   have h_radius_pos := o.radius_pos   have h_radius_half_pos : 0 < o.radius / 2 := half_pos o.radius_pos   have h_t_n"
+    },
+    {
+      "name": "AnalyticOrbit.summable_unitary_smul",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5526,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine o.summable_complex_smul (Complex.I * (s : \u2102)) ?_   rwa [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]"
     },
     {
       "name": "InformationMassGap.correlationBound_decreasing",
@@ -624,6 +540,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold correlationBound   apply mul_le_mul_of_nonneg_left _ img.prefactor_nn   apply Real.exp_le_exp_of_le   nlinarith [img.gap_pos]"
     },
     {
@@ -635,6 +552,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hden : (Net.series a b).capacity = a.capacity := by     simp only [Net.capacity]; exact min_eq_left hle   rw [hden]   gcongr   exact Net.saturation b "
     },
     {
@@ -646,6 +564,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   obtain \u27e8j, hj_mem, hj_pos\u27e9 := hne   have hj_ge_one_nat : 1 \u2264 j := by     have : (0 : \u211d) < (j : \u211d) := hj_pos     exact_mod_cast this   have hj_ge_one_real :"
     },
     {
@@ -657,6 +576,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      set \u03b2\u2080 := betaCoefficient_SUN N with h\u03b2\u2080_def   have h\u03b2\u2080 : 0 < \u03b2\u2080 := betaCoefficient_SUN_pos N (Nat.one_le_iff_ne_zero.mpr (by omega))            set cou"
     },
     {
@@ -668,6 +588,7 @@
       ],
       "total_hypotheses": 1,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold bakryEmeryCurvature_SUN   positivity  example : bakryEmeryCurvature_SUN 2 = 1 / 2 := bakryEmeryCurvature_SU2 example : bakryEmeryCurvature_SUN 3 = 3"
     },
     {
@@ -679,6 +600,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold bekensteinHawkingEntropy   have hpi : (0 : \u211d) < Real.pi := Real.pi_pos   positivity"
     },
     {
@@ -690,6 +612,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by         have hbfMoveL : bfMoveL d = [.loop (bfLeft d ++ [.increment] ++       bfRight d ++ [.decrement])] := by     simp [bfMoveL]; omega   rw [hbfMoveL]    "
     },
     {
@@ -701,18 +624,8 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hbfMoveR : bfMoveR d = [.loop (bfRight d ++ [.increment] ++       bfLeft d ++ [.decrement])] := by     simp [bfMoveR]; omega   rw [hbfMoveR]   suffice"
-    },
-    {
-      "name": "bfRun_succ_exec",
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 539,
-      "unused": [
-        "s'"
-      ],
-      "total_hypotheses": 5,
-      "confidence": "low",
-      "proof_preview": "by   simp [bfRun, h]"
     },
     {
       "name": "bisectInterval_sub_interval",
@@ -723,6 +636,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   induction s generalizing lo hi with   | zero => simp [bisectInterval]   | succ s ih =>     simp only [bisectInterval]     split     \u00b7        obtain \u27e8h1, h2"
     },
     {
@@ -734,17 +648,19 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro a b hab   simp only [bisectStepsNeeded]   apply Nat.add_le_add_right   apply log2Ceil_mono   have : (0 : \u211a) \u2264 2 * (\u2191a + 1) := by positivity   have : "
     },
     {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 935,
+      "line": 942,
       "unused": [
         "hprob_nonneg"
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have hperm_inv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i,       prob (\u03c3 i) = prob i := by     intro \u03c3 i     exact henv_axiom \u03c3 (fun k => heq (\u03c3 k) k) i      have "
     },
     {
@@ -756,6 +672,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hT := hsa.isSymmetric      set V := Submodule.span \u2102     (Set.range fun (j : Fin (k + 1)) =>       hT.eigenvectorBasis (rfl : Module.finrank \u2102 H = Mod"
     },
     {
@@ -767,6 +684,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by                                       refine \u27e8max 1 \u2191(X \u222a Y).card,     lt_max_of_lt_left one_pos, ?_\u27e9   have hd1 : d \u2264 1 := _hdist   unfold pressure   calc \u2211"
     },
     {
@@ -778,6 +696,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   ext w   simp only [compressibleAtLength, Set.mem_setOf_eq]   constructor   \u00b7 rintro \u27e8hlen, hK\u27e9; exact \u27e8hlen, by omega\u27e9   \u00b7 rintro \u27e8hlen, hK\u27e9; exact \u27e8hlen, "
     },
     {
@@ -789,6 +708,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by         refine \u27e8H.toFiniteSpectrum scale, rfl, ?_, ?_\u27e9   \u00b7      simp [RatHermitian.toFiniteSpectrum]   \u00b7      intro i     have hlen : (H.toFiniteSpectrum sca"
     },
     {
@@ -800,6 +720,7 @@
       ],
       "total_hypotheses": 8,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   refine \u27e8n + n, affineW\u2081 n, (0 : Fin (n + n) \u2192 \u211d), affineW\u2082 W, b, ?_\u27e9   intro x _ i      rw [reluMLP_affine_exact n k W b x i]   simp   linarith"
     },
     {
@@ -811,6 +732,7 @@
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   refine \u27e81, 0, 0, 0, 0, ?_\u27e9   intro x _ i      show |reluMLP 0 0 0 0 x i - ((0 : C((Fin n \u2192 \u211d), \u211d)) : (Fin n \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5   simp [reluMLP, relu]   linar"
     },
     {
@@ -822,6 +744,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have h\u03b8\u03c0 : \u03b8 \u2264 Real.pi := by have := Real.pi_pos; linarith   have hmono : Real.cos \u03b8 \u2264 Real.cos (Real.arccos r) :=     Real.cos_le_cos_of_nonneg_of_le_pi ("
     },
     {
@@ -833,6 +756,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      set n := Module.finrank \u2102 H with hn_def   haveI : Nonempty { V : Submodule \u2102 H // Module.finrank \u2102 V = k + 1 + 1 } := by     refine \u27e8\u27e8Submodule.span \u2102  "
     },
     {
@@ -844,18 +768,8 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      set V\u2080 : Submodule \u2102 H := Submodule.span \u2102     (Set.range fun (j : Fin ((k + 1) + 1)) =>       hsa.isSymmetric.eigenvectorBasis         (rfl : Module.fi"
-    },
-    {
-      "name": "csg_preserves_causet",
-      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 316,
-      "unused": [
-        "C'"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "low",
-      "proof_preview": "by      set order' : Fin (C.size + 1) \u2192 Fin (C.size + 1) \u2192 Prop :=     fun i j =>       Fin.lastCases         (motive := fun _ => Prop)                  (Fin.la"
     },
     {
       "name": "cybenkoMLP_eq_PL_of_le",
@@ -866,6 +780,7 @@
       ],
       "total_hypotheses": 1,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold cybenkoMLP cybenkoPL   have hre : relu (x - a) = x - a := relu_eq_of_pos (by linarith)   have hle : relu (a - x) = 0 := relu_eq_zero_of_neg (by lina"
     },
     {
@@ -877,6 +792,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hh_ne : h \u2260 0 := ne_of_gt hh   have hi_le : i \u2264 N - 1 := by omega   unfold cybenkoPL      rw [show (y 0 + cybenkoSlope h y 0 * (x - a)) = cybenkoSegme"
     },
     {
@@ -888,6 +804,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope   push_cast   field_simp   ring"
     },
     {
@@ -899,18 +816,8 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
-    },
-    {
-      "name": "dotProduct_hadamard_mulVec_eq_kronecker",
-      "file": "PhysProof/Mathlib/SchurHadamard.lean",
-      "line": 135,
-      "unused": [
-        "x'"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "low",
-      "proof_preview": "by   simp [diagonal, mulVec, dotProduct, Fintype.sum_prod_type]"
     },
     {
       "name": "eigenvalues_in_bottom_range_le_top",
@@ -921,6 +828,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by            refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_      show Module.finrank \u2102 H - 1 - k \u2264 Module.f"
     },
     {
@@ -932,6 +840,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   field_simp"
     },
     {
@@ -943,6 +852,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      obtain \u27e8k, hk\u27e9 := pow_unbounded_of_one_lt ((C + 1) / \u03b5) (by norm_num : (1 : \u211d) < 4)      refine \u27e8k, ?_\u27e9      have h_pow_eq : (2 : \u211d)^(-(2 * k : \u2124)) = (4"
     },
     {
@@ -954,6 +864,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric         have h_inj : Function.Injective       (fun j : Fin (k + 1) =>         (\u27e8Module.finrank \u2102 H"
     },
     {
@@ -965,6 +876,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hT : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa.isSymmetric   have h_inj : Function.Injective       (fun j : Fin m =>         (\u27e8j, by omega\u27e9 : Fin (Module.fin"
     },
     {
@@ -976,6 +888,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [condensate_singlevalued_iff] at h   obtain \u27e8n, hn\u27e9 := h   refine \u27e8n, ?_\u27e9   field_simp   linear_combination hn"
     },
     {
@@ -987,6 +900,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [\u2190 gapDetectorDirect_eq_hasGap]      have hlen := encodeBitmap_length spec      have hne : encodeBitmap spec \u2260 [] := by     intro h; simp [h] at hlen   "
     },
     {
@@ -998,6 +912,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hN_pos : 0 < N := by omega   have hN_pos_R : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN_pos   have hN_ne : (N : \u211d) \u2260 0 := ne_of_gt hN_pos_R   have hNR_g"
     },
     {
@@ -1009,6 +924,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro L' hLL'         by_cases heq : L = L'   \u00b7 subst heq; simp     apply mul_nonneg     \u00b7 apply div_nonneg hC.le       linarith [Real.exp_lt_one_iff.mpr ("
     },
     {
@@ -1020,6 +936,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   induction n with   | zero => omega   | succ m ih =>     rw [pow_succ']     simp only [ContinuousLinearMap.mul_apply]               exact gramResolvent_maps"
     },
     {
@@ -1031,6 +948,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hfrac : 0 \u2264 m_g ^ 2 / (2 * E ^ 2) := div_nonneg (sq_nonneg m_g) (le_of_lt hde"
     },
     {
@@ -1042,6 +960,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hnum : 0 < m_g ^ 2 :=     lt_of_le_of_ne (sq_nonneg m_g) (Ne.symm (pow_ne_zer"
     },
     {
@@ -1053,6 +972,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "\u27e8by linarith, hlink.1, hlink.2\u27e9"
     },
     {
@@ -1064,7 +984,20 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by                     set YA : (n : \u2115) \u2192 H \u2192L[\u2102] H := fun n =>     yosidaApprox A ((n : \u211d) + 1) (by positivity) (hres ((n : \u211d) + 1) (by positivity))   set E : "
+    },
+    {
+      "name": "killingForm_negative_definite",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1330,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
     },
     {
       "name": "kpMargin_pos",
@@ -1075,6 +1008,7 @@
       ],
       "total_hypotheses": 1,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold kpMargin   linarith"
     },
     {
@@ -1086,6 +1020,7 @@
       ],
       "total_hypotheses": 1,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold kpMargin   linarith"
     },
     {
@@ -1097,6 +1032,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold landauerBound   have hlog2 : (0 : \u211d) < Real.log 2 := Real.log_pos (by norm_num)   positivity"
     },
     {
@@ -1108,6 +1044,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by                           intro a ha   linarith [huniform a ha]     example : \u2200 (a : \u211d), 0 < a \u2192 0 < (fun a => 1 + a) a :=   latticeGapSurvivesContinuumLimit"
     },
     {
@@ -1119,6 +1056,7 @@
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold LatticeMassGap   rw [neg_div, neg_pos]   apply div_neg_of_neg_of_pos   \u00b7 exact Real.log_neg (by positivity) ((div_lt_one hev\u2080).mpr hratio)   \u00b7 exact"
     },
     {
@@ -1130,6 +1068,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
     },
     {
@@ -1141,6 +1080,7 @@
       ],
       "total_hypotheses": 9,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      rcases lt_or_eq_of_le hr_ge with hr_strict | hr_eq   \u00b7      set \u03b5 := (r - \u0394) / 2 with h\u03b5_def     have h\u03b5_pos : 0 < \u03b5 := by       simp only [h\u03b5_def]; lin"
     },
     {
@@ -1152,6 +1092,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [h_eq] at h_above   linarith"
     },
     {
@@ -1163,6 +1104,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   refine \u27e8?_, ?_\u27e9   \u00b7 show (mm_ratio_dim4.value : \u211d) \u2264 f_obs     have h60 : (mm_ratio_dim4.value : \u211d) = 1 / 60 := by simp [mm_ratio_dim4]     linarith   \u00b7 sh"
     },
     {
@@ -1174,6 +1116,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [h_eq] at h_above   linarith"
     },
     {
@@ -1185,6 +1128,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro h   rw [mmRatio_two] at h   push_cast at h   linarith"
     },
     {
@@ -1196,17 +1140,19 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   refine \u27e8?_, ?_, ?_\u27e9   \u00b7 intro h     rw [mmRatio_three] at h     push_cast at h     linarith   \u00b7 intro h     rw [mmRatio_five] at h     push_cast at h     l"
     },
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5618,
+      "line": 5625,
       "unused": [
         "hn"
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have hn1 : 1 \u2264 n := by omega      have hf_i : \u2200 i : Fin k, Continuous (fun x => f x i) := by     intro i     exact (continuous_apply i).comp hf         "
     },
     {
@@ -1218,6 +1164,7 @@
       ],
       "total_hypotheses": 11,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by               intro \u27e8f, hf\u27e9      have hs00 : @inner \u2102 H_S _ (s 0) (s 0) = 1 :=     inner_self_eq_one_of_norm_eq_one (hs.norm_eq_one 0)   have hs11 : @inner \u2102"
     },
     {
@@ -1229,6 +1176,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [inner_smul_left, inner_smul_right, inner_gram_eigenvectors T hSym j k]   by_cases hjk : j = k   \u00b7 subst hjk               simp only [if_true, mul_one] "
     },
     {
@@ -1240,7 +1188,20 @@
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have huv_null : isNull (u + v) := by     unfold isNull SymBilinForm.eval at hu hv \u22a2     rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_ri"
+    },
+    {
+      "name": "orthProj_ext",
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2472,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases P; cases Q; simp_all"
     },
     {
       "name": "period_pos",
@@ -1251,6 +1212,7 @@
       ],
       "total_hypotheses": 1,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold period   positivity"
     },
     {
@@ -1262,18 +1224,20 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro r\u2081 r\u2082 hr   unfold petzRecoveryBound   apply mul_le_mul_of_nonneg_left _ hC.le   apply Real.exp_le_exp.mpr            nlinarith"
     },
     {
-      "name": "plaquetteVariable_gauge_transform",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 358,
+      "name": "positiveSelfAdjoint_sqrtExists",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 462,
       "unused": [
-        "config'"
+        "hcompact"
       ],
-      "total_hypotheses": 4,
+      "total_hypotheses": 1,
       "confidence": "low",
-      "proof_preview": "by      simp only [plaquetteVariable]      simp only [hconfig']               have hshift_comm :     (fun l dim => (fun l' dim' => p.site l' dim' + if dim' = p."
+      "self_annotated": false,
+      "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
     },
     {
       "name": "quantumMutualInfo_nonneg",
@@ -1284,6 +1248,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold quantumMutualInfo; linarith"
     },
     {
@@ -1295,6 +1260,7 @@
       ],
       "total_hypotheses": 6,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      unfold reluMLP cybenkoMLP cybenkoW\u2081 cybenkoB\u2081 cybenkoW\u2082 cybenkoB\u2082   simp only [Fin.sum_univ_one, Fin.val_zero]         set G : \u2115 \u2192 \u211d := fun j =>     (if"
     },
     {
@@ -1306,6 +1272,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro x y hxM hyM      have h2M : 0 < 2 * M := by linarith   have h_sum_bound : |x + y| \u2264 2 * M := abs_add_le_two_mul_M M x y hxM hyM   have h_diff_bound :"
     },
     {
@@ -1317,6 +1284,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold relu   rcases le_or_gt 0 x with hx | hx   \u00b7      have hneg : max 0 (-x - c) = 0 := max_eq_left (by linarith)     rw [abs_of_nonneg hx, hneg, add_zer"
     },
     {
@@ -1328,6 +1296,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by               let W\u2081 : Matrix (Fin 2) (Fin 1) \u211d := Matrix.of fun j _ =>     match j with     | \u27e80, _\u27e9 => (1 : \u211d)     | \u27e81, _\u27e9 => -1   let b\u2081 : Fin 2 \u2192 \u211d := 0"
     },
     {
@@ -1339,18 +1308,8 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have hopen := @UnboundedOperator.resolventSet_isOpen _ _ _ _ A   rw [Metric.isOpen_iff] at hopen   obtain \u27e8\u03b5, h\u03b5_pos, hball\u27e9 := hopen z\u2080 hz\u2080            "
-    },
-    {
-      "name": "rmTraceSmall_tail",
-      "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
-      "line": 229,
-      "unused": [
-        "s'"
-      ],
-      "total_hypotheses": 5,
-      "confidence": "low",
-      "proof_preview": "by   have := hts.2   simp only [rmTraceSmall, hstep] at this   exact this"
     },
     {
       "name": "scanBodyPrefix_run",
@@ -1361,18 +1320,8 @@
       ],
       "total_hypotheses": 7,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "fun j =>                if j == 8 then c8 else if j == 9 then c9                else if j == 10 then c10 else if j == 11 then (0 : UInt8)                else if"
-    },
-    {
-      "name": "scan_loop_step_invariant",
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 902,
-      "unused": [
-        "st'"
-      ],
-      "total_hypotheses": 7,
-      "confidence": "low",
-      "proof_preview": "by   unfold ScanLoopInvariant at hpre \u22a2   rw [hpost_tape10]         congr 1; ext   constructor   \u00b7 intro h     rcases h with htape | hbyte     \u00b7        rw [hpre"
     },
     {
       "name": "schwinger_two_point_decay",
@@ -1383,6 +1332,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by         obtain \u27e8_, C\u2080, K, _, hK\u27e9 := hgap         refine \u27e8|C\u2080| + 1, by positivity, fun \u03c4 h\u03c4 => ?_\u27e9         let x : EuclideanSpace4 := (WithLp.equiv 2 (Fin 4 \u2192"
     },
     {
@@ -1394,6 +1344,7 @@
       ],
       "total_hypotheses": 9,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity      have hE_nonzero := hE_support r"
     },
     {
@@ -1405,6 +1356,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   linarith"
     },
     {
@@ -1416,6 +1368,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   set tr := R.val 0 0 + R.val 1 1 + R.val 2 2      set a := Real.sqrt ((1 + tr) / 4) with ha_def   have ha_pos : 0 < a := Real.sqrt_pos_of_pos (by linarith) "
     },
     {
@@ -1427,6 +1380,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   set P := survivalProbability H_op \u03c8 with hPdef   set D := 2 * inner (\ud835\udd5c := \u211d) (survivalAmplitude H_op \u03c8 t)         (-Complex.I * inner (\ud835\udd5c := \u2102) \u03c8.1 (H_op.op"
     },
     {
@@ -1438,6 +1392,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   intro x hx            unfold ReflPos.timeTranslateTestFn at hx   simp only [neg_neg] at hx   have hsupp := hf _ hx      rw [ReflPos.positiveTimeHalfSpace, "
     },
     {
@@ -1449,6 +1404,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   simp only [IntervalBenchmarkExperiment.toPoint]   linarith"
     },
     {
@@ -1460,6 +1416,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos hx0   have h2 : relu (x - 1/2) = 0 := relu_eq_zero_of_neg (by linarith)   have h3 : relu (x - 1) = 0 "
     },
     {
@@ -1471,6 +1428,7 @@
       ],
       "total_hypotheses": 5,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have h_pow_pos : (0 : \u211d) < 2 ^ K := by positivity   have h_pow_pred_pos : (0 : \u211d) < (2 : \u211d) ^ (K - 1) := by positivity   have h_pow_succ : (2 : \u211d) ^ K = 2 "
     },
     {
@@ -1482,6 +1440,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by      show Yarotsky.plReluSum (1 / (2 : \u211d) ^ K) (yarotskyTerms K) y       = (1 / (2 : \u211d) ^ K) * y +         (((yarotskyTerms K).take j).map           (fun p :"
     },
     {
@@ -1493,6 +1452,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [uniformPLApprox_one_eq]      have hMne : M \u2260 0 := ne_of_gt hM   have hMpos : 0 < M := hM   have h_abs_nn : 0 \u2264 |x| := abs_nonneg x      have hx_sq : x "
     },
     {
@@ -1504,6 +1464,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [uniformPLApprox_two_eq]   have hMne : M \u2260 0 := ne_of_gt hM   have hMpos : 0 < M := hM   have h_abs_nn : 0 \u2264 |x| := abs_nonneg x   have hx_sq : x ^ 2 = "
     },
     {
@@ -1515,6 +1476,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [uniformPLApprox_zero_eq]         have hMne : M \u2260 0 := ne_of_gt hM   have h_simp : M ^ 2 * (|x| / M) = M * |x| := by     field_simp   rw [h_simp]       "
     },
     {
@@ -1526,6 +1488,7 @@
       ],
       "total_hypotheses": 2,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   have hden : (5 : \u211d) * \u03b1_inv + 3 * \u03b1_inv \u2260 0 := by positivity   unfold weinbergAngle_running   rw [div_eq_div_iff hden (by norm_num : (8 : \u211d) \u2260 0)]   ring"
     },
     {
@@ -1537,6 +1500,7 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   simp only [wilsonAction, plaquetteVariable_trivialConfig, htr_id]   have hdimR : (dimRep : \u211d) \u2260 0 := Nat.cast_ne_zero.mpr (by omega)   simp [hdimR]"
     },
     {
@@ -1548,14 +1512,15 @@
       ],
       "total_hypotheses": 4,
       "confidence": "low",
+      "self_annotated": false,
       "proof_preview": "by   rw [reluMLP_apply_1d_1d]   simp [yarotskyMLP_b\u2082]"
     }
   ],
   "stats": {
-    "total_findings": 137,
+    "total_findings": 123,
     "findings_with_3plus": 8,
-    "high_confidence": 22,
-    "low_confidence": 115,
+    "high_confidence": 13,
+    "low_confidence": 110,
     "high_confidence_3plus": 3
   }
 }

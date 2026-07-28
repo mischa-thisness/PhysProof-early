@@ -232,7 +232,7 @@ def find_split(sig):
 BODY_STOP_RE = re.compile(
     DECL_PREFIX
     + r"(theorem|lemma|def|abbrev|axiom|instance|class|structure|inductive"
-    r"|opaque|namespace|end\b|open\s|section\b|example\b|attribute\b"
+    r"|opaque|namespace|end\b|open\\s(?![^\\n]*\\bin\\b)|section\b|example\b|attribute\b"
     r"|assert_no_sorry|assert_not_vacuous|#check|#eval|#print)"
 )
 

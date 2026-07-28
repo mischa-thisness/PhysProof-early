@@ -102,6 +102,12 @@ def extract_theorems(filepath):
     clean = strip_block_comments(content)
     clean = re.sub(r"--.*$", "", clean, flags=re.MULTILINE)
     lines = clean.split("\n")
+    # strip_block_comments preserves line numbering, so the raw source indexes
+    # identically. Authors record a deliberate unused hypothesis in prose — in
+    # the docstring or an in-body NOTE — and analysis runs on the comment-free
+    # text, so that prose was invisible and every documented case was reported
+    # as if undiscovered.
+    raw_lines = content.split("\n")
 
     i = 0
     while i < len(lines):
@@ -134,13 +140,29 @@ def extract_theorems(filepath):
         while k < len(lines) and k < j + 500:
             cur = lines[k]
             stripped = cur.strip()
-            if re.match(r"^(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s|assert_no_sorry|#check|#eval|#print)\b", stripped):
+            if re.match(r"^(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|assert_no_sorry|#check|#eval|#print)\b", stripped):
+                break
+            # `open X in` is a legal construct INSIDE a proof body and is
+            # indented; only a column-0 `open` starts a new top-level scope.
+            # Matching the indented form truncated the proof body of 61
+            # theorems library-wide, after which every hypothesis looked
+            # unused and the confidence flag was computed from the empty
+            # remainder. Test on the raw line so indentation survives.
+            if re.match(r"^open\s", cur):
                 break
             body_parts.append(cur)
             k += 1
         proof_text = "\n".join(body_parts).strip()
 
         hyps = extract_explicit_hypotheses(sig_text, name)
+        # The prose around the declaration, with comments intact: the preceding
+        # docstring block plus the raw proof body.
+        doc_start = i - 1
+        while doc_start > 0 and raw_lines[doc_start - 1].strip() != "":
+            doc_start -= 1
+            if i - doc_start > 60:
+                break
+        prose = "\n".join(raw_lines[doc_start:min(k, len(raw_lines))])
         yield {
             "name": name,
             "file": os.path.relpath(filepath, PROJECT_DIR),
@@ -148,6 +170,7 @@ def extract_theorems(filepath):
             "hypotheses": hyps,
             "proof_text": proof_text,
             "signature_text": sig_text.strip(),
+            "prose": prose,
         }
         i = k if k > i else i + 1
 
@@ -253,6 +276,13 @@ IMPLICIT_CONTEXT_TACTICS = (
     "positivity", "gcongr", "norm_num", "ring", "ring_nf", "field_simp",
     "aesop", "tauto", "trivial", "decide", "assumption", "exact?",
     "apply?", "bv_omega", "bv_decide",
+    # `_` is a word character, so `\bsimp\b` never matched `simp_all` — and
+    # `rwa` is `rw ...; assumption`, which closes from the context by name-free
+    # search. Both were absent, so hypotheses they consume were reported unused
+    # at HIGH confidence (orthProj_ext's `h`, whose removal makes the theorem
+    # false; summable_unitary_smul's `hs`).
+    "simp_all", "simp_arith", "rwa", "grind", "fun_prop", "bound",
+    "measurability", "continuity", "subst_vars", "solve_by_elim",
 )
 
 _IMPLICIT_TACTIC_RE = re.compile(
@@ -264,6 +294,47 @@ def proof_uses_implicit_context_tactic(proof: str) -> bool:
     """Return True if the proof body uses any tactic that can consume
     hypotheses from the local context without naming them explicitly."""
     return bool(_IMPLICIT_TACTIC_RE.search(proof))
+
+
+# Lean identifiers may end in a prime (`ω'`, `d'`, `x'`). Python's `\b` is a
+# transition between a word and a non-word character, and `'` is not a word
+# character — so `\bω'\b` requires a word character AFTER the prime and can
+# never match `ω' ∈ ...`. Every primed binder therefore counted zero
+# occurrences in its own signature and was reported unused, even when it was
+# the subject of the conclusion. Match on identifier boundaries instead.
+_IDENT_CHARS = r"A-Za-z0-9_'!?Ͱ-Ͽἀ-῿₀-₉"
+
+
+def _ident_occurrences(name, text):
+    return re.findall(
+        r"(?<![" + _IDENT_CHARS + r"])" + re.escape(name) + r"(?![" + _IDENT_CHARS + r"])",
+        text,
+    )
+
+
+# Phrases this codebase actually uses to record a deliberately-unused binder.
+# Mirrors `has_conditional_form_annotation` in detect-conditional-form.py, where
+# 21 of 22 findings turned out to be already on record; the same was true here
+# for 7 of 13 and nothing surfaced it.
+_ANNOTATION_PHRASES = (
+    "unused in the proof", "not consumed", "is not used", "are unused",
+    "retained for", "for downstream compatibility", "physical context only",
+    "type signature is weaker", "tautology by assumption",
+    "tautology by definitional unfolding", "the type signature, not the proof",
+    "do not discharge", "honest_open_gap", "permanent-by-design",
+    "weaker than the intended physics",
+)
+
+
+def has_unused_hypothesis_annotation(thm) -> bool:
+    """True when the author already recorded that a binder is not consumed.
+
+    Whitespace is collapsed first: docstrings wrap, so a phrase like "not
+    consumed" routinely straddles a line break and a literal substring test
+    misses it.
+    """
+    prose = re.sub(r"\s+", " ", (thm.get("prose") or "")).lower()
+    return any(p in prose for p in _ANNOTATION_PHRASES)
 
 
 def find_unused_hypotheses(thm):
@@ -293,7 +364,7 @@ def find_unused_hypotheses(thm):
     for h in thm["hypotheses"]:
         if h in used:
             continue  # appears in proof body → used
-        occurrences = len(re.findall(r"\b" + re.escape(h) + r"\b", sig_tail))
+        occurrences = len(_ident_occurrences(h, sig_tail))
         if occurrences <= 1:
             # Only appears at its own binding site → cosmetic
             unused.append(h)
@@ -317,6 +388,7 @@ def scan_all(scan_root=None):
                     "unused": unused,
                     "total_hypotheses": len(thm["hypotheses"]),
                     "confidence": confidence,
+                    "self_annotated": has_unused_hypothesis_annotation(thm),
                     "proof_preview": thm["proof_text"][:160].replace("\n", " "),
                 })
     return findings

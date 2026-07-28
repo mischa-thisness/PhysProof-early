@@ -103,7 +103,7 @@ def extract_proof_body(filepath, target_name):
                 stripped = l.strip()
                 if re.match(
                     r"^(theorem|lemma|def|noncomputable|instance|class|"
-                    r"structure|namespace|end\s|open\s|axiom\b)",
+                    r"structure|namespace|end\s|open\\s(?![^\\n]*\\bin\\b)|axiom\b)",
                     stripped,
                 ):
                     break

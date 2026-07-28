@@ -1366,7 +1366,17 @@ For x ∈ D(A), the difference quotient (U(t)x - x)/(it) converges to Ax:
 and (e^{iλt} - 1)/(it) → λ pointwise as t → 0, with dominated convergence
 giving convergence in H. This shows x ∈ D(generator) and generator(x) = Ax.
 
-Reference: Reed & Simon Vol. I, Thm VIII.8. -/
+Reference: Reed & Simon Vol. I, Thm VIII.8.
+
+**Honesty note (unused-hypothesis audit, session 749).** `hG` — the only
+binder tying `G` to the spectral measure `E` — is **not consumed**. The proof
+runs entirely through `h_stone_quot_conv`, which is stated in terms of `G.U`.
+So what is actually proved is: *any* strongly continuous unitary group whose
+difference quotients converge on `D(A)` has a generator extending `A`. `E` and
+`hE` supply only the domain step, and the identification of `G` with the
+spectral group is not used. Strengthening this to consume `hG` is what would
+make the statement about the spectral group specifically.
+-/
 theorem spectralGenerator_extends (E : SpectralMeasure A hsa)
     (hE : E.Represents A hsa)
     (G : StronglyContUnitaryGroup H)

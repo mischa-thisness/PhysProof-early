@@ -895,7 +895,14 @@ on {|eᵢ⟩} only if the coefficients are invariant under σ, i.e.,
 α_{σ(i)} = αᵢ for all i. Since this holds for ALL permutations σ,
 all coefficients must be equal (by `perm_invariant_is_constant`).
 
-Reference: Zurek (2005), Theorem 1. -/
+Reference: Zurek (2005), Theorem 1.
+
+**Honesty note (unused-hypothesis audit, session 749).** `hd : 0 < d` is
+**not consumed** — `perm_invariant_is_constant` needs no positivity. It marks
+the non-degenerate regime: at `d = 0` the conclusion quantifies over the empty
+`Fin 0` and holds vacuously, so dropping the binder would advertise content the
+statement does not have there.
+-/
 theorem envariance_equal_coefficients {d : ℕ} (hd : 0 < d)
     (sd : SchmidtDecomposition d H_S H_E)
     (h_coeff_inv : ∀ σ : Equiv.Perm (Fin d),

@@ -1229,7 +1229,15 @@ The connection to PhysProof:
 - `spectralGapMatrix` approximates this for finite-dimensional Hamiltonians
 - The neural network approximates `spectralGapMatrix`
 - IBP certifies the approximation error
-- The chain: HasMassGap ← continuum limit ← spectralGapMatrix ← neural net ← IBP -/
+- The chain: HasMassGap ← continuum limit ← spectralGapMatrix ← neural net ← IBP
+
+**Honesty note (unused-hypothesis audit, session 749).** `hδ : 0 < δ` is
+**not consumed**, and the proof is a projection: `h_continuum` already asserts
+`∃ Δ, HasMassGap Ham hsa E Δ ∧ δ ≤ Δ`, and the conclusion drops the second
+conjunct. The content of this theorem is therefore its *type* — it names the
+continuum-limit step as the outstanding obligation — not its proof. The hard
+part is `h_continuum` itself, which is assumed here, not established.
+-/
 theorem neural_yangmills_gap_bound
     {H_hilb : Type*} [NormedAddCommGroup H_hilb] [InnerProductSpace ℂ H_hilb]
     [CompleteSpace H_hilb]

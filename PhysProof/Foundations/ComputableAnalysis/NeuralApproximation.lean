@@ -5150,7 +5150,14 @@ lemma polyEvalBound_nonneg (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
     `|MvPolynomial.eval x p| ≤ polyEvalBound n M p`.
 
     Proof: expand `eval` as a sum over the support, then bound each
-    monomial term using `|x i|^k ≤ M^k` (preserved under products). -/
+    monomial term using `|x i|^k ≤ M^k` (preserved under products).
+
+    **Honesty note (unused-hypothesis audit, session 749).** `hM : 0 ≤ M` is
+    **not consumed**: each monomial bound goes through `|x i| ≤ M` and
+    `pow_le_pow_left₀ (abs_nonneg _)`, which supply non-negativity from the
+    absolute value rather than from `hM`. Kept because `polyEvalBound` is only
+    meaningful for a non-negative bound, and every caller has it.
+-/
 lemma polyEvalBound_pointwise (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
     (p : MvPolynomial (Fin n) ℝ) (x : Fin n → ℝ) (hx : ∀ i, |x i| ≤ M) :
     |MvPolynomial.eval x p| ≤ polyEvalBound n M p := by

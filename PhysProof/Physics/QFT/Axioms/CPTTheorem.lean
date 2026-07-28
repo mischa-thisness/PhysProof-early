@@ -1709,7 +1709,14 @@ theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype Fie
       ⟨Θv, Θ(U(a)w)⟩ = ⟨U(a)w, v⟩
       ⟨Θv, U(-a)(Θw)⟩ = ⟨U(a)w, v⟩
 
-    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4
+
+    **Honesty note (unused-hypothesis audit, session 749).** `hv` is **not
+    consumed**. The rewrite applies the intertwining at `w` (using `hw`), and
+    antiunitarity of `Θ` needs no domain condition, so the identity holds for
+    every `v : H`. The binder records the domain in which the matrix element is
+    physically meaningful; it does not restrict the theorem.
+-/
 theorem cpt_translation_inner_product
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]

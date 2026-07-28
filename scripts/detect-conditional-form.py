@@ -195,7 +195,7 @@ def extract_theorems(filepath):
                 r'(theorem|def|noncomputable|instance|lemma|class|structure|'
                 r'axiom\b|abbrev\b|opaque\b|inductive\b|'
                 r'namespace|section|end\s|#check|#print|#eval|'
-                r'assert_no_sorry|open\s|/-!)',
+                r'assert_no_sorry|open\\s(?![^\\n]*\\bin\\b)|/-!)',
                 pstripped,
             ):
                 break
