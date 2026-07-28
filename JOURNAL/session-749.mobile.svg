@@ -1,0 +1,81 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: 360/460 = 0.78, so body 13u -> 10.1px, fine print 11u -> 8.6px (both clear the floor)
+  (28, 40, 109, 18, "Session 749")
+  (340, 40, 43, 13, "PROVED")
+  (28, 68, 265, 13, "the lift, and the mirror of the collapse")
+  (28, 116, 186, 13, "s747 - the wrong direction")
+  (28, 268, 231, 11, "everything outside the window dies")
+  (28, 292, 238, 11, "pushforward_collapses_outside_bound")
+  (28, 372, 186, 13, "s749 - the right direction")
+  (28, 524, 150, 11, "every value is reached")
+  (28, 548, 224, 11, "surjective_fwdBoundedTransformFun")
+  (28, 612, 336, 13, "One theorem says why the wrong")
+  (28, 636, 320, 13, "direction fails; its mirror says why")
+  (28, 660, 300, 13, "the right one cannot fail that way.")
+  (28, 712, 300, 13, "constructed and axiom-clean -")
+  (28, 736, 300, 13, "not yet a representation of T")
+  (28, 782, 191, 12, "BoundedTransformLift.lean:139")
+  (28, 812, 371, 11, "session 749 - sorry-free, axiom-clean")
+-->
+  <rect width="460" height="820" fill="#0e1320"/>
+
+  <!-- ===== title ===== -->
+  <text x="28" y="40" font-size="18" font-style="italic" fill="#e8edf7">Session 749</text>
+  <rect x="332" y="26" width="100" height="20" rx="10" fill="#123a24" stroke="#3fbf7f" stroke-width="1"/>
+  <text x="340" y="40" font-size="13" fill="#5fe0a0" letter-spacing="1.2">PROVED</text>
+  <text x="28" y="68" font-size="13" fill="#9fb0cc">the lift, and the mirror of the collapse</text>
+
+  <!-- ===== panel 1: the collapse ===== -->
+  <text x="28" y="116" font-size="13" fill="#ff8f6b">s747 — the wrong direction</text>
+
+  <line x1="28" y1="200" x2="432" y2="200" stroke="#3a4560" stroke-width="1.4"/>
+  <g stroke="#ff8f6b" stroke-width="1.2" stroke-opacity="0.55">
+    <line x1="40" y1="164" x2="150" y2="190"/>
+    <line x1="130" y1="158" x2="172" y2="190"/>
+    <line x1="240" y1="158" x2="200" y2="190"/>
+    <line x1="340" y1="164" x2="222" y2="190"/>
+    <line x1="420" y1="170" x2="240" y2="190"/>
+  </g>
+  <rect x="150" y="190" width="100" height="20" rx="3" fill="#4f8ef7" fill-opacity="0.30" stroke="#7fb4ff" stroke-width="1.6"/>
+  <rect x="330" y="190" width="70" height="20" rx="3" fill="none" stroke="#ff8f6b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="338" y1="195" x2="392" y2="205" stroke="#ff8f6b" stroke-width="1.6"/>
+  <line x1="392" y1="195" x2="338" y2="205" stroke="#ff8f6b" stroke-width="1.6"/>
+  <text x="28" y="268" font-size="11" fill="#ff8f6b">everything outside the window dies</text>
+  <text x="28" y="292" font-size="11" fill="#7f90ad">pushforward_collapses_outside_bound</text>
+
+  <line x1="28" y1="330" x2="432" y2="330" stroke="#3a4560" stroke-width="1"/>
+
+  <!-- ===== panel 2: surjectivity ===== -->
+  <text x="28" y="372" font-size="13" fill="#5fe0a0">s749 — the right direction</text>
+
+  <line x1="28" y1="456" x2="432" y2="456" stroke="#3a4560" stroke-width="1.4"/>
+  <rect x="28" y="446" width="70" height="20" rx="3" fill="#4f8ef7" fill-opacity="0.30" stroke="#7fb4ff" stroke-width="1.6"/>
+  <g stroke="#5fe0a0" stroke-width="1.2" stroke-opacity="0.6">
+    <line x1="44" y1="446" x2="70" y2="414"/>
+    <line x1="58" y1="446" x2="170" y2="410"/>
+    <line x1="72" y1="446" x2="270" y2="410"/>
+    <line x1="86" y1="446" x2="370" y2="414"/>
+    <line x1="96" y1="446" x2="424" y2="420"/>
+  </g>
+  <g fill="#5fe0a0">
+    <circle cx="70" cy="412" r="3.4"/><circle cx="170" cy="408" r="3.4"/>
+    <circle cx="270" cy="408" r="3.4"/><circle cx="370" cy="412" r="3.4"/>
+    <circle cx="424" cy="418" r="3.4"/>
+  </g>
+  <text x="28" y="524" font-size="11" fill="#5fe0a0">every value is reached</text>
+  <text x="28" y="548" font-size="11" fill="#7f90ad">surjective_fwdBoundedTransformFun</text>
+
+  <!-- ===== caption ===== -->
+  <text x="28" y="612" font-size="13" fill="#b9c8e0">One theorem says why the wrong</text>
+  <text x="28" y="636" font-size="13" fill="#b9c8e0">direction fails; its mirror says why</text>
+  <text x="28" y="660" font-size="13" fill="#b9c8e0">the right one cannot fail that way.</text>
+
+  <!-- ===== metrics + attribution ===== -->
+  <text x="28" y="712" font-size="13" fill="#e8edf7">constructed and axiom-clean —</text>
+  <text x="28" y="736" font-size="13" fill="#e8edf7">not yet a representation of T</text>
+  <text x="28" y="782" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean"
+        data-lean-line="139">BoundedTransformLift.lean:139 ↗</text>
+  <text x="28" y="812" font-size="11" font-style="italic" fill="#7f90ad">session 749 · sorry-free, axiom-clean</text>
+</svg>
