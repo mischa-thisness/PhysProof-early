@@ -378,7 +378,62 @@ def _build_adjacency(sorry_db_path):
     return adj, id_to_idx, nodes
 
 
+_EIG_CACHE_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    ".universe-eig-cache.json")
+
+
+def _matrix_key(matrix):
+    """Content hash of a matrix — the cache key."""
+    import hashlib
+    h = hashlib.sha256()
+    for row in matrix:
+        h.update(",".join(repr(v) for v in row).encode())
+        h.update(b";")
+    return h.hexdigest()
+
+
 def _eigenvalues_symmetric(matrix):
+    """Eigenvalues of a real symmetric matrix, cached on the matrix content.
+
+    s750: the two calls in `compute_spectral` (Laplacian, then adjacency) were
+    together ~10 minutes of every `make end` / loop cycle, because the Jacobi
+    routine below is pure Python and the node count is now 352 — and the cost
+    grows with the project. The eigenvalues are a pure function of the matrix,
+    so a content-keyed cache is exact by construction: same matrix in, same
+    numbers out, no tolerance argument required.
+
+    The dependency graph changes rarely (only when a node's blocks/blockedBy
+    move), so nearly every cycle is a hit. A miss costs exactly what it cost
+    before.
+    """
+    if not matrix:
+        return []
+    key = _matrix_key(matrix)
+    cache = {}
+    try:
+        with open(_EIG_CACHE_PATH) as f:
+            cache = json.load(f)
+    except Exception:
+        cache = {}
+    hit = cache.get(key)
+    if hit is not None:
+        return hit
+    eigs = _eigenvalues_symmetric_uncached(matrix)
+    cache[key] = eigs
+    if len(cache) > 32:
+        cache = dict(list(cache.items())[-32:])
+    try:
+        tmp = _EIG_CACHE_PATH + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(cache, f)
+        os.replace(tmp, _EIG_CACHE_PATH)
+    except Exception:
+        pass
+    return eigs
+
+
+def _eigenvalues_symmetric_uncached(matrix):
     """Compute eigenvalues of a real symmetric matrix. Pure Python Jacobi iteration."""
     import math
     n = len(matrix)
@@ -403,19 +458,27 @@ def _eigenvalues_symmetric(matrix):
         else:
             theta = 0.5 * math.atan2(2 * a[p][q], a[p][p] - a[q][q])
         c, s = math.cos(theta), math.sin(theta)
-        # Apply rotation
-        new_a = [row[:] for row in a]
+        # Apply rotation IN PLACE (s750). A Jacobi rotation in the (p,q)
+        # plane touches only rows/columns p and q, so the previous
+        # `new_a = [row[:] for row in a]` allocated and copied a whole n x n
+        # matrix per rotation for nothing. The old values the update reads are
+        # snapshotted instead — that is all the copy was actually providing.
+        # Arithmetic is unchanged; the emitted metrics are byte-identical.
+        col_p = [a[i][p] for i in range(n)]
+        col_q = [a[i][q] for i in range(n)]
+        old_pp, old_qq, old_pq = a[p][p], a[q][q], a[p][q]
         for i in range(n):
             if i != p and i != q:
-                new_a[i][p] = c * a[i][p] + s * a[i][q]
-                new_a[p][i] = new_a[i][p]
-                new_a[i][q] = -s * a[i][p] + c * a[i][q]
-                new_a[q][i] = new_a[i][q]
-        new_a[p][p] = c * c * a[p][p] + 2 * s * c * a[p][q] + s * s * a[q][q]
-        new_a[q][q] = s * s * a[p][p] - 2 * s * c * a[p][q] + c * c * a[q][q]
-        new_a[p][q] = 0
-        new_a[q][p] = 0
-        a = new_a
+                new_ip = c * col_p[i] + s * col_q[i]
+                new_iq = -s * col_p[i] + c * col_q[i]
+                a[i][p] = new_ip
+                a[p][i] = new_ip
+                a[i][q] = new_iq
+                a[q][i] = new_iq
+        a[p][p] = c * c * old_pp + 2 * s * c * old_pq + s * s * old_qq
+        a[q][q] = s * s * old_pp - 2 * s * c * old_pq + c * c * old_qq
+        a[p][q] = 0
+        a[q][p] = 0
     return sorted(a[i][i] for i in range(n))
 
 
