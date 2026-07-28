@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T10:15:00.255060",
+  "generated": "2026-07-28T13:54:26.770257",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28087,6 +28087,84 @@
       "session": 749,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Running the distinguishing experiment instead of reading the code harder.** Two prior explanations for the stall were wrong (a reaping theory that did not fit the timing, and a \"died in Phase E\" rea",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pgrep -f \"session-loop.sh resume\"",
+        "/proc/<pid>/fd",
+        "wchan"
+      ]
+    },
+    {
+      "description": "**Capturing a baseline before touching anything.** The entire safety argument for the cache is \"same matrix in, same numbers out\"; a baseline turns that from a claim into a diff. It cost one ten-minut",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Choosing the exact fix over the clever one.** Caching a pure function is boring and gives 590\u00d7; optimizing the pivot search in `_eigenvalues_symmetric_uncached` is interesting, gives less, and would",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": [
+        "_eigenvalues_symmetric_uncached",
+        "\u03bb\u2082",
+        "von_neumann_entropy",
+        "graph_energy"
+      ]
+    },
+    {
+      "description": "**My mechanism model, for the fifth time this arc.** I read the routine, saw an `O(n\u00b2)` max-search and an `O(n\u00b2)` matrix copy per rotation, and predicted removing the copy would roughly halve the runt",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": [
+        "O(n\u00b2)",
+        "O(n\u00b2)",
+        "n"
+      ]
+    },
+    {
+      "description": "**Rejected alternatives.**",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Maintained row-maxima for the pivot search.* Rejected on tie-breaking, above.",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Swapping `numpy.linalg.eigvalsh` in for `_eigenvalues_symmetric`.* Would change results outright and adds a dependency; the project's charter prefers in-house construction and this is a dashboard sta",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": [
+        "numpy.linalg.eigvalsh",
+        "_eigenvalues_symmetric"
+      ]
+    },
+    {
+      "description": "*Skipping `compute-universe-metrics.py` in loop mode.* Rejected: it would make the loop fast by making the dashboard stale, which is the kind of trade that shows up later as a lying instrument.",
+      "session": 750,
+      "heading": "What worked",
+      "sorry_refs": [
+        "compute-universe-metrics.py"
+      ]
+    },
+    {
+      "description": "**PATTERN \u2014 Cache on content, not on time or on a version stamp.** A hash of",
+      "session": 750,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PATTERN \u2014 When two costs share an asymptotic order, do not rank them by",
+      "session": 750,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -31883,161 +31961,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_739",
-      "description": "session 739: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective s739: Stage 1 session 2 of the spectral general-case program \u2014 lift the s738 diagonal-measure engine (mu_v via Riesz-Markov) to the full complex form B_S(x,y) by polarization, then to E(S) via Lax-Milgram, then projection + multiplicativity + sigma-additivity, delivering boundedBorelPVM at"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "\u00a78 land-time re-verification PASSED (2nd consecutive): 11-row axiom table exact by NAME (all 11 present, visibility unchanged \u2014 8 private / 3 public); Mathlib rev 0c154d67 unmoved; spectral_theorem zero-live-consumer HOLDS (every hit is a docstring, the audit file's own positive-control pins, or Mat"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "\u00a710 bridge LANDED: \u222bf d\u03bc_{x,y} = \u27e8x,f(T)y\u27e9 \u2014 proved WITHOUT ever forming \u03bc_{x,y} as a complex measure. The four positive RMK measures carry it, so the statement has no measurability side conditions and no signed/complex measure theory at all; it is an equality of two numbers per test symbol. Paired "
-    },
-    {
-      "type": "pattern",
-      "context": "detector_design",
-      "description": "Reusable: A DETECTOR'S VERDICT CAN BE RIGHT AND ITS DIAGNOSIS WRONG. The all-sets lint correctly flagged SpectralMeasure \u2014 but for the inherited set-quantification, when the binding defect at that site is a decorative type parameter. Acting on the flag as stated (migrate to BorelPVM) would have fixe"
-    },
-    {
-      "type": "strategy",
-      "context": "session_740",
-      "description": "session 740: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective s740: Stage 1c of the spectral general-case program \u2014 multiplicativity E(S\u2229U)=E(S)E(U). Decomposition picked after reading the target: idempotence reduces to \u2016E(S)x\u2016\u00b2=\u03bc_x(S), which (since \u03bc_v(\u211d)=\u2016v\u2016\u00b2, already proved) reduces to the DENSITY identity \u03bc_{E(S)x} = 1_S\u00b7\u03bc_x. That identity has a "
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "\u00a710.2 LANDED first-try: f_n(T) \u2192 E(S) WEAKLY. The polarization structure does all the work \u2014 spectralForm is four diagonal MASSES, formIntegral is the same combination of four diagonal INTEGRALS, so dominated convergence on each of the four finite measures transports any bounded continuous approxima"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "ROUTE CHANGE \u2014 the double limit is avoidable, and that changes the scope. Instead of a Cauchy estimate over n,m \u2192 \u221e jointly, nest two SINGLE limits: (1) \u27e8g\u2099(T)x, g\u2098(T)x\u27e9 = \u222bg\u2099g\u2098 d\u03bc_x by cfc_mul; (2) fix n, let m\u2192\u221e \u2014 the left side goes to \u27e8g\u2099(T)x, E(S)x\u27e9 by \u00a710.2 and the right to \u222bg\u2099\u00b71_S d\u03bc_x by DCT,"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable across the project: WHEN A JOINT LIMIT BLOCKS YOU, LOOK FOR TWO NESTED SINGLE LIMITS. \u00a710.4 correctly identified that it needed strong convergence and that the textbook route is a Cauchy estimate over n,m \u2192 \u221e jointly \u2014 awkward in Lean's filter language. Holding n fixed while m runs, then re"
-    },
-    {
-      "type": "strategy",
-      "context": "session_741",
-      "description": "session 741: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective s741: the MIXED law E(S\u2229U)=E(S)E(U) for S\u2260U \u2014 my own s740 prediction said \u22641 session and 150-250 LOC, so this is a live calibration test as well as a brick. Plan: the \u00a710.5 nesting generalizes to TWO families once the limit object is generalized. \u27e8g\u2099(T)x, h\u2098(T)y\u27e9 = formIntegral(g\u2099\u00b7h\u2098) by i"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "\u00a710.7 LANDED \u2014 the two \u03bb-system ingredients for the Dynkin step. The surprise was where the work sat: \u03c3-additivity of the masses is immediate from measure_iUnion, but SUMMABILITY of the real-valued masses is not, and it holds for a reason specific to this construction \u2014 every finite partial sum is t"
-    },
-    {
-      "type": "strategy",
-      "context": "session_742",
-      "description": "session 742: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective s742: the DYNKIN extension \u2014 carry proj_inter from the interval \u03c0-system to all Borel sets. \u00a710.7 supplies both \u03bb-system closure properties. The first thing to settle, and I flagged it in s741's journal as a real question rather than a detail: does the good-set predicate need U fixed measu"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "DESIGN QUESTION FROM s741's JOURNAL \u2014 RESOLVED, and the answer changes the plan. I asked whether the Dynkin good-set predicate needs U fixed measurable (two-stage) or both slots at once. It is two-stage \u2014 but the sharper finding is a first-slot OBSTRUCTION I had not seen: phrasing the predicate as \u27e8"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "\u00a710.11: the tie's decomposition is now on record in the module, and its only genuinely new ingredient landed. \u2016S\u2099x\u2212Tx\u2016\u00b2 splits into three terms; two are already available (orthogonality of the dyadic cells from \u00a710.9, and \u2016Tx\u2016\u00b2=\u222bt\u00b2d\u03bc from the cut-off calculus in \u00a710.4), and the third \u2014 the cross ter"
-    },
-    {
-      "type": "strategy",
-      "context": "session_743",
-      "description": "session 743: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective s743: the dyadic tie. \u00a710.11 recorded the decomposition; today I take its cheap terms first and find out where the expensive one really is. Cheap: \u2016Tx\u2016\u00b2 = \u222bt\u00b2\u00b7\u03c7 d\u03bc_x should fall straight out of \u00a710.1's isometry identity at f := id, since cfcApply_id gives id(T) = T; and disjointness of the"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "\u00a710.12 \u2014 the tie's two cheap terms landed and the expensive one is now ISOLATED, which was the point of taking them first. \u2016Tx\u2016\u00b2=\u222bt\u00b2\u00b7\u03c7 d\u03bc_x needed no new work at all: it is \u00a710.1's isometry identity at f:=id, since cfcApply_id gives id(T)=T. Dyadic-cell disjointness is set arithmetic (a shared point"
-    },
-    {
-      "type": "strategy",
-      "context": "session_744",
-      "description": "session 744: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective s744: the dyadic grid algebra \u2014 the last piece of Stage 1. Every ingredient exists (s743); what remains is expanding \u2016S\u2099x\u2212Tx\u2016\u00b2 over stepApprox's Finset.range(2\u00b7n\u00b72\u207f) indexing with ik = \u2212(n:\u2124)\u00b72\u207f + k, applying \u00a710.12's disjointness and \u00a710.13's pairing termwise, and collapsing to \u222b(s\u2099\u2212t)\u00b2d\u03bc"
-    },
-    {
-      "type": "strategy",
-      "context": "session_746",
-      "description": "session 746: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage1",
-      "description": "Objective: prove the dyadic grid algebra \u2014 the single named brick between here and Stage 1's close (regime PROOF, pillar riemann). All 7 ranked sorrys are FATIGUED charter walls kept off the RED ladder by AUTONOMY invariant #11; the honest primary is charter-brick construction. Also a calibration ex"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage1",
-      "description": "Calibration split, recorded: s744 predicted the tie at ONE SESSION and 200-350 LOC. Session count RIGHT (landed in one, five of six builds clean first try). LOC WRONG by ~37% (480 actual). The diagnosis is the useful part \u2014 the estimate priced THE ARGUMENT (expand the square, three terms, collapse) "
-    },
-    {
-      "type": "discovery",
-      "context": "process_experiment_ledger",
-      "description": "INSTRUMENT BUG, found by using it: 3 of 26 process experiments carried an INVERTED direction. process-experiment.py log() silently defaults to 'lower is better' for any metric with no built-in reader, and the metric's name is never consulted. pexp-742-01 (withheld_certificates_that_held) had ALREADY"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable: SEPARATE THE EXACT IDENTITY FROM THE ESTIMATE. Every plan for this brick called it 'the dyadic L2 estimate'. It is an exact equality one step earlier \u2014 norm_stepApprox_sub_sq holds for EVERY n with no hypothesis at all; the spectral-radius condition belongs only to the pointwise bound on t"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable: DEFINE IN THE CONSUMER'S RAW SHAPE, PROVE THE NORMAL FORM. gridPt is defined in stepApprox's exact cast shape ((2^n : N) : R), not (2:R)^n, so the unfolding stepApprox_apply is rfl-adjacent; gridPt_eq then exports the readable k/2^n - n for every downstream argument. Defining it cleanly an"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable: A FINITE MEASURE CARRIED BY A COMPACT SET DELETES TAIL ARGUMENTS. Sessions 743 and 744 both scheduled a tail step E([-n,n)) -> I. It does not exist, and the reason is sharper than 'the grid covers': the estimate is a.e. against mu_x, which lives on closedBall 0 (specRadius T). Past that ra"
-    },
-    {
-      "type": "strategy",
-      "context": "process_experiment_ledger",
-      "description": "Chose to READ the six overdue manual metrics rather than add a seventh. Recorded 4 that were genuinely measurable this session; deliberately left 2 unrecorded (pexp-739-01 needs a structure sweep I did not run; pexp-743-01 had no two-convergence match arise, so a 0 would falsely read as 'the change "
-    },
-    {
-      "type": "discovery",
-      "context": "pushforwardPVM",
-      "description": "Why the pushforward direction bug survived three prior investigations: it is not an arithmetic slip, it is a NAMING inversion. 'fwd' names the inverse map and 'inv' names the forward map, so the code reads correctly to anyone who trusts the identifiers \u2014 'push forward through the inverse transform' "
-    },
-    {
-      "type": "strategy",
       "context": "session_747",
       "description": "session 747: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -32135,6 +32058,31 @@
       "type": "discovery",
       "context": "formalization",
       "description": "What the textbooks do not have to say, and why the bug lived there: no source states that the lifting map is SURJECTIVE, because on paper phi : (-1,1) -> R is GIVEN as the inverse bijection and surjectivity is part of what 'inverse bijection' means. In Lean it is a total function on R that merely ha"
+    },
+    {
+      "type": "discovery",
+      "context": "loop_performance",
+      "description": "DIAGNOSED AND FIXED: every make-end / loop cycle was paying ~10 minutes to compute-universe-metrics.py. Not a hang \u2014 CPU-bound at 99.7%, two pure-Python Jacobi eigensolves (Laplacian + adjacency) over a 352-node graph, and the cost grows with the project. Fix is a content-keyed cache: eigenvalues ar"
+    },
+    {
+      "type": "strategy",
+      "context": "750",
+      "description": "Final iteration before teardown: spent deliberately off the proof road on the diagnosed lifecycle bottleneck, per s749's stated distinguishing experiment. Chose to MEASURE rather than write a third explanation."
+    },
+    {
+      "type": "pattern",
+      "context": "process",
+      "description": "Reusable: CACHE ON CONTENT, NOT ON TIME OR A VERSION STAMP. A hash of the actual input makes a cache exact by construction \u2014 a stale entry is impossible because a changed input is a different key. Caches keyed on mtimes, session numbers or counts are the ones that silently serve wrong answers; the ."
+    },
+    {
+      "type": "pattern",
+      "context": "process",
+      "description": "Reusable: WHEN TWO COSTS SHARE AN ASYMPTOTIC ORDER, DO NOT RANK THEM BY ELEMENT COUNT. O(n^2) of C-level slicing and O(n^2) of interpreted comparisons differ by an order of magnitude in constant factor. Counting operations is a model; timing them is a measurement, and only one of those may justify a"
+    },
+    {
+      "type": "discovery",
+      "context": "loop_performance",
+      "description": "The loop was never broken. Four cycles that presented as lifecycle failures were ONE slow step plus TWO bad diagnoses of mine. Nothing in session-loop.sh or end-session.sh needed changing, and the two speculative fixes I nearly reached for would have been edits to correct machinery. Worth recording "
     }
   ],
   "effectiveness": [
@@ -37361,10 +37309,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3853,
+    "journal_insights": 3863,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 51,
+    "activity_events": 25,
     "effectiveness_scored": 341
   },
   "by_module": {

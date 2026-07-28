@@ -324,12 +324,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T10:15:41-06:00 -->
+<!-- Last updated: 2026-07-28T13:55:08-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 8
@@ -355,16 +355,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       749 sessions
+       750 sessions
 
 ### Next Priority
-1. **Junk-set hygiene: `±1 ∉ σ(B)`.** Injectivity of `I − B²` (the bank prices
-   it at ~100–200 LOC, `gramResolvent` is the lever). With it,
-   `E_B({t : 1 ≤ |t|}) = 0` follows from §10.16, and image and preimage of the
-   transform finally agree on the nose. *Derived* from the bank.
-2. **The scalar change of variables**, then the **energy identity**
-   `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` and `‖Tx‖² = ∫ λ² dμ_x` — the content of
-   `constructSpectralPVM_domain_scalarMeasure_axiom`, re-proved at its honest
-   home.
-3. **`pexp-746-02` reads next session** (`unpriced_vocabulary_lines`,
+1. **`±1 ∉ σ(B)`** — injectivity of `I − B²`, the lever being `gramResolvent`
+   and `gramSqrt` from `PVMBridge.lean`.
+   With it, §10.16's support statement becomes the junk-set hygiene
+   `E_B({t : 1 ≤ |t|}) = 0` and image/preimage of the transform agree on the
+   nose. *Derived* from the bank; still the named next brick.
+2. **Then the scalar change of variables** (through `fwdBoundedTransformFun`)
+   **and the energy identity**
+   `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞`.
+3. **Mischa — three open items**, unchanged and all decisions rather than
 - …(truncated — see latest journal)

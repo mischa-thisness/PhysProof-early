@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T18:23:43.426513",
+  "generated": "2026-07-28T13:54:24.038915",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3872,6 +3872,54 @@
       "kind": "theorem",
       "signature": "theorem logSobolev_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (hLSI : LogSobInequality H \u03b1) (Omega : H) (_hOmega : Ham.IsGroundState Omega)",
       "hash": "0989af2b3de7920f"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::measurable_fwdBoundedTransformFun": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 107,
+      "name": "measurable_fwdBoundedTransformFun",
+      "kind": "theorem",
+      "signature": "theorem measurable_fwdBoundedTransformFun : Measurable (fwdBoundedTransformFun : \u211d \u2192 \u211d)",
+      "hash": "601803bd72381fac"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::surjective_fwdBoundedTransformFun": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 119,
+      "name": "surjective_fwdBoundedTransformFun",
+      "kind": "theorem",
+      "signature": "theorem surjective_fwdBoundedTransformFun : Function.Surjective (fwdBoundedTransformFun : \u211d \u2192 \u211d)",
+      "hash": "0024c4e91cd0a5a0"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::preimage_nonempty": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 125,
+      "name": "preimage_nonempty",
+      "kind": "theorem",
+      "signature": "theorem preimage_nonempty {S : Set \u211d} (hS : S.Nonempty) : (fwdBoundedTransformFun \u207b\u00b9' S).Nonempty",
+      "hash": "ca781f45a8adc295"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 139,
+      "name": "spectralBorelPVMUnbounded",
+      "kind": "def",
+      "signature": "def spectralBorelPVMUnbounded (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : BorelPVM H",
+      "hash": "d6ef0ad737442a96"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded_proj": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 145,
+      "name": "spectralBorelPVMUnbounded_proj",
+      "kind": "theorem",
+      "signature": "theorem spectralBorelPVMUnbounded_proj (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (S : Set \u211d) (hS : MeasurableSet S) : ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm = RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun \u207b\u00b9' S)",
+      "hash": "060df96711a6adf2"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded_proj_eq_zero": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 153,
+      "name": "spectralBorelPVMUnbounded_proj_eq_zero",
+      "kind": "theorem",
+      "signature": "theorem spectralBorelPVMUnbounded_proj_eq_zero (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] {S : Set \u211d} (hS : MeasurableSet S) (h : Disjoint (fwdBoundedTransformFun \u207b\u00b9' S) (spectrum \u211d (boundedTransform T hsa).toClm)) : ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm = 0",
+      "hash": "1f0298b9af97ebd5"
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -12419,7 +12467,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::spectralMeasure_param_decorative": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 382,
+      "line": 412,
       "name": "spectralMeasure_param_decorative",
       "kind": "def",
       "signature": "def spectralMeasure_param_decorative {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) : SpectralMeasure T\u2081 h\u2081 \u2243 SpectralMeasure T\u2082 h\u2082 where toFun E",
@@ -12427,7 +12475,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::hasMassGap_param_decorative": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 396,
+      "line": 426,
       "name": "hasMassGap_param_decorative",
       "kind": "theorem",
       "signature": "theorem hasMassGap_param_decorative {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) (E : SpectralMeasure T\u2081 h\u2081) (\u0394 : \u211d) : HasMassGap T\u2081 h\u2081 E \u0394 \u2194 HasMassGap T\u2082 h\u2082 (spectralMeasure_param_decorative h\u2081 h\u2082 E) \u0394",
@@ -12435,7 +12483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::jointSpectralMeasure_param_decorative": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 404,
+      "line": 434,
       "name": "jointSpectralMeasure_param_decorative",
       "kind": "def",
       "signature": "def jointSpectralMeasure_param_decorative {P Q : Fin 4 \u2192 UnboundedOperator H} (hP : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) (hQ : \u2200 \u03bc, (Q \u03bc).IsSelfAdjoint) : JointSpectralMeasure P hP \u2243 JointSpectralMeasure Q hQ where toFun E",
@@ -13182,8 +13230,8 @@
       "line": 233,
       "name": "invBoundedTransformFun",
       "kind": "def",
-      "signature": "private def invBoundedTransformFun : \u211d \u2192 \u211d := fun t => t / Real.sqrt (1 + t ^ 2) /",
-      "hash": "a01ccba871622ffa"
+      "signature": "def invBoundedTransformFun : \u211d \u2192 \u211d := fun t => t / Real.sqrt (1 + t ^ 2) /",
+      "hash": "1b248e9c2194c31f"
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::for": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -13206,24 +13254,32 @@
       "line": 338,
       "name": "fwdBoundedTransformFun",
       "kind": "def",
-      "signature": "private def fwdBoundedTransformFun : \u211d \u2192 \u211d := fun t => t / Real.sqrt (1 - t ^ 2) /",
-      "hash": "7080165674bfdba9"
+      "signature": "def fwdBoundedTransformFun : \u211d \u2192 \u211d := fun t => t / Real.sqrt (1 - t ^ 2) /",
+      "hash": "90c2b64e132bf336"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::fwd_inv_compose_eq_id": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 350,
+      "name": "fwd_inv_compose_eq_id",
+      "kind": "theorem",
+      "signature": "theorem fwd_inv_compose_eq_id (lam : \u211d) : fwdBoundedTransformFun (invBoundedTransformFun lam) = lam",
+      "hash": "f1dec349ec30abc5"
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::inv_fwd_compose_eq_id": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 385,
       "name": "inv_fwd_compose_eq_id",
       "kind": "theorem",
-      "signature": "private theorem inv_fwd_compose_eq_id {t : \u211d} (ht : |t| < 1) : invBoundedTransformFun (fwdBoundedTransformFun t) = t",
-      "hash": "d71f7755a7abb0ea"
+      "signature": "theorem inv_fwd_compose_eq_id {t : \u211d} (ht : |t| < 1) : invBoundedTransformFun (fwdBoundedTransformFun t) = t",
+      "hash": "ece516a9780fb455"
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_abs_lt_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 417,
       "name": "invBoundedTransformFun_abs_lt_one",
       "kind": "theorem",
-      "signature": "private theorem invBoundedTransformFun_abs_lt_one (lam : \u211d) : |invBoundedTransformFun lam| < 1",
-      "hash": "6b9e41e2099c9541"
+      "signature": "theorem invBoundedTransformFun_abs_lt_one (lam : \u211d) : |invBoundedTransformFun lam| < 1",
+      "hash": "509fff4d87240f17"
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -13238,8 +13294,8 @@
       "line": 444,
       "name": "invBoundedTransformFun_strictMono",
       "kind": "theorem",
-      "signature": "private theorem invBoundedTransformFun_strictMono : StrictMono invBoundedTransformFun",
-      "hash": "b779aff6b5336c61"
+      "signature": "theorem invBoundedTransformFun_strictMono : StrictMono invBoundedTransformFun",
+      "hash": "183a71df8410a8f8"
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_neg_iff": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
