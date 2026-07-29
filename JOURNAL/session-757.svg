@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 757: two ways to truncate a blow-up — capping the quotient jumps at the edge, padding the radicand stays smooth">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 380, 17, "Session 757 - pad the radicand, not the value")
+    (26,  48, 545, 11, "two ways to tame a blow-up; only one survives Lean's junk values")
+    (60,  84, 190, 11, "cap the quotient: min(1/sqrt r, n)")
+    (60, 102, 200, 10, "jumps to 0 at |t| = 1 - not continuous")
+    (500, 84, 218, 11, "pad the radicand: 1/sqrt(max r, 1/(n+1)^2)")
+    (500,102, 190, 10, "radicand never reaches 0 - continuous")
+    (60, 214, 150, 10, "the isometry wants C(R,R)")
+    (500,214, 214, 10, "and it is EVENTUALLY EXACT, not just close")
+    (26, 252, 430, 12, "sqrt(1-t^2) . f_n(t) = 1 exactly, once 1/(n+1)^2 <= 1-t^2")
+    (26, 270, 570, 10, "every point of the OPEN window reaches that stage; s751 says the rest is null")
+    (26, 294, 640, 10, "vocabulary landed; the four remaining steps of the converse are named, not implied")
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg757" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#161d31"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg757)"/>
+
+  <text x="26" y="30" fill="#eaf2ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 757 · pad the radicand, not the value</text>
+  <text x="26" y="48" fill="#8ca3c5" font-family="Georgia,serif" font-size="11">two ways to tame a blow-up — they agree on paper, and only one survives Lean's junk values</text>
+
+  <!-- LEFT: the capped quotient, with the jump -->
+  <text x="60" y="84" fill="#e2617a" font-family="Georgia,serif" font-size="11">cap the quotient:  min( 1/√r , n )</text>
+  <text x="60" y="102" fill="#6f86a8" font-family="Georgia,serif" font-size="10">jumps to 0 at |t| = 1 — not continuous</text>
+  <line x1="60" y1="196" x2="390" y2="196" stroke="#41527a" stroke-width="1.2"/>
+  <!-- flat cap then a jump to zero -->
+  <path d="M96,196 C 150,196 168,150 196,132 L 292,132 C 320,150 338,196 356,196"
+        fill="none" stroke="#e2617a" stroke-width="1.8" stroke-opacity="0.35"/>
+  <path d="M96,196 C 150,196 168,150 196,132 L 292,132" fill="none" stroke="#e2617a" stroke-width="2"/>
+  <line x1="292" y1="132" x2="292" y2="196" stroke="#e2617a" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="292" cy="132" r="4" fill="#0a1020" stroke="#e2617a" stroke-width="2"/>
+  <circle cx="292" cy="196" r="4" fill="#e2617a"/>
+  <line x1="292" y1="196" x2="368" y2="196" stroke="#e2617a" stroke-width="2"/>
+  <text x="60" y="214" fill="#9fb6d8" font-family="Georgia,serif" font-size="10">the isometry it must feed wants a C(ℝ, ℝ)</text>
+
+  <!-- RIGHT: the padded radicand, smooth -->
+  <text x="500" y="84" fill="#2fd6b0" font-family="Georgia,serif" font-size="11">pad the radicand:  1/√( max(r, 1/(n+1)²) )</text>
+  <text x="500" y="102" fill="#6f86a8" font-family="Georgia,serif" font-size="10">radicand held off zero — continuous everywhere</text>
+  <line x1="500" y1="196" x2="850" y2="196" stroke="#41527a" stroke-width="1.2"/>
+  <path d="M520,196 C 574,196 594,150 622,132 L 728,132 C 756,150 776,196 830,196"
+        fill="none" stroke="#2fd6b0" stroke-width="2"/>
+  <circle cx="622" cy="132" r="3" fill="#2fd6b0"/>
+  <circle cx="728" cy="132" r="3" fill="#2fd6b0"/>
+  <text x="500" y="214" fill="#9fb6d8" font-family="Georgia,serif" font-size="10">and its companion is EVENTUALLY EXACT, not merely close</text>
+
+  <!-- metrics band -->
+  <text x="26" y="252" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">√(1 − t²) · fₙ(t)  =  1   exactly, once  1/(n+1)² ≤ 1 − t²</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">every point of the open window reaches that stage; s751 proved the closed complement carries no mass</text>
+
+  <!-- attribution band -->
+  <text x="26" y="294" fill="#6f86a8" font-family="Georgia,serif" font-size="10">vocabulary landed on its own; the four remaining steps of the converse are named in the docstring, not implied</text>
+</svg>
