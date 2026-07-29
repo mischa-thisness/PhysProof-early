@@ -375,12 +375,22 @@ if stats_mode:
     print(f"  Files clean:         {s['files_clean']}")
     print(f"  Average integrity:   {s['integrity_avg']}%")
     print("-" * 50)
+    # audit 2026-07-28: this block printed "Total findings: 18" above five
+    # severity lines all reading 0, which reads as an arithmetic error. It is
+    # not — `axiom-trace` findings carry no severity by design (see
+    # VALID_SEVERITIES above) — but the reader cannot know that from the
+    # output. Separate the unsevered count so the total reconciles on its face.
+    graded = s['critical'] + s['high'] + s['medium'] + s['weak'] + s['low']
+    ungraded = s['total_findings'] - graded
     print(f"  Total findings:      {s['total_findings']}")
     print(f"    CRITICAL:          {s['critical']}")
     print(f"    HIGH:              {s['high']}")
     print(f"    MEDIUM:            {s['medium']}")
     print(f"    WEAK:              {s['weak']}")
     print(f"    LOW:               {s['low']}")
+    if ungraded:
+        print(f"    (unsevered):       {ungraded}  — axiom-trace records,"
+              f" informational by design")
     print("=" * 50)
     sys.exit(0)
 

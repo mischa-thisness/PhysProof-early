@@ -26,6 +26,10 @@ const shellFile = path.join(__dirname, '..', 'dashboard', 'src', 'html', 'shell.
 const distFile = process.argv[2] || path.join(__dirname, '..', 'dashboard', 'dist', 'index.js');
 
 let errors = 0;
+// Checks that could not run to a verdict (as opposed to checks that passed).
+// Kept distinct so the final line never says "all checks passed" while a
+// check is in a known-broken state. (audit 2026-07-28)
+const inconclusiveChecks = [];
 
 // ── Source-level checks (shell.js) ──
 
@@ -299,13 +303,26 @@ if (!fs.existsSync(distFile)) {
         new vm.Script(largest, { filename: 'inline-script.js' });
         console.log(`  Build output: V8 syntax OK (${largest.length} bytes inline JS)`);
       } catch (e) {
-        // Warning only — minified template extraction can produce false positives
-        // from nested `<\/script>` escapes. The deploy script does authoritative
-        // V8 validation post-deploy against the live HTML response (Layer 2).
-        const lineMatch = e.stack && e.stack.match(/:(\d+)/);
-        const line = lineMatch ? lineMatch[1] : '?';
-        console.log(`  Build output: V8 syntax WARNING at line ${line}: ${e.message}`);
-        console.log('  (non-blocking — authoritative V8 check runs post-deploy against live page)');
+        // audit 2026-07-28 — this branch fires on EVERY run, and the line
+        // number it printed was noise that invited debugging a non-bug.
+        //
+        // Root cause: the extraction above cannot work on the minified
+        // bundle. `dist/index.js` contains 25 `<script>` opening tags, all of
+        // them inside string literals (the bundled paper HTML). The
+        // non-greedy regex therefore pairs a `<script>` from one embedded
+        // document with a `</script>` from another and hands vm.Script a
+        // fragment that was never a program. `node --check dist/index.js`
+        // passes, and the authoritative post-deploy Layer 2 check parses the
+        // JS actually served from the live page.
+        //
+        // Report the check as INCONCLUSIVE rather than as a warning about the
+        // code: a permanently-yellow line teaches the reader to skip it, and
+        // that is worse than no check. Fixing the extraction properly means
+        // anchoring on a stable SPA marker instead of raw tag pairing — worth
+        // doing, not worth guessing at without a deploy to verify against.
+        inconclusiveChecks.push(
+          'V8 syntax of inline SPA JS (extraction unreliable on minified ' +
+          'bundle — covered by post-deploy Layer 2)');
       }
     }
   }
@@ -317,7 +334,15 @@ if (!fs.existsSync(distFile)) {
 
 // ── Result ──
 if (errors === 0) {
-  console.log('  ✅ All pre-deploy validation checks passed');
+  if (inconclusiveChecks.length) {
+    for (const c of inconclusiveChecks) {
+      console.log(`  ~ INCONCLUSIVE: ${c}`);
+    }
+    console.log(`  ✅ Pre-deploy validation passed `
+      + `(${inconclusiveChecks.length} check(s) inconclusive, see above)`);
+  } else {
+    console.log('  ✅ All pre-deploy validation checks passed');
+  }
   process.exit(0);
 } else {
   console.error('\n❌ ' + errors + ' validation error(s) — deploy blocked.');

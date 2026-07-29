@@ -196,8 +196,22 @@ PLANNING_RE = re.compile(
     r"|entry[- ]point file|target\s+\S{0,24}\s*file\b"
     r"|\bbuild (the|an?|in-house)\b|\bland\b|\bconstruct(s|ing)? (the|an?)\b"
     r"|does not\b[^.]{0,60}\bcarry|no such (file|declaration|module)"
-    r"|remains? to be|next (brick|step|file)|roadmap\b|LOC estimate",
+    r"|remains? to be|next (brick|step|file)|roadmap\b|LOC estimate"
+    # A size estimate is a plan: you cost what you have not built.
+    r"|~\s*\d+\s*k?\s*LOC|\d+\s*k\s+LOC"
+    # Charter/ledger vocabulary — the s397 in-house build queue.
+    r"|charter (commits?|Layer)|charter\b[^.]{0,40}\b(commits?|requires)"
+    r"|in-house (build|construction|infrastructure) target"
+    r"|infrastructure target|PENDING-INFRA|upstream (gap|target)",
     re.I)
+
+# Metasyntactic placeholders: prose teaching a FORM, not naming a referent.
+# `file.lean` in "a citation like `file.lean:42`", `s_foo` in a naming-scheme
+# example. Never real names, in any tree.
+METASYNTACTIC = {
+    "file.lean", "foo", "bar", "baz", "foo.lean", "s_foo", "my_theorem",
+    "target_a", "target_b", "X.lean", "Foo.lean", "some_theorem",
+}
 
 # A retraction is not a defect. Prose that names a referent IN ORDER TO say it
 # does not exist — errata, revision histories, "phantom anchors fixed" notes —
@@ -476,8 +490,18 @@ def external_referent(tok: str) -> bool:
     names appear as dict keys, string literals, and JSON fields, so there is no
     identifier grammar to parse. Cheap because the blob is built once.
     """
+    if tok in METASYNTACTIC:
+        return True
     if not _NONLEAN_BLOB:
         parts = []
+        # The auto-memory directory is outside the repo but its filenames are
+        # real referents: docs cite `feedback_true_placeholder_fix_pattern` /
+        # `project_axle_integration`, which ARE memory files. Index their
+        # basenames so a correct cross-reference stops reading as fabrication.
+        mem = os.path.expanduser(
+            "~/.claude/projects/-home-mischa-projects-PhysProof/memory")
+        if os.path.isdir(mem):
+            parts.append("\n".join(os.listdir(mem)))
         roots = ["scripts", "dashboard/src", ".claude", "tests"]
         exts = (".py", ".sh", ".js", ".mjs", ".ts", ".json", ".toml", ".yml", ".yaml")
         for r in roots:
@@ -518,6 +542,11 @@ def scan(verbose: bool = False) -> dict:
         adv_surface = is_advisory_surface(rel)
         for tok, line, is_planned in extract_spans(text):
             if tok in STOPWORDS or is_fragment(tok):
+                continue
+            # Metasyntactic placeholders are teaching a form, not naming a
+            # referent — and they arrive on BOTH branches (`file.lean` is
+            # path-like, `s_foo` is not), so the guard sits ahead of the split.
+            if tok in METASYNTACTIC:
                 continue
 
             if is_path_like(tok):

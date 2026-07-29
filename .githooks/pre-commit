@@ -79,5 +79,17 @@ if [ -n "$REPO_ROOT" ] && [ -x "$REPO_ROOT/scripts/doc-freshness-guard.sh" ]; th
     bash "$REPO_ROOT/scripts/doc-freshness-guard.sh" || exit $?
 fi
 
+# ── Close-out build guard (audit 2026-07-28) ──────────────────────────────
+# When a JOURNAL/session-NNN.md is staged, prove three things the assembly
+# above never checked: no scratch/probe modules inside the built library, no
+# source-less .lake artifacts (a stale .olean failed `make envcheck` with a
+# kernel error for at least a session), and a .build-clean-stamp newer than
+# every .lean/lakefile/toolchain file. Uses the cached-stamp logic — it never
+# triggers a build itself.
+# Bypass: SKIP_CLOSEOUT_BUILD_GUARD=1.
+if [ -n "$REPO_ROOT" ] && [ -x "$REPO_ROOT/scripts/closeout-build-guard.sh" ]; then
+    bash "$REPO_ROOT/scripts/closeout-build-guard.sh" || exit $?
+fi
+
 echo "✅ Pre-commit checks passed - proceeding with commit"
 exit 0
