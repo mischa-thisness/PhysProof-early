@@ -1,0 +1,64 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Session 756 mobile: two modules that never import each other define the same set under two names — a latent gap with no error surface">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: 360/460 = 0.78, so body 15u -> 11.7px, fine print 13u -> 10.1px (both clear the floor)
+  stacked: title / two module cards with the broken edge between / shared-object node / detector funnel -->
+  <defs>
+    <linearGradient id="mbg756" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151d31"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#mbg756)"/>
+
+  <text x="24" y="52" fill="#eaf2ff" font-size="21" font-family="Georgia,serif" font-style="italic">Session 756</text>
+  <text x="24" y="80" fill="#eaf2ff" font-size="17" font-family="Georgia,serif" font-style="italic">two switches, one lamp,</text>
+  <text x="24" y="103" fill="#eaf2ff" font-size="17" font-family="Georgia,serif" font-style="italic">no corridor</text>
+
+  <text x="24" y="138" fill="#8ca3c5" font-size="14" font-family="Georgia,serif">Duplication survives exactly where</text>
+  <text x="24" y="158" fill="#8ca3c5" font-size="14" font-family="Georgia,serif">the import graph is disconnected —</text>
+  <text x="24" y="178" fill="#8ca3c5" font-size="14" font-family="Georgia,serif">nothing fails, so nothing warns.</text>
+
+  <!-- module card 1 -->
+  <rect x="24" y="206" width="412" height="86" rx="9" fill="#141d33" stroke="#2a3a5c" stroke-width="1.4"/>
+  <text x="42" y="230" fill="#ffd166" font-size="13" font-family="Georgia,serif">ReflectionPositivity.lean:206</text>
+  <text x="42" y="254" fill="#eaf2ff" font-size="15" font-family="Georgia,serif">positiveTimeHalfSpace</text>
+  <text x="42" y="276" fill="#7f93b4" font-size="12" font-family="Georgia,serif">{ x | 0 &lt; EuclideanSpace.equiv … x 0 }</text>
+
+  <!-- the missing corridor -->
+  <line x1="230" y1="298" x2="230" y2="322" stroke="#e2617a" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <line x1="230" y1="360" x2="230" y2="384" stroke="#e2617a" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <g stroke="#e2617a" stroke-width="2.4">
+    <line x1="216" y1="327" x2="244" y2="355"/>
+    <line x1="244" y1="327" x2="216" y2="355"/>
+  </g>
+  <text x="24" y="346" fill="#e2617a" font-size="13" font-family="Georgia,serif">no import edge</text>
+
+  <!-- module card 2 -->
+  <rect x="24" y="392" width="412" height="86" rx="9" fill="#141d33" stroke="#2a3a5c" stroke-width="1.4"/>
+  <text x="42" y="416" fill="#ffd166" font-size="13" font-family="Georgia,serif">OsterwalderSchrader.lean:206</text>
+  <text x="42" y="440" fill="#eaf2ff" font-size="15" font-family="Georgia,serif">positiveHalfSpace</text>
+  <text x="42" y="462" fill="#7f93b4" font-size="12" font-family="Georgia,serif">{ x | x 0 &gt; 0 }</text>
+
+  <!-- shared object -->
+  <g stroke="#2fd6b0" stroke-width="1.6" fill="none" stroke-dasharray="3 4">
+    <path d="M100,296 C 100,520 130,530 176,536"/>
+    <path d="M100,482 C 100,520 130,530 176,536"/>
+  </g>
+  <rect x="176" y="522" width="152" height="30" rx="7" fill="#12281f" stroke="#2fd6b0" stroke-width="1.8"/>
+  <text x="252" y="542" fill="#2fd6b0" font-size="14" font-family="Georgia,serif" text-anchor="middle">the same set</text>
+  <text x="24" y="580" fill="#9fb6d8" font-size="13" font-family="Georgia,serif">the same subset of EuclideanSpace ℝ (Fin 4).</text>
+  <text x="24" y="600" fill="#9fb6d8" font-size="13" font-family="Georgia,serif">Nothing fails until one proof needs both.</text>
+
+  <!-- detector funnel -->
+  <rect x="24" y="628" width="412" height="102" rx="10" fill="#16203a" stroke="#2c3c60" stroke-width="1.2"/>
+  <text x="42" y="656" fill="#eaf2ff" font-size="15" font-family="Georgia,serif">detector: 151 → 46 → 3</text>
+  <text x="42" y="680" fill="#7f93b4" font-size="12" font-family="Georgia,serif">v1's top 25 were all sibling families — it</text>
+  <text x="42" y="698" fill="#7f93b4" font-size="12" font-family="Georgia,serif">stripped the digits that tell twins apart.</text>
+  <text x="42" y="720" fill="#7f93b4" font-size="12" font-family="Georgia,serif">The 43 non-findings are named, so the</text>
+
+  <text x="24" y="756" fill="#6f86a8" font-size="12" font-family="Georgia,serif">next run compares. pexp-754-02's own falsifier,</text>
+  <text x="24" y="774" fill="#6f86a8" font-size="12" font-family="Georgia,serif">scheduled twice and run at last — it does not falsify.</text>
+
+  <text x="24" y="802" fill="#4d5f80" font-size="12" font-family="Georgia,serif">PhysProof — physics, computation, information</text>
+</svg>
