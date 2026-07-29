@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 755: the missing operator has a unimodular symbol, so it is a rotation and lives in the bounded algebra — the resolvent factors instead of the square root inverting">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 400, 17, "Session 755 - gain one at every frequency")
+    (26,  48, 560, 11, "the operator that looked unbuildable only rotates - so it is bounded")
+    (100, 84, 172, 11, "symbol  sqrt(1+lam^2)/(lam - i)")
+    (100,102, 150, 10, "modulus 1 at every lam")
+    (58, 214, 140, 10, "no stretching: an isometry")
+    (486, 84, 140, 11, "so factor, do not invert")
+    (486,104, 210, 12, "R(i) = B . sqrt-S + i . S")
+    (486,124, 200, 10, "all three bounded, all three present")
+    (486,150, 220, 12, "x = sqrt-S ( B w + i . sqrt-S w )")
+    (486,170, 190, 10, "w = (T - i)x  -  witness is one vector")
+    (486,196, 180, 10, "hence range sqrt-S = D(T)")
+    (26, 252, 460, 12, "int lambda^2 dmu^T_x = ||Tx||^2   for EVERY x in D(T)")
+    (26, 270, 560, 10, "s754's scope caveat retires - Schmuedgen 5.2 closed with bounded operators only")
+    (26, 294, 640, 10, "still not claimed: supersession - the converse needs the lintegral form ...")
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg755" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1120"/>
+      <stop offset="1" stop-color="#161d32"/>
+    </linearGradient>
+    <marker id="arw755" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,1 L8,4.5 L0,8 z" fill="#7be5ff"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg755)"/>
+
+  <text x="26" y="30" fill="#eaf2ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 755 · gain one at every frequency</text>
+  <text x="26" y="48" fill="#8ca3c5" font-family="Georgia,serif" font-size="11">the operator that looked unbuildable only rotates — so it was in the bounded algebra all along</text>
+
+  <!-- LEFT: the unit circle, phases only, no stretching -->
+  <circle cx="180" cy="152" r="52" fill="none" stroke="#2fd6b0" stroke-width="1.8"/>
+  <circle cx="180" cy="152" r="52" fill="#2fd6b0" fill-opacity="0.07"/>
+  <g stroke="#7be5ff" stroke-width="1.4" fill="none">
+    <path d="M180,152 L232,152" marker-end="url(#arw755)"/>
+    <path d="M180,152 L217,115" marker-end="url(#arw755)"/>
+    <path d="M180,152 L180,100" marker-end="url(#arw755)"/>
+    <path d="M180,152 L143,115" marker-end="url(#arw755)"/>
+    <path d="M180,152 L128,152" marker-end="url(#arw755)"/>
+  </g>
+  <circle cx="180" cy="152" r="2.6" fill="#eaf2ff"/>
+  <text x="100" y="84" fill="#2fd6b0" font-family="Georgia,serif" font-size="11">symbol √(1+λ²)/(λ − i)</text>
+  <text x="100" y="102" fill="#6f86a8" font-family="Georgia,serif" font-size="10">modulus 1 at every λ</text>
+  <text x="58" y="214" fill="#9fb6d8" font-family="Georgia,serif" font-size="10">no stretching, only phase: an isometry</text>
+
+  <!-- the bridge -->
+  <path d="M300,152 L456,152" stroke="#43567a" stroke-width="1.2" stroke-dasharray="4 5"/>
+
+  <!-- RIGHT: the factorisation -->
+  <text x="486" y="84" fill="#ffd166" font-family="Georgia,serif" font-size="11">so factor, do not invert</text>
+  <text x="486" y="104" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">R(i)  =  B ∘ √S  +  i · S</text>
+  <text x="486" y="124" fill="#6f86a8" font-family="Georgia,serif" font-size="10">all three bounded, all three already present</text>
+  <text x="486" y="150" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">x  =  √S ( B w + i · √S w )</text>
+  <text x="486" y="170" fill="#6f86a8" font-family="Georgia,serif" font-size="10">w = (T − i)x — the witness is one bounded vector</text>
+  <text x="486" y="196" fill="#2fd6b0" font-family="Georgia,serif" font-size="10">hence range √S = D(T)   (Schmüdgen §5.2)</text>
+
+  <!-- metrics band -->
+  <text x="26" y="252" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">∫ λ² dμ^T_x  =  ‖Tx‖²    for EVERY x ∈ D(T)</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">s754's scope caveat retires — the range is the domain, proved with bounded operators only</text>
+
+  <!-- attribution band -->
+  <text x="26" y="294" fill="#6f86a8" font-family="Georgia,serif" font-size="10">still NOT claimed: supersession — the converse needs the lintegral form, because Lean's Bochner integral returns 0 on a non-integrable integrand</text>
+</svg>
