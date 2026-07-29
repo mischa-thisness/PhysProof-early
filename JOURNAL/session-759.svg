@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 759: the plan asked where the rising sequence ends up; the argument only needs a ceiling — fourth time in six sessions the plan was heavier than the thing">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 380, 17, "Session 759 - a ceiling, not a destination")
+    (26,  48, 550, 11, "the plan asked where the rising sequence ends up; the argument only needs a bound")
+    (62,  90, 176, 11, "the ceiling: ||x||^2 + energy")
+    (62, 200, 240, 10, "f_n^2 <= (1-t^2)^-1 = 1 + phi^2, because max >= radicand")
+    (520, 88, 122, 11, "planned  ->  needed")
+    (520,112, 240, 10, "s754  ladder  ->  engine_eq already in the file")
+    (520,132, 240, 10, "s755  unbounded calculus  ->  resolvent factors")
+    (520,152, 240, 10, "s757  clamp the value  ->  pad the radicand")
+    (520,172, 240, 10, "s759  identify the sup  ->  an upper bound")
+    (520,198, 250, 10, "each plan written before the pieces existed")
+    (26, 252, 500, 12, "monotone and bounded is what completeness consumes")
+    (26, 270, 560, 10, "you do not have to know where it settles in order to know that it settles")
+    (26, 294, 620, 10, "supersession still NOT claimed - fifth session; but the road is shorter, not walked")
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg759" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#151d31"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg759)"/>
+
+  <text x="26" y="30" fill="#eaf2ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 759 · a ceiling, not a destination</text>
+  <text x="26" y="48" fill="#8ca3c5" font-family="Georgia,serif" font-size="11">the plan asked where the rising sequence ends up — the argument only ever needed a bound</text>
+
+  <!-- the ceiling and the rising sequence -->
+  <line x1="62" y1="104" x2="470" y2="104" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="62" y="90" fill="#ffd166" font-family="Georgia,serif" font-size="11">the ceiling:  ‖x‖² + energy</text>
+  <line x1="62" y1="188" x2="470" y2="188" stroke="#41527a" stroke-width="1.2"/>
+  <g fill="#2fd6b0">
+    <rect x="80"  y="170" width="24" height="18"/>
+    <rect x="116" y="156" width="24" height="32"/>
+    <rect x="152" y="145" width="24" height="43"/>
+    <rect x="188" y="137" width="24" height="51"/>
+    <rect x="224" y="131" width="24" height="57"/>
+    <rect x="260" y="126" width="24" height="62"/>
+    <rect x="296" y="122" width="24" height="66"/>
+    <rect x="332" y="119" width="24" height="69"/>
+    <rect x="368" y="117" width="24" height="71"/>
+    <rect x="404" y="115" width="24" height="73"/>
+    <rect x="440" y="114" width="24" height="74"/>
+  </g>
+  <text x="62" y="200" fill="#9fb6d8" font-family="Georgia,serif" font-size="10">fₙ² ≤ (1 − t²)⁻¹ = 1 + φ², because the max is at least the radicand</text>
+
+  <!-- the four-for-four table -->
+  <line x1="500" y1="76" x2="500" y2="206" stroke="#2a3a5c" stroke-width="1.2"/>
+  <text x="520" y="88" fill="#e2a05a" font-family="Georgia,serif" font-size="11">planned  →  needed</text>
+  <text x="520" y="112" fill="#7f93b4" font-family="Georgia,serif" font-size="10">s754  ladder  →  engine_eq, already in the file</text>
+  <text x="520" y="132" fill="#7f93b4" font-family="Georgia,serif" font-size="10">s755  unbounded calculus  →  resolvent factors</text>
+  <text x="520" y="152" fill="#7f93b4" font-family="Georgia,serif" font-size="10">s757  clamp the value  →  pad the radicand</text>
+  <text x="520" y="172" fill="#7f93b4" font-family="Georgia,serif" font-size="10">s759  identify the sup  →  an upper bound</text>
+  <text x="520" y="198" fill="#6f86a8" font-family="Georgia,serif" font-size="10">each plan written before the pieces existed</text>
+
+  <!-- metrics band -->
+  <text x="26" y="252" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">monotone and bounded is what completeness actually consumes</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">you do not have to know where it settles in order to know that it settles</text>
+
+  <!-- attribution band -->
+  <text x="26" y="294" fill="#6f86a8" font-family="Georgia,serif" font-size="10">supersession still NOT claimed, fifth session — today shortened the remaining road rather than walking it</text>
+</svg>
