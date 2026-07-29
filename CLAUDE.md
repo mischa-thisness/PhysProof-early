@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-29T00:46:06-06:00 -->
+<!-- Last updated: 2026-07-29T01:11:26-06:00 -->
 
 ## Current Project State
 
@@ -357,11 +357,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       760 sessions
+       761 sessions
 
 ### Next Priority
-1. **`monotone + bounded ⇒ convergent`, then Cauchy.** `tendsto_atTop_ciSup` (or `tendsto_of_monotone` plus the bound) gives convergence of `∫ fₙ² dμ`; `sub_sq_le_sq_sub_sq` with `norm_cfcApply_truncGram_sq` applied to the difference symbol `fₘ − fₙ` then gives `‖fₘ(B)x − fₙ(B)x‖² ≤ ∫fₘ² − ∫fₙ²`. *Derived* — every ingredient is proved. Shape-only.
+1. **`monotone + bounded ⇒ convergent`, then Cauchy in `H`.** `tendsto_atTop_ciSup` on `n ↦ ∫ fₙ² dμ` (monotone by `integral_truncGram_sq_mono`, bounded by `integral_truncGram_sq_le`) gives convergence; the estimate then makes `(fₙ(B)x)` Cauchy via `Metric.cauchySeq_iff` or `cauchySeq_of_le_tendsto_0`. *Derived* — every ingredient is proved. Shape-only.
 
-2. **Then the limit and its identification.** `√S yₙ = (√(1−t²)·fₙ)(B) x → x` because the companion family is a.e. *eventually exactly* 1. *Derived*.
+2. **Then the limit and its identification.** *Derived*.
+
+3. **Then the `↔`, and only then supersession**, with the `assert_uses_axiom_matching` control pair. *Checked*.
 
 - …(truncated — see latest journal)

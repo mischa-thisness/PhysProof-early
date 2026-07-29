@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T00:45:24.029918",
+  "generated": "2026-07-29T01:10:43.915128",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29227,6 +29227,102 @@
       "sorry_refs": [
         "Integrable (\u03c6\u00b2) \u03bc"
       ]
+    },
+    {
+      "description": "**The 4\u00d7 heartbeat test as a diagnostic rather than a fix.** Raising the budget to see *whether* it helps is different from raising it to make the error go away. It answered \"pathology or expense?\" in",
+      "session": 761,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Bisecting into three separate `example`s.** Each piece compiled; the composition did not. That located the problem precisely enough to fix it structurally rather than by tuning.",
+      "session": 761,
+      "heading": "What worked",
+      "sorry_refs": [
+        "example"
+      ]
+    },
+    {
+      "description": "**Adding the missing wrapper where the instance lives.** The alternative \u2014 importing more, or `set_option` gymnastics in the downstream file \u2014 would have fought an architecture the repository had deli",
+      "session": 761,
+      "heading": "What worked",
+      "sorry_refs": [
+        "set_option"
+      ]
+    },
+    {
+      "description": "**Generalising the isometry rather than proving a second one.** `norm_cfcApply_sq` at an arbitrary continuous symbol subsumes s758's `norm_cfcApply_truncGram_sq` and is what the difference symbol need",
+      "session": 761,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_cfcApply_sq",
+        "norm_cfcApply_truncGram_sq"
+      ]
+    },
+    {
+      "description": "**`prune-stale-oleans.py --prune` in the same command, fifth session running.**",
+      "session": 761,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prune-stale-oleans.py --prune"
+      ]
+    },
+    {
+      "description": "**1. RAISE THE HEARTBEAT BUDGET TO DIAGNOSE, NOT TO FIX.** A proof that fails at 1\u00d7 and succeeds at 4\u00d7 is expensive; a proof that fails at both is pathological, and the pathology has a structural caus",
+      "session": 761,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. PIECES THAT COMPILE SEPARATELY AND DIVERGE TOGETHER MEAN THE `calc` IS THE PROBLEM, NOT THE MATHEMATICS.** Naming each step as a lemma and composing with `.trans` or `.le.trans` gives the elabora",
+      "session": 761,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "calc",
+        ".trans",
+        ".le.trans"
+      ]
+    },
+    {
+      "description": "**3. WHEN A FILE DOCUMENTS AN ARCHITECTURAL CONSTRAINT, THE MISSING PIECE GOES WHERE THE CONSTRAINT LIVES.** The `cfcApply_*` wrappers exist because the CFC instance resolves only in `PVMBridge`. A do",
+      "session": 761,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "cfcApply_*",
+        "PVMBridge",
+        "sub",
+        "cfcApply_sub"
+      ]
+    },
+    {
+      "description": "**4. GENERALISE AN EXISTING LEMMA BEFORE PROVING ITS SIBLING.** `norm_cfcApply_truncGram_sq` (s758) and the difference version differ only in the symbol. One general statement replaces both and is wha",
+      "session": 761,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_cfcApply_truncGram_sq"
+      ]
+    },
+    {
+      "description": "**1. A `calc` chain re-elaborates its shared context at every step.** Four",
+      "session": 761,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "calc"
+      ]
+    },
+    {
+      "description": "**2. `set B := boundedTransform T hsa` helps inside a proof and can hurt in a",
+      "session": 761,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "set B := boundedTransform T hsa"
+      ]
+    },
+    {
+      "description": "**3. The instance-resolution constraint is real and is why the wrapper family",
+      "session": 761,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33230,6 +33326,21 @@
       "type": "strategy",
       "context": "session_760",
       "description": "session 760: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_761",
+      "description": "session 761: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "Walked straight into a trap the repository had already documented. PVMBridge's cfcApply_smul docstring says plainly: the raw cfc lemmas need the ContinuousFunctionalCalculus instance resolved in THIS file's context, where the CStarAlgebra instance is declared, so downstream files route through the w"
+    },
+    {
+      "type": "discovery",
+      "context": "loop_performance",
+      "description": "COMPOSITION, NOT COST, WAS THE PERFORMANCE WALL. All three pieces of the Cauchy estimate compile well inside the default heartbeat budget SEPARATELY. Assembled into one calc block, the elaborator diverged at whnf \u2014 and stayed diverged at FOUR TIMES the budget, which is what says pathology rather tha"
     }
   ],
   "effectiveness": [
@@ -38456,10 +38567,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3990,
+    "journal_insights": 4002,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 42,
+    "activity_events": 45,
     "effectiveness_scored": 341
   },
   "by_module": {
