@@ -730,6 +730,84 @@ theorem exists_truncGram_exact {t : ℝ} (ht : |t| < 1) :
     _ ≤ (Real.sqrt (1 - t ^ 2)) ^ 2 := pow_le_pow_left₀ (by positivity) hn' 2
     _ = 1 - t ^ 2 := Real.sq_sqrt hpos.le
 
+/-! ### §9 — The isometry and the two inequalities (s758)
+
+Three of the four steps §8 listed now have their vocabulary. What this section
+adds:
+
+* the **per-truncation isometry** `‖fₙ(B)x‖² = ∫ fₙ² dμ_x`, obtained from
+  `RMKSpectral.norm_cfcApply_sq_eq_integral` with the `cutoff` cleared a.e. on
+  the spectrum — the fifth time this arc has run that step;
+* **monotonicity** `fₙ ≤ fₘ` for `n ≤ m`: a smaller pad means a smaller `max`
+  and hence a larger reciprocal;
+* the **Cauchy inequality** `(a − b)² ≤ a² − b²` for `0 ≤ b ≤ a`, which is what
+  turns a bounded monotone sequence of *norms* into a Cauchy sequence of
+  *vectors*. It is the same move `ClampedIntegral.lean` makes at s731 for the
+  clamp family, and it is why the argument needs no ε-management: applied to
+  the isometry it gives `‖fₘ(B)x − fₙ(B)x‖² ≤ ∫fₘ² − ∫fₙ²` directly.
+
+**The shape of what remains**, now that the pieces are visible. `fₙ²` is
+monotone with pointwise supremum `(1 − t²)⁻¹` on the open window and `∞` on the
+null junk set, so `lintegral_iSup` gives
+`∫⁻ fₙ² dμ ↗ ∫⁻ (1 − t²)⁻¹ dμ = ‖x‖² + ∫⁻ φ² dμ`. Finite energy therefore
+bounds `‖fₙ(B)x‖`, the inequality above makes the sequence Cauchy, and its
+limit `y` satisfies `√S y = x` because `√(1−t²)·fₙ → 1` a.e. — *eventually
+exactly*, by `sqrt_mul_truncGram_eq_one`.
+
+**Still NOT here**: the `lintegral` monotone-convergence step and the limit
+identification. Supersession of
+`constructSpectralPVM_domain_scalarMeasure_axiom` remains NOT claimed. -/
+
+section Isometry
+
+/-- **The per-truncation isometry.** `‖fₙ(B)x‖² = ∫ fₙ² dμ_x`. -/
+theorem norm_cfcApply_truncGram_sq (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) [Nontrivial H] (x : H) (n : ℕ) :
+    ‖((boundedTransform T hsa).cfcApply (truncGram n)).toClm x‖ ^ 2
+      = ∫ t, (truncGram n t) ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  set B := boundedTransform T hsa with hBdef
+  set f : C(ℝ, ℝ) := ⟨truncGram n, continuous_truncGram n⟩ with hfdef
+  have hiso := RMKSpectral.norm_cfcApply_sq_eq_integral B f x
+  rw [sq, show ((B.cfcApply (truncGram n)).toClm x)
+      = ((B.cfcApply ⇑f).toClm x) from rfl, hiso]
+  refine MeasureTheory.integral_congr_ae ?_
+  have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
+    rw [MeasureTheory.ae_iff]
+    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B x
+  filter_upwards [haesp] with t ht
+  have hcut : RMKSpectral.cutoff B t = 1 := RMKSpectral.cutoff_eqOn_spectrum B t ht
+  have hval : ((f * f) • RMKSpectral.cutoff B) t
+      = (truncGram n t * truncGram n t) * RMKSpectral.cutoff B t := rfl
+  rw [hval, hcut, sq]
+  ring
+
+/-- **Monotone in `n`** — a smaller pad gives a smaller `max`, hence a larger
+reciprocal. -/
+theorem truncGram_mono {n m : ℕ} (hnm : n ≤ m) (t : ℝ) :
+    truncGram n t ≤ truncGram m t := by
+  unfold truncGram
+  have hpad : 1 / ((m : ℝ) + 1) ^ 2 ≤ 1 / ((n : ℝ) + 1) ^ 2 := by
+    apply one_div_le_one_div_of_le (by positivity)
+    have hle : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
+    nlinarith
+  have hmax : max (1 - t ^ 2) (1 / ((m : ℝ) + 1) ^ 2)
+      ≤ max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2) := max_le_max le_rfl hpad
+  have hposm : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((m : ℝ) + 1) ^ 2)) :=
+    Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_right _ _))
+  exact one_div_le_one_div_of_le hposm (Real.sqrt_le_sqrt hmax)
+
+/-- **The Cauchy inequality**: `(a − b)² ≤ a² − b²` for `0 ≤ b ≤ a`.
+
+Applied to the isometry it reads `‖fₘ(B)x − fₙ(B)x‖² ≤ ∫fₘ² − ∫fₙ²`, so a
+bounded monotone sequence of norms makes the vectors Cauchy with no
+ε-management. Same move as `ClampedIntegral.lean` (s731) for the clamp
+family. -/
+theorem sub_sq_le_sq_sub_sq {a b : ℝ} (hb : 0 ≤ b) (hba : b ≤ a) :
+    (a - b) ^ 2 ≤ a ^ 2 - b ^ 2 := by nlinarith
+
+end Isometry
+
 end Truncation
 
 end Density
@@ -816,3 +894,8 @@ assert_no_sorry PhysProof.BoundedTransformLift.truncGram_le
 assert_no_sorry PhysProof.BoundedTransformLift.sqrt_mul_truncGram_le_one
 assert_no_sorry PhysProof.BoundedTransformLift.sqrt_mul_truncGram_eq_one
 assert_no_sorry PhysProof.BoundedTransformLift.exists_truncGram_exact
+
+-- §9 — the isometry and the two inequalities (s758).
+assert_no_sorry PhysProof.BoundedTransformLift.norm_cfcApply_truncGram_sq
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram_mono
+assert_no_sorry PhysProof.BoundedTransformLift.sub_sq_le_sq_sub_sq
