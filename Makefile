@@ -31,6 +31,8 @@ SHELL := /bin/bash
 # "up to date" no-op; the rest are latent versions of the same bug. Every new
 # recipe-only target must join a .PHONY line.
 .PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth degenerate-witness degenerate-witness-gate name-claim-lint trust-factor
+# Wired 2026-07-29 resolving prop-2026-07-24-001 / prop-2026-07-29-003.
+.PHONY: phantom-params phantom-params-full phantom-params-gate allsets-lint allsets-lint-full
 
 help:
 	@echo "PhysProof Commands"
@@ -340,7 +342,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -1117,6 +1119,22 @@ phantom-enforcement:       ; @python3 scripts/detect-phantom-enforcement.py --su
 phantom-enforcement-full:  ; @python3 scripts/detect-phantom-enforcement.py
 phantom-enforcement-gate:  ; @python3 scripts/detect-phantom-enforcement.py --gate --summary
 
+# Rigid phantom parameters (pexp-739-01). Wired 2026-07-29 resolving
+# prop-2026-07-29-003, whose own precondition was "the detector needs an
+# allowlist before it can be a gate rather than a report" — v3 supplies that
+# (by-design / gated / NEW), so the number in `make rigor` is actionable
+# instead of a bare 12. Advisory here; `-gate` fails only on NEW sites.
+phantom-params:            ; @python3 scripts/detect-phantom-params.py --summary
+phantom-params-full:       ; @python3 scripts/detect-phantom-params.py
+phantom-params-gate:       ; @python3 scripts/detect-phantom-params.py --gate --summary
+
+# All-sets quantification. Wired 2026-07-29 resolving prop-2026-07-24-001,
+# whose precondition ("--gate flip only after the 11 NEW findings are each
+# triaged") is SATISFIED: the live run now reports 0 NEW / 4 structures + 7
+# axioms triaged with dispositions recorded. Advisory in INTEGRITY_CHECKS.
+allsets-lint:              ; @python3 scripts/detect-allsets-quantification.py | grep -E 'ALL-SETS|known|triaged|NEW findings'
+allsets-lint-full:         ; @python3 scripts/detect-allsets-quantification.py
+
 rigor:
 	@echo "── Physics rigor ──────────────────────────────────────────"
 	@$(MAKE) --no-print-directory dimension-lint
@@ -1130,6 +1148,7 @@ rigor:
 	@$(MAKE) --no-print-directory conjunct-independence
 	@$(MAKE) --no-print-directory orphan-premise
 	@$(MAKE) --no-print-directory phantom-enforcement
+	@$(MAKE) --no-print-directory phantom-params
 
 # Every new detector ships a planted-fraud fixture with BOTH positives and
 # negative controls. An unvalidated detector is an unsupported claim, so this

@@ -585,9 +585,9 @@
       "level": 2,
       "title": "Wire detect-allsets-quantification.py into Makefile + INTEGRITY_CHECKS (after triaging its 11 NEW findings)",
       "rationale": "s733 carried the detector question 3 sessions; s736 built it standalone (scripts/detect-allsets-quantification.py, self-test 5/5, positive controls = the disclosed legacy spectral family). First live run: 2 structures + 9 axioms KNOWN (legacy family), 4 structures + 7 axioms NEW \u2014 the all-sets typing transitively reaches WightmanTheory, WickRotation, BerryKeatingOperator, JointSpectralMeasure and 7 axioms incl. constructive_yang_mills_existence_axiom. These NEW rows are migration-reach measurements, not new falsity. Proposed wiring: make allsets-lint target + INTEGRITY_CHECKS entry (advisory, non-gating) now; --gate flip only after the 11 NEW findings are each triaged to known-with-note (design decision per site, e.g. alongside prop-2026-07-23-002 for BerryKeatingOperator). Per AUTONOMY level-2: script exists standalone; lifecycle wiring awaits approval.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-07-29T23:41:34Z",
+      "resolution_note": "APPROVED and WIRED 2026-07-29 (Mischa directed the audit's deferred items be executed). The proposal's own gate precondition \u2014 'only after the 11 NEW findings are each triaged' \u2014 is SATISFIED: the live run reports 0 NEW / 0 NEW, with 4 structures + 7 axioms carrying recorded dispositions and 2+9 known-legacy. Wired as 'make allsets-lint' + INTEGRITY_CHECKS (35 entries), advisory not gating, per the proposal. Note for the record: this detector is the model the 2026-07-28 audit asked the others to follow \u2014 every finding is classified known/triaged/NEW, so its number is actionable on sight rather than a bare total."
     },
     {
       "id": "prop-2026-07-27-001",
@@ -645,9 +645,9 @@
       "level": 2,
       "title": "Wire detect-phantom-params.py into make rigor as a tenth detector",
       "rationale": "s751 wrote scripts/detect-phantom-params.py to measure pexp-739-01 (rigid_phantom_param_sites), which had been ACTION-flagged OVERDUE for five sessions across three consecutive briefing narratives. It found 12 sites, of which the s739 hand-count knew 2. The script is currently standalone and unwired, so the metric will go stale again the moment nobody remembers to run it. Wiring it into 'make rigor' (the nine-detector suite from s739) would make it a standing instrument rather than a one-off. Requested at level 2 because adding a script that a lifecycle command calls is level-2 per AUTONOMY.md. Caveat to weigh: 3 of the 12 hits are legitimate-by-design (Quantity d is deliberate phantom typing for dimensional rigidity; AssocSection's _PB/_rho are disclosed by the underscore convention), so the detector needs an allowlist before it can be a gate rather than a report.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-07-29T23:42:17Z",
+      "resolution_note": "APPROVED and WIRED 2026-07-29 (Mischa directed the audit's deferred items be executed), but only after supplying the precondition the proposal itself named: 'the detector needs an allowlist before it can be a gate rather than a report'. Wiring a bare count of 12 would have added to the ~600 untriaged findings the 2026-07-28 audit identified as the real bottleneck. So detect-phantom-params.py v3 now classifies: by-design / gated / NEW. Two things encoded, both VERIFIED against the source, not assumed \u2014 (1) the UNDERSCORE RULE, mechanical rather than an allowlist entry: Lean's own convention is that _x is deliberately unused, which removes AssocSection's _PB/_rho and drops 12 to 11; (2) a three-entry disposition table: Quantity d is a phantom type index (Units.lean's docstring argues at length that graded mul and the absent Field instance depend on it), and SpectralMeasure/JointSpectralMeasure are already owned by prop-2026-07-27-001. Live: 11 sites = 8 NEW / 2 gated / 1 by-design. The 8 stay NEW deliberately \u2014 several resemble the Quantity phantom-index pattern, but 'resembles' is not a disposition, and guessing would reproduce exactly the failure the audit found elsewhere. Wired as 'make phantom-params' inside 'make rigor' (tenth detector), advisory; phantom-params-gate fails on NEW only."
     },
     {
       "id": "prop-2026-07-29-004",
