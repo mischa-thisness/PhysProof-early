@@ -63,24 +63,53 @@ def check_dangling(sorrys, name_set):
       - Actual dangling sorry references (typos or removed sorrys)
         → severity 'high' with Levenshtein suggestions
     """
+    # Entries are stored with their KIND prefix ('theorem stones_theorem'),
+    # while blocks/blocked_by refs are written BARE ('stones_theorem'). So a
+    # plain `ref in name_set` test can never resolve a correct reference, and
+    # every valid bare ref used fewer than 3 times was reported `high`.
+    #
+    # audit 2026-07-29: that was all five of the surviving high-severity
+    # findings — `stones_theorem` (x2), `cpt_theorem` (x2), `bosonSymInner`.
+    # All three are real, tracked declarations; two of them are MILESTONE
+    # theorems that `make axioms` traces CLEAN. Resolve against both forms.
+    bare_names = {n.split()[-1] for n in name_set}
+    resolvable = name_set | bare_names
+
     # Collect all blocker refs to identify category labels (used by 3+ sorrys)
     ref_usage_count = defaultdict(int)
     for s in sorrys:
         for field in ('blocked_by', 'blocks'):
             for ref in s.get(field, []):
-                if ref not in name_set:
+                if ref not in resolvable:
                     ref_usage_count[ref] += 1
+
+    # On the bare-name set itself.
+    #
+    # audit 2026-07-29 — this replaces `any(ref == n.split()[-1]
+    # for n in list(name_set)[:100])`, which was NONDETERMINISTIC and also
+    # wrong:
+    #
+    #   * `list(name_set)[:100]` slices an UNORDERED set. CPython randomises
+    #     string hashing per process (PYTHONHASHSEED), so which 100 of 845
+    #     names got examined changed on every invocation. Four consecutive
+    #     runs of this script reported 3 / 3 / 1 / 1 high-severity findings
+    #     over identical input, and `--summary` disagreed with the full report
+    #     in the same run.
+    #   * even ignoring the instability, sampling 100 of 845 means the test
+    #     answered "is this ref one of an arbitrary eighth of the names?"
+    #
+    # A set lookup is deterministic, complete, and faster.
 
     findings = []
     for s in sorrys:
         for field in ('blocked_by', 'blocks'):
             for ref in s.get(field, []):
-                if ref not in name_set:
+                if ref not in resolvable:
                     # Category labels: used by 3+ sorrys, or all-lowercase with underscores
                     is_category = (
                         ref_usage_count[ref] >= 3
                         or (re.match(r'^[a-z][a-z0-9_]+$', ref)
-                            and not any(ref == n.split()[-1] for n in list(name_set)[:100]))
+                            and ref not in bare_names)
                     )
 
                     if is_category:
@@ -391,9 +420,37 @@ def main():
         return
 
     # Full report
+    #
+    # audit 2026-07-29: this header used to read "845 entries, 3210 issues
+    # found" with no severity split, and the body truncates each section at 15
+    # with "... and 3195 more". Read cold — including by the 2026-07-28 audit,
+    # which got it wrong — that says the dependency graph is deeply rotten.
+    #
+    # It is not. All 3190 dangling refs are `info`: 178 distinct CATEGORY
+    # LABELS (`digital_physics` x531, `ym_mass_gap` x128, `wightman` x76 …)
+    # which are topic tags by convention, not sorry names, and which
+    # check_dangling already grades `info` for exactly that reason. Genuine
+    # dangling refs: ZERO.
+    #
+    # `--summary` had this right all along ("Deps: clean (N category label
+    # refs)"); only the full report was undifferentiated. Same defect class as
+    # audit-scan.sh's "18 findings / 0 at every severity" — a total that
+    # silently mixes graded and ungraded findings misinforms, and an
+    # unactionable four-digit number in a header trains the reader to stop
+    # reading the line.
+    actionable_n = sum(sev.get(s, 0) for s in ('critical', 'high', 'medium', 'low'))
+    info_n = sev.get('info', 0)
     print(f"{'=' * 60}")
     print(f"  Dependency Graph Validation")
-    print(f"  {len(sorrys)} entries, {len(all_findings)} issues found")
+    if actionable_n == 0 and info_n:
+        print(f"  {len(sorrys)} entries — CLEAN: 0 actionable, "
+              f"{info_n} info (category-label refs, by convention)")
+    else:
+        bits = [f"{sev[s]} {s}" for s in ('critical', 'high', 'medium', 'low')
+                if sev.get(s, 0) > 0]
+        tail = f" + {info_n} info (category labels)" if info_n else ""
+        print(f"  {len(sorrys)} entries, {actionable_n} actionable "
+              f"({', '.join(bits) if bits else 'none'}){tail}")
     print(f"{'=' * 60}\n")
 
     if not all_findings:
