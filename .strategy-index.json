@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T22:09:31.598045",
+  "generated": "2026-07-28T22:39:38.765498",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28620,6 +28620,124 @@
         "\u2016boundedTransformClm T hsa y\u2016",
         "have"
       ]
+    },
+    {
+      "description": "**Writing the symbol instead of concluding the operator was missing.** `\u221a(1+\u03bb\u00b2)/(\u03bb \u2212 i)` has modulus 1. That one line said \"isometry\", isometry said \"lives in the bounded algebra\", and the bounded alg",
+      "session": 755,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u221a(1+\u03bb\u00b2)/(\u03bb \u2212 i)"
+      ]
+    },
+    {
+      "description": "**Attempting before asserting, exactly as `pexp-752-01` requires.** I wrote the statement with a `sorry` and two supporting probes first. Probe B \u2014 that `D(T)` is exactly `range R(i)` \u2014 is what refram",
+      "session": 755,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-752-01",
+        "sorry",
+        "D(T)",
+        "range R(i)",
+        "\u221aS",
+        "R(i)"
+      ]
+    },
+    {
+      "description": "**Two facts that had never been adjacent.** `boundedTransformClm_apply` and `T_gramResolvent_eq` have coexisted for hundreds of sessions. Composing them gives `B\u2218\u221aS = T\u2218S` in three lines. The finding ",
+      "session": 755,
+      "heading": "What worked",
+      "sorry_refs": [
+        "boundedTransformClm_apply",
+        "T_gramResolvent_eq",
+        "B\u2218\u221aS = T\u2218S"
+      ]
+    },
+    {
+      "description": "**s753's CFC characterisation paying an unanticipated dividend.** It was proved to reach the measure-transformation law. Today it supplied the commutation `\u221aS\u00b7B = B\u00b7\u221aS` in one line via `Commute.cfc_re",
+      "session": 755,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u221aS\u00b7B = B\u00b7\u221aS",
+        "Commute.cfc_real"
+      ]
+    },
+    {
+      "description": "**Refusing the easy version of the `\u2194`.** The Bochner form of the converse would have compiled and looked like a completion. It is the wrong statement, and saying so costs one paragraph.",
+      "session": 755,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2194"
+      ]
+    },
+    {
+      "description": "**1. A UNIMODULAR SYMBOL MEANS THE OPERATOR IS IN THE BOUNDED ALGEBRA, EVEN WHEN ITS FORMULA IS A QUOTIENT OF UNBOUNDED THINGS.** `(I+T\u00b2)^{1/2}(T \u2212 i)\u207b\u00b9` reads as unbounded-over-unbounded. Its symbol ",
+      "session": 755,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(I+T\u00b2)^{1/2}(T \u2212 i)\u207b\u00b9"
+      ]
+    },
+    {
+      "description": "**2. WHEN YOU CANNOT INVERT A MAP ONTO A TARGET, LOOK FOR A SURJECTION ONTO THAT TARGET AND FACTOR IT INSTEAD.** \"Show `D(T) \u2286 range \u221aS`\" invited inverting `\u221aS`. `R(i)` is already onto `D(T)`, so it s",
+      "session": 755,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "D(T) \u2286 range \u221aS",
+        "\u221aS",
+        "R(i)",
+        "D(T)",
+        "R(i)",
+        "\u221aS"
+      ]
+    },
+    {
+      "description": "**3. TWO LEMMAS THAT HAVE NEVER APPEARED IN THE SAME PROOF ARE A CANDIDATE COMPOSITION.** `B\u2218\u221aS = T\u2218S` is a three-line consequence of two long-standing lemmas. The reason it did not exist is that no p",
+      "session": 755,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "B\u2218\u221aS = T\u2218S"
+      ]
+    },
+    {
+      "description": "**4. A CHARACTERISATION THEOREM (\"X IS A Y\") IMPORTS EVERY LEMMA ABOUT Ys.** s753 proved `\u221aS` is a symbol of `B` to reach one measure law. Today that same theorem supplied a commutation from a Mathlib",
+      "session": 755,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u221aS",
+        "B"
+      ]
+    },
+    {
+      "description": "**1. `Commute.cfc_real` needs `.eq` to become a rewritable equation.**",
+      "session": 755,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Commute.cfc_real",
+        ".eq"
+      ]
+    },
+    {
+      "description": "**2. `congr_fun (congr_arg DFunLike.coe h) w` then `simpa [ContinuousLinearMap.mul_apply]`",
+      "session": 755,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "congr_fun (congr_arg DFunLike.coe h) w",
+        "simpa [ContinuousLinearMap.mul_apply]"
+      ]
+    },
+    {
+      "description": "**3. Lean's Bochner integral returns `0` on a non-integrable integrand, which",
+      "session": 755,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "0"
+      ]
+    },
+    {
+      "description": "**4. Zero lemma-name misses again, second time in three sessions.** The two",
+      "session": 755,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -32416,76 +32534,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_747",
-      "description": "session 747: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "honest_count",
-      "description": "THIRD 'right verdict, wrong stated reason' of the day. meta-review flagged FAIL 'vacuous count non-zero: 1 (should always be 0)'. Traced it: the single vacuous entry is gluonRep_dim, a DISCLOSED definitional rfl (DynkinType.dim (.A 2) = 8) carrying three tags and a full s647 honesty note naming the "
-    },
-    {
-      "type": "discovery",
-      "context": "pushforwardPVM",
-      "description": "The verified Stage-2 finding, stated correctly this time: pushforwardPVM computes E_B(psi^{-1}(S)) where psi maps R -> (-1,1). Since psi's range is (-1,1), psi^{-1}(S) is EMPTY whenever S misses (-1,1), so E_T(S) = 0 for every set outside the unit interval \u2014 the documented s095/s148 'mass concentrat"
-    },
-    {
-      "type": "pattern",
-      "context": "detector_design",
-      "description": "Reusable: TURN A DIAGNOSED BUG INTO A THEOREM ABOUT ITS MECHANISM, not a comment about the site. The s095/s148 'mass concentrates in (-1,1)' defect had been diagnosed in prose three times across sessions and stayed live. pushforward_collapses_outside_bound states the general mechanism (bounded-range"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Iteration 2 objective: Stage 2's first brick, chosen from my own s746 carry-forward rather than the ranked pool (all 7 ranked sorrys remain FATIGUED charter walls off the RED ladder). Scoped deliberately to the FOUNDATION \u2014 the measurable pushforward \u2014 rather than the full spectral instance, because"
-    },
-    {
-      "type": "discovery",
-      "context": "detector_design",
-      "description": "THREE instances in two sessions of the same class \u2014 a defensible verdict carrying a wrong stated reason: (1) s739's all-sets lint flagged SpectralMeasure correctly but diagnosed the wrong defect; (2) process-experiment.py recorded a successful outcome as 'regressed' from a silent direction default; "
-    },
-    {
-      "type": "strategy",
-      "context": "session_748",
-      "description": "session 748: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "The right way past the image-vs-preimage gap is not to reason about the junk set \u2014 it is to prove the measure never charges it. psi is TOTAL in Lean (sqrt of a negative is 0, division by zero is 0), so every |mu| >= 1 maps to 0 and image/preimage come apart exactly there. Every textbook identifies t"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Iteration 3: took Stage 2's junk-set obstacle from the MEASURE side rather than the map side. s747 left it as 'formalize image = preimage with side conditions on |mu| >= 1'. Instead prove mu_v(sigma(T)^c) = 0 and the junk set stops existing. Strictly less work AND a strictly more useful lemma \u2014 E(si"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable: WHEN A FORMALIZATION GAP SITS ON A JUNK SET, PROVE THE MEASURE NEVER CHARGES IT. A total function meaningful only on a subdomain splits image from preimage exactly off that subdomain. The expensive repair carries side conditions everywhere; the cheap one is a support theorem \u2014 zero mass on"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable: CHECK WHETHER A CONSTANT IN AN EXISTING LEMMA IS PADDED BEFORE RELYING ON IT. specRadius = |T| + 1 was chosen for convenience in section 2 and cost nothing for eight sessions; it became a wall the first time a consumer needed sharpness. The ARGUMENT transferred verbatim, the CONSTANT did n"
-    },
-    {
-      "type": "discovery",
-      "context": "mathlib_lookup",
-      "description": "FIFTH lemma-name miss of the arc, same class every time: disjoint_compl_left lives in the ROOT namespace, not Set. s740 flagged this habit as 'unchanged in frequency, which is itself the finding' and it is still unchanged five sessions later. The named cheap fix \u2014 grep the pinned Mathlib before typi"
-    },
-    {
-      "type": "discovery",
-      "context": "journal_validation",
-      "description": "FOURTH instruments-disagree instance of the arc, and this one I CAUSED. I wrote sessions 746, 747 and 748 with numbered headings (## 1. Goal). session_helpers.py \u2014 the validator end-session.sh actually runs \u2014 matches ^## Goal exactly, so it reported '1/13 sections present, MISSING: Goal, What we pro"
-    },
-    {
-      "type": "pattern",
-      "context": "process",
-      "description": "Reusable: WHEN TWO TOOLS GRADE THE SAME ARTIFACT, PASSING ONE IS NOT PASSING. journal-quality.py scores content; session_helpers.py checks structure; only the second gates end-session, and only the first is what I habitually ran. The failure is not that a tool was wrong \u2014 both were right about what "
-    },
-    {
-      "type": "strategy",
       "context": "session_749",
       "description": "session 749: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -32623,6 +32671,26 @@
       "type": "strategy",
       "context": "spectral_general_case_stage2",
       "description": "Refining yesterday's pricing rather than executing it. I said the next step was monotone convergence from truncations, done by hand. Better route: this file already has engine_eq \u2014 finite Borel measures agreeing on every C_c test function ARE equal. So s753's density law at C_c grade UPGRADES to a m"
+    },
+    {
+      "type": "strategy",
+      "context": "session_755",
+      "description": "session 755: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "SYMBOL CHECK BEFORE ASSERTING, and it overturns the plan. I was about to record D(T) subset range(sqrt-S) as needing an unbounded functional calculus. Checking on symbols instead: sqrt-S has lambda-symbol 1/sqrt(1+lam^2), B has lam/sqrt(1+lam^2), S has 1/(1+lam^2). So sqrt-S . B + i . S has symbol ("
+    },
+    {
+      "type": "discovery",
+      "context": "loop_hygiene",
+      "description": "The close-out guard blocked my journal commit and it was RIGHT: deleting a scratch module's .lean and .olean left three other artifacts (.ilean, .c, .setup.json) with no source. lean4checker replays OLEANS, not sources, so a stale one fails make envcheck with a kernel error naming a module that no l"
+    },
+    {
+      "type": "pattern",
+      "context": "spectral_general_case_stage2",
+      "description": "Reusable: A UNIMODULAR SYMBOL MEANS THE OPERATOR IS IN THE BOUNDED ALGEBRA, WHATEVER ITS FORMULA LOOKS LIKE. (I+T^2)^{1/2}(T-i)^{-1} reads as unbounded-over-unbounded and is an isometry \u2014 modulus of its symbol is 1 at every lambda. Third time this arc that an operator's SHAPE lied about its boundedn"
     }
   ],
   "effectiveness": [
@@ -37849,10 +37917,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3915,
+    "journal_insights": 3928,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 42,
+    "activity_events": 32,
     "effectiveness_scored": 341
   },
   "by_module": {

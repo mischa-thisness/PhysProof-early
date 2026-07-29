@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T22:10:13-06:00 -->
+<!-- Last updated: 2026-07-28T22:40:21-06:00 -->
 
 ## Current Project State
 
@@ -357,9 +357,11 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       754 sessions
+       755 sessions
 
 ### Next Priority
-1. **`D(T) = range(gramSqrt)`** — the open half, and now the *only* thing between the current theorem and the axiom it supersedes. Schmüdgen §5.2. Before building: check whether `gramResolvent_maps_to_domain` + `T_gramResolvent_eq` give a route, a check scheduled in s752 and still not run. *Assumed* to be the session's hardest remaining item.
+1. **The `lintegral` form of the converse**, `x ∉ D(T) → ∫⁻ λ² dμ_x = ∞`, which is the only thing left before supersession can be claimed honestly. *Derived* — `range_gramSqrt_eq_domain` gives the contrapositive shape, and the measure machinery is all in place. Shape-only, no LOC figure.
+
+2. **Then the supersession claim** against `constructSpectralPVM_domain_scalarMeasure_axiom`, with the `assert_uses_axiom_matching` control pair — the discipline s746 established and s739 withheld for seven sessions. *Checked* — no supersession is honest until item 1 lands.
 
 - …(truncated — see latest journal)
