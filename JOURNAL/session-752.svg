@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 752: the Born-rule measure of a pushforward is the pushforward of the Born-rule measure, so the same integral may be computed on the bounded picture">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 470, 17, "Session 752 · the same number, computed upstairs")
+    (26,  48, 500, 11, "mu of a pushforward IS the pushforward of mu - so the integral moves ...")
+    (404,124,  14, 14, "phi")            -> 404..418
+    (384,176,  76, 10, "push forward")   -> 384..460
+    (96, 176,  74, 10, "edges: null")    -> 96..170
+    (96, 216, 218, 10, "mu^B_x - built here, carried by (-1,1)")
+    (556,216, 190, 10, "mu^T_x - wanted here, carried by R")
+    (26, 252, 480, 12, "int g dmu^T_x  =  int_{|t|<1} g(phi t) dmu^B_x")
+    (26, 270, 560, 10, "and the window is exact: the junk set carries no mass (s751) ...")
+    (26, 294, 620, 10, "retracted in-session: sqrt-S = sqrt(I - B^2) is BOUNDED ...")
+    (150,192,  72, 11, "1 1 1 1 1 1")  monospace -> 150..222
+    (600,192,  72, 11, "1 1 1 1 1 1")  monospace -> 600..672
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg752" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1122"/>
+      <stop offset="1" stop-color="#161d33"/>
+    </linearGradient>
+    <linearGradient id="humpB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7be5ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#2fd6b0" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="humpT" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a6ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#7b8cff" stop-opacity="0.16"/>
+    </linearGradient>
+    <pattern id="null752" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#e2617a" stroke-width="1.1" stroke-opacity="0.5"/>
+    </pattern>
+    <marker id="push752" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c9a6ff"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg752)"/>
+
+  <text x="26" y="30" fill="#eaf1ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 752 · the same number, computed upstairs</text>
+  <text x="26" y="48" fill="#8ea6c8" font-family="Georgia,serif" font-size="11">μ of a pushforward IS the pushforward of μ — so the integral moves to the picture where the measure was built</text>
+
+  <!-- LEFT PANEL: the bounded measure, carried by (−1,1) -->
+  <path d="M110,200 C 150,200 168,118 220,118 C 272,118 290,200 330,200 Z" fill="url(#humpB)"/>
+  <line x1="70" y1="200" x2="370" y2="200" stroke="#41527a" stroke-width="1.3"/>
+  <g stroke="#ffd166" stroke-width="1.3" stroke-dasharray="3 3">
+    <line x1="110" y1="200" x2="110" y2="164"/>
+    <line x1="330" y1="200" x2="330" y2="164"/>
+  </g>
+  <rect x="70" y="188" width="40" height="12" fill="url(#null752)"/>
+  <rect x="330" y="188" width="40" height="12" fill="url(#null752)"/>
+  <text x="96" y="176" fill="#e2617a" font-family="Georgia,serif" font-size="10">edges: null</text>
+  <text x="96" y="216" fill="#7be5ff" font-family="Georgia,serif" font-size="10">μ^B_x — built here, carried by (−1,1)</text>
+
+  <!-- the transport -->
+  <path d="M382,152 L472,152" stroke="#c9a6ff" stroke-width="2" marker-end="url(#push752)"/>
+  <text x="404" y="124" fill="#c9a6ff" font-family="Georgia,serif" font-size="14">φ</text>
+  <text x="384" y="176" fill="#9a86c8" font-family="Georgia,serif" font-size="10">push forward</text>
+
+  <!-- RIGHT PANEL: the lifted measure, carried by all of ℝ -->
+  <path d="M520,200 C 596,200 618,150 680,150 C 742,150 764,200 840,200 Z" fill="url(#humpT)"/>
+  <line x1="510" y1="200" x2="850" y2="200" stroke="#41527a" stroke-width="1.3"/>
+  <text x="556" y="216" fill="#c9a6ff" font-family="Georgia,serif" font-size="10">μ^T_x — wanted here, carried by ℝ</text>
+
+  <!-- equal total mass, drawn as matched bit-runs under each hump -->
+  <text x="150" y="192" fill="#2fd6b0" font-family="monospace" font-size="11">1 1 1 1 1 1</text>
+  <text x="600" y="192" fill="#c9a6ff" font-family="monospace" font-size="11">1 1 1 1 1 1</text>
+
+  <!-- metrics band: the identity -->
+  <text x="26" y="252" fill="#eaf1ff" font-family="Georgia,serif" font-size="12">∫ g dμ^T_x   =   ∫ over |t| &lt; 1 of  g(φ t) dμ^B_x</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">the window is exact, not an approximation: s751 proved the junk set carries no mass, so restricting loses nothing</text>
+
+  <!-- attribution band: the in-session retraction -->
+  <text x="26" y="294" fill="#e2a05a" font-family="Georgia,serif" font-size="10">retracted in-session, with a certificate: √S = √(I − B²) is BOUNDED — the unbounded thing in T = B(I−B²)^(−1/2) is the quotient, not a factor</text>
+</svg>

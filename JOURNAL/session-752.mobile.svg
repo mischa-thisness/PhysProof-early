@@ -1,0 +1,76 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Session 752 mobile: the Born-rule measure of a pushforward is the pushforward of the Born-rule measure, so the same integral may be computed on the bounded picture">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: 360/460 = 0.78, so body 15u -> 11.7px, fine print 13u -> 10.1px (both clear the floor)
+  stacked vertically: title / bounded panel / phi arrow / unbounded panel / identity card / retraction -->
+  <defs>
+    <linearGradient id="mbg752" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1122"/>
+      <stop offset="1" stop-color="#161d33"/>
+    </linearGradient>
+    <linearGradient id="mhumpB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7be5ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#2fd6b0" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="mhumpT" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a6ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#7b8cff" stop-opacity="0.16"/>
+    </linearGradient>
+    <pattern id="mnull752" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#e2617a" stroke-width="1.2" stroke-opacity="0.5"/>
+    </pattern>
+    <marker id="mpush752" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c9a6ff"/>
+    </marker>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#mbg752)"/>
+
+  <text x="24" y="52" fill="#eaf1ff" font-size="21" font-family="Georgia,serif" font-style="italic">Session 752</text>
+  <text x="24" y="80" fill="#eaf1ff" font-size="17" font-family="Georgia,serif" font-style="italic">the same number,</text>
+  <text x="24" y="103" fill="#eaf1ff" font-size="17" font-family="Georgia,serif" font-style="italic">computed upstairs</text>
+
+  <text x="24" y="138" fill="#8ea6c8" font-size="14" font-family="Georgia,serif">μ of a pushforward IS the</text>
+  <text x="24" y="158" fill="#8ea6c8" font-size="14" font-family="Georgia,serif">pushforward of μ — so the integral</text>
+  <text x="24" y="178" fill="#8ea6c8" font-size="14" font-family="Georgia,serif">moves to where the measure exists.</text>
+
+  <!-- bounded panel -->
+  <path d="M110,290 C 150,290 168,218 214,218 C 260,218 278,290 318,290 Z" fill="url(#mhumpB)"/>
+  <line x1="60" y1="290" x2="400" y2="290" stroke="#41527a" stroke-width="1.5"/>
+  <g stroke="#ffd166" stroke-width="1.4" stroke-dasharray="3 3">
+    <line x1="110" y1="290" x2="110" y2="252"/>
+    <line x1="318" y1="290" x2="318" y2="252"/>
+  </g>
+  <rect x="60" y="276" width="50" height="14" fill="url(#mnull752)"/>
+  <rect x="318" y="276" width="50" height="14" fill="url(#mnull752)"/>
+  <text x="24" y="240" fill="#e2617a" font-size="13" font-family="Georgia,serif">the two edges: null</text>
+  <text x="24" y="316" fill="#7be5ff" font-size="13" font-family="Georgia,serif">μ^B_x — built here, carried by (−1,1)</text>
+
+  <!-- transport -->
+  <path d="M214,344 L214,398" stroke="#c9a6ff" stroke-width="2.2" marker-end="url(#mpush752)"/>
+  <text x="234" y="362" fill="#c9a6ff" font-size="17" font-family="Georgia,serif">φ</text>
+  <text x="252" y="384" fill="#9a86c8" font-size="13" font-family="Georgia,serif">push forward</text>
+
+  <!-- unbounded panel -->
+  <path d="M40,500 C 130,500 150,442 230,442 C 310,442 330,500 420,500 Z" fill="url(#mhumpT)"/>
+  <line x1="30" y1="500" x2="430" y2="500" stroke="#41527a" stroke-width="1.5"/>
+  <text x="24" y="526" fill="#c9a6ff" font-size="13" font-family="Georgia,serif">μ^T_x — wanted here, carried by ℝ</text>
+
+  <!-- matched mass -->
+  <text x="150" y="282" fill="#2fd6b0" font-size="13" font-family="monospace">1 1 1 1 1</text>
+  <text x="170" y="492" fill="#c9a6ff" font-size="13" font-family="monospace">1 1 1 1 1</text>
+
+  <!-- identity card -->
+  <rect x="24" y="560" width="412" height="112" rx="10" fill="#161f38" stroke="#2c3c60" stroke-width="1.2"/>
+  <text x="42" y="592" fill="#eaf1ff" font-size="15" font-family="Georgia,serif">∫ g dμ^T_x  =  ∫ over |t| &lt; 1</text>
+  <text x="42" y="614" fill="#eaf1ff" font-size="15" font-family="Georgia,serif">of g(φ t) dμ^B_x</text>
+  <text x="42" y="640" fill="#7f93b4" font-size="13" font-family="Georgia,serif">the window is exact, not an</text>
+  <text x="42" y="660" fill="#7f93b4" font-size="13" font-family="Georgia,serif">approximation — s751 proved it.</text>
+
+  <!-- retraction -->
+  <text x="24" y="704" fill="#e2a05a" font-size="13" font-family="Georgia,serif">Retracted in-session, with a</text>
+  <text x="24" y="724" fill="#e2a05a" font-size="13" font-family="Georgia,serif">certificate: √S = √(I − B²) is</text>
+  <text x="24" y="744" fill="#e2a05a" font-size="13" font-family="Georgia,serif">BOUNDED. The unbounded thing in</text>
+  <text x="24" y="764" fill="#e2a05a" font-size="13" font-family="Georgia,serif">T = B(I−B²)^(−1/2) is the quotient.</text>
+
+  <text x="24" y="796" fill="#4d5f80" font-size="12" font-family="Georgia,serif">PhysProof — physics, computation, information</text>
+</svg>
