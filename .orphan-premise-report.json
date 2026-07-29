@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T02:26:25.008475+00:00",
+  "generated": "2026-07-29T02:27:11.237936+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -397,7 +397,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -408,7 +408,7 @@
           "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -427,8 +427,8 @@
           "bracket": "(",
           "binder": "hgap : HasMassGap T hsa E \u0394",
           "state": "supplied",
-          "producer_count": 13,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4695",
+          "producer_count": 15,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4726",
           "defined_kind": "def"
         },
         {
@@ -477,7 +477,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -488,7 +488,7 @@
           "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -618,7 +618,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -629,7 +629,7 @@
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -638,8 +638,8 @@
           "bracket": "(",
           "binder": "_hgap : HasMassGap Ham hsa E \u0394",
           "state": "supplied",
-          "producer_count": 13,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4695",
+          "producer_count": 15,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4726",
           "defined_kind": "def"
         },
         {
@@ -707,7 +707,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -718,7 +718,7 @@
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -766,7 +766,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -777,7 +777,7 @@
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -972,7 +972,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1015,
+      "line": 1022,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1002,7 +1002,7 @@
           "binder": "henv_axiom : EnvarianceAxiom d prob sd",
           "state": "supplied",
           "producer_count": 1,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:916",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:923",
           "defined_kind": "def"
         },
         {
@@ -1012,7 +1012,7 @@
           "binder": "hfine : FineGrainingAxiom d prob sd",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:986",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:993",
           "defined_kind": "def"
         }
       ],
@@ -1021,7 +1021,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.quantum_darwinism_implies_born_rule",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1058,
+      "line": 1065,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1061,7 +1061,7 @@
           "binder": "henv_axiom : EnvarianceAxiom d prob sd",
           "state": "supplied",
           "producer_count": 1,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:916",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:923",
           "defined_kind": "def"
         },
         {
@@ -1071,7 +1071,7 @@
           "binder": "hfine : FineGrainingAxiom d prob sd",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:986",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:993",
           "defined_kind": "def"
         }
       ],
@@ -1217,7 +1217,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1228,7 +1228,7 @@
           "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -1237,8 +1237,8 @@
           "bracket": "(",
           "binder": "hgap : HasMassGap T hsa E \u0394",
           "state": "supplied",
-          "producer_count": 13,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4695",
+          "producer_count": 15,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4726",
           "defined_kind": "def"
         },
         {
@@ -1287,7 +1287,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1298,7 +1298,7 @@
           "binder": "E : SpectralMeasure H_crystal hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -1405,7 +1405,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1416,7 +1416,7 @@
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -2020,7 +2020,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 39,
+          "producer_count": 41,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -2031,7 +2031,7 @@
           "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
           "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4681",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
           "defined_kind": "structure"
         },
         {
@@ -2750,7 +2750,7 @@
       "base": "FineGrainingAxiom",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:986",
+      "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:993",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2978,16 +2978,20 @@
   ],
   "skipped_external": {
     "distinct_symbols": 186,
-    "total_occurrences": 3789,
+    "total_occurrences": 3959,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "NormedAddCommGroup",
-        295
+        296
       ],
       [
         "InnerProductSpace",
-        286
+        287
+      ],
+      [
+        "Set",
+        199
       ],
       [
         "TopologicalSpace",
@@ -3003,11 +3007,7 @@
       ],
       [
         "CompleteSpace",
-        147
-      ],
-      [
-        "Set",
-        142
+        148
       ],
       [
         "Nat",
@@ -3039,14 +3039,18 @@
       ],
       [
         "Measurable",
-        93
+        100
       ],
       [
-        "Finset",
-        64
+        "MeasurableSet",
+        99
       ],
       [
         "C",
+        66
+      ],
+      [
+        "Finset",
         64
       ],
       [
@@ -3064,10 +3068,6 @@
       [
         "P",
         54
-      ],
-      [
-        "MeasurableSet",
-        52
       ],
       [
         "RCLike",
@@ -3090,27 +3090,27 @@
         31
       ],
       [
+        "Disjoint",
+        27
+      ],
+      [
         "domain",
         27
       ],
       [
         "\u03b9",
         27
-      ],
-      [
-        "MeasurableSpace",
-        26
       ]
     ]
   },
   "data_alias_premises": {
     "distinct_symbols": 52,
-    "total_occurrences": 959,
+    "total_occurrences": 1070,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        473
+        584
       ],
       [
         "L",
@@ -3288,15 +3288,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 341,
-    "declarations_parsed": 8555,
+    "files_scanned": 342,
+    "declarations_parsed": 8786,
     "prop_valued_defs": 56,
     "prop_def_unfoldings": 62,
-    "definition_sites": 2377,
-    "producer_symbols": 1022,
-    "theorems_with_premises": 2663,
+    "definition_sites": 2398,
+    "producer_symbols": 1030,
+    "theorems_with_premises": 2823,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 959,
+    "data_alias_premises_skipped": 1070,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 58,

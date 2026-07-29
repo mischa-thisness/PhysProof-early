@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T20:09:32-06:00 -->
+<!-- Last updated: 2026-07-28T20:44:18-06:00 -->
 
 ## Current Project State
 
@@ -355,16 +355,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       751 sessions
+       752 sessions
 
 ### Next Priority
-1. **The scalar change of variables**, through `fwdBoundedTransformFun`, now
-   that `specProj_preimage_eq_restrict` says the lift is blind to the
-   degenerate window. *Derived* — every ingredient it needs is proved. No LOC
-   figure, deliberately; and per this session's own calibration note, expect it
-   to touch more files than the argument suggests.
+1. **The measure-transformation law for an unbounded symbol.** `diagMeasure_integral_cfc` gives `μ_{f(B)x} = f²·μ_x` for continuous `f` against a `C_c` test symbol. The energy symbol `φ(t)² = t²/(1−t²)` is unbounded on the window, so the step is a monotone-convergence passage from truncations `φ_n = min(φ, n)`. *Derived* — the bounded case is proved and the truncations are elementary. Shape-only, no LOC figure.
 
-2. **Then the energy identity** `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` and
-   `‖Tx‖² = ∫ λ² dμ_x` — the content of
-   `constructSpectralPVM_domain_scalarMeasure_axiom`, re-proved at its honest
 - …(truncated — see latest journal)

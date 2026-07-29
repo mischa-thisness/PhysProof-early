@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T20:08:50.138462",
+  "generated": "2026-07-28T20:43:37.231860",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28268,6 +28268,107 @@
       "session": 751,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Reading the definitions before writing the theorem, for the second session running.** It moved the brick from `BoundedTransformLift.lean` to `BorelPVM.lean`, turned it from transform-specific to gen",
+      "session": 752,
+      "heading": "What worked",
+      "sorry_refs": [
+        "BoundedTransformLift.lean",
+        "BorelPVM.lean"
+      ]
+    },
+    {
+      "description": "**Testing my own forward prediction instead of carrying it.** s751 ended by pricing the energy identity as needing an unbounded functional calculus. Two hours later I checked, and it was false. The ch",
+      "session": 752,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Consuming yesterday's theorem rather than restating it.** `specProj_junk_eq_zero` was a fact about projections; today it became a fact about measures and then a restriction of an integral. A hygiene",
+      "session": 752,
+      "heading": "What worked",
+      "sorry_refs": [
+        "specProj_junk_eq_zero"
+      ]
+    },
+    {
+      "description": "**Both files compiling first try, and the retraction compiling first try too.** No build errors this session at all \u2014 the first zero-error iteration of the arc.",
+      "session": 752,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Naming the corrected referent concretely rather than saying \"I was wrong\".** A retraction that does not replace the wrong referent with a right one leaves the next session with less than it had.",
+      "session": 752,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. WHEN A CARRY-FORWARD NAMES A BRICK AFTER ITS CONSUMER, CHECK WHOSE THEOREM IT ACTUALLY IS.** \"The scalar change of variables *for the lift*\" is a fact about `pushforward` and `scalarPVMMeasureB`,",
+      "session": 752,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "pushforward",
+        "scalarPVMMeasureB"
+      ]
+    },
+    {
+      "description": "**2. A NULL SET TURNS A TOTAL FUNCTION'S DEGENERACY INTO A SET-INTEGRAL RESTRICTION.** The pattern from s751 completes here. Step 1: prove the projection vanishes on the junk set. Step 2: read that as",
+      "session": 752,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "scalarPVMMeasureB_apply",
+        "simp",
+        "Measure.restrict_eq_self_of_ae_mem"
+      ]
+    },
+    {
+      "description": "**3. REFUTE YOUR OWN PRICING BY BUILDING THE THING YOU SAID WAS MISSING.** I claimed the repository lacked the square root of an unbounded inverse. The refutation was a two-line theorem. The general m",
+      "session": 752,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. THE UNBOUNDED THING IN A QUOTIENT NEED NOT BE EITHER FACTOR.** `T = B(I \u2212 B\u00b2)^{-1/2}` reads as though the right factor were unbounded because `T` is. It is not: `I \u2212 B\u00b2` is bounded, its square ro",
+      "session": 752,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "T = B(I \u2212 B\u00b2)^{-1/2}",
+        "T",
+        "I \u2212 B\u00b2"
+      ]
+    },
+    {
+      "description": "**1. `Measure.ext` on a pushforward is the whole proof when both sides are",
+      "session": 752,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Measure.ext"
+      ]
+    },
+    {
+      "description": "**2. `AEStronglyMeasurable` side conditions belong in a second theorem, not in",
+      "session": 752,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "AEStronglyMeasurable"
+      ]
+    },
+    {
+      "description": "**3. Turning a null set into `\u2200\u1d50` membership goes through `ae_iff` and a set",
+      "session": 752,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u2200\u1d50",
+        "ae_iff"
+      ]
+    },
+    {
+      "description": "**4. Zero lemma-name misses this session, after five consecutive sessions with",
+      "session": 752,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -32216,6 +32317,26 @@
       "type": "discovery",
       "context": "spectral_general_case_stage2",
       "description": "Sixth lemma-name miss of the arc, and the FIRST that was a shape miss rather than a name miss. The five before were 'the lemma is in the root namespace, not Set'. This one: measurableSet_le measurable_const measurable_norm exists, the name is right, and it elaborates to MeasurableSet {a | 1 <= ||a||"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "Read-only recon for the next brick while the cycle deploys, and it changes the estimate. The carry-forward calls it 'the scalar change of variables' as if it were transform-specific. It is not: BorelPVM.pushforward is literally proj S := E.proj (f-preimage S), and scalarPVMMeasureB is Measure.ofMeas"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage2",
+      "description": "Priced the item AFTER it, deliberately, because s746's postmortem says the argument gets priced and the vocabulary does not. The energy identity needs Kaufman's inversion T = B(I-B^2)^{-1/2}, whose right factor is UNBOUNDED. s751's I - B^2 = (I+T^2)^-1 is the bridge to it, but the square root of an "
+    },
+    {
+      "type": "strategy",
+      "context": "session_752",
+      "description": "session 752: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage2",
+      "description": "Corrected referent for the energy identity, named concretely this time. Two things are genuinely missing and neither is an unbounded calculus. (a) The measure-transformation law mu_{f(B)x} = f^2 . mu_x EXISTS (diagMeasure_integral_cfc) but only for CONTINUOUS f against a compactly-supported test sym"
     }
   ],
   "effectiveness": [
@@ -37442,10 +37563,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3876,
+    "journal_insights": 3889,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 31,
+    "activity_events": 35,
     "effectiveness_scored": 341
   },
   "by_module": {
