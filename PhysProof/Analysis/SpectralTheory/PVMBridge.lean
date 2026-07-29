@@ -364,6 +364,43 @@ theorem cfcApply_sub (f g : ℝ → ℝ)
   simp only [cfcApply_toClm]
   exact cfc_sub f g T.toClm hf hg
 
+/-- The CFC respects negation: `(−f)(T) = −f(T)`. Wrapper, same rationale. -/
+theorem cfcApply_neg (f : ℝ → ℝ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm)) :
+    (T.cfcApply (fun x => -f x)).toClm = -(T.cfcApply f).toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_neg (R := ℝ) (f := f) (a := T.toClm)
+
+/-- The CFC respects powers: `(f^n)(T) = f(T)^n`. Wrapper, same rationale. -/
+theorem cfcApply_pow (f : ℝ → ℝ) (n : ℕ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm)) :
+    (T.cfcApply (fun x => f x ^ n)).toClm = (T.cfcApply f).toClm ^ n := by
+  simp only [cfcApply_toClm]
+  exact cfc_pow f n T.toClm hf T.isSelfAdjoint_toClm
+
+/-! ### The wrapper family, and why it is incomplete
+
+`cfcApply_*` exists because the raw Mathlib `cfc_*` lemmas need the
+`ContinuousFunctionalCalculus ℝ (H →L[ℂ] H) IsSelfAdjoint` instance resolved in
+*this* file, where the `CStarAlgebra` instance is declared. Downstream files
+route through these wrappers; reaching for a raw `cfc_*` lemma from
+`SpectralTheory/` or below fails with an instance-synthesis error that names
+the class rather than the cause.
+
+**Present (s762):** `add`, `congr`, `const`, `id`, `mul`, `neg`, `one`, `pow`,
+`smul`, `spectrum`, `sub`, `toClm`, `zero`.
+
+**Absent, and each will be discovered the same expensive way:** `sum`, `star`,
+`inv`, `nonneg`, `nonpos`, `mono`, `le_one`, `le_algebraMap`, `comp` and its
+variants (`comp_pow`, `comp_smul`, `comp_neg`, `comp_const_mul`),
+`polynomial`, `map_div`.
+
+Adding one is two lines — `simp only [cfcApply_toClm]` then `exact cfc_foo …`.
+The audit that produced this list is s762 (`pexp-762-01`); `sub` (s761), `neg`
+and `pow` (s762) were added when a consumer appeared. **Add the wrapper here
+rather than working around the instance downstream.** -/
+
+
 /-- The CFC respects real scalar multiplication: `(r • f)(T) = r • f(T)`.
 Bundle lemma over `cfc_smul` — the raw lemma needs the `ContinuousFunctionalCalculus ℝ (H →L[ℂ] H) IsSelfAdjoint`
 instance resolved in this file's context (where the `CStarAlgebra`
@@ -2347,6 +2384,8 @@ assert_no_sorry BoundedSelfAdjoint.cfcApply_const
 assert_no_sorry BoundedSelfAdjoint.cfcApply_mul
 assert_no_sorry BoundedSelfAdjoint.cfcApply_add
 assert_no_sorry BoundedSelfAdjoint.cfcApply_sub
+assert_no_sorry BoundedSelfAdjoint.cfcApply_neg
+assert_no_sorry BoundedSelfAdjoint.cfcApply_pow
 assert_no_sorry BoundedSelfAdjoint.cfcApply_spectrum
 assert_no_sorry selfAdjoint_imagUnit_in_resolventSet
 assert_no_sorry selfAdjoint_nonreal_in_resolventSet

@@ -1059,6 +1059,53 @@ theorem norm_sub_cfcApply_truncGram_sq_le (x : H) {n m : ℕ} (hnm : n ≤ m) :
   (norm_sub_cfcApply_truncGram_sq T hsa x n m).le.trans
     (integral_truncGram_sub_sq_le T hsa x hnm)
 
+/-- The integrals are bounded above, packaged for `ciSup`. -/
+theorem bddAbove_integral_truncGram_sq (x : H)
+    (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
+    BddAbove (Set.range (fun n : ℕ => ∫ t, truncGram n t ^ 2
+      ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x))) := by
+  refine ⟨‖x‖ * ‖x‖ + ∫ t, (fwdBoundedTransformFun t) ^ 2
+      ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x), ?_⟩
+  rintro y ⟨n, rfl⟩
+  exact integral_truncGram_sq_le T hsa x n hint
+
+/-- **The approximating vectors are Cauchy.** Monotone-and-bounded integrals
+(§11) plus the Cauchy estimate (§12): pick `N` with `⨆ aₖ − ε² < a_N`, and for
+`n ≥ N` the estimate gives `‖vₙ − v_N‖² ≤ aₙ − a_N ≤ ⨆ aₖ − a_N < ε²`. -/
+theorem cauchySeq_cfcApply_truncGram (x : H)
+    (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
+    CauchySeq (fun n : ℕ =>
+      ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) := by
+  set a : ℕ → ℝ := fun n => ∫ t, truncGram n t ^ 2
+    ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) with ha
+  have hbdd : BddAbove (Set.range a) :=
+    bddAbove_integral_truncGram_sq T hsa x hint
+  rw [Metric.cauchySeq_iff']
+  intro ε hε
+  have hlt : (⨆ n, a n) - ε ^ 2 < ⨆ n, a n := by nlinarith
+  obtain ⟨N, hN⟩ := exists_lt_of_lt_ciSup hlt
+  refine ⟨N, fun n hn => ?_⟩
+  have hest : ‖((boundedTransform T hsa).cfcApply (truncGram n)).toClm x
+      - ((boundedTransform T hsa).cfcApply (truncGram N)).toClm x‖ ^ 2
+      ≤ a n - a N := norm_sub_cfcApply_truncGram_sq_le T hsa x hn
+  have hle : a n ≤ ⨆ k, a k := le_ciSup hbdd n
+  rw [dist_eq_norm]
+  nlinarith [norm_nonneg (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x
+    - ((boundedTransform T hsa).cfcApply (truncGram N)).toClm x)]
+
+/-- **The limit exists**, because `H` is complete. What remains of the converse
+is to identify it: `√S y = x`, for which `sqrt_mul_truncGram_eq_one` (§8) says
+the companion family is a.e. *eventually exactly* `1`. -/
+theorem exists_limit_cfcApply_truncGram (x : H)
+    (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
+    ∃ y : H, Filter.Tendsto
+      (fun n : ℕ => ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x)
+      Filter.atTop (nhds y) :=
+  cauchySeq_tendsto_of_complete (cauchySeq_cfcApply_truncGram T hsa x hint)
+
 end Cauchy
 
 end Bounds
@@ -1177,3 +1224,8 @@ assert_no_sorry PhysProof.BoundedTransformLift.cfcApply_truncGram_sub
 assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq
 assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sub_sq_le
 assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq_le
+
+-- §13 — Cauchy, and the limit exists (s762).
+assert_no_sorry PhysProof.BoundedTransformLift.bddAbove_integral_truncGram_sq
+assert_no_sorry PhysProof.BoundedTransformLift.cauchySeq_cfcApply_truncGram
+assert_no_sorry PhysProof.BoundedTransformLift.exists_limit_cfcApply_truncGram
