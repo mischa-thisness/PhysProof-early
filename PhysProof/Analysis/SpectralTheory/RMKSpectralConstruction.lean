@@ -3569,6 +3569,26 @@ theorem T_specProj_singleton (lam : ℝ) (y : H) :
     rw [hzero]
     simp
 
+/-- **The two scalar measures are the same measure** (s754).
+
+The development carries two of them and they were built independently:
+`RMKSpectral.diagMeasure T x` is the Riesz–Markov measure this file
+constructs from the calculus, and `BorelPVM.scalarPVMMeasureB (spectralBorelPVM T) x`
+is the Born-rule measure `S ↦ ‖E(S)x‖²` that `BorelPVM.lean` builds from any
+Borel PVM. Every Stage-2 statement about the *lift* is phrased in the second;
+every statement about the *calculus* is phrased in the first. Nothing said
+they agreed, and the s753 density law could not be composed with the s752
+change of variables until they did.
+
+`norm_specProj_sq` supplies the set-wise identity and finiteness discharges
+the `ENNReal` round trip. -/
+theorem scalarPVMMeasureB_spectralBorelPVM (x : H) :
+    BorelPVM.scalarPVMMeasureB (spectralBorelPVM T) x = diagMeasure T x := by
+  refine MeasureTheory.Measure.ext (fun S hS => ?_)
+  rw [BorelPVM.scalarPVMMeasureB_apply _ x S hS, spectralBorelPVM_proj,
+    norm_specProj_sq T hS x]
+  exact ENNReal.ofReal_toReal (measure_ne_top (diagMeasure T x) S)
+
 /-- **A null set's measurable subsets are null**, at the projection level.
 Purely additive: `E(U) = E(S) + E(U \ S)` with both summands positive, so a
 vanishing total forces each. -/
