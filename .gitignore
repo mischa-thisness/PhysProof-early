@@ -165,3 +165,21 @@ docs/papers/*.pdf
 # Offline render harness output (tests/render-lean-viewer.mjs)
 .render-out/
 .universe-eig-cache.json
+
+# .work/ — per-session agent scratch (audit 2026-07-29). 1,088 files / 319 MB
+# were tracked: 288 golden-snap + 288 after-snap HTML pairs from one refactor,
+# 203 desktop-audit full-page PNGs (several 12-17 MB each), 200 glossary-review
+# files, five copies of a 13.9 MB full-build log, plus one-off probe .lean
+# files. It is a scratch directory that got committed, and it was the main
+# driver of the 545 MB pack.
+#
+# Untracked with `git rm --cached` — every file stays on disk and every blob
+# stays in history; this only stops the bleed. Rewriting history to reclaim the
+# pack is deliberately NOT done.
+#
+# EXCEPTION: .work/papers-link-agents/ is READ by scripts/apply-paper-links.py
+# (the only consumer of anything under .work/), so it stays tracked. Written as
+# `/.work/*` + a negation rather than `.work/` because git cannot re-include a
+# path whose parent directory is itself excluded.
+/.work/*
+!/.work/papers-link-agents/

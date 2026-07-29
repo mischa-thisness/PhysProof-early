@@ -1,3 +1,0 @@
-import PhysProof.Validation.QuantumSpeedLimitTest
-#print axioms PhysProof.sub_mandelstam_tamm_evolution_falsified_tight
-#print axioms PhysProof.sub_mandelstam_tamm_evolution_falsified_rational

@@ -1,5 +1,0 @@
-import PhysProof.Validation.LandauerTest
-import PhysProof.Validation.AwarenessTest
-
-#print axioms PhysProof.berut_encoding_matches_derived
-#print axioms PhysProof.awareness_A2_matches_witness

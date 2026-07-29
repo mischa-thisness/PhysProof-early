@@ -1,6 +1,0 @@
-import PhysProof.Validation.CrossValidation
-#print axioms PhysProof.alpha_s_1tev_tau_disjoint
-#print axioms PhysProof.glueball_0pp_0mp_disjoint
-#print axioms PhysProof.Measurement.overlap_iff_not_disjointFrom
-#print axioms PhysProof.Measurement.overlap_iff_bounds
-#print axioms PhysProof.crossvalidation_long_chain_4_domain_meta_witness
