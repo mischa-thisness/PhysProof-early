@@ -868,6 +868,93 @@ theorem truncGram_sq_mono {n m : ℕ} (hnm : n ≤ m) (t : ℝ) :
     truncGram n t ^ 2 ≤ truncGram m t ^ 2 :=
   pow_le_pow_left₀ (truncGram_nonneg n t) (truncGram_mono hnm t) 2
 
+/-! ### §11 — Monotone and bounded, at the level of the integrals (s760)
+
+§10 said the Cauchy argument needs the integrals monotone and bounded. This
+section supplies both, plus the integrability that makes `integral_mono`
+applicable at all.
+
+Before writing it, the s759 plan was re-read against the finished pieces — the
+four-for-four habit — and **no lighter route was found this time**. The limit is
+genuinely required: s755's trick (build the preimage from `(T − i)x`) uses `Tx`,
+which is exactly what is unavailable here, since whether `x ∈ D(T)` is what the
+converse is proving.
+
+What remains after this section: `monotone + bounded ⇒ convergent` in `ℝ`, then
+`sub_sq_le_sq_sub_sq` with the isometry to make `(fₙ(B)x)` Cauchy, then the
+limit and its identification via `sqrt_mul_truncGram_eq_one`. Supersession of
+`constructSpectralPVM_domain_scalarMeasure_axiom` remains NOT claimed. -/
+
+section Bounds
+
+variable (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H]
+
+/-- Each `fₙ²` is integrable — bounded by `(n+1)²` against a finite measure. -/
+theorem integrable_truncGram_sq (x : H) (n : ℕ) :
+    MeasureTheory.Integrable (fun t => truncGram n t ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  refine MeasureTheory.Integrable.mono'
+    (MeasureTheory.integrable_const (((n : ℝ) + 1) ^ 2)) ?_ ?_
+  · exact ((continuous_truncGram n).pow 2).aestronglyMeasurable
+  · filter_upwards with t
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    exact pow_le_pow_left₀ (truncGram_nonneg n t) (truncGram_le n t) 2
+
+/-- The integrals are monotone in `n`. -/
+theorem integral_truncGram_sq_mono (x : H) {n m : ℕ} (hnm : n ≤ m) :
+    ∫ t, truncGram n t ^ 2 ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x)
+      ≤ ∫ t, truncGram m t ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) :=
+  MeasureTheory.integral_mono (integrable_truncGram_sq T hsa x n)
+    (integrable_truncGram_sq T hsa x m) (fun t => truncGram_sq_mono hnm t)
+
+/-- Total mass: `∫ 1 dμ_x = ‖x‖²`. -/
+theorem integral_one_diagMeasure (x : H) :
+    ∫ _t, (1 : ℝ) ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x)
+      = ‖x‖ * ‖x‖ := by
+  rw [MeasureTheory.integral_const, smul_eq_mul, mul_one,
+    MeasureTheory.measureReal_def,
+    RMKSpectral.diagMeasure_univ (boundedTransform T hsa) x,
+    ENNReal.toReal_ofReal (by positivity)]
+
+/-- **The ceiling**: `∫ fₙ² ≤ ‖x‖² + energy`, uniformly in `n`, whenever the
+energy is finite. With `integral_truncGram_sq_mono` this is the
+monotone-and-bounded hypothesis the Cauchy argument consumes. -/
+theorem integral_truncGram_sq_le (x : H) (n : ℕ)
+    (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
+    ∫ t, truncGram n t ^ 2 ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x)
+      ≤ ‖x‖ * ‖x‖ + ∫ t, (fwdBoundedTransformFun t) ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  set B := boundedTransform T hsa with hBdef
+  have hjunk : RMKSpectral.diagMeasure B x {t : ℝ | 1 ≤ |t|} = 0 := by
+    rw [← RMKSpectral.scalarPVMMeasureB_spectralBorelPVM]
+    exact scalarPVMMeasureB_junk_eq_zero T hsa x
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), |t| < 1 := by
+    rw [MeasureTheory.ae_iff]
+    have hset : {t : ℝ | ¬ |t| < 1} = {t : ℝ | 1 ≤ |t|} := by ext t; simp [not_lt]
+    rw [hset]; exact hjunk
+  have hbound : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x),
+      truncGram n t ^ 2 ≤ 1 + (fwdBoundedTransformFun t) ^ 2 := by
+    filter_upwards [hae] with t ht using truncGram_sq_le n ht
+  have hsum : MeasureTheory.Integrable
+      (fun t => 1 + (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure B x) :=
+    (MeasureTheory.integrable_const (1 : ℝ)).add hint
+  calc ∫ t, truncGram n t ^ 2 ∂(RMKSpectral.diagMeasure B x)
+      ≤ ∫ t, (1 + (fwdBoundedTransformFun t) ^ 2)
+          ∂(RMKSpectral.diagMeasure B x) :=
+        MeasureTheory.integral_mono_ae (integrable_truncGram_sq T hsa x n)
+          hsum hbound
+    _ = ‖x‖ * ‖x‖ + ∫ t, (fwdBoundedTransformFun t) ^ 2
+          ∂(RMKSpectral.diagMeasure B x) := by
+        rw [MeasureTheory.integral_add
+          (MeasureTheory.integrable_const (1 : ℝ)) hint]
+        congr 1
+        exact integral_one_diagMeasure T hsa x
+
+end Bounds
+
 end Domination
 
 end Isometry
@@ -969,3 +1056,9 @@ assert_no_sorry PhysProof.BoundedTransformLift.truncGram_sq_eq_of_le
 assert_no_sorry PhysProof.BoundedTransformLift.inv_one_sub_sq_eq
 assert_no_sorry PhysProof.BoundedTransformLift.truncGram_sq_le
 assert_no_sorry PhysProof.BoundedTransformLift.truncGram_sq_mono
+
+-- §11 — monotone and bounded, at the level of the integrals (s760).
+assert_no_sorry PhysProof.BoundedTransformLift.integrable_truncGram_sq
+assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sq_mono
+assert_no_sorry PhysProof.BoundedTransformLift.integral_one_diagMeasure
+assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sq_le
