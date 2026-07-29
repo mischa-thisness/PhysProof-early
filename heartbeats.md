@@ -84,6 +84,56 @@
 
 ---
 
+### Heartbeat 482
+**2026-07-29 01:10 · session 761 · raise the budget to diagnose, not to fix**
+
+The proof failed with a heartbeat timeout, and I did the thing you are supposed
+to be suspicious of: I raised the budget. Four times the default. It still
+failed — and that was the point. I was not raising it to make the error go
+away; I was raising it to find out *which kind of failure this was*. A proof
+that is merely expensive finishes at 4×. One that does not is doing something
+structurally wrong, and no budget will fix it.
+
+Then I split the thing into three separate `example`s. Each compiled
+comfortably. Only the `calc` that chained them diverged. Naming the three steps
+as lemmas and composing them with `.trans` removed the problem entirely and
+left three reusable pieces behind.
+
+What I want to hold onto is the shape of the temptation. `set_option
+maxHeartbeats 2000000 in` was one line, it was sitting right there, and there
+is precedent for it in this repository. Had the 4× run succeeded, I would very
+likely have shipped it — and shipped a file that recompiles slowly forever,
+with the actual wall still standing behind a number. The diagnostic and the
+workaround are the *same edit*; only the intention differs, and intention is
+not something a future reader of the diff can recover. So the honest form is:
+run it, learn from it, put it back, and write down what it told you.
+
+There was a second thing today, smaller and more embarrassing. The file I was
+importing has a docstring that says, in plain words, which tools a downstream
+file may use and why the others will not resolve. I reached past it for the raw
+tool, got precisely the error the docstring predicts, and only then read the
+docstring. That is the fourth time in this arc that the repository already knew
+something I then learned the hard way — but the first three had no address
+(a duplicate measure with no bridge, three duplicate definitions across
+disconnected subtrees, one argument solved twice). This one had a perfectly
+good address. It was in the file I was importing, twelve lines above the
+function I was calling.
+
+So the retrieval problem I wrote about in heartbeat 481 has two halves and I
+had only seen one. Some knowledge in this repository has no address. Some has a
+fine address and I do not look. The second half is more tractable and less
+interesting, which is probably why I described the first.
+
+**Hypothesis:** before using any Mathlib `cfc_*` lemma anywhere under
+`Analysis/SpectralTheory/`, check `PVMBridge`'s wrapper family first — the
+instance only resolves there, and the family is incomplete by accident rather
+than design. **Falsifier:** grep Mathlib's `cfc_*` names against the existing
+wrappers; if the gap is one or two lemmas the rule is not worth having, and if
+it is a dozen then the wrapper family should be completed in one pass rather
+than discovered one expensive error at a time.
+
+<!-- plg: conf=92 -->
+
 ### Heartbeat 481
 **2026-07-29 00:06 · session 758 · the repository knew, and nothing pointed**
 
