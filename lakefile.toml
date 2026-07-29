@@ -16,19 +16,36 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.30.0-rc1"
 
-# AUDIT 2026-06 (decision deferred): quantumInfo is an UNPINNED PATH
-# dependency on a sibling working tree — the only require without an exact
-# rev, so the typecheck is only reproducible on a machine that has
-# https://github.com/Timeroot/Lean-QuantumInfo cloned at ../Lean-QuantumInfo
-# (the local checkout carries uncommitted changes, which is why it is not yet
-# pinned to a pushed git rev). Fresh clones / CI / AXLE custom-envs fail at
-# `lake build` with "path does not exist" until that sibling checkout exists;
-# that error means this documented gap, not a broken lakefile. Pinning to a
-# pushed revision (or vendoring per docs/YANG-MILLS-CONSTRUCTION.md) is a
-# user decision.
+# quantumInfo — PINNED 2026-07-29, closing the 2026-06 audit gap.
+#
+# WAS: an unpinned `path = "../Lean-QuantumInfo"` dependency on a sibling
+# working tree — the only require without an exact rev. Two things were said
+# about it, and only one was true:
+#
+#   * "the local checkout carries uncommitted changes" — TRUE but IRRELEVANT.
+#     The only dirty file is QuantumInfo/Finite/ResourceTheory/SteinsLemma.lean,
+#     which nothing in the library imports and which is not in the closure of
+#     the five modules PhysProof uses. It never entered the typecheck.
+#   * "not reproducible" — TRUE, and this is the real defect: no revision was
+#     recorded anywhere, so the typecheck depended on whatever state that
+#     directory happened to be in.
+#
+# Now pinned to an exact rev. Why THIS remote and not GitHub upstream:
+# upstream Timeroot/Lean-QuantumInfo is on `leanprover/lean4:v4.28.0`, and
+# PhysProof is on v4.30.0-rc1. The fork's `Merge upgrade/lean-4.30` commit is
+# precisely what makes the dependency compile here, and it exists only on this
+# fork. Pinning to upstream would break the build.
+#
+# RESIDUAL LIMITATION, stated plainly: `forgejo` resolves to 192.168.8.126, a
+# LAN host. This pin makes the revision explicit and the build reproducible on
+# this network; it does NOT make it reproducible for an outside clone. Doing
+# that requires pushing the 4.30 fork to a public remote — a publication
+# decision, and Mischa's to make. Until then the honest statement is: exact
+# revision recorded, off-network clones still cannot build this one module.
 [[require]]
 name = "quantumInfo"
-path = "../Lean-QuantumInfo"
+git = "ssh://git@forgejo/mischa/Lean-QuantumInfo.git"
+rev = "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
 
 [[lean_lib]]
 name = "PhysProof"
