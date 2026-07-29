@@ -628,6 +628,110 @@ theorem energy_integral_lt_top (x : T.domain) :
   rw [energy_identity T hsa x]
   linarith
 
+/-! ### §8 — The truncation family for the converse (s757)
+
+What remains after §7 is the other direction: `x ∉ D(T) → ∫⁻ λ² dμ_x = ∞`.
+By `range_gramSqrt_eq_domain` its contrapositive is *finite energy produces a
+preimage under `√S`*, and the preimage is `(I − B²)^{-1/2} x` — an unbounded
+symbol of `B`, so it has to be reached as a limit of bounded ones.
+
+This section is the **vocabulary** that limit needs, and only that. It is
+landed separately because s746's post-mortem named exactly this failure: an
+argument gets priced and the vocabulary it will need does not.
+
+**The design choice worth recording.** The obvious truncation clamps the
+*value*, `min ((1 − t²)^{-1/2}) n`. That is discontinuous at `|t| = 1`: Lean's
+`√` of a negative is `0`, so the function jumps from `n` to `0` there, and the
+isometry `RMKSpectral.norm_cfcApply_sq_eq_integral` wants a `C(ℝ, ℝ)`. Padding
+the *radicand* instead — `1 / √(max (1 − t²) (1/(n+1)²))` — keeps it
+continuous, because the `max` holds the radicand at `1/(n+1)² > 0` and the
+square root never reaches zero.
+
+**What is NOT here**, named rather than implied: the per-truncation isometry
+`‖fₙ(B)x‖² = ∫ fₙ² dμ_x`, the monotone-convergence passage
+`∫ fₙ² dμ_x ↗ ∫ (1 − t²)⁻¹ dμ_x`, the Cauchy estimate that turns a finite
+limit into a convergent sequence, and the identification of that limit's
+image under `√S` with `x`. Supersession of
+`constructSpectralPVM_domain_scalarMeasure_axiom` remains NOT claimed. -/
+
+section Truncation
+
+/-- The continuous truncation family for `(1 − t²)^{-1/2}`. Padding the
+radicand rather than clamping the value is what keeps it continuous — see the
+section docstring. Bounded by `n + 1`, and exactly `(1 − t²)^{-1/2}` once
+`1/(n+1)² ≤ 1 − t²`. -/
+def truncGram (n : ℕ) (t : ℝ) : ℝ :=
+  1 / Real.sqrt (max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2))
+
+theorem continuous_truncGram (n : ℕ) : Continuous (truncGram n) := by
+  unfold truncGram
+  have hpos : ∀ t : ℝ, 0 < max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2) := fun t =>
+    lt_of_lt_of_le (by positivity) (le_max_right _ _)
+  fun_prop (disch := intro t; exact (Real.sqrt_pos.mpr (hpos t)).ne')
+
+theorem truncGram_nonneg (n : ℕ) (t : ℝ) : 0 ≤ truncGram n t := by
+  unfold truncGram; positivity
+
+/-- Bounded by `n + 1` — the bound that makes each `fₙ(B)` a bounded operator. -/
+theorem truncGram_le (n : ℕ) (t : ℝ) : truncGram n t ≤ (n : ℝ) + 1 := by
+  unfold truncGram
+  have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  have hge : 1 / ((n : ℝ) + 1) ^ 2 ≤ max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2) :=
+    le_max_right _ _
+  have hs : 1 / ((n : ℝ) + 1)
+      ≤ Real.sqrt (max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2)) := by
+    have hsq : (1 : ℝ) / ((n : ℝ) + 1) ^ 2 = ((1 : ℝ) / ((n : ℝ) + 1)) ^ 2 := by
+      rw [div_pow, one_pow]
+    rw [show (1 : ℝ) / ((n : ℝ) + 1) = Real.sqrt (1 / ((n : ℝ) + 1) ^ 2) by
+      rw [hsq, Real.sqrt_sq (by positivity)]]
+    exact Real.sqrt_le_sqrt hge
+  have hspos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2)) :=
+    lt_of_lt_of_le (by positivity) hs
+  rw [div_le_iff₀ hspos]
+  calc (1 : ℝ) = ((n : ℝ) + 1) * (1 / ((n : ℝ) + 1)) := by field_simp
+    _ ≤ ((n : ℝ) + 1) * Real.sqrt (max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2)) :=
+        mul_le_mul_of_nonneg_left hs hn.le
+
+/-- The companion family `gₙ = √(1 − t²)·fₙ` is bounded by `1` on the window —
+the domination that will let its limit be taken under the integral. -/
+theorem sqrt_mul_truncGram_le_one (n : ℕ) {t : ℝ} (ht : 0 ≤ 1 - t ^ 2) :
+    Real.sqrt (1 - t ^ 2) * truncGram n t ≤ 1 := by
+  unfold truncGram
+  have hpos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : ℝ) + 1) ^ 2)) :=
+    Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_right _ _))
+  rw [mul_one_div, div_le_one hpos]
+  exact Real.sqrt_le_sqrt (le_max_left _ _)
+
+/-- **And it is eventually exactly `1`, not merely convergent.** Once
+`1/(n+1)² ≤ 1 − t²` the `max` selects the radicand and the product telescopes.
+An eventually-constant sequence is a much cheaper limit than a general one. -/
+theorem sqrt_mul_truncGram_eq_one (n : ℕ) {t : ℝ}
+    (ht : 1 / ((n : ℝ) + 1) ^ 2 ≤ 1 - t ^ 2) :
+    Real.sqrt (1 - t ^ 2) * truncGram n t = 1 := by
+  unfold truncGram
+  rw [max_eq_left ht, mul_one_div, div_self]
+  exact (Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) ht)).ne'
+
+/-- Every point of the **open** window is eventually exact. Together with
+`scalarPVMMeasureB_junk_eq_zero` (§3) — which says the closed complement is
+null — this is a.e. eventual exactness. -/
+theorem exists_truncGram_exact {t : ℝ} (ht : |t| < 1) :
+    ∃ n : ℕ, 1 / ((n : ℝ) + 1) ^ 2 ≤ 1 - t ^ 2 := by
+  have hpos : 0 < 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+  obtain ⟨n, hn⟩ := exists_nat_gt (1 / Real.sqrt (1 - t ^ 2))
+  refine ⟨n, ?_⟩
+  have hs : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr hpos
+  have hn' : 1 / ((n : ℝ) + 1) ≤ Real.sqrt (1 - t ^ 2) := by
+    rw [div_le_iff₀ (by positivity)]
+    have hlt : 1 / Real.sqrt (1 - t ^ 2) < (n : ℝ) + 1 := by linarith
+    rw [div_lt_iff₀ hs] at hlt
+    linarith
+  calc 1 / ((n : ℝ) + 1) ^ 2 = (1 / ((n : ℝ) + 1)) ^ 2 := by rw [div_pow, one_pow]
+    _ ≤ (Real.sqrt (1 - t ^ 2)) ^ 2 := pow_le_pow_left₀ (by positivity) hn' 2
+    _ = 1 - t ^ 2 := Real.sq_sqrt hpos.le
+
+end Truncation
+
 end Density
 
 end Junk
@@ -703,3 +807,12 @@ assert_no_sorry PhysProof.BoundedTransformLift.energy_identity_on_range_T
 -- §7 — the energy identity on all of D(T) (s755).
 assert_no_sorry PhysProof.BoundedTransformLift.energy_identity
 assert_no_sorry PhysProof.BoundedTransformLift.energy_integral_lt_top
+
+-- §8 — the truncation family for the converse (s757).
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram
+assert_no_sorry PhysProof.BoundedTransformLift.continuous_truncGram
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram_nonneg
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram_le
+assert_no_sorry PhysProof.BoundedTransformLift.sqrt_mul_truncGram_le_one
+assert_no_sorry PhysProof.BoundedTransformLift.sqrt_mul_truncGram_eq_one
+assert_no_sorry PhysProof.BoundedTransformLift.exists_truncGram_exact
