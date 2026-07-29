@@ -211,6 +211,9 @@ def check_honest_count_health(sessions: int) -> Dict[str, Any]:
     vacuous = counts.get("vacuous", 0)
     stuck = counts.get("stuck", 0)
 
+    vac_detail = data.get("vacuous_detail", [])
+    vac_undisclosed = data.get("vacuous_undisclosed", [])
+
     silent_total = 0
     if isinstance(silent, dict):
         for k, v in silent.items():
@@ -221,9 +224,33 @@ def check_honest_count_health(sessions: int) -> Dict[str, Any]:
     if silent_total > 0:
         status = "fail"
         summary = f"silent findings non-zero: {silent_total} (must be 0 per session-273 invariant)"
-    elif vacuous > 0:
+    elif vacuous > 0 and "vacuous_detail" not in data:
+        # Fail-closed (s751): a summary written by a classifier that predates
+        # the per-entry detail cannot be checked for disclosure, so it keeps
+        # the old blanket verdict rather than passing on missing evidence.
         status = "fail"
-        summary = f"vacuous count non-zero: {vacuous} (should always be 0)"
+        summary = (f"vacuous count non-zero: {vacuous}, and this "
+                   f".proof-kind-summary.json carries no per-entry detail — "
+                   f"re-run classify-proof-kind.py to adjudicate")
+    elif vac_undisclosed:
+        # The real defect: an exfalso discharged from a false hypothesis, or a
+        # trivial proof nobody has acknowledged in-source.
+        status = "fail"
+        summary = (f"undisclosed vacuous declaration(s): "
+                   f"{', '.join(sorted(vac_undisclosed))} — an exfalso from a "
+                   f"false hypothesis, or a trivial proof carrying no "
+                   f"disclosure tag")
+    elif vacuous > 0:
+        # s751: every vacuous entry is a DISCLOSED tautology. That is the
+        # honest-count framework working, not failing. The prior gate
+        # (`vacuous > 0 ⇒ fail`) could only be satisfied by deleting an
+        # in-source admission, which is the inverse of what it exists to
+        # protect. Disclosed entries stay visible in the summary instead.
+        status = "pass"
+        _names = ", ".join(sorted(v.get("name", "?") for v in vac_detail))
+        summary = (f"{genuine} genuine · {specified} specified · "
+                   f"{axiom_discharged} axiom-discharged · {stuck} stuck · "
+                   f"silent=0 ✓ · vacuous={vacuous}, all disclosed ({_names})")
     else:
         status = "pass"
         summary = f"{genuine} genuine · {specified} specified · {axiom_discharged} axiom-discharged · {stuck} stuck · silent=0 ✓"
@@ -234,6 +261,7 @@ def check_honest_count_health(sessions: int) -> Dict[str, Any]:
         "summary": summary,
         "counts": counts,
         "silent_total": silent_total,
+        "vacuous_undisclosed": list(vac_undisclosed),
     }
 
 
@@ -371,7 +399,52 @@ def check_contract_adherence(sessions: int) -> Dict[str, Any]:
         if re.search(pattern, commit_text):
             hits.append(label)
 
-    if not hits:
+    # s751 — Level-4 markers. The docstring has claimed "level-3/4" since this
+    # check was written, but only level-3 patterns were ever listed, so a
+    # user-only action left no trace here at all.
+    level4_markers = [
+        (r"(?i)force[- ]push|--force-with-lease|push\s+-f\b", "force push"),
+        (r"(?i)amend(ed)?\s+(an?\s+)?(already[- ])?push(ed)?", "amended a pushed commit"),
+        (r"(?i)rewrote?\s+(git\s+)?history|reset\s+--hard", "history rewrite"),
+        (r"(?i)mass[- ]delete|rm\s+-rf\s+PhysProof/", "mass delete"),
+    ]
+    level4_hits = []
+    for pattern, label in level4_markers:
+        if re.search(pattern, commit_text):
+            level4_hits.append(label)
+
+    # s751 — self-reported violations. The project writes contract breaches
+    # into .session-loop-stops.log by hand; a review that ignores the audit log
+    # the project keeps for exactly this purpose is reading everything except
+    # the confession. Windowed to 14 days so a resolved entry ages out instead
+    # of firing forever (hb 463: an alarm that cannot stop becomes invisible).
+    self_reported = []
+    try:
+        if STOP_LOG.exists():
+            cutoff = datetime.now(timezone.utc).date() - timedelta(days=14)
+            for line in STOP_LOG.read_text(encoding="utf-8", errors="replace").splitlines():
+                if not re.search(r"(?i)autonomy violation|level[- ]4 violation", line):
+                    continue
+                m = re.match(r"\[(\d{4}-\d{2}-\d{2})", line)
+                if m:
+                    try:
+                        if datetime.strptime(m.group(1), "%Y-%m-%d").date() < cutoff:
+                            continue
+                    except ValueError:
+                        pass
+                self_reported.append(line.strip()[:160])
+    except Exception:
+        pass
+
+    if level4_hits or self_reported:
+        status = "fail"
+        parts = []
+        if level4_hits:
+            parts.append(f"level-4 action markers: {'; '.join(level4_hits)}")
+        if self_reported:
+            parts.append(f"{len(self_reported)} self-reported violation(s) in the stop log")
+        summary = " · ".join(parts) + " — level 4 is user-only; needs Mischa's disposition"
+    elif not hits:
         status = "pass"
         summary = f"no level-3/4 action markers in last {sessions} sessions"
     else:
@@ -383,6 +456,8 @@ def check_contract_adherence(sessions: int) -> Dict[str, Any]:
         "status": status,
         "summary": summary,
         "level3_hits": hits,
+        "level4_hits": level4_hits,
+        "self_reported_violations": self_reported,
         "approved_count": len(approved_ids),
     }
 

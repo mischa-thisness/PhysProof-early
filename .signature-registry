@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T13:54:24.038915",
+  "generated": "2026-07-28T19:23:26.041399",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -14251,7 +14251,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_extends": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1370,
+      "line": 1380,
       "name": "spectralGenerator_extends",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) /- Conditional form (session 209): axiomatize the Stone quotient convergence as an explicit hypothesis. The substantive PVM dominated-convergence argument (not yet in Mathlib) is deferred. -/ (h_stone_quot_conv : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)",
@@ -14259,7 +14259,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1428,
+      "line": 1438,
       "name": "adjointDomain_antitone_of_extension",
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
@@ -14267,7 +14267,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_restriction": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1470,
+      "line": 1480,
       "name": "spectralGenerator_restriction",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) (h_stone_quot_conv : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : A.IsExtensionOf G.generator",
@@ -14275,7 +14275,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1576,
+      "line": 1586,
       "name": "stones_theorem_forward",
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (h_stone_quot_conv : \u2200 (G : StronglyContUnitaryGroup H), (\u2200 t, G.U t = spectralUnitaryGroup E t) \u2192 \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensi",
@@ -14283,7 +14283,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1613,
+      "line": 1623,
       "name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
@@ -14291,7 +14291,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1831,
+      "line": 1841,
       "name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
@@ -14299,7 +14299,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1943,
+      "line": 1953,
       "name": "stones_theorem_reverse",
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
@@ -14307,7 +14307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2058,
+      "line": 2068,
       "name": "stones_theorem",
       "kind": "theorem",
       "signature": "theorem stones_theorem /- Conditional form (session 209): axiomatize the full bijection as an explicit equivalence witness. The substantive spectral-calculus construction (forward: A \u2192 e^{itA}; reverse: stones_theorem_reverse; generator agreement) is deferred. -/ (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H) (h_reverse_sa : \u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) (h_forward_gen : \u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),",
@@ -14315,7 +14315,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2136,
+      "line": 2146,
       "name": "StonesBijectionNontrivialProperty",
       "kind": "def",
       "signature": "def StonesBijectionNontrivialProperty (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_hH : \u00ac Subsingleton H) : Prop",
@@ -14323,7 +14323,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2310,
+      "line": 2320,
       "name": "StonesBijectionNontrivialProperty.equiv",
       "kind": "def",
       "signature": "noncomputable def StonesBijectionNontrivialProperty.equiv {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H",
@@ -14331,7 +14331,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2321,
+      "line": 2331,
       "name": "StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (G : StronglyContUnitaryGroup H) : (h.equiv.symm G).val.IsSelfAdjoint",
@@ -14339,7 +14339,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2332,
+      "line": 2342,
       "name": "StonesBijectionNontrivialProperty.equiv_generator",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_generator {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) : (h.equiv A).generator = A.val",
@@ -14347,7 +14347,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_bijective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2344,
+      "line": 2354,
       "name": "StonesBijectionNontrivialProperty.equiv_bijective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_bijective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Bijective h.equiv",
@@ -14355,7 +14355,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2353,
+      "line": 2363,
       "name": "StonesBijectionNontrivialProperty.equiv_injective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Injective h.equiv",
@@ -14363,7 +14363,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2362,
+      "line": 2372,
       "name": "StonesBijectionNontrivialProperty.equiv_surjective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_surjective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Surjective h.equiv",
@@ -14371,7 +14371,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2376,
+      "line": 2386,
       "name": "StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (G : StronglyContUnitaryGroup H) : (h.equiv (h.equiv.symm G)).generator = (h.equiv.symm G).val",
@@ -14379,7 +14379,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2388,
+      "line": 2398,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_map_zero",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_map_zero {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) : (h.equiv A).U 0 = UnitaryOp.one",
@@ -14387,7 +14387,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_norm_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2401,
+      "line": 2411,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_norm_preserving",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_norm_preserving {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : \u211d) (x : H) : \u2016((h.equiv A).U t).toClm x\u2016 = \u2016x\u2016",
@@ -14395,7 +14395,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2413,
+      "line": 2423,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_injective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : \u211d) : Function.Injective ((h.equiv A).U t).toClm",
@@ -14403,7 +14403,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2425,
+      "line": 2435,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_strong_continuity",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_strong_continuity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (x : H) : Continuous (fun t : \u211d => ((h.equiv A).U t).toClm x)",
@@ -14411,7 +14411,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2437,
+      "line": 2447,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_map_add",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_map_add {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (s t : \u211d) : ((h.equiv A).U (s + t)).toClm = (((h.equiv A).U s).toClm).comp ((h.equiv A).U t).toClm",
@@ -14419,7 +14419,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::zeroUnboundedOperator_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2447,
+      "line": 2457,
       "name": "zeroUnboundedOperator_ofSubsingleton",
       "kind": "def",
       "signature": "private def zeroUnboundedOperator_ofSubsingleton [Subsingleton H] : UnboundedOperator H where domain",
@@ -14427,7 +14427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::defaultSelfAdjoint_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2461,
+      "line": 2471,
       "name": "defaultSelfAdjoint_ofSubsingleton",
       "kind": "def",
       "signature": "private def defaultSelfAdjoint_ofSubsingleton [Subsingleton H] : { A : UnboundedOperator H // A.IsSelfAdjoint }",
@@ -14435,7 +14435,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::defaultUnitaryGroup_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2488,
+      "line": 2498,
       "name": "defaultUnitaryGroup_ofSubsingleton",
       "kind": "def",
       "signature": "private def defaultUnitaryGroup_ofSubsingleton [Subsingleton H] : StronglyContUnitaryGroup H where U",
@@ -14443,7 +14443,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2506,
+      "line": 2516,
       "name": "subsingleton_UnboundedOperator",
       "kind": "instance",
       "signature": "private instance subsingleton_UnboundedOperator [Subsingleton H] : Subsingleton (UnboundedOperator H)",
@@ -14451,7 +14451,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_SelfAdjointSubtype": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2534,
+      "line": 2544,
       "name": "subsingleton_SelfAdjointSubtype",
       "kind": "instance",
       "signature": "private instance subsingleton_SelfAdjointSubtype [Subsingleton H] : Subsingleton { A : UnboundedOperator H // A.IsSelfAdjoint }",
@@ -14459,7 +14459,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2541,
+      "line": 2551,
       "name": "subsingleton_UnitaryOp",
       "kind": "instance",
       "signature": "private instance subsingleton_UnitaryOp [Subsingleton H] : Subsingleton (UnitaryOp H)",
@@ -14467,7 +14467,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2553,
+      "line": 2563,
       "name": "subsingleton_StronglyContUnitaryGroup",
       "kind": "instance",
       "signature": "private instance subsingleton_StronglyContUnitaryGroup [Subsingleton H] : Subsingleton (StronglyContUnitaryGroup H)",
@@ -14475,7 +14475,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_unconditional_of_subsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2574,
+      "line": 2584,
       "name": "stones_theorem_unconditional_of_subsingleton",
       "kind": "theorem",
       "signature": "private theorem stones_theorem_unconditional_of_subsingleton [Subsingleton H] : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",
@@ -14483,7 +14483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2627,
+      "line": 2637,
       "name": "stones_theorem_unconditional",
       "kind": "theorem",
       "signature": "theorem stones_theorem_unconditional : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",
@@ -19627,7 +19627,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::polyEvalBound_pointwise": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5154,
+      "line": 5161,
       "name": "polyEvalBound_pointwise",
       "kind": "lemma",
       "signature": "lemma polyEvalBound_pointwise (n : \u2115) (M : \u211d) (hM : 0 \u2264 M) (p : MvPolynomial (Fin n) \u211d) (x : Fin n \u2192 \u211d) (hx : \u2200 i, |x i| \u2264 M) : |MvPolynomial.eval x p| \u2264 polyEvalBound n M p",
@@ -19635,7 +19635,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::polynomial_uniform_relu_approximable_via_yarotsky": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5215,
+      "line": 5222,
       "name": "polynomial_uniform_relu_approximable_via_yarotsky",
       "kind": "theorem",
       "signature": "theorem polynomial_uniform_relu_approximable_via_yarotsky (n : \u2115) (p : MvPolynomial (Fin n) \u211d) (M : \u211d) (hM : 0 < M) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (f : (Fin n \u2192 \u211d) \u2192 \u211d), \u2200 x : Fin n \u2192 \u211d, (\u2200 i, |x i| \u2264 M) \u2192 |f x - MvPolynomial.eval x p| \u2264 \u03b5",
@@ -19643,7 +19643,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::coordPolynomialFunction_value_level_approximable": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5442,
+      "line": 5449,
       "name": "coordPolynomialFunction_value_level_approximable",
       "kind": "theorem",
       "signature": "theorem coordPolynomialFunction_value_level_approximable (n k : \u2115) (g : Fin k \u2192 C((Fin n \u2192 \u211d), \u211d)) (hg : \u2200 i, g i \u2208 coordSubalgebra n) (M : \u211d) (hM : 0 < M) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)), \u2200 x : Fin n \u2192 \u211d, (\u2200 i, |x i| \u2264 M) \u2192 \u2200 i : Fin k, |f x i - (g i : (Fin n \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5",
@@ -19651,7 +19651,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::coordPolynomialFunction_uniform_relu_approximable_n1": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5491,
+      "line": 5498,
       "name": "coordPolynomialFunction_uniform_relu_approximable_n1",
       "kind": "theorem",
       "signature": "theorem coordPolynomialFunction_uniform_relu_approximable_n1 (k : \u2115) (g : Fin k \u2192 C((Fin 1 \u2192 \u211d), \u211d)) (_hg : \u2200 i, g i \u2208 coordSubalgebra 1) (K : Set (Fin 1 \u2192 \u211d)) (hK : IsCompact K) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin 1) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin k) (Fin m) \u211d) (b\u2082 : Fin k \u2192 \u211d), \u2200 x \u2208 K, \u2200 i : Fin k, |reluMLP W\u2081 b\u2081 W\u2082 b\u2082 x i - (g i : (Fin 1 \u2192 \u211d) \u2192 \u211d) x| \u2264 \u03b5",
@@ -19659,7 +19659,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::coordSubalgebra_dense_on_compact": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5571,
+      "line": 5578,
       "name": "coordSubalgebra_dense_on_compact",
       "kind": "theorem",
       "signature": "theorem coordSubalgebra_dense_on_compact (n : \u2115) (hn : 1 \u2264 n) (f : (Fin n \u2192 \u211d) \u2192 \u211d) (hf : Continuous f) (K : Set (Fin n \u2192 \u211d)) (hK : IsCompact K) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 g \u2208 coordSubalgebra n, \u2200 x \u2208 K, |(g : (Fin n \u2192 \u211d) \u2192 \u211d) x - f x| < \u03b5",
@@ -19667,7 +19667,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::multivariate_UAT_relu_mlp_certified": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5618,
+      "line": 5625,
       "name": "multivariate_UAT_relu_mlp_certified",
       "kind": "theorem",
       "signature": "theorem multivariate_UAT_relu_mlp_certified (n k : \u2115) (hn : 2 \u2264 n) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (hf : Continuous f) (K : Set (Fin n \u2192 \u211d)) (hK : IsCompact K) (_hK_nontrivial : K.Nontrivial) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5",
@@ -19675,7 +19675,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::universal_approximation_certified_unconditional": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5686,
+      "line": 5693,
       "name": "universal_approximation_certified_unconditional",
       "kind": "theorem",
       "signature": "theorem universal_approximation_certified_unconditional (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (_hf : Continuous f) (K : Set (Fin n \u2192 \u211d)) (_hK : IsCompact K) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5",
@@ -19683,7 +19683,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::neural_certified_gap_detection": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5898,
+      "line": 5905,
       "name": "neural_certified_gap_detection",
       "kind": "theorem",
       "signature": "theorem neural_certified_gap_detection (n : \u2115) (hn : 2 \u2264 n)",
@@ -19691,7 +19691,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::neural_extends_bf_gap_detector": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5934,
+      "line": 5941,
       "name": "neural_extends_bf_gap_detector",
       "kind": "theorem",
       "signature": "theorem neural_extends_bf_gap_detector (max_dim : \u2115) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :",
@@ -19699,7 +19699,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean::neural_output_computable_on_rationals": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5961,
+      "line": 5968,
       "name": "neural_output_computable_on_rationals",
       "kind": "theorem",
       "signature": "theorem neural_output_computable_on_rationals (n k hidden : \u2115) (W\u2081 : Matrix (Fin hidden) (Fin n) \u211a) (b\u2081 : Fin hidden \u2192 \u211a) (W\u2082 : Matrix (Fin k) (Fin hidden) \u211a) (b\u2082 : Fin k \u2192 \u211a) (x : Fin n \u2192 \u211a) :",
@@ -28579,7 +28579,7 @@
     },
     "PhysProof/Foundations/Probability/BornRuleFromBits.lean::born_probability_consistent_with_QM": {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 321,
+      "line": 331,
       "name": "born_probability_consistent_with_QM",
       "kind": "theorem",
       "signature": "theorem born_probability_consistent_with_QM (\u03c6 \u03c8 : H) (h\u03c6 : \u2016\u03c6\u2016 = 1) : bornProbability \u03c6 \u03c8 = \u2016@inner \u2102 _ _ \u03c6 \u03c8\u2016 ^ 2",
@@ -28587,7 +28587,7 @@
     },
     "PhysProof/Foundations/Probability/BornRuleFromBits.lean::solomonoff_bounds_born_probability": {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 340,
+      "line": 350,
       "name": "solomonoff_bounds_born_probability",
       "kind": "theorem",
       "signature": "theorem solomonoff_bounds_born_probability (U : PrefixFreeInterpreter) (n : \u2115) (amplitudes : Fin n \u2192 \u2102) (encode : Fin n \u2192 List UInt8) (\u03bc : ComputableMeasure U) (h_born : \u2200 i, \u03bc.prob (encode i) = Complex.normSq (amplitudes i)) : \u2200 i, 0 < Complex.normSq (amplitudes i) \u2192 0 < solomonoffPrior U (encode i)",
@@ -29915,7 +29915,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::envariance_equal_coefficients": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 899,
+      "line": 906,
       "name": "envariance_equal_coefficients",
       "kind": "theorem",
       "signature": "theorem envariance_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (h_coeff_inv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i, sd.coefficients (\u03c3 i) = sd.coefficients i) : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j",
@@ -29923,7 +29923,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::EnvarianceAxiom": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 916,
+      "line": 923,
       "name": "EnvarianceAxiom",
       "kind": "def",
       "signature": "def EnvarianceAxiom (d : \u2115) (prob : Fin d \u2192 \u211d) (sd : SchmidtDecomposition d H_S H_E) : Prop",
@@ -29931,7 +29931,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::born_rule_equal_coefficients": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 935,
+      "line": 942,
       "name": "born_rule_equal_coefficients",
       "kind": "theorem",
       "signature": "theorem born_rule_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) (heq : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j) : \u2200 i, prob i = 1 / d",
@@ -29939,7 +29939,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::FineGrainingAxiom": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 986,
+      "line": 993,
       "name": "FineGrainingAxiom",
       "kind": "def",
       "signature": "def FineGrainingAxiom (d : \u2115) (prob : Fin d \u2192 \u211d) (sd : SchmidtDecomposition d H_S H_E) : Prop",
@@ -29947,7 +29947,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::born_rule_from_envariance": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1015,
+      "line": 1022,
       "name": "born_rule_from_envariance",
       "kind": "theorem",
       "signature": "theorem born_rule_from_envariance {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd)",
@@ -29955,7 +29955,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::quantum_darwinism_implies_born_rule": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1058,
+      "line": 1065,
       "name": "quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "signature": "theorem quantum_darwinism_implies_born_rule {d : \u2115} (hd : 0 < d) (model : PureDecoherenceModel d H_S H_E) (sd : SchmidtDecomposition d H_S H_E) (hsd : \u2200 i, sd.coefficients i = \u2016model.amplitudes i\u2016) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) (hfine : FineGrainingAxiom d prob sd) :",
@@ -37459,7 +37459,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_translation_inner_product": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1713,
+      "line": 1720,
       "name": "cpt_translation_inner_product",
       "kind": "theorem",
       "signature": "theorem cpt_translation_inner_product {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v w : H) (hv : v \u2208 qft.commonDomain) (hw : w \u2208 qft.commonDomain) : @inner ",
@@ -37467,7 +37467,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_mass_expectation_invariant": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1744,
+      "line": 1751,
       "name": "cpt_mass_expectation_invariant",
       "kind": "theorem",
       "signature": "theorem cpt_mass_expectation_invariant {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v : H) (hv : v \u2208 qft.commonDomain) : @inner \u2102 H _ (\u0398.toFun v) (qft.poinca",
@@ -37475,7 +37475,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1789,
+      "line": 1796,
       "name": "cplear_mass_test_bound",
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
@@ -37483,7 +37483,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1792,
+      "line": 1799,
       "name": "cplear_mass_test_bound_pos",
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
@@ -37491,7 +37491,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1835,
+      "line": 1842,
       "name": "cpt_preserves_mass_gap",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the pending spectral-commutation proof -/ (_h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a",
@@ -37499,7 +37499,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_pvm_commutes": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1920,
+      "line": 1927,
       "name": "cpt_preserves_mass_gap_of_pvm_commutes",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- Stone-bridge output: \u0398 commutes with every spectral projection E(S) of the Hamiltonian P\u2080 on the common domain -/ (hcomm : \u2200 (S : Set \u211d) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun ((qft.spectralMeasureH.pvm.proj S).toC",
@@ -37507,7 +37507,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.toAntiunitaryInvolution": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1961,
+      "line": 1968,
       "name": "CPTOperator.toAntiunitaryInvolution",
       "kind": "def",
       "signature": "def CPTOperator.toAntiunitaryInvolution {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : AntiunitaryInvolution H where toFun",
@@ -37515,7 +37515,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_conjPVM_fixed": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1987,
+      "line": 1994,
       "name": "cpt_preserves_mass_gap_of_conjPVM_fixed",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- the Hamiltonian's PVM is fixed by antiunitary conjugation -/ (hfix : \u2200 S : Set \u211d, \u0398.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S) = qft.spectralMeasureH.pvm.proj S) /- CPT preserves the common ",
@@ -47875,7 +47875,7 @@
     },
     "PhysProof/Targets/NeuralVerification.lean::neural_yangmills_gap_bound": {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1233,
+      "line": 1241,
       "name": "neural_yangmills_gap_bound",
       "kind": "theorem",
       "signature": "theorem neural_yangmills_gap_bound {H_hilb : Type*} [NormedAddCommGroup H_hilb] [InnerProductSpace \u2102 H_hilb] [CompleteSpace H_hilb] (Ham : UnboundedOperator H_hilb) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa)",

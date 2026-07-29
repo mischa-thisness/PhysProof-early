@@ -290,6 +290,34 @@ def main():
     silent_axiom_disc = [n for n in sets["axiom_discharged_set"] if n not in sorry_db_names]
     silent_vacuous = [n for n in sets["vacuous_set"] if n not in sorry_db_names]
 
+    # s751 — per-entry vacuous detail, so consumers can distinguish a DISCLOSED
+    # tautology from an undisclosed one. The bucket has always had two very
+    # different inhabitants: an `exfalso` discharged from a false hypothesis
+    # (the fraud pattern the bucket exists to catch) and a definitional `rfl`
+    # that is tagged and carries an in-source honesty note (the framework
+    # working). meta-review.py's gate could not tell them apart and therefore
+    # demanded a count that is only reachable by deleting an honest disclosure.
+    DISCLOSURE_TAGS = {"tautological", "definitional-rfl", "tracked-tautology"}
+    _by_src = sets.get("vacuous_by_source") or {}
+    _exfalso_names = set(_by_src.get("exfalso", ()))
+    vacuous_detail = []
+    for entry in db.get("sorrys", []):
+        if entry.get("proof_kind") != "vacuous":
+            continue
+        vname = entry.get("decl_name") or entry.get("name", "?")
+        vtags = set(entry.get("tags") or [])
+        source = "exfalso" if vname in _exfalso_names else "tagged"
+        # An exfalso finding is never excused by a tag: the tag documents a
+        # tautology, not a discharge from a contradiction.
+        disclosed = source != "exfalso" and bool(vtags & DISCLOSURE_TAGS)
+        vacuous_detail.append({
+            "name": vname,
+            "source": source,
+            "disclosed": disclosed,
+            "disclosure_tags": sorted(vtags & DISCLOSURE_TAGS),
+        })
+    vacuous_undisclosed = [v["name"] for v in vacuous_detail if not v["disclosed"]]
+
     summary = {
         "generated": datetime.now(timezone.utc).isoformat(),
         "counts": counts,
@@ -304,6 +332,8 @@ def main():
         "headline_done": counts["genuine"] + counts["specified"] + counts["axiom_discharged"],
         "stale_excluded": counts["stale"],
         "duplicate_entries_skipped": duplicate_entries,
+        "vacuous_detail": vacuous_detail,
+        "vacuous_undisclosed": vacuous_undisclosed,
         "silent_findings": {
             "specified": len(silent_specified),
             "axiom_discharged": len(silent_axiom_disc),

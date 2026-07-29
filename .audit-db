@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T18:23:44.612583",
+  "generated": "2026-07-28T19:23:27.237490",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 341,
+    "files_audited": 342,
     "files_with_findings": 8,
-    "files_clean": 333,
+    "files_clean": 334,
     "integrity_avg": 96
   },
   "findings": [
@@ -299,6 +299,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "id": "bounded_transform_lift",
+      "label": "The bounded-transform lift (Stage 2)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -2494,7 +2503,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-27"
+      "auditDate": "2026-07-28"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2607,7 +2616,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-07-27"
+      "auditDate": "2026-07-28"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
