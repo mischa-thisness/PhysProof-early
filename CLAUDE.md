@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-29T01:11:26-06:00 -->
+<!-- Last updated: 2026-07-29T01:37:38-06:00 -->
 
 ## Current Project State
 
@@ -357,13 +357,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       761 sessions
+       762 sessions
 
 ### Next Priority
-1. **`monotone + bounded ⇒ convergent`, then Cauchy in `H`.** `tendsto_atTop_ciSup` on `n ↦ ∫ fₙ² dμ` (monotone by `integral_truncGram_sq_mono`, bounded by `integral_truncGram_sq_le`) gives convergence; the estimate then makes `(fₙ(B)x)` Cauchy via `Metric.cauchySeq_iff` or `cauchySeq_of_le_tendsto_0`. *Derived* — every ingredient is proved. Shape-only.
+1. **The identification `√S y = x`** — the last step. `√S ∘ fₙ(B) = (√(1−t²)·fₙ)(B)` by `cfcApply_mul`, and that symbol is a.e. eventually exactly `1` (`sqrt_mul_truncGram_eq_one`), so `√S vₙ → x`; continuity of `√S` then gives `√S y = x`. *Derived* — every ingredient is proved. Shape-only.
 
-2. **Then the limit and its identification.** *Derived*.
+2. **Then the converse, then the `↔`, then supersession** with the `assert_uses_axiom_matching` control pair. *Checked*.
 
-3. **Then the `↔`, and only then supersession**, with the `assert_uses_axiom_matching` control pair. *Checked*.
+3. **Re-read this plan against the finished pieces before executing it.** *Checked* — the habit, which returned negative once (s760) and positive four times.
 
 - …(truncated — see latest journal)

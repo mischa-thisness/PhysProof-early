@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:10:43.915128",
+  "generated": "2026-07-29T01:36:55.444600",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29323,6 +29323,105 @@
       "session": 761,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Running the falsifier and letting it change the plan.** It came back \"a dozen\", which is the answer that says the habit is worth having. Had it come back \"one or two\" the right move was to drop the ",
+      "session": 762,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`Metric.cauchySeq_iff'` rather than the two-index form.** Comparing every term to `s N` instead of to each other halves the bookkeeping, and the monotone structure makes `s N` the natural reference.",
+      "session": 762,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Metric.cauchySeq_iff'",
+        "s N",
+        "s N"
+      ]
+    },
+    {
+      "description": "**`nlinarith` closing the final step from `\u2016\u00b7\u2016 \u2265 0` and two inequalities.** The step `\u2016v\u2016\u00b2 \u2264 a \u2212 b < \u03b5\u00b2 \u21d2 \u2016v\u2016 < \u03b5` is exactly what `nlinarith` is for, given the nonnegativity hint.",
+      "session": 762,
+      "heading": "What worked",
+      "sorry_refs": [
+        "nlinarith",
+        "\u2016\u00b7\u2016 \u2265 0",
+        "\u2016v\u2016\u00b2 \u2264 a \u2212 b < \u03b5\u00b2 \u21d2 \u2016v\u2016 < \u03b5",
+        "nlinarith"
+      ]
+    },
+    {
+      "description": "**Both probes first try.** The vocabulary built over s757\u2013s761 is doing its job: `norm_sub_cfcApply_truncGram_sq_le`, `integral_truncGram_sq_mono` and `integral_truncGram_sq_le` slotted in without adj",
+      "session": 762,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_sub_cfcApply_truncGram_sq_le",
+        "integral_truncGram_sq_mono",
+        "integral_truncGram_sq_le"
+      ]
+    },
+    {
+      "description": "**`prune-stale-oleans.py --prune` in the same command, sixth session running.**",
+      "session": 762,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prune-stale-oleans.py --prune"
+      ]
+    },
+    {
+      "description": "**1. A FALSIFIER THAT CAN RETIRE THE RULE IS THE ONLY KIND WORTH WRITING.** Heartbeat 482's had two branches, and one of them ended the rule. It landed on the other, which is what makes \"audit wrapper",
+      "session": 762,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. `Metric.cauchySeq_iff'` SUITS MONOTONE-DRIVEN CAUCHY ARGUMENTS.** The one-index form (`\u2200 n \u2265 N, dist (s n) (s N) < \u03b5`) is exactly the shape a monotone bounded control sequence produces, because t",
+      "session": 762,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Metric.cauchySeq_iff'",
+        "\u2200 n \u2265 N, dist (s n) (s N) < \u03b5"
+      ]
+    },
+    {
+      "description": "**3. DOCUMENTING A FAMILY'S HOLES IS A CHEAPER FIX THAN FILLING THEM SPECULATIVELY.** Ten unused wrappers is debt; a list that says which are missing and that adding one is two lines converts an expen",
+      "session": 762,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. \"TWO LINES\" IS A CLAIM ABOUT THE PATTERN, NOT THE INSTANCE.** Both wrappers added today were two lines *after* reading the upstream signature, and both signatures differed from the family's shape",
+      "session": 762,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. `cfc_neg` takes `f` and `a` implicitly and needs no continuity",
+      "session": 762,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "cfc_neg",
+        "f",
+        "a"
+      ]
+    },
+    {
+      "description": "**2. `exists_lt_of_lt_ciSup` is the right entry point for \"pick a term near the",
+      "session": 762,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "exists_lt_of_lt_ciSup"
+      ]
+    },
+    {
+      "description": "**3. Sixth session of `--prune` in the same command as the `rm`, and it has",
+      "session": 762,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "--prune",
+        "rm"
+      ]
     }
   ],
   "successful_strategies": [
@@ -33341,6 +33440,16 @@
       "type": "discovery",
       "context": "loop_performance",
       "description": "COMPOSITION, NOT COST, WAS THE PERFORMANCE WALL. All three pieces of the Cauchy estimate compile well inside the default heartbeat budget SEPARATELY. Assembled into one calc block, the elaborator diverged at whnf \u2014 and stayed diverged at FOUR TIMES the budget, which is what says pathology rather tha"
+    },
+    {
+      "type": "strategy",
+      "context": "session_762",
+      "description": "session 762: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "Heartbeat 482's falsifier RUN, and it comes down on the 'complete the family' side. PVMBridge has 11 cfcApply wrappers (add congr const id mul one smul spectrum sub toClm zero). Mathlib's unital cfc family that a spectral development plausibly reaches for \u2014 neg, pow, sum, star, inv, nonneg, nonpos, "
     }
   ],
   "effectiveness": [
@@ -38567,10 +38676,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4002,
+    "journal_insights": 4014,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 45,
+    "activity_events": 47,
     "effectiveness_scored": 341
   },
   "by_module": {

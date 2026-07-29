@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T00:28:02.695011",
+  "generated": "2026-07-29T01:21:45.827325",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4193,6 +4193,78 @@
       "signature": "theorem truncGram_sq_mono {n m : \u2115} (hnm : n \u2264 m) (t : \u211d) : truncGram n t ^ 2 \u2264 truncGram m t ^ 2",
       "hash": "0b52a244c690fc03"
     },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integrable_truncGram_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 893,
+      "name": "integrable_truncGram_sq",
+      "kind": "theorem",
+      "signature": "theorem integrable_truncGram_sq (x : H) (n : \u2115) : MeasureTheory.Integrable (fun t => truncGram n t ^ 2) (RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "30cad62b8652d8c5"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_truncGram_sq_mono": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 904,
+      "name": "integral_truncGram_sq_mono",
+      "kind": "theorem",
+      "signature": "theorem integral_truncGram_sq_mono (x : H) {n m : \u2115} (hnm : n \u2264 m) : \u222b t, truncGram n t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x) \u2264 \u222b t, truncGram m t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "a7d0b2b8dc8ff702"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_one_diagMeasure": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 912,
+      "name": "integral_one_diagMeasure",
+      "kind": "theorem",
+      "signature": "theorem integral_one_diagMeasure (x : H) : \u222b _t, (1 : \u211d) \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x) = \u2016x\u2016 * \u2016x\u2016",
+      "hash": "8b9017d28037dbae"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_truncGram_sq_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 923,
+      "name": "integral_truncGram_sq_le",
+      "kind": "theorem",
+      "signature": "theorem integral_truncGram_sq_le (x : H) (n : \u2115) (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2) (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) : \u222b t, truncGram n t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x) \u2264 \u2016x\u2016 * \u2016x\u2016 + \u222b t, (fwdBoundedTransformFun t) ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "c88c9ee0fc3cbbb2"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::norm_cfcApply_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 985,
+      "name": "norm_cfcApply_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_cfcApply_sq (x : H) (g : \u211d \u2192 \u211d) (hg : Continuous g) : \u2016((boundedTransform T hsa).cfcApply g).toClm x\u2016 ^ 2 = \u222b t, (g t) ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "9f62cb81e087e679"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::cfcApply_truncGram_sub": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1005,
+      "name": "cfcApply_truncGram_sub",
+      "kind": "theorem",
+      "signature": "theorem cfcApply_truncGram_sub (x : H) (n m : \u2115) : ((boundedTransform T hsa).cfcApply (truncGram m)).toClm x - ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x = ((boundedTransform T hsa).cfcApply (fun t => truncGram m t - truncGram n t)).toClm x",
+      "hash": "c5bf230959757995"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::norm_sub_cfcApply_truncGram_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1015,
+      "name": "norm_sub_cfcApply_truncGram_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_sub_cfcApply_truncGram_sq (x : H) (n m : \u2115) : \u2016((boundedTransform T hsa).cfcApply (truncGram m)).toClm x - ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x\u2016 ^ 2 = \u222b t, (truncGram m t - truncGram n t) ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "2eda4f7d78846cc4"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_truncGram_sub_sq_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1025,
+      "name": "integral_truncGram_sub_sq_le",
+      "kind": "theorem",
+      "signature": "theorem integral_truncGram_sub_sq_le (x : H) {n m : \u2115} (hnm : n \u2264 m) : (\u222b t, (truncGram m t - truncGram n t) ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)) \u2264 (\u222b t, truncGram m t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)) - \u222b t, truncGram n t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "fc9eb3dc8e2b6afa"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::norm_sub_cfcApply_truncGram_sq_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1052,
+      "name": "norm_sub_cfcApply_truncGram_sq_le",
+      "kind": "theorem",
+      "signature": "theorem norm_sub_cfcApply_truncGram_sq_le (x : H) {n m : \u2115} (hnm : n \u2264 m) : \u2016((boundedTransform T hsa).cfcApply (truncGram m)).toClm x - ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x\u2016 ^ 2 \u2264 (\u222b t, truncGram m t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)) - \u222b t, truncGram n t ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "7616289b899340b9"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 218,
@@ -4273,9 +4345,17 @@
       "signature": "theorem cfcApply_add (f g : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) (hg : ContinuousOn g (spectrum \u211d T.toClm)) : (T.cfcApply (fun x => f x + g x)).toClm = (T.cfcApply f).toClm + (T.cfcApply g).toClm",
       "hash": "1f5a4b543d3b182c"
     },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::cfcApply_sub": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 359,
+      "name": "cfcApply_sub",
+      "kind": "theorem",
+      "signature": "theorem cfcApply_sub (f g : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) (hg : ContinuousOn g (spectrum \u211d T.toClm)) : (T.cfcApply (fun x => f x - g x)).toClm = (T.cfcApply f).toClm - (T.cfcApply g).toClm",
+      "hash": "11a6a90455b1a1cf"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::cfcApply_smul": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 355,
+      "line": 371,
       "name": "cfcApply_smul",
       "kind": "theorem",
       "signature": "theorem cfcApply_smul (r : \u211d) (f : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) : (T.cfcApply (fun x => r \u2022 f x)).toClm = r \u2022 (T.cfcApply f).toClm",
@@ -4283,7 +4363,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::cfcApply_congr": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 363,
+      "line": 379,
       "name": "cfcApply_congr",
       "kind": "theorem",
       "signature": "theorem cfcApply_congr {f g : \u211d \u2192 \u211d} (h : Set.EqOn f g (spectrum \u211d T.toClm)) : (T.cfcApply f).toClm = (T.cfcApply g).toClm",
@@ -4291,7 +4371,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::cfcApply_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 370,
+      "line": 386,
       "name": "cfcApply_zero",
       "kind": "theorem",
       "signature": "theorem cfcApply_zero : (T.cfcApply (fun _ => (0 : \u211d))).toClm = 0 := by simp only [cfcApply_toClm] exact cfc_const_zero \u211d T.toClm /",
@@ -4299,7 +4379,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::cfcApply_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 375,
+      "line": 391,
       "name": "cfcApply_one",
       "kind": "theorem",
       "signature": "theorem cfcApply_one : (T.cfcApply (fun _ => (1 : \u211d))).toClm = 1 := by simp only [cfcApply_toClm] exact cfc_one \u211d T.toClm T.isSelfAdjoint_toClm /",
@@ -4307,7 +4387,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::cfcApply_spectrum": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 387,
+      "line": 403,
       "name": "cfcApply_spectrum",
       "kind": "theorem",
       "signature": "theorem cfcApply_spectrum [Nontrivial H] (f : \u211d \u2192 \u211d) (hf : ContinuousOn f (spectrum \u211d T.toClm)) : spectrum \u211d (T.cfcApply f).toClm = f '' (spectrum \u211d T.toClm)",
@@ -4315,7 +4395,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::spectralPVM_exists": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 502,
+      "line": 518,
       "name": "spectralPVM_exists",
       "kind": "theorem",
       "signature": "private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) : \u2203 (E : ProjectionValuedMeasure H), \u2200 (x : H), Filter.Tendsto (fun n : \u2115 => (E.stepApprox (fun t : \u211d => (t : \u2102)) n) x) Filter.atTop (nhds (T.toClm x))",
@@ -4323,7 +4403,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::spectralPVM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 514,
+      "line": 530,
       "name": "spectralPVM",
       "kind": "def",
       "signature": "noncomputable def spectralPVM (T : BoundedSelfAdjoint H) : ProjectionValuedMeasure H",
@@ -4331,7 +4411,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::bounded_spectral_theorem": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 533,
+      "line": 549,
       "name": "bounded_spectral_theorem",
       "kind": "theorem",
       "signature": "theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) : \u2200 (x : H), Filter.Tendsto (fun n : \u2115 => ((spectralPVM T).stepApprox (fun t : \u211d => (t : \u2102)) n) x) Filter.atTop (nhds (T.toClm x))",
@@ -4339,7 +4419,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::selfAdjoint_imagUnit_in_resolventSet": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 551,
+      "line": 567,
       "name": "selfAdjoint_imagUnit_in_resolventSet",
       "kind": "theorem",
       "signature": "theorem selfAdjoint_imagUnit_in_resolventSet {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : Complex.I \u2208 T.resolventSet",
@@ -4347,7 +4427,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 574,
+      "line": 590,
       "name": "resolventAtI",
       "kind": "def",
       "signature": "noncomputable def resolventAtI (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4355,7 +4435,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::selfAdjoint_nonreal_in_resolventSet": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 583,
+      "line": 599,
       "name": "selfAdjoint_nonreal_in_resolventSet",
       "kind": "theorem",
       "signature": "theorem selfAdjoint_nonreal_in_resolventSet {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : \u2102} (hz : z.im \u2260 0) : z \u2208 T.resolventSet",
@@ -4363,7 +4443,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 590,
+      "line": 606,
       "name": "resolventAtNegI",
       "kind": "def",
       "signature": "noncomputable def resolventAtNegI (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4371,7 +4451,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 605,
+      "line": 621,
       "name": "resolventAtI_norm_le_one",
       "kind": "theorem",
       "signature": "theorem resolventAtI_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016resolventAtI T hsa\u2016 \u2264 1",
@@ -4379,7 +4459,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 642,
+      "line": 658,
       "name": "gramResolvent",
       "kind": "def",
       "signature": "noncomputable def gramResolvent (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4387,7 +4467,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 649,
+      "line": 665,
       "name": "gramResolvent_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem gramResolvent_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramResolvent T hsa)",
@@ -4395,7 +4475,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolventSA": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 656,
+      "line": 672,
       "name": "gramResolventSA",
       "kind": "def",
       "signature": "noncomputable def gramResolventSA (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
@@ -4403,7 +4483,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 670,
+      "line": 686,
       "name": "gramResolvent_norm_le_one",
       "kind": "theorem",
       "signature": "theorem gramResolvent_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016gramResolvent T hsa\u2016 \u2264 1",
@@ -4411,7 +4491,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_inner_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 685,
+      "line": 701,
       "name": "gramResolvent_inner_nonneg",
       "kind": "theorem",
       "signature": "theorem gramResolvent_inner_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : H) : 0 \u2264 RCLike.re (@inner \u2102 H _ x (gramResolvent T hsa x))",
@@ -4419,7 +4499,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::instPartialOrderCLM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 700,
+      "line": 716,
       "name": "instPartialOrderCLM",
       "kind": "instance",
       "signature": "noncomputable instance instPartialOrderCLM : PartialOrder (H \u2192L[\u2102] H)",
@@ -4427,7 +4507,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::instStarOrderedRingCLM": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 703,
+      "line": 719,
       "name": "instStarOrderedRingCLM",
       "kind": "instance",
       "signature": "noncomputable instance instStarOrderedRingCLM : StarOrderedRing (H \u2192L[\u2102] H)",
@@ -4435,7 +4515,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 713,
+      "line": 729,
       "name": "gramResolvent_nonneg",
       "kind": "theorem",
       "signature": "theorem gramResolvent_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 0 \u2264 gramResolvent T hsa",
@@ -4443,7 +4523,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 721,
+      "line": 737,
       "name": "resolventAtI_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem resolventAtI_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : resolventAtI T hsa y \u2208 (T.domain : Set H)",
@@ -4451,7 +4531,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_resolventAtI_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 736,
+      "line": 752,
       "name": "T_resolventAtI_eq",
       "kind": "theorem",
       "signature": "theorem T_resolventAtI_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8resolventAtI T hsa y, resolventAtI_maps_to_domain hsa y\u27e9 = y + Complex.I \u2022 resolventAtI T hsa y",
@@ -4459,7 +4539,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 772,
+      "line": 788,
       "name": "gramSqrt",
       "kind": "def",
       "signature": "noncomputable def gramSqrt (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4467,7 +4547,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_nonneg": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 777,
+      "line": 793,
       "name": "gramSqrt_nonneg",
       "kind": "theorem",
       "signature": "theorem gramSqrt_nonneg {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 0 \u2264 gramSqrt T hsa",
@@ -4475,7 +4555,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 782,
+      "line": 798,
       "name": "gramSqrt_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem gramSqrt_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramSqrt T hsa)",
@@ -4483,7 +4563,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_mul_self": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 787,
+      "line": 803,
       "name": "gramSqrt_mul_self",
       "kind": "theorem",
       "signature": "theorem gramSqrt_mul_self {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * gramSqrt T hsa = gramResolvent T hsa",
@@ -4491,7 +4571,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtNegI_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 798,
+      "line": 814,
       "name": "resolventAtNegI_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem resolventAtNegI_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : resolventAtNegI T hsa y \u2208 (T.domain : Set H)",
@@ -4499,7 +4579,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::star_resolventAtI_eq_resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 817,
+      "line": 833,
       "name": "star_resolventAtI_eq_resolventAtNegI",
       "kind": "theorem",
       "signature": "theorem star_resolventAtI_eq_resolventAtNegI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : star (resolventAtI T hsa) = resolventAtNegI T hsa",
@@ -4507,7 +4587,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 875,
+      "line": 891,
       "name": "gramResolvent_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramResolvent_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramResolvent T hsa y \u2208 (T.domain : Set H)",
@@ -4515,7 +4595,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_gramResolvent_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 889,
+      "line": 905,
       "name": "T_gramResolvent_eq",
       "kind": "theorem",
       "signature": "theorem T_gramResolvent_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y\u27e9 = resolventAtI T hsa y - Complex.I \u2022 gramResolvent T hsa y",
@@ -4523,7 +4603,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_pow_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 948,
+      "line": 964,
       "name": "gramResolvent_pow_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramResolvent_pow_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (n : \u2115) (hn : 0 < n) (y : H) : ((gramResolvent T hsa) ^ n) y \u2208 (T.domain : Set H)",
@@ -4531,7 +4611,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_comp_gramResolvent_clm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 964,
+      "line": 980,
       "name": "T_comp_gramResolvent_clm",
       "kind": "def",
       "signature": "noncomputable def T_comp_gramResolvent_clm (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4539,7 +4619,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_comp_gramResolvent_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 969,
+      "line": 985,
       "name": "T_comp_gramResolvent_eq",
       "kind": "theorem",
       "signature": "theorem T_comp_gramResolvent_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y\u27e9 = T_comp_gramResolvent_clm T hsa y",
@@ -4547,7 +4627,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_gramResolvent_pow_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 980,
+      "line": 996,
       "name": "T_gramResolvent_pow_eq",
       "kind": "theorem",
       "signature": "theorem T_gramResolvent_pow_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (n : \u2115) (hn : 0 < n) (y : H) : T.toFun \u27e8((gramResolvent T hsa) ^ n) y, gramResolvent_pow_maps_to_domain hsa n hn y\u27e9 = T_comp_gramResolvent_clm T hsa (((gramResolvent T hsa) ^ (n - 1)) y)",
@@ -4555,7 +4635,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::energy_identity": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1005,
+      "line": 1021,
       "name": "energy_identity",
       "kind": "theorem",
       "signature": "theorem energy_identity {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : \u2016T.toFun x\u2016 * \u2016T.toFun x\u2016 + \u2016(\u2191x : H)\u2016 * \u2016(\u2191x : H)\u2016 = \u2016T.shiftByScalar Complex.I x\u2016 * \u2016T.shiftByScalar Complex.I x\u2016",
@@ -4563,7 +4643,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_comm_resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1061,
+      "line": 1077,
       "name": "gramResolvent_comm_resolventAtI",
       "kind": "theorem",
       "signature": "theorem gramResolvent_comm_resolventAtI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramResolvent T hsa * resolventAtI T hsa = resolventAtI T hsa * gramResolvent T hsa",
@@ -4571,7 +4651,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_resolventAtI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1139,
+      "line": 1155,
       "name": "gramSqrt_comm_resolventAtI",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_resolventAtI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * resolventAtI T hsa = resolventAtI T hsa * gramSqrt T hsa",
@@ -4579,7 +4659,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_gramResolvent": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1155,
+      "line": 1171,
       "name": "gramSqrt_comm_gramResolvent",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_gramResolvent {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * gramResolvent T hsa = gramResolvent T hsa * gramSqrt T hsa",
@@ -4587,7 +4667,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_gramResolvent_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1170,
+      "line": 1186,
       "name": "gramSqrt_gramResolvent_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_gramResolvent_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramSqrt T hsa (gramResolvent T hsa y) \u2208 (T.domain : Set H)",
@@ -4595,7 +4675,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::T_resolventAtNegI_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1192,
+      "line": 1208,
       "name": "T_resolventAtNegI_eq",
       "kind": "theorem",
       "signature": "theorem T_resolventAtNegI_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : T.toFun \u27e8resolventAtNegI T hsa y, resolventAtNegI_maps_to_domain hsa y\u27e9 = y - Complex.I \u2022 resolventAtNegI T hsa y",
@@ -4603,7 +4683,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtNegI_left_inverse": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1217,
+      "line": 1233,
       "name": "resolventAtNegI_left_inverse",
       "kind": "theorem",
       "signature": "theorem resolventAtNegI_left_inverse {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : resolventAtNegI T hsa (T.shiftByScalar (-Complex.I) x) = (\u2191x : H)",
@@ -4611,7 +4691,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_left_inverse": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1236,
+      "line": 1252,
       "name": "resolventAtI_left_inverse",
       "kind": "theorem",
       "signature": "theorem resolventAtI_left_inverse {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : resolventAtI T hsa (T.shiftByScalar Complex.I x) = (\u2191x : H)",
@@ -4619,7 +4699,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_maps_domain_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1262,
+      "line": 1278,
       "name": "gramSqrt_maps_domain_to_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_maps_domain_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : gramSqrt T hsa (\u2191x : H) \u2208 (T.domain : Set H)",
@@ -4627,7 +4707,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_T_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1284,
+      "line": 1300,
       "name": "gramSqrt_comm_T_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_T_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.toFun \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_domain_to_domain hsa x\u27e9 = gramSqrt T hsa (T.toFun x)",
@@ -4635,7 +4715,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::shift_gramSqrt_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1321,
+      "line": 1337,
       "name": "shift_gramSqrt_domain",
       "kind": "theorem",
       "signature": "theorem shift_gramSqrt_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.shiftByScalar Complex.I \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_domain_to_domain hsa x\u27e9 = gramSqrt T hsa (T.shiftByScalar Complex.I x)",
@@ -4643,7 +4723,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_shift_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1335,
+      "line": 1351,
       "name": "gramResolvent_shift_eq",
       "kind": "theorem",
       "signature": "theorem gramResolvent_shift_eq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : gramResolvent T hsa (T.shiftByScalar Complex.I x) = resolventAtNegI T hsa (\u2191x : H)",
@@ -4651,7 +4731,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::inner_shift_resolventAtNegI": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1351,
+      "line": 1367,
       "name": "inner_shift_resolventAtNegI",
       "kind": "theorem",
       "signature": "theorem inner_shift_resolventAtNegI {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : @inner \u2102 H _ (T.shiftByScalar Complex.I x) (resolventAtNegI T hsa (\u2191x : H)) = ((\u2016(\u2191x : H)\u2016 : \u211d) * (\u2016(\u2191x : H)\u2016 : \u211d) : \u211d)",
@@ -4659,7 +4739,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::inner_gramSqrt_self": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1371,
+      "line": 1387,
       "name": "inner_gramSqrt_self",
       "kind": "theorem",
       "signature": "theorem inner_gramSqrt_self {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : @inner \u2102 H _ (gramSqrt T hsa w) (gramSqrt T hsa w) = @inner \u2102 H _ w (gramResolvent T hsa w)",
@@ -4667,7 +4747,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::norm_sq_energy_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1396,
+      "line": 1412,
       "name": "norm_sq_energy_on_domain",
       "kind": "theorem",
       "signature": "theorem norm_sq_energy_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (v : T.domain) : \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 * \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 + \u2016gramSqrt T hsa (\u2191v : H)\u2016 * \u2016gramSqrt T hsa (\u2191v : H)\u2016 = \u2016(\u2191v : H)\u2016 * \u2016(\u2191v : H)\u2016",
@@ -4675,7 +4755,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::norm_T_gramSqrt_le_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1425,
+      "line": 1441,
       "name": "norm_T_gramSqrt_le_on_domain",
       "kind": "theorem",
       "signature": "theorem norm_T_gramSqrt_le_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (v : T.domain) : \u2016T.toFun \u27e8gramSqrt T hsa (\u2191v : H), gramSqrt_maps_domain_to_domain hsa v\u27e9\u2016 \u2264 \u2016(\u2191v : H)\u2016",
@@ -4683,7 +4763,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_maps_to_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1462,
+      "line": 1478,
       "name": "gramSqrt_maps_to_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_maps_to_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : gramSqrt T hsa y \u2208 (T.domain : Set H)",
@@ -4691,7 +4771,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1571,
+      "line": 1587,
       "name": "boundedTransformClm",
       "kind": "def",
       "signature": "noncomputable def boundedTransformClm (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : H \u2192L[\u2102] H",
@@ -4699,7 +4779,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_comm_T_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1755,
+      "line": 1771,
       "name": "gramSqrt_comm_T_on_domain",
       "kind": "theorem",
       "signature": "theorem gramSqrt_comm_T_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.toFun \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_to_domain hsa (\u2191x)\u27e9 = gramSqrt T hsa (T.toFun x)",
@@ -4707,7 +4787,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::shift_gramSqrt_on_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1820,
+      "line": 1836,
       "name": "shift_gramSqrt_on_domain",
       "kind": "theorem",
       "signature": "theorem shift_gramSqrt_on_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : T.shiftByScalar Complex.I \u27e8gramSqrt T hsa (\u2191x : H), gramSqrt_maps_to_domain hsa (\u2191x)\u27e9 = gramSqrt T hsa (T.shiftByScalar Complex.I x)",
@@ -4715,7 +4795,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_isSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1837,
+      "line": 1853,
       "name": "boundedTransformClm_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_isSelfAdjoint {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (boundedTransformClm T hsa)",
@@ -4723,7 +4803,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransform": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1922,
+      "line": 1938,
       "name": "boundedTransform",
       "kind": "def",
       "signature": "noncomputable def boundedTransform (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
@@ -4731,7 +4811,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_apply": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1966,
+      "line": 1982,
       "name": "boundedTransformClm_apply",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_apply {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : boundedTransformClm T hsa y = T.toFun \u27e8gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y\u27e9",
@@ -4739,7 +4819,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::norm_sq_energy": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1977,
+      "line": 1993,
       "name": "norm_sq_energy",
       "kind": "theorem",
       "signature": "theorem norm_sq_energy {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H) : \u2016boundedTransformClm T hsa y\u2016 * \u2016boundedTransformClm T hsa y\u2016 + \u2016gramSqrt T hsa y\u2016 * \u2016gramSqrt T hsa y\u2016 = \u2016y\u2016 * \u2016y\u2016",
@@ -4747,7 +4827,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_norm_le_one": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2000,
+      "line": 2016,
       "name": "boundedTransformClm_norm_le_one",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_norm_le_one {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : \u2016boundedTransformClm T hsa\u2016 \u2264 1",
@@ -4755,7 +4835,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::abs_le_one_of_mem_spectrum_boundedTransform": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2010,
+      "line": 2026,
       "name": "abs_le_one_of_mem_spectrum_boundedTransform",
       "kind": "theorem",
       "signature": "theorem abs_le_one_of_mem_spectrum_boundedTransform [Nontrivial H] {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {t : \u211d} (ht : t \u2208 spectrum \u211d (boundedTransformClm T hsa)) : |t| \u2264 1",
@@ -4763,7 +4843,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramResolvent_injective": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2022,
+      "line": 2038,
       "name": "gramResolvent_injective",
       "kind": "theorem",
       "signature": "theorem gramResolvent_injective {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {y : H} (hy : gramResolvent T hsa y = 0) : y = 0",
@@ -4771,7 +4851,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::one_sub_boundedTransformClm_sq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2054,
+      "line": 2070,
       "name": "one_sub_boundedTransformClm_sq",
       "kind": "theorem",
       "signature": "theorem one_sub_boundedTransformClm_sq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : 1 - boundedTransformClm T hsa * boundedTransformClm T hsa = gramResolvent T hsa",
@@ -4779,7 +4859,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::one_sub_boundedTransformClm_sq_injective": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2103,
+      "line": 2119,
       "name": "one_sub_boundedTransformClm_sq_injective",
       "kind": "theorem",
       "signature": "theorem one_sub_boundedTransformClm_sq_injective {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {y : H} (hy : (1 - boundedTransformClm T hsa * boundedTransformClm T hsa) y = 0) : y = 0",
@@ -4787,7 +4867,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_eq_self_imp_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2112,
+      "line": 2128,
       "name": "boundedTransformClm_eq_self_imp_zero",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_eq_self_imp_zero {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {y : H} (hy : boundedTransformClm T hsa y = y) : y = 0",
@@ -4795,7 +4875,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_eq_neg_self_imp_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2120,
+      "line": 2136,
       "name": "boundedTransformClm_eq_neg_self_imp_zero",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_eq_neg_self_imp_zero {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {y : H} (hy : boundedTransformClm T hsa y = -y) : y = 0",
@@ -4803,7 +4883,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::domain_eq_top_of_notMem_spectrum": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2139,
+      "line": 2155,
       "name": "domain_eq_top_of_notMem_spectrum",
       "kind": "theorem",
       "signature": "theorem domain_eq_top_of_notMem_spectrum {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (h1 : (1 : \u211d) \u2209 spectrum \u211d (boundedTransformClm T hsa)) (h2 : (-1 : \u211d) \u2209 spectrum \u211d (boundedTransformClm T hsa)) : T.domain = \u22a4",
@@ -4811,7 +4891,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_eq_sqrt_one_sub_boundedTransform_sq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2180,
+      "line": 2196,
       "name": "gramSqrt_eq_sqrt_one_sub_boundedTransform_sq",
       "kind": "theorem",
       "signature": "theorem gramSqrt_eq_sqrt_one_sub_boundedTransform_sq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa = CFC.sqrt (1 - boundedTransformClm T hsa * boundedTransformClm T hsa)",
@@ -4819,7 +4899,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_eq_cfc_sqrt_one_sub_sq": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2197,
+      "line": 2213,
       "name": "gramSqrt_eq_cfc_sqrt_one_sub_sq",
       "kind": "theorem",
       "signature": "theorem gramSqrt_eq_cfc_sqrt_one_sub_sq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa = cfc (R",
@@ -4827,7 +4907,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_eq_cfcApply": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2224,
+      "line": 2240,
       "name": "gramSqrt_eq_cfcApply",
       "kind": "theorem",
       "signature": "theorem gramSqrt_eq_cfcApply {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : ((boundedTransform T hsa).cfcApply (fun t => Real.sqrt (1 - t * t))).toClm = gramSqrt T hsa",
@@ -4835,7 +4915,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_gramSqrt": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2247,
+      "line": 2263,
       "name": "boundedTransformClm_gramSqrt",
       "kind": "theorem",
       "signature": "theorem boundedTransformClm_gramSqrt {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : boundedTransformClm T hsa (gramSqrt T hsa w) = T.toFun \u27e8gramResolvent T hsa w, gramResolvent_maps_to_domain hsa w\u27e9",
@@ -4843,7 +4923,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_eq_boundedTransform_gramSqrt": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2261,
+      "line": 2277,
       "name": "resolventAtI_eq_boundedTransform_gramSqrt",
       "kind": "theorem",
       "signature": "theorem resolventAtI_eq_boundedTransform_gramSqrt {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : resolventAtI T hsa w = boundedTransformClm T hsa (gramSqrt T hsa w) + Complex.I \u2022 gramResolvent T hsa w",
@@ -4851,7 +4931,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::commute_gramSqrt_boundedTransformClm": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2271,
+      "line": 2287,
       "name": "commute_gramSqrt_boundedTransformClm",
       "kind": "theorem",
       "signature": "theorem commute_gramSqrt_boundedTransformClm {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * boundedTransformClm T hsa = boundedTransformClm T hsa * gramSqrt T hsa",
@@ -4859,7 +4939,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::mem_range_gramSqrt_of_mem_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2280,
+      "line": 2296,
       "name": "mem_range_gramSqrt_of_mem_domain",
       "kind": "theorem",
       "signature": "theorem mem_range_gramSqrt_of_mem_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : \u2203 y : H, gramSqrt T hsa y = (\u2191x : H)",
@@ -4867,7 +4947,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::range_gramSqrt_eq_domain": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2299,
+      "line": 2315,
       "name": "range_gramSqrt_eq_domain",
       "kind": "theorem",
       "signature": "theorem range_gramSqrt_eq_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : Set.range (gramSqrt T hsa) = (T.domain : Set H)",
@@ -4875,7 +4955,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::one_or_neg_one_mem_spectrum_of_domain_ne_top": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2311,
+      "line": 2327,
       "name": "one_or_neg_one_mem_spectrum_of_domain_ne_top",
       "kind": "theorem",
       "signature": "theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (hdom : T.domain \u2260 \u22a4) : (1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa) \u2228 (-1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa)",
