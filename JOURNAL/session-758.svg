@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 758: a bounded monotone sequence of norms cannot wander — the gap between any two terms is bounded by the progress between them">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 360, 17, "Session 758 - the sequence cannot wander")
+    (26,  48, 540, 11, "a bounded monotone sequence of NORMS is a Cauchy sequence of VECTORS")
+    (60,  86, 150, 11, "||f_n(B)x||^2 = int f_n^2")
+    (60, 104, 130, 10, "the isometry, 5th run")
+    (612, 86, 190, 11, "gap^2 <= progress")
+    (612,104, 200, 10, "(a-b)^2 <= a^2 - b^2 for 0<=b<=a")
+    (330,206, 240, 10, "monotone and bounded, so it settles")
+    (26, 252, 470, 12, "and ClampedIntegral.lean (s731) had already made this move")
+    (26, 270, 570, 10, "different family, same inequality, nothing pointing between them - 3rd time this arc")
+    (26, 294, 600, 10, "two steps left on the converse: lintegral monotone convergence, then the limit")
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg758" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1120"/>
+      <stop offset="1" stop-color="#161d32"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg758)"/>
+
+  <text x="26" y="30" fill="#eaf2ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 758 · the sequence cannot wander</text>
+  <text x="26" y="48" fill="#8ca3c5" font-family="Georgia,serif" font-size="11">a bounded monotone sequence of NORMS is a Cauchy sequence of VECTORS — one line of school algebra</text>
+
+  <text x="60" y="86" fill="#2fd6b0" font-family="Georgia,serif" font-size="11">‖fₙ(B)x‖² = ∫ fₙ²</text>
+  <text x="60" y="104" fill="#6f86a8" font-family="Georgia,serif" font-size="10">the isometry — fifth run of the same step</text>
+
+  <text x="612" y="86" fill="#ffd166" font-family="Georgia,serif" font-size="11">gap²  ≤  progress</text>
+  <text x="612" y="104" fill="#6f86a8" font-family="Georgia,serif" font-size="10">(a − b)² ≤ a² − b²  for 0 ≤ b ≤ a</text>
+
+  <!-- a monotone staircase converging to a ceiling -->
+  <line x1="60" y1="196" x2="840" y2="196" stroke="#41527a" stroke-width="1.2"/>
+  <line x1="60" y1="128" x2="840" y2="128" stroke="#ffd166" stroke-width="1.3" stroke-dasharray="6 5"/>
+  <g fill="#2fd6b0">
+    <rect x="96"  y="178" width="34" height="18"/>
+    <rect x="152" y="164" width="34" height="32"/>
+    <rect x="208" y="154" width="34" height="42"/>
+    <rect x="264" y="147" width="34" height="49"/>
+    <rect x="320" y="142" width="34" height="54"/>
+    <rect x="376" y="138" width="34" height="58"/>
+    <rect x="432" y="135" width="34" height="61"/>
+    <rect x="488" y="133" width="34" height="63"/>
+    <rect x="544" y="132" width="34" height="64"/>
+    <rect x="600" y="131" width="34" height="65"/>
+    <rect x="656" y="130" width="34" height="66"/>
+    <rect x="712" y="130" width="34" height="66"/>
+    <rect x="768" y="129" width="34" height="67"/>
+  </g>
+  <!-- the shrinking gaps, marked -->
+  <g stroke="#ff9d6e" stroke-width="1.6">
+    <line x1="134" y1="171" x2="148" y2="171"/>
+    <line x1="190" y1="159" x2="204" y2="159"/>
+    <line x1="246" y1="150" x2="260" y2="150"/>
+    <line x1="302" y1="144" x2="316" y2="144"/>
+  </g>
+  <text x="330" y="206" fill="#9fb6d8" font-family="Georgia,serif" font-size="10">each step at least as good as the last, and the total rise is bounded — so it settles</text>
+
+  <!-- metrics band -->
+  <text x="26" y="252" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">and ClampedIntegral.lean (s731) had already made this move</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">different truncation family, same inequality, nothing pointing between them — third time this arc</text>
+
+  <!-- attribution band -->
+  <text x="26" y="294" fill="#6f86a8" font-family="Georgia,serif" font-size="10">two steps left on the converse: the lintegral monotone-convergence passage, then the limit identification</text>
+</svg>
