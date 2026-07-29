@@ -2169,6 +2169,21 @@ theorem domain_eq_top_of_notMem_spectrum {T : UnboundedOperator H}
   have hmem := gramResolvent_maps_to_domain hsa ((↑u⁻¹ : H →L[ℂ] H) y)
   rwa [hy] at hmem
 
+/-- **`√S` is a bounded continuous function of `B`**: `(I+T²)^{-1/2} =
+√(I − B²)`, the square root taken in the CFC of the *bounded* operator `B`.
+
+Immediate from the operator identity, and worth stating because it corrects a
+natural mis-pricing (recorded s752). Kaufman's inversion `T = B(I − B²)^{-1/2}`
+reads as though it needed a functional calculus for an unbounded inverse. It
+does not: `I − B²` is bounded, its square root is `gramSqrt`, and the object
+that is unbounded is the *quotient*, not either factor. -/
+theorem gramSqrt_eq_sqrt_one_sub_boundedTransform_sq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramSqrt T hsa
+      = CFC.sqrt (1 - boundedTransformClm T hsa * boundedTransformClm T hsa) := by
+  rw [one_sub_boundedTransformClm_sq hsa]
+  rfl
+
 /-- The contrapositive, stated for the reader who wants it in the direction
 the counterexample runs: a proper domain puts an endpoint in the spectrum. -/
 theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H}
@@ -2249,6 +2264,7 @@ assert_no_sorry one_sub_boundedTransformClm_sq_injective
 assert_no_sorry boundedTransformClm_eq_self_imp_zero
 assert_no_sorry boundedTransformClm_eq_neg_self_imp_zero
 assert_no_sorry domain_eq_top_of_notMem_spectrum
+assert_no_sorry gramSqrt_eq_sqrt_one_sub_boundedTransform_sq
 assert_no_sorry one_or_neg_one_mem_spectrum_of_domain_ne_top
 -- s647: guard enabled — bounded_spectral_theorem has been axiom-backed (not
 -- sorry-backed) since s239; the old "transitive sorry" skip reason was stale.
