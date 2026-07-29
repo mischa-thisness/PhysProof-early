@@ -65,9 +65,17 @@ be everywhere defined), while they are never eigenvalues
 (`PVMBridge.one_sub_boundedTransformClm_sq_injective`). The hygiene runs
 through the point spectrum.
 
-What is NOT here: the scalar change of variables, and the energy identity
-`x ∈ D(T) ↔ ∫ λ² dμ_x < ∞`. Until those land this module constructs the lift
-but does not yet claim it represents `T`.
+**State (session 754).** §4 adds the scalar change of variables, §5 the
+density law `dμ^B_{√S x} = (1 − t²)·dμ^B_x` (upgraded to a `withDensity`
+measure identity, so it holds for every measurable symbol), and §6 the
+**energy identity** `∫ λ² dμ^T_x = ‖Tx‖²` — the content of
+`constructSpectralPVM_domain_scalarMeasure_axiom`, proved at its honest home.
+
+What is NOT here, and the module does not pretend otherwise: the energy
+identity is proved for `x ∈ range gramSqrt`, which is contained in `D(T)` but
+not known to exhaust it. The `↔` form `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` needs
+`D(T) = ran((I+T²)^{-1/2})` (Schmüdgen §5.2) and stays open. Until it lands,
+this module represents `T` on a dense subspace of its domain and says so.
 -/
 
 /- PLAIN
@@ -497,6 +505,86 @@ theorem integral_diagMeasure_gramSqrt (x : H) {g : ℝ → ℝ} (hg : Measurable
       (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]
   simp only [NNReal.smul_def, smul_eq_mul]
 
+/-! ### §6 — The energy identity, on `range gramSqrt` (s754)
+
+`‖Tx‖² = ∫ λ² dμ^T_x`. This is the content of
+`constructSpectralPVM_domain_scalarMeasure_axiom`, proved at its honest home,
+and it is what makes the lift a *quantitative* statement about `T` rather than
+a construction that merely exists.
+
+**Scope, stated rather than implied.** It is proved here for
+`x ∈ range gramSqrt`. That range is contained in `D(T)`
+(`gramSqrt_maps_to_domain`), so every `x` covered is genuinely a domain
+element; the reverse inclusion `D(T) ⊆ range gramSqrt` — Schmüdgen §5.2's
+`D(T) = ran((I+T²)^{-1/2})` — is **not** proved, so the `↔` form
+`x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` remains open. Naming that is the point: the
+identity below is true as stated and weaker than the axiom it is heading for.
+
+Five links, every one landed in the four sessions before this line:
+
+1. `integral_scalarPVMMeasureB_lift` (s752) — change of variables into the
+   bounded picture;
+2. `RMKSpectral.scalarPVMMeasureB_spectralBorelPVM` (s754) — the Born-rule
+   measure of the lift *is* the Riesz–Markov diagonal measure;
+3. `integral_diagMeasure_gramSqrt` (s754) — the density law, at unbounded
+   symbol grade via `withDensity`;
+4. `scalarPVMMeasureB_junk_eq_zero` (s751) — the junk set is null, which is
+   what makes the cancellation `(1 − t²)·t²/(1 − t²) = t²` legal a.e.;
+5. `RMKSpectral.norm_T_sq_eq_integral` (s746) — the bounded integral is the
+   bounded norm. -/
+
+/-- **The energy identity on the range of `√S`**, in `B`-form. -/
+theorem energy_identity_on_range (y : H) :
+    ∫ lam, lam ^ 2 ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (gramSqrt T hsa y))
+      = ‖boundedTransformClm T hsa y‖ ^ 2 := by
+  set B := boundedTransform T hsa with hBdef
+  rw [integral_scalarPVMMeasureB_lift T hsa _ (by fun_prop),
+    RMKSpectral.scalarPVMMeasureB_spectralBorelPVM,
+    integral_diagMeasure_gramSqrt T hsa y
+      (g := fun t => (fwdBoundedTransformFun t) ^ 2)
+      (measurable_fwdBoundedTransformFun.pow_const 2)]
+  have hjunk : RMKSpectral.diagMeasure B y {t : ℝ | 1 ≤ |t|} = 0 := by
+    rw [← RMKSpectral.scalarPVMMeasureB_spectralBorelPVM]
+    exact scalarPVMMeasureB_junk_eq_zero T hsa y
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B y), |t| < 1 := by
+    rw [MeasureTheory.ae_iff]
+    have hset : {t : ℝ | ¬ |t| < 1} = {t : ℝ | 1 ≤ |t|} := by ext t; simp [not_lt]
+    rw [hset]; exact hjunk
+  have hcong : ∫ t, (Real.toNNReal (1 - t * t) : ℝ) * (fwdBoundedTransformFun t) ^ 2
+        ∂(RMKSpectral.diagMeasure B y)
+      = ∫ t, t ^ 2 ∂(RMKSpectral.diagMeasure B y) := by
+    refine MeasureTheory.integral_congr_ae ?_
+    filter_upwards [hae] with t ht
+    have hpos : (0 : ℝ) < 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+    rw [Real.coe_toNNReal _ (by nlinarith), fwdBoundedTransformFun,
+      div_pow, Real.sq_sqrt hpos.le]
+    field_simp
+  rw [hcong, sq]
+  have hnorm : ‖(boundedTransformClm T hsa) y‖ * ‖(boundedTransformClm T hsa) y‖
+      = ∫ t, ((ContinuousMap.id ℝ * ContinuousMap.id ℝ) • RMKSpectral.cutoff B) t
+          ∂(RMKSpectral.diagMeasure B y) := RMKSpectral.norm_T_sq_eq_integral B y
+  rw [hnorm]
+  refine MeasureTheory.integral_congr_ae ?_
+  have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B y), t ∈ spectrum ℝ B.toClm := by
+    rw [MeasureTheory.ae_iff]
+    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B y
+  filter_upwards [haesp] with t ht
+  have hcut : RMKSpectral.cutoff B t = 1 := RMKSpectral.cutoff_eqOn_spectrum B t ht
+  have hval : ((ContinuousMap.id ℝ * ContinuousMap.id ℝ) • RMKSpectral.cutoff B) t
+      = (t * t) * RMKSpectral.cutoff B t := rfl
+  rw [hval, hcut]
+  ring
+
+/-- **The energy identity, in `T`-form**: `∫ λ² dμ^T_x = ‖Tx‖²` for
+`x = √S y`. Same theorem, with `B y` unfolded to `T(√S y)` — the shape the
+axiom being superseded is stated in. -/
+theorem energy_identity_on_range_T (y : H) :
+    ∫ lam, lam ^ 2 ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (gramSqrt T hsa y))
+      = ‖T.toFun ⟨gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y⟩‖ ^ 2 := by
+  rw [energy_identity_on_range T hsa y, boundedTransformClm_apply hsa y]
+
 end Density
 
 end Junk
@@ -564,3 +652,7 @@ assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj_eq
 assert_no_sorry PhysProof.BoundedTransformLift.diagMeasure_gramSqrt
 assert_no_sorry PhysProof.BoundedTransformLift.diagMeasure_gramSqrt_withDensity
 assert_no_sorry PhysProof.BoundedTransformLift.integral_diagMeasure_gramSqrt
+
+-- §6 — the energy identity on range(gramSqrt) (s754).
+assert_no_sorry PhysProof.BoundedTransformLift.energy_identity_on_range
+assert_no_sorry PhysProof.BoundedTransformLift.energy_identity_on_range_T
