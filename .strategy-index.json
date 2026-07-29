@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T22:39:38.765498",
+  "generated": "2026-07-28T23:20:11.530762",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28738,6 +28738,108 @@
       "session": 755,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Checkpoint-first on the dead cycle, before touching anything.** HEAD, origin, loop state, journal-stub presence and briefing mtime \u2014 five checks, two minutes, and they said exactly which step to re-",
+      "session": 756,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Running the falsifier even though I expected it to confirm.** An experiment whose falsifier never runs is an assertion with extra steps. It took twenty minutes and produced three findings and a prop",
+      "session": 756,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Auditing the detector before recording its number, for the second consecutive new detector.** 151 \u2192 46 \u2192 3. Recording 151 would have been worse than recording nothing, because it would have looked l",
+      "session": 756,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Classifying the 43 non-findings instead of discarding them.** Naming the two by-design classes \u2014 `TestablePrediction` pairs like `solarLuminosity_W` / `solar_luminosity_measurement` and `sunBekenste",
+      "session": 756,
+      "heading": "What worked",
+      "sorry_refs": [
+        "TestablePrediction",
+        "solarLuminosity_W",
+        "solar_luminosity_measurement",
+        "sunBekensteinCapacity_bits",
+        "sun_bekenstein_capacity_measurement",
+        "creationComponent",
+        "annihilationComponent",
+        "creationH",
+        "fermionicCreationH",
+        "DensityOperator.traceLeft",
+        "DensityOperator.traceRight",
+        "3"
+      ]
+    },
+    {
+      "description": "**Reporting the liveness-probe bug rather than quietly fixing my command.** It cost fifteen minutes of a wrong belief about the system's state, and it is the kind of error that produces confidently wr",
+      "session": 756,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. A LIVENESS PROBE THAT MATCHES ITS OWN COMMAND LINE ALWAYS REPORTS ALIVE.** `pgrep -f PATTERN` scans full command lines, including the shell executing the pgrep, which contains PATTERN. Any check ",
+      "session": 756,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "pgrep -f PATTERN",
+        "ps -eo args | grep \"[b]ash script\""
+      ]
+    },
+    {
+      "description": "**2. DUPLICATION SURVIVES EXACTLY WHERE THE IMPORT GRAPH IS DISCONNECTED.** The mechanism is not carelessness; it is that a proof can only notice two names for one object if some module sees both. So ",
+      "session": 756,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**3. CLASSIFY THE NON-FINDINGS OR THE FINDING IS NOT A NUMBER.** 46 candidates with 3 real ones is a measurement. 46 candidates is a pile. The two by-design classes (Validation-Measurement pairs, dual",
+      "session": 756,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. AN EXPERIMENT'S FALSIFIER IS WORK, AND SCHEDULING IT IS NOT RUNNING IT.** This one was written down in two consecutive journals and skipped twice in favour of proof work that felt more load-beari",
+      "session": 756,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. `abbrev` makes two type spellings transparently equal and two",
+      "session": 756,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "abbrev"
+      ]
+    },
+    {
+      "description": "*definitions* over them still distinct.** `EuclideanSpace4` and",
+      "session": 756,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "EuclideanSpace4"
+      ]
+    },
+    {
+      "description": "**2. `start-session.sh` derives `SESSION_NUM` from `ls -1 JOURNAL/session-*.md`",
+      "session": 756,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "start-session.sh",
+        "SESSION_NUM",
+        "ls -1 JOURNAL/session-*.md"
+      ]
+    },
+    {
+      "description": "**3. A close-out guard that blocks on stale build artifacts is load-bearing,",
+      "session": 756,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -32691,6 +32793,21 @@
       "type": "pattern",
       "context": "spectral_general_case_stage2",
       "description": "Reusable: A UNIMODULAR SYMBOL MEANS THE OPERATOR IS IN THE BOUNDED ALGEBRA, WHATEVER ITS FORMULA LOOKS LIKE. (I+T^2)^{1/2}(T-i)^{-1} reads as unbounded-over-unbounded and is an isometry \u2014 modulus of its symbol is 1 at every lambda. Third time this arc that an operator's SHAPE lied about its boundedn"
+    },
+    {
+      "type": "strategy",
+      "context": "session_756",
+      "description": "session 756: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "two_name_sweep",
+      "description": "pexp-754-02's own falsifier RUN, and it does not falsify. The sweep finds 3 more genuine two-names-one-object pairs, none with a bridge theorem. Sharpest: positiveTimeHalfSpace (ReflectionPositivity.lean) and positiveHalfSpace (OsterwalderSchrader.lean) are the SAME SET \u2014 {x : EuclideanSpace R (Fin "
+    },
+    {
+      "type": "discovery",
+      "context": "two_name_sweep",
+      "description": "And the detector audited itself first, per pexp-751-01. v1 reported 151 pairs and the top 25 were ALL sibling families \u2014 because I stripped code spans and digits, which is exactly where siblings differ: W-one vs W-two, f(7) vs f(4), SU(2) vs SO(3). Keeping them, plus dropping name-stem matches and s"
     }
   ],
   "effectiveness": [
@@ -37917,10 +38034,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3928,
+    "journal_insights": 3941,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 32,
+    "activity_events": 35,
     "effectiveness_scored": 341
   },
   "by_module": {

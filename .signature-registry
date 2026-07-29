@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T21:40:16.952374",
+  "generated": "2026-07-28T23:01:56.356839",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3875,7 +3875,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::measurable_fwdBoundedTransformFun": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 117,
+      "line": 132,
       "name": "measurable_fwdBoundedTransformFun",
       "kind": "theorem",
       "signature": "theorem measurable_fwdBoundedTransformFun : Measurable (fwdBoundedTransformFun : \u211d \u2192 \u211d)",
@@ -3883,7 +3883,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::surjective_fwdBoundedTransformFun": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 129,
+      "line": 144,
       "name": "surjective_fwdBoundedTransformFun",
       "kind": "theorem",
       "signature": "theorem surjective_fwdBoundedTransformFun : Function.Surjective (fwdBoundedTransformFun : \u211d \u2192 \u211d)",
@@ -3891,7 +3891,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::preimage_nonempty": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 135,
+      "line": 150,
       "name": "preimage_nonempty",
       "kind": "theorem",
       "signature": "theorem preimage_nonempty {S : Set \u211d} (hS : S.Nonempty) : (fwdBoundedTransformFun \u207b\u00b9' S).Nonempty",
@@ -3899,7 +3899,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 149,
+      "line": 164,
       "name": "spectralBorelPVMUnbounded",
       "kind": "def",
       "signature": "def spectralBorelPVMUnbounded (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : BorelPVM H",
@@ -3907,7 +3907,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded_proj": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 155,
+      "line": 170,
       "name": "spectralBorelPVMUnbounded_proj",
       "kind": "theorem",
       "signature": "theorem spectralBorelPVMUnbounded_proj (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (S : Set \u211d) (hS : MeasurableSet S) : ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm = RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun \u207b\u00b9' S)",
@@ -3915,7 +3915,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded_proj_eq_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 163,
+      "line": 178,
       "name": "spectralBorelPVMUnbounded_proj_eq_zero",
       "kind": "theorem",
       "signature": "theorem spectralBorelPVMUnbounded_proj_eq_zero (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] {S : Set \u211d} (hS : MeasurableSet S) (h : Disjoint (fwdBoundedTransformFun \u207b\u00b9' S) (spectrum \u211d (boundedTransform T hsa).toClm)) : ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm = 0",
@@ -3923,7 +3923,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::measurableSet_one_le_abs": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 202,
+      "line": 217,
       "name": "measurableSet_one_le_abs",
       "kind": "theorem",
       "signature": "theorem measurableSet_one_le_abs : MeasurableSet {t : \u211d | 1 \u2264 |t|} := measurableSet_le measurable_const measurable_norm theorem measurableSet_one_lt_abs : MeasurableSet {t : \u211d | 1 < |t|}",
@@ -3931,7 +3931,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::measurableSet_one_lt_abs": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 205,
+      "line": 220,
       "name": "measurableSet_one_lt_abs",
       "kind": "theorem",
       "signature": "theorem measurableSet_one_lt_abs : MeasurableSet {t : \u211d | 1 < |t|} := measurableSet_lt measurable_const measurable_norm theorem measurableSet_abs_lt_one : MeasurableSet {t : \u211d | |t| < 1}",
@@ -3939,7 +3939,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::measurableSet_abs_lt_one": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 208,
+      "line": 223,
       "name": "measurableSet_abs_lt_one",
       "kind": "theorem",
       "signature": "theorem measurableSet_abs_lt_one : MeasurableSet {t : \u211d | |t| < 1} := measurableSet_lt measurable_norm measurable_const /",
@@ -3947,7 +3947,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::specProj_one_lt_abs_eq_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 212,
+      "line": 227,
       "name": "specProj_one_lt_abs_eq_zero",
       "kind": "theorem",
       "signature": "theorem specProj_one_lt_abs_eq_zero : RMKSpectral.specProj (boundedTransform T hsa) {t : \u211d | 1 < |t|} = 0",
@@ -3955,7 +3955,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::specProj_one_eq_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 223,
+      "line": 238,
       "name": "specProj_one_eq_zero",
       "kind": "theorem",
       "signature": "theorem specProj_one_eq_zero : RMKSpectral.specProj (boundedTransform T hsa) ({1} : Set \u211d) = 0",
@@ -3963,7 +3963,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::specProj_neg_one_eq_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 230,
+      "line": 245,
       "name": "specProj_neg_one_eq_zero",
       "kind": "theorem",
       "signature": "theorem specProj_neg_one_eq_zero : RMKSpectral.specProj (boundedTransform T hsa) ({-1} : Set \u211d) = 0",
@@ -3971,7 +3971,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::specProj_junk_eq_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 241,
+      "line": 256,
       "name": "specProj_junk_eq_zero",
       "kind": "theorem",
       "signature": "theorem specProj_junk_eq_zero : RMKSpectral.specProj (boundedTransform T hsa) {t : \u211d | 1 \u2264 |t|} = 0",
@@ -3979,7 +3979,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::specProj_preimage_eq_restrict": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 280,
+      "line": 295,
       "name": "specProj_preimage_eq_restrict",
       "kind": "theorem",
       "signature": "theorem specProj_preimage_eq_restrict {S : Set \u211d} (hS : MeasurableSet S) : RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun \u207b\u00b9' S) = RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun \u207b\u00b9' S \u2229 {t : \u211d | |t| < 1})",
@@ -3987,7 +3987,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectralBorelPVMUnbounded_proj_eq_restrict": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 314,
+      "line": 329,
       "name": "spectralBorelPVMUnbounded_proj_eq_restrict",
       "kind": "theorem",
       "signature": "theorem spectralBorelPVMUnbounded_proj_eq_restrict {S : Set \u211d} (hS : MeasurableSet S) : ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm = RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun \u207b\u00b9' S \u2229 {t : \u211d | |t| < 1})",
@@ -3995,7 +3995,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::scalarPVMMeasureB_junk_eq_zero": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 337,
+      "line": 352,
       "name": "scalarPVMMeasureB_junk_eq_zero",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_junk_eq_zero (x : H) : BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x {t : \u211d | 1 \u2264 |t|} = 0",
@@ -4003,7 +4003,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::scalarPVMMeasureB_spectralBorelPVMUnbounded": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 347,
+      "line": 362,
       "name": "scalarPVMMeasureB_spectralBorelPVMUnbounded",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_spectralBorelPVMUnbounded (x : H) : BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x = MeasureTheory.Measure.map fwdBoundedTransformFun (BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
@@ -4011,7 +4011,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_scalarPVMMeasureB_lift": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 359,
+      "line": 374,
       "name": "integral_scalarPVMMeasureB_lift",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_lift (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b lam, g lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) = \u222b t, g (fwdBoundedTransformFun t) \u2202(BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
@@ -4019,7 +4019,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_scalarPVMMeasureB_lift_restrict": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 370,
+      "line": 385,
       "name": "integral_scalarPVMMeasureB_lift_restrict",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_lift_restrict (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b lam, g lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) = \u222b t in {t : \u211d | |t| < 1}, g (fwdBoundedTransformFun t) \u2202(BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
@@ -4027,11 +4027,59 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::diagMeasure_gramSqrt": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
-      "line": 412,
+      "line": 427,
       "name": "diagMeasure_gramSqrt",
       "kind": "theorem",
       "signature": "theorem diagMeasure_gramSqrt (x : H) (g : C_c(\u211d, \u211d)) : \u222b t, g t \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) (gramSqrt T hsa x)) = \u222b t, (1 - t * t) * g t \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
       "hash": "68911038f01cd10e"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::diagMeasure_gramSqrt_withDensity": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 468,
+      "name": "diagMeasure_gramSqrt_withDensity",
+      "kind": "theorem",
+      "signature": "theorem diagMeasure_gramSqrt_withDensity (x : H) : RMKSpectral.diagMeasure (boundedTransform T hsa) (gramSqrt T hsa x) = (RMKSpectral.diagMeasure (boundedTransform T hsa) x).withDensity (fun t => ((Real.toNNReal (1 - t * t) : NNReal) : ENNReal))",
+      "hash": "e51b30cc99d4ca88"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_diagMeasure_gramSqrt": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 505,
+      "name": "integral_diagMeasure_gramSqrt",
+      "kind": "theorem",
+      "signature": "theorem integral_diagMeasure_gramSqrt (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b t, g t \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) (gramSqrt T hsa x)) = \u222b t, (Real.toNNReal (1 - t * t) : \u211d) * g t \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "878b8492aa0066b8"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::energy_identity_on_range": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 544,
+      "name": "energy_identity_on_range",
+      "kind": "theorem",
+      "signature": "theorem energy_identity_on_range (y : H) : \u222b lam, lam ^ 2 \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (gramSqrt T hsa y)) = \u2016boundedTransformClm T hsa y\u2016 ^ 2",
+      "hash": "5ea2a1dc17c4e4f1"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::energy_identity_on_range_T": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 589,
+      "name": "energy_identity_on_range_T",
+      "kind": "theorem",
+      "signature": "theorem energy_identity_on_range_T (y : H) : \u222b lam, lam ^ 2 \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (gramSqrt T hsa y)) = \u2016T.toFun \u27e8gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y\u27e9\u2016 ^ 2",
+      "hash": "652d4f9ae0a8aed5"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::energy_identity": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 614,
+      "name": "energy_identity",
+      "kind": "theorem",
+      "signature": "theorem energy_identity (x : T.domain) : \u222b lam, lam ^ 2 \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (\u2191x : H)) = \u2016T.toFun x\u2016 ^ 2",
+      "hash": "355d1d58f195deba"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::energy_integral_lt_top": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 625,
+      "name": "energy_integral_lt_top",
+      "kind": "theorem",
+      "signature": "theorem energy_integral_lt_top (x : T.domain) : \u222b lam, lam ^ 2 \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (\u2191x : H)) < \u2016T.toFun x\u2016 ^ 2 + 1",
+      "hash": "3dda3bc898bf978c"
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -4673,9 +4721,49 @@
       "signature": "theorem gramSqrt_eq_cfcApply {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : ((boundedTransform T hsa).cfcApply (fun t => Real.sqrt (1 - t * t))).toClm = gramSqrt T hsa",
       "hash": "df0919236a1ac170"
     },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::boundedTransformClm_gramSqrt": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2247,
+      "name": "boundedTransformClm_gramSqrt",
+      "kind": "theorem",
+      "signature": "theorem boundedTransformClm_gramSqrt {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : boundedTransformClm T hsa (gramSqrt T hsa w) = T.toFun \u27e8gramResolvent T hsa w, gramResolvent_maps_to_domain hsa w\u27e9",
+      "hash": "5abb646ad6c787d4"
+    },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::resolventAtI_eq_boundedTransform_gramSqrt": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2261,
+      "name": "resolventAtI_eq_boundedTransform_gramSqrt",
+      "kind": "theorem",
+      "signature": "theorem resolventAtI_eq_boundedTransform_gramSqrt {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (w : H) : resolventAtI T hsa w = boundedTransformClm T hsa (gramSqrt T hsa w) + Complex.I \u2022 gramResolvent T hsa w",
+      "hash": "ff9c58a3656c2483"
+    },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::commute_gramSqrt_boundedTransformClm": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2271,
+      "name": "commute_gramSqrt_boundedTransformClm",
+      "kind": "theorem",
+      "signature": "theorem commute_gramSqrt_boundedTransformClm {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa * boundedTransformClm T hsa = boundedTransformClm T hsa * gramSqrt T hsa",
+      "hash": "7ad93ecb29b7dbf0"
+    },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::mem_range_gramSqrt_of_mem_domain": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2280,
+      "name": "mem_range_gramSqrt_of_mem_domain",
+      "kind": "theorem",
+      "signature": "theorem mem_range_gramSqrt_of_mem_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (x : T.domain) : \u2203 y : H, gramSqrt T hsa y = (\u2191x : H)",
+      "hash": "f2609e5a55cdc2c4"
+    },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::range_gramSqrt_eq_domain": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2299,
+      "name": "range_gramSqrt_eq_domain",
+      "kind": "theorem",
+      "signature": "theorem range_gramSqrt_eq_domain {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : Set.range (gramSqrt T hsa) = (T.domain : Set H)",
+      "hash": "a0ad65b8bc828fc2"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::one_or_neg_one_mem_spectrum_of_domain_ne_top": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2231,
+      "line": 2311,
       "name": "one_or_neg_one_mem_spectrum_of_domain_ne_top",
       "kind": "theorem",
       "signature": "theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (hdom : T.domain \u2260 \u22a4) : (1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa) \u2228 (-1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa)",
@@ -6305,9 +6393,17 @@
       "signature": "theorem T_specProj_singleton (lam : \u211d) (y : H) : T.toClm ((specProj T ({lam} : Set \u211d)) y) = (lam : \u2102) \u2022 (specProj T ({lam} : Set \u211d)) y",
       "hash": "af2eda10b43e5a10"
     },
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::scalarPVMMeasureB_spectralBorelPVM": {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 3585,
+      "name": "scalarPVMMeasureB_spectralBorelPVM",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_spectralBorelPVM (x : H) : BorelPVM.scalarPVMMeasureB (spectralBorelPVM T) x = diagMeasure T x",
+      "hash": "8e4c6a2f878b2154"
+    },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_eq_zero_of_subset": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 3575,
+      "line": 3595,
       "name": "specProj_eq_zero_of_subset",
       "kind": "theorem",
       "signature": "theorem specProj_eq_zero_of_subset {S U : Set \u211d} (hS : MeasurableSet S) (hUm : MeasurableSet U) (hsub : S \u2286 U) (hU : specProj T U = 0) : specProj T S = 0",
@@ -6315,7 +6411,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean::specProj_singleton_eq_zero_of_no_eigenvector": {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 3606,
+      "line": 3626,
       "name": "specProj_singleton_eq_zero_of_no_eigenvector",
       "kind": "theorem",
       "signature": "theorem specProj_singleton_eq_zero_of_no_eigenvector (lam : \u211d) (h : \u2200 y : H, T.toClm y = (lam : \u2102) \u2022 y \u2192 y = 0) : specProj T ({lam} : Set \u211d) = 0",
