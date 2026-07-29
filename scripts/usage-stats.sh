@@ -279,7 +279,7 @@ if [ -n "$SESSION_KEY" ] && [ -n "$ORG_ID" ]; then
     fi
 fi
 
-if [ -z "$API_RESULT" ] || echo "$API_RESULT" | grep -q '"error"'; then
+if [ -z "$API_RESULT" ] || grep -q '"error"' <<< "$API_RESULT"; then
     API_RESULT=$(query_oauth_api)
     if [ $? -eq 0 ] && ! echo "$API_RESULT" | grep -q '"error"'; then
         SOURCE="oauth"

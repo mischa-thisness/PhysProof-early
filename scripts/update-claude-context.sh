@@ -28,7 +28,7 @@ if [ -n "${BUILD_STATUS:-}" ]; then
     fi
 else
     BUILD_RESULT=$(bash scripts/lake-build.sh 2>&1 || true)
-    if echo "$BUILD_RESULT" | grep -q "Build completed successfully"; then
+    if grep -q "Build completed successfully" <<< "$BUILD_RESULT"; then
         BUILD_OUT="Build completed successfully."
     else
         BUILD_OUT=$(echo "$BUILD_RESULT" | grep "^error:" | head -5)

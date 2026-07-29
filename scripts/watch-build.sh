@@ -99,14 +99,14 @@ parse_errors() {
 
     while IFS= read -r line; do
         # Match error lines: file:line:col: error: message
-        if echo "$line" | grep -qE '\.lean:[0-9]+:[0-9]+: error:'; then
+        if grep -qE '\.lean:[0-9]+:[0-9]+: error:' <<< "$line"; then
             error_count=$((error_count + 1))
             local eline=$(echo "$line" | grep -oE ':[0-9]+:' | head -1 | tr -d ':')
             local emsg=$(echo "$line" | sed 's/.*error: //')
             echo "  │ ERROR line $eline: ${emsg:0:80}"
 
             # Suggest fixes for common errors
-            if echo "$emsg" | grep -q "unknown identifier"; then
+            if grep -q "unknown identifier" <<< "$emsg"; then
                 local ident=$(echo "$emsg" | grep -oP "'[^']+'" | head -1)
                 echo "  │   Suggestion: check import or spelling of $ident"
             elif echo "$emsg" | grep -q "type mismatch"; then
@@ -120,12 +120,12 @@ parse_errors() {
         fi
 
         # Match warnings
-        if echo "$line" | grep -qE '\.lean:[0-9]+:[0-9]+: warning:'; then
+        if grep -qE '\.lean:[0-9]+:[0-9]+: warning:' <<< "$line"; then
             warning_count=$((warning_count + 1))
         fi
 
         # Track heartbeat usage
-        if echo "$line" | grep -qE 'used [0-9]+ heartbeats'; then
+        if grep -qE 'used [0-9]+ heartbeats' <<< "$line"; then
             local hb=$(echo "$line" | grep -oE '[0-9]+' | tail -1)
             if [ "$hb" -gt "$HEARTBEAT_WARN" ]; then
                 echo "  │ HEARTBEAT WARNING: ${hb}/${HEARTBEAT_WARN} limit"

@@ -119,7 +119,12 @@ else
     # Fail loudly rather than silently when the alternation somehow still
     # matches nothing: a count with no text is the failure mode this fix
     # exists to remove, so never let it recur unannounced.
-    if ! echo "$REPLAY_OUT" | grep -qE "$REPLAY_ERROR_RE"; then
+    # Herestring, not a pipe: `grep -q` exits on first match and `echo` can
+    # then take SIGPIPE (141), which `set -o pipefail` propagates as pipeline
+    # failure even though the match SUCCEEDED. See the long note in
+    # dashboard-yaml-lint.sh — that is the bug that made this project's YAML
+    # linter nondeterministic, and this guard would have inherited it.
+    if ! grep -qE "$REPLAY_ERROR_RE" <<< "$REPLAY_OUT"; then
         echo "    (no matching diagnostic text — raw replay output follows)"
         echo "$REPLAY_OUT" | tail -20 | sed 's/^/    /'
     fi

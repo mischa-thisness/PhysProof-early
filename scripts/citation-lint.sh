@@ -66,7 +66,7 @@ while IFS= read -r file; do
             CITED_SORRYS=$((CITED_SORRYS + 1))
         fi
 
-        if echo "$context" | grep -qiE '^\s*--\s*SORRY STATUS:'; then
+        if grep -qiE '^\s*--\s*SORRY STATUS:' <<< "$context"; then
             file_documented=$((file_documented + 1))
             DOCUMENTED_SORRYS=$((DOCUMENTED_SORRYS + 1))
         fi

@@ -393,7 +393,7 @@ fi
 # (the summary prints "(0 critical, 0 high)" whenever ANY drift exists; the
 # old text grep for "critical" fired on all-medium benign drift — s722).
 SIG_CRIT_COUNT=0
-if echo "$SIG_DRIFT_OUT" | grep -q "drifted"; then
+if grep -q "drifted" <<< "$SIG_DRIFT_OUT"; then
     SIG_CRIT_COUNT=$(python3 -c "
 import json
 try:
@@ -452,7 +452,7 @@ echo "  @[csimp]: $(echo "$CSIMP_OUT" | head -1)"
 echo "  Imports: $(echo "$IMPORTS_OUT" | head -1)"
 
 # Noncomputable
-if echo "$NONCOMP_OUT" | grep -qi "Layer 1 violation"; then
+if grep -qi "Layer 1 violation" <<< "$NONCOMP_OUT"; then
     echo "  !! NONCOMPUTABLE Layer 1 violation:"
     echo "$NONCOMP_OUT" | grep -i "violation" | head -3 | sed 's/^/     /'
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
@@ -673,7 +673,7 @@ CLAUDE_OUTPUT=$(cat "$TMPDIR_END/claude-update" 2>/dev/null || echo "")
 echo "$CLAUDE_OUTPUT" | grep -q "updated" && echo "  CLAUDE.md + README.md: updated" || echo "  CLAUDE.md: $(echo "$CLAUDE_OUTPUT" | head -1)"
 
 JOURNAL_CHECK=$(cat "$TMPDIR_END/journal-check" 2>/dev/null || echo "")
-if echo "$JOURNAL_CHECK" | grep -q "COMPLETE"; then
+if grep -q "COMPLETE" <<< "$JOURNAL_CHECK"; then
     echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1) — complete"
 elif echo "$JOURNAL_CHECK" | grep -q "MISSING"; then
     echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1)"
@@ -749,7 +749,7 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && {
     echo "  Committed"
     COMMIT_OK=true
 } || {
-    if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
+    if grep -q "nothing to commit" <<< "$COMMIT_OUTPUT"; then
         echo "  (nothing to commit)"
         COMMIT_OK=true  # not an error
     else

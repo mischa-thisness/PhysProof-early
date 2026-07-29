@@ -37,7 +37,7 @@ echo "Pushing to SourceHut..."
 OUTPUT=$(git push --force-with-lease "$REMOTE" main:main 2>&1) && RC=0 || RC=$?
 
 if [ $RC -eq 0 ]; then
-  if echo "$OUTPUT" | grep -q "Everything up-to-date"; then
+  if grep -q "Everything up-to-date" <<< "$OUTPUT"; then
     echo "SourceHut already up to date"
   else
     echo "SourceHut synced"

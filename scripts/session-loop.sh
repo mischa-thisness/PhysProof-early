@@ -636,7 +636,7 @@ PROTOCOL
                 # single latest SVG, so prior sessions are grandfathered.
                 SVG_SMOKE_OUT=$(python3 scripts/smoke-session-svg.py --strict ${SVG_STRICT_FLAGS:-} "$SVG_GATE_LATEST_SVG" 2>&1)
                 if [ $? -ne 0 ]; then
-                    if echo "$SVG_SMOKE_OUT" | grep -q 'UNSAFE-ANIMATION'; then
+                    if grep -q 'UNSAFE-ANIMATION' <<< "$SVG_SMOKE_OUT"; then
                         SVG_STOP_REASON="svg_unsafe_anim"
                         SVG_STOP_MSG="unsafe/non-declarative animation (renders broken)"
                     elif echo "$SVG_SMOKE_OUT" | grep -q 'PARSE-ERROR'; then

@@ -417,7 +417,7 @@ echo "    Honesty self-test: $HONESTY_SELF_OUT"
 # through (the autonomous loop closes via this script, not `make test`).
 # (audit 2026-06-16, #2)
 HONESTY_SELF_FAIL=0
-if echo "$HONESTY_SELF_OUT" | grep -q "FAIL"; then
+if grep -q "FAIL" <<< "$HONESTY_SELF_OUT"; then
     HONESTY_SELF_FAIL=1
     bash scripts/emit.sh stuck "honesty_self_test_fail" "test-honesty-detectors flagged a regression — see .honesty-self-test.json" 2>/dev/null || true
 fi
@@ -596,7 +596,7 @@ fi
 # benign drift (first fired s722 on a documented honest rename). Fail-closed:
 # summary reports drift but the findings file is unreadable → -1 → blocked.
 SIG_CRIT_COUNT=0
-if echo "$SIG_DRIFT_OUT" | grep -q "drifted"; then
+if grep -q "drifted" <<< "$SIG_DRIFT_OUT"; then
     SIG_CRIT_COUNT=$(python3 -c "
 import json
 try:
@@ -636,7 +636,7 @@ fi
 echo "  Structure fields: $STRUCT_FIELDS_COUNT True placeholders"
 
 # Instance sorry audit — report
-if echo "$INSTANCE_SORRYS_OUT" | grep -qi "critical"; then
+if grep -qi "critical" <<< "$INSTANCE_SORRYS_OUT"; then
     echo "  Instance sorrys: $(echo "$INSTANCE_SORRYS_OUT" | head -1)"
 else
     echo "  Instance sorrys: $(echo "$INSTANCE_SORRYS_OUT" | head -1)"
@@ -657,7 +657,7 @@ else
 fi
 
 # @[nolint] suppression regression
-if echo "$NOLINT_AUDIT_OUT" | grep -q "NEW @\[nolint\]" 2>/dev/null; then
+if grep -q "NEW @\[nolint\]" 2>/dev/null <<< "$NOLINT_AUDIT_OUT"; then
     echo "  !! NEW @[nolint] SUPPRESSIONS — someone bypassed a linter"
     echo "$NOLINT_AUDIT_OUT" | grep "^  +" | head -5
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
@@ -762,7 +762,7 @@ fi
 # expired). Wire it here so the queue self-resolves. Idempotent + non-fatal.
 EXPIRED_OUT=$(python3 scripts/proposal-queue.py expire 2>/dev/null || echo "")
 echo "    Proposal queue: ${EXPIRED_OUT:-(skipped)}"
-if echo "$EXPIRED_OUT" | grep -qE 'expired [1-9]'; then
+if grep -qE 'expired [1-9]' <<< "$EXPIRED_OUT"; then
     bash scripts/emit.sh insight "proposals_expired" "$EXPIRED_OUT — 30-day silence = rejection per AUTONOMY.md" 2>/dev/null || true
 fi
 # Measure: re-read metrics for any process-experiment whose horizon has elapsed
@@ -899,11 +899,11 @@ wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
 
 # Surface any doc-staleness / doc-freshness drift (informational, non-blocking)
 DOC_STATE_OUT=$(cat "$TMPDIR_END/doc-state" 2>/dev/null || echo "")
-if echo "$DOC_STATE_OUT" | grep -qE "Doc staleness: [1-9]"; then
+if grep -qE "Doc staleness: [1-9]" <<< "$DOC_STATE_OUT"; then
     DRIFT_LINE=$(echo "$DOC_STATE_OUT" | grep "Doc staleness:" | head -1)
     echo "  ⚠ $DRIFT_LINE — run 'make doc-stale' for detail"
 fi
-if echo "$DOC_STATE_OUT" | grep -q "numeric-drift finding"; then
+if grep -q "numeric-drift finding" <<< "$DOC_STATE_OUT"; then
     echo "  ⚠ $(echo "$DOC_STATE_OUT" | grep "numeric-drift finding" | head -1) — always-loaded docs carry stale counts"
 fi
 
@@ -1098,7 +1098,7 @@ else
 fi
 
 CLAUDE_OUTPUT=$(cat "$TMPDIR_END/claude-update" 2>/dev/null || echo "")
-if echo "$CLAUDE_OUTPUT" | grep -q "updated"; then
+if grep -q "updated" <<< "$CLAUDE_OUTPUT"; then
     echo "  CLAUDE.md + README.md: updated"
 else
     # s646: a silent generator failure here is how the s614-645 staleness
@@ -1109,7 +1109,7 @@ else
 fi
 
 JOURNAL_CHECK=$(cat "$TMPDIR_END/journal-check" 2>/dev/null || echo "")
-if echo "$JOURNAL_CHECK" | grep -q "COMPLETE"; then
+if grep -q "COMPLETE" <<< "$JOURNAL_CHECK"; then
     echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1) — complete"
 elif echo "$JOURNAL_CHECK" | grep -q "MISSING"; then
     echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1)"
@@ -1569,7 +1569,7 @@ else
     fi
     COMMIT_OK=0
     COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
-        if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
+        if grep -q "nothing to commit" <<< "$COMMIT_OUTPUT"; then
             echo "  (nothing to commit)"
             COMMIT_OK=1  # nothing to commit is fine
         else
@@ -1690,13 +1690,13 @@ wait $PID_EMIT_STATS || true
 
 # Report Phase E
 DASH_OUTPUT=$(cat "$TMPDIR_END/dashboard-sync" 2>/dev/null || echo "")
-if echo "$DASH_OUTPUT" | grep -q "Dashboard synced"; then
+if grep -q "Dashboard synced" <<< "$DASH_OUTPUT"; then
     echo "  Dashboard: synced"
 else
     echo "  Dashboard: $(echo "$DASH_OUTPUT" | grep -E '✅|❌' | head -1 || echo 'check failed')"
 fi
 # Report journal push status separately (journals are critical — don't silently swallow failures)
-if echo "$DASH_OUTPUT" | grep -q "Pushed.*session journals"; then
+if grep -q "Pushed.*session journals" <<< "$DASH_OUTPUT"; then
     JOURNAL_LINE=$(echo "$DASH_OUTPUT" | grep "Pushed.*session journals")
     echo "  Journals: $JOURNAL_LINE"
 elif echo "$DASH_OUTPUT" | grep -q "Skipping journal push"; then

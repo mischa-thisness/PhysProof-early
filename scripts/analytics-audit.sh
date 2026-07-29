@@ -52,7 +52,7 @@ fi
 
 # 2) emission-analytics
 if out=$(python3 scripts/emission-analytics.py --summary 2>&1); then
-    if echo "$out" | grep -q "0 log-sessions"; then
+    if grep -q "0 log-sessions" <<< "$out"; then
         emit_row FAIL emission-analytics "reports 0 log-sessions"
     elif echo "$out" | grep -qE "[^0-9]1 log-sessions"; then
         emit_row FAIL emission-analytics "only 1 log-session (rotation bug returned?)"
@@ -90,7 +90,7 @@ fi
 
 # 6) axiom-debt
 if out=$(python3 scripts/axiom-debt.py --summary 2>&1); then
-    if echo "$out" | grep -qE "0 axioms"; then
+    if grep -qE "0 axioms" <<< "$out"; then
         emit_row FAIL axiom-debt "reports 0 axioms (naming bug?)"
     else
         emit_row PASS axiom-debt "$(echo "$out" | sed 's/^  *//')"

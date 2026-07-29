@@ -10,6 +10,43 @@
 
 set -euo pipefail
 
+# ── Why every yaml_block read below is a HERESTRING, not a pipe ────────────
+# (audit 2026-07-28 — this linter was NONDETERMINISTIC.)
+#
+# Three consecutive runs over a FROZEN copy of PhysProof/ reported
+# 322 / 327 / 323 files valid, and the per-file errors moved with them:
+# CechSetCohomology.lean was "missing required field 'label'" in one run and
+# clean in the next, with `label:` present in the file the whole time.
+#
+# Cause: `echo "$yaml_block" | grep -qE …` under `set -o pipefail`.
+# `grep -q` exits the instant it matches, which closes the pipe; `echo` then
+# takes SIGPIPE and exits 141; pipefail propagates that 141 as the PIPELINE's
+# status — so a SUCCESSFUL match returns failure, and `if ! …` records a
+# phantom missing field. Whether echo loses that race depends on block size
+# and machine load, which is exactly the observed flapping. (Reproduced
+# directly: 300 iterations of the same pattern produced 4 phantom misses.)
+# `set -e` never caught it because the pipeline sits in an `if` condition.
+#
+# A herestring has no second process and no pipe, so there is no signal to
+# race. The `|| true` on the three value extractions guards the same hazard
+# from `head -1` closing the pipe on grep.
+#
+# BISECTED, because the mechanism is easy to doubt (5 runs each, frozen tree):
+#     original                       328 328 328 329 328   flaps, undercounts
+#     herestring on `grep -q` only   331 331 331 331 331   FIXED
+#     `|| true` only                 329 326 329 326 328   still flaps
+#     both (this file)               331 331 331 331 331
+# So the `grep -q` pipe is the cause and 331 is the true count — the original
+# was under-reporting by ~3 files every run, on top of the flapping.
+#
+# NOTE FOR ANYONE RE-TESTING: a small isolated reproduction will NOT show it.
+# 3000 trials against a 45-byte block gave 0 phantom misses; the race needs
+# scale and scheduling pressure — 342 files, `make -j8`, a loaded machine.
+# I nearly dismissed my own diagnosis on a micro-benchmark before bisecting.
+#
+# This linter is inside INTEGRITY_CHECKS: it was manufacturing integrity
+# findings against files that were correct.
+
 SUMMARY_MODE=false
 if [[ "${1:-}" == "--summary" ]]; then
     SUMMARY_MODE=true
@@ -45,7 +82,7 @@ while IFS= read -r file; do
 
     # Check required fields
     for field in $REQUIRED_FIELDS; do
-        if ! echo "$yaml_block" | grep -qE "^${field}\s*:"; then
+        if ! grep -qE "^${field}\s*:" <<< "$yaml_block"; then
             echo "  ERROR [$short_file]: missing required field '$field'" >> "$TMPFILE_ERRORS"
             ERROR_COUNT=$((ERROR_COUNT + 1))
             file_ok=false
@@ -54,14 +91,14 @@ while IFS= read -r file; do
 
     # Check recommended fields
     for field in $RECOMMENDED_FIELDS; do
-        if ! echo "$yaml_block" | grep -qE "^${field}\s*:"; then
+        if ! grep -qE "^${field}\s*:" <<< "$yaml_block"; then
             echo "  WARN  [$short_file]: missing recommended field '$field'" >> "$TMPFILE_WARNS"
             WARN_COUNT=$((WARN_COUNT + 1))
         fi
     done
 
     # Validate phase value (must be 0-10)
-    phase_val=$(echo "$yaml_block" | grep -E "^phase\s*:" | head -1 | sed 's/^phase\s*:\s*//' | tr -d '[:space:]')
+    phase_val=$(grep -E "^phase\s*:" <<< "$yaml_block" | head -1 | sed 's/^phase\s*:\s*//' | tr -d '[:space:]' || true)
     if [[ -n "$phase_val" ]]; then
         if ! [[ "$phase_val" =~ ^[0-9]+$ ]] || [[ "$phase_val" -gt "$MAX_PHASE" ]]; then
             echo "  ERROR [$short_file]: phase '$phase_val' must be 0-${MAX_PHASE}" >> "$TMPFILE_ERRORS"
@@ -71,7 +108,7 @@ while IFS= read -r file; do
     fi
 
     # Validate difficulty value
-    diff_val=$(echo "$yaml_block" | grep -E "^difficulty\s*:" | head -1 | sed 's/^difficulty\s*:\s*//' | tr -d '[:space:]')
+    diff_val=$(grep -E "^difficulty\s*:" <<< "$yaml_block" | head -1 | sed 's/^difficulty\s*:\s*//' | tr -d '[:space:]' || true)
     if [[ -n "$diff_val" ]]; then
         valid=false
         for d in $VALID_DIFFICULTIES; do
@@ -88,7 +125,7 @@ while IFS= read -r file; do
     fi
 
     # Validate id (snake_case, no spaces)
-    id_val=$(echo "$yaml_block" | grep -E "^id\s*:" | head -1 | sed 's/^id\s*:\s*//' | tr -d '[:space:]')
+    id_val=$(grep -E "^id\s*:" <<< "$yaml_block" | head -1 | sed 's/^id\s*:\s*//' | tr -d '[:space:]' || true)
     if [[ -n "$id_val" ]]; then
         if [[ "$id_val" =~ [[:space:]] ]] || [[ "$id_val" =~ [A-Z] ]]; then
             echo "  ERROR [$short_file]: id '$id_val' should be snake_case (no spaces, no uppercase)" >> "$TMPFILE_ERRORS"
