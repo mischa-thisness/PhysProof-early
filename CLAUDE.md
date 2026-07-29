@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T21:27:18-06:00 -->
+<!-- Last updated: 2026-07-28T22:10:13-06:00 -->
 
 ## Current Project State
 
@@ -357,9 +357,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       753 sessions
+       754 sessions
 
 ### Next Priority
-1. **The monotone-convergence passage.** Extend `diagMeasure_gramSqrt` (and `diagMeasure_integral_cfc` behind it) from `C_c` test symbols to the unbounded `φ(t)² = t²/(1 − t²)`, via truncations `φ_n = min(φ², n)` and `MeasureTheory.lintegral_iSup` / monotone convergence. *Derived* — the bounded case is proved and the truncations are elementary. Shape-only, no LOC figure; and per s752's own calibration note, expect it to touch more files than the argument suggests.
+1. **`D(T) = range(gramSqrt)`** — the open half, and now the *only* thing between the current theorem and the axiom it supersedes. Schmüdgen §5.2. Before building: check whether `gramResolvent_maps_to_domain` + `T_gramResolvent_eq` give a route, a check scheduled in s752 and still not run. *Assumed* to be the session's hardest remaining item.
 
 - …(truncated — see latest journal)

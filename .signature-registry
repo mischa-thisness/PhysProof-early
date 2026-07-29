@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T20:54:58.559152",
+  "generated": "2026-07-28T21:40:16.952374",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4025,6 +4025,14 @@
       "signature": "theorem integral_scalarPVMMeasureB_lift_restrict (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b lam, g lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) = \u222b t in {t : \u211d | |t| < 1}, g (fwdBoundedTransformFun t) \u2202(BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
       "hash": "a605214a82ea42c5"
     },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::diagMeasure_gramSqrt": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 412,
+      "name": "diagMeasure_gramSqrt",
+      "kind": "theorem",
+      "signature": "theorem diagMeasure_gramSqrt (x : H) (g : C_c(\u211d, \u211d)) : \u222b t, g t \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) (gramSqrt T hsa x)) = \u222b t, (1 - t * t) * g t \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "68911038f01cd10e"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 218,
@@ -4649,9 +4657,25 @@
       "signature": "theorem gramSqrt_eq_sqrt_one_sub_boundedTransform_sq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa = CFC.sqrt (1 - boundedTransformClm T hsa * boundedTransformClm T hsa)",
       "hash": "dd9c513c5a41c615"
     },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_eq_cfc_sqrt_one_sub_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2197,
+      "name": "gramSqrt_eq_cfc_sqrt_one_sub_sq",
+      "kind": "theorem",
+      "signature": "theorem gramSqrt_eq_cfc_sqrt_one_sub_sq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa = cfc (R",
+      "hash": "a2ab5a123978dbc4"
+    },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_eq_cfcApply": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2224,
+      "name": "gramSqrt_eq_cfcApply",
+      "kind": "theorem",
+      "signature": "theorem gramSqrt_eq_cfcApply {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : ((boundedTransform T hsa).cfcApply (fun t => Real.sqrt (1 - t * t))).toClm = gramSqrt T hsa",
+      "hash": "df0919236a1ac170"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::one_or_neg_one_mem_spectrum_of_domain_ne_top": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2189,
+      "line": 2231,
       "name": "one_or_neg_one_mem_spectrum_of_domain_ne_top",
       "kind": "theorem",
       "signature": "theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (hdom : T.domain \u2260 \u22a4) : (1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa) \u2228 (-1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa)",
@@ -32147,7 +32171,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::CurvatureForm.is_horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 406,
+      "line": 417,
       "name": "CurvatureForm.is_horizontal",
       "kind": "theorem",
       "signature": "theorem CurvatureForm.is_horizontal {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (p : P) (u : TangentData P) (v : TangentData P) (hv : v \u2208 ConnectionForm.verticalSpace (PB",
@@ -32155,7 +32179,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::CurvatureForm.equivariant": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 430,
+      "line": 441,
       "name": "CurvatureForm.equivariant",
       "kind": "theorem",
       "signature": "theorem CurvatureForm.equivariant {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g : G) (p : P) (u v : TangentData P) : (CurvatureForm PB \u03c9).apply (g \u2022 p) \u27e8g \u2022 p, u.coords\u27e9 \u27e8g \u2022 p, v.coords\u27e9 = adjointAction G g\u207b\u00b9 ((CurvatureForm PB \u03c9).apply p u v)",
@@ -32163,7 +32187,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::localFieldStrength": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 461,
+      "line": 472,
       "name": "localFieldStrength",
       "kind": "def",
       "signature": "noncomputable def localFieldStrength {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (U : Set M) (\u03c3 : PrincipalBundle.LocalSection PB U) : LieAlgValued2Form G M",
@@ -32171,7 +32195,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::localFieldStrength_eq_dA_plus_AwedgeA": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 501,
+      "line": 512,
       "name": "localFieldStrength_eq_dA_plus_AwedgeA",
       "kind": "theorem",
       "signature": "theorem localFieldStrength_eq_dA_plus_AwedgeA {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (U : Set M) (\u03c3 : PrincipalBundle.LocalSection PB U) : \u2203 (dA : M \u2192 TangentData M \u2192 TangentData M \u2192 LieAlgebraOf G), \u2200 (x : M) (hx : x \u2208 U) (u v : TangentData M), (localFieldStrength PB \u03c9 U \u03c3).apply x u v = dA x u v + LieAlgebraOf.bracket ((ConnectionForm.loc",
@@ -32179,7 +32203,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::covariantExteriorDerivative": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 550,
+      "line": 561,
       "name": "covariantExteriorDerivative",
       "kind": "def",
       "signature": "def covariantExteriorDerivative {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (_\u03c9 : ConnectionForm G P M PB) (_\u03b1 : LieAlgValued2Form G P) : LieAlgValued2Form G P",
@@ -32187,7 +32211,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bianchi_identity_bundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 576,
+      "line": 603,
       "name": "bianchi_identity_bundle",
       "kind": "theorem",
       "signature": "theorem bianchi_identity_bundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) : covariantExteriorDerivative PB \u03c9 (CurvatureForm PB \u03c9) = LieAlgValued2Form.zero G P",
@@ -32195,7 +32219,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::RiemannianMetricPlaceholder": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 613,
+      "line": 640,
       "name": "RiemannianMetricPlaceholder",
       "kind": "def",
       "signature": "def RiemannianMetricPlaceholder (_M : Type*) : Type := (\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d /",
@@ -32203,7 +32227,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::KillingFormPlaceholder": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 619,
+      "line": 646,
       "name": "KillingFormPlaceholder",
       "kind": "def",
       "signature": "def KillingFormPlaceholder (_G : Type*) [Group _G] [TopologicalSpace _G] [IsTopologicalGroup _G] : Type",
@@ -32211,7 +32235,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::hodgeStarLieAlg2Form": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 638,
+      "line": 665,
       "name": "hodgeStarLieAlg2Form",
       "kind": "def",
       "signature": "def hodgeStarLieAlg2Form {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (_PB : PrincipalBundle G P M) (_g_metric : RiemannianMetricPlaceholder M) : LieAlgValued2Form G P \u2192 LieAlgValued2Form G P",
@@ -32219,7 +32243,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::yangMillsActionBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 668,
+      "line": 695,
       "name": "yangMillsActionBundle",
       "kind": "def",
       "signature": "def yangMillsActionBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (_g_metric : RiemannianMetricPlaceholder M) (_killingForm : KillingFormPlaceholder G) (_\u03c9 : ConnectionForm G P M PB) : \u211d",
@@ -32227,7 +32251,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::IsYangMillsBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 689,
+      "line": 716,
       "name": "IsYangMillsBundle",
       "kind": "def",
       "signature": "def IsYangMillsBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (_killingForm : KillingFormPlaceholder G) : Prop",
@@ -32235,7 +32259,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::IsSelfDualBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 707,
+      "line": 734,
       "name": "IsSelfDualBundle",
       "kind": "def",
       "signature": "def IsSelfDualBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) : Prop",
@@ -32243,7 +32267,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::IsAntiSelfDualBundle": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 720,
+      "line": 747,
       "name": "IsAntiSelfDualBundle",
       "kind": "def",
       "signature": "def IsAntiSelfDualBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) : Prop",
@@ -32251,7 +32275,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::selfDual_is_yangMills": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 743,
+      "line": 770,
       "name": "selfDual_is_yangMills",
       "kind": "theorem",
       "signature": "theorem selfDual_is_yangMills {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) (_hsd : IsSelfDualBundle PB \u03c9 g_metric) : IsYangMillsBundle PB \u03c9 g_metric killingForm",
@@ -32259,7 +32283,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::antiSelfDual_is_yangMills": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 774,
+      "line": 801,
       "name": "antiSelfDual_is_yangMills",
       "kind": "theorem",
       "signature": "theorem antiSelfDual_is_yangMills {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) (_hasd : IsAntiSelfDualBundle PB \u03c9 g_metric) : IsYangMillsBundle PB \u03c9 g_metric killingForm",
@@ -32267,7 +32291,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::yangMillsAction_nonneg": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 804,
+      "line": 831,
       "name": "yangMillsAction_nonneg",
       "kind": "theorem",
       "signature": "theorem yangMillsAction_nonneg {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) (\u03c9 : ConnectionForm G P M PB) : 0 \u2264 yangMillsActionBundle PB g_metric killingForm \u03c9",
@@ -32275,7 +32299,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::secondChernNumber": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 850,
+      "line": 877,
       "name": "secondChernNumber",
       "kind": "def",
       "signature": "def secondChernNumber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (_PB : PrincipalBundle G P M) (_\u03c9 : ConnectionForm G P M _PB) (_g_metric : RiemannianMetricPlaceholder M) (_killingForm : KillingFormPlaceholder G) : \u2124",
@@ -32283,7 +32307,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::yangMills_topological_bound": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 896,
+      "line": 923,
       "name": "yangMills_topological_bound",
       "kind": "theorem",
       "signature": "theorem yangMills_topological_bound {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) : 8 * Real.pi ^ 2 * |(secondChernNumber PB \u03c9 g_metric killingForm : \u2124)| \u2264 yangMillsActionBundle PB g_metric killingForm \u03c9",
@@ -32291,7 +32315,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::StructureConstants": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 954,
+      "line": 981,
       "name": "StructureConstants",
       "kind": "abbrev",
       "signature": "abbrev StructureConstants (n : \u2115) : Type := Fin n \u2192 Fin n \u2192 Fin n \u2192 \u211d /",
@@ -32299,7 +32323,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 962,
+      "line": 989,
       "name": "bracketSC",
       "kind": "def",
       "signature": "def bracketSC (f : StructureConstants n) (X Y : Fin n \u2192 \u211d) : Fin n \u2192 \u211d := fun a => \u2211 b : Fin n, \u2211 c : Fin n, f a b c * X b * Y c /",
@@ -32307,7 +32331,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_add_left": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 966,
+      "line": 993,
       "name": "bracketSC_add_left",
       "kind": "theorem",
       "signature": "theorem bracketSC_add_left (f : StructureConstants n) (X\u2081 X\u2082 Y : Fin n \u2192 \u211d) : bracketSC f (X\u2081 + X\u2082) Y = bracketSC f X\u2081 Y + bracketSC f X\u2082 Y",
@@ -32315,7 +32339,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_add_right": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 977,
+      "line": 1004,
       "name": "bracketSC_add_right",
       "kind": "theorem",
       "signature": "theorem bracketSC_add_right (f : StructureConstants n) (X Y\u2081 Y\u2082 : Fin n \u2192 \u211d) : bracketSC f X (Y\u2081 + Y\u2082) = bracketSC f X Y\u2081 + bracketSC f X Y\u2082",
@@ -32323,7 +32347,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_smul_left": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 988,
+      "line": 1015,
       "name": "bracketSC_smul_left",
       "kind": "theorem",
       "signature": "theorem bracketSC_smul_left (f : StructureConstants n) (r : \u211d) (X Y : Fin n \u2192 \u211d) : bracketSC f (r \u2022 X) Y = r \u2022 bracketSC f X Y",
@@ -32331,7 +32355,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_smul_right": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 999,
+      "line": 1026,
       "name": "bracketSC_smul_right",
       "kind": "theorem",
       "signature": "theorem bracketSC_smul_right (f : StructureConstants n) (r : \u211d) (X Y : Fin n \u2192 \u211d) : bracketSC f X (r \u2022 Y) = r \u2022 bracketSC f X Y",
@@ -32339,7 +32363,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_neg_left": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1011,
+      "line": 1038,
       "name": "bracketSC_neg_left",
       "kind": "theorem",
       "signature": "theorem bracketSC_neg_left (f : StructureConstants n) (X Y : Fin n \u2192 \u211d) : bracketSC f (-X) Y = - bracketSC f X Y",
@@ -32347,7 +32371,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::IsAntisym": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1020,
+      "line": 1047,
       "name": "IsAntisym",
       "kind": "def",
       "signature": "def IsAntisym (f : StructureConstants n) : Prop := \u2200 a b c, f a b c = - f a c b /",
@@ -32355,7 +32379,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_self": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1028,
+      "line": 1055,
       "name": "bracketSC_self",
       "kind": "theorem",
       "signature": "theorem bracketSC_self (f : StructureConstants n) (hf : IsAntisym f) (X : Fin n \u2192 \u211d) : bracketSC f X X = 0",
@@ -32363,7 +32387,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_skew": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1047,
+      "line": 1074,
       "name": "bracketSC_skew",
       "kind": "theorem",
       "signature": "theorem bracketSC_skew (f : StructureConstants n) (hf : IsAntisym f) (X Y : Fin n \u2192 \u211d) : bracketSC f X Y = - bracketSC f Y X",
@@ -32371,7 +32395,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::SatisfiesJacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1069,
+      "line": 1096,
       "name": "SatisfiesJacobi",
       "kind": "def",
       "signature": "def SatisfiesJacobi (f : StructureConstants n) : Prop := \u2200 a i j k : Fin n, \u2211 p : Fin n, (f a p k * f p i j + f a p i * f p j k + f a p j * f p k i) = 0 /-! #### The genuine `su(2)` Lie algebra (Levi-Civita structure constants) `su(2) \u2245 so(3)` is the gauge algebra of the weak interaction. Its structure constants are the Levi-Civita symbol `\u03b5\u2071\u02b2\u1d4f`, and the commutation relations `[T\u1d62, T\u2c7c] = \u03b5\u1d62\u2c7c\u2096 T\u2096` are the genuine non-abelian content that the `LieAlgebraOf.bracket` placeholder collapses to zero. -",
@@ -32379,7 +32403,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::epsilon": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1085,
+      "line": 1112,
       "name": "epsilon",
       "kind": "def",
       "signature": "noncomputable def epsilon : StructureConstants 3 := fun i j k => (((j : \u211d) - (i : \u211d)) * ((k : \u211d) - (j : \u211d)) * ((k : \u211d) - (i : \u211d))) / 2 /",
@@ -32387,7 +32411,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::epsilon_isAntisym": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1090,
+      "line": 1117,
       "name": "epsilon_isAntisym",
       "kind": "theorem",
       "signature": "theorem epsilon_isAntisym : IsAntisym epsilon := by intro a b c simp only [epsilon] ring /",
@@ -32395,7 +32419,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2_satisfiesJacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1100,
+      "line": 1127,
       "name": "su2_satisfiesJacobi",
       "kind": "theorem",
       "signature": "theorem su2_satisfiesJacobi : SatisfiesJacobi epsilon := by intro a i j k fin_cases a <;> fin_cases i <;> fin_cases j <;> fin_cases k <;> simp only [epsilon, Fin.sum_univ_three] <;> norm_num /",
@@ -32403,7 +32427,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_double_expand": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1128,
+      "line": 1155,
       "name": "bracketSC_double_expand",
       "kind": "theorem",
       "signature": "theorem bracketSC_double_expand (f : StructureConstants n) (U V W : Fin n \u2192 \u211d) (a : Fin n) : bracketSC f (bracketSC f U V) W a = \u2211 i : Fin n, \u2211 j : Fin n, \u2211 k : Fin n, U i * V j * W k * \u2211 q : Fin n, f a q k * f q i j",
@@ -32411,7 +32435,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_jacobi_of_satisfiesJacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1153,
+      "line": 1180,
       "name": "bracketSC_jacobi_of_satisfiesJacobi",
       "kind": "theorem",
       "signature": "theorem bracketSC_jacobi_of_satisfiesJacobi (f : StructureConstants n) (hf : SatisfiesJacobi f) (X Y Z : Fin n \u2192 \u211d) : bracketSC f (bracketSC f X Y) Z + bracketSC f (bracketSC f Y Z) X + bracketSC f (bracketSC f Z X) Y = 0",
@@ -32419,7 +32443,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::bracketSC_leibniz": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1188,
+      "line": 1215,
       "name": "bracketSC_leibniz",
       "kind": "theorem",
       "signature": "theorem bracketSC_leibniz (f : StructureConstants n) (ha : IsAntisym f) (hf : SatisfiesJacobi f) (X Y Z : Fin n \u2192 \u211d) : bracketSC f X (bracketSC f Y Z) = bracketSC f (bracketSC f X Y) Z + bracketSC f Y (bracketSC f X Z)",
@@ -32427,7 +32451,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2Bracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1205,
+      "line": 1232,
       "name": "su2Bracket",
       "kind": "def",
       "signature": "noncomputable def su2Bracket (X Y : Fin 3 \u2192 \u211d) : Fin 3 \u2192 \u211d := bracketSC epsilon X Y /",
@@ -32435,7 +32459,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2Bracket_self": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1208,
+      "line": 1235,
       "name": "su2Bracket_self",
       "kind": "theorem",
       "signature": "theorem su2Bracket_self (X : Fin 3 \u2192 \u211d) : su2Bracket X X = 0 := bracketSC_self epsilon epsilon_isAntisym X /",
@@ -32443,7 +32467,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2Bracket_skew": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1212,
+      "line": 1239,
       "name": "su2Bracket_skew",
       "kind": "theorem",
       "signature": "theorem su2Bracket_skew (X Y : Fin 3 \u2192 \u211d) : su2Bracket X Y = - su2Bracket Y X := bracketSC_skew epsilon epsilon_isAntisym X Y /",
@@ -32451,7 +32475,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::e": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1216,
+      "line": 1243,
       "name": "e",
       "kind": "def",
       "signature": "def e (i : Fin 3) : Fin 3 \u2192 \u211d := Pi.single i 1 /",
@@ -32459,7 +32483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2Bracket_e0_e1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1221,
+      "line": 1248,
       "name": "su2Bracket_e0_e1",
       "kind": "theorem",
       "signature": "theorem su2Bracket_e0_e1 : su2Bracket (e 0) (e 1) = e 2 := by funext a fin_cases a <;> simp [su2Bracket, bracketSC, e, epsilon, Fin.sum_univ_three, Pi.single_apply] <;> norm_num /",
@@ -32467,7 +32491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2Bracket_ne_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1229,
+      "line": 1256,
       "name": "su2Bracket_ne_zero",
       "kind": "theorem",
       "signature": "theorem su2Bracket_ne_zero : su2Bracket (e 0) (e 1) \u2260 0 := by rw [su2Bracket_e0_e1] intro h have h2 : e 2 2 = (0 : Fin 3 \u2192 \u211d) 2",
@@ -32475,7 +32499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2_jacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1241,
+      "line": 1268,
       "name": "su2_jacobi",
       "kind": "theorem",
       "signature": "theorem su2_jacobi (X Y Z : Fin 3 \u2192 \u211d) : su2Bracket (su2Bracket X Y) Z + su2Bracket (su2Bracket Y Z) X + su2Bracket (su2Bracket Z X) Y = 0",
@@ -32483,7 +32507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2_leibniz": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1257,
+      "line": 1284,
       "name": "su2_leibniz",
       "kind": "theorem",
       "signature": "theorem su2_leibniz (X Y Z : Fin 3 \u2192 \u211d) : su2Bracket X (su2Bracket Y Z) = su2Bracket (su2Bracket X Y) Z + su2Bracket Y (su2Bracket X Z)",
@@ -32491,7 +32515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::fieldStrengthBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1279,
+      "line": 1306,
       "name": "fieldStrengthBracket",
       "kind": "def",
       "signature": "noncomputable def fieldStrengthBracket (A : Fin 4 \u2192 Fin 3 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin 3 \u2192 \u211d",
@@ -32499,7 +32523,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::fieldStrengthBracket_antisymm": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1285,
+      "line": 1312,
       "name": "fieldStrengthBracket_antisymm",
       "kind": "theorem",
       "signature": "theorem fieldStrengthBracket_antisymm (A : Fin 4 \u2192 Fin 3 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : fieldStrengthBracket A \u03bc \u03bd = - fieldStrengthBracket A \u03bd \u03bc",
@@ -32507,7 +32531,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::fieldStrengthBracket_diag": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1290,
+      "line": 1317,
       "name": "fieldStrengthBracket_diag",
       "kind": "theorem",
       "signature": "theorem fieldStrengthBracket_diag (A : Fin 4 \u2192 Fin 3 \u2192 \u211d) (\u03bc : Fin 4) : fieldStrengthBracket A \u03bc \u03bc = 0",
@@ -32515,7 +32539,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::fieldStrengthBracket_ne_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1298,
+      "line": 1325,
       "name": "fieldStrengthBracket_ne_zero",
       "kind": "theorem",
       "signature": "theorem fieldStrengthBracket_ne_zero : fieldStrengthBracket (fun \u03bc => if \u03bc = 0 then e 0 else e 1) 0 1 \u2260 0",
@@ -32523,7 +32547,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::Su2": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1317,
+      "line": 1344,
       "name": "Su2",
       "kind": "def",
       "signature": "def Su2 : Type := Fin 3 \u2192 \u211d",
@@ -32531,7 +32555,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::instLieRing": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1400,
+      "line": 1427,
       "name": "instLieRing",
       "kind": "instance",
       "signature": "noncomputable instance instLieRing {n : \u2115} (v : ValidSC n) : LieRing v.Carrier where add_lie",
@@ -32539,7 +32563,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::instLieAlgebra": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1408,
+      "line": 1435,
       "name": "instLieAlgebra",
       "kind": "instance",
       "signature": "noncomputable instance instLieAlgebra {n : \u2115} (v : ValidSC n) : LieAlgebra \u211d v.Carrier where lie_smul",
@@ -32547,7 +32571,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::ValidSC": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1370,
+      "line": 1397,
       "name": "ValidSC",
       "kind": "structure",
       "signature": "structure ValidSC (n : \u2115) where /",
@@ -32555,7 +32579,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::Carrier": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1382,
+      "line": 1409,
       "name": "Carrier",
       "kind": "def",
       "signature": "def Carrier {n : \u2115} (_v : ValidSC n) : Type := Fin n \u2192 \u211d instance {n : \u2115} (v : ValidSC n) : AddCommGroup v.Carrier",
@@ -32563,7 +32587,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su2ValidSC": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1416,
+      "line": 1443,
       "name": "su2ValidSC",
       "kind": "def",
       "signature": "noncomputable def su2ValidSC : ValidSC 3 := \u27e8epsilon, epsilon_isAntisym, su2_satisfiesJacobi\u27e9 /",
@@ -32571,7 +32595,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gm3raw": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1451,
+      "line": 1478,
       "name": "gm3raw",
       "kind": "def",
       "signature": "noncomputable def gm3raw : Fin 8 \u2192 Fin 8 \u2192 Fin 8 \u2192 \u211d := fun a b c => match a with | 0 => if (b, c) = (1, 2) then 1 else if (b, c) = (3, 6) then 1 / 2 else if (b, c) = (4, 5) then -1 / 2 else 0 | 1 => if (b, c) = (0, 2) then -1 else if (b, c) = (3, 5) then 1 / 2 else if (b, c) = (4, 6) then 1 / 2 else 0 | 2 => if (b, c) = (0, 1) then 1 else if (b, c) = (3, 4) then 1 / 2 else if (b, c) = (5, 6) then -1 / 2 else 0 | 3 => if (b, c) = (0, 6) then -1 / 2 else if (b, c) = (1, 5) then -1 / 2 else if (b,",
@@ -32579,7 +32603,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1472,
+      "line": 1499,
       "name": "gellMann",
       "kind": "def",
       "signature": "noncomputable def gellMann : StructureConstants 8 := fun a b c => gm3raw a b c - gm3raw a c b /",
@@ -32587,7 +32611,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_isAntisym": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1478,
+      "line": 1505,
       "name": "gellMann_isAntisym",
       "kind": "theorem",
       "signature": "theorem gellMann_isAntisym : IsAntisym gellMann := by intro a b c simp only [gellMann] ring /",
@@ -32595,7 +32619,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::e8": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1485,
+      "line": 1512,
       "name": "e8",
       "kind": "def",
       "signature": "def e8 (i : Fin 8) : Fin 8 \u2192 \u211d := Pi.single i 1 /",
@@ -32603,7 +32627,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e0_e1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1490,
+      "line": 1517,
       "name": "gellMann_bracket_e0_e1",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e0_e1 : bracketSC gellMann (e8 0) (e8 1) = e8 2 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
@@ -32611,7 +32635,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e0_e2": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1500,
+      "line": 1527,
       "name": "gellMann_bracket_e0_e2",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e0_e2 : bracketSC gellMann (e8 0) (e8 2) = -e8 1 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
@@ -32619,7 +32643,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e1_e2": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1510,
+      "line": 1537,
       "name": "gellMann_bracket_e1_e2",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e1_e2 : bracketSC gellMann (e8 1) (e8 2) = e8 0 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
@@ -32627,7 +32651,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e3_e4": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1521,
+      "line": 1548,
       "name": "gellMann_bracket_e3_e4",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e3_e4 : bracketSC gellMann (e8 3) (e8 4) = (fun a => if a = 2 then (1 / 2 : \u211d) else if a = 7 then (1 / 2 : \u211d) else 0)",
@@ -32635,7 +32659,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e3_e7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1539,
+      "line": 1566,
       "name": "gellMann_bracket_e3_e7",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e3_e7 : bracketSC gellMann (e8 3) (e8 7) = (fun a => if a = 4 then (-(3 / 2) : \u211d) else 0)",
@@ -32643,7 +32667,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e5_e7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1552,
+      "line": 1579,
       "name": "gellMann_bracket_e5_e7",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e5_e7 : bracketSC gellMann (e8 5) (e8 7) = (fun a => if a = 6 then (-(3 / 2) : \u211d) else 0)",
@@ -32651,7 +32675,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e6_e7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1563,
+      "line": 1590,
       "name": "gellMann_bracket_e6_e7",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e6_e7 : bracketSC gellMann (e8 6) (e8 7) = (fun a => if a = 5 then ((3 / 2) : \u211d) else 0)",
@@ -32659,7 +32683,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e5_e6": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1589,
+      "line": 1616,
       "name": "gellMann_bracket_e5_e6",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e5_e6 : bracketSC gellMann (e8 5) (e8 6) = (fun a => if a = 2 then (-(1 / 2) : \u211d) else if a = 7 then (1 / 2 : \u211d) else 0)",
@@ -32667,7 +32691,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_bracket_e4_e7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1606,
+      "line": 1633,
       "name": "gellMann_bracket_e4_e7",
       "kind": "theorem",
       "signature": "theorem gellMann_bracket_e4_e7 : bracketSC gellMann (e8 4) (e8 7) = (fun a => if a = 3 then (3 / 2 : \u211d) else 0)",
@@ -32675,7 +32699,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_cartan_commutes": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1628,
+      "line": 1655,
       "name": "gellMann_cartan_commutes",
       "kind": "theorem",
       "signature": "theorem gellMann_cartan_commutes : bracketSC gellMann (e8 2) (e8 7) = 0 := by funext a fin_cases a <;> simp [bracketSC, gellMann, gm3raw, e8, Fin.sum_univ_eight, Pi.single_apply] <;> norm_num /",
@@ -32683,7 +32707,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_cartan_maximality": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1653,
+      "line": 1680,
       "name": "gellMann_cartan_maximality",
       "kind": "theorem",
       "signature": "theorem gellMann_cartan_maximality (X : Fin 8 \u2192 \u211d) (h : bracketSC gellMann X (e8 2) = 0) : X 0 = 0 \u2227 X 1 = 0 \u2227 X 3 = 0 \u2227 X 4 = 0 \u2227 X 5 = 0 \u2227 X 6 = 0",
@@ -32691,7 +32715,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_centralizer_of_e7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1683,
+      "line": 1710,
       "name": "gellMann_centralizer_of_e7",
       "kind": "theorem",
       "signature": "theorem gellMann_centralizer_of_e7 (X : Fin 8 \u2192 \u211d) (h : bracketSC gellMann X (e8 7) = 0) : X 3 = 0 \u2227 X 4 = 0 \u2227 X 5 = 0 \u2227 X 6 = 0",
@@ -32699,7 +32723,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_isospin_subalgebra_closed": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1704,
+      "line": 1731,
       "name": "gellMann_isospin_subalgebra_closed",
       "kind": "theorem",
       "signature": "theorem gellMann_isospin_subalgebra_closed (i j : Fin 8) (hi : (i : \u2115) < 3) (hj : (j : \u2115) < 3) (a : Fin 8) (ha : 3 \u2264 (a : \u2115)) : bracketSC gellMann (e8 i) (e8 j) a = 0",
@@ -32707,7 +32731,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_isospin_subspace_closed": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1725,
+      "line": 1752,
       "name": "gellMann_isospin_subspace_closed",
       "kind": "theorem",
       "signature": "theorem gellMann_isospin_subspace_closed (X Y : Fin 8 \u2192 \u211d) (hX3 : X 3 = 0) (hX4 : X 4 = 0) (hX5 : X 5 = 0) (hX6 : X 6 = 0) (hX7 : X 7 = 0) (hY3 : Y 3 = 0) (hY4 : Y 4 = 0) (hY5 : Y 5 = 0) (hY6 : Y 6 = 0) (hY7 : Y 7 = 0) (a : Fin 8) (ha : 3 \u2264 (a : \u2115)) : bracketSC gellMann X Y a = 0",
@@ -32715,7 +32739,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_cartan_preserves_offdiagonal": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1762,
+      "line": 1789,
       "name": "gellMann_ad_cartan_preserves_offdiagonal",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_cartan_preserves_offdiagonal (H X : Fin 8 \u2192 \u211d) (hH0 : H 0 = 0) (hH1 : H 1 = 0) (hH3 : H 3 = 0) (hH4 : H 4 = 0) (hH5 : H 5 = 0) (hH6 : H 6 = 0) : bracketSC gellMann H X 2 = 0 \u2227 bracketSC gellMann H X 7 = 0",
@@ -32723,7 +32747,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_e2_isospin_rotation": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1785,
+      "line": 1812,
       "name": "gellMann_ad_e2_isospin_rotation",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_e2_isospin_rotation (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (e8 2) X 0 = -X 1 \u2227 bracketSC gellMann (e8 2) X 1 = X 0",
@@ -32731,7 +32755,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_e2_vspin_rotation": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1804,
+      "line": 1831,
       "name": "gellMann_ad_e2_vspin_rotation",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_e2_vspin_rotation (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (e8 2) X 3 = -(1 / 2) * X 4 \u2227 bracketSC gellMann (e8 2) X 4 = (1 / 2) * X 3",
@@ -32739,7 +32763,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_e2_uspin_rotation": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1827,
+      "line": 1854,
       "name": "gellMann_ad_e2_uspin_rotation",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_e2_uspin_rotation (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (e8 2) X 5 = (1 / 2) * X 6 \u2227 bracketSC gellMann (e8 2) X 6 = -(1 / 2) * X 5",
@@ -32747,7 +32771,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_e7_isospin_trivial": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1860,
+      "line": 1887,
       "name": "gellMann_ad_e7_isospin_trivial",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_e7_isospin_trivial (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (e8 7) X 0 = 0 \u2227 bracketSC gellMann (e8 7) X 1 = 0",
@@ -32755,7 +32779,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_e7_vspin_rotation": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1878,
+      "line": 1905,
       "name": "gellMann_ad_e7_vspin_rotation",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_e7_vspin_rotation (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (e8 7) X 3 = -(3 / 2) * X 4 \u2227 bracketSC gellMann (e8 7) X 4 = (3 / 2) * X 3",
@@ -32763,7 +32787,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_e7_uspin_rotation": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1901,
+      "line": 1928,
       "name": "gellMann_ad_e7_uspin_rotation",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_e7_uspin_rotation (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (e8 7) X 5 = -(3 / 2) * X 6 \u2227 bracketSC gellMann (e8 7) X 6 = (3 / 2) * X 5",
@@ -32771,7 +32795,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_vspin_doublet_in_cartan": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1932,
+      "line": 1959,
       "name": "gellMann_vspin_doublet_in_cartan",
       "kind": "theorem",
       "signature": "theorem gellMann_vspin_doublet_in_cartan (X Y : Fin 8 \u2192 \u211d) (hX0 : X 0 = 0) (hX1 : X 1 = 0) (hX2 : X 2 = 0) (hX5 : X 5 = 0) (hX6 : X 6 = 0) (hX7 : X 7 = 0) (hY0 : Y 0 = 0) (hY1 : Y 1 = 0) (hY2 : Y 2 = 0) (hY5 : Y 5 = 0) (hY6 : Y 6 = 0) (hY7 : Y 7 = 0) : bracketSC gellMann X Y 0 = 0 \u2227 bracketSC gellMann X Y 1 = 0 \u2227 bracketSC gellMann X Y 5 = 0 \u2227 bracketSC gellMann X Y 6 = 0 \u2227 bracketSC gellMann X Y 2 = (1 / 2) * (X 3 * Y 4 - X 4 * Y 3) \u2227 bracketSC gellMann X Y 7 = (1 / 2) * (X 3 * Y 4 - X 4 * Y 3)",
@@ -32779,7 +32803,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_uspin_doublet_in_cartan": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1981,
+      "line": 2008,
       "name": "gellMann_uspin_doublet_in_cartan",
       "kind": "theorem",
       "signature": "theorem gellMann_uspin_doublet_in_cartan (X Y : Fin 8 \u2192 \u211d) (hX0 : X 0 = 0) (hX1 : X 1 = 0) (hX2 : X 2 = 0) (hX3 : X 3 = 0) (hX4 : X 4 = 0) (hX7 : X 7 = 0) (hY0 : Y 0 = 0) (hY1 : Y 1 = 0) (hY2 : Y 2 = 0) (hY3 : Y 3 = 0) (hY4 : Y 4 = 0) (hY7 : Y 7 = 0) : bracketSC gellMann X Y 0 = 0 \u2227 bracketSC gellMann X Y 1 = 0 \u2227 bracketSC gellMann X Y 3 = 0 \u2227 bracketSC gellMann X Y 4 = 0 \u2227 bracketSC gellMann X Y 2 = -(1 / 2) * (X 5 * Y 6 - X 6 * Y 5) \u2227 bracketSC gellMann X Y 7 = (1 / 2) * (X 5 * Y 6 - X 6 * Y 5",
@@ -32787,7 +32811,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_isospin_doublet_in_cartan": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2037,
+      "line": 2064,
       "name": "gellMann_isospin_doublet_in_cartan",
       "kind": "theorem",
       "signature": "theorem gellMann_isospin_doublet_in_cartan (X Y : Fin 8 \u2192 \u211d) (hX2 : X 2 = 0) (hX3 : X 3 = 0) (hX4 : X 4 = 0) (hX5 : X 5 = 0) (hX6 : X 6 = 0) (hX7 : X 7 = 0) (hY2 : Y 2 = 0) (hY3 : Y 3 = 0) (hY4 : Y 4 = 0) (hY5 : Y 5 = 0) (hY6 : Y 6 = 0) (hY7 : Y 7 = 0) : bracketSC gellMann X Y 3 = 0 \u2227 bracketSC gellMann X Y 4 = 0 \u2227 bracketSC gellMann X Y 5 = 0 \u2227 bracketSC gellMann X Y 6 = 0 \u2227 bracketSC gellMann X Y 2 = X 0 * Y 1 - X 1 * Y 0 \u2227 bracketSC gellMann X Y 7 = 0",
@@ -32795,7 +32819,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_v3_vspin_normalized": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2089,
+      "line": 2116,
       "name": "gellMann_ad_v3_vspin_normalized",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_v3_vspin_normalized (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (fun a => if a = 2 then (1/2 : \u211d) else if a = 7 then (1/2 : \u211d) else 0) X 3 = -X 4 \u2227 bracketSC gellMann (fun a => if a = 2 then (1/2 : \u211d) else if a = 7 then (1/2 : \u211d) else 0) X 4 = X 3",
@@ -32803,7 +32827,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_ad_u3_uspin_normalized": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2118,
+      "line": 2145,
       "name": "gellMann_ad_u3_uspin_normalized",
       "kind": "theorem",
       "signature": "theorem gellMann_ad_u3_uspin_normalized (X : Fin 8 \u2192 \u211d) : bracketSC gellMann (fun a => if a = 2 then (-(1/2) : \u211d) else if a = 7 then (1/2 : \u211d) else 0) X 5 = -X 6 \u2227 bracketSC gellMann (fun a => if a = 2 then (-(1/2) : \u211d) else if a = 7 then (1/2 : \u211d) else 0) X 6 = X 5",
@@ -32811,7 +32835,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_T3_eq_V3_sub_U3": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2153,
+      "line": 2180,
       "name": "gellMann_T3_eq_V3_sub_U3",
       "kind": "theorem",
       "signature": "theorem gellMann_T3_eq_V3_sub_U3 : e8 2 = (fun a => if a = 2 then (1/2 : \u211d) else if a = 7 then (1/2 : \u211d) else 0) - (fun a => if a = 2 then (-(1/2) : \u211d) else if a = 7 then (1/2 : \u211d) else 0)",
@@ -32819,7 +32843,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_e7_eq_V3_add_U3": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2161,
+      "line": 2188,
       "name": "gellMann_e7_eq_V3_add_U3",
       "kind": "theorem",
       "signature": "theorem gellMann_e7_eq_V3_add_U3 : e8 7 = (fun a => if a = 2 then (1/2 : \u211d) else if a = 7 then (1/2 : \u211d) else 0) + (fun a => if a = 2 then (-(1/2) : \u211d) else if a = 7 then (1/2 : \u211d) else 0)",
@@ -32827,7 +32851,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_v3_u3_commute": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2183,
+      "line": 2210,
       "name": "gellMann_v3_u3_commute",
       "kind": "theorem",
       "signature": "theorem gellMann_v3_u3_commute : bracketSC gellMann (fun a => if a = 2 then (1/2 : \u211d) else if a = 7 then (1/2 : \u211d) else 0) (fun a => if a = 2 then (-(1/2) : \u211d) else if a = 7 then (1/2 : \u211d) else 0) = 0",
@@ -32835,7 +32859,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2231,
+      "line": 2258,
       "name": "gellMannMatrix",
       "kind": "def",
       "signature": "noncomputable def gellMannMatrix : Fin 8 \u2192 Matrix (Fin 3) (Fin 3) \u2102 | 0 => !![0, 1, 0; 1, 0, 0; 0, 0, 0] | 1 => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0] | 2 => !![1, 0, 0; 0, -1, 0; 0, 0, 0] | 3 => !![0, 0, 1; 0, 0, 0; 1, 0, 0] | 4 => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0] | 5 => !![0, 0, 0; 0, 0, 1; 0, 1, 0] | 6 => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0] | 7 => !![1, 0, 0; 0, 1, 0; 0, 0, -2] open Matrix in /",
@@ -32843,7 +32867,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_isHermitian": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2244,
+      "line": 2271,
       "name": "gellMannMatrix_isHermitian",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_isHermitian (a : Fin 8) : (gellMannMatrix a)\u1d34 = gellMannMatrix a",
@@ -32851,7 +32875,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_traceless": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2253,
+      "line": 2280,
       "name": "gellMannMatrix_traceless",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_traceless (a : Fin 8) : (gellMannMatrix a).trace = 0",
@@ -32859,7 +32883,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_I_smul_skewHermitian": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2263,
+      "line": 2290,
       "name": "gellMannMatrix_I_smul_skewHermitian",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_I_smul_skewHermitian (a : Fin 8) : (Complex.I \u2022 gellMannMatrix a)\u1d34 = -(Complex.I \u2022 gellMannMatrix a)",
@@ -32867,7 +32891,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_bracket_0_1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2280,
+      "line": 2307,
       "name": "gellMannMatrix_bracket_0_1",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_0_1 : \u2045gellMannMatrix 0, gellMannMatrix 1\u2046 = (2 * Complex.I) \u2022 gellMannMatrix 2",
@@ -32875,7 +32899,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_bracket_3_4": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2292,
+      "line": 2319,
       "name": "gellMannMatrix_bracket_3_4",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_3_4 : \u2045gellMannMatrix 3, gellMannMatrix 4\u2046 = Complex.I \u2022 gellMannMatrix 2 + Complex.I \u2022 gellMannMatrix 7",
@@ -32883,7 +32907,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2306,
+      "line": 2333,
       "name": "gmmBracketSlice",
       "kind": "def",
       "signature": "private def gmmBracketSlice (b : Fin 8) : Prop := \u2200 c : Fin 8, \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2 * Complex.I) \u2022 \u2211 a : Fin 8, (gellMann a b c : \u2102) \u2022 gellMannMatrix a set_option maxHeartbeats 3000000 in",
@@ -32891,7 +32915,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice0": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2312,
+      "line": 2339,
       "name": "gmmBracketSlice0",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice0 : gmmBracketSlice 0 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32899,7 +32923,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice1": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2321,
+      "line": 2348,
       "name": "gmmBracketSlice1",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice1 : gmmBracketSlice 1 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32907,7 +32931,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice2": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2330,
+      "line": 2357,
       "name": "gmmBracketSlice2",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice2 : gmmBracketSlice 2 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32915,7 +32939,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice3": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2339,
+      "line": 2366,
       "name": "gmmBracketSlice3",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice3 : gmmBracketSlice 3 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32923,7 +32947,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice4": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2348,
+      "line": 2375,
       "name": "gmmBracketSlice4",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice4 : gmmBracketSlice 4 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32931,7 +32955,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice5": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2357,
+      "line": 2384,
       "name": "gmmBracketSlice5",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice5 : gmmBracketSlice 5 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32939,7 +32963,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice6": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2366,
+      "line": 2393,
       "name": "gmmBracketSlice6",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice6 : gmmBracketSlice 6 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) set_option maxHeartbeats 3000000 in",
@@ -32947,7 +32971,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gmmBracketSlice7": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2375,
+      "line": 2402,
       "name": "gmmBracketSlice7",
       "kind": "theorem",
       "signature": "private theorem gmmBracketSlice7 : gmmBracketSlice 7 := by intro c fin_cases c <;> (ext i j; fin_cases i <;> fin_cases j <;> simp [gellMannMatrix, gellMann, gm3raw, Ring.lie_def, Fin.sum_univ_eight, Matrix.smul_apply, Complex.ext_iff] <;> norm_num) /",
@@ -32955,7 +32979,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_bracket_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2399,
+      "line": 2426,
       "name": "gellMannMatrix_bracket_eq",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_bracket_eq (b c : Fin 8) : \u2045gellMannMatrix b, gellMannMatrix c\u2046 = (2 * Complex.I) \u2022 \u2211 a : Fin 8, (gellMann a b c : \u2102) \u2022 gellMannMatrix a",
@@ -32963,7 +32987,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_linearIndependent": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2425,
+      "line": 2452,
       "name": "gellMannMatrix_linearIndependent",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_linearIndependent : LinearIndependent \u2102 gellMannMatrix := by rw [Fintype.linearIndependent_iff] intro c hc rw [\u2190 Matrix.ext_iff] at hc have e01",
@@ -32971,7 +32995,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_span_finrank_eq_8": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2453,
+      "line": 2480,
       "name": "gellMannMatrix_span_finrank_eq_8",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_span_finrank_eq_8 : Module.finrank \u2102 (Submodule.span \u2102 (Set.range gellMannMatrix)) = 8",
@@ -32979,7 +33003,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_span_le_traceZero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2460,
+      "line": 2487,
       "name": "gellMannMatrix_span_le_traceZero",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_span_le_traceZero : Submodule.span \u2102 (Set.range gellMannMatrix) \u2264 LinearMap.ker (Matrix.traceLinearMap (Fin 3) \u2102 \u2102)",
@@ -32987,7 +33011,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::traceZero_finrank_eq_8": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2470,
+      "line": 2497,
       "name": "traceZero_finrank_eq_8",
       "kind": "theorem",
       "signature": "theorem traceZero_finrank_eq_8 : Module.finrank \u2102 (LinearMap.ker (Matrix.traceLinearMap (Fin 3) \u2102 \u2102)) = 8",
@@ -32995,7 +33019,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannMatrix_span_eq_traceZero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2489,
+      "line": 2516,
       "name": "gellMannMatrix_span_eq_traceZero",
       "kind": "theorem",
       "signature": "theorem gellMannMatrix_span_eq_traceZero : Submodule.span \u2102 (Set.range gellMannMatrix) = LinearMap.ker (Matrix.traceLinearMap (Fin 3) \u2102 \u2102)",
@@ -33003,7 +33027,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gMM_doubleBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2518,
+      "line": 2545,
       "name": "gMM_doubleBracket",
       "kind": "theorem",
       "signature": "private theorem gMM_doubleBracket (b c d : Fin 8) : \u2045\u2045gellMannMatrix b, gellMannMatrix c\u2046, gellMannMatrix d\u2046 = (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, (\u2211 p : Fin 8, (gellMann a p d : \u2102) * (gellMann p b c : \u2102)) \u2022 gellMannMatrix a",
@@ -33011,7 +33035,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gMM_jacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2541,
+      "line": 2568,
       "name": "gMM_jacobi",
       "kind": "theorem",
       "signature": "private theorem gMM_jacobi (i j k : Fin 8) : \u2045\u2045gellMannMatrix i, gellMannMatrix j\u2046, gellMannMatrix k\u2046 + \u2045\u2045gellMannMatrix j, gellMannMatrix k\u2046, gellMannMatrix i\u2046 + \u2045\u2045gellMannMatrix k, gellMannMatrix i\u2046, gellMannMatrix j\u2046 = 0",
@@ -33019,7 +33043,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gMM_jacobi_expand": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2570,
+      "line": 2597,
       "name": "gMM_jacobi_expand",
       "kind": "theorem",
       "signature": "private theorem gMM_jacobi_expand (i j k : Fin 8) : (2 * Complex.I) ^ 2 \u2022 \u2211 a : Fin 8, jacSumC a i j k \u2022 gellMannMatrix a = 0",
@@ -33027,7 +33051,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMann_satisfiesJacobi": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2599,
+      "line": 2626,
       "name": "gellMann_satisfiesJacobi",
       "kind": "theorem",
       "signature": "theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by intro a i j k have hjac",
@@ -33035,7 +33059,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::su3ValidSC": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2620,
+      "line": 2647,
       "name": "su3ValidSC",
       "kind": "def",
       "signature": "noncomputable def su3ValidSC : ValidSC 8 := \u27e8gellMann, gellMann_isAntisym, gellMann_satisfiesJacobi\u27e9 /",
@@ -33043,7 +33067,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::validSCFieldStrengthBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2648,
+      "line": 2675,
       "name": "validSCFieldStrengthBracket",
       "kind": "def",
       "signature": "noncomputable def validSCFieldStrengthBracket {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin n \u2192 \u211d",
@@ -33051,7 +33075,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::validSCFieldStrengthBracket_antisymm": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2656,
+      "line": 2683,
       "name": "validSCFieldStrengthBracket_antisymm",
       "kind": "theorem",
       "signature": "theorem validSCFieldStrengthBracket_antisymm {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc \u03bd : Fin 4) : validSCFieldStrengthBracket v A \u03bc \u03bd = - validSCFieldStrengthBracket v A \u03bd \u03bc",
@@ -33059,7 +33083,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::validSCFieldStrengthBracket_diag": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2664,
+      "line": 2691,
       "name": "validSCFieldStrengthBracket_diag",
       "kind": "theorem",
       "signature": "theorem validSCFieldStrengthBracket_diag {n : \u2115} (v : ValidSC n) (A : Fin 4 \u2192 Fin n \u2192 \u211d) (\u03bc : Fin 4) : validSCFieldStrengthBracket v A \u03bc \u03bc = 0",
@@ -33067,7 +33091,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2674,
+      "line": 2701,
       "name": "gellMannFieldStrengthBracket",
       "kind": "def",
       "signature": "noncomputable def gellMannFieldStrengthBracket (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : Fin 8 \u2192 \u211d",
@@ -33075,7 +33099,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket_antisymm": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2679,
+      "line": 2706,
       "name": "gellMannFieldStrengthBracket_antisymm",
       "kind": "theorem",
       "signature": "theorem gellMannFieldStrengthBracket_antisymm (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc \u03bd : Fin 4) : gellMannFieldStrengthBracket A \u03bc \u03bd = - gellMannFieldStrengthBracket A \u03bd \u03bc",
@@ -33083,7 +33107,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket_diag": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2686,
+      "line": 2713,
       "name": "gellMannFieldStrengthBracket_diag",
       "kind": "theorem",
       "signature": "theorem gellMannFieldStrengthBracket_diag (A : Fin 4 \u2192 Fin 8 \u2192 \u211d) (\u03bc : Fin 4) : gellMannFieldStrengthBracket A \u03bc \u03bc = 0",
@@ -33091,7 +33115,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean::gellMannFieldStrengthBracket_ne_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 2698,
+      "line": 2725,
       "name": "gellMannFieldStrengthBracket_ne_zero",
       "kind": "theorem",
       "signature": "theorem gellMannFieldStrengthBracket_ne_zero : gellMannFieldStrengthBracket (fun \u03bc => if \u03bc = 0 then e8 0 else e8 1) 0 1 \u2260 0",
@@ -39291,7 +39315,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.exists_pos_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1820,
+      "line": 1828,
       "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.exists_pos_gap {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : \u2203 \u0394' : \u211d, 0 < \u0394' \u2227 h.qft.hasMassGap \u0394'",
@@ -39299,7 +39323,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1831,
+      "line": 1839,
       "name": "OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : h.qft.isNontrivial \u2227 \u2203 \u0394' : \u211d, 0 < \u0394' \u2227 h.qft.hasMassGap \u0394'",
@@ -39307,7 +39331,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OS_massGap_implies_Wightman_massGap_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1860,
+      "line": 1868,
       "name": "OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "signature": "theorem OS_massGap_implies_Wightman_massGap_unconditional (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hos : os.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space), qft.hasMassGap \u0394",
@@ -39315,7 +39339,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::Wightman_massGap_implies_OS_massGap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1907,
+      "line": 1915,
       "name": "Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "signature": "theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) (_hqft : _qft.hasMassGap \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394",
@@ -39323,7 +39347,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::Wightman_to_OS": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1947,
+      "line": 1955,
       "name": "Wightman_to_OS",
       "kind": "theorem",
       "signature": "theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) : \u2203 os : OSTheory, \u2200 (n : \u2115) (R : Matrix (Fin 4) (Fin 4) \u211d), R * R.transpose = 1 \u2192 \u2200 (a : EuclideanSpace4) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), os.schwingerFn n (euclideanTransformTestFn n R a f) = os.schwingerFn n f",
@@ -59427,7 +59451,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::entanglement_distance": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 156,
+      "line": 178,
       "name": "entanglement_distance",
       "kind": "def",
       "signature": "def entanglement_distance : Measurement where experimentName",
@@ -59435,7 +59459,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::sycamore_xeb": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 169,
+      "line": 191,
       "name": "sycamore_xeb",
       "kind": "def",
       "signature": "def sycamore_xeb : Measurement where experimentName",
@@ -59443,7 +59467,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::exceeds_classical_limit": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 183,
+      "line": 205,
       "name": "exceeds_classical_limit",
       "kind": "theorem",
       "signature": "theorem exceeds_classical_limit : (2/3 : \u211d) < (teleportation_fidelity.value : \u211d) - teleportation_fidelity.uncertainty",
@@ -59451,7 +59475,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::fidelity_below_one": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 188,
+      "line": 210,
       "name": "fidelity_below_one",
       "kind": "theorem",
       "signature": "theorem fidelity_below_one : (teleportation_fidelity.value : \u211d) + teleportation_fidelity.uncertainty < 1",
@@ -59459,7 +59483,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::teleportationTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 202,
+      "line": 224,
       "name": "teleportationTest_consistent",
       "kind": "theorem",
       "signature": "theorem teleportationTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -59467,7 +59491,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::sycamoreXebTest_consistent": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 231,
+      "line": 253,
       "name": "sycamoreXebTest_consistent",
       "kind": "theorem",
       "signature": "theorem sycamoreXebTest_consistent : TestablePrediction.isConsistent (alpha",
@@ -59475,7 +59499,7 @@
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean::teleportation_long_chain_strictly_quantum_at_1sigma": {
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 271,
+      "line": 293,
       "name": "teleportation_long_chain_strictly_quantum_at_1sigma",
       "kind": "theorem",
       "signature": "theorem teleportation_long_chain_strictly_quantum_at_1sigma : (2 / 3 : \u211d) < (teleportation_fidelity.value : \u211d) - (teleportation_fidelity.uncertainty : \u211d) \u2227 (teleportation_fidelity.value : \u211d) + (teleportation_fidelity.uncertainty : \u211d) < 1",

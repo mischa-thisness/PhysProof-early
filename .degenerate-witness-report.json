@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:48:32.525197+00:00",
+  "generated": "2026-07-29T03:40:21.152580+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -27,7 +27,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1907,
+      "line": 1915,
       "realism_risk": "high",
       "reasons": [
         "registered refused escape (shape stub-structure:trivialOSTheory, refused since s648) \u2014 RESTATE before proving; do not close as typed",
@@ -78,7 +78,7 @@
     {
       "name": "Wightman_to_OS",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1947,
+      "line": 1955,
       "check": "stub-structure-witness",
       "severity": "high",
       "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
@@ -133,7 +133,7 @@
   "registry_violations": [],
   "stats": {
     "files_scanned": 342,
-    "done_theorems_scanned": 5433,
+    "done_theorems_scanned": 5445,
     "open_sorries_checked": 7,
     "registry_entries": 4,
     "registry_missing": false,

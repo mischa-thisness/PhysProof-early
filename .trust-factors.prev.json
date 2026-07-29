@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-26T21:35:30.724346+00:00",
+  "generated": "2026-07-29T01:48:32.731468+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -117,7 +117,7 @@
         {
           "name": "unused_hypothesis",
           "value": 0.7,
-          "evidence": "unused: hn (confidence=high)"
+          "evidence": "unused: hn (confidence=low)"
         }
       ],
       "bonus": [],
@@ -523,7 +523,7 @@
         {
           "name": "unused_hypothesis",
           "value": 0.7,
-          "evidence": "unused: hn (confidence=high)"
+          "evidence": "unused: hn (confidence=low)"
         }
       ],
       "bonus": [
@@ -1488,7 +1488,7 @@
         {
           "name": "unused_hypothesis",
           "value": 0.7,
-          "evidence": "unused: hcompact (confidence=high)"
+          "evidence": "unused: hcompact (confidence=low)"
         }
       ],
       "bonus": [],
@@ -1531,7 +1531,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -1550,7 +1550,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -1704,16 +1704,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
-        },
-        {
-          "name": "unused_hypothesis",
-          "value": 0.7,
-          "evidence": "unused: hxi, hOmega (confidence=high)"
         }
       ],
       "bonus": [],
-      "score": 70.0,
-      "dominant_factor": "unused_hypothesis",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -2118,13 +2113,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "base(axiom_discharged\u2192nelson_analytic_vector_ess_self_adjoint_axiom@L2)",
+      "score": 72.2,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
@@ -3124,7 +3119,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -3143,7 +3138,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -3318,7 +3313,7 @@
       "name": "sun_alphabetization_closure_open",
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -3337,7 +3332,7 @@
       "name": "sun_honest_classifier_absent",
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -3356,7 +3351,7 @@
       "name": "sun_empirical_self_coupling_open",
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -4077,7 +4072,7 @@
       "name": "quantum_exact_cost_open",
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -4096,7 +4091,7 @@
       "name": "a1_selfmodel_regress_unpriced_open",
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5082,7 +5077,7 @@
       "name": "first_person_voice_tension",
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5101,7 +5096,7 @@
       "name": "structural_weightiness_gap",
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5120,7 +5115,7 @@
       "name": "compression_is_not_understanding",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5139,7 +5134,7 @@
       "name": "optimal_compressor_unrealizable",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5158,7 +5153,7 @@
       "name": "loss_minimization_is_not_agency",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5177,7 +5172,7 @@
       "name": "jlens_true_workspace_gap",
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5196,7 +5191,7 @@
       "name": "workspace_monitoring_sufficiency_gap",
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5220,7 +5215,7 @@
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5239,7 +5234,7 @@
       "name": "predicate_extension_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5258,7 +5253,7 @@
       "name": "vagueness_ontological_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5349,7 +5344,7 @@
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5368,7 +5363,7 @@
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
@@ -5459,7 +5454,7 @@
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -5483,14 +5478,14 @@
       "name": "community_acceptance_not_author_optimizable",
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -5502,14 +5497,14 @@
       "name": "expert_talk_gate_has_no_verifier",
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -5521,14 +5516,14 @@
       "name": "values_codification_meets_is_ought",
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
       "status": "permanent",
-      "proof_kind": null,
+      "proof_kind": "permanent",
       "base": 0.0,
       "base_reason": "status=permanent",
       "factors": [
         {
           "name": "axiom_closure_min_level",
           "value": 1.0,
-          "evidence": "closure_source=none; no stratified node for file"
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
@@ -7309,7 +7304,7 @@
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -9693,7 +9688,7 @@
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -9948,7 +9943,7 @@
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -10584,7 +10579,7 @@
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -10939,11 +10934,6 @@
           "name": "axiom_closure_min_level",
           "value": 0.85,
           "evidence": "closure_source=approx; weakest axiom in node closure: transferMatrix_spectral_square_root_exists"
-        },
-        {
-          "name": "unused_hypothesis",
-          "value": 0.7,
-          "evidence": "unused: config' (confidence=low)"
         }
       ],
       "bonus": [
@@ -10952,8 +10942,8 @@
           "value": 5.0
         }
       ],
-      "score": 64.5,
-      "dominant_factor": "unused_hypothesis",
+      "score": 90.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
@@ -11056,7 +11046,7 @@
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -11104,7 +11094,7 @@
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "status": "open",
-      "proof_kind": null,
+      "proof_kind": "open",
       "base": 0.0,
       "base_reason": "status=open",
       "factors": [
@@ -15742,13 +15732,13 @@
       8,
       156,
       1,
-      58,
+      57,
       5,
-      26,
-      194
+      25,
+      196
     ],
     "decile_sparkline": "\u2582\u2585\u2583 \u2586 \u2582 \u2581\u2588",
-    "mean": 50.72,
+    "mean": 50.78,
     "median": 45.0,
     "count_below_50": 427,
     "done_count_below_50": 399,
@@ -15806,13 +15796,32 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-07-26T21:28:16.770328+00:00",
+    "prev_generated": "2026-07-26T21:35:30.724346+00:00",
     "prev_mean": 50.72,
-    "mean_delta": 0.0,
-    "changed": 0,
+    "mean_delta": 0.06,
+    "changed": 3,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": []
+    "top_movers": [
+      {
+        "name": "exponential_decay_implies_spectral_gap|PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+        "prev": 70.0,
+        "now": 100.0,
+        "delta": 30.0
+      },
+      {
+        "name": "plaquetteVariable_gauge_transform|PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "prev": 64.5,
+        "now": 90.0,
+        "delta": 25.5
+      },
+      {
+        "name": "diagOp_isEssSelfAdjoint|PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+        "prev": 85.0,
+        "now": 72.2,
+        "delta": -12.8
+      }
+    ]
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

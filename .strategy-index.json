@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T21:26:36.103695",
+  "generated": "2026-07-28T22:09:31.598045",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28500,6 +28500,126 @@
       "session": 753,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Asking which measure each half was stated for, before assuming the join.** The missing bridge would not have surfaced as a type error until the final assembly, and by then it would have looked like ",
+      "session": 754,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Re-reading the file for a shorter route before executing yesterday's plan.** `engine_eq` had been sitting in `RMKSpectralConstruction` since s746 and I had cited it in a journal three sessions ago. ",
+      "session": 754,
+      "heading": "What worked",
+      "sorry_refs": [
+        "engine_eq",
+        "RMKSpectralConstruction"
+      ]
+    },
+    {
+      "description": "**Noticing the density is bounded by 1 globally, not just on the spectrum.** `1 \u2212 t\u00b2 \u2264 1` for every real `t` because `t\u00b2 \u2265 0`. That one observation removed a support argument from the finiteness proof",
+      "session": 754,
+      "heading": "What worked",
+      "sorry_refs": [
+        "1 \u2212 t\u00b2 \u2264 1",
+        "t",
+        "t\u00b2 \u2265 0",
+        "isFiniteMeasure_withDensity"
+      ]
+    },
+    {
+      "description": "**Probing the two hard steps of the capstone separately before assembling.** The pointwise cancellation and the junk-set-to-`diagMeasure` transfer were each their own `example`. When the five-link cha",
+      "session": 754,
+      "heading": "What worked",
+      "sorry_refs": [
+        "diagMeasure",
+        "example"
+      ]
+    },
+    {
+      "description": "**`rfl` for pointwise values, twice more.** `((id * id) \u2022 cutoff) t = (t * t) * cutoff t` by `rfl`, after a `show` with the wrong association failed. Same idiom as s753, now applied without hesitating",
+      "session": 754,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rfl",
+        "((id * id) \u2022 cutoff) t = (t * t) * cutoff t",
+        "rfl",
+        "show"
+      ]
+    },
+    {
+      "description": "**1. TWO CONSTRUCTIONS OF THE SAME OBJECT NEED A THEOREM SAYING SO, AND NOBODY WRITES IT UNTIL A PROOF NEEDS BOTH.** `scalarPVMMeasureB` and `diagMeasure` are both \"the spectral measure of a state\" an",
+      "session": 754,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "scalarPVMMeasureB",
+        "diagMeasure"
+      ]
+    },
+    {
+      "description": "**2. A UNIQUENESS PRINCIPLE TURNS A TEST-FUNCTION LAW INTO A MEASURE LAW, AND A MEASURE LAW IS ALREADY UNIVERSAL IN THE SYMBOL.** The instinct on hitting \"my symbol isn't in the test class\" is to enla",
+      "session": 754,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**3. WHEN A DENSITY AND A SYMBOL ARE RECIPROCALS, PROVE THE CANCELLATION ON THE SET WHERE BOTH ARE FINITE AND LET A NULL SET HANDLE THE REST.** `(1 \u2212 t\u00b2) \u00b7 t\u00b2/(1 \u2212 t\u00b2) = t\u00b2` fails at `|t| = 1`, where ",
+      "session": 754,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(1 \u2212 t\u00b2) \u00b7 t\u00b2/(1 \u2212 t\u00b2) = t\u00b2",
+        "|t| = 1",
+        "0 \u00b7 0 = 0 \u2260 1"
+      ]
+    },
+    {
+      "description": "**4. STATE THE SCOPE IN THE DOCSTRING, IN THE COMMIT, AND IN THE MODULE NARRATIVE \u2014 THREE PLACES, BECAUSE READERS ARRIVE AT DIFFERENT ONES.** The energy identity is true and weaker than the axiom it h",
+      "session": 754,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "make conditional-form"
+      ]
+    },
+    {
+      "description": "**1. `integral_withDensity_eq_integral_smul` lives in the root namespace, not",
+      "session": 754,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "integral_withDensity_eq_integral_smul"
+      ]
+    },
+    {
+      "description": "**2. `Real.toNNReal` is the right density carrier, and it costs one a.e. step.**",
+      "session": 754,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Real.toNNReal"
+      ]
+    },
+    {
+      "description": "**3. `fun_prop` does not see through a project `def`.** `Measurable fun t => fwdBoundedTransformFun t ^ 2` failed; `measurable_fwdBoundedTransformFun.pow_const 2` succeeded. The named measurability le",
+      "session": 754,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fun_prop",
+        "def",
+        "Measurable fun t => fwdBoundedTransformFun t ^ 2",
+        "measurable_fwdBoundedTransformFun.pow_const 2",
+        "fun_prop"
+      ]
+    },
+    {
+      "description": "**4. `set B := \u2026` makes the goal display `B` while the target still holds the unfolded form.** `rw [norm_T_sq_eq_integral B y]` failed on `\u2016B.toClm y\u2016` versus `\u2016boundedTransformClm T hsa y\u2016` \u2014 defeq, ",
+      "session": 754,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "set B := \u2026",
+        "B",
+        "rw [norm_T_sq_eq_integral B y]",
+        "\u2016B.toClm y\u2016",
+        "\u2016boundedTransformClm T hsa y\u2016",
+        "have"
+      ]
     }
   ],
   "successful_strategies": [
@@ -32488,6 +32608,21 @@
       "type": "pattern",
       "context": "spectral_general_case_stage2",
       "description": "Reusable: WHEN A LAW WILL NOT APPLY, CHECK WHETHER YOUR OBJECT IS IN THE LAW'S VOCABULARY BEFORE BLAMING THE LAW. diagMeasure_integral_cfc looked too weak for gramSqrt for three sessions. It was not \u2014 gramSqrt had simply never been written as a symbol of B. Read a law's hypotheses as a VOCABULARY, t"
+    },
+    {
+      "type": "strategy",
+      "context": "session_754",
+      "description": "session 754: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "MISSING LINK FOUND AND CLOSED, before it could block anything. s752's change of variables is stated for BorelPVM.scalarPVMMeasureB; s753's density law for RMKSpectral.diagMeasure. Two independently-built measures, and NOTHING in the repository said they agree \u2014 the s752 and s753 halves of the energy"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage2",
+      "description": "Refining yesterday's pricing rather than executing it. I said the next step was monotone convergence from truncations, done by hand. Better route: this file already has engine_eq \u2014 finite Borel measures agreeing on every C_c test function ARE equal. So s753's density law at C_c grade UPGRADES to a m"
     }
   ],
   "effectiveness": [
@@ -37714,10 +37849,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3902,
+    "journal_insights": 3915,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 39,
+    "activity_events": 42,
     "effectiveness_scored": 341
   },
   "by_module": {

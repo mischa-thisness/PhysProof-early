@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T03:27:11.380465+00:00",
+  "generated": "2026-07-29T04:10:06.564909+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -988,6 +988,18 @@
       "proof_preview": "by                     set YA : (n : \u2115) \u2192 H \u2192L[\u2102] H := fun n =>     yosidaApprox A ((n : \u211d) + 1) (by positivity) (hres ((n : \u211d) + 1) (by positivity))   set E : "
     },
     {
+      "name": "integral_diagMeasure_gramSqrt",
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 498,
+      "unused": [
+        "hg"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [diagMeasure_gramSqrt_withDensity T hsa x,     integral_withDensity_eq_integral_smul       (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]   "
+    },
+    {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1330,
@@ -1517,10 +1529,10 @@
     }
   ],
   "stats": {
-    "total_findings": 123,
+    "total_findings": 124,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 110,
+    "low_confidence": 111,
     "high_confidence_3plus": 3
   }
 }

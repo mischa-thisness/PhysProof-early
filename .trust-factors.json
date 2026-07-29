@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:48:32.731468+00:00",
+  "generated": "2026-07-29T03:40:21.350573+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -15796,32 +15796,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-07-26T21:35:30.724346+00:00",
-    "prev_mean": 50.72,
-    "mean_delta": 0.06,
-    "changed": 3,
+    "prev_generated": "2026-07-29T01:48:32.731468+00:00",
+    "prev_mean": 50.78,
+    "mean_delta": 0.0,
+    "changed": 0,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": [
-      {
-        "name": "exponential_decay_implies_spectral_gap|PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-        "prev": 70.0,
-        "now": 100.0,
-        "delta": 30.0
-      },
-      {
-        "name": "plaquetteVariable_gauge_transform|PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-        "prev": 64.5,
-        "now": 90.0,
-        "delta": 25.5
-      },
-      {
-        "name": "diagOp_isEssSelfAdjoint|PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
-        "prev": 85.0,
-        "now": 72.2,
-        "delta": -12.8
-      }
-    ]
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }
