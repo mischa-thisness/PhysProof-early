@@ -94,7 +94,7 @@ noncomputable section
 
 namespace PhysProof
 
-open MeasureTheory Set
+open MeasureTheory CompactlySupported CompactlySupportedContinuousMap Set
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
@@ -384,6 +384,60 @@ theorem integral_scalarPVMMeasureB_lift_restrict (x : H) {g : ℝ → ℝ}
     exact scalarPVMMeasureB_junk_eq_zero T hsa x
   rw [MeasureTheory.Measure.restrict_eq_self_of_ae_mem hae]
 
+/-! ## §5 — The density law for `√S` (s753)
+
+The energy identity wants `‖Tx‖² = ∫ λ² dμ^T_x`, and §4 moves the right-hand
+side to `∫ φ(t)² dμ^B_x`. The remaining question is how `μ^B_x` behaves when
+`x` is itself of the form `√S y` — which is the only form the domain `D(T)` is
+reached by (`gramSqrt_maps_to_domain`).
+
+`RMKSpectral.diagMeasure_integral_cfc` answers it for any symbol of `B`:
+`∫ g dμ_{f(B)x} = ∫ f²·g dμ_x`. What makes it usable here is s753's
+`gramSqrt_eq_cfc_sqrt_one_sub_sq` — `√S` *is* a symbol of `B`, namely
+`√(1 − t²)`. Its square is `1 − t²` wherever the radicand is nonnegative, and
+`μ^B_x` is carried by `σ(B) ⊆ [−1,1]`, so the identification is a.e. and the
+density is exactly `1 − t²`.
+
+That density is the reciprocal of the energy symbol `φ(t)² = t²/(1 − t²)`.
+The cancellation is why the energy identity collapses to `‖By‖²` — and why the
+remaining step is a monotone-convergence passage rather than a new operator
+theory. -/
+
+section Density
+
+variable (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H]
+
+/-- **The density law**: `dμ^B_{√S x} = (1 − t²) · dμ^B_x`, at test-symbol
+grade. -/
+theorem diagMeasure_gramSqrt (x : H) (g : C_c(ℝ, ℝ)) :
+    ∫ t, g t ∂(RMKSpectral.diagMeasure (boundedTransform T hsa)
+        (gramSqrt T hsa x))
+      = ∫ t, (1 - t * t) * g t
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  set B := boundedTransform T hsa with hBdef
+  have hcont : Continuous (fun t : ℝ => Real.sqrt (1 - t * t)) := by fun_prop
+  set f : C(ℝ, ℝ) := ⟨fun t => Real.sqrt (1 - t * t), hcont⟩ with hfdef
+  have hcfc := RMKSpectral.diagMeasure_integral_cfc B f g x
+  have hval : (B.cfcApply ⇑f).toClm x = gramSqrt T hsa x := by
+    rw [show (⇑f : ℝ → ℝ) = fun t => Real.sqrt (1 - t * t) from rfl,
+      gramSqrt_eq_cfcApply hsa]
+  rw [hval] at hcfc
+  rw [hcfc]
+  refine MeasureTheory.integral_congr_ae ?_
+  have hnull : RMKSpectral.diagMeasure B x (spectrum ℝ B.toClm)ᶜ = 0 :=
+    RMKSpectral.diagMeasure_compl_spectrum B x
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
+    rw [MeasureTheory.ae_iff]
+    simpa [Set.compl_setOf] using hnull
+  filter_upwards [hae] with t ht
+  have habs : |t| ≤ 1 := abs_le_one_of_mem_spectrum_boundedTransform hsa ht
+  have hrad : 0 ≤ 1 - t * t := by nlinarith [abs_le.mp habs]
+  have hff : ((f * f) • g) t
+      = (Real.sqrt (1 - t * t) * Real.sqrt (1 - t * t)) * g t := rfl
+  rw [hff, Real.mul_self_sqrt hrad]
+
+end Density
+
 end Junk
 
 end BoundedTransformLift
@@ -444,3 +498,6 @@ assert_no_sorry PhysProof.BoundedTransformLift.specProj_neg_one_eq_zero
 assert_no_sorry PhysProof.BoundedTransformLift.specProj_junk_eq_zero
 assert_no_sorry PhysProof.BoundedTransformLift.specProj_preimage_eq_restrict
 assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj_eq_restrict
+
+-- §5 — the density law for √S (s753).
+assert_no_sorry PhysProof.BoundedTransformLift.diagMeasure_gramSqrt

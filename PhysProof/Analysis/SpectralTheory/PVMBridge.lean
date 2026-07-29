@@ -2184,6 +2184,48 @@ theorem gramSqrt_eq_sqrt_one_sub_boundedTransform_sq {T : UnboundedOperator H}
   rw [one_sub_boundedTransformClm_sq hsa]
   rfl
 
+/-- **`√S` is `B`'s continuous functional calculus at the symbol `√(1 − t²)`**
+— `(I+T²)^{-1/2} = √(I − B²)` read as a *symbol* rather than as an operator.
+
+This is what puts `gramSqrt` inside reach of the measure-transformation law
+`μ_{f(B)x} = f²·μ_x` (`RMKSpectral.diagMeasure_integral_cfc`), which is stated
+for symbols of `B` and not for operators built some other way. The chain is
+four adapters over Mathlib: `0 ≤ I − B²` from `gramResolvent_nonneg`,
+`CFC.sqrt_eq_real_sqrt` to leave the `NNReal` square root, `cfcₙ_eq_cfc` to
+land in the unital calculus (legal because `√0 = 0`), and `cfc_comp` to split
+the square root off the polynomial. -/
+theorem gramSqrt_eq_cfc_sqrt_one_sub_sq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramSqrt T hsa
+      = cfc (R := ℝ) (fun t => Real.sqrt (1 - t * t))
+          (boundedTransformClm T hsa) := by
+  have hB : IsSelfAdjoint (boundedTransformClm T hsa) :=
+    boundedTransformClm_isSelfAdjoint hsa
+  have hnn : 0 ≤ 1 - boundedTransformClm T hsa * boundedTransformClm T hsa := by
+    rw [one_sub_boundedTransformClm_sq hsa]; exact gramResolvent_nonneg hsa
+  have hpoly : 1 - boundedTransformClm T hsa * boundedTransformClm T hsa
+      = cfc (R := ℝ) (fun t => 1 - t * t) (boundedTransformClm T hsa) := by
+    rw [cfc_sub (R := ℝ) _ _ (boundedTransformClm T hsa)
+        (continuousOn_const) (by fun_prop),
+      cfc_const (R := ℝ) (1 : ℝ) (boundedTransformClm T hsa),
+      cfc_mul (R := ℝ) _ _ (boundedTransformClm T hsa) (by fun_prop) (by fun_prop),
+      cfc_id' ℝ (boundedTransformClm T hsa)]
+    simp
+  rw [gramSqrt_eq_sqrt_one_sub_boundedTransform_sq hsa,
+    CFC.sqrt_eq_real_sqrt _ hnn,
+    cfcₙ_eq_cfc (R := ℝ) (by fun_prop) Real.sqrt_zero,
+    hpoly,
+    ← cfc_comp (R := ℝ) Real.sqrt (fun t => 1 - t * t)
+      (boundedTransformClm T hsa) hB (by fun_prop) (by fun_prop)]
+  rfl
+
+/-- The same, packaged as a `BoundedSelfAdjoint` calculus value — the form
+`diagMeasure_integral_cfc` consumes. -/
+theorem gramSqrt_eq_cfcApply {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
+    ((boundedTransform T hsa).cfcApply
+        (fun t => Real.sqrt (1 - t * t))).toClm = gramSqrt T hsa :=
+  (gramSqrt_eq_cfc_sqrt_one_sub_sq hsa).symm
+
 /-- The contrapositive, stated for the reader who wants it in the direction
 the counterexample runs: a proper domain puts an endpoint in the spectrum. -/
 theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H}
@@ -2265,6 +2307,8 @@ assert_no_sorry boundedTransformClm_eq_self_imp_zero
 assert_no_sorry boundedTransformClm_eq_neg_self_imp_zero
 assert_no_sorry domain_eq_top_of_notMem_spectrum
 assert_no_sorry gramSqrt_eq_sqrt_one_sub_boundedTransform_sq
+assert_no_sorry gramSqrt_eq_cfc_sqrt_one_sub_sq
+assert_no_sorry gramSqrt_eq_cfcApply
 assert_no_sorry one_or_neg_one_mem_spectrum_of_domain_ne_top
 -- s647: guard enabled — bounded_spectral_theorem has been axiom-backed (not
 -- sorry-backed) since s239; the old "transitive sorry" skip reason was stale.
