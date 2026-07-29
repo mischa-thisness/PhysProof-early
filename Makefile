@@ -1081,7 +1081,7 @@ honesty:
         measurement-hygiene measurement-hygiene-full measurement-hygiene-gate \
         empirical-slack empirical-slack-full \
         falsifier-lint falsifier-lint-full falsifier-lint-gate \
-        construction-tautology construction-tautology-full \
+        construction-tautology construction-tautology-full construction-tautology-gate \
         kernel-trust kernel-trust-full kernel-trust-gate \
         conjunct-independence conjunct-independence-full \
         orphan-premise orphan-premise-full \
@@ -1104,6 +1104,21 @@ falsifier-lint-gate:       ; @python3 scripts/detect-unfalsifiable-prediction.py
 
 construction-tautology:      ; @python3 scripts/detect-construction-tautology.py --summary
 construction-tautology-full: ; @python3 scripts/detect-construction-tautology.py
+# The only detector of its family that had no -gate target, though the script
+# has supported --gate --gate-severity all along (compare kernel-trust-gate,
+# phantom-enforcement-gate, degenerate-witness-gate). Added 2026-07-29.
+#
+# This is the RIGHT wiring for this class, and it is deliberately NOT a
+# reclassification of the honest count. The 2026-07-28 audit recommended moving
+# placeholder-backed definitional closures out of `genuine`; reading this
+# detector's own module docstring shows that would override a documented,
+# deliberate decision — "the honesty requirement is DISCLOSURE, not
+# elimination … Never a deletion, never a `sorry`", with four published papers
+# leaning on the idiom. A DISCLOSED construction tautology is, by project
+# policy, correctly counted. What the policy does imply is that the UNDISCLOSED
+# set should trend to zero, and nothing gave those findings a home. Now they
+# have one. Standalone, not in `make rigor`, because it currently fails.
+construction-tautology-gate: ; @python3 scripts/detect-construction-tautology.py --gate --summary
 
 kernel-trust:              ; @python3 scripts/detect-kernel-trust-extension.py --summary
 kernel-trust-full:         ; @python3 scripts/detect-kernel-trust-extension.py
