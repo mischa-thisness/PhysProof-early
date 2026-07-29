@@ -953,6 +953,114 @@ theorem integral_truncGram_sq_le (x : H) (n : ℕ)
         congr 1
         exact integral_one_diagMeasure T hsa x
 
+/-! ### §12 — The Cauchy estimate (s761)
+
+`‖fₘ(B)x − fₙ(B)x‖² ≤ ∫fₘ² − ∫fₙ²`, which with §11's monotone-and-bounded
+integrals makes `(fₙ(B)x)` a Cauchy sequence.
+
+Two things worth recording about how it was built.
+
+**The wrapper trap, documented and walked into anyway.** The difference step
+needs `cfc_sub`, and `PVMBridge.cfcApply_smul`'s docstring says plainly that
+the raw `cfc` lemmas need the `ContinuousFunctionalCalculus ℝ (H →L[ℂ] H)
+IsSelfAdjoint` instance resolved in *that* file's context, so downstream files
+route through the wrappers. The wrapper family had `add`, `mul`, `smul`,
+`congr`, `zero`, `one` — and no `sub`. The fix was to add the missing wrapper
+where the instance lives (`PVMBridge.cfcApply_sub`, s761), not to fight the
+instance here.
+
+**Composition, not cost, was the performance wall.** All three pieces below
+compile in well under the default heartbeat budget *separately*. Assembled
+into a single `calc`, the elaborator diverged at `whnf` and stayed diverged at
+four times the budget — so it was a unification pathology, not expense. Stating
+them as named lemmas and composing with `.trans` costs nothing and removes it.
+Raising `maxHeartbeats` would have hidden a wall rather than removed one. -/
+
+section Cauchy
+
+variable (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H]
+
+/-- The isometry at a **general** continuous symbol — `norm_cfcApply_truncGram_sq`
+generalised, which is what the difference symbol needs. -/
+theorem norm_cfcApply_sq (x : H) (g : ℝ → ℝ) (hg : Continuous g) :
+    ‖((boundedTransform T hsa).cfcApply g).toClm x‖ ^ 2
+      = ∫ t, (g t) ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  set B := boundedTransform T hsa with hBdef
+  set f : C(ℝ, ℝ) := ⟨g, hg⟩ with hfdef
+  have hiso := RMKSpectral.norm_cfcApply_sq_eq_integral B f x
+  rw [sq, show ((B.cfcApply g).toClm x) = ((B.cfcApply ⇑f).toClm x) from rfl, hiso]
+  refine MeasureTheory.integral_congr_ae ?_
+  have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
+    rw [MeasureTheory.ae_iff]
+    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B x
+  filter_upwards [haesp] with t ht
+  have hcut : RMKSpectral.cutoff B t = 1 := RMKSpectral.cutoff_eqOn_spectrum B t ht
+  have hval : ((f * f) • RMKSpectral.cutoff B) t
+      = (g t * g t) * RMKSpectral.cutoff B t := rfl
+  rw [hval, hcut, sq]
+  ring
+
+/-- The difference of the vectors is the vector of the difference symbol. -/
+theorem cfcApply_truncGram_sub (x : H) (n m : ℕ) :
+    ((boundedTransform T hsa).cfcApply (truncGram m)).toClm x
+      - ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x
+      = ((boundedTransform T hsa).cfcApply
+          (fun t => truncGram m t - truncGram n t)).toClm x := by
+  rw [BoundedSelfAdjoint.cfcApply_sub (boundedTransform T hsa) (truncGram m)
+    (truncGram n) (continuous_truncGram m).continuousOn
+    (continuous_truncGram n).continuousOn, ContinuousLinearMap.sub_apply]
+
+/-- The isometry, read at the difference symbol. -/
+theorem norm_sub_cfcApply_truncGram_sq (x : H) (n m : ℕ) :
+    ‖((boundedTransform T hsa).cfcApply (truncGram m)).toClm x
+      - ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x‖ ^ 2
+      = ∫ t, (truncGram m t - truncGram n t) ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  rw [cfcApply_truncGram_sub T hsa x n m]
+  exact norm_cfcApply_sq T hsa x _
+    ((continuous_truncGram m).sub (continuous_truncGram n))
+
+/-- The integral comparison, from the pointwise `sub_sq_le_sq_sub_sq`. -/
+theorem integral_truncGram_sub_sq_le (x : H) {n m : ℕ} (hnm : n ≤ m) :
+    (∫ t, (truncGram m t - truncGram n t) ^ 2
+        ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x))
+      ≤ (∫ t, truncGram m t ^ 2
+            ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x))
+        - ∫ t, truncGram n t ^ 2
+            ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  have hptwise : ∀ t, (truncGram m t - truncGram n t) ^ 2
+      ≤ truncGram m t ^ 2 - truncGram n t ^ 2 := fun t =>
+    sub_sq_le_sq_sub_sq (truncGram_nonneg n t) (truncGram_mono hnm t)
+  have hsub := (integrable_truncGram_sq T hsa x m).sub
+    (integrable_truncGram_sq T hsa x n)
+  have hint_diff : MeasureTheory.Integrable
+      (fun t => (truncGram m t - truncGram n t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+    refine MeasureTheory.Integrable.mono' hsub
+      (((continuous_truncGram m).sub
+        (continuous_truncGram n)).pow 2).aestronglyMeasurable ?_
+    filter_upwards with t
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    exact hptwise t
+  rw [← MeasureTheory.integral_sub (integrable_truncGram_sq T hsa x m)
+    (integrable_truncGram_sq T hsa x n)]
+  exact MeasureTheory.integral_mono hint_diff hsub hptwise
+
+/-- **The Cauchy estimate.** With §11's monotone-and-bounded integrals, this
+makes `(fₙ(B)x)` a Cauchy sequence. -/
+theorem norm_sub_cfcApply_truncGram_sq_le (x : H) {n m : ℕ} (hnm : n ≤ m) :
+    ‖((boundedTransform T hsa).cfcApply (truncGram m)).toClm x
+      - ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x‖ ^ 2
+      ≤ (∫ t, truncGram m t ^ 2
+            ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x))
+        - ∫ t, truncGram n t ^ 2
+            ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) :=
+  (norm_sub_cfcApply_truncGram_sq T hsa x n m).le.trans
+    (integral_truncGram_sub_sq_le T hsa x hnm)
+
+end Cauchy
+
 end Bounds
 
 end Domination
@@ -1062,3 +1170,10 @@ assert_no_sorry PhysProof.BoundedTransformLift.integrable_truncGram_sq
 assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sq_mono
 assert_no_sorry PhysProof.BoundedTransformLift.integral_one_diagMeasure
 assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sq_le
+
+-- §12 — the Cauchy estimate (s761).
+assert_no_sorry PhysProof.BoundedTransformLift.norm_cfcApply_sq
+assert_no_sorry PhysProof.BoundedTransformLift.cfcApply_truncGram_sub
+assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq
+assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sub_sq_le
+assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq_le

@@ -348,6 +348,22 @@ theorem cfcApply_add (f g : ℝ → ℝ)
   simp only [cfcApply_toClm]
   exact cfc_add T.toClm f g hf hg
 
+/-- The CFC respects subtraction: `(f − g)(T) = f(T) − g(T)`.
+
+Same wrapper rationale as `cfcApply_smul` below — the raw `cfc_sub` needs the
+`ContinuousFunctionalCalculus ℝ (H →L[ℂ] H) IsSelfAdjoint` instance resolved
+in this file's context, so downstream files route through here. Added s761,
+when the Cauchy step of the Stage-2 converse needed the difference of two
+truncation symbols and the wrapper family had `add`, `mul`, `smul`, `congr`,
+`zero` and `one` but no `sub`. -/
+theorem cfcApply_sub (f g : ℝ → ℝ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm))
+    (hg : ContinuousOn g (spectrum ℝ T.toClm)) :
+    (T.cfcApply (fun x => f x - g x)).toClm =
+      (T.cfcApply f).toClm - (T.cfcApply g).toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_sub f g T.toClm hf hg
+
 /-- The CFC respects real scalar multiplication: `(r • f)(T) = r • f(T)`.
 Bundle lemma over `cfc_smul` — the raw lemma needs the `ContinuousFunctionalCalculus ℝ (H →L[ℂ] H) IsSelfAdjoint`
 instance resolved in this file's context (where the `CStarAlgebra`
@@ -2330,6 +2346,7 @@ assert_no_sorry BoundedSelfAdjoint.cfcApply_id
 assert_no_sorry BoundedSelfAdjoint.cfcApply_const
 assert_no_sorry BoundedSelfAdjoint.cfcApply_mul
 assert_no_sorry BoundedSelfAdjoint.cfcApply_add
+assert_no_sorry BoundedSelfAdjoint.cfcApply_sub
 assert_no_sorry BoundedSelfAdjoint.cfcApply_spectrum
 assert_no_sorry selfAdjoint_imagUnit_in_resolventSet
 assert_no_sorry selfAdjoint_nonreal_in_resolventSet
