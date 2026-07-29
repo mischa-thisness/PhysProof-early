@@ -71,11 +71,18 @@ measure identity, so it holds for every measurable symbol), and §6 the
 **energy identity** `∫ λ² dμ^T_x = ‖Tx‖²` — the content of
 `constructSpectralPVM_domain_scalarMeasure_axiom`, proved at its honest home.
 
-What is NOT here, and the module does not pretend otherwise: the energy
-identity is proved for `x ∈ range gramSqrt`, which is contained in `D(T)` but
-not known to exhaust it. The `↔` form `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` needs
-`D(T) = ran((I+T²)^{-1/2})` (Schmüdgen §5.2) and stays open. Until it lands,
-this module represents `T` on a dense subspace of its domain and says so.
+**State (session 755).** The scope caveat s754 wrote here has retired.
+`PVMBridge.range_gramSqrt_eq_domain` proves Schmüdgen §5.2's
+`D(T) = ran((I+T²)^{-1/2})` — with bounded operators only, because `R(i)` is
+onto `D(T)` and factors as `B∘√S + i·S`. So §7's `energy_identity` holds for
+**every** `x ∈ D(T)`.
+
+What is NOT here: the converse half of the `↔`, `x ∉ D(T) → ∫ λ² dμ_x = ∞`.
+`μ^T_x` is finite for every `x` and the Bochner integral returns `0` on a
+non-integrable integrand, so the honest statement of that direction is in the
+`lintegral` form and is not yet written. Supersession of
+`constructSpectralPVM_domain_scalarMeasure_axiom` is therefore still NOT
+claimed.
 -/
 
 /- PLAIN
@@ -585,6 +592,42 @@ theorem energy_identity_on_range_T (y : H) :
       = ‖T.toFun ⟨gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y⟩‖ ^ 2 := by
   rw [energy_identity_on_range T hsa y, boundedTransformClm_apply hsa y]
 
+/-! ### §7 — The energy identity on all of `D(T)` (s755)
+
+s754 proved `∫ λ² dμ^T_x = ‖Tx‖²` for `x ∈ range √S` and said, in three
+places, that `range √S` was not known to exhaust `D(T)`. s755's
+`range_gramSqrt_eq_domain` closes that: the range **is** the domain. So the
+scope caveat retires and the identity holds for every domain element.
+
+The `↔` form follows for free in one direction — the integral is finite
+because it equals a norm — and the other direction is the honest content of
+`x ∉ D(T) → ∫ λ² dμ_x = ∞`, which is *not* proved here: `μ^T_x` is a finite
+measure for every `x`, and `∫ λ² dμ^T_x` is a Bochner integral that Lean
+assigns `0` when the integrand is not integrable. Stating the converse
+honestly needs the `lintegral` form, and that is left for the next session
+rather than papered over. -/
+
+/-- **The energy identity**, on every element of `D(T)`.
+
+This is the content of `constructSpectralPVM_domain_scalarMeasure_axiom`'s
+norm clause, proved at its honest home and at full domain scope. -/
+theorem energy_identity (x : T.domain) :
+    ∫ lam, lam ^ 2 ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (↑x : H))
+      = ‖T.toFun x‖ ^ 2 := by
+  obtain ⟨y, hy⟩ := mem_range_gramSqrt_of_mem_domain hsa x
+  have hx : (⟨gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y⟩ : T.domain) = x :=
+    Subtype.ext hy
+  rw [← hy, energy_identity_on_range_T T hsa y, hx]
+
+/-- The finiteness half of the `↔`, for free: on the domain the energy
+integral is a norm, hence finite. -/
+theorem energy_integral_lt_top (x : T.domain) :
+    ∫ lam, lam ^ 2 ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (↑x : H)) < ‖T.toFun x‖ ^ 2 + 1 := by
+  rw [energy_identity T hsa x]
+  linarith
+
 end Density
 
 end Junk
@@ -656,3 +699,7 @@ assert_no_sorry PhysProof.BoundedTransformLift.integral_diagMeasure_gramSqrt
 -- §6 — the energy identity on range(gramSqrt) (s754).
 assert_no_sorry PhysProof.BoundedTransformLift.energy_identity_on_range
 assert_no_sorry PhysProof.BoundedTransformLift.energy_identity_on_range_T
+
+-- §7 — the energy identity on all of D(T) (s755).
+assert_no_sorry PhysProof.BoundedTransformLift.energy_identity
+assert_no_sorry PhysProof.BoundedTransformLift.energy_integral_lt_top

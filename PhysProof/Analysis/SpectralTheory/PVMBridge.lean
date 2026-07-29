@@ -2226,6 +2226,86 @@ theorem gramSqrt_eq_cfcApply {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
         (fun t => Real.sqrt (1 - t * t))).toClm = gramSqrt T hsa :=
   (gramSqrt_eq_cfc_sqrt_one_sub_sq hsa).symm
 
+/-! ### §12 — `range √S = D(T)` (s755)
+
+Schmüdgen §5.2's `D(T) = ran((I+T²)^{-1/2})`. The `⊇` half is
+`gramSqrt_maps_to_domain` and has been here for a long time. The `⊆` half is
+below, and it reads as though it should need an unbounded functional calculus
+— `y = (I+T²)^{1/2} x` is the obvious witness and that operator does not exist
+here.
+
+It does not need one. `R(i)` is *onto* `D(T)` (`resolventAtI_left_inverse`),
+and `R(i)` **factors through bounded operators**: `B(√S w)` is, by unfolding,
+`T(S w)`, which `T_gramResolvent_eq` evaluates as `R(i)w − i·S w`. So
+`R(i) = B∘√S + i·S`, three bounded operators all already present. `√S`
+commutes with `B` for free (s753: `√S` is a symbol of `B`), so that
+factorisation rearranges into `√S` applied to a single bounded vector, and the
+witness is `B w + i·√S w` with `w = (T − i)x`. -/
+
+/-- `B(√S w) = T(S w)` — definition-chasing: `B` applied to `√S w` is `T` of
+`√S(√S w)`, and `√S² = S`. -/
+theorem boundedTransformClm_gramSqrt {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (w : H) :
+    boundedTransformClm T hsa (gramSqrt T hsa w)
+      = T.toFun ⟨gramResolvent T hsa w, gramResolvent_maps_to_domain hsa w⟩ := by
+  rw [boundedTransformClm_apply hsa (gramSqrt T hsa w)]
+  congr 1
+  apply Subtype.ext
+  have := congr_fun (congr_arg DFunLike.coe (gramSqrt_mul_self hsa)) w
+  simpa [ContinuousLinearMap.mul_apply] using this
+
+/-- **The resolvent factors through bounded operators**: `R(i) = B∘√S + i·S`.
+
+Every operator on the right is bounded and already constructed. This is what
+removes the need for `(I+T²)^{1/2}`. -/
+theorem resolventAtI_eq_boundedTransform_gramSqrt {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (w : H) :
+    resolventAtI T hsa w
+      = boundedTransformClm T hsa (gramSqrt T hsa w)
+        + Complex.I • gramResolvent T hsa w := by
+  rw [boundedTransformClm_gramSqrt hsa w, T_gramResolvent_eq hsa w]
+  abel
+
+/-- `√S` commutes with `B`, free from `gramSqrt_eq_cfc_sqrt_one_sub_sq`: a
+continuous functional calculus of `B` commutes with `B`. -/
+theorem commute_gramSqrt_boundedTransformClm {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramSqrt T hsa * boundedTransformClm T hsa
+      = boundedTransformClm T hsa * gramSqrt T hsa := by
+  rw [gramSqrt_eq_cfc_sqrt_one_sub_sq hsa]
+  exact (Commute.cfc_real (Commute.refl _) _).eq
+
+/-- **`D(T) ⊆ range √S`** — the half that closes Schmüdgen §5.2 here.
+Witness: `B w + i·√S w` with `w = (T − i)x`. -/
+theorem mem_range_gramSqrt_of_mem_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    ∃ y : H, gramSqrt T hsa y = (↑x : H) := by
+  set w : H := T.shiftByScalar Complex.I x with hw
+  refine ⟨boundedTransformClm T hsa w + Complex.I • gramSqrt T hsa w, ?_⟩
+  have hres : resolventAtI T hsa w = (↑x : H) := resolventAtI_left_inverse hsa x
+  have hcomm : gramSqrt T hsa (boundedTransformClm T hsa w)
+      = boundedTransformClm T hsa (gramSqrt T hsa w) := by
+    have := congr_fun (congr_arg DFunLike.coe
+      (commute_gramSqrt_boundedTransformClm hsa)) w
+    simpa [ContinuousLinearMap.mul_apply] using this
+  have hsq : gramSqrt T hsa (gramSqrt T hsa w) = gramResolvent T hsa w := by
+    have := congr_fun (congr_arg DFunLike.coe (gramSqrt_mul_self hsa)) w
+    simpa [ContinuousLinearMap.mul_apply] using this
+  rw [map_add, map_smul, hcomm, hsq,
+    ← resolventAtI_eq_boundedTransform_gramSqrt hsa w, hres]
+
+/-- **`range √S = D(T)` exactly.** Both inclusions: `⊇` is
+`gramSqrt_maps_to_domain`, `⊆` is `mem_range_gramSqrt_of_mem_domain`. -/
+theorem range_gramSqrt_eq_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    Set.range (gramSqrt T hsa) = (T.domain : Set H) := by
+  ext x
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact gramSqrt_maps_to_domain hsa y
+  · intro hx
+    exact mem_range_gramSqrt_of_mem_domain hsa ⟨x, hx⟩
+
 /-- The contrapositive, stated for the reader who wants it in the direction
 the counterexample runs: a proper domain puts an endpoint in the spectrum. -/
 theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H}
@@ -2309,6 +2389,11 @@ assert_no_sorry domain_eq_top_of_notMem_spectrum
 assert_no_sorry gramSqrt_eq_sqrt_one_sub_boundedTransform_sq
 assert_no_sorry gramSqrt_eq_cfc_sqrt_one_sub_sq
 assert_no_sorry gramSqrt_eq_cfcApply
+assert_no_sorry boundedTransformClm_gramSqrt
+assert_no_sorry resolventAtI_eq_boundedTransform_gramSqrt
+assert_no_sorry commute_gramSqrt_boundedTransformClm
+assert_no_sorry mem_range_gramSqrt_of_mem_domain
+assert_no_sorry range_gramSqrt_eq_domain
 assert_no_sorry one_or_neg_one_mem_spectrum_of_domain_ne_top
 -- s647: guard enabled — bounded_spectral_theorem has been axiom-backed (not
 -- sorry-backed) since s239; the old "transitive sorry" skip reason was stale.
