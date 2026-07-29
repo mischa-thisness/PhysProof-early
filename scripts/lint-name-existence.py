@@ -183,13 +183,60 @@ PLANNING_RE = re.compile(
     r"(a |the )?future\b|planned\b|will (be )?(house|live|contain|land|hold)"
     r"|deferred\b|retirement (path|plan)|target file|scheduled\b|to be built"
     r"|not yet (built|created|exist)|build queue|build-queue|forthcoming\b"
-    r"|would (house|live|contain)|prospective\b|intended (home|file)",
+    r"|would (house|live|contain)|prospective\b|intended (home|file)"
+    # ── audit 2026-07-28: the idioms this repo ACTUALLY writes ──────────
+    # Measured against the live corpus, the six clauses below account for
+    # every "planned" miss found in the 47 fabricated-path findings. The
+    # charter's build queue writes "**Entry-point file.** `X` (new)"; the
+    # benchmarks queue writes "**Target Validation/ file.** `X` (new)"; the
+    # Riemann paper writes "Build the in-house … file `X`", "Land `X`", and
+    # "does not (at the present commit) carry a dedicated `X`". Flagging
+    # those punished exactly the build-queue discipline the original
+    # comment above says must not be punished.
+    r"|entry[- ]point file|target\s+\S{0,24}\s*file\b"
+    r"|\bbuild (the|an?|in-house)\b|\bland\b|\bconstruct(s|ing)? (the|an?)\b"
+    r"|does not\b[^.]{0,60}\bcarry|no such (file|declaration|module)"
+    r"|remains? to be|next (brick|step|file)|roadmap\b|LOC estimate",
     re.I)
+
+# A retraction is not a defect. Prose that names a referent IN ORDER TO say it
+# does not exist — errata, revision histories, "phantom anchors fixed" notes —
+# is the disclosure the honesty framework asks for, and flagging it inverts the
+# check. (Same lesson as commit 64b28754d taught meta-review; applied here
+# after the 2026-07-28 audit found ~53 of 177 "critical" findings were errata.)
+DISCLOSURE_RE = re.compile(
+    r"retire[ds]?\b|withdraw|erratum|errata|revision history|no such\b"
+    r"|exists? nowhere|phantom anchor|corrected\b|correction\b|superseded"
+    r"|dropped in favour|replaced by|the real one is|nonexistent|non-existent"
+    r"|does not exist|previously (cited|listed|said)|V\d\.\d:|\[V\d\.\d",
+    re.I)
+
+# Field names inside a JSON/dict-shaped code span are keys of a data schema,
+# not claims that a Lean declaration exists. `{status, attempts,
+# final_strategy, commit_sha_if_success}` in AXIOM-DISCHARGE-PROTOCOL.md is
+# the canonical live case.
+JSONISH_SPAN_RE = re.compile(r"^\s*\{.*[,:].*\}\s*$", re.S)
 
 # Planning surfaces: predraft scaffolding and chapter plans are working notes,
 # not published claims. Findings there are advisory.
 ADVISORY_PATH_PARTS = ("predrafting", "CHAPTER-PLAN", "V2-SCOPE", "ARS-CONTEXT",
-                       "drafts")
+                       "drafts",
+                       # audit 2026-07-28 — QUEUE DOCUMENTS, not claim
+                       # documents. Each of these three self-describes as a
+                       # register of work NOT yet done, so naming a referent
+                       # that does not exist is their subject matter rather
+                       # than a defect:
+                       #   YANG-MILLS-CONSTRUCTION.md — "**Entry-point file.**
+                       #     `X` (new)" per charter layer; the build queue.
+                       #   MATHLIB-BLOCKERS-REPORT.md — a registry of upstream
+                       #     GAPS; a Mathlib name that does not exist is the
+                       #     entry, not an error.
+                       #   RESEARCH-EXPERIMENTAL-BENCHMARKS.md — self-labelled
+                       #     "*Not* a comprehensive literature review — a
+                       #     working queue" with "**Target Validation/ file.**"
+                       #     per entry.
+                       "YANG-MILLS-CONSTRUCTION", "MATHLIB-BLOCKERS-REPORT",
+                       "RESEARCH-EXPERIMENTAL-BENCHMARKS")
 
 
 def is_advisory_surface(rel: str) -> bool:
@@ -258,11 +305,25 @@ def extract_spans(text: str) -> list[tuple[str, int, bool]]:
             raw = raw.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
             raw = re.sub(r"<[^>]+>", " ", raw)         # nested markup
             raw = re.sub(r"\\[a-zA-Z]+", " ", raw)     # residual macros
-            planned = bool(PLANNING_RE.search(text[max(0, m.start() - 260):m.start()]))
+            before = text[max(0, m.start() - 260):m.start()]
+            # A TRAILING marker is as good as a leading one: the charter and
+            # the benchmarks queue both write "`PhysProof/\u2026/Balaban.lean` (new)"
+            # \u2014 the qualifier follows the span, so a backward-only window can
+            # never see it. 80 chars is enough for "(new)" / "(to be built)"
+            # without reaching the next sentence. (audit 2026-07-28)
+            after = text[m.end():m.end() + 80]
+            planned = bool(PLANNING_RE.search(before)
+                           or re.match(r"\s*\((new|planned|future|to be built)\)", after, re.I))
+            # Retraction context \u2014 the referent is named in order to disown it.
+            disclosed = bool(DISCLOSURE_RE.search(before)
+                             or DISCLOSURE_RE.search(after))
+            # A JSON/dict span lists schema keys, not Lean declarations.
+            if JSONISH_SPAN_RE.match(m.group(1)):
+                continue
             for tok in re.split(r"[\s,;:()\[\]{}<>=|+*&\"]+", raw):
                 tok = tok.strip().rstrip(".,;:").strip("`'\u2019")
                 if tok:
-                    out.append((tok, line, planned))
+                    out.append((tok, line, planned or disclosed))
     return out
 
 
@@ -398,6 +459,46 @@ def iter_surfaces():
             yield p
 
 
+_NONLEAN_BLOB: list[str] = []
+
+
+def external_referent(tok: str) -> bool:
+    """True when `tok` names something real in the NON-Lean implementation.
+
+    The linter asks "does the prose's referent exist?". For a Claude Code hook
+    event, a shell env var, or a detector's finding-type string, the answer is
+    yes — it just isn't a Lean declaration. Reporting those as
+    "FABRICATED NAME — absent from every Lean tree" is literally true and
+    practically false, and it was the single largest false-positive class in
+    the 2026-07-28 audit (10 of 15 sampled tokens).
+
+    Deliberately a substring test over concatenated non-Lean sources: these
+    names appear as dict keys, string literals, and JSON fields, so there is no
+    identifier grammar to parse. Cheap because the blob is built once.
+    """
+    if not _NONLEAN_BLOB:
+        parts = []
+        roots = ["scripts", "dashboard/src", ".claude", "tests"]
+        exts = (".py", ".sh", ".js", ".mjs", ".ts", ".json", ".toml", ".yml", ".yaml")
+        for r in roots:
+            base = os.path.join(ROOT, r)
+            if not os.path.isdir(base):
+                continue
+            for dirpath, dirnames, files in os.walk(base):
+                dirnames[:] = [d for d in dirnames
+                               if d not in ("node_modules", "__pycache__", ".git")]
+                for fn in files:
+                    if not fn.endswith(exts):
+                        continue
+                    try:
+                        with open(os.path.join(dirpath, fn), "r", errors="replace") as fh:
+                            parts.append(fh.read())
+                    except OSError:
+                        continue
+        _NONLEAN_BLOB.append("\n".join(parts))
+    return tok in _NONLEAN_BLOB[0]
+
+
 def scan(verbose: bool = False) -> dict:
     toks = build_token_set(verbose=verbose)
     allowlist = load_allowlist()
@@ -476,6 +577,18 @@ def scan(verbose: bool = False) -> dict:
             elif is_planned:
                 planned.append(f)
             elif adv_surface:
+                advisory.append(f)
+            elif external_referent(tok):
+                # The referent EXISTS — just not in the Lean tree. Claude Code
+                # hook names (SessionStart / PreToolUse), env vars
+                # (PHYSPROOF_NUDGE_RATE_MIN), and detector finding-type strings
+                # (true_injection, exists_weakened — emitted by
+                # signature-registry.py) are all real names of real things.
+                # "FABRICATED NAME — absent from every Lean tree" was the wrong
+                # verdict on them: the linter's question is whether the prose's
+                # referent exists, and it does. Advisory, with the location.
+                # (audit 2026-07-28)
+                f["reason"] = "referent exists outside the Lean tree"
                 advisory.append(f)
             else:
                 fabricated_name.append(f)

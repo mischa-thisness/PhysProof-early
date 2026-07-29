@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T20:44:18-06:00 -->
+<!-- Last updated: 2026-07-28T21:27:18-06:00 -->
 
 ## Current Project State
 
@@ -332,8 +332,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 8
-- Done: 682 (genuine proofs, provenance-verified)
+- Open: 7 (+1 orphaned DB record(s) with no live declaration)
+- Permanent (by design): 20 — documented admissions; DO NOT DISCHARGE
+- Sorry tokens in source: 27 (= open + permanent)
+- Done: 682 — 589 genuine · 73 axiom-discharged · 20 specified (conditional-form)
 - Done (historical): 816 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 7
@@ -355,9 +357,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       752 sessions
+       753 sessions
 
 ### Next Priority
-1. **The measure-transformation law for an unbounded symbol.** `diagMeasure_integral_cfc` gives `μ_{f(B)x} = f²·μ_x` for continuous `f` against a `C_c` test symbol. The energy symbol `φ(t)² = t²/(1−t²)` is unbounded on the window, so the step is a monotone-convergence passage from truncations `φ_n = min(φ, n)`. *Derived* — the bounded case is proved and the truncations are elementary. Shape-only, no LOC figure.
+1. **The monotone-convergence passage.** Extend `diagMeasure_gramSqrt` (and `diagMeasure_integral_cfc` behind it) from `C_c` test symbols to the unbounded `φ(t)² = t²/(1 − t²)`, via truncations `φ_n = min(φ², n)` and `MeasureTheory.lintegral_iSup` / monotone convergence. *Derived* — the bounded case is proved and the truncations are elementary. Shape-only, no LOC figure; and per s752's own calibration note, expect it to touch more files than the argument suggests.
 
 - …(truncated — see latest journal)

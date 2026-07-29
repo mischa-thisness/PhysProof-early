@@ -1816,7 +1816,15 @@ theorem OSReconstructionWithMassGapProperty.gap_pos
     reconstructed Wightman theory. Combines `qft_hasMassGap` with
     `gap_pos` into the existential form consumed by
     `os_reconstruction_with_mass_gap_unconditional` in
-    `MassGapFromOS.lean`. -/
+    `MassGapFromOS.lean`.
+
+    **Conditional form (disclosed).** The witness `Δ` and its positivity
+    `hΔ` are binders of this theorem, so the existential is repackaging its
+    own hypotheses, not producing a gap. The mathematical content sits
+    entirely in `h : OSReconstructionWithMassGapProperty …`; this is a
+    projection/packaging lemma for that witness. Annotated for
+    `detect-conditional-form.py`, which correctly classified it and found it
+    the only undisclosed instance of the 22 (audit 2026-07-28). -/
 theorem OSReconstructionWithMassGapProperty.exists_pos_gap
     {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
     {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}

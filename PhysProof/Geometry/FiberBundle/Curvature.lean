@@ -399,10 +399,21 @@ def CurvatureForm
     A tangent vector v is vertical if it lies in the kernel of dπ, i.e.,
     v = ξ_P(p) for some ξ ∈ 𝔤 (a fundamental vector field).
 
-    ## Proof sketch
+    ## Proof sketch (the FUTURE proof, not the current one)
     If v is vertical, ω(v) = ξ ∈ 𝔤 (by the reproduction axiom).
     The vertical component contributes only to the [ω, ω] term, but
-    by the structure equation and reproduction axiom, these cancel. -/
+    by the structure equation and reproduction axiom, these cancel.
+
+    **Placeholder status (PLACEHOLDER_TRIVIAL).** What is actually proved
+    below is weaker than the sketch, and the gap is definitional:
+    `LieAlgebraOf.bracket` returns `zero`, so `CurvatureForm` is identically
+    zero and the conclusion holds *by construction* for every `u`, `v` —
+    the verticality hypothesis `hv` is unused. Horizontality is therefore
+    not yet witnessed; it becomes contentful only when the placeholder layer
+    (bracket, dω) is replaced per the YM construction charter.
+    Disclosure moved from the tactic block to the docstring, audit
+    2026-07-28: a reader who cites this theorem reads the statement and the
+    docstring, never the proof body. -/
 theorem CurvatureForm.is_horizontal
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -566,13 +577,29 @@ def covariantExteriorDerivative
 
     The curvature 2-form is always closed with respect to the covariant derivative.
 
-    ## Proof
+    ## Proof (the FUTURE proof, not the current one)
     D_ω F_ω = D_ω(Dω) = 0 because D_ω² = [F_ω, ·] by the structure equation,
     and D_ω F_ω = [F_ω, F_ω] = 0 by antisymmetry of the Lie bracket together with
     symmetry of the double application.
 
     In local coordinates: D_[μ F_νρ] = 0 (antisymmetrisation over μ,ν,ρ).
-    For G = U(1): this is the homogeneous Maxwell equation dF = 0. -/
+    For G = U(1): this is the homogeneous Maxwell equation dF = 0.
+
+    **Placeholder status (PLACEHOLDER_TRIVIAL).** None of the above is what
+    Lean checks. `covariantExteriorDerivative` is *defined* to return
+    `LieAlgValued2Form.zero`, so this statement is `zero = zero` and closes
+    definitionally — by construction, for any connection, with no structure
+    equation, no bracket antisymmetry, and no Jacobi identity involved. The
+    Bianchi identity is NOT yet witnessed here; it becomes contentful only
+    when `covariantExteriorDerivative` is replaced per the YM construction
+    charter (`docs/YANG-MILLS-CONSTRUCTION.md`).
+
+    Disclosure moved from the tactic block to the docstring, audit
+    2026-07-28. `detect-construction-tautology.py` names this declaration in
+    its own module docstring as the canonical case for why proof-body
+    comments do not count as disclosure: a reader who cites a theorem reads
+    its statement and its docstring, and this docstring previously presented
+    a complete proof of a theorem that had not been proved. -/
 theorem bianchi_identity_bundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]

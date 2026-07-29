@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T20:22:42.194245",
+  "generated": "2026-07-28T20:54:58.559152",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3993,6 +3993,38 @@
       "signature": "theorem spectralBorelPVMUnbounded_proj_eq_restrict {S : Set \u211d} (hS : MeasurableSet S) : ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm = RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun \u207b\u00b9' S \u2229 {t : \u211d | |t| < 1})",
       "hash": "3f911e08fbd039bf"
     },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::scalarPVMMeasureB_junk_eq_zero": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 337,
+      "name": "scalarPVMMeasureB_junk_eq_zero",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_junk_eq_zero (x : H) : BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x {t : \u211d | 1 \u2264 |t|} = 0",
+      "hash": "ea0cabf77c711b8e"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::scalarPVMMeasureB_spectralBorelPVMUnbounded": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 347,
+      "name": "scalarPVMMeasureB_spectralBorelPVMUnbounded",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_spectralBorelPVMUnbounded (x : H) : BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x = MeasureTheory.Measure.map fwdBoundedTransformFun (BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
+      "hash": "f4fa4952e227f5e7"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_scalarPVMMeasureB_lift": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 359,
+      "name": "integral_scalarPVMMeasureB_lift",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_lift (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b lam, g lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) = \u222b t, g (fwdBoundedTransformFun t) \u2202(BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
+      "hash": "90c9683ec5468147"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_scalarPVMMeasureB_lift_restrict": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 370,
+      "name": "integral_scalarPVMMeasureB_lift_restrict",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_lift_restrict (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b lam, g lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) = \u222b t in {t : \u211d | |t| < 1}, g (fwdBoundedTransformFun t) \u2202(BorelPVM.scalarPVMMeasureB (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x)",
+      "hash": "a605214a82ea42c5"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 218,
@@ -4609,9 +4641,17 @@
       "signature": "theorem domain_eq_top_of_notMem_spectrum {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (h1 : (1 : \u211d) \u2209 spectrum \u211d (boundedTransformClm T hsa)) (h2 : (-1 : \u211d) \u2209 spectrum \u211d (boundedTransformClm T hsa)) : T.domain = \u22a4",
       "hash": "c2288bbfcdb0847d"
     },
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::gramSqrt_eq_sqrt_one_sub_boundedTransform_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2180,
+      "name": "gramSqrt_eq_sqrt_one_sub_boundedTransform_sq",
+      "kind": "theorem",
+      "signature": "theorem gramSqrt_eq_sqrt_one_sub_boundedTransform_sq {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) : gramSqrt T hsa = CFC.sqrt (1 - boundedTransformClm T hsa * boundedTransformClm T hsa)",
+      "hash": "dd9c513c5a41c615"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::one_or_neg_one_mem_spectrum_of_domain_ne_top": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 2174,
+      "line": 2189,
       "name": "one_or_neg_one_mem_spectrum_of_domain_ne_top",
       "kind": "theorem",
       "signature": "theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) (hdom : T.domain \u2260 \u22a4) : (1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa) \u2228 (-1 : \u211d) \u2208 spectrum \u211d (boundedTransformClm T hsa)",
@@ -8945,9 +8985,41 @@
       "signature": "theorem pushforward_boundedTransformSymbol_collapses (E : BorelPVM H) (hm : Measurable (fun t : \u211d => t / Real.sqrt (1 + t ^ 2))) {S : Set \u211d} (hS : MeasurableSet S) (hS' : \u2200 s \u2208 S, 1 \u2264 |s|) : (E.pushforward (fun t : \u211d => t / Real.sqrt (1 + t ^ 2)) hm).proj S hS = OrthogonalProjection.zero",
       "hash": "16ca6fb6e24eaa0a"
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_pushforward": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 1081,
+      "name": "scalarPVMMeasureB_pushforward",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_pushforward (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) : scalarPVMMeasureB (E.pushforward f hf) x = MeasureTheory.Measure.map f (scalarPVMMeasureB E x)",
+      "hash": "99d3a7c20adfa59b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_pushforward": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 1096,
+      "name": "integral_scalarPVMMeasureB_pushforward",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_pushforward (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) {g : \u211d \u2192 \u211d} (hg : MeasureTheory.AEStronglyMeasurable g (MeasureTheory.Measure.map f (scalarPVMMeasureB E x))) : \u222b t, g t \u2202(scalarPVMMeasureB (E.pushforward f hf) x) = \u222b t, g (f t) \u2202(scalarPVMMeasureB E x)",
+      "hash": "b87b98403cbf2fa9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_pushforward_of_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 1107,
+      "name": "integral_scalarPVMMeasureB_pushforward_of_measurable",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_pushforward_of_measurable (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b t, g t \u2202(scalarPVMMeasureB (E.pushforward f hf) x) = \u222b t, g (f t) \u2202(scalarPVMMeasureB E x)",
+      "hash": "fe864336b49bd692"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_pushforward_univ": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+      "line": 1116,
+      "name": "scalarPVMMeasureB_pushforward_univ",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_pushforward_univ (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) : scalarPVMMeasureB (E.pushforward f hf) x Set.univ = scalarPVMMeasureB E x Set.univ",
+      "hash": "0b097e0e69ea5fc5"
+    },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::ProjectionValuedMeasure.toBorelPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1080,
+      "line": 1139,
       "name": "ProjectionValuedMeasure.toBorelPVM",
       "kind": "def",
       "signature": "def ProjectionValuedMeasure.toBorelPVM (E : ProjectionValuedMeasure H) : BorelPVM H where proj S _",
@@ -8955,7 +9027,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::ProjectionValuedMeasure.toBorelPVM_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1089,
+      "line": 1148,
       "name": "ProjectionValuedMeasure.toBorelPVM_proj",
       "kind": "theorem",
       "signature": "theorem ProjectionValuedMeasure.toBorelPVM_proj (E : ProjectionValuedMeasure H) (S : Set \u211d) (hS : MeasurableSet S) : E.toBorelPVM.proj S hS = E.proj S",

@@ -37,7 +37,7 @@ contagion: 0
 - name: entanglement_distance
   display_name: "Entanglement distribution distance (Micius 2017)"
   lean_def: entanglement_distance
-  value: 1400
+  value: 1203
   uncertainty: 0
   unit: "km"
   theory_bound: "[0, inf)"
@@ -152,13 +152,35 @@ def teleportation_fidelity : Measurement where
   dimension := Dimension.dimensionless
 
 /-- Entanglement distribution distance via Micius satellite.
-    Reference: Yin et al., Science 356, 1140 (2017). -/
+
+    The published figure is the **ground-station separation**: entangled photon
+    pairs were delivered over two satellite-to-ground downlinks to Delingha and
+    Lijiang, whose great-circle separation is 1203 km — the number in the
+    paper's title ("over 1200 kilometers") and abstract.
+
+    **Audit 2026-07-28 — value corrected.** This record read `value := 1400`,
+    which appears nowhere in Yin et al.; it looks like a conflation with the
+    satellite-to-ground *link* path rather than the station separation. The
+    figure the paper actually defends is 1203 km, and that is what is encoded
+    now. No theorem or `TestablePrediction` instance consumed this record, so
+    the correction breaks nothing downstream.
+
+    exact-by-definition: `uncertainty := 0` is warranted here, and NOT in the
+    "experimental value quoted as exact" sense the hygiene detector guards
+    against. The quantity is the surveyed great-circle separation of two fixed
+    ground observatories — a geodetic constant of the apparatus, not an
+    observable of the experiment. Nothing the experiment could have measured
+    differently would move it, so there is no error bar to encode. Contrast
+    `teleportation_fidelity` above, which is a measured observable and
+    correctly carries ± 0.01.
+
+    Reference: Yin et al., Science 356, 1140-1144 (2017). -/
 def entanglement_distance : Measurement where
   experimentName := "Entanglement distribution distance (Micius 2017)"
   source := "Yin et al., Science 356, 1140-1144 (2017)"
   doi := "10.1126/science.aan3211"
   year := 2017
-  value := 1400 -- 1400 km
+  value := 1203 -- 1203 km, Delingha–Lijiang ground-station separation
   uncertainty := 0
   uncertainty_nonneg := le_refl 0
   dimension := Dimension.length_

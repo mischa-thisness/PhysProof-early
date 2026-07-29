@@ -83,7 +83,15 @@ REPLAY_OUT=$(lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
 
 # Parse results (uncaught exceptions and 'found a problem' lines are errors
 # too — the old grep only matched the literal token 'error')
-ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -cE 'error|found a problem|uncaught exception' 2>/dev/null || true)
+#
+# audit 2026-07-28: the COUNT pattern and the DISPLAY pattern below had drifted
+# apart — the count used this alternation while the display grepped bare
+# 'error'. A lean4checker failure that says "found a problem" / "uncaught
+# exception" (the actual shape of a duplicate-declaration failure) therefore
+# printed "!! ERRORS DETECTED (2):" followed by NOTHING, and the project's
+# deepest gate failed with a blank diagnostic. One pattern, defined once.
+REPLAY_ERROR_RE='error|found a problem|uncaught exception'
+ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -cE "$REPLAY_ERROR_RE" 2>/dev/null || true)
 DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oP '\d+ (declarations|modules)' | head -1 || true)
 DECL_COUNT=${DECL_COUNT:-"? declarations"}
 
@@ -107,6 +115,13 @@ if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
 else
     echo "  !! ERRORS DETECTED ($ERROR_COUNT):"
     echo ""
-    echo "$REPLAY_OUT" | grep -A2 'error' | sed 's/^/    /'
+    echo "$REPLAY_OUT" | grep -E -A2 "$REPLAY_ERROR_RE" | sed 's/^/    /'
+    # Fail loudly rather than silently when the alternation somehow still
+    # matches nothing: a count with no text is the failure mode this fix
+    # exists to remove, so never let it recur unannounced.
+    if ! echo "$REPLAY_OUT" | grep -qE "$REPLAY_ERROR_RE"; then
+        echo "    (no matching diagnostic text — raw replay output follows)"
+        echo "$REPLAY_OUT" | tail -20 | sed 's/^/    /'
+    fi
 fi
 echo ""

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T20:43:37.231860",
+  "generated": "2026-07-28T21:26:36.103695",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28369,6 +28369,137 @@
       "session": 752,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Naming the gateway before the goal.** The obvious target was the energy identity. The thing that had to be true first \u2014 that `\u221aS` is a symbol of `B` \u2014 was invisible until I asked which hypothesis `d",
+      "session": 753,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u221aS",
+        "B",
+        "diagMeasure_integral_cfc",
+        "f : C(\u211d,\u211d)",
+        "f(B)",
+        "gramSqrt"
+      ]
+    },
+    {
+      "description": "**Grepping Mathlib for four lemma names in a row and typing none of them from memory.** `CFC.sqrt_eq_real_sqrt`, `cfc\u2099_eq_cfc`, `cfc_comp`, `cfc_id'` \u2014 the last found only after `cfc_id` failed, which",
+      "session": 753,
+      "heading": "What worked",
+      "sorry_refs": [
+        "CFC.sqrt_eq_real_sqrt",
+        "cfc\u2099_eq_cfc",
+        "cfc_comp",
+        "cfc_id'",
+        "cfc_id"
+      ]
+    },
+    {
+      "description": "**Probing each adapter separately before assembling.** Four probes, each its own `example`, each its own build. When the assembly ran it was a `rw` chain over already-verified steps and it compiled fi",
+      "session": 753,
+      "heading": "What worked",
+      "sorry_refs": [
+        "example",
+        "rw"
+      ]
+    },
+    {
+      "description": "**Reading the a.e. subtlety off the definitions rather than discovering it in an error.** `Real.sqrt` of a negative is `0`, so `(\u221a(1\u2212t\u00b2))\u00b2 \u2260 1\u2212t\u00b2` off the window; I wrote the `filter_upwards` before t",
+      "session": 753,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Real.sqrt",
+        "0",
+        "(\u221a(1\u2212t\u00b2))\u00b2 \u2260 1\u2212t\u00b2",
+        "filter_upwards",
+        "simp"
+      ]
+    },
+    {
+      "description": "**Letting `rfl` do the pointwise-multiplication step.** When `simp only [ContinuousMap.mul_apply, ContinuousMap.coe_mk]` made no progress in the real file (it had worked in the scratch), replacing it ",
+      "session": 753,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rfl",
+        "simp only [ContinuousMap.mul_apply, ContinuousMap.coe_mk]",
+        "have \u2026 := rfl"
+      ]
+    },
+    {
+      "description": "**1. WHEN A LAW WON'T APPLY, CHECK WHETHER THE OBJECT IS IN THE LAW'S VOCABULARY BEFORE BLAMING THE LAW.** `diagMeasure_integral_cfc` looked inapplicable to `gramSqrt` for three sessions. It was not t",
+      "session": 753,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "diagMeasure_integral_cfc",
+        "gramSqrt",
+        "gramSqrt",
+        "B"
+      ]
+    },
+    {
+      "description": "**2. A TOTAL FUNCTION'S DEGENERACY RECURS AT EVERY LEVEL, AND THE FIX IS THE SAME EVERY TIME.** `\u03c6` degenerates off `(\u22121,1)`; `\u221a` degenerates off `[0,\u221e)`. Both times the repair is: find the set the me",
+      "session": 753,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03c6",
+        "(\u22121,1)",
+        "\u221a",
+        "[0,\u221e)"
+      ]
+    },
+    {
+      "description": "**3. PROBE EACH ADAPTER, ASSEMBLE ONCE.** A four-step Mathlib chain has four independent failure modes and one of them was a name (`cfc_id` vs `cfc_id'`). Four small `example`s localise the failure to",
+      "session": 753,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "cfc_id",
+        "cfc_id'",
+        "example"
+      ]
+    },
+    {
+      "description": "**4. `rfl` BEATS A SIMP-LEMMA GUESS FOR POINTWISE VALUES OF BUNDLED FUNCTIONS.** `((f * g) \u2022 h) t` unfolds definitionally. Stating the unfolded value as a `have \u2026 := rfl` is one line, needs no lemma n",
+      "session": 753,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rfl",
+        "((f * g) \u2022 h) t",
+        "have \u2026 := rfl",
+        "open",
+        "simp only"
+      ]
+    },
+    {
+      "description": "**1. `CFC.sqrt` is not `cfc Real.sqrt`, and the gap is two lemmas wide.**",
+      "session": 753,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "CFC.sqrt",
+        "cfc Real.sqrt"
+      ]
+    },
+    {
+      "description": "**2. Scoped notation travels with `open`, and moving code between files can",
+      "session": 753,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "open"
+      ]
+    },
+    {
+      "description": "**3. `filter_upwards [hae] with t ht` is the idiom for a.e. reasoning here, and",
+      "session": 753,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "filter_upwards [hae] with t ht"
+      ]
+    },
+    {
+      "description": "**4. Second lemma-name miss of the arc's last three sessions, versus at least",
+      "session": 753,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -32337,6 +32468,26 @@
       "type": "strategy",
       "context": "spectral_general_case_stage2",
       "description": "Corrected referent for the energy identity, named concretely this time. Two things are genuinely missing and neither is an unbounded calculus. (a) The measure-transformation law mu_{f(B)x} = f^2 . mu_x EXISTS (diagMeasure_integral_cfc) but only for CONTINUOUS f against a compactly-supported test sym"
+    },
+    {
+      "type": "strategy",
+      "context": "session_753",
+      "description": "session 753: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "The route to the energy identity is fully named and its first three links compile. sqrt-S is cfc-of-B at the symbol sqrt(1 - t^2): (a) 0 <= 1 - B^2 transported from gramResolvent_nonneg, (b) 1 - B^2 = cfc (1 - t*t) B via cfc_sub/cfc_const/cfc_mul/cfc_id-prime, (c) cfc_comp splits the square root off"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "The energy identity's arithmetic is now visible end to end and it collapses: for x = sqrt-S y, the change of variables (s752) turns the integral into phi(t)^2 against mu^B_x, the density law (today) turns mu^B_x into (1-t^2) mu^B_y, and phi(t)^2 = t^2/(1-t^2) cancels the density EXACTLY, leaving the"
+    },
+    {
+      "type": "pattern",
+      "context": "spectral_general_case_stage2",
+      "description": "Reusable: WHEN A LAW WILL NOT APPLY, CHECK WHETHER YOUR OBJECT IS IN THE LAW'S VOCABULARY BEFORE BLAMING THE LAW. diagMeasure_integral_cfc looked too weak for gramSqrt for three sessions. It was not \u2014 gramSqrt had simply never been written as a symbol of B. Read a law's hypotheses as a VOCABULARY, t"
     }
   ],
   "effectiveness": [
@@ -37563,10 +37714,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3889,
+    "journal_insights": 3902,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 35,
+    "activity_events": 39,
     "effectiveness_scored": 341
   },
   "by_module": {

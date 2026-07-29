@@ -41,9 +41,46 @@ SORRY_STATS=$(python3 -c "
 import json
 try:
     with open('.sorry-db') as f:
-        s = json.load(f).get('stats', {})
-    print(f\"- Open: {s.get('total', '?')}\")
-    print(f\"- Done: {s.get('done', '?')} (genuine proofs, provenance-verified)\")
+        db = json.load(f)
+    s = db.get('stats', {})
+
+    # audit 2026-07-28 — two labelling defects fixed here.
+    #
+    # (1) 'Open' printed stats.total, which counts ORPHANED entries: records
+    #     whose declaration no longer exists anywhere (file '', line 0). One
+    #     such record made the always-loaded headline read 8 where the source
+    #     has 7. Count the real open entries instead.
+    # (2) 'Done' was labelled '(genuine proofs, provenance-verified)' against
+    #     the full 682. The project's own honest-count classifier decomposes
+    #     that same number as 589 genuine + 73 axiom-discharged + 20 specified
+    #     — so 93 of them are precisely what the honest-count framework exists
+    #     to distinguish FROM genuine. Print the decomposition; never assert a
+    #     kind the classifier has not confirmed.
+    # Also surfaced: the permanent-by-design sorrys, which are real 'sorry'
+    #     tokens in the source (20) and appeared on no line of this block, so
+    #     a reader saw 8 where the tree carries 27.
+    open_real = sum(1 for e in db.get('sorrys', []) if e.get('status') == 'open')
+    orphaned = sum(1 for e in db.get('sorrys', []) if e.get('status') == 'orphaned')
+    perm = s.get('permanent', 0)
+
+    open_line = f\"- Open: {open_real}\"
+    if orphaned:
+        open_line += f\" (+{orphaned} orphaned DB record(s) with no live declaration)\"
+    print(open_line)
+    if perm:
+        print(f\"- Permanent (by design): {perm} — documented admissions; DO NOT DISCHARGE\")
+        print(f\"- Sorry tokens in source: {open_real + perm} (= open + permanent)\")
+
+    done = s.get('done', '?')
+    try:
+        with open('.proof-kind-summary.json') as f:
+            pk = json.load(f).get('counts', {})
+        print(f\"- Done: {done} — {pk.get('genuine','?')} genuine · \"
+              f\"{pk.get('axiom_discharged','?')} axiom-discharged · \"
+              f\"{pk.get('specified','?')} specified (conditional-form)\")
+    except Exception:
+        print(f\"- Done: {done} (kind decomposition unavailable — run \`make proof-kind\`)\")
+
     hist = s.get('done_historical')
     cen = s.get('provenance_census', {}) or {}
     stale = cen.get('vanished', 0) + cen.get('missing', 0) + cen.get('axiomatized', 0)
