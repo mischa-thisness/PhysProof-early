@@ -52,12 +52,22 @@ and the collapse theorem of `BorelPVM.pushforward_collapses_outside_bound`
 provably does not apply. The two theorems are mirror images and are meant to
 be read together.
 
-**State (session 749).** `spectralBorelPVMUnbounded` is constructed and
-sorry-free, and its projections are shown to vanish exactly where the bounded
-measure does. What is NOT here: the junk-set hygiene `E_B({t : 1 ≤ |t|}) = 0`
-(which needs `±1 ∉ σ(B)`, i.e. injectivity of `I − B²`), the scalar change of
-variables, and the energy identity `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞`. Until those
-land this module constructs the lift but does not yet claim it represents `T`.
+**State (session 751).** `spectralBorelPVMUnbounded` is constructed and
+sorry-free; its projections vanish where the bounded measure does; and §3
+below adds the junk-set hygiene `E_B({t : 1 ≤ |t|}) = 0`, so the lift is
+provably blind to the degeneracy of Lean's total lifting map.
+
+A correction rides with it. Five session journals named the brick that would
+deliver the hygiene as "`±1 ∉ σ(B)`, i.e. injectivity of `I − B²`". Those are
+two statements and only the second is true: `±1` are typically *in* `σ(B)`
+(`PVMBridge.domain_eq_top_of_notMem_spectrum` — if they were not, `T` would
+be everywhere defined), while they are never eigenvalues
+(`PVMBridge.one_sub_boundedTransformClm_sq_injective`). The hygiene runs
+through the point spectrum.
+
+What is NOT here: the scalar change of variables, and the energy identity
+`x ∈ D(T) ↔ ∫ λ² dμ_x < ∞`. Until those land this module constructs the lift
+but does not yet claim it represents `T`.
 -/
 
 /- PLAIN
@@ -159,6 +169,158 @@ theorem spectralBorelPVMUnbounded_proj_eq_zero (T : UnboundedOperator H)
   exact RMKSpectral.specProj_eq_zero_of_disjoint_spectrum _
     (measurable_fwdBoundedTransformFun hS) h
 
+/-! ## §3 — Junk-set hygiene (s751)
+
+`fwdBoundedTransformFun t = t/√(1−t²)` is total in Lean: for `1 ≤ |t|` the
+radicand is `≤ 0`, `Real.sqrt` returns `0`, and division by `0` returns `0`.
+So the lifting map degenerates exactly on `{t : 1 ≤ |t|}`, and image and
+preimage come apart exactly there. §10.16 said the clean repair is not to
+reason about that set but to prove the measure never charges it.
+
+That is what this section does, and it takes three facts of different kinds:
+
+* `σ(B) ⊆ [−1,1]` (`abs_le_one_of_mem_spectrum_boundedTransform`) kills the
+  *open* part `{t : 1 < |t|}` through §10.16 — nothing there is in the
+  spectrum at all;
+* `±1` are not *eigenvalues* of `B` (`boundedTransformClm_eq_self_imp_zero`
+  and its partner, from the s751 identity `I − B² = (I+T²)⁻¹`) kills the two
+  endpoints through §10.17;
+* additivity glues the three pieces.
+
+**The endpoints genuinely need the second fact.** They are typically *in*
+`σ(B)` — see the s751 statement finding recorded at
+`PVMBridge.domain_eq_top_of_notMem_spectrum`: if both endpoints missed the
+spectrum, `T` would be everywhere defined. The junk set is cleared by the
+point spectrum being empty there, never by the spectrum avoiding it. -/
+
+section Junk
+
+variable (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H]
+
+/-- Measurability of the three windows, in the exact set-builder shape the
+rewrites below need (`|t|`, not `‖t‖`). -/
+theorem measurableSet_one_le_abs : MeasurableSet {t : ℝ | 1 ≤ |t|} :=
+  measurableSet_le measurable_const measurable_norm
+
+theorem measurableSet_one_lt_abs : MeasurableSet {t : ℝ | 1 < |t|} :=
+  measurableSet_lt measurable_const measurable_norm
+
+theorem measurableSet_abs_lt_one : MeasurableSet {t : ℝ | |t| < 1} :=
+  measurableSet_lt measurable_norm measurable_const
+
+/-- The open part of the junk set misses the spectrum entirely. -/
+theorem specProj_one_lt_abs_eq_zero :
+    RMKSpectral.specProj (boundedTransform T hsa) {t : ℝ | 1 < |t|} = 0 := by
+  refine RMKSpectral.specProj_eq_zero_of_disjoint_spectrum _
+    measurableSet_one_lt_abs ?_
+  rw [Set.disjoint_left]
+  intro t ht hts
+  simp only [Set.mem_setOf_eq] at ht
+  exact absurd (abs_le_one_of_mem_spectrum_boundedTransform hsa hts)
+    (not_le.mpr ht)
+
+/-- `E_B({1}) = 0` — `1` is not an eigenvalue of the bounded transform. -/
+theorem specProj_one_eq_zero :
+    RMKSpectral.specProj (boundedTransform T hsa) ({1} : Set ℝ) = 0 := by
+  refine RMKSpectral.specProj_singleton_eq_zero_of_no_eigenvector _ 1
+    (fun y hy => boundedTransformClm_eq_self_imp_zero hsa ?_)
+  simpa using hy
+
+/-- `E_B({−1}) = 0` — `−1` is not an eigenvalue of the bounded transform. -/
+theorem specProj_neg_one_eq_zero :
+    RMKSpectral.specProj (boundedTransform T hsa) ({-1} : Set ℝ) = 0 := by
+  refine RMKSpectral.specProj_singleton_eq_zero_of_no_eigenvector _ (-1)
+    (fun y hy => boundedTransformClm_eq_neg_self_imp_zero hsa ?_)
+  simpa using hy
+
+/-- **The junk set carries no spectral mass**: `E_B({t : 1 ≤ |t|}) = 0`.
+
+The statement Stage 2 has named as its next brick since session 748, now
+proved — and proved from the point spectrum rather than from the spectrum,
+which is the s751 correction. -/
+theorem specProj_junk_eq_zero :
+    RMKSpectral.specProj (boundedTransform T hsa) {t : ℝ | 1 ≤ |t|} = 0 := by
+  have hsplit : {t : ℝ | 1 ≤ |t|}
+      = {t : ℝ | 1 < |t|} ∪ (({-1} : Set ℝ) ∪ ({1} : Set ℝ)) := by
+    ext t
+    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_singleton_iff]
+    constructor
+    · intro h
+      rcases lt_or_eq_of_le h with hlt | heq
+      · exact Or.inl hlt
+      · rcases (abs_eq (le_of_lt one_pos)).mp heq.symm with h1 | h2
+        · exact Or.inr (Or.inr h1)
+        · exact Or.inr (Or.inl h2)
+    · rintro (h | h | h)
+      · exact le_of_lt h
+      · subst h; simp
+      · subst h; simp
+  have hdisj1 : Disjoint {t : ℝ | 1 < |t|} (({-1} : Set ℝ) ∪ ({1} : Set ℝ)) := by
+    rw [Set.disjoint_left]
+    intro t ht hmem
+    simp only [Set.mem_setOf_eq] at ht
+    rcases hmem with h | h <;>
+      · rw [Set.mem_singleton_iff] at h
+        subst h
+        simp at ht
+  have hdisj2 : Disjoint ({-1} : Set ℝ) ({1} : Set ℝ) :=
+    Set.disjoint_singleton.mpr (by norm_num)
+  rw [hsplit, RMKSpectral.specProj_union_disjoint _
+      ((measurableSet_singleton (-1)).union (measurableSet_singleton 1)) hdisj1,
+    RMKSpectral.specProj_union_disjoint _ (measurableSet_singleton 1) hdisj2,
+    specProj_one_lt_abs_eq_zero, specProj_one_eq_zero, specProj_neg_one_eq_zero]
+  simp
+
+/-- **The lift does not see its own degeneracy.** Every preimage under the
+total Lean map agrees, as a spectral projection, with its restriction to the
+window `|t| < 1` where the map is the genuine inverse squash.
+
+This is the identification every textbook performs silently between the image
+under `ψ` and the preimage under `φ`. -/
+theorem specProj_preimage_eq_restrict {S : Set ℝ} (hS : MeasurableSet S) :
+    RMKSpectral.specProj (boundedTransform T hsa) (fwdBoundedTransformFun ⁻¹' S)
+      = RMKSpectral.specProj (boundedTransform T hsa)
+          (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | |t| < 1}) := by
+  have hpre : MeasurableSet (fwdBoundedTransformFun ⁻¹' S) :=
+    measurable_fwdBoundedTransformFun hS
+  have hjunk : RMKSpectral.specProj (boundedTransform T hsa)
+      (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | 1 ≤ |t|}) = 0 :=
+    RMKSpectral.specProj_eq_zero_of_subset _
+      (hpre.inter measurableSet_one_le_abs) measurableSet_one_le_abs
+      Set.inter_subset_right (specProj_junk_eq_zero T hsa)
+  have hsplit : fwdBoundedTransformFun ⁻¹' S
+      = (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | |t| < 1})
+        ∪ (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | 1 ≤ |t|}) := by
+    ext t
+    simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq]
+    constructor
+    · intro h
+      rcases lt_or_ge |t| 1 with hlt | hge
+      · exact Or.inl ⟨h, hlt⟩
+      · exact Or.inr ⟨h, hge⟩
+    · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
+  have hdisj : Disjoint (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | |t| < 1})
+      (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | 1 ≤ |t|}) := by
+    refine Set.disjoint_of_subset Set.inter_subset_right Set.inter_subset_right ?_
+    rw [Set.disjoint_left]
+    intro t ht ht'
+    simp only [Set.mem_setOf_eq] at ht ht'
+    linarith
+  conv_lhs => rw [hsplit]
+  rw [RMKSpectral.specProj_union_disjoint _
+      (hpre.inter measurableSet_one_le_abs) hdisj, hjunk, add_zero]
+
+/-- The same, read off the constructed lift. -/
+theorem spectralBorelPVMUnbounded_proj_eq_restrict {S : Set ℝ}
+    (hS : MeasurableSet S) :
+    ((spectralBorelPVMUnbounded T hsa).proj S hS).toClm
+      = RMKSpectral.specProj (boundedTransform T hsa)
+          (fwdBoundedTransformFun ⁻¹' S ∩ {t : ℝ | |t| < 1}) := by
+  rw [spectralBorelPVMUnbounded_proj]
+  exact specProj_preimage_eq_restrict T hsa hS
+
+end Junk
+
 end BoundedTransformLift
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -182,6 +344,18 @@ example (s : ℝ) : ∃ t : ℝ, fwdBoundedTransformFun t = s :=
 example (lam : ℝ) : |invBoundedTransformFun lam| < 1 :=
   invBoundedTransformFun_abs_lt_one lam
 
+-- The junk set, where Lean's total lifting map degenerates, carries no
+-- spectral mass.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] :
+    RMKSpectral.specProj (boundedTransform T hsa) {t : ℝ | 1 ≤ |t|} = 0 :=
+  BoundedTransformLift.specProj_junk_eq_zero T hsa
+
+-- And the endpoints are cleared by the POINT spectrum, not the spectrum:
+-- `±1` are not eigenvalues of the bounded transform.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (y : H)
+    (hy : boundedTransformClm T hsa y = y) : y = 0 :=
+  boundedTransformClm_eq_self_imp_zero hsa hy
+
 end Probes
 
 end PhysProof
@@ -194,3 +368,14 @@ assert_no_sorry PhysProof.BoundedTransformLift.preimage_nonempty
 assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
 assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj
 assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj_eq_zero
+
+-- §3 — junk-set hygiene (s751).
+assert_no_sorry PhysProof.BoundedTransformLift.measurableSet_one_le_abs
+assert_no_sorry PhysProof.BoundedTransformLift.measurableSet_one_lt_abs
+assert_no_sorry PhysProof.BoundedTransformLift.measurableSet_abs_lt_one
+assert_no_sorry PhysProof.BoundedTransformLift.specProj_one_lt_abs_eq_zero
+assert_no_sorry PhysProof.BoundedTransformLift.specProj_one_eq_zero
+assert_no_sorry PhysProof.BoundedTransformLift.specProj_neg_one_eq_zero
+assert_no_sorry PhysProof.BoundedTransformLift.specProj_junk_eq_zero
+assert_no_sorry PhysProof.BoundedTransformLift.specProj_preimage_eq_restrict
+assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj_eq_restrict

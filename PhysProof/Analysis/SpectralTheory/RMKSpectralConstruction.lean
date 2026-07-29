@@ -3506,6 +3506,109 @@ theorem specProj_spectrum_eq_one : specProj T (spectrum ℝ T.toClm) = 1 := by
   have : (1 : H →L[ℂ] H) - specProj T (spectrum ℝ T.toClm) = 0 := h.symm
   linear_combination (norm := module) -this
 
+/-! ### §10.17 — Atoms are eigenvectors (Stage 2 hygiene, s751)
+
+§10.16 kills `E(S)` for `S` clear of the spectrum. That leaves the *points*
+of the spectrum, and Stage 2 needs exactly two of them: the lifting map
+`t ↦ t/√(1−t²)` is total in Lean and degenerates on `{t : 1 ≤ |t|}`, whose
+intersection with `σ(B) ⊆ [−1,1]` is `{−1, 1}`.
+
+The classical fact that closes those two points is: **`E({λ})` projects onto
+the `λ`-eigenspace**. The proof here is the §10.14 cross term read at a
+singleton. `inner_specProj_T` says `⟨Tx, E(S)y⟩ = ∫_S t·χ(t) dμ_{x,y}`; at
+`S = {λ}` the integrand is supported on one point, so the symbol collapses to
+the *constant* `λ·χ(λ)` times the indicator, and `χ ≡ 1` on the spectrum
+makes that constant `λ`. Real-homogeneity of the polarisation
+(`formIntegralOf_const_mul`) then pulls `λ` out and
+`formIntegralOf_indicator` turns what is left back into `⟨x, E({λ})y⟩`.
+
+The contrapositive is what Stage 2 consumes: an operator with no
+`λ`-eigenvector has no spectral mass at `λ`. -/
+
+/-- Real-homogeneity of the generalized polarisation in its symbol. -/
+theorem formIntegralOf_const_mul (c : ℝ) (φ : ℝ → ℝ) (x y : H) :
+    formIntegralOf T (fun t => c * φ t) x y
+      = (c : ℂ) * formIntegralOf T φ x y := by
+  simp only [formIntegralOf, integral_const_mul]
+  push_cast
+  ring
+
+/-- **The cross term at a singleton of the spectrum**:
+`⟨Tx, E({λ})y⟩ = λ·⟨x, E({λ})y⟩`. -/
+theorem inner_specProj_T_singleton {lam : ℝ}
+    (hlam : lam ∈ spectrum ℝ T.toClm) (x y : H) :
+    @inner ℂ H _ (T.toClm x) ((specProj T ({lam} : Set ℝ)) y)
+      = (lam : ℂ) * @inner ℂ H _ x ((specProj T ({lam} : Set ℝ)) y) := by
+  have hmeas : MeasurableSet ({lam} : Set ℝ) := measurableSet_singleton lam
+  rw [inner_specProj_T T hmeas x y]
+  have hsym :
+      (fun t => idCut T t * ({lam} : Set ℝ).indicator (fun _ => (1 : ℝ)) t)
+        = (fun t => lam * ({lam} : Set ℝ).indicator (fun _ => (1 : ℝ)) t) := by
+    funext t
+    by_cases ht : t = lam
+    · subst ht
+      rw [idCut_apply, cutoff_eqOn_spectrum T t hlam]
+      ring
+    · simp [Set.indicator_apply, ht]
+  rw [hsym, formIntegralOf_const_mul, formIntegralOf_indicator T hmeas,
+    ← inner_specProj_right]
+
+/-- **Atoms are eigenvectors**: every vector in the range of `E({λ})` is a
+`λ`-eigenvector of `T`. Stated for every real `λ` — off the spectrum both
+sides vanish by §10.16. -/
+theorem T_specProj_singleton (lam : ℝ) (y : H) :
+    T.toClm ((specProj T ({lam} : Set ℝ)) y)
+      = (lam : ℂ) • (specProj T ({lam} : Set ℝ)) y := by
+  by_cases hlam : lam ∈ spectrum ℝ T.toClm
+  · refine ext_inner_left ℂ (fun v => ?_)
+    rw [inner_smul_right, ← T.self_adjoint v _]
+    exact inner_specProj_T_singleton T hlam v y
+  · have hzero : specProj T ({lam} : Set ℝ) = 0 :=
+      specProj_eq_zero_of_disjoint_spectrum T (measurableSet_singleton lam)
+        (by simpa [Set.disjoint_singleton_left] using hlam)
+    rw [hzero]
+    simp
+
+/-- **A null set's measurable subsets are null**, at the projection level.
+Purely additive: `E(U) = E(S) + E(U \ S)` with both summands positive, so a
+vanishing total forces each. -/
+theorem specProj_eq_zero_of_subset {S U : Set ℝ} (hS : MeasurableSet S)
+    (hUm : MeasurableSet U) (hsub : S ⊆ U) (hU : specProj T U = 0) :
+    specProj T S = 0 := by
+  have hsplit : U = S ∪ (U \ S) := (Set.union_diff_cancel hsub).symm
+  have hadd : specProj T U = specProj T S + specProj T (U \ S) := by
+    conv_lhs => rw [hsplit]
+    exact specProj_union_disjoint T (hUm.diff hS) Set.disjoint_sdiff_right
+  ext x
+  have hzero : @inner ℂ H _ x ((specProj T S) x)
+      + @inner ℂ H _ x ((specProj T (U \ S)) x) = 0 := by
+    rw [← inner_add_right]
+    have : (specProj T S) x + (specProj T (U \ S)) x = (specProj T U) x := by
+      rw [hadd]; rfl
+    rw [this, hU]
+    simp
+  have h1 := specProj_nonneg T S x
+  have h2 := specProj_nonneg T (U \ S) x
+  have hre : (@inner ℂ H _ x ((specProj T S) x)).re
+      + (@inner ℂ H _ x ((specProj T (U \ S)) x)).re = 0 := by
+    have := congrArg Complex.re hzero
+    simpa using this
+  have hS0 : (@inner ℂ H _ x ((specProj T S) x)).re = 0 := by linarith
+  rw [inner_specProj_diag] at hS0
+  have hmass : diagMass T x S = 0 := by simpa using hS0
+  have hn := norm_specProj_sq T hS x
+  rw [hmass] at hn
+  have : ‖(specProj T S) x‖ = 0 := by nlinarith [norm_nonneg ((specProj T S) x)]
+  simpa using norm_eq_zero.mp this
+
+/-- **No eigenvector, no mass**: if `λ` is not an eigenvalue of `T` then
+`E({λ}) = 0`. The form Stage 2 consumes at `λ = ±1`. -/
+theorem specProj_singleton_eq_zero_of_no_eigenvector (lam : ℝ)
+    (h : ∀ y : H, T.toClm y = (lam : ℂ) • y → y = 0) :
+    specProj T ({lam} : Set ℝ) = 0 := by
+  ext y
+  exact h _ (T_specProj_singleton T lam y)
+
 end SpectrumSupport
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -3742,3 +3845,10 @@ assert_no_sorry PhysProof.RMKSpectral.diagMass_eq_zero_of_disjoint_spectrum
 assert_no_sorry PhysProof.RMKSpectral.specProj_eq_zero_of_disjoint_spectrum
 assert_no_sorry PhysProof.RMKSpectral.spectralBorelPVM_proj_eq_zero_of_disjoint_spectrum
 assert_no_sorry PhysProof.RMKSpectral.specProj_spectrum_eq_one
+
+-- §10.17 — atoms are eigenvectors (s751), Stage-2 junk-set hygiene.
+assert_no_sorry PhysProof.RMKSpectral.formIntegralOf_const_mul
+assert_no_sorry PhysProof.RMKSpectral.inner_specProj_T_singleton
+assert_no_sorry PhysProof.RMKSpectral.T_specProj_singleton
+assert_no_sorry PhysProof.RMKSpectral.specProj_eq_zero_of_subset
+assert_no_sorry PhysProof.RMKSpectral.specProj_singleton_eq_zero_of_no_eigenvector

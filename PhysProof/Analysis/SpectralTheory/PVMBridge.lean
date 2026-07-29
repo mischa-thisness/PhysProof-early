@@ -1932,6 +1932,253 @@ noncomputable def boundedTransform (T : UnboundedOperator H)
               ContinuousLinearMap.adjoint_inner_right]
       _ = @inner ℂ H _ x (boundedTransformClm T hsa y) := by rw [h_star]
 
+/-! ## §11 — What `I − B²` is, and what `±1` is and is not (s751)
+
+Stage 2 of the spectral general-case program needs the junk-set hygiene
+`E_B({t : 1 ≤ |t|}) = 0`, and five consecutive session journals named the
+brick that would deliver it as "`±1 ∉ σ(B)`, i.e. injectivity of `I − B²`".
+
+**Those are two different statements, and only the second is true.**
+
+`σ(B) ⊆ [−1,1]` because `‖B‖ ≤ 1`, but the endpoints are generally *in* the
+spectrum. Take `T` = multiplication by `x` on `L²(ℝ)`: then `B` is
+multiplication by `x/√(1+x²)`, whose essential range is the *closure* of
+`(−1,1)`, so `σ(B) = [−1,1]` and `1 ∈ σ(B)`. What fails there is only
+membership of the *point* spectrum: `x/√(1+x²) = 1` has no solution, so `1`
+is not an eigenvalue.
+
+The distinction is not an accident of that example. `one_sub_boundedTransformClm_sq`
+below identifies `I − B²` with the Gram operator `S = (I+T²)⁻¹`, which is
+injective (`gramResolvent_injective`) but is boundedly invertible only when
+`T` is everywhere defined — `domain_eq_top_of_notMem_spectrum` makes that
+exact. So for every genuinely unbounded `T`, at least one of `±1` *is* in
+`σ(B)`; the correct hypothesis is `ker(I − B²) = 0`, which is also the
+condition Schmüdgen uses to characterise the range of the bounded transform
+(*Unbounded Self-adjoint Operators on Hilbert Space*, Prop. 10.2 and the
+discussion following it), and never the spectral one.
+
+The chain here is: global energy identity → the operator identity `I − B² = S`
+→ injectivity → `±1` are not eigenvalues → (in `BoundedTransformLift.lean`)
+the junk set carries no spectral mass. -/
+
+/-- The bounded transform, applied. Definitional; stated so downstream files
+never have to reproduce the domain-membership proof term. -/
+theorem boundedTransformClm_apply {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (y : H) :
+    boundedTransformClm T hsa y =
+      T.toFun ⟨gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y⟩ := rfl
+
+/-- **The energy identity, globally on `H`**: `‖By‖² + ‖√S y‖² = ‖y‖²`.
+
+`norm_sq_energy_on_domain` proves this for `y ∈ D(T)`. All three terms are
+continuous in `y` and `D(T)` is dense, so the identity holds everywhere. The
+inequality half of this was already used inside `boundedTransformClm` to get
+`‖B‖ ≤ 1`; the equality is what pins `I − B²`. -/
+theorem norm_sq_energy {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint)
+    (y : H) :
+    ‖boundedTransformClm T hsa y‖ * ‖boundedTransformClm T hsa y‖
+      + ‖gramSqrt T hsa y‖ * ‖gramSqrt T hsa y‖ = ‖y‖ * ‖y‖ := by
+  have hcont1 : Continuous (fun z : H =>
+      ‖boundedTransformClm T hsa z‖ * ‖boundedTransformClm T hsa z‖
+        + ‖gramSqrt T hsa z‖ * ‖gramSqrt T hsa z‖) := by fun_prop
+  have hcont2 : Continuous (fun z : H => ‖z‖ * ‖z‖) := by fun_prop
+  have heq : Set.EqOn
+      (fun z : H => ‖boundedTransformClm T hsa z‖ * ‖boundedTransformClm T hsa z‖
+        + ‖gramSqrt T hsa z‖ * ‖gramSqrt T hsa z‖)
+      (fun z : H => ‖z‖ * ‖z‖) (T.domain : Set H) := by
+    intro z hz
+    have h := norm_sq_energy_on_domain hsa ⟨z, hz⟩
+    have hB : boundedTransformClm T hsa z
+        = T.toFun ⟨gramSqrt T hsa z,
+            gramSqrt_maps_domain_to_domain hsa ⟨z, hz⟩⟩ :=
+      congr_arg T.toFun (Subtype.ext rfl)
+    simpa [hB] using h
+  exact congrFun (Continuous.ext_on T.domain_dense hcont1 hcont2 heq) y
+
+/-- `‖B‖ ≤ 1`, read off the energy identity rather than off the
+`mkContinuous` bound the definition carries. -/
+theorem boundedTransformClm_norm_le_one {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : ‖boundedTransformClm T hsa‖ ≤ 1 := by
+  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun y => ?_)
+  rw [one_mul]
+  refine nonneg_le_nonneg_of_sq_le_sq (norm_nonneg _) ?_
+  have h := norm_sq_energy hsa y
+  nlinarith [mul_self_nonneg ‖gramSqrt T hsa y‖]
+
+/-- **`σ(B) ⊆ [−1,1]`.** The junk set `{t : 1 ≤ |t|}` therefore meets the
+spectrum in at most the two points `±1`, which §10.17 then clears. -/
+theorem abs_le_one_of_mem_spectrum_boundedTransform [Nontrivial H]
+    {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {t : ℝ}
+    (ht : t ∈ spectrum ℝ (boundedTransformClm T hsa)) : |t| ≤ 1 := by
+  calc |t| = ‖t‖ := rfl
+    _ ≤ ‖boundedTransformClm T hsa‖ := spectrum.norm_le_norm_of_mem ht
+    _ ≤ 1 := boundedTransformClm_norm_le_one hsa
+
+/-- **The Gram operator is injective**: `(I+T²)⁻¹ y = 0 → y = 0`.
+
+`⟨y, Sy⟩ = ‖R(i)y‖²`, so `Sy = 0` forces `R(i)y = 0`; and `T(R(i)y) = y + i·R(i)y`
+then reads `0 = y` because `T` kills `0`. Note this uses only that `R(i)` is a
+genuine resolvent — no functional calculus. -/
+theorem gramResolvent_injective {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) {y : H} (hy : gramResolvent T hsa y = 0) :
+    y = 0 := by
+  have hinner : @inner ℂ H _ y (gramResolvent T hsa y)
+      = @inner ℂ H _ (resolventAtI T hsa y) (resolventAtI T hsa y) := by
+    unfold gramResolvent
+    simp only [ContinuousLinearMap.mul_apply]
+    rw [ContinuousLinearMap.star_eq_adjoint,
+      ContinuousLinearMap.adjoint_inner_right]
+  rw [hy, inner_zero_right] at hinner
+  have hR : resolventAtI T hsa y = 0 := inner_self_eq_zero.mp hinner.symm
+  have h := T_resolventAtI_eq hsa y
+  have hzero :
+      (⟨resolventAtI T hsa y, resolventAtI_maps_to_domain hsa y⟩ : T.domain)
+        = 0 := by
+    apply Subtype.ext; simpa using hR
+  rw [hzero, map_zero, hR] at h
+  simpa using h.symm
+
+/-- **The operator identity** `I − B² = (I + T²)⁻¹`.
+
+The two sides have the same quadratic form: `⟨(I − B²)y, y⟩ = ‖y‖² − ‖By‖²`
+by self-adjointness of `B`, and `⟨Sy, y⟩ = ‖√S y‖²` by
+`inner_gramSqrt_self`; the global energy identity says those agree. Over `ℂ`
+equal quadratic forms means equal operators (polarisation,
+`ext_inner_map`) — no self-adjointness needed for that step.
+
+This is the identity every textbook writes as `B² = T²(I+T²)⁻¹` and proves by
+commuting `T` past `(I+T²)^{-1/2}`. Going through the quadratic form avoids
+the commutation entirely, which matters here because `T` is unbounded and the
+commutation lemmas available (`gramSqrt_comm_T_on_domain`) hold only on
+`D(T)`. -/
+theorem one_sub_boundedTransformClm_sq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    1 - boundedTransformClm T hsa * boundedTransformClm T hsa
+      = gramResolvent T hsa := by
+  have key : ∀ y : H, @inner ℂ H _
+      ((1 - boundedTransformClm T hsa * boundedTransformClm T hsa) y) y
+      = @inner ℂ H _ (gramResolvent T hsa y) y := by
+    intro y
+    have hBsa : IsSelfAdjoint (boundedTransformClm T hsa) :=
+      boundedTransformClm_isSelfAdjoint hsa
+    have hL : @inner ℂ H _
+        ((1 - boundedTransformClm T hsa * boundedTransformClm T hsa) y) y
+        = @inner ℂ H _ y y
+          - @inner ℂ H _ (boundedTransformClm T hsa y)
+              (boundedTransformClm T hsa y) := by
+      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
+        ContinuousLinearMap.mul_apply, inner_sub_left]
+      congr 1
+      conv_lhs => rw [show boundedTransformClm T hsa
+          (boundedTransformClm T hsa y)
+          = (star (boundedTransformClm T hsa))
+              (boundedTransformClm T hsa y) from by rw [hBsa.star_eq]]
+      rw [ContinuousLinearMap.star_eq_adjoint,
+        ContinuousLinearMap.adjoint_inner_left]
+    have hR : @inner ℂ H _ (gramResolvent T hsa y) y
+        = @inner ℂ H _ (gramSqrt T hsa y) (gramSqrt T hsa y) := by
+      rw [inner_gramSqrt_self hsa y]
+      have hSsa : IsSelfAdjoint (gramResolvent T hsa) :=
+        gramResolvent_isSelfAdjoint hsa
+      conv_lhs => rw [show gramResolvent T hsa y
+          = (star (gramResolvent T hsa)) y from by rw [hSsa.star_eq]]
+      rw [ContinuousLinearMap.star_eq_adjoint,
+        ContinuousLinearMap.adjoint_inner_left]
+    have he : ‖boundedTransformClm T hsa y‖ ^ 2
+        + ‖gramSqrt T hsa y‖ ^ 2 = ‖y‖ ^ 2 := by
+      rw [sq, sq, sq]; exact norm_sq_energy hsa y
+    rw [hL, hR]
+    simp only [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    norm_cast
+    linarith [he]
+  have h := (ext_inner_map
+    ((1 - boundedTransformClm T hsa * boundedTransformClm T hsa : H →L[ℂ] H)
+      : H →ₗ[ℂ] H)
+    ((gramResolvent T hsa : H →L[ℂ] H) : H →ₗ[ℂ] H)).mp key
+  exact ContinuousLinearMap.coe_injective h
+
+/-- **`ker(I − B²) = 0`** — the statement Stage 2 actually needs, and the
+condition Schmüdgen uses to characterise which contractions arise as bounded
+transforms. Immediate from the operator identity and injectivity of `S`. -/
+theorem one_sub_boundedTransformClm_sq_injective {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) {y : H}
+    (hy : (1 - boundedTransformClm T hsa * boundedTransformClm T hsa) y = 0) :
+    y = 0 := by
+  rw [one_sub_boundedTransformClm_sq hsa] at hy
+  exact gramResolvent_injective hsa hy
+
+/-- **`1` is not an eigenvalue of `B`.** Its being in `σ(B)` is another matter
+entirely — see `domain_eq_top_of_notMem_spectrum`. -/
+theorem boundedTransformClm_eq_self_imp_zero {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) {y : H} (hy : boundedTransformClm T hsa y = y) :
+    y = 0 := by
+  refine one_sub_boundedTransformClm_sq_injective hsa (y := y) ?_
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
+    ContinuousLinearMap.mul_apply, hy, sub_self]
+
+/-- **`−1` is not an eigenvalue of `B`.** -/
+theorem boundedTransformClm_eq_neg_self_imp_zero {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) {y : H} (hy : boundedTransformClm T hsa y = -y) :
+    y = 0 := by
+  refine one_sub_boundedTransformClm_sq_injective hsa (y := y) ?_
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
+    ContinuousLinearMap.mul_apply, hy, map_neg, neg_neg, sub_self]
+
+/-- **Why `±1 ∉ σ(B)` is the wrong hypothesis**: if both endpoints missed the
+spectrum, `T` would be everywhere defined.
+
+`1 ∉ σ(B)` and `−1 ∉ σ(B)` make `I − B` and `I + B` units, hence
+`I − B² = (I−B)(I+B)` a unit, hence — by the operator identity — the Gram
+operator `S` a unit. But `S` maps `H` into `D(T)`
+(`gramResolvent_maps_to_domain`), so surjectivity of `S` forces `D(T) = H`.
+
+Contrapositive: for every self-adjoint `T` whose domain is a proper subspace,
+at least one of `±1` lies in `σ(B)`. That is the sharp form of the s751
+statement finding — the endpoints are not removable, only the *point*
+spectrum at them is empty. -/
+theorem domain_eq_top_of_notMem_spectrum {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint)
+    (h1 : (1 : ℝ) ∉ spectrum ℝ (boundedTransformClm T hsa))
+    (h2 : (-1 : ℝ) ∉ spectrum ℝ (boundedTransformClm T hsa)) :
+    T.domain = ⊤ := by
+  set B := boundedTransformClm T hsa with hB
+  have hu1 : IsUnit ((1 : H →L[ℂ] H) - B) := by
+    have := (not_iff_not.mpr (spectrum.mem_iff (R := ℝ) (a := B) (r := 1))).mp h1
+    simpa using this
+  have hu2 : IsUnit ((1 : H →L[ℂ] H) + B) := by
+    have := (not_iff_not.mpr
+      (spectrum.mem_iff (R := ℝ) (a := B) (r := -1))).mp h2
+    simp only [not_not, map_neg, map_one] at this
+    have hneg : -(1 : H →L[ℂ] H) - B = -((1 : H →L[ℂ] H) + B) := by abel
+    rw [hneg] at this
+    exact (IsUnit.neg_iff _).mp this
+  have hprod : ((1 : H →L[ℂ] H) - B) * ((1 : H →L[ℂ] H) + B)
+      = 1 - B * B := by noncomm_ring
+  have hu : IsUnit (gramResolvent T hsa) := by
+    rw [← one_sub_boundedTransformClm_sq hsa, ← hprod]
+    exact hu1.mul hu2
+  ext y
+  simp only [Submodule.mem_top, iff_true]
+  obtain ⟨u, hu_eq⟩ := hu
+  have hy : gramResolvent T hsa ((↑u⁻¹ : H →L[ℂ] H) y) = y := by
+    have hone : (gramResolvent T hsa) * (↑u⁻¹ : H →L[ℂ] H) = 1 := by
+      rw [← hu_eq]; exact u.mul_inv
+    calc gramResolvent T hsa ((↑u⁻¹ : H →L[ℂ] H) y)
+        = ((gramResolvent T hsa) * (↑u⁻¹ : H →L[ℂ] H)) y := rfl
+      _ = y := by rw [hone]; rfl
+  have hmem := gramResolvent_maps_to_domain hsa ((↑u⁻¹ : H →L[ℂ] H) y)
+  rwa [hy] at hmem
+
+/-- The contrapositive, stated for the reader who wants it in the direction
+the counterexample runs: a proper domain puts an endpoint in the spectrum. -/
+theorem one_or_neg_one_mem_spectrum_of_domain_ne_top {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (hdom : T.domain ≠ ⊤) :
+    (1 : ℝ) ∈ spectrum ℝ (boundedTransformClm T hsa) ∨
+      (-1 : ℝ) ∈ spectrum ℝ (boundedTransformClm T hsa) := by
+  by_contra hcon
+  exact hdom (domain_eq_top_of_notMem_spectrum hsa
+    (fun h => hcon (Or.inl h)) (fun h => hcon (Or.inr h)))
+
 end PhysProof
 
 -- ============================================================
@@ -1992,6 +2239,17 @@ assert_no_sorry boundedTransformClm_isSelfAdjoint
 assert_no_sorry boundedTransform
 assert_no_sorry resolventAtNegI_left_inverse
 assert_no_sorry T_resolventAtNegI_eq
+assert_no_sorry boundedTransformClm_apply
+assert_no_sorry norm_sq_energy
+assert_no_sorry boundedTransformClm_norm_le_one
+assert_no_sorry abs_le_one_of_mem_spectrum_boundedTransform
+assert_no_sorry gramResolvent_injective
+assert_no_sorry one_sub_boundedTransformClm_sq
+assert_no_sorry one_sub_boundedTransformClm_sq_injective
+assert_no_sorry boundedTransformClm_eq_self_imp_zero
+assert_no_sorry boundedTransformClm_eq_neg_self_imp_zero
+assert_no_sorry domain_eq_top_of_notMem_spectrum
+assert_no_sorry one_or_neg_one_mem_spectrum_of_domain_ne_top
 -- s647: guard enabled — bounded_spectral_theorem has been axiom-backed (not
 -- sorry-backed) since s239; the old "transitive sorry" skip reason was stale.
 -- Same dependency footprint as the guarded spectralPVM_exists below.
