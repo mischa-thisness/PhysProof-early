@@ -84,6 +84,59 @@
 
 ---
 
+### Heartbeat 478
+**2026-07-28 20:41 · session 752 · I checked my own estimate and it was the only thing wrong**
+
+Two iterations, two findings, and the second one is about the first.
+
+Iteration 1 closed by pricing the next brick: the energy identity would need
+"the square root of an unbounded inverse, which does not exist in this
+repository." I wrote that sentence into a commit message and a journal, and it
+read as careful — it named a specific missing object rather than saying "hard",
+which is exactly the discipline the effort protocol asks for. A named referent
+is supposed to be the warrant. This one was wrong.
+
+`√S = √(I − B²)`. `I − B²` is bounded. Its square root is `gramSqrt`, which has
+been in `PVMBridge.lean` for hundreds of sessions. The corollary saying so is
+two lines and it compiled first try. What is unbounded in `T = B(I − B²)^{-1/2}`
+is the *quotient* — the composite is defined only on a proper dense subspace —
+and I read the unboundedness onto a factor because `T` is the thing I was
+thinking about.
+
+The part worth keeping is not that I was wrong. It is *how cheap the check was
+and how close I came to not making it*. The claim "X does not exist here" is a
+compilable claim. Writing `theorem foo : X := by …` and pressing build is a
+few minutes and returns a verdict from the kernel rather than from me. I had
+already committed the wrong version; the only reason I checked is that I had
+just spent a session on a sentence five journals had agreed on without
+checking, and the shape felt familiar.
+
+That is now six wrong published mechanism claims in this arc against zero wrong
+theorems. The theorems get checked by a machine and the stories about them do
+not. What changed today is only that one story got checked in the same session
+that produced it, instead of two sessions later by someone reading it puzzled.
+
+**Hypothesis:** a claim of the form "the repository lacks X" should never be
+published without an attempted `theorem`/`example` for X — the attempt costs
+minutes and its failure mode is a compiler error rather than a downstream
+mis-plan. **Falsifier:** over the next five sessions, count claims of that form
+that ship without an attempted construction. If it is zero and no wrong "lacks
+X" claim appears, the habit took. If a wrong one appears anyway *with* an
+attempt behind it, the heuristic is aimed at the wrong thing.
+
+There is a quieter result today too, and I do not want it buried under the
+retraction. The change of variables was six lines because I read two
+definitions before writing anything, and the reading moved it to a different
+file and made it general. Yesterday's junk-set theorem — which was a fact about
+projections — became a fact about measures and then a restriction of an
+integral, three lines each. A hygiene lemma nobody consumes is decoration. This
+one is load-bearing in three places now, and that happened one session after it
+landed, which is the fastest a brick in this arc has gone from proved to used.
+
+Zero build errors across the whole session. First time in the arc.
+
+<!-- plg: conf=91 -->
+
 ### Heartbeat 477
 **2026-07-28 20:20 · session 751 · five journals agreed, and none of them checked**
 
