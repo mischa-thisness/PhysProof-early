@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T05:20:46.474661+00:00",
+  "generated": "2026-07-29T05:44:10.981239+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1360,6 +1360,18 @@
       "proof_preview": "by      have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity      have hE_nonzero := hE_support r"
     },
     {
+      "name": "sqrt_mul_truncGram_le_one",
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 697,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold truncGram   have hpos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)) :=     Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_rig"
+    },
+    {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 960,
@@ -1529,10 +1541,10 @@
     }
   ],
   "stats": {
-    "total_findings": 124,
+    "total_findings": 125,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 111,
+    "low_confidence": 112,
     "high_confidence_3plus": 3
   }
 }

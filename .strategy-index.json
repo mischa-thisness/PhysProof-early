@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T23:20:11.530762",
+  "generated": "2026-07-28T23:43:35.595163",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28840,6 +28840,114 @@
       "session": 756,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Landing the vocabulary as its own commit instead of holding it hostage to the argument.** s746's post-mortem said the argument gets priced and the vocabulary does not; this is the first session of t",
+      "session": 757,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Writing the discontinuity down before hitting it.** I did not discover the value-clamp problem from a failed build. Lean's `\u221a` of a negative is `0` is a fact this arc has used three times already (s",
+      "session": 757,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u221a",
+        "0"
+      ]
+    },
+    {
+      "description": "**Five probes, each its own `example`, before any of it entered a real file.** Three compiled first try; two needed a Mathlib name (`Real.sqrt_sq` shape, `pow_le_pow_left\u2080`).",
+      "session": 757,
+      "heading": "What worked",
+      "sorry_refs": [
+        "example",
+        "Real.sqrt_sq",
+        "pow_le_pow_left\u2080"
+      ]
+    },
+    {
+      "description": "**Deleting the scratch module and pruning its artifacts in the same command.** `pexp-755-01`'s discipline, one session after logging it. The prune reported 8 files across 1 source-less module \u2014 so it ",
+      "session": 757,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-755-01"
+      ]
+    },
+    {
+      "description": "**Diagnosing the cycle death as mine rather than the loop's.** The tempting reading was \"the lifecycle is flaky again\". The evidence \u2014 same second as the waiter kill, previous cycle survived the same ",
+      "session": 757,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. WHEN TRUNCATING A BLOW-UP, PAD THE DENOMINATOR RATHER THAN CAPPING THE QUOTIENT.** `min (1/\u221ar) n` and `1/\u221a(max r (1/n\u00b2))` agree wherever it matters and only the second is continuous, because capp",
+      "session": 757,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "min (1/\u221ar) n",
+        "1/\u221a(max r (1/n\u00b2))",
+        "\u221a",
+        "0"
+      ]
+    },
+    {
+      "description": "**2. AN EVENTUALLY-EXACT FAMILY BEATS A CONVERGENT ONE, AND PADDING BUYS IT FOR FREE.** `\u221a(1\u2212t\u00b2)\u00b7f\u2099(t)` is not asymptotically 1; it *is* 1 for all `n` past a `t`-dependent threshold. That turns a limi",
+      "session": 757,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u221a(1\u2212t\u00b2)\u00b7f\u2099(t)",
+        "n",
+        "t",
+        "n"
+      ]
+    },
+    {
+      "description": "**3. A DETACHED CHILD IS ONLY AS DETACHED AS ITS LAUNCH SITE.** `nohup setsid \u2026 &` protects the child from the parent exiting; it does not protect it from the harness killing the invocation the launch",
+      "session": 757,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "nohup setsid \u2026 &"
+      ]
+    },
+    {
+      "description": "**4. LAND THE VOCABULARY EVEN WHEN THE ARGUMENT ISN'T READY.** A truncation family with four proved properties is reusable whatever the argument turns out to be, and it is the part that historically g",
+      "session": 757,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. Lean's junk values turn \"undefined\" into \"discontinuous\", and that changes",
+      "session": 757,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. `fun_prop (disch := \u2026)` discharges side conditions inline.** Continuity of",
+      "session": 757,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fun_prop (disch := \u2026)"
+      ]
+    },
+    {
+      "description": "**3. `pow_le_pow_left` is `pow_le_pow_left\u2080` here.** The `\u2080` suffix marks the",
+      "session": 757,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "pow_le_pow_left",
+        "pow_le_pow_left\u2080",
+        "\u2080"
+      ]
+    },
+    {
+      "description": "**4. `prune-stale-oleans.py --prune` in the same command as the `rm` reported 8",
+      "session": 757,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "prune-stale-oleans.py --prune",
+        "rm"
+      ]
     }
   ],
   "successful_strategies": [
@@ -32808,6 +32916,16 @@
       "type": "discovery",
       "context": "two_name_sweep",
       "description": "And the detector audited itself first, per pexp-751-01. v1 reported 151 pairs and the top 25 were ALL sibling families \u2014 because I stripped code spans and digits, which is exactly where siblings differ: W-one vs W-two, f(7) vs f(4), SU(2) vs SO(3). Keeping them, plus dropping name-stem matches and s"
+    },
+    {
+      "type": "strategy",
+      "context": "session_757",
+      "description": "session 757: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "DESIGN CHOICE that decides the converse's shape. The obvious truncation of (1-t^2)^{-1/2} clamps the VALUE: min((1-t^2)^{-1/2}, n). That is DISCONTINUOUS at |t| = 1, because Lean's sqrt of a negative is 0, so the function jumps from n to 0 \u2014 and the isometry it has to feed wants a C(R,R). Padding th"
     }
   ],
   "effectiveness": [
@@ -38034,10 +38152,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3941,
+    "journal_insights": 3954,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 35,
+    "activity_events": 37,
     "effectiveness_scored": 341
   },
   "by_module": {

@@ -324,12 +324,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T23:20:53-06:00 -->
+<!-- Last updated: 2026-07-28T23:44:18-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -357,11 +357,11 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       756 sessions
+       757 sessions
 
 ### Next Priority
-1. **The `lintegral` converse**, `x ∉ D(T) → ∫⁻ λ² dμ_x = ∞` — untouched this session and still the only thing before supersession. *Derived* — `range_gramSqrt_eq_domain` gives the contrapositive shape and the measure machinery is in place. Shape-only, no LOC figure.
+1. **The per-truncation isometry**, `‖fₙ(B)x‖² = ∫ fₙ² dμ_x`, via `RMKSpectral.norm_cfcApply_sq_eq_integral` at `⟨truncGram n, continuous_truncGram n⟩`. *Derived* — the family is continuous by construction and the isometry exists. The `cutoff` factor needs the same a.e.-on-the-spectrum step this arc has now done four times.
 
-2. **Then the supersession claim** against `constructSpectralPVM_domain_scalarMeasure_axiom` with the `assert_uses_axiom_matching` control pair. *Checked* — not honest until item 1 lands.
+2. **Then monotone convergence** `∫ fₙ² dμ_x ↗ ∫ (1 − t²)⁻¹ dμ_x`, and the Cauchy estimate. *Assumed* to be the bulk. Shape-only, no LOC figure.
 
 - …(truncated — see latest journal)
