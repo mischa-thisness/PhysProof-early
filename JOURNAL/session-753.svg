@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 753: the density induced by the compression factor is 1 minus t squared, exactly the reciprocal of the energy symbol, so the two cancel">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 430, 17, "Session 753 - the density and the symbol are reciprocals")
+    (26,  48, 520, 11, "sqrt-S is a SYMBOL of B, so the transformation law can see it ...")
+    (62, 100,  96, 11, "density 1 - t^2")
+    (62, 118, 150, 10, "from sqrt-S = sqrt(1-t^2)")
+    (640,100, 118, 11, "symbol phi^2 = t^2/(1-t^2)")
+    (640,118, 118, 10, "the energy integrand")
+    (392, 92,  38, 13, "x -> 1")     anchor=middle at 411 -> 392..430
+    (368,214, 168, 10, "they cancel: what is left is t^2")
+    (26, 252, 520, 12, "int lambda^2 dmu^T_x = int t^2 dmu^B_y = ||By||^2 = ||Tx||^2")
+    (26, 270, 580, 10, "every factor proved - the one step not yet legal is that phi^2 ...")
+    (26, 294, 600, 10, "next: monotone convergence from truncations, as s752's retraction priced it")
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg753" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#151d31"/>
+    </linearGradient>
+    <linearGradient id="dens753" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fd6b0" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#2fd6b0" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="sym753" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff9d6e" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="#ff9d6e" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg753)"/>
+
+  <text x="26" y="30" fill="#e9f1ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 753 · the density and the symbol are reciprocals</text>
+  <text x="26" y="48" fill="#8ba2c4" font-family="Georgia,serif" font-size="11">√S is a SYMBOL of B, so the measure-transformation law can finally see it — and what it induces is 1 − t²</text>
+
+  <!-- LEFT: the density 1 - t^2, an arch vanishing at the two edges -->
+  <path d="M100,200 C 140,200 150,132 200,132 C 250,132 260,200 300,200 Z" fill="url(#dens753)"/>
+  <path d="M100,200 C 140,200 150,132 200,132 C 250,132 260,200 300,200" fill="none" stroke="#2fd6b0" stroke-width="1.8"/>
+  <line x1="76" y1="200" x2="326" y2="200" stroke="#41527a" stroke-width="1.3"/>
+  <circle cx="100" cy="200" r="4" fill="#0b1220" stroke="#ffd166" stroke-width="2"/>
+  <circle cx="300" cy="200" r="4" fill="#0b1220" stroke="#ffd166" stroke-width="2"/>
+  <text x="62" y="100" fill="#2fd6b0" font-family="Georgia,serif" font-size="11">density  1 − t²</text>
+  <text x="62" y="118" fill="#6f86a8" font-family="Georgia,serif" font-size="10">from √S = √(1 − t²)</text>
+
+  <!-- RIGHT: the symbol t^2/(1-t^2), blowing up at the two edges -->
+  <path d="M600,200 C 640,200 650,90 668,74 L 668,200 Z" fill="url(#sym753)"/>
+  <path d="M800,200 C 760,200 750,90 732,74 L 732,200 Z" fill="url(#sym753)"/>
+  <path d="M600,200 C 646,198 660,120 668,74" fill="none" stroke="#ff9d6e" stroke-width="1.8"/>
+  <path d="M800,200 C 754,198 740,120 732,74" fill="none" stroke="#ff9d6e" stroke-width="1.8"/>
+  <line x1="576" y1="200" x2="826" y2="200" stroke="#41527a" stroke-width="1.3"/>
+  <circle cx="600" cy="200" r="4" fill="#0b1220" stroke="#ffd166" stroke-width="2"/>
+  <circle cx="800" cy="200" r="4" fill="#0b1220" stroke="#ffd166" stroke-width="2"/>
+  <text x="640" y="100" fill="#ff9d6e" font-family="Georgia,serif" font-size="11">symbol  φ² = t²/(1 − t²)</text>
+  <text x="640" y="118" fill="#6f86a8" font-family="Georgia,serif" font-size="10">the energy integrand</text>
+
+  <!-- the multiplication in the middle -->
+  <line x1="336" y1="152" x2="566" y2="152" stroke="#43567a" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="411" y="92" fill="#e9f1ff" font-family="Georgia,serif" font-size="13" text-anchor="middle">× → 1</text>
+  <text x="368" y="214" fill="#9fb6d8" font-family="Georgia,serif" font-size="10">they cancel: what is left is t²</text>
+
+  <!-- metrics band: the collapsed chain -->
+  <text x="26" y="252" fill="#e9f1ff" font-family="Georgia,serif" font-size="12">∫ λ² dμ^T_x  =  ∫ t² dμ^B_y  =  ‖By‖²  =  ‖Tx‖²    for x = √S y</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">every factor proved — the one step not yet legal is that φ² is not a compactly-supported test symbol</text>
+
+  <!-- attribution band -->
+  <text x="26" y="294" fill="#6f86a8" font-family="Georgia,serif" font-size="10">next: monotone convergence from truncations — exactly what s752's retraction priced, and not a new operator theory</text>
+</svg>

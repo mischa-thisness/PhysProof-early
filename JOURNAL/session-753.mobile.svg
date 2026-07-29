@@ -1,0 +1,63 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Session 753 mobile: the density induced by the compression factor is 1 minus t squared, exactly the reciprocal of the energy symbol, so the two cancel">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: 360/460 = 0.78, so body 15u -> 11.7px, fine print 13u -> 10.1px (both clear the floor)
+  stacked: title / density arch / cancel card / symbol blow-up / collapsed chain / next -->
+  <defs>
+    <linearGradient id="mbg753" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#151d31"/>
+    </linearGradient>
+    <linearGradient id="mdens753" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fd6b0" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#2fd6b0" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="msym753" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff9d6e" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="#ff9d6e" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#mbg753)"/>
+
+  <text x="24" y="52" fill="#e9f1ff" font-size="21" font-family="Georgia,serif" font-style="italic">Session 753</text>
+  <text x="24" y="80" fill="#e9f1ff" font-size="17" font-family="Georgia,serif" font-style="italic">the density and the</text>
+  <text x="24" y="103" fill="#e9f1ff" font-size="17" font-family="Georgia,serif" font-style="italic">symbol are reciprocals</text>
+
+  <text x="24" y="138" fill="#8ba2c4" font-size="14" font-family="Georgia,serif">√S is a SYMBOL of B, so the</text>
+  <text x="24" y="158" fill="#8ba2c4" font-size="14" font-family="Georgia,serif">transformation law can see it —</text>
+  <text x="24" y="178" fill="#8ba2c4" font-size="14" font-family="Georgia,serif">and what it induces is 1 − t².</text>
+
+  <!-- density arch -->
+  <path d="M110,300 C 160,300 172,218 230,218 C 288,218 300,300 350,300 Z" fill="url(#mdens753)"/>
+  <path d="M110,300 C 160,300 172,218 230,218 C 288,218 300,300 350,300" fill="none" stroke="#2fd6b0" stroke-width="2"/>
+  <line x1="60" y1="300" x2="400" y2="300" stroke="#41527a" stroke-width="1.5"/>
+  <circle cx="110" cy="300" r="5" fill="#0b1220" stroke="#ffd166" stroke-width="2.2"/>
+  <circle cx="350" cy="300" r="5" fill="#0b1220" stroke="#ffd166" stroke-width="2.2"/>
+  <text x="24" y="206" fill="#2fd6b0" font-size="14" font-family="Georgia,serif">density 1 − t²  (from √S)</text>
+  <text x="24" y="326" fill="#6f86a8" font-size="13" font-family="Georgia,serif">vanishes exactly at the two edges</text>
+
+  <!-- symbol blow-up -->
+  <path d="M110,480 C 152,480 162,392 176,372 L 176,480 Z" fill="url(#msym753)"/>
+  <path d="M350,480 C 308,480 298,392 284,372 L 284,480 Z" fill="url(#msym753)"/>
+  <path d="M110,480 C 156,478 168,412 176,372" fill="none" stroke="#ff9d6e" stroke-width="2"/>
+  <path d="M350,480 C 304,478 292,412 284,372" fill="none" stroke="#ff9d6e" stroke-width="2"/>
+  <line x1="60" y1="480" x2="400" y2="480" stroke="#41527a" stroke-width="1.5"/>
+  <circle cx="110" cy="480" r="5" fill="#0b1220" stroke="#ffd166" stroke-width="2.2"/>
+  <circle cx="350" cy="480" r="5" fill="#0b1220" stroke="#ffd166" stroke-width="2.2"/>
+  <text x="24" y="362" fill="#ff9d6e" font-size="14" font-family="Georgia,serif">symbol φ² = t²/(1 − t²)</text>
+  <text x="24" y="506" fill="#6f86a8" font-size="13" font-family="Georgia,serif">blows up at the same two edges</text>
+
+  <!-- cancellation card -->
+  <rect x="24" y="536" width="412" height="128" rx="10" fill="#16203a" stroke="#2c3c60" stroke-width="1.2"/>
+  <text x="42" y="568" fill="#e9f1ff" font-size="16" font-family="Georgia,serif">multiply them: → 1</text>
+  <text x="42" y="596" fill="#e9f1ff" font-size="15" font-family="Georgia,serif">∫ λ² dμ^T_x  =  ∫ t² dμ^B_y</text>
+  <text x="42" y="618" fill="#e9f1ff" font-size="15" font-family="Georgia,serif">  =  ‖By‖²  =  ‖Tx‖²</text>
+  <text x="42" y="646" fill="#7f93b4" font-size="13" font-family="Georgia,serif">for x = √S y. Every factor proved.</text>
+
+  <text x="24" y="700" fill="#7f93b4" font-size="13" font-family="Georgia,serif">The one step not yet legal: φ² is not</text>
+  <text x="24" y="720" fill="#7f93b4" font-size="13" font-family="Georgia,serif">a compactly-supported test symbol.</text>
+  <text x="24" y="748" fill="#6f86a8" font-size="13" font-family="Georgia,serif">Next: monotone convergence from</text>
+  <text x="24" y="768" fill="#6f86a8" font-size="13" font-family="Georgia,serif">truncations — as s752's retraction priced.</text>
+
+  <text x="24" y="800" fill="#4d5f80" font-size="12" font-family="Georgia,serif">PhysProof — physics, computation, information</text>
+</svg>
