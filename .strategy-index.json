@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T13:54:26.770257",
+  "generated": "2026-07-28T20:08:50.138462",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28165,6 +28165,109 @@
       "session": 750,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Verifying the statement before the code, on a brick five journals had agreed on.** The check cost one counterexample and about ten minutes. Had I taken the sentence at face value I would have spent ",
+      "session": 751,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u03c3",
+        "\u03c3_p"
+      ]
+    },
+    {
+      "description": "**Scratch-file probing: six probes, five compiling first try.** The one failure was `linear_combination` over a coercion mismatch between `RCLike.ofReal` and `Complex.ofReal`, fixed by `norm_cast; lin",
+      "session": 751,
+      "heading": "What worked",
+      "sorry_refs": [
+        "linear_combination",
+        "RCLike.ofReal",
+        "Complex.ofReal",
+        "norm_cast; linarith",
+        "PVMBridge"
+      ]
+    },
+    {
+      "description": "**Going through the quadratic form instead of the commutator.** The textbook route to `I \u2212 B\u00b2 = S` commutes `T` past `(I+T\u00b2)^{-1/2}`, which in Lean means domain bookkeeping at every step. The form rou",
+      "session": 751,
+      "heading": "What worked",
+      "sorry_refs": [
+        "I \u2212 B\u00b2 = S",
+        "T",
+        "(I+T\u00b2)^{-1/2}",
+        "ext_inner_map"
+      ]
+    },
+    {
+      "description": "**Auditing my own detector before recording its number.** Three rounds of self-audit on the phantom-parameter sweep: v1 said 25 sites, and 12 of those 25 were the detector's own bugs rather than findi",
+      "session": 751,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Refusing to fabricate one metric while recording the other three.** `pexp-743-01` counts an episode type that leaves no mechanical trace; recording a reconstructed number would have been a guess wea",
+      "session": 751,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-743-01"
+      ]
+    },
+    {
+      "description": "**1. WHEN A NAMED BRICK HAS TWO READINGS, CHECK WHICH ONE THE CONSUMER NEEDS",
+      "session": 751,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. EQUAL QUADRATIC FORMS BEAT COMMUTING UNBOUNDED OPERATORS.** Over `\u2102`,",
+      "session": 751,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2102"
+      ]
+    },
+    {
+      "description": "**3. A DENSE-DOMAIN EQUALITY WITH CONTINUOUS TERMS IS A GLOBAL EQUALITY, AND",
+      "session": 751,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. WHEN A REWRITE FAILS ON A SET-BUILDER, PIN THE SHAPE IN A NAMED LEMMA.**",
+      "session": 751,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. Lean's totality turns a domain condition into a measure-theoretic",
+      "session": 751,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. `spectrum \u211d` of an operator on a complex Hilbert space needs",
+      "session": 751,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "spectrum \u211d"
+      ]
+    },
+    {
+      "description": "**3. `noncomm_ring` for `(1\u2212B)(1+B) = 1\u2212B\u00b2`, `abel` for `\u22121\u2212B = \u2212(1+B)`.**",
+      "session": 751,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "noncomm_ring",
+        "(1\u2212B)(1+B) = 1\u2212B\u00b2",
+        "abel",
+        "\u22121\u2212B = \u2212(1+B)"
+      ]
+    },
+    {
+      "description": "**4. Sixth lemma-name miss of the arc, and the first that was a *shape* miss",
+      "session": 751,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -32083,6 +32186,36 @@
       "type": "discovery",
       "context": "loop_performance",
       "description": "The loop was never broken. Four cycles that presented as lifecycle failures were ONE slow step plus TWO bad diagnoses of mine. Nothing in session-loop.sh or end-session.sh needed changing, and the two speculative fixes I nearly reached for would have been edits to correct machinery. Worth recording "
+    },
+    {
+      "type": "strategy",
+      "context": "session_751",
+      "description": "session 751: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_general_case_stage2",
+      "description": "Objective: the named next brick from five consecutive journals \u2014 the junk-set hygiene E_B({t : 1 <= |t|}) = 0 for B = boundedTransform T. Regime PROOF, pillar riemann. Fallbacks: overdue process-experiment ledger, then the scalar change of variables."
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "Probes D and E compiled: the quadratic forms of I - B^2 and of the Gram operator S = (I+T^2)^-1 agree on every vector, and Mathlib's complex polarisation identity ext_inner_map upgrades that to an OPERATOR equation I - B^2 = S. That identity is the real content the five journals were reaching for \u2014 "
+    },
+    {
+      "type": "pattern",
+      "context": "spectral_general_case_stage2",
+      "description": "Reusable: WHEN A NAMED BRICK HAS TWO READINGS, CHECK WHICH ONE THE CONSUMER NEEDS BEFORE PROVING EITHER. 'pm-1 not in the spectrum' and 'pm-1 not eigenvalues' are the same sentence in casual speech and different theorems in Lean; the first is false here and the second is what the hygiene consumes. T"
+    },
+    {
+      "type": "discovery",
+      "context": "process_experiment_ledger",
+      "description": "All four OVERDUE manual metrics recorded \u2014 the ACTION flag three consecutive briefings raised is cleared. The headline is pexp-739-01: the sweep it asked for had NEVER BEEN RUN, so its baseline of 2 was a hand-count of the two sites a different lint happened to surface. The sweep finds 12. That 2-to"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "Sixth lemma-name miss of the arc, and the FIRST that was a shape miss rather than a name miss. The five before were 'the lemma is in the root namespace, not Set'. This one: measurableSet_le measurable_const measurable_norm exists, the name is right, and it elaborates to MeasurableSet {a | 1 <= ||a||"
     }
   ],
   "effectiveness": [
@@ -37309,10 +37442,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3863,
+    "journal_insights": 3876,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 25,
+    "activity_events": 31,
     "effectiveness_scored": 341
   },
   "by_module": {

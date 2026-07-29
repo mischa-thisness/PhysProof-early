@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-26T21:28:16.770328+00:00",
+  "generated": "2026-07-26T21:35:30.724346+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -15806,39 +15806,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-07-12T23:09:00.363374+00:00",
-    "prev_mean": 51.0,
-    "mean_delta": -0.28,
-    "changed": 3,
-    "new_declarations": [
-      "community_acceptance_not_author_optimizable|PhysProof/Foundations/Metatheory/TaoICM.lean",
-      "expert_talk_gate_has_no_verifier|PhysProof/Foundations/Metatheory/TaoICM.lean",
-      "jlens_true_workspace_gap|PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "spectral_general_case_stage0|",
-      "values_codification_meets_is_ought|PhysProof/Foundations/Metatheory/TaoICM.lean",
-      "workspace_monitoring_sufficiency_gap|PhysProof/Foundations/Metatheory/GlobalWorkspace.lean"
-    ],
+    "prev_generated": "2026-07-26T21:28:16.770328+00:00",
+    "prev_mean": 50.72,
+    "mean_delta": 0.0,
+    "changed": 0,
+    "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": [
-      {
-        "name": "H2_cech_cornucopia_unconditional|PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "prev": 0.0,
-        "now": 45.0,
-        "delta": 45.0
-      },
-      {
-        "name": "H0_global_sections_unconditional|PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "prev": 15.0,
-        "now": 45.0,
-        "delta": 30.0
-      },
-      {
-        "name": "H1_cech_blocked_unconditional|PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "prev": 15.0,
-        "now": 45.0,
-        "delta": 30.0
-      }
-    ]
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

@@ -1,1 +1,46 @@
-{"generated": "2026-07-29T01:25:30.843545+00:00", "counts": {"genuine": 589, "specified": 20, "axiom_discharged": 73, "vacuous": 1, "stale": 134, "stuck": 0, "ready": 0, "blocked": 0, "open": 7, "other": 20}, "total_declarations": 844, "honest_genuine_count": 589, "headline_done": 682, "stale_excluded": 134, "duplicate_entries_skipped": 0, "vacuous_detail": [{"name": "gluonRep_dim", "source": "tagged", "disclosed": true, "disclosure_tags": ["definitional-rfl", "tautological", "tracked-tautology"]}], "vacuous_undisclosed": [], "silent_findings": {"specified": 0, "axiom_discharged": 0, "vacuous": 0, "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts"}, "methodology": {"specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)", "axiom_discharged": "proof body is a direct invocation of a project axiom", "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern", "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) \u2014 excluded from the headline", "genuine": "default: proof does actual work (or at least typechecks without the above red flags)"}}
+{
+  "generated": "2026-07-29T02:09:26.954411+00:00",
+  "counts": {
+    "genuine": 589,
+    "specified": 20,
+    "axiom_discharged": 73,
+    "vacuous": 1,
+    "stale": 134,
+    "stuck": 0,
+    "ready": 0,
+    "blocked": 0,
+    "open": 7,
+    "other": 20
+  },
+  "total_declarations": 844,
+  "honest_genuine_count": 589,
+  "headline_done": 682,
+  "stale_excluded": 134,
+  "duplicate_entries_skipped": 0,
+  "vacuous_detail": [
+    {
+      "name": "gluonRep_dim",
+      "source": "tagged",
+      "disclosed": true,
+      "disclosure_tags": [
+        "definitional-rfl",
+        "tautological",
+        "tracked-tautology"
+      ]
+    }
+  ],
+  "vacuous_undisclosed": [],
+  "silent_findings": {
+    "specified": 0,
+    "axiom_discharged": 0,
+    "vacuous": 0,
+    "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts"
+  },
+  "methodology": {
+    "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
+    "axiom_discharged": "proof body is a direct invocation of a project axiom",
+    "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+    "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) \u2014 excluded from the headline",
+    "genuine": "default: proof does actual work (or at least typechecks without the above red flags)"
+  }
+}

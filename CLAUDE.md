@@ -324,12 +324,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T13:55:08-06:00 -->
+<!-- Last updated: 2026-07-28T20:09:32-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 8
@@ -355,16 +355,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       750 sessions
+       751 sessions
 
 ### Next Priority
-1. **`±1 ∉ σ(B)`** — injectivity of `I − B²`, the lever being `gramResolvent`
-   and `gramSqrt` from `PVMBridge.lean`.
-   With it, §10.16's support statement becomes the junk-set hygiene
-   `E_B({t : 1 ≤ |t|}) = 0` and image/preimage of the transform agree on the
-   nose. *Derived* from the bank; still the named next brick.
-2. **Then the scalar change of variables** (through `fwdBoundedTransformFun`)
-   **and the energy identity**
-   `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞`.
-3. **Mischa — three open items**, unchanged and all decisions rather than
+1. **The scalar change of variables**, through `fwdBoundedTransformFun`, now
+   that `specProj_preimage_eq_restrict` says the lift is blind to the
+   degenerate window. *Derived* — every ingredient it needs is proved. No LOC
+   figure, deliberately; and per this session's own calibration note, expect it
+   to touch more files than the argument suggests.
+
+2. **Then the energy identity** `x ∈ D(T) ↔ ∫ λ² dμ_x < ∞` and
+   `‖Tx‖² = ∫ λ² dμ_x` — the content of
+   `constructSpectralPVM_domain_scalarMeasure_axiom`, re-proved at its honest
 - …(truncated — see latest journal)

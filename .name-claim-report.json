@@ -1,17 +1,26 @@
 {
-  "generated": "2026-07-26T21:35:33.468013+00:00",
+  "generated": "2026-07-29T01:48:34.729062+00:00",
   "advisory": true,
-  "files_scanned": 339,
-  "total_findings": 11,
+  "files_scanned": 342,
+  "total_findings": 12,
   "by_check": {
-    "polarity": 3,
+    "polarity": 4,
     "doc-contradiction": 8
   },
   "by_severity": {
-    "medium": 3,
+    "medium": 4,
     "info": 8
   },
   "findings": [
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+      "line": 2402,
+      "decl_name": "specProj_iUnion_disjoint",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['disjoint'] but the statement is a bare positive membership: `Filter.Tendsto (fun n => \u2211 i \u2208 Finset.range n, (specProj T (f i)) x) Filter.atTop (nhds ((specProj T`",
+      "conclusion_preview": "Filter.Tendsto (fun n => \u2211 i \u2208 Finset.range n, (specProj T (f i)) x) Filter.atTop (nhds ((specProj T (\u22c3 i, f i)) x))"
+    },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
       "line": 355,
