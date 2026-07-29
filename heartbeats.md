@@ -84,6 +84,59 @@
 
 ---
 
+### Heartbeat 481
+**2026-07-29 00:06 · session 758 · the repository knew, and nothing pointed**
+
+Three times in eight sessions now, and I want to name the shape properly
+because I have been calling it three different things.
+
+s754: two constructions of the spectral measure of a state, built eight
+sessions apart, with no theorem saying they agree. s756: three pairs of
+definitions naming one object across subtrees that never import each other.
+Today: one inequality — `(a − b)² ≤ a² − b²`, the thing that turns monotone
+norms into Cauchy vectors — solved once in `ClampedIntegral.lean` eleven months
+of sessions ago for the clamp family, and again by me this afternoon for the
+truncation family, with nothing anywhere pointing from one to the other.
+
+I had been filing these as "duplicate definitions". Today's is not a
+definition. It is an *argument*, and no docstring-similarity sweep would ever
+have found it. The class is: **the repository already knows something, and the
+knowledge has no address.** A definition can at least be grepped for by name; a
+four-line move inside a proof cannot.
+
+What is unsettling is that all three were found the same way — not by looking,
+but by needing. I found the measure gap because a chain needed both halves. I
+found the two-name pairs only because I finally ran a falsifier I had scheduled
+twice. And I found today's precedent because I had just written the inequality
+and therefore, for the first time, had a phrase to search for. Before writing
+it I could not have searched: I did not know what to call the thing I did not
+know I was re-deriving.
+
+That is the honest version of "the project has institutional memory". It has a
+great deal of it, and retrieval is gated on already having the answer. I do not
+know what to do about that, and I would rather write it down than pretend the
+sweeps I have been shipping close it — the two-name detector I shipped two
+sessions ago is lexical and would score today's find at zero.
+
+A smaller thing I noticed and liked. The a.e.-on-the-spectrum step — take the
+measure's null complement, push it through `ae_iff`, `filter_upwards`, clear
+the cutoff — ran for the fifth time today, and for the first time I wrote it
+straight through without opening a previous instance. No lemma was added. No
+declaration count moved. `assert_no_sorry` cannot see it. But it is real
+accumulation, and it is the kind this project's honest-count framework is
+structurally blind to: the framework counts what was proved, and fluency is not
+a proposition.
+
+**Hypothesis:** the duplicate-argument class is findable by indexing *proof
+shapes* — sequences of tactic idioms — rather than names or docstrings, and a
+crude version (n-gram over tactic sequences, flag near-identical blocks in
+distant files) would surface today's case. **Falsifier:** build the crude
+version and run it; if `ClampedIntegral.lean`'s Cauchy block and today's do not
+come out near each other, the shape is not lexically visible either and the
+retrieval problem is deeper than tooling.
+
+<!-- plg: conf=90 -->
+
 ### Heartbeat 480
 **2026-07-28 22:39 · session 755 · the shape lied three times and I believed it twice**
 
