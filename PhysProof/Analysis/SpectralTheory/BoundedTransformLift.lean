@@ -436,6 +436,67 @@ theorem diagMeasure_gramSqrt (x : H) (g : C_c(ℝ, ℝ)) :
       = (Real.sqrt (1 - t * t) * Real.sqrt (1 - t * t)) * g t := rfl
   rw [hff, Real.mul_self_sqrt hrad]
 
+/-- **The density law, upgraded from test symbols to a measure identity**
+(s754): `μ^B_{√S x} = μ^B_x.withDensity (1 − t²)`.
+
+s753 proved the law against `C_c` test symbols. The energy symbol
+`φ(t)² = t²/(1 − t²)` is not one — it is unbounded on the window — and the
+plan recorded at the end of s753 was a monotone-convergence passage from
+truncations, built by hand.
+
+That is not needed. `RMKSpectral.engine_eq` says two *finite* Borel measures
+agreeing on every `C_c` test function are equal, so the test-symbol law is
+already a statement about the measures themselves; and once it is, Mathlib's
+`withDensity` integration lemmas deliver every measurable symbol at once.
+Finiteness of the right-hand side is free because `1 − t² ≤ 1` for every real
+`t`, so the density is bounded by `1` globally — no support argument needed. -/
+theorem diagMeasure_gramSqrt_withDensity (x : H) :
+    RMKSpectral.diagMeasure (boundedTransform T hsa) (gramSqrt T hsa x)
+      = (RMKSpectral.diagMeasure (boundedTransform T hsa) x).withDensity
+          (fun t => ((Real.toNNReal (1 - t * t) : NNReal) : ENNReal)) := by
+  set B := boundedTransform T hsa with hBdef
+  have hle : ∀ t : ℝ, ((Real.toNNReal (1 - t * t) : NNReal) : ENNReal) ≤ 1 := by
+    intro t
+    have h1 : Real.toNNReal (1 - t * t) ≤ 1 := by
+      rw [← Real.toNNReal_one]
+      exact Real.toNNReal_mono (by nlinarith [mul_self_nonneg t])
+    exact_mod_cast h1
+  haveI hfin : MeasureTheory.IsFiniteMeasure
+      ((RMKSpectral.diagMeasure B x).withDensity
+        (fun t => ((Real.toNNReal (1 - t * t) : NNReal) : ENNReal))) := by
+    refine MeasureTheory.isFiniteMeasure_withDensity ?_
+    refine ne_of_lt (lt_of_le_of_lt
+      (MeasureTheory.lintegral_mono (fun t => hle t)) ?_)
+    simpa using MeasureTheory.measure_lt_top (RMKSpectral.diagMeasure B x) Set.univ
+  refine RMKSpectral.engine_eq (fun g => ?_)
+  rw [integral_withDensity_eq_integral_smul
+      (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) (fun t => g t),
+    diagMeasure_gramSqrt T hsa x g]
+  refine MeasureTheory.integral_congr_ae ?_
+  have hnull : RMKSpectral.diagMeasure B x (spectrum ℝ B.toClm)ᶜ = 0 :=
+    RMKSpectral.diagMeasure_compl_spectrum B x
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
+    rw [MeasureTheory.ae_iff]
+    simpa [Set.compl_setOf] using hnull
+  filter_upwards [hae] with t ht
+  have habs : |t| ≤ 1 := abs_le_one_of_mem_spectrum_boundedTransform hsa ht
+  have hrad : 0 ≤ 1 - t * t := by nlinarith [abs_le.mp habs]
+  show (1 - t * t) * g t = (Real.toNNReal (1 - t * t) : ℝ) • g t
+  rw [Real.coe_toNNReal _ hrad, smul_eq_mul]
+
+/-- **Every measurable symbol, at once.** The payoff of the measure identity:
+the density law now holds for symbols that are neither continuous nor
+bounded — in particular for the energy symbol `φ(t)² = t²/(1 − t²)`. -/
+theorem integral_diagMeasure_gramSqrt (x : H) {g : ℝ → ℝ} (hg : Measurable g) :
+    ∫ t, g t ∂(RMKSpectral.diagMeasure (boundedTransform T hsa)
+        (gramSqrt T hsa x))
+      = ∫ t, (Real.toNNReal (1 - t * t) : ℝ) * g t
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  rw [diagMeasure_gramSqrt_withDensity T hsa x,
+    integral_withDensity_eq_integral_smul
+      (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]
+  simp only [NNReal.smul_def, smul_eq_mul]
+
 end Density
 
 end Junk
@@ -501,3 +562,5 @@ assert_no_sorry PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded_proj_eq
 
 -- §5 — the density law for √S (s753).
 assert_no_sorry PhysProof.BoundedTransformLift.diagMeasure_gramSqrt
+assert_no_sorry PhysProof.BoundedTransformLift.diagMeasure_gramSqrt_withDensity
+assert_no_sorry PhysProof.BoundedTransformLift.integral_diagMeasure_gramSqrt
