@@ -806,6 +806,70 @@ family. -/
 theorem sub_sq_le_sq_sub_sq {a b : ℝ} (hb : 0 ≤ b) (hba : b ≤ a) :
     (a - b) ^ 2 ≤ a ^ 2 - b ^ 2 := by nlinarith
 
+/-! ### §10 — The dominating bound, and a plan that was heavier than needed (s759)
+
+§9 ended by describing the next step as a `lintegral` monotone-convergence
+passage: identify `⨆ₙ fₙ²` with `(1 − t²)⁻¹` and pass the integral to the
+limit. **That is not needed.** The Cauchy argument only requires the sequence
+of integrals to be *monotone and bounded*; the supremum never has to be
+identified, and an upper bound is enough.
+
+And the upper bound is pointwise on the open window: `fₙ² ≤ (1 − t²)⁻¹` simply
+because the `max` in the denominator is at least the radicand. Combined with
+`(1 − t²)⁻¹ = 1 + φ²` it reads `fₙ² ≤ 1 + φ²`, whose integral is
+`‖x‖² + energy` — finite exactly when the energy is. The junk set is null
+(§3), so a.e. is enough.
+
+This is the fourth time in this arc that the remedy was lighter than the plan
+(s754's `engine_eq` for the ladder, s755's factorisation for the inverse,
+s757's padding for the clamp, and this). The pattern is worth naming: **a plan
+written while the pieces are still missing tends to describe the strongest
+step you can imagine needing, not the weakest one that suffices.**
+
+Recorded anyway, because it is true and cheap: the family is *eventually
+exactly* `(1 − t²)⁻¹`, not merely increasing to it — the same phenomenon as
+`sqrt_mul_truncGram_eq_one`. -/
+
+section Domination
+
+/-- Eventually **exactly** `(1 − t²)⁻¹`, once the pad is small enough. -/
+theorem truncGram_sq_eq_of_le (n : ℕ) {t : ℝ}
+    (ht : 1 / ((n : ℝ) + 1) ^ 2 ≤ 1 - t ^ 2) :
+    truncGram n t ^ 2 = (1 - t ^ 2)⁻¹ := by
+  have hpos : 0 < 1 - t ^ 2 := lt_of_lt_of_le (by positivity) ht
+  unfold truncGram
+  rw [max_eq_left ht, div_pow, one_pow, Real.sq_sqrt hpos.le, inv_eq_one_div]
+
+/-- The identity that turns the bound into the energy: on the open window,
+`(1 − t²)⁻¹ = 1 + φ(t)²`. -/
+theorem inv_one_sub_sq_eq {t : ℝ} (ht : |t| < 1) :
+    (1 - t ^ 2)⁻¹ = 1 + (fwdBoundedTransformFun t) ^ 2 := by
+  have hpos : 0 < 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+  unfold fwdBoundedTransformFun
+  rw [div_pow, Real.sq_sqrt hpos.le]
+  field_simp
+  ring
+
+/-- **The dominating bound** — all the Cauchy argument needs. `fₙ² ≤ 1 + φ²`
+on the open window, because the `max` is at least the radicand; and `1 + φ²`
+integrates to `‖x‖² + energy`. -/
+theorem truncGram_sq_le (n : ℕ) {t : ℝ} (ht : |t| < 1) :
+    truncGram n t ^ 2 ≤ 1 + (fwdBoundedTransformFun t) ^ 2 := by
+  have hpos : 0 < 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+  rw [← inv_one_sub_sq_eq ht]
+  unfold truncGram
+  rw [div_pow, one_pow,
+    Real.sq_sqrt (le_trans (by positivity) (le_max_right _ _)), inv_eq_one_div]
+  exact one_div_le_one_div_of_le hpos (le_max_left _ _)
+
+/-- The squares are monotone too, so `monotone + bounded` applies to the
+integrals directly. -/
+theorem truncGram_sq_mono {n m : ℕ} (hnm : n ≤ m) (t : ℝ) :
+    truncGram n t ^ 2 ≤ truncGram m t ^ 2 :=
+  pow_le_pow_left₀ (truncGram_nonneg n t) (truncGram_mono hnm t) 2
+
+end Domination
+
 end Isometry
 
 end Truncation
@@ -899,3 +963,9 @@ assert_no_sorry PhysProof.BoundedTransformLift.exists_truncGram_exact
 assert_no_sorry PhysProof.BoundedTransformLift.norm_cfcApply_truncGram_sq
 assert_no_sorry PhysProof.BoundedTransformLift.truncGram_mono
 assert_no_sorry PhysProof.BoundedTransformLift.sub_sq_le_sq_sub_sq
+
+-- §10 — the dominating bound (s759).
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram_sq_eq_of_le
+assert_no_sorry PhysProof.BoundedTransformLift.inv_one_sub_sq_eq
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram_sq_le
+assert_no_sorry PhysProof.BoundedTransformLift.truncGram_sq_mono
