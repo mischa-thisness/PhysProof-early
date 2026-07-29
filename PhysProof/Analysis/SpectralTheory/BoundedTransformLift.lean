@@ -319,6 +319,71 @@ theorem spectralBorelPVMUnbounded_proj_eq_restrict {S : Set ℝ}
   rw [spectralBorelPVMUnbounded_proj]
   exact specProj_preimage_eq_restrict T hsa hS
 
+/-! ## §4 — The scalar change of variables (s752)
+
+The lift is a `pushforward`, so `BorelPVM.scalarPVMMeasureB_pushforward` says
+its Born-rule measure is the pushforward of the bounded one:
+`μ^T_x = φ_*(μ^B_x)`. Every scalar quantity Stage 2 wants — total mass, the
+energy `∫ λ² dμ_x` — may therefore be evaluated upstairs, on the bounded
+picture, which is the only picture where the measure was constructed.
+
+§3 earns its keep here. `φ` is total and degenerate on `{t : 1 ≤ |t|}`; the
+junk-set theorem says that set is `μ^B_x`-**null**, so the change of variables
+may be read on the good window `|t| < 1` where `φ` is the genuine inverse
+squash, and the degeneracy contributes nothing to any integral. -/
+
+/-- **The junk set is null for every state.** The measure-level reading of
+`specProj_junk_eq_zero`. -/
+theorem scalarPVMMeasureB_junk_eq_zero (x : H) :
+    BorelPVM.scalarPVMMeasureB
+        (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x
+        {t : ℝ | 1 ≤ |t|} = 0 := by
+  rw [BorelPVM.scalarPVMMeasureB_apply _ x _ measurableSet_one_le_abs,
+    RMKSpectral.spectralBorelPVM_proj, specProj_junk_eq_zero T hsa]
+  simp
+
+/-- **The lift's Born-rule measure is the pushforward of the bounded one**:
+`μ^T_x = φ_*(μ^B_x)`. -/
+theorem scalarPVMMeasureB_spectralBorelPVMUnbounded (x : H) :
+    BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x
+      = MeasureTheory.Measure.map fwdBoundedTransformFun
+          (BorelPVM.scalarPVMMeasureB
+            (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x) :=
+  BorelPVM.scalarPVMMeasureB_pushforward _ _ measurable_fwdBoundedTransformFun x
+
+/-- **Change of variables for the lift**: a symbol integrated against the
+unbounded measure is the composed symbol integrated against the bounded one.
+
+At `g = fun λ => λ ^ 2` this is the left-hand side of the energy identity,
+transported to the side where the measure exists. -/
+theorem integral_scalarPVMMeasureB_lift (x : H) {g : ℝ → ℝ} (hg : Measurable g) :
+    ∫ lam, g lam ∂(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x)
+      = ∫ t, g (fwdBoundedTransformFun t)
+          ∂(BorelPVM.scalarPVMMeasureB
+            (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x) :=
+  BorelPVM.integral_scalarPVMMeasureB_pushforward_of_measurable _ _
+    measurable_fwdBoundedTransformFun x hg
+
+/-- **And the degenerate window contributes nothing.** The right-hand integral
+may be restricted to `|t| < 1`, where `φ` is the genuine inverse squash — so
+no statement downstream depends on what Lean's total `φ` returns off it. -/
+theorem integral_scalarPVMMeasureB_lift_restrict (x : H) {g : ℝ → ℝ}
+    (hg : Measurable g) :
+    ∫ lam, g lam ∂(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x)
+      = ∫ t in {t : ℝ | |t| < 1}, g (fwdBoundedTransformFun t)
+          ∂(BorelPVM.scalarPVMMeasureB
+            (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x) := by
+  rw [integral_scalarPVMMeasureB_lift T hsa x hg]
+  have hae : ∀ᵐ t ∂(BorelPVM.scalarPVMMeasureB
+      (RMKSpectral.spectralBorelPVM (boundedTransform T hsa)) x),
+      t ∈ {t : ℝ | |t| < 1} := by
+    rw [MeasureTheory.ae_iff]
+    have hsub : {t : ℝ | ¬ t ∈ {t : ℝ | |t| < 1}} = {t : ℝ | 1 ≤ |t|} := by
+      ext t; simp [not_lt]
+    rw [hsub]
+    exact scalarPVMMeasureB_junk_eq_zero T hsa x
+  rw [MeasureTheory.Measure.restrict_eq_self_of_ae_mem hae]
+
 end Junk
 
 end BoundedTransformLift

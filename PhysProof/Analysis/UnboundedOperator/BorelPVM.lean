@@ -1061,6 +1061,65 @@ theorem pushforward_boundedTransformSymbol_collapses (E : BorelPVM H)
   pushforward_collapses_outside_bound E _ hm
     (fun t => abs_boundedTransformSymbol_lt_one t) hS hS'
 
+/-! ### The scalar change of variables (s752)
+
+Stage 2's lift is a `pushforward`, and every scalar quantity the lift is
+supposed to compute — the Born-rule distribution `μ_x`, the energy
+`∫ λ² dμ_x` — is an integral against `scalarPVMMeasureB`. The two facts below
+say those integrals may be evaluated upstairs, on the *bounded* picture, which
+is the only picture where the measure was constructed.
+
+Nothing here is specific to the bounded transform. `pushforward` is defined by
+`proj S := E.proj (f ⁻¹' S)` and `scalarPVMMeasureB` by `Measure.ofMeasurable`
+on `S ↦ ‖E(S)x‖²`, so the scalar measure of a pushforward is literally the
+pushforward of the scalar measure, and Mathlib's `Measure.map_apply` supplies
+the other half of the comparison. -/
+
+/-- **The scalar measure of a pushforward is the pushforward of the scalar
+measure**: `μ^{f_*E}_x = f_*(μ^E_x)`. Both sides evaluate on a measurable `S`
+to `‖E(f ⁻¹' S)x‖²`. -/
+theorem scalarPVMMeasureB_pushforward (E : BorelPVM H) (f : ℝ → ℝ)
+    (hf : Measurable f) (x : H) :
+    scalarPVMMeasureB (E.pushforward f hf) x
+      = MeasureTheory.Measure.map f (scalarPVMMeasureB E x) := by
+  refine MeasureTheory.Measure.ext (fun S hS => ?_)
+  rw [scalarPVMMeasureB_apply _ x S hS, MeasureTheory.Measure.map_apply hf hS,
+    scalarPVMMeasureB_apply E x (f ⁻¹' S) (hf hS)]
+  rfl
+
+/-- **Change of variables.** An integral against the lifted scalar measure is
+an integral of the composed symbol against the original — `∫ g dμ^{f_*E}_x =
+∫ (g ∘ f) dμ^E_x`.
+
+This is what lets Stage 2 evaluate `∫ λ² dμ^T_x` as `∫ φ(t)² dμ^B_x(t)`, on
+the bounded side where the measure exists. -/
+theorem integral_scalarPVMMeasureB_pushforward (E : BorelPVM H) (f : ℝ → ℝ)
+    (hf : Measurable f) (x : H) {g : ℝ → ℝ}
+    (hg : MeasureTheory.AEStronglyMeasurable g
+      (MeasureTheory.Measure.map f (scalarPVMMeasureB E x))) :
+    ∫ t, g t ∂(scalarPVMMeasureB (E.pushforward f hf) x)
+      = ∫ t, g (f t) ∂(scalarPVMMeasureB E x) := by
+  rw [scalarPVMMeasureB_pushforward E f hf x]
+  exact MeasureTheory.integral_map hf.aemeasurable hg
+
+/-- The change of variables for a *measurable* symbol, with the
+`AEStronglyMeasurable` side condition discharged. The form call sites want. -/
+theorem integral_scalarPVMMeasureB_pushforward_of_measurable (E : BorelPVM H)
+    (f : ℝ → ℝ) (hf : Measurable f) (x : H) {g : ℝ → ℝ} (hg : Measurable g) :
+    ∫ t, g t ∂(scalarPVMMeasureB (E.pushforward f hf) x)
+      = ∫ t, g (f t) ∂(scalarPVMMeasureB E x) :=
+  integral_scalarPVMMeasureB_pushforward E f hf x hg.aestronglyMeasurable
+
+/-- Total mass is preserved by the lift: `μ^{f_*E}_x(univ) = ‖x‖²`, the same
+value the unlifted measure carries. A pushforward moves mass around; it never
+creates or destroys any. -/
+theorem scalarPVMMeasureB_pushforward_univ (E : BorelPVM H) (f : ℝ → ℝ)
+    (hf : Measurable f) (x : H) :
+    scalarPVMMeasureB (E.pushforward f hf) x Set.univ
+      = scalarPVMMeasureB E x Set.univ := by
+  rw [scalarPVMMeasureB_pushforward E f hf x,
+    MeasureTheory.Measure.map_apply hf MeasurableSet.univ, Set.preimage_univ]
+
 end BorelPVM
 
 /-- **Restriction of an all-sets PVM to Borel grade.** Every
@@ -1150,5 +1209,11 @@ assert_no_sorry BorelPVM.pushforward_proj_eq_zero_of_disjoint_range
 assert_no_sorry BorelPVM.pushforward_collapses_outside_bound
 assert_no_sorry BorelPVM.abs_boundedTransformSymbol_lt_one
 assert_no_sorry BorelPVM.pushforward_boundedTransformSymbol_collapses
+
+-- §pushforward — the scalar change of variables (s752).
+assert_no_sorry BorelPVM.scalarPVMMeasureB_pushforward
+assert_no_sorry BorelPVM.integral_scalarPVMMeasureB_pushforward
+assert_no_sorry BorelPVM.integral_scalarPVMMeasureB_pushforward_of_measurable
+assert_no_sorry BorelPVM.scalarPVMMeasureB_pushforward_univ
 
 end PhysProof
