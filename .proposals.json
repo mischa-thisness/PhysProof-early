@@ -636,6 +636,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-29-003",
+      "created_at": "2026-07-29T01:58:37Z",
+      "expires_at": "2026-08-28T01:58:37Z",
+      "session": 751,
+      "level": 2,
+      "title": "Wire detect-phantom-params.py into make rigor as a tenth detector",
+      "rationale": "s751 wrote scripts/detect-phantom-params.py to measure pexp-739-01 (rigid_phantom_param_sites), which had been ACTION-flagged OVERDUE for five sessions across three consecutive briefing narratives. It found 12 sites, of which the s739 hand-count knew 2. The script is currently standalone and unwired, so the metric will go stale again the moment nobody remembers to run it. Wiring it into 'make rigor' (the nine-detector suite from s739) would make it a standing instrument rather than a one-off. Requested at level 2 because adding a script that a lifecycle command calls is level-2 per AUTONOMY.md. Caveat to weigh: 3 of the 12 hits are legitimate-by-design (Quantity d is deliberate phantom typing for dimensional rigidity; AssocSection's _PB/_rho are disclosed by the underscore convention), so the detector needs an allowlist before it can be a gate rather than a report.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
