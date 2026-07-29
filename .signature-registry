@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T23:27:57.612711",
+  "generated": "2026-07-28T23:53:01.056513",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4080,6 +4080,62 @@
       "kind": "theorem",
       "signature": "theorem energy_integral_lt_top (x : T.domain) : \u222b lam, lam ^ 2 \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (\u2191x : H)) < \u2016T.toFun x\u2016 ^ 2 + 1",
       "hash": "3dda3bc898bf978c"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::truncGram": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 663,
+      "name": "truncGram",
+      "kind": "def",
+      "signature": "def truncGram (n : \u2115) (t : \u211d) : \u211d := 1 / Real.sqrt (max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)) theorem continuous_truncGram (n : \u2115) : Continuous (truncGram n)",
+      "hash": "7ac675f66572b288"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::continuous_truncGram": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 666,
+      "name": "continuous_truncGram",
+      "kind": "theorem",
+      "signature": "theorem continuous_truncGram (n : \u2115) : Continuous (truncGram n) := by unfold truncGram have hpos : \u2200 t : \u211d, 0 < max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)",
+      "hash": "ea1cda26ad33fea6"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::truncGram_nonneg": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 672,
+      "name": "truncGram_nonneg",
+      "kind": "theorem",
+      "signature": "theorem truncGram_nonneg (n : \u2115) (t : \u211d) : 0 \u2264 truncGram n t := by unfold truncGram; positivity /",
+      "hash": "a8c0f604e3740fda"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::truncGram_le": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 676,
+      "name": "truncGram_le",
+      "kind": "theorem",
+      "signature": "theorem truncGram_le (n : \u2115) (t : \u211d) : truncGram n t \u2264 (n : \u211d) + 1 := by unfold truncGram have hn : (0 : \u211d) < (n : \u211d) + 1",
+      "hash": "bc411c55f55834c0"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::sqrt_mul_truncGram_le_one": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 697,
+      "name": "sqrt_mul_truncGram_le_one",
+      "kind": "theorem",
+      "signature": "theorem sqrt_mul_truncGram_le_one (n : \u2115) {t : \u211d} (ht : 0 \u2264 1 - t ^ 2) : Real.sqrt (1 - t ^ 2) * truncGram n t \u2264 1",
+      "hash": "90dcfc3b3730eec8"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::sqrt_mul_truncGram_eq_one": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 708,
+      "name": "sqrt_mul_truncGram_eq_one",
+      "kind": "theorem",
+      "signature": "theorem sqrt_mul_truncGram_eq_one (n : \u2115) {t : \u211d} (ht : 1 / ((n : \u211d) + 1) ^ 2 \u2264 1 - t ^ 2) : Real.sqrt (1 - t ^ 2) * truncGram n t = 1",
+      "hash": "6ee67e592879fc64"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::exists_truncGram_exact": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 718,
+      "name": "exists_truncGram_exact",
+      "kind": "theorem",
+      "signature": "theorem exists_truncGram_exact {t : \u211d} (ht : |t| < 1) : \u2203 n : \u2115, 1 / ((n : \u211d) + 1) ^ 2 \u2264 1 - t ^ 2",
+      "hash": "754f484c7349a94a"
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",

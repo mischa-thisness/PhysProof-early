@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-28T23:44:18-06:00 -->
+<!-- Last updated: 2026-07-29T00:07:28-06:00 -->
 
 ## Current Project State
 
@@ -357,11 +357,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       757 sessions
+       758 sessions
 
 ### Next Priority
-1. **The per-truncation isometry**, `‖fₙ(B)x‖² = ∫ fₙ² dμ_x`, via `RMKSpectral.norm_cfcApply_sq_eq_integral` at `⟨truncGram n, continuous_truncGram n⟩`. *Derived* — the family is continuous by construction and the isometry exists. The `cutoff` factor needs the same a.e.-on-the-spectrum step this arc has now done four times.
-
-2. **Then monotone convergence** `∫ fₙ² dμ_x ↗ ∫ (1 − t²)⁻¹ dμ_x`, and the Cauchy estimate. *Assumed* to be the bulk. Shape-only, no LOC figure.
+1. **The `lintegral` monotone-convergence passage.** `fₙ²` is monotone with pointwise supremum `(1 − t²)⁻¹` on the open window and `∞` on the null junk set; `MeasureTheory.lintegral_iSup` gives `∫⁻ fₙ² ↗ ∫⁻ (1 − t²)⁻¹ dμ`, and `(1 − t²)⁻¹ = 1 + φ(t)²` a.e. makes the right side `‖x‖² + energy`. *Derived* — every ingredient is proved or in Mathlib. Shape-only, no LOC figure.
 
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T05:44:10.981239+00:00",
+  "generated": "2026-07-29T06:07:20.941086+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -444,6 +444,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
+    },
+    {
+      "name": "sub_sq_le_sq_sub_sq",
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 806,
+      "unused": [
+        "hb",
+        "hba"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by nlinarith"
     },
     {
       "name": "tooth_eq_right",
@@ -1541,10 +1554,10 @@
     }
   ],
   "stats": {
-    "total_findings": 125,
+    "total_findings": 126,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 112,
+    "low_confidence": 113,
     "high_confidence_3plus": 3
   }
 }

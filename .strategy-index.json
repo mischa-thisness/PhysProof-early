@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-28T23:43:35.595163",
+  "generated": "2026-07-29T00:06:45.475913",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -28948,6 +28948,97 @@
         "prune-stale-oleans.py --prune",
         "rm"
       ]
+    },
+    {
+      "description": "**Looking for in-repo precedent after writing the lemma, not before.** Searching first would have meant searching for something I could not yet name. Writing `(a \u2212 b)\u00b2 \u2264 a\u00b2 \u2212 b\u00b2` and then asking \"has ",
+      "session": 758,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(a \u2212 b)\u00b2 \u2264 a\u00b2 \u2212 b\u00b2",
+        "ClampedIntegral.lean"
+      ]
+    },
+    {
+      "description": "**The a.e.-on-the-spectrum step being mechanical by its fifth use.** It cost a build the first time and none of the last three. Worth recording as evidence that repetition of a *proof shape*, not just",
+      "session": 758,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Landing three small declarations rather than holding for the whole argument.** Second session running of vocabulary-first, and the \u00a79 docstring now carries the remaining shape precisely enough that ",
+      "session": 758,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Probing each of the three separately before any entered a real file.** All three first try, which is what probing buys \u2014 the failures happen in a file nobody will read.",
+      "session": 758,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Deleting the scratch with `--prune` in the same command again.** `pexp-755-01`, second consecutive session; it reported 8 orphaned files, same as last time, so the habit is doing real work rather th",
+      "session": 758,
+      "heading": "What worked",
+      "sorry_refs": [
+        "--prune",
+        "pexp-755-01"
+      ]
+    },
+    {
+      "description": "**1. A BOUNDED MONOTONE SEQUENCE OF NORMS IS A CAUCHY SEQUENCE OF VECTORS, VIA `(a \u2212 b)\u00b2 \u2264 a\u00b2 \u2212 b\u00b2`.** When an isometry turns `\u2016v\u2099\u2016\u00b2` into `\u222b f\u2099\u00b2` and the `f\u2099` are monotone, this single real inequalit",
+      "session": 758,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(a \u2212 b)\u00b2 \u2264 a\u00b2 \u2212 b\u00b2",
+        "\u2016v\u2099\u2016\u00b2",
+        "\u222b f\u2099\u00b2",
+        "f\u2099"
+      ]
+    },
+    {
+      "description": "**2. A PROOF SHAPE REPEATED FIVE TIMES IS INFRASTRUCTURE, EVEN WITHOUT A LEMMA.** \"Clear the cutoff a.e. on the spectrum\" has no name and no declaration; it is four tactic lines. By its fifth use it c",
+      "session": 758,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "assert_no_sorry"
+      ]
+    },
+    {
+      "description": "**3. THE SAME MOVE IN TWO SUBTREES, WITH NOTHING POINTING BETWEEN THEM \u2014 THIRD TIME THIS ARC.** s754: two names for one measure. s756: three two-name pairs. s758: one inequality, solved twice for two ",
+      "session": 758,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**4. SEARCH FOR PRECEDENT AFTER YOU CAN NAME THE THING.** Precedent-searching before writing means searching for a description you do not have yet. Writing the lemma first makes the grep trivial. The ",
+      "session": 758,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**1. `((f * f) \u2022 g) t = (f t * f t) * g t` by `rfl`, for a `C(\u211d,\u211d)` acting on a",
+      "session": 758,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "((f * f) \u2022 g) t = (f t * f t) * g t",
+        "rfl",
+        "C(\u211d,\u211d)"
+      ]
+    },
+    {
+      "description": "**2. `one_div_le_one_div_of_le` wants the *positivity of the smaller",
+      "session": 758,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "one_div_le_one_div_of_le"
+      ]
+    },
+    {
+      "description": "**3. Fifth consecutive session with the a.e.-on-the-spectrum step, and the",
+      "session": 758,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -32926,6 +33017,11 @@
       "type": "discovery",
       "context": "spectral_general_case_stage2",
       "description": "DESIGN CHOICE that decides the converse's shape. The obvious truncation of (1-t^2)^{-1/2} clamps the VALUE: min((1-t^2)^{-1/2}, n). That is DISCONTINUOUS at |t| = 1, because Lean's sqrt of a negative is 0, so the function jumps from n to 0 \u2014 and the isometry it has to feed wants a C(R,R). Padding th"
+    },
+    {
+      "type": "strategy",
+      "context": "session_758",
+      "description": "session 758: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -38152,10 +38248,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3954,
+    "journal_insights": 3966,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 37,
+    "activity_events": 38,
     "effectiveness_scored": 341
   },
   "by_module": {
