@@ -324,7 +324,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-29T00:07:28-06:00 -->
+<!-- Last updated: 2026-07-29T00:20:23-06:00 -->
 
 ## Current Project State
 
@@ -357,9 +357,11 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       758 sessions
+       759 sessions
 
 ### Next Priority
-1. **The `lintegral` monotone-convergence passage.** `fₙ²` is monotone with pointwise supremum `(1 − t²)⁻¹` on the open window and `∞` on the null junk set; `MeasureTheory.lintegral_iSup` gives `∫⁻ fₙ² ↗ ∫⁻ (1 − t²)⁻¹ dμ`, and `(1 − t²)⁻¹ = 1 + φ(t)²` a.e. makes the right side `‖x‖² + energy`. *Derived* — every ingredient is proved or in Mathlib. Shape-only, no LOC figure.
+1. **Assemble the Cauchy sequence.** The integrals `∫ fₙ² dμ` are monotone (`truncGram_sq_mono` + `integral_mono`) and bounded by `‖x‖² + energy` (`truncGram_sq_le` a.e. + the junk set null), hence convergent; `sub_sq_le_sq_sub_sq` with the isometry then makes `(fₙ(B)x)` Cauchy. *Derived* — every ingredient is proved. Shape-only, no LOC figure.
+
+2. **Then the limit identification**, `√S y = x`, where `sqrt_mul_truncGram_eq_one`'s eventual exactness should make the convergence a.e. eventually-constant. *Derived*.
 
 - …(truncated — see latest journal)

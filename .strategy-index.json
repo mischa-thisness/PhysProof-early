@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T00:06:45.475913",
+  "generated": "2026-07-29T00:19:41.267205",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29039,6 +29039,99 @@
       "session": 758,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Re-reading my own plan against the finished pieces before executing it.** The \u00a79 docstring was written one session earlier by me, and it was wrong about what was needed. Fourth time this arc; the fi",
+      "session": 759,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Letting the definition explain the bound.** `f\u2099\u00b2 \u2264 (1 \u2212 t\u00b2)\u207b\u00b9` is not an estimate \u2014 it is `max \u2265 radicand` read through a reciprocal. Choosing the padded-radicand form in s757 is what made it that c",
+      "session": 759,
+      "heading": "What worked",
+      "sorry_refs": [
+        "f\u2099\u00b2 \u2264 (1 \u2212 t\u00b2)\u207b\u00b9",
+        "max \u2265 radicand"
+      ]
+    },
+    {
+      "description": "**Recording the eventual-exactness of the square even though the argument no longer needs it.** `truncGram_sq_eq_of_le` costs three lines and is the sharper true statement. Cheap true things are worth",
+      "session": 759,
+      "heading": "What worked",
+      "sorry_refs": [
+        "truncGram_sq_eq_of_le"
+      ]
+    },
+    {
+      "description": "**Naming the four-for-four pattern in the module docstring, not only the journal.** A journal is read by the next session; a docstring is read by whoever touches the file.",
+      "session": 759,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`prune-stale-oleans.py --prune` in the same command as the `rm`, third session running.** 8 orphaned files again.",
+      "session": 759,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prune-stale-oleans.py --prune",
+        "rm"
+      ]
+    },
+    {
+      "description": "**1. A PLAN WRITTEN WHILE THE PIECES ARE MISSING DESCRIBES THE STRONGEST STEP YOU CAN IMAGINE NEEDING.** Four instances in six sessions. The remedy is not \"plan less\" \u2014 the plans were useful, and thre",
+      "session": 759,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. WHEN A CAUCHY ARGUMENT IS AVAILABLE, YOU NEED A CEILING, NOT A LIMIT.** Monotone-and-bounded is a much cheaper hypothesis than monotone-with-identified-supremum, and it is what completeness actua",
+      "session": 759,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**3. A DEFINITION CHOSEN FOR ONE PROPERTY OFTEN PAYS IN ANOTHER.** The padded radicand was chosen in s757 for *continuity*, because the isometry wanted a `C(\u211d, \u211d)`. Today it paid again for *domination",
+      "session": 759,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "C(\u211d, \u211d)",
+        "max \u2265 radicand"
+      ]
+    },
+    {
+      "description": "**4. KEEP THE SHARPER TRUE STATEMENT EVEN WHEN THE WEAKER ONE SUFFICES.** `truncGram_sq_eq_of_le` (eventually exact) is stronger than `truncGram_sq_le` (bounded) and costs three lines. It is also the ",
+      "session": 759,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "truncGram_sq_eq_of_le",
+        "truncGram_sq_le"
+      ]
+    },
+    {
+      "description": "**1. `(1 - t^2)\u207b\u00b9` and `1 / (1 - t^2)` are not syntactically interchangeable in",
+      "session": 759,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(1 - t^2)\u207b\u00b9",
+        "1 / (1 - t^2)"
+      ]
+    },
+    {
+      "description": "**2. `field_simp` frequently leaves a `ring`-shaped residue.** `1 = 1 - t^2 + t^2`",
+      "session": 759,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "field_simp",
+        "ring",
+        "1 = 1 - t^2 + t^2"
+      ]
+    },
+    {
+      "description": "**3. A definition chosen to satisfy a typeclass can silently improve the",
+      "session": 759,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33022,6 +33115,21 @@
       "type": "strategy",
       "context": "session_758",
       "description": "session 758: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_759",
+      "description": "session 759: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_general_case_stage2",
+      "description": "MY OWN PLAN WAS HEAVIER THAN NEEDED, fourth time this arc. Section 9 described the next step as a lintegral monotone-convergence passage \u2014 identify the supremum of f_n squared with (1-t^2)^{-1} and pass the integral to the limit. Not needed. The Cauchy argument only wants the integrals MONOTONE AND "
+    },
+    {
+      "type": "pattern",
+      "context": "spectral_general_case_stage2",
+      "description": "Reusable, and now four-for-four this arc: A PLAN WRITTEN WHILE THE PIECES ARE STILL MISSING DESCRIBES THE STRONGEST STEP YOU CAN IMAGINE NEEDING, NOT THE WEAKEST ONE THAT SUFFICES. s754 planned a monotone-convergence ladder and engine_eq was already in the file. s755 planned an unbounded functional "
     }
   ],
   "effectiveness": [
@@ -38248,10 +38356,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3966,
+    "journal_insights": 3978,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 38,
+    "activity_events": 41,
     "effectiveness_scored": 341
   },
   "by_module": {
