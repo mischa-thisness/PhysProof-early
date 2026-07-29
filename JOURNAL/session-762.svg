@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Session 762: the approximating vectors crowd together and the space has no holes, so the limit exists — and the wrapper keyring got a label listing its missing keys">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  bands: title 0-49 | art 60-224 | metrics 236-277 | attribution 286-300
+  text runs (x, y, est_width, font_size, content):
+    (26,  30, 380, 17, "Session 762 - they crowd, so there is a centre")
+    (26,  48, 550, 11, "Cauchy plus completeness gives the limit; only naming it remains")
+    (58,  88, 210, 11, "||v_n - v_N||^2 <= a_n - a_N < eps^2")
+    (58, 208, 240, 10, "pick N with sup minus eps^2 below a_N; monotone does the rest")
+    (536, 88, 200, 11, "the keyring, now labelled")
+    (536,112, 250, 10, "present: add congr const id mul neg one pow")
+    (536,130, 250, 10, "  smul spectrum sub toClm zero")
+    (536,154, 250, 10, "absent: sum star inv nonneg nonpos mono")
+    (536,172, 250, 10, "  le_one le_algebraMap comp polynomial map_div")
+    (536,200, 250, 10, "adding one is two lines - after reading the signature")
+    (26, 252, 470, 12, "a falsifier that can retire the rule is the only kind worth writing")
+    (26, 270, 570, 10, "it asked one-or-two versus a dozen; it is a dozen, so the habit stands")
+    (26, 294, 610, 10, "documented, not completed - ten unused wrappers is its own kind of debt")
+  no run shares a y-band with another whose x-range overlaps. -->
+  <defs>
+    <linearGradient id="bg762" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1120"/>
+      <stop offset="1" stop-color="#161d32"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg762)"/>
+
+  <text x="26" y="30" fill="#eaf2ff" font-family="Georgia,serif" font-size="17" font-style="italic">Session 762 · they crowd, so there is a centre</text>
+  <text x="26" y="48" fill="#8ca3c5" font-family="Georgia,serif" font-size="11">Cauchy plus completeness gives the limit — only naming it remains</text>
+
+  <!-- LEFT: points spiralling into a limit -->
+  <text x="58" y="88" fill="#2fd6b0" font-family="Georgia,serif" font-size="11">‖vₙ − v_N‖² ≤ aₙ − a_N &lt; ε²</text>
+  <circle cx="250" cy="150" r="52" fill="none" stroke="#2a3a5c" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="250" cy="150" r="30" fill="none" stroke="#2a3a5c" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="250" cy="150" r="14" fill="none" stroke="#2a3a5c" stroke-width="1" stroke-dasharray="3 4"/>
+  <g fill="#2fd6b0">
+    <circle cx="180" cy="112" r="4"/>
+    <circle cx="304" cy="106" r="4"/>
+    <circle cx="316" cy="188" r="4"/>
+    <circle cx="204" cy="196" r="3.6"/>
+    <circle cx="226" cy="122" r="3.2"/>
+    <circle cx="278" cy="176" r="3"/>
+    <circle cx="238" cy="170" r="2.6"/>
+    <circle cx="258" cy="138" r="2.2"/>
+    <circle cx="246" cy="152" r="1.8"/>
+  </g>
+  <circle cx="250" cy="150" r="5" fill="#ffd166"/>
+  <text x="58" y="208" fill="#7f93b4" font-family="Georgia,serif" font-size="10">pick N with ⨆aₖ − ε² below a_N; monotonicity does the rest</text>
+
+  <line x1="500" y1="72" x2="500" y2="212" stroke="#2a3a5c" stroke-width="1.2"/>
+
+  <!-- RIGHT: the labelled keyring -->
+  <text x="536" y="88" fill="#e2a05a" font-family="Georgia,serif" font-size="11">the keyring, now labelled</text>
+  <text x="536" y="112" fill="#2fd6b0" font-family="Georgia,serif" font-size="10">present: add congr const id mul neg one pow</text>
+  <text x="536" y="130" fill="#2fd6b0" font-family="Georgia,serif" font-size="10">   smul spectrum sub toClm zero</text>
+  <text x="536" y="154" fill="#e2617a" font-family="Georgia,serif" font-size="10">absent: sum star inv nonneg nonpos mono</text>
+  <text x="536" y="172" fill="#e2617a" font-family="Georgia,serif" font-size="10">   le_one le_algebraMap comp polynomial map_div</text>
+  <text x="536" y="200" fill="#7f93b4" font-family="Georgia,serif" font-size="10">adding one is two lines — after reading the signature</text>
+
+  <!-- metrics band -->
+  <text x="26" y="252" fill="#eaf2ff" font-family="Georgia,serif" font-size="12">a falsifier that can retire the rule is the only kind worth writing</text>
+  <text x="26" y="270" fill="#7f93b4" font-family="Georgia,serif" font-size="10">it asked one-or-two versus a dozen — it is a dozen, so the habit stands rather than being dropped</text>
+
+  <!-- attribution band -->
+  <text x="26" y="294" fill="#6f86a8" font-family="Georgia,serif" font-size="10">documented, not completed — ten unused wrappers is its own kind of debt, and calling a list a completion would overstate it</text>
+</svg>
