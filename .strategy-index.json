@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T00:19:41.267205",
+  "generated": "2026-07-29T00:45:24.029918",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29132,6 +29132,101 @@
       "session": 759,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Running a check that could fail, and reporting that it did.** The alternative \u2014 quietly skipping it because four previous runs were positive \u2014 would have converted a check into a superstition. Recor",
+      "session": 760,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The s757 boundedness lemma doing a second job.** `truncGram_le` was proved so each `f\u2099(B)` would be a bounded operator; today it supplied integrability against a finite measure. Second time this arc",
+      "session": 760,
+      "heading": "What worked",
+      "sorry_refs": [
+        "truncGram_le",
+        "f\u2099(B)"
+      ]
+    },
+    {
+      "description": "**Sixth use of `scalarPVMMeasureB_junk_eq_zero`.** A theorem from nine sessions ago is now load-bearing in six places. Worth naming because the alternative account of that session \u2014 \"a hygiene lemma n",
+      "session": 760,
+      "heading": "What worked",
+      "sorry_refs": [
+        "scalarPVMMeasureB_junk_eq_zero"
+      ]
+    },
+    {
+      "description": "**Four declarations, four first-try compiles.** The a.e.-on-the-junk-set idiom is now as mechanical as the a.e.-on-the-spectrum one.",
+      "session": 760,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`prune-stale-oleans.py --prune` in the same command, fourth session running.**",
+      "session": 760,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prune-stale-oleans.py --prune"
+      ]
+    },
+    {
+      "description": "**1. A CHECK THAT NEVER REPORTS NEGATIVE IS NOT A CHECK.** The four-for-four \"is the plan heavier than needed\" habit was one negative away from being a way of generating shortcuts. Running it when the",
+      "session": 760,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**2. WHEN A CONSTRUCTION MUST BE BUILT FROM `x` ALONE, THE HYPOTHESIS UNDER PROOF CANNOT APPEAR IN IT.** s755's preimage used `(T \u2212 i)x`, legitimate because `x \u2208 D(T)` was given. Here the same express",
+      "session": 760,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "x",
+        "(T \u2212 i)x",
+        "x \u2208 D(T)"
+      ]
+    },
+    {
+      "description": "**3. `Integrable.mono'` AGAINST A CONSTANT IS THE CHEAPEST INTEGRABILITY PROOF FOR A BOUNDED CONTINUOUS SYMBOL ON A FINITE MEASURE.** Two obligations \u2014 `AEStronglyMeasurable` from continuity, and a po",
+      "session": 760,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Integrable.mono'",
+        "AEStronglyMeasurable"
+      ]
+    },
+    {
+      "description": "**4. A LEMMA PROVED FOR A TYPECLASS OBLIGATION TENDS TO PAY AGAIN.** `truncGram_le` for boundedness of the operator, then for integrability. `truncGram`'s padded form for continuity, then for dominati",
+      "session": 760,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "truncGram_le",
+        "truncGram"
+      ]
+    },
+    {
+      "description": "**1. `MeasureTheory.integral_const` produces a `measureReal`, not a `Measure`",
+      "session": 760,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "MeasureTheory.integral_const",
+        "measureReal",
+        "Measure"
+      ]
+    },
+    {
+      "description": "**2. Six uses of one theorem, and the sixth is the cheapest.** The junk-set",
+      "session": 760,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**3. Stating the finiteness hypothesis as `Integrable (\u03c6\u00b2) \u03bc` rather than as a",
+      "session": 760,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Integrable (\u03c6\u00b2) \u03bc"
+      ]
     }
   ],
   "successful_strategies": [
@@ -33130,6 +33225,11 @@
       "type": "pattern",
       "context": "spectral_general_case_stage2",
       "description": "Reusable, and now four-for-four this arc: A PLAN WRITTEN WHILE THE PIECES ARE STILL MISSING DESCRIBES THE STRONGEST STEP YOU CAN IMAGINE NEEDING, NOT THE WEAKEST ONE THAT SUFFICES. s754 planned a monotone-convergence ladder and engine_eq was already in the file. s755 planned an unbounded functional "
+    },
+    {
+      "type": "strategy",
+      "context": "session_760",
+      "description": "session 760: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -38356,10 +38456,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 3978,
+    "journal_insights": 3990,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 41,
+    "activity_events": 42,
     "effectiveness_scored": 341
   },
   "by_module": {
