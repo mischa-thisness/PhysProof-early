@@ -648,6 +648,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-29-004",
+      "created_at": "2026-07-29T05:13:32Z",
+      "expires_at": "2026-08-28T05:13:32Z",
+      "session": 756,
+      "level": 2,
+      "title": "Bridge or unify the three two-names-one-object pairs found by the s756 sweep",
+      "rationale": "scripts/detect-two-name-objects.py (s756) found three pairs of definitions that name the same object with no theorem tying them: (1) positiveTimeHalfSpace in Analysis/FunctionalIntegral/ReflectionPositivity.lean and positiveHalfSpace in Physics/QFT/Axioms/OsterwalderSchrader.lean are literally the same set, one written through EuclideanSpace.equiv and one by direct application; (2) BFState/BFStateFast in Foundations/ItFromBit have paired read and write operations with no soundness bridge between the reference and fast Brainfuck interpreters; (3) covariantExteriorDerivative in Geometry/FiberBundle/Curvature.lean and covariantDerivative in Physics/Classical/YangMillsClassical.lean. Each is the s754 class: a latent blocker with NO error surface, invisible until one proof needs both. Level 2 because the fix is a cross-module decision \u2014 a bridge theorem needs a module importing both, and for (1) neither imports the other, so the honest options are a new shared module, a re-home, or a deliberate duplication note. Recommend deciding (1) first: it is exact, it sits on the Osterwalder-Schrader road, and the s095/s148 false-statement history is what a live duplicate on that road looks like when it goes wrong. Not executed autonomously because it changes module structure.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
