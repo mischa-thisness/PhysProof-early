@@ -1,0 +1,51 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 768 — the Landauer ceiling at every operating point">
+<!-- LAYOUT — (x, y, w, fs, "content") rows; gutter 225-235 text-free.
+  (287, 24, 326, 13, "THE CEILING AT EVERY ADDRESS")
+  (243, 40, 414, 9,  "session 768 — from the brain anchor to every operating point, and the proof got shorter")
+  (90, 84, 200, 10, "ceiling(P, T) = P / (kB·T·ln2)")
+  (90, 112, 190, 9, "assert  rate ≤ ceiling(P, T)")
+  (90, 134, 170, 9, "when    meter = (P, T)")
+  (90, 170, 240, 9, "entailment: one division inequality")
+  (90, 190, 236, 8.5, "the ANCHOR needed nlinarith over digits")
+  (520, 84, 130, 10, "anchor: (20 W, 310 K)")
+  (520, 112, 290, 9, "ceiling(20, 310) < 6.8e21 — bracket half, re-proved")
+  (520, 134, 220, 9, "the special case sits inside the law")
+  (520, 170, 260, 9, "finitude: assert(ε) → assert(ε′≥ε)")
+  (520, 190, 300, 8.5, "the precision/state-count exchange rate, monotone in ADL form")
+  (60, 252, 460, 9, "5 declarations · first compile · digits are friction, structure is lubricant")
+  (192, 290, 516, 9, "metrics: one honest REGRESSION kept (wasted attempts 3→4) · proposals checked: still open, still gating")
+-->
+  <defs>
+    <linearGradient id="wash768" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" rx="10" fill="url(#wash768)" stroke="#2b3648"/>
+
+  <text x="450" y="24" font-size="13" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">THE CEILING AT EVERY ADDRESS</text>
+  <text x="450" y="40" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">session 768 — from the brain anchor to every operating point, and the proof got shorter</text>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="72" y="60" width="330" height="152" rx="6" fill="#0d1420" stroke="#3fb950"/>
+    <text x="90" y="84" font-size="10" fill="#3fb950" font-weight="600">ceiling(P, T) = P / (kB·T·ln2)</text>
+    <text x="90" y="112" font-size="9" fill="#e6edf3">assert  rate ≤ ceiling(P, T)</text>
+    <text x="90" y="134" font-size="9" fill="#e6edf3">when    meter = (P, T)</text>
+    <line x1="90" y1="150" x2="384" y2="150" stroke="#2b3648"/>
+    <text x="90" y="170" font-size="9" fill="#3fb950">entailment: one division inequality</text>
+    <text x="90" y="190" font-size="8.5" fill="#8b98a9">the ANCHOR needed nlinarith over digits</text>
+  </g>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="502" y="60" width="368" height="152" rx="6" fill="#0d1420" stroke="#2b3648"/>
+    <text x="520" y="84" font-size="10" fill="#e3b341" font-weight="600">anchor: (20 W, 310 K)</text>
+    <text x="520" y="112" font-size="9" fill="#e6edf3">ceiling(20, 310) &lt; 6.8e21 — bracket half, re-proved</text>
+    <text x="520" y="134" font-size="9" fill="#8b98a9">the special case sits inside the law</text>
+    <line x1="520" y1="150" x2="852" y2="150" stroke="#2b3648"/>
+    <text x="520" y="170" font-size="9" fill="#39c5cf">finitude: assert(ε) → assert(ε′≥ε)</text>
+    <text x="520" y="190" font-size="8.5" fill="#8b98a9">the precision/state-count exchange rate, monotone in ADL form</text>
+  </g>
+
+  <text x="60" y="252" font-size="9" fill="#bc8cff" font-family="ui-monospace,monospace">5 declarations · first compile · digits are friction, structure is lubricant</text>
+  <text x="450" y="290" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">metrics: one honest REGRESSION kept (wasted attempts 3→4) · proposals checked: still open, still gating</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:04:03.845530",
+  "generated": "2026-07-30T12:37:00.004014",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 352,
+    "files_audited": 353,
     "files_with_findings": 8,
-    "files_clean": 344,
+    "files_clean": 345,
     "integrity_avg": 96
   },
   "findings": [
@@ -903,6 +903,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "id": "a2_constraint_adl",
+      "label": "The A2 constraint, in CogArch-ADL's own syntax",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",

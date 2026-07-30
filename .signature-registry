@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:04:01.801753",
+  "generated": "2026-07-30T12:36:58.849926",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -18632,6 +18632,62 @@
       "kind": "theorem",
       "signature": "theorem bf_tape_is_CA_configuration :",
       "hash": "f8d1f397e785d6c5"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::ADLConstraint": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 74,
+      "name": "ADLConstraint",
+      "kind": "structure",
+      "signature": "structure ADLConstraint (State : Type*) where /",
+      "hash": "5ebb4a20f244622e"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::ADLConstraint.Holds": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 82,
+      "name": "ADLConstraint.Holds",
+      "kind": "def",
+      "signature": "def ADLConstraint.Holds {State : Type*} (c : ADLConstraint State) : Prop := \u2200 s : State, c.guard s \u2192 c.assert_ s /-! ### The state the guard reads Larue et al.'s substitution site: the architecture's reward channel reads a SELF-MEASURED resource cost. The state therefore carries the agent's own meter readings \u2014 power, temperature \u2014 and the rate at which it erases bits. -/ /",
+      "hash": "1f8027c596451ebe"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::MeteredAgentState": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 93,
+      "name": "MeteredAgentState",
+      "kind": "structure",
+      "signature": "structure MeteredAgentState where /",
+      "hash": "935bd59c0da9ef85"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2LandauerConstraint": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 112,
+      "name": "a2LandauerConstraint",
+      "kind": "def",
+      "signature": "def a2LandauerConstraint : ADLConstraint MeteredAgentState where guard s",
+      "hash": "37f797c1d295b448"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2Landauer_entailed_by_physics": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 127,
+      "name": "a2Landauer_entailed_by_physics",
+      "kind": "theorem",
+      "signature": "theorem a2Landauer_entailed_by_physics (l : \u211d) (hlo : (6931 : \u211d) / 10000 < l) (hhi : l < 6932 / 10000) (s : MeteredAgentState) (hguard : a2LandauerConstraint.guard s) (hrate : 0 \u2264 s.eraseRate) (hlandauer : s.eraseRate * ((1380649 : \u211d) / 10 ^ 29 * s.temp_K * l) \u2264 s.power_W) : a2LandauerConstraint.assert_ s",
+      "hash": "cc57f5ef4e9235a7"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2FinitudeConstraint": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 147,
+      "name": "a2FinitudeConstraint",
+      "kind": "def",
+      "signature": "def a2FinitudeConstraint (X : Type*) [PseudoMetricSpace X] (S : Set X) (hK : IsCompact S) : ADLConstraint \u211d where guard \u03b5",
+      "hash": "e1f5a2bf2b5fcf2a"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2Finitude_holds": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 156,
+      "name": "a2Finitude_holds",
+      "kind": "theorem",
+      "signature": "theorem a2Finitude_holds (X : Type*) [PseudoMetricSpace X] (S : Set X) (hK : IsCompact S) : (a2FinitudeConstraint X S hK).Holds",
+      "hash": "8921791a731656b2"
     },
     "PhysProof/Foundations/Cognition/AwarenessBridge.lean::corpusCurrencies": {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",

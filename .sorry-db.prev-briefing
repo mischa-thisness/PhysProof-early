@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:04:01.056232",
+  "generated": "2026-07-30T12:36:58.429552",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -42398,6 +42398,50 @@
         {
           "title": "Zuse 1982: The computing universe",
           "url": "https://doi.org/10.1007/BF02650187",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "body": "# The A2 constraint, written in the field's own notation\n\nSession 763's census: across eleven CMCB papers, A2 (thermodynamic grounding)\narrives zero times \u2014 and the gap is constructive, because Romero's CogArch-ADL\nhas a `constraint` construct that is exactly the needed mechanism, unused. This\nfile writes that constraint and discharges its obligations.",
+      "id": "a2_constraint_adl",
+      "label": "The A2 constraint, in CogArch-ADL's own syntax",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "cmc_awareness_bridge"
+      ],
+      "desc": "The constructive answer to the s763 census finding that A2 (thermodynamic grounding) arrives ZERO times across the eleven-paper CMCB corpus. Romero's CogArch-ADL constraint construct \u2014 `constraint C is { assert P when Q }` \u2014 modeled as a two-field structure with Holds semantics, then instantiated twice: the Landauer clause (erasure rate under the 20 W / 310 K ceiling), proved ENTAILED by thermodynamics rather than stipulated; and the finitude clause (compact state space at positive precision has finite bit content), discharged by finitePrecision_finite_net.",
+      "relevance": "Converts the A2 gap from observed to constructive: the census said nobody has written a thermodynamic constraint in the field's own notation, and this file writes it, with both proof obligations discharged by theorems the repository already holds. Larue's reward-from-a-self-measured-resource-cost is the substitution site (the guard reads the agent's own meter); Stewart-Eliasmith's finite-precision resolution supplies the state-space clause. Scope: the Landauer instance is stated at the CMC brain anchor (20 W, 310 K) with ln 2 handled by the same rational bracket as landauer_brain_ceiling_bracket; the census itself remains a census.",
+      "diffRationale": "The structure is 10 lines; the content is the two discharge theorems. a2Landauer_entailed_by_physics is the bracket arithmetic (nlinarith over rationals with ln 2 as a hypothesis interval, the Validation anchor's own discipline, keeping Foundations free of Validation imports); a2Finitude_holds is finitePrecision_finite_net re-packaged through the constraint semantics. Zero sorrys, zero axioms.",
+      "ref": "PhysProof/Foundations/Cognition/AwarenessBridge.lean, PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Romero, An Architecture Description Language for Cognitive Architectures (CogArch-ADL), Proc. BICA (2020)",
+          "url": "https://doi.org/10.1016/j.procs.2020.02.216",
+          "type": "paper"
+        },
+        {
+          "title": "Larue et al., Emotion in the Common Model of Cognition, Proc. ICCM (2018)",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.109",
+          "type": "paper"
+        },
+        {
+          "title": "Stewart & Eliasmith, Continuous and discrete representation in the Common Model, in A Standard Model of the Mind, AAAI FS-17-05 (2017)",
+          "url": "https://aaai.org/ocs/index.php/FSS/FSS17/paper/view/16011",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer, Irreversibility and heat generation in the computing process, IBM J. Res. Dev. 5 (1961)",
+          "url": "https://doi.org/10.1147/rd.53.0183",
           "type": "paper"
         }
       ],

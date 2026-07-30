@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T18:20:49.069067+00:00",
+  "generated": "2026-07-30T18:51:13.940788+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -262,6 +262,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   simp only [interval, subValues, Set.mem_Icc] at *   push_cast   constructor <;> linarith"
+    },
+    {
+      "name": "a2LandauerAt_entailed_by_physics",
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 186,
+      "unused": [
+        "hT",
+        "hl"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8hp, hTeq\u27e9 := hguard   show s.eraseRate \u2264 landauerCeiling P T l   rw [hTeq, hp] at hlandauer   have hden : (0 : \u211d) < (1380649 : \u211d) / 10 ^ 29 * T * l"
     },
     {
       "name": "ab_phase_n_fluxons",
@@ -1554,10 +1567,10 @@
     }
   ],
   "stats": {
-    "total_findings": 126,
+    "total_findings": 127,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 113,
+    "low_confidence": 114,
     "high_confidence_3plus": 3
   }
 }

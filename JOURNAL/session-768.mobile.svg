@@ -1,0 +1,45 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 768 mobile — the Landauer ceiling at every operating point">
+<!-- LAYOUT (460x820; body>=14u, fine>=12u): title 36/62/88; law card 116-330; anchor card 360-580; metrics 620-660; stats 700-790 -->
+  <defs>
+    <linearGradient id="wash768m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="12" fill="url(#wash768m)" stroke="#2b3648"/>
+
+  <text x="230" y="36" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">THE CEILING AT</text>
+  <text x="230" y="62" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">EVERY ADDRESS</text>
+  <text x="230" y="88" font-size="14" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">s768 — general form, shorter proof</text>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="30" y="116" width="400" height="214" rx="8" fill="#0d1420" stroke="#3fb950"/>
+    <text x="46" y="148" font-size="15" fill="#3fb950" font-weight="600">ceiling(P,T) = P/(kB·T·ln2)</text>
+    <text x="46" y="184" font-size="14" fill="#e6edf3">assert rate ≤ ceiling(P,T)</text>
+    <text x="46" y="212" font-size="14" fill="#e6edf3">when meter = (P,T)</text>
+    <line x1="46" y1="234" x2="414" y2="234" stroke="#2b3648"/>
+    <text x="46" y="264" font-size="14" fill="#3fb950">entailed: ONE division law</text>
+    <text x="46" y="292" font-size="13" fill="#8b98a9">the anchor needed nlinarith —</text>
+    <text x="46" y="314" font-size="13" fill="#8b98a9">digits are friction</text>
+  </g>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="30" y="360" width="400" height="220" rx="8" fill="#0d1420" stroke="#2b3648"/>
+    <text x="46" y="392" font-size="15" fill="#e3b341" font-weight="600">anchor (20W, 310K) inside:</text>
+    <text x="46" y="420" font-size="14" fill="#e6edf3">ceiling(20,310) &lt; 6.8e21</text>
+    <text x="46" y="444" font-size="13" fill="#8b98a9">bracket half, re-proved</text>
+    <line x1="46" y1="464" x2="414" y2="464" stroke="#2b3648"/>
+    <text x="46" y="494" font-size="14" fill="#39c5cf">finitude: assert(ε) →</text>
+    <text x="46" y="518" font-size="14" fill="#39c5cf">assert(ε′ ≥ ε)</text>
+    <text x="46" y="546" font-size="13" fill="#8b98a9">the exchange rate, monotone,</text>
+    <text x="46" y="568" font-size="13" fill="#8b98a9">in the constraint&#39;s own clothes</text>
+  </g>
+
+  <text x="30" y="628" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">one honest REGRESSION kept:</text>
+  <text x="30" y="652" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">wasted attempts 3 → 4, recorded</text>
+
+  <text x="30" y="708" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">5 declarations · first compile</text>
+  <text x="30" y="732" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">certs +5 · zero axioms, zero sorrys</text>
+  <text x="30" y="756" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">proposals checked: still open,</text>
+  <text x="30" y="780" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">still gating the supersession</text>
+</svg>
