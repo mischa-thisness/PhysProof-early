@@ -968,6 +968,15 @@ def phase6_on_scanResult_check : Bool :=
         r.outputBuf == [if c8 != 0 && c9 != 0 && (1 : UInt8) != 0 then 1 else 0]
       | none => false))
 
+/-- `phase6_on_scanResult_check` evaluates to `true`.
+
+    Construction-tautology disclosure: the statement's only symbol is the
+    Bool check defined immediately above, so this is a kernel-checked
+    computation over our own artifact — `native_decide` runs the four-case
+    BF-interpreter enumeration that the definition encodes. The content is
+    that exhaustive run (not a stipulation, and not a general theorem); the
+    general statement is extracted from it in `phase6_output_on_scanResult`
+    below. -/
 theorem phase6_on_scanResult_verified : phase6_on_scanResult_check = true := by
   native_decide
 

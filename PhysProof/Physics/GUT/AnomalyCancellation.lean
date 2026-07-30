@@ -226,6 +226,13 @@ def anomaly_adjoint (_N : ℕ) : AnomalyCoefficient := ⟨0⟩
     appears mysterious in the Standard Model (it requires specific
     hypercharge assignments) becomes automatic in SU(5).
 
+    Construction-tautology disclosure: definitional arithmetic over this
+    file's own recorded coefficients — `simp` unfolds
+    `anomaly_antifundamental` (−1) and `anomaly_antisymmetric 5` (5 − 4 = 1)
+    and checks that they sum to zero. The group theory that makes those the
+    right coefficients lives in the definitions and their citations (Bilal
+    §4; Georgi–Glashow), not in this addition.
+
     Reference: Georgi & Glashow (1974) -/
 theorem anomaly_cancels_su5 :
     anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0 := by

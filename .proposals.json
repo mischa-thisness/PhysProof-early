@@ -660,6 +660,30 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-29-005",
+      "created_at": "2026-07-29T23:47:16Z",
+      "expires_at": "2026-08-28T23:47:16Z",
+      "session": 763,
+      "level": 2,
+      "title": "Integrate Kean et al. 2026 (PNAS: language of thought is not natural language): A1 alphabet-relativity + LOT validation node",
+      "rationale": "Kean/Fung/Jaggers/.../Tenenbaum/Piantadosi/Varley/Fedorenko, PNAS 123(28) e2520095123 (2026-07-06). Zero prior refs to this literature in-repo, but the proposition is already asserted: GlobalWorkspace.a1_report_medium_is_thought_medium reads A1-closure as 'report medium = self-description medium' and cites the LLM thinking-in-words conjecture. Humans are the counter-case (dissociated networks; two profoundly agrammatic aphasics reason at/above control level), so that theorem is architecture-specific, not universal. Core finding: A1 has an undeclared alphabet parameter -- PhysicalAwareSystem bundles A as a field, and nothing says whether closure survives a change of alphabet. A4Invariance already did this exercise for the benchmark field and got INVARIANCE; A1 gets the opposite answer, and the asymmetry is the result. VERIFIED (probe built clean, 770 jobs, then discarded): closure_transfers_along_simulation and closure_not_determined_by_expressibility both compile -- one substrate, one alphabet, one injective encoder, one target, two interpreters; closure holds for the executable one and provably fails for the code-blind one, which is exactly A1Rich's NonDegenerate second conjunct. Moral: A1 is about what the interpreter can EXECUTE, not what the encoder can EXPRESS -- and Malik-Moraleda 2025 characterises the language network precisely by expressibility. Proposed: L1 Foundations/Awareness/AlphabetRelativity.lean (state at the A1Rich grade to dodge the degenerate-witness objection per prop-2026-07-12-001) + L1 Validation/LanguageOfThoughtTest.lean (Table 1 effect sizes + aphasia scores as Measurements, with a named falsifier; NOT filed into the AWARENESS A4 benchmark) + L1-L2 Metatheory/LanguageOfThought.lean claim-sort with three permanent sorrys (single-channel report independence, LOT positive format open, language-as-compression uncompared) + L1 docstring scope note on a1_report_medium_is_thought_medium. NO edit to Core.lean or A1-A4 (that would be L3). Paper publication deliberately NOT included -- separate L3. Cost warning: the information-theoretic framing of the single-channel finding needs classical channels + mutual information, which DO NOT EXIST in-repo (quantumInfo ClassicalInfo/Channel.lean is commented out, Capacity.lean has 4 sorrys, Net.capacity is flow not Shannon); scope that separately, do not promise it as cheap. Full plan: META/lot-not-natural-language-integration-2026-07-29.md",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-30-001",
+      "created_at": "2026-07-30T01:33:54Z",
+      "expires_at": "2026-08-29T01:33:54Z",
+      "session": null,
+      "level": 2,
+      "title": "Retarget K_hasGap_bounded to the flat 102-instruction measure (gapDetectorUnaryStr.length)",
+      "rationale": "Found during the 2026-07-29 disclosure-queue pass. gapDetectorLength := gapDetectorUnaryAST.length counts top-level AST nodes (evaluates to 29; a loop node subsumes its whole body), while the program's descriptive length \u2014 the thing K-complexity should bound \u2014 is the flat serialization gapDetectorUnaryStr.length = 102 (verified by #eval; matches the AWARENESS paper's s646-corrected '102-character Brainfuck gap detector'). The theorem's <= 95 bound therefore holds only in a unit that undercounts loop bodies, and the docstring's prose claim ('at most 95 \u2014 the length of the gap detector BF program') has been false since the s646 recount showed the program is 102 long. Proposed: restate as gapDetectorUnaryStr.length = 102 (or <= 102) and update the one conjunction consumer K_hasGap_witnesses_it_from_bit plus the three Awareness docstring cross-references. Not done unilaterally: it changes a public theorem consumed across files. Docstring corrected in the meantime so no reader is misled.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

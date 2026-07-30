@@ -207,25 +207,37 @@ def gapDetectorLength : ℕ := gapDetectorUnaryAST.length
 
 /-! ## Part III: The Three Theorems -/
 
-/-- **Theorem 1: K(hasGap) ≤ 95.**
+/-- **Theorem 1: the exhibited gap detector is small — in top-level AST nodes.**
 
-The Kolmogorov complexity of the spectral gap predicate, relative to
-the BF interpreter, is at most 95 — the length of the gap detector
-BF program from GapDetector.lean.
+Construction-tautology disclosure + measurement correction (audit
+2026-07-29): `gapDetectorLength` is defined above as
+`gapDetectorUnaryAST.length`, our own exhibited constant, and
+`native_decide` computes it — a kernel-checked computation over the
+file's own artifact, whose content is the exhibited program itself.
 
-The BF program `gapDetectorUnaryAST` IS the witness: it is a concrete
-102-instruction program that computes `hasGap` on unary-encoded spectra.
-Its existence proves that the spectral gap question has low descriptive
-complexity.
+The measure needs care, and the earlier version of this docstring got it
+wrong. `List.length` on the AST counts TOP-LEVEL nodes only: a `[...]`
+loop is ONE node however large its body, so the computed value is **29**.
+The program's descriptive length — what a Kolmogorov bound should count —
+is the flat serialization `gapDetectorUnaryStr.length = 102` instructions
+(one character per BF instruction; the figure the AWARENESS paper cites
+after the s646 recount). The prose that stood here, "at most 95 — the
+length of the gap detector BF program", was therefore false since s646:
+102 is not ≤ 95, and only the loop-body-undercounting node measure is.
 
-**Physics significance:** The "it" (spectral gap) can be described in
-very few "bits" (95 BF instructions). Wheeler's thesis quantified:
-deep physical questions have short computational descriptions.
+The statement is left untouched because `K_hasGap_witnesses_it_from_bit`
+consumes it; retargeting to the honest 102-instruction measure is
+prop-2026-07-30-001 in the governance queue.
+
+**Physics significance** (survives the correction): the spectral-gap
+predicate has a short concrete description — a 102-instruction BF
+program. Wheeler's thesis quantified: deep physical questions have short
+computational descriptions.
 
 Reference: The program is defined in GapDetector.lean. -/
 theorem K_hasGap_bounded :
     gapDetectorLength ≤ 95 := by
-  -- The gap detector AST has a concrete length; we compute it
+  -- Computes gapDetectorUnaryAST.length (= 29 top-level nodes; see docstring)
   native_decide
 
 -- Concrete verification: the AST really does have a specific length.

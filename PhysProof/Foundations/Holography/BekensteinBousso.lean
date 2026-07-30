@@ -364,7 +364,13 @@ def canonicalBekensteinBoussoTetrahedron : BekensteinBoussoTetrahedron where
     Triangle from the canonical Tetrahedron by dropping the fourth
     vertex. This is the structural witness that "Tetrahedron
     contains Triangle": every theorem on the static triangle lifts
-    automatically to the static face of the Tetrahedron. -/
+    automatically to the static face of the Tetrahedron.
+
+    Construction-tautology disclosure: the canonical Tetrahedron is
+    defined a few lines up with exactly the canonical Triangle's three
+    sides, so this equality holds by construction (`rfl`). It records the
+    intended interface between the two canonical objects; it discovers
+    nothing about them. -/
 theorem canonicalTetrahedron_toTriangle :
     canonicalBekensteinBoussoTetrahedron.toBekensteinBoussoTriangle =
       canonicalBekensteinBoussoTriangle := rfl

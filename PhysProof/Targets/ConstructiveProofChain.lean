@@ -521,12 +521,22 @@ itself the finite surrogate `∑ |z(γ)|`, not log Z), not the convergent
 infinite cluster expansion with decay rate m > 0 that the step's
 output text promised. The declaration name `three_steps_proved`
 is retained for cross-reference stability (journals, generated module
-pages); the authoritative claim is the statement: `provedStepCount = 2`. -/
+pages); the authoritative claim is the statement: `provedStepCount = 2`.
+
+Construction-tautology disclosure: `provedStepCount` is a definitional count
+over the hand-maintained `constructiveProofChain` ledger in this file, so
+this `rfl` pins a bookkeeping constant as a regression guard — the ledger
+changes, this breaks, the number gets re-audited. Not a mathematical
+theorem. -/
 theorem three_steps_proved : provedStepCount = 2 := by
   rfl
 
 /-- Three steps are sorry'd or millennium
-(thermo limit, continuum, mass gap). -/
+(thermo limit, continuum, mass gap).
+
+Construction-tautology disclosure: definitional count of this file's own
+ledger, a bookkeeping constant pinned as a regression guard (see
+`three_steps_proved`). -/
 theorem three_steps_sorry : sorryStepCount = 3 := by
   rfl
 
@@ -536,7 +546,11 @@ Wick rotation, OS reconstruction).
 NOTE (s648 audit): was four before the cluster-expansion downgrade
 (see `three_steps_proved`); the declaration name is retained for
 cross-reference stability. The authoritative claim is the statement:
-`partialStepCount = 5`. -/
+`partialStepCount = 5`.
+
+Construction-tautology disclosure: definitional count of this file's own
+ledger, a bookkeeping constant pinned as a regression guard (see
+`three_steps_proved`). -/
 theorem four_steps_partial : partialStepCount = 5 := by
   rfl
 
@@ -636,7 +650,11 @@ def totalProved : ℕ :=
 /-- Total proved is 5 (2 main + 3 auxiliary).
 
 NOTE (s648 audit): was 6 before the cluster-expansion downgrade
-(see `three_steps_proved`). -/
+(see `three_steps_proved`).
+
+Construction-tautology disclosure: definitional count of the hand-maintained
+`fullChain` ledger above — a bookkeeping constant pinned as a regression
+guard, not a mathematical theorem. -/
 theorem total_proved_count : totalProved = 5 := by
   rfl
 

@@ -204,6 +204,14 @@ This gives tasks the structure of a category (with compatible pairs
 as the morphisms). The category of tasks is fundamental in constructor
 theory: its structure encodes the causal structure of physical law.
 
+Construction-tautology disclosure: this holds by definition of our
+`Task.compose`, which keeps only the outer `input` and `output` — both
+associations reduce to the same record `{input := T₁.input, output :=
+T₃.output}`, so `simp [Task.compose]` closes it definitionally. Note in
+particular that the equation does NOT consult `Task.Compatible`; the
+compatibility side-conditions of the categorical story are not enforced
+by this lemma.
+
 Reference: Deutsch (2013), Section 3.1. -/
 theorem task_composition_assoc {S : Type*} (T₁ T₂ T₃ : Task S) :
     Task.compose (Task.compose T₁ T₂) T₃ = Task.compose T₁ (Task.compose T₂ T₃) := by

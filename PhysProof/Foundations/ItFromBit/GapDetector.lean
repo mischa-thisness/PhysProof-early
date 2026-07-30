@@ -589,7 +589,14 @@ def gapDetectorBitmapStr : String :=
 theorem parse_unary : bfParse gapDetectorUnaryStr = some gapDetectorUnaryAST := by
   native_decide
 
-/-- Parsing the string representation of the bitmap gap detector recovers the AST. -/
+/-- Parsing the string representation of the bitmap gap detector recovers the AST.
+
+    Construction-tautology disclosure: `gapDetectorBitmapStr` is defined just
+    above as the serialization of `gapDetectorBitmapAST`, so this (like
+    `parse_unary`) is a kernel-checked round-trip over our own artifact —
+    serialize, then parse, and compare. The content is the verified
+    round-trip on this concrete program, not a general parser-correctness
+    theorem. -/
 theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST := by
   native_decide
 

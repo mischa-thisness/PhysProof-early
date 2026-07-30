@@ -186,7 +186,12 @@ theorem dS_dimension_strictAnti {G Λ₁ Λ₂ : ℝ} (hG : 0 < G) (hΛ₁ : 0 <
 /-- **The dimension is determined, not free.** `dim ℋ = e^{3π/(G Λ)}` is a function of the
     measured `(G, Λ)`. Following Banks-Fischler, this recasts the cosmological-constant
     problem: the finite dimensionality of Hilbert space is an *input* fixed by `Λ`, not a
-    coupling to be tuned. -/
+    coupling to be tuned.
+
+    Construction-tautology disclosure: this equation reads back the definition
+    of `dS_dimension` verbatim (`rfl`) — it exists as a citable interface
+    statement. The Banks–Fischler content lives in the definition's provenance
+    and in the monotonicity theorems above, not in this restatement. -/
 theorem dimension_determined_by_Lambda (G Λ : ℝ) :
     dS_dimension G Λ = Real.exp (3 * Real.pi / (G * Λ)) := rfl
 

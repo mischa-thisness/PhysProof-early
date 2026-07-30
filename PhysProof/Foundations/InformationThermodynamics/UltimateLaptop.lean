@@ -300,7 +300,13 @@ theorem black_hole_computer_lloyd_ceiling :
     instances saturate the same Lloyd `2mc²/(πℏ)` ceiling. Volume
     affects bit capacity (Bekenstein), parallelization
     (`t_com / t_flip ∝ R / λ_T`), and error throughput, but the
-    speed ceiling is invariant under compression at fixed rest mass. -/
+    speed ceiling is invariant under compression at fixed rest mass.
+
+    Construction-tautology disclosure: both records are defined above with
+    the same hard-coded ceiling literal (see the two pins immediately
+    preceding), so this equality holds by construction (`rfl`). Lloyd's
+    physics — speed depends only on rest energy — is encoded at the moment
+    we define both at `m = 1 kg`; this lemma reads back that choice. -/
 theorem liter_and_black_hole_share_ops_ceiling :
     liter_laptop.ops_per_second_ceiling =
       black_hole_computer.ops_per_second_ceiling := rfl

@@ -1453,14 +1453,24 @@ noncomputable instance BosonNParticleSpaceAlg.instInnerProductSpace
 /-- Reduction lemma: the inner product on `BosonNParticleSpaceAlg h (n + 1)` unfolds to
     `bosonSymInner h` (equivalently `bosonSectorInner h (n+1)`). This breaks the instance
     diamond between `inner ℂ x y` (via `InnerProductSpace.ofCore`) and the concrete
-    `bosonSectorInner h (n+1) x y`, enabling explicit proofs on the symmetric sector. -/
+    `bosonSectorInner h (n+1) x y`, enabling explicit proofs on the symmetric sector.
+
+    Construction-tautology disclosure: holds by definition — the instance a few
+    lines up is built by `InnerProductSpace.ofCore` over `bosonSectorCore`,
+    whose inner field IS `bosonSectorInner`, so this `rfl` unfolds our own
+    construction. It is deliberate interface plumbing (diamond-breaking), not
+    a result about inner products. -/
 private lemma BosonNParticleSpaceAlg.inner_succ_eq
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ)
     (x y : BosonNParticleSpaceAlg h (n + 1)) :
     @inner ℂ _ (BosonNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner x y =
     bosonSectorInner h (n + 1) x y := rfl
 
-/-- Reduction lemma for the 0-particle sector. -/
+/-- Reduction lemma for the 0-particle sector.
+
+    Construction-tautology disclosure: as `inner_succ_eq` — a definitional
+    (`rfl`) unfolding of the instance we build above, kept as deliberate
+    diamond-breaking interface plumbing. -/
 private lemma BosonNParticleSpaceAlg.inner_zero_eq
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (x y : BosonNParticleSpaceAlg h 0) :

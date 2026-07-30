@@ -151,7 +151,13 @@ theorem spinDim_adjoint : spinDim 2 = 3 := rfl
 theorem spinDim_pos (j : SpinLabel) : 0 < spinDim j :=
   Nat.succ_pos j
 
-/-- The Casimir eigenvalue of the trivial representation is 0. -/
+/-- The Casimir eigenvalue of the trivial representation is 0.
+
+    Construction-tautology disclosure: definitional spot-check — `simp`
+    unfolds our own `casimirEigenvalue` formula at the trivial label,
+    exactly like the `spinDim_*` pins above (which escape the scanner only
+    because they are named after their definition, while this one is not).
+    The content is the recorded formula, not this evaluation. -/
 theorem casimir_zero : casimirEigenvalue 0 = 0 := by
   simp [casimirEigenvalue]
 

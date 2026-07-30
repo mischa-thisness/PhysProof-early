@@ -236,21 +236,36 @@ theorem canonicalImpossibilityTriangle_mass_gap :
 /-- **Distinctness — no-cloning vs no-signaling.** The two
     impossibilities involve different substrates (quantum
     information vs relativistic causality) and the type-level
-    distinction is sharp. -/
+    distinction is sharp.
+
+    Construction-tautology disclosure: the canonical triangle is defined
+    with three distinct `FundamentalImpossibility` constructors (see the
+    projection lemmas above), so `decide` is checking constructor
+    inequality of our own assignment. The trio of distinctness lemmas
+    exhibits the triangle's nondegeneracy by construction; it is not a
+    physical theorem that the impossibilities differ. -/
 theorem no_cloning_ne_no_signaling :
     canonicalImpossibilityTriangle.no_cloning_side ≠
       canonicalImpossibilityTriangle.no_signaling_side := by
   decide
 
 /-- **Distinctness — no-signaling vs mass gap.** Different physical
-    regimes (special relativity vs quantum field theory). -/
+    regimes (special relativity vs quantum field theory).
+
+    Construction-tautology disclosure: constructor inequality of our own
+    canonical assignment, by construction — see
+    `no_cloning_ne_no_signaling`. -/
 theorem no_signaling_ne_mass_gap :
     canonicalImpossibilityTriangle.no_signaling_side ≠
       canonicalImpossibilityTriangle.mass_gap_side := by
   decide
 
 /-- **Distinctness — no-cloning vs mass gap.** Different physical
-    regimes (quantum information vs quantum field theory). -/
+    regimes (quantum information vs quantum field theory).
+
+    Construction-tautology disclosure: constructor inequality of our own
+    canonical assignment, by construction — see
+    `no_cloning_ne_no_signaling`. -/
 theorem no_cloning_ne_mass_gap :
     canonicalImpossibilityTriangle.no_cloning_side ≠
       canonicalImpossibilityTriangle.mass_gap_side := by

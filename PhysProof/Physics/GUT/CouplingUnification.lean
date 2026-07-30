@@ -181,11 +181,20 @@ def betaCoeff_SM : BetaCoefficients where
   b2 := 19/6    -- SU(2)_L
   b3 := 7       -- SU(3)_C
 
-/-- SU(3) is asymptotically free (b₃ > 0). -/
+/-- SU(3) is asymptotically free (b₃ > 0).
+
+    Construction-tautology disclosure: `betaCoeff_SM` is the hard-coded
+    Georgi–Quinn–Weinberg literal defined just above, so this is a sign check
+    of our own recorded constant (`simp` unfolds the record and sees `7 > 0`).
+    The physics lives in the cited literal, not in this proof. -/
 theorem su3_asymptotically_free : betaCoeff_SM.b3 > 0 := by
   simp [betaCoeff_SM]
 
-/-- SU(2) is asymptotically free (b₂ > 0). -/
+/-- SU(2) is asymptotically free (b₂ > 0).
+
+    Construction-tautology disclosure: as for `su3_asymptotically_free`, a
+    sign check of the hard-coded `betaCoeff_SM` literal (`19/6 > 0` after
+    unfolding). The content is the cited coefficient, not the proof. -/
 theorem su2_asymptotically_free : betaCoeff_SM.b2 > 0 := by
   simp [betaCoeff_SM]
 

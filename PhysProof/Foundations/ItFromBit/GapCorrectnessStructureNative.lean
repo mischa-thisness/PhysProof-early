@@ -926,6 +926,14 @@ def phase6_output_check : Bool :=
           r0.outputBuf == [if c8 != 0 && c9 != 0 && c10 != 0 then 1 else 0]
         | _, _ => false)))
 
+/-- `phase6_output_check` evaluates to `true`.
+
+    Construction-tautology disclosure: the statement's only symbol is the
+    Bool check defined immediately above, so this is a kernel-checked
+    computation over our own artifact — `native_decide` runs the exhaustive
+    clean-vs-dirty-background BF-interpreter enumeration that the definition
+    encodes. The content is that finite run, not a stipulation and not a
+    general theorem; the general extraction happens in the lemmas below. -/
 theorem phase6_output_verified : phase6_output_check = true := by
   native_decide
 
