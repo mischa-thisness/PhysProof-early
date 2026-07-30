@@ -70,6 +70,20 @@ transported from the position operator by unitary conjugation. Sorry-free. What 
 is the normalization-independent spectral content; the derivative characterization of P on
 the Sobolev domain is explicitly deferred, not smuggled in.
 -/
+/- PLAIN
+Momentum is defined here as position seen through a perfect prism: the **Fourier transform** rewrites any signal as its pure frequencies, losing nothing. Because the prism is lossless and reversible, momentum inherits position's entire portrait — every real value is possible, yet no finite-energy state achieves one exactly (a perfectly pure tone would have to ring forever), and the two observables share one and the same spectrum.
+confidence: 85
+breaks: ringing forever is a heuristic for the plane wave failing square-integrability, and the prism image does not show that the derivative formula for momentum is left open
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 30 q6 -12 12 0 t12 0 t12 0 t12 0 t12 0" stroke="var(--text2)"/>
+  <text x="10" y="16" font-size="7" fill="var(--text3)" stroke="none">plane waves at every pitch</text>
+  <line x1="8" y1="56" x2="72" y2="56" stroke="var(--green)" stroke-width="2.6"/>
+  <path d="M12 53 L8 56 L12 59" stroke="var(--green)"/>
+  <path d="M68 53 L72 56 L68 59" stroke="var(--green)"/>
+  <text x="18" y="68" font-size="7" fill="var(--green)" stroke="none">spectrum: the whole line</text>
+  <text x="8" y="78" font-size="6" fill="var(--text3)" stroke="none">no pitch is forbidden - no gap here</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import PhysProof.Analysis.UnboundedOperator.UnitaryConjugation

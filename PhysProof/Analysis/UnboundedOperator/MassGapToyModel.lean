@@ -62,6 +62,21 @@ continuous spectrum above the gap. Sorry-free and axiom-clean (propext, Classica
 Quot.sound only). A toy model by design: it exhibits what "spectral gap" means formally,
 and is not a step toward the Yang–Mills Hamiltonian, which is no multiplication operator.
 -/
+/- PLAIN
+Imagine a building where you can rest in the lobby at height 0 or stand anywhere on a ramp that begins Delta meters up — and there is provably nowhere to be in between. This file machine-checks that energy landscape for a concrete operator: a genuine resting state at exactly 0, an empty band up to Delta, and a continuum above — the cleanest formal picture of a **mass gap**, offered explicitly as a toy and not as progress on Yang-Mills.
+confidence: 85
+breaks: on the ramp only approximate states exist at each height (continuous spectrum), which the standing image softens
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="20" y1="60" x2="60" y2="60" stroke="var(--green)" stroke-width="2.6"/>
+  <line x1="20" y1="28" x2="60" y2="28" stroke="var(--text2)" stroke-width="2"/>
+  <path d="M40 56 L40 32" stroke="var(--amber)" stroke-width="2"/>
+  <path d="M37 36 L40 31 L43 36" stroke="var(--amber)"/>
+  <path d="M37 52 L40 57 L43 52" stroke="var(--amber)"/>
+  <text x="46" y="46" font-size="8" fill="var(--amber)" stroke="none">Delta = 1</text>
+  <text x="24" y="70" font-size="7" fill="var(--green)" stroke="none">ground</text><text x="24" y="22" font-size="7" fill="var(--text3)" stroke="none">first excited</text>
+  <text x="6" y="78" font-size="7" fill="var(--text3)" stroke="none">the whole mass-gap story, pocket size</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum

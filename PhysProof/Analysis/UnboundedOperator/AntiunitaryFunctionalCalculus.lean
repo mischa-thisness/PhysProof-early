@@ -89,6 +89,22 @@ Sorry-free; declares no axiom. The theorems inherit the `weighted_stepFun_L2_con
 Mathlib-debt axiom only through their subject — the measurable `integralBounded` — exactly
 as that definition does; the new content is limit transport.
 -/
+/- PLAIN
+If a funhouse mirror leaves every yes/no filter of an energy meter unchanged, this file proves it also leaves unchanged every **dial** you could build by combining those filters with real-number weightings - so no real-valued readout of the energy can detect that the mirror acted. Mirroring a complex-weighted dial simply flips its weights to their mirror-image values.
+confidence: 74
+breaks: a dial is one number, while the theorem is about operator-valued integrals, and the mirror's conjugation of complex weights has no visual counterpart
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="8" x2="40" y2="52" stroke="var(--text3)" stroke-dasharray="3 3"/>
+  <path d="M12 44 a16 16 0 0 1 24 -12" stroke="var(--text2)"/>
+  <path d="M44 32 a16 16 0 0 1 24 12" stroke="var(--text2)"/>
+  <line x1="24" y1="42" x2="30" y2="32" stroke="var(--green)" stroke-width="2"/>
+  <line x1="56" y1="42" x2="50" y2="32" stroke="var(--green)" stroke-width="2"/>
+  <circle cx="24" cy="42" r="1.6" fill="var(--green)" stroke="none"/>
+  <circle cx="56" cy="42" r="1.6" fill="var(--green)" stroke="none"/>
+  <text x="6" y="62" font-size="7" fill="var(--green)" stroke="none">same reading on both sides</text>
+  <text x="6" y="72" font-size="6" fill="var(--text3)" stroke="none">real-weighted dials cannot see the mirror</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration

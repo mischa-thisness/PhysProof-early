@@ -51,6 +51,19 @@ maximal domain `D_φ = {f | φ·f ∈ L²}`. This module proves `D_φ` dense
 a densely-defined `LinearPMap`, proves symmetry for a real symbol, and closes
 the easy adjoint inclusion. Sorry-free, no axioms; 21 `assert_no_sorry` guards.
 -/
+/- PLAIN
+Imagine an amplifier whose gain dial varies wildly from point to point, with no upper limit: you cannot feed it every signal, only those that still carry finite energy after amplification. This file builds the set of safe signals and proves the crucial fact that it is **dense** — any signal whatsoever can be approximated as closely as you like by safe ones, simply by muting the regions where the gain exceeds some cutoff — so the amplifier, though it cannot accept everything, is defined essentially everywhere it matters.
+confidence: 85
+breaks: points of a measure space are not literally signal locations and the L² norm is only loosely energy; the analogy also omits the file's second act — the operator's symmetry and the easy half of its adjoint characterisation.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 58 C 30 54, 48 40, 66 14" stroke="var(--amber)" stroke-width="2"/>
+  <text x="42" y="12" font-size="7" fill="var(--amber)" stroke="none">phi unbounded</text>
+  <path d="M10 44 q6 -8 12 0 t12 0" stroke="var(--text2)"/>
+  <text x="10" y="32" font-size="7" fill="var(--text2)" stroke="none">f</text>
+  <path d="M12 66 h44" stroke="var(--green)" stroke-dasharray="4 3"/>
+  <text x="8" y="76" font-size="7" fill="var(--green)" stroke="none">domain: f with phi times f still finite</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import Mathlib.Analysis.InnerProductSpace.LinearPMap

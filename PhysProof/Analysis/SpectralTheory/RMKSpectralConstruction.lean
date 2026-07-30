@@ -96,6 +96,19 @@ staircase reconstruction from the filters converges back to the machine
 itself, with error at most one staircase step.
 confidence: 82
 breaks: "Energy returned" elides that re⟨v, f(T)v⟩ can be negative for signed tones (it is a quadratic form, not a physical power); and the filters E(S) exist only for measurable S — the "any question" intuition is exactly the over-quantification the Borel grade repairs.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="30" y="26" width="22" height="20" rx="2" stroke="var(--text2)"/>
+  <text x="34" y="39" font-size="7" fill="var(--text2)" stroke="none">T ?</text>
+  <path d="M6 30 q4 -6 8 0 t8 0" stroke="var(--amber)"/>
+  <path d="M6 40 q3 -4 6 0 t6 0 t6 0" stroke="var(--amber)"/>
+  <path d="M24 34 L30 34" stroke="var(--amber)"/>
+  <text x="4" y="22" font-size="6" fill="var(--amber)" stroke="none">test tones</text>
+  <line x1="52" y1="36" x2="60" y2="36" stroke="var(--green)"/>
+  <rect x="64" y="40" width="3" height="12" fill="var(--green)" stroke="none"/>
+  <rect x="68" y="34" width="3" height="18" fill="var(--green)" stroke="none"/>
+  <rect x="72" y="44" width="3" height="8" fill="var(--green)" stroke="none"/>
+  <text x="50" y="62" font-size="6" fill="var(--green)" stroke="none">frequency map</text>
+  <text x="6" y="74" font-size="6" fill="var(--text3)" stroke="none">4 solo readings recover the cross-talk</text></svg>
 -/
 
 import PhysProof.Analysis.SpectralTheory.PVMBridge

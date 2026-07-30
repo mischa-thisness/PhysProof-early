@@ -51,6 +51,19 @@ real symbol, `IsSelfAdjoint (unbdMulOp φ)`. Fully sorry-free and axiom-clean
 that read "pending plumbing" after the proofs had already landed were
 corrected in s764 — a docstring is a proposition, and these two were false.
 -/
+/- PLAIN
+A quantum observable must be perfectly balanced — the operator must equal its own **mirror image** (its adjoint), which above all means the mirror contains nothing extra. This file closes that hard direction for the multiply-by-a-function operator: every candidate the mirror admits is tested against ever-larger truncated trial loads, each trial is forced under one fixed ceiling, and passing at every scale proves the candidate legitimately belonged all along.
+confidence: 72
+breaks: the mirror is the Hilbert-space adjoint defined by an inner-product pairing, and balance elides that equality must hold for domains as well as actions — the entire difficulty is the domain half, which has no everyday counterpart.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="10" x2="40" y2="58" stroke="var(--text3)" stroke-dasharray="3 3"/>
+  <path d="M14 50 C 22 30, 30 22, 36 18" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M66 50 C 58 30, 50 22, 44 18" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="20" y="64" font-size="8" fill="var(--green)" stroke="none">T</text><text x="52" y="64" font-size="8" fill="var(--green)" stroke="none">T adjoint</text>
+  <text x="30" y="74" font-size="8" fill="var(--green)" stroke="none">equal</text>
+  <text x="4" y="78" font-size="6" fill="var(--text3)" stroke="none">same fence, same rule: self-adjoint for real phi</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2
 

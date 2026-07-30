@@ -62,6 +62,17 @@ that genuinely DO rest on the condemned pillar are tagged the other way —
 or removed, those tags scream first and force a re-check of all the others.
 confidence: 82
 breaks: The alarm fires at build time, not on a schedule; "carrying load" means transitive axiom dependency via collectAxioms — sharper than structural load, with no partial degrees.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="18" y="10" width="44" height="58" rx="3" stroke="var(--text2)"/>
+  <line x1="24" y1="22" x2="56" y2="22" stroke="var(--text3)"/>
+  <line x1="24" y1="34" x2="56" y2="34" stroke="var(--text3)"/>
+  <line x1="24" y1="46" x2="56" y2="46" stroke="var(--text3)"/>
+  <line x1="24" y1="58" x2="56" y2="58" stroke="var(--text3)"/>
+  <path d="M22 18 L25 21 L30 14" stroke="var(--green)" stroke-width="1.8"/>
+  <path d="M22 30 L25 33 L30 26" stroke="var(--green)" stroke-width="1.8"/>
+  <path d="M22 42 L25 45 L30 38" stroke="var(--green)" stroke-width="1.8"/>
+  <circle cx="26" cy="54" r="3" stroke="var(--amber)"/>
+  <text x="8" y="76" font-size="7" fill="var(--text3)" stroke="none">which axioms remain, pinned by name</text></svg>
 -/
 
 import PhysProof.Analysis.SpectralTheory.PVMBridge

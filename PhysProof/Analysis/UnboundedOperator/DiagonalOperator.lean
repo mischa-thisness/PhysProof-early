@@ -72,6 +72,23 @@ axiom-free (s584). The file is sorry-free and declares no axiom; only the
 essential-self-adjointness theorems (s585) *use* the pre-existing Nelson
 analytic-vector axiom, a dependency the docstrings flag explicitly.
 -/
+/- PLAIN
+Imagine an amplifier whose boost on channel n is the number n itself: higher channels get ever-bigger boosts, so no single volume cap describes the machine — it is **unbounded**. This file builds that amplifier rigorously by feeding it only signals that use finitely many channels (such signals can still approximate anything), shows each one passes through tamely enough to be run through an exponential power series, and from that constructs the smooth clock-like rotation — the time evolution — that the machine generates.
+confidence: 68
+breaks: the 'clock-like rotation' compresses a global Stone isometry built from analytic-vector power series, and the essential self-adjointness claims lean on a named axiom the amplifier picture cannot show
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="62" x2="70" y2="62" stroke="var(--text3)"/>
+  <rect x="14" y="50" width="4" height="12" fill="var(--text2)" stroke="none"/>
+  <rect x="24" y="42" width="4" height="20" fill="var(--text2)" stroke="none"/>
+  <rect x="34" y="32" width="4" height="30" fill="var(--text2)" stroke="none"/>
+  <rect x="44" y="22" width="4" height="40" fill="var(--amber)" stroke="none"/>
+  <rect x="54" y="12" width="4" height="50" fill="var(--amber)" stroke="none"/>
+  <text x="60" y="18" font-size="7" fill="var(--amber)" stroke="none">weights grow</text>
+  <path d="M12 30 h30" stroke="var(--green)" stroke-dasharray="4 3"/>
+  <text x="12" y="24" font-size="7" fill="var(--green)" stroke="none">domain fence: decay fast enough</text>
+  <text x="12" y="74" font-size="7" fill="var(--text3)" stroke="none">unbounded, but honestly fenced</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
 import Mathlib.Analysis.InnerProductSpace.l2Space

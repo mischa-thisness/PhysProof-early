@@ -71,6 +71,16 @@ promises that were actually used — total mass, additivity, interference
 bookkeeping — carry over verbatim.
 confidence: 78
 breaks: "No instrument can exist" is relative to ZFC+CH (Banach–Kuratowski), not engineering; "surveyable" stands in for the Borel σ-algebra, whose closure laws have no coastline counterpart.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 24 q6 -10 14 -4 t12 2 q6 8 -2 12 q-10 6 -18 0 q-8 -4 -6 -10 z" stroke="var(--red)" stroke-dasharray="3 2"/>
+  <line x1="10" y1="14" x2="36" y2="38" stroke="var(--red)"/>
+  <line x1="36" y1="14" x2="10" y2="38" stroke="var(--red)"/>
+  <text x="6" y="48" font-size="6" fill="var(--red)" stroke="none">every conceivable region</text>
+  <rect x="48" y="16" width="24" height="18" rx="2" stroke="var(--green)" stroke-width="2"/>
+  <path d="M52 26 L57 31 L68 20" stroke="var(--green)" stroke-width="2"/>
+  <text x="46" y="44" font-size="6" fill="var(--green)" stroke="none">surveyable (Borel)</text>
+  <line x1="12" y1="60" x2="68" y2="60" stroke="var(--text3)"/>
+  <text x="10" y="72" font-size="7" fill="var(--text3)" stroke="none">the corrected spec - all any theorem used</text></svg>
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

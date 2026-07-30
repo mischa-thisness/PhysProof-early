@@ -73,6 +73,20 @@ results: closedness for every measurable symbol and in-house self-adjointness
 for a real one. Sorry-free and axiom-clean (standard logical axioms only);
 all eight declarations are guarded by `assert_no_sorry`.
 -/
+/- PLAIN
+Picture a mixing desk with one volume knob for every point of space, the knob at x set to the value φ(x); the operator simply plays each signal through those knobs. This file proves the machine's set of critical values — its spectrum, the numbers whose subtraction makes the machine impossible to safely invert — is exactly the set of levels the knobs **essentially** reach: a level counts when knobs arbitrarily close to it occupy a region of genuine nonzero size, and freak settings confined to negligible regions are ignored.
+confidence: 85
+breaks: critical values compresses the resolvent-set definition (no bounded two-sided inverse), and the knob picture hides that some signals fall outside the machine's domain entirely because the knobs are unbounded.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 34 C 22 18, 34 46, 46 30 S 66 22, 70 30" stroke="var(--text2)"/>
+  <text x="12" y="14" font-size="7" fill="var(--text3)" stroke="none">values phi actually takes</text>
+  <rect x="14" y="50" width="52" height="10" fill="var(--green)" opacity="0.25" stroke="none"/>
+  <line x1="14" y1="50" x2="66" y2="50" stroke="var(--green)"/>
+  <line x1="14" y1="60" x2="66" y2="60" stroke="var(--green)"/>
+  <text x="8" y="72" font-size="7" fill="var(--green)" stroke="none">spectrum = essential range: values</text>
+  <text x="8" y="79" font-size="6" fill="var(--green)" stroke="none">with real measure behind them</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint
 import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2

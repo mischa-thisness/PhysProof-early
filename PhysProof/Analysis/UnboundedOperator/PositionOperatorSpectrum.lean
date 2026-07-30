@@ -58,6 +58,22 @@ eigenvectors (every Lebesgue level set is null). Sorry-free and axiom-clean (pro
 Classical.choice, Quot.sound only, verified by #print axioms). Charter Layer 1: the
 unbounded spectral theorem made concrete.
 -/
+/- PLAIN
+A particle's position detector can in principle read out any real number, but no physical finite-energy wave is concentrated at a single exact point: you can sharpen a wave packet toward a point forever without ever arriving. This file machine-checks both halves for the **position operator** — its spectrum is the whole real line, and its set of exact eigenstates is empty.
+confidence: 84
+breaks: the measure-zero level-set mechanism doing the real work stays offstage, and detector readings gloss spectrum membership
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="40" x2="72" y2="40" stroke="var(--green)" stroke-width="2.6"/>
+  <path d="M12 37 L8 40 L12 43" stroke="var(--green)"/>
+  <path d="M68 37 L72 40 L68 43" stroke="var(--green)"/>
+  <line x1="44" y1="40" x2="44" y2="20" stroke="var(--amber)" stroke-width="2"/>
+  <circle cx="44" cy="18" r="2.4" stroke="var(--amber)"/>
+  <text x="50" y="24" font-size="7" fill="var(--amber)" stroke="none">here?</text>
+  <path d="M30 52 q4 8 14 8" stroke="var(--text3)" stroke-dasharray="2 2"/>
+  <text x="14" y="66" font-size="7" fill="var(--text3)" stroke="none">no exact-position state exists,</text>
+  <text x="14" y="75" font-size="7" fill="var(--text3)" stroke="none">yet every position is in the spectrum</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic

@@ -52,6 +52,21 @@ Each basis vector `b i` is an eigenstate of `diagOnBasis b c` with eigenvalue
 point spectrum is exactly the symbol range, strictly inside the full spectrum
 (its closure) when the symbol accumulates. Built in s608; sorry-free, no axioms.
 -/
+/- PLAIN
+Picture the operator as an organ with one pipe per key, each stamped with its own pitch: this file proves every pipe is a pure resonance of the instrument at exactly its stamped pitch, and — the harder half — that the instrument has no other pure resonances at all. Yet when infinitely many pipes crowd ever closer to some limiting pitch, the organ still responds to that pitch even though no single pipe owns it: the limit note belongs to the **spectrum** without being a true resonance.
+confidence: 80
+breaks: pitches here are complex numbers, and 'responding' at a limit pitch really means approximate eigenvectors rather than audible sound
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="64" x2="72" y2="64" stroke="var(--text3)"/>
+  <line x1="18" y1="64" x2="18" y2="50" stroke="var(--text2)" stroke-width="2"/>
+  <line x1="32" y1="64" x2="32" y2="38" stroke="var(--text2)" stroke-width="2"/>
+  <line x1="46" y1="64" x2="46" y2="26" stroke="var(--green)" stroke-width="2.6"/>
+  <path d="M43 30 L46 25 L49 30" stroke="var(--green)" stroke-width="2"/>
+  <line x1="60" y1="64" x2="60" y2="44" stroke="var(--text2)" stroke-width="2"/>
+  <text x="34" y="18" font-size="8" fill="var(--green)" stroke="none">T e = lam e</text>
+  <text x="10" y="76" font-size="7" fill="var(--text3)" stroke="none">every basis vector: stretched, never turned</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.LinearAlgebra.Eigenspace.Basic

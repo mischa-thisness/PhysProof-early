@@ -94,6 +94,22 @@ witnesses may carry the Nelson analytic-vector axiom; the `RepresentsC` instance
 certified free of both PVM axioms. Diagonal (Hilbert-basis) model only — not the
 general spectral theorem.
 -/
+/- PLAIN
+An amplifier boosts channel k by a fixed factor, with no upper limit. The file proves you can rebuild this unlimited machine exactly from volume-capped copies assembled out of its own label filters: as the cap grows, both the set of signals safe to feed in and the outputs converge to the original — the machine literally equals the assembly of its own **spectral measure**.
+confidence: 70
+breaks: the Parseval domain bookkeeping and the two parallel calculi (measurable truncation vs clamp) with their different axiom footprints have no amplifier counterpart
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="22" width="24" height="24" rx="3" stroke="var(--text2)"/>
+  <line x1="14" y1="26" x2="30" y2="42" stroke="var(--text2)" stroke-width="2"/>
+  <text x="14" y="58" font-size="7" fill="var(--text2)" stroke="none">the operator</text>
+  <text x="37" y="38" font-size="10" fill="var(--green)" stroke="none">=</text>
+  <rect x="46" y="22" width="24" height="24" rx="3" stroke="var(--green)"/>
+  <path d="M52 42 q2 -16 6 -16 q3 0 3 6" stroke="var(--green)"/>
+  <text x="58" y="34" font-size="7" fill="var(--green)" stroke="none">lam dE</text>
+  <text x="40" y="58" font-size="7" fill="var(--green)" stroke="none">its spectral integral</text>
+  <text x="8" y="72" font-size="7" fill="var(--text3)" stroke="none">Represents: proved, not axiomatized</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal

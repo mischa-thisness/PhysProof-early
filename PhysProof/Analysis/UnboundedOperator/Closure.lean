@@ -57,6 +57,23 @@ closed, extends T, is minimal and idempotent, and essential self-adjointness is
 equivalent to self-adjointness of the closure. Sorry-free, no axioms; all 20
 declarations carry `assert_no_sorry` guards.
 -/
+/- PLAIN
+A partially drawn curve can be completed by adding every point its existing dots already crowd toward: this file builds that **completion** for partially defined operators and proves the completed version is the smallest closed extension, that completing twice adds nothing, and that the original behaves ideally symmetrically exactly when its completion does. The one prerequisite is that the dots never crowd toward two different values at once - otherwise the tracing is ambiguous and the construction falls back to a dummy.
+confidence: 76
+breaks: adding crowded-toward points suggests interpolation, but closure adds only genuine limit points of the graph, which lives in a product of Hilbert spaces rather than a plane
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="14" cy="52" r="1.8" fill="var(--text2)" stroke="none"/>
+  <circle cx="22" cy="46" r="1.8" fill="var(--text2)" stroke="none"/>
+  <circle cx="30" cy="41" r="1.8" fill="var(--text2)" stroke="none"/>
+  <circle cx="38" cy="37" r="1.8" fill="var(--text2)" stroke="none"/>
+  <circle cx="46" cy="34" r="1.8" fill="var(--text2)" stroke="none"/>
+  <circle cx="54" cy="32" r="1.8" fill="var(--text2)" stroke="none"/>
+  <circle cx="62" cy="31" r="2.4" stroke="var(--green)"/>
+  <path d="M14 52 C 34 40, 50 33, 62 31" stroke="var(--green)" opacity="0.85"/>
+  <text x="10" y="68" font-size="7" fill="var(--green)" stroke="none">add every limit the dots approach</text>
+  <text x="10" y="20" font-size="7" fill="var(--text3)" stroke="none">graph, then its closure</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint

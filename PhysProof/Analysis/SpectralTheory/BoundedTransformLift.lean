@@ -100,6 +100,17 @@ that this module has it right is that its map can produce every real number
 as an output, so no question about a far-away value comes back empty.
 confidence: 88
 breaks: "Compression" suggests information loss, but ψ is a bijection onto (−1,1) and loses nothing; and the instrument metaphor makes the spectral measure sound like a single reading rather than a whole family of yes/no projections.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="6" y1="18" x2="74" y2="18" stroke="var(--text3)"/>
+  <path d="M70 15 L74 18 L70 21" stroke="var(--text3)"/>
+  <text x="8" y="12" font-size="7" fill="var(--text3)" stroke="none">unbounded axis</text>
+  <rect x="28" y="34" width="24" height="10" rx="3" stroke="var(--amber)"/>
+  <text x="31" y="42" font-size="7" fill="var(--amber)" stroke="none">(-1,1)</text>
+  <path d="M14 22 C 20 30, 24 32, 30 36" stroke="var(--text2)"/>
+  <path d="M66 22 C 60 30, 56 32, 50 36" stroke="var(--text2)"/>
+  <path d="M40 46 C 40 56, 40 58, 40 62" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M37 58 L40 63 L43 58" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="10" y="72" font-size="7" fill="var(--green)" stroke="none">un-squash: the true inverse</text></svg>
 -/
 
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction

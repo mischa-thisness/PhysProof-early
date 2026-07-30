@@ -96,6 +96,25 @@ theorem is axiom-free end to end; the measurable-integral variants inherit the
 `weighted_stepFun_L2_convergence` Mathlib-debt axiom from their statement's subject only.
 All results are over the diagonal (Hilbert-basis eigenvector) model, not the general case.
 -/
+/- PLAIN
+An equalizer has one knob per frequency channel, each sitting at its own level. This file proves that applying a formula f to the whole machine at once is exactly the same as walking down the row and resetting each knob to f of its old level. Because the machine-wide application is assembled from a **grid of coarse steps**, the formula must behave steadily — continuously — at each knob's level; the file even exhibits a jumpy formula for which the grid assembly genuinely produces the wrong machine.
+confidence: 78
+breaks: the machine-wide side is really an operator-valued integral against a projection-valued measure, which has no knob-board counterpart — the analogy only shows that the two ends agree
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="22" r="2.2" fill="var(--text2)" stroke="none"/>
+  <circle cx="28" cy="22" r="2.2" fill="var(--text2)" stroke="none"/>
+  <circle cx="40" cy="22" r="2.2" fill="var(--text2)" stroke="none"/>
+  <text x="50" y="25" font-size="8" fill="var(--text2)" stroke="none">weights</text>
+  <path d="M22 32 C 22 40, 22 40, 22 44" stroke="var(--amber)"/>
+  <rect x="12" y="44" width="22" height="12" rx="3" stroke="var(--amber)"/>
+  <text x="19" y="53" font-size="8" fill="var(--amber)" stroke="none">f</text>
+  <circle cx="16" cy="70" r="2.2" fill="var(--green)" stroke="none"/>
+  <circle cx="28" cy="70" r="2.2" fill="var(--green)" stroke="none"/>
+  <circle cx="40" cy="70" r="2.2" fill="var(--green)" stroke="none"/>
+  <text x="48" y="73" font-size="8" fill="var(--green)" stroke="none">f(weights)</text>
+  <text x="44" y="44" font-size="6" fill="var(--text3)" stroke="none">f(T) acts one</text><text x="44" y="52" font-size="6" fill="var(--text3)" stroke="none">weight at a time</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration

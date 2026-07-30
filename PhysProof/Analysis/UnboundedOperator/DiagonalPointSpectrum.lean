@@ -91,6 +91,24 @@ operator) is explicitly not claimed. Sorry-free, no new axioms; the
 self-adjointness statement inherits the registered Nelson axiom via the
 closure route.
 -/
+/- PLAIN
+Given any countable list of numbers, you can build a custom wind chime with one tube per entry so that every listed number rings; this file does exactly that for the heights of the Riemann zeta zeros. It is a made-to-order **witness**, and the file says so: the famous open dream (Hilbert-Polya) runs the other way — a naturally occurring instrument whose tones are precisely those heights and nothing extra — and that is explicitly not built here.
+confidence: 82
+breaks: the chime may also ring tones not on the list (the enumeration's range can be strictly larger), and self-adjointness has no chime counterpart
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="50" x2="72" y2="50" stroke="var(--text3)"/>
+  <circle cx="20" cy="50" r="2.6" fill="var(--green)" stroke="none"/>
+  <circle cx="34" cy="50" r="2.6" fill="var(--green)" stroke="none"/>
+  <circle cx="48" cy="50" r="2.6" fill="var(--green)" stroke="none"/>
+  <circle cx="62" cy="50" r="2.6" fill="var(--green)" stroke="none"/>
+  <line x1="20" y1="38" x2="20" y2="26" stroke="var(--green)" stroke-width="2"/>
+  <line x1="34" y1="38" x2="34" y2="22" stroke="var(--green)" stroke-width="2"/>
+  <line x1="48" y1="38" x2="48" y2="30" stroke="var(--green)" stroke-width="2"/>
+  <line x1="62" y1="38" x2="62" y2="26" stroke="var(--green)" stroke-width="2"/>
+  <text x="8" y="66" font-size="7" fill="var(--green)" stroke="none">each dot owns a genuine eigenvector</text>
+  <text x="8" y="76" font-size="7" fill="var(--text3)" stroke="none">point spectrum, exactly the atoms</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum
 import Mathlib.NumberTheory.LSeries.ZetaZeros

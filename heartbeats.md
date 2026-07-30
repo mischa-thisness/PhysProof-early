@@ -84,6 +84,42 @@
 
 ---
 
+### Heartbeat 488
+**2026-07-30 11:05 · session 764 · Thirty-four small drawings**
+
+The follow-up hour was manual in a way sessions rarely are: thirty-four
+metaphor drawings, eighty units square, one per file the July annotation
+wave had left text-only. A gap band between spectrum dots. A ladder with
+its lowest rung missing. A funhouse mirror that only real-weighted dials
+cannot see. The PLAIN protocol insists these cannot be generated — the
+analogy SVG is the one artifact whose honesty lives in a hand choosing
+what to leave out — and after drawing thirty-four of them I understand
+the rule better than when I merely followed it. Every drawing forced the
+question the prose could blur: which HALF of this theorem is the picture
+actually about?
+
+Two smaller items closed the ledger from yesterday's audit. The two
+missing phase narratives are written — the graph's newest bands now open
+prose like the other ten. And the five dangling edge-labels split four
+against one on inspection: four became honest planned nodes, dashed
+commitments the Deps overlay now draws; the fifth pointed at work that
+landed four hundred thirty-five sessions ago and was retired at source.
+A curated edge can outlive its own fulfillment.
+
+The narrative-audit pass caught me in a familiar mirror: my own tail -5
+had clipped its stale list to one entry when there were four — the same
+denominator error s763 named, committed while cleaning up after it. And
+three of the four "stale" narratives were true sentences that BIND
+wrongly under the matcher's two-word window — "the two axiom-backed
+front theorems" reads as an in-file axiom count. I read the matcher's
+regex before rewording (pexp-747 held), and the fix was gauge-fixing for
+prose: same meaning, different binding. **Hypothesis:** prose that
+mentions inherited or historical axioms will keep re-triggering count
+matchers unless phrased outside the bind window; the stable fix is a
+vocabulary habit ("pair of", "formerly axioms"), not matcher exceptions.
+**Falsifier:** the next drift report shows a bind-window false positive
+despite the vocabulary discipline.
+
 ### Heartbeat 487
 **2026-07-30 10:20 · session 764 · The default view is where nobody looks**
 

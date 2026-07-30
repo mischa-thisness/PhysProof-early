@@ -50,6 +50,22 @@ Yang–Mills mass-gap spectral shape realized on the bounded diagonal model — 
 honest toy instance, not the general self-adjoint case. Built in s609;
 sorry-free, no axioms.
 -/
+/- PLAIN
+Suppose every item in a shop is priced either free or at five dollars and up; then no bill — and no limiting price you can home in on by browsing forever — ever comes out at three dollars. This file proves the same for the diagonal operator: when each dial value is either zero or at least **Delta**, the operator's entire spectrum, limit values included, avoids the band in between — precisely the mass-gap shape the Yang-Mills problem asks about, here established only on the toy diagonal model.
+confidence: 84
+breaks: spectral values are complex numbers measured by norm rather than prices on a line, and 'browsing forever' compresses topological closure
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="60" x2="70" y2="60" stroke="var(--text3)"/>
+  <circle cx="16" cy="60" r="2.4" fill="var(--green)" stroke="none"/>
+  <rect x="20" y="52" width="22" height="16" fill="var(--amber)" opacity="0.22" stroke="none"/>
+  <text x="23" y="48" font-size="7" fill="var(--amber)" stroke="none">forbidden</text>
+  <circle cx="46" cy="60" r="2.4" fill="var(--green)" stroke="none"/>
+  <circle cx="54" cy="60" r="2.4" fill="var(--green)" stroke="none"/>
+  <circle cx="62" cy="60" r="2.4" fill="var(--green)" stroke="none"/>
+  <text x="12" y="74" font-size="7" fill="var(--text3)" stroke="none">0</text><text x="42" y="74" font-size="7" fill="var(--text3)" stroke="none">Delta</text>
+  <text x="12" y="20" font-size="7" fill="var(--green)" stroke="none">a gap you can point at</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.Util.AssertNoSorry

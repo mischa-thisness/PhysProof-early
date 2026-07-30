@@ -64,6 +64,23 @@ bounded resolvent the other, then transported across `b.repr` by the in-house
 conjugation-invariance lemma `spectrum_conjL`. Built in s606; sorry-free, no
 axioms.
 -/
+/- PLAIN
+Take a volume-limited mixing desk that scales channel i by the number c i. The file computes its **spectrum** — the set of test values z at which the operation of shifting by z and then undoing it becomes impossible — as exactly the scale factors plus their limit points, and shows that rewiring the desk through any reversible change of coordinates leaves that set unchanged.
+confidence: 74
+breaks: undoing becomes impossible compresses non-invertibility in the operator algebra, and the allowed coordinate changes are arbitrary continuous linear equivalences, not mere channel relabelings
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="46" x2="72" y2="46" stroke="var(--text3)"/>
+  <circle cx="18" cy="46" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="30" cy="46" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="39" cy="46" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="46" cy="46" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="51" cy="46" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="58" cy="46" r="3" stroke="var(--amber)"/>
+  <path d="M52 30 C 55 34, 57 38, 58 43" stroke="var(--amber)" stroke-dasharray="2 2"/>
+  <text x="30" y="26" font-size="7" fill="var(--amber)" stroke="none">the dots sneak up on it</text>
+  <text x="8" y="64" font-size="7" fill="var(--text3)" stroke="none">spectrum keeps the sneaked-up point too</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
 import Mathlib.Analysis.Normed.Algebra.Spectrum

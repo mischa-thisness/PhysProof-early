@@ -50,6 +50,26 @@ via `LinearMap.mkContinuous` with operator norm `≤ M` — the general form of 
 bounded diagonal operator on a Hilbert sum (Reed-Simon I, VII.3). Sorry-free,
 no axioms; every declaration is guarded by `assert_no_sorry`.
 -/
+/- PLAIN
+A **mixing desk** with one volume slider per channel: if no slider is set above M, then pushing a whole multi-channel recording through the desk never boosts its overall loudness by more than a factor of M - and this holds no matter what kind of audio lives on each channel.
+confidence: 85
+breaks: the sliders are complex numbers that rotate phase as well as scale, and loudness is the square-summed l2 norm rather than perceived volume
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="60" x2="72" y2="60" stroke="var(--text3)"/>
+  <rect x="14" y="40" width="5" height="20" fill="var(--text2)" stroke="none" opacity="0.7"/>
+  <rect x="24" y="32" width="5" height="28" fill="var(--text2)" stroke="none" opacity="0.7"/>
+  <rect x="34" y="46" width="5" height="14" fill="var(--text2)" stroke="none" opacity="0.7"/>
+  <rect x="44" y="36" width="5" height="24" fill="var(--text2)" stroke="none" opacity="0.7"/>
+  <rect x="54" y="50" width="5" height="10" fill="var(--text2)" stroke="none" opacity="0.7"/>
+  <rect x="64" y="42" width="5" height="18" fill="var(--text2)" stroke="none" opacity="0.7"/>
+  <circle cx="16" cy="30" r="2" fill="var(--green)" stroke="none"/><circle cx="26" cy="24" r="2" fill="var(--green)" stroke="none"/>
+  <circle cx="36" cy="34" r="2" fill="var(--green)" stroke="none"/><circle cx="46" cy="28" r="2" fill="var(--green)" stroke="none"/>
+  <circle cx="56" cy="36" r="2" fill="var(--green)" stroke="none"/><circle cx="66" cy="32" r="2" fill="var(--green)" stroke="none"/>
+  <line x1="10" y1="20" x2="72" y2="20" stroke="var(--amber)" stroke-dasharray="4 3"/>
+  <text x="12" y="14" font-size="7" fill="var(--amber)" stroke="none">weights stay under one roof</text>
+  <text x="12" y="74" font-size="7" fill="var(--text3)" stroke="none">each term scaled in place</text></svg>
+-/
+
 
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Analysis.Normed.Module.Basic

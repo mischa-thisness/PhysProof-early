@@ -32,6 +32,21 @@ with uniqueness via Jordan decomposition and regularity. Sorry-free and axiom-fr
 This is the measure-theoretic half of the in-house retirement path for the Cybenko
 universal-approximation axiom.
 -/
+/- PLAIN
+Think of a critic who assigns every continuous curve a single score, fairly in the sense that scaling a curve scales its score and combining curves adds them. This file proves the critic's entire taste is one map of likes and dislikes drawn over the space: positive weight where height is rewarded, negative weight where it is penalized, and every score is just the curve **weighed** against that map - with only one such map doing the job on tame spaces.
+confidence: 78
+breaks: the critic metaphor hides sigma-additivity and Borel regularity of the weighting, and the uniqueness claim quietly needs the pseudo-metrizability hypothesis
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="46" width="30" height="20" fill="var(--green)" opacity="0.18" stroke="none"/>
+  <rect x="38" y="46" width="30" height="20" fill="var(--red)" opacity="0.18" stroke="none"/>
+  <path d="M8 56 C 20 40, 34 40, 44 54 S 62 68, 68 58" stroke="var(--text2)"/>
+  <line x1="8" y1="66" x2="68" y2="66" stroke="var(--text3)"/>
+  <text x="12" y="76" font-size="7" fill="var(--green)" stroke="none">+ weight</text><text x="46" y="76" font-size="7" fill="var(--red)" stroke="none">- weight</text>
+  <path d="M30 22 L38 14 L46 22" stroke="var(--amber)"/>
+  <line x1="38" y1="14" x2="38" y2="34" stroke="var(--amber)"/>
+  <text x="50" y="18" font-size="7" fill="var(--text3)" stroke="none">one map</text></svg>
+-/
+
 
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction

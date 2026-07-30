@@ -54,6 +54,18 @@ hence `D̄ ⊆ D_max` by minimality of the closure. Sorry-free, no axioms; the
 matching inclusion `D_max ⊆ D̄` (so `D̄ = D_max`) is completed in
 `DiagonalOperatorSpectrum.lean`.
 -/
+/- PLAIN
+Picture an infinite mixing desk where channel k gets its volume multiplied by a fixed number. This file pins down the **maximal domain** — exactly those signals whose boosted output still has finite total energy — and proves the desk's rulebook is airtight: whenever a sequence of legal input/output pairs settles down to a limit, the limit is itself a legal pair (the operator is closed).
+confidence: 80
+breaks: total energy stands in for the squared ℓ² norm, and settling down compresses norm convergence of graph pairs
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="40" cy="40" rx="30" ry="24" stroke="var(--green)"/>
+  <ellipse cx="34" cy="44" rx="14" ry="10" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <text x="26" y="48" font-size="6" fill="var(--text2)" stroke="none">finite support</text>
+  <text x="30" y="22" font-size="7" fill="var(--green)" stroke="none">maximal domain</text>
+  <text x="8" y="74" font-size="7" fill="var(--text3)" stroke="none">largest fence the formula allows</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Closure

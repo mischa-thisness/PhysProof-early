@@ -89,6 +89,24 @@ axiom-free. Sorry-free and declares no axiom; the self-adjointness theorems
 inherit the pre-existing Nelson axiom dependency (flagged in-file), while the
 spectrum and gap results are axiom-free.
 -/
+/- PLAIN
+Imagine an infinite piano whose key number k is tuned to pitch lam k: this file proves the instrument's complete set of resonant values — its **spectrum** — is exactly those tunings plus their limit points, worked out by hand rather than quoted from a big theorem. Tuning key n to pitch n gives a quantum energy ladder whose bottom rung is 0 and next rung is 1, with machine-checked silence in between: a toy mass gap.
+confidence: 72
+breaks: limit points of the tunings belong to the spectrum though no single key attains them, and the operator-closure bookkeeping (D-bar = D_max) has no piano counterpart
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="44" x2="72" y2="44" stroke="var(--text3)"/>
+  <circle cx="16" cy="44" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="26" cy="44" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="34" cy="44" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="40" cy="44" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="45" cy="44" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="49" cy="44" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="56" cy="44" r="2.6" stroke="var(--green)"/>
+  <text x="50" y="36" font-size="7" fill="var(--green)" stroke="none">limit point</text>
+  <path d="M14 56 h44" stroke="var(--green)" stroke-width="2.4"/>
+  <text x="12" y="68" font-size="7" fill="var(--green)" stroke="none">spectrum = dots plus their limits</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Spectrum

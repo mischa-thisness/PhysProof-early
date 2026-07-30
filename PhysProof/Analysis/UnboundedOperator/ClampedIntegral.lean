@@ -96,6 +96,19 @@ of the clamp domain via window projections, and the `RepresentsC` spectral-repre
 predicate. Sorry-free; declares no axiom; every public declaration certified free of both PVM
 Mathlib-debt axioms in PVMIntegrationAxiomAudit.lean.
 -/
+/- PLAIN
+To measure an unlimited quantity with a family of limited gauges, each gauge here **saturates** - pegs its needle at its maximum - rather than snapping to zero when overloaded, and that smooth pegging is what lets the whole construction run on machinery with nothing unproven inside. Readings from successively larger gauges only grow, and wherever they stay bounded they settle to a definite value: that limit is the unbounded measurement.
+confidence: 80
+breaks: the readings that grow are norms of vector-valued approximants, and settling is Cauchy convergence in a Hilbert space, not a needle coming to rest
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="66" x2="74" y2="66" stroke="var(--text3)"/>
+  <path d="M10 62 h8 v-8 h8 v-8 h8 v-8 h8 v-8 h8" stroke="var(--text2)"/>
+  <line x1="8" y1="30" x2="74" y2="30" stroke="var(--amber)" stroke-width="2"/>
+  <path d="M50 30 h20" stroke="var(--green)" stroke-width="2.4"/>
+  <text x="10" y="24" font-size="7" fill="var(--amber)" stroke="none">clamp height n</text>
+  <text x="10" y="76" font-size="7" fill="var(--text3)" stroke="none">stairs stop rising, integral stays finite</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry

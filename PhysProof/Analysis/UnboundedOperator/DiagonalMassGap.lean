@@ -80,6 +80,23 @@ Hellinger–Toeplitz direction). Stated over the diagonal model, not Yang-Mills;
 the gap between this witness and the SU(3) Hamiltonian is the open program.
 Sorry-free, no axioms.
 -/
+/- PLAIN
+The Yang-Mills prize asks for a certificate that one enormously complicated machine has a mass gap. Before attempting that, this file earns the very same certificate for the simplest machine that could hold one — the **mass gap** certificate demands energy readings that are either zero or at least Delta, with something genuinely present at Delta — proving the checklist is not vacuous and that a machine passing it really exists. The million-dollar question is the identical checklist run on the real machine.
+confidence: 74
+breaks: the certificate metaphor hides the operator and spectral-measure objects the three checklist items are actually stated about
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="26" y1="10" x2="26" y2="70" stroke="var(--text3)"/>
+  <line x1="54" y1="10" x2="54" y2="70" stroke="var(--text3)"/>
+  <line x1="26" y1="64" x2="54" y2="64" stroke="var(--green)" stroke-width="2.4"/>
+  <text x="58" y="67" font-size="7" fill="var(--green)" stroke="none">vacuum</text>
+  <rect x="26" y="40" width="28" height="18" fill="var(--amber)" opacity="0.2" stroke="none"/>
+  <text x="30" y="52" font-size="7" fill="var(--amber)" stroke="none">no rungs</text>
+  <line x1="26" y1="34" x2="54" y2="34" stroke="var(--text2)" stroke-width="2"/>
+  <line x1="26" y1="22" x2="54" y2="22" stroke="var(--text2)" stroke-width="2"/>
+  <text x="58" y="37" font-size="7" fill="var(--text3)" stroke="none">first step</text>
+  <text x="6" y="76" font-size="7" fill="var(--text3)" stroke="none">the first step costs Delta, verified</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus

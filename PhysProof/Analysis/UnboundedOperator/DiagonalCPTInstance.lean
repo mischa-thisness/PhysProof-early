@@ -94,6 +94,20 @@ no axioms — but explicitly a worked *instance*: the general
 spectral theorem supplies the tie `E(S) = 1_S(T)` that `diagPVM` has by
 construction.
 -/
+/- PLAIN
+Think of a machine that sorts coins into bins by weight, and a mirror move that flips each coin over. This file proves that when flipping and sorting can be done in either order with the same outcome, a flipped coin always lands in the very bin it came from — so the empty stretch between the zero bin and the lightest occupied bin, the **mass gap**, survives the flip. The proof covers the fully explicit model machine, while honestly recording that the general machine still awaits one missing part.
+confidence: 78
+breaks: coins are vectors that can occupy superpositions of bins, and the flip is antilinear — it conjugates complex coefficients — which no physical coin shows
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="8" x2="40" y2="56" stroke="var(--text3)" stroke-dasharray="3 3"/>
+  <circle cx="18" cy="20" r="2.4" fill="var(--green)" stroke="none"/><circle cx="62" cy="20" r="2.4" fill="var(--green)" stroke="none"/>
+  <circle cx="24" cy="32" r="2.4" fill="var(--green)" stroke="none"/><circle cx="56" cy="32" r="2.4" fill="var(--green)" stroke="none"/>
+  <circle cx="30" cy="44" r="2.4" fill="var(--green)" stroke="none"/><circle cx="50" cy="44" r="2.4" fill="var(--green)" stroke="none"/>
+  <path d="M18 62 h44" stroke="var(--green)" stroke-width="2"/>
+  <text x="20" y="74" font-size="7" fill="var(--green)" stroke="none">real spectrum: mirror-fixed</text>
+  <text x="44" y="14" font-size="6" fill="var(--text3)" stroke="none">time mirror</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus

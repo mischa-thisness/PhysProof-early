@@ -57,6 +57,25 @@ constructed as `b.repr.symm ∘ mulLp c ∘ b.repr` with operator norm `≤ M`. 
 the coordinate-free bounded layer under the whole diagonal spectral arc (s605).
 Sorry-free, no axioms; every declaration carries an assert_no_sorry guard.
 -/
+/- PLAIN
+Think of processing a sound through an equalizer: split the signal into its component frequencies, turn each component up or down by that component's own factor, then recombine. This file defines exactly that machine — the **diagonal operator** — on any space that has an orthonormal 'frequency' basis, and proves the whole machine can never amplify a signal beyond the largest factor sitting on any single dial.
+confidence: 87
+breaks: the per-channel factors are complex numbers, so a dial can rotate phase as well as scale loudness
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="16" y="12" width="48" height="48" stroke="var(--text3)"/>
+  <line x1="28" y1="12" x2="28" y2="60" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="40" y1="12" x2="40" y2="60" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="52" y1="12" x2="52" y2="60" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="16" y1="24" x2="64" y2="24" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="16" y1="36" x2="64" y2="36" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="16" y1="48" x2="64" y2="48" stroke="var(--text3)" opacity="0.4"/>
+  <rect x="17" y="13" width="10" height="10" fill="var(--green)" opacity="0.75" stroke="none"/>
+  <rect x="29" y="25" width="10" height="10" fill="var(--green)" opacity="0.75" stroke="none"/>
+  <rect x="41" y="37" width="10" height="10" fill="var(--green)" opacity="0.75" stroke="none"/>
+  <rect x="53" y="49" width="10" height="10" fill="var(--green)" opacity="0.75" stroke="none"/>
+  <text x="10" y="72" font-size="7" fill="var(--text3)" stroke="none">all the action on the diagonal</text></svg>
+-/
+
 
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import PhysProof.Analysis.UnboundedOperator.BoundedMultiplication

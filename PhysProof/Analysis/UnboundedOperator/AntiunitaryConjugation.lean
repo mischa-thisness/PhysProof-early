@@ -84,6 +84,22 @@ object, and the conjugated PVM is fixed iff `Θ` commutes with every spectral pr
 verbatim the hypothesis the s711 CPT mass-gap reduction consumes. Both mass-gap conjuncts
 (empty window, mass present) transport. Sorry-free, zero axioms.
 -/
+/- PLAIN
+Imagine a strange mirror that flips a picture and also swaps the sense of clockwise and counterclockwise; this file proves that viewing any measuring apparatus through such a **mirror** yields another legitimate apparatus of exactly the same kind, and that the mirrored apparatus is indistinguishable from the original precisely when the mirror commutes with every one of its yes/no filters. In particular, no such mirror can create or destroy an energy gap.
+confidence: 72
+breaks: an optical mirror is linear, while the whole point of antiunitarity is complex-conjugation of amplitudes, which no picture-flip captures
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="10" x2="40" y2="70" stroke="var(--text3)" stroke-dasharray="3 3"/>
+  <path d="M14 40 L32 26" stroke="var(--text2)" stroke-width="2"/>
+  <path d="M29 25 L33 25 L32 29" stroke="var(--text2)"/>
+  <path d="M66 40 L48 26" stroke="var(--green)" stroke-width="2"/>
+  <path d="M51 25 L47 25 L48 29" stroke="var(--green)"/>
+  <path d="M18 56 a8 8 0 1 1 2 6" stroke="var(--amber)"/>
+  <path d="M60 62 a8 8 0 1 0 -2 -6" stroke="var(--amber)"/>
+  <text x="14" y="76" font-size="6" fill="var(--amber)" stroke="none">cw</text><text x="60" y="76" font-size="6" fill="var(--amber)" stroke="none">ccw</text>
+  <text x="34" y="16" font-size="7" fill="var(--text3)" stroke="none">mirror</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 

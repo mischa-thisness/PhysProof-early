@@ -70,6 +70,23 @@ unitary invariants (s646). The unbounded sibling of the bounded CLM conjugation 
 built as the general bridge from the position operator's spectrum to the momentum
 operator's. Sorry-free, zero axioms.
 -/
+/- PLAIN
+Rewrite a symphony from one notation system into another using a perfect, lossless dictionary: nothing about the music itself — its chords, tensions, and resolutions — can change, only the ink. This file proves the operator version: when a quantum observable is transcribed into a different representation by a **lossless** (unitary) dictionary, every spectral fingerprint — eigenvalues, spectrum, its continuous and residual parts, closedness, self-adjointness — reads exactly the same, and translating back returns the original untouched.
+confidence: 82
+breaks: the dictionary must preserve lengths and angles (inner products), not merely be invertible, and the bookkeeping of where the operator is even defined has no notational counterpart.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="30" width="18" height="14" rx="3" stroke="var(--text2)"/>
+  <text x="16" y="40" font-size="7" fill="var(--text2)" stroke="none">T</text>
+  <path d="M32 34 C 38 28, 44 28, 50 34" stroke="var(--amber)"/>
+  <path d="M47 31 L51 34 L47 37" stroke="var(--amber)"/>
+  <rect x="52" y="30" width="18" height="14" rx="3" stroke="var(--green)"/>
+  <text x="54" y="40" font-size="7" fill="var(--green)" stroke="none">UTU*</text>
+  <path d="M50 52 C 44 58, 38 58, 32 52" stroke="var(--amber)"/>
+  <path d="M35 55 L31 52 L35 49" stroke="var(--amber)"/>
+  <text x="10" y="68" font-size="7" fill="var(--text3)" stroke="none">same machine, rotated coordinates -</text>
+  <text x="10" y="77" font-size="7" fill="var(--text3)" stroke="none">same spectrum, same gap</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint

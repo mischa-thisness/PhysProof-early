@@ -23,6 +23,22 @@ negative-definite as expected for a compact real form, but not uniformly normali
 (the √3 rescaling of the eighth generator). Sorry-free, no axioms; an opt-in module
 (not imported from PhysProof.lean) covering only the Cartan-plane entries.
 -/
+/- PLAIN
+Inside the eight-dimensional space of strong-force charge rotations, this file uses the algebra's own built-in ruler to measure the two distinguished axes: they come out exactly **perpendicular**, but one measures sqrt 3 times longer than the other — a bookkeeping artifact of a rescaling chosen earlier to keep all the arithmetic in whole fractions.
+confidence: 75
+breaks: the built-in ruler assigns negative squared lengths on this compact algebra, so length really means the square root of minus the Killing value, and the axes are directions in an abstract algebra of symmetry generators, not in physical space.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="14" width="36" height="36" stroke="var(--text3)"/>
+  <line x1="26" y1="14" x2="26" y2="50" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="38" y1="14" x2="38" y2="50" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="14" y1="26" x2="50" y2="26" stroke="var(--text3)" opacity="0.4"/>
+  <line x1="14" y1="38" x2="50" y2="38" stroke="var(--text3)" opacity="0.4"/>
+  <text x="17" y="23" font-size="7" fill="var(--green)" stroke="none">-3</text><text x="29" y="35" font-size="7" fill="var(--green)" stroke="none">-9</text><text x="42" y="47" font-size="7" fill="var(--green)" stroke="none">0</text>
+  <text x="54" y="24" font-size="6" fill="var(--text2)" stroke="none">su(2)</text><text x="54" y="36" font-size="6" fill="var(--text2)" stroke="none">su(3)</text><text x="54" y="48" font-size="6" fill="var(--text2)" stroke="none">u(1)</text>
+  <text x="8" y="64" font-size="7" fill="var(--text3)" stroke="none">negative values = compact symmetry,</text>
+  <text x="8" y="73" font-size="7" fill="var(--text3)" stroke="none">the inner product gauge theory needs</text></svg>
+-/
+
 
 /-
 # The Killing form on the su(3) Cartan plane

@@ -30,6 +30,20 @@ sanity lemmas about the ramp function; the main statement is an honest structura
 commitment, not yet a theorem. Together with the sorry-free SignedRiesz module it seals
 the cascade toward retiring the Cybenko universal-approximation axiom.
 -/
+/- PLAIN
+A ledger smears credits and debits invisibly across a sheet, and you may probe it only with **ramp**-shaped readers — flat, then rising at an adjustable tilt from an adjustable starting line — each reporting one net total. This file writes down, explicitly as an unproven assumption with a documented repayment plan, the key fact behind why one-layer neural networks can approximate anything: if every possible ramp reads exactly zero, the sheet must be blank. The only things actually proved here are two warm-up facts about the ramps themselves.
+confidence: 76
+breaks: the sheet of credits and debits stands for a finite signed Borel measure and a reading for a Lebesgue integral via the Jordan decomposition — and the blank-sheet conclusion is assumed in this file, not demonstrated.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="56" x2="40" y2="56" stroke="var(--green)" stroke-width="2.2"/>
+  <line x1="40" y1="56" x2="68" y2="24" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="40" y="18" font-size="7" fill="var(--green)" stroke="none">ReLU ramp: proved</text>
+  <path d="M14 30 q6 -10 14 -2" stroke="var(--red)" stroke-dasharray="3 2"/>
+  <text x="8" y="14" font-size="6" fill="var(--red)" stroke="none">ramps detect every signal:</text>
+  <text x="8" y="21" font-size="6" fill="var(--red)" stroke="none">one named axiom</text>
+  <text x="8" y="72" font-size="7" fill="var(--text3)" stroke="none">the honest split, flagged by name</text></svg>
+-/
+
 
 import Mathlib.MeasureTheory.VectorMeasure.Basic
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan

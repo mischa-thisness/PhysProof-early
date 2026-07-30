@@ -80,6 +80,18 @@ mass-gap band. Sorry-free and axiom-clean; all 21 declarations carry
 `assert_no_sorry` guards. Built in s612 on the bounded model; the unbounded
 maximal operator follows in `UnboundedMultiplicationOnL2.lean`.
 -/
+/- PLAIN
+Picture a mixing desk with a continuous strip of volume sliders, one for every point of a signal: this file builds the operator that plays any signal through those sliders, scaling each point by its slider setting. It proves the operator's spectrum — the full catalogue of its scaling behaviour — is exactly the **essential range**: the set of slider levels used over some genuinely non-negligible stretch, where a level touched only on an infinitely thin sliver counts for nothing. Setting every slider to either zero or at least Delta leaves a guaranteed silent band in between — the mass-gap shape.
+confidence: 75
+breaks: slider settings are complex numbers and 'non-negligible stretch' stands in for positive measure; the approximate-eigenvector mechanism behind the spectrum identity has no desk counterpart
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 40 q6 -14 14 0 t14 0 t14 0 t14 0" stroke="var(--text2)"/>
+  <path d="M8 30 C 28 18, 52 18, 72 30" stroke="var(--amber)" stroke-dasharray="4 3"/>
+  <path d="M8 50 C 28 62, 52 62, 72 50" stroke="var(--amber)" stroke-dasharray="4 3"/>
+  <text x="26" y="14" font-size="7" fill="var(--amber)" stroke="none">envelope f(x)</text>
+  <text x="8" y="74" font-size="7" fill="var(--text3)" stroke="none">multiply pointwise, stay square-summable</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.MeasureTheory.Function.L2Space

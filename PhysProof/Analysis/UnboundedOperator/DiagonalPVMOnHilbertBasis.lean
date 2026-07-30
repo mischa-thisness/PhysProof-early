@@ -72,6 +72,23 @@ argument against the Parseval mass. The spectral measure of the diagonal model,
 stated and proved there only; the general self-adjoint case remains open work.
 Built in s717; sorry-free, no axioms.
 -/
+/- PLAIN
+Think of a soundboard where each channel i carries a numeric label. For every set S of label values there is a filter that passes the channels whose label falls in S and mutes the rest; the file proves this family of filters is a genuine **projection-valued measure**: filtering twice equals filtering once, disjoint filters combine by addition, and infinitely many disjoint filters still add up correctly in the limit.
+confidence: 85
+breaks: the limit sense is strong operator convergence controlled by a Parseval tail estimate, finer than everyday adding up
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="58" x2="72" y2="58" stroke="var(--text3)"/>
+  <circle cx="18" cy="58" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="30" cy="58" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="44" cy="58" r="2" fill="var(--text2)" stroke="none"/>
+  <circle cx="60" cy="58" r="2" fill="var(--text2)" stroke="none"/>
+  <rect x="24" y="46" width="26" height="20" rx="3" stroke="var(--amber)"/>
+  <text x="26" y="42" font-size="7" fill="var(--amber)" stroke="none">is weight in V?</text>
+  <path d="M12 22 L20 30 L34 14" stroke="var(--green)" stroke-width="2.4"/>
+  <text x="40" y="24" font-size="7" fill="var(--green)" stroke="none">projector answers</text>
+  <text x="10" y="76" font-size="7" fill="var(--text3)" stroke="none">a measure whose values are projections</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis

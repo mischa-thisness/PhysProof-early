@@ -50,6 +50,22 @@ operator (`diagOnBasis_isSelfAdjoint`, transported across the unitary `b.repr`),
 and its spectrum lies on the real line (`diagOnBasis_spectrum_real`). Built in
 s607; sorry-free, no axioms.
 -/
+/- PLAIN
+Every quantum operation has a mirror twin, called its adjoint, and only an operation that equals its own twin can play the role of a physical measurement. This file shows that for a **diagonal** operator — one that just rescales each independent axis by its own number — taking the mirror twin simply conjugates each number, so when all the numbers are real the operator is exactly its own twin, and every value it can ever yield lies on the real number line.
+confidence: 84
+breaks: the file works over infinitely many axes and transports the result across a change of basis, which the finite mirror picture omits
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="14" width="44" height="44" stroke="var(--text3)"/>
+  <line x1="14" y1="14" x2="58" y2="58" stroke="var(--text3)" stroke-dasharray="2 3"/>
+  <circle cx="21" cy="21" r="3" stroke="var(--green)"/>
+  <circle cx="32" cy="32" r="3" stroke="var(--green)"/>
+  <circle cx="43" cy="43" r="3" stroke="var(--green)"/>
+  <circle cx="54" cy="54" r="3" stroke="var(--green)"/>
+  <path d="M64 20 a6 6 0 1 1 -1 8" stroke="var(--amber)"/>
+  <text x="58" y="40" font-size="8" fill="var(--amber)" stroke="none">z to z-bar</text>
+  <text x="8" y="72" font-size="7" fill="var(--text3)" stroke="none">adjoint: same diagonal, weights conjugated</text></svg>
+-/
+
 
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import Mathlib.Analysis.InnerProductSpace.Adjoint
