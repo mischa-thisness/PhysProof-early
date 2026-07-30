@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T15:26:32.186071+00:00",
+  "generated": "2026-07-30T16:22:40.019470+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -3191,8 +3191,17 @@
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
         "ConstructorRetainsAbility.placeholder",
+        "BDActionContinuumLimitHolds.placeholder",
+        "VolumeOperatorSelfAdjointHolds.placeholder",
+        "SpinNetworkFromTriangulationHolds.placeholder",
+        "SpinNetworkHolonomyHolds.placeholder",
+        "order_plus_number_eq_geometry",
+        "bekenstein_constrains_causet_size",
+        "clebschGordan_equivariant_iso_inhabited_axiom",
         "adjointFieldMap_exists_axiom",
+        "LieGroupRepIsSmooth.placeholder",
         "stones_theorem_bijection_nontrivial_axiom",
+        "su_n_simply_connected_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
         "proj_inner_diag_of_measurable_agreement",
         "scalarMeasure_agree_Ico_of_represents",
@@ -3249,6 +3258,18 @@
     },
     {
       "node_id": "fock",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "bosonGramPerm_cons_laplace",
+        "fermionDualMapExt",
+        "fermionDualMapExt_ιMulti",
+        "fermionDualMapExt_add",
+        "fermionDualMapExt_smul"
+      ]
+    },
+    {
+      "node_id": "fockspace_continuity_harness",
       "trust_level": 3,
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
@@ -3423,6 +3444,14 @@
     },
     {
       "node_id": "transfer",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "transferMatrix_spectral_square_root_exists"
+      ]
+    },
+    {
+      "node_id": "transfer_matrix_kernel_audit",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
@@ -4017,12 +4046,6 @@
     },
     {
       "node_id": "falsifiability",
-      "trust_level": 1,
-      "trust_name": "Mathlib",
-      "axioms_in_closure": []
-    },
-    {
-      "node_id": "fockspace_continuity_harness",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4742,12 +4765,6 @@
       "axioms_in_closure": []
     },
     {
-      "node_id": "transfer_matrix_kernel_audit",
-      "trust_level": 1,
-      "trust_name": "Mathlib",
-      "axioms_in_closure": []
-    },
-    {
       "node_id": "tsirelson_operator_bound",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4874,7 +4891,7 @@
     "avg_node_trust_level": 2.15,
     "avg_axiom_level": 3.18,
     "nodes_total": 362,
-    "nodes_at_level_0_1": 236,
-    "nodes_at_level_3_plus": 110
+    "nodes_at_level_0_1": 234,
+    "nodes_at_level_3_plus": 111
   }
 }

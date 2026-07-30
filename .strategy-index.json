@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T08:21:23.843848",
+  "generated": "2026-07-30T10:22:24.860509",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29514,6 +29514,38 @@
       "session": 763,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** (1) Mapping before touching: a single Explore agent produced a",
+      "session": 764,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't.** (1) My own new lens check had a first-run bug (the axiomOnly",
+      "session": 764,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The graph's five semantic axes (phase / track / layer / pillar / cluster)",
+      "session": 764,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`.decl-index.json` (8,093 declarations, 353 files) was already the perfect",
+      "session": 764,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        ".decl-index.json"
+      ]
+    },
+    {
+      "description": "The permanent-sorry convention holds cleanly through the whole pipeline:",
+      "session": 764,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33407,6 +33439,41 @@
       "type": "strategy",
       "context": "language_of_thought_compiled",
       "description": "Journal merged, not clobbered. Session 763 ran TWO directed tracks in parallel (Common Model of Cognition + language of thought) and track 1 had already written a 31KB journal. Merged surgically: 8 anchored substitutions, only 5 original lines changed and each replaced by a superset. Quality gate 95"
+    },
+    {
+      "type": "strategy",
+      "context": "phantom_params_triage",
+      "description": "Starting the 8-site phantom-param triage (the NEW bucket from prop-2026-07-29-003's wiring). Method per site: read the declaration AND its consumers, then disposition as by-design (verified DISPOSITIONS entry), decorative (underscore-mark, only after checking no named-argument use), or load-bearing-"
+    },
+    {
+      "type": "strategy",
+      "context": "session_764",
+      "description": "session 764: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "graph_audit_764",
+      "description": "Session 764 directive: full node-graph audit. Explore-agent map + baseline probes surface 7 finding classes: dead graph-audit checks (script greps shell.js, code moved to client-app.js), V-track banding gap (91 nodes land Unassigned), 21 nodes with no SEMANTIC_PATH_RULES coverage (Wheeler/, CyclicUn"
+    },
+    {
+      "type": "discovery",
+      "context": "graph_lens_rules",
+      "description": "Lens categorization repaired with a verified diff: 34 nodes moved, all intended. The 21 catch-all orphans (Wheeler/ x8, CyclicUniverse/ x8, Util asserts x3, CechSetCohomology, MoserSpindle) now carry real track/layer/pillar/cluster; 13 more got cluster-only refinements (cognition/information-theory/"
+    },
+    {
+      "type": "discovery",
+      "context": "track_lens_v_band",
+      "description": "Track lens was silently mis-banding a quarter of the graph: TRACK_NAMES and TRACK_COLORS both define V=Validation, but _TRACK_KEYS lacked the V entry, so ~91 validation/tooling nodes landed in the Unassigned band. V now owns band 109 (amber, labeled Track V - Validation); Unassigned moved to 110. Co"
+    },
+    {
+      "type": "discovery",
+      "context": "import_graph_regen",
+      "description": "The Imports overlay had been drawing a 41-day-old world: .module-import-graph.json was generated June 19 (303 modules), while the tree holds 352. Regenerated: 759 real import edges (the stale file had 587 - so 172 genuine dependency edges were invisible, including everything the spectral Stage-0/1/2"
+    },
+    {
+      "type": "pattern",
+      "context": "docstring_audit_via_narratives",
+      "description": "The narrative fleet doubled as a 54-file docstring audit: three false-prose defects fell out as side effects of agents being ORDERED to verify every claim against source before writing it (SignedRiesz sold itself as unproved scaffolding while fully proved; UnboundedMultiplicationSelfAdjoint kept two"
     }
   ],
   "effectiveness": [
@@ -38633,10 +38700,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4028,
+    "journal_insights": 4033,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 20,
+    "activity_events": 27,
     "effectiveness_scored": 341
   },
   "by_module": {

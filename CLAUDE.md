@@ -326,12 +326,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-30T08:22:06-06:00 -->
+<!-- Last updated: 2026-07-30T10:23:09-06:00 -->
 
 ## Current Project State
 
 ### Build
-clean
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -359,16 +359,16 @@ clean
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       763 sessions
+       764 sessions
 
 ### Next Priority
-1. **Write the A2 constraint in CogArch-ADL's own syntax.** Romero's
-   `constraint … is { assert … when … }` is the mechanism; Larue's reward-from-a-
-   self-measured-resource-cost is the substitution site; `finitePrecision_finite_net`
-   plus `landauer_brain_ceiling_bracket` are the content. Small, buildable, and it
-   would make the A2 gap constructive rather than observed. *Derived* — every piece
-   exists.
-
-2. **Read the free-energy CMC paper before repeating the A2-has-zero-arrivals
-   claim outside the eleven-paper scope.** The in-module note already restricts it;
+1. Write the two missing `PHASE_NARRATIVES` entries (10 "Participatory
+   Capstones", 11 "Sheaf Cohomology") so the new band headers open a
+   narrative like the other ten.
+2. Decide whether the 5 future-theorem category labels become
+   `status:"planned"` nodes (one design decision; would make the Deps
+   overlay draw them dashed instead of dropping them).
+3. The 34 text-only PLAIN entries flagged by the narrative audit's advisory
+   ramp (352/352 have analogies; 318 have theme-aware SVGs) are a
+   hand-authoring vein for future housekeeping iterations.
 - …(truncated — see latest journal)

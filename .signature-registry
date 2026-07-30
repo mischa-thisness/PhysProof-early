@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T09:26:32.283668",
+  "generated": "2026-07-30T10:22:22.124380",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2979,7 +2979,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 135,
+      "line": 136,
       "name": "bddPosPartSet",
       "kind": "def",
       "signature": "def bddPosPartSet (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : Set \u211d := { y | \u2203 g : C(K, \u211d), (\u2200 x, 0 \u2264 g x) \u2227 (\u2200 x, g x \u2264 f x) \u2227 \u03c6 g = y } /",
@@ -2987,7 +2987,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet_zero_mem": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 141,
+      "line": 142,
       "name": "bddPosPartSet_zero_mem",
       "kind": "lemma",
       "signature": "lemma bddPosPartSet_zero_mem (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) (hf : \u2200 x, 0 \u2264 f x) : (0 : \u211d) \u2208 bddPosPartSet \u03c6 f",
@@ -2995,7 +2995,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet_nonempty": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 151,
+      "line": 152,
       "name": "bddPosPartSet_nonempty",
       "kind": "lemma",
       "signature": "lemma bddPosPartSet_nonempty (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) (hf : \u2200 x, 0 \u2264 f x) : (bddPosPartSet \u03c6 f).Nonempty",
@@ -3003,7 +3003,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet_bddAbove": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 160,
+      "line": 161,
       "name": "bddPosPartSet_bddAbove",
       "kind": "lemma",
       "signature": "lemma bddPosPartSet_bddAbove (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) (hf : \u2200 x, 0 \u2264 f x) : BddAbove (bddPosPartSet \u03c6 f)",
@@ -3011,7 +3011,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 188,
+      "line": 189,
       "name": "bddPosPart",
       "kind": "def",
       "signature": "noncomputable def bddPosPart (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : \u211d := sSup (bddPosPartSet \u03c6 f) /",
@@ -3019,7 +3019,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 194,
+      "line": 195,
       "name": "bddPosPart_nonneg",
       "kind": "lemma",
       "signature": "lemma bddPosPart_nonneg (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) (hf : \u2200 x, 0 \u2264 f x) : 0 \u2264 bddPosPart \u03c6 f",
@@ -3027,7 +3027,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_le_opNorm_mul_norm": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 202,
+      "line": 203,
       "name": "bddPosPart_le_opNorm_mul_norm",
       "kind": "lemma",
       "signature": "lemma bddPosPart_le_opNorm_mul_norm (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) (hf : \u2200 x, 0 \u2264 f x) : bddPosPart \u03c6 f \u2264 \u2016\u03c6\u2016 * \u2016f\u2016",
@@ -3035,7 +3035,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_mono": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 229,
+      "line": 230,
       "name": "bddPosPart_mono",
       "kind": "lemma",
       "signature": "lemma bddPosPart_mono (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f g : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) (hfg : \u2200 x, f x \u2264 g x) : bddPosPart \u03c6 f \u2264 bddPosPart \u03c6 g",
@@ -3043,7 +3043,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_smul_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 250,
+      "line": 251,
       "name": "bddPosPart_smul_nonneg",
       "kind": "lemma",
       "signature": "lemma bddPosPart_smul_nonneg (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) {c : \u211d} (hc : 0 \u2264 c) (hf : \u2200 x, 0 \u2264 f x) : bddPosPart \u03c6 (c \u2022 f) = c * bddPosPart \u03c6 f",
@@ -3051,7 +3051,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_superadditive": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 326,
+      "line": 327,
       "name": "bddPosPart_superadditive",
       "kind": "lemma",
       "signature": "lemma bddPosPart_superadditive (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f g : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) (hg : \u2200 x, 0 \u2264 g x) : bddPosPart \u03c6 f + bddPosPart \u03c6 g \u2264 bddPosPart \u03c6 (f + g)",
@@ -3059,7 +3059,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_subadditive": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 371,
+      "line": 372,
       "name": "bddPosPart_subadditive",
       "kind": "lemma",
       "signature": "lemma bddPosPart_subadditive (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f g : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) (hg : \u2200 x, 0 \u2264 g x) : bddPosPart \u03c6 (f + g) \u2264 bddPosPart \u03c6 f + bddPosPart \u03c6 g",
@@ -3067,7 +3067,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_add": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 429,
+      "line": 430,
       "name": "bddPosPart_add",
       "kind": "lemma",
       "signature": "lemma bddPosPart_add (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f g : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) (hg : \u2200 x, 0 \u2264 g x) : bddPosPart \u03c6 (f + g) = bddPosPart \u03c6 f + bddPosPart \u03c6 g",
@@ -3075,7 +3075,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_decomp_well_defined": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 445,
+      "line": 446,
       "name": "bddPosPart_decomp_well_defined",
       "kind": "lemma",
       "signature": "lemma bddPosPart_decomp_well_defined (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f\u2081 f\u2082 g\u2081 g\u2082 : C(K, \u211d)} (hf\u2081 : \u2200 x, 0 \u2264 f\u2081 x) (hf\u2082 : \u2200 x, 0 \u2264 f\u2082 x) (hg\u2081 : \u2200 x, 0 \u2264 g\u2081 x) (hg\u2082 : \u2200 x, 0 \u2264 g\u2082 x) (hfg : f\u2081 - f\u2082 = g\u2081 - g\u2082) : bddPosPart \u03c6 f\u2081 - bddPosPart \u03c6 f\u2082 = bddPosPart \u03c6 g\u2081 - bddPosPart \u03c6 g\u2082",
@@ -3083,7 +3083,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 477,
+      "line": 478,
       "name": "posPart",
       "kind": "def",
       "signature": "noncomputable def posPart (f : C(K, \u211d)) : C(K, \u211d) := f \u2294 0 /",
@@ -3091,7 +3091,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 481,
+      "line": 482,
       "name": "negPart",
       "kind": "def",
       "signature": "noncomputable def negPart (f : C(K, \u211d)) : C(K, \u211d) := (-f) \u2294 0 /",
@@ -3099,7 +3099,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_apply": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 484,
+      "line": 485,
       "name": "posPart_apply",
       "kind": "lemma",
       "signature": "lemma posPart_apply (f : C(K, \u211d)) (x : K) : (posPart f) x = f x \u2294 0 := rfl /",
@@ -3107,7 +3107,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart_apply": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 487,
+      "line": 488,
       "name": "negPart_apply",
       "kind": "lemma",
       "signature": "lemma negPart_apply (f : C(K, \u211d)) (x : K) : (negPart f) x = (-f x) \u2294 0 := rfl /",
@@ -3115,7 +3115,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 490,
+      "line": 491,
       "name": "posPart_nonneg",
       "kind": "lemma",
       "signature": "lemma posPart_nonneg (f : C(K, \u211d)) (x : K) : 0 \u2264 (posPart f) x := by rw [posPart_apply] exact le_sup_right /",
@@ -3123,7 +3123,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 495,
+      "line": 496,
       "name": "negPart_nonneg",
       "kind": "lemma",
       "signature": "lemma negPart_nonneg (f : C(K, \u211d)) (x : K) : 0 \u2264 (negPart f) x := by rw [negPart_apply] exact le_sup_right /",
@@ -3131,7 +3131,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_sub_negPart": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 504,
+      "line": 505,
       "name": "posPart_sub_negPart",
       "kind": "lemma",
       "signature": "lemma posPart_sub_negPart (f : C(K, \u211d)) : posPart f - negPart f = f := by ext x change (posPart f) x - (negPart f) x = f x rw [posPart_apply, negPart_apply] by_cases h : 0 \u2264 f x \u00b7",
@@ -3139,7 +3139,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_neg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 521,
+      "line": 522,
       "name": "posPart_neg",
       "kind": "lemma",
       "signature": "lemma posPart_neg (f : C(K, \u211d)) : posPart (-f) = negPart f := rfl /",
@@ -3147,7 +3147,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart_neg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 525,
+      "line": 526,
       "name": "negPart_neg",
       "kind": "lemma",
       "signature": "lemma negPart_neg (f : C(K, \u211d)) : negPart (-f) = posPart f := by ext x change (- (-f)) x \u2294 0 = f x \u2294 0 rw [neg_neg] /",
@@ -3155,7 +3155,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_smul_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 543,
+      "line": 544,
       "name": "posPart_smul_nonneg",
       "kind": "lemma",
       "signature": "lemma posPart_smul_nonneg {c : \u211d} (hc : 0 \u2264 c) (f : C(K, \u211d)) : posPart (c \u2022 f) = c \u2022 posPart f",
@@ -3163,7 +3163,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart_smul_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 553,
+      "line": 554,
       "name": "negPart_smul_nonneg",
       "kind": "lemma",
       "signature": "lemma negPart_smul_nonneg {c : \u211d} (hc : 0 \u2264 c) (f : C(K, \u211d)) : negPart (c \u2022 f) = c \u2022 negPart f",
@@ -3171,7 +3171,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExt": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 574,
+      "line": 575,
       "name": "bddPosPartExt",
       "kind": "def",
       "signature": "noncomputable def bddPosPartExt (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : \u211d",
@@ -3179,7 +3179,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExt_add": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 589,
+      "line": 590,
       "name": "bddPosPartExt_add",
       "kind": "lemma",
       "signature": "lemma bddPosPartExt_add (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f g : C(K, \u211d)) : bddPosPartExt \u03c6 (f + g) = bddPosPartExt \u03c6 f + bddPosPartExt \u03c6 g",
@@ -3187,7 +3187,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExt_smul": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 637,
+      "line": 638,
       "name": "bddPosPartExt_smul",
       "kind": "lemma",
       "signature": "lemma bddPosPartExt_smul (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (c : \u211d) (f : C(K, \u211d)) : bddPosPartExt \u03c6 (c \u2022 f) = c * bddPosPartExt \u03c6 f",
@@ -3195,7 +3195,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_norm_le": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 676,
+      "line": 677,
       "name": "posPart_norm_le",
       "kind": "lemma",
       "signature": "lemma posPart_norm_le (f : C(K, \u211d)) : \u2016posPart f\u2016 \u2264 \u2016f\u2016 := by refine (ContinuousMap.norm_le _ (norm_nonneg _)).mpr ?_ intro x have h_le_abs : (posPart f) x \u2264 |f x|",
@@ -3203,7 +3203,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart_norm_le": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 696,
+      "line": 697,
       "name": "negPart_norm_le",
       "kind": "lemma",
       "signature": "lemma negPart_norm_le (f : C(K, \u211d)) : \u2016negPart f\u2016 \u2264 \u2016f\u2016 := by refine (ContinuousMap.norm_le _ (norm_nonneg _)).mpr ?_ intro x have h_le_abs : (negPart f) x \u2264 |f x|",
@@ -3211,7 +3211,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExt_abs_le": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 727,
+      "line": 728,
       "name": "bddPosPartExt_abs_le",
       "kind": "lemma",
       "signature": "lemma bddPosPartExt_abs_le (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : |bddPosPartExt \u03c6 f| \u2264 2 * \u2016\u03c6\u2016 * \u2016f\u2016",
@@ -3219,7 +3219,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtL": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 748,
+      "line": 749,
       "name": "bddPosPartExtL",
       "kind": "def",
       "signature": "noncomputable def bddPosPartExtL (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C(K, \u211d) \u2192\u2097[\u211d] \u211d where toFun",
@@ -3227,7 +3227,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtCLM": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 765,
+      "line": 766,
       "name": "bddPosPartExtCLM",
       "kind": "def",
       "signature": "noncomputable def bddPosPartExtCLM (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C(K, \u211d) \u2192L[\u211d] \u211d",
@@ -3235,7 +3235,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtCLM_apply": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 775,
+      "line": 776,
       "name": "bddPosPartExtCLM_apply",
       "kind": "lemma",
       "signature": "@[simp] lemma bddPosPartExtCLM_apply (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : (bddPosPartExtCLM \u03c6) f = bddPosPartExt \u03c6 f",
@@ -3243,7 +3243,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::posPart_of_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 780,
+      "line": 781,
       "name": "posPart_of_nonneg",
       "kind": "lemma",
       "signature": "lemma posPart_of_nonneg {f : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) : posPart f = f",
@@ -3251,7 +3251,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::negPart_of_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 786,
+      "line": 787,
       "name": "negPart_of_nonneg",
       "kind": "lemma",
       "signature": "lemma negPart_of_nonneg {f : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) : negPart f = 0",
@@ -3259,7 +3259,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPart_zero": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 799,
+      "line": 800,
       "name": "bddPosPart_zero",
       "kind": "lemma",
       "signature": "lemma bddPosPart_zero (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : bddPosPart \u03c6 (0 : C(K, \u211d)) = 0",
@@ -3267,7 +3267,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtCLM_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 822,
+      "line": 823,
       "name": "bddPosPartExtCLM_nonneg",
       "kind": "lemma",
       "signature": "lemma bddPosPartExtCLM_nonneg (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) : 0 \u2264 bddPosPartExtCLM \u03c6 f",
@@ -3275,7 +3275,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtCLM_mono": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 839,
+      "line": 840,
       "name": "bddPosPartExtCLM_mono",
       "kind": "lemma",
       "signature": "lemma bddPosPartExtCLM_mono (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f g : C(K, \u211d)} (hfg : \u2200 x, f x \u2264 g x) : bddPosPartExtCLM \u03c6 f \u2264 bddPosPartExtCLM \u03c6 g",
@@ -3283,7 +3283,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::phi_mem_bddPosPartSet": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 855,
+      "line": 856,
       "name": "phi_mem_bddPosPartSet",
       "kind": "lemma",
       "signature": "lemma phi_mem_bddPosPartSet (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) : \u03c6 f \u2208 bddPosPartSet \u03c6 f",
@@ -3291,7 +3291,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::phi_le_bddPosPart": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 863,
+      "line": 864,
       "name": "phi_le_bddPosPart",
       "kind": "lemma",
       "signature": "lemma phi_le_bddPosPart (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) : \u03c6 f \u2264 bddPosPart \u03c6 f",
@@ -3299,7 +3299,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddNegPartExtCLM": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 873,
+      "line": 874,
       "name": "bddNegPartExtCLM",
       "kind": "def",
       "signature": "noncomputable def bddNegPartExtCLM (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C(K, \u211d) \u2192L[\u211d] \u211d",
@@ -3307,7 +3307,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 879,
+      "line": 880,
       "name": "phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM",
       "kind": "lemma",
       "signature": "lemma phi_eq_bddPosPartExtCLM_sub_bddNegPartExtCLM (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : \u03c6 = bddPosPartExtCLM \u03c6 - bddNegPartExtCLM \u03c6",
@@ -3315,7 +3315,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddNegPartExtCLM_nonneg": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 893,
+      "line": 894,
       "name": "bddNegPartExtCLM_nonneg",
       "kind": "lemma",
       "signature": "lemma bddNegPartExtCLM_nonneg (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f : C(K, \u211d)} (hf : \u2200 x, 0 \u2264 f x) : 0 \u2264 bddNegPartExtCLM \u03c6 f",
@@ -3323,7 +3323,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::zero_le_iff_pointwise": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 912,
+      "line": 913,
       "name": "zero_le_iff_pointwise",
       "kind": "lemma",
       "signature": "private lemma zero_le_iff_pointwise (f : C(K, \u211d)) : 0 \u2264 f \u2194 \u2200 x, 0 \u2264 f x",
@@ -3331,7 +3331,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtPLM": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 921,
+      "line": 922,
       "name": "bddPosPartExtPLM",
       "kind": "def",
       "signature": "noncomputable def bddPosPartExtPLM (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C(K, \u211d) \u2192\u209a[\u211d] \u211d",
@@ -3339,7 +3339,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtPLM_apply": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 930,
+      "line": 931,
       "name": "bddPosPartExtPLM_apply",
       "kind": "lemma",
       "signature": "@[simp] lemma bddPosPartExtPLM_apply (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : (bddPosPartExtPLM \u03c6) f = bddPosPartExt \u03c6 f",
@@ -3347,7 +3347,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddNegPartExtCLM_mono": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 940,
+      "line": 941,
       "name": "bddNegPartExtCLM_mono",
       "kind": "lemma",
       "signature": "lemma bddNegPartExtCLM_mono (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) {f g : C(K, \u211d)} (hfg : \u2200 x, f x \u2264 g x) : bddNegPartExtCLM \u03c6 f \u2264 bddNegPartExtCLM \u03c6 g",
@@ -3355,7 +3355,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddNegPartExtPLM": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 956,
+      "line": 957,
       "name": "bddNegPartExtPLM",
       "kind": "def",
       "signature": "noncomputable def bddNegPartExtPLM (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C(K, \u211d) \u2192\u209a[\u211d] \u211d",
@@ -3363,7 +3363,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartExtPLMcs": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 977,
+      "line": 978,
       "name": "bddPosPartExtPLMcs",
       "kind": "def",
       "signature": "noncomputable def bddPosPartExtPLMcs (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C_c(K, \u211d) \u2192\u209a[\u211d] \u211d where toFun f",
@@ -3371,7 +3371,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddNegPartExtPLMcs": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1003,
+      "line": 1004,
       "name": "bddNegPartExtPLMcs",
       "kind": "def",
       "signature": "noncomputable def bddNegPartExtPLMcs (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : C_c(K, \u211d) \u2192\u209a[\u211d] \u211d where toFun f",
@@ -3379,7 +3379,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszPosMeasure": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1036,
+      "line": 1037,
       "name": "signedRieszPosMeasure",
       "kind": "def",
       "signature": "noncomputable def signedRieszPosMeasure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : MeasureTheory.Measure K",
@@ -3387,7 +3387,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszNegMeasure": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1042,
+      "line": 1043,
       "name": "signedRieszNegMeasure",
       "kind": "def",
       "signature": "noncomputable def signedRieszNegMeasure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : MeasureTheory.Measure K",
@@ -3395,7 +3395,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszPosMeasure_isFiniteMeasure": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1049,
+      "line": 1050,
       "name": "signedRieszPosMeasure_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance signedRieszPosMeasure_isFiniteMeasure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : IsFiniteMeasure (signedRieszPosMeasure \u03c6)",
@@ -3403,7 +3403,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszNegMeasure_isFiniteMeasure": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1056,
+      "line": 1057,
       "name": "signedRieszNegMeasure_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance signedRieszNegMeasure_isFiniteMeasure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : IsFiniteMeasure (signedRieszNegMeasure \u03c6)",
@@ -3411,7 +3411,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszMeasure": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1067,
+      "line": 1068,
       "name": "signedRieszMeasure",
       "kind": "def",
       "signature": "noncomputable def signedRieszMeasure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : SignedMeasure K",
@@ -3419,7 +3419,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszPosMeasure_integral": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1080,
+      "line": 1081,
       "name": "signedRieszPosMeasure_integral",
       "kind": "lemma",
       "signature": "lemma signedRieszPosMeasure_integral (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : \u222b x, f x \u2202(signedRieszPosMeasure \u03c6) = bddPosPartExt \u03c6 f",
@@ -3427,7 +3427,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signedRieszNegMeasure_integral": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1094,
+      "line": 1095,
       "name": "signedRieszNegMeasure_integral",
       "kind": "lemma",
       "signature": "lemma signedRieszNegMeasure_integral (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : \u222b x, f x \u2202(signedRieszNegMeasure \u03c6) = bddNegPartExtCLM \u03c6 f",
@@ -3435,7 +3435,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::integral_sub_measure_swap": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1127,
+      "line": 1128,
       "name": "integral_sub_measure_swap",
       "kind": "lemma",
       "signature": "private lemma integral_sub_measure_swap {\u03b1 : Type*} [MeasurableSpace \u03b1] {\u03bc \u03bd : Measure \u03b1} [IsFiniteMeasure \u03bc] [IsFiniteMeasure \u03bd] {f : \u03b1 \u2192 \u211d} (h\u03bc : Integrable f \u03bc) (h\u03bd : Integrable f \u03bd) : \u222b x, f x \u2202(\u03bc - \u03bd) - \u222b x, f x \u2202(\u03bd - \u03bc) = \u222b x, f x \u2202\u03bc - \u222b x, f x \u2202\u03bd",
@@ -3443,7 +3443,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signed_riesz_representation_exists": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1161,
+      "line": 1162,
       "name": "signed_riesz_representation_exists",
       "kind": "theorem",
       "signature": "theorem signed_riesz_representation_exists (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (f : C(K, \u211d)) : \u03c6 f = \u222b x, f x \u2202((signedRieszMeasure \u03c6).toJordanDecomposition.posPart) - \u222b x, f x \u2202((signedRieszMeasure \u03c6).toJordanDecomposition.negPart)",
@@ -3451,7 +3451,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signed_riesz_representation": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1207,
+      "line": 1208,
       "name": "signed_riesz_representation",
       "kind": "theorem",
       "signature": "theorem signed_riesz_representation [TopologicalSpace.PseudoMetrizableSpace K] (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) : \u2203! \u03bc : SignedMeasure K, \u2200 f : C(K, \u211d), \u03c6 f = \u222b x, f x \u2202(\u03bc.toJordanDecomposition.posPart) - \u222b x, f x \u2202(\u03bc.toJordanDecomposition.negPart)",
@@ -3459,7 +3459,7 @@
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::signed_riesz_nonzero_measure": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1304,
+      "line": 1305,
       "name": "signed_riesz_nonzero_measure",
       "kind": "theorem",
       "signature": "theorem signed_riesz_nonzero_measure (\u03c6 : C(K, \u211d) \u2192L[\u211d] \u211d) (h\u03c6 : \u03c6 \u2260 0) : \u2203 \u03bc : SignedMeasure K, \u03bc \u2260 0 \u2227 \u2200 f : C(K, \u211d), \u03c6 f = \u222b x, f x \u2202(\u03bc.toJordanDecomposition.posPart) - \u222b x, f x \u2202(\u03bc.toJordanDecomposition.negPart)",
@@ -15299,7 +15299,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean::memLp_smul_of_mem_adjoint_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 148,
+      "line": 149,
       "name": "memLp_smul_of_mem_adjoint_domain",
       "kind": "theorem",
       "signature": "theorem memLp_smul_of_mem_adjoint_domain {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (g : Lp \u2102 2 \u03bc) (hg : g \u2208 (unbdMulOp (\u03bc",
@@ -15307,7 +15307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean::unbdMulOp_adjoint_le_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 250,
+      "line": 251,
       "name": "unbdMulOp_adjoint_le_conj",
       "kind": "theorem",
       "signature": "theorem unbdMulOp_adjoint_le_conj {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulOp (\u03bc",
@@ -15315,7 +15315,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean::unbdMulOp_adjoint_eq_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 269,
+      "line": 270,
       "name": "unbdMulOp_adjoint_eq_conj",
       "kind": "theorem",
       "signature": "theorem unbdMulOp_adjoint_eq_conj {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulOp (\u03bc",
@@ -15323,7 +15323,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean::unbdMulOp_congr": {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 275,
+      "line": 276,
       "name": "unbdMulOp_congr",
       "kind": "theorem",
       "signature": "theorem unbdMulOp_congr {\u03c6 \u03c8 : \u03b1 \u2192 \u2102} (h : \u03c6 =\u1d50[\u03bc] \u03c8) : unbdMulOp (\u03bc",
@@ -15331,7 +15331,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean::unbdMulOp_conj_eq_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 286,
+      "line": 287,
       "name": "unbdMulOp_conj_eq_self",
       "kind": "theorem",
       "signature": "theorem unbdMulOp_conj_eq_self {\u03c6 : \u03b1 \u2192 \u2102} (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : unbdMulOp (\u03bc",
@@ -15339,7 +15339,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean::unbdMulOp_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 295,
+      "line": 296,
       "name": "unbdMulOp_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem unbdMulOp_isSelfAdjoint {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : IsSelfAdjoint (unbdMulOp (\u03bc",

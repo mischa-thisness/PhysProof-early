@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:43:55.378558",
+  "generated": "2026-07-30T09:26:31.857664",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -16,7 +16,7 @@
     "ready": 7,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 20,
+    "permanent": 26,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -80,9 +80,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 18,
+        "open": 24,
         "done": 13,
-        "open_tokens": 18,
+        "open_tokens": 24,
         "done_tokens": 13
       },
       "11": {
@@ -3012,7 +3012,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 262,
+      "line": 268,
       "name": "theorem clebschGordanDecomp",
       "kind": "theorem",
       "decl_name": "clebschGordanDecomp",
@@ -3050,7 +3050,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 370,
+      "line": 376,
       "name": "theorem clebschGordanDecomp_unconditional",
       "kind": "theorem",
       "decl_name": "clebschGordanDecomp_unconditional",
@@ -9622,7 +9622,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 304,
+      "line": 316,
       "missing_typeclasses": [],
       "name": "theorem K_not_computable",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -9670,7 +9670,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] CanSimulate + mutual simulation",
-      "line": 391,
+      "line": 403,
       "missing_typeclasses": [],
       "name": "theorem invariance_theorem",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -9917,6 +9917,135 @@
       "tags": [
         "honest-open-gap",
         "aware-sun",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 493,
+      "name": "theorem smm_convergence_unexhibited",
+      "kind": "theorem",
+      "decl_name": "smm_convergence_unexhibited",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "cmc_cognitive_cycle",
+        "common_model_graph",
+        "holographic_memory"
+      ],
+      "blocks": [
+        "cognitive_architecture_test",
+        "common_model_compiled"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-07-29T20:22:47.256150",
+      "last_attempt_notes": "PERMANENT by design. Published verbatim admission from the Common Model of Cognition Bulletin corpus; see the theorem docstring for the quotation, the named missing work, and the CANDOR disclosure that the literal Prop closes with uninterpreted stand-ins. The sorry is the marker of the admission. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "common-model",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 519,
+      "name": "theorem boxological_alignment_not_verification",
+      "kind": "theorem",
+      "decl_name": "boxological_alignment_not_verification",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "cmc_cognitive_cycle",
+        "common_model_graph",
+        "holographic_memory"
+      ],
+      "blocks": [
+        "cognitive_architecture_test",
+        "common_model_compiled"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-07-29T20:22:47.329951",
+      "last_attempt_notes": "PERMANENT by design. Published verbatim admission from the Common Model of Cognition Bulletin corpus; see the theorem docstring for the quotation, the named missing work, and the CANDOR disclosure that the literal Prop closes with uninterpreted stand-ins. The sorry is the marker of the admission. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "common-model",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 552,
+      "name": "theorem exogenous_parameters_unpriced",
+      "kind": "theorem",
+      "decl_name": "exogenous_parameters_unpriced",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "cmc_cognitive_cycle",
+        "common_model_graph",
+        "holographic_memory"
+      ],
+      "blocks": [
+        "cognitive_architecture_test",
+        "common_model_compiled"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-07-29T20:22:47.402971",
+      "last_attempt_notes": "PERMANENT by design. Published verbatim admission from the Common Model of Cognition Bulletin corpus; see the theorem docstring for the quotation, the named missing work, and the CANDOR disclosure that the literal Prop closes with uninterpreted stand-ins. The sorry is the marker of the admission. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "common-model",
         "paper-admission",
         "permanent-by-design"
       ],
@@ -13017,7 +13146,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] parser roundtrip proved by `native_decide`",
-      "line": 593,
+      "line": 600,
       "missing_typeclasses": [],
       "name": "theorem parse_bitmap",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -14324,7 +14453,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "line": 669,
+      "line": 691,
       "name": "theorem jlens_true_workspace_gap",
       "kind": "theorem",
       "decl_name": "jlens_true_workspace_gap",
@@ -14362,7 +14491,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "line": 705,
+      "line": 727,
       "name": "theorem workspace_monitoring_sufficiency_gap",
       "kind": "theorem",
       "decl_name": "workspace_monitoring_sufficiency_gap",
@@ -14503,6 +14632,123 @@
         "in-verse-elephant-\u00a78",
         "paper-admission",
         "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "line": 552,
+      "name": "theorem single_channel_report_independence_gap",
+      "kind": "theorem",
+      "decl_name": "single_channel_report_independence_gap",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is The Executable Alphabet (language-of-thought) paper admission; removing it without a corresponding paper revision would falsify the framework. CANDOR: the literal Prop is provable with the degenerate witness named in the in-module docstring.",
+      "reference": "Kean et al., PNAS 123(28) e2520095123 (2026); Papers/language-of-thought/",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_alphabet_relativity",
+        "awareness_core",
+        "language_of_thought_test"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "line": 594,
+      "name": "theorem lot_positive_format_open",
+      "kind": "theorem",
+      "decl_name": "lot_positive_format_open",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is The Executable Alphabet (language-of-thought) paper admission; removing it without a corresponding paper revision would falsify the framework. CANDOR: the literal Prop is provable with the degenerate witness named in the in-module docstring.",
+      "reference": "Kean et al., PNAS 123(28) e2520095123 (2026); Papers/language-of-thought/",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_alphabet_relativity",
+        "awareness_core",
+        "language_of_thought_test"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "line": 626,
+      "name": "theorem language_as_compression_tool_uncompared",
+      "kind": "theorem",
+      "decl_name": "language_as_compression_tool_uncompared",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is The Executable Alphabet (language-of-thought) paper admission; removing it without a corresponding paper revision would falsify the framework. CANDOR: the literal Prop is provable with the degenerate witness named in the in-module docstring.",
+      "reference": "Kean et al., PNAS 123(28) e2520095123 (2026); Papers/language-of-thought/",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_alphabet_relativity",
+        "awareness_core",
+        "language_of_thought_test"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -18494,7 +18740,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] FILE SORRY-FREE",
-      "line": 348,
+      "line": 355,
       "missing_typeclasses": [],
       "name": "theorem sections_equiv_equivariant_maps",
       "reference": "[Kobayashi-Nomizu Vol. I, \u00a7I.5](https://doi.org/10.1002/9781118165584)",
@@ -18539,7 +18785,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 396,
+      "line": 403,
       "missing_typeclasses": [],
       "name": "def AdjointBundle",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -18584,7 +18830,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 430,
+      "line": 437,
       "missing_typeclasses": [],
       "name": "def CovariantDerivativeAssoc",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18629,7 +18875,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 465,
+      "line": 472,
       "missing_typeclasses": [],
       "name": "def FrameBundle",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -22648,7 +22894,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 362,
+      "line": 369,
       "name": "theorem anomaly_cancels_spin10_spinor",
       "kind": "theorem",
       "decl_name": "anomaly_cancels_spin10_spinor",
@@ -29484,7 +29730,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T18:28:27.151435",
       "last_attempt_notes": "",
-      "line": 1529,
+      "line": 1539,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -29518,7 +29764,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062710",
       "last_attempt_notes": "",
-      "line": 1534,
+      "line": 1544,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -29534,7 +29780,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2196,
+      "line": 2206,
       "name": "def fermionSectorCore",
       "kind": "def",
       "decl_name": "fermionSectorCore",
@@ -29577,74 +29823,6 @@
       "provenance": "present"
     },
     {
-      "attempts": 0,
-      "blocked_by": [],
-      "blocks": [
-        "digital_physics",
-        "free_field"
-      ],
-      "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
-      "description": "Norm on the n-particle fermionic space, induced from h.",
-      "difficulty": "hard",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "is_axiom_candidate": false,
-      "kind": "instance",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T17:39:30.062722",
-      "last_attempt_notes": "",
-      "line": 2309,
-      "missing_typeclasses": [],
-      "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
-      "reference": "Reed & Simon Vol. II, Ch. X.7",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Inner product \u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9) gives a norm.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [],
-      "blocks": [
-        "digital_physics",
-        "free_field"
-      ],
-      "decl_name": "FermionNParticleSpace.instInnerProductSpace",
-      "description": "Inner product on the n-particle fermionic space.",
-      "difficulty": "hard",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "is_axiom_candidate": false,
-      "kind": "instance",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T17:39:30.062732",
-      "last_attempt_notes": "",
-      "line": 2314,
-      "missing_typeclasses": [],
-      "name": "instance FermionNParticleSpace.instInnerProductSpace",
-      "reference": "Reed & Simon Vol. II, Ch. X.7",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "\u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9), verify axioms on submodule.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 2316,
       "name": "instance FermionNParticleSpaceAlg.instCompleteSpace",
@@ -29679,8 +29857,76 @@
       "provenance": "vanished"
     },
     {
+      "attempts": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
+      "description": "Norm on the n-particle fermionic space, induced from h.",
+      "difficulty": "hard",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "is_axiom_candidate": false,
+      "kind": "instance",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T17:39:30.062722",
+      "last_attempt_notes": "",
       "line": 2319,
+      "missing_typeclasses": [],
+      "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
+      "reference": "Reed & Simon Vol. II, Ch. X.7",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Inner product \u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9) gives a norm.",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "attempts": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "decl_name": "FermionNParticleSpace.instInnerProductSpace",
+      "description": "Inner product on the n-particle fermionic space.",
+      "difficulty": "hard",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "is_axiom_candidate": false,
+      "kind": "instance",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T17:39:30.062732",
+      "last_attempt_notes": "",
+      "line": 2324,
+      "missing_typeclasses": [],
+      "name": "instance FermionNParticleSpace.instInnerProductSpace",
+      "reference": "Reed & Simon Vol. II, Ch. X.7",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "\u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9), verify axioms on submodule.",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2329,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -29736,7 +29982,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681734",
       "last_attempt_notes": "",
-      "line": 2351,
+      "line": 2361,
       "missing_typeclasses": [],
       "name": "opaque BoseFockSpace",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -29770,7 +30016,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177008",
       "last_attempt_notes": "",
-      "line": 2367,
+      "line": 2377,
       "missing_typeclasses": [],
       "name": "instance instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -29804,7 +30050,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177035",
       "last_attempt_notes": "",
-      "line": 2384,
+      "line": 2394,
       "missing_typeclasses": [],
       "name": "instance instCompleteSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -29838,7 +30084,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342145",
       "last_attempt_notes": "",
-      "line": 2408,
+      "line": 2418,
       "missing_typeclasses": [],
       "name": "def vacuum",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -29882,7 +30128,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] Nat.rec sector infrastructure",
-      "line": 2438,
+      "line": 2448,
       "missing_typeclasses": [],
       "name": "theorem vacuum_norm",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -29916,7 +30162,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177065",
       "last_attempt_notes": "",
-      "line": 2553,
+      "line": 2563,
       "missing_typeclasses": [],
       "name": "def creationComponent",
       "reference": "",
@@ -29960,7 +30206,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 2669,
+      "line": 2679,
       "missing_typeclasses": [],
       "name": "lemma annihilationOnPiTensor_respects",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -29994,7 +30240,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.497068",
       "last_attempt_notes": "",
-      "line": 2746,
+      "line": 2756,
       "missing_typeclasses": [],
       "name": "def annihilationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30010,7 +30256,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2980,
+      "line": 2990,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -30109,7 +30355,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 4423,
+      "line": 4433,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30143,7 +30389,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 4453,
+      "line": 4463,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30159,7 +30405,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4679,
+      "line": 4689,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -30197,7 +30443,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5155,
+      "line": 5165,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -30270,7 +30516,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 5283,
+      "line": 5293,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -30314,7 +30560,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 5305,
+      "line": 5315,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30358,7 +30604,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 5329,
+      "line": 5339,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -30374,7 +30620,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 7018,
+      "line": 7028,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -30448,7 +30694,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 7097,
+      "line": 7107,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -41616,6 +41862,55 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+      "id": "awareness_alphabet_relativity",
+      "label": "A1 alphabet-relativity \u2014 execution, not expression",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "awareness_rich_witness"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "A1 alphabetization-closure carries an undeclared parameter \u2014 the alphabet is a FIELD of PhysicalAwareSystem, so IsAware is alphabet-relative. This module settles which half of an alphabet does the work. Two theorems, opposite signs. (i) INVARIANCE: closure is preserved and reflected by any faithful relabelling of the symbol set (closure_iff_pushforward) \u2014 a change of notation is free. (ii) NON-DETERMINATION: closure is NOT fixed by the encoder, the target, or the substrate \u2014 two systems agreeing on P, A, enc, f, classifier and benchmark, differing ONLY in the interpreter, split on IsAware (isAware_not_determined_by_expressive_data). A1 is a claim about what the interpreter can EXECUTE, not about what the encoder can EXPRESS.",
+      "relevance": "The formal half of the Kean et al. 2026 (PNAS) reading. Malik-Moraleda et al. 2025 characterise the human language network precisely by EXPRESSIVE power (conlangs \u2014 Esperanto, Klingon, Na'vi, High Valyrian, Dothraki \u2014 all recruit it), and Kean et al. show it is not engaged by logical reasoning. Together with this module: expressibility does not determine closure, so closure does not live in the expressive faculty. Also bounds GlobalWorkspace.a1_report_medium_is_thought_medium, which reads A1 as report-medium = thought-medium for token-indexed architectures \u2014 humans are the counter-case.",
+      "diffRationale": "A pushforward construction along a symbol retraction, a simulation-transfer lemma, a two-directional relabelling invariance (iff), and a separating pair of PhysicalAwareSystems differing only in the interpreter, lifted to the A1Rich grade. Zero sorrys, zero axioms, no native_decide \u2014 fully pure-kernel.",
+      "ref": "H. Kean, A. Fung, P. Jaggers, J. Chen, J. S. Rule, Y. Benn, J. B. Tenenbaum, S. T. Piantadosi, R. A. Varley, E. Fedorenko, \"Evidence from formal logical reasoning reveals that the language of thought is not natural language\", PNAS 123(28) e2520095123 (2026); S. Malik-Moraleda et al., \"Constructed languages are processed by the same brain mechanisms as natural languages\", PNAS 122 e2313473122 (2025)",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+      "links": [
+        {
+          "title": "The Executable Alphabet, Compiled (paper)",
+          "url": "https://physproof.thisness.us/language-of-thought",
+          "type": "paper"
+        },
+        {
+          "title": "Kean et al., language of thought is not natural language (PNAS)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+          "type": "paper"
+        },
+        {
+          "title": "Malik-Moraleda et al., conlangs use the language network (PNAS)",
+          "url": "https://doi.org/10.1073/pnas.2313473122",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Language of thought hypothesis",
+          "url": "https://en.wikipedia.org/wiki/Language_of_thought_hypothesis",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
       "id": "awareness_core",
       "label": "AWARENESS \u2014 four-condition predicate",
@@ -42103,6 +42398,263 @@
         {
           "title": "Zuse 1982: The computing universe",
           "url": "https://doi.org/10.1007/BF02650187",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "id": "cmc_awareness_bridge",
+      "label": "CMC \u2194 AWARENESS bridge (A2 is the novel condition)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled"
+      ],
+      "blockedBy": [
+        "common_model_graph",
+        "cmc_cognitive_cycle",
+        "holographic_memory",
+        "awareness_core"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "What eleven Common Model of Cognition Bulletin papers do and do not say about the four AWARENESS conditions, and the one theorem that closes the gap they all leave open. The census finding is the headline: across the corpus, A1 alphabetization closure has four independent arrivals (one stated as a failure, one sharpened, one used to split five architectures, one satisfied by construction), A3 honest self-accounting has four, A4 empirical anchoring has five and is the field's own convention \u2014 and A2 thermodynamic grounding has ZERO. The literature prices cognition in time (Newell's bands, the 100 ms cycle), in item count (1 chunk per buffer, 3-5 reportable, 7 plus or minus 2) and in vector dimension, never in energy and never against a physical bound. The genuine theorem is the entry point that closes it: Stewart and Eliasmith's own three-way tension \u2014 finitely many neurons, continuous states carrying infinite information, continuous values at finite precision \u2014 resolves as compact plus positive precision implies a finite epsilon-net, hence finite information content, hence subject to Landauer and Bekenstein. Three permanent honest-gap sorrys carry published verbatim admissions, beside a one-line proof of the arithmetic datum whose freeness is the point.",
+      "relevance": "The AWARENESS paper's four conditions were written without reference to the cognitive-architecture consensus literature; reading that literature back against them is the strongest available external audit of whether the conditions are the right four. The verdict is mostly favourable and once uncomfortable: three of the four conditions are independently reinvented by working cognitive scientists, which is evidence they are not idiosyncratic, while A2 \u2014 the one condition with actual physics in it \u2014 is absent from the corpus, which makes it the condition that carries new content rather than the redundant one. The honest counterpart is that the corpus supplies A1 with a sharper argument than PhysProof had: Bello and Bringsjord's published case that self-relation and self-representation are inequivalent is exactly why A1 must ask for the stronger of the two.",
+      "diffRationale": "A census structure over the four conditions with per-condition arrival counts and verbatim citation strings, plus the zero-energy finding by decide (flagged tautology of construction \u2014 the content is the citations). finitePrecision_finite_net from Mathlib's finite_cover_balls_of_compact; coarser_precision_reuses_net by ball monotonicity; precisionBits finiteness. SelfRelated/SelfRepresenting predicates with a separating instance proving the A1 sharpening genuinely. Three permanent sorrys with CANDOR disclosures per the ChiangTest idiom, and arithmetic_datum_is_free as the deliberate contrast. Zero axioms; three permanent sorrys by design.",
+      "ref": "Bello & Bringsjord, \"Two Problems Afflicting the Search for a Standard Model of the Mind\", AAAI FS-17-05 296-301 (2017); Arora, West, Brook & Kelly, \"Why the Common Model of the Mind needs holographic a-priori categories\", CMCB 1(3) (2020); Stewart & Eliasmith, \"Continuous and Parallel: Challenges for a Standard Model of the Mind\", AAAI FS-17-05 466-469 (2017); Kralik et al., \"Metacognition for a Common Model of Cognition\", CMCB 1(3) 730-739 (2020); Larue et al., \"Emotion in the Common Model of Cognition\", CMCB 1(3) 740-746 (2020); Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2621",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Bello & Bringsjord, Two Problems Afflicting the Search (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2621",
+          "type": "paper"
+        },
+        {
+          "title": "Stewart & Eliasmith, Continuous and Parallel (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2656",
+          "type": "paper"
+        },
+        {
+          "title": "Arora et al., Holographic a-priori categories (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2699",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+      "id": "cmc_cognitive_cycle",
+      "label": "Cognitive cycle (Newell bands + the 20 Hz ceiling)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled",
+        "cmc_awareness_bridge"
+      ],
+      "blockedBy": [
+        "common_model_graph",
+        "proof_pipeline"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "Newell's twelve-level time-scale ladder (Unified Theories of Cognition 1990, Fig. 3-3) as a decidable structure, and the derived throughput consequence of the Common Model's own assumptions. Genuine theorems: the ladder is strictly increasing and each of the four bands spans exactly three orders of magnitude, eleven in total from 100 microseconds to 10^7 seconds; the Common Model's ~50 ms cognitive cycle sits STRICTLY between Newell's neural-circuit level (10 ms) and deliberate-act level (100 ms), which is the quantitative content of Redd and Younger's claim that the deliberate act sits one to two levels above the neural circuit; a Newell deliberate act is 2 cognitive cycles and a unit task 200. Then, by reusing the in-house series-parallel capacity algebra from Foundations/ProofEconomy: assumptions A3 (parallelism across and within modules) and A4 (serial action selection at ~50 ms) TOGETHER entail a hard 20 Hz ceiling on deliberate acts, invariant under arbitrary module parallelism, with an explicit Amdahl bound on what module acceleration can buy.",
+      "relevance": "The Common Model states its parallelism and its serial cognitive cycle as two separate assumptions and draws no consequence from their conjunction. The conjunction is a bottleneck, and a bottleneck has a theorem: adding modules, or making any module arbitrarily fast, cannot raise the rate of deliberate acts above the cycle rate. This is the same mathematics as the proof-economy pipeline \u2014 a serial stage downstream of a parallel supply \u2014 reused across domains, which is the point of having built it in-house.",
+      "diffRationale": "NewellLevel (12 constructors) with exponent and band functions; strict monotonicity and per-band span by decide over an explicit level list; the cycle-placement inequalities by norm_num on rationals; the throughput results by direct application of Net.saturation, Net.nonbottleneck_speedup_useless and Net.speedup_le_amdahl to a two-stage cmcNet. Cross-subtree import of Foundations/ProofEconomy/Pipeline is deliberate and documented. Zero sorrys, zero axioms.",
+      "ref": "Newell, Unified Theories of Cognition (Harvard UP, 1990), Fig. 3-3; Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 13-26 (2017), assumptions A3-A5; Redd & Younger, \"A Mathematical and Physical Base for A Standard Model of the Mind\", AAAI FS-17-05 431-436 (2017); Jackson, \"Thoughts on bands of action\", CMCB 1(3) 710-716 (2020); Amdahl (1967)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Jackson, Thoughts on bands of action (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612",
+          "type": "paper"
+        },
+        {
+          "title": "Redd & Younger, A Mathematical and Physical Base for a SMM (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+          "type": "paper"
+        },
+        {
+          "title": "Laird, Lebiere & Rosenbloom, A Standard Model of the Mind",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "type": "paper"
+        },
+        {
+          "title": "Amdahl's law",
+          "url": "https://en.wikipedia.org/wiki/Amdahl%27s_law",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+      "id": "common_model_graph",
+      "label": "Common Model of Cognition (hub theorems)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "cmc_cognitive_cycle",
+        "cmc_awareness_bridge",
+        "common_model_compiled"
+      ],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "The Common Model of Cognition (Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 2017) as a finite directed multigraph on five modules \u2014 perception, working memory, procedural memory, declarative long-term memory, action \u2014 together with the five competing connectivity hypotheses Steine-Hanson, Koh & Stocco tested against Human Connectome Project fMRI data (Modulatory / Direct / Mixed CMC, Hierarchical daisy chain, Star Procedural). Genuine theorems: working memory is a hub (incident to every link) and is the UNIQUE hub of all three CMC variants; no two peripheral modules link directly, so working memory is a mandatory two-step relay; a daisy chain on four or more distinct modules has NO hub, for every ordering, via a general two-disjoint-links lemma; the Star Procedural model has procedural memory as its hub and working memory not; hence the CMC is not isomorphic to either alternative, and the three CMC variants form a strict lattice (Modulatory and Direct incomparable, Mixed their join) which is exactly why Bayesian model selection penalizes Mixed.",
+      "relevance": "The 2017 consensus statement is prose \u2014 23 numbered assumptions in a table. Assumption B2 (\"global communication is provided by a short-term working memory across all cognitive, perceptual and motor modules\") is the load-bearing structural claim, and the hub theorems here are what B2 says once it is written down precisely. The payoff is that the alternatives the neuroimaging study compares against are provably different hypotheses rather than reparametrizations: the distinguishing invariant is which module is the hub, and that is decidable. Empirical anchoring (206 HCP participants, Bayesian exceedance probabilities) lives in Validation/CognitiveArchitectureTest.lean.",
+      "diffRationale": "Inductive CMCModule (5) with an explicit exhaustive module list; Architecture structure carrying a link list and a modulation list; the five concrete architectures transcribed from the papers' prose; IsHub / Relays predicates; hub existence + uniqueness by decide; the general no_hub_of_two_disjoint_links lemma (ordering-independent, so the daisy-chain result does not depend on a figure the text does not determine); daisyChain generator + no-hub theorem for every injective ordering; pairwise non-isomorphism via the hub invariant; strict-lattice theorems for the CMC family. Zero sorrys, zero axioms.",
+      "ref": "Laird, Lebiere & Rosenbloom, \"A Standard Model of the Mind\", AI Magazine 38(4) 13-26 (2017), Table 1; Steine-Hanson, Koh & Stocco, \"Refining the Common Model of Cognition Through Large Neuroscience Data\", Procedia Computer Science 145 813-820 (2018), Figures 1-2; Stocco, Laird, Lebiere & Rosenbloom, CogSci 2018 1094-1099",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Laird, Lebiere & Rosenbloom, A Standard Model of the Mind (AI Magazine 2017)",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "type": "paper"
+        },
+        {
+          "title": "Refining the CMC Through Large Neuroscience Data (Procedia CS 145)",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.026",
+          "type": "paper"
+        },
+        {
+          "title": "Human Connectome Project",
+          "url": "https://www.humanconnectome.org/",
+          "type": "node"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/HolographicMemory.lean",
+      "id": "holographic_memory",
+      "label": "Holographic Declarative Memory (convolution algebra + fan law)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled",
+        "cmc_awareness_bridge"
+      ],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "Holographic Declarative Memory (Kelly & Reitter, AAAI FS-17-05; Kelly, Kwok & West 2015) \u2014 the vector-symbolic replacement for ACT-R's declarative memory \u2014 built in-house. Part 1 is the circular-convolution algebra of Plate's Holographic Reduced Representations over ZMod n: commutativity, associativity, bilinearity, the delta identity, and the annihilator, all proved from the definition. Part 2 is the retrieval geometry: the weighted cue-cosine law cos = v_k / sqrt(sum v_i^2) (the paper's equation 11), its uniform specialization cos = f^(-1/2), and STRICT ANTITONICITY in the fan \u2014 so the fan effect is DERIVED from orthogonality rather than fitted. Part 3 composes the paper's own equations 8, 9 and the fan law into a closed form the paper does not state: retrieval time is exactly F(f-1), LINEAR in fan, against ACT-R's fitted cube-root law 0.233(f_p f_l)^(1/3) + 0.845 \u2014 a discriminating prediction with its idealizing hypotheses named in the statement.",
+      "relevance": "HDM is the one paper in the Common Model of Cognition Bulletin whose content is already mathematics; Kelly & Reitter present it as \"a level of description that bridges symbolic, quantum, and neural models of cognition\", and the fan-effect geometry is stated in the paper as an assertion about orthogonal vectors with two numeric instances (cosine 0.71 at fan 2, 0.58 at fan 3) and no proof. Proving it turns an asserted regularity into a theorem, and composing it with the paper's activation and latency equations yields a testable law that distinguishes HDM from the declarative-memory model it is proposed to replace. Measurements and the numeric checks live in Validation/CognitiveArchitectureTest.lean.",
+      "diffRationale": "circConv over ZMod n with comm/assoc by Equiv.subLeft and Equiv.subRight reindexing; delta identity via Finset.sum_ite_eq'; bilinearity by Finset.sum_add_distrib and Finset.mul_sum. Retrieval geometry over an abstract real inner-product space with an Orthonormal family, using Orthonormal.inner_left_fintype and Orthonormal.inner_sum; norm computed through norm_eq_sqrt_real_inner. Fan antitonicity from Real.sqrt strict monotonicity; the linear-latency corollary from Real.exp_log on a positive argument. Zero sorrys, zero axioms.",
+      "ref": "Kelly & Reitter, \"Holographic Declarative Memory: Using Distributional Semantics within ACT-R\", AAAI Technical Report FS-17-05, 382-387 (2017); Kelly, Kwok & West, ICCM 2015, 148-153; Plate, \"Holographic Reduced Representations\", IEEE Trans. Neural Networks 6, 623-641 (1995); Anderson & Reder, J. Exp. Psych. General 128, 186-197 (1999)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Kelly & Reitter, Holographic Declarative Memory (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641",
+          "type": "paper"
+        },
+        {
+          "title": "Plate, Holographic Reduced Representations (IEEE TNN 1995)",
+          "url": "https://doi.org/10.1109/72.377968",
+          "type": "paper"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Circular convolution (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Circular_convolution",
+          "type": "wiki"
+        },
+        {
+          "title": "Vector symbolic architectures",
+          "url": "https://en.wikipedia.org/wiki/Hyperdimensional_computing",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
+      "id": "super_turing_bands",
+      "label": "Super-Turing ARNNs (the finite-observation theorem)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled"
+      ],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "Redd & Younger's proposal (AAAI FS-17-05 431-436) that the mathematical base of a Standard Model of the Mind should be super-Turing rather than Turing, compiled. Their Table 1 \u2014 synaptic weight class times activation class to computing power, with physical realizability \u2014 is encoded as a total function, and the paper's headline structural claim falls out by decide: exactly one of the six cells is both super-Turing and physically realizable, namely rational weights with stochastic activations (BPP/log*). The genuine mathematics is the second half. The paper ADMITS in prose that its own verification criterion is unattainable \u2014 \"one cannot prove that a system or device is chaotic; one can only determine whether it is consistent with chaos\", and \"it takes an infinite number of outputs from a device to prove it is super-Turing\". That admission is upgraded here to a theorem: every stream agrees, on every finite horizon, with a purely periodic one, so ANY finite-horizon test that is sound for aperiodicity is identically false. The admission is therefore not recorded as a permanent gap \u2014 it is proved.",
+      "relevance": "The paper argues that the deliberate-act level of the Common Model rests on levels Newell called biological, that those levels are where physical constraints bite (quantized charge gives rational synaptic weights, thermal noise gives stochastic activations), and that appeals to quantum coherence in the sub-biological band are therefore unnecessary. The formalizable core is the verification question, and it turns out to be decidable in the negative: the class separation the proposal rests on has no finite empirical test. That is a sharper statement than the paper makes, and it makes the proposal's status honest rather than pessimistic \u2014 a research programme whose central claim is not finitely falsifiable is a different kind of object from one that is.",
+      "diffRationale": "WeightClass (3) times ActivationClass (2) to ComputingPower (4) as a total function transcribed from Table 1, plus realizability and super-Turing predicates; the unique-realizable-super-Turing cell by decide over an explicit six-cell list (flagged tautology of construction). Then periodicExtension s N k = s (k % (N+1)) with agreement-on-prefix and Function.Periodic proofs, and no_finite_test_certifies_aperiodicity by contradiction against any sound Bool-valued test on Fin (N+1) to \u211d. Zero sorrys, zero axioms.",
+      "ref": "Redd & Younger, \"A Mathematical and Physical Base for 'A Standard Model of the Mind'\", AAAI Technical Report FS-17-05, 431-436 (2017); Siegelmann, Neural Networks and Analog Computation: Beyond the Turing Limit (Birkhauser, 1998); Siegelmann & Sontag, Theoretical Computer Science 131, 331-360 (1994); Kaplan & Glass, Understanding Nonlinear Dynamics (Springer, 1995); Newell, Unified Theories of Cognition (1990)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Redd & Younger, A Mathematical and Physical Base for a SMM (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+          "type": "paper"
+        },
+        {
+          "title": "Siegelmann & Sontag, Analog Computation via Neural Networks",
+          "url": "https://doi.org/10.1016/0304-3975(94)90178-3",
+          "type": "paper"
+        },
+        {
+          "title": "Hypercomputation",
+          "url": "https://en.wikipedia.org/wiki/Hypercomputation",
+          "type": "wiki"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
           "type": "paper"
         }
       ],
@@ -43947,6 +44499,59 @@
       "sorry_count": 2
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/CommonModelCompiled.lean",
+      "id": "common_model_compiled",
+      "label": "The Common Model, Compiled (register sort)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "common_model_graph",
+        "cmc_cognitive_cycle",
+        "holographic_memory",
+        "super_turing_bands",
+        "cmc_awareness_bridge",
+        "cognitive_architecture_test",
+        "honest_gaps"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "The Common Model of Cognition Bulletin (Carleton, three issues reprinting the 2013 Integrated Cognition, 2017 Standard Model of the Mind and 2018 BICA symposia) compiled into a machine-checkable register-sort of twenty claims across six verdicts \u2014 9 provenInHouse / 4 correctedInHouse / 2 empiricallyAnchored / 1 notFinitelyTestable / 3 permanentGap / 1 openElsewhere. HEADLINE FINDING, and it is not in any of the papers: the corpus's ARCHITECTURAL claims survive formalization essentially intact (all nine structural claims became genuine theorems) while its QUANTITATIVE claims fail at four out of six \u2014 Newell's band table is not a partition under either reading, the consensus 50 ms cycle lands in Newell's biological decade rather than his cognitive band, the 25 mV thermal-voltage figure is a room-temperature value used in a body-temperature argument, and one paper reports two different posteriors for the same bar where only one normalizes. Every correction was settled by recomputing a printed number; none required new science.",
+      "relevance": "A consensus statement is a claim about what a field agrees on, and the honest way to audit one is to sort its claims by what kind of thing each is. Doing so separates the parts that are theorems (most of the connectivity argument), the parts that are measurements (the fMRI evidence and the cycle period), the part that provably admits no finite test (the super-Turing proposal), and the parts that leave mathematics entirely. The asymmetry between the architectural and the numerical claims is the result worth reporting: this literature reasons carefully about structure and carries its numbers loosely, which is the opposite of the failure mode a formalizer expects.",
+      "diffRationale": "Inductive CMCClaim (20) and CMCVerdict (6) with a total classifier and twenty rfl-exhibits; omnibus distribution by decide; the nine provenInHouse claims restated as typechecking examples against the real theorems in Foundations/Cognition/; the architectural-versus-numerical asymmetry as a partition theorem over two explicit claim sublists. Classifier is a tautology of construction, flagged per heartbeat 85. Zero axioms; zero sorrys here \u2014 the three permanent gaps live in Cognition/AwarenessBridge.lean and are pointed at, not duplicated.",
+      "ref": "Common Model of Cognition Bulletin, Vol. 1 Nos. 1-3 (Carleton University, 2020); Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 13-26 (2017); Newell, \"You Can't Play 20 Questions with Nature and Win\" (1973) and Unified Theories of Cognition (1990)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Laird, Lebiere & Rosenbloom, A Standard Model of the Mind",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "type": "paper"
+        },
+        {
+          "title": "The In-Verse Elephant, Compiled (the compile-a-corpus precedent)",
+          "url": "https://physproof.thisness.us/in-verse-elephant",
+          "type": "paper"
+        },
+        {
+          "title": "Proof Indigestion, Compiled (the register-sort precedent)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "id": "compression_intelligence",
       "label": "Compression Is Intelligence (series thesis audit)",
@@ -44088,6 +44693,56 @@
         {
           "title": "Whitehead, Process and Reality",
           "url": "https://en.wikipedia.org/wiki/Process_and_Reality",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "id": "language_of_thought_compiled",
+      "label": "Language of Thought (Kean et al. 2026, compiled)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "awareness_alphabet_relativity",
+        "language_of_thought_test"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Kean et al. 2026 (PNAS 123(28) e2520095123) compiled into a machine-checkable register-sort of fourteen claims across six verdicts \u2014 2 provenInHouse \u00b7 4 empiricallyAnchored \u00b7 2 scopeBoundary \u00b7 2 selfApplied \u00b7 3 permanentGap \u00b7 1 outOfScope (lot_claims_audit). Headline: the paper bounds an EXISTING PhysProof theorem. GlobalWorkspace.a1_report_medium_is_thought_medium reads A1-closure as report-medium = self-description-medium and cites the LLM \"thinking in words\" conjecture; humans are the counter-case, so that reading is architecture-specific rather than universal. Three permanent sorrys by design (single-channel report independence, positive LOT format, language-among-compression-tools), tagged language-of-thought / permanent-by-design, DO NOT DISCHARGE.",
+      "relevance": "The paper's own explanation for why the dissociation exists \u2014 natural language is too vague and ambiguous for formal inference, so route it through first-order logic and an external theorem solver \u2014 is a one-sentence description of this project's architecture, arrived at independently. Recorded as selfApplied but UNMEASURED: the cited claim is that performance improves, and PhysProof has never measured its own before/after. Sits beside TaoICM.physproof_definitive_rate_eq_zero.",
+      "diffRationale": "inductive LotClaim (14) + LotVerdict (6) + total classifier + 14 rfl-exhibits + 2 proved-by-reuse bridge theorems + omnibus distribution by decide + 3 permanent honest-gap sorrys with CANDOR paragraphs. Zero axioms; three permanent sorrys by design. The classifier is a tautology of construction and says so in-module, per heartbeat 85.",
+      "ref": "H. Kean, A. Fung, P. Jaggers, J. Chen, J. S. Rule, Y. Benn, J. B. Tenenbaum, S. T. Piantadosi, R. A. Varley, E. Fedorenko, \"Evidence from formal logical reasoning reveals that the language of thought is not natural language\", PNAS 123(28) e2520095123 (2026)",
+      "url": "https://physproof.thisness.us/language-of-thought",
+      "links": [
+        {
+          "title": "The Executable Alphabet, Compiled (paper)",
+          "url": "https://physproof.thisness.us/language-of-thought",
+          "type": "paper"
+        },
+        {
+          "title": "Kean et al. (PNAS 2026)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "The Deepfake Medium, Compiled (Chiang reply)",
+          "url": "https://physproof.thisness.us/chiang-reply",
+          "type": "paper"
+        },
+        {
+          "title": "Language of thought hypothesis",
+          "url": "https://en.wikipedia.org/wiki/Language_of_thought_hypothesis",
           "type": "wiki"
         }
       ],
@@ -51812,6 +52467,62 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "id": "cognitive_architecture_test",
+      "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "common_model_graph",
+        "cmc_cognitive_cycle",
+        "holographic_memory",
+        "cmc_awareness_bridge"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "The empirical anchor for the Common Model of Cognition subtree. Records the Steine-Hanson, Koh & Stocco Human Connectome Project test as Measurements \u2014 206 participants from the S1200 release across a Relational and an N-back Working Memory task, Bayesian model selection preferring the Mixed CMC at expected posterior 0.394 and exceedance 0.771 within the CMC family, then 0.620 and exceedance 1.000 against the Hierarchical and Star Procedural alternatives \u2014 and proves the internal-consistency theorem that the three reported posterior vectors each sum to exactly one. THAT THEOREM DETERMINES A PUBLISHED ERROR: the paper's discussion text gives the winning model an expected fit probability of 65 percent while its Figure 3 gives 0.620, and only 0.620 normalizes, so the figure is right and the text is wrong. Also supplies what the whole corpus lacks \u2014 an A2 thermodynamic anchor: the brain's Landauer bit-erasure ceiling at body temperature from a 20 W budget, against which the measured spike rate runs about ten orders of magnitude below; and a correction to Redd and Younger's 25 mV thermal-voltage figure, which is kT/e at 290 K, not at the 310 K body temperature their argument is about.",
+      "relevance": "The Common Model has substantial theoretical support and, as its own empirical testers put it, \"little empirical evidence confirming the theory\". This module holds the evidence that exists, with sources, and turns the reported numbers into checkable arithmetic. The normalization theorem is the payoff: a Bayesian model-selection posterior must sum to one, so the constraint identifies which of two disagreeing published figures for the same quantity is correct \u2014 a check the project can perform and the reader of the paper alone cannot. The Landauer anchor is the other direction: the corpus prices cognition in seconds and chunks and never in joules, so the physical bound is contributed rather than recorded.",
+      "diffRationale": "Twelve Measurement records with DOIs, dimensions and sources; the normalization theorem and its text-refuting corollary by norm_num over exact rationals; Landauer ceiling as a two-sided bracket using rational bounds on ln 2 rather than a floating-point point value; headroom theorem; thermal-voltage bracket at 290 K and 310 K; the fan-effect cosine measurements checked against 1/sqrt 2 and 1/sqrt 3 by squaring to stay rational; a TestablePrediction instance for the CMC-preference claim with its falsifier. Zero sorrys, zero axioms.",
+      "ref": "Steine-Hanson, Koh & Stocco, \"Refining the Common Model of Cognition Through Large Neuroscience Data\", Procedia Computer Science 145 813-820 (2018); Van Essen et al., \"The WU-Minn Human Connectome Project\", NeuroImage 80 62-79 (2013); Laird, Lebiere & Rosenbloom, AI Magazine 38(4) (2017); Herculano-Houzel, PNAS 109 10661-10668 (2012); Azevedo et al., J. Comp. Neurol. 513 532-541 (2009); Landauer, IBM J. Res. Dev. 5 183-191 (1961); Redd & Younger, AAAI FS-17-05 431-436 (2017); Kelly & Reitter, AAAI FS-17-05 382-387 (2017)",
+      "url": "https://doi.org/10.1016/j.procs.2018.11.026",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Refining the CMC Through Large Neuroscience Data",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.026",
+          "type": "paper"
+        },
+        {
+          "title": "Human Connectome Project",
+          "url": "https://www.humanconnectome.org/",
+          "type": "node"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "https://physproof.thisness.us/validation-as-proof",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer's principle",
+          "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "body": "/- @experiment\n- name: casimir_force_lamoreaux\n  display_name: \"Casimir force ratio (Lamoreaux 1997)\"\n  lean_def: casimir_force_lamoreaux\n  value: 1.01\n  uncertainty: 0.05\n  unit: \"dimensionless\"\n  theory_bound: \"[0.9, 1.1]\"\n  theory_bound_name: \"QFT Casimir prediction\"\n  pass: true\n  reference: \"Lamoreaux, PRL 78, 5-8 (1997)\"\n  doi: \"10.1103/PhysRevLett.78.5\"\n  year: 1997\n  lab: \"Los Alamos\"\n- name: casimir_force_decca\n  display_name: \"Casimir force ratio (Decca 2003)\"\n  lean_def: casimir_force_decca\n  value: 1.000\n  uncertainty: 0.005\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99, 1.01]\"\n  theory_bound_name: \"QFT Casimir prediction (precision)\"\n  pass: true\n  reference: \"Decca et al., PRL 91, 050402 (2003)\"\n  doi: \"10.1103/PhysRevLett.91.050402\"\n  year: 2003\n  lab: \"IUPUI\"\n- name: qhe_resistance\n  display_name: \"Quantum Hall resistance quantization (NIST)\"\n  lean_def: qhe_resistance\n  value: 1\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"Exact quantization\"\n  pass: true\n  reference: \"NIST QHE standard; von Klitzing, PRL 45, 494 (1980)\"\n  doi: \"10.1103/PhysRevLett.45.494\"\n  year: 2019\n  lab: \"NIST\"\n- name: qhe_alpha_inverse\n  display_name: \"Fine structure constant alpha^-1 (QHE + CODATA)\"\n  lean_def: qhe_alpha_inverse\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED prediction\"\n  pass: true\n  reference: \"CODATA 2018, Morel et al., Nature 588, 61 (2020)\"\n  doi: \"10.1038/s41586-020-2964-7\"\n  year: 2020\n  lab: \"LKB Paris\"",
       "id": "casimir_qhe_test",
@@ -52826,6 +53537,55 @@
         {
           "title": "Berut et al. 2012: Experimental verification of Landauer's principle linking information and thermodynamics",
           "url": "https://doi.org/10.1038/nature10872",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "id": "language_of_thought_test",
+      "label": "Language-of-Thought Validation (Kean et al. 2026)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "awareness_alphabet_relativity"
+      ],
+      "witness_level": "intended",
+      "domain": "neuroscience",
+      "desc": "The empirical anchor for \"The Executable Alphabet, Compiled\". Records the Kean et al. 2026 (PNAS 123(28) e2520095123) language-of-thought dissociation: Table 1 network-level linear mixed-effects estimates for the human language network under one language and three logical-reasoning contrasts, plus the behavioural scores of two profoundly agrammatic aphasics. The deduction contrasts are null (syllogistic Modus Tollens > Ponens estimate is NEGATIVE at -0.0444, p=0.71; matrix hard > easy 0.1533, p=0.12) while sentences > nonwords is 1.5518, p<0.0001. Induction is reliable but small and sits BELOW the nonword control level. Seven exact-count Measurements, eleven \u211a-anchored arithmetic theorems, one TestablePrediction, one named falsifier.",
+      "relevance": "Anchors the DISSOCIATION predicate, not PhysProof's own A4 benchmark \u2014 PhysProof predicts no fMRI effect sizes, and filing these into the AWARENESS benchmark would manufacture an anchor. The fMRI estimates are recorded as \u211a defs rather than Measurement records because Table 1 reports point estimates with no standard errors; the GlobalWorkspace.lean precedent for recorded-arithmetic-over-published-numbers is followed deliberately.",
+      "diffRationale": "Seven Measurement records (exact item and participant counts, DOI 10.1073/pnas.2520095123), eight \u211a defs transcribing Table 1, eleven norm_num theorems including a SHARP two-sided bracket on the language/induction effect ratio (>5x and <6x), a TestablePrediction instance over the G.S. induction score, and a named falsifier. Zero sorrys, zero axioms.",
+      "ref": "H. Kean, A. Fung, P. Jaggers, J. Chen, J. S. Rule, Y. Benn, J. B. Tenenbaum, S. T. Piantadosi, R. A. Varley, E. Fedorenko, \"Evidence from formal logical reasoning reveals that the language of thought is not natural language\", PNAS 123(28) e2520095123 (2026); Table 1 and Study 2 behavioural results",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+      "links": [
+        {
+          "title": "The Executable Alphabet, Compiled (paper)",
+          "url": "https://physproof.thisness.us/language-of-thought",
+          "type": "paper"
+        },
+        {
+          "title": "Kean et al. (PNAS 2026)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+          "type": "paper"
+        },
+        {
+          "title": "Preprint, CC-BY (bioRxiv)",
+          "url": "https://www.biorxiv.org/content/10.1101/2025.07.26.666979v2",
+          "type": "paper"
+        },
+        {
+          "title": "Materials and data (OSF)",
+          "url": "https://osf.io/jm9rd",
+          "type": "node"
+        },
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "https://physproof.thisness.us/validation-as-proof",
           "type": "paper"
         }
       ],

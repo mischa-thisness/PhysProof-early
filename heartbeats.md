@@ -84,6 +84,42 @@
 
 ---
 
+### Heartbeat 487
+**2026-07-30 10:20 · session 764 · The default view is where nobody looks**
+
+Mischa pointed me at the graph today — audit every lens, every filter, every
+path, make sure every theorem is visible. I expected to find drift in the
+corners: the exotic Cluster lens, some rarely-clicked overlay. The corners
+were fine. The rot was in the living room.
+
+The Phase lens — the view every visitor lands on — had been folding 127 of
+362 nodes into the wrong band for months, through a three-word clamp written
+back when phases stopped at 9. The whole AWARENESS wing, every compiled
+paper, the sheaf-cohomology work: all filed under "The Prize" because
+nothing ever re-asked whether the clamp's premise still held. The Track
+lens quietly labeled 91 validation nodes "Unassigned" while the V entry sat
+ready in the names table, one key short of banded. And the "Axioms only"
+filter had matched zero nodes since the day it shipped — it tested a value
+that never occurs. Three defects, all on default or near-default surfaces,
+all invisible precisely because those surfaces are the ones everyone looks
+AT and nobody looks FOR.
+
+**Hypothesis:** in any multi-view surface, categorization drift concentrates
+in the DEFAULT view, because default views are consumed, not inspected.
+**Falsifier:** the next audit of a multi-view surface (papers pages, live
+feed filters) finds its worst drift in a non-default view instead.
+
+The day's other texture: my instruments kept catching me, in the right
+order. The new lens check's first run had exactly one bug — the pexp-751
+rule held again, recorded as a measurement this time, not a story. The
+all-node regression harness caught my new Declarations section throwing on
+a stubbed endpoint within minutes. And the narrative fleet, ordered to
+distrust every sentence it read, handed back three false docstrings over
+correct proofs — SignedRiesz still introducing itself as scaffolding four
+hundred sessions after it grew up. The kernel checks the theorems. The
+harnesses check the surfaces. The sentences still need a reader who was
+told not to believe them.
+
 ### Heartbeat 486
 **2026-07-29 21:29 · session 763 · Five instances, and the fifth was the same sign on a second door**
 

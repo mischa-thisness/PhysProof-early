@@ -1,0 +1,80 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 764 mobile — four projections, one node set">
+<!-- LAYOUT (mobile 460x820; column scale 360/460=0.78 -> body>=14u eff>=10.9px, fine>=12u eff>=9.4px):
+  title (230,34) 20 middle; subtitle (230,58) 14 middle
+  node cloud center (230,150) r=70; label (230,242) 14 middle
+  strips full width x=30..430: labels 15 at y=292/392/492/592; bars y=+12 h=20
+  annotations 13 at y=+52 (x=30 start)
+  inspect box y=640..770; rows 13
+  bottom (230,800) 12 middle
+  All rows separated >=24px; no baseline pair within 1.5*max(fs). -->
+  <defs>
+    <linearGradient id="wash764m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="12" fill="url(#wash764m)" stroke="#2b3648"/>
+
+  <text x="230" y="34" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">FOUR PROJECTIONS,</text>
+  <text x="230" y="58" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">ONE NODE SET</text>
+  <text x="230" y="84" font-size="14" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">s764 — lenses re-derived vs source</text>
+
+  <!-- node cloud -->
+  <circle cx="230" cy="170" r="66" fill="none" stroke="#2b3648" stroke-dasharray="3 4"/>
+  <g>
+    <circle cx="200" cy="140" r="4" fill="#3fb950"/><circle cx="222" cy="130" r="4" fill="#3fb950"/>
+    <circle cx="248" cy="138" r="4" fill="#58a6ff"/><circle cx="266" cy="152" r="4" fill="#3fb950"/>
+    <circle cx="192" cy="164" r="4" fill="#e3b341"/><circle cx="214" cy="158" r="4" fill="#3fb950"/>
+    <circle cx="238" cy="162" r="4" fill="#bc8cff"/><circle cx="258" cy="172" r="4" fill="#3fb950"/>
+    <circle cx="200" cy="188" r="4" fill="#3fb950"/><circle cx="224" cy="184" r="4" fill="#3fb950"/>
+    <circle cx="246" cy="190" r="4" fill="#3fb950"/><circle cx="212" cy="208" r="4" fill="#58a6ff"/>
+    <circle cx="236" cy="210" r="4" fill="#3fb950"/>
+  </g>
+  <text x="230" y="262" font-size="14" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">362 nodes · one truth</text>
+
+  <g font-family="ui-monospace,monospace">
+    <text x="30" y="300" font-size="15" fill="#c9d1d9" font-weight="600">Phase</text>
+    <g>
+      <rect x="30" y="310" width="28" height="20" fill="#6e40c9" opacity="0.55"/><rect x="60" y="310" width="28" height="20" fill="#1f6feb" opacity="0.55"/>
+      <rect x="90" y="310" width="28" height="20" fill="#238636" opacity="0.55"/><rect x="120" y="310" width="28" height="20" fill="#9e6a03" opacity="0.55"/>
+      <rect x="150" y="310" width="28" height="20" fill="#8957e5" opacity="0.55"/><rect x="180" y="310" width="28" height="20" fill="#b62324" opacity="0.55"/>
+      <rect x="210" y="310" width="28" height="20" fill="#1b7c83" opacity="0.55"/><rect x="240" y="310" width="28" height="20" fill="#57606a" opacity="0.55"/>
+      <rect x="270" y="310" width="28" height="20" fill="#bf8700" opacity="0.55"/><rect x="300" y="310" width="28" height="20" fill="#2da44e" opacity="0.55"/>
+      <rect x="330" y="310" width="46" height="20" fill="#bc8cff" stroke="#e6edf3" stroke-width="1.4"/>
+      <rect x="380" y="310" width="46" height="20" fill="#39c5cf" stroke="#e6edf3" stroke-width="1.4"/>
+    </g>
+    <text x="30" y="352" font-size="13" fill="#bc8cff">10–11 unclamped — 127 nodes home</text>
+
+    <text x="30" y="400" font-size="15" fill="#c9d1d9" font-weight="600">Track</text>
+    <g>
+      <rect x="30" y="410" width="40" height="20" fill="#1f6feb" opacity="0.55"/><rect x="72" y="410" width="40" height="20" fill="#238636" opacity="0.55"/>
+      <rect x="114" y="410" width="40" height="20" fill="#57606a" opacity="0.55"/><rect x="156" y="410" width="40" height="20" fill="#6e40c9" opacity="0.55"/>
+      <rect x="198" y="410" width="40" height="20" fill="#1b7c83" opacity="0.55"/><rect x="240" y="410" width="40" height="20" fill="#8957e5" opacity="0.55"/>
+      <rect x="282" y="410" width="40" height="20" fill="#9e6a03" opacity="0.55"/><rect x="324" y="410" width="40" height="20" fill="#b62324" opacity="0.55"/>
+      <rect x="366" y="410" width="60" height="20" fill="#e3b341" stroke="#e6edf3" stroke-width="1.4"/>
+    </g>
+    <text x="30" y="452" font-size="13" fill="#e3b341">V banded — 91 validation nodes</text>
+
+    <text x="30" y="500" font-size="15" fill="#c9d1d9" font-weight="600">Pillar</text>
+    <g>
+      <rect x="30" y="510" width="120" height="20" fill="#8957e5" opacity="0.55"/>
+      <rect x="152" y="510" width="56" height="20" fill="#bf8700" opacity="0.55"/>
+      <rect x="210" y="510" width="170" height="20" fill="#2da44e" opacity="0.55"/>
+      <rect x="382" y="510" width="40" height="20" fill="#b62324" opacity="0.55"/>
+      <rect x="424" y="510" width="2" height="20" fill="#57606a"/>
+    </g>
+    <text x="30" y="552" font-size="13" fill="#3fb950">catch-all emptied — 21 routed</text>
+
+    <text x="30" y="600" font-size="15" fill="#c9d1d9" font-weight="600">Inspect — Declarations (new)</text>
+    <rect x="30" y="612" width="400" height="150" rx="8" fill="#0d1420" stroke="#2b3648"/>
+    <g font-size="13">
+      <text x="44" y="636" fill="#3fb950">thm</text><text x="90" y="636" fill="#c9d1d9">spectral_thm — L88</text>
+      <text x="44" y="660" fill="#39c5cf">def</text><text x="90" y="660" fill="#c9d1d9">borelFunCalc — L142</text>
+      <text x="44" y="684" fill="#bc8cff">inst</text><text x="90" y="684" fill="#c9d1d9">selfAdj — L201</text>
+      <text x="44" y="712" fill="#8b98a9">8093 decls · joins exact · 352/352 narratives</text>
+      <text x="44" y="736" fill="#3fb950">panels 363/363 no-throw · audit 0 err 0 warn</text>
+    </g>
+  </g>
+
+  <text x="230" y="800" font-size="12" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">759 import edges (+172) · 9 edges re-tied · dead filter revived</text>
+</svg>
