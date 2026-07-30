@@ -158,6 +158,67 @@ theorem a2Finitude_holds (X : Type*) [PseudoMetricSpace X]
     (a2FinitudeConstraint X S hK).Holds := fun _ε hε =>
   finitePrecision_finite_net S hK hε
 
+/-! ### The general operating point, and the monotone exchange rate (s768)
+
+The anchor instance answers the census; the general form makes the clause an
+architecture-family statement: every operating point `(P, T)` carries its own
+ceiling, and the finitude clause's precision parameter trades monotonically
+against state count — the exchange rate a thermodynamic condition needs in
+order to bite (AwarenessBridge's own phrasing, now in ADL form). -/
+
+/-- The Landauer ceiling at an arbitrary operating point: `P / (kB · T · l)`
+erasures per second, with `l` the caller's rational bracket for `ln 2` (the
+same hypothesis-bracket discipline as the anchor instance). -/
+noncomputable def landauerCeiling (P T l : ℝ) : ℝ :=
+  P / ((1380649 : ℝ) / 10 ^ 29 * T * l)
+
+/-- **The A2 Landauer constraint at a general operating point**: when the
+agent's meter reads `(P, T)`, assert the erasure rate sits under that point's
+own ceiling. -/
+def a2LandauerConstraintAt (P T l : ℝ) : ADLConstraint MeteredAgentState where
+  guard s := s.power_W = P ∧ s.temp_K = T
+  assert_ s := s.eraseRate ≤ landauerCeiling P T l
+
+/-- **Entailment at every operating point.** Under positive temperature and
+bracket value, Landauer's law (`rate · kB·T·l ≤ power`) delivers the assert
+clause — the general form of `a2Landauer_entailed_by_physics`, one
+`le_div_iff₀` instead of the anchor's `nlinarith`. -/
+theorem a2LandauerAt_entailed_by_physics (P T l : ℝ) (hT : 0 < T) (hl : 0 < l)
+    (s : MeteredAgentState)
+    (hguard : (a2LandauerConstraintAt P T l).guard s)
+    (hlandauer : s.eraseRate * ((1380649 : ℝ) / 10 ^ 29 * s.temp_K * l)
+      ≤ s.power_W) :
+    (a2LandauerConstraintAt P T l).assert_ s := by
+  obtain ⟨hp, hTeq⟩ := hguard
+  show s.eraseRate ≤ landauerCeiling P T l
+  rw [hTeq, hp] at hlandauer
+  have hden : (0 : ℝ) < (1380649 : ℝ) / 10 ^ 29 * T * l := by positivity
+  rw [landauerCeiling, le_div_iff₀ hden]
+  exact hlandauer
+
+/-- The anchor sits inside the general form: at `(20 W, 310 K)` the general
+ceiling is under the anchor's `6.8 × 10²¹` bound — the upper half of the
+Validation bracket, re-proved here from the same rational arithmetic so the
+two instances visibly agree. -/
+theorem landauerCeiling_anchor_lt (l : ℝ)
+    (hlo : (6931 : ℝ) / 10000 < l) :
+    landauerCeiling 20 310 l < 68 / 10 * 10 ^ 21 := by
+  have hlpos : (0 : ℝ) < l := by linarith
+  have hden : (0 : ℝ) < (1380649 : ℝ) / 10 ^ 29 * 310 * l := by positivity
+  rw [landauerCeiling, div_lt_iff₀ hden]
+  nlinarith [hlo, hlpos]
+
+/-- **Coarser precision never violates the finitude clause** — the ADL form
+of `coarser_precision_reuses_net`: any net witnessing the assert at `ε`
+witnesses it at every `ε' ≥ ε`. The resolution/state-count exchange rate is
+monotone, which is exactly what lets a budget statement bite. -/
+theorem a2Finitude_assert_mono (X : Type*) [PseudoMetricSpace X]
+    (S : Set X) (hK : IsCompact S) {ε ε' : ℝ} (hεε' : ε ≤ ε')
+    (h : (a2FinitudeConstraint X S hK).assert_ ε) :
+    (a2FinitudeConstraint X S hK).assert_ ε' := by
+  obtain ⟨net, hsub, hfin, hcover⟩ := h
+  exact ⟨net, hsub, hfin, coarser_precision_reuses_net S net hεε' hcover⟩
+
 /-! ### Inline probes (CLAUDE.md core principle 6) -/
 
 section Probes
@@ -194,3 +255,10 @@ assert_no_sorry PhysProof.Cognition.a2LandauerConstraint
 assert_no_sorry PhysProof.Cognition.a2Landauer_entailed_by_physics
 assert_no_sorry PhysProof.Cognition.a2FinitudeConstraint
 assert_no_sorry PhysProof.Cognition.a2Finitude_holds
+
+-- §2' — the general operating point + the monotone exchange rate (s768).
+assert_no_sorry PhysProof.Cognition.landauerCeiling
+assert_no_sorry PhysProof.Cognition.a2LandauerConstraintAt
+assert_no_sorry PhysProof.Cognition.a2LandauerAt_entailed_by_physics
+assert_no_sorry PhysProof.Cognition.landauerCeiling_anchor_lt
+assert_no_sorry PhysProof.Cognition.a2Finitude_assert_mono
