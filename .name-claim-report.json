@@ -1,14 +1,14 @@
 {
-  "generated": "2026-07-29T03:40:23.368500+00:00",
+  "generated": "2026-07-30T03:21:48.448024+00:00",
   "advisory": true,
-  "files_scanned": 342,
-  "total_findings": 12,
+  "files_scanned": 352,
+  "total_findings": 15,
   "by_check": {
-    "polarity": 4,
+    "polarity": 7,
     "doc-contradiction": 8
   },
   "by_severity": {
-    "medium": 4,
+    "medium": 7,
     "info": 8
   },
   "findings": [
@@ -29,6 +29,33 @@
       "severity": "medium",
       "detail": "negated name token(s) ['disjoint'] but the statement is a bare positive membership: `Tendsto (fun n => \u2211 k \u2208 Finset.range n, (diagProj b lam (f k)).toClm x) atTop (nhds ((diagProj b lam`",
       "conclusion_preview": "Tendsto (fun n => \u2211 k \u2208 Finset.range n, (diagProj b lam (f k)).toClm x) atTop (nhds ((diagProj b lam (\u22c3 k, f k)).toClm x"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+      "line": 370,
+      "decl_name": "newell_bins_not_disjoint",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "negated name token(s) ['not', 'disjoint'] but the statement is a bare positive membership: `(60 : \u211a) \u2208 Set.Ico (10 : \u211a) 100 \u2227 (60 : \u211a) \u2208 Set.Icc (60 : \u211a) 3600`",
+      "conclusion_preview": "(60 : \u211a) \u2208 Set.Ico (10 : \u211a) 100 \u2227 (60 : \u211a) \u2208 Set.Icc (60 : \u211a) 3600"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+      "line": 643,
+      "decl_name": "modulatory_strictly_below_mixed",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "'below/under' name but conclusion negates a \u2264/</\u2208 shape: `modulatoryCMC.links \u2286 mixedCMC.links \u2227 (CMCModule.proceduralMemory, CMCModule.workingMemory) \u2208 mixed`",
+      "conclusion_preview": "modulatoryCMC.links \u2286 mixedCMC.links \u2227 (CMCModule.proceduralMemory, CMCModule.workingMemory) \u2208 mixedCMC.links \u2227 (CMCModu"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+      "line": 653,
+      "decl_name": "direct_strictly_below_mixed",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "'below/under' name but conclusion negates a \u2264/</\u2208 shape: `directCMC.links \u2286 mixedCMC.links \u2227 (\u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 : Modulatio`",
+      "conclusion_preview": "directCMC.links \u2286 mixedCMC.links \u2227 (\u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 : Modulation) \u2208 mixedCMC.modula"
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",

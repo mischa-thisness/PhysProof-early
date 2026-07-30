@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T02:27:11.237936+00:00",
+  "generated": "2026-07-30T01:22:23.063712+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -397,7 +397,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -477,7 +477,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -618,7 +618,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -707,7 +707,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -766,7 +766,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1080,7 +1080,7 @@
     {
       "name": "PhysProof.selfDual_is_yangMills",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 743,
+      "line": 770,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1120,7 +1120,7 @@
           "binder": "_hsd : IsSelfDualBundle PB \u03c9 g_metric",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:707",
+          "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:734",
           "defined_kind": "def"
         }
       ],
@@ -1217,7 +1217,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1287,7 +1287,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1405,7 +1405,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1864,7 +1864,7 @@
     {
       "name": "PhysProof.antiSelfDual_is_yangMills",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 774,
+      "line": 801,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1904,7 +1904,7 @@
           "binder": "_hasd : IsAntiSelfDualBundle PB \u03c9 g_metric",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:720",
+          "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:747",
           "defined_kind": "def"
         }
       ],
@@ -2020,7 +2020,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 41,
+          "producer_count": 42,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -2870,7 +2870,7 @@
       "base": "IsAntiSelfDualBundle",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:720",
+      "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:747",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2880,7 +2880,7 @@
       "base": "IsSelfDualBundle",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:707",
+      "defined_at": "PhysProof/Geometry/FiberBundle/Curvature.lean:734",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2978,7 +2978,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 186,
-    "total_occurrences": 3959,
+    "total_occurrences": 3982,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -3026,6 +3026,10 @@
         117
       ],
       [
+        "Measurable",
+        108
+      ],
+      [
         "Group",
         105
       ],
@@ -3036,10 +3040,6 @@
       [
         "DecidableEq",
         102
-      ],
-      [
-        "Measurable",
-        100
       ],
       [
         "MeasurableSet",
@@ -3055,7 +3055,7 @@
       ],
       [
         "Continuous",
-        61
+        62
       ],
       [
         "IsTopologicalGroup",
@@ -3074,12 +3074,12 @@
         49
       ],
       [
-        "HilbertBasis",
+        "Integrable",
         46
       ],
       [
-        "Integrable",
-        42
+        "HilbertBasis",
+        46
       ],
       [
         "FiniteDimensional",
@@ -3090,27 +3090,27 @@
         31
       ],
       [
+        "domain",
+        30
+      ],
+      [
         "Disjoint",
         27
       ],
       [
-        "domain",
-        27
-      ],
-      [
-        "\u03b9",
+        "Nontrivial",
         27
       ]
     ]
   },
   "data_alias_premises": {
     "distinct_symbols": 52,
-    "total_occurrences": 1070,
+    "total_occurrences": 1099,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        584
+        613
       ],
       [
         "L",
@@ -3289,14 +3289,14 @@
   },
   "stats": {
     "files_scanned": 342,
-    "declarations_parsed": 8786,
+    "declarations_parsed": 8839,
     "prop_valued_defs": 56,
     "prop_def_unfoldings": 62,
-    "definition_sites": 2398,
-    "producer_symbols": 1030,
-    "theorems_with_premises": 2823,
+    "definition_sites": 2399,
+    "producer_symbols": 1032,
+    "theorems_with_premises": 2863,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 1070,
+    "data_alias_premises_skipped": 1099,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 58,

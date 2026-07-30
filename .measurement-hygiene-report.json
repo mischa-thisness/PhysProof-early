@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T02:27:22.568362+00:00",
+  "generated": "2026-07-30T01:56:39.438688+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -18,12 +18,12 @@
     {
       "decl": "entanglement_distance",
       "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
-      "line": 156,
+      "line": 178,
       "check": "fake-exact-experimental",
       "severity": "critical",
       "detail": "`uncertainty := 0` on a record with no exactness warrant and a real publication DOI \u2014 no exactness warrant found in experimentName / source / decl name. An experimental value quoted as exact is unfalsifiable: no measurement can disagree with it. Encode the published error bar, or add an `exact-by-definition` comment saying why it is exact.",
       "experimentName": "Entanglement distribution distance (Micius 2017)",
-      "value": "1400",
+      "value": "1203",
       "uncertainty": "0",
       "zero_uncertainty_bucket": "unclassified",
       "doi": "10.1126/science.aan3211"
@@ -772,12 +772,12 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 262,
-    "literals_seen": 261,
-    "literal_sites_upper_bound": 262,
-    "records_parsed": 257,
+    "literal_field_sites": 269,
+    "literals_seen": 268,
+    "literal_sites_upper_bound": 269,
+    "records_parsed": 264,
     "records_skipped": 4,
-    "physics_records": 245,
+    "physics_records": 252,
     "toy_records_excluded": 12,
     "parse_success_rate": 98.1,
     "head_vs_field_site_gap": 1,
@@ -788,9 +788,9 @@
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
     "suppressed_records": 0,
-    "zero_uncertainty_records": 41,
+    "zero_uncertainty_records": 48,
     "zero_uncertainty_buckets": {
-      "exact-count": 6,
+      "exact-count": 13,
       "si-exact-2019": 3,
       "unclassified": 2,
       "theoretical-value": 21,
@@ -800,7 +800,7 @@
     "value_quote_forms": {
       "decimal": 169,
       "compound": 3,
-      "integer": 65,
+      "integer": 72,
       "exact-rational": 10,
       "scientific": 10
     },
@@ -808,7 +808,7 @@
       "coherent": 198,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 3,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 5,
-      "n/a (uncertainty is exactly 0)": 41,
+      "n/a (uncertainty is exactly 0)": 48,
       "over-quoted": 3,
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 6

@@ -1,16 +1,16 @@
 {
-  "generated": "2026-07-29T02:27:13.637676+00:00",
+  "generated": "2026-07-30T01:22:25.476786+00:00",
   "root": "PhysProof",
   "findings": [
     {
       "severity": "high",
       "kind": "latent_decorative_type",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1382,
+      "line": 1409,
       "claim_phrase": null,
       "claim_excerpt": null,
       "backing_type": "Carrier",
-      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:1382",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:1409",
       "backing_kind": "def",
       "backing_body": "Fin n \u2192 \u211d",
       "why": "parameter(s) _v do not occur in the body",
@@ -388,11 +388,11 @@
       "severity": "informational",
       "kind": "disclosed_placeholder_type",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 613,
+      "line": 640,
       "claim_phrase": null,
       "claim_excerpt": null,
       "backing_type": "RiemannianMetricPlaceholder",
-      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:613",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:640",
       "backing_kind": "def",
       "backing_body": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d",
       "why": "parameter(s) _M do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
@@ -403,11 +403,11 @@
       "severity": "informational",
       "kind": "disclosed_placeholder_type",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 619,
+      "line": 646,
       "claim_phrase": null,
       "claim_excerpt": null,
       "backing_type": "KillingFormPlaceholder",
-      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:619",
+      "backing_type_site": "PhysProof/Geometry/FiberBundle/Curvature.lean:646",
       "backing_kind": "def",
       "backing_body": "(\u2115 \u2192 \u211d) \u2192 (\u2115 \u2192 \u211d) \u2192 \u211d",
       "why": "parameter(s) _G do not occur in the body (DISCLOSED: nearby prose already names this a placeholder / stand-in, so it is honest scaffolding, not a hidden defect)",
@@ -532,7 +532,7 @@
       "name": "RiemannianMetricPlaceholder",
       "kind": "def",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 613,
+      "line": 640,
       "rigidity": "decorative",
       "phantom_params": [
         {
@@ -550,7 +550,7 @@
       "name": "KillingFormPlaceholder",
       "kind": "def",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 619,
+      "line": 646,
       "rigidity": "decorative",
       "phantom_params": [
         {
@@ -568,7 +568,7 @@
       "name": "Carrier",
       "kind": "def",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 1382,
+      "line": 1409,
       "rigidity": "decorative",
       "phantom_params": [
         {

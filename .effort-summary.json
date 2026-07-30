@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-29T07:37:09Z",
+  "generated_at": "2026-07-30T02:55:14Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -11,7 +11,7 @@
     "total_open": 8,
     "total_attackable": 8,
     "total_fatigued_blocker": 0,
-    "total_permanent": 20,
+    "total_permanent": 26,
     "red": 2,
     "yellow": 6,
     "green": 0,
@@ -442,7 +442,7 @@
     {
       "name": "theorem jlens_true_workspace_gap",
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "line": 669,
+      "line": 691,
       "status": "permanent",
       "difficulty": "unknown",
       "tags": [
@@ -450,6 +450,33 @@
         "workspace-paper",
         "paper-admission",
         "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem language_as_compression_tool_uncompared",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "line": 626,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
       ],
       "class": "permanent",
       "verdict": "N/A",
@@ -477,6 +504,33 @@
         "compression-intelligence",
         "paper-admission",
         "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem lot_positive_format_open",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "line": 594,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
       ],
       "class": "permanent",
       "verdict": "N/A",
@@ -531,6 +585,33 @@
         "in-verse-elephant-\u00a78",
         "paper-admission",
         "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem single_channel_report_independence_gap",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "line": 552,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
       ],
       "class": "permanent",
       "verdict": "N/A",
@@ -604,7 +685,7 @@
     {
       "name": "theorem workspace_monitoring_sufficiency_gap",
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "line": 705,
+      "line": 727,
       "status": "permanent",
       "difficulty": "unknown",
       "tags": [
@@ -649,6 +730,64 @@
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 1,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem boxological_alignment_not_verification",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 519,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "common-model",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 1,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem exogenous_parameters_unpriced",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 552,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "common-model",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 1,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
       "postmortem_written": false,
       "ladder_max_step": 0,
       "family_counts": {
@@ -715,6 +854,35 @@
       "sessions_touched": [
         707
       ],
+      "unmet": []
+    },
+    {
+      "name": "theorem smm_convergence_unexhibited",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 493,
+      "status": "permanent",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "common-model",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 1,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
       "unmet": []
     },
     {

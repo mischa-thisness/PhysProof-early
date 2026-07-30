@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:21:47.165801",
+  "generated": "2026-07-29T21:21:51.865567",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 342,
+    "files_audited": 352,
     "files_with_findings": 8,
-    "files_clean": 334,
+    "files_clean": 344,
     "integrity_avg": 96
   },
   "findings": [
@@ -782,6 +782,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+      "id": "awareness_alphabet_relativity",
+      "label": "A1 alphabet-relativity \u2014 execution, not expression",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
       "id": "awareness_core",
       "label": "AWARENESS \u2014 four-condition predicate",
@@ -895,6 +903,56 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "id": "cmc_awareness_bridge",
+      "label": "CMC \u2194 AWARENESS bridge (A2 is the novel condition)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+      "id": "cmc_cognitive_cycle",
+      "label": "Cognitive cycle (Newell bands + the 20 Hz ceiling)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+      "id": "common_model_graph",
+      "label": "Common Model of Cognition (hub theorems)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/HolographicMemory.lean",
+      "id": "holographic_memory",
+      "label": "Holographic Declarative Memory (convolution algebra + fan law)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
+      "id": "super_turing_bands",
+      "label": "Super-Turing ARNNs (the finite-observation theorem)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
@@ -1299,6 +1357,16 @@
       "auditDate": "2026-06-04"
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/CommonModelCompiled.lean",
+      "id": "common_model_compiled",
+      "label": "The Common Model, Compiled (register sort)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "id": "compression_intelligence",
       "label": "Compression Is Intelligence (series thesis audit)",
@@ -1327,6 +1395,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "id": "language_of_thought_compiled",
+      "label": "Language of Thought (Kean et al. 2026, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
@@ -2665,6 +2741,16 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "id": "cognitive_architecture_test",
+      "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-07-29"
+    },
+    {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
@@ -2897,6 +2983,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "id": "language_of_thought_test",
+      "label": "Language-of-Thought Validation (Kean et al. 2026)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",

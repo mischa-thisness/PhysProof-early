@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:48:32.731468+00:00",
+  "generated": "2026-07-30T03:14:52.832455+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -3367,6 +3367,63 @@
       "cross_reports": []
     },
     {
+      "name": "smm_convergence_unexhibited",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "status": "permanent",
+      "proof_kind": "permanent",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "boxological_alignment_not_verification",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "status": "permanent",
+      "proof_kind": "permanent",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "exogenous_parameters_unpriced",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "status": "permanent",
+      "proof_kind": "permanent",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
       "name": "CertifiedApprox.mulRat",
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
       "status": "done",
@@ -4640,7 +4697,7 @@
         {
           "name": "native_decide",
           "value": 0.6,
-          "evidence": "native_decide at Foundations/ItFromBit/GapDetector.lean:594"
+          "evidence": "native_decide at Foundations/ItFromBit/GapDetector.lean:601"
         }
       ],
       "bonus": [
@@ -5252,6 +5309,63 @@
     {
       "name": "vagueness_ontological_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+      "status": "permanent",
+      "proof_kind": "permanent",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "single_channel_report_independence_gap",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "status": "permanent",
+      "proof_kind": "permanent",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "lot_positive_format_open",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "status": "permanent",
+      "proof_kind": "permanent",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "language_as_compression_tool_uncompared",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
       "status": "permanent",
       "proof_kind": "permanent",
       "base": 0.0,
@@ -15723,10 +15837,10 @@
     }
   ],
   "stats": {
-    "count": 711,
+    "count": 717,
     "excluded_stale": 134,
     "decile_histogram": [
-      55,
+      61,
       131,
       77,
       8,
@@ -15738,9 +15852,9 @@
       196
     ],
     "decile_sparkline": "\u2582\u2585\u2583 \u2586 \u2582 \u2581\u2588",
-    "mean": 50.78,
+    "mean": 50.36,
     "median": 45.0,
-    "count_below_50": 427,
+    "count_below_50": 433,
     "done_count_below_50": 399,
     "ten_lowest": [
       {
@@ -15796,32 +15910,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-07-26T21:35:30.724346+00:00",
-    "prev_mean": 50.72,
-    "mean_delta": 0.06,
-    "changed": 3,
+    "prev_generated": "2026-07-30T03:07:37.859818+00:00",
+    "prev_mean": 50.36,
+    "mean_delta": 0.0,
+    "changed": 0,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": [
-      {
-        "name": "exponential_decay_implies_spectral_gap|PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-        "prev": 70.0,
-        "now": 100.0,
-        "delta": 30.0
-      },
-      {
-        "name": "plaquetteVariable_gauge_transform|PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-        "prev": 64.5,
-        "now": 90.0,
-        "delta": 25.5
-      },
-      {
-        "name": "diagOp_isEssSelfAdjoint|PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
-        "prev": 85.0,
-        "now": 72.2,
-        "delta": -12.8
-      }
-    ]
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

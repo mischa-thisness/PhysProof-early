@@ -248,7 +248,11 @@ theorem superTuringRealizable_unique :
   refine ⟨?_, ?_⟩ <;> decide
 
 /-- Rational weights with deterministic activations are exactly the UTM — the
-    reference class the proposal argues is too weak. -/
+    reference class the proposal argues is too weak.
+
+    DEFINITIONAL (`rfl`): one arm of the transcribed `computingPower` table,
+    unfolded. The content is Siegelmann's classification, which this module
+    records rather than proves; the `rfl` only checks the transcription. -/
 theorem rational_deterministic_is_UTM :
     computingPower .rational .deterministic = ComputingPower.classP := rfl
 
@@ -258,7 +262,12 @@ theorem real_superTuring_but_unrealizable :
     physicallyRealizable .real = false := by decide
 
 /-- Stochasticity alone buys nothing: integer weights stay regular however noisy
-    the activations. Both constraints are needed. -/
+    the activations. Both constraints are needed.
+
+    DEFINITIONAL (`rfl`): another arm of the transcribed table. Worth stating
+    anyway, because it is the arm a reader is most likely to guess wrong — noise
+    sounds like it should help, and in Siegelmann's classification it does not
+    unless the weights are rational. -/
 theorem stochasticity_alone_insufficient :
     computingPower .integer .stochastic = ComputingPower.regular := rfl
 

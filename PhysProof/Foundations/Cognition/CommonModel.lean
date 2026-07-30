@@ -241,7 +241,11 @@ theorem mem_all (m : CMCModule) : m ∈ all := by
   cases m <;> simp [all]
 
 /-- Five modules — assumption A2's "small number of task-independent modules",
-    at the granularity the neuroimaging tests use. -/
+    at the granularity the neuroimaging tests use.
+
+    DEFINITIONAL (`rfl`): this reads the length off `all`, which was written with
+    five entries. It is a fence against someone adding a sixth constructor
+    without revisiting the five-module rendering, not a fact about cognition. -/
 theorem all_length : all.length = 5 := rfl
 
 end CMCModule

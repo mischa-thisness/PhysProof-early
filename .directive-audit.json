@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-07-29T07:37:37Z",
+  "generated_at": "2026-07-30T02:55:42Z",
   "sessions_audited": 10,
   "directives_total": 41,
   "counts_by_status": {
-    "unaudited": 36,
+    "unaudited": 35,
     "warn": 1,
-    "pass": 4
+    "pass": 5
   },
   "results": [
     {
@@ -40,14 +40,14 @@
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "13 session_end events \u2014 verify not manual",
-      "count": 13,
+      "evidence": "14 session_end events \u2014 verify not manual",
+      "count": 14,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~3.6 SVG/session (26 feed + 10 session artworks over 10 sessions; target 1)",
+      "evidence": "~3.8 SVG/session (28 feed + 10 session artworks over 10 sessions; target 1)",
       "count": 3,
       "rule": "audit_svg_emissions"
     },
@@ -88,9 +88,9 @@
     },
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
-      "status": "unaudited",
-      "evidence": "no recent dashboard changes to audit",
-      "count": 0,
+      "status": "pass",
+      "evidence": "1 dashboard commits, 3 deploys",
+      "count": 3,
       "rule": "audit_auto_deploy"
     },
     {

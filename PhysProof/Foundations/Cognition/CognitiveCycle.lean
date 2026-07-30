@@ -36,12 +36,24 @@ check: it is strictly increasing, and each band really does span three decades.
 The Common Model of Cognition inherits this vocabulary and adds a number to it.
 Assumption A4 of the 2017 consensus reads: "Behavior is driven by sequential
 action selection via a cognitive cycle that runs at ~50 ms per cycle in human
-cognition." Fifty milliseconds is not one of Newell's rungs. It falls in the gap —
-five times the neural-circuit level, half the deliberate act. That placement is
-provable arithmetic, and it is the quantitative content of a claim Redd and Younger
-make in words in the same volume: "the deliberate act level is one to two levels
-above the neuron and neural circuit levels addressed by this paper." A Newell
-deliberate act is two cognitive cycles; a Newell unit task is two hundred.
+cognition." Fifty milliseconds is not one of Newell's rungs: it is five times the
+neural-circuit level and half the deliberate act. That placement is provable
+arithmetic, and it is the quantitative content of a claim Redd and Younger make in
+words in the same volume: "the deliberate act level is one to two levels above the
+neuron and neural circuit levels addressed by this paper." A Newell deliberate act
+is two cognitive cycles; a Newell unit task is two hundred.
+
+WHERE THAT LEAVES 50 ms DEPENDS ON HOW THE RUNGS ARE READ, and the two readings
+disagree. Read as points, it falls between rungs. Read as decade bins — each rung
+naming `[10ᵏ, 10ᵏ⁺¹)` beneath it — it falls squarely inside the neural-circuit bin,
+and hence inside the BIOLOGICAL band rather than the cognitive one. So the number
+the Common Model attaches to its central control loop sits, on either reading,
+below the band Newell reserved for cognition, while assumption A4 names it
+"deliberate action selection" — the name of Newell's 100 ms rung. See
+`cognitiveCycle_in_biological_decade`. An earlier draft of this NARRATIVE said only
+that 50 ms "falls in the gap", which is true on one reading and false on the other;
+the correction is recorded rather than silently applied, and it is the second place
+in this module where the same unqualified phrasing had to be fixed.
 
 The second half draws a consequence the consensus statement does not draw. Three of
 its assumptions sit next to each other in the table without being multiplied
@@ -236,7 +248,10 @@ def band : NewellLevel → NewellBand
 
 theorem mem_all (l : NewellLevel) : l ∈ all := by cases l <;> simp [all]
 
-/-- Twelve levels. -/
+/-- Twelve levels.
+
+    DEFINITIONAL (`rfl`): reads the length off `all`. A fence against editing the
+    ladder without updating the four-bands-of-three arithmetic below. -/
 theorem all_length : all.length = 12 := rfl
 
 end NewellLevel
