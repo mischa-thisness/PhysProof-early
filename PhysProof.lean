@@ -434,6 +434,16 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
 import PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance
 import PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum
+-- Foundations: Cognition + Metatheory (Phase 10 — The Common Model, Compiled,
+-- Papers/common-model/; the Common Model of Cognition Bulletin corpus, Carleton
+-- OJS, three issues reprinting the 2013/2017/2018 AAAI-BICA symposia)
+import PhysProof.Foundations.Cognition.CommonModel
+import PhysProof.Foundations.Cognition.CognitiveCycle
+import PhysProof.Foundations.Cognition.HolographicMemory
+import PhysProof.Foundations.Cognition.SuperTuring
+import PhysProof.Foundations.Cognition.AwarenessBridge
+import PhysProof.Validation.CognitiveArchitectureTest
+import PhysProof.Foundations.Metatheory.CommonModelCompiled
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.

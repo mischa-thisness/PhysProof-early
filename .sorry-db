@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-29T19:54:15.606757",
+  "generated": "2026-07-29T20:21:36.888233",
   "stats": {
-    "total": 8,
-    "total_sorry_tokens": 8,
+    "total": 11,
+    "total_sorry_tokens": 11,
     "done": 682,
     "done_historical": 816,
     "provenance_census": {
@@ -13,7 +13,7 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 7,
+    "ready": 10,
     "blocked": 0,
     "stuck": 0,
     "permanent": 23,
@@ -80,9 +80,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 21,
+        "open": 24,
         "done": 13,
-        "open_tokens": 21,
+        "open_tokens": 24,
         "done_tokens": 13
       },
       "11": {
@@ -9918,6 +9918,117 @@
         "paper-admission",
         "permanent-by-design"
       ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 493,
+      "name": "theorem smm_convergence_unexhibited",
+      "kind": "theorem",
+      "decl_name": "smm_convergence_unexhibited",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "cmc_cognitive_cycle",
+        "common_model_graph",
+        "holographic_memory"
+      ],
+      "blocks": [
+        "cognitive_architecture_test",
+        "common_model_compiled"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 519,
+      "name": "theorem boxological_alignment_not_verification",
+      "kind": "theorem",
+      "decl_name": "boxological_alignment_not_verification",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "cmc_cognitive_cycle",
+        "common_model_graph",
+        "holographic_memory"
+      ],
+      "blocks": [
+        "cognitive_architecture_test",
+        "common_model_compiled"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 552,
+      "name": "theorem exogenous_parameters_unpriced",
+      "kind": "theorem",
+      "decl_name": "exogenous_parameters_unpriced",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core",
+        "cmc_cognitive_cycle",
+        "common_model_graph",
+        "holographic_memory"
+      ],
+      "blocks": [
+        "cognitive_architecture_test",
+        "common_model_compiled"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -42247,6 +42358,114 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "id": "cmc_awareness_bridge",
+      "label": "CMC \u2194 AWARENESS bridge (A2 is the novel condition)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled"
+      ],
+      "blockedBy": [
+        "common_model_graph",
+        "cmc_cognitive_cycle",
+        "holographic_memory",
+        "awareness_core"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "What eleven Common Model of Cognition Bulletin papers do and do not say about the four AWARENESS conditions, and the one theorem that closes the gap they all leave open. The census finding is the headline: across the corpus, A1 alphabetization closure has four independent arrivals (one stated as a failure, one sharpened, one used to split five architectures, one satisfied by construction), A3 honest self-accounting has four, A4 empirical anchoring has five and is the field's own convention \u2014 and A2 thermodynamic grounding has ZERO. The literature prices cognition in time (Newell's bands, the 100 ms cycle), in item count (1 chunk per buffer, 3-5 reportable, 7 plus or minus 2) and in vector dimension, never in energy and never against a physical bound. The genuine theorem is the entry point that closes it: Stewart and Eliasmith's own three-way tension \u2014 finitely many neurons, continuous states carrying infinite information, continuous values at finite precision \u2014 resolves as compact plus positive precision implies a finite epsilon-net, hence finite information content, hence subject to Landauer and Bekenstein. Three permanent honest-gap sorrys carry published verbatim admissions, beside a one-line proof of the arithmetic datum whose freeness is the point.",
+      "relevance": "The AWARENESS paper's four conditions were written without reference to the cognitive-architecture consensus literature; reading that literature back against them is the strongest available external audit of whether the conditions are the right four. The verdict is mostly favourable and once uncomfortable: three of the four conditions are independently reinvented by working cognitive scientists, which is evidence they are not idiosyncratic, while A2 \u2014 the one condition with actual physics in it \u2014 is absent from the corpus, which makes it the condition that carries new content rather than the redundant one. The honest counterpart is that the corpus supplies A1 with a sharper argument than PhysProof had: Bello and Bringsjord's published case that self-relation and self-representation are inequivalent is exactly why A1 must ask for the stronger of the two.",
+      "diffRationale": "A census structure over the four conditions with per-condition arrival counts and verbatim citation strings, plus the zero-energy finding by decide (flagged tautology of construction \u2014 the content is the citations). finitePrecision_finite_net from Mathlib's finite_cover_balls_of_compact; coarser_precision_reuses_net by ball monotonicity; precisionBits finiteness. SelfRelated/SelfRepresenting predicates with a separating instance proving the A1 sharpening genuinely. Three permanent sorrys with CANDOR disclosures per the ChiangTest idiom, and arithmetic_datum_is_free as the deliberate contrast. Zero axioms; three permanent sorrys by design.",
+      "ref": "Bello & Bringsjord, \"Two Problems Afflicting the Search for a Standard Model of the Mind\", AAAI FS-17-05 296-301 (2017); Arora, West, Brook & Kelly, \"Why the Common Model of the Mind needs holographic a-priori categories\", CMCB 1(3) (2020); Stewart & Eliasmith, \"Continuous and Parallel: Challenges for a Standard Model of the Mind\", AAAI FS-17-05 466-469 (2017); Kralik et al., \"Metacognition for a Common Model of Cognition\", CMCB 1(3) 730-739 (2020); Larue et al., \"Emotion in the Common Model of Cognition\", CMCB 1(3) 740-746 (2020); Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2621",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Bello & Bringsjord, Two Problems Afflicting the Search (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2621",
+          "type": "paper"
+        },
+        {
+          "title": "Stewart & Eliasmith, Continuous and Parallel (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2656",
+          "type": "paper"
+        },
+        {
+          "title": "Arora et al., Holographic a-priori categories (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2699",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+      "id": "cmc_cognitive_cycle",
+      "label": "Cognitive cycle (Newell bands + the 20 Hz ceiling)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled",
+        "cmc_awareness_bridge"
+      ],
+      "blockedBy": [
+        "common_model_graph",
+        "proof_pipeline"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "Newell's twelve-level time-scale ladder (Unified Theories of Cognition 1990, Fig. 3-3) as a decidable structure, and the derived throughput consequence of the Common Model's own assumptions. Genuine theorems: the ladder is strictly increasing and each of the four bands spans exactly three orders of magnitude, eleven in total from 100 microseconds to 10^7 seconds; the Common Model's ~50 ms cognitive cycle sits STRICTLY between Newell's neural-circuit level (10 ms) and deliberate-act level (100 ms), which is the quantitative content of Redd and Younger's claim that the deliberate act sits one to two levels above the neural circuit; a Newell deliberate act is 2 cognitive cycles and a unit task 200. Then, by reusing the in-house series-parallel capacity algebra from Foundations/ProofEconomy: assumptions A3 (parallelism across and within modules) and A4 (serial action selection at ~50 ms) TOGETHER entail a hard 20 Hz ceiling on deliberate acts, invariant under arbitrary module parallelism, with an explicit Amdahl bound on what module acceleration can buy.",
+      "relevance": "The Common Model states its parallelism and its serial cognitive cycle as two separate assumptions and draws no consequence from their conjunction. The conjunction is a bottleneck, and a bottleneck has a theorem: adding modules, or making any module arbitrarily fast, cannot raise the rate of deliberate acts above the cycle rate. This is the same mathematics as the proof-economy pipeline \u2014 a serial stage downstream of a parallel supply \u2014 reused across domains, which is the point of having built it in-house.",
+      "diffRationale": "NewellLevel (12 constructors) with exponent and band functions; strict monotonicity and per-band span by decide over an explicit level list; the cycle-placement inequalities by norm_num on rationals; the throughput results by direct application of Net.saturation, Net.nonbottleneck_speedup_useless and Net.speedup_le_amdahl to a two-stage cmcNet. Cross-subtree import of Foundations/ProofEconomy/Pipeline is deliberate and documented. Zero sorrys, zero axioms.",
+      "ref": "Newell, Unified Theories of Cognition (Harvard UP, 1990), Fig. 3-3; Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 13-26 (2017), assumptions A3-A5; Redd & Younger, \"A Mathematical and Physical Base for A Standard Model of the Mind\", AAAI FS-17-05 431-436 (2017); Jackson, \"Thoughts on bands of action\", CMCB 1(3) 710-716 (2020); Amdahl (1967)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Jackson, Thoughts on bands of action (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612",
+          "type": "paper"
+        },
+        {
+          "title": "Redd & Younger, A Mathematical and Physical Base for a SMM (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+          "type": "paper"
+        },
+        {
+          "title": "Laird, Lebiere & Rosenbloom, A Standard Model of the Mind",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "type": "paper"
+        },
+        {
+          "title": "Amdahl's law",
+          "url": "https://en.wikipedia.org/wiki/Amdahl%27s_law",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
       "id": "common_model_graph",
       "label": "Common Model of Cognition (hub theorems)",
@@ -42342,6 +42561,53 @@
           "title": "Vector symbolic architectures",
           "url": "https://en.wikipedia.org/wiki/Hyperdimensional_computing",
           "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
+      "id": "super_turing_bands",
+      "label": "Super-Turing ARNNs (the finite-observation theorem)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled"
+      ],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "Redd & Younger's proposal (AAAI FS-17-05 431-436) that the mathematical base of a Standard Model of the Mind should be super-Turing rather than Turing, compiled. Their Table 1 \u2014 synaptic weight class times activation class to computing power, with physical realizability \u2014 is encoded as a total function, and the paper's headline structural claim falls out by decide: exactly one of the six cells is both super-Turing and physically realizable, namely rational weights with stochastic activations (BPP/log*). The genuine mathematics is the second half. The paper ADMITS in prose that its own verification criterion is unattainable \u2014 \"one cannot prove that a system or device is chaotic; one can only determine whether it is consistent with chaos\", and \"it takes an infinite number of outputs from a device to prove it is super-Turing\". That admission is upgraded here to a theorem: every stream agrees, on every finite horizon, with a purely periodic one, so ANY finite-horizon test that is sound for aperiodicity is identically false. The admission is therefore not recorded as a permanent gap \u2014 it is proved.",
+      "relevance": "The paper argues that the deliberate-act level of the Common Model rests on levels Newell called biological, that those levels are where physical constraints bite (quantized charge gives rational synaptic weights, thermal noise gives stochastic activations), and that appeals to quantum coherence in the sub-biological band are therefore unnecessary. The formalizable core is the verification question, and it turns out to be decidable in the negative: the class separation the proposal rests on has no finite empirical test. That is a sharper statement than the paper makes, and it makes the proposal's status honest rather than pessimistic \u2014 a research programme whose central claim is not finitely falsifiable is a different kind of object from one that is.",
+      "diffRationale": "WeightClass (3) times ActivationClass (2) to ComputingPower (4) as a total function transcribed from Table 1, plus realizability and super-Turing predicates; the unique-realizable-super-Turing cell by decide over an explicit six-cell list (flagged tautology of construction). Then periodicExtension s N k = s (k % (N+1)) with agreement-on-prefix and Function.Periodic proofs, and no_finite_test_certifies_aperiodicity by contradiction against any sound Bool-valued test on Fin (N+1) to \u211d. Zero sorrys, zero axioms.",
+      "ref": "Redd & Younger, \"A Mathematical and Physical Base for 'A Standard Model of the Mind'\", AAAI Technical Report FS-17-05, 431-436 (2017); Siegelmann, Neural Networks and Analog Computation: Beyond the Turing Limit (Birkhauser, 1998); Siegelmann & Sontag, Theoretical Computer Science 131, 331-360 (1994); Kaplan & Glass, Understanding Nonlinear Dynamics (Springer, 1995); Newell, Unified Theories of Cognition (1990)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Redd & Younger, A Mathematical and Physical Base for a SMM (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+          "type": "paper"
+        },
+        {
+          "title": "Siegelmann & Sontag, Analog Computation via Neural Networks",
+          "url": "https://doi.org/10.1016/0304-3975(94)90178-3",
+          "type": "paper"
+        },
+        {
+          "title": "Hypercomputation",
+          "url": "https://en.wikipedia.org/wiki/Hypercomputation",
+          "type": "wiki"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -44185,6 +44451,59 @@
       "sorry_count": 2
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/CommonModelCompiled.lean",
+      "id": "common_model_compiled",
+      "label": "The Common Model, Compiled (register sort)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "common_model_graph",
+        "cmc_cognitive_cycle",
+        "holographic_memory",
+        "super_turing_bands",
+        "cmc_awareness_bridge",
+        "cognitive_architecture_test",
+        "honest_gaps"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "The Common Model of Cognition Bulletin (Carleton, three issues reprinting the 2013 Integrated Cognition, 2017 Standard Model of the Mind and 2018 BICA symposia) compiled into a machine-checkable register-sort of twenty claims across six verdicts \u2014 9 provenInHouse / 4 correctedInHouse / 2 empiricallyAnchored / 1 notFinitelyTestable / 3 permanentGap / 1 openElsewhere. HEADLINE FINDING, and it is not in any of the papers: the corpus's ARCHITECTURAL claims survive formalization essentially intact (all nine structural claims became genuine theorems) while its QUANTITATIVE claims fail at four out of six \u2014 Newell's band table is not a partition under either reading, the consensus 50 ms cycle lands in Newell's biological decade rather than his cognitive band, the 25 mV thermal-voltage figure is a room-temperature value used in a body-temperature argument, and one paper reports two different posteriors for the same bar where only one normalizes. Every correction was settled by recomputing a printed number; none required new science.",
+      "relevance": "A consensus statement is a claim about what a field agrees on, and the honest way to audit one is to sort its claims by what kind of thing each is. Doing so separates the parts that are theorems (most of the connectivity argument), the parts that are measurements (the fMRI evidence and the cycle period), the part that provably admits no finite test (the super-Turing proposal), and the parts that leave mathematics entirely. The asymmetry between the architectural and the numerical claims is the result worth reporting: this literature reasons carefully about structure and carries its numbers loosely, which is the opposite of the failure mode a formalizer expects.",
+      "diffRationale": "Inductive CMCClaim (20) and CMCVerdict (6) with a total classifier and twenty rfl-exhibits; omnibus distribution by decide; the nine provenInHouse claims restated as typechecking examples against the real theorems in Foundations/Cognition/; the architectural-versus-numerical asymmetry as a partition theorem over two explicit claim sublists. Classifier is a tautology of construction, flagged per heartbeat 85. Zero axioms; zero sorrys here \u2014 the three permanent gaps live in Cognition/AwarenessBridge.lean and are pointed at, not duplicated.",
+      "ref": "Common Model of Cognition Bulletin, Vol. 1 Nos. 1-3 (Carleton University, 2020); Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 13-26 (2017); Newell, \"You Can't Play 20 Questions with Nature and Win\" (1973) and Unified Theories of Cognition (1990)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Laird, Lebiere & Rosenbloom, A Standard Model of the Mind",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "type": "paper"
+        },
+        {
+          "title": "The In-Verse Elephant, Compiled (the compile-a-corpus precedent)",
+          "url": "https://physproof.thisness.us/in-verse-elephant",
+          "type": "paper"
+        },
+        {
+          "title": "Proof Indigestion, Compiled (the register-sort precedent)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "id": "compression_intelligence",
       "label": "Compression Is Intelligence (series thesis audit)",
@@ -44380,7 +44699,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "done",
       "sorry_count": 3
     },
     {
@@ -52093,6 +52412,62 @@
           "title": "Validation as Proof (methodology paper)",
           "url": "/validation-as-proof",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "id": "cognitive_architecture_test",
+      "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "common_model_graph",
+        "cmc_cognitive_cycle",
+        "holographic_memory",
+        "cmc_awareness_bridge"
+      ],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "The empirical anchor for the Common Model of Cognition subtree. Records the Steine-Hanson, Koh & Stocco Human Connectome Project test as Measurements \u2014 206 participants from the S1200 release across a Relational and an N-back Working Memory task, Bayesian model selection preferring the Mixed CMC at expected posterior 0.394 and exceedance 0.771 within the CMC family, then 0.620 and exceedance 1.000 against the Hierarchical and Star Procedural alternatives \u2014 and proves the internal-consistency theorem that the three reported posterior vectors each sum to exactly one. THAT THEOREM DETERMINES A PUBLISHED ERROR: the paper's discussion text gives the winning model an expected fit probability of 65 percent while its Figure 3 gives 0.620, and only 0.620 normalizes, so the figure is right and the text is wrong. Also supplies what the whole corpus lacks \u2014 an A2 thermodynamic anchor: the brain's Landauer bit-erasure ceiling at body temperature from a 20 W budget, against which the measured spike rate runs about ten orders of magnitude below; and a correction to Redd and Younger's 25 mV thermal-voltage figure, which is kT/e at 290 K, not at the 310 K body temperature their argument is about.",
+      "relevance": "The Common Model has substantial theoretical support and, as its own empirical testers put it, \"little empirical evidence confirming the theory\". This module holds the evidence that exists, with sources, and turns the reported numbers into checkable arithmetic. The normalization theorem is the payoff: a Bayesian model-selection posterior must sum to one, so the constraint identifies which of two disagreeing published figures for the same quantity is correct \u2014 a check the project can perform and the reader of the paper alone cannot. The Landauer anchor is the other direction: the corpus prices cognition in seconds and chunks and never in joules, so the physical bound is contributed rather than recorded.",
+      "diffRationale": "Twelve Measurement records with DOIs, dimensions and sources; the normalization theorem and its text-refuting corollary by norm_num over exact rationals; Landauer ceiling as a two-sided bracket using rational bounds on ln 2 rather than a floating-point point value; headroom theorem; thermal-voltage bracket at 290 K and 310 K; the fan-effect cosine measurements checked against 1/sqrt 2 and 1/sqrt 3 by squaring to stay rational; a TestablePrediction instance for the CMC-preference claim with its falsifier. Zero sorrys, zero axioms.",
+      "ref": "Steine-Hanson, Koh & Stocco, \"Refining the Common Model of Cognition Through Large Neuroscience Data\", Procedia Computer Science 145 813-820 (2018); Van Essen et al., \"The WU-Minn Human Connectome Project\", NeuroImage 80 62-79 (2013); Laird, Lebiere & Rosenbloom, AI Magazine 38(4) (2017); Herculano-Houzel, PNAS 109 10661-10668 (2012); Azevedo et al., J. Comp. Neurol. 513 532-541 (2009); Landauer, IBM J. Res. Dev. 5 183-191 (1961); Redd & Younger, AAAI FS-17-05 431-436 (2017); Kelly & Reitter, AAAI FS-17-05 382-387 (2017)",
+      "url": "https://doi.org/10.1016/j.procs.2018.11.026",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Refining the CMC Through Large Neuroscience Data",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.026",
+          "type": "paper"
+        },
+        {
+          "title": "Human Connectome Project",
+          "url": "https://www.humanconnectome.org/",
+          "type": "node"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "https://physproof.thisness.us/validation-as-proof",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer's principle",
+          "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,
