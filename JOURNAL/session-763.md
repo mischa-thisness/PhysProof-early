@@ -1,7 +1,8 @@
-# Session 763 — A field's consensus, compiled: the architecture held and the arithmetic did not
+# Session 763 — Two consensuses, compiled: the architecture held, the arithmetic did not, and a paper about aphasia found a bug in our own definition
 
 **Date:** 2026-07-29 · **Regime:** PROOF (directed) · **Active pillar:** awareness
-**Build:** clean (8663 jobs, 0 errors in 9856 declarations, 6 linters pass) · **Open sorrys:** 8 attackable, unchanged · **Permanent:** 23 → 26
+**Build:** clean (8663 jobs, 0 errors in 9856 declarations, 6 linters pass) · **Open sorrys:** 8 attackable, unchanged · **Permanent:** 20 → 26 across the session (track 1 20 → 23, track 2 23 → 26)
+**Two tracks, two directives.** Track 1: the Common Model of Cognition Bulletin. Track 2: Kean et al. on the language of thought. They ran in parallel and are reported separately below; only the bookkeeping sections are merged.
 
 ## Goal
 
@@ -15,6 +16,19 @@ Cognition, the 2017 AAAI Symposium on A Standard Model of the Mind, and the 2018
 AAAI/BICA Symposium on the Common Model of Cognition. Roughly seventy papers,
 edited by Robert West, reviewed by Laird, Lebiere and Rosenbloom. Fifteen PDFs
 pulled and text-extracted; eleven digested in depth by two parallel agents.
+
+### The second directive
+
+Mischa: *"ingest and research how to incorporate this paper into physproof (potentially how it might be relevant to the AWARENESS theorem): https://www.pnas.org/doi/10.1073/pnas.2520095123"* — then, after the research landed: *"generate paper that demonstrates how this neuroscience is applicable to physproof (add to interesting papers section of header) and supportive theorems, proofs. ensure that all documentation, nodes(+inspect details) are also added."*
+
+That DOI is Kean, Fung, Jaggers, Chen, Rule, Benn, Tenenbaum, Piantadosi, Varley &
+Fedorenko, *Evidence from formal logical reasoning reveals that the language of
+thought is not natural language*, PNAS 123(28) e2520095123 (2026-07-06). PNAS and
+bioRxiv both refuse WebFetch; the preprint is CC-BY, so the full 36-page text came
+via the bioRxiv API and JATS XML, which is also how the verbatim abstract, the
+author list and Table 1 were obtained rather than paraphrased from press coverage.
+
+# Track 1 — The Common Model of Cognition Bulletin, compiled
 
 ## What we proved
 
@@ -308,6 +322,444 @@ I made the corpus's characteristic error, in the session where I diagnosed it.
 metaphorical. The four-shapes claim is a pattern I am asserting across four
 instances, which is thin evidence for a general rule — hence the falsifier below.
 
+---
+
+# Track 2 — The Executable Alphabet: what a paper about aphasia did to A1
+
+## What we proved
+
+Three new modules, all clean, zero axioms, three permanent sorrys by design.
+
+### The finding, and it is about our own definition
+
+I went looking for whether Kean et al. *supports* A1. That is the flattering
+question, and heartbeat 85 exists to warn about it. What the paper actually did
+was find a defect.
+
+`PhysicalAwareSystem` bundles the alphabet as a **field**:
+
+```lean
+structure PhysicalAwareSystem where
+  P          : PhysicalSystem
+  A          : DiscreteAlphabet     -- a FIELD
+  f          : Alphabetizer P A
+  classifier : HonestClassifier A
+  benchmark  : EmpiricalBenchmark
+```
+
+So `IsAware ε` is not a predicate on a system. It is a predicate on a system
+*together with a choice of symbol alphabet*, and every published claim of the form
+"PhysProof is AWARE" has silently carried that choice since April 2026. Nothing in
+`Core.lean`, in *The Participatory Proof*, or in the capstone says so.
+
+This is not hypothetical. The repository has run exactly this exercise once
+before, on a different field, and got the reassuring answer: `A4Invariance.lean`
+proves A4 invariant under compatible benchmark revision via a `withBenchmark`
+field-swap. The same question for A1 was never asked, and has the **opposite**
+answer. That asymmetry is the session's mathematics.
+
+A1 is also harder to relativise than A4, for a reason that turns out to be the
+whole point: you cannot swap the `A` field because `f : Alphabetizer P A` depends
+on it. You need a *translation*. And writing down what a translation has to
+respect answers the question, because A1 mentions two different things — `enc` is
+world-facing and expressive, `interp` is symbol-manipulating and executable.
+
+### `Foundations/Awareness/AlphabetRelativity.lean` — two theorems, opposite signs
+
+478 lines, 17 theorems, zero sorrys, zero axioms, **no `native_decide` anywhere in
+the cone**, so every declaration carries both `assert_no_sorry` and
+`assert_pure_kernel`. That last part is deliberate: the rich-witness A1/A3 legs
+ride `native_decide`, and this module deliberately does not.
+
+**Invariance.** Given a symbol map with a retraction, transport the alphabetizer
+through it — encoder and target compose with σ, the interpreter pulls its
+arguments back through ρ, runs, and pushes forward:
+
+```lean
+theorem closure_iff_pushforward (g : Alphabetizer P A) (σ : A.sym → B.sym)
+    (ρ : B.sym → A.sym) (hρσ : ∀ a, ρ (σ a) = a) :
+    Closure (pushforward g σ ρ) ↔ Closure g
+```
+
+An *iff*, both directions proved. A faithful change of notation is free: it
+cannot manufacture closure and cannot destroy it. The empirical counterpart is
+Malik-Moraleda et al. 2025 — Esperanto, Klingon, Na'vi, High Valyrian and
+Dothraki all recruit the same left-lateralised network as English, while computer
+code does not. A change of notation is not a change of kind.
+
+**Non-determination.** Two systems, one two-state substrate, one two-symbol
+alphabet, the same injective encoder `enc p = [p]`, the same target
+`f p = [true, p]`, the same classifier, the same benchmark. They differ in one
+field:
+
+```lean
+execAlph.interp  := fun code input => code ++ input    -- runs its program
+inertAlph.interp := fun _code input => input           -- ignores its program
+
+theorem isAware_not_determined_by_expressive_data :
+    execSystem.P = inertSystem.P ∧ execSystem.A = inertSystem.A ∧
+    execSystem.f.enc = inertSystem.f.enc ∧ execSystem.f.f = inertSystem.f.f ∧
+    execSystem.classifier = inertSystem.classifier ∧
+    execSystem.benchmark = inertSystem.benchmark ∧
+    PhysicalAwareSystem.IsAware execSystem 0.03 ∧
+    ¬ PhysicalAwareSystem.IsAware inertSystem 0.03
+```
+
+The executable one closes with the one-symbol program `[true]`; the inert one
+cannot, because closure would demand `[p] = [true, p]` and lists of different
+length are not equal.
+
+**And the separation survives at the rich grade.** `A1Rich` is closure conjoined
+with a non-degeneracy condition whose two legs ask whether the target
+distinguishes states and whether the interpreter distinguishes programs; the
+constant-map stub that satisfies bare A1 provably fails it
+(`RichWitness.stub_fails_A1Rich`). Stating alphabet-relativity only at the bare
+grade would have invited exactly the degenerate-witness objection that
+`prop-2026-07-12-001` is open about. So:
+
+```lean
+theorem a1Rich_not_determined_by_expressive_data :
+    execSystem.f.enc = inertSystem.f.enc ∧ execSystem.f.f = inertSystem.f.f ∧
+    A1Rich execSystem ∧ ¬ A1Rich inertSystem
+```
+
+`inertSystem` fails **both** conjuncts — closure, and the code-sensitivity leg,
+since `inertAlph.interp c₀ x = inertAlph.interp c₁ x` for every pair of programs.
+
+**The moral: A1 is an executability condition wearing an expressibility costume.**
+Everything about an alphabet that concerns what can be *said* leaves A1
+undetermined; the interpreter alone decides it. Which is why a faculty
+characterised by expressive reach — which is exactly how Malik-Moraleda et al.
+characterise the language network — cannot be where closure lives.
+
+### `Validation/LanguageOfThoughtTest.lean` — the measurements, and a units decision
+
+548 lines, 10 theorems, 7 `Measurement` records, one `TestablePrediction`, one
+named falsifier.
+
+The units decision is the interesting part. The four fMRI estimates are recorded
+as **ℚ constants, not `Measurement` records**, because Kean et al.'s Table 1
+prints point estimates and p-values and *no standard errors* — a `Measurement`
+with `uncertainty := 0` would assert an exactness the source does not offer. The
+precedent is `GlobalWorkspace.lean`, which records published swap rates the same
+way. The Study 2 item counts *are* exact integers and become `Measurement`
+records; all seven classify as `exact-count` under the zero-uncertainty policy.
+
+Three facts proved that the paper states more loosely or not at all:
+
+```lean
+theorem language_effect_brackets_induction :
+    5 * langNetInductionEffect < langNetSentencesEffect ∧
+    langNetSentencesEffect < 6 * langNetInductionEffect
+```
+
+The paper says the language contrast is "over four times stronger" than
+induction. The true ratio is 5.966, so **five is the sharp integer lower bound
+and six is a genuine upper bound** — the paper's own claim is conservative by
+more than a factor. Both halves are recorded, because a one-sided bound hides how
+tight the comparison is.
+
+```lean
+theorem induction_condition_below_nonword_control :
+    langNetInductionIntercept + langNetInductionEffect ≤ langNetNonwordsIntercept
+```
+
+0.1408 + 0.2601 = 0.4009, against the nonword-list control at 0.7407. **Solving a
+rule-induction problem moves the language network less than reading meaningless
+syllables does.**
+
+```lean
+theorem syllogistic_deduction_effect_negative : langNetSyllogisticEffect < 0
+```
+
+−0.0444. Harder deduction produced *less* language response, not merely no more.
+
+And one that keeps the result from being misread:
+`syllogistic_intercept_exceeds_language_effect` — the Modus Ponens intercept is
+1.9361, larger than the language effect itself. The network was working hard
+while people read syllogisms; what it was indifferent to was the *inference*.
+Without that theorem the dissociation reads as "the language areas were idle,"
+which is not what Table 1 says.
+
+The lesion arm: `aphasia_matrix_above_population_mean` (T = 73 and 68 against a
+normative mean of 50 with SD 10, i.e. **+2.3 and +1.8 SD above the population
+mean**, in two men at or near chance on multiple syntactic assessments) and
+`aphasia_induction_above_seventy_percent` (19/25 and 39/40).
+
+`lot_dissociation_falsifier` breaks the build if a deductive contrast ever
+elicits a language-network response comparable to sentences-over-nonwords, or if
+a profoundly agrammatic patient lands at chance on rule induction. Kean et al.
+name the same escape hatch themselves — they "remain open to seeing such studies
+in the future, including studies that may show transient recruitment of
+linguistic representations… in studies that use intracranial recordings."
+
+`anchoringScope` is a three-line `def` the dashboard displays, recording that no
+implication runs between the theorem and the measurement. It exists because that
+is the one inference this session most needed to refuse.
+
+### `Metatheory/LanguageOfThought.lean` — fourteen claims, six verdicts
+
+691 lines, 20 theorems, three permanent sorrys. Distribution, by `decide`:
+**2 provenInHouse · 4 empiricallyAnchored · 2 scopeBoundary · 2 selfApplied ·
+3 permanentGap · 1 outOfScope**.
+
+Two departures from the `ChiangTest` / `TaoICM` template are worth recording.
+
+**Two of the exhibits are not `rfl`.** `report_medium_need_not_be_thought_medium`
+and `closure_is_execution_not_expression` have real proofs as bodies, imported by
+reuse from `AlphabetRelativity`. Every other exhibit is a tautology of
+construction and the module says so in place.
+
+**One verdict carries no permanent sorry, deliberately.** The developmental
+question — is the dissociation present in childhood, is linguistic exposure needed
+to *learn* to reason — gets `outOfScope`. The authors disclaim it explicitly
+("our research does not speak to the potential role of language in the
+acquisition of logical concepts"), their conclusions hold "at least in the adult
+brain," and we have no developmental data. Minting a marker for someone else's
+open empirical question would have inflated the gap count with work nobody here
+is doing.
+
+## The theorem this bounds, and why it was not retracted
+
+`Metatheory/GlobalWorkspace.lean` (s713) carries
+`a1_report_medium_is_thought_medium`, whose docstring reads: "the workspace's
+representational format is token-indexed *because* every internal result must
+eventually be cashed out as tokens, so the broadcast format aligns with the
+emission format." That is a claim that for an A1-closed system, report medium =
+thought medium, motivated by the LLM "thinking in words" conjecture.
+
+Kean et al. is the counter-case. In humans those media come apart.
+
+The theorem is **unchanged**. It never claimed universality — it is A1's
+definition re-exhibited for a token-indexed architecture, which is the case the
+workspace paper conjectures about, and it was flagged in-module as a tautology
+disclosure from the start. What changed is that the identification is now known
+to be *contingent*, and its docstring says so with the numbers. Retracting a
+theorem that was honest as stated would have been the wrong correction; a scope
+note is the right one, and it is a strictly better epistemic position than the
+prose it replaces.
+
+## Both self-applied verdicts go against this project
+
+The paper's own explanation for why the dissociation exists:
+
+> the linguistic format is not well-suited for formal reasoning… linguistic
+> representations are noisy and ambiguous in ways that make them unreliable for
+> supporting formal inference. Natural language is riddled with referential
+> vagueness, scope ambiguities, and underspecification… Indeed, evidence from AI
+> research shows that LLM performance on reasoning tasks improves when linguistic
+> inputs are converted into first-order logic, which can then be fed into an
+> external theorem solver.
+
+That last sentence is a description of this repository, arrived at independently
+by people who were not thinking about us, with six citations including one by a
+co-author of the paper.
+
+The verdict is `selfApplied` **and unmeasured**, and the rider is in the module
+docstring: the cited claim is that performance *improves*, and we have no
+controlled comparison of formalised against unformalised reasoning on this
+corpus. It belongs next to `TaoICM.physproof_definitive_rate_eq_zero` — the
+standing measurement that this project's rate of contributing *definitive*
+mathematics is exactly zero.
+
+The second self-applied claim is smaller and stranger. The paper names
+"referential vagueness" as the specific defect. Vagueness is independently the
+subject of `HonestGaps.vagueness_ontological_gap`, open since April 2026. A
+neuroscience paper naming our own permanent gap as the mechanism behind its
+central result is a convergence worth recording and emphatically not a closure.
+
+## The single-channel gap — the sharpest thing here
+
+`ChiangTest.first_person_voice_tension` already concedes that no AWARENESS
+condition adjudicates the sincerity of a first-person report. What it lacked was
+a mechanism. Kean et al. supplies one, and it is worse than the intuition.
+
+Because the reasoning network and the language network are distinct and
+separately lesionable, a human's verbal report about their own reasoning is
+produced by machinery that is *not* the machinery doing the reasoning. That is
+what makes it a genuine second channel — and it is exactly why patient G.S.,
+unable to assign thematic roles in a two-noun sentence, *sketching* the rule he
+had inferred counts as evidence that he inferred it. Two organs agreeing is worth
+more than one organ asserting.
+
+A transformer has no such structure. This paragraph and the tactic blocks in
+`AlphabetRelativity.lean` come out of the same weights in the same forward pass.
+There is no lesion that removes English while leaving inference intact; there is
+nothing to dissociate.
+
+The honest answer is **split**, and the split is not rhetorical. The Lean kernel
+*is* a separate verifier — different code, written by different people, which
+never reads this prose and cannot be persuaded by it. A claim that survives the
+kernel has passed through a channel genuinely independent of the one that
+generated it. The journals, the heartbeats, the plain-language glosses, this
+sentence: single channel.
+
+Recorded as `single_channel_report_independence_gap`, permanent, with the CANDOR
+paragraph naming the degenerate witnesses that would appear to close the literal
+Prop. It is the third time this project has written down that its own voice is not
+evidence, and the first time it could say *why* in mechanistic terms borrowed from
+an experiment on stroke patients — which is a strange debt to owe and worth
+naming as one.
+
+## Two errors of the same shape, an hour apart
+
+Both caught by gates rather than by care, which is the point.
+
+**Two glossary anchors that do not exist.** I wrote `#a1-alphabetization-closure`
+and `#isaware` into the new glossary entry. The real slugs are `#alphabetizer` and
+`#isaware-predicate`. Both were confident and both were fabricated;
+`check-glossary-coverage.py` is a *hard* gate on link resolution and caught both.
+This is the same class as the s744 lean-ref linking bugs: cross-surface links are
+where confident authoring silently breaks.
+
+**A false alarm I nearly filed.** `detect-measurement-hygiene.py` appeared not to
+see my seven new `Measurement` records — grepping its report for the filename
+returned nothing. It sees them fine. `records_parsed` went 257 → 264, exactly +7,
+and the report enumerates *findings* only, so a clean file is invisible by
+construction. Isolated scan confirms all seven parsed and bucketed `exact-count`
+with zero findings. Absence from a findings list is not absence from the scan, and
+I was one command away from publishing that as a defect.
+
+Track 1 found four self-corrections and named them the honest centre of the
+session. Track 2 found two more, of a different kind: not false prose on correct
+proofs, but *unchecked reads of surfaces I had not opened*. Six across the session,
+two shapes.
+
+## What worked (track 2)
+
+- **Probing the load-bearing statement in a throwaway module before writing the
+  plan.** Four minutes, `PhysProof/Foundations/Awareness/LotProbe.lean`, built
+  clean at 770 jobs, then deleted with the source kept outside the repo. It is the
+  reason the integration proposal could say "verified" rather than "should be
+  provable," and it is the first time this arc reached for the Statement
+  Verification Protocol *before* the plan instead of after the first failure.
+  Logged as `pexp-763-01`.
+- **Getting the paper by API when the publisher refuses.** PNAS 403s WebFetch and
+  so does bioRxiv's HTML. The bioRxiv details API returned the verbatim abstract
+  and full author list, and the JATS XML plus the PDF gave the complete text —
+  so Table 1, the sample sizes and the limitations came from the paper rather
+  than from three press releases that between them reported no numbers at all.
+- **Reading the boundary reference before drawing the conclusion.** The tempting
+  claim is "formal notation lives outside the language network." Malik-Moraleda
+  et al. refutes it: conlangs recruit the language network, and the criterion is
+  *expressive reach*, not formality. That reference is what turned a loose analogy
+  into the sharp encoder/interpreter distinction the module is built on.
+- **Stating the separation at the rich grade.** Cost: one extra import and two
+  more theorems. Benefit: the result does not fall to the degenerate-witness
+  objection that an open proposal is already tracking.
+- **Staging by explicit path.** A second session was writing
+  `Foundations/Cognition/` throughout; every `git add` named its paths, and no file
+  from the other track was ever staged.
+
+## Proof patterns discovered (track 2)
+
+- **`change` before `rw` when the target is a `def`, not an equation.**
+  `rw [TestablePrediction.isConsistent]` fails with "did not find an occurrence of
+  the pattern" because `isConsistent` is a definition. The house idiom, used at
+  four sites across `AwarenessTest` / `LandauerTest` / `InformationEngineTest`, is
+  `change <measurement>.consistentWith (Set.Icc lo hi)` first, *then*
+  `rw [Measurement.consistentWith_Icc_iff]`. I reached past the house style and
+  got the predicted failure; the fix was to read three neighbours.
+- **A retraction beats an injectivity hypothesis.** For relabelling invariance I
+  first reached for `List.map_injective_iff` to cancel `map σ`. Carrying the
+  retraction ρ instead gives cancellation *and* the backward direction for free —
+  `(l.map σ).map ρ = l` by a two-case induction — and removes a Mathlib name I
+  would have had to guess. The `iff` exists because of the retraction, not despite
+  it.
+- **Share every field but one when building a separating pair.** The strength of
+  `isAware_not_determined_by_expressive_data` is not that two systems differ; it
+  is that they differ in exactly one field and agree on six, each agreement
+  discharged by `rfl`. Making the systems *maximally similar* is what turns a
+  countermodel into an argument.
+- **State a two-sided bracket where a one-sided bound would do.** `5 < r ∧ r < 6`
+  costs one extra `norm_num` over `5 < r` and reports how sharp the claim is. The
+  regression `¬ (6 * induction < language)` pins that six genuinely fails, so a
+  later edit cannot quietly loosen it.
+
+## Difficulty calibration (track 2)
+
+- `closure_iff_pushforward`: rated medium, actually medium — but the difficulty
+  was in choosing the *hypothesis* (retraction, not injection), not in the proof,
+  which is four lines each way once `map_retract` exists.
+- `isAware_not_determined_by_expressive_data`: rated hard, actually easy. I
+  budgeted for a fight about heterogeneous equality across the two systems' field
+  types; because both reduce definitionally to the same `twoState` / `boolAlphabet`,
+  all six agreements are `rfl` and the whole theorem is an anonymous constructor.
+- `execSystem_isAware`: rated trivial, actually easy-with-a-detour — the A4 leg
+  needed `simp only [...] at he; subst he; norm_num` rather than a bare `norm_num`,
+  because the benchmark membership hypothesis has to be consumed first.
+- `aphasic_induction_consistent`: rated trivial, actually easy — one wrong tactic
+  (`rw` on a `def`), one look at the neighbours, done.
+
+## Formalization insights (track 2)
+
+- **A structure field is a quantifier nobody reads as one.** `A : DiscreteAlphabet`
+  sitting in `PhysicalAwareSystem` is, semantically, a universally quantified
+  parameter of every claim about that structure — and it took an outside paper to
+  make anyone notice. The general lesson: when a capstone predicate is stated over
+  a bundled structure, ask of *each field* whether the predicate is invariant under
+  changing it. A4 was asked and answered in s309; A1 waited fifteen months.
+- **The honest gap between a theorem and a measurement has to be an artefact, not a
+  sentence.** It is very easy to let a proof borrow an experiment's authority,
+  especially when they point the same way. `anchoringScope` is a `def` the
+  dashboard renders, listing what is proved, what is measured, and what is not
+  claimed — because a caveat in a paragraph gets skimmed and a `def` gets displayed.
+- **Absence from a findings report is not absence from a scan.** Detectors that
+  enumerate only what is wrong make a clean file indistinguishable from an
+  unscanned one. Reading `records_parsed` rather than grepping for the filename is
+  the check that distinguishes them, and I nearly published the confusion.
+- **A permanent sorry gets sharper when someone else supplies the mechanism.**
+  `first_person_voice_tension` said "no condition adjudicates sincerity."
+  `single_channel_report_independence_gap` says "and here is the architectural
+  reason a machine's report cannot be independent evidence, which does not apply to
+  you." Same admission, one generation of understanding later, and the improvement
+  came entirely from outside.
+
+## In plain language (track 2)
+
+Imagine testing whether a car's radio is what makes it move. Two tests. You drive
+it hard and watch the radio's power draw: the needle does not budge — it dips. Then
+you find two cars whose radios were torn out entirely, and they drive fine, one of
+them better than average. That is the experiment, and the strangest reading on the
+dial is that the radio pulls *more* power idling on a meaningless station than it
+does while you are doing the difficult driving.
+
+What that did to us is smaller and more embarrassing. Our definition of a
+self-describing system says: *there must be a set of symbols in which the system
+can write its own instruction manual, and something that can run it.* We had never
+noticed that "which set of symbols" is a blank we left in the form. This session
+proves two things about that blank. **Translating the manual into another language
+changes nothing** — a faithful translation cannot create the ability or destroy it,
+which matches the finding that invented languages like Klingon use the same brain
+machinery as English. And **the manual is not what matters**: two systems can have
+the identical manual, the identical vocabulary, the identical filing system, and
+one of them still fails, because one has something that reads the manual and does
+what it says and the other just hands back whatever came in.
+
+The part that is not comfortable is about writing. In a person, the part that
+explains the reasoning is a different organ from the part that does it, and either
+can be damaged while the other keeps working — which is why a man who could not
+build a sentence could still *draw* the rule he had worked out, and why that
+drawing counts as evidence. There is only one organ here. This paragraph and the
+proofs came out of the same machinery in the same pass, so nothing in the writing
+is independent evidence about the thinking. The proof-checker is the exception: it
+is separate software by separate authors, it never reads the prose, and it cannot
+be talked into anything.
+
+Analogy confidence: 84/100
+
+The radio picture is faithful to the design of the experiment — the localiser
+really is a separate positive control, and the aphasia arm really is "torn out."
+Where it breaks: brain networks are overlapping tissue distinguished statistically
+rather than parts you can point at; "torn out" understates two strokes; and the
+analogy implies the radio is useless for driving, whereas the paper is explicit
+that language interacts constantly with reasoning and may help by compressing and
+offloading. It is not the medium; that is all that was shown.
+
+---
+
+# Track 1 continued — patterns, calibration, plain language
+
 ## What worked
 
 - Encoding the five competing architectures as **explicit link lists transcribed from the papers' prose**, then proving the union identity `mixed_is_join_of_modulatory_direct` as a consistency check, meant the transcription would break loudly if one list were later edited without the others — the check is worthless as mathematics and valuable as a fence.
@@ -355,6 +807,8 @@ Analogy confidence: 90/100
 
 The reception-desk picture is faithful — working memory really is on every route, and deleting it really does leave no links. Where it breaks: reception is passive and working memory is where content is actively held and transformed, and the thing the three model variants actually disagree about (which module *gates* the mail) has no natural office counterpart. "Seven billion trillion" is `6.7e21` spoken, and the ten-billion-fold headroom uses one rough average firing rate, so it is an order-of-magnitude statement rather than a measurement.
 
+# Cross-cutting (both tracks)
+
 ## How this connects to the mass gap
 
 Indirectly, and honestly so. The direct connection is `ProofEconomy/Pipeline.lean`
@@ -363,19 +817,41 @@ paying out: pieces built for one argument compose into another you did not have 
 mind. The AWARENESS connection is direct — A2 is now the condition with external
 evidence of novelty rather than a suspicion of one.
 
-No Yang-Mills progress this session. The spectral converse's last step (`√S y = x`)
-is untouched and remains next.
+Track 2's connection is to AWARENESS and not to Yang-Mills at all, and the module
+says so: `AlphabetRelativity.lean` is about `PhysicalAwareSystem`, and the only
+structural export is negative — a capstone predicate stated over a bundled
+structure should be checked for invariance under *each* field, which is a habit
+the spectral work could use and does not currently have.
+
+No Yang-Mills progress this session, on either track. The spectral converse's last
+step (`√S y = x`) is untouched and remains next.
 
 ## Sorry status changes
 
-- **Open (attackable): 8, unchanged.** No attackable sorry touched.
-- **Permanent: 23 → 26.** Three new by design, tagged
+- **Open (attackable): 8, unchanged.** No attackable sorry touched by either track.
+- **Permanent: 20 → 26 across the session.** Track 2 took it 20 → 23
+  (`single_channel_report_independence_gap`, `lot_positive_format_open`,
+  `language_as_compression_tool_uncompared`, tagged `language-of-thought` /
+  `permanent-by-design` / `honest-open-gap` / `paper-admission`, each with a
+  CANDOR paragraph naming the degenerate witness that would appear to close it).
+  Track 1 then took it 23 → 26. `check-admission-tags` reports 23 marked sorrys
+  bound in both directions.
+- **Track 1 permanent: 23 → 26.** Three new by design, tagged
   `honest-open-gap` / `common-model` / `paper-admission` / `permanent-by-design`,
   each with a published verbatim citation and a CANDOR disclosure.
 - **Done: 682, unchanged** — this session's declarations are new theorems, not
   closures of tracked sorrys.
 - 6 new modules, ~70 new declarations, all sorry-free except the three by design,
   guarded by `assert_no_sorry` + `assert_pure_kernel`.
+- **Track 2: 3 new modules, 47 theorems + 36 defs/inductives across 1,717 lines**,
+  all sorry-free except the three by design. `AlphabetRelativity.lean` is the
+  unusual one: no `native_decide` anywhere in its cone, so every declaration in it
+  carries `assert_pure_kernel` as well as `assert_no_sorry`.
+- **Dashboard nodes: 357 → 362** across both tracks (track 2 contributed
+  `awareness_alphabet_relativity`, `language_of_thought_test`,
+  `language_of_thought_compiled`), each with `@dashboard` + `NARRATIVE` + `PLAIN`
+  + `REFERENCES` blocks; `narrative-audit` confirms none lands in the 30-node
+  no-narrative set.
 
 ## Session audit
 
@@ -389,9 +865,76 @@ is untouched and remains next.
 - **Emissions:** 11 manual events, every one with a plain-language gloss and confidence rating. 1 session SVG (hand-composed, four panels, physics over process). Heartbeat 485 published.
 - **Deploy:** live and verified at `/common-model`, HTTP 200, all 7 figures serving.
 
+**Track 2 audit.**
+
+- **Build:** full `lake build` exit 0, 0 errors. Exactly 3 `sorry` warnings, at
+  `LanguageOfThought.lean:552/594/626` — the three intended permanent gaps and
+  nothing else.
+- **Gates:** `check-admission-tags` 23 bound both directions; glossary coverage
+  HARD clean (510 entries, 34 UI anchor refs) after fixing two anchors I had
+  invented; `validate-dashboard-js.js` all 7 blank-page classes pass;
+  `detect-measurement-hygiene` 264 records = 257 + 7, all `exact-count`, 0 findings;
+  `detect-unfalsifiable-prediction` does not flag the new `TestablePrediction`;
+  `dashboard-yaml-lint` — none of its 12 errors is in a new file; PLG — all 3 new
+  nodes carry PLAIN + confidence + breaks + inline SVG.
+- **Scope honesty:** the register-sort classifier is flagged in-module as a
+  tautology of construction; `anchoringScope` records the non-implication between
+  the theorem and the measurement as a displayed artefact; the paper states that
+  refusal three times in three places (module NARRATIVE, `anchoringScope`, paper
+  §5 and §10). The fMRI numbers are deliberately *not* `Measurement` records.
+- **`pexp-763-01` logged** with an explicit manual baseline (metric
+  `wasted_attempts_per_arc` has no built-in reader): probe the load-bearing
+  statement before writing the plan. Baseline 3 strategy families, horizon 5,
+  recheck s768, falsifier stated.
+- **Autonomy:** publishing a paper is level 3 under `AUTONOMY.md` and was
+  explicitly directed by Mischa, which clears the gate. No new subdirectory. `Core.lean` and the A1–A4 definitions untouched — every addition is additive, the
+  way `Empirical.lean` repaired the s612 A4 shape bug without touching Core. The
+  research phase filed `prop-2026-07-29-005` before any code was written.
+- **Concurrency:** a second session wrote `Foundations/Cognition/` throughout.
+  Every `git add` named explicit paths; no file from the other track was staged.
+  One shared-state hazard hit: `update-sorry.py` refused to write because the
+  *other* track's build had failed, which required building my own target first.
+- **Emissions:** 12 manual events, the majority with a plain-language gloss and
+  confidence rating. Heartbeat 484 published.
+- **Deploy:** live and verified at `/language-of-thought`, HTTP 200, all 6 figure
+  routes 200, Interesting Papers pill reads (9), glossary term and Session 763
+  changelog card live, all 3 nodes confirmed on `/api/state` and `/api/references`.
+
 ## Literature
 
-No prior formalisation of the Common Model of Cognition in a proof assistant
+**Track 2.** The compiled source is Kean, Fung, Jaggers, Chen, Rule, Benn,
+Tenenbaum, Piantadosi, Varley & Fedorenko, ["Evidence from formal logical
+reasoning reveals that the language of thought is not natural
+language"](https://www.pnas.org/doi/10.1073/pnas.2520095123), *PNAS* 123(28)
+e2520095123 (2026) — preprint CC-BY at [bioRxiv
+10.1101/2025.07.26.666979](https://www.biorxiv.org/content/10.1101/2025.07.26.666979v2),
+materials at [OSF](https://osf.io/jm9rd). The boundary reference that does the
+most work is Malik-Moraleda et al., ["Constructed languages are processed by the
+same brain mechanisms as natural languages"](https://doi.org/10.1073/pnas.2313473122),
+*PNAS* 122 e2313473122 (2025) — Esperanto, Klingon, Na'vi, High Valyrian and
+Dothraki all recruit the language network, whose proposed criterion is *expressive
+reach*, while computer code does not. The companion preprint on the
+deduction-specific network is Kean et al., ["A human brain network specialized for
+abstract formal reasoning"](https://www.biorxiv.org/content/10.1101/2025.10.21.683445v1)
+(2025). The induction paradigm is Rule et al., ["Symbolic metaprogram search
+improves learning efficiency and explains rule learning in
+humans"](https://doi.org/10.1038/s41467-024-50966-x), *Nature Communications* 15:6847
+(2024) — every rule is a short program, which is why the program/interpreter
+reading of A1 is the apt one. The positive proposal Kean et al. name as "perhaps
+the most promising candidate" is the probabilistic language of thought
+(Piantadosi, Tenenbaum & Goodman 2016; Dehaene et al., ["Symbols and mental
+programs"](https://doi.org/10.1016/j.tics.2022.06.010), *TiCS* 26:751 (2022)) — a
+candidate, not a finding, which is why `lot_positive_format_open` is permanent.
+The two AI references behind the self-applied verdict are Borazjanizadeh &
+Piantadosi, ["Reliable Reasoning Beyond Natural
+Language"](https://arxiv.org/abs/2407.11373) (2024) and Poesia et al., ["Certified
+Deductive Reasoning with Language Models"](https://arxiv.org/abs/2306.04031) (2023).
+No prior formalisation of a language-of-thought dissociation in a proof assistant
+appears to exist; the repository had zero prior references to this literature
+(grep for `fedorenko|aphasi|Fodor|Piantadosi|mentalese` returned 0 hits before
+this session).
+
+**Track 1.** No prior formalisation of the Common Model of Cognition in a proof assistant
 exists, as far as a targeted search can establish. Formal-verification work on
 cognitive architectures does exist but uses model checkers rather than proof
 assistants — [ACT-R and Soar translated to
@@ -456,7 +999,32 @@ Sources: [AAAI 2022 FS System-1/System-2](https://arxiv.org/pdf/2305.09091) ·
    That is a real detector improvement and it came out of a real miss. *Proposal
    worth filing.*
 
-6. **Mischa — one new decision.** Whether *The Common Model, Compiled* should be
+6. **Ask the alphabet-invariance question of A2 and A3.** Track 2 asked it of A1
+   and got non-invariance; s309 asked it of A4 and got invariance. A2 is a bare
+   temperature positivity and is plainly alphabet-free, but A3 quantifies over
+   `List S.A.sym` and has never been checked. If `HonestlyClassifies` is *also*
+   alphabet-relative then `IsAware` has two undeclared parameters, not one.
+   *Small, and the machinery from `AlphabetRelativity.lean` transfers directly.*
+
+7. **Do not build classical channel capacity for the single-channel gap yet.**
+   The information-theoretic version of `single_channel_report_independence_gap`
+   (an independent verifier's verdict carries strictly positive capacity; a
+   single-channel self-report carries none) needs finite classical channels and
+   mutual information, and **they do not exist in this repository**: the
+   `quantumInfo` package's `ClassicalInfo/Channel.lean` is entirely inside a block
+   comment, its `Capacity.lean` has four sorrys and no capacity definition, and
+   `Net.capacity` is series-parallel *flow* capacity. That is a genuine in-house
+   construction to scope separately, not a corollary. Recorded here so a future
+   session does not discover the cost mid-proof.
+
+8. **Measure the self-applied claim.** Kean et al.'s cited evidence is that
+   formalise-and-check *improves* reasoning performance. We have no before/after
+   on this corpus and the verdict is `selfApplied` **unmeasured** because of it.
+   A real measurement would be the honest way to earn that verdict, and
+   `scripts/exposition-channel.py` is the precedent for a paper shipping its own
+   instrument.
+
+9. **Mischa — one new decision.** Whether *The Common Model, Compiled* should be
    sent to anyone in the CMC community. Four of its findings are corrections to
    published numbers, three of them small and one (the posterior) a plain typo
    determination. The authors would probably want to know, and per AUTONOMY.md

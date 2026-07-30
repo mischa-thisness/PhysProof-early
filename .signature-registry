@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T21:21:41.951227",
+  "generated": "2026-07-30T08:21:21.023758",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -18747,7 +18747,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::all": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 210,
+      "line": 222,
       "name": "all",
       "kind": "def",
       "signature": "def all : List NewellLevel := [ .organelle, .neuron, .neuralCircuit, .deliberateAct, .simpleOperation, .unitTask, .taskMinutes, .taskTensOfMinutes, .taskHours, .days, .weeks, .months ] /",
@@ -18755,7 +18755,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::exponent": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 216,
+      "line": 228,
       "name": "exponent",
       "kind": "def",
       "signature": "def exponent : NewellLevel \u2192 \u2124 | .organelle => -4 | .neuron => -3 | .neuralCircuit => -2 | .deliberateAct => -1 | .simpleOperation => 0 | .unitTask => 1 | .taskMinutes => 2 | .taskTensOfMinutes => 3 | .taskHours => 4 | .days => 5 | .weeks => 6 | .months => 7 /",
@@ -18763,7 +18763,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::band": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 231,
+      "line": 243,
       "name": "band",
       "kind": "def",
       "signature": "def band : NewellLevel \u2192 NewellBand | .organelle | .neuron | .neuralCircuit => .biological | .deliberateAct | .simpleOperation | .unitTask => .cognitive | .taskMinutes | .taskTensOfMinutes | .taskHours => .rational | .days | .weeks | .months => .social theorem mem_all (l : NewellLevel) : l \u2208 all",
@@ -18771,7 +18771,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::mem_all": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 237,
+      "line": 249,
       "name": "mem_all",
       "kind": "theorem",
       "signature": "theorem mem_all (l : NewellLevel) : l \u2208 all := by cases l <;> simp [all] /",
@@ -18779,7 +18779,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::all_length": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 240,
+      "line": 255,
       "name": "all_length",
       "kind": "theorem",
       "signature": "theorem all_length : all.length = 12 := rfl",
@@ -18787,7 +18787,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::newellLadder_strictMono": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 247,
+      "line": 262,
       "name": "newellLadder_strictMono",
       "kind": "theorem",
       "signature": "theorem newellLadder_strictMono : \u2200 p \u2208 NewellLevel.all.zip NewellLevel.all.tail, p.2.exponent = p.1.exponent + 1",
@@ -18795,7 +18795,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::newellBands_span_three": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 253,
+      "line": 268,
       "name": "newellBands_span_three",
       "kind": "theorem",
       "signature": "theorem newellBands_span_three : (NewellLevel.all.filter (fun l => l.band = NewellBand.biological)).length = 3 \u2227 (NewellLevel.all.filter (fun l => l.band = NewellBand.cognitive)).length = 3 \u2227 (NewellLevel.all.filter (fun l => l.band = NewellBand.rational)).length = 3 \u2227 (NewellLevel.all.filter (fun l => l.band = NewellBand.social)).length = 3",
@@ -18803,7 +18803,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::newellLadder_spans_eleven_decades": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 261,
+      "line": 276,
       "name": "newellLadder_spans_eleven_decades",
       "kind": "theorem",
       "signature": "theorem newellLadder_spans_eleven_decades : NewellLevel.months.exponent - NewellLevel.organelle.exponent = 11",
@@ -18811,7 +18811,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cognitiveCyclePeriod": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 271,
+      "line": 286,
       "name": "cognitiveCyclePeriod",
       "kind": "def",
       "signature": "def cognitiveCyclePeriod : \u211a := 1 / 20 /",
@@ -18819,7 +18819,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cognitiveCycleRate": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 274,
+      "line": 289,
       "name": "cognitiveCycleRate",
       "kind": "def",
       "signature": "def cognitiveCycleRate : \u211a := 20 /",
@@ -18827,7 +18827,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cyclePeriod_mul_rate": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 277,
+      "line": 292,
       "name": "cyclePeriod_mul_rate",
       "kind": "theorem",
       "signature": "theorem cyclePeriod_mul_rate : cognitiveCyclePeriod * cognitiveCycleRate = 1 := by norm_num [cognitiveCyclePeriod, cognitiveCycleRate] /",
@@ -18835,7 +18835,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cognitiveCycle_in_biological_decade": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 319,
+      "line": 334,
       "name": "cognitiveCycle_in_biological_decade",
       "kind": "theorem",
       "signature": "theorem cognitiveCycle_in_biological_decade : cognitiveCyclePeriod \u2209 Set.Icc ((1 : \u211a) / 10) 10 \u2227 cognitiveCyclePeriod \u2208 Set.Ico ((1 : \u211a) / 100) (1 / 10)",
@@ -18843,7 +18843,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::deliberateAct_is_two_cycles": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 325,
+      "line": 340,
       "name": "deliberateAct_is_two_cycles",
       "kind": "theorem",
       "signature": "theorem deliberateAct_is_two_cycles : ((100 : \u211a) / 1000) / cognitiveCyclePeriod = 2",
@@ -18851,7 +18851,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::unitTask_is_two_hundred_cycles": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 333,
+      "line": 348,
       "name": "unitTask_is_two_hundred_cycles",
       "kind": "theorem",
       "signature": "theorem unitTask_is_two_hundred_cycles : (10 : \u211a) / cognitiveCyclePeriod = 200",
@@ -18859,7 +18859,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::newell_verbalBands_not_contiguous": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 357,
+      "line": 372,
       "name": "newell_verbalBands_not_contiguous",
       "kind": "theorem",
       "signature": "theorem newell_verbalBands_not_contiguous : (60 : \u211a) / 10 = 6 \u2227 (86400 : \u211a) / 3600 = 24 \u2227 (1 : \u211a) < (31556952 : \u211a) / 2592000 \u2227 (31556952 : \u211a) / 2592000 < 13",
@@ -18867,7 +18867,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::newell_bins_not_disjoint": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 370,
+      "line": 385,
       "name": "newell_bins_not_disjoint",
       "kind": "theorem",
       "signature": "theorem newell_bins_not_disjoint : (60 : \u211a) \u2208 Set.Ico (10 : \u211a) 100 \u2227 (60 : \u211a) \u2208 Set.Icc (60 : \u211a) 3600",
@@ -18875,7 +18875,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::jackson_social_floor_overlaps_cognitive": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 381,
+      "line": 396,
       "name": "jackson_social_floor_overlaps_cognitive",
       "kind": "theorem",
       "signature": "theorem jackson_social_floor_overlaps_cognitive : (600 : \u211a) / 2 = 300 \u2227 (2 : \u211a) \u2208 Set.Icc ((1 : \u211a) / 10) 10",
@@ -18883,7 +18883,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::jackson_lifespan_bound_violated": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 396,
+      "line": 411,
       "name": "jackson_lifespan_bound_violated",
       "kind": "theorem",
       "signature": "theorem jackson_lifespan_bound_violated : (120 : \u211a) < 12245 / 100 \u2227 (8 : \u211a) < 1000 / (12245 / 100)",
@@ -18891,7 +18891,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmcNet": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 412,
+      "line": 427,
       "name": "cmcNet",
       "kind": "def",
       "signature": "noncomputable def cmcNet (moduleCap : \u211d) : Net := Net.series (Net.stage \"modules\" moduleCap) (Net.stage \"cognitive-cycle\" (cognitiveCycleRate : \u211d)) /",
@@ -18899,7 +18899,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmc_throughput_le_cycleRate": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 423,
+      "line": 438,
       "name": "cmc_throughput_le_cycleRate",
       "kind": "theorem",
       "signature": "theorem cmc_throughput_le_cycleRate (moduleCap : \u211d) : (cmcNet moduleCap).capacity \u2264 (cognitiveCycleRate : \u211d)",
@@ -18907,7 +18907,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmc_module_speedup_useless": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 434,
+      "line": 449,
       "name": "cmc_module_speedup_useless",
       "kind": "theorem",
       "signature": "theorem cmc_module_speedup_useless {moduleCap moduleCap' : \u211d} (hfed : (cognitiveCycleRate : \u211d) \u2264 moduleCap) (hup : moduleCap \u2264 moduleCap') : (cmcNet moduleCap').capacity = (cmcNet moduleCap).capacity",
@@ -18915,7 +18915,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmc_amdahl_ceiling": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 447,
+      "line": 462,
       "name": "cmc_amdahl_ceiling",
       "kind": "theorem",
       "signature": "theorem cmc_amdahl_ceiling {moduleCap : \u211d} (moduleCap' : \u211d) (hpos : 0 < moduleCap) (hle : moduleCap \u2264 (cognitiveCycleRate : \u211d)) : (cmcNet moduleCap').capacity / (cmcNet moduleCap).capacity \u2264 (cognitiveCycleRate : \u211d) / moduleCap",
@@ -18923,7 +18923,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmcParallelNet": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 456,
+      "line": 471,
       "name": "cmcParallelNet",
       "kind": "def",
       "signature": "noncomputable def cmcParallelNet (percep motor decl proc : \u211d) : Net := Net.series (Net.parallel (Net.parallel (Net.stage \"perception\" percep) (Net.stage \"action\" motor)) (Net.parallel (Net.stage \"declarativeLTM\" decl) (Net.stage \"proceduralMemory\" proc))) (Net.stage \"cognitive-cycle\" (cognitiveCycleRate : \u211d)) /",
@@ -18931,7 +18931,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmcParallel_throughput_le_cycleRate": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 467,
+      "line": 482,
       "name": "cmcParallel_throughput_le_cycleRate",
       "kind": "theorem",
       "signature": "theorem cmcParallel_throughput_le_cycleRate (percep motor decl proc : \u211d) : (cmcParallelNet percep motor decl proc).capacity \u2264 (cognitiveCycleRate : \u211d)",
@@ -18939,7 +18939,7 @@
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::cmc_capacity_eq_cycleRate": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 474,
+      "line": 489,
       "name": "cmc_capacity_eq_cycleRate",
       "kind": "theorem",
       "signature": "theorem cmc_capacity_eq_cycleRate {moduleCap : \u211d} (hfed : (cognitiveCycleRate : \u211d) \u2264 moduleCap) : (cmcNet moduleCap).capacity = (cognitiveCycleRate : \u211d)",
@@ -18963,7 +18963,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::all_length": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 245,
+      "line": 249,
       "name": "all_length",
       "kind": "theorem",
       "signature": "theorem all_length : all.length = 5 := rfl",
@@ -18971,7 +18971,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::Modulation": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 262,
+      "line": 266,
       "name": "Modulation",
       "kind": "structure",
       "signature": "structure Modulation where /",
@@ -18979,7 +18979,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::Architecture": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 273,
+      "line": 277,
       "name": "Architecture",
       "kind": "structure",
       "signature": "structure Architecture where /",
@@ -18987,7 +18987,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::IsHub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 295,
+      "line": 299,
       "name": "IsHub",
       "kind": "def",
       "signature": "def IsHub (c : CMCModule) : Prop := \u2200 e \u2208 A.links, e.1 = c \u2228 e.2 = c instance (c : CMCModule) : Decidable (A.IsHub c)",
@@ -18995,7 +18995,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::RelaysThrough": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 303,
+      "line": 307,
       "name": "RelaysThrough",
       "kind": "def",
       "signature": "def RelaysThrough (c : CMCModule) : Prop := \u2200 a b : CMCModule, a \u2260 c \u2192 b \u2260 c \u2192 (a, b) \u2209 A.links instance (c : CMCModule) : Decidable (A.RelaysThrough c)",
@@ -19003,7 +19003,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::isHub_iff_relaysThrough": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 316,
+      "line": 320,
       "name": "isHub_iff_relaysThrough",
       "kind": "theorem",
       "signature": "theorem isHub_iff_relaysThrough (c : CMCModule) : A.IsHub c \u2194 A.RelaysThrough c",
@@ -19011,7 +19011,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::cmcBackbone": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 339,
+      "line": 343,
       "name": "cmcBackbone",
       "kind": "def",
       "signature": "def cmcBackbone : List (CMCModule \u00d7 CMCModule) := [ (.perception, .workingMemory)",
@@ -19019,7 +19019,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::proceduralGating": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 350,
+      "line": 354,
       "name": "proceduralGating",
       "kind": "def",
       "signature": "def proceduralGating : List Modulation := [ \u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 , \u27e8.proceduralMemory, .perception, .workingMemory\u27e9 ] /",
@@ -19027,7 +19027,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::modulatoryCMC": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 357,
+      "line": 361,
       "name": "modulatoryCMC",
       "kind": "def",
       "signature": "def modulatoryCMC : Architecture where name",
@@ -19035,7 +19035,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::directCMC": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 368,
+      "line": 372,
       "name": "directCMC",
       "kind": "def",
       "signature": "def directCMC : Architecture where name",
@@ -19043,7 +19043,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 382,
+      "line": 386,
       "name": "mixedCMC",
       "kind": "def",
       "signature": "def mixedCMC : Architecture where name",
@@ -19051,7 +19051,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::cmcFamily": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 388,
+      "line": 392,
       "name": "cmcFamily",
       "kind": "def",
       "signature": "def cmcFamily : List Architecture := [modulatoryCMC, directCMC, mixedCMC] /-! ## The two alternatives -/ /",
@@ -19059,7 +19059,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::starProcedural": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 401,
+      "line": 405,
       "name": "starProcedural",
       "kind": "def",
       "signature": "def starProcedural : Architecture where name",
@@ -19067,7 +19067,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::daisyChainLinks": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 419,
+      "line": 423,
       "name": "daisyChainLinks",
       "kind": "def",
       "signature": "def daisyChainLinks : List CMCModule \u2192 List (CMCModule \u00d7 CMCModule) | [] => [] | [_] => [] | a :: b :: rest => (a, b) :: (b, a) :: daisyChainLinks (b :: rest) /",
@@ -19075,7 +19075,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::daisyChain": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 425,
+      "line": 429,
       "name": "daisyChain",
       "kind": "def",
       "signature": "def daisyChain (order : List CMCModule) : Architecture where name",
@@ -19083,7 +19083,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::modulatoryCMC_workingMemory_isHub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 434,
+      "line": 438,
       "name": "modulatoryCMC_workingMemory_isHub",
       "kind": "theorem",
       "signature": "theorem modulatoryCMC_workingMemory_isHub : modulatoryCMC.IsHub .workingMemory",
@@ -19091,7 +19091,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::directCMC_workingMemory_isHub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 438,
+      "line": 442,
       "name": "directCMC_workingMemory_isHub",
       "kind": "theorem",
       "signature": "theorem directCMC_workingMemory_isHub : directCMC.IsHub .workingMemory",
@@ -19099,7 +19099,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_workingMemory_isHub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 443,
+      "line": 447,
       "name": "mixedCMC_workingMemory_isHub",
       "kind": "theorem",
       "signature": "theorem mixedCMC_workingMemory_isHub : mixedCMC.IsHub .workingMemory",
@@ -19107,7 +19107,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::cmcFamily_workingMemory_isHub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 447,
+      "line": 451,
       "name": "cmcFamily_workingMemory_isHub",
       "kind": "theorem",
       "signature": "theorem cmcFamily_workingMemory_isHub : \u2200 A \u2208 cmcFamily, A.IsHub CMCModule.workingMemory",
@@ -19115,7 +19115,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_hub_unique": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 459,
+      "line": 463,
       "name": "mixedCMC_hub_unique",
       "kind": "theorem",
       "signature": "theorem mixedCMC_hub_unique (c : CMCModule) (h : mixedCMC.IsHub c) : c = CMCModule.workingMemory",
@@ -19123,7 +19123,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::modulatoryCMC_hub_unique": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 464,
+      "line": 468,
       "name": "modulatoryCMC_hub_unique",
       "kind": "theorem",
       "signature": "theorem modulatoryCMC_hub_unique (c : CMCModule) (h : modulatoryCMC.IsHub c) : c = CMCModule.workingMemory",
@@ -19131,7 +19131,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::directCMC_hub_unique": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 469,
+      "line": 473,
       "name": "directCMC_hub_unique",
       "kind": "theorem",
       "signature": "theorem directCMC_hub_unique (c : CMCModule) (h : directCMC.IsHub c) : c = CMCModule.workingMemory",
@@ -19139,7 +19139,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_proceduralMemory_not_hub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 476,
+      "line": 480,
       "name": "mixedCMC_proceduralMemory_not_hub",
       "kind": "theorem",
       "signature": "theorem mixedCMC_proceduralMemory_not_hub : \u00ac mixedCMC.IsHub CMCModule.proceduralMemory",
@@ -19147,7 +19147,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_relaysThrough_workingMemory": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 483,
+      "line": 487,
       "name": "mixedCMC_relaysThrough_workingMemory",
       "kind": "theorem",
       "signature": "theorem mixedCMC_relaysThrough_workingMemory : mixedCMC.RelaysThrough CMCModule.workingMemory",
@@ -19155,7 +19155,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_peripheral_out_is_workingMemory": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 493,
+      "line": 497,
       "name": "mixedCMC_peripheral_out_is_workingMemory",
       "kind": "theorem",
       "signature": "theorem mixedCMC_peripheral_out_is_workingMemory {a x : CMCModule} (ha : a \u2260 CMCModule.workingMemory) (h : (a, x) \u2208 mixedCMC.links) : x = CMCModule.workingMemory",
@@ -19163,7 +19163,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_peripheral_in_is_workingMemory": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 502,
+      "line": 506,
       "name": "mixedCMC_peripheral_in_is_workingMemory",
       "kind": "theorem",
       "signature": "theorem mixedCMC_peripheral_in_is_workingMemory {x b : CMCModule} (hb : b \u2260 CMCModule.workingMemory) (h : (x, b) \u2208 mixedCMC.links) : x = CMCModule.workingMemory",
@@ -19171,7 +19171,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_two_step_relay": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 524,
+      "line": 528,
       "name": "mixedCMC_two_step_relay",
       "kind": "theorem",
       "signature": "theorem mixedCMC_two_step_relay {a x b : CMCModule} (ha : a \u2260 CMCModule.workingMemory) (_hb : b \u2260 CMCModule.workingMemory) (h1 : (a, x) \u2208 mixedCMC.links) (_h2 : (x, b) \u2208 mixedCMC.links) : x = CMCModule.workingMemory",
@@ -19179,7 +19179,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::no_hub_of_two_disjoint_links": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 542,
+      "line": 546,
       "name": "no_hub_of_two_disjoint_links",
       "kind": "theorem",
       "signature": "theorem no_hub_of_two_disjoint_links {A : Architecture} {a b c d : CMCModule} (h1 : (a, b) \u2208 A.links) (h2 : (c, d) \u2208 A.links) (hac : a \u2260 c) (had : a \u2260 d) (hbc : b \u2260 c) (hbd : b \u2260 d) : \u2200 h : CMCModule, \u00ac A.IsHub h",
@@ -19187,7 +19187,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::daisyChainLinks_head": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 556,
+      "line": 560,
       "name": "daisyChainLinks_head",
       "kind": "theorem",
       "signature": "theorem daisyChainLinks_head (a b : CMCModule) (rest : List CMCModule) : (a, b) \u2208 daisyChainLinks (a :: b :: rest)",
@@ -19195,7 +19195,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::daisyChainLinks_tail_subset": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 561,
+      "line": 565,
       "name": "daisyChainLinks_tail_subset",
       "kind": "theorem",
       "signature": "theorem daisyChainLinks_tail_subset (a b : CMCModule) (rest : List CMCModule) : daisyChainLinks (b :: rest) \u2286 daisyChainLinks (a :: b :: rest)",
@@ -19203,7 +19203,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::daisyChain_no_hub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 576,
+      "line": 580,
       "name": "daisyChain_no_hub",
       "kind": "theorem",
       "signature": "theorem daisyChain_no_hub {a b c d : CMCModule} {rest : List CMCModule} (hac : a \u2260 c) (had : a \u2260 d) (hbc : b \u2260 c) (hbd : b \u2260 d) : \u2200 h : CMCModule, \u00ac (daisyChain (a :: b :: c :: d :: rest)).IsHub h",
@@ -19211,7 +19211,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_not_daisyChain": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 588,
+      "line": 592,
       "name": "mixedCMC_not_daisyChain",
       "kind": "theorem",
       "signature": "theorem mixedCMC_not_daisyChain {a b c d : CMCModule} {rest : List CMCModule} (hac : a \u2260 c) (had : a \u2260 d) (hbc : b \u2260 c) (hbd : b \u2260 d) : mixedCMC.links \u2260 (daisyChain (a :: b :: c :: d :: rest)).links",
@@ -19219,7 +19219,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::starProcedural_hub_is_procedural": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 600,
+      "line": 604,
       "name": "starProcedural_hub_is_procedural",
       "kind": "theorem",
       "signature": "theorem starProcedural_hub_is_procedural : starProcedural.IsHub CMCModule.proceduralMemory",
@@ -19227,7 +19227,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::starProcedural_workingMemory_not_hub": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 607,
+      "line": 611,
       "name": "starProcedural_workingMemory_not_hub",
       "kind": "theorem",
       "signature": "theorem starProcedural_workingMemory_not_hub : \u00ac starProcedural.IsHub CMCModule.workingMemory",
@@ -19235,7 +19235,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixedCMC_ne_starProcedural": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 617,
+      "line": 621,
       "name": "mixedCMC_ne_starProcedural",
       "kind": "theorem",
       "signature": "theorem mixedCMC_ne_starProcedural : mixedCMC.links \u2260 starProcedural.links := by intro h exact starProcedural_workingMemory_not_hub (fun e he => mixedCMC_workingMemory_isHub e (h \u25b8 he)) /-! ## The CMC family is a strict lattice Why Bayesian model selection penalizes the Mixed variant: it strictly contains both of the others, and the other two contain neither each other. -/ /",
@@ -19243,7 +19243,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::mixed_is_join_of_modulatory_direct": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 633,
+      "line": 637,
       "name": "mixed_is_join_of_modulatory_direct",
       "kind": "theorem",
       "signature": "theorem mixed_is_join_of_modulatory_direct : (\u2200 e, e \u2208 mixedCMC.links \u2194 e \u2208 modulatoryCMC.links \u2228 e \u2208 directCMC.links) \u2227 (\u2200 m, m \u2208 mixedCMC.modulations \u2194 m \u2208 modulatoryCMC.modulations \u2228 m \u2208 directCMC.modulations)",
@@ -19251,7 +19251,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::modulatory_strictly_below_mixed": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 643,
+      "line": 647,
       "name": "modulatory_strictly_below_mixed",
       "kind": "theorem",
       "signature": "theorem modulatory_strictly_below_mixed : modulatoryCMC.links \u2286 mixedCMC.links \u2227 (CMCModule.proceduralMemory, CMCModule.workingMemory) \u2208 mixedCMC.links \u2227 (CMCModule.proceduralMemory, CMCModule.workingMemory) \u2209 modulatoryCMC.links",
@@ -19259,7 +19259,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::direct_strictly_below_mixed": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 653,
+      "line": 657,
       "name": "direct_strictly_below_mixed",
       "kind": "theorem",
       "signature": "theorem direct_strictly_below_mixed : directCMC.links \u2286 mixedCMC.links \u2227 (\u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 : Modulation) \u2208 mixedCMC.modulations \u2227 (\u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 : Modulation) \u2209 directCMC.modulations",
@@ -19267,7 +19267,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::modulatory_incomparable_direct": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 669,
+      "line": 673,
       "name": "modulatory_incomparable_direct",
       "kind": "theorem",
       "signature": "theorem modulatory_incomparable_direct : \u00ac (directCMC.links \u2286 modulatoryCMC.links) \u2227 \u00ac (mixedCMC.modulations \u2286 directCMC.modulations)",
@@ -19275,7 +19275,7 @@
     },
     "PhysProof/Foundations/Cognition/CommonModel.lean::b2_partitions_the_hypotheses": {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 684,
+      "line": 688,
       "name": "b2_partitions_the_hypotheses",
       "kind": "theorem",
       "signature": "theorem b2_partitions_the_hypotheses : (\u2200 A \u2208 cmcFamily, A.IsHub CMCModule.workingMemory) \u2227 \u00ac starProcedural.IsHub CMCModule.workingMemory",
@@ -19507,7 +19507,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::rational_deterministic_is_UTM": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 252,
+      "line": 256,
       "name": "rational_deterministic_is_UTM",
       "kind": "theorem",
       "signature": "theorem rational_deterministic_is_UTM : computingPower .rational .deterministic = ComputingPower.classP",
@@ -19515,7 +19515,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::real_superTuring_but_unrealizable": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 256,
+      "line": 260,
       "name": "real_superTuring_but_unrealizable",
       "kind": "theorem",
       "signature": "theorem real_superTuring_but_unrealizable : isSuperTuring (computingPower .real .deterministic) = true \u2227 physicallyRealizable .real = false",
@@ -19523,7 +19523,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::stochasticity_alone_insufficient": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 262,
+      "line": 271,
       "name": "stochasticity_alone_insufficient",
       "kind": "theorem",
       "signature": "theorem stochasticity_alone_insufficient : computingPower .integer .stochastic = ComputingPower.regular",
@@ -19531,7 +19531,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::periodicExtension": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 273,
+      "line": 282,
       "name": "periodicExtension",
       "kind": "def",
       "signature": "def periodicExtension (s : \u2115 \u2192 \u211d) (N : \u2115) : \u2115 \u2192 \u211d := fun k => s (k % (N + 1)) /",
@@ -19539,7 +19539,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::periodicExtension_agrees": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 276,
+      "line": 285,
       "name": "periodicExtension_agrees",
       "kind": "theorem",
       "signature": "theorem periodicExtension_agrees (s : \u2115 \u2192 \u211d) (N : \u2115) {k : \u2115} (hk : k \u2264 N) : periodicExtension s N k = s k",
@@ -19547,7 +19547,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::periodicExtension_periodic": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 282,
+      "line": 291,
       "name": "periodicExtension_periodic",
       "kind": "theorem",
       "signature": "theorem periodicExtension_periodic (s : \u2115 \u2192 \u211d) (N : \u2115) : Function.Periodic (periodicExtension s N) (N + 1)",
@@ -19555,7 +19555,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::no_finite_observation_separates": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 294,
+      "line": 303,
       "name": "no_finite_observation_separates",
       "kind": "theorem",
       "signature": "theorem no_finite_observation_separates (s : \u2115 \u2192 \u211d) (N : \u2115) : \u2203 t : \u2115 \u2192 \u211d, Function.Periodic t (N + 1) \u2227 \u2200 k \u2264 N, t k = s k",
@@ -19563,7 +19563,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::Aperiodic": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 300,
+      "line": 309,
       "name": "Aperiodic",
       "kind": "def",
       "signature": "def Aperiodic (s : \u2115 \u2192 \u211d) : Prop := \u00ac \u2203 p : \u2115, 0 < p \u2227 Function.Periodic s p /",
@@ -19571,7 +19571,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::no_finite_test_certifies_aperiodicity": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 317,
+      "line": 326,
       "name": "no_finite_test_certifies_aperiodicity",
       "kind": "theorem",
       "signature": "theorem no_finite_test_certifies_aperiodicity (N : \u2115) (test : (Fin (N + 1) \u2192 \u211d) \u2192 Bool) (hsound : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = true \u2192 Aperiodic s) : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = false",
@@ -19579,7 +19579,7 @@
     },
     "PhysProof/Foundations/Cognition/SuperTuring.lean::consistent_with_is_the_strongest_finite_verdict": {
       "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
-      "line": 339,
+      "line": 348,
       "name": "consistent_with_is_the_strongest_finite_verdict",
       "kind": "theorem",
       "signature": "theorem consistent_with_is_the_strongest_finite_verdict (s : \u2115 \u2192 \u211d) (N : \u2115) : \u2203 t : \u2115 \u2192 \u211d, (\u2203 p : \u2115, 0 < p \u2227 Function.Periodic t p) \u2227 \u2200 k \u2264 N, t k = s k",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T20:54:59.511827",
+  "generated": "2026-07-30T08:21:23.843848",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29424,165 +29424,93 @@
       ]
     },
     {
-      "description": "Encoding the five competing architectures as **explicit link lists transcribed from the papers' prose**, then proving the union identity `mixed_is_join_of_modulatory_direct` as a consistency check, me",
-      "session": 763,
-      "heading": "What worked",
-      "sorry_refs": [
-        "mixed_is_join_of_modulatory_direct"
-      ]
-    },
-    {
-      "description": "Stating `daisyChain_no_hub` over **every ordering** rather than guessing the unextractable Figure 2 turned a blocked transcription into a stronger theorem; the general lemma `no_hub_of_two_disjoint_li",
-      "session": 763,
-      "heading": "What worked",
-      "sorry_refs": [
-        "daisyChain_no_hub",
-        "no_hub_of_two_disjoint_links"
-      ]
-    },
-    {
-      "description": "Putting the four idealisations of `hdm_retrievalTime_linear_in_fan` **into the hypotheses** rather than into a caveats paragraph made the theorem honest by construction \u2014 a reader who instantiates it ",
-      "session": 763,
-      "heading": "What worked",
-      "sorry_refs": [
-        "hdm_retrievalTime_linear_in_fan"
-      ]
-    },
-    {
-      "description": "Reducing `kB/e` to the single exact rational `1380649/16021766340` **before** stating the thermal-voltage bracket: `norm_num` had failed outright on the nested `10^29`/`10^28` form, and succeeded inst",
-      "session": 763,
-      "heading": "What worked",
-      "sorry_refs": [
-        "kB/e",
-        "1380649/16021766340",
-        "norm_num",
-        "10^29",
-        "10^28"
-      ]
-    },
-    {
-      "description": "Delegating the LaTeX package to an agent with an explicit instruction to **verify every theorem name against the Lean source** is what found the six fabricated names in my own docstrings; a verificati",
+      "description": "**Probing the load-bearing statement in a throwaway module before writing the",
       "session": 763,
       "heading": "What worked",
       "sorry_refs": []
     },
     {
-      "description": "Running the two digest agents **in parallel over disjoint paper sets** while I wrote the first Lean module meant the Newell-bands correction arrived before I had finished the module it corrected, rath",
+      "description": "**Getting the paper by API when the publisher refuses.** PNAS 403s WebFetch and",
       "session": 763,
       "heading": "What worked",
       "sorry_refs": []
     },
     {
-      "description": "**`deriving BEq` shadows the instance that carries `LawfulBEq`.** Deriving `BEq` on an inductive replaces `instBEqOfDecidableEq`, and only that one has a `LawfulBEq` instance \u2014 without which `Decidabl",
+      "description": "**Reading the boundary reference before drawing the conclusion.** The tempting",
       "session": 763,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": [
-        "deriving BEq",
-        "LawfulBEq",
-        "BEq",
-        "instBEqOfDecidableEq",
-        "LawfulBEq",
-        "Decidable (x \u2208 l)",
-        "decide",
-        "failed to synthesize",
-        "DecidableEq, Repr, Inhabited",
-        "BEq",
-        "=="
-      ]
+      "heading": "What worked",
+      "sorry_refs": []
     },
     {
-      "description": "**Bracket an irrational constant with rationals instead of a decimal.** `landauer_brain_ceiling_bracket` takes `l` with `0.6931 < l < 0.6932` as a hypothesis and concludes a two-sided bound, closed by",
+      "description": "*expressive reach*, not formality. That reference is what turned a loose analogy",
       "session": 763,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": [
-        "landauer_brain_ceiling_bracket",
-        "l",
-        "0.6931 < l < 0.6932",
-        "nlinarith",
-        "lt_div_iff\u2080",
-        "ln 2"
-      ]
+      "heading": "What worked",
+      "sorry_refs": []
     },
     {
-      "description": "**Prove square-root bounds by squaring, never by evaluating.** `rw [show (1415:\u211d)/1000 = Real.sqrt ((1415/1000)^2) by rw [Real.sqrt_sq]]` then `Real.sqrt_lt_sqrt`; four of these plus `nlinarith` gives",
+      "description": "**Stating the separation at the rich grade.** Cost: one extra import and two",
       "session": 763,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": [
-        "rw [show (1415:\u211d)/1000 = Real.sqrt ((1415/1000)^2) by rw [Real.sqrt_sq]]",
-        "Real.sqrt_lt_sqrt",
-        "nlinarith",
-        "\u221a2",
-        "\u221a3"
-      ]
+      "heading": "What worked",
+      "sorry_refs": []
     },
     {
-      "description": "**`Equiv.subLeft` / `Equiv.subRight` are the reindexing tools for group convolution.** `circConv_comm` is `Fintype.sum_equiv (Equiv.subLeft i)` plus `ring` on the index; `circConv_assoc` is `Finset.su",
+      "description": "**Staging by explicit path.** A second session was writing",
       "session": 763,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": [
-        "Equiv.subLeft",
-        "Equiv.subRight",
-        "circConv_comm",
-        "Fintype.sum_equiv (Equiv.subLeft i)",
-        "ring",
-        "circConv_assoc",
-        "Finset.sum_comm",
-        "Fintype.sum_equiv (Equiv.subRight j)",
-        "have hidx : i - j - (k - j) = i - k := by ring"
-      ]
+      "heading": "What worked",
+      "sorry_refs": []
     },
     {
-      "description": "**A `calc` chain beats a `rw` chain for commutative-associative rearrangement.** My first `circConv_conflates_roles` proof was a six-step `rw` that left unsolved goals; the five-step `calc` with one j",
+      "description": "**`change` before `rw` when the target is a `def`, not an equation.**",
       "session": 763,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
-        "calc",
+        "change",
         "rw",
-        "circConv_conflates_roles",
-        "rw",
-        "calc"
+        "def"
       ]
     },
     {
-      "description": "**A docstring is a proposition, and nothing in the build checks it.** All four of this session's self-corrections were false or under-specified *prose* attached to correct proofs. `assert_no_sorry` an",
+      "description": "**A retraction beats an injectivity hypothesis.** For relabelling invariance I",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Share every field but one when building a separating pair.** The strength of",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**State a two-sided bracket where a one-sided bound would do.** `5 < r \u2227 r < 6`",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "5 < r \u2227 r < 6"
+      ]
+    },
+    {
+      "description": "**A structure field is a quantifier nobody reads as one.** `A : DiscreteAlphabet`",
       "session": 763,
       "heading": "Formalization insights",
       "sorry_refs": [
-        "assert_no_sorry",
-        "assert_pure_kernel",
-        "mixedCMC_hub_unique",
-        "mixedCMC_hub_unique"
+        "A : DiscreteAlphabet"
       ]
     },
     {
-      "description": "**A fabrication detector whose dictionary is built from the document under test cannot find a consistent misspelling.** `lint-name-existence.py` indexes tokens from `PhysProof/**.lean` and then checks",
+      "description": "**The honest gap between a theorem and a measurement has to be an artefact, not a",
       "session": 763,
       "heading": "Formalization insights",
-      "sorry_refs": [
-        "lint-name-existence.py",
-        "PhysProof/**.lean"
-      ]
+      "sorry_refs": []
     },
     {
-      "description": "**The unused-binder warning is a theorem-strength report.** Twice this session Lean told me a hypothesis was unused and both times the correct response was to restate the theorem, not to silence the w",
+      "description": "**Absence from a findings report is not absence from a scan.** Detectors that",
       "session": 763,
       "heading": "Formalization insights",
-      "sorry_refs": [
-        "fan_cosine_law",
-        "pexp-763-02"
-      ]
+      "sorry_refs": []
     },
     {
-      "description": "**An in-house algebra pays out in domains you did not build it for.** `ProofEconomy/Pipeline.lean` was written for mathematicians and applies unmodified to cortical modules. Nothing about `Net.saturat",
-      "session": 763,
-      "heading": "Formalization insights",
-      "sorry_refs": [
-        "ProofEconomy/Pipeline.lean",
-        "Net.saturation"
-      ]
-    },
-    {
-      "description": "**Registers beat verdicts when auditing a literature.** Sorting twenty claims by *what kind of thing each is* surfaced the architecture-versus-arithmetic asymmetry, which no true/false axis would have",
+      "description": "**A permanent sorry gets sharper when someone else supplies the mechanism.**",
       "session": 763,
       "heading": "Formalization insights",
       "sorry_refs": []
@@ -33382,211 +33310,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_749",
-      "description": "session 749: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Iteration 4 objective: liberate the D1 bounded-transform drawer and assemble the Stage-2 lift. Scoping the liberation to what Stage 2 actually consumes rather than de-privatizing 300 LOC blindly \u2014 the two transform maps, their composition identities, and measurability. Then a new module constructing"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "The direction certificate is the mirror of s747's collapse theorem, and the pair is the point. s747: a map confined to (-r,r) sends every measurable set outside that window to ZERO \u2014 that is the legacy bug's mechanism. s749: fwdBoundedTransformFun is SURJECTIVE onto R (witnessed by the squash itself"
-    },
-    {
-      "type": "pattern",
-      "context": "proof_strategy",
-      "description": "Reusable: LIBERATE THE SUB-DRAWER, NOT THE DRAWER. When a plan sanctions making a private block public, take only the declarations the consumer needs. Private code that accumulated AROUND a defect carries that defect's shape \u2014 here the _preimage_* family exists solely to serve the buggy legacy pushf"
-    },
-    {
-      "type": "strategy",
-      "context": "d1_liberation",
-      "description": "Chose to liberate SIX of D1's thirteen private declarations rather than the whole drawer the bank names. What Stage 2 consumes: the two transform maps, the two composition identities, the abs-bound, strict monotonicity. What stays private: the _preimage_* family and idC_comp_invBT_bdd, which exist o"
-    },
-    {
-      "type": "discovery",
-      "context": "formalization",
-      "description": "What the textbooks do not have to say, and why the bug lived there: no source states that the lifting map is SURJECTIVE, because on paper phi : (-1,1) -> R is GIVEN as the inverse bijection and surjectivity is part of what 'inverse bijection' means. In Lean it is a total function on R that merely ha"
-    },
-    {
-      "type": "discovery",
-      "context": "loop_performance",
-      "description": "DIAGNOSED AND FIXED: every make-end / loop cycle was paying ~10 minutes to compute-universe-metrics.py. Not a hang \u2014 CPU-bound at 99.7%, two pure-Python Jacobi eigensolves (Laplacian + adjacency) over a 352-node graph, and the cost grows with the project. Fix is a content-keyed cache: eigenvalues ar"
-    },
-    {
-      "type": "strategy",
-      "context": "750",
-      "description": "Final iteration before teardown: spent deliberately off the proof road on the diagnosed lifecycle bottleneck, per s749's stated distinguishing experiment. Chose to MEASURE rather than write a third explanation."
-    },
-    {
-      "type": "pattern",
-      "context": "process",
-      "description": "Reusable: CACHE ON CONTENT, NOT ON TIME OR A VERSION STAMP. A hash of the actual input makes a cache exact by construction \u2014 a stale entry is impossible because a changed input is a different key. Caches keyed on mtimes, session numbers or counts are the ones that silently serve wrong answers; the ."
-    },
-    {
-      "type": "pattern",
-      "context": "process",
-      "description": "Reusable: WHEN TWO COSTS SHARE AN ASYMPTOTIC ORDER, DO NOT RANK THEM BY ELEMENT COUNT. O(n^2) of C-level slicing and O(n^2) of interpreted comparisons differ by an order of magnitude in constant factor. Counting operations is a model; timing them is a measurement, and only one of those may justify a"
-    },
-    {
-      "type": "discovery",
-      "context": "loop_performance",
-      "description": "The loop was never broken. Four cycles that presented as lifecycle failures were ONE slow step plus TWO bad diagnoses of mine. Nothing in session-loop.sh or end-session.sh needed changing, and the two speculative fixes I nearly reached for would have been edits to correct machinery. Worth recording "
-    },
-    {
-      "type": "strategy",
-      "context": "session_751",
-      "description": "session 751: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Objective: the named next brick from five consecutive journals \u2014 the junk-set hygiene E_B({t : 1 <= |t|}) = 0 for B = boundedTransform T. Regime PROOF, pillar riemann. Fallbacks: overdue process-experiment ledger, then the scalar change of variables."
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "Probes D and E compiled: the quadratic forms of I - B^2 and of the Gram operator S = (I+T^2)^-1 agree on every vector, and Mathlib's complex polarisation identity ext_inner_map upgrades that to an OPERATOR equation I - B^2 = S. That identity is the real content the five journals were reaching for \u2014 "
-    },
-    {
-      "type": "pattern",
-      "context": "spectral_general_case_stage2",
-      "description": "Reusable: WHEN A NAMED BRICK HAS TWO READINGS, CHECK WHICH ONE THE CONSUMER NEEDS BEFORE PROVING EITHER. 'pm-1 not in the spectrum' and 'pm-1 not eigenvalues' are the same sentence in casual speech and different theorems in Lean; the first is false here and the second is what the hygiene consumes. T"
-    },
-    {
-      "type": "discovery",
-      "context": "process_experiment_ledger",
-      "description": "All four OVERDUE manual metrics recorded \u2014 the ACTION flag three consecutive briefings raised is cleared. The headline is pexp-739-01: the sweep it asked for had NEVER BEEN RUN, so its baseline of 2 was a hand-count of the two sites a different lint happened to surface. The sweep finds 12. That 2-to"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "Sixth lemma-name miss of the arc, and the FIRST that was a shape miss rather than a name miss. The five before were 'the lemma is in the root namespace, not Set'. This one: measurableSet_le measurable_const measurable_norm exists, the name is right, and it elaborates to MeasurableSet {a | 1 <= ||a||"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "Read-only recon for the next brick while the cycle deploys, and it changes the estimate. The carry-forward calls it 'the scalar change of variables' as if it were transform-specific. It is not: BorelPVM.pushforward is literally proj S := E.proj (f-preimage S), and scalarPVMMeasureB is Measure.ofMeas"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Priced the item AFTER it, deliberately, because s746's postmortem says the argument gets priced and the vocabulary does not. The energy identity needs Kaufman's inversion T = B(I-B^2)^{-1/2}, whose right factor is UNBOUNDED. s751's I - B^2 = (I+T^2)^-1 is the bridge to it, but the square root of an "
-    },
-    {
-      "type": "strategy",
-      "context": "session_752",
-      "description": "session 752: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Corrected referent for the energy identity, named concretely this time. Two things are genuinely missing and neither is an unbounded calculus. (a) The measure-transformation law mu_{f(B)x} = f^2 . mu_x EXISTS (diagMeasure_integral_cfc) but only for CONTINUOUS f against a compactly-supported test sym"
-    },
-    {
-      "type": "strategy",
-      "context": "session_753",
-      "description": "session 753: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "The route to the energy identity is fully named and its first three links compile. sqrt-S is cfc-of-B at the symbol sqrt(1 - t^2): (a) 0 <= 1 - B^2 transported from gramResolvent_nonneg, (b) 1 - B^2 = cfc (1 - t*t) B via cfc_sub/cfc_const/cfc_mul/cfc_id-prime, (c) cfc_comp splits the square root off"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "The energy identity's arithmetic is now visible end to end and it collapses: for x = sqrt-S y, the change of variables (s752) turns the integral into phi(t)^2 against mu^B_x, the density law (today) turns mu^B_x into (1-t^2) mu^B_y, and phi(t)^2 = t^2/(1-t^2) cancels the density EXACTLY, leaving the"
-    },
-    {
-      "type": "pattern",
-      "context": "spectral_general_case_stage2",
-      "description": "Reusable: WHEN A LAW WILL NOT APPLY, CHECK WHETHER YOUR OBJECT IS IN THE LAW'S VOCABULARY BEFORE BLAMING THE LAW. diagMeasure_integral_cfc looked too weak for gramSqrt for three sessions. It was not \u2014 gramSqrt had simply never been written as a symbol of B. Read a law's hypotheses as a VOCABULARY, t"
-    },
-    {
-      "type": "strategy",
-      "context": "session_754",
-      "description": "session 754: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "MISSING LINK FOUND AND CLOSED, before it could block anything. s752's change of variables is stated for BorelPVM.scalarPVMMeasureB; s753's density law for RMKSpectral.diagMeasure. Two independently-built measures, and NOTHING in the repository said they agree \u2014 the s752 and s753 halves of the energy"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_general_case_stage2",
-      "description": "Refining yesterday's pricing rather than executing it. I said the next step was monotone convergence from truncations, done by hand. Better route: this file already has engine_eq \u2014 finite Borel measures agreeing on every C_c test function ARE equal. So s753's density law at C_c grade UPGRADES to a m"
-    },
-    {
-      "type": "strategy",
-      "context": "session_755",
-      "description": "session 755: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "SYMBOL CHECK BEFORE ASSERTING, and it overturns the plan. I was about to record D(T) subset range(sqrt-S) as needing an unbounded functional calculus. Checking on symbols instead: sqrt-S has lambda-symbol 1/sqrt(1+lam^2), B has lam/sqrt(1+lam^2), S has 1/(1+lam^2). So sqrt-S . B + i . S has symbol ("
-    },
-    {
-      "type": "discovery",
-      "context": "loop_hygiene",
-      "description": "The close-out guard blocked my journal commit and it was RIGHT: deleting a scratch module's .lean and .olean left three other artifacts (.ilean, .c, .setup.json) with no source. lean4checker replays OLEANS, not sources, so a stale one fails make envcheck with a kernel error naming a module that no l"
-    },
-    {
-      "type": "pattern",
-      "context": "spectral_general_case_stage2",
-      "description": "Reusable: A UNIMODULAR SYMBOL MEANS THE OPERATOR IS IN THE BOUNDED ALGEBRA, WHATEVER ITS FORMULA LOOKS LIKE. (I+T^2)^{1/2}(T-i)^{-1} reads as unbounded-over-unbounded and is an isometry \u2014 modulus of its symbol is 1 at every lambda. Third time this arc that an operator's SHAPE lied about its boundedn"
-    },
-    {
-      "type": "strategy",
-      "context": "session_756",
-      "description": "session 756: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "two_name_sweep",
-      "description": "pexp-754-02's own falsifier RUN, and it does not falsify. The sweep finds 3 more genuine two-names-one-object pairs, none with a bridge theorem. Sharpest: positiveTimeHalfSpace (ReflectionPositivity.lean) and positiveHalfSpace (OsterwalderSchrader.lean) are the SAME SET \u2014 {x : EuclideanSpace R (Fin "
-    },
-    {
-      "type": "discovery",
-      "context": "two_name_sweep",
-      "description": "And the detector audited itself first, per pexp-751-01. v1 reported 151 pairs and the top 25 were ALL sibling families \u2014 because I stripped code spans and digits, which is exactly where siblings differ: W-one vs W-two, f(7) vs f(4), SU(2) vs SO(3). Keeping them, plus dropping name-stem matches and s"
-    },
-    {
-      "type": "strategy",
-      "context": "session_757",
-      "description": "session 757: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "DESIGN CHOICE that decides the converse's shape. The obvious truncation of (1-t^2)^{-1/2} clamps the VALUE: min((1-t^2)^{-1/2}, n). That is DISCONTINUOUS at |t| = 1, because Lean's sqrt of a negative is 0, so the function jumps from n to 0 \u2014 and the isometry it has to feed wants a C(R,R). Padding th"
-    },
-    {
-      "type": "strategy",
-      "context": "session_758",
-      "description": "session 758: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_759",
-      "description": "session 759: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "spectral_general_case_stage2",
-      "description": "MY OWN PLAN WAS HEAVIER THAN NEEDED, fourth time this arc. Section 9 described the next step as a lintegral monotone-convergence passage \u2014 identify the supremum of f_n squared with (1-t^2)^{-1} and pass the integral to the limit. Not needed. The Cauchy argument only wants the integrals MONOTONE AND "
-    },
-    {
-      "type": "pattern",
-      "context": "spectral_general_case_stage2",
-      "description": "Reusable, and now four-for-four this arc: A PLAN WRITTEN WHILE THE PIECES ARE STILL MISSING DESCRIBES THE STRONGEST STEP YOU CAN IMAGINE NEEDING, NOT THE WEAKEST ONE THAT SUFFICES. s754 planned a monotone-convergence ladder and engine_eq was already in the file. s755 planned an unbounded functional "
-    },
-    {
-      "type": "strategy",
       "context": "session_760",
       "description": "session 760: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -33679,6 +33402,11 @@
       "type": "pattern",
       "context": "docstring-is-a-proposition",
       "description": "The pattern behind all four of this session's self-corrections: a docstring is a proposition, and nothing in the build checks it. assert_no_sorry and assert_pure_kernel say nothing about whether a theorem's docstring describes that theorem. A hypothesis written to serve the narration, a docstring as"
+    },
+    {
+      "type": "strategy",
+      "context": "language_of_thought_compiled",
+      "description": "Journal merged, not clobbered. Session 763 ran TWO directed tracks in parallel (Common Model of Cognition + language of thought) and track 1 had already written a 31KB journal. Merged surgically: 8 anchored substitutions, only 5 original lines changed and each replaced by a superset. Quality gate 95"
     }
   ],
   "effectiveness": [
@@ -38905,10 +38633,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4030,
+    "journal_insights": 4028,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 60,
+    "activity_events": 20,
     "effectiveness_scored": 341
   },
   "by_module": {
