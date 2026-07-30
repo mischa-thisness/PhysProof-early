@@ -1275,6 +1275,119 @@ theorem exists_gramSqrt_eq_of_integrable (x : H)
     ((gramSqrt T hsa).continuous.tendsto y).comp hy
   exact tendsto_nhds_unique h1 (tendsto_gramSqrt_cfcApply_truncGram T hsa x)
 
+/-! ### §14 — the lifted scalar measure is the pushforward, and the `↔` (s766)
+
+Two names for one object, repaired at source (the prop-2026-07-29-004
+precedent): the forward side of the domain characterization (§7) speaks
+`scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x` in the symbol `λ²`;
+the converse (§13) speaks `diagMeasure (boundedTransform T hsa) x` in the
+symbol `fwd(t)²`. They are the SAME integrability statement because the
+lifted scalar measure IS the pushforward of the diagonal measure under
+`fwdBoundedTransformFun` — proved here, then consumed by the `↔`.
+
+Forward integrability is NOT the §7 value statement: a Bochner integral's
+value is defined even for non-integrable integrands, so `energy_identity`
+alone does not give `Integrable`. The §5 density law does: for `x = √S y`,
+`dμₓ = (1 − t²) dμ_y`, and `fwd(t)² · (1 − t²) = t² ≤ 1` on the
+full-measure window (`inv_one_sub_sq_eq`), so the transported second moment
+is dominated by `1` against a finite measure.
+
+**Supersession is NOT claimed here** (tenth session of the s746 withholding).
+The legacy `constructSpectralPVM_domain_scalarMeasure_axiom` states an
+integer-grid `BddAbove` characterization over `constructSpectralPVM`;
+relating THAT form to this native one is entangled with the `represents`
+design decisions filed as prop-2026-07-23-002 / prop-2026-07-27-001 —
+blocked-on-decision, not blocked-on-work. -/
+
+/-- **The lifted scalar measure is the pushforward of the DIAGONAL measure**
+— the s748 Born-rule pushforward (`scalarPVMMeasureB_spectralBorelPVMUnbounded`,
+line ~373) with its inner measure named by the RMK identity. The two-name
+repair is exactly this composition: nothing new is proved, the two existing
+names are tied. -/
+theorem scalarPVMMeasureB_lift_eq_map_diagMeasure (x : H) :
+    BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x
+      = (RMKSpectral.diagMeasure (boundedTransform T hsa) x).map
+          fwdBoundedTransformFun := by
+  rw [scalarPVMMeasureB_spectralBorelPVMUnbounded T hsa x,
+    RMKSpectral.scalarPVMMeasureB_spectralBorelPVM]
+
+/-- Integrability transport across the bridge: `λ²` against the lifted
+measure is `fwd(t)²` against the diagonal measure. -/
+theorem integrable_sq_lift_iff (x : H) :
+    MeasureTheory.Integrable (fun lam : ℝ => lam ^ 2)
+        (BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x)
+      ↔ MeasureTheory.Integrable
+          (fun t => (fwdBoundedTransformFun t) ^ 2)
+          (RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  rw [scalarPVMMeasureB_lift_eq_map_diagMeasure T hsa x]
+  exact MeasureTheory.integrable_map_measure
+    (continuous_pow 2).aestronglyMeasurable
+    measurable_fwdBoundedTransformFun.aemeasurable
+
+/-- **Forward integrability.** On the domain the transported second moment is
+genuinely integrable: writing `x = √S y` (§5's `range_gramSqrt_eq_domain`),
+the density law turns `fwd² dμₓ` into `fwd²·(1 − t²) dμ_y = t² dμ_y ≤ 1·dμ_y`. -/
+theorem integrable_fwd_sq_of_mem_domain (x : H)
+    (hx : x ∈ (T.domain : Set H)) :
+    MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  have hxr : x ∈ Set.range (gramSqrt T hsa) :=
+    (range_gramSqrt_eq_domain hsa).symm ▸ hx
+  obtain ⟨y, rfl⟩ := hxr
+  rw [diagMeasure_gramSqrt_withDensity T hsa y,
+    MeasureTheory.integrable_withDensity_iff (by measurability)
+      (MeasureTheory.ae_of_all _ (fun t => ENNReal.coe_lt_top))]
+  have hjunk : RMKSpectral.diagMeasure (boundedTransform T hsa) y
+      {t : ℝ | 1 ≤ |t|} = 0 := by
+    rw [← RMKSpectral.scalarPVMMeasureB_spectralBorelPVM]
+    exact scalarPVMMeasureB_junk_eq_zero T hsa y
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) y),
+      |t| < 1 := by
+    rw [MeasureTheory.ae_iff]
+    have hset : {t : ℝ | ¬ |t| < 1} = {t : ℝ | 1 ≤ |t|} := by ext t; simp [not_lt]
+    rw [hset]; exact hjunk
+  refine MeasureTheory.Integrable.mono'
+    (MeasureTheory.integrable_const (1 : ℝ)) ?_ ?_
+  · exact ((measurable_fwdBoundedTransformFun.pow_const 2).mul
+      ((measurable_const.sub (measurable_id'.mul measurable_id')).real_toNNReal.coe_nnreal_real)).aestronglyMeasurable
+  · filter_upwards [hae] with t ht
+    have hpos : (0 : ℝ) < 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+    have htt : (1 : ℝ) - t * t = 1 - t ^ 2 := by ring
+    have htoReal : ((Real.toNNReal (1 - t * t) : NNReal) : ℝ) = 1 - t ^ 2 := by
+      rw [Real.coe_toNNReal _ (by nlinarith), htt]
+    have hfsq : (fwdBoundedTransformFun t) ^ 2 = (1 - t ^ 2)⁻¹ - 1 := by
+      have := inv_one_sub_sq_eq ht
+      linarith
+    have hval : (fwdBoundedTransformFun t) ^ 2
+        * ((Real.toNNReal (1 - t * t) : NNReal) : ℝ) = t ^ 2 := by
+      rw [htoReal, hfsq]
+      field_simp
+      ring
+    rw [Real.norm_eq_abs, ENNReal.coe_toReal, hval,
+      abs_of_nonneg (sq_nonneg t)]
+    nlinarith [abs_lt.mp ht]
+
+/-- **The domain characterization, both directions, at the lift's native
+level**: `x ∈ D(T)` iff the second moment of the lifted scalar measure is
+finite (as genuine integrability).
+
+Forward is the §5 density argument; backward is §13's identified converse
+composed with `range_gramSqrt_eq_domain`. This is the honest content of the
+legacy axiom's norm clause at THIS formulation; the axiom's own integer-grid
+`BddAbove` form is a different surface, and equating the two is gated on the
+`represents`-design proposals (prop-2026-07-23-002, prop-2026-07-27-001) —
+supersession deliberately not claimed. -/
+theorem mem_domain_iff_integrable_sq (x : H) :
+    x ∈ (T.domain : Set H)
+      ↔ MeasureTheory.Integrable (fun lam : ℝ => lam ^ 2)
+          (BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) := by
+  rw [integrable_sq_lift_iff T hsa x]
+  constructor
+  · exact integrable_fwd_sq_of_mem_domain T hsa x
+  · intro hint
+    obtain ⟨y, hy⟩ := exists_gramSqrt_eq_of_integrable T hsa x hint
+    exact (range_gramSqrt_eq_domain hsa) ▸ (⟨y, hy⟩ : x ∈ Set.range (gramSqrt T hsa))
+
 end Cauchy
 
 end Bounds
@@ -1332,6 +1445,15 @@ example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (x : H)
       (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
     ∃ y : H, gramSqrt T hsa y = x :=
   BoundedTransformLift.exists_gramSqrt_eq_of_integrable T hsa x hint
+
+-- §14: the domain characterization, both directions, at the lift's native
+-- level — x ∈ D(T) iff the lifted second moment is genuinely integrable.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (x : H) :
+    x ∈ (T.domain : Set H)
+      ↔ MeasureTheory.Integrable (fun lam : ℝ => lam ^ 2)
+          (BorelPVM.scalarPVMMeasureB
+            (BoundedTransformLift.spectralBorelPVMUnbounded T hsa) x) :=
+  BoundedTransformLift.mem_domain_iff_integrable_sq T hsa x
 
 end Probes
 
@@ -1407,6 +1529,15 @@ assert_no_sorry PhysProof.BoundedTransformLift.norm_gramSqrt_cfcApply_truncGram_
 assert_no_sorry PhysProof.BoundedTransformLift.tendsto_integral_companion_defect
 assert_no_sorry PhysProof.BoundedTransformLift.tendsto_gramSqrt_cfcApply_truncGram
 assert_no_sorry PhysProof.BoundedTransformLift.exists_gramSqrt_eq_of_integrable
+
+-- §14 — the two-name bridge and the domain ↔ (s766). Supersession of
+-- constructSpectralPVM_domain_scalarMeasure_axiom is NOT claimed: its
+-- integer-grid BddAbove form is gated on prop-2026-07-23-002 /
+-- prop-2026-07-27-001 (blocked-on-decision, not blocked-on-work).
+assert_no_sorry PhysProof.BoundedTransformLift.scalarPVMMeasureB_lift_eq_map_diagMeasure
+assert_no_sorry PhysProof.BoundedTransformLift.integrable_sq_lift_iff
+assert_no_sorry PhysProof.BoundedTransformLift.integrable_fwd_sq_of_mem_domain
+assert_no_sorry PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
 assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq
 assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sub_sq_le
 assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq_le
