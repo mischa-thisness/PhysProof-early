@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 765 — the spring closes: the Stage-2 identification, sqrt(S) y = x">
+<!-- LAYOUT — one (x, y, est_width, font_size, "content") row per text run;
+     art zone y=58..215; gutter 225-235 kept text-free; annotation at 252; stat line 290.
+  (285, 24, 330, 13, "THE SPRING CLOSES:  √S · y  =  x")
+  (250, 40, 400, 9,  "session 765 — the Stage-2 converse, identified from committed vocabulary alone")
+  (30, 78, 100, 9,  "truncation vectors")
+  (300, 78, 66, 9,  "limit y (§12)")
+  (60, 210, 210, 9, "√S carries the whole march onto x")
+  (300, 168, 30, 10, "= x")
+  (648, 66, 190, 9, "the companion  √(1−t²)·fₙ")
+  (648, 148, 168, 9, "eventually EXACTLY 1 (§8)")
+  (648, 166, 200, 8.5, "window has full measure (§3)")
+  (648, 196, 214, 9, "DCT dominator: the constant 1")
+  (648, 214, 226, 8.5, "(radicand padding keeps gₙ in [0,1] — s757)")
+  (322, 140, 16, 12, "√S")
+  (60, 252, 500, 9,  "statement finding: the identification needs NO integrability — only the limit's existence does")
+  (170, 290, 560, 9, "6 theorems · first real compile clean · full build 8663 jobs · supersession honestly unclaimed — the ↔ is next")
+-->
+  <defs>
+    <linearGradient id="wash765" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+    <marker id="arr765" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#8b98a9" stroke-width="1.2"/>
+    </marker>
+    <marker id="arrg765" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#3fb950" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" rx="10" fill="url(#wash765)" stroke="#2b3648"/>
+
+  <text x="450" y="24" font-size="13" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">THE SPRING CLOSES:  √S · y  =  x</text>
+  <text x="450" y="40" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">session 765 — the Stage-2 converse, identified from committed vocabulary alone</text>
+
+  <!-- left: the march of truncation vectors to y, and √S carrying them to x -->
+  <g font-family="ui-monospace,monospace">
+    <text x="30" y="78" font-size="9" fill="#8b98a9">truncation vectors</text>
+    <text x="300" y="78" font-size="9" fill="#39c5cf">limit y (§12)</text>
+    <!-- upper line: v0 v1 v2 v3 -> y -->
+    <line x1="30" y1="100" x2="360" y2="100" stroke="#2b3648"/>
+    <circle cx="52" cy="100" r="4" fill="#58a6ff"/>
+    <circle cx="112" cy="100" r="4" fill="#58a6ff"/>
+    <circle cx="172" cy="100" r="4" fill="#58a6ff"/>
+    <circle cx="226" cy="100" r="4" fill="#58a6ff"/>
+    <circle cx="268" cy="100" r="4" fill="#58a6ff"/>
+    <line x1="58" y1="100" x2="104" y2="100" stroke="#8b98a9" marker-end="url(#arr765)"/>
+    <line x1="118" y1="100" x2="164" y2="100" stroke="#8b98a9" marker-end="url(#arr765)"/>
+    <line x1="178" y1="100" x2="218" y2="100" stroke="#8b98a9" marker-end="url(#arr765)"/>
+    <line x1="232" y1="100" x2="260" y2="100" stroke="#8b98a9" marker-end="url(#arr765)"/>
+    <circle cx="308" cy="100" r="6" fill="none" stroke="#39c5cf" stroke-width="2"/>
+    <line x1="274" y1="100" x2="299" y2="100" stroke="#39c5cf" stroke-dasharray="3 2" marker-end="url(#arr765)"/>
+    <!-- lower line: the images under sqrt S, marching to x -->
+    <line x1="30" y1="172" x2="360" y2="172" stroke="#2b3648"/>
+    <circle cx="52" cy="172" r="3.4" fill="#3fb950" opacity="0.55"/>
+    <circle cx="112" cy="172" r="3.4" fill="#3fb950" opacity="0.65"/>
+    <circle cx="172" cy="172" r="3.4" fill="#3fb950" opacity="0.75"/>
+    <circle cx="226" cy="172" r="3.4" fill="#3fb950" opacity="0.85"/>
+    <circle cx="268" cy="172" r="3.4" fill="#3fb950" opacity="0.95"/>
+    <circle cx="308" cy="172" r="6" fill="#3fb950"/>
+    <text x="300" y="168" font-size="10" fill="#3fb950" font-weight="700">= x</text>
+    <!-- sqrt S arrows down -->
+    <line x1="52" y1="108" x2="52" y2="164" stroke="#3fb950" opacity="0.5" marker-end="url(#arrg765)"/>
+    <line x1="172" y1="108" x2="172" y2="164" stroke="#3fb950" opacity="0.7" marker-end="url(#arrg765)"/>
+    <line x1="308" y1="110" x2="308" y2="162" stroke="#3fb950" stroke-width="2" marker-end="url(#arrg765)"/>
+    <text x="322" y="140" font-size="12" fill="#3fb950" font-weight="700">√S</text>
+    <text x="60" y="210" font-size="9" fill="#8b98a9">√S carries the whole march onto x</text>
+  </g>
+
+  <!-- right: the companion symbol, eventually exactly one; DCT bound -->
+  <g font-family="ui-monospace,monospace">
+    <rect x="636" y="52" width="252" height="176" rx="6" fill="#0d1420" stroke="#2b3648"/>
+    <text x="648" y="66" font-size="9" fill="#c9d1d9">the companion  √(1−t²)·fₙ</text>
+    <line x1="648" y1="128" x2="876" y2="128" stroke="#2b3648"/>
+    <line x1="648" y1="90" x2="876" y2="90" stroke="#e3b341" stroke-dasharray="3 3"/>
+    <path d="M652 126 C 690 122, 716 112, 736 98 L 758 90 L 872 90" stroke="#3fb950" stroke-width="2"/>
+    <circle cx="758" cy="90" r="2.6" fill="#3fb950"/>
+    <text x="648" y="148" font-size="9" fill="#3fb950">eventually EXACTLY 1 (§8)</text>
+    <text x="648" y="166" font-size="8.5" fill="#8b98a9">window has full measure (§3)</text>
+    <line x1="648" y1="178" x2="876" y2="178" stroke="#2b3648"/>
+    <text x="648" y="196" font-size="9" fill="#e3b341">DCT dominator: the constant 1</text>
+    <text x="648" y="214" font-size="8.5" fill="#8b98a9">(radicand padding keeps gₙ in [0,1] — s757)</text>
+  </g>
+
+  <text x="60" y="252" font-size="9" fill="#bc8cff" font-family="ui-monospace,monospace">statement finding: the identification needs NO integrability — only the limit&#39;s existence does</text>
+  <text x="450" y="290" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">6 theorems · first real compile clean · full build 8663 jobs · supersession honestly unclaimed — the ↔ is next</text>
+</svg>

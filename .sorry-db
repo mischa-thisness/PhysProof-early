@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T11:11:37.627041",
+  "generated": "2026-07-30T11:34:59.438513",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -38350,29 +38350,6 @@
       "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
-    },
-    {
-      "name": "spectral_general_case_stage2",
-      "file": "",
-      "line": 0,
-      "status": "orphan-logged",
-      "difficulty": "unknown",
-      "kind": "orphan",
-      "attempt_history": [
-        {
-          "session": 765,
-          "strategy": "direct:assembly-from-committed-vocabulary",
-          "result": "success",
-          "reason": "s765: SS13 identification landed first-compile - sqrt(S) y = x via cfcApply_mul + eventual exactness + DCT(bound=1) + CLM continuity; statement finding: identification half hypothesis-free; converse exists_gramSqrt_eq_of_integrable proved; iff + supersession remain next",
-          "timestamp": "2026-07-30T11:30:37.184626"
-        }
-      ],
-      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 1,
-      "last_attempt": "2026-07-30T11:30:37.184626",
-      "last_attempt_notes": "[success] direct:assembly-from-committed-vocabulary: s765: SS13 identification landed first-compile - sqrt(S) y = x via cfcApply_mul + eventual exactness + DCT(bound=1) + CLM continuity; statement finding: identification half hypothesis-free; converse exists_gramSqrt_eq_of_integrable proved; iff + supersession remain next",
-      "last_attempt_session": 765,
-      "last_real_attempt_session": 765
     }
   ],
   "nodes": [
@@ -55683,5 +55660,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

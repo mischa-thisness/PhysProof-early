@@ -1,0 +1,70 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 765 mobile — the spring closes: sqrt(S) y = x">
+<!-- LAYOUT (460x820; 360px column scale 0.78 -> body>=14u, fine>=12u):
+  (230,36) 20 mid title1; (230,62) 20 mid title2; (230,88) 14 mid subtitle
+  march art y=120..300; labels 14
+  companion panel y=330..560; labels 14/13
+  finding y=600..660 (14); stats y=720..790 (13); nothing in any gutter (n/a mobile)
+-->
+  <defs>
+    <linearGradient id="wash765m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+    <marker id="arrm765" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#8b98a9" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="12" fill="url(#wash765m)" stroke="#2b3648"/>
+
+  <text x="230" y="36" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">THE SPRING CLOSES:</text>
+  <text x="230" y="62" font-size="20" text-anchor="middle" fill="#3fb950" font-weight="700" font-family="ui-monospace,monospace">√S · y = x</text>
+  <text x="230" y="88" font-size="14" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">s765 — Stage-2 converse, identified</text>
+
+  <g font-family="ui-monospace,monospace">
+    <text x="30" y="128" font-size="14" fill="#8b98a9">truncation vectors → y</text>
+    <line x1="30" y1="156" x2="430" y2="156" stroke="#2b3648"/>
+    <circle cx="60" cy="156" r="5" fill="#58a6ff"/>
+    <circle cx="140" cy="156" r="5" fill="#58a6ff"/>
+    <circle cx="220" cy="156" r="5" fill="#58a6ff"/>
+    <circle cx="290" cy="156" r="5" fill="#58a6ff"/>
+    <line x1="68" y1="156" x2="130" y2="156" stroke="#8b98a9" marker-end="url(#arrm765)"/>
+    <line x1="148" y1="156" x2="210" y2="156" stroke="#8b98a9" marker-end="url(#arrm765)"/>
+    <line x1="228" y1="156" x2="280" y2="156" stroke="#8b98a9" marker-end="url(#arrm765)"/>
+    <circle cx="370" cy="156" r="8" fill="none" stroke="#39c5cf" stroke-width="2.4"/>
+    <line x1="298" y1="156" x2="358" y2="156" stroke="#39c5cf" stroke-dasharray="4 3" marker-end="url(#arrm765)"/>
+    <line x1="60" y1="168" x2="60" y2="232" stroke="#3fb950" opacity="0.5" stroke-width="2"/>
+    <line x1="220" y1="168" x2="220" y2="232" stroke="#3fb950" opacity="0.7" stroke-width="2"/>
+    <line x1="370" y1="170" x2="370" y2="230" stroke="#3fb950" stroke-width="3"/>
+    <path d="M363 224 L370 234 L377 224" fill="none" stroke="#3fb950" stroke-width="2.4"/>
+    <text x="392" y="205" font-size="16" fill="#3fb950" font-weight="700">√S</text>
+    <line x1="30" y1="248" x2="430" y2="248" stroke="#2b3648"/>
+    <circle cx="60" cy="248" r="4" fill="#3fb950" opacity="0.6"/>
+    <circle cx="220" cy="248" r="4" fill="#3fb950" opacity="0.8"/>
+    <circle cx="370" cy="248" r="8" fill="#3fb950"/>
+    <text x="352" y="282" font-size="15" fill="#3fb950" font-weight="700">= x</text>
+    <text x="30" y="300" font-size="14" fill="#8b98a9">the whole march lands on x</text>
+  </g>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="30" y="330" width="400" height="230" rx="8" fill="#0d1420" stroke="#2b3648"/>
+    <text x="46" y="356" font-size="14" fill="#c9d1d9">companion  √(1−t²)·fₙ</text>
+    <line x1="46" y1="430" x2="414" y2="430" stroke="#2b3648"/>
+    <line x1="46" y1="386" x2="414" y2="386" stroke="#e3b341" stroke-dasharray="4 3"/>
+    <path d="M50 428 C 120 420, 170 404, 210 388 L 240 386 L 410 386" stroke="#3fb950" stroke-width="2.6"/>
+    <circle cx="240" cy="386" r="3.4" fill="#3fb950"/>
+    <text x="46" y="458" font-size="14" fill="#3fb950">eventually EXACTLY 1</text>
+    <text x="46" y="482" font-size="13" fill="#8b98a9">window carries full measure</text>
+    <line x1="46" y1="498" x2="414" y2="498" stroke="#2b3648"/>
+    <text x="46" y="524" font-size="14" fill="#e3b341">DCT dominator: the constant 1</text>
+    <text x="46" y="548" font-size="13" fill="#8b98a9">radicand padding keeps gₙ in [0,1]</text>
+  </g>
+
+  <text x="30" y="612" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">statement finding: the identification</text>
+  <text x="30" y="634" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">needs NO integrability — only the</text>
+  <text x="30" y="656" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">limit&#39;s existence does</text>
+
+  <text x="30" y="724" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">6 theorems · first real compile clean</text>
+  <text x="30" y="748" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">full build 8663 jobs</text>
+  <text x="30" y="772" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">supersession honestly unclaimed —</text>
+  <text x="30" y="796" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">the ↔ is next</text>
+</svg>

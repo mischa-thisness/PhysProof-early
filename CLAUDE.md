@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-30T10:23:09-06:00 -->
+<!-- Last updated: 2026-07-30T11:35:46-06:00 -->
 
 ## Current Project State
 
@@ -359,16 +359,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       764 sessions
+       765 sessions
 
 ### Next Priority
-1. Write the two missing `PHASE_NARRATIVES` entries (10 "Participatory
-   Capstones", 11 "Sheaf Cohomology") so the new band headers open a
-   narrative like the other ten.
-2. Decide whether the 5 future-theorem category labels become
-   `status:"planned"` nodes (one design decision; would make the Deps
-   overlay draw them dashed instead of dropping them).
-3. The 34 text-only PLAIN entries flagged by the narrative audit's advisory
-   ramp (352/352 have analogies; 318 have theme-aware SVGs) are a
-   hand-authoring vein for future housekeeping iterations.
+1. **The scalar change of variables**: relate
+   `scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x` to
+   `(diagMeasure B x).map fwdBoundedTransformFun` (or prove the integral
+   transport directly), with `measurable_fwdBoundedTransformFun` doing the
+   side conditions.
+2. **The `↔`** at whichever level the bridge makes native — then, and only
+   then, **the supersession claim** with the `assert_uses_axiom_matching`
+   control pair and the Stage-2 close-out report against the bank's pricing.
+3. The remaining overdue metric (`pexp-758-01`, duplicate-argument shapes)
 - …(truncated — see latest journal)

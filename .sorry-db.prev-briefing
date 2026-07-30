@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T09:26:31.857664",
+  "generated": "2026-07-30T11:11:37.627041",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -4198,7 +4198,7 @@
     },
     {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1207,
+      "line": 1223,
       "name": "theorem signed_riesz_representation",
       "kind": "theorem",
       "decl_name": "signed_riesz_representation",
@@ -4252,7 +4252,7 @@
     },
     {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1304,
+      "line": 1320,
       "name": "theorem signed_riesz_nonzero_measure",
       "kind": "theorem",
       "decl_name": "signed_riesz_nonzero_measure",
@@ -5366,7 +5366,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
-      "line": 372,
+      "line": 389,
       "name": "theorem diagOp_isEssSelfAdjoint",
       "kind": "theorem",
       "decl_name": "diagOp_isEssSelfAdjoint",
@@ -9424,7 +9424,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 76,
+      "line": 89,
       "name": "theorem eLpNorm_le_of_eLpNorm_indicator_le",
       "kind": "theorem",
       "decl_name": "eLpNorm_le_of_eLpNorm_indicator_le",
@@ -9459,7 +9459,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 148,
+      "line": 162,
       "name": "theorem memLp_smul_of_mem_adjoint_domain",
       "kind": "theorem",
       "decl_name": "memLp_smul_of_mem_adjoint_domain",
@@ -39663,7 +39663,7 @@
       "phase": 1,
       "difficulty": "hard",
       "blocks": [
-        "stones_theorem"
+        "stones_thm"
       ],
       "blockedBy": [
         "adjoint"
@@ -41358,7 +41358,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "body": "# Self-adjointness of M_\u03c6\n\nThe hard half of the adjoint characterisation: any `g` in the adjoint domain\nalready satisfies `\u03c6\u00b7g \u2208 L\u00b2`, by a bounded-truncation + monotone-convergence\nargument. Combined with the easy half this yields `M_\u03c6\u2020 = M_conj(\u03c6)` and, for a\nreal symbol, `IsSelfAdjoint (unbdMulOp \u03c6)`. Fully sorry-free and axiom-clean\n(s633 closing note + `assert_no_sorry` guards); two mid-file docstrings still\ncarry a stale \"proof pending plumbing\" status line from earlier in s633 \u2014 the\nproofs beneath them are complete.",
+      "body": "# Self-adjointness of M_\u03c6\n\nThe hard half of the adjoint characterisation: any `g` in the adjoint domain\nalready satisfies `\u03c6\u00b7g \u2208 L\u00b2`, by a bounded-truncation + monotone-convergence\nargument. Combined with the easy half this yields `M_\u03c6\u2020 = M_conj(\u03c6)` and, for a\nreal symbol, `IsSelfAdjoint (unbdMulOp \u03c6)`. Fully sorry-free and axiom-clean\n(s633 closing note + `assert_no_sorry` guards). The two mid-file status lines\nthat read \"pending plumbing\" after the proofs had already landed were\ncorrected in s764 \u2014 a docstring is a proposition, and these two were false.",
       "id": "unbounded_multiplication_selfadjoint",
       "label": "Self-adjointness of the maximal multiplication operator (UnboundedMultiplicationSelfAdjoint)",
       "phase": 1,
@@ -42150,7 +42150,7 @@
       "blocks": [],
       "blockedBy": [
         "awareness_capstone",
-        "awareness_empirical"
+        "awareness_capstone_empirical"
       ],
       "witness_level": "intended",
       "desc": "The bridge that lets the rich capstone satisfy the Core A4 SHAPE over the REAL nine-entry PDG/CODATA benchmark \u2014 each interval entry projects to a point entry whose errorBound is the theory window's HALF-WIDTH (not the experimental \u03c3, whose reading the s612 audit proved unsatisfiable-or-tautological). At \u03b5 = 1, Core A4 over the projection says exactly \"measured inside theory window\": satisfiable, non-tautological, and implied by the already-proved physproof_A4_empirical.",
@@ -46392,8 +46392,8 @@
       "blocks": [],
       "blockedBy": [
         "information_thermodynamic_triangle",
-        "holographic_bekenstein_bousso",
-        "pregeometric_triangle",
+        "bekenstein_bousso_triangle",
+        "pregeometry_discrete_minimum_triangle",
         "constructor_impossibility_triangle"
       ],
       "desc": "Meta-theoretical scaffold abstracting the Triangle pattern that crystallised across sessions 272 (InformationThermodynamics/Triangle), 276 (Holography/BekensteinBousso), 280 (Pregeometry/Triangle), and 469 (ConstructorTheory/ImpossibilityTriangle). Defines the `TriangleFamily` structure: three vertex types + one shared-role type + three projection functions + a unity predicate. ST-B5 of the OTS H1 horizon (session 498). Session 573 honesty-corrected this slot: the prior vacuous `\u2203\u03c3,True` companion sorry was replaced by the proven value-level fact `triangleFamily_sameRole_commonRole_heq`; the full vertex-permutation iso uniqueness remains an OPEN prose research question (not cleanly statable without CategoryTheory).",
@@ -50181,7 +50181,7 @@
       "difficulty": "easy",
       "blocks": [],
       "blockedBy": [
-        "transfer_matrix"
+        "transfer"
       ],
       "desc": "A build-gated certificate that the transfer-matrix square-root path-\u03b2 lemmas rest on Lean's three standard axioms alone \u2014 no spectral-theorem axiom, no sorry. Locks the Yang-Mills property surface a future Mathlib-CFC retirement must preserve.",
       "relevance": "The path-\u03b2 lemmas extract structural content from TransferMatrixSquareRootProperty as a hypothesis, deliberately NOT invoking the axiomatized spectral theorem, so that an honest discharge of that axiom leaves them intact. assert_pure_kernel turns \"axiom-free at the kernel level\" from a docstring into a compile-time invariant on the mass-gap road.",
@@ -50347,11 +50347,9 @@
       "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
       "phase": 0,
       "difficulty": "hard",
-      "blocks": [
-        "fockspace_completeness"
-      ],
+      "blocks": [],
       "blockedBy": [
-        "fockspace"
+        "fock"
       ],
       "desc": "Step 1+2 of the FockSpace refactor (docs/FOCKSPACE-BLUEPRINT.md). The boundedness theorems and CLM upgrades live in FockSpace.lean since session 329 (Commit 2 of prop-2026-04-25-003) so that creationH/annihilationH (Hilbert-completion lifts) can be defined inline. This file is retained for backward compatibility; its contents are now thin aliases.",
       "relevance": "All harness names (creationComponent_bounded, annihilationComponent_bounded, creationComponentL, annihilationComponentL, creation_bounded_of_annihilation_bounded, annihilation_bounded_of_creation_bounded) are re-exported from this file as aliases.",
@@ -51042,7 +51040,7 @@
       "difficulty": "medium",
       "blockedBy": [],
       "blocks": [
-        "mermin_ghz",
+        "mermin_ghz_operator",
         "tsirelson_operator_bound"
       ],
       "desc": "The single-qubit Pauli matrices \u03c3x, \u03c3y, \u03c3z as concrete 2x2 complex matrices, with their full algebra proved in-house \u2014 involutions \u03c3i*\u03c3i=1, the cyclic products \u03c3x\u03c3y=i\u03c3z, the commutators [\u03c3x,\u03c3y]=2i\u03c3z, anticommutation, Hermiticity, and tracelessness.",
@@ -51064,8 +51062,8 @@
       "difficulty": "medium",
       "blocks": [],
       "blockedBy": [
-        "pauli_matrices",
-        "tsirelson_bound"
+        "pauli_algebra",
+        "tsirelson_operator_bound"
       ],
       "desc": "The concrete two-qubit CHSH operator built from Pauli matrices via the Kronecker product, and the Landau sum-of-squares identity C\u00b2 = 4 \u2212 [A\u2080,A\u2081]\u00b7[B\u2080,B\u2081] realized for the actual observables \u03c3Z\u2297I, \u03c3X\u2297I, I\u2297\u03c3Z, I\u2297\u03c3X. This turns the abstract C*-algebra Tsirelson identity (TsirelsonBound.lean) into a statement about concrete matrices \u2014 the substrate that connects the quantum CHSH ceiling 2\u221a2 to a physical two-qubit system.",
       "relevance": "The Tsirelson bound \u2016C\u2016 \u2264 2\u221a2 is proved abstractly over any C*-algebra in TsirelsonBound.lean; what was missing was a concrete witness that the hypotheses (dichotomic observables on commuting subsystems) are actually met by real operators. This module supplies that witness: the four 2-qubit Pauli observables are self-adjoint involutions that commute across the tensor factors, so the sum-of-squares identity holds for them, with the commutator obstruction equal to 4\u00b7(\u03c3Y\u2297\u03c3Y). A witness-depth upgrade bridging Pauli.lean and the Bell/CHSH validation cluster.",
@@ -52484,7 +52482,7 @@
       "domain": "cognitive-architecture",
       "desc": "The empirical anchor for the Common Model of Cognition subtree. Records the Steine-Hanson, Koh & Stocco Human Connectome Project test as Measurements \u2014 206 participants from the S1200 release across a Relational and an N-back Working Memory task, Bayesian model selection preferring the Mixed CMC at expected posterior 0.394 and exceedance 0.771 within the CMC family, then 0.620 and exceedance 1.000 against the Hierarchical and Star Procedural alternatives \u2014 and proves the internal-consistency theorem that the three reported posterior vectors each sum to exactly one. THAT THEOREM DETERMINES A PUBLISHED ERROR: the paper's discussion text gives the winning model an expected fit probability of 65 percent while its Figure 3 gives 0.620, and only 0.620 normalizes, so the figure is right and the text is wrong. Also supplies what the whole corpus lacks \u2014 an A2 thermodynamic anchor: the brain's Landauer bit-erasure ceiling at body temperature from a 20 W budget, against which the measured spike rate runs about ten orders of magnitude below; and a correction to Redd and Younger's 25 mV thermal-voltage figure, which is kT/e at 290 K, not at the 310 K body temperature their argument is about.",
       "relevance": "The Common Model has substantial theoretical support and, as its own empirical testers put it, \"little empirical evidence confirming the theory\". This module holds the evidence that exists, with sources, and turns the reported numbers into checkable arithmetic. The normalization theorem is the payoff: a Bayesian model-selection posterior must sum to one, so the constraint identifies which of two disagreeing published figures for the same quantity is correct \u2014 a check the project can perform and the reader of the paper alone cannot. The Landauer anchor is the other direction: the corpus prices cognition in seconds and chunks and never in joules, so the physical bound is contributed rather than recorded.",
-      "diffRationale": "Twelve Measurement records with DOIs, dimensions and sources; the normalization theorem and its text-refuting corollary by norm_num over exact rationals; Landauer ceiling as a two-sided bracket using rational bounds on ln 2 rather than a floating-point point value; headroom theorem; thermal-voltage bracket at 290 K and 310 K; the fan-effect cosine measurements checked against 1/sqrt 2 and 1/sqrt 3 by squaring to stay rational; a TestablePrediction instance for the CMC-preference claim with its falsifier. Zero sorrys, zero axioms.",
+      "diffRationale": "Thirteen Measurement records with DOIs, dimensions and sources; the normalization theorem and its text-refuting corollary by norm_num over exact rationals; Landauer ceiling as a two-sided bracket using rational bounds on ln 2 rather than a floating-point point value; headroom theorem; thermal-voltage bracket at 290 K and 310 K; the fan-effect cosine measurements checked against 1/sqrt 2 and 1/sqrt 3 by squaring to stay rational; a TestablePrediction instance for the CMC-preference claim with its falsifier. Zero sorrys, zero axioms.",
       "ref": "Steine-Hanson, Koh & Stocco, \"Refining the Common Model of Cognition Through Large Neuroscience Data\", Procedia Computer Science 145 813-820 (2018); Van Essen et al., \"The WU-Minn Human Connectome Project\", NeuroImage 80 62-79 (2013); Laird, Lebiere & Rosenbloom, AI Magazine 38(4) (2017); Herculano-Houzel, PNAS 109 10661-10668 (2012); Azevedo et al., J. Comp. Neurol. 513 532-541 (2009); Landauer, IBM J. Res. Dev. 5 183-191 (1961); Redd & Younger, AAAI FS-17-05 431-436 (2017); Kelly & Reitter, AAAI FS-17-05 382-387 (2017)",
       "url": "https://doi.org/10.1016/j.procs.2018.11.026",
       "integrity": "100",
