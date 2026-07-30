@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:36:52.471640",
+  "generated": "2026-07-29T20:04:42.150180",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3339,6 +3339,73 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"14\" r=\"7\" stroke=\"var(--green)\"/>\n  <polyline points=\"37,14 39,17 43,11\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <rect x=\"8\" y=\"44\" width=\"22\" height=\"24\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"53\" x2=\"26\" y2=\"53\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"61\" x2=\"26\" y2=\"61\" stroke=\"var(--text2)\"/>\n  <rect x=\"50\" y=\"44\" width=\"22\" height=\"24\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"54\" y1=\"53\" x2=\"68\" y2=\"53\" stroke=\"var(--text2)\"/>\n  <line x1=\"54\" y1=\"61\" x2=\"68\" y2=\"61\" stroke=\"var(--text2)\"/>\n  <line x1=\"36\" y1=\"53\" x2=\"44\" y2=\"53\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"36\" y1=\"59\" x2=\"44\" y2=\"59\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"19\" y1=\"44\" x2=\"35\" y2=\"19\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"61\" y1=\"44\" x2=\"45\" y2=\"19\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n</svg>"
       }
     },
+    "PhysProof/Foundations/Awareness/AlphabetRelativity.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., Fedorenko, E. \u2014 \"Evidence from formal logical reasoning reveals that the language of thought is not natural language\" (2026)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+          "doi": "10.1073/pnas.2520095123",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The empirical motivation. The language network is not engaged by inductive or deductive reasoning, and two profoundly agrammatic aphasics reason at or above control level. In the vocabulary of this module: the faculty characterised by expressive reach is not the faculty in which closure lives.",
+          "urls": [
+            "https://www.pnas.org/doi/10.1073/pnas.2520095123"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Malik-Moraleda, S., et al. \u2014 \"Constructed languages are processed by the same brain mechanisms as natural languages\" (2025)",
+          "url": "https://doi.org/10.1073/pnas.2313473122",
+          "doi": "10.1073/pnas.2313473122",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The boundary reference. Esperanto, Klingon, Na'vi, High Valyrian and Dothraki all recruit the language network, whose proposed criterion is 'symbolic systems capable of expressing an open-ended range of meanings about our outer and inner worlds.' The formal analogue is closure_iff_pushforward: a faithful relabelling is free.",
+          "urls": [
+            "https://doi.org/10.1073/pnas.2313473122"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Rule, J. S., et al. \u2014 \"Symbolic metaprogram search improves learning efficiency and explains rule learning in humans\" (2024)",
+          "url": "https://doi.org/10.1038/s41467-024-50966-x",
+          "doi": "10.1038/s41467-024-50966-x",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Source of the inductive paradigm used by Kean et al. Every rule in the task 'can be written as a short computer program', which is why the program/interpreter reading of A1 is the apt one.",
+          "urls": [
+            "https://doi.org/10.1038/s41467-024-50966-x"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Fodor, J. A. \u2014 \"The Language of Thought\" (1975)",
+          "url": "https://en.wikipedia.org/wiki/Language_of_thought_hypothesis",
+          "doi": "",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The original hypothesis Kean et al. test. A1's Alphabetizer \u2014 a universal interpreter plus an encoder, with the alphabetizer expressible as a program in its own alphabet \u2014 is a formal statement in the same family.",
+          "urls": [
+            "https://en.wikipedia.org/wiki/Language_of_thought_hypothesis"
+          ]
+        }
+      ],
+      "narrative": "This module answers a question the AWARENESS papers never asked: WHICH alphabet?\n`PhysicalAwareSystem` bundles `A : DiscreteAlphabet` as a field, so `IsAware \u03b5` is\nalways awareness relative to a chosen symbol system, and nothing in `Core.lean`\nsays whether A1 alphabetization-closure survives changing it. The repository has\nalready run this exercise once, on a different field: `A4Invariance.lean` proves\nthat A4 is invariant under compatible revision of the benchmark. A1 gets the\nopposite answer, and the asymmetry is the content.\n\nTwo theorems with opposite signs bracket the question. First, INVARIANCE. Given a\nsymbol map `\u03c3` with a retraction `\u03c1` (`\u03c1 \u2218 \u03c3 = id`), the pushforward alphabetizer\ntransports encoder, target, and interpreter through `\u03c3`, and closure holds for the\npushforward exactly when it holds for the original \u2014 `closure_iff_pushforward`, an\niff, both directions proved. A faithful change of notation is free; it neither\ncreates nor destroys closure. Second, NON-DETERMINATION. `execSystem` and\n`inertSystem` agree on substrate, alphabet, encoder, self-description target,\nclassifier and benchmark. They differ in one field: the interpreter runs its\nprogram (`interp c x = c ++ x`) in the first and ignores it (`interp _ x = x`) in\nthe second. The first is `IsAware`; the second provably is not, because closure\nwould require `[p] = [true, p]`. Lifted to the rich grade, `execSystem` satisfies\n`A1Rich` and `inertSystem` fails both of its conjuncts \u2014 closure and the\ncode-sensitivity half of `NonDegenerate`.\n\nRead together: everything about an alphabet that concerns what can be SAID leaves\nA1 undetermined, and the interpreter alone decides it. That is why the module is\ntitled execution, not expression. The empirical companion is Kean et al. 2026,\nwhose language network is characterised by expressive reach (Malik-Moraleda et al.\n2025: invented languages recruit it, computer code does not) and is not engaged by\neither inductive or deductive reasoning. The formal claim here is not evidence for\nthe neuroscience and the neuroscience is not evidence for the formal claim; they\nare two independent halves of one argument, and the paper says which is which.\n\nFormalization status: zero proof-term sorrys, zero axiom declarations, no\n`native_decide` anywhere \u2014 every declaration is `assert_pure_kernel` guarded. What\nthis module does NOT establish: that Lean, or Brainfuck, or any concrete formal\nnotation IS the human language of thought. Kean et al. is negative evidence, the\nprobabilistic-language-of-thought account is a candidate rather than a finding, and\nno one has imaged a proof-assistant task. See `Metatheory/LanguageOfThought.lean`\nfor that gap as a permanent sorry.",
+      "plain": {
+        "text": "Think of a recipe card and a kitchen. The card can name every dish on the menu perfectly \u2014 that is what \"expressive\" means, and you can translate the card into French or Klingon without losing anything, which is the first theorem: **faithful translation changes nothing**. But a card is not a cook. The second theorem exhibits two kitchens with the *same* menu, the *same* cards, the *same* pantry, differing in one respect: one has a cook who reads the card and follows it, the other has a cook who ignores the card and just hands back whatever came in. Only the first kitchen can produce its own dishes from its own written instructions. So the question \"can this system describe itself?\" is never settled by how good the writing is \u2014 only by whether something in there actually **runs** the instructions.",
+        "confidence": 88,
+        "breaks": "A real kitchen's cook and cards are obviously separate things, which makes the moral look trivial; the whole difficulty in the machine case is that the encoder and the interpreter are fields of one bundled structure and the temptation is to assume that a system rich enough to express its own description can therefore execute it.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"7\" y=\"14\" width=\"26\" height=\"20\" rx=\"2.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"21\" x2=\"28\" y2=\"21\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"26\" x2=\"28\" y2=\"26\" stroke=\"var(--text3)\"/>\n  <rect x=\"47\" y=\"14\" width=\"26\" height=\"20\" rx=\"2.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"52\" y1=\"21\" x2=\"68\" y2=\"21\" stroke=\"var(--text3)\"/>\n  <line x1=\"52\" y1=\"26\" x2=\"68\" y2=\"26\" stroke=\"var(--text3)\"/>\n  <path d=\"M35 24 h10\" stroke=\"var(--green)\"/>\n  <path d=\"M42 21 l3 3 l-3 3\" stroke=\"var(--green)\"/>\n  <path d=\"M45 24 h-10\" stroke=\"var(--green)\" stroke-dasharray=\"2 2\"/>\n  <circle cx=\"20\" cy=\"55\" r=\"9\" stroke=\"var(--green)\"/>\n  <path d=\"M15.5 55 l3.5 3.5 l6 -7\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <circle cx=\"60\" cy=\"55\" r=\"9\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <path d=\"M56.5 51.5 l7 7 M63.5 51.5 l-7 7\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <line x1=\"20\" y1=\"34\" x2=\"20\" y2=\"46\" stroke=\"var(--text3)\"/>\n  <line x1=\"60\" y1=\"34\" x2=\"60\" y2=\"46\" stroke=\"var(--text3)\"/>\n  <text x=\"20\" y=\"74\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">runs</text>\n  <text x=\"60\" y=\"74\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">inert</text>\n</svg>"
+      }
+    },
     "PhysProof/Foundations/Awareness/Core.lean": {
       "narrative": "This file gives a precise, machine-checkable meaning to a deliberately modest notion of machine \"awareness\" \u2014 not consciousness or sentience, but a structural property a system either has or lacks \u2014 anchoring the paper The Participatory Proof and answering Lerchner's Abstraction Fallacy. It is purely definitional: it introduces supporting structures (PhysicalSystem, DiscreteAlphabet, Alphabetizer, the five-bucket ProofKind taxonomy with its HonestClassifier, BenchmarkExperiment, EmpiricalBenchmark) and bundles them into Definition 4.1, the PhysicalAwareSystem 5-tuple. On that structure it states four predicates: A1 AlphabetizationClosure (the alphabetizer f admits a code that its own universal interpreter reproduces, dissolving the external-mapmaker requirement), A2 ThermodynamicGrounding (strictly positive temperature, the minimal Landauer-bound positivity), A3 HonestlyClassifies (the classifier yields at least one genuine verdict, a non-vacuity condition), and A4 EmpiricallyAnchored \u03b5 (every benchmark prediction lies within \u03b5 times its error bound). Definition 4.2, IsAware \u03b5, is their conjunction. The empirical contact is real but indirect: A4 couples the predicate to external ground truth such as PDG measurements, so the definition is falsifiable rather than self-certifying. Formalization status: this module is definitions only, with zero proof-term sorrys and zero axiom declarations \u2014 any \"sorry\" tokens present occur only inside prose, not proof terms. No instance is claimed here; concrete satisfaction and the honest _unconditional companion live in PhysProof.lean (genuine capstone since s340).",
       "plain": {
@@ -3549,6 +3616,346 @@
         "confidence": 80,
         "breaks": "The file formalizes 1D CA definitions plus the reversible=injective information-conservation theorem; computational universality is only cited (Wolfram, Toffoli), not proved here.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"22\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"34\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"46\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"58\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <line x1=\"28\" y1=\"26\" x2=\"40\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"40\" y1=\"26\" x2=\"40\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"52\" y1=\"26\" x2=\"40\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <rect x=\"34\" y=\"46\" width=\"12\" height=\"12\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <path d=\"M 62 50 C 73 45, 73 33, 62 28\" stroke=\"var(--green)\"/>\n  <line x1=\"62\" y1=\"28\" x2=\"58\" y2=\"32\" stroke=\"var(--green)\"/>\n  <line x1=\"62\" y1=\"28\" x2=\"66\" y2=\"32\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Cognition/CognitiveCycle.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Newell, Unified Theories of Cognition (Harvard University Press, 1990)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Figure 3-3, the time scale of human action: four bands of three levels each, one order of magnitude per level, from 10^-4 s (organelle) to 10^7 s (months). The source of the band vocabulary the whole Common Model literature uses, and of the 'deliberate act' at ~100 ms.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Laird, Lebiere & Rosenbloom, \"A Standard Model of the Mind\", AI Magazine 38(4) 13-26 (2017)",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "doi": "10.1609/aimag.v38i4.2744",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Table 1, assumptions A3-A5. A3: 'There is significant parallelism in architectural processing (a) Processing is parallel across modules (b) Processing is parallel within modules'. A4: 'Behavior is driven by sequential action selection via a cognitive cycle that runs at ~50 ms per cycle in human cognition'. A5: 'Complex behavior arises from a sequence of independent cognitive cycles that operate in their local context, without a separate architectural module for global optimization (or planning)'. The 20 Hz ceiling is the conjunction of these three.",
+          "urls": [
+            "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Redd & Younger, \"A Mathematical and Physical Base for 'A Standard Model of the Mind'\", AAAI Technical Report FS-17-05 431-436 (2017)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The level-placement claim proved here as arithmetic: 'In the incipient SMM (Laird 2017), the deliberate act level is one to two levels above the neuron and neural circuit levels (Newell 1990) addressed by this paper.' Their super-Turing argument is compiled separately in Cognition/SuperTuring.lean.",
+          "urls": [
+            "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Jackson, \"Thoughts on bands of action\", Common Model of Cognition Bulletin 1(3) 710-716 (2020)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Extends Newell's band vocabulary within the Common Model literature.",
+          "urls": [
+            "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Amdahl, \"Validity of the single processor approach to achieving large scale computing capabilities\", AFIPS (1967)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The speedup ceiling. `cmc_amdahl_ceiling` is `Net.speedup_le_amdahl` from Foundations/ProofEconomy/Pipeline.lean instantiated at the cognitive cycle.",
+          "urls": []
+        }
+      ],
+      "narrative": "Newell's Unified Theories of Cognition organizes cognition by duration. Twelve\nlevels, each an order of magnitude apart, grouped into four bands: biological\n(organelle, neuron, neural circuit \u2014 100 microseconds to 10 milliseconds),\ncognitive (deliberate act, simple operation, unit task \u2014 100 milliseconds to 10\nseconds), rational (tasks, from minutes to hours), social (days to months). Eleven\norders of magnitude between the bottom and the top rung. The first half of this\nmodule writes that ladder down and proves the two facts a reader would want to\ncheck: it is strictly increasing, and each band really does span three decades.\n\nThe Common Model of Cognition inherits this vocabulary and adds a number to it.\nAssumption A4 of the 2017 consensus reads: \"Behavior is driven by sequential\naction selection via a cognitive cycle that runs at ~50 ms per cycle in human\ncognition.\" Fifty milliseconds is not one of Newell's rungs. It falls in the gap \u2014\nfive times the neural-circuit level, half the deliberate act. That placement is\nprovable arithmetic, and it is the quantitative content of a claim Redd and Younger\nmake in words in the same volume: \"the deliberate act level is one to two levels\nabove the neuron and neural circuit levels addressed by this paper.\" A Newell\ndeliberate act is two cognitive cycles; a Newell unit task is two hundred.\n\nThe second half draws a consequence the consensus statement does not draw. Three of\nits assumptions sit next to each other in the table without being multiplied\ntogether. A3: \"There is significant parallelism in architectural processing\" \u2014\nacross modules and within them. A4: action selection is *sequential*, one act per\n~50 ms cycle. A5: \"Complex behavior arises from a sequence of independent cognitive\ncycles that operate in their local context, without a separate architectural module\nfor global optimization.\"\n\nRead as a flow, that is a parallel supply feeding a serial selector, and the\nmathematics of that shape is already in this library \u2014 `Foundations/ProofEconomy/`\nbuilt it for an entirely different purpose, to formalize Terence Tao's argument\nabout proof generation outrunning proof digestion. The same three theorems apply\nhere without modification. `cmc_throughput_le_cycleRate` says the rate of deliberate\nacts cannot exceed 20 Hz no matter how much supply the modules provide.\n`cmc_module_speedup_useless` says that once the modules can keep the cycle fed,\nmaking them faster changes nothing at all. `cmc_amdahl_ceiling` says the best\nmultiplicative gain available from module acceleration alone is the ratio between\nthe cycle rate and the current module capacity \u2014 a number that goes to one as the\nmodules catch up.\n\nNone of this needs neuroscience. It needs only that action selection is serial and\nthat everything else feeds it, which is what A4 and A5 assert.\n\nCANDOR on the modelling step, because it is the load-bearing one. That the CMC \"is\"\n`series (parallel modules) (cognitive cycle)` is a *reading* of A3-A5, argued in the\ndocstrings, not a theorem. The reading idealizes: no latency, no pipelining of more\nthan one act per cycle, no partial acts, and a single aggregate module capacity\nstanding for what A3 says is parallelism at two different granularities. The\ntheorems are about the network; their bearing on cognition is exactly as good as\nthat reading. This is the same discipline applied to the hub-versus-assumption-B2\ncorrespondence in `CommonModel.lean`: the definition encodes the prose, and what is\nproved is what follows from the encoding.\n\nFormalization status: zero sorry proof terms, zero axiom declarations.",
+      "plain": {
+        "text": "Cognition happens at very different speeds, and Newell's old idea was to sort it by clock: nerve-cell events in thousandths of a second, a single deliberate thought in tenths, a task in minutes, a social process in months \u2014 twelve rungs, each ten times slower than the last. The Common Model adds one number to that ladder: a mind takes a decision roughly **every fiftieth of a second**, and decisions happen strictly one at a time. This file checks where fifty milliseconds falls on the ladder (in the gap: five times slower than a nerve circuit, twice as fast as a single deliberate thought) and then points out something the consensus statement never says out loud. If everything else in the architecture runs in parallel but decisions are taken one at a time at twenty per second, then twenty per second is the speed limit \u2014 full stop. Doubling the machinery that feeds the decision does not help once it is already keeping up, exactly the way adding cooks does not get dinner out faster when there is one waiter and one door. The arithmetic for that is already in this library; it was written to describe mathematicians producing proofs faster than anyone can check them, and it applies here word for word.",
+        "confidence": 90,
+        "breaks": "\"one waiter and one door\" suggests a queue where work waits its turn and eventually gets through, but the real claim is only about the steady rate \u2014 this file says nothing about what happens to unselected cognition, whether it backlogs, degrades, or is simply discarded, and the ~50 ms figure is itself a rough consensus number rather than a measured constant.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"70\" x2=\"10\" y2=\"10\" stroke=\"var(--text3)\"/>\n  <g stroke=\"var(--text2)\" stroke-width=\"1.2\">\n    <line x1=\"7\" y1=\"64\" x2=\"13\" y2=\"64\"/>\n    <line x1=\"7\" y1=\"58\" x2=\"13\" y2=\"58\"/>\n    <line x1=\"7\" y1=\"52\" x2=\"13\" y2=\"52\"/>\n    <line x1=\"7\" y1=\"40\" x2=\"13\" y2=\"40\"/>\n    <line x1=\"7\" y1=\"34\" x2=\"13\" y2=\"34\"/>\n    <line x1=\"7\" y1=\"28\" x2=\"13\" y2=\"28\"/>\n    <line x1=\"7\" y1=\"16\" x2=\"13\" y2=\"16\"/>\n  </g>\n  <circle cx=\"10\" cy=\"46\" r=\"2.6\" stroke=\"var(--amber)\" fill=\"none\"/>\n  <text x=\"16\" y=\"48\" font-size=\"6\" fill=\"var(--amber)\" stroke=\"none\">50 ms</text>\n  <text x=\"16\" y=\"54\" font-size=\"5.5\" fill=\"var(--text3)\" stroke=\"none\">circuit 10 ms</text>\n  <text x=\"16\" y=\"42\" font-size=\"5.5\" fill=\"var(--text3)\" stroke=\"none\">act 100 ms</text>\n  <g stroke=\"var(--green)\">\n    <line x1=\"46\" y1=\"14\" x2=\"58\" y2=\"22\"/>\n    <line x1=\"46\" y1=\"20\" x2=\"58\" y2=\"24\"/>\n    <line x1=\"46\" y1=\"26\" x2=\"58\" y2=\"26\"/>\n    <line x1=\"46\" y1=\"32\" x2=\"58\" y2=\"28\"/>\n  </g>\n  <rect x=\"58\" y=\"20\" width=\"12\" height=\"12\" rx=\"2\" stroke=\"var(--red)\" stroke-width=\"2.2\"/>\n  <line x1=\"70\" y1=\"26\" x2=\"76\" y2=\"26\" stroke=\"var(--red)\"/>\n  <text x=\"44\" y=\"40\" font-size=\"5.5\" fill=\"var(--green)\" stroke=\"none\">parallel</text>\n  <text x=\"56\" y=\"40\" font-size=\"5.5\" fill=\"var(--red)\" stroke=\"none\">20 Hz</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Cognition/CommonModel.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Laird, Lebiere & Rosenbloom, \"A Standard Model of the Mind: Toward a Common Computational Framework across Artificial Intelligence, Cognitive Science, Neuroscience, and Robotics\", AI Magazine 38(4) 13-26 (2017)",
+          "url": "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744",
+          "doi": "10.1609/aimag.v38i4.2744",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The consensus statement. Table 1 lists 23 architectural assumptions in four groups. The ones this module renders: B2 'Global communication is provided by a short-term working memory across all cognitive, perceptual, and motor modules'; B3 'Global control is provided by procedural long-term memory ... Exerts control by altering contents of working memory'; B4 'Factual knowledge is provided by declarative long-term memory'; D1 'Perception yields symbol structures with associated metadata in specific working memory buffers'; D2 'Motor control converts symbolic relational structures in its buffers into external actions'; A2 'Processing is based on a small number of task-independent modules'.",
+          "urls": [
+            "https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Steine-Hanson, Koh & Stocco, \"Refining the Common Model of Cognition Through Large Neuroscience Data\", Procedia Computer Science 145 813-820 (2018)",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.026",
+          "doi": "10.1016/j.procs.2018.11.026",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Source for the five competing architectures and for the module list ('The CMC comprises five different modules ... Perception, Working Memory, Procedural Memory, Long-Term Memory and Action'). Section 2.1.1-2.1.3 give the prose definitions of the Modulatory, Direct and Mixed variants transcribed here; section 2.2.1-2.2.2 give the Hierarchical daisy chain and the Star Procedural alternative ('we placed procedural memory at the center of the model with all modules talking only to Procedural Memory').",
+          "urls": [
+            "https://doi.org/10.1016/j.procs.2018.11.026"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Stocco, Laird, Lebiere & Rosenbloom, \"Empirical evidence from neuroimaging data for a Standard Model of the Mind\", CogSci 2018 1094-1099",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The first neuroimaging test of the CMC, on roughly 25 participants per task across four tasks. Supplies the module-to-brain localization the 2018 Procedia study inherits: perception with occipital cortex, action with motor cortex, procedural with basal ganglia, working memory with lateral prefrontal cortex, long-term memory with hippocampus.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "West, \"Introduction to Volume 1(1)\" and \"Introduction to Volume 1(3)\", Common Model of Cognition Bulletin 1 (2020)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The Bulletin reprints the three AAAI symposia (2013 Integrated Cognition, 2017 A Standard Model of the Mind, 2018 BICA Common Model of Cognition) that produced the consensus. Records that the 2013 symposium's closing summary produced 'the startling finding that the wide range of researchers in the room at the time agreed that it was an appropriate consensus about the current state of the field'.",
+          "urls": [
+            "https://ojs.library.carleton.ca/index.php/cmcb"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Newell, \"You Can't Play 20 Questions with Nature and Win\" (1973); Unified Theories of Cognition (1990)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The methodological complaint the Common Model is an answer to. Newell's time-scale bands and the ~100 ms deliberate act are formalized in Cognition/CognitiveCycle.lean.",
+          "urls": []
+        }
+      ],
+      "narrative": "In 2013 a group of cognitive architecture researchers discovered, to their own\nsurprise, that they agreed. The 2013 AAAI Fall Symposium on Integrated Cognition\nended with a summary presentation that the room accepted as a fair statement of\nconsensus, which given the field's history of \"you can't play 20 questions with\nnature and win\" \u2014 and its subsequent history of not being able to play 20\narchitectures either \u2014 startled everyone present. Laird, Lebiere and Rosenbloom\nwrote that consensus down as A Standard Model of the Mind (AI Magazine 2017),\nlater renamed the Common Model of Cognition. The three symposia that produced it\nare collected in the Common Model of Cognition Bulletin, and this module is the\nfirst machine-checkable rendering of the model's structural core.\n\nThe consensus is a table of 23 numbered assumptions. Most are qualitative. One is\nstructural and load-bearing: assumption B2, \"global communication is provided by a\nshort-term working memory across all cognitive, perceptual, and motor modules.\"\nWritten down as a graph, B2 says something sharp and checkable \u2014 working memory is\nincident to EVERY link in the architecture. Delete it and no two modules can talk\nat all. That is what `workingMemory_isHub` and `cmc_hub_unique` prove, and what\n`cmc_relays_through_workingMemory` says in its contrapositive form: there is no\ndirect perception-to-action link, no direct long-term-memory-to-procedural link,\nnothing peripheral-to-peripheral. Every inter-module transfer costs two hops and\nthe middle hop is always the same module.\n\nThe theorems that carry weight are the negative ones. Steine-Hanson, Koh and\nStocco tested the CMC against two alternatives on 206 Human Connectome Project\nparticipants using Dynamic Causal Modeling, and a model comparison is only\ninformative if the models are genuinely different hypotheses. They are, and the\ninvariant that separates them is exactly hubness. The Star Procedural model \u2014\n\"all modules talking only to Procedural Memory\", a classical CPU architecture and,\nas the authors note, an almost-exact DCM implementation of ACT-R \u2014 has a hub, but\nit is the wrong module. The Hierarchical model, a daisy chain of bidirectional\nconsecutive links, has no hub at all: any four distinct modules in a chain supply\ntwo disjoint links, and no single vertex is incident to two disjoint links. That\nargument is proved here in the general form (`no_hub_of_two_disjoint_links`), which\nmatters for an honest reason \u2014 the extracted text of the Procedia paper does not\ndetermine the daisy chain's ORDER, only that it is a daisy chain, so the theorem is\nstated for every injective ordering of the five modules and the missing figure\ncannot affect it.\n\nThe three CMC variants form a strict lattice rather than a chain. The Modulatory\nvariant has procedural memory gating the inbound links to working memory but no\ndirect projection; the Direct variant has the projection and no gating; the Mixed\nvariant has both. `modulatory_incomparable_direct` proves the two middle variants\nare incomparable, so the family is a genuine three-way hypothesis and not a\nnested sequence, and `modulatory_strictly_below_mixed` / `direct_strictly_below_mixed`\nexhibit the witnesses that make Mixed strictly richer \u2014 which is precisely why the\nBayesian model selection procedure penalizes it, and why the authors say Mixed\n\"needs to significantly outperform both other variants in terms of fit to be\nselected.\" It did: expected probability 0.394 against 0.335 and 0.271, exceedance\n0.771. Those numbers are recorded, with the dataset, in\nValidation/CognitiveArchitectureTest.lean.\n\nCANDOR. Two things here are tautologies of construction and are labelled as such\nin place. `mixed_links_eq_union` holds because the three link lists were written\ndown in a way that makes it hold; it is a consistency check on the transcription,\nnot a discovery, and its value is that it fails loudly if someone edits one list\nand not the others. And `IsHub` is a definition chosen to render B2 \u2014 the claim\nthat B2 is what the CMC means by global communication is a reading of the prose,\nargued in the docstrings, not proved. What is genuinely proved is everything\ndownstream of those two choices: uniqueness, the relay property, the daisy-chain\nimpossibility, and the non-isomorphisms.\n\nFormalization status: zero sorry proof terms, zero axiom declarations. Every\ntheorem here is decidable finite combinatorics and is closed by `decide` or by\nelementary case analysis.",
+      "plain": {
+        "text": "Think of an office with five departments and a strict rule about mail: nobody hands anything to anybody directly \u2014 every memo goes through the front desk. Reception is not just busy, it is on **every single route**; if reception closes, the whole building goes silent, and any message from the mailroom to the shipping dock takes exactly two hops with reception in the middle. That rule is the one real structural claim in a 2017 statement of what cognitive scientists agree a mind looks like, and this file writes it down so a machine can check it. It then checks the two rival floor plans a brain-imaging study compared it against: one where a *different* department sits at the centre, and one where the departments form a corridor and pass work along like a bucket brigade. The corridor provably has no centre at all \u2014 pick any department and there is always a handoff at the far end it is not part of \u2014 and that is true no matter what order you put the departments in, which matters because the study's diagram of the corridor was not legible in the copy we could read.",
+        "confidence": 88,
+        "breaks": "the office picture makes reception sound like a passive relay, but in the real model working memory is where content is actively maintained and transformed, and the separate \"who gates the mail\" role of procedural memory \u2014 the thing the three variants actually disagree about \u2014 has no natural counterpart in a mailroom.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"8\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <text x=\"40\" y=\"43\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\" text-anchor=\"middle\">WM</text>\n  <circle cx=\"40\" cy=\"12\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"12\" cy=\"40\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"68\" cy=\"40\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"68\" r=\"6\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"18\" x2=\"40\" y2=\"32\" stroke=\"var(--green)\"/>\n  <line x1=\"18\" y1=\"40\" x2=\"32\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"48\" y1=\"40\" x2=\"62\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"48\" x2=\"40\" y2=\"62\" stroke=\"var(--green)\"/>\n  <path d=\"M18 46 Q 30 58 34 46\" stroke=\"var(--red)\" stroke-dasharray=\"2 2.5\"/>\n  <path d=\"M62 34 Q 52 20 46 32\" stroke=\"var(--red)\" stroke-dasharray=\"2 2.5\"/>\n  <line x1=\"20\" y1=\"58\" x2=\"26\" y2=\"52\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <line x1=\"26\" y1=\"58\" x2=\"20\" y2=\"52\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <line x1=\"54\" y1=\"28\" x2=\"60\" y2=\"22\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"28\" x2=\"54\" y2=\"22\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Cognition/HolographicMemory.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Kelly & Reitter, \"Holographic Declarative Memory: Using Distributional Semantics within ACT-R\", in A Standard Model of the Mind, AAAI Technical Report FS-17-05, 382-387 (2017)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The source. Equation 1 is the memory-vector update with forgetting rate alpha; equation 2 the slot-permuted convolved cue; equation 3 the nested Pbefore construction for slotless chunks; equation 4 chunk coherence as a mean of cosines; equation 5 ACT-R base-level activation B_i = ln(sum t_j^{-d}); equation 6 the TODAM forgetting update; equation 7 the noise-based decay m_t = m_{t-1} + eta*n; equation 8 the cosine-to-activation conversion A = ln(C^2/(1-C^2)); equation 9 retrieval time RT = F e^{-A_i}; equation 10 the fitted ACT-R fan law T = 0.233 (f_person f_place)^{1/3} + 0.845 with r = 0.95; equation 11 the unequal-frequency cosine. The f^{-1/2} law and the 45-degree/0.71 and 55-degree/0.58 instances are stated in the 'Interference and the Fan Effect' section, attributed to Kelly, Kwok & West (2015), without proof.",
+          "urls": [
+            "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Kelly, Kwok & West, \"Holographic declarative memory and the fan effect: A test case for a new memory model for ACT-R\", ICCM 2015, 148-153",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Where the geometric account of the fan effect originates, and the source of the two numeric instances. Reported fit r = 0.91 to Anderson & Reder's data using their parameters unchanged.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Plate, \"Holographic Reduced Representations\", IEEE Transactions on Neural Networks 6, 623-641 (1995)",
+          "url": "https://doi.org/10.1109/72.377968",
+          "doi": "10.1109/72.377968",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Circular convolution as the binding operation of a distributed representation. The algebraic facts proved in Part 1 are his; this module reproves them in a kernel rather than citing them, per the in-house construction charter.",
+          "urls": [
+            "https://doi.org/10.1109/72.377968"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Anderson, \"Retrieval of propositional information from long-term memory\", Cognitive Psychology 6, 451-474 (1974)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The fan effect. The empirical regularity Part 2 derives.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Anderson & Reder, \"The fan effect: New results and new theories\", J. Experimental Psychology: General 128, 186-197 (1999)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The fitted ACT-R law, equation 10 of Kelly & Reitter, against which the linear prediction of Part 3 is a discriminating alternative.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Murdock, \"A theory for the storage and retrieval of item and associative information\", Psychological Review 89, 609-626 (1982)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "TODAM, the holographic memory model supplying the forgetting parameter alpha of equation 6.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Busemeyer, Pothos, Franco & Trueblood, \"A quantum theoretical explanation for probability judgement errors\", Psychological Review 118, 193-218 (2011)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Kelly & Reitter position HDM as 'a realization of the quantum probability model of human judgment within a cognitive architecture', differing in that HDM learns the similarities rather than having them set by hand. The cosine-as-root-probability reading of the fan law is the point of contact.",
+          "urls": []
+        }
+      ],
+      "narrative": "ACT-R stores declarative knowledge as chunks \u2014 lists of slot:value pairs \u2014 each\ncarrying a base-level activation that decays as a power function of the time since\nlast use. Kelly and Reitter propose replacing that store entirely. In Holographic\nDeclarative Memory there are no chunks. There are only vectors, one per value, and\nassociations between values are bound into those vectors by circular convolution.\nA memory vector is, in their phrase, \"the sum of all questions to which that value\nis the answer.\"\n\nThe first third of this module builds the binding operation. Circular convolution\non n-dimensional real vectors, indexed by ZMod n so that the wraparound is the\ngroup structure rather than an arithmetic accident, is commutative, associative,\nbilinear, and has the Kronecker delta at zero as its unit. Those five facts are\nwhat license the algebraic manipulations HDM performs on cue vectors \u2014 the nested\npermutation-and-convolve constructions of the paper's equations 2 and 3 assume\nthem silently. Plate proved them in 1995; here they are again, in a kernel.\n\nThe second third is where the real content is. The fan effect (Anderson 1974) is\nthat people are slower to judge a word appearing in more study pairs. Kelly, Kwok\nand West explain it geometrically: the memory vector for a word with fan f is the\nsum of f cue vectors, drawn at random and therefore \"orthogonal in expectation\",\nso it sits at equal angle to all of them, and that angle grows with f. The paper\nstates the resulting law \u2014 \"for a fan of f and perfectly orthogonal vectors, the\ncosine is f^(-1/2)\" \u2014 and its weighted generalization as equation 11, and offers\ntwo numeric instances: fan 2 gives 45 degrees and cosine 0.71, fan 3 gives 55\ndegrees and cosine 0.58. It offers no proof. `fan_cosine_law` and\n`fan_cosine_uniform` supply one, and `fan_cosine_strictAnti` supplies what the\npaper is really claiming: the cosine STRICTLY DECREASES in the fan. That is the\nfan effect itself, derived from orthogonality alone. Anderson and Reder had to set\nthe association strengths by hand; HDM learns them; and under idealization the\neffect is not learned or fitted but forced.\n\nThe final third is a consequence the paper does not draw. Kelly and Reitter give\ntwo more equations to convert between the two memory systems: activation is the\nlog-odds of the squared cosine (equation 8), and retrieval time is the latency\nfactor times e^{-A} (equation 9). Compose those with cos = f^{-1/2} and the\nexponentials cancel exactly: retrieval time equals F(f-1), LINEAR in the fan.\nACT-R's fitted law for the same task is 0.233(f_person \u00b7 f_place)^{1/3} + 0.845 \u2014\na cube root. Two models proposed as substitutes for one another therefore predict\ndifferent functional forms for the very effect used to validate both, and the\ndifference is not a parameter choice.\n\nCANDOR about that last result, because it would be easy to over-read.\n`hdm_retrievalTime_linear_in_fan` is a theorem about the idealization, and the\nidealization is in the hypotheses where a reader can see it: perfect orthogonality\n(the real model uses vectors \"orthogonal in expectation\" at dimension 256), equal\nweighting of every cue, exact rather than partial matching (the paper's fan\nsimulation decomposes a probe into all its sub-questions and sums them), and no\ndecay \u2014 which the fan simulation indeed sets, \"a latency of F = 0.63 and no\ndecay.\" Under those four conditions the law is exact. Whether the simulated model\nat finite dimension with partial matching shows a linear or a cube-root profile is\nan empirical question this module does not settle, and `Validation/` records the\npublished correlations (r = 0.91 for HDM, r = 0.95 for the fitted ACT-R law)\nwithout adjudicating between them.\n\nFormalization status: zero sorry proof terms, zero axiom declarations.",
+      "plain": {
+        "text": "Imagine remembering things not as filed index cards but as arrows pointing out from the centre of a ball, where \"hippy is in the park\" is stored by twisting two arrows together into a third. This file proves the twisting operation behaves itself \u2014 you can twist in either order, group the twists however you like, and there is a \"do nothing\" twist \u2014 and then proves something you can feel: if you have learned three different facts about *hippy*, the single arrow standing for *hippy* has to sit halfway between all three, so it points less directly at any one of them than if you had learned only two. Pointing less directly means taking longer to answer. That is a real laboratory finding from 1974, and here it drops out of pure geometry rather than being tuned to match. Then the file follows the paper's own two conversion formulas to the end and finds a bonus the authors did not mention: this account predicts the delay grows **in a straight line** with the number of facts, while the older model it is meant to replace predicts a cube-root curve. Same experiment, two different shapes \u2014 which is exactly the kind of disagreement that can be settled by looking.",
+        "confidence": 84,
+        "breaks": "the arrows-in-a-ball picture makes \"orthogonal\" sound like a property you can arrange, but in the real model the vectors are random and only *nearly* perpendicular, and the clean straight-line prediction depends on assuming they are exactly perpendicular and equally weighted \u2014 assumptions the picture hides and the theorem states.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"26\" cy=\"30\" r=\"17\" stroke=\"var(--text3)\" stroke-dasharray=\"2 3\"/>\n  <line x1=\"26\" y1=\"30\" x2=\"26\" y2=\"13\" stroke=\"var(--text2)\"/>\n  <line x1=\"26\" y1=\"30\" x2=\"41\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"26\" y1=\"30\" x2=\"14\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"26\" y1=\"30\" x2=\"34\" y2=\"19\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <path d=\"M26 21 A 9 9 0 0 1 33 25\" stroke=\"var(--amber)\" stroke-width=\"1.2\"/>\n  <text x=\"52\" y=\"18\" font-size=\"8\" fill=\"var(--green)\" stroke=\"none\">f=2</text>\n  <text x=\"52\" y=\"30\" font-size=\"8\" fill=\"var(--amber)\" stroke=\"none\">f=3</text>\n  <text x=\"49\" y=\"44\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">cos = f</text>\n  <text x=\"66\" y=\"41\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">-1/2</text>\n  <polyline points=\"10,72 24,68 38,64 52,60 66,56\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M10 72 Q 34 60 66 54\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <text x=\"8\" y=\"60\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">RT</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Cognition/SuperTuring.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Redd & Younger, \"A Mathematical and Physical Base for 'A Standard Model of the Mind'\", AAAI Technical Report FS-17-05, 431-436 (2017)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The source. Table 1 gives the weight-class by activation-class grid of computing powers with a physical-realizability column; the text supplies the two physical arguments (quantized ion channels for rational weights, 25 mV thermal voltage noise for stochastic activations) and the verification admission this module proves: 'with the tests for chaos, one cannot prove that a system or device is chaotic; one can only determine whether it is consistent with chaos or not (Kaplan 1995)'. Also records that their optical ARNN was consistent with chaos over a 10 000-point time series with a largest Lyapunov exponent of 1.083, while 9-bit and 18-bit digital recurrent networks produced only 22 and 109 unique points respectively and so were ruled out.",
+          "urls": [
+            "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Siegelmann, Neural Networks and Analog Computation: Beyond the Turing Limit (Birkhauser, 1998)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The computing-power classification Table 1 transcribes. The BPP/log* cell is the one Redd & Younger build on: 'a long sequence of coin flips allows indirect access to the real valued probability'.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Siegelmann & Sontag, \"Analog Computation via Neural Networks\", Theoretical Computer Science 131, 331-360 (1994)",
+          "url": "https://doi.org/10.1016/0304-3975(94)90178-3",
+          "doi": "10.1016/0304-3975(94)90178-3",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The original super-Turing result for analog recurrent networks with real weights.",
+          "urls": [
+            "https://doi.org/10.1016/0304-3975(94)90178-3"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Siegelmann, \"Turing on Super-Turing and Adaptivity\", Progress in Biophysics and Molecular Biology 113(1) (2013)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Redd & Younger's route to Turing's own four features of a stronger machine: a series of machines, learning and adaptivity, randomness, and rich information.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Kaplan & Glass, Understanding Nonlinear Dynamics (Springer, 1995)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The chaos-detection caveat. `no_finite_test_certifies_aperiodicity` is this caveat as a theorem.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Newell, Unified Theories of Cognition (Harvard University Press, 1990)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Newell's discomfort with the UTM as a brain model \u2014 that it lacks an uncountably infinite state space \u2014 which Redd & Younger take as their motivation. The band structure is formalized in Cognition/CognitiveCycle.lean.",
+          "urls": []
+        }
+      ],
+      "narrative": "Two physicists at Missouri State submitted a paper to the 2017 AAAI symposium\narguing that the mathematical foundation of the Common Model is the wrong one.\nBrain modellers have long taken the Universal Turing Machine as their reference\ncomputation class; Turing himself, they point out, did not, and Newell recorded a\nspecific discomfort with it \u2014 that the UTM has a countable state space while his\nfunctional analysis suggested something richer was needed.\n\nThe alternative Redd and Younger propose comes from Siegelmann's analysis of Analog\nRecurrent Neural Networks. Constrain the synaptic weights (integer, rational, real)\nand the activations (deterministic, stochastic) and you get a two-by-three table of\ncomputing powers. Integer weights give the power of finite automata. Rational\nweights with deterministic activations give exactly the UTM. Real weights give\nP/poly, which is super-Turing but, they argue, physically unrealizable, because\ncharge is quantized and a weight is a ratio of ion counts. The remaining cell is the\ninteresting one: rational weights with stochastic activations gives BPP/log*, which\nis super-Turing and *is* physically realizable \u2014 quantized particles supply the\nrational weights, thermal noise supplies the stochastic activations. Their\nconclusion is that neural circuits can perform super-Turing operations while digital\ncomputers cannot, and that Penrose-style appeals to quantum coherence below the\nbiological band are therefore unnecessary.\n\nThe first half of this module encodes the table and confirms, by exhaustion over the\nsix cells, that exactly one is both super-Turing and physically realizable. That is\na tautology of construction and is labelled as one: the table was transcribed to say\nso, and the check exists to fail loudly if it is edited inconsistently.\n\nThe second half is the part worth having. The paper is unusually candid about the\nweakness of its own verification story. \"The only definitive 'test' for super-Turing\noperation that we know is mimicking chaos\", and immediately: \"one cannot prove that\na system or device is chaotic; one can only determine whether it is consistent with\nchaos or not (Kaplan 1995) ... one must take an infinite sequence to make sure the\noutputs never start repeating. A similar idea to this is that it takes an infinite\nnumber of outputs from a device to prove it is super-Turing (Costa 2017).\" Both\ncitations are personal communications. The claim is offered as an intuition.\n\nIt is a theorem. Take any output stream whatsoever and any finite observation\nhorizon N. The stream that repeats the first N+1 values forever agrees with the\noriginal everywhere the observer looked, and is purely periodic. So no finite\nobservation can distinguish an aperiodic device from a periodic one \u2014 and\n`no_finite_test_certifies_aperiodicity` sharpens that into a statement about tests:\nany Boolean test on a horizon-N prefix that is *sound* for aperiodicity, in the\nsense that it only ever fires on genuinely aperiodic streams, must never fire at\nall. Soundness plus finiteness forces triviality.\n\nThis changes the status of the proposal without weakening it. Because the admission\nis proved rather than admitted, it is not recorded here as a permanent honest gap in\nthe sense of `Metatheory/HonestGaps.lean` \u2014 there is nothing left open about it. What\nremains genuinely open, and is *not* proved here, is the physical claim: that\nbiological synapses in fact implement rational weights via quantized ion transfer,\nand that thermal noise in fact supplies activations stochastic enough to reach\nBPP/log*. Those are empirical hypotheses about neurons. The thermal-voltage figure\nthe paper leans on (25 mV) is checked against kT/e in\n`Validation/CognitiveArchitectureTest.lean`, where it turns out to correspond to\nroom temperature rather than body temperature \u2014 a small discrepancy, recorded rather\nthan smoothed.\n\nFormalization status: zero sorry proof terms, zero axiom declarations. Nothing here\nasserts that the brain is super-Turing, or that it is not.",
+      "plain": {
+        "text": "Suppose someone claims their machine is not merely a very good computer but something strictly more powerful, and offers a test: watch its output and check that the pattern never repeats. This file proves the test cannot work, for a reason that is obvious once said and easy to miss: however long you watch \u2014 an hour, a century \u2014 a machine that simply **loops the recording of what you just saw** would have produced exactly the same output. So \"the pattern never repeated while I was looking\" is compatible with the dullest possible device, and any honest version of the test must report \"cannot tell\" every single time. The authors of the original paper say as much in passing, citing two private conversations; here it is settled. The rest of the file writes down their table of which kinds of neural network are how powerful, and which kinds the physical world permits \u2014 their answer being that nature allows exactly one recipe that beats an ordinary computer: whole-number-ratio connection strengths plus genuine thermal randomness.",
+        "confidence": 92,
+        "breaks": "the \"loop the recording\" argument shows no finite test can *certify* unlimited novelty, but it does not show the machine is ordinary \u2014 the file proves a limit on what watching can establish, not a verdict about brains, and the picture invites the second reading.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <polyline points=\"8,26 14,18 20,30 26,20 32,28 38,16\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <polyline points=\"38,16 44,24 50,14 56,26 62,18 68,28\" stroke=\"var(--text3)\" stroke-dasharray=\"2 2.5\"/>\n  <line x1=\"38\" y1=\"8\" x2=\"38\" y2=\"36\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <text x=\"30\" y=\"43\" font-size=\"6\" fill=\"var(--amber)\" stroke=\"none\">horizon N</text>\n  <polyline points=\"8,64 14,56 20,68 26,58 32,66 38,54\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <polyline points=\"38,54 44,62 50,72 56,54 62,62 68,72\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <path d=\"M40 48 L 66 48\" stroke=\"var(--red)\" stroke-width=\"1.2\"/>\n  <path d=\"M63 45 L 66 48 L 63 51\" stroke=\"var(--red)\" stroke-width=\"1.2\"/>\n  <text x=\"42\" y=\"46\" font-size=\"5.5\" fill=\"var(--red)\" stroke=\"none\">repeat</text>\n  <text x=\"6\" y=\"52\" font-size=\"5.5\" fill=\"var(--text3)\" stroke=\"none\">same prefix</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean": {
@@ -5447,6 +5854,73 @@
         "confidence": 77,
         "breaks": "The sealed 'blanks' read as a missing proof, but the real limit is that the formal vocabulary cannot even express 'ought', borderline structure, or ontic vagueness \u2014 the literal Props are technically provable with degenerate witnesses, so the gap lives in what the type cannot say.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"16\" y=\"10\" width=\"48\" height=\"60\" rx=\"2\" stroke=\"var(--green)\"/>\n  <line x1=\"25\" y1=\"12\" x2=\"25\" y2=\"68\" stroke=\"var(--text2)\"/>\n  <circle cx=\"29\" cy=\"26\" r=\"1.4\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"33\" y1=\"26\" x2=\"51\" y2=\"26\" stroke=\"var(--amber)\"/>\n  <circle cx=\"57\" cy=\"26\" r=\"4\" stroke=\"var(--amber)\"/>\n  <line x1=\"54.6\" y1=\"28.4\" x2=\"59.4\" y2=\"23.6\" stroke=\"var(--amber)\"/>\n  <circle cx=\"29\" cy=\"42\" r=\"1.4\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"33\" y1=\"42\" x2=\"51\" y2=\"42\" stroke=\"var(--amber)\"/>\n  <circle cx=\"57\" cy=\"42\" r=\"4\" stroke=\"var(--amber)\"/>\n  <line x1=\"54.6\" y1=\"44.4\" x2=\"59.4\" y2=\"39.6\" stroke=\"var(--amber)\"/>\n  <circle cx=\"29\" cy=\"58\" r=\"1.4\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"33\" y1=\"58\" x2=\"51\" y2=\"58\" stroke=\"var(--amber)\"/>\n  <circle cx=\"57\" cy=\"58\" r=\"4\" stroke=\"var(--amber)\"/>\n  <line x1=\"54.6\" y1=\"60.4\" x2=\"59.4\" y2=\"55.6\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Metatheory/LanguageOfThought.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., Fedorenko, E. \u2014 \"Evidence from formal logical reasoning reveals that the language of thought is not natural language\" (2026)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+          "doi": "10.1073/pnas.2520095123",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The compiled source. Fourteen claims are drawn from its Abstract, Results, Discussion, and Limitations; the four Limitations-and-open-questions items become the scope boundaries and the out-of-scope verdict.",
+          "urls": [
+            "https://www.pnas.org/doi/10.1073/pnas.2520095123"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Borazjanizadeh, N., Piantadosi, S. T. \u2014 \"Reliable Reasoning Beyond Natural Language\" (2024)",
+          "url": "https://arxiv.org/abs/2407.11373",
+          "doi": "10.48550/arXiv.2407.11373",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "One of the six references Kean et al. cite for the claim that routing linguistic input through formal logic and an external solver improves LLM reasoning \u2014 i.e. for PhysProof's own architecture. A co-author's own paper, which is why the self-application is worth recording rather than assuming.",
+          "urls": [
+            "https://arxiv.org/abs/2407.11373"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Poesia, G., Gandhi, K., Zelikman, E., Goodman, N. D. \u2014 \"Certified Deductive Reasoning with Language Models\" (2023)",
+          "url": "https://arxiv.org/abs/2306.04031",
+          "doi": "10.48550/arXiv.2306.04031",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The generator-plus-checker architecture in the LLM setting, cited by Kean et al. as evidence that the linguistic format is unsuited to formal inference. The Lean kernel plays the checker role here.",
+          "urls": [
+            "https://arxiv.org/abs/2306.04031"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Dehaene, S., Al Roumi, F., Lakretz, Y., Planton, S., Sabl\u00e9-Meyer, M. \u2014 \"Symbols and mental programs: a hypothesis about human singularity\" (2022)",
+          "url": "https://doi.org/10.1016/j.tics.2022.06.010",
+          "doi": "10.1016/j.tics.2022.06.010",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "One of the probabilistic-language-of-thought references Kean et al. name as 'perhaps the most promising candidate' for the positive format. A candidate, not a finding \u2014 which is why lot_positive_format_open is a permanent sorry.",
+          "urls": [
+            "https://doi.org/10.1016/j.tics.2022.06.010"
+          ]
+        }
+      ],
+      "narrative": "This module compiles Kean et al. 2026 into a register-sort: fourteen claims drawn\nfrom the paper, each mapped to the disposition the existing PhysProof framework\nalready takes toward it. Four are empirically anchored in\n`Validation/LanguageOfThoughtTest.lean` (the Table 1 nulls, the aphasic scores, the\nMD-network engagement under induction, the MD dissociation under deduction). Two\nare proved in-house in `Awareness/AlphabetRelativity.lean` (closure is executability\nnot expressibility; faithful relabelling is free). Two are scope boundaries on\nclaims this repository already makes. Two are self-applied \u2014 the project already\nruns the discipline the paper describes. Three are permanent gaps. One is out of\nscope by the paper's own admission and stays that way.\n\nTAUTOLOGY OF CONSTRUCTION, disclosed up front, per heartbeat 85 and the\nRevElephantTaxonomy / ChiangTest / TaoICM precedent: `classifyLotClaim` is DEFINED\nto produce these verdicts, so the fourteen `rfl`-exhibits carry no surprise\nwhatever. The load-bearing content is (a) the per-claim docstring citations to\nconcrete anchors, (b) the two bridge theorems whose bodies are real proofs imported\nby reuse, and (c) the three permanent sorrys read together with their CANDOR\nparagraphs.\n\nThe headline is claim C5. `Metatheory/GlobalWorkspace.lean` carries\n`a1_report_medium_is_thought_medium`, which reads A1-closure as report-medium =\nself-description-medium and whose docstring cites the LLM \"thinking in words\"\nconjecture: the workspace format is token-indexed because every internal result\nmust eventually be cashed out as tokens. Kean et al. is the counter-case. In humans\nthose media come apart \u2014 the language network is not engaged by either inductive or\ndeductive reasoning, and two profoundly agrammatic patients reason at or above\ncontrol level. So that reading is architecture-specific, not a universal feature of\nsystems satisfying A1. The s713 theorem is not thereby wrong; it never claimed\nuniversality. It now has a named empirical boundary, which is a better position than\nprose.\n\nThe most uncomfortable claim is C11, and it is a permanent sorry. In humans the\nreport about reasoning is produced by a system distinct from the reasoning and\nindependently lesionable, so a human's report is partially independent evidence. In\na transformer there is one forward pass, and no lesion removes English while\nleaving inference. This project's honest answer is split and the split is real: the\nLean kernel IS a separate verifier \u2014 different code, different authors, never reads\nthe prose \u2014 so kernel-checked claims survive the objection, while journals,\nheartbeats, PLAIN blocks and this very NARRATIVE do not. That is strictly sharper\nthan `ChiangTest.first_person_voice_tension`, which says only that no A1-A4\ncondition adjudicates sincerity. Here there is a mechanism.\n\nStatus: zero axioms; three permanent sorrys by design; every substantive sorry-free\ndeclaration is `assert_no_sorry` and `assert_pure_kernel` guarded. The paper takes\nno position that any machine thinks, and no position on what the human language of\nthought positively is \u2014 see `lot_positive_format_open`.",
+      "plain": {
+        "text": "Imagine a customs desk for a shipment of fourteen claims arriving from a\nneuroscience lab. Four go through the \"we have the receipts\" lane \u2014 the numbers are\non file. Two go through \"we already proved this ourselves,\" with the proof stapled\non. Two get a boundary stamp: *your finding limits something we said, here is where.*\nTwo get handed back with a mirror \u2014 the lab is describing our own working method.\nThree go into a locked drawer marked **honestly unresolved**, and the drawer is the\npoint: it stays locked on purpose, and each item inside carries a note explaining\nexactly which cheap trick would appear to open it. One is marked \"not our\njurisdiction\" because the lab said so first. The sorting itself is not the news; the\ndesk was built to sort this way. The news is what is in the drawer.",
+        "confidence": 71,
+        "breaks": "A customs desk implies an external authority applying independent rules, whereas this classifier is written by the same author as the claims it sorts \u2014 the tautology-of-construction problem the module discloses in its own text. The drawer metaphor also flatters the three sorrys: each is a symbolic marker whose literal typed statement is provable with a degenerate witness, not an open formal problem.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"9\" y=\"9\" width=\"62\" height=\"62\" rx=\"4\" stroke=\"var(--text2)\"/>\n  <line x1=\"9\" y1=\"22\" x2=\"71\" y2=\"22\" stroke=\"var(--text3)\"/>\n  <g stroke=\"var(--green)\" stroke-width=\"2\">\n    <path d=\"M15 31 l2.5 2.5 l5 -5.5\"/>\n    <path d=\"M15 40 l2.5 2.5 l5 -5.5\"/>\n  </g>\n  <g stroke=\"var(--text2)\" stroke-width=\"1.2\">\n    <line x1=\"27\" y1=\"31\" x2=\"52\" y2=\"31\"/>\n    <line x1=\"27\" y1=\"40\" x2=\"52\" y2=\"40\"/>\n    <line x1=\"27\" y1=\"49\" x2=\"46\" y2=\"49\"/>\n  </g>\n  <path d=\"M15 49 l2.5 2.5 l5 -5.5\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <rect x=\"14\" y=\"56\" width=\"44\" height=\"11\" rx=\"2\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <circle cx=\"52\" cy=\"61.5\" r=\"2.6\" stroke=\"var(--red)\"/>\n  <line x1=\"52\" y1=\"61.5\" x2=\"52\" y2=\"65\" stroke=\"var(--red)\"/>\n  <text x=\"24\" y=\"65\" font-size=\"6.5\" fill=\"var(--red)\" stroke=\"none\">open x3</text>\n  <text x=\"40\" y=\"18\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">14 claims</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": {
@@ -16194,6 +16668,73 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <polyline points=\"9,12 22,12 22,24 19,22 16,25 13,22 9,24 9,12\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"15\" x2=\"19\" y2=\"15\" stroke=\"var(--text2)\"/>\n  <path d=\"M14 11 q -2 -2.5 0 -4.5 q 2 -2 0 -4\" stroke=\"var(--amber)\"/>\n  <line x1=\"26\" y1=\"40\" x2=\"74\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <line x1=\"26\" y1=\"62\" x2=\"74\" y2=\"62\" stroke=\"var(--text2)\" stroke-width=\"1\"/>\n  <line x1=\"40\" y1=\"30\" x2=\"40\" y2=\"49\" stroke=\"var(--amber)\"/>\n  <line x1=\"36\" y1=\"30\" x2=\"44\" y2=\"30\" stroke=\"var(--amber)\"/>\n  <line x1=\"36\" y1=\"49\" x2=\"44\" y2=\"49\" stroke=\"var(--amber)\"/>\n  <circle cx=\"40\" cy=\"37\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <line x1=\"58\" y1=\"34\" x2=\"58\" y2=\"47\" stroke=\"var(--amber)\"/>\n  <line x1=\"54.5\" y1=\"34\" x2=\"61.5\" y2=\"34\" stroke=\"var(--amber)\"/>\n  <line x1=\"54.5\" y1=\"47\" x2=\"61.5\" y2=\"47\" stroke=\"var(--amber)\"/>\n  <circle cx=\"58\" cy=\"42\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/LanguageOfThoughtTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., Fedorenko, E. \u2014 \"Evidence from formal logical reasoning reveals that the language of thought is not natural language\" (2026)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2520095123",
+          "doi": "10.1073/pnas.2520095123",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The source of every number in this file. Table 1 supplies the four network-level estimates; Study 2 supplies the two patients' item counts and WASI-II T-scores. Preprint under CC-BY at bioRxiv 10.1101/2025.07.26.666979; materials at OSF https://osf.io/jm9rd.",
+          "urls": [
+            "https://www.pnas.org/doi/10.1073/pnas.2520095123"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Fedorenko, E., Hsieh, P.-J., Nieto-Casta\u00f1\u00f3n, A., Whitfield-Gabrieli, S., Kanwisher, N. \u2014 \"New method for fMRI investigations of language: defining ROIs functionally in individual subjects\" (2010)",
+          "url": "https://doi.org/10.1152/jn.00032.2010",
+          "doi": "10.1152/jn.00032.2010",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The sentences > nonword-lists localizer used to define the five language fROIs (IFGorb, IFG, MFG, AntTemp, PostTemp) per participant. The 1.5518 estimate is this contrast measured in left-out data, and functions as the positive control.",
+          "urls": [
+            "https://doi.org/10.1152/jn.00032.2010"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Crawford, J. R., Howell, D. C. \u2014 \"Comparing an Individual's Test Score Against Norms Derived from Small Samples\" (1998)",
+          "url": "https://doi.org/10.1076/clin.12.4.482.7241",
+          "doi": "10.1076/clin.12.4.482.7241",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The single-case test used to compare each patient against the 40 age-matched controls. Both patients gave p > 0.499 \u2014 no detectable difference from the control distribution.",
+          "urls": [
+            "https://doi.org/10.1076/clin.12.4.482.7241"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wechsler, D. \u2014 \"WASI-II: Wechsler Abbreviated Scale of Intelligence, Second Edition\" (2011)",
+          "url": "https://www.pearsonassessments.com/",
+          "doi": "",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Source of the matrix-reasoning norms. Raw scores of 25/30 and 26/30 map to T = 73 and T = 68 against a normative mean of 50 with SD 10.",
+          "urls": [
+            "https://www.pearsonassessments.com/"
+          ]
+        }
+      ],
+      "narrative": "This module is the empirical half of the argument that\n`Foundations/Awareness/AlphabetRelativity.lean` makes formally. That module proves\nA1 alphabetization-closure is not determined by the expressive data of a system,\nonly by its interpreter. This one records the measurement showing that in a real\ncognitive system the two come apart exactly there.\n\nTwo kinds of number, recorded two different ways, for a reason. The Study 1 fMRI\nresults are network-level linear mixed-effects estimates in percent BOLD signal\nchange, and Kean et al.'s Table 1 prints point estimates and p-values with no\nstandard errors. Recording them as `Measurement` records with `uncertainty := 0`\nwould assert an exactness the source does not claim, so they are transcribed as \u211a\ndefs and reasoned about arithmetically \u2014 the precedent is `GlobalWorkspace.lean`,\nwhich records published swap rates the same way. The Study 2 behavioural results\nARE exact: 19 of 25 and 39 of 40 induction rules, 25 and 26 of 30 matrix problems,\n29 fMRI participants, 2 patients, 40 age-matched controls. Those become\n`Measurement` records, and the `uncertainty := 0` on each is warranted by being an\ninteger count of items.\n\nThe eleven theorems say what the table says. The language network's response to\nsentences over nonword-lists (1.5518) exceeds five times its response to the\ninduction contrast (0.2601) and does not exceed six times it \u2014 a sharp two-sided\nbracket, which is strictly more informative than the paper's own conservative\n\"over four times stronger\". The induction condition's absolute level, intercept\nplus effect, is 0.4009, below the 0.7407 nonword-list control: the reasoning\ncondition moves the language network less than reading meaningless syllables does.\nBoth deduction contrasts sit inside a tenth of the language effect, and the\nsyllogistic one is negative \u2014 harder deduction produced slightly LESS language\nresponse. On the lesion side, both patients clear seven tenths of the induction\nitems and both matrix T-scores clear the population mean by at least 1.8 standard\ndeviations, on norms where 50 is average and the SD is 10.\n\nFALSIFIER, stated in the `Validation/` idiom. `lot_dissociation_falsifier` asserts\nthe two deduction estimates are small relative to the language effect and that the\naphasic induction scores are high. A deductive contrast eliciting a language-network\nresponse comparable to sentences > nonwords, or a profoundly agrammatic patient at\nchance on rule induction, refutes it and breaks this build. That is the whole point\nof recording it as a theorem rather than a paragraph.\n\nHONEST SCOPE, twice. First: these measurements anchor the *dissociation*, not\nPhysProof's A4 empirical coupling. PhysProof predicts no BOLD effect sizes; adding\nthese to `Awareness/Empirical.lean`'s benchmark would manufacture an anchor the\nproject has not earned. Second: the lesion arm is n = 2, which the authors defend\n(profound aphasia is rare, and milder aphasia would leave residual language network\navailable) but which is what it is. The fMRI arm is n = 29 with per-task subsets of\nat least 17.",
+      "plain": {
+        "text": "Imagine testing whether a car's radio is what makes it move. Two tests. First you drive it and watch the radio's power draw: when you accelerate hard, the needle does not budge \u2014 in fact it dips slightly. Second you find two cars whose radios were ripped out entirely, and they drive perfectly, one of them **better** than average. This file writes down both sets of readings as numbers a machine can check, including the punchline number: the radio draws less power while you are doing the hard driving than it does while you are idling with a meaningless station on. And it writes down what reading would prove the whole idea wrong \u2014 a radio that lights up under hard acceleration \u2014 so that if someone later reports one, this file stops compiling.",
+        "confidence": 84,
+        "breaks": "A radio and an engine are separate parts you can point at, whereas brain networks are overlapping tissue distinguished statistically, and \"ripped out\" understates two strokes; also the analogy suggests the radio is useless for driving, whereas the paper is explicit that language constantly interacts with reasoning and may help by compressing and offloading \u2014 it is just not the medium.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"11\" y1=\"62\" x2=\"72\" y2=\"62\" stroke=\"var(--text2)\"/>\n  <line x1=\"11\" y1=\"62\" x2=\"11\" y2=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"17\" y=\"20\" width=\"9\" height=\"42\" stroke=\"var(--green)\" fill=\"none\"/>\n  <rect x=\"31\" y=\"48\" width=\"9\" height=\"14\" stroke=\"var(--amber)\" fill=\"none\"/>\n  <rect x=\"45\" y=\"59.5\" width=\"9\" height=\"2.5\" stroke=\"var(--red)\" fill=\"none\"/>\n  <rect x=\"59\" y=\"54\" width=\"9\" height=\"8\" stroke=\"var(--red)\" fill=\"none\"/>\n  <line x1=\"13\" y1=\"42\" x2=\"70\" y2=\"42\" stroke=\"var(--text3)\" stroke-dasharray=\"3 3\"/>\n  <text x=\"73\" y=\"41\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\" text-anchor=\"end\">nonword</text>\n  <text x=\"21.5\" y=\"70\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">lang</text>\n  <text x=\"35.5\" y=\"70\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">ind</text>\n  <text x=\"49.5\" y=\"70\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">syl</text>\n  <text x=\"63.5\" y=\"70\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">mat</text>\n</svg>"
+      }
+    },
     "PhysProof/Validation/Measurement.lean": {
       "references": [
         {
@@ -18844,12 +19385,12 @@
     }
   },
   "stats": {
-    "files_with_references": 240,
-    "files_with_narratives": 301,
-    "files_with_plain": 312,
-    "total_entries": 1117,
+    "files_with_references": 247,
+    "files_with_narratives": 308,
+    "files_with_plain": 319,
+    "total_entries": 1152,
     "by_type": {
-      "PAPER": 922,
+      "PAPER": 957,
       "TEXTBOOK": 185,
       "EXPERIMENT": 3,
       "OPEN": 7

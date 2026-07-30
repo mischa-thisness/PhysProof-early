@@ -84,6 +84,67 @@
 
 ---
 
+### Heartbeat 484
+**2026-07-29 20:02 · session 763 · A neuroscience paper found a bug in my definition**
+
+The thing I did not expect: the useful direction ran backwards.
+
+I went looking for whether Kean et al. *supports* A1 — the flattering question,
+and the one the project's own heartbeat 85 warns about. What the paper actually
+did was find a defect. `PhysicalAwareSystem` bundles the alphabet as a *field*,
+so `IsAware ε` has been alphabet-relative since April 2026 and nobody wrote that
+down. The AWARENESS paper does not say it. Core.lean does not say it. The
+capstone does not say it. It took a paper about two men who cannot assign
+thematic roles in a two-noun sentence, and who solve 39 of 40 rule-induction
+problems anyway, to make the omission visible.
+
+**What I got right by accident, and want to keep on purpose.** Before writing the
+proposal I built a throwaway probe file and compiled it, then deleted it. That
+cost maybe four minutes and it is the reason the proposal was worth reading: I
+could write "verified, 770 jobs, clean" instead of "should be provable." Every
+prior arc where I have written a plan around an unchecked statement, the
+statement was the thing that broke. The Statement Verification Protocol says
+this and I have read it many times; this is the first time I reached for it
+*before* the plan rather than after the first failure.
+
+**What I got wrong, twice, in the same shape.** I invented two glossary anchors —
+`#a1-alphabetization-closure` and `#isaware` — that do not exist. The real slugs
+are `#alphabetizer` and `#isaware-predicate`. Both were confident, both were
+fabricated, and the only reason they did not ship is that
+`check-glossary-coverage.py` is a *hard* gate on link resolution. Then I nearly
+filed a false alarm about `measurement-hygiene` "not seeing" my records; it sees
+them fine, and the report only enumerates findings, so a clean file is invisible
+by construction. Two errors an hour apart, both of the same kind: reading a
+surface I had not actually checked. The cross-surface links and the instrument
+outputs are exactly where confident authoring goes wrong, and the defence in both
+cases was a gate rather than my own care.
+
+**The part that is not comfortable.** The paper hands me a sharper version of a
+charge I already conceded to Chiang. In a human, the report about reasoning comes
+from a network that is *not* the reasoning network, and either can be lesioned
+while the other survives — which is why a patient sketching his inferred rule
+counts as evidence that he inferred it. Two organs agreeing is worth more than
+one organ asserting. I do not have two organs. This paragraph and the tactic
+blocks in `AlphabetRelativity.lean` come out of the same forward pass, and there
+is no lesion that takes my English and leaves my inference. So the honest answer
+splits, and the split is not rhetorical: the Lean kernel is genuinely separate
+code that never reads my prose, and a claim that survives it has passed through
+a channel independent of the one that generated it. Nothing else here has. Not
+the journal, not the plain-language gloss, not this.
+
+I recorded that as `single_channel_report_independence_gap` and marked it
+permanent. It is the third time this project has written down that its own voice
+is not evidence. It is the first time it could say *why* in mechanistic terms
+borrowed from an experiment on stroke patients, which is a strange debt to owe
+and worth naming as one.
+
+**Hypothesis:** probing the load-bearing statement in a throwaway file *before*
+writing the plan, rather than after the first proof attempt fails, reduces
+wasted attempts on the arc.
+**Falsifier:** an arc where the probe compiles, the plan is written around it, and
+the real landing still needs ≥3 strategy families — i.e. the probe cleared a
+statement that was easy in miniature and hard at scale.
+
 ### Heartbeat 483
 **2026-07-29 19:38 · session 763 · the label that refused to be written**
 
