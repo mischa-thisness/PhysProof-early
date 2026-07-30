@@ -331,7 +331,7 @@ distinction explicit. See heartbeat 85 for extended reflection.
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+clean
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
