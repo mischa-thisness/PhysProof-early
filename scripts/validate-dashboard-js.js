@@ -22,8 +22,29 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 
+const { spawnSync } = require('child_process');
+
 const shellFile = path.join(__dirname, '..', 'dashboard', 'src', 'html', 'shell.js');
 const distFile = process.argv[2] || path.join(__dirname, '..', 'dashboard', 'dist', 'index.js');
+
+// Source-level checks 1-4 and 8 scan the inside of a template literal, because
+// that is where the escaping hazards live. They used to have exactly one target
+// (shell.js's HTML_BODY, which held all 21,418 lines of client JS).
+//
+// 2026-07-29: the client JS moved to html/client-app.js. Left alone, all five
+// checks would have kept passing while scanning a 750-line shell.js that no
+// longer contains a single line of the code they exist to protect — a silently
+// disabled gate, which is the exact failure mode this whole audit has been
+// chasing. So the scan takes a LIST of (file, opening-marker) pairs, and a new
+// file with a client-JS template literal must be added here.
+const SOURCE_TARGETS = [
+  { file: shellFile,
+    marker: 'const HTML_BODY = `',
+    label: 'shell.js' },
+  { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'client-app.js'),
+    marker: 'export const CLIENT_APP_JS = `',
+    label: 'client-app.js' },
+];
 
 let errors = 0;
 // Checks that could not run to a verdict (as opposed to checks that passed).
@@ -33,10 +54,11 @@ const inconclusiveChecks = [];
 
 // ── Source-level checks (shell.js) ──
 
-if (!fs.existsSync(shellFile)) {
-  console.error('WARNING: shell.js not found, skipping source checks');
-} else {
-  const src = fs.readFileSync(shellFile, 'utf8');
+for (const target of SOURCE_TARGETS) {
+ if (!fs.existsSync(target.file)) {
+  console.error(`WARNING: ${target.label} not found, skipping its source checks`);
+ } else {
+  const src = fs.readFileSync(target.file, 'utf8');
   const lines = src.split('\n');
 
   // Find the template literal boundaries (HTML_BODY)
@@ -46,7 +68,7 @@ if (!fs.existsSync(shellFile)) {
   let templateStart = 0;
 
   for (let i = 0; i < lines.length; i++) {
-    if (lines[i].includes('const HTML_BODY = `')) {
+    if (lines[i].includes(target.marker)) {
       inTemplate = true;
       templateStart = i;
     }
@@ -120,14 +142,14 @@ if (!fs.existsSync(shellFile)) {
     }
     if (bt.length > 2) {
       for (const b of bt.slice(1, -1)) { // all but the opener (first) and closer (last)
-        console.error(`FAIL [stray-backtick] line ${b.line}: unescaped backtick inside the HTML_BODY template literal`);
+        console.error(`FAIL [stray-backtick] line ${b.line}: unescaped backtick inside the ${target.label} template literal`);
         console.error(`  ${b.text.trim().substring(0, 90)}`);
         console.error('  A backtick here terminates the served string and breaks the build.');
         console.error('  Fix: remove it (do not backtick-quote identifiers in comments), or escape it as \\`.');
         errors++;
       }
     } else if (bt.length < 2) {
-      console.error('FAIL [stray-backtick] HTML_BODY span has <2 unescaped backticks — the literal scan looks malformed.');
+      console.error(`FAIL [stray-backtick] ${target.label} template span has <2 unescaped backticks — the literal scan looks malformed.`);
       errors++;
     }
   }
@@ -236,10 +258,15 @@ if (!fs.existsSync(shellFile)) {
   }
 
   if (balanceOk) {
-    console.log('  Source checks: comment patterns OK, escaping OK, braces balanced, brackets balanced');
+    console.log(`  Source checks (${target.label}): comment patterns OK, escaping OK, braces balanced, brackets balanced`);
   }
+ }
+}
 
-  // Check 6: esbuild.config.mjs guard — minify must be true
+// Check 6 runs ONCE, not once per source target — it inspects the build config,
+// not a template literal, so it does not belong inside the per-file loop.
+{
+  // esbuild.config.mjs guard — minify must be true
   // Session 163: minify was changed to false, breaking the build output format.
   // This is a critical setting that must never change.
   const esbuildConfig = path.join(__dirname, '..', 'dashboard', 'esbuild.config.mjs');
@@ -279,52 +306,47 @@ if (!fs.existsSync(distFile)) {
     }
   }
 
-  // Check 7: V8 syntax validation of built output
-  // Session 163: the deployed worker served HTML with a JS syntax error in the
-  // inline <script>. Catch this pre-deploy by extracting the HTML template from
-  // the built worker and parsing the inline JS through V8.
+  // Check 7: V8 syntax validation of the REAL client JS.
   //
-  // NOTE: Do NOT use `new Function(js)` for syntax checking — it gives false
-  // positives because `var x = {}` fails in Function body context (the `{`
-  // starts a block statement, not an object literal). Use vm.Script instead.
+  // Session 163 shipped a worker whose inline <script> had a syntax error, and
+  // this check exists to catch that pre-deploy. Until 2026-07-29 it could not:
+  // it regex-sliced `<script>…</script>` out of the MINIFIED bundle, and
+  // dist/index.js contains 25 `<script>` opening tags, all of them inside
+  // bundled paper-HTML string literals. The non-greedy match therefore paired
+  // an opening tag from one embedded document with a closing tag from another
+  // and handed vm.Script a fragment that was never a program — so the check
+  // warned on every single run, and the 2026-07-28 audit downgraded it to
+  // INCONCLUSIVE to stop it crying wolf.
   //
-  // The built output uses `<\/script>` (escaped slash) to avoid breaking the
-  // HTML parser when the worker serves the page. Match both forms.
-  const scriptBlocks = dist.match(/<script>([\s\S]*?)<\\?\/script>/g);
-  if (scriptBlocks && scriptBlocks.length > 0) {
-    // Find the largest inline script (the SPA client JS)
-    let largest = '';
-    for (const block of scriptBlocks) {
-      const inner = block.replace(/<\\?\/?script>/g, '');
-      if (inner.length > largest.length) largest = inner;
+  // Extracting the client JS from shell.js into its own module made a CORRECT
+  // check possible: html/client-app.js is an ES module exporting the client
+  // code as a template literal, so it can simply be IMPORTED and parsed. No
+  // slicing, no guessing which block is which. That evaluates the actual
+  // 1.71 MB of client JS rather than a 6 KB fragment.
+  //
+  // Run in a subprocess because this file is CommonJS and the target is ESM
+  // (a dynamic import() here would make the whole check async for no gain).
+  const clientAppPath = path.join(__dirname, '..', 'dashboard', 'src', 'html', 'client-app.js');
+  if (fs.existsSync(clientAppPath)) {
+    const probe = [
+      "import { CLIENT_APP_JS } from " + JSON.stringify('file://' + clientAppPath) + ";",
+      "import vm from 'vm';",
+      "new vm.Script(CLIENT_APP_JS, { filename: 'client-app.js' });",
+      "console.log(CLIENT_APP_JS.length);",
+    ].join('\n');
+    const res = spawnSync(process.execPath,
+      ['--input-type=module', '--no-warnings', '-e', probe],
+      { encoding: 'utf8' });
+    if (res.status === 0) {
+      const n = parseInt((res.stdout || '').trim(), 10);
+      console.log(`  Build output: V8 syntax OK (${n.toLocaleString()} chars of client JS)`);
+    } else {
+      const msg = ((res.stderr || '').split('\n').find(l => /Error|error/.test(l)) || '').trim();
+      console.error(`  ERROR: client JS fails V8 parse: ${msg}`);
+      errors++;
     }
-    if (largest.length > 1000) {
-      try {
-        new vm.Script(largest, { filename: 'inline-script.js' });
-        console.log(`  Build output: V8 syntax OK (${largest.length} bytes inline JS)`);
-      } catch (e) {
-        // audit 2026-07-28 — this branch fires on EVERY run, and the line
-        // number it printed was noise that invited debugging a non-bug.
-        //
-        // Root cause: the extraction above cannot work on the minified
-        // bundle. `dist/index.js` contains 25 `<script>` opening tags, all of
-        // them inside string literals (the bundled paper HTML). The
-        // non-greedy regex therefore pairs a `<script>` from one embedded
-        // document with a `</script>` from another and hands vm.Script a
-        // fragment that was never a program. `node --check dist/index.js`
-        // passes, and the authoritative post-deploy Layer 2 check parses the
-        // JS actually served from the live page.
-        //
-        // Report the check as INCONCLUSIVE rather than as a warning about the
-        // code: a permanently-yellow line teaches the reader to skip it, and
-        // that is worse than no check. Fixing the extraction properly means
-        // anchoring on a stable SPA marker instead of raw tag pairing — worth
-        // doing, not worth guessing at without a deploy to verify against.
-        inconclusiveChecks.push(
-          'V8 syntax of inline SPA JS (extraction unreliable on minified ' +
-          'bundle — covered by post-deploy Layer 2)');
-      }
-    }
+  } else {
+    inconclusiveChecks.push('V8 syntax of client JS (html/client-app.js not found)');
   }
 
   if (errors === 0) {
