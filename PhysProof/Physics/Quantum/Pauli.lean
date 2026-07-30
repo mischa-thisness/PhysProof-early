@@ -5,7 +5,7 @@ domain: quantum_info
 phase: 10
 difficulty: medium
 blockedBy:
-blocks: mermin_ghz, tsirelson_operator_bound
+blocks: mermin_ghz_operator, tsirelson_operator_bound
 desc: The single-qubit Pauli matrices σx, σy, σz as concrete 2x2 complex matrices, with their full algebra proved in-house — involutions σi*σi=1, the cyclic products σxσy=iσz, the commutators [σx,σy]=2iσz, anticommutation, Hermiticity, and tracelessness.
 relevance: The Pauli matrices generate the single-qubit observable algebra su(2)/SU(2) and are the building blocks of every two-level quantum system. This module supplies the concrete, computational σx/σy/σz that the Bell/CHSH (Tsirelson) and Mermin/GHZ validation nodes assert constants about — the path that turns "the quantum bound is 2√2 / the Mermin value is 4" from a hardcoded literal into something derivable from matrix algebra. A witness-depth foundation brick (docs/WITNESS-DEPTH.md) for the quantum-information validation cluster, and the concrete substrate for instantiating the abstract C*-algebra Tsirelson ceiling in TsirelsonBound.lean.
 ref: Pauli, Z. Phys. 43, 601 (1927); Sakurai & Napolitano, Modern Quantum Mechanics, Ch. 3

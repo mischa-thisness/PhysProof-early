@@ -4,7 +4,7 @@ label: AWARENESS · rich A4 — interval→point bridge (s612 shape bug repaired
 phase: 10
 difficulty: medium
 blocks:
-blockedBy: awareness_capstone, awareness_empirical
+blockedBy: awareness_capstone, awareness_capstone_empirical
 witness_level: intended
 desc: The bridge that lets the rich capstone satisfy the Core A4 SHAPE over the REAL nine-entry PDG/CODATA benchmark — each interval entry projects to a point entry whose errorBound is the theory window's HALF-WIDTH (not the experimental σ, whose reading the s612 audit proved unsatisfiable-or-tautological). At ε = 1, Core A4 over the projection says exactly "measured inside theory window": satisfiable, non-tautological, and implied by the already-proved physproof_A4_empirical.
 relevance: Core A4's σ-budget reading was the documented shape bug (Core.lean:222-232). This module repairs it WITHOUT touching Core: the projection reinterprets errorBound as window half-width, so the stub {0,0,1} benchmark and every σ-form consumer stay untouched, while Rich.lean's capstone gets a Core-shaped A4 leg over nine real measurements whose window checks each ride an existing Validation consistency theorem.

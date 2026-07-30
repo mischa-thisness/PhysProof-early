@@ -3,7 +3,7 @@ id: analytic_vector
 label: Analytic Vectors & Nelson's Theorem
 phase: 1
 difficulty: hard
-blocks: stones_theorem
+blocks: stones_thm
 blockedBy: adjoint
 desc: Nelson's analytic-vector criterion for essential self-adjointness; standard route to verify the Wightman positivity-of-energy axiom for symmetric Hamiltonians defined on a dense core
 relevance: Nelson's theorem is the textbook route to upgrade a symmetric operator on a convenient dense core (e.g. C₀^∞, smooth compactly-supported states) to an essentially self-adjoint operator. Without this lift, Stone's theorem does not give unitary time evolution and the spectral theorem cannot be invoked to define the mass gap. The Wightman positivity-of-energy axiom is verified by exhibiting a dense set of analytic vectors for the Hamiltonian and applying this theorem.

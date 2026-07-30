@@ -4,7 +4,7 @@ label: FockSpace Continuity Harness (legacy — content migrated to FockSpace.le
 phase: 0
 difficulty: hard
 blocks: fockspace_completeness
-blockedBy: fockspace
+blockedBy: fock
 desc: Step 1+2 of the FockSpace refactor (docs/FOCKSPACE-BLUEPRINT.md). The boundedness theorems and CLM upgrades live in FockSpace.lean since session 329 (Commit 2 of prop-2026-04-25-003) so that creationH/annihilationH (Hilbert-completion lifts) can be defined inline. This file is retained for backward compatibility; its contents are now thin aliases.
 relevance: All harness names (creationComponent_bounded, annihilationComponent_bounded, creationComponentL, annihilationComponentL, creation_bounded_of_annihilation_bounded, annihilation_bounded_of_creation_bounded) are re-exported from this file as aliases.
 diffRationale: Session-329 Commit 2 inlined the harness into FockSpace.lean to break the circular dependency that blocked creationH definition. This file is preserved as a stable URL/citation target.

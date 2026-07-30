@@ -9,7 +9,7 @@ label: Transfer-matrix path-β pure-kernel certificate
 phase: 8
 difficulty: easy
 blocks:
-blockedBy: transfer_matrix
+blockedBy: transfer
 desc: A build-gated certificate that the transfer-matrix square-root path-β lemmas rest on Lean's three standard axioms alone — no spectral-theorem axiom, no sorry. Locks the Yang-Mills property surface a future Mathlib-CFC retirement must preserve.
 relevance: The path-β lemmas extract structural content from TransferMatrixSquareRootProperty as a hypothesis, deliberately NOT invoking the axiomatized spectral theorem, so that an honest discharge of that axiom leaves them intact. assert_pure_kernel turns "axiom-free at the kernel level" from a docstring into a compile-time invariant on the mass-gap road.
 ref: PhysProof/Util/AssertPureKernel.lean, TransferMatrix.lean

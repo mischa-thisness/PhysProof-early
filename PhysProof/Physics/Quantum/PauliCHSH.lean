@@ -4,7 +4,7 @@ label: Pauli CHSH operator (Tsirelson substrate)
 phase: 6
 difficulty: medium
 blocks:
-blockedBy: pauli_matrices, tsirelson_bound
+blockedBy: pauli_algebra, tsirelson_operator_bound
 desc: The concrete two-qubit CHSH operator built from Pauli matrices via the Kronecker product, and the Landau sum-of-squares identity C² = 4 − [A₀,A₁]·[B₀,B₁] realized for the actual observables σZ⊗I, σX⊗I, I⊗σZ, I⊗σX. This turns the abstract C*-algebra Tsirelson identity (TsirelsonBound.lean) into a statement about concrete matrices — the substrate that connects the quantum CHSH ceiling 2√2 to a physical two-qubit system.
 relevance: The Tsirelson bound ‖C‖ ≤ 2√2 is proved abstractly over any C*-algebra in TsirelsonBound.lean; what was missing was a concrete witness that the hypotheses (dichotomic observables on commuting subsystems) are actually met by real operators. This module supplies that witness: the four 2-qubit Pauli observables are self-adjoint involutions that commute across the tensor factors, so the sum-of-squares identity holds for them, with the commutator obstruction equal to 4·(σY⊗σY). A witness-depth upgrade bridging Pauli.lean and the Bell/CHSH validation cluster.
 ref: Landau (1987); Tsirelson (1980); Cirel'son Lett. Math. Phys. 4 (1980) 93
