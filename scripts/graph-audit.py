@@ -45,7 +45,15 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Session 764: the graph client was extracted from shell.js into
+# client-app.js on 2026-07-29 (shell.js kept only the template wrapper).
+# This audit kept greping shell.js, so its two headline checks — milestone
+# integrity and recency wiring — were silently vacuous for a day: the
+# CRITICAL_PATH* arrays and _recencyNow() were healthy but unfindable.
+# The audit now reads BOTH files and concatenates, so a future re-merge
+# or second extraction keeps the checks alive either way.
 SHELL_JS = ROOT / "dashboard" / "src" / "html" / "shell.js"
+CLIENT_APP_JS = ROOT / "dashboard" / "src" / "html" / "client-app.js"
 SORRY_DB = ROOT / ".sorry-db"
 SESSION_NUMBER = ROOT / ".session-number"
 MODULE_GRAPH = ROOT / ".module-import-graph.json"
@@ -153,6 +161,79 @@ def check_empty_overlays(audit: dict, heatmap: dict) -> list[tuple[str, str]]:
     return out
 
 
+_RULE_RE = re.compile(
+    r'\{ match: (?:new RegExp\("([^"]+)"\)|/\.\*/), sub_phase: (?:null|"[^"]*"), '
+    r'track: (null|"[^"]*"), layer: (?:null|\d+), pillar: (?:null|"[^"]*"), cluster: "([^"]+)" \}')
+
+
+def extract_semantic_rules(shell_src: str) -> list[tuple[str, str]]:
+    """[(pattern-or-'.*', cluster), ...] in declaration order from the client source."""
+    out = []
+    for m in _RULE_RE.finditer(shell_src):
+        out.append((m.group(1) if m.group(1) else ".*", m.group(3)))
+    return out
+
+
+def check_lens_categorization(shell_src: str, nodes: list[dict]) -> list[tuple[str, str]]:
+    """Session-764 regression guards for the lens/filter axes.
+
+    (a) TRACK-KEY COMPLETENESS (error) — every TRACK_NAMES key must appear in
+        _TRACK_KEYS, else that whole track bands under "Unassigned" on the
+        Track lens (the V-track bug: ~91 nodes mis-banded).
+    (b) CATCH-ALL PRESSURE (warn) — nodes whose file matches only the final
+        /.*/ rule of SEMANTIC_PATH_RULES are unassigned on 3 of 4 axes; a
+        growing count means a new subtree landed with no route (the
+        Wheeler/CyclicUniverse class).
+    (c) DEAD FILTER (error) — the Axioms-only graph filter must key on
+        axiom_count; keying on n.kind matches zero nodes (no sorry record
+        carries kind 'axiom').
+    """
+    out: list[tuple[str, str]] = []
+    # (a) track keys
+    names_m = re.search(r"var TRACK_NAMES = \{([^}]*)\}", shell_src)
+    keys_m = re.search(r"var _TRACK_KEYS = \{([^}]*)\}", shell_src)
+    if names_m and keys_m:
+        names = set(re.findall(r"([A-Z])\s*:", names_m.group(1)))
+        keys = set(re.findall(r"([A-Z])\s*:", keys_m.group(1)))
+        missing = sorted(names - keys)
+        if missing:
+            out.append(("error", "TRACK_NAMES key(s) %s missing from _TRACK_KEYS — that track bands as 'Unassigned' on the Track lens" % ", ".join(missing)))
+        else:
+            out.append(("info", "track lens: all %d TRACK_NAMES keys banded in _TRACK_KEYS" % len(names)))
+    else:
+        out.append(("warn", "could not locate TRACK_NAMES/_TRACK_KEYS in client source (refactor?)"))
+    # (b) catch-all pressure
+    rules = extract_semantic_rules(shell_src)
+    if not rules or rules[-1][0] != ".*":
+        out.append(("warn", "could not extract SEMANTIC_PATH_RULES (or final catch-all missing) — lens routing unauditable"))
+    else:
+        fallthrough = []
+        for n in nodes:
+            f = (n.get("file") or "")
+            short = f[len("PhysProof/"):] if f.startswith("PhysProof/") else f
+            full = "PhysProof/" + short
+            for pat, cluster in rules:
+                if pat == ".*" or re.search(pat, full) or re.search(pat, short):
+                    if pat == ".*":
+                        fallthrough.append(n.get("id"))
+                    break
+        if fallthrough:
+            out.append(("warn", "%d node(s) fall through to the SEMANTIC_PATH_RULES catch-all (unassigned on 3 of 4 lens axes): %s"
+                        % (len(fallthrough), ", ".join(sorted(filter(None, fallthrough))[:12]))))
+        else:
+            out.append(("info", "lens routing: 0 nodes on the catch-all rule — every node carries explicit track/layer/pillar/cluster"))
+    # (c) axiomOnly filter keys on axiom_count — match the PREDICATE line
+    # (`GRAPH_FILTERS.axiomOnly && ...`), not the anyFilter aggregation line.
+    fm = re.search(r"GRAPH_FILTERS\.axiomOnly\s*&&[^\n]*", shell_src)
+    if not fm:
+        out.append(("warn", "axiomOnly filter predicate not found in client source (refactor?)"))
+    elif "axiom_count" not in fm.group(0):
+        out.append(("error", "axiomOnly filter does not key on axiom_count — with kind-based matching it selects zero nodes (dead filter)"))
+    else:
+        out.append(("info", "axiomOnly filter keys on axiom_count (live filter)"))
+    return out
+
+
 def check_import_mapping(nodes: list[dict], mg: dict) -> list[tuple[str, str]]:
     edges = mg.get("edges", [])
     if not edges:
@@ -172,8 +253,26 @@ def check_import_mapping(nodes: list[dict], mg: dict) -> list[tuple[str, str]]:
     return [("info", msg)]
 
 
+def check_import_graph_freshness(mg: dict) -> list[tuple[str, str]]:
+    """Session 764: .module-import-graph.json had gone 41 days stale (303
+    modules recorded vs 352 live) — the Imports overlay and the computed
+    import critical path silently lost every module added since. The 100%
+    'drawable' coverage figure was being measured against the stale graph.
+    Compare module count against the live tree and flag drift."""
+    mods = mg.get("modules") or []
+    if not mods:
+        return [("warn", ".module-import-graph.json has no modules — regenerate via scripts/export-module-import-graph.py")]
+    live = len(list((ROOT / "PhysProof").rglob("*.lean")))
+    missing = live - len(mods)
+    msg = "import graph freshness: %d modules recorded vs %d live .lean files (generated %s)" % (
+        len(mods), live, mg.get("generated", "?"))
+    if missing > max(5, int(0.02 * live)):
+        return [("warn", msg + " — regenerate via scripts/export-module-import-graph.py; the Imports overlay is missing %d module(s)" % missing)]
+    return [("info", msg)]
+
+
 def run_audit() -> list[tuple[str, str]]:
-    shell_src = _read_text(SHELL_JS)
+    shell_src = _read_text(SHELL_JS) + "\n" + _read_text(CLIENT_APP_JS)
     push_src = _read_text(ROOT / "scripts" / "push-dashboard.sh")
     sdb = _load_json(SORRY_DB)
     nodes = sdb.get("nodes", []) if isinstance(sdb, dict) else []
@@ -188,6 +287,8 @@ def run_audit() -> list[tuple[str, str]]:
     findings += check_edge_provenance(nodes, node_ids, mg)
     findings += check_empty_overlays(audit, heatmap)
     findings += check_import_mapping(nodes, mg)
+    findings += check_lens_categorization(shell_src, nodes)
+    findings += check_import_graph_freshness(mg)
     return findings
 
 
@@ -207,6 +308,22 @@ def self_test() -> int:
     # recency-wiring catches the old buggy pattern
     bad = 'var x = (window.appData.state.session) || 253;'
     assert any(lvl == "error" for lvl, _ in check_recency_wiring(bad, "")), "stale recency pattern not caught"
+    # session-764 lens checks: missing V key, catch-all orphan, dead axiomOnly filter
+    fake_bad = ('var TRACK_NAMES = {A: "Analysis", V: "Validation"};\n'
+                'var _TRACK_KEYS = {A: 101};\n'
+                'if (GRAPH_FILTERS.axiomOnly && (n.kind || "").toLowerCase() !== "axiom") pass = false;\n'
+                '{ match: new RegExp("^(PhysProof/)?Analysis/"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "analysis" },\n'
+                '{ match: /.*/, sub_phase: null, track: "V", layer: null, pillar: null, cluster: "other" }')
+    fnodes = [{"id": "n1", "file": "PhysProof/Analysis/A.lean"},
+              {"id": "orphan", "file": "PhysProof/Weird/B.lean"}]
+    res_bad = check_lens_categorization(fake_bad, fnodes)
+    assert any(l == "error" and "_TRACK_KEYS" in m for l, m in res_bad), "missing V key not flagged: %r" % res_bad
+    assert any(l == "warn" and "catch-all" in m and "orphan" in m for l, m in res_bad), "catch-all orphan not flagged: %r" % res_bad
+    assert any(l == "error" and "axiom_count" in m for l, m in res_bad), "dead axiomOnly filter not flagged: %r" % res_bad
+    fake_ok = fake_bad.replace("{A: 101}", "{A: 101, V: 109}").replace(
+        '(n.kind || "").toLowerCase() !== "axiom"', "!(n.axiom_count > 0)")
+    res_ok = check_lens_categorization(fake_ok, [{"id": "n1", "file": "PhysProof/Analysis/A.lean"}])
+    assert all(l != "error" for l, _ in res_ok), "false positive on healthy lens wiring: %r" % res_ok
     print("self-test: PASS")
     return 0
 
