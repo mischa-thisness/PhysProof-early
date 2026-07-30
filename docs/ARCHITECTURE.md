@@ -38,6 +38,12 @@ PhysProof/
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
 │   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
 │   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
+│   │   ├── Awareness/AlphabetRelativity.lean    # A1 alphabet-relativity (Phase 10, s763):
+│   │   │                                        #   closure_iff_pushforward (relabelling is free,
+│   │   │                                        #   both directions) + isAware_not_determined_by_
+│   │   │                                        #   expressive_data (same enc/f/classifier/benchmark,
+│   │   │                                        #   different interp -> IsAware splits). Execution,
+│   │   │                                        #   not expression. See Papers/language-of-thought/
 │   │   ├── ProofEconomy/                        # The economics of proof production (Phase 10, s738)
 │   │   │   ├── Pipeline.lean                    # Series-parallel capacity algebra; min-cut for a chain,
 │   │   │   │                                    #   saturation, Amdahl ceiling, bottleneck migration,

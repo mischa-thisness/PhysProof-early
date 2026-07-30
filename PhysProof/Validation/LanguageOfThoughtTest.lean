@@ -1,0 +1,548 @@
+/- @dashboard
+id: language_of_thought_test
+label: Language-of-Thought Validation (Kean et al. 2026)
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: testable_prediction, awareness_alphabet_relativity
+witness_level: intended
+domain: neuroscience
+desc: The empirical anchor for "The Executable Alphabet, Compiled". Records the Kean et al. 2026 (PNAS 123(28) e2520095123) language-of-thought dissociation: Table 1 network-level linear mixed-effects estimates for the human language network under one language and three logical-reasoning contrasts, plus the behavioural scores of two profoundly agrammatic aphasics. The deduction contrasts are null (syllogistic Modus Tollens > Ponens estimate is NEGATIVE at -0.0444, p=0.71; matrix hard > easy 0.1533, p=0.12) while sentences > nonwords is 1.5518, p<0.0001. Induction is reliable but small and sits BELOW the nonword control level. Seven exact-count Measurements, eleven ℚ-anchored arithmetic theorems, one TestablePrediction, one named falsifier.
+relevance: Anchors the DISSOCIATION predicate, not PhysProof's own A4 benchmark — PhysProof predicts no fMRI effect sizes, and filing these into the AWARENESS benchmark would manufacture an anchor. The fMRI estimates are recorded as ℚ defs rather than Measurement records because Table 1 reports point estimates with no standard errors; the GlobalWorkspace.lean precedent for recorded-arithmetic-over-published-numbers is followed deliberately.
+diffRationale: Seven Measurement records (exact item and participant counts, DOI 10.1073/pnas.2520095123), eight ℚ defs transcribing Table 1, eleven norm_num theorems including a SHARP two-sided bracket on the language/induction effect ratio (>5x and <6x), a TestablePrediction instance over the G.S. induction score, and a named falsifier. Zero sorrys, zero axioms.
+ref: H. Kean, A. Fung, P. Jaggers, J. Chen, J. S. Rule, Y. Benn, J. B. Tenenbaum, S. T. Piantadosi, R. A. Varley, E. Fedorenko, "Evidence from formal logical reasoning reveals that the language of thought is not natural language", PNAS 123(28) e2520095123 (2026); Table 1 and Study 2 behavioural results
+url: https://www.pnas.org/doi/10.1073/pnas.2520095123
+links:
+  - The Executable Alphabet, Compiled (paper) | https://physproof.thisness.us/language-of-thought | paper
+  - Kean et al. (PNAS 2026) | https://www.pnas.org/doi/10.1073/pnas.2520095123 | paper
+  - Preprint, CC-BY (bioRxiv) | https://www.biorxiv.org/content/10.1101/2025.07.26.666979v2 | paper
+  - Materials and data (OSF) | https://osf.io/jm9rd | node
+  - Validation as Proof (methodology paper) | https://physproof.thisness.us/validation-as-proof | paper
+-/
+
+/- @experiment
+- name: lot_language_network_sentences_effect
+  display_name: "Language network — sentences > nonword-lists (localizer)"
+  lean_def: langNetSentencesEffect
+  value: 1.5518
+  uncertainty: 0
+  unit: "% BOLD signal change"
+  theory_bound: "[0.5, 3.0]"
+  theory_bound_name: "Positive control — the network must respond to language"
+  pass: true
+  reference: "Kean et al., PNAS 123(28) e2520095123 (2026), Table 1"
+  doi: "10.1073/pnas.2520095123"
+  year: 2026
+  lab: "MIT McGovern / Martinos Imaging Center"
+- name: lot_language_network_syllogistic_effect
+  display_name: "Language network — syllogistic Modus Tollens > Modus Ponens"
+  lean_def: langNetSyllogisticEffect
+  value: -0.0444
+  uncertainty: 0
+  unit: "% BOLD signal change"
+  theory_bound: "[-0.16, 0.16]"
+  theory_bound_name: "Dissociation prediction — null within 10% of the language effect"
+  pass: true
+  reference: "Kean et al., PNAS 123(28) e2520095123 (2026), Table 1 (p = 0.7102)"
+  doi: "10.1073/pnas.2520095123"
+  year: 2026
+  lab: "MIT McGovern / Martinos Imaging Center"
+- name: lot_language_network_matrix_effect
+  display_name: "Language network — matrix hard > easy deduction"
+  lean_def: langNetMatrixEffect
+  value: 0.1533
+  uncertainty: 0
+  unit: "% BOLD signal change"
+  theory_bound: "[-0.16, 0.16]"
+  theory_bound_name: "Dissociation prediction — null within 10% of the language effect"
+  pass: true
+  reference: "Kean et al., PNAS 123(28) e2520095123 (2026), Table 1 (p = 0.1185)"
+  doi: "10.1073/pnas.2520095123"
+  year: 2026
+  lab: "MIT McGovern / Martinos Imaging Center"
+- name: lot_aphasia_GS_induction_problems
+  display_name: "Rule-induction problems solved — patient G.S. (profound aphasia)"
+  lean_def: lot_aphasia_GS_induction_problems
+  value: 39
+  uncertainty: 0
+  unit: "rules"
+  theory_bound: "[28, 40]"
+  theory_bound_name: "Dissociation prediction — control-level induction despite agrammatism"
+  pass: true
+  reference: "Kean et al., PNAS 123(28) e2520095123 (2026), Study 2 (Crawford-Howell p > 0.499)"
+  doi: "10.1073/pnas.2520095123"
+  year: 2026
+  lab: "UCL Psychology and Language Sciences"
+-/
+
+/- NARRATIVE
+This module is the empirical half of the argument that
+`Foundations/Awareness/AlphabetRelativity.lean` makes formally. That module proves
+A1 alphabetization-closure is not determined by the expressive data of a system,
+only by its interpreter. This one records the measurement showing that in a real
+cognitive system the two come apart exactly there.
+
+Two kinds of number, recorded two different ways, for a reason. The Study 1 fMRI
+results are network-level linear mixed-effects estimates in percent BOLD signal
+change, and Kean et al.'s Table 1 prints point estimates and p-values with no
+standard errors. Recording them as `Measurement` records with `uncertainty := 0`
+would assert an exactness the source does not claim, so they are transcribed as ℚ
+defs and reasoned about arithmetically — the precedent is `GlobalWorkspace.lean`,
+which records published swap rates the same way. The Study 2 behavioural results
+ARE exact: 19 of 25 and 39 of 40 induction rules, 25 and 26 of 30 matrix problems,
+29 fMRI participants, 2 patients, 40 age-matched controls. Those become
+`Measurement` records, and the `uncertainty := 0` on each is warranted by being an
+integer count of items.
+
+The eleven theorems say what the table says. The language network's response to
+sentences over nonword-lists (1.5518) exceeds five times its response to the
+induction contrast (0.2601) and does not exceed six times it — a sharp two-sided
+bracket, which is strictly more informative than the paper's own conservative
+"over four times stronger". The induction condition's absolute level, intercept
+plus effect, is 0.4009, below the 0.7407 nonword-list control: the reasoning
+condition moves the language network less than reading meaningless syllables does.
+Both deduction contrasts sit inside a tenth of the language effect, and the
+syllogistic one is negative — harder deduction produced slightly LESS language
+response. On the lesion side, both patients clear seven tenths of the induction
+items and both matrix T-scores clear the population mean by at least 1.8 standard
+deviations, on norms where 50 is average and the SD is 10.
+
+FALSIFIER, stated in the `Validation/` idiom. `lot_dissociation_falsifier` asserts
+the two deduction estimates are small relative to the language effect and that the
+aphasic induction scores are high. A deductive contrast eliciting a language-network
+response comparable to sentences > nonwords, or a profoundly agrammatic patient at
+chance on rule induction, refutes it and breaks this build. That is the whole point
+of recording it as a theorem rather than a paragraph.
+
+HONEST SCOPE, twice. First: these measurements anchor the *dissociation*, not
+PhysProof's A4 empirical coupling. PhysProof predicts no BOLD effect sizes; adding
+these to `Awareness/Empirical.lean`'s benchmark would manufacture an anchor the
+project has not earned. Second: the lesion arm is n = 2, which the authors defend
+(profound aphasia is rare, and milder aphasia would leave residual language network
+available) but which is what it is. The fMRI arm is n = 29 with per-task subsets of
+at least 17.
+-/
+
+/- PLAIN
+Imagine testing whether a car's radio is what makes it move. Two tests. First you drive it and watch the radio's power draw: when you accelerate hard, the needle does not budge — in fact it dips slightly. Second you find two cars whose radios were ripped out entirely, and they drive perfectly, one of them **better** than average. This file writes down both sets of readings as numbers a machine can check, including the punchline number: the radio draws less power while you are doing the hard driving than it does while you are idling with a meaningless station on. And it writes down what reading would prove the whole idea wrong — a radio that lights up under hard acceleration — so that if someone later reports one, this file stops compiling.
+confidence: 84
+breaks: A radio and an engine are separate parts you can point at, whereas brain networks are overlapping tissue distinguished statistically, and "ripped out" understates two strokes; also the analogy suggests the radio is useless for driving, whereas the paper is explicit that language constantly interacts with reasoning and may help by compressing and offloading — it is just not the medium.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="11" y1="62" x2="72" y2="62" stroke="var(--text2)"/>
+  <line x1="11" y1="62" x2="11" y2="12" stroke="var(--text2)"/>
+  <rect x="17" y="20" width="9" height="42" stroke="var(--green)" fill="none"/>
+  <rect x="31" y="48" width="9" height="14" stroke="var(--amber)" fill="none"/>
+  <rect x="45" y="59.5" width="9" height="2.5" stroke="var(--red)" fill="none"/>
+  <rect x="59" y="54" width="9" height="8" stroke="var(--red)" fill="none"/>
+  <line x1="13" y1="42" x2="70" y2="42" stroke="var(--text3)" stroke-dasharray="3 3"/>
+  <text x="73" y="41" font-size="6" fill="var(--text3)" stroke="none" text-anchor="end">nonword</text>
+  <text x="21.5" y="70" font-size="6" fill="var(--text2)" stroke="none" text-anchor="middle">lang</text>
+  <text x="35.5" y="70" font-size="6" fill="var(--text2)" stroke="none" text-anchor="middle">ind</text>
+  <text x="49.5" y="70" font-size="6" fill="var(--text2)" stroke="none" text-anchor="middle">syl</text>
+  <text x="63.5" y="70" font-size="6" fill="var(--text2)" stroke="none" text-anchor="middle">mat</text>
+</svg>
+-/
+
+/- REFERENCES
+PAPER: Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., Fedorenko, E. — "Evidence from formal logical reasoning reveals that the language of thought is not natural language" (2026)
+  url: https://www.pnas.org/doi/10.1073/pnas.2520095123
+  doi: 10.1073/pnas.2520095123
+  cited_by: lot_dissociation_falsifier, language_effect_brackets_induction, aphasia_matrix_above_population_mean
+  "The source of every number in this file. Table 1 supplies the four network-level estimates; Study 2 supplies the two patients' item counts and WASI-II T-scores. Preprint under CC-BY at bioRxiv 10.1101/2025.07.26.666979; materials at OSF https://osf.io/jm9rd."
+
+PAPER: Fedorenko, E., Hsieh, P.-J., Nieto-Castañón, A., Whitfield-Gabrieli, S., Kanwisher, N. — "New method for fMRI investigations of language: defining ROIs functionally in individual subjects" (2010)
+  url: https://doi.org/10.1152/jn.00032.2010
+  doi: 10.1152/jn.00032.2010
+  cited_by: langNetSentencesEffect
+  "The sentences > nonword-lists localizer used to define the five language fROIs (IFGorb, IFG, MFG, AntTemp, PostTemp) per participant. The 1.5518 estimate is this contrast measured in left-out data, and functions as the positive control."
+
+PAPER: Crawford, J. R., Howell, D. C. — "Comparing an Individual's Test Score Against Norms Derived from Small Samples" (1998)
+  url: https://doi.org/10.1076/clin.12.4.482.7241
+  doi: 10.1076/clin.12.4.482.7241
+  cited_by: lot_aphasia_GS_induction_problems
+  "The single-case test used to compare each patient against the 40 age-matched controls. Both patients gave p > 0.499 — no detectable difference from the control distribution."
+
+PAPER: Wechsler, D. — "WASI-II: Wechsler Abbreviated Scale of Intelligence, Second Edition" (2011)
+  url: https://www.pearsonassessments.com/
+  doi:
+  cited_by: aphasia_matrix_above_population_mean
+  "Source of the matrix-reasoning norms. Raw scores of 25/30 and 26/30 map to T = 73 and T = 68 against a normative mean of 50 with SD 10."
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Foundations.Awareness.AlphabetRelativity
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+/-!
+# PhysProof.Validation.LanguageOfThoughtTest
+
+Empirical anchor for the language-of-thought dissociation (Kean et al., PNAS
+123(28) e2520095123, 2026), companion to
+`Foundations/Awareness/AlphabetRelativity.lean` and the paper
+`Papers/language-of-thought/`.
+
+## Units
+
+Percent BOLD signal change and item counts are both dimensionless, so every
+`Measurement` here carries `Dimension.dimensionless`. Saying so is better than
+inventing a dimension for a normalised haemodynamic contrast.
+
+## Why the fMRI numbers are ℚ defs and not `Measurement` records
+
+Table 1 prints network-level LME point estimates and p-values, and no standard
+errors. A `Measurement` with `uncertainty := 0` would claim an exactness the
+source does not offer. They are therefore transcribed as ℚ constants and reasoned
+about arithmetically, following `Metatheory/GlobalWorkspace.lean`, which records
+published swap rates the same way. The `@experiment` YAML above still advertises
+them, with the p-values named, so the dashboard benchmark sees them.
+
+The Study 2 counts *are* exact integers and become `Measurement` records.
+-/
+
+namespace PhysProof
+
+open PhysProof.Awareness.AlphabetRelativity
+
+/-! ## Study 1 — Table 1, network-level linear mixed-effects estimates
+
+Model: `BOLD ~ Condition + (1 | Participant) + (1 | fROI)` over five
+individually-defined language fROIs. N = 29 (subsets of ≥ 17 per task). Units are
+percent BOLD signal change. -/
+
+/-- Language localizer, critical effect: sentences. **p < 0.0001.** The positive
+    control — the network this experiment is about does respond to language. -/
+def langNetSentencesEffect : ℚ := 15518 / 10000
+
+/-- Language localizer, intercept: nonword lists. p = 0.0666. This is the
+    control-condition level the induction condition is compared against. -/
+def langNetNonwordsIntercept : ℚ := 7407 / 10000
+
+/-- Induction task, critical effect: induction (pre-solution) > application.
+    **p = 0.0224** — reliable, but see `language_effect_brackets_induction`. -/
+def langNetInductionEffect : ℚ := 2601 / 10000
+
+/-- Induction task, intercept: rule application (post-solution). p = 0.7414. -/
+def langNetInductionIntercept : ℚ := 1408 / 10000
+
+/-- Deduction task 1 (syllogistic), critical effect: Modus Tollens > Modus
+    Ponens. **p = 0.7102, and the estimate is negative** — the language network
+    responded slightly *less* to the harder deduction. -/
+def langNetSyllogisticEffect : ℚ := -444 / 10000
+
+/-- Deduction task 1 (syllogistic), intercept: Modus Ponens. p = 0.0065. Strong
+    against the low-level baseline, as expected: reading a syllogism is reading. -/
+def langNetSyllogisticIntercept : ℚ := 19361 / 10000
+
+/-- Deduction task 2 (matrix), critical effect: hard > easy. p = 0.1185. -/
+def langNetMatrixEffect : ℚ := 1533 / 10000
+
+/-- Deduction task 2 (matrix), intercept: easy deduction. p = 0.3527. -/
+def langNetMatrixIntercept : ℚ := -2234 / 10000
+
+/-! ### The four arithmetic facts that carry the dissociation -/
+
+/-- **The language effect brackets the induction effect between 5× and 6×.**
+
+    Kean et al. report the language contrast as "over four times stronger". The
+    true ratio is 1.5518 / 0.2601 ≈ 5.966, so five is the sharp integer lower
+    bound and six is a genuine upper bound — the paper's own claim is
+    conservative by more than a factor. Both halves are recorded because a
+    one-sided bound would hide how tight the comparison actually is. -/
+theorem language_effect_brackets_induction :
+    5 * langNetInductionEffect < langNetSentencesEffect ∧
+    langNetSentencesEffect < 6 * langNetInductionEffect := by
+  constructor <;>
+    norm_num [langNetSentencesEffect, langNetInductionEffect]
+
+/-- **The induction condition sits below the nonword-list control.** Absolute
+    level of the critical reasoning condition is intercept + effect = 0.4009;
+    the language task's control condition (reading meaningless syllables) is
+    0.7407. Solving a rule-induction problem moves the language network less
+    than reading nonwords does. -/
+theorem induction_condition_below_nonword_control :
+    langNetInductionIntercept + langNetInductionEffect
+      ≤ langNetNonwordsIntercept := by
+  norm_num [langNetInductionIntercept, langNetInductionEffect,
+    langNetNonwordsIntercept]
+
+/-- **Both deduction effects lie within a tenth of the language effect**, and the
+    syllogistic one is bounded below by the negative of that tenth. Stated
+    without `abs` so the whole claim is one `norm_num`. -/
+theorem deduction_effects_within_tenth_of_language :
+    -((1 : ℚ) / 10) * langNetSentencesEffect ≤ langNetSyllogisticEffect ∧
+    langNetSyllogisticEffect ≤ ((1 : ℚ) / 10) * langNetSentencesEffect ∧
+    langNetMatrixEffect ≤ ((1 : ℚ) / 10) * langNetSentencesEffect := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [langNetSentencesEffect, langNetSyllogisticEffect,
+      langNetMatrixEffect]
+
+/-- **The harder deduction produced a negative language-network estimate.** Not
+    merely null: the sign is wrong for the linguistic-mediation hypothesis. -/
+theorem syllogistic_deduction_effect_negative :
+    langNetSyllogisticEffect < 0 := by
+  norm_num [langNetSyllogisticEffect]
+
+/-- Both syllogistic conditions responded strongly against the low-level
+    baseline — the null is specifically in the *difficulty* contrast, not in the
+    task. Recorded so the dissociation cannot be misread as "the language network
+    was idle while people read syllogisms." -/
+theorem syllogistic_intercept_exceeds_language_effect :
+    langNetSentencesEffect < langNetSyllogisticIntercept := by
+  norm_num [langNetSentencesEffect, langNetSyllogisticIntercept]
+
+/-! ## Study 2 — the two profoundly aphasic patients
+
+Both sustained extensive left peri-Sylvian damage and were classified as severely
+agrammatic, at or near chance on multiple syntactic assessments including thematic
+roles in reversible sentences. Compared against 40 age-matched controls. -/
+
+/-- **Rule-induction problems solved, patient S.A.** 19 of 25 attempted. Exact
+    item count, so the uncertainty is zero. Crawford-Howell single-case test
+    against the 40 controls: p > 0.499, i.e. no detectable difference. -/
+def lot_aphasia_SA_induction_problems : Measurement where
+  experimentName := "Rule-induction problems solved, patient S.A. (profound aphasia)"
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Study 2"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 19
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Rule-induction problems solved, patient G.S.** 39 of the full set of 40.
+    Exact item count. -/
+def lot_aphasia_GS_induction_problems : Measurement where
+  experimentName := "Rule-induction problems solved, patient G.S. (profound aphasia)"
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Study 2"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 39
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **WASI-II matrix-reasoning problems solved, patient S.A.** 25 of 30. Exact
+    item count; the derived T-score is `matrixTScoreSA` below. -/
+def lot_aphasia_SA_matrix_problems : Measurement where
+  experimentName := "WASI-II matrix-reasoning problems solved, patient S.A."
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Study 2; WASI-II norms"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 25
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **WASI-II matrix-reasoning problems solved, patient G.S.** 26 of 30. Exact
+    item count. -/
+def lot_aphasia_GS_matrix_problems : Measurement where
+  experimentName := "WASI-II matrix-reasoning problems solved, patient G.S."
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Study 2; WASI-II norms"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 26
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Number of fMRI participants (Study 1).** 29 adults, 15 female, mean age
+    27.3 (SD 12.9), all with canonical left-lateralised language networks. Exact
+    count. Per-task subsets were at least 17 (17 induction, 17 matrix, 23
+    syllogistic). -/
+def lot_fmri_participants : Measurement where
+  experimentName := "Number of fMRI participants, Study 1"
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Materials and Methods"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 29
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Number of profoundly aphasic participants (Study 2).** 2. The authors
+    defend this as dictated by rarity: milder aphasia would be less informative
+    because residual language network could be doing the reasoning. Exact count,
+    and the study's principal limitation. -/
+def lot_aphasia_participants : Measurement where
+  experimentName := "Number of profoundly aphasic participants, Study 2"
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Limitations (#1)"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 2
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **Number of age-matched neurotypical controls (Study 2).** 40, ten per
+    stimulus set. Exact count. -/
+def lot_aphasia_controls : Measurement where
+  experimentName := "Number of age-matched control participants, Study 2"
+  source := "Kean et al., PNAS 123(28) e2520095123 (2026), Materials and Methods"
+  doi := "10.1073/pnas.2520095123"
+  year := 2026
+  value := 40
+  uncertainty := 0
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ### WASI-II normed scores (derived, recorded as ℚ) -/
+
+/-- Patient S.A.'s WASI-II matrix-reasoning T-score, from a raw 25/30. -/
+def matrixTScoreSA : ℚ := 73
+
+/-- Patient G.S.'s WASI-II matrix-reasoning T-score, from a raw 26/30. -/
+def matrixTScoreGS : ℚ := 68
+
+/-- WASI-II normative mean T-score. -/
+def matrixTScoreNorm : ℚ := 50
+
+/-- WASI-II normative T-score standard deviation. -/
+def matrixTScoreSD : ℚ := 10
+
+/-- **Both patients score at least 1.8 SD ABOVE the population mean** on matrix
+    reasoning (T = 73 and 68 against mean 50, SD 10 — i.e. +2.3 and +1.8). Not
+    merely spared: above average, while at or near chance on syntax. -/
+theorem aphasia_matrix_above_population_mean :
+    matrixTScoreNorm + (18 / 10) * matrixTScoreSD ≤ matrixTScoreSA ∧
+    matrixTScoreNorm + (18 / 10) * matrixTScoreSD ≤ matrixTScoreGS := by
+  constructor <;>
+    norm_num [matrixTScoreNorm, matrixTScoreSD, matrixTScoreSA, matrixTScoreGS]
+
+/-- **Both patients clear seven tenths of their induction items.** S.A. 19/25 =
+    0.76; G.S. 39/40 = 0.975. -/
+theorem aphasia_induction_above_seventy_percent :
+    (7 : ℚ) / 10 < lot_aphasia_SA_induction_problems.value / 25 ∧
+    (7 : ℚ) / 10 < lot_aphasia_GS_induction_problems.value / 40 := by
+  constructor <;>
+    norm_num [lot_aphasia_SA_induction_problems, lot_aphasia_GS_induction_problems]
+
+/-- Both patients clear four fifths of their matrix items (25/30, 26/30). -/
+theorem aphasia_matrix_above_eighty_percent :
+    (8 : ℚ) / 10 < lot_aphasia_SA_matrix_problems.value / 30 ∧
+    (8 : ℚ) / 10 < lot_aphasia_GS_matrix_problems.value / 30 := by
+  constructor <;>
+    norm_num [lot_aphasia_SA_matrix_problems, lot_aphasia_GS_matrix_problems]
+
+/-! ## The testable prediction -/
+
+/-- Phantom label for the aphasic-induction prediction. -/
+inductive AphasicInductionExperiment : Type
+
+/-- **The dissociation hypothesis as a testable prediction.** If logical reasoning
+    does not require linguistic representations, a profoundly agrammatic patient
+    should still solve rule-induction problems in the typical range. The bound is
+    `[28, 40]` — at least seven tenths of the 40 rules, at most all of them.
+    G.S. scored 39, so the prediction is consistent.
+
+    The bound is violable in the direction that matters: any score below 28
+    refutes it, and a patient reasoning at chance would land far below. That is
+    the reachable violator `TestablePrediction.falsify` needs. -/
+noncomputable instance : TestablePrediction AphasicInductionExperiment where
+  theoreticalBound := Set.Icc 28 40
+  measurement := lot_aphasia_GS_induction_problems
+
+/-- G.S.'s induction score is consistent with the dissociation prediction. -/
+theorem aphasic_induction_consistent :
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  change lot_aphasia_GS_induction_problems.consistentWith (Set.Icc 28 40)
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [lot_aphasia_GS_induction_problems] <;> norm_num
+
+/-! ## The falsifier -/
+
+/-- **The falsifier.** The language-of-thought dissociation, as recorded here,
+    holds exactly while (i) both deduction contrasts stay within a tenth of the
+    language effect, (ii) the syllogistic estimate stays non-positive, and
+    (iii) both aphasic patients stay above seven tenths on induction.
+
+    A deductive contrast eliciting a language-network response comparable to
+    sentences > nonwords, or one profoundly agrammatic patient at chance on rule
+    induction, refutes this conjunction — and breaks the build. Kean et al. name
+    the same escape hatch themselves: they "remain open to seeing such studies in
+    the future, including studies that may show transient recruitment of
+    linguistic representations… in studies that use intracranial recordings."
+    Intracranial evidence of transient linguistic recruitment during deduction is
+    the concrete result that would fire this. -/
+theorem lot_dissociation_falsifier :
+    langNetSyllogisticEffect ≤ 0 ∧
+    langNetMatrixEffect ≤ ((1 : ℚ) / 10) * langNetSentencesEffect ∧
+    (7 : ℚ) / 10 < lot_aphasia_SA_induction_problems.value / 25 ∧
+    (7 : ℚ) / 10 < lot_aphasia_GS_induction_problems.value / 40 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    norm_num [langNetSyllogisticEffect, langNetMatrixEffect,
+      langNetSentencesEffect, lot_aphasia_SA_induction_problems,
+      lot_aphasia_GS_induction_problems]
+
+/-! ## The bridge the measurements do NOT license
+
+Recorded explicitly, because the tempting inference is the one to refuse. -/
+
+/-- **What is anchored, and what is not.** The formal claim
+    `isAware_not_determined_by_expressive_data` is proved in
+    `AlphabetRelativity.lean` and stands on its own — it is a theorem about
+    `PhysicalAwareSystem`, not about brains. The measurements above stand on
+    their own too. This `def` records, as a piece of prose the dashboard can
+    display, that no implication runs between them: the neuroscience is not
+    evidence for the theorem and the theorem is not evidence for the
+    neuroscience. They are two halves of one argument, and the paper says which
+    is which. -/
+def anchoringScope : List String :=
+  [ "PROVED, independent of any measurement: A1-closure is fixed by the interpreter, not the encoder (AlphabetRelativity.isAware_not_determined_by_expressive_data)."
+  , "MEASURED, independent of any theorem: the human language network is not engaged by inductive or deductive reasoning, and profound aphasia spares both (Kean et al. 2026)."
+  , "NOT CLAIMED: that either establishes the other; that Lean is the human language of thought; that these measurements belong in the AWARENESS A4 benchmark." ]
+
+/-! ## Inline tests (CLAUDE.md principle 6) -/
+
+#check (langNetSentencesEffect)
+#check (lot_aphasia_GS_induction_problems)
+#check (language_effect_brackets_induction)
+#check (lot_dissociation_falsifier)
+#check (aphasic_induction_consistent)
+
+/-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
+    which is why the paper's "over four times" understates the result. -/
+example : ¬ (6 * langNetInductionEffect < langNetSentencesEffect) := by
+  norm_num [langNetInductionEffect, langNetSentencesEffect]
+
+/-- Regression: every Measurement in this file is dimensionless. -/
+example :
+    lot_aphasia_SA_induction_problems.dimension = Dimension.dimensionless ∧
+    lot_fmri_participants.dimension = Dimension.dimensionless :=
+  ⟨rfl, rfl⟩
+
+/-- Regression: the three-line anchoring scope is on record. -/
+example : anchoringScope.length = 3 := rfl
+
+/-- Regression: the induction effect is positive — the dissociation claim is
+    "small and below control", not "absent". -/
+example : 0 < langNetInductionEffect := by norm_num [langNetInductionEffect]
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards + pure-kernel honesty guards
+namespace PhysProof
+assert_no_sorry language_effect_brackets_induction
+assert_no_sorry induction_condition_below_nonword_control
+assert_no_sorry deduction_effects_within_tenth_of_language
+assert_no_sorry syllogistic_deduction_effect_negative
+assert_no_sorry syllogistic_intercept_exceeds_language_effect
+assert_no_sorry aphasia_matrix_above_population_mean
+assert_no_sorry aphasia_induction_above_seventy_percent
+assert_no_sorry aphasia_matrix_above_eighty_percent
+assert_no_sorry aphasic_induction_consistent
+assert_no_sorry lot_dissociation_falsifier
+assert_pure_kernel language_effect_brackets_induction
+assert_pure_kernel induction_condition_below_nonword_control
+assert_pure_kernel deduction_effects_within_tenth_of_language
+assert_pure_kernel syllogistic_deduction_effect_negative
+assert_pure_kernel aphasia_matrix_above_population_mean
+assert_pure_kernel aphasia_induction_above_seventy_percent
+assert_pure_kernel lot_dissociation_falsifier
+end PhysProof
+-- ============================================================

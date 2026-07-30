@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-29T19:46:47.132918",
+  "generated": "2026-07-29T19:54:15.606757",
   "stats": {
-    "total": 11,
-    "total_sorry_tokens": 11,
+    "total": 8,
+    "total_sorry_tokens": 8,
     "done": 682,
     "done_historical": 816,
     "provenance_census": {
@@ -13,10 +13,10 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 10,
+    "ready": 7,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 20,
+    "permanent": 23,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -14314,7 +14314,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "line": 669,
+      "line": 691,
       "name": "theorem jlens_true_workspace_gap",
       "kind": "theorem",
       "decl_name": "jlens_true_workspace_gap",
@@ -14351,7 +14351,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
-      "line": 705,
+      "line": 727,
       "name": "theorem workspace_monitoring_sufficiency_gap",
       "kind": "theorem",
       "decl_name": "workspace_monitoring_sufficiency_gap",
@@ -14506,12 +14506,12 @@
       "name": "theorem single_channel_report_independence_gap",
       "kind": "theorem",
       "decl_name": "single_channel_report_independence_gap",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
-      "reference": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is The Executable Alphabet (language-of-thought) paper admission; removing it without a corresponding paper revision would falsify the framework. CANDOR: the literal Prop is provable with the degenerate witness named in the in-module docstring.",
+      "reference": "Kean et al., PNAS 123(28) e2520095123 (2026); Papers/language-of-thought/",
       "estimated_lines": 0,
       "blocked_by": [
         "awareness_alphabet_relativity",
@@ -14522,7 +14522,12 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -14539,12 +14544,12 @@
       "name": "theorem lot_positive_format_open",
       "kind": "theorem",
       "decl_name": "lot_positive_format_open",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
-      "reference": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is The Executable Alphabet (language-of-thought) paper admission; removing it without a corresponding paper revision would falsify the framework. CANDOR: the literal Prop is provable with the degenerate witness named in the in-module docstring.",
+      "reference": "Kean et al., PNAS 123(28) e2520095123 (2026); Papers/language-of-thought/",
       "estimated_lines": 0,
       "blocked_by": [
         "awareness_alphabet_relativity",
@@ -14555,7 +14560,12 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -14572,12 +14582,12 @@
       "name": "theorem language_as_compression_tool_uncompared",
       "kind": "theorem",
       "decl_name": "language_as_compression_tool_uncompared",
-      "status": "open",
+      "status": "permanent",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
-      "reference": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is The Executable Alphabet (language-of-thought) paper admission; removing it without a corresponding paper revision would falsify the framework. CANDOR: the literal Prop is provable with the degenerate witness named in the in-module docstring.",
+      "reference": "Kean et al., PNAS 123(28) e2520095123 (2026); Papers/language-of-thought/",
       "estimated_lines": 0,
       "blocked_by": [
         "awareness_alphabet_relativity",
@@ -14588,7 +14598,12 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "language-of-thought",
+        "permanent-by-design",
+        "honest-open-gap",
+        "paper-admission"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -42274,6 +42289,59 @@
           "title": "Human Connectome Project",
           "url": "https://www.humanconnectome.org/",
           "type": "node"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/HolographicMemory.lean",
+      "id": "holographic_memory",
+      "label": "Holographic Declarative Memory (convolution algebra + fan law)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "common_model_compiled",
+        "cmc_awareness_bridge"
+      ],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "cognitive-architecture",
+      "desc": "Holographic Declarative Memory (Kelly & Reitter, AAAI FS-17-05; Kelly, Kwok & West 2015) \u2014 the vector-symbolic replacement for ACT-R's declarative memory \u2014 built in-house. Part 1 is the circular-convolution algebra of Plate's Holographic Reduced Representations over ZMod n: commutativity, associativity, bilinearity, the delta identity, and the annihilator, all proved from the definition. Part 2 is the retrieval geometry: the weighted cue-cosine law cos = v_k / sqrt(sum v_i^2) (the paper's equation 11), its uniform specialization cos = f^(-1/2), and STRICT ANTITONICITY in the fan \u2014 so the fan effect is DERIVED from orthogonality rather than fitted. Part 3 composes the paper's own equations 8, 9 and the fan law into a closed form the paper does not state: retrieval time is exactly F(f-1), LINEAR in fan, against ACT-R's fitted cube-root law 0.233(f_p f_l)^(1/3) + 0.845 \u2014 a discriminating prediction with its idealizing hypotheses named in the statement.",
+      "relevance": "HDM is the one paper in the Common Model of Cognition Bulletin whose content is already mathematics; Kelly & Reitter present it as \"a level of description that bridges symbolic, quantum, and neural models of cognition\", and the fan-effect geometry is stated in the paper as an assertion about orthogonal vectors with two numeric instances (cosine 0.71 at fan 2, 0.58 at fan 3) and no proof. Proving it turns an asserted regularity into a theorem, and composing it with the paper's activation and latency equations yields a testable law that distinguishes HDM from the declarative-memory model it is proposed to replace. Measurements and the numeric checks live in Validation/CognitiveArchitectureTest.lean.",
+      "diffRationale": "circConv over ZMod n with comm/assoc by Equiv.subLeft and Equiv.subRight reindexing; delta identity via Finset.sum_ite_eq'; bilinearity by Finset.sum_add_distrib and Finset.mul_sum. Retrieval geometry over an abstract real inner-product space with an Orthonormal family, using Orthonormal.inner_left_fintype and Orthonormal.inner_sum; norm computed through norm_eq_sqrt_real_inner. Fan antitonicity from Real.sqrt strict monotonicity; the linear-latency corollary from Real.exp_log on a positive argument. Zero sorrys, zero axioms.",
+      "ref": "Kelly & Reitter, \"Holographic Declarative Memory: Using Distributional Semantics within ACT-R\", AAAI Technical Report FS-17-05, 382-387 (2017); Kelly, Kwok & West, ICCM 2015, 148-153; Plate, \"Holographic Reduced Representations\", IEEE Trans. Neural Networks 6, 623-641 (1995); Anderson & Reder, J. Exp. Psych. General 128, 186-197 (1999)",
+      "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-07-29",
+      "links": [
+        {
+          "title": "Kelly & Reitter, Holographic Declarative Memory (CMCB)",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641",
+          "type": "paper"
+        },
+        {
+          "title": "Plate, Holographic Reduced Representations (IEEE TNN 1995)",
+          "url": "https://doi.org/10.1109/72.377968",
+          "type": "paper"
+        },
+        {
+          "title": "Common Model of Cognition Bulletin",
+          "url": "https://ojs.library.carleton.ca/index.php/cmcb",
+          "type": "paper"
+        },
+        {
+          "title": "Circular convolution (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Circular_convolution",
+          "type": "wiki"
+        },
+        {
+          "title": "Vector symbolic architectures",
+          "url": "https://en.wikipedia.org/wiki/Hyperdimensional_computing",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,

@@ -15,6 +15,7 @@ import { AWARE_SUN_PAPER_HTML, AWARE_SUN_FIGURES } from './assets/aware-sun-pape
 import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
 import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES } from './assets/compression-intelligence-paper.js';
 import { PROOF_INDIGESTION_PAPER_HTML, PROOF_INDIGESTION_FIGURES } from './assets/proof-indigestion-paper.js';
+import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
@@ -414,6 +415,30 @@ export default {
         var piFigSvg = PROOF_INDIGESTION_FIGURES[piFigName];
         if (!piFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(piFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // The Executable Alphabet, Compiled (Papers/language-of-thought/) — Kean et al. PNAS 2026
+      if (path === "/language-of-thought" || path === "/language-of-thought/") {
+        return new Response(withLeanRefs(LANGUAGE_OF_THOUGHT_PAPER_HTML), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/language-of-thought/figures/") && path.endsWith(".svg")) {
+        var lotFigName = path.slice("/language-of-thought/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(lotFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var lotFigSvg = LANGUAGE_OF_THOUGHT_FIGURES[lotFigName];
+        if (!lotFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(lotFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

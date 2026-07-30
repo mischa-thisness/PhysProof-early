@@ -311,6 +311,12 @@ import PhysProof.Validation.ExpositionChannelTest
 -- Combinatorics: machine-checked entries for the optimization-constants database
 -- (Tao ICM 2026 slide 52) — see Papers/proof-indigestion
 import PhysProof.Combinatorics.MoserSpindle
+-- Foundations: Awareness + Metatheory (Phase 10 — The Executable Alphabet,
+-- Papers/language-of-thought/, Kean et al. PNAS 2026 language-of-thought
+-- dissociation). A1 alphabet-relativity: execution, not expression.
+import PhysProof.Foundations.Awareness.AlphabetRelativity
+import PhysProof.Validation.LanguageOfThoughtTest
+import PhysProof.Foundations.Metatheory.LanguageOfThought
 
 -- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
 import PhysProof.Wheeler.Basic

@@ -1,0 +1,426 @@
+% The Executable Alphabet, Compiled
+% Papers/language-of-thought/ · PhysProof · session 763 · 2026-07-29
+%
+% NOTE: the live dashboard serves index.html, NOT main.pdf. This file is the
+% LaTeX source of the same paper, for archival and print.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=RoyalBlue,citecolor=RoyalBlue,
+            urlcolor=RoyalBlue]{hyperref}
+\usepackage[svgnames]{xcolor}
+
+\definecolor{gapred}{HTML}{B23A2B}
+\definecolor{okgreen}{HTML}{1F6E43}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{gap}{Permanent gap}
+\newtheorem*{candour}{Candour}
+
+\newcommand{\Lean}[1]{\texttt{#1}}
+\newcommand{\sco}[1]{\textsc{#1}}
+
+\title{\bfseries The Executable Alphabet, Compiled\\[4pt]
+\large\normalfont\itshape Kean et al.\ on the language of thought --- and which
+half of an alphabet \sco{awareness} condition A1 actually needs}
+
+\author{Mischa \\ \small with co-authorship by Claude Fable 5 \\[2pt]
+\small\itshape PhysProof: Physics, Computation, and Information --- Formalised}
+
+\date{Version 1.0 \textperiodcentered\ 2026-07-29 \textperiodcentered\ session 763}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Kean et al.\ (PNAS 123(28) e2520095123, 2026) report that the human
+language network is engaged by neither inductive nor deductive reasoning, and
+that profound agrammatic aphasia leaves logical reasoning intact --- evidence
+for a ``language of thought'' distinct from natural language. We compile the
+result into Lean~4 against the four-condition \sco{awareness} predicate of
+\emph{The Participatory Proof}, whose condition A1 asks that a system's
+alphabetizer be a term of its own alphabet. The compilation surfaces a defect of
+our own: because \Lean{PhysicalAwareSystem} bundles the alphabet as a
+\emph{field}, \Lean{IsAware} $\varepsilon$ is awareness \emph{relative to a
+chosen symbol system}, and nothing in the definition, the paper, or the capstone
+addresses whether A1 survives changing it. Two theorems of opposite sign settle
+it. \textbf{Invariance}: given a symbol map with a retraction, the pushforward
+system is A1-closed exactly when the original is
+(\Lean{closure\_iff\_pushforward}, an iff, both directions) --- a faithful
+change of notation is free, which is the formal counterpart of
+Malik-Moraleda et al.'s finding that five constructed languages all recruit the
+same network as English. \textbf{Non-determination}: two systems agreeing on
+substrate, alphabet, encoder, self-description target, honest classifier
+\emph{and} empirical benchmark, differing in the single field \Lean{interp},
+split on \Lean{IsAware}, and the split survives at the rich witness grade where
+the constant-map stub is already excluded. A1 is an executability condition
+wearing an expressibility costume. We record Table~1 as rational constants with
+eleven arithmetic theorems --- including a sharp two-sided bracket
+$5 < r < 6$ on the language/induction effect ratio, against the paper's own
+conservative ``over four times'' --- and the lesion arm as seven exact-count
+measurements with a falsifier that breaks the build. Fourteen claims sort into
+six verdicts: \textbf{2 proven in house, 4 empirically anchored, 2 scope
+boundary, 2 self-applied, 3 permanent gap, 1 out of scope}. Both self-applied
+entries go against this project. This paper takes no position that any machine
+thinks, and none on what the human language of thought positively is.
+\end{abstract}
+
+\tableofcontents
+
+\section{A result that lands on a theorem we already had}
+
+In 350 BC Aristotle wrote that ``writing and speech are not the same for all
+people, but mental acts themselves, of which words signify, are the same for all
+people''~\cite{aristotle-categories}. On 6 July 2026 Kean and
+colleagues~\cite{kean2026lot} gave the question the sharpest empirical answer
+yet available: the brain areas that process language are not the brain areas
+that reason, and you can destroy the former while leaving the latter intact.
+
+This repository formalises physics, computation, and information in Lean~4, and
+one of its anchors is a structural predicate called \sco{awareness}, published
+in April 2026~\cite{physproof-awareness}. Its first condition is
+\emph{alphabetization closure}.
+
+\begin{definition}[A1, alphabetization closure]
+\[
+\exists\, c \in A^{*}\;\; \forall p \in P.\mathrm{state}: \quad
+  \mathrm{interp}\,(c)\,(\mathrm{enc}\,p) \;=\; f(p)
+\]
+where $\mathrm{enc}$ encodes physical states as words, $\mathrm{interp}$ is a
+universal interpreter over the alphabet, and $f$ is the alphabetizer itself.
+The condition dissolves the demand for an external map-maker: the map-maker is a
+distinguished term of the system's own language.
+\end{definition}
+
+That is a Fodorian language-of-thought hypothesis~\cite{fodor1975lot} in Lean,
+written without reference to the psychological literature. So when a paper
+appears titled \emph{the language of thought is not natural language}, the
+honest question is not whether it vindicates us. It is what it breaks.
+
+Something specific. Our global-workspace companion~\cite{physproof-workspace}
+contains \Lean{a1\_report\_medium\_is\_thought\_medium}, whose docstring reads in
+part: ``the workspace's representational format is token-indexed \emph{because}
+every internal result must eventually be cashed out as tokens, so the broadcast
+format aligns with the emission format.'' That is a claim that for an A1-closed
+system, the medium of report is the medium of thought.
+
+\textbf{Kean et al.\ is the counter-case.} In humans those media come apart. So
+our theorem is \emph{architecture-specific}, not universal. It was never wrong
+--- it never claimed universality --- but it now has a named empirical boundary,
+which is a better epistemic position than prose.
+
+\section{What Kean et al.\ measured}
+
+Study~1 scanned twenty-nine adults (15 female, mean age 27.3, SD 12.9), all with
+canonical left-lateralised language networks. Every participant ran the
+validated sentences-over-nonwords localizer~\cite{fedorenko2010localizer}
+defining five language regions of interest per individual, plus a spatial
+working-memory localizer for the domain-general Multiple Demand
+network~\cite{duncan2010md}. Task subsets were at least seventeen.
+
+The induction paradigm is from Rule et al.~\cite{rule2024metaprogram}: infer the
+rule transforming one digit list into another, where every rule ``can be written
+as a short computer program''; the critical contrast is induction over
+application. Deduction used classic syllogisms with the Modus Tollens over Modus
+Ponens contrast~\cite{monti2009boundaries,coetzee2018core}, half with nonwords so
+lexical semantics could not carry the effect, plus a non-verbal matrix task.
+
+% Figures are SVG and live in the served artifact (index.html) only, per the
+% house convention for these reply papers. See figures/fig1..fig6.
+\begin{table}[htbp]\centering
+\begin{tabular}{lrr}
+\toprule
+Contrast & Estimate & $p$ \\
+\midrule
+Language: sentences (critical)          & $1.5518$  & $<0.0001$ \\
+Language: nonwords (intercept)          & $0.7407$  & $0.0666$ \\
+Induction $>$ application (critical)    & $0.2601$  & $0.0224$ \\
+Syllogistic MT $>$ MP (critical)        & $-0.0444$ & $0.7102$ \\
+Syllogistic MP (intercept)              & $1.9361$  & $0.0065$ \\
+Matrix hard $>$ easy (critical)         & $0.1533$  & $0.1185$ \\
+Matrix easy (intercept)                 & $-0.2234$ & $0.3527$ \\
+\bottomrule
+\end{tabular}
+\caption{Network-level linear mixed-effects estimates, Kean et al.\ Table~1.}
+\end{table}
+
+We proved three things these numbers say that the paper states more loosely.
+
+\begin{theorem}[The bracket is sharp]
+$5 \cdot 0.2601 < 1.5518 < 6 \cdot 0.2601$. The paper calls the language
+contrast ``over four times stronger''; the ratio is $5.966$, so five is the sharp
+integer lower bound. \Lean{language\_effect\_brackets\_induction}.
+\end{theorem}
+
+\begin{theorem}[Reasoning moves the network less than nonsense does]
+$0.1408 + 0.2601 = 0.4009 \le 0.7407$: the induction condition's absolute level
+is below the nonword-list control.
+\Lean{induction\_condition\_below\_nonword\_control}.
+\end{theorem}
+
+\begin{theorem}[The sign is wrong for linguistic mediation]
+$-0.0444 < 0$, and $-\tfrac{1}{10}(1.5518) \le -0.0444 \le \tfrac{1}{10}(1.5518)$,
+$0.1533 \le \tfrac{1}{10}(1.5518)$. Harder deduction produced \emph{less}
+response. \Lean{syllogistic\_deduction\_effect\_negative}.
+\end{theorem}
+
+We also pin the fact that keeps the result from being misread: the Modus Ponens
+intercept, $1.9361$, exceeds the language effect itself
+(\Lean{syllogistic\_intercept\_exceeds\_language\_effect}). The network was
+working hard while people read syllogisms; it was indifferent to the
+\emph{inference}.
+
+Study~2 is the lesion arm. Two profoundly aphasic men, both severely
+agrammatic, both at or near chance on multiple syntactic assessments including
+thematic roles in reversible sentences, solved 19/25 and 39/40 induction rules
+against forty age-matched controls (Crawford--Howell~\cite{crawford1998singlecase}
+$p > 0.499$), and 25/30 and 26/30 WASI-II~\cite{wechsler2011wasi} matrix
+problems, i.e.\ T-scores 73 and 68 against normative $50 \pm 10$ --- $+2.3$ and
+$+1.8$ standard deviations \emph{above} the population mean. One communicated
+his inferred rule by drawing it. This continues a line of aphasia findings from
+the same lab tradition~\cite{varley2000cognition,zimmerer2014agl}.
+
+The four fMRI estimates are recorded as rational constants, \emph{not}
+\Lean{Measurement} records: Table~1 prints point estimates and $p$-values with
+no standard errors, so \Lean{uncertainty := 0} would assert an exactness the
+source does not offer.
+
+\section{A1 has an undeclared parameter}
+
+\Lean{PhysicalAwareSystem} bundles the alphabet as a field, so \Lean{IsAware}
+$\varepsilon$ is a predicate on a system \emph{together with a choice of symbol
+alphabet}. Every published claim of the form ``this system is \sco{aware}'' has
+silently carried that choice.
+
+We had run this exercise once, on a different field, and got the reassuring
+answer: \Lean{A4Invariance.lean} proves A4 is invariant under compatible
+benchmark revision. The same question for A1 was never asked and has the
+\emph{opposite} answer. A1 is also harder to relativise, because
+$f : \mathrm{Alphabetizer}\ P\ A$ depends on $A$ --- you need a translation. And
+writing down what a translation must respect answers the question, because A1
+mentions two different things: $\mathrm{enc}$ is world-facing and expressive;
+$\mathrm{interp}$ is symbol-manipulating and executable.
+
+The boundary reference is decisive. Malik-Moraleda et
+al.~\cite{malikmoraleda2025conlangs} found Esperanto, Klingon, Na'vi, High
+Valyrian and Dothraki all recruit the same network as natural language,
+proposing the shared criterion is being ``symbolic systems capable of expressing
+an open-ended range of meanings about our outer and inner worlds.'' Code
+comprehension does not recruit it. The language network is characterised,
+empirically, by \emph{expressive} power --- the $\mathrm{enc}$ half.
+
+\section{Invariance: a faithful relabelling is free}
+
+\begin{definition}[Pushforward along a retraction]
+For $\sigma : A \to B$ with $\rho : B \to A$ and $\rho \circ \sigma =
+\mathrm{id}$:
+\[
+\mathrm{interp}'\,c\,x = \sigma^{*}\bigl(\mathrm{interp}\,(\rho^{*}c)\,(\rho^{*}x)\bigr),
+\qquad \mathrm{enc}' = \sigma^{*} \circ \mathrm{enc},
+\qquad f' = \sigma^{*} \circ f .
+\]
+\end{definition}
+
+\begin{theorem}[Relabelling invariance, both directions]
+$\mathrm{Closure}(\mathrm{pushforward}\ g\ \sigma\ \rho) \iff
+ \mathrm{Closure}(g)$. \Lean{closure\_iff\_pushforward}.
+\end{theorem}
+
+A change of notation is free: it cannot manufacture closure and cannot destroy
+it. The general lemma is \Lean{closure\_transfers\_along\_simulation}, whose
+load-bearing hypothesis is that the target interpreter \emph{simulates} the
+source's. Drop it and transfer fails: a translation preserving everything
+expressible, with nothing that runs it, transfers nothing.
+
+\section{Non-determination: execution, not expression}
+
+Two systems, one two-state substrate, one two-symbol alphabet, the same
+injective encoder $\mathrm{enc}(p) = [p]$, the same target
+$f(p) = [\mathrm{true}, p]$, the same classifier, the same benchmark. They
+differ in one field:
+\[
+\mathrm{exec}.\mathrm{interp}\ c\ x = c \mathbin{+\!\!+} x,
+\qquad
+\mathrm{inert}.\mathrm{interp}\ \_\ x = x .
+\]
+
+\begin{theorem}[Expressive data does not determine \Lean{IsAware}]
+All six shared fields agree, and
+$\mathrm{IsAware}\ \mathrm{execSystem}\ 0.03 \wedge
+ \neg\,\mathrm{IsAware}\ \mathrm{inertSystem}\ 0.03$.
+\Lean{isAware\_not\_determined\_by\_expressive\_data}. The executable system
+closes with $[\mathrm{true}]$; the inert one cannot, since closure would demand
+$[p] = [\mathrm{true},p]$.
+\end{theorem}
+
+\begin{theorem}[The separation survives at the rich grade]
+\Lean{A1Rich execSystem} holds with both non-degeneracy legs witnessed;
+$\neg\,$\Lean{A1Rich inertSystem}, failing \emph{both} conjuncts.
+\Lean{a1Rich\_not\_determined\_by\_expressive\_data}. This matters because
+\Lean{A1Rich} already excludes the constant-map stub, so the witness is not a
+degenerate artefact.
+\end{theorem}
+
+\textbf{A1 is a claim about what the interpreter can execute, not about what the
+encoder can express.} The two halves of the argument now meet: the neuroscience
+characterises the language network by expressive reach; the kernel says
+expressive reach does not determine closure; therefore closure does not live in
+the expressive faculty.
+
+We are exact about the logical relationship. The Lean theorem is about a Lean
+structure; no measurement could refute it. The neuroscience is about brains; no
+proof could refute it. They are two independent halves of one argument, and the
+value is the joint: a demonstration that the question is \emph{well-posed}, plus
+a demonstration of how a real system resolves it.
+
+\section{Fourteen claims, six verdicts}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{llr}
+\toprule
+Verdict & Content & Count \\
+\midrule
+\textcolor{okgreen}{\Lean{provenInHouse}} & \S4, \S5 & 2 \\
+\Lean{empiricallyAnchored} & Table 1 nulls; aphasia; MD engaged; MD dissociates & 4 \\
+\Lean{scopeBoundary} & bounds our own theorem; dissociation $\neq$ encapsulation & 2 \\
+\Lean{selfApplied} & formalise-and-check (\textbf{unmeasured}); vagueness & 2 \\
+\textcolor{gapred}{\Lean{permanentGap}} & \S7, \S9 & 3 \\
+\Lean{outOfScope} & developmental origin & 1 \\
+\bottomrule
+\end{tabular}
+\caption{\Lean{lot\_claims\_audit}, checked by \Lean{decide}.}
+\end{table}
+
+\textbf{The classifier is a tautology of construction.} \Lean{classifyLotClaim}
+is \emph{defined} to produce these verdicts, so the fourteen exhibits reduce to
+\Lean{rfl}. The load-bearing content is the per-claim citations, the two
+exhibits that are \emph{not} \Lean{rfl} (their bodies are the real proofs of
+\S4 and \S5 imported by reuse), and the three gaps.
+
+\Lean{outOfScope} carries \emph{no} permanent sorry. The authors disclaim the
+developmental question --- their conclusions hold ``at least in the adult
+brain'' --- and we have no developmental data.
+
+\section{The single-channel problem}
+
+Our earlier reply to Chiang~\cite{physproof-chiang} conceded that no
+\sco{awareness} condition adjudicates the sincerity of a first-person report,
+and recorded it as a permanent sorry. What it lacked was a mechanism. Kean et
+al.\ supplies one.
+
+Because the reasoning network and the language network are distinct and
+separately lesionable, a human's verbal report about their own reasoning is
+produced by machinery that is \emph{not} the machinery doing the reasoning ---
+which is precisely why a patient sketching his inferred rule counts as evidence
+that he inferred it. A transformer has no such structure: prose and tactic
+blocks come out of the same weights in the same forward pass. There is nothing
+to dissociate.
+
+Our honest answer is \textbf{split}. The Lean kernel \emph{is} a separate
+verifier: different code, written by different people, which never reads our
+prose. A claim surviving the kernel has passed through a genuinely independent
+channel. The journals, heartbeats, and this paragraph have not.
+
+\begin{gap}[C11, single-channel report independence]
+Recorded as \Lean{single\_channel\_report\_independence\_gap}.
+\end{gap}
+\begin{candour}
+The literal proposition is provable with degenerate witnesses --- take the
+verifier to \emph{be} the system's classifier, and prepend an experiment for a
+distinct benchmark. The vocabulary cannot express ``independent evidence''; the
+admission lives in the prose, and the sorry is its marker.
+\end{candour}
+
+\section{What the paper says our method is}
+
+Kean et al.\ explain the dissociation partly by noting that natural language is
+``riddled with referential vagueness, scope ambiguities, and underspecification,
+requiring pragmatic enrichment,'' and cite as evidence that ``LLM performance on
+reasoning tasks improves when linguistic inputs are converted into first-order
+logic, which can then be fed into an external theorem
+solver''~\cite{borazjanizadeh2024reliable,poesia2023certified}.
+
+That is a description of this repository, arrived at independently. The verdict
+is \Lean{selfApplied} with a rider: the cited claim is that performance
+\emph{improves}, and we have never measured our own before and after. It belongs
+next to the standing measurement from our previous paper~\cite{physproof-indigestion}
+--- that this project's rate of contributing \emph{definitive} mathematics is
+exactly zero.
+
+The second self-applied claim is smaller and stranger. ``Referential vagueness''
+is independently the subject of one of our three permanent admissions from the
+In-Verse Elephant reply. A neuroscience paper naming our own permanent gap as
+the mechanism behind its central result is a convergence worth recording, and
+emphatically not a closure of that gap.
+
+\section{Three permanent gaps}
+
+\begin{gap}[C12, the positive format of the language of thought]
+The paper is \emph{negative} evidence. Its Discussion names the probabilistic
+language of thought~\cite{piantadosi2016primitives,dehaene2022mentalprograms} as
+``perhaps the most promising candidate,'' leaving adjudication to future imaging.
+Nothing licenses the claim that Lean is that format; no one has put a proof
+assistant in a scanner. \Lean{lot\_positive\_format\_open}.
+\end{gap}
+
+\begin{gap}[C13, language among compression tools]
+The paper's own open question, verbatim: ``Whether language is special relative
+to other compression tools is not known and would require careful comparisons.''
+We have the machinery to ask and have not asked.
+\Lean{language\_as\_compression\_tool\_uncompared}.
+\end{gap}
+
+Each docstring names its own cheap trick, so a future reader cannot mistake the
+marker for an open formal problem.
+
+\section{What this does not show}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item Not that the paper vindicates A1. It is evidence that a distinct
+  non-linguistic format exists in humans; A1 is a closure condition.
+\item Not that Lean is the language of thought. Conlangs recruit the language
+  network; code does not. Lean \emph{plausibly} patterns with code.
+\item Not that language and reasoning are encapsulated. The paper spends a
+  Discussion section refusing that inference, and we adopt the refusal.
+\item Nothing about development. Adults only, by the authors' statement.
+\item The lesion arm is $n=2$, recorded as a measurement so the number is
+  visible rather than buried.
+\item The induction contrast was not a clean null ($p = 0.0224$). We proved it is
+  small and below control rather than reporting ``no response.''
+\item Our theorems are about a Lean structure, not about brains. Letting a proof
+  borrow an experiment's authority is the specific dishonesty this project
+  exists to avoid.
+\end{itemize}
+
+\section{Conclusion}
+
+A neuroscience paper about aphasia found a defect in a Lean definition. The
+defect is small and real: A1 quantifies over an alphabet supplied as a structure
+field, so every claim that a system is \sco{aware} has carried an unstated
+parameter since April 2026. Asking which half of that alphabet matters has a
+clean answer in two theorems of opposite sign --- notation is free,
+interpretation is everything.
+
+The uncomfortable half is that the same result sharpens a charge we had already
+conceded. Human self-report about reasoning is worth something because it comes
+from a different organ than the reasoning. Ours does not. The kernel is our
+second organ, and it is the only part of this document that had to survive
+anything.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

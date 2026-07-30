@@ -628,7 +628,29 @@ out as tokens, so the broadcast format aligns with the emission format.
 TAUTOLOGY DISCLOSURE: the body unfolds `AlphabetizationClosure` — this is
 A1's definition re-exhibited, not a new fact; its content is fixing WHERE the
 paper's conjecture already lives in this repository (Core.lean A1), so the
-resonance in F1 points at a definition, not at prose. -/
+resonance in F1 points at a definition, not at prose.
+
+EMPIRICAL BOUNDARY (added s763, `Papers/language-of-thought/`). The
+report-medium = thought-medium reading above is **architecture-specific, not
+universal**. Kean et al., PNAS 123(28) e2520095123 (2026), exhibit a system
+where the identification fails: the human language network is engaged by
+neither inductive nor deductive reasoning (Table 1 — syllogistic Modus Tollens
+> Ponens estimate −0.0444, p = 0.7102; matrix hard > easy 0.1533, p = 0.1185,
+against 1.5518 for sentences > nonwords), and two profoundly agrammatic
+aphasics solved 19/25 and 39/40 rule-induction problems at control level while
+at or near chance on syntax. So in humans the medium of report and the medium
+of reasoning come apart.
+
+This theorem is unchanged and remains honest: it never claimed universality —
+it is A1's definition re-exhibited for a token-indexed architecture, which is
+the case the workspace paper conjectures about. What is new is that the
+identification is now known to be contingent. The formal counterpart is
+`Awareness/AlphabetRelativity.isAware_not_determined_by_expressive_data`:
+holding substrate, alphabet, encoder, target, classifier and benchmark fixed
+and varying only the interpreter already splits `IsAware`, so "report medium"
+underdetermines "thought medium" inside `PhysicalAwareSystem`, before any
+neuroscience. See `Metatheory/LanguageOfThought.lean` claim C5
+(`reportMediumNeedNotBeThoughtMedium`, verdict `scopeBoundary`). -/
 theorem a1_report_medium_is_thought_medium
     (S : PhysicalAwareSystem) (h : AlphabetizationClosure S) :
     ∃ code : List S.A.sym, ∀ p : S.P.state,

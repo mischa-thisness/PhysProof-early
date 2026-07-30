@@ -1,0 +1,52 @@
+<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A commuting square showing that A1 closure transfers in both directions along a faithful relabelling of the symbol alphabet">
+<!-- LAYOUT
+  square corners at (60,60),(418,60),(60,196),(418,196); vertical tau arrows; iff label at centre.
+-->
+  <style>
+    .box{fill:#FBF9F3;stroke:#3A3A3A;stroke-width:1.3}
+    .boxg{fill:#f0f6f1;stroke:#1F6E43;stroke-width:1.6}
+    .boxr{fill:#fbeceb;stroke:#B23A2B;stroke-width:1.6}
+    .boxa{fill:#f7f2e4;stroke:#8B6914;stroke-width:1.4}
+    .boxb{fill:#eef3f8;stroke:#2A5A8B;stroke-width:1.4}
+    .nm{font-family:'Inter',sans-serif;font-size:11.5px;fill:#1A1A1A}
+    .nmb{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;fill:#1A1A1A}
+    .sm{font-family:'Inter',sans-serif;font-size:9.5px;fill:#3A3A3A}
+    .dim{font-family:'Inter',sans-serif;font-size:9px;fill:#6A6A6A}
+    .mono{font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:#1A1A1A}
+    .monos{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:#3A3A3A}
+    .lgh{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.09em;fill:#6A6A6A}
+    .ar{stroke:#3A3A3A;stroke-width:1.2;fill:none}
+    .arg{stroke:#1F6E43;stroke-width:1.5;fill:none}
+    .rule{stroke:#D7D0BE;stroke-width:1}
+  </style>
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#3A3A3A" stroke-width="1.2"/></marker>
+    <marker id="ag" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#1F6E43" stroke-width="1.4"/></marker>
+  </defs>
+  <rect width="700" height="330" fill="#FBF9F3"/>
+  <text x="30" y="32" class="lgh">RELABELLING INVARIANCE — THE COMMUTING SQUARE</text>
+  <rect x="60" y="60" width="188" height="42" rx="3" class="box"/>
+  <text x="154" y="86" class="monos" text-anchor="middle">interp code (enc p)</text>
+  <rect x="418" y="60" width="150" height="42" rx="3" class="boxg"/>
+  <text x="493" y="86" class="monos" text-anchor="middle">f p</text>
+  <rect x="60" y="196" width="188" height="42" rx="3" class="box"/>
+  <text x="154" y="222" class="monos" text-anchor="middle">interp&#39; tc (t enc p)</text>
+  <rect x="418" y="196" width="150" height="42" rx="3" class="boxg"/>
+  <text x="493" y="222" class="monos" text-anchor="middle">t (f p)</text>
+  <line x1="248" y1="81" x2="412" y2="81" class="arg" marker-end="url(#ag)"/>
+  <text x="330" y="72" class="sm" text-anchor="middle">closure in alphabet A</text>
+  <line x1="248" y1="217" x2="412" y2="217" class="arg" marker-end="url(#ag)"/>
+  <text x="330" y="208" class="sm" text-anchor="middle">closure in alphabet B</text>
+  <line x1="154" y1="102" x2="154" y2="190" class="ar" marker-end="url(#a)"/>
+  <text x="146" y="150" class="mono" text-anchor="end">t</text>
+  <line x1="493" y1="102" x2="493" y2="190" class="ar" marker-end="url(#a)"/>
+  <text x="503" y="150" class="mono">t</text>
+  <text x="330" y="150" class="nmb" text-anchor="middle" fill="#1F6E43">if and only if</text>
+  <text x="330" y="168" class="dim" text-anchor="middle">both directions proved</text>
+  <line x1="30" y1="258" x2="670" y2="258" class="rule"/>
+  <text x="30" y="280" class="sm">Given a symbol map t with retraction r (r after t = identity), the pushforward system is A1-closed exactly when the original is.</text>
+  <text x="30" y="296" class="sm">The empirical counterpart: Esperanto, Klingon, Na&#39;vi, High Valyrian and Dothraki all recruit the same language network as</text>
+  <text x="30" y="312" class="sm">English. A change of notation is not a change of kind — which is why notation cannot be where the dissociation lives.</text>
+</svg>
