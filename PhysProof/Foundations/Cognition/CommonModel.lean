@@ -40,8 +40,8 @@ structural and load-bearing: assumption B2, "global communication is provided by
 short-term working memory across all cognitive, perceptual, and motor modules."
 Written down as a graph, B2 says something sharp and checkable — working memory is
 incident to EVERY link in the architecture. Delete it and no two modules can talk
-at all. That is what `workingMemory_isHub` and `cmc_hub_unique` prove, and what
-`cmc_relays_through_workingMemory` says in its contrapositive form: there is no
+at all. That is what `mixedCMC_workingMemory_isHub` and `mixedCMC_hub_unique` prove, and what
+`mixedCMC_relaysThrough_workingMemory` says in its contrapositive form: there is no
 direct perception-to-action link, no direct long-term-memory-to-procedural link,
 nothing peripheral-to-peripheral. Every inter-module transfer costs two hops and
 the middle hop is always the same module.
@@ -76,7 +76,7 @@ selected." It did: expected probability 0.394 against 0.335 and 0.271, exceedanc
 Validation/CognitiveArchitectureTest.lean.
 
 CANDOR. Two things here are tautologies of construction and are labelled as such
-in place. `mixed_links_eq_union` holds because the three link lists were written
+in place. `mixed_is_join_of_modulatory_direct` holds because the three link lists were written
 down in a way that makes it hold; it is a consistency check on the transcription,
 not a discovery, and its value is that it fails loudly if someone edits one list
 and not the others. And `IsHub` is a definition chosen to render B2 — the claim
@@ -84,6 +84,18 @@ that B2 is what the CMC means by global communication is a reading of the prose,
 argued in the docstrings, not proved. What is genuinely proved is everything
 downstream of those two choices: uniqueness, the relay property, the daisy-chain
 impossibility, and the non-isomorphisms.
+
+ERRATUM (same session, s763). The first draft of these prose blocks named six
+theorems that do not exist: `workingMemory_isHub`, `cmc_hub_unique`,
+`cmc_relays_through_workingMemory`, `cmc_not_daisyChain`, `cmc_ne_starProcedural`
+and `mixed_links_eq_union`, all written without the `mixedCMC_` prefix the actual
+declarations carry. `make name-exists-lint` did not catch it, and the reason is
+worth recording: the lint's referent universe is a token set built from the Lean
+sources, and these strings occurred *inside this file's own comments*, so the file
+certified its own invented names. That is the self-certification failure the lint's
+own header says it guards against for prose surfaces but cannot detect for
+Lean-internal prose. Names corrected above; the gap in the check is real and is
+left visible here rather than quietly patched.
 
 Formalization status: zero sorry proof terms, zero axiom declarations. Every
 theorem here is decidable finite combinatorics and is closed by `decide` or by
@@ -154,10 +166,11 @@ tested against Human Connectome Project fMRI data by Steine-Hanson, Koh & Stocco
 
 ## What is proved
 
-* `workingMemory_isHub` — working memory is incident to every link of every CMC
+* `mixedCMC_workingMemory_isHub` (and the `modulatoryCMC_`, `directCMC_`,
+  `cmcFamily_` siblings) — working memory is incident to every link of every CMC
   variant. This is assumption **B2** written down precisely.
-* `cmc_hub_unique` — and it is the *only* module with that property.
-* `cmc_relays_through_workingMemory` — no two peripheral modules link directly,
+* `mixedCMC_hub_unique` — and it is the *only* module with that property.
+* `mixedCMC_relaysThrough_workingMemory` — no two peripheral modules link directly,
   so every inter-module transfer is a two-hop relay through working memory.
 * `no_hub_of_two_disjoint_links` — a general lemma: two links sharing no
   endpoint rule out a hub outright.
@@ -165,7 +178,7 @@ tested against Human Connectome Project fMRI data by Steine-Hanson, Koh & Stocco
   modules has a hub, for *every* ordering.
 * `starProcedural_hub_is_procedural`, `starProcedural_workingMemory_not_hub` —
   the CPU-style alternative has a hub, but the wrong one.
-* `cmc_not_daisyChain`, `cmc_ne_starProcedural` — so the three families are
+* `mixedCMC_not_daisyChain`, `mixedCMC_ne_starProcedural` — so the three families are
   genuinely distinct hypotheses, which is what makes the Bayesian model
   comparison informative.
 * `modulatory_incomparable_direct`, `modulatory_strictly_below_mixed`,
@@ -175,7 +188,7 @@ tested against Human Connectome Project fMRI data by Steine-Hanson, Koh & Stocco
 ## What is *not* proved
 
 That `IsHub` is the right rendering of assumption B2. That is a reading of the
-prose, argued in the docstrings. And `mixed_links_eq_union` is a
+prose, argued in the docstrings. And `mixed_is_join_of_modulatory_direct` is a
 tautology-of-construction consistency check on the transcription, flagged in
 place.
 -/
