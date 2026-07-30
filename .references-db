@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T11:54:28.186368",
+  "generated": "2026-07-30T12:17:04.451698",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3840,6 +3840,14 @@
         "confidence": 80,
         "breaks": "The file formalizes 1D CA definitions plus the reversible=injective information-conservation theorem; computational universality is only cited (Wolfram, Toffoli), not proved here.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"22\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"34\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"46\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <rect x=\"58\" y=\"14\" width=\"12\" height=\"12\" stroke=\"var(--text2)\"/>\n  <line x1=\"28\" y1=\"26\" x2=\"40\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"40\" y1=\"26\" x2=\"40\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"52\" y1=\"26\" x2=\"40\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <rect x=\"34\" y=\"46\" width=\"12\" height=\"12\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <path d=\"M 62 50 C 73 45, 73 33, 62 28\" stroke=\"var(--green)\"/>\n  <line x1=\"62\" y1=\"28\" x2=\"58\" y2=\"32\" stroke=\"var(--green)\"/>\n  <line x1=\"62\" y1=\"28\" x2=\"66\" y2=\"32\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean": {
+      "plain": {
+        "text": "A building code for minds: the field's own architecture-description language\nhas a clause form for rules (\"assert THIS when THAT\"), but no one had ever\nwritten the **energy** rule in it. This file writes it twice over: any agent\nreading its own power meter at brain-like settings cannot erase bits faster\nthan a hard ceiling \u2014 and that ceiling is not our invention but a consequence\nof thermodynamics, proved; and any agent whose knob-space is bounded, read at\nany finite precision, holds only finitely many bits, also proved.\n\nclauses are entailed by physics before any inspector \u2014 violating them is not\nillegal but impossible; and \"knob-space\" hides the compactness hypothesis,\nwhich is a real mathematical condition, not just boundedness.",
+        "confidence": 82,
+        "breaks": "a building code is enforced by inspectors after the fact, while these",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"12\" width=\"60\" height=\"26\" rx=\"4\" stroke=\"var(--text2)\"/>\n  <text x=\"16\" y=\"23\" font-size=\"6.5\" fill=\"var(--text2)\" stroke=\"none\">assert  rate &lt; ceiling</text>\n  <text x=\"16\" y=\"33\" font-size=\"6.5\" fill=\"var(--text3)\" stroke=\"none\">when   meter reads 20W</text>\n  <path d=\"M40 42 L40 52\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M36 48 L40 53 L44 48\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"14\" y=\"64\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">entailed by kT ln2</text>\n  <text x=\"14\" y=\"74\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">not stipulated - proved</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/Cognition/AwarenessBridge.lean": {
@@ -19974,7 +19982,7 @@
   "stats": {
     "files_with_references": 250,
     "files_with_narratives": 311,
-    "files_with_plain": 352,
+    "files_with_plain": 353,
     "total_entries": 1175,
     "by_type": {
       "PAPER": 980,

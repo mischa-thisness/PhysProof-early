@@ -442,6 +442,7 @@ import PhysProof.Foundations.Cognition.CognitiveCycle
 import PhysProof.Foundations.Cognition.HolographicMemory
 import PhysProof.Foundations.Cognition.SuperTuring
 import PhysProof.Foundations.Cognition.AwarenessBridge
+import PhysProof.Foundations.Cognition.A2Constraint
 import PhysProof.Validation.CognitiveArchitectureTest
 import PhysProof.Foundations.Metatheory.CommonModelCompiled
 import PhysProof.Interactive.Explore
