@@ -1,0 +1,1422 @@
+\documentclass[11pt]{article}
+% The Common Model, Compiled — LaTeX twin of index.html.
+% The live dashboard serves index.html, not this PDF. Build: ./build.sh
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\conv}{\circledast}
+\newcommand{\cpc}{\mathrm{cap}}
+
+\title{\textbf{The Common Model, Compiled}\\[4pt]
+\large\itshape Twenty claims from the Common Model of Cognition Bulletin,
+sorted by what kind of thing each is}
+\author{Mischa \quad\textit{with co-authorship by} Claude Fable 5\\
+\small PhysProof: Physics, Computation, and Information --- Formalised}
+\date{Version 1.0 \quad 2026-07-29 \quad session 763}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2013 a room of cognitive architecture researchers discovered, to their own
+surprise, that they agreed. The consensus was written up as \emph{A Standard
+Model of the Mind} and later renamed the Common Model of Cognition; the three
+AAAI symposia that produced it are collected in the Common Model of Cognition
+Bulletin. We compile that corpus into Lean~4 and sort twenty of its claims into
+six registers: \textbf{9 proven in house $\cdot$ 4 corrected in house $\cdot$ 2
+empirically anchored $\cdot$ 1 not finitely testable $\cdot$ 3 permanent gaps
+$\cdot$ 1 open elsewhere} (\code{cmc\_claims\_audit}, closed by \code{decide}).
+\textbf{The headline is the asymmetry, and it is in none of the papers}: nine of
+nine \emph{architectural} claims became genuine theorems, while four of six
+\emph{quantitative} claims needed correcting. Working memory is proved the
+\emph{unique} hub of all three Common Model variants --- assumption B2, machine
+checked --- while procedural memory, the source of global \emph{control}, is
+proved not a hub, so control and communication are carried by different modules
+and the separation is decidable. No daisy chain on four or more distinct
+modules has a hub at \emph{any} ordering, via a general two-disjoint-links
+lemma, which matters because the neuroimaging paper's chain figure was not
+extractable. The holographic-memory side gives the circular-convolution algebra
+and the fan-effect cosine law $\cos = v_k/\sqrt{\sum v_i^2}$ with its uniform
+case $f^{-1/2}$ \emph{proved} where the source asserts it, and \emph{strictly}
+antitone --- so the 1974 fan effect is derived from orthogonality rather than
+fitted. Two results are not in the corpus at all. Composing the source's own
+equations 8 and 9 with the fan law makes the exponentials cancel exactly,
+giving retrieval time $F(f-1)$, \emph{linear} in fan, against ACT-R's fitted
+cube root; the four idealizations are hypotheses of the theorem and the
+finite-dimensional question is left open. And a parenthetical
+``(non-commutative circular convolution)'' offered without argument is proved
+\emph{necessary}: plain binding satisfies $(x\conv r)\conv y = (y\conv r)\conv
+x$, so no choice of vectors distinguishes $xRy$ from $yRx$. The four
+corrections were each settled by recomputing a printed number: Newell's band
+table is not a partition of the time axis under either reading; the consensus
+$\sim$50\,ms cycle lies in Newell's \emph{biological} decade, not his cognitive
+band; a 25\,mV thermal-voltage figure is $kT/e$ at 290\,K in an argument about
+310\,K; and one paper reports 0.620 in a figure and ``65\%'' in its text, where
+normalization determines that the figure is right. Read back against the four
+AWARENESS conditions, the corpus independently arrives at A1 four times, A3
+four times and A4 five times --- and at \textbf{A2 thermodynamic grounding
+zero} times, pricing cognition in seconds, item counts and vector dimensions
+but never in energy. We supply the missing arithmetic: a 20\,W brain at 310\,K
+cannot erase more than ${\approx}6.7\times10^{21}$ bits per second against
+${\approx}8.6\times10^{11}$ spikes per second, nine to ten orders of magnitude
+of headroom, so what limits cognition is the serial cycle rather than
+thermodynamics. Three permanent \code{sorry}s carry published admissions
+verbatim. This paper takes no position that any cognitive architecture is
+conscious.
+\end{abstract}
+
+\tableofcontents
+
+\section{The consensus that surprised the room}
+
+In 1973 Allen Newell told a symposium of experimental psychologists that they
+could not play twenty questions with nature and win. The complaint was that a
+field accumulating binary oppositions --- serial or parallel, single code or
+dual code --- would keep accumulating them without converging, because each
+experiment settles a dichotomy rather than constraining a mechanism. ``Half of
+me is half distressed and half confused,'' he wrote of the papers he was
+commenting on.
+
+Forty years later the field had acquired a second version of the same problem.
+Instead of twenty questions there were twenty \emph{architectures}, with credit
+accruing to brands rather than to mechanisms. The 2013 AAAI Fall Symposium on
+Integrated Cognition (Technical Report FS-13-03) ended with a summary
+presentation, and the room accepted it as a fair statement of what the field
+agreed on. Robert West's editorial introduction to the Bulletin records the
+reaction: ``the startling finding that the wide range of researchers in the
+room at the time agreed that it was an appropriate consensus about the current
+state of the field.''
+
+John Laird, Christian Lebiere and Paul Rosenbloom wrote that consensus down as
+\emph{A Standard Model of the Mind} (AI Magazine 38(4), 2017), a table of
+twenty-three numbered architectural assumptions in four groups: A structure and
+processing, B memory and content, C learning, D perception and motor. A 2017
+AAAI symposium (FS-17-05) was convened on the write-up itself, and a 2018
+AAAI/BICA symposium refined it under the name the model now carries, the
+\emph{Common Model of Cognition}. West proposed and edited a journal to collect
+all three symposia --- the Common Model of Cognition Bulletin, hosted on
+Carleton University's OJS instance --- and the proposal was reviewed by Laird,
+Lebiere and Rosenbloom. Volume~1, numbers 1 through 3 (2020) are those three
+issues.
+
+That corpus is an unusual object. It is not a research programme's output but
+its self-description, produced by people who know they are describing rather
+than discovering, and it contains both the consensus and the sharpest available
+attacks on it. Formalizing it is therefore not a matter of turning results into
+theorems. It is a matter of asking, claim by claim, what kind of thing each
+claim is.
+
+\section{Method: the register sort}
+
+We compile twenty claims and sort each into one of six verdicts
+(\code{PhysProof/Foundations/Metatheory/CommonModelCompiled.lean}).
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Verdict & Meaning & Count\\
+\midrule
+\code{provenInHouse} & a genuine theorem in \code{Foundations/Cognition/} & 9\\
+\code{correctedInHouse} & the claim as printed is wrong; the correction is a theorem & 4\\
+\code{empiricallyAnchored} & a \code{Measurement} with a source. Evidence, not proof & 2\\
+\code{notFinitelyTestable} & proved to admit no finite empirical test & 1\\
+\code{permanentGap} & a permanent \code{sorry} in \code{Cognition/AwarenessBridge.lean} & 3\\
+\code{openElsewhere} & the same gap is already open in \code{Metatheory/HonestGaps.lean} & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The classifier is a tautology of construction.}
+This must be said plainly, and it is said in the module itself.
+\code{classifyCMCClaim} is \emph{defined} to return these verdicts, so the
+twenty \code{rfl}-exhibits carry no surprise whatever, and
+\code{cmc\_claims\_audit} is arithmetic over a hand-written table. A reader who
+stops at the green \code{theorem} keyword will over-read the module exactly as
+heartbeat 85 warns. The same disclosure appears in \code{RevElephantTaxonomy}
+(\emph{The In-Verse Elephant, Compiled}), in \code{ChiangTest} (\emph{The
+Deepfake Medium, Compiled}) and in \code{TaoICM} (\emph{Proof Indigestion,
+Compiled}); this paper inherits the discipline rather than reinventing it.
+
+The content is three things. First, the per-claim docstring citations, which
+say where each claim is made and in whose words. Second, the nine
+\code{provenInHouse} claims restated as typechecking \code{example}s against
+real theorems in \code{Foundations/Cognition/} --- unlike the exhibits, these
+cannot be satisfied by editing a classifier, and weakening any of the cited
+theorems breaks the file. Third, the four corrections, each of which is an
+arithmetic statement about a number some paper printed.
+
+A second honest note about method. The corpus is a set of symposium
+contributions, several of which are \emph{attacks} on the consensus rather than
+statements of it. Bello and Bringsjord's paper is titled ``Two Problems
+Afflicting the Search for a Standard Model of the Mind''; Stewart and
+Eliasmith's is ``Continuous and Parallel: Challenges for a Standard Model of
+the Mind.'' Saying ``the corpus claims $X$'' is therefore always shorthand for
+``some paper in the corpus claims $X$,'' and the appendix records which.
+
+\section{What survived: the architecture}
+
+Nine claims are about structure --- who is connected to whom, what algebra the
+representations obey, what follows from an architecture's own shape. All nine
+became theorems.
+
+\subsection{Working memory is the unique hub}
+
+Of the twenty-three consensus assumptions, most are qualitative. One is
+structural and load-bearing. Assumption \textbf{B2} reads: ``Global
+communication is provided by a short-term working memory across all cognitive,
+perceptual, and motor modules.''
+
+Written down as a graph, B2 says something sharp. An architecture is a list of
+directed links between five modules --- perception, working memory, procedural
+memory, declarative long-term memory, action --- plus a list of
+\emph{modulations}, which gate a link's strength without carrying content along
+it. The distinction is the one Dynamic Causal Modeling draws, and it is what the
+three Common Model variants disagree about.
+
+\begin{definition}[\code{IsHub}, of \code{Architecture}]
+A module $c$ is a \emph{hub} when every link is incident to it:
+$\forall e \in A.\code{links},\ e_1 = c \vee e_2 = c$.
+\end{definition}
+
+This is stronger than being a cut vertex. Deleting a cut vertex disconnects the
+graph; deleting a hub leaves the graph with no links whatsoever.
+
+\begin{theorem}[B2, machine checked]
+Working memory is a hub of all three Common Model variants
+(\code{modulatoryCMC\_workingMemory\_isHub},
+\code{directCMC\_workingMemory\_isHub},
+\code{mixedCMC\_workingMemory\_isHub}, omnibus
+\code{cmcFamily\_workingMemory\_isHub}), and it is the \emph{only} module with
+that property in each (\code{mixedCMC\_hub\_unique},
+\code{modulatoryCMC\_hub\_unique}, \code{directCMC\_hub\_unique}).
+\end{theorem}
+
+Uniqueness is what gives B2 its force. B2 does not merely say working memory is
+well connected. It says working memory is the only module through which global
+communication is possible.
+
+\begin{theorem}[Control and communication come apart,
+\code{mixedCMC\_proceduralMemory\_not\_hub}]
+Procedural memory is \emph{not} a hub, despite assumption B3 making it the
+source of global control. The witness is the link
+$\text{perception} \to \text{workingMemory}$, which bypasses it.
+\end{theorem}
+
+So the consensus assigns communication and control to different modules, and
+the assignment is decidable rather than a matter of emphasis. The contrapositive
+of hubness is the relay property (\code{RelaysThrough}, equivalent
+by \code{Architecture.isHub\_iff\_relaysThrough}): no two peripheral modules
+are directly linked --- no perception-to-action link, no
+long-term-memory-to-procedural link, nothing that bypasses the global buffer
+(\code{mixedCMC\_relaysThrough\_workingMemory}).
+
+The sharper form is worth stating, because it is stronger than ``two-hop
+relay'' suggests. One does not need to know where information is headed:
+\code{mixedCMC\_peripheral\_out\_is\_workingMemory} says that if a module other
+than working memory emits at all, the single available target is working memory,
+and \code{mixedCMC\_peripheral\_in\_is\_workingMemory} is the dual. The
+two-hop statement (\code{mixedCMC\_two\_step\_relay}) then follows from the
+first hop alone, and the module records that its second hypothesis is
+consequently redundant --- the compiler flagged the unused binder on the first
+draft and the finding is kept rather than hidden.
+
+\paragraph{What is not proved.} That \code{IsHub} is the right rendering of
+B2. That is a \emph{reading} of English prose, argued in the docstrings and not
+provable. Everything downstream of the reading is proved.
+
+\subsection{The alternatives are genuinely different hypotheses}
+
+Steine-Hanson, Koh and Stocco tested the Common Model against alternatives on
+206 Human Connectome Project participants using Dynamic Causal Modeling. A
+model comparison is informative only if the models are different hypotheses
+rather than reparametrizations. They are, and the separating invariant is
+exactly hubness.
+
+The \textbf{Star Procedural} alternative places procedural memory at the centre
+``with all modules talking only to Procedural Memory,'' which the authors note
+follows a classic computer architecture and ``is an almost-exact DCM
+implementation of ACT-R.''
+
+\begin{theorem}[The wrong hub]
+Procedural memory is the hub of the Star Procedural model
+(\code{starProcedural\_hub\_is\_procedural}) and working memory is not
+(\code{starProcedural\_workingMemory\_not\_hub}); hence the two link sets
+differ (\code{mixedCMC\_ne\_starProcedural}).
+\end{theorem}
+
+The \textbf{Hierarchical} alternative ``treats the flow of information in the
+brain as a daisy chain between modules, with bidirectional feedforward and
+feedback connections between consecutive modules.'' Excluding it needs a lemma
+about graphs, not about cognition.
+
+\begin{theorem}[Two disjoint links rule out a hub,
+\code{no\_hub\_of\_two\_disjoint\_links}]
+If $(a,b)$ and $(c,d)$ are both links and share no endpoint, then no module is a
+hub. A hub must be an endpoint of each, and they have none in common.
+\end{theorem}
+
+\begin{theorem}[No daisy chain has a hub, at any ordering,
+\code{daisyChain\_no\_hub}]
+For any ordering $a::b::c::d::\mathit{rest}$ whose first two entries are
+distinct from its next two, no module is a hub of the daisy chain on that
+ordering. Hence \code{mixedCMC\_not\_daisyChain}.
+\end{theorem}
+
+\paragraph{Why the generality is not gratuitous.} The Procedia paper defers the
+chain's order to its Figure~2, and the text layer we could extract does not
+determine it. Rather than guess an ordering and prove something about the
+guess, \code{daisyChainLinks} is a generator and the theorem quantifies over
+every ordering, so the illegible figure cannot affect the result. Any ordering
+of five distinct modules satisfies the hypothesis. This is a case where an
+obstacle in the sources made the theorem stronger; it would have been easier
+and worse to transcribe one chain.
+
+The three Common Model variants form a strict lattice rather than a chain. The
+Modulatory variant has procedural memory gating the inbound links to working
+memory and no direct projection; the Direct variant has the projection and no
+gating; the Mixed variant has both. \code{modulatory\_incomparable\_direct}
+proves the two middle variants incomparable --- Direct has a projection
+Modulatory lacks, Modulatory has a gating Direct lacks --- so the family is a
+genuine three-way hypothesis, and
+\code{modulatory\_strictly\_below\_mixed} and
+\code{direct\_strictly\_below\_mixed} exhibit the witnesses making Mixed
+strictly richer. That is precisely why Bayesian model selection penalizes
+Mixed, and why the authors write that it ``needs to significantly outperform
+both other variants in terms of fit to be selected.''
+\code{b2\_partitions\_the\_hypotheses} is the omnibus: hubness at working
+memory is exactly the property separating the Common Model family from the
+rest.
+
+One consistency check in this group is a tautology of construction and is
+labelled as one in place. \code{mixed\_is\_join\_of\_modulatory\_direct} holds
+because the three link lists were transcribed in a way that makes it hold. Its
+value is that it breaks loudly if one list is later edited without the others.
+
+\subsection{Holographic memory: the algebra, and the fan effect derived}
+
+ACT-R stores declarative knowledge as chunks with base-level activations that
+decay as a power function of time since last use. Kelly and Reitter propose
+replacing the store entirely. In Holographic Declarative Memory there are no
+chunks --- only vectors, one per value, with associations bound into them by
+circular convolution. A memory vector is, in their phrase, ``the sum of all
+questions to which that value is the answer.''
+
+\begin{definition}[\code{circConv}]
+$(f \conv g)\,i = \sum_j f(j)\,g(i-j)$ on $\code{ZMod}\ n \to \mathbb{R}$,
+Plate's binding operation. Indexing by $\mathbb{Z}/n$ rather than
+$\code{Fin}\ n$ makes the wraparound the additive group structure, which is
+what the identities actually use.
+\end{definition}
+
+\begin{theorem}[The binding algebra]
+Binding is commutative (\code{circConv\_comm}), associative
+(\code{circConv\_assoc}), additive in each argument
+(\code{circConv\_add\_right}, \code{circConv\_add\_left}), compatible with
+scaling (\code{circConv\_smul\_right}), has the Kronecker delta at the origin
+as unit (\code{circConv\_delta\_left}), and annihilates zero
+(\code{circConv\_zero\_right}).
+\end{theorem}
+
+These five facts license the algebraic manipulations Holographic Declarative
+Memory performs on cue vectors; the nested permutation-and-convolve
+constructions of the source's equations 2 and 3 assume them silently. Plate
+proved them in 1995. Per the in-house construction charter they are reproved
+here in a kernel rather than cited.
+
+The fan effect (Anderson 1974) is that people are slower to judge a word
+appearing in more study pairs. Kelly, Kwok and West explain it geometrically:
+the memory vector for a word with fan $f$ is the sum of $f$ cue vectors drawn
+at random and therefore ``orthogonal in expectation,'' so it sits at equal
+angle to all of them and the angle grows with $f$. The source states the law
+and offers two numeric instances --- fan 2 gives $45^\circ$ and cosine 0.71,
+fan 3 gives $55^\circ$ and cosine 0.58. It offers no proof.
+
+\begin{theorem}[The cue-cosine law, \code{fan\_cosine\_law}]
+For an orthonormal cue family $q$ and weights $v$,
+\[
+\code{cueCosine}\bigl(\code{memoryVector}\ v\ q,\ q_k\bigr)
+= \frac{v_k}{\sqrt{\sum_i v_i^2}}.
+\]
+This is the source's equation 11. The one hypothesis is the source's own
+idealization, perfect orthogonality.
+\end{theorem}
+
+\begin{theorem}[The uniform case, \code{fan\_cosine\_uniform}]
+With all cues weighted equally the sum of squares is $f$ and the law collapses
+to $1/\sqrt{f}$ --- the paper's $f^{-1/2}$.
+\end{theorem}
+
+\begin{theorem}[The fan effect, \code{fan\_cosine\_strictAnti}]
+$1/\sqrt{g} < 1/\sqrt{f}$ whenever $0 < f < g$. The cue cosine is
+\emph{strictly} decreasing in the fan.
+\end{theorem}
+
+Strictness is the content. What the source is really claiming is not a formula
+but a monotonicity, and the monotonicity is what the 1974 experiment measured.
+Anderson and Reder had to set association strengths by hand to reproduce the
+effect; Holographic Declarative Memory learns them; and under idealization the
+effect is neither learned nor fitted but forced by orthogonality. Supporting
+steps are \code{inner\_memoryVector\_cue}, \code{norm\_memoryVector\_sq} and
+\code{norm\_memoryVector}.
+
+A remark on hypotheses, because it cuts the other way from the usual habit.
+\code{fan\_cosine\_law} carries \emph{no} positivity hypothesis. An early draft
+had one and the compiler reported it unused: in the degenerate case where every
+weight vanishes, Lean's total division sends both sides to zero and the identity
+holds --- truly, but uninformatively, since the cosine of the zero vector is not
+a meaningful similarity. The theorem does not need the hypothesis and so does
+not claim it, and the docstring tells a reader wanting the non-degenerate
+reading to add it.
+
+\subsection{The 20\,Hz ceiling}
+
+Newell's \emph{Unified Theories of Cognition} organizes cognition by duration:
+twelve levels an order of magnitude apart, in four bands of three. Biological
+(organelle, neuron, neural circuit; $10^{-4}$ to $10^{-2}$\,s), cognitive
+(deliberate act, simple operation, unit task; $10^{-1}$ to $10^{1}$\,s),
+rational (minutes to hours), social (days to months). The ladder is written
+down as \code{NewellLevel}, with \code{NewellLevel.exponent} giving each rung's
+decade and a band assignment sorting the twelve rungs into four groups. The two
+facts a reader would want to check are proved: the ladder is strictly increasing (\code{newellLadder\_strictMono}), each band
+spans exactly three levels (\code{newellBands\_span\_three}), and the span is
+eleven decades (\code{newellLadder\_spans\_eleven\_decades}).
+
+Three consensus assumptions sit next to each other in Table~1 without being
+multiplied together. \textbf{A3}: ``There is significant parallelism in
+architectural processing,'' across modules and within them. \textbf{A4}:
+``Behavior is driven by sequential action selection via a cognitive cycle that
+runs at ${\sim}50$\,ms per cycle in human cognition.'' \textbf{A5}: ``Complex
+behavior arises from a sequence of independent cognitive cycles that operate in
+their local context, without a separate architectural module for global
+optimization.''
+
+Read as a flow, that is a parallel supply feeding a serial selector. The
+mathematics of that shape was already in this library, built for an unrelated
+purpose --- \code{Foundations/ProofEconomy/Pipeline.lean} formalizes Terence
+Tao's argument about proof generation outrunning proof digestion --- and the
+same theorems apply without modification. \code{cmcNet} is the two-stage
+reading: modules at aggregate capacity, feeding action selection at
+\code{cognitiveCycleRate}.
+
+\begin{theorem}[The ceiling, \code{cmc\_throughput\_le\_cycleRate}]
+$\cpc(\code{cmcNet}\ m) \le 20$\,Hz for \emph{every} module capacity $m$,
+including capacities far above it.
+\end{theorem}
+
+\begin{theorem}[Parallelism does not evade it,
+\code{cmcParallel\_throughput\_le\_cycleRate}]
+With the four peripheral modules supplied as genuinely parallel stages whose
+capacities add --- A3(a) in the algebra --- and each arbitrarily fast, the rate
+of deliberate acts is still at most 20\,Hz.
+\end{theorem}
+
+\begin{theorem}[Flat at the bound, \code{cmc\_module\_speedup\_useless}]
+If module capacity already meets or exceeds the cycle rate, any further
+increase leaves throughput \emph{exactly} where it was; and
+\code{cmc\_capacity\_eq\_cycleRate} exhibits the capacity as the cycle rate
+rather than bounding it. \code{cmc\_amdahl\_ceiling} gives the best
+multiplicative gain available from module acceleration alone while the modules
+are binding: $\code{cycleRate}/m$, finite, approaching 1 as they catch up.
+\end{theorem}
+
+None of this needs neuroscience. It needs only that action selection is serial
+and that everything else feeds it, which is what A4 and A5 assert. Two smaller
+placement facts follow from the same arithmetic: a Newell deliberate act is two
+cognitive cycles (\code{deliberateAct\_is\_two\_cycles}) and a unit task is two
+hundred (\code{unitTask\_is\_two\_hundred\_cycles}), which is the budget A5's
+``sequence of independent cognitive cycles'' has to work with when it composes
+complex behaviour without a global optimizer.
+
+\paragraph{Candour on the modelling step, because it is the load-bearing one.}
+That the Common Model \emph{is} $\code{series}\ (\text{parallel modules})\
+(\text{cognitive cycle})$ is a reading of A3--A5, argued in the docstrings, not
+a theorem. The reading idealizes: no latency, no pipelining of more than one
+act per cycle, no partial acts, and a single aggregate capacity standing for
+what A3 calls parallelism at two different granularities. The theorems are
+about the network; their bearing on cognition is exactly as good as the reading.
+This is the same discipline as the hub-versus-B2 correspondence above --- the
+definition encodes the prose, and what is proved is what follows from the
+encoding.
+
+\subsection{Finite precision, finite information}
+
+The ninth architectural claim comes from the corpus's most hostile paper and is
+treated in \S9, where it does its real work.
+
+\section{A result not in the corpus: retrieval time is linear in fan}
+
+Kelly and Reitter supply two conversions so that Holographic Declarative Memory
+and ACT-R's declarative memory can be compared on one axis. Equation 8 turns a
+cosine into an activation, $A = \ln\bigl(C^2/(1-C^2)\bigr)$
+(\code{activationOfCosine}); equation 9 turns an activation into a latency,
+$\mathit{RT} = F e^{-A}$ (\code{retrievalTime}). Compose them with the uniform
+fan law and something falls out that the paper does not state.
+
+With $C = f^{-1/2}$ one has $C^2 = 1/f$ (\code{fan\_cosine\_sq}), hence
+$C^2/(1-C^2) = 1/(f-1)$, hence $A = -\ln(f-1)$, hence
+$\mathit{RT} = F e^{\ln(f-1)}$. The exponentials cancel exactly.
+
+\begin{theorem}[\code{hdm\_retrievalTime\_linear\_in\_fan}]
+$\code{retrievalTime}\ F\ \bigl(\code{activationOfCosine}\ (1/\sqrt{f})\bigr)
+= F\,(f-1)$ for $1 < f$.
+\end{theorem}
+
+Retrieval time is \emph{linear} in the fan. ACT-R's fitted law for the same
+task, which is equation 10 of the same paper, is
+$T = 0.233\,(f_{\text{person}} \cdot f_{\text{place}})^{1/3} + 0.845$
+(Anderson \& Reder 1999) --- a cube root. So two models proposed as substitutes
+for one another predict different functional forms for the very effect used to
+validate both, and the difference is not a parameter choice. That is a
+discriminating prediction, and discriminating predictions are rare in this
+literature.
+
+\paragraph{The four idealizations, stated because they are the theorem's
+hypotheses.} It would be easy to over-read this result, so the conditions are
+in the statement where a reader can see them rather than in a footnote.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Perfect orthogonality.} The real model draws cue vectors at
+random from a Gaussian with variance $1/n$, making them orthogonal
+\emph{in expectation} at dimension 256, not orthogonal.
+\item \textbf{Equal cue weights.} The uniform case, not the general equation 11.
+\item \textbf{Exact rather than partial matching.} The paper's fan simulation
+decomposes a probe into all its sub-questions and sums them.
+\item \textbf{No decay.} Which the fan simulation indeed sets: ``a latency of
+$F = 0.63$ and no decay.''
+\end{enumerate}
+
+Under those four conditions the law is exact. \emph{Whether the simulated model
+at finite dimension with partial matching shows a linear or a cube-root profile
+is an empirical question this does not settle.} The published correlations are
+recorded without adjudication in
+\code{PhysProof/Validation/CognitiveArchitectureTest.lean}: $r = 0.91$ for
+Holographic Declarative Memory on the fan task, $r = 0.95$ for the fitted ACT-R
+law. A simulation at dimension 256 with partial matching is the obvious next
+experiment and this paper does not run it. The claim here is narrower and, we
+think, still worth having: the two models' \emph{idealized} predictions have
+different shapes, so a sufficiently precise fan experiment is in principle
+decisive between them, which nobody in the corpus notices because nobody
+composes the two equations.
+
+\section{A necessity result: commutativity conflates roles}
+
+Arora, West, Brook and Kelly encode a relation $x R y$ as a triple product of
+subject, relation and object vectors, and write the binding operation as
+``(non-commutative circular convolution)'' --- a parenthetical, with no argument
+for why the qualifier is needed. It is needed, and the reason is two lines from
+the algebra of \S3.3.
+
+\begin{theorem}[Roles collapse, \code{circConv\_conflates\_roles}]
+$(x \conv r) \conv y = (y \conv r) \conv x$ for all $x, r, y$.
+\end{theorem}
+
+The proof is five rewrites: commute, reassociate, commute the inner pair,
+reassociate back, commute. Both expressions are products of the same three
+factors under a commutative associative operation, so they are equal.
+
+\begin{theorem}[The twist is necessary, not stylistic,
+\code{circConv\_no\_roleSensitive\_pair}]
+There is \emph{no} triple of vectors whatsoever for which plain circular
+convolution distinguishes $x R y$ from $y R x$.
+\end{theorem}
+
+That is the strong form: not that the encoding is usually ambiguous, but that
+no choice of vectors rescues it. A role-sensitive vector-symbolic encoding must
+therefore break commutativity --- by Plate's 1995 permutation twist, or by the
+slot permutations $P_{\text{slot}}$ that Holographic Declarative Memory applies
+before convolving. This is also the algebraic reason Kelly and Reitter's
+equation 2 needs permutations at all: the convolution itself cannot record which
+side a value came from.
+
+Two honest limits. This module builds the plain operation and proves the
+obstruction; it does not construct the twist, so nothing here certifies that
+any particular non-commutative variant works. And neither paper states the
+result --- it is what putting the algebra next to the parenthetical yields. The
+authors were right; the parenthetical was doing essential work; and now there is
+a proof that it must.
+
+\section{What did not survive: four corrections, all arithmetic}
+
+Six claims in the sample are quantitative. Four needed correcting. Every one of
+the four was settled by recomputing a number the authors printed --- no new
+mathematics, no unpublished data, no access a reader lacks.
+
+\subsection{Newell's band table is not a partition, under either reading}
+
+The twelve-level ladder of \S3.4 is a \emph{regularization}: consecutive powers
+of ten, contiguous by construction. Newell also states the bands in ordinary
+units --- minutes, hours, days, months, years --- and those intervals do not
+tile the axis.
+
+\begin{theorem}[The point reading leaves gaps,
+\code{newell\_verbalBands\_not\_contiguous}]
+Three robust holes, each exhibited as the ratio between the top of one band and
+the bottom of the next: unit task to minutes is $60/10 = 6\times$; hours to days
+is $86400/3600 = 24\times$; months to years is
+$1 < 31556952/2592000 < 13$, about $12.17\times$.
+\end{theorem}
+
+Roughly four and a quarter decades of the seventeen-and-a-half-decade span are
+unassigned. That aggregate is arithmetic in the docstring rather than in the
+theorem, which exhibits the three ratios. The hours-to-days gap is the largest
+and least escapable: nothing in Newell's scheme names the scale of a working
+afternoon.
+
+\begin{theorem}[The bin reading overlaps, \code{newell\_bins\_not\_disjoint}]
+Read each rung as the decade beneath it and the unit-task bin is $[10, 100)$
+seconds, while the rational band begins at one minute. They overlap on
+$[60, 100)$: $60 \in [10,100)$ and $60 \in [60, 3600]$.
+\end{theorem}
+
+So the point reading leaves gaps and the bin reading produces overlaps. Under
+\emph{neither} reading is the table a partition. That is the honest status of
+the most-cited organizing diagram in this literature.
+
+This is the precise formal content of Charles Jackson's complaint in
+\emph{Thoughts on bands of action}, which he makes qualitatively and never
+quantifies. Two further recomputations belong to the same paper and are
+recorded, though they are not among the four registered corrections. Jackson
+argues that social action reaches down to about two seconds --- a glance, a
+turn-taking cue --- against Newell's floor of ten minutes, a revision by a
+factor of exactly 300; and his floor lands \emph{inside} Newell's cognitive
+interval $[0.1, 10]$, so on his own revision the social and cognitive bands
+overlap, a second and substantive failure of disjointness
+(\code{jackson\_social\_floor\_overlaps\_cognitive}). Separately, he bounds a
+human lifespan below twelve decades, and Jeanne Calment lived 122 years and 164
+days; the bound is violated and his argument is unaffected, since a millennium
+still exceeds any lifespan by more than eight
+(\code{jackson\_lifespan\_bound\_violated}).
+
+\subsection{The consensus cycle is not in Newell's cognitive band}
+
+Assumption A4 puts the cognitive cycle at ${\sim}50$\,ms and identifies it with
+\emph{deliberate action selection} --- which is the name of Newell's 100\,ms
+rung. Recorded as a rational, \code{cognitiveCyclePeriod} $= 1/20$\,s, the
+placement is decidable arithmetic.
+
+\begin{theorem}[\code{cognitiveCycle\_in\_biological\_decade}]
+$1/20 \notin [0.1, 10]$ and $1/20 \in [0.01, 0.1)$.
+\end{theorem}
+
+Newell's cognitive band, read as an interval of durations, is $[0.1, 10]$
+seconds. Fifty milliseconds is not in it. Read the rungs as decade bins instead
+and 50\,ms lands in the neural-circuit bin --- the top rung of the
+\emph{biological} band. So the number the Common Model attaches to its central
+control loop sits, on either reading, below the band Newell reserved for
+cognition, and it is a factor of two faster than the rung whose name assumption
+A4 borrows. Neither the 2017 consensus nor the Bulletin papers that cite
+Newell's bands remark on this.
+
+An earlier draft of the module described 50\,ms as lying ``in the gap'' without
+qualification. That is true only on the point reading, where 50\,ms is five
+times the neural circuit and half the deliberate act
+(\code{cognitiveCycle\_between\_circuit\_and\_act}) --- which is also the
+arithmetic content of Redd and Younger's prose claim in the same volume that
+``the deliberate act level is one to two levels above the neuron and neural
+circuit levels,'' and so a genuine cross-paper consistency check. The
+correction is recorded in place rather than silently applied.
+
+\subsection{25\,mV is a room-temperature figure}
+
+Redd and Younger's super-Turing argument leans on thermal noise and quotes
+``the thermal voltage noise of 25\,mV'' as sufficient. Both constants involved
+are exact by the 2019 SI redefinition, so $kT/e$ reduces to the exact rational
+$1380649\,T / 16021766340$ volts per kelvin (\code{thermalVoltage}) and the
+brackets below are exact statements about exact numbers.
+
+\begin{theorem}[\code{thermal\_voltage\_is\_290K\_not\_310K}]
+$0.02498 < \code{thermalVoltage}\ 290 < 0.02500$ and
+$0.02670 < \code{thermalVoltage}\ 310 < 0.02672$.
+\end{theorem}
+
+$kT/e$ is 25.0\,mV at 290\,K and 26.7\,mV at 310\,K. Their argument concerns
+neurons, which operate at about body temperature, so the printed figure
+understates the available thermal noise by 6.9\%. This does not damage their
+claim --- more noise supports a stochastic-activation argument, not less --- but
+the number as printed belongs to a cool room. It is recorded because the
+project's practice is to recompute the constants it depends on rather than
+repeat them.
+
+\subsection{Normalization determines which of two published numbers is right}
+
+Steine-Hanson, Koh and Stocco report the winning connectivity model's expected
+posterior as 0.620 in Figure~3 and as ``an expected fit probability of 65\%'' in
+the Discussion. The other two bars are 0.300 and 0.080. A Bayesian
+model-selection posterior over a fixed model set is a probability distribution,
+so it must sum to one.
+
+\begin{theorem}[\code{bms\_posteriors\_normalize}]
+All three reported posterior vectors sum to exactly one:
+$0.271 + 0.335 + 0.394 = 1$ (within-family expected),
+$0.033 + 0.196 + 0.771 = 1$ (within-family exceedance),
+$0.620 + 0.300 + 0.080 = 1$ (against the alternatives).
+\end{theorem}
+
+\begin{theorem}[\code{bms\_normalization\_refutes\_text\_value}]
+$0.620 + 0.300 + 0.080 = 1$ and $0.65 + 0.300 + 0.080 \ne 1$.
+\end{theorem}
+
+With 0.620 the column sums to exactly 1; with 0.65 it sums to 1.03, which no
+posterior can do. \textbf{So the figure is right and the text is an error}, and
+the constraint that settles it was always present. Reading the paper does not
+force anyone to apply it.
+
+Two things make this more than a typographical note. First, that all three
+vectors normalize \emph{exactly} at the printed precision is itself evidence
+that the figures were transcribed correctly --- three independent
+three-component sums landing on 1 is not what careless transcription produces,
+which is why the single non-normalizing value stands out as the outlier rather
+than as a symptom. Second, this is the smallest possible illustration of why
+numbers belong in a kernel. Nobody had cause to check.
+
+\section{The headline: structure survived, arithmetic did not}
+
+\begin{theorem}[\code{architecture\_survives\_arithmetic\_does\_not}]
+All nine claims in \code{architecturalClaims} classify as
+\code{provenInHouse}; four of the six in \code{quantitativeClaims} classify as
+\code{correctedInHouse}. The two lists are disjoint
+(\code{architectural\_and\_quantitative\_are\_disjoint}).
+\end{theorem}
+
+Nine for nine on structure. Two for six on arithmetic.
+
+\textbf{This inverts what a formalizer expects.} One goes into a consensus
+document assuming the qualitative prose will dissolve --- that ``global
+communication is provided by a short-term working memory'' will turn out to
+mean nothing checkable --- and assuming the numbers will survive, because
+numbers are already formal. The opposite happened. The prose was load-bearing
+and translated into decidable finite combinatorics with content in it. The
+digits were the soft part.
+
+There is a plausible mechanism, offered as a conjecture rather than a finding.
+Structural claims in this literature are the object of sustained argument:
+whether procedural memory modulates or projects was worth a symposium and a
+neuroimaging study. Numbers arrive as inherited furniture --- Newell's bands are
+cited as an organizing diagram, not as a claim under test; 25\,mV is quoted from
+a textbook; ${\sim}50$\,ms is a consensus round figure with no error bar
+attached, and the module recording it as a \code{Measurement} says so in its
+docstring and sets the uncertainty field to zero with the disclosure attached.
+Nobody defends inherited furniture, so nobody checks it.
+
+\paragraph{The honest caution, which is substantial.} Twenty claims chosen by
+one reader from eleven papers is a \emph{sample}, not a census. Worse for the
+generalization: claims were included in the sample partly \emph{because} they
+looked formalizable, which is a selection effect pointing in an unknown
+direction. A structural claim that resisted formalization would have been less
+likely to make the list, and so would a numerical claim with nothing to
+recompute. The asymmetry is established about \emph{these twenty}. Establishing
+it about the corpus would need a pre-registered selection rule --- take every
+numeral in the three issues, say, and every assumption in Table~1 --- and this
+paper does not have one. We report the asymmetry because it is striking and
+because the twenty claims are individually checkable, not because the sample
+supports an inference about the field.
+
+\section{One claim in a register of its own: not finitely testable}
+
+Two physicists at Missouri State argued to the 2017 symposium that the
+mathematical foundation of the Common Model is the wrong one. Brain modellers
+take the Universal Turing Machine as their reference class; Turing himself did
+not, and Newell recorded a specific discomfort with it --- that the machine has a
+countable state space while his functional analysis suggested something richer.
+
+Redd and Younger's alternative comes from Siegelmann's analysis of Analog
+Recurrent Neural Networks. Constrain the synaptic weights (integer, rational,
+real) and the activations (deterministic, stochastic) and a two-by-three table
+of computing powers results, transcribed here as \code{computingPower}. Integer
+weights give the power of finite automata. Rational weights with deterministic
+activations give exactly the Universal Turing Machine
+(\code{rational\_deterministic\_is\_UTM}) --- the reference class the proposal
+calls too weak. Real weights give P/poly, super-Turing but physically
+unrealizable on their argument, because charge is quantized and a weight is a
+ratio of ion counts (\code{real\_superTuring\_but\_unrealizable}). Stochasticity
+alone buys nothing: integer weights stay regular however noisy the activations
+(\code{stochasticity\_alone\_insufficient}). The remaining cell is the
+interesting one: rational weights with stochastic activations gives BPP/log$^*$,
+super-Turing \emph{and} physically realizable --- quantized ion transfer
+supplies the rational weights, thermal noise the stochastic activations.
+\code{superTuringRealizable\_unique} confirms by exhaustion over the six cells
+that exactly one is both, and is flagged in place as a tautology of
+construction: the table was transcribed to say so, and the check exists to fail
+loudly if a column is edited inconsistently.
+
+The part worth having is the verification story, about which the paper is
+unusually candid. ``The only definitive `test' for super-Turing operation that
+we know is mimicking chaos,'' and immediately: ``one cannot prove that a system
+or device is chaotic; one can only determine whether it is consistent with chaos
+or not (Kaplan 1995) \dots\ one must take an infinite sequence to make sure the
+outputs never start repeating. A similar idea to this is that it takes an
+infinite number of outputs from a device to prove it is super-Turing (Costa
+2017).'' Both citations are personal communications. The claim is offered as an
+intuition.
+
+It is a theorem.
+
+\begin{definition}[\code{periodicExtension}]
+Given any output stream $s$ and any observation horizon $N$,
+$\code{periodicExtension}\ s\ N\ k = s(k \bmod (N+1))$ --- the stream that plays
+back the first $N+1$ values forever.
+\end{definition}
+
+The impostor agrees with the original everywhere the observer looked
+(\code{periodicExtension\_agrees}) and is purely periodic with period $N+1$
+(\code{periodicExtension\_periodic}), so no finite observation distinguishes an
+aperiodic device from a periodic one
+(\code{no\_finite\_observation\_separates}).
+
+\begin{theorem}[\code{no\_finite\_test\_certifies\_aperiodicity}]
+Let $\code{test}$ inspect only the first $N+1$ outputs and be \emph{sound} for
+aperiodicity, in the sense that whenever it fires the stream really is
+aperiodic. Then it never fires --- on any stream at all, aperiodic ones
+included.
+\end{theorem}
+
+The argument is the impostor. If the test fired on $s$ it would fire on
+$\code{periodicExtension}\ s\ N$, since the two agree on the whole horizon;
+soundness would then make that stream aperiodic, and it is periodic with period
+$N+1$. Soundness plus finiteness forces triviality. The corollary in the
+authors' own vocabulary is \code{consistent\_with\_is\_the\_strongest\_finite\_verdict}:
+the best a finite experiment can report is compatibility, never certification.
+
+Their own evidence is a 10{,}000-point time series from an optical device with a
+largest Lyapunov exponent of 1.083, against 9-bit and 18-bit digital recurrent
+networks that produced only 22 and 109 unique points and were ruled out. Ten
+thousand is a finite horizon, so their observation is consistent with a
+period-10{,}001 device --- which the module records as a regression example. Note
+the asymmetry: finiteness of the digital networks' output sets is exactly what
+\emph{ruled them out}, and no finite test can rule anything \emph{in} in the
+other direction.
+
+This changes the claim's \emph{status} without weakening it. The claim is not
+false and not open: it is not finitely testable, which is a third thing and
+deserves its own verdict. Because the admission is proved rather than admitted,
+it is not recorded as a permanent honest gap --- there is nothing left open about
+it. What remains genuinely open, and is not proved here, is the physical
+hypothesis: that biological synapses in fact implement rational weights via
+quantized ion transfer, and that thermal noise in fact supplies activations
+stochastic enough to reach BPP/log$^*$. Those are empirical claims about
+neurons. Nothing in this subtree asserts that the brain is super-Turing, or that
+it is not. And the limitation is one of finite observation, not of the authors'
+instruments --- a better oscilloscope does not help.
+
+\section{The AWARENESS audit, and where A2 is}
+
+The four AWARENESS conditions of \emph{The Participatory Proof} were written
+down in April 2026 without consulting the cognitive-architecture literature.
+A1 alphabetization closure: a system's own describer must be a term of the
+system's own language. A2 thermodynamic grounding: Landauer below Bekenstein at
+strictly positive temperature. A3 honest self-accounting. A4 empirical
+anchoring. Eleven Bulletin papers, from three symposia between 2013 and 2018,
+provide an external audit of whether those are the right four --- worth having
+precisely because none of these authors had heard of the predicate.
+
+\code{conditionArrivals} records the count of independent counterparts per
+condition: A1 four, A2 zero, A3 four, A4 five
+(\code{a2\_has\_no\_arrivals}, \code{a2\_is\_the\_novel\_condition}).
+
+\paragraph{A1 arrives four times, in four different vocabularies.} Arora, West,
+Brook and Kelly state it as a \emph{failure}: the Common Model's operations
+``are inexpressible in terms of those very systems.'' Bello and Bringsjord
+\emph{sharpen} it, arguing after Musholt (2013) that ``self-relation and
+self-representation are inequivalent'' --- which is exactly why A1 asks for the
+stronger of the two, and is a better argument for that choice than the AWARENESS
+paper itself gives. Kralik and eleven co-authors use the distinction to split
+five architectures: Clarion and MIDCA bolt on a separate metacognitive module,
+while FORR, Sigma and Soar ``recur on the base space.'' And Romero's CogArch-ADL
+satisfies closure by construction --- \code{Behaviour} is one of its base types,
+and ``an architecture can itself be a composite component in another
+architecture.''
+
+The sharpening is provable in the small.
+\code{selfRelated\_not\_selfRepresenting} exhibits a system every one of whose
+contents points at itself and none of which models it, so the weaker notion is
+strictly weaker and asking for self-\emph{representation} is a substantive
+choice. \code{selfRepresenting\_not\_selfRelated} exhibits the converse
+separation, which is slightly stronger than ``inequivalent'': the two notions
+are incomparable, not merely ordered. Both witnesses are exhibited rather than
+asserted.
+
+\paragraph{A3 arrives four times, once uncannily.} Larue and six co-authors
+write that ``the feeling of rightness \dots\ determines the length of
+processing.'' That is functionally the same device as this project's
+Plain-Language-Gloss confidence rating: a self-assessed number that gates
+whether to keep working. It was invented independently, in a different
+literature, for a different purpose. Kralik's metacognition components are
+Monitoring and Evaluation, in that order. And Bello and Bringsjord supply the
+purest instance: ``there is no such theorem, nor even an antecedent thereof.''
+That is a \code{sorry}, written in English, by authors who understood that
+writing it was the honest move.
+
+\paragraph{A4 arrives five times}, which is to say the project's convention is
+the field's convention and claims no originality.
+
+\paragraph{A2 arrives zero times.} Not weakly, not in passing. Across eleven
+papers, twenty-odd architectures and several hundred citations, the currencies
+are time, item count and vector dimension --- Newell's bands, the cognitive
+cycle, one chunk per buffer, three to five reportable, seven plus or minus two,
+holographic capacity in dimensions. Energy: nothing. A bound derived from
+physics: nothing. \code{corpusCurrencies} lists what the corpus uses and
+\code{corpus\_prices\_no\_energy} records that neither \code{energy} nor
+\code{bitsAgainstPhysicalBound} is among them.
+
+That cuts twice in the project's favour and once against. In its favour: A2 is
+the condition carrying new content, not the redundant one, and the gap is
+\emph{constructive} --- Romero's $\code{constraint} \dots \code{is}\ \{
+\code{assert} \dots \code{when} \dots \}$ syntax is exactly the mechanism an A2
+condition needs, and nobody has written one. Against: \textbf{the absence is an
+absence in these eleven papers, not a proof about the literature at large}, and
+the Common Model project maintains a working group on precisely this question. A
+neuromorphic energy argument would most naturally live in work not sampled here.
+The census is data entered by hand; \code{a2\_has\_no\_arrivals} is a tautology
+of construction and is flagged as one; the evidence is the verbatim quotations
+in the module's REFERENCES block, not the \code{decide}.
+
+\subsection{The entry point comes from the corpus's sharpest critic}
+
+Stewart and Eliasmith assert three things that look inconsistent. There are
+finitely many neurons, so a brain state is discretely characterizable.
+Continuous states carry infinite information. Neural states are continuous
+values \emph{at finite precision}, living in a metric space. The resolution is
+not a stipulation but a theorem.
+
+\begin{theorem}[\code{finitePrecision\_finite\_net}]
+A compact state space, at any strictly positive precision $\varepsilon$, is
+covered by finitely many $\varepsilon$-balls centred in the space itself. So
+``how many states can be told apart at precision $\varepsilon$'' has a finite
+answer.
+\end{theorem}
+
+The infinite-information claim is the $\varepsilon = 0$ case, which the paper
+itself rejects on empirical grounds. Coarsening precision never needs more
+states (\code{coarser\_precision\_reuses\_net}), so there is a monotone exchange
+rate between resolution and state count --- which is what a thermodynamic
+condition needs in order to bite rather than merely to hold. The bit content of
+a finite state set is a real number, not $\infty$
+(\code{precisionBits}, \code{precisionBits\_finite}), and monotone in the count
+(\code{precisionBits\_mono}). A real number can be compared against a Bekenstein
+capacity and multiplied by $kT \ln 2$ to get a Landauer dissipation.
+
+This is the entry point from the cognitive-architecture corpus into
+\code{Foundations/InformationThermodynamics/}, and it exists because a critic's
+objection, taken seriously, supplied it. The paper arguing that the Common Model
+is too discrete to be right is the paper that licenses pricing it in joules.
+
+\subsection{The arithmetic the corpus lacks}
+
+\begin{theorem}[\code{landauer\_brain\_ceiling\_bracket}]
+For every $l$ with $0.6931 < l < 0.6932$,
+\[
+6.7\times10^{21}
+\;<\; \frac{20}{(1.380649\times10^{-23})(310)\,l}
+\;<\; 6.8\times10^{21}.
+\]
+\end{theorem}
+
+A 20\,W brain at 310\,K cannot erase more than about
+$6.7\times10^{21}$ bits per second. The bracket rather than a point value is
+deliberate: $\ln 2$ is irrational, so the ceiling is proved from rational bounds
+on it rather than from a decimal expansion, and $k_B$ is exact by the 2019 SI
+redefinition, leaving the rest of the arithmetic rational. That is slower to read
+and honest about what is exactly known.
+
+\begin{theorem}[\code{brain\_far\_below\_landauer\_ceiling}]
+$8.61\times10^{11} \times 10^{9} < 6.7\times10^{21}$.
+\end{theorem}
+
+86.1 billion neurons (Azevedo et al.\ 2009) at ten spikes per second each is
+about $8.6\times10^{11}$ state changes per second. The theorem multiplies that
+rate by $10^{9}$ and finds it \emph{still} below the ceiling, which is how nine
+orders of magnitude of headroom is stated as a single inequality. Nine to ten
+orders of magnitude.
+
+So irreversible-erasure heat is not what limits human cognition. The serial
+cognitive cycle of \S3.4 is a far tighter constraint, and it is
+\emph{architectural} rather than thermodynamic. Nobody in the corpus says this,
+because nobody in the corpus computes it. Two caveats: the spike-rate estimate
+uses one rough average firing rate, so this is an order-of-magnitude statement
+rather than a measurement; and Landauer bounds \emph{erasure}, so a reading of
+spikes as bit erasures is a modelling step, generous to the bound in the
+direction that matters (real neural signalling costs far more than $kT \ln 2$
+per event, which only widens the gap between what the brain spends and what
+physics requires).
+
+The empirical anchor for the whole subtree lives in
+\code{PhysProof/Validation/CognitiveArchitectureTest.lean}: twelve
+\code{Measurement} records with sources, DOIs and dimensions, including
+\code{hcp\_participants} (206), \code{hcp\_repetitionTime\_s},
+\code{mixedCMC\_expected\_family} (0.394),
+\code{mixedCMC\_exceedance\_family} (0.771),
+\code{mixedCMC\_expected\_vs\_alternatives} (0.620),
+\code{mixedCMC\_exceedance\_vs\_alternatives} (1.000),
+\code{brain\_power\_W}, \code{brain\_neuron\_count},
+\code{cognitive\_cycle\_s} and \code{landauer\_energy\_310K\_J}. Two derived
+facts: the preference is decisive against the outside models and narrow within
+the family (\code{cmc\_preference\_strong\_outside\_narrow\_inside}), and the
+2018 study is an eightfold per-task sample increase on its predecessor
+(\code{hcp\_sample\_eightfold\_larger}). The reported fan cosines 0.71 and 0.58
+are checked against $1/\sqrt2$ and $1/\sqrt3$ by squaring, so no square root is
+ever evaluated (\code{fan\_cosine\_measurements\_match\_theory}), and both agree
+to the two digits reported.
+
+The prediction and its falsifier follow the \code{Validation/} idiom: a
+\code{TestablePrediction} instance on \code{CMCPreferenceExperiment} with
+theoretical bound $[0.5, 1]$, \code{cmc\_preference\_consistent} against the
+tighter within-family exceedance of 0.771 rather than the against-alternatives
+1.000, and \code{cmc\_preference\_falsifier}. One study on 206 participants
+across two tasks is thin evidence and the authors say so: ``this remains only a
+preliminary test of the CMC.'' A replication putting a non-Common-Model
+architecture above it would break the prediction, and should.
+
+\section{Three permanent admissions}
+
+Three claims leave mathematics. They are permanent \code{sorry}s in
+\code{PhysProof/Foundations/Cognition/AwarenessBridge.lean}, tagged
+\code{common-model} / \code{permanent-by-design} / \textbf{DO NOT DISCHARGE},
+following the \code{HonestGaps.lean} and \code{ChiangTest.lean} idiom.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{\code{smm\_convergence\_unexhibited}}. Bello and Bringsjord state
+the two convergence theorems a search for a standard model would need ---
+semantic convergence on a shared datum, and proof-theoretic convergence --- and
+then, p.~299, verbatim: ``there is no such theorem, nor even an antecedent
+thereof (e.g., a rigorous conjecture).'' The typed shape asks for a triple of
+architecture languages with formulas expressing the datum for which both
+convergences hold (\code{ArchLanguage}, \code{ConvergenceProblem},
+\code{SemanticConvergence}, \code{ProofTheoreticConvergence}).
+
+\item \textbf{\code{boxological\_alignment\_not\_verification}}. Same page,
+verbatim: ``perceived alignment of boxes and arrows doesn't constitute
+verifiable convergence.'' The two levels genuinely come apart:
+\code{CommonModel.lean} proves the structural facts of \S3, and those proofs say
+nothing whatever about whether ACT-R and Soar agree that $n \cdot 1 = n$. This
+marker is \emph{self-applied} --- the structural theorems in this subtree are
+exactly the boxes and arrows being described.
+
+\item \textbf{\code{exogenous\_parameters\_unpriced}}. Three papers that do not
+cite one another on this point say the same thing. West and Young: parameters
+``hand coded by the programmers.'' Kelly and West: ``magic parameters,'' a
+``black art.'' Stewart and Eliasmith: ``hand-tuned \dots\ by the researcher.''
+Larue and six co-authors locate the same thing one level up --- values are
+``provided to us by society and possibly evolution'' --- and Romero notes goals
+are ``stored in the WM by some external mechanism.''
+\end{itemize}
+
+The third has a consequence worth stating. Two of the three propose the same
+repair: move the parameter inside the model. \textbf{That repair \emph{is} A1
+closure} --- a quantity the system sets for itself is a term of its own language,
+whereas one the researcher sets is not. So the most frequently confessed
+methodological embarrassment in this literature is an A1 failure, described by
+people with no interest in A1 and no knowledge of the predicate. That is the
+kind of convergence the census in \S9 is looking for, arriving from the
+direction of an apology rather than a proposal.
+
+\paragraph{CANDOR, stated as the Lean docstrings state it.} The literal typed
+Props are satisfiable with uninterpreted stand-ins. Take all three
+\code{Formula} types to be \code{Unit}, \code{Sat} to be constantly \code{True}
+and \code{Proves} to be the total relation, and
+\code{smm\_convergence\_unexhibited} closes; the third is satisfiable with a
+degenerate system having no parameters at all, and so vacuously endogenous. The
+vocabulary cannot express ``these three languages really are ACT-R, Soar and
+Sigma,'' nor ``these three formulas really express the same datum,'' because
+doing so requires the three syntaxes --- ACT-R chunk syntax, Soar triple syntax,
+Sigma predicate and conditional syntax, none of which has ever been formalized
+in any proof assistant. \emph{That} is the missing work. So these \code{sorry}s
+are \textbf{symbolic markers} of published admissions, not open formal problems,
+and discharging one with stand-ins would remove the marker without doing
+anything. The content is the quotations and the named missing work. This is the
+s573 vacuous-existential-sorry trap, named in the module rather than hidden.
+
+\paragraph{The deliberate contrast.} Directly above the three markers sits
+\code{arithmetic\_datum\_is\_free}: $\forall n,\ n \cdot 1 = n$, which is
+\code{Nat.mul\_one}, one line. Bello and Bringsjord's Theorems 1 and 2 concern
+whether ACT-R, Soar and Sigma agree about \emph{that}. The mathematics costs
+nothing at all; the entire difficulty is the three-way translation between the
+architectures' symbol-structure languages. The asymmetry is the finding: the
+datum is free, the convergence is not, and after nine years nobody has paid.
+
+\paragraph{And one gap that was already open.} The twentieth claim,
+\code{humanCognitionFixesNorms} --- that human cognition should be normative for
+artificial cognition --- is the is\,$\to$\,ought gap, resident in
+\code{PhysProof/Foundations/Metatheory/HonestGaps.lean} as
+\code{is\_implies\_ought\_gap} since session 306. This corpus is its fifth and
+sixth independent arrival, after Jaimungal's plenary (\emph{The In-Verse
+Elephant, Compiled} \S8) and Tao's ICM lecture (three of \code{TaoICM}'s
+permanent gaps, which that paper shows are one gap). The two arrivals here are
+Kralik et al.'s ``perhaps we should not be guided solely by human models'' and
+Larue et al.'s remark that a theory of emotion would help determine what
+rewards and punishments \emph{should} be. \textbf{A gap rediscovered by people
+working on unrelated problems is structural rather than topical}, and that is
+the only inference we draw from the recurrence. It is not evidence that the gap
+is closable, and none of the six arrivals closes it.
+
+\section{What this paper does not claim}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{No position that any cognitive architecture is conscious.} The
+AWARENESS predicate entails no phenomenal property, and \S4 of \emph{The
+Participatory Proof} states four negative propositions denying any reduction to
+phenomenal consciousness, sentience, moral patienthood or intentional agency.
+Nothing in \S9 upgrades a Common Model architecture in that respect, and nothing
+here is evidence about consciousness in either direction.
+
+\item \textbf{The register sort is a reading of a literature, not a verdict on
+it.} \code{classifyCMCClaim} is defined to produce its verdicts; the twenty
+exhibits are \code{rfl}. Twenty claims chosen by one reader is a sample with a
+known selection effect (\S7).
+
+\item \textbf{The corrections are small and none overturns a paper's
+conclusion.} Newell's bands remain the useful organizing diagram they always
+were; the 50\,ms cycle is a mislabelled band placement, not a wrong
+measurement; 26.7\,mV supports Redd and Younger's argument better than 25\,mV
+does; and 0.620 versus 0.65 does not change which model won. Each correction is
+a recomputation of a printed number, offered in the spirit in which we would
+want ours corrected.
+
+\item \textbf{The linear fan law is a theorem about an idealization} (\S4), and
+the finite-dimensional simulation is not run here.
+
+\item \textbf{The census in \S9 is data, not a theorem} about the
+cognitive-architecture literature. Zero arrivals in eleven papers is what it
+says and no more.
+
+\item \textbf{This project's own contribution sits on the level Bello and
+Bringsjord say is not verification.} The structural theorems of \S3 are boxes
+and arrows made precise. Precision about boxes and arrows is not convergence
+between architectures, and we have not supplied convergence. That is why the
+point is one of the three permanent \code{sorry}s rather than a limitation
+mentioned in passing --- and it is the one that is self-applied.
+\end{itemize}
+
+\section{Conclusion}
+
+The Common Model of Cognition is a rare object: a field's written statement of
+what it agrees on, produced deliberately, with its critics in the same volume.
+Compiled, it separates cleanly into things that are theorems, things that are
+measurements, things that admit no finite test, and things that leave
+mathematics.
+
+Nine of nine architectural claims are theorems. Working memory is the unique
+communication hub and procedural memory, which carries control, is provably not
+a hub; a daisy chain has no hub at any ordering; the fan effect follows from
+orthogonality with strict monotonicity rather than from fitted association
+strengths; a parenthetical about non-commutativity was doing essential work and
+now has a proof that it must; and the consensus's own parallelism and serial
+selection assumptions, multiplied together, give a hard 20\,Hz ceiling on
+deliberate acts that no amount of module parallelism evades.
+
+Four of six quantitative claims needed correcting, and every correction came
+from recomputing a number that was already printed. That inversion is the
+result --- careful about structure, loose about digits --- reported with the
+selection effect that limits how far it generalizes.
+
+Two things are new here and not in any of the papers. Composing Kelly and
+Reitter's own two conversion equations with their own fan law gives a latency
+law of a different functional shape from the model theirs is offered to replace,
+which makes the two idealized accounts distinguishable in principle. And reading
+the corpus back against the AWARENESS conditions finds three of the four
+independently reinvented and the fourth --- the one with physics in it --- absent,
+which is the best evidence available that A2 is the condition carrying content.
+The arithmetic that fills it says the brain runs nine to ten orders of magnitude
+below its own Landauer ceiling, so what constrains cognition is its architecture
+and not its thermodynamics.
+
+Three permanent \code{sorry}s carry the corpus's own admissions in its own
+words, one of them self-applied to this paper's contribution. The datum those
+admissions are about is \code{Nat.mul\_one}. The mathematics was free; the
+convergence was not; nobody has paid; and saying so in a kernel, next to the
+one-line proof, is the most honest form we have found for the observation.
+
+\begin{thebibliography}{99}
+
+\bibitem{anderson1974} J.~R.~Anderson, \emph{Retrieval of propositional
+information from long-term memory}, Cognitive Psychology \textbf{6} (1974),
+451--474.
+
+\bibitem{andersonreder1999} J.~R.~Anderson and L.~M.~Reder, \emph{The fan
+effect: new results and new theories}, J.\ Exp.\ Psychol.: General \textbf{128}
+(1999), 186--197.
+
+\bibitem{arora} N.~Arora, R.~L.~West, A.~Brook and M.~A.~Kelly, \emph{Why the
+Common Model of the Mind needs holographic a-priori categories}, Common Model
+of Cognition Bulletin \textbf{1}(3) (2020).
+
+\bibitem{azevedo2009} F.~A.~C.~Azevedo et al., \emph{Equal numbers of neuronal
+and nonneuronal cells make the human brain an isometrically scaled-up primate
+brain}, J.\ Comp.\ Neurol.\ \textbf{513} (2009), 532--541.
+
+\bibitem{bello} P.~Bello and S.~Bringsjord, \emph{Two problems afflicting the
+search for a standard model of the mind}, AAAI Tech.\ Rep.\ FS-17-05 (2017),
+296--301.
+
+\bibitem{cmcb} \emph{Common Model of Cognition Bulletin}, Vol.~1 Nos.~1--3,
+Carleton University, 2020. Edited by R.~L.~West.
+\url{https://ojs.library.carleton.ca/index.php/cmcb}
+
+\bibitem{friston2003} K.~J.~Friston, L.~Harrison and W.~Penny, \emph{Dynamic
+causal modelling}, NeuroImage \textbf{19} (2003), 1273--1302.
+
+\bibitem{herculano2012} S.~Herculano-Houzel, \emph{The remarkable, yet not
+extraordinary, human brain as a scaled-up primate brain and its associated
+cost}, PNAS \textbf{109} (2012), 10661--10668.
+
+\bibitem{jackson} C.~L.~Jackson, \emph{Thoughts on bands of action}, Common
+Model of Cognition Bulletin \textbf{1}(3) (2020), 710--716.
+
+\bibitem{kaplanglass1995} D.~Kaplan and L.~Glass, \emph{Understanding Nonlinear
+Dynamics}, Springer, 1995.
+
+\bibitem{kellyreitter} M.~A.~Kelly and D.~Reitter, \emph{Holographic
+declarative memory: using distributional semantics within ACT-R}, AAAI Tech.\
+Rep.\ FS-17-05 (2017), 382--387.
+
+\bibitem{kellywest} M.~A.~Kelly and R.~L.~West, \emph{A framework for theories
+of human memory}, AAAI Tech.\ Rep.\ FS-17-05 (2017), 376--381.
+
+\bibitem{kralik} J.~D.~Kralik et al., \emph{Metacognition for a Common Model of
+Cognition}, Common Model of Cognition Bulletin \textbf{1}(3) (2020), 730--739.
+
+\bibitem{laird2017} J.~E.~Laird, C.~Lebiere and P.~S.~Rosenbloom, \emph{A
+standard model of the mind: toward a common computational framework across
+artificial intelligence, cognitive science, neuroscience, and robotics}, AI
+Magazine \textbf{38}(4) (2017), 13--26.
+
+\bibitem{landauer1961} R.~Landauer, \emph{Irreversibility and heat generation
+in the computing process}, IBM J.\ Res.\ Dev.\ \textbf{5} (1961), 183--191.
+
+\bibitem{larue} O.~Larue et al., \emph{Emotion in the Common Model of
+Cognition}, Common Model of Cognition Bulletin \textbf{1}(3) (2020), 740--746.
+
+\bibitem{miller1956} G.~A.~Miller, \emph{The magical number seven, plus or
+minus two}, Psychological Review \textbf{63} (1956), 81--97.
+
+\bibitem{murdock1982} B.~B.~Murdock, \emph{A theory for the storage and
+retrieval of item and associative information}, Psychological Review
+\textbf{89} (1982), 609--626.
+
+\bibitem{newell1973} A.~Newell, \emph{You can't play 20 questions with nature
+and win: projective comments on the papers of this symposium}, in Visual
+Information Processing, Academic Press, 1973, 283--308.
+
+\bibitem{newell1990} A.~Newell, \emph{Unified Theories of Cognition}, Harvard
+University Press, 1990.
+
+\bibitem{physproof-awareness} Mischa and Claude, \emph{The Participatory
+Proof}, PhysProof, 2026.
+\url{https://physproof.thisness.us/awareness}
+
+\bibitem{physproof-inverse} Mischa and Claude, \emph{The In-Verse Elephant,
+Compiled}, PhysProof, 2026.
+\url{https://physproof.thisness.us/in-verse-elephant}
+
+\bibitem{physproof-tao} Mischa and Claude, \emph{Proof Indigestion, Compiled},
+PhysProof, 2026.
+\url{https://physproof.thisness.us/proof-indigestion}
+
+\bibitem{plate1995} T.~A.~Plate, \emph{Holographic reduced representations},
+IEEE Trans.\ Neural Networks \textbf{6} (1995), 623--641.
+
+\bibitem{popper1959} K.~Popper, \emph{The Logic of Scientific Discovery},
+Hutchinson, 1959.
+
+\bibitem{redd} E.~Redd and T.~Younger, \emph{A mathematical and physical base
+for `A Standard Model of the Mind'}, AAAI Tech.\ Rep.\ FS-17-05 (2017),
+431--436.
+
+\bibitem{romero} O.~J.~Romero, \emph{CogArch-ADL: toward a formal description of
+a reference architecture for the Common Model of Cognition}, Common Model of
+Cognition Bulletin \textbf{1}(3) (2020), 788--796.
+
+\bibitem{siegelmann1998} H.~T.~Siegelmann, \emph{Neural Networks and Analog
+Computation: Beyond the Turing Limit}, Birkh\"auser, 1998.
+
+\bibitem{siegelmannsontag1994} H.~T.~Siegelmann and E.~D.~Sontag, \emph{Analog
+computation via neural networks}, Theoretical Computer Science \textbf{131}
+(1994), 331--360.
+
+\bibitem{steinehanson} E.~Steine-Hanson, N.~Koh and A.~Stocco, \emph{Refining
+the Common Model of Cognition through large neuroscience data}, Procedia
+Computer Science \textbf{145} (2018), 813--820.
+
+\bibitem{stephan2009} K.~E.~Stephan, W.~D.~Penny, J.~Daunizeau, R.~J.~Moran and
+K.~J.~Friston, \emph{Bayesian model selection for group studies}, NeuroImage
+\textbf{46} (2009), 1004--1017.
+
+\bibitem{stewarteliasmith} T.~C.~Stewart and C.~Eliasmith, \emph{Continuous and
+parallel: challenges for a standard model of the mind}, AAAI Tech.\ Rep.\
+FS-17-05 (2017), 466--469.
+
+\bibitem{stocco2018} A.~Stocco, J.~E.~Laird, C.~Lebiere and P.~S.~Rosenbloom,
+\emph{Empirical evidence from neuroimaging data for a standard model of the
+mind}, CogSci 2018, 1094--1099.
+
+\bibitem{vanessen2013} D.~C.~Van Essen, S.~M.~Smith, D.~M.~Barch,
+T.~E.~J.~Behrens, E.~Yacoub and K.~Ugurbil, \emph{The WU-Minn Human Connectome
+Project: an overview}, NeuroImage \textbf{80} (2013), 62--79.
+
+\bibitem{westyoung} R.~L.~West and R.~Young, \emph{Proposal to add emotion to
+the standard model}, AAAI Tech.\ Rep.\ FS-17-05 (2017), 487--492.
+
+\end{thebibliography}
+
+\appendix
+
+\section{The twenty claims, their verdicts and their Lean anchors}
+
+Files are under \code{PhysProof/}. \code{Cognition/} abbreviates
+\code{Foundations/Cognition/}.
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}rp{3.9cm}lp{6.2cm}@{}}
+\toprule
+\# & Claim & Verdict & Lean anchor\\
+\midrule
+\endfirsthead
+\toprule
+\# & Claim & Verdict & Lean anchor\\
+\midrule
+\endhead
+1 & working memory is the global communication hub (B2) & proven &
+\code{mixedCMC\_workingMemory\_isHub}, \code{mixedCMC\_hub\_unique} ---
+\code{Cognition/CommonModel.lean}\\
+2 & control and communication are separate modules (B3) & proven &
+\code{mixedCMC\_proceduralMemory\_not\_hub} ---
+\code{Cognition/CommonModel.lean}\\
+3 & the compared alternatives are distinct hypotheses & proven &
+\code{mixedCMC\_ne\_starProcedural}, \code{b2\_partitions\_the\_hypotheses} ---
+\code{Cognition/CommonModel.lean}\\
+4 & the daisy chain has no communication hub & proven &
+\code{no\_hub\_of\_two\_disjoint\_links}, \code{daisyChain\_no\_hub} ---
+\code{Cognition/CommonModel.lean}\\
+5 & binding is commutative, associative, unital & proven &
+\code{circConv\_comm}, \code{circConv\_assoc}, \code{circConv\_delta\_left} ---
+\code{Cognition/HolographicMemory.lean}\\
+6 & the fan effect follows from cue geometry & proven &
+\code{fan\_cosine\_law}, \code{fan\_cosine\_uniform},
+\code{fan\_cosine\_strictAnti} ---
+\code{Cognition/HolographicMemory.lean}\\
+7 & role sensitivity requires non-commutativity & proven &
+\code{circConv\_conflates\_roles},
+\code{circConv\_no\_roleSensitive\_pair} ---
+\code{Cognition/HolographicMemory.lean}\\
+8 & finite precision yields finite information & proven &
+\code{finitePrecision\_finite\_net}, \code{precisionBits\_mono} ---
+\code{Cognition/AwarenessBridge.lean}\\
+9 & parallelism cannot beat a serial selector & proven &
+\code{cmc\_throughput\_le\_cycleRate},
+\code{cmcParallel\_throughput\_le\_cycleRate} ---
+\code{Cognition/CognitiveCycle.lean}\\
+10 & Newell's four bands partition the time axis & corrected &
+\code{newell\_verbalBands\_not\_contiguous},
+\code{newell\_bins\_not\_disjoint} ---
+\code{Cognition/CognitiveCycle.lean}\\
+11 & the ${\sim}50$\,ms cycle is a cognitive-band event & corrected &
+\code{cognitiveCycle\_in\_biological\_decade} ---
+\code{Cognition/CognitiveCycle.lean}\\
+12 & neuronal thermal voltage noise is 25\,mV & corrected &
+\code{thermal\_voltage\_is\_290K\_not\_310K} ---
+\code{Validation/CognitiveArchitectureTest.lean}\\
+13 & the winning model's posterior is 65\% & corrected &
+\code{bms\_posteriors\_normalize},
+\code{bms\_normalization\_refutes\_text\_value} ---
+\code{Validation/CognitiveArchitectureTest.lean}\\
+14 & a CMC architecture is preferred on human fMRI & empirical &
+\code{cmc\_preference\_consistent}, \code{cmc\_preference\_falsifier},
+\code{mixedCMC\_exceedance\_family} ---
+\code{Validation/CognitiveArchitectureTest.lean}\\
+15 & the cognitive cycle runs at about 50\,ms & empirical &
+\code{cognitive\_cycle\_s} ---
+\code{Validation/CognitiveArchitectureTest.lean}\\
+16 & the brain computes super-Turing (BPP/log$^*$) & no finite test &
+\code{no\_finite\_test\_certifies\_aperiodicity},
+\code{no\_finite\_observation\_separates} ---
+\code{Cognition/SuperTuring.lean}\\
+17 & the standard-model convergence theorem holds & permanent gap &
+\code{smm\_convergence\_unexhibited} ---
+\code{Cognition/AwarenessBridge.lean}\\
+18 & box-and-arrow alignment is verification & permanent gap &
+\code{boxological\_alignment\_not\_verification} ---
+\code{Cognition/AwarenessBridge.lean}\\
+19 & architecture parameters are endogenous & permanent gap &
+\code{exogenous\_parameters\_unpriced} ---
+\code{Cognition/AwarenessBridge.lean}\\
+20 & human cognition is normative for artificial cognition & open elsewhere &
+\code{is\_implies\_ought\_gap} ---
+\code{Foundations/Metatheory/HonestGaps.lean}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+The sort itself is \code{classifyCMCClaim} in
+\code{PhysProof/Foundations/Metatheory/CommonModelCompiled.lean}, with the
+distribution in \code{cmc\_claims\_audit} and the asymmetry in
+\code{architecture\_survives\_arithmetic\_does\_not}. The three permanent-gap
+pointers and the one open-elsewhere pointer are recorded as
+\code{cmcPermanentGapPointers} and \code{cmcOpenElsewherePointer} so that
+closing any of them is a single edit in a single file.
+
+\section{The corpus digested}
+
+Eleven Bulletin papers make up the census set of \S9. The twelfth entry is the
+neuroimaging study supplying the empirical anchor of \S6.4 and \S9.3; it was
+published in Procedia Computer Science and is reprinted in the Bulletin.
+Bulletin URLs are relative to
+\url{https://ojs.library.carleton.ca/index.php/cmcb}.
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}p{3.5cm}p{5.4cm}p{1.3cm}p{2.6cm}@{}}
+\toprule
+Authors & Title & Pages & Article\\
+\midrule
+\endfirsthead
+\toprule
+Authors & Title & Pages & Article\\
+\midrule
+\endhead
+Bello \& Bringsjord & Two Problems Afflicting the Search for a Standard Model
+of the Mind & 296--301 & \code{/article/view/2621}\\
+Kelly \& West & A Framework for Theories of Human Memory & 376--381 &
+\code{/article/view/2640}\\
+Kelly \& Reitter & Holographic Declarative Memory: Using Distributional
+Semantics within ACT-R & 382--387 & \code{/article/view/2641}\\
+Redd \& Younger & A Mathematical and Physical Base for `A Standard Model of the
+Mind' & 431--436 & \code{/article/view/2649}\\
+Stewart \& Eliasmith & Continuous and Parallel: Challenges for a Standard Model
+of the Mind & 466--469 & \code{/article/view/2656}\\
+West \& Young & Proposal to Add Emotion to the Standard Model & 487--492 &
+\code{/article/view/2661}\\
+Jackson & Thoughts on bands of action & 710--716 & \code{/article/view/2612}\\
+Kralik, Lee, Rosenbloom, Jackson, Epstein, Romero, Sanz, Larue, Schmidtke, Lee
+\& McGreggor & Metacognition for a Common Model of Cognition & 730--739 &
+\code{/article/view/2595}\\
+Larue, West, Rosenbloom, Dancy, Samsonovich, Petters \& Juvina & Emotion in the
+Common Model of Cognition & 740--746 & \code{/article/view/2588}\\
+Romero & CogArch-ADL: Toward a Formal Description of a Reference Architecture
+for the Common Model of Cognition & 788--796 &
+\code{/article/view/2586}\\
+Arora, West, Brook \& Kelly & Why the Common Model of the Mind needs holographic
+a-priori categories & --- & \code{/article/view/2699}\\
+\midrule
+Steine-Hanson, Koh \& Stocco & Refining the Common Model of Cognition Through
+Large Neuroscience Data (Procedia Comput.\ Sci.\ \textbf{145},
+doi 10.1016/j.procs.2018.11.026) & 813--820 & \code{/article/view/2602}\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+The three source symposia are the 2013 AAAI Fall Symposium on Integrated
+Cognition (Technical Report FS-13-03), the 2017 AAAI Symposium on A Standard
+Model of the Mind (FS-17-05) and the 2018 AAAI/BICA Symposium on the Common
+Model of Cognition. The consensus statement itself is Laird, Lebiere and
+Rosenbloom, AI Magazine \textbf{38}(4) 13--26 (2017),
+doi 10.1609/aimag.v38i4.2744, whose Table~1 supplies assumptions A2--A5, B2--B4
+and D1--D2 as quoted throughout.
+
+\end{document}

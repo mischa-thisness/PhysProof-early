@@ -1,0 +1,645 @@
+% refs.bib — The Common Model, Compiled
+% Papers/common-model/
+%
+% Citation policy (project-wide): every entry must be verifiable from a
+% primary source. Entries marked VERIFIED were read against the source
+% document itself during session 763 (2026-07-29) and their verbatim
+% quotations are recorded in the REFERENCES blocks of the Lean modules named
+% in the note. Entries marked SECONDARY were checked against a reliable
+% bibliographic index but not the primary text. Where no DOI appears, none was
+% verified; a plausible-looking DOI is worse than an absent one.
+
+% ── The corpus ──────────────────────────────────────────────────────────
+
+@misc{cmcb2020,
+  author       = {{Common Model of Cognition Bulletin}},
+  editor       = {West, Robert L.},
+  title        = {Common Model of Cognition Bulletin, Volume 1, Numbers 1--3},
+  howpublished = {Carleton University Open Journal Systems},
+  year         = {2020},
+  note         = {Three issues reprinting the 2013 AAAI Fall Symposium on
+                  Integrated Cognition (AAAI Technical Report FS-13-03), the
+                  2017 AAAI Symposium on A Standard Model of the Mind
+                  (FS-17-05), and the 2018 AAAI/BICA Symposium on the Common
+                  Model of Cognition. Proposed and edited by Robert L. West;
+                  the proposal reviewed by John Laird, Christian Lebiere and
+                  Paul S. Rosenbloom. West's editorial introduction records
+                  ``the startling finding that the wide range of researchers in
+                  the room at the time agreed that it was an appropriate
+                  consensus about the current state of the field.'' VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb}
+}
+
+% ── The consensus statement ─────────────────────────────────────────────
+
+@article{laird2017,
+  author       = {Laird, John E. and Lebiere, Christian and
+                  Rosenbloom, Paul S.},
+  title        = {A Standard Model of the Mind: Toward a Common Computational
+                  Framework across Artificial Intelligence, Cognitive Science,
+                  Neuroscience, and Robotics},
+  journal      = {AI Magazine},
+  volume       = {38},
+  number       = {4},
+  pages        = {13--26},
+  year         = {2017},
+  doi          = {10.1609/aimag.v38i4.2744},
+  note         = {Table 1's twenty-three numbered assumptions in four groups.
+                  The ones this paper renders: A2 task-independent modules; A3
+                  parallelism across and within modules; A4 ``a cognitive cycle
+                  that runs at ~50 ms per cycle in human cognition''; A5
+                  independent cycles without a global optimizer; B2 ``Global
+                  communication is provided by a short-term working memory
+                  across all cognitive, perceptual, and motor modules''; B3
+                  global control by procedural long-term memory; B4 declarative
+                  long-term memory; D1 perception into working-memory buffers;
+                  D2 motor control from symbolic buffers. VERIFIED: quotations
+                  recorded in Cognition/CommonModel.lean and
+                  Cognition/CognitiveCycle.lean.},
+  url          = {https://onlinelibrary.wiley.com/doi/abs/10.1609/aimag.v38i4.2744}
+}
+
+% ── Newell: the complaint, and the bands ────────────────────────────────
+
+@incollection{newell1973,
+  author       = {Newell, Allen},
+  title        = {You Can't Play 20 Questions with Nature and Win: Projective
+                  Comments on the Papers of This Symposium},
+  booktitle    = {Visual Information Processing},
+  editor       = {Chase, William G.},
+  pages        = {283--308},
+  publisher    = {Academic Press},
+  year         = {1973},
+  note         = {The methodological complaint the Common Model answers.
+                  ``Half of me is half distressed and half confused.''
+                  SECONDARY.}
+}
+
+@book{newell1990,
+  author       = {Newell, Allen},
+  title        = {Unified Theories of Cognition},
+  publisher    = {Harvard University Press},
+  year         = {1990},
+  note         = {Figure 3-3, the time scale of human action: four bands of
+                  three levels each, one order of magnitude per level, from
+                  1e-4 s (organelle) to 1e7 s (months). Source of the band
+                  vocabulary the whole Common Model literature uses, of the
+                  ``deliberate act'' at ~100 ms, and of the remark about the
+                  Universal Turing Machine's countable state space that Redd
+                  and Younger take as their starting point. SECONDARY.}
+}
+
+% ── The eleven Bulletin papers of the census set ────────────────────────
+
+@inproceedings{bello2017,
+  author       = {Bello, Paul and Bringsjord, Selmer},
+  title        = {Two Problems Afflicting the Search for a Standard Model of
+                  the Mind},
+  booktitle    = {A Standard Model of the Mind, AAAI Technical Report FS-17-05},
+  pages        = {296--301},
+  year         = {2017},
+  note         = {Source of two of the three permanent sorrys. p. 299,
+                  verbatim: ``there is no such theorem, nor even an antecedent
+                  thereof (e.g., a rigorous conjecture)'' and ``perceived
+                  alignment of boxes and arrows doesn't constitute verifiable
+                  convergence.'' Also the A1 sharpening after Musholt (2013):
+                  self-relation and self-representation are inequivalent.
+                  VERIFIED: quotations recorded in
+                  Cognition/AwarenessBridge.lean.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2621}
+}
+
+@inproceedings{kellywest2017,
+  author       = {Kelly, M. A. and West, Robert L.},
+  title        = {A Framework for Theories of Human Memory},
+  booktitle    = {A Standard Model of the Mind, AAAI Technical Report FS-17-05},
+  pages        = {376--381},
+  year         = {2017},
+  note         = {One of the three independent confessions behind
+                  exogenous_parameters_unpriced: ``magic parameters'', a
+                  ``black art''. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2640}
+}
+
+@inproceedings{kellyreitter2017,
+  author       = {Kelly, M. A. and Reitter, David},
+  title        = {Holographic Declarative Memory: Using Distributional
+                  Semantics within {ACT-R}},
+  booktitle    = {A Standard Model of the Mind, AAAI Technical Report FS-17-05},
+  pages        = {382--387},
+  year         = {2017},
+  note         = {Equation 1 the memory-vector update; 2 the slot-permuted
+                  convolved cue; 3 the nested construction for slotless chunks;
+                  4 chunk coherence; 5 ACT-R base-level activation; 6 the TODAM
+                  forgetting update; 7 noise-based decay; 8 the
+                  cosine-to-activation conversion A = ln(C^2/(1-C^2)); 9
+                  retrieval time RT = F exp(-A); 10 the fitted ACT-R fan law
+                  T = 0.233 (f_p f_l)^(1/3) + 0.845 with r = 0.95; 11 the
+                  unequal-frequency cosine. The f^(-1/2) law and the
+                  45-degree/0.71 and 55-degree/0.58 instances are stated
+                  without proof, attributed to Kelly, Kwok and West (2015).
+                  VERIFIED: quotations recorded in
+                  Cognition/HolographicMemory.lean.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2641}
+}
+
+@inproceedings{redd2017,
+  author       = {Redd, Emmett and Younger, A. Steven},
+  title        = {A Mathematical and Physical Base for `A Standard Model of the
+                  Mind'},
+  booktitle    = {A Standard Model of the Mind, AAAI Technical Report FS-17-05},
+  pages        = {431--436},
+  year         = {2017},
+  note         = {Table 1's weight-class by activation-class grid of computing
+                  powers with a physical-realizability column; the quantized-ion
+                  argument for rational weights; ``the thermal voltage noise of
+                  25 mV is clearly sufficient'' (corrected in this paper); the
+                  level-placement claim ``the deliberate act level is one to two
+                  levels above the neuron and neural circuit levels''; and the
+                  verification admission proved as a theorem: ``one cannot prove
+                  that a system or device is chaotic; one can only determine
+                  whether it is consistent with chaos or not (Kaplan 1995) ...
+                  it takes an infinite number of outputs from a device to prove
+                  it is super-Turing (Costa 2017).'' Both of those citations are
+                  personal communications. Records a 10 000-point optical time
+                  series with largest Lyapunov exponent 1.083, against 9-bit and
+                  18-bit digital recurrent networks producing 22 and 109 unique
+                  points. VERIFIED: quotations recorded in
+                  Cognition/SuperTuring.lean.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2649}
+}
+
+@inproceedings{stewart2017,
+  author       = {Stewart, Terrence C. and Eliasmith, Chris},
+  title        = {Continuous and Parallel: Challenges for a Standard Model of
+                  the Mind},
+  booktitle    = {A Standard Model of the Mind, AAAI Technical Report FS-17-05},
+  pages        = {466--469},
+  year         = {2017},
+  note         = {The three-way tension resolved by finitePrecision_finite_net:
+                  finitely many neurons; continuous states carrying infinite
+                  information; neural states as continuous values at finite
+                  precision in a metric space. Also the third confession behind
+                  exogenous_parameters_unpriced --- parameters ``hand-tuned ...
+                  by the researcher'' --- and a derivation of ~50 ms from
+                  cortex-basal-ganglia-thalamus loop dynamics rather than a
+                  quotation of it. Contains no displayed equations; nothing is
+                  attributed to it beyond what it says. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2656}
+}
+
+@inproceedings{westyoung2017,
+  author       = {West, Robert L. and Young, Rebekah},
+  title        = {Proposal to Add Emotion to the Standard Model},
+  booktitle    = {A Standard Model of the Mind, AAAI Technical Report FS-17-05},
+  pages        = {487--492},
+  year         = {2017},
+  note         = {First of the three independent confessions behind
+                  exogenous_parameters_unpriced: parameters ``hand coded by the
+                  programmers''. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2661}
+}
+
+@article{jackson2020,
+  author       = {Jackson, Charles L.},
+  title        = {Thoughts on bands of action},
+  journal      = {Common Model of Cognition Bulletin},
+  volume       = {1},
+  number       = {3},
+  pages        = {710--716},
+  year         = {2020},
+  note         = {The qualitative complaint about Newell's bands that this paper
+                  quantifies. Argues social action reaches down to about two
+                  seconds against Newell's ten-minute floor (a factor of 300),
+                  and bounds a human lifespan below twelve decades --- a numeral
+                  Jeanne Calment's 122 years 164 days violates without damaging
+                  the argument. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2612}
+}
+
+@article{kralik2020,
+  author       = {Kralik, Jerald D. and Lee, Jae Hong and
+                  Rosenbloom, Paul S. and Jackson, Philip C. and
+                  Epstein, Susan L. and Romero, Oscar J. and Sanz, Ricardo and
+                  Larue, Othalia and Schmidtke, Hedda R. and Lee, Sue Kyoung
+                  and McGreggor, Keith},
+  title        = {Metacognition for a Common Model of Cognition},
+  journal      = {Common Model of Cognition Bulletin},
+  volume       = {1},
+  number       = {3},
+  pages        = {730--739},
+  year         = {2020},
+  note         = {Monitoring and Evaluation as the first two components of
+                  metacognition (an A3 counterpart), and the five-architecture
+                  split along the A1 line: Clarion and MIDCA use a separate
+                  metacognitive module while FORR, Sigma and Soar ``recur on the
+                  base space''. Also ``perhaps we should not be guided solely by
+                  human models'' --- one of this corpus's two arrivals at the
+                  is-to-ought gap. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2595}
+}
+
+@article{larue2020,
+  author       = {Larue, Othalia and West, Robert L. and
+                  Rosenbloom, Paul S. and Dancy, Christopher L. and
+                  Samsonovich, Alexei V. and Petters, Dean and
+                  Juvina, Ion},
+  title        = {Emotion in the Common Model of Cognition},
+  journal      = {Common Model of Cognition Bulletin},
+  volume       = {1},
+  number       = {3},
+  pages        = {740--746},
+  year         = {2020},
+  note         = {``The feeling of rightness ... determines the length of
+                  processing'' --- an independent arrival at the
+                  Plain-Language-Gloss confidence valve, and the closest thing
+                  in this literature to a self-assessed effort gate. Also values
+                  ``provided to us by society and possibly evolution'', and the
+                  remark that a theory of emotion would help determine what
+                  rewards and punishments SHOULD be --- the corpus's second
+                  is-to-ought arrival. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2588}
+}
+
+@article{romero2020,
+  author       = {Romero, Oscar J.},
+  title        = {{CogArch-ADL}: Toward a Formal Description of a Reference
+                  Architecture for the Common Model of Cognition},
+  journal      = {Common Model of Cognition Bulletin},
+  volume       = {1},
+  number       = {3},
+  pages        = {788--796},
+  year         = {2020},
+  note         = {A1 closure satisfied in a published CMC formalism: Behaviour
+                  is a base type and ``an architecture can itself be a composite
+                  component in another architecture''. The
+                  `constraint ... is { assert ... when ... }' syntax is the
+                  mechanism an A2 condition would use if anyone wrote one. Goals
+                  are ``stored in the WM by some external mechanism''.
+                  VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2586}
+}
+
+@article{arora2020,
+  author       = {Arora, Nitin and West, Robert L. and Brook, Andrew and
+                  Kelly, M. A.},
+  title        = {Why the Common Model of the Mind needs holographic a-priori
+                  categories},
+  journal      = {Common Model of Cognition Bulletin},
+  volume       = {1},
+  number       = {3},
+  year         = {2020},
+  note         = {The verbatim A1-failure statement: the Common Model's
+                  operations ``are inexpressible in terms of those very
+                  systems''. Encodes a relation x R y as a triple product and
+                  writes the binding operation as ``(non-commutative circular
+                  convolution)'' --- a parenthetical with no argument, proved
+                  necessary in Cognition/HolographicMemory.lean. VERIFIED.},
+  url          = {https://ojs.library.carleton.ca/index.php/cmcb/article/view/2699}
+}
+
+% ── The empirical anchor ────────────────────────────────────────────────
+
+@article{steinehanson2018,
+  author       = {Steine-Hanson, Zoe and Koh, Natalie and Stocco, Andrea},
+  title        = {Refining the Common Model of Cognition Through Large
+                  Neuroscience Data},
+  journal      = {Procedia Computer Science},
+  volume       = {145},
+  pages        = {813--820},
+  year         = {2018},
+  doi          = {10.1016/j.procs.2018.11.026},
+  note         = {Every Dynamic Causal Modeling number in this paper. 206
+                  participants aged 22--35 from the HCP S1200 release, only
+                  those completing both sessions of both tasks; TR 720 ms, one
+                  volume of interest per module at 8 mm radius; random-effects
+                  Bayesian model selection. Within-family expected posteriors
+                  0.271 / 0.335 / 0.394 with exceedances 0.033 / 0.196 / 0.771;
+                  against the alternatives 0.620 / 0.300 / 0.080 with
+                  exceedances 1.000 / 0.000 / 0.000. THE DISCREPANCY: the
+                  Discussion says ``an expected fit probability of 65%'' where
+                  Figure 3 shows 0.620; only 0.620 normalizes. Also ``there is
+                  little empirical evidence confirming the theory'', ``we placed
+                  procedural memory at the center of the model with all modules
+                  talking only to Procedural Memory'', and that the Star
+                  Procedural model ``is an almost-exact DCM implementation of
+                  ACT-R''. Reprinted in the Bulletin at article/view/2602.
+                  VERIFIED.},
+  url          = {https://doi.org/10.1016/j.procs.2018.11.026}
+}
+
+@inproceedings{stocco2018,
+  author       = {Stocco, Andrea and Laird, John E. and Lebiere, Christian and
+                  Rosenbloom, Paul S.},
+  title        = {Empirical Evidence from Neuroimaging Data for a Standard Model
+                  of the Mind},
+  booktitle    = {Proceedings of the 40th Annual Meeting of the Cognitive
+                  Science Society (CogSci 2018)},
+  pages        = {1094--1099},
+  year         = {2018},
+  note         = {The prior neuroimaging test, roughly 25 participants per task
+                  across four tasks --- the sample the 2018 Procedia study is an
+                  eightfold-per-task expansion of. Supplies the
+                  module-to-brain localization: perception with occipital
+                  cortex, action with motor cortex, procedural with basal
+                  ganglia, working memory with lateral prefrontal cortex,
+                  long-term memory with hippocampus. SECONDARY.}
+}
+
+@article{vanessen2013,
+  author       = {Van Essen, David C. and Smith, Stephen M. and
+                  Barch, Deanna M. and Behrens, Timothy E. J. and
+                  Yacoub, Essa and Ugurbil, Kamil},
+  title        = {The {WU-Minn} Human Connectome Project: An Overview},
+  journal      = {NeuroImage},
+  volume       = {80},
+  pages        = {62--79},
+  year         = {2013},
+  doi          = {10.1016/j.neuroimage.2013.05.041},
+  note         = {The dataset. Over 1200 individuals, seven cognitive tasks,
+                  standardized multiband 3T acquisition. SECONDARY.},
+  url          = {https://doi.org/10.1016/j.neuroimage.2013.05.041}
+}
+
+% ── The Bayesian model-comparison machinery the study uses ──────────────
+
+@article{friston2003,
+  author       = {Friston, Karl J. and Harrison, Lee and Penny, Will},
+  title        = {Dynamic Causal Modelling},
+  journal      = {NeuroImage},
+  volume       = {19},
+  number       = {4},
+  pages        = {1273--1302},
+  year         = {2003},
+  note         = {The method estimating directed influence between volumes of
+                  interest, which is what makes the CMC's link/modulation
+                  distinction empirically addressable at all. SECONDARY;
+                  DOI not verified here.}
+}
+
+@article{stephan2009,
+  author       = {Stephan, Klaas Enno and Penny, Will D. and
+                  Daunizeau, Jean and Moran, Rosalyn J. and
+                  Friston, Karl J.},
+  title        = {Bayesian Model Selection for Group Studies},
+  journal      = {NeuroImage},
+  volume       = {46},
+  number       = {4},
+  pages        = {1004--1017},
+  year         = {2009},
+  note         = {Random-effects Bayesian model selection: the source of the
+                  expected-posterior and exceedance-probability quantities whose
+                  normalization constraint settles the 0.620-versus-65-per-cent
+                  discrepancy. SECONDARY; DOI not verified here.}
+}
+
+% ── Brain energetics: the A2 arithmetic the corpus lacks ────────────────
+
+@article{herculano2012,
+  author       = {Herculano-Houzel, Suzana},
+  title        = {The Remarkable, Yet Not Extraordinary, Human Brain as a
+                  Scaled-Up Primate Brain and Its Associated Cost},
+  journal      = {Proceedings of the National Academy of Sciences},
+  volume       = {109},
+  pages        = {10661--10668},
+  year         = {2012},
+  doi          = {10.1073/pnas.1201895109},
+  note         = {The energy budget: the human brain's roughly 20 W, and the
+                  fixed per-neuron energetic cost across species. SECONDARY.},
+  url          = {https://doi.org/10.1073/pnas.1201895109}
+}
+
+@article{azevedo2009,
+  author       = {Azevedo, Frederico A. C. and Carvalho, Ludmila R. B. and
+                  Grinberg, Lea T. and Farfel, Jos{\'e} Marcelo and
+                  Ferretti, Renata E. L. and Leite, Renata E. P. and
+                  Jacob Filho, Wilson and Lent, Roberto and
+                  Herculano-Houzel, Suzana},
+  title        = {Equal Numbers of Neuronal and Nonneuronal Cells Make the Human
+                  Brain an Isometrically Scaled-Up Primate Brain},
+  journal      = {Journal of Comparative Neurology},
+  volume       = {513},
+  pages        = {532--541},
+  year         = {2009},
+  doi          = {10.1002/cne.21974},
+  note         = {86.1 billion neurons by isotropic fractionation. The count the
+                  spike-rate estimate is built on. SECONDARY.},
+  url          = {https://doi.org/10.1002/cne.21974}
+}
+
+@article{landauer1961,
+  author       = {Landauer, Rolf},
+  title        = {Irreversibility and Heat Generation in the Computing Process},
+  journal      = {IBM Journal of Research and Development},
+  volume       = {5},
+  number       = {3},
+  pages        = {183--191},
+  year         = {1961},
+  doi          = {10.1147/rd.53.0183},
+  note         = {kT ln 2 per irreversible bit erasure. The bound the corpus
+                  never invokes and this paper supplies. SECONDARY.},
+  url          = {https://doi.org/10.1147/rd.53.0183}
+}
+
+% ── Holographic representations and the fan effect ──────────────────────
+
+@article{plate1995,
+  author       = {Plate, Tony A.},
+  title        = {Holographic Reduced Representations},
+  journal      = {IEEE Transactions on Neural Networks},
+  volume       = {6},
+  number       = {3},
+  pages        = {623--641},
+  year         = {1995},
+  doi          = {10.1109/72.377968},
+  note         = {Circular convolution as the binding operation of a distributed
+                  representation, and the permutation twist that breaks
+                  commutativity. The algebraic facts are his; per the in-house
+                  construction charter they are reproved in a kernel rather than
+                  cited. SECONDARY.},
+  url          = {https://doi.org/10.1109/72.377968}
+}
+
+@inproceedings{kellykwokwest2015,
+  author       = {Kelly, M. A. and Kwok, Kevin and West, Robert L.},
+  title        = {Holographic Declarative Memory and the Fan Effect: A Test Case
+                  for a New Memory Model for {ACT-R}},
+  booktitle    = {Proceedings of the 13th International Conference on Cognitive
+                  Modeling (ICCM 2015)},
+  pages        = {148--153},
+  year         = {2015},
+  note         = {Where the geometric account of the fan effect originates, and
+                  the source of the 0.71-at-fan-2 and 0.58-at-fan-3 instances.
+                  Reported fit r = 0.91 to Anderson and Reder's data using their
+                  parameters unchanged. SECONDARY.}
+}
+
+@article{anderson1974,
+  author       = {Anderson, John R.},
+  title        = {Retrieval of Propositional Information from Long-Term Memory},
+  journal      = {Cognitive Psychology},
+  volume       = {6},
+  number       = {4},
+  pages        = {451--474},
+  year         = {1974},
+  note         = {The fan effect: the empirical regularity derived here from
+                  orthogonality. SECONDARY; DOI not verified here.}
+}
+
+@article{andersonreder1999,
+  author       = {Anderson, John R. and Reder, Lynne M.},
+  title        = {The Fan Effect: New Results and New Theories},
+  journal      = {Journal of Experimental Psychology: General},
+  volume       = {128},
+  number       = {2},
+  pages        = {186--197},
+  year         = {1999},
+  note         = {The fitted ACT-R law T = 0.233 (f_person f_place)^(1/3) +
+                  0.845, equation 10 of Kelly and Reitter, against which the
+                  linear prediction of this paper's section 4 is a
+                  discriminating alternative. SECONDARY; DOI not verified
+                  here.}
+}
+
+@article{murdock1982,
+  author       = {Murdock, Bennet B.},
+  title        = {A Theory for the Storage and Retrieval of Item and Associative
+                  Information},
+  journal      = {Psychological Review},
+  volume       = {89},
+  number       = {6},
+  pages        = {609--626},
+  year         = {1982},
+  note         = {TODAM, the holographic memory model supplying the forgetting
+                  parameter of Kelly and Reitter's equation 6. SECONDARY; DOI
+                  not verified here.}
+}
+
+@article{miller1956,
+  author       = {Miller, George A.},
+  title        = {The Magical Number Seven, Plus or Minus Two: Some Limits on
+                  Our Capacity for Processing Information},
+  journal      = {Psychological Review},
+  volume       = {63},
+  number       = {2},
+  pages        = {81--97},
+  year         = {1956},
+  note         = {One of the item-count currencies the corpus prices cognition
+                  in --- alongside one chunk per buffer and three to five
+                  reportable items --- and part of the evidence that it never
+                  prices cognition in energy. SECONDARY.}
+}
+
+% ── Super-Turing computation ────────────────────────────────────────────
+
+@book{siegelmann1998,
+  author       = {Siegelmann, Hava T.},
+  title        = {Neural Networks and Analog Computation: Beyond the Turing
+                  Limit},
+  publisher    = {Birkh{\"a}user},
+  year         = {1998},
+  note         = {The computing-power classification Redd and Younger's Table 1
+                  transcribes. The BPP/log* cell is the one they build on: ``a
+                  long sequence of coin flips allows indirect access to the real
+                  valued probability.'' SECONDARY.}
+}
+
+@article{siegelmannsontag1994,
+  author       = {Siegelmann, Hava T. and Sontag, Eduardo D.},
+  title        = {Analog Computation via Neural Networks},
+  journal      = {Theoretical Computer Science},
+  volume       = {131},
+  number       = {2},
+  pages        = {331--360},
+  year         = {1994},
+  doi          = {10.1016/0304-3975(94)90178-3},
+  note         = {The original super-Turing result for analog recurrent networks
+                  with real weights. SECONDARY.},
+  url          = {https://doi.org/10.1016/0304-3975(94)90178-3}
+}
+
+@book{kaplanglass1995,
+  author       = {Kaplan, Daniel and Glass, Leon},
+  title        = {Understanding Nonlinear Dynamics},
+  publisher    = {Springer},
+  year         = {1995},
+  note         = {The chaos-detection caveat Redd and Younger cite as a personal
+                  communication. no_finite_test_certifies_aperiodicity is this
+                  caveat as a theorem. SECONDARY.}
+}
+
+% ── Philosophy of science and of self-representation ───────────────────
+
+@book{popper1959,
+  author       = {Popper, Karl},
+  title        = {The Logic of Scientific Discovery},
+  publisher    = {Hutchinson},
+  year         = {1959},
+  note         = {The falsifier convention, via
+                  PhysProof/Validation/TestablePrediction.lean. SECONDARY.}
+}
+
+@book{musholt2013,
+  author       = {Musholt, Kristina},
+  title        = {Self-Consciousness and Nonconceptual Content},
+  publisher    = {Springer},
+  year         = {2013},
+  note         = {The source Bello and Bringsjord invoke for the inequivalence
+                  of self-relation and self-representation, which is why
+                  AWARENESS condition A1 asks for the stronger notion. Cited
+                  here only as they cite it. SECONDARY.}
+}
+
+% ── Companion papers in this series ─────────────────────────────────────
+
+@misc{physproof-awareness,
+  author       = {Mischa and {Claude}},
+  title        = {The Participatory Proof},
+  year         = {2026},
+  note         = {PhysProof companion paper; the four AWARENESS conditions
+                  audited in section 9, and the four negative propositions of
+                  its section 4 that bound the predicate from above.},
+  url          = {https://physproof.thisness.us/awareness}
+}
+
+@misc{physproof-inverse,
+  author       = {Mischa and {Claude}},
+  title        = {The In-Verse Elephant, Compiled},
+  year         = {2026},
+  note         = {PhysProof companion paper; the compile-a-corpus precedent and
+                  the source of the tautology-of-construction discipline. Its
+                  section 8 declares the is-implies-ought gap permanently open;
+                  this corpus is that gap's fifth and sixth arrival.},
+  url          = {https://physproof.thisness.us/in-verse-elephant}
+}
+
+@misc{physproof-tao,
+  author       = {Mischa and {Claude}},
+  title        = {Proof Indigestion, Compiled},
+  year         = {2026},
+  note         = {PhysProof companion paper; the register-sort precedent
+                  (sixteen claims, five verdicts) and the source of the
+                  series-parallel capacity algebra reused for the 20 Hz
+                  cognitive-cycle ceiling.},
+  url          = {https://physproof.thisness.us/proof-indigestion}
+}
+
+@misc{physproof-chiang,
+  author       = {Mischa and {Claude}},
+  title        = {The Deepfake Medium, Compiled},
+  year         = {2026},
+  note         = {PhysProof companion paper; the CANDOR idiom for permanent
+                  sorrys whose literal Props are satisfiable with uninterpreted
+                  stand-ins.},
+  url          = {https://physproof.thisness.us/chiang-reply}
+}
+
+@misc{physproof-vap,
+  author       = {Mischa and {Claude}},
+  title        = {Validation as Proof},
+  year         = {2026},
+  note         = {PhysProof methodology paper; the Measurement /
+                  TestablePrediction idiom used in
+                  Validation/CognitiveArchitectureTest.lean.},
+  url          = {https://physproof.thisness.us/validation-as-proof}
+}
