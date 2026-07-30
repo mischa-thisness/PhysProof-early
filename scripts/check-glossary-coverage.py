@@ -69,14 +69,16 @@ KNOWN_NON_SLUGS = {
 # Infra dirs (modules/, theorem-shorts/) carry no single concept term.
 KNOWN_PAPER_DIRS = {
     "awareness", "aware-sun", "bootstrap", "chiang-reply",
-    "compression-intelligence", "gup", "in-verse-elephant", "modules",
+    "common-model", "compression-intelligence", "gup", "in-verse-elephant",
+    "modules",
     "language-of-thought", "proof-indigestion", "quantum-cyclic-universe",
     "riemann", "theorem-shorts",
     "validation-as-proof", "yang-mills",
 }
 KNOWN_PAPER_ASSETS = {
     "awareness-paper", "aware-sun-paper", "bootstrap-paper",
-    "cardreader-essay", "chiang-reply-paper", "compression-intelligence-paper",
+    "cardreader-essay", "chiang-reply-paper", "common-model-paper",
+    "compression-intelligence-paper",
     "cyclic-universe-paper", "field-essay", "gup-paper", "in-verse-paper",
     "language-of-thought-paper", "proof-indigestion-paper", "riemann-paper",
     "signed-riesz-paper",
