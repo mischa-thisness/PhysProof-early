@@ -33,6 +33,8 @@ SHELL := /bin/bash
 .PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth degenerate-witness degenerate-witness-gate name-claim-lint trust-factor
 # Wired 2026-07-29 resolving prop-2026-07-24-001 / prop-2026-07-29-003.
 .PHONY: phantom-params phantom-params-full phantom-params-gate allsets-lint allsets-lint-full
+# Gate joined the suite 2026-07-29 after the 22-high disclosure queue cleared.
+.PHONY: construction-tautology-gate
 
 help:
 	@echo "PhysProof Commands"
@@ -342,7 +344,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -1117,7 +1119,17 @@ construction-tautology-full: ; @python3 scripts/detect-construction-tautology.py
 # leaning on the idiom. A DISCLOSED construction tautology is, by project
 # policy, correctly counted. What the policy does imply is that the UNDISCLOSED
 # set should trend to zero, and nothing gave those findings a home. Now they
-# have one. Standalone, not in `make rigor`, because it currently fails.
+# have one.
+#
+# 2026-07-29, later the same arc: the queue is CLEARED — 22 undisclosed-high
+# -> 0, each with a closer-aware sentence (commit c0c6a3867) — so the gate is
+# green and joins INTEGRITY_CHECKS (the axiom-gate precedent: a --gate script
+# in the suite). From here, a new undisclosed-high finding fails integrity,
+# and the fix is one honest sentence in the docstring. Severity is
+# span-sensitive, so in principle an unrelated LINE DELETION between a def
+# and its theorem could promote a medium finding to high; if that fires, the
+# sentence is still the right response — the theorem was already leaning on
+# a same-file definition, deletion just moved them closer.
 construction-tautology-gate: ; @python3 scripts/detect-construction-tautology.py --gate --summary
 
 kernel-trust:              ; @python3 scripts/detect-kernel-trust-extension.py --summary
