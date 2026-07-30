@@ -11,7 +11,7 @@ Live at **https://physproof.thisness.us/**
 
 | Route | Nav button | Description |
 |-------|-----------|-------------|
-| `/` | **Graph** | Interactive dependency graph of ~250 nodes across phases 0-11. Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
+| `/` | **Graph** | Interactive dependency graph of ~360 nodes across phases 0-11 (live count = `.sorry-db` nodes + curated fallbacks). Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
 | `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + sketch ≥ 30% + not poisoned + not vacuous. Click navigates to graph and opens the detail panel. |
 | `/glossary` | (More menu) | Deep-linkable glossary page (mirrors `docs/DASHBOARD-GLOSSARY.md`); Cmd-K searchable. |
@@ -26,7 +26,7 @@ Live at **https://physproof.thisness.us/**
 
 Legacy `/paradigm` and `/learn` 301-redirect to `/` (client render functions removed s156, routes retired s579).
 
-Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+Curated critical-path (milestone storyline) edges render in the `--edge-critical` lavender/purple; the **blue/cyan** edges belong to the Imports overlay (the real Lean import DAG). Nodes with `status:"planned"` render with dashed borders.
 
 ### Cmd-K command palette (audit follow-up #26)
 
@@ -169,16 +169,16 @@ The top strip of the graph view exposes four axes of rearrangement:
 
 | Axis | Choices | Effect |
 |------|---------|--------|
-| **Lens** | Phase · Layer · Track · **Pillar** · Frontier | Band grouping of nodes. `setGraphLens(key)` → `_bandKeyForLens` at render time. |
+| **Lens** | Phase · Layer · Track · **Pillar** · Cluster · Frontier | Band grouping of nodes. `setGraphLens(key)` → `_bandKeyForLens` at render time. Track bands cover A–H **and V (Validation)**; a separate "Unassigned" band renders anything with no track (s764: V was missing from `_TRACK_KEYS`, mis-banding ~90 nodes — guarded by `graph-audit.py` now). |
 | **Color** | Status · Kind · Trust · Heat · Recency | Per-node fill/stroke scheme. `setGraphColorMode(key)` → read in `getNodeStyle`. |
-| **Filter** | Hide proved · Frontier only · Axioms only | Fades non-matching nodes to ~15% opacity (keeps layout intact so edges still read). State in `GRAPH_FILTERS`; applied in `_renderGraphInner` node loop. |
-| **Overlay** | Deps · Timeline | `Deps` toggles `showSorryDeps` (mirrored to `GRAPH_OVERLAYS.sorryDeps` + URL `?deps=1`), drawing sorry-level dependency edges. `Timeline` toggles `showTimeline`, rendering a `#proof-timeline` panel in `.graph-wrap`. |
+| **Filter** | Hide proved · Frontier only · Axioms only | Fades non-matching nodes to ~12% opacity (keeps layout intact so edges still read). State in `GRAPH_FILTERS`; applied post-render by `_applyGraphFilterOpacity()`. "Axioms only" keys on `axiom_count > 0` (s764 — the old `kind === 'axiom'` predicate matched zero nodes); "Frontier only" includes status `ready`. |
+| **Overlay** | Critical · Contagion · Deps · Imports · Story (pathway) · Timeline · Motion | `Critical` = curated milestone storylines (rendered in the `--edge-critical` lavender/purple, NOT blue); `Imports` = the REAL Lean import DAG in cyan, plus the computed longest-spine critical path in amber; `Deps` = curated sorry-level conceptual edges (`?deps=1`); `Story` = `NAMED_PATHWAYS` arcs (`?pathway=<id>`); `Timeline` renders a `#proof-timeline` panel in `.graph-wrap`. |
 
 **Filters are additive** — a node fades if it fails any active filter. Selected nodes (pinned via click) are exempt from the fade so you can always see what you're inspecting.
 
 **URL persistence** — `?lens`, `?color`, `?deps=1`, `?cpath=1`, `?contagion=1`, `?pathway=<id>` are written by `_writeGraphStateToURL()` and re-read by `_readGraphStateFromURL()` on load. Filter state (`GRAPH_FILTERS`) is runtime-only — a fresh page load starts with all filters off.
 
-**Pillar lens — how nodes land in a pillar.** The Pillar lens groups nodes under one of four attack pillars: `yang_mills` (Yang-Mills Mass Gap), `gut` (Grand Unified Proof), `bootstrap` (Bootstrap / It From Bit), `riemann` (Riemann Spectral Bridge). Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (shell.js). Order matters — most specific first. Headline routes:
+**Pillar lens — how nodes land in a pillar.** The Pillar lens groups nodes under one of four attack pillars: `yang_mills` (Yang-Mills Mass Gap), `gut` (Grand Unified Proof), `bootstrap` (Bootstrap / It From Bit), `riemann` (Riemann Spectral Bridge). Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (`dashboard/src/html/client-app.js` — the graph client was extracted from shell.js on 2026-07-29). Order matters — most specific first. Headline routes:
 
 | Path prefix | Pillar | Cluster |
 |-------------|--------|---------|
@@ -202,7 +202,7 @@ The top strip of the graph view exposes four axes of rearrangement:
 | `Interactive/`, `Linter.lean`, `Audit/` | bootstrap | interactive / linters / audit |
 | catch-all `/.*/` | null (UNASSIGNED band) | other |
 
-To add a pillar for a new cluster of files: add a regex rule *before* the catch-all rule at the end of `SEMANTIC_PATH_RULES`, ordered most-specific-first. The UNASSIGNED band on the Pillar lens is the honest rendering of anything still matching the catch-all — if you see nodes there, the path table has a gap, not the pillar-lens code.
+To add a pillar for a new cluster of files: add a regex rule *before* the catch-all rule at the end of `SEMANTIC_PATH_RULES`, ordered most-specific-first. The UNASSIGNED band on the Pillar lens is the honest rendering of anything still matching the catch-all — if you see nodes there, the path table has a gap, not the pillar-lens code. As of s764 the catch-all catches **0** nodes (`Wheeler/`, `Physics/Cosmology/`, `Util/`, `CategoryTheory/`, `Combinatorics/` all gained explicit routes), and `make graph-audit` warns whenever a new subtree falls through again.
 
 **Troubleshooting "the button lit up and did nothing":** every control writes state (`GRAPH_FILTERS`, `GRAPH_OVERLAYS`, `showSorryDeps`, `showTimeline`). The failure mode we've hit twice now is: state toggles, the button shows active, but no render-side code reads the state. If you change a toggle and the graph looks identical, grep `GRAPH_FILTERS` / `showSorryDeps` / etc. inside `_renderGraphInner` and `getNodeStyle` — if the only hits are in the toggle function itself, the render path is missing the read.
 
@@ -226,6 +226,7 @@ Clicking a graph node opens a detail panel with these sections (all have hover h
 | Section | What it shows | Data source |
 |---------|--------------|-------------|
 | **Meta line** | Status, difficulty, kind badge (theorem/def/instance), estimated lines, file link | `.sorry-db` |
+| **Declarations** (s764) | The FULL declaration outline of the node's file — every theorem/def/instance/axiom with kind chip, line number, open-sorry flag, and honest-count detector marks; click a row to open the source viewer at that line. This is the "every theorem is represented" surface. Lazy-loads once via `PPLeanRefs`. | `/api/decl-index` |
 | **Warning badges** | Statement broken, axiom candidate, tags (statement-bug, mathlib-blocker) | `.sorry-db` |
 | **Confidence card** (s438) | Numeric score (1–100) with colored bar (red ≤40, amber 41–74, green ≥75), 1-line summary, collapsible `<details>` section with all 8 axes (honest_count / open_sorrys / axioms / integrity / contagion / realism / witness_depth / documentation) plus per-file justification text. Generated by 8 parallel rater agents. | `.file-confidence.json` (intel.file_confidence.files[path]) |
 | **Conditional form** | Tautological/conditional-form theorems inflating done count with per-theorem reasons | `.conditional-form-report.json` |

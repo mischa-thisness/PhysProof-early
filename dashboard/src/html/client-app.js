@@ -723,8 +723,8 @@ var STATUS_COLORS = {
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
 };
-var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation" };
+var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)", 10: "var(--purple)", 11: "var(--cyan)" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation", 10: "Participatory Capstones", 11: "Sheaf Cohomology" };
 var PHASE_SUBTITLES = {
   0: "BF interpreter, Turing completeness, gap detector, It from Bit",
   1: "Unbounded operators, spectral theory, PVMs, Stone&apos;s theorem",
@@ -735,7 +735,9 @@ var PHASE_SUBTITLES = {
   6: "Causal sets, tensor networks, holography, LCQFT, Wheeler-DeWitt",
   7: "Computable reals, certified approximation, neural verification",
   8: "SM group, SU(5), Pati-Salam, Spin(10), anomaly cancellation",
-  9: "The Lean kernel IS a computation whose physics IT proves"
+  9: "The Lean kernel IS a computation whose physics IT proves",
+  10: "AWARENESS A1-A4, paper compilations, honest-gap admissions",
+  11: "Cech set-cohomology over the import DAG - H0/H1/H2 witnesses"
 };
 var PHASE_DISPLAY = { 9: "PHASE X" }; // Override phase number display
 var PHASE_NARRATIVES = {
@@ -1314,6 +1316,14 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Foundations/Awareness/"), sub_phase: "6E", track: "D", layer: 1, pillar: "bootstrap", cluster: "awareness" },
   { match: new RegExp("^(PhysProof/)?Foundations/Holography/"), sub_phase: "6H", track: "G", layer: 2, pillar: "bootstrap", cluster: "holography" },
   { match: new RegExp("^(PhysProof/)?Foundations/InformationThermodynamics/"), sub_phase: "6C", track: "E", layer: 2, pillar: "bootstrap", cluster: "info-thermodynamics" },
+  // Session 764 (graph categorization audit): three subtrees that had merged
+  // into the generic "foundations" cluster get their own cluster label. Axes
+  // (track/layer/pillar) are copied VERBATIM from the generic Foundations rule
+  // below, so these three rules change ONLY the cluster lens — same discipline
+  // as the s738-era diagonal-model rule.
+  { match: new RegExp("^(PhysProof/)?Foundations/InformationTheory/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "information-theory" },
+  { match: new RegExp("^(PhysProof/)?Foundations/Cognition/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "cognition" },
+  { match: new RegExp("^(PhysProof/)?Foundations/ProofEconomy/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "proof-economy" },
   { match: new RegExp("^(PhysProof/)?Foundations/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "foundations" },
   // Axioms, Bridge, Validation, Interactive
   { match: new RegExp("^(PhysProof/)?Axioms/"), sub_phase: null, track: "C", layer: 2, pillar: "yang_mills", cluster: "axiom-debt" },
@@ -1348,6 +1358,29 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Linter"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "linters" },
   // External audits (LeanDojo comparison etc.) -> bootstrap (meta-tooling)
   { match: new RegExp("^(PhysProof/)?Audit/"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "audit" },
+  // Session 764 (graph categorization audit): five subtrees that fell through
+  // to the catch-all — unassigned on 3 of 4 axes — get explicit routes.
+  // Placement follows the import graph and subject matter, not the filename:
+  // - Wheeler/ (8 modules, s587): the It-from-Bit doctrine catalogue. Pure
+  //   information-doctrine content -> track E on the Information Bridge layer;
+  //   bootstrap is its anchor pillar.
+  { match: new RegExp("^(PhysProof/)?Wheeler/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "wheeler" },
+  // - Physics/Cosmology/ (8 CyclicUniverse modules, s610): quantum-cosmology
+  //   theory. Same track/pillar family as the CMB/GravitationalWave/PrecisionGR
+  //   validation rule above (cosmology rides with pregeometry/QG), at the
+  //   physics layer since these are theory modules, not tests.
+  { match: new RegExp("^(PhysProof/)?Physics/Cosmology/"), sub_phase: null, track: "G", layer: 3, pillar: "bootstrap", cluster: "cyclic-universe" },
+  // - Util/ (assert_not_axiom / assert_not_vacuous / assert_pure_kernel):
+  //   build-gated honesty guards — same axes as the Linter/Audit meta-tooling rows.
+  { match: new RegExp("^(PhysProof/)?Util/"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "assert-guards" },
+  // - CategoryTheory/ (CechSetCohomology, s711): the in-house set-level Cech
+  //   brick whose sole importer is Metatheory/SheafOfSorries — rides the
+  //   metatheory family axes (D/1/bootstrap) with its own cluster.
+  { match: new RegExp("^(PhysProof/)?CategoryTheory/"), sub_phase: null, track: "D", layer: 1, pillar: "bootstrap", cluster: "cech-cohomology" },
+  // - Combinatorics/ (MoserSpindle, s738): kernel-checked artifact of the
+  //   Tao-ICM arc (optimization-constants database entry C27a) — decide-driven
+  //   computation content beside the metatheory family.
+  { match: new RegExp("^(PhysProof/)?Combinatorics/"), sub_phase: null, track: "D", layer: 1, pillar: "bootstrap", cluster: "combinatorics" },
   // Final safety net: anything still unmatched lands in V as truly unassigned.
   { match: /.*/, sub_phase: null, track: "V", layer: null, pillar: null, cluster: "other" }
 ];
@@ -1560,7 +1593,11 @@ var _TRACK_KEY_OFFSET = 100;
 var _PILLAR_KEY_OFFSET = 200;
 var _LAYER_KEY_OFFSET = 300;
 var _CLUSTER_KEY_OFFSET = 400;
-var _TRACK_KEYS = {A: 101, B: 102, C: 103, D: 104, E: 105, F: 106, G: 107, H: 108};
+// Session 764: V (Validation) was missing here even though TRACK_NAMES and
+// TRACK_COLORS both carry it — so all track-V nodes (validation framework,
+// Interactive, linters, audits: ~90 nodes) banded under "Unassigned" on the
+// Track lens. V gets 109; the unassigned bucket moved to 110.
+var _TRACK_KEYS = {A: 101, B: 102, C: 103, D: 104, E: 105, F: 106, G: 107, H: 108, V: 109};
 var _PILLAR_KEYS = {yang_mills: 201, gut: 202, bootstrap: 203, riemann: 204};
 var _LAYER_KEYS = {1: 301, 2: 302, 3: 303};
 // Session 308: Cluster lens. Cluster keys are string-named (e.g. "spectral-theorem");
@@ -1593,8 +1630,8 @@ function _bandKeyForLens(lens, node) {
     return _LAYER_KEYS[l] || 304;
   }
   if (lens === 'track') {
-    if (!node.track) return 109; // "unassigned track" bucket
-    return _TRACK_KEYS[node.track] || 109;
+    if (!node.track) return 110; // "unassigned track" bucket (V owns 109)
+    return _TRACK_KEYS[node.track] || 110;
   }
   if (lens === 'pillar') {
     if (!node.pillar) return 205;
@@ -1606,13 +1643,15 @@ function _bandKeyForLens(lens, node) {
     return _CLUSTER_KEYS[cn] !== undefined ? _CLUSTER_KEYS[cn] : (_CLUSTER_KEY_OFFSET + 999);
   }
   if (lens === 'frontier') {
-    if (node.status === 'open' || node.status === 'stuck' || node.isFrontier) return 0;
-    // 1-hop context: at least one neighbor is open/stuck/frontier
+    // 'ready' is the attackable pool — it IS the frontier (s764; without
+    // intel loaded isFrontier is unset and the ready nodes vanished here).
+    if (node.status === 'open' || node.status === 'stuck' || node.status === 'ready' || node.isFrontier) return 0;
+    // 1-hop context: at least one neighbor is open/stuck/ready/frontier
     var adj = ADJ && ADJ[node.id] ? Object.keys(ADJ[node.id]) : [];
     var ctx = false;
     for (var i = 0; i < adj.length; i++) {
       var nb = NODE_MAP[adj[i]];
-      if (nb && (nb.status === 'open' || nb.status === 'stuck' || nb.isFrontier)) { ctx = true; break; }
+      if (nb && (nb.status === 'open' || nb.status === 'stuck' || nb.status === 'ready' || nb.isFrontier)) { ctx = true; break; }
     }
     return ctx ? 1 : -1; // -1 = exclude from frontier lens
   }
@@ -1644,7 +1683,7 @@ function _bandLabel(key, lens) {
     return LAYER_NAMES[l] || 'Layer ' + l;
   }
   if (lens === 'track') {
-    if (key === 109) return 'Unassigned';
+    if (key === 110) return 'Unassigned';
     var tk = Object.keys(_TRACK_KEYS).find(function(k) { return _TRACK_KEYS[k] === key; });
     return tk ? ('Track ' + tk + ' — ' + TRACK_NAMES[tk]) : 'Track';
   }
@@ -5929,7 +5968,12 @@ function buildNodes(apiNodes, sorrys) {
       node.sorry = node.sorry || 0;
       node.status = node.status || "open";
       node.phase = node.phase || 0;
-      if (node.phase > 9) node.phase = 5; // clamp: graph only handles phases 0-9
+      // Session 764: the old clamp here (phase > 9 -> 5) predated phases 10-11
+      // and was silently folding 127 nodes — the whole AWARENESS / Metatheory
+      // wing — into the phase-5 band on the default lens. Phases 10 and 11 are
+      // real (AWARENESS capstone s257+; sheaf cohomology s306+); only clamp
+      // genuinely unknown values.
+      if (node.phase > 11) node.phase = 11;
       node.blocks = node.blocks || [];
       node.blockedBy = node.blockedBy || [];
       if (!node.label) console.warn('[PhysProof] Node missing label:', node.id, node);
@@ -10548,9 +10592,13 @@ function _intelNodeTriageWorst(sorryNames) {
 function buildDetailCtx(n) {
   var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
   var nodePath = n.file ? n.file.replace(/[.]lean$/, '') : '';
+  // Session 764: EXACT match on the normalized path (PhysProof/ prefix and
+  // .lean stripped from both sides). The old substring test (indexOf >= 0)
+  // cross-contaminated prefix-sharing files — DiagonalOperator absorbed
+  // DiagonalOperatorMaximal's records, Pauli absorbed PauliCHSH's, and so on.
   var nodeSorrys = nodePath ? allSorrys.filter(function(s) {
     if (!s.file) return false;
-    return s.file.replace(/[.]lean$/, '').indexOf(nodePath) >= 0;
+    return s.file.replace(/^PhysProof[/]/, '').replace(/[.]lean$/, '') === nodePath;
   }) : [];
   var kinds = {}, tags = {}, estLines = null, stmtOk = true, axiomCandidate = false, missingTC = [];
   nodeSorrys.forEach(function(s) {
@@ -10590,7 +10638,7 @@ function buildDetailCtx(n) {
   var nodePathPI = n.file ? n.file.replace(/[.]lean$/, '') : '';
   var nodeSorrysPI = nodePathPI ? allSorrysPI.filter(function(s) {
     if (!s.file) return false;
-    return s.file.replace(/[.]lean$/, '').indexOf(nodePathPI) >= 0;
+    return s.file.replace(/^PhysProof[/]/, '').replace(/[.]lean$/, '') === nodePathPI;
   }) : [];
   var grounding = getNodeGrounding(n);
   var bodyExperiments = getNodeExperiments(n);
@@ -11119,8 +11167,10 @@ function sec_audit_findings(ctx) {
   // 4b. Audit findings (right after integrity)
   if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
     var nodePath2 = 'PhysProof/' + (n.file || '');
+    // Session 764: exact file match (was substring — prefix-sharing files
+    // absorbed each other's findings, same class as the sorry-join fix).
     var auditFindings = appData.state._auditFindings.filter(function(f) {
-      return f.file && f.file.indexOf(nodePath2.replace(/[.]lean$/, '')) >= 0 && f.severity;
+      return f.file && f.file.replace(/[.]lean$/, '') === nodePath2.replace(/[.]lean$/, '') && f.severity;
     });
     if (auditFindings.length > 0) {
       html += '<div class="detail-section">';
@@ -11229,8 +11279,8 @@ function sec_open_sorrys(ctx) {
     var nodePath = n.file.replace(/\\.lean$/, '');
     var fileSorrys = appData.state.sorry_db.sorrys.filter(function(s) {
       if (!s.file || s.status === 'done') return false;
-      var sf = s.file.replace(/\\.lean$/, '');
-      return sf.indexOf(nodePath) >= 0;
+      var sf = s.file.replace(/^PhysProof[/]/, '').replace(/\\.lean$/, '');
+      return sf === nodePath;
     });
     if (fileSorrys.length > 0) {
       html += '<div class="detail-section">';
@@ -12219,6 +12269,72 @@ function mount_stones_rock_beads(ctx) {
 // identity + state + context + wrapDiagnostics(deep + mathlib) + bottom — the
 // byte-identical reproduction of the prior decision-first ordering.
 // (No backticks anywhere in this block — it lives inside the HTML_BODY literal.)
+// ===// Section: declarations (session 764).
+// The full declaration outline of this node's file, from the same declaration
+// index that powers the source viewer (/api/decl-index via PPLeanRefs). This
+// is the "every theorem is represented" surface: each declaration renders with
+// its kind, name, line, and honesty flags (open-sorry status + the four
+// honest-count detector marks), and a click opens the source viewer at that
+// line. The index loads lazily, once; the panel re-renders when it arrives.
+var _declIndexKicked = false;
+function sec_declarations(ctx) {
+  var n = ctx.n;
+  if (!n || !n.file) return '';
+  var refs = window.PPLeanRefs;
+  if (!refs) return '';
+  var full = n.file.indexOf('PhysProof/') === 0 ? n.file : 'PhysProof/' + n.file;
+  var title = '<div class="detail-section-title" title="Every declaration in this file, from the kernel-facing declaration index — theorems, defs, instances, axioms — with sorry and honest-count detector flags. Click a row to open the source viewer at that line.">Declarations</div>';
+  if (!refs.isReady()) {
+    if (!_declIndexKicked) {
+      _declIndexKicked = true;
+      refs.load(function(ok) { if (ok && typeof selectedNode !== 'undefined' && selectedNode) { try { renderDetail(); } catch (e) {} } });
+    }
+    return '<div class="detail-section">' + title + '<div style="font-size:9px;color:var(--text3)">Loading the declaration index...</div></div>';
+  }
+  // Never let this section take the panel down: a malformed index payload
+  // (or a helper missing in a degraded environment) renders as an honest
+  // unavailable-state line instead of a throw (s764 regression-harness catch).
+  var rows = [], sorryLines = {}, marks = {};
+  try {
+    rows = refs.outlineFor(full) || [];
+    getSorrysForFile(full).forEach(function(s) { if (s.line && s.status !== 'done') sorryLines[s.line] = s.status || 'open'; });
+    marks = getMarksForFile(full) || {};
+  } catch (e) {
+    return '<div class="detail-section">' + title + '<div style="font-size:9px;color:var(--text3)">Declaration index unavailable in this environment.</div></div>';
+  }
+  if (!rows.length) {
+    return '<div class="detail-section">' + title + '<div style="font-size:9px;color:var(--text3)">No declarations indexed for this file.</div></div>';
+  }
+  var tally = {};
+  rows.forEach(function(d) { tally[d.kind] = (tally[d.kind] || 0) + 1; });
+  var tallyStr = Object.keys(tally).sort().map(function(k) { return tally[k] + ' ' + k; }).join(' · ');
+  var html = '<div class="detail-section">' + title;
+  html += '<div style="font-size:9px;color:var(--text3);margin-bottom:4px">' + rows.length + ' declarations — ' + esc(tallyStr) + '</div>';
+  html += '<div style="max-height:230px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:2px 0">';
+  var lastNs = null;
+  rows.forEach(function(d) {
+    if (d.ns !== lastNs) {
+      lastNs = d.ns;
+      html += '<div style="font-size:8px;color:var(--text3);padding:3px 8px 1px;opacity:0.8">' + esc(d.ns || '(root)') + '</div>';
+    }
+    var flags = '';
+    var nearSorry = null;
+    for (var k = d.line; k <= d.line + 40; k++) { if (sorryLines[k]) { nearSorry = sorryLines[k]; break; } }
+    if (nearSorry) flags += ' <span style="font-size:8px;color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:0 3px">' + esc(nearSorry) + '</span>';
+    var nearMark = null;
+    for (var k2 = d.line; k2 <= d.line + 3; k2++) { if (marks[k2]) { nearMark = marks[k2][0].code; break; } }
+    if (nearMark) flags += ' <span style="font-size:8px;color:var(--coral);border:1px solid var(--coral);border-radius:3px;padding:0 3px" title="' + esc(MARK_EXPLAIN[nearMark] || '') + '">' + esc(MARK_LABEL[nearMark] || nearMark) + '</span>';
+    var kindAbbr = OUTLINE_KIND_ABBR[d.kind] || String(d.kind).slice(0, 3);
+    html += '<div onclick="openLeanFile(&#39;' + full + '&#39;, ' + d.line + ')" title="' + esc(d.kind + ' ' + d.name) + ' (line ' + d.line + ') — click to open the source viewer here" style="display:flex;gap:6px;align-items:baseline;padding:1px 8px;cursor:pointer;font-size:9px;line-height:1.5" onmouseover="this.style.background=&#39;var(--bg2)&#39;" onmouseout="this.style.background=&#39;&#39;">';
+    html += '<span style="flex:0 0 26px;color:var(--cyan);font-weight:600">' + esc(kindAbbr) + '</span>';
+    html += '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)">' + esc(d.name) + '</span>' + flags;
+    html += '<span style="flex:0 0 auto;color:var(--text3)">L' + d.line + '</span>';
+    html += '</div>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
 var DETAIL_SECTIONS = [
   // identity
   { id: 'header',                        group: 'identity', order: 10, render: sec_header },
@@ -12239,6 +12355,7 @@ var DETAIL_SECTIONS = [
   // state
   { id: 'dependencies',                  group: 'state',    order: 10, render: sec_dependencies },
   { id: 'lean-imports',                  group: 'state',    order: 20, render: sec_lean_imports },
+  { id: 'declarations',                  group: 'state',    order: 25, render: sec_declarations },
   { id: 'open-sorrys',                   group: 'state',    order: 30, render: sec_open_sorrys },
   { id: 'proof-replay',                  group: 'state',    order: 40, render: sec_proof_replay },
   { id: 'experimental-evidence',         group: 'state',    order: 50, render: sec_experimental_evidence },
@@ -14077,9 +14194,9 @@ function renderGraphControls() {
   html += '</div>';
   // --- Filter chips ---
   var filterChoices = [
-    {k:'hideProved',   label:'Hide proved',   title:'Fade fully-proved nodes (status=done AND zero open sorrys AND no axiom dependencies) to ~20% opacity. De-emphasizes completed work so the remaining proof surface stands out.'},
-    {k:'onlyFrontier', label:'Frontier only', title:'Show only nodes tagged is_frontier OR with status open/stuck. Everything else hidden. Fastest view to find what needs work right now.'},
-    {k:'axiomOnly',    label:'Axioms only',   title:'Show only axiom declarations (kind=axiom). Useful for auditing what the entire proof rests on — principled axioms, mathlib-debt, physics axioms.'}
+    {k:'hideProved',   label:'Hide proved',   title:'Fade fully-proved nodes (status=done AND zero remaining sorry tokens) to ~12% opacity. De-emphasizes completed work so the remaining proof surface stands out. Nodes stay in place so edges keep reading.'},
+    {k:'onlyFrontier', label:'Frontier only', title:'Highlight nodes on the active frontier — is_frontier, or status open/ready/stuck. Everything else fades to ~12% opacity. Fastest view to find what needs work right now.'},
+    {k:'axiomOnly',    label:'Axioms only',   title:'Highlight nodes whose file declares one or more axioms (axiom_count > 0); everything else fades. Useful for auditing what the entire proof rests on — principled axioms, mathlib-debt, physics axioms.'}
   ];
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Filter</span>';
   filterChoices.forEach(function(c) {
@@ -14094,7 +14211,7 @@ function renderGraphControls() {
     {k:'criticalPath', label:'Critical',  color:'var(--edge-critical)', title:'Three CURATED milestone storylines (Yang-Mills spectral chain, Wheeler bootstrap loop, Riemann spectral bridge) — author-chosen narrative spines, not a computed critical path. Most nodes on them are already proved.'},
     {k:'contagion',    label:'Contagion', color:'var(--red)',           title:'Red dashed edges from audit-tainted nodes to their DIRECT (one-hop) curated neighbours — not a transitive closure. Currently 0 nodes are tainted, so this overlay is empty; see the Audit panel for live findings.'},
     {k:'sorryDeps',    label:'Deps',      color:'var(--purple)',        title:'Curated "blocks" tags from /- @dashboard -/ comment blocks (hand-authored conceptual adjacencies, not extracted import dependencies). For the real Lean import DAG, use the Imports overlay.'},
-    {k:'imports',      label:'Imports',   color:'var(--cyan)',          title:'The REAL Lean import DAG — solid cyan edges extracted from actual import statements in the .lean files (454 edges over 238 modules), distinct from the curated conceptual edges. This is the genuine mechanical dependency structure.'}
+    {k:'imports',      label:'Imports',   color:'var(--cyan)',          title:'The REAL Lean import DAG — solid cyan edges extracted from actual import statements in the .lean files, distinct from the curated conceptual edges. This is the genuine mechanical dependency structure; the edge count ships with the data and tracks the live module graph.'}
   ];
   html += '<div style="' + groupStyle + '" title="Additive overlays — toggle on to show extra edges or highlights"><span style="' + labelStyle + '">Overlay</span>';
   overlayChoices.forEach(function(c) {
@@ -14274,8 +14391,13 @@ function _applyGraphFilterOpacity() {
   NODES.forEach(function(n) {
     var pass = true;
     if (GRAPH_FILTERS.hideProved && n.status === 'done' && (!n.sorry || n.sorry === 0)) pass = false;
-    if (GRAPH_FILTERS.onlyFrontier && !(n.isFrontier || n.status === 'open' || n.status === 'stuck')) pass = false;
-    if (GRAPH_FILTERS.axiomOnly && (n.kind || '').toLowerCase() !== 'axiom') pass = false;
+    // 'ready' is frontier too — without intel loaded, isFrontier is unset and
+    // ready nodes (the attackable pool) would fade out of their own filter.
+    if (GRAPH_FILTERS.onlyFrontier && !(n.isFrontier || n.status === 'open' || n.status === 'stuck' || n.status === 'ready')) pass = false;
+    // Session 764: keyed on axiom_count, not n.kind. n.kind is the majority
+    // sorry-record kind and 'axiom' never occurs there, so the old predicate
+    // (n.kind === 'axiom') matched ZERO nodes — a dead filter since it shipped.
+    if (GRAPH_FILTERS.axiomOnly && !(n.axiom_count > 0)) pass = false;
     if (pass && anySearch) {
       var hay = ((n.label || '') + ' ' + (n.id || '') + ' ' + (n.file || '') + ' ' + (n.cluster || '') + ' ' + (n.ref || '')).toLowerCase();
       if (hay.indexOf(q) < 0) pass = false;

@@ -377,7 +377,10 @@ export const LEAN_REFS_JS = String.raw`
     isReady: function () { return state === 'ready'; },
     index: function () { return idx; },
     outlineFor: function (file) {
-      if (state !== 'ready') return null;
+      // Tolerate a malformed or empty index payload (a stubbed /api/decl-index
+      // returns {}): report "nothing indexed" rather than throwing — s764,
+      // caught by the node-inspect regression harness.
+      if (state !== 'ready' || !idx || !idx.f || !idx.o) return null;
       var i = idx.f.indexOf(file);
       if (i < 0) return null;
       var ns = idx.ns || [];
@@ -387,7 +390,7 @@ export const LEAN_REFS_JS = String.raw`
       });
     },
     marksFor: function (file) {
-      if (state !== 'ready' || !idx.marks) return [];
+      if (state !== 'ready' || !idx || !idx.f || !idx.marks) return [];
       var i = idx.f.indexOf(file);
       if (i < 0) return [];
       return idx.marks[String(i)] || [];
