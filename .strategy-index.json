@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:50:37.571631",
+  "generated": "2026-07-30T13:15:28.763120",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29670,6 +29670,40 @@
       "session": 768,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the probe discipline answering its own regression.** The core",
+      "session": 769,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't.** The probe's final line used `norm_num` outside its import",
+      "session": 769,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_num"
+      ]
+    },
+    {
+      "description": "**`rice\u2082` as the bisimilarity hammer**: any extensional equivalence-to-",
+      "session": 769,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rice\u2082"
+      ]
+    },
+    {
+      "description": "**Project-command imports are part of a file's closure design**: a module",
+      "session": 769,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**pushforwardPVM ledger line:** still wrong, nineteenth session by the s762",
+      "session": 769,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33608,6 +33642,11 @@
       "type": "strategy",
       "context": "session_768",
       "description": "session 768: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_769",
+      "description": "session 769: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -38834,10 +38873,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4053,
+    "journal_insights": 4058,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 29,
+    "activity_events": 30,
     "effectiveness_scored": 341
   },
   "by_module": {

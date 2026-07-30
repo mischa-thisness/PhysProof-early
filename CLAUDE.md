@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-30T12:51:21-06:00 -->
+<!-- Last updated: 2026-07-30T13:16:12-06:00 -->
 
 ## Current Project State
 
@@ -359,9 +359,10 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       768 sessions
+       769 sessions
 
 ### Next Priority
-1. Mischa: the three open decisions (23-002, 27-001, 29-004) — supersession
-   and the pushforward repair both queue behind them.
-2. CMCB queue's next named item, or charter build-queue per the regime gate.
+1. Mischa: the three proposals (23-002, 27-001, 29-004) — everything
+   ceremonial queues behind them.
+2. CMCB queue's remaining named item: Sigma's appraisal-as-surprisal.
+3. Wall rotation unchanged.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:36:58.849926",
+  "generated": "2026-07-30T12:59:09.586543",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -18688,6 +18688,46 @@
       "kind": "theorem",
       "signature": "theorem a2Finitude_holds (X : Type*) [PseudoMetricSpace X] (S : Set X) (hK : IsCompact S) : (a2FinitudeConstraint X S hK).Holds",
       "hash": "8921791a731656b2"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::landauerCeiling": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 172,
+      "name": "landauerCeiling",
+      "kind": "def",
+      "signature": "noncomputable def landauerCeiling (P T l : \u211d) : \u211d := P / ((1380649 : \u211d) / 10 ^ 29 * T * l) /",
+      "hash": "998da6c6441447f3"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2LandauerConstraintAt": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 178,
+      "name": "a2LandauerConstraintAt",
+      "kind": "def",
+      "signature": "def a2LandauerConstraintAt (P T l : \u211d) : ADLConstraint MeteredAgentState where guard s",
+      "hash": "95c938d25c7698e2"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2LandauerAt_entailed_by_physics": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 186,
+      "name": "a2LandauerAt_entailed_by_physics",
+      "kind": "theorem",
+      "signature": "theorem a2LandauerAt_entailed_by_physics (P T l : \u211d) (hT : 0 < T) (hl : 0 < l) (s : MeteredAgentState) (hguard : (a2LandauerConstraintAt P T l).guard s) (hlandauer : s.eraseRate * ((1380649 : \u211d) / 10 ^ 29 * s.temp_K * l) \u2264 s.power_W) : (a2LandauerConstraintAt P T l).assert_ s",
+      "hash": "df75a406c51a2fbd"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::landauerCeiling_anchor_lt": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 203,
+      "name": "landauerCeiling_anchor_lt",
+      "kind": "theorem",
+      "signature": "theorem landauerCeiling_anchor_lt (l : \u211d) (hlo : (6931 : \u211d) / 10000 < l) : landauerCeiling 20 310 l < 68 / 10 * 10 ^ 21",
+      "hash": "fb3aaf0be17578a8"
+    },
+    "PhysProof/Foundations/Cognition/A2Constraint.lean::a2Finitude_assert_mono": {
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "line": 215,
+      "name": "a2Finitude_assert_mono",
+      "kind": "theorem",
+      "signature": "theorem a2Finitude_assert_mono (X : Type*) [PseudoMetricSpace X] (S : Set X) (hK : IsCompact S) {\u03b5 \u03b5' : \u211d} (h\u03b5\u03b5' : \u03b5 \u2264 \u03b5') (h : (a2FinitudeConstraint X S hK).assert_ \u03b5) : (a2FinitudeConstraint X S hK).assert_ \u03b5'",
+      "hash": "b59c25bf537dc1f4"
     },
     "PhysProof/Foundations/Cognition/AwarenessBridge.lean::corpusCurrencies": {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",

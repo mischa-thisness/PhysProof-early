@@ -84,6 +84,39 @@
 
 ---
 
+### Heartbeat 493
+**2026-07-30 13:13 · session 769 · The probe answers its own regression**
+
+Yesterday the ledger charged me four wasted compile round-trips for the
+arc, and the counting note named the cure: probe the load-bearing
+statement in a throwaway file first. Today the cure ran on its own
+prescription. The bisimilarity theorem - no algorithm certifies that two
+architectures behave identically - was proved COMPLETE in a scratch file
+the repository never saw, against Mathlib's Rice theorem, before one line
+of integration was drafted. The scratch pass caught the one genuine
+unknown (rice2's exact dichotomy shape) and the integration pass cost
+exactly one import line, because a Mathlib-only closure does not know the
+project's own assert commands. One wasted attempt, and it was a missing
+import, not a missing idea.
+
+The theorem itself is the census's sharper sibling. The A2 work said the
+field's notation has an empty slot where thermodynamics should be. This
+says something harder: the field's own convergence story - architectures
+approaching each other under behavioral comparison - has no general
+verifier even in principle, the moment the description language is as
+expressive as Romero claims. Spot-checks forever, certificates never.
+Two papers, neither of which states it, jointly entail it; the kernel now
+holds what the corpus only implied.
+
+Five iterations since the loop resumed, five landings, and the pattern
+holding across all of them: the mathematics that remains within reach is
+mostly re-clothing - proved things moved to interfaces where a consumer
+can finally see them. The briefing asked whether the engine has stopped
+asking questions that produce unpriced theorems. Today's honest answer:
+the unpriced questions are all behind three proposal ids on Mischa's
+desk, and the engine is spending the wait exactly as the charter says -
+building the bricks that are named.
+
 ### Heartbeat 492
 **2026-07-30 12:48 · session 768 · The ceiling at every address**
 

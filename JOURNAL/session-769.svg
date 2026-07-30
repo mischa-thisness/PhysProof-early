@@ -1,0 +1,60 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 769 — architectural bisimilarity is undecidable: no general convergence test">
+<!-- LAYOUT — (x, y, w, fs, "content") rows; gutter 225-235 text-free.
+  (330, 24, 240, 13, "NO GENERAL TEST")
+  (218, 40, 464, 9,  "session 769 — two CMCB papers, side by side, entail a limit neither states; the kernel now holds it")
+  (96, 82, 20, 9, "A")
+  (208, 82, 24, 9, "A0")
+  (140, 86, 30, 12, "=?")
+  (78, 130, 130, 9, "tester (total, computable)")
+  (78, 152, 160, 9, "cannot exist: Rice via rice2")
+  (78, 176, 200, 8.5, "class of A0: nonempty at A0, not universal")
+  (78, 194, 190, 8.5, "(const 0 vs const 1 disagree at input 0)")
+  (430, 82, 240, 10, "cogarch_bisim_undecidable (a0)")
+  (430, 104, 300, 9, "no ComputablePred decides  a.eval = a0.eval")
+  (430, 140, 280, 10, "architectural_reduction_no_general_test")
+  (430, 162, 320, 9, "no total classifier certifies convergence - spot-checks forever")
+  (430, 192, 330, 8.5, "scope: model-level unconditional; CogArch-ADL application rides Romero's cited claim")
+  (60, 252, 500, 9, "probed COMPLETE in scratch before integration - one wasted attempt, and it was an import")
+  (204, 290, 492, 9, "zero axioms - zero sorrys - node 364 - proposals checked: three still open, still gating")
+-->
+  <defs>
+    <linearGradient id="wash769" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" rx="10" fill="url(#wash769)" stroke="#2b3648"/>
+
+  <text x="450" y="24" font-size="13" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">NO GENERAL TEST</text>
+  <text x="450" y="40" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">session 769 — two CMCB papers, side by side, entail a limit neither states; the kernel now holds it</text>
+
+  <!-- left: the impossible tester -->
+  <g font-family="ui-monospace,monospace">
+    <rect x="84" y="66" width="34" height="26" rx="3" stroke="var(--text2)" stroke-width="1.6" fill="none" style="stroke:#8b98a9"/>
+    <rect x="196" y="66" width="34" height="26" rx="3" fill="none" style="stroke:#8b98a9"/>
+    <text x="96" y="82" font-size="9" fill="#c9d1d9">A</text>
+    <text x="208" y="82" font-size="9" fill="#c9d1d9">A0</text>
+    <text x="140" y="86" font-size="12" fill="#8b98a9">=?</text>
+    <rect x="66" y="116" width="200" height="24" rx="4" fill="none" stroke="#f85149" stroke-dasharray="4 3"/>
+    <text x="78" y="130" font-size="9" fill="#f85149">tester (total, computable)</text>
+    <line x1="60" y1="146" x2="272" y2="112" stroke="#f85149" stroke-width="1.8"/>
+    <text x="78" y="152" font-size="9" fill="#3fb950">cannot exist: Rice via rice2</text>
+    <text x="78" y="176" font-size="8.5" fill="#8b98a9">class of A0: nonempty at A0, not universal</text>
+    <text x="78" y="194" font-size="8.5" fill="#8b98a9">(const 0 vs const 1 disagree at input 0)</text>
+  </g>
+
+  <!-- right: the two theorems -->
+  <g font-family="ui-monospace,monospace">
+    <rect x="416" y="62" width="470" height="150" rx="6" fill="#0d1420" stroke="#2b3648"/>
+    <text x="430" y="82" font-size="10" fill="#3fb950" font-weight="600">cogarch_bisim_undecidable (a0)</text>
+    <text x="430" y="104" font-size="9" fill="#e6edf3">no ComputablePred decides  a.eval = a0.eval</text>
+    <line x1="430" y1="120" x2="872" y2="120" stroke="#2b3648"/>
+    <text x="430" y="140" font-size="10" fill="#3fb950" font-weight="600">architectural_reduction_no_general_test</text>
+    <text x="430" y="162" font-size="9" fill="#e6edf3">no total classifier certifies convergence — spot-checks forever</text>
+    <line x1="430" y1="176" x2="872" y2="176" stroke="#2b3648"/>
+    <text x="430" y="192" font-size="8.5" fill="#e3b341">scope: model-level unconditional; CogArch-ADL application rides Romero&#39;s cited claim</text>
+  </g>
+
+  <text x="60" y="252" font-size="9" fill="#bc8cff" font-family="ui-monospace,monospace">probed COMPLETE in scratch before integration — one wasted attempt, and it was an import</text>
+  <text x="450" y="290" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">zero axioms · zero sorrys · node 364 · proposals checked: three still open, still gating</text>
+</svg>
