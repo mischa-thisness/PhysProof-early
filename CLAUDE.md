@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-30T11:55:18-06:00 -->
+<!-- Last updated: 2026-07-30T12:20:56-06:00 -->
 
 ## Current Project State
 
@@ -359,13 +359,11 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       766 sessions
+       767 sessions
 
 ### Next Priority
-1. Decide prop-2026-07-23-002 / prop-2026-07-27-001 (Mischa) — then the
-   supersession step: relate the axiom's grid form to the native `↔`, run
-   `assert_uses_axiom_matching` control pair, write the Stage-2 close-out
-   report against the bank's pricing.
-2. The `∫⁻`-form corollary if a consumer materializes for it.
-3. Wall rotation unchanged: horizontalLift's Layer-7 referent remains the
-   only sanctioned YM-wall work.
+1. Mischa: prop-2026-07-23-002 / prop-2026-07-27-001 — the only blockers on
+   the Stage-2 supersession ceremony.
+2. Optional A2 follow-up: the general-operating-point constraint function +
+   a `coarser_precision_reuses_net`-powered monotonicity clause.
+3. Wall rotation unchanged.

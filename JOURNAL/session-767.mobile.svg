@@ -1,0 +1,43 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 767 mobile — the A2 constraint in CogArch-ADL">
+<!-- LAYOUT (460x820; body>=14u, fine>=12u): title 36/62/88; clause card 116-320; entailment 350-580; stats 620-800 -->
+  <defs>
+    <linearGradient id="wash767m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="460" height="820" rx="12" fill="url(#wash767m)" stroke="#2b3648"/>
+
+  <text x="230" y="36" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">A2, WRITTEN WHERE</text>
+  <text x="230" y="62" font-size="20" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">THE FIELD CAN READ IT</text>
+  <text x="230" y="88" font-size="14" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">s767 — the census said zero; this is the arrival</text>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="30" y="116" width="400" height="204" rx="8" fill="#0d1420" stroke="#39c5cf"/>
+    <text x="48" y="148" font-size="15" fill="#39c5cf">constraint a2_landauer is {</text>
+    <text x="72" y="182" font-size="15" fill="#e6edf3">assert rate &lt; 6.8e21/s</text>
+    <text x="72" y="216" font-size="15" fill="#e6edf3">when meter = 20W, 310K</text>
+    <text x="48" y="250" font-size="15" fill="#39c5cf">}</text>
+    <line x1="48" y1="270" x2="412" y2="270" stroke="#2b3648"/>
+    <text x="48" y="298" font-size="13" fill="#8b98a9">Romero 2020 — the unused slot, used</text>
+  </g>
+
+  <g font-family="ui-monospace,monospace">
+    <rect x="30" y="350" width="400" height="230" rx="8" fill="#0d1420" stroke="#2b3648"/>
+    <text x="46" y="382" font-size="14" fill="#3fb950">rate · kB·T·ln2 ≤ power</text>
+    <text x="46" y="406" font-size="13" fill="#8b98a9">(Landauer&#39;s law, under the guard)</text>
+    <text x="210" y="444" font-size="20" fill="#3fb950" font-weight="700">⟹</text>
+    <text x="46" y="482" font-size="14" fill="#e6edf3">the assert clause</text>
+    <line x1="46" y1="500" x2="414" y2="500" stroke="#2b3648"/>
+    <text x="46" y="528" font-size="14" fill="#3fb950" font-weight="600">ENTAILED — not stipulated</text>
+    <text x="46" y="554" font-size="12" fill="#8b98a9">ln2 only as 0.6931 &lt; ln2 &lt; 0.6932</text>
+  </g>
+
+  <text x="30" y="624" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">finitude clause holds outright:</text>
+  <text x="30" y="648" font-size="14" fill="#bc8cff" font-family="ui-monospace,monospace">compact + ε&gt;0 → finite net</text>
+
+  <text x="30" y="704" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">zero axioms · zero sorrys · 1st compile</text>
+  <text x="30" y="728" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">node 363 → cognition (s764 rules)</text>
+  <text x="30" y="752" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">supersession still gated on props</text>
+  <text x="30" y="776" font-size="13" fill="#8b98a9" font-family="ui-monospace,monospace">-23-002 / -27-001 · pushforward held</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T11:11:38.374487",
+  "generated": "2026-07-30T12:04:01.801753",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4288,6 +4288,86 @@
       "kind": "theorem",
       "signature": "theorem exists_limit_cfcApply_truncGram (x : H) (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2) (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) : \u2203 y : H, Filter.Tendsto (fun n : \u2115 => ((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) Filter.atTop (nhds y)",
       "hash": "e868824cc8f60fed"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::continuous_sqrt_one_sub_mul_truncGram": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1137,
+      "name": "continuous_sqrt_one_sub_mul_truncGram",
+      "kind": "theorem",
+      "signature": "theorem continuous_sqrt_one_sub_mul_truncGram (n : \u2115) : Continuous (fun t : \u211d => Real.sqrt (1 - t * t) * truncGram n t)",
+      "hash": "98d766aceddcf5f6"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::gramSqrt_cfcApply_truncGram": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1145,
+      "name": "gramSqrt_cfcApply_truncGram",
+      "kind": "theorem",
+      "signature": "theorem gramSqrt_cfcApply_truncGram (x : H) (n : \u2115) : gramSqrt T hsa (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) = ((boundedTransform T hsa).cfcApply (fun t => Real.sqrt (1 - t * t) * truncGram n t)).toClm x",
+      "hash": "681dce8248296f68"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::norm_gramSqrt_cfcApply_truncGram_sub_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1161,
+      "name": "norm_gramSqrt_cfcApply_truncGram_sub_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_gramSqrt_cfcApply_truncGram_sub_sq (x : H) (n : \u2115) : \u2016gramSqrt T hsa (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) - x\u2016 ^ 2 = \u222b t, (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "ea991ea2135a7ded"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::tendsto_integral_companion_defect": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1184,
+      "name": "tendsto_integral_companion_defect",
+      "kind": "theorem",
+      "signature": "theorem tendsto_integral_companion_defect (x : H) : Filter.Tendsto (fun n : \u2115 => \u222b t, (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2 \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) x)) Filter.atTop (nhds 0)",
+      "hash": "7f557868f0c9a017"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::tendsto_gramSqrt_cfcApply_truncGram": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1240,
+      "name": "tendsto_gramSqrt_cfcApply_truncGram",
+      "kind": "theorem",
+      "signature": "theorem tendsto_gramSqrt_cfcApply_truncGram (x : H) : Filter.Tendsto (fun n : \u2115 => gramSqrt T hsa (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x)) Filter.atTop (nhds x)",
+      "hash": "0b05ed05969c66a4"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::exists_gramSqrt_eq_of_integrable": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1266,
+      "name": "exists_gramSqrt_eq_of_integrable",
+      "kind": "theorem",
+      "signature": "theorem exists_gramSqrt_eq_of_integrable (x : H) (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2) (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) : \u2203 y : H, gramSqrt T hsa y = x",
+      "hash": "e3c558a858436f81"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::scalarPVMMeasureB_lift_eq_map_diagMeasure": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1307,
+      "name": "scalarPVMMeasureB_lift_eq_map_diagMeasure",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_lift_eq_map_diagMeasure (x : H) : BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x = (RMKSpectral.diagMeasure (boundedTransform T hsa) x).map fwdBoundedTransformFun",
+      "hash": "9dbd2bb18da3f90c"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integrable_sq_lift_iff": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1316,
+      "name": "integrable_sq_lift_iff",
+      "kind": "theorem",
+      "signature": "theorem integrable_sq_lift_iff (x : H) : MeasureTheory.Integrable (fun lam : \u211d => lam ^ 2) (BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x) \u2194 MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2) (RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "488b572c8c8c7798"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integrable_fwd_sq_of_mem_domain": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1330,
+      "name": "integrable_fwd_sq_of_mem_domain",
+      "kind": "theorem",
+      "signature": "theorem integrable_fwd_sq_of_mem_domain (x : H) (hx : x \u2208 (T.domain : Set H)) : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2) (RMKSpectral.diagMeasure (boundedTransform T hsa) x)",
+      "hash": "d1a377f6b2382431"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::mem_domain_iff_integrable_sq": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1380,
+      "name": "mem_domain_iff_integrable_sq",
+      "kind": "theorem",
+      "signature": "theorem mem_domain_iff_integrable_sq (x : H) : x \u2208 (T.domain : Set H) \u2194 MeasureTheory.Integrable (fun lam : \u211d => lam ^ 2) (BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x)",
+      "hash": "780686333a4d9755"
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",

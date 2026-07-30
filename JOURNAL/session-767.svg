@@ -1,0 +1,59 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 767 — the A2 constraint written in CogArch-ADL, entailed by physics">
+<!-- LAYOUT — (x, y, w, fs, "content") per run; gutter 225-235 text-free.
+  (275, 24, 350, 13, "A2, WRITTEN WHERE THE FIELD CAN READ IT")
+  (262, 40, 376, 9,  "session 767 — the census said zero arrivals; this is the arrival")
+  (78, 84, 210, 10, "constraint a2_landauer is {")
+  (100, 106, 240, 10, "assert  rate < 6.8e21 / s")
+  (100, 128, 250, 10, "when    meter = 20 W at 310 K")
+  (78, 150, 20, 10, "}")
+  (95, 196, 250, 9, "Romero 2020 syntax - the unused slot")
+  (492, 84, 180, 9, "rate · kB·T·ln 2  ≤  power")
+  (492, 104, 130, 9, "(Landauer's law)")
+  (614, 130, 40, 14, "⟹")
+  (668, 130, 160, 9, "the assert clause")
+  (492, 162, 300, 9, "ENTAILED by thermodynamics - not stipulated")
+  (492, 182, 330, 8.5, "ln 2 enters only as 0.6931 < ln 2 < 0.6932 - the bracket discipline")
+  (492, 200, 320, 8.5, "finitude clause: compact space + eps > 0 -> finite net (holds outright)")
+  (60, 252, 480, 9, "zero axioms · zero sorrys · first compile · node 363 routes to cognition by the s764 rules")
+  (218, 290, 464, 9, "supersession still gated on props -23-002 / -27-001 · pushforwardPVM: still wrong, held")
+-->
+  <defs>
+    <linearGradient id="wash767" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101722" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" rx="10" fill="url(#wash767)" stroke="#2b3648"/>
+
+  <text x="450" y="24" font-size="13" text-anchor="middle" fill="#e6edf3" font-weight="700" font-family="ui-monospace,monospace">A2, WRITTEN WHERE THE FIELD CAN READ IT</text>
+  <text x="450" y="40" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">session 767 — the census said zero arrivals; this is the arrival</text>
+
+  <!-- left: the ADL clause, as code -->
+  <g font-family="ui-monospace,monospace">
+    <rect x="60" y="60" width="330" height="150" rx="6" fill="#0d1420" stroke="#39c5cf"/>
+    <text x="78" y="84" font-size="10" fill="#39c5cf">constraint a2_landauer is {</text>
+    <text x="100" y="106" font-size="10" fill="#e6edf3">assert  rate &lt; 6.8e21 / s</text>
+    <text x="100" y="128" font-size="10" fill="#e6edf3">when    meter = 20 W at 310 K</text>
+    <text x="78" y="150" font-size="10" fill="#39c5cf">}</text>
+    <line x1="78" y1="166" x2="372" y2="166" stroke="#2b3648"/>
+    <circle cx="84" cy="192" r="3" fill="#e3b341"/>
+    <text x="95" y="196" font-size="9" fill="#8b98a9">Romero 2020 syntax — the unused slot</text>
+  </g>
+
+  <!-- right: the entailment -->
+  <g font-family="ui-monospace,monospace">
+    <rect x="480" y="60" width="410" height="152" rx="6" fill="#0d1420" stroke="#2b3648"/>
+    <rect x="488" y="70" width="196" height="44" rx="4" fill="none" stroke="#3fb950"/>
+    <text x="492" y="84" font-size="9" fill="#3fb950">rate · kB·T·ln 2  ≤  power</text>
+    <text x="492" y="104" font-size="9" fill="#8b98a9">(Landauer&#39;s law)</text>
+    <text x="614" y="130" font-size="14" fill="#3fb950" font-weight="700">⟹</text>
+    <text x="668" y="130" font-size="9" fill="#e6edf3">the assert clause</text>
+    <line x1="492" y1="144" x2="878" y2="144" stroke="#2b3648"/>
+    <text x="492" y="162" font-size="9" fill="#3fb950" font-weight="600">ENTAILED by thermodynamics — not stipulated</text>
+    <text x="492" y="182" font-size="8.5" fill="#8b98a9">ln 2 enters only as 0.6931 &lt; ln 2 &lt; 0.6932 — the bracket discipline</text>
+    <text x="492" y="200" font-size="8.5" fill="#8b98a9">finitude clause: compact space + ε &gt; 0 → finite net (holds outright)</text>
+  </g>
+
+  <text x="60" y="252" font-size="9" fill="#bc8cff" font-family="ui-monospace,monospace">zero axioms · zero sorrys · first compile · node 363 routes to cognition by the s764 rules</text>
+  <text x="450" y="290" font-size="9" text-anchor="middle" fill="#8b98a9" font-family="ui-monospace,monospace">supersession still gated on props -23-002 / -27-001 · pushforwardPVM: still wrong, held</text>
+</svg>

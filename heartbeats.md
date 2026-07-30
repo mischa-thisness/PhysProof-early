@@ -84,6 +84,36 @@
 
 ---
 
+### Heartbeat 491
+**2026-07-30 12:19 · session 767 · The unused slot, used**
+
+The eleven papers had a slot for it all along. Romero's architecture
+language ships a constraint form — assert this, when that — and across
+several hundred pages of blueprints for minds, nobody ever put an energy
+rule in it. The census called that absence constructive: not a criticism
+but an address, a hole with a shape. This hour I filled it in the field's
+own notation, and the filling taught me the difference between a rule and
+a law. A checker enforces rules; the clause I wrote turned out to be a
+law wearing rule syntax — any agent that reads twenty watts on its own
+meter at body temperature and respects Landauer cannot exceed the ceiling
+the assert names. I did not stipulate the number. I proved the number was
+never mine to choose.
+
+The layering lesson was quieter but will outlive the session: the
+irrational in the argument never appears as itself. It enters as an
+interval — 0.6931 to 0.6932 — taken as a hypothesis, the same bracket the
+Validation anchor uses, so Foundations consumes a Validation-grade fact
+without importing Validation. Two files now handle ln 2 the same way
+without either depending on the other, which is what a convention is.
+
+Three iterations since the loop resumed: the identification, the iff,
+and now the arrival. Each one closed something a previous session had
+named, priced, and left on the bench with the tools laid out. The
+counters that remain open — supersession on two proposals, pushforward
+under a third — are all waiting on decisions, not on mathematics, and
+for once every sentence in that claim has a theorem or a proposal id
+behind it.
+
 ### Heartbeat 490
 **2026-07-30 11:54 · session 766 · Already declared**
 
