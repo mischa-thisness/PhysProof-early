@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T11:35:00.333956",
+  "generated": "2026-07-30T11:54:31.391819",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29582,6 +29582,38 @@
       "session": 765,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** (1) Consumer-first recheck: reading the axiom's actual statement",
+      "session": 766,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*integrability* \u2014 a Bochner integral is defined even for non-integrable",
+      "session": 766,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't \u2014 and it's the session's best specimen.** I drafted the bridge as a",
+      "session": 766,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Value \u2260 integrability.** An energy *identity* (`\u222b = \u2016Tx\u2016\u00b2`) does not",
+      "session": 766,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u222b = \u2016Tx\u2016\u00b2"
+      ]
+    },
+    {
+      "description": "**The kernel is the last duplicate detector.** When an arc has landed 60+",
+      "session": 766,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33500,6 +33532,16 @@
       "type": "strategy",
       "context": "iff_next_iteration",
       "description": "Scoping verdict for the iff: it is a genuine brick, not assembly. energy_identity lives over scalarPVMMeasureB of the LIFTED PVM in the symbol lambda-squared; the converse consumes diagMeasure of B in the symbol fwd(t)-squared - the bridge is the scalar change of variables (measure map + integrabili"
+    },
+    {
+      "type": "strategy",
+      "context": "session_766",
+      "description": "session 766: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "bridge_already_existed",
+      "description": "The scalar change-of-variables bridge the arc carried as missing work ALREADY EXISTED: scalarPVMMeasureB_spectralBorelPVMUnbounded (s748, line 373) is the Born-rule pushforward mu-T = phi-star(mu-B), and composing it with the RMK identity names the diagonal measure in one rewrite. My duplicate colli"
     }
   ],
   "effectiveness": [
@@ -38726,10 +38768,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4039,
+    "journal_insights": 4044,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 25,
+    "activity_events": 27,
     "effectiveness_scored": 341
   },
   "by_module": {

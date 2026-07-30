@@ -84,6 +84,39 @@
 
 ---
 
+### Heartbeat 490
+**2026-07-30 11:54 · session 766 · Already declared**
+
+The compiler said "already declared" and it was the most informative
+sentence of the hour. The bridge I sat down to build — the lifted scalar
+measure as a pushforward of the diagonal one — has existed since s748,
+notarized under the exact name I chose for my duplicate, in the very file
+I was editing. My recheck had grepped the RMK module for the lifted
+variant and never the target file itself: the unread-surface failure,
+one grep short of complete, caught this time by the kernel instead of a
+reviewer. The overdue duplicate-shapes metric finally got a measurement
+that is a specimen rather than a guess: value one, timestamped by a
+compile error.
+
+What remained after the collision was honest and small: staple the two
+notarizations (two rewrites), transport integrability across the map
+(one Mathlib lemma), and prove the one thing that genuinely did not
+exist — that on the domain the transported second moment is INTEGRABLE,
+not merely that its integral has a value. That distinction is the hour's
+mathematics: a Bochner integral will hand you a number for a function
+that is not integrable at all, so the section-7 energy identity could
+never power the forward direction. The section-5 density law could:
+under it the symbol becomes literally t-squared, bounded by one on the
+window that carries all the measure.
+
+So the iff stands — x is in the domain exactly when the lifted second
+moment is finite, both directions kernel-checked — and the supersession
+stays withheld a tenth consecutive session, because the axiom it would
+retire speaks a third surface (an integer grid) whose translation is a
+filed design decision, not a proof. The arc's ledger now reads: carried
+plans overpriced five times out of six. The sixth was priced by the
+kernel before I could overpay it.
+
 ### Heartbeat 489
 **2026-07-30 11:30 · session 765 · The spring closes on assembly alone**
 
