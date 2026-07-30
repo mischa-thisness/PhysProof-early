@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T09:52:49.740536",
+  "generated": "2026-07-30T10:08:12.491187",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -4198,7 +4198,7 @@
     },
     {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1207,
+      "line": 1208,
       "name": "theorem signed_riesz_representation",
       "kind": "theorem",
       "decl_name": "signed_riesz_representation",
@@ -4252,7 +4252,7 @@
     },
     {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
-      "line": 1304,
+      "line": 1305,
       "name": "theorem signed_riesz_nonzero_measure",
       "kind": "theorem",
       "decl_name": "signed_riesz_nonzero_measure",
@@ -9459,7 +9459,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "line": 148,
+      "line": 149,
       "name": "theorem memLp_smul_of_mem_adjoint_domain",
       "kind": "theorem",
       "decl_name": "memLp_smul_of_mem_adjoint_domain",
@@ -41325,7 +41325,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
-      "body": "# Self-adjointness of M_\u03c6\n\nThe hard half of the adjoint characterisation: any `g` in the adjoint domain\nalready satisfies `\u03c6\u00b7g \u2208 L\u00b2`, by a bounded-truncation + monotone-convergence\nargument. Combined with the easy half this yields `M_\u03c6\u2020 = M_conj(\u03c6)` and, for a\nreal symbol, `IsSelfAdjoint (unbdMulOp \u03c6)`. Fully sorry-free and axiom-clean\n(s633 closing note + `assert_no_sorry` guards); two mid-file docstrings still\ncarry a stale \"proof pending plumbing\" status line from earlier in s633 \u2014 the\nproofs beneath them are complete.",
+      "body": "# Self-adjointness of M_\u03c6\n\nThe hard half of the adjoint characterisation: any `g` in the adjoint domain\nalready satisfies `\u03c6\u00b7g \u2208 L\u00b2`, by a bounded-truncation + monotone-convergence\nargument. Combined with the easy half this yields `M_\u03c6\u2020 = M_conj(\u03c6)` and, for a\nreal symbol, `IsSelfAdjoint (unbdMulOp \u03c6)`. Fully sorry-free and axiom-clean\n(s633 closing note + `assert_no_sorry` guards). The two mid-file status lines\nthat read \"pending plumbing\" after the proofs had already landed were\ncorrected in s764 \u2014 a docstring is a proposition, and these two were false.",
       "id": "unbounded_multiplication_selfadjoint",
       "label": "Self-adjointness of the maximal multiplication operator (UnboundedMultiplicationSelfAdjoint)",
       "phase": 1,
@@ -52451,7 +52451,7 @@
       "domain": "cognitive-architecture",
       "desc": "The empirical anchor for the Common Model of Cognition subtree. Records the Steine-Hanson, Koh & Stocco Human Connectome Project test as Measurements \u2014 206 participants from the S1200 release across a Relational and an N-back Working Memory task, Bayesian model selection preferring the Mixed CMC at expected posterior 0.394 and exceedance 0.771 within the CMC family, then 0.620 and exceedance 1.000 against the Hierarchical and Star Procedural alternatives \u2014 and proves the internal-consistency theorem that the three reported posterior vectors each sum to exactly one. THAT THEOREM DETERMINES A PUBLISHED ERROR: the paper's discussion text gives the winning model an expected fit probability of 65 percent while its Figure 3 gives 0.620, and only 0.620 normalizes, so the figure is right and the text is wrong. Also supplies what the whole corpus lacks \u2014 an A2 thermodynamic anchor: the brain's Landauer bit-erasure ceiling at body temperature from a 20 W budget, against which the measured spike rate runs about ten orders of magnitude below; and a correction to Redd and Younger's 25 mV thermal-voltage figure, which is kT/e at 290 K, not at the 310 K body temperature their argument is about.",
       "relevance": "The Common Model has substantial theoretical support and, as its own empirical testers put it, \"little empirical evidence confirming the theory\". This module holds the evidence that exists, with sources, and turns the reported numbers into checkable arithmetic. The normalization theorem is the payoff: a Bayesian model-selection posterior must sum to one, so the constraint identifies which of two disagreeing published figures for the same quantity is correct \u2014 a check the project can perform and the reader of the paper alone cannot. The Landauer anchor is the other direction: the corpus prices cognition in seconds and chunks and never in joules, so the physical bound is contributed rather than recorded.",
-      "diffRationale": "Twelve Measurement records with DOIs, dimensions and sources; the normalization theorem and its text-refuting corollary by norm_num over exact rationals; Landauer ceiling as a two-sided bracket using rational bounds on ln 2 rather than a floating-point point value; headroom theorem; thermal-voltage bracket at 290 K and 310 K; the fan-effect cosine measurements checked against 1/sqrt 2 and 1/sqrt 3 by squaring to stay rational; a TestablePrediction instance for the CMC-preference claim with its falsifier. Zero sorrys, zero axioms.",
+      "diffRationale": "Thirteen Measurement records with DOIs, dimensions and sources; the normalization theorem and its text-refuting corollary by norm_num over exact rationals; Landauer ceiling as a two-sided bracket using rational bounds on ln 2 rather than a floating-point point value; headroom theorem; thermal-voltage bracket at 290 K and 310 K; the fan-effect cosine measurements checked against 1/sqrt 2 and 1/sqrt 3 by squaring to stay rational; a TestablePrediction instance for the CMC-preference claim with its falsifier. Zero sorrys, zero axioms.",
       "ref": "Steine-Hanson, Koh & Stocco, \"Refining the Common Model of Cognition Through Large Neuroscience Data\", Procedia Computer Science 145 813-820 (2018); Van Essen et al., \"The WU-Minn Human Connectome Project\", NeuroImage 80 62-79 (2013); Laird, Lebiere & Rosenbloom, AI Magazine 38(4) (2017); Herculano-Houzel, PNAS 109 10661-10668 (2012); Azevedo et al., J. Comp. Neurol. 513 532-541 (2009); Landauer, IBM J. Res. Dev. 5 183-191 (1961); Redd & Younger, AAAI FS-17-05 431-436 (2017); Kelly & Reitter, AAAI FS-17-05 382-387 (2017)",
       "url": "https://doi.org/10.1016/j.procs.2018.11.026",
       "integrity": "100",

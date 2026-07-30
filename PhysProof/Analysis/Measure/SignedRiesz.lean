@@ -99,9 +99,10 @@ extends that to the general (signed) case via Hahn–Jordan decomposition.
 
 ## Status
 
-**Scaffolding only (s402 iter-6).** This file currently states the
-theorem and the decomposition pieces but does not yet prove them.
-The proofs land in subsequent iterations. Estimated total LOC: ~400.
+**Proved.** Originally scaffolding (s402 iter-6, statements only); the
+decomposition pieces and the theorem itself have since been proved in-file
+and the module is sorry-free (the stale "does not yet prove them" status
+line was corrected in s764 — a docstring is a proposition).
 -/
 
 namespace PhysProof.SignedRiesz

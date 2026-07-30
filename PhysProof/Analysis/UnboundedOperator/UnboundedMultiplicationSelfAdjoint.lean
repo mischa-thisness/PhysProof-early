@@ -47,9 +47,9 @@ The hard half of the adjoint characterisation: any `g` in the adjoint domain
 already satisfies `φ·g ∈ L²`, by a bounded-truncation + monotone-convergence
 argument. Combined with the easy half this yields `M_φ† = M_conj(φ)` and, for a
 real symbol, `IsSelfAdjoint (unbdMulOp φ)`. Fully sorry-free and axiom-clean
-(s633 closing note + `assert_no_sorry` guards); two mid-file docstrings still
-carry a stale "proof pending plumbing" status line from earlier in s633 — the
-proofs beneath them are complete.
+(s633 closing note + `assert_no_sorry` guards). The two mid-file status lines
+that read "pending plumbing" after the proofs had already landed were
+corrected in s764 — a docstring is a proposition, and these two were false.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2
@@ -69,9 +69,9 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 measurable cover `S` of the space have uniformly bounded `L²` seminorm (`≤ C`), then `f` itself has
 `eLpNorm f 2 μ ≤ C`. The Fatou/MCT step of the self-adjointness argument.
 
-**Status (s633): proof drafted, pending ℝ≥0∞ measurability-API plumbing** (the `‖f·‖ₑ^(2:ℝ)`
-rpow-measurability of an `AEStronglyMeasurable` `f`, the `lintegral_iSup'` pointwise-monotone form,
-and the indicator/rpow `lintegral_congr`). The mathematics is complete; see the drafted proof below.
+**Status: proved (landed s633; stale "pending plumbing" line corrected s764).** The ℝ≥0∞
+measurability plumbing this docstring once waited on (rpow-measurability, `lintegral_iSup'`,
+indicator/rpow `lintegral_congr`) is in the proof below, which is complete and sorry-free.
 -/
 theorem eLpNorm_le_of_eLpNorm_indicator_le {f : α → ℂ} {S : ℕ → Set α}
     (hSmeas : ∀ n, MeasurableSet (S n)) (hSmono : Monotone S) (hScover : ⋃ n, S n = Set.univ)
@@ -131,7 +131,8 @@ theorem eLpNorm_le_of_eLpNorm_indicator_le {f : α → ℂ} {S : ℕ → Set α}
 functional `x ↦ ⟪g, M_φ x⟫` is continuous on `D_φ` — then `φ · g ∈ L²` (so `g ∈ D_φ = D_{φ̄}`).
 Proof by the bounded-truncation + monotone-convergence argument (Reed-Simon I, VIII.3).
 
-**Status (s633): proof plan complete, pending the measure-theory plumbing.** The argument:
+**Status: proved (landed s633; stale "pending plumbing" line corrected s764).** The argument,
+now fully executed below:
 1. `g ∈ (M_φ).adjoint.domain = (M_φ).adjointDomain`, so `(M_φ).adjointDomainMkCLM ⟨g, hg⟩` is a
    continuous linear functional on `D_φ` with `adjointDomainMkCLM_apply : … x = ⟪g, M_φ x⟫`; let
    `C := ‖(M_φ).adjointDomainMkCLM ⟨g, hg⟩‖`, so `‖⟪g, M_φ x⟫‖ ≤ C‖x‖` (`le_opNorm`) for all
