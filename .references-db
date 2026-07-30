@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T13:15:25.753780",
+  "generated": "2026-07-30T13:47:13.424482",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3848,6 +3848,14 @@
         "confidence": 82,
         "breaks": "a building code is enforced by inspectors after the fact, while these",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"12\" width=\"60\" height=\"26\" rx=\"4\" stroke=\"var(--text2)\"/>\n  <text x=\"16\" y=\"23\" font-size=\"6.5\" fill=\"var(--text2)\" stroke=\"none\">assert  rate &lt; ceiling</text>\n  <text x=\"16\" y=\"33\" font-size=\"6.5\" fill=\"var(--text3)\" stroke=\"none\">when   meter reads 20W</text>\n  <path d=\"M40 42 L40 52\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M36 48 L40 53 L44 48\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"14\" y=\"64\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">entailed by kT ln2</text>\n  <text x=\"14\" y=\"74\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">not stipulated - proved</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean": {
+      "plain": {
+        "text": "How surprised should a mind be? Two rulers, both proved here. The first\nscores a single outcome: rare things score high, certainties score zero, and\nyour AVERAGE surprise across all outcomes is exactly the **entropy** ruler\nthe compression paper already built. The second \u2014 the one the Sigma\narchitecture actually ships \u2014 compares two whole expectation-maps at once:\noverlap 1 means your prediction matched perfectly (no surprise), and the\noverlap can never exceed 1, by the same inequality that says a shadow is\nnever longer than the stick and the sun-angle allow.\n\ncontent; and \"expectation-maps\" hides that both rulers live on finite\nprobability distributions, while a mind's real predictions are neither\nfinite nor cleanly distributional.",
+        "confidence": 80,
+        "breaks": "the shadow image gestures at Cauchy-Schwarz but carries none of its",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10 30 C 18 14, 30 14, 38 30\" stroke=\"var(--green)\"/>\n  <path d=\"M22 30 C 30 18, 42 18, 50 30\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <rect x=\"10\" y=\"34\" width=\"40\" height=\"8\" fill=\"var(--green)\" opacity=\"0.2\" stroke=\"none\"/>\n  <text x=\"54\" y=\"24\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\">overlap</text>\n  <text x=\"54\" y=\"33\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">BC = 1 iff</text>\n  <text x=\"54\" y=\"42\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">same map</text>\n  <line x1=\"10\" y1=\"56\" x2=\"70\" y2=\"56\" stroke=\"var(--text3)\"/>\n  <path d=\"M12 54 C 30 40, 52 40, 68 54\" stroke=\"var(--text2)\"/>\n  <text x=\"12\" y=\"68\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\">-log p: rare = loud</text>\n  <text x=\"12\" y=\"77\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">mean = entropy, proved</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/Cognition/AwarenessBridge.lean": {
@@ -19990,7 +19998,7 @@
   "stats": {
     "files_with_references": 250,
     "files_with_narratives": 311,
-    "files_with_plain": 354,
+    "files_with_plain": 355,
     "total_entries": 1175,
     "by_type": {
       "PAPER": 980,
