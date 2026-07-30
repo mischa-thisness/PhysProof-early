@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T01:36:55.444600",
+  "generated": "2026-07-29T20:54:59.511827",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29422,6 +29422,170 @@
         "--prune",
         "rm"
       ]
+    },
+    {
+      "description": "Encoding the five competing architectures as **explicit link lists transcribed from the papers' prose**, then proving the union identity `mixed_is_join_of_modulatory_direct` as a consistency check, me",
+      "session": 763,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mixed_is_join_of_modulatory_direct"
+      ]
+    },
+    {
+      "description": "Stating `daisyChain_no_hub` over **every ordering** rather than guessing the unextractable Figure 2 turned a blocked transcription into a stronger theorem; the general lemma `no_hub_of_two_disjoint_li",
+      "session": 763,
+      "heading": "What worked",
+      "sorry_refs": [
+        "daisyChain_no_hub",
+        "no_hub_of_two_disjoint_links"
+      ]
+    },
+    {
+      "description": "Putting the four idealisations of `hdm_retrievalTime_linear_in_fan` **into the hypotheses** rather than into a caveats paragraph made the theorem honest by construction \u2014 a reader who instantiates it ",
+      "session": 763,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hdm_retrievalTime_linear_in_fan"
+      ]
+    },
+    {
+      "description": "Reducing `kB/e` to the single exact rational `1380649/16021766340` **before** stating the thermal-voltage bracket: `norm_num` had failed outright on the nested `10^29`/`10^28` form, and succeeded inst",
+      "session": 763,
+      "heading": "What worked",
+      "sorry_refs": [
+        "kB/e",
+        "1380649/16021766340",
+        "norm_num",
+        "10^29",
+        "10^28"
+      ]
+    },
+    {
+      "description": "Delegating the LaTeX package to an agent with an explicit instruction to **verify every theorem name against the Lean source** is what found the six fabricated names in my own docstrings; a verificati",
+      "session": 763,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Running the two digest agents **in parallel over disjoint paper sets** while I wrote the first Lean module meant the Newell-bands correction arrived before I had finished the module it corrected, rath",
+      "session": 763,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`deriving BEq` shadows the instance that carries `LawfulBEq`.** Deriving `BEq` on an inductive replaces `instBEqOfDecidableEq`, and only that one has a `LawfulBEq` instance \u2014 without which `Decidabl",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "deriving BEq",
+        "LawfulBEq",
+        "BEq",
+        "instBEqOfDecidableEq",
+        "LawfulBEq",
+        "Decidable (x \u2208 l)",
+        "decide",
+        "failed to synthesize",
+        "DecidableEq, Repr, Inhabited",
+        "BEq",
+        "=="
+      ]
+    },
+    {
+      "description": "**Bracket an irrational constant with rationals instead of a decimal.** `landauer_brain_ceiling_bracket` takes `l` with `0.6931 < l < 0.6932` as a hypothesis and concludes a two-sided bound, closed by",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "landauer_brain_ceiling_bracket",
+        "l",
+        "0.6931 < l < 0.6932",
+        "nlinarith",
+        "lt_div_iff\u2080",
+        "ln 2"
+      ]
+    },
+    {
+      "description": "**Prove square-root bounds by squaring, never by evaluating.** `rw [show (1415:\u211d)/1000 = Real.sqrt ((1415/1000)^2) by rw [Real.sqrt_sq]]` then `Real.sqrt_lt_sqrt`; four of these plus `nlinarith` gives",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rw [show (1415:\u211d)/1000 = Real.sqrt ((1415/1000)^2) by rw [Real.sqrt_sq]]",
+        "Real.sqrt_lt_sqrt",
+        "nlinarith",
+        "\u221a2",
+        "\u221a3"
+      ]
+    },
+    {
+      "description": "**`Equiv.subLeft` / `Equiv.subRight` are the reindexing tools for group convolution.** `circConv_comm` is `Fintype.sum_equiv (Equiv.subLeft i)` plus `ring` on the index; `circConv_assoc` is `Finset.su",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Equiv.subLeft",
+        "Equiv.subRight",
+        "circConv_comm",
+        "Fintype.sum_equiv (Equiv.subLeft i)",
+        "ring",
+        "circConv_assoc",
+        "Finset.sum_comm",
+        "Fintype.sum_equiv (Equiv.subRight j)",
+        "have hidx : i - j - (k - j) = i - k := by ring"
+      ]
+    },
+    {
+      "description": "**A `calc` chain beats a `rw` chain for commutative-associative rearrangement.** My first `circConv_conflates_roles` proof was a six-step `rw` that left unsolved goals; the five-step `calc` with one j",
+      "session": 763,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "calc",
+        "rw",
+        "circConv_conflates_roles",
+        "rw",
+        "calc"
+      ]
+    },
+    {
+      "description": "**A docstring is a proposition, and nothing in the build checks it.** All four of this session's self-corrections were false or under-specified *prose* attached to correct proofs. `assert_no_sorry` an",
+      "session": 763,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_no_sorry",
+        "assert_pure_kernel",
+        "mixedCMC_hub_unique",
+        "mixedCMC_hub_unique"
+      ]
+    },
+    {
+      "description": "**A fabrication detector whose dictionary is built from the document under test cannot find a consistent misspelling.** `lint-name-existence.py` indexes tokens from `PhysProof/**.lean` and then checks",
+      "session": 763,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "lint-name-existence.py",
+        "PhysProof/**.lean"
+      ]
+    },
+    {
+      "description": "**The unused-binder warning is a theorem-strength report.** Twice this session Lean told me a hypothesis was unused and both times the correct response was to restate the theorem, not to silence the w",
+      "session": 763,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fan_cosine_law",
+        "pexp-763-02"
+      ]
+    },
+    {
+      "description": "**An in-house algebra pays out in domains you did not build it for.** `ProofEconomy/Pipeline.lean` was written for mathematicians and applies unmodified to cortical modules. Nothing about `Net.saturat",
+      "session": 763,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ProofEconomy/Pipeline.lean",
+        "Net.saturation"
+      ]
+    },
+    {
+      "description": "**Registers beat verdicts when auditing a literature.** Sorting twenty claims by *what kind of thing each is* surfaced the architecture-versus-arithmetic asymmetry, which no true/false axis would have",
+      "session": 763,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33450,6 +33614,71 @@
       "type": "discovery",
       "context": "spectral_general_case_stage2",
       "description": "Heartbeat 482's falsifier RUN, and it comes down on the 'complete the family' side. PVMBridge has 11 cfcApply wrappers (add congr const id mul one smul spectrum sub toClm zero). Mathlib's unital cfc family that a spectral development plausibly reaches for \u2014 neg, pow, sum, star, inv, nonneg, nonpos, "
+    },
+    {
+      "type": "discovery",
+      "context": "awareness_alphabet_relativity",
+      "description": "AlphabetRelativity.lean BUILT CLEAN (971 jobs) -- 10 theorems, zero sorrys, fully pure-kernel (no native_decide anywhere in the cone). Two signs bracket the question: closure_iff_pushforward says a faithful RELABELLING is free in both directions (the conlang analogue), and isAware_not_determined_by_"
+    },
+    {
+      "type": "strategy",
+      "context": "construction_tautology_queue",
+      "description": "Starting the disclosure queue: 22 undisclosed-high construction tautologies across 15 files. Plan: one closer-aware sentence per docstring \u2014 rfl/term-rfl sites get 'by definition', decide/native_decide sites get 'kernel computation over our own artifact' (calling a real computation a stipulation wou"
+    },
+    {
+      "type": "strategy",
+      "context": "cmcb-ingest",
+      "description": "Session 763 directive: ingest the Common Model of Cognition Bulletin (Carleton OJS \u2014 3 issues, ~70 papers from the 2013/2017/2018 AAAI-BICA symposia). Plan: formalize the CMC 5-module architecture + working-memory star-topology theorem, holographic declarative memory circular-convolution algebra, La"
+    },
+    {
+      "type": "discovery",
+      "context": "cmcb-ingest",
+      "description": "CMCB journal mapped: 3 issues, ~70 papers (2013 Integrated Cognition + 2017 Standard Model of the Mind + 2018 BICA Common Model). 15 load-bearing PDFs pulled and text-extracted (550KB): Kelly-Reitter holographic memory, Steine-Hanson/Stocco HCP-fMRI test of the CMC graph, Redd-Younger math/physics b"
+    },
+    {
+      "type": "strategy",
+      "context": "language_of_thought_compiled",
+      "description": "Claim-sort written: 14 claims from Kean et al. across SIX verdicts (2 provenInHouse / 4 empiricallyAnchored / 2 scopeBoundary / 2 selfApplied / 3 permanentGap / 1 outOfScope). Two departures from the ChiangTest template: (a) two of the exhibits are NOT rfl -- their bodies are real proofs imported by"
+    },
+    {
+      "type": "discovery",
+      "context": "K_hasGap_bounded",
+      "description": "Disclosure queue surfaced a stale claim, not just a missing label: K_hasGap_bounded's docstring sells 'K(hasGap) <= 95, the length of the gap detector program' \u2014 but the program is 102 instructions (the s646-corrected figure the paper cites), and the Lean measure gapDetectorLength counts TOP-LEVEL A"
+    },
+    {
+      "type": "discovery",
+      "context": "language_of_thought_compiled",
+      "description": "All THREE Lean modules build clean. LanguageOfThought.lean: 2198 jobs, exactly 3 sorry warnings at lines 552/594/626 -- the three intended permanent-by-design gaps, nothing else. AlphabetRelativity: 10 theorems, 0 sorrys, fully pure-kernel. LanguageOfThoughtTest: 11 theorems + 7 Measurements + Testa"
+    },
+    {
+      "type": "strategy",
+      "context": "language_of_thought_compiled",
+      "description": "Dashboard wired: bundler (93KB, 6 figures), router import + route pair with a unique lotFigName var prefix per house convention, and the Interesting Papers pill bumped 8 -> 9 with 'The Executable Alphabet'. Next: glossary entry (required SAME COMMIT per DASHBOARD-GUIDE) and both KNOWN_PAPER_* allowl"
+    },
+    {
+      "type": "strategy",
+      "context": "language_of_thought_compiled",
+      "description": "Docs wired: CLAUDE.md paper bullet, Papers/README.md prose entry + ledger row, docs/ARCHITECTURE.md tree entry. Now registering the 3 new dashboard nodes via sorry-scan (the @dashboard blocks are the node registry -- there is no separate JSON to hand-edit) then a full lake build to confirm nothing e"
+    },
+    {
+      "type": "strategy",
+      "context": "language_of_thought_compiled",
+      "description": "Committed 33fab59e (28 files, 4106 insertions). Deploying now -- deploy-dashboard.sh regenerates EVERY bundle by glob, so the new paper asset gets picked up without wiring it into a target, then runs the two-layer pre-deploy gate (static JS validation + a real wrangler dev worker startup) before tou"
+    },
+    {
+      "type": "discovery",
+      "context": "newell_bands_not_a_partition",
+      "description": "Two published-claim corrections landed as theorems, both surfaced by recomputing rather than repeating. (1) Newell's band table is NOT a partition of the time axis under EITHER reading: the verbal bands leave three robust gaps (unit-task-to-minutes 6x, hours-to-days 24x, months-to-years 12.17x, ~4.2"
+    },
+    {
+      "type": "discovery",
+      "context": "bms_normalization_refutes_text_value",
+      "description": "Validation module landed, and it settles a published disagreement the paper has with ITSELF. Steine-Hanson/Koh/Stocco report the winning Mixed-CMC model's expected posterior as 0.620 in Figure 3 and as '65%' in the Discussion text. A Bayesian model-selection posterior over a fixed model set must sum"
+    },
+    {
+      "type": "pattern",
+      "context": "docstring-is-a-proposition",
+      "description": "The pattern behind all four of this session's self-corrections: a docstring is a proposition, and nothing in the build checks it. assert_no_sorry and assert_pure_kernel say nothing about whether a theorem's docstring describes that theorem. A hypothesis written to serve the narration, a docstring as"
     }
   ],
   "effectiveness": [
@@ -38676,10 +38905,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4014,
+    "journal_insights": 4030,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 47,
+    "activity_events": 60,
     "effectiveness_scored": 341
   },
   "by_module": {

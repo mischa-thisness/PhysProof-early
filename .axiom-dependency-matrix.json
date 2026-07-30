@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-29T07:37:28.851355+00:00",
+  "generated": "2026-07-30T02:55:33.001262+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -232,7 +232,7 @@
     {
       "name": "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 350,
+      "line": 356,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -590,7 +590,7 @@
     {
       "name": "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
-      "line": 246,
+      "line": 254,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1102,7 +1102,7 @@
     {
       "name": "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 355,
+      "line": 362,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1602,7 +1602,7 @@
     {
       "name": "PhysProof.fermionDualMapExt",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1680,
+      "line": 1690,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1616,7 +1616,7 @@
     {
       "name": "PhysProof.fermionDualMapExt_\u03b9Multi",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1686,
+      "line": 1696,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1630,7 +1630,7 @@
     {
       "name": "PhysProof.fermionDualMapExt_add",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1692,
+      "line": 1702,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1644,7 +1644,7 @@
     {
       "name": "PhysProof.fermionDualMapExt_smul",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1698,
+      "line": 1708,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2623,6 +2623,34 @@
         "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
       ]
+    },
+    {
+      "name": "lot_language_network_sentences_effect",
+      "display_name": "Language network \u2014 sentences > nonword-lists (localizer)",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lot_language_network_syllogistic_effect",
+      "display_name": "Language network \u2014 syllogistic Modus Tollens > Modus Ponens",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lot_language_network_matrix_effect",
+      "display_name": "Language network \u2014 matrix hard > easy deduction",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lot_aphasia_GS_induction_problems",
+      "display_name": "Rule-induction problems solved \u2014 patient G.S. (profound aphasia)",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
     },
     {
       "name": "z_mass_mutant_rejected",
@@ -4414,7 +4442,7 @@
   },
   "stats": {
     "total_axioms": 163,
-    "total_experiments": 59,
+    "total_experiments": 63,
     "axioms_with_experiment_coverage": 70,
     "coverage_pct": 42.9,
     "axioms_with_any_usage": 100,

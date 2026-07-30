@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-29T01:37:38-06:00 -->
+<!-- Last updated: 2026-07-29T20:55:42-06:00 -->
 
 ## Current Project State
 
@@ -335,8 +335,8 @@ Build not verified at session end (.lean files changed after the last verified c
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
-- Permanent (by design): 20 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 27 (= open + permanent)
+- Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
+- Sorry tokens in source: 33 (= open + permanent)
 - Done: 682 — 589 genuine · 73 axiom-discharged · 20 specified (conditional-form)
 - Done (historical): 816 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
@@ -359,13 +359,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       762 sessions
+       763 sessions
 
 ### Next Priority
-1. **The identification `√S y = x`** — the last step. `√S ∘ fₙ(B) = (√(1−t²)·fₙ)(B)` by `cfcApply_mul`, and that symbol is a.e. eventually exactly `1` (`sqrt_mul_truncGram_eq_one`), so `√S vₙ → x`; continuity of `√S` then gives `√S y = x`. *Derived* — every ingredient is proved. Shape-only.
+1. **Write the A2 constraint in CogArch-ADL's own syntax.** Romero's
+   `constraint … is { assert … when … }` is the mechanism; Larue's reward-from-a-
+   self-measured-resource-cost is the substitution site; `finitePrecision_finite_net`
+   plus `landauer_brain_ceiling_bracket` are the content. Small, buildable, and it
+   would make the A2 gap constructive rather than observed. *Derived* — every piece
+   exists.
 
-2. **Then the converse, then the `↔`, then supersession** with the `assert_uses_axiom_matching` control pair. *Checked*.
-
-3. **Re-read this plan against the finished pieces before executing it.** *Checked* — the habit, which returned negative once (s760) and positive four times.
-
+2. **Read the free-energy CMC paper before repeating the A2-has-zero-arrivals
+   claim outside the eleven-paper scope.** The in-module note already restricts it;
 - …(truncated — see latest journal)
