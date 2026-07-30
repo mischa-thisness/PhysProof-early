@@ -1117,6 +1117,164 @@ theorem exists_limit_cfcApply_truncGram (x : H)
       Filter.atTop (nhds y) :=
   cauchySeq_tendsto_of_complete (cauchySeq_cfcApply_truncGram T hsa x hint)
 
+/-! ### §13 — the identification `√S y = x` (s765)
+
+The converse's last step, assembled from committed vocabulary only:
+`√S ∘ fₙ(B) = (√(1−t²)·fₙ)(B)` (`cfcApply_mul` through `gramSqrt_eq_cfcApply`),
+the companion symbol is a.e. *eventually exactly* `1`
+(`sqrt_mul_truncGram_eq_one` on the open window, which carries full measure by
+§3's junk hygiene), so dominated convergence — dominator the constant `1`,
+because the companion sits in `[0, 1]` on the window — sends
+`‖√S vₙ − x‖² = ∫ (gₙ − 1)² dμₓ` to zero. Continuity of `√S` then identifies
+the §12 Cauchy limit: `√S y = x`.
+
+Statement finding of the recheck (s765): the *identification* half needs no
+integrability hypothesis at all — `√S vₙ → x` holds for EVERY `x`; only the
+existence of the limit `y` (§12) consumes `hint`. The carried s762 sentence
+had not noticed this split. -/
+
+/-- The companion symbol `gₙ = √(1 − t²)·fₙ` is continuous. -/
+theorem continuous_sqrt_one_sub_mul_truncGram (n : ℕ) :
+    Continuous (fun t : ℝ => Real.sqrt (1 - t * t) * truncGram n t) :=
+  (Real.continuous_sqrt.comp
+    (continuous_const.sub (continuous_id.mul continuous_id))).mul
+    (continuous_truncGram n)
+
+/-- **`√S` against the truncation vector is the companion-symbol vector** —
+`gramSqrt_eq_cfcApply` composed with `cfcApply_mul`. -/
+theorem gramSqrt_cfcApply_truncGram (x : H) (n : ℕ) :
+    gramSqrt T hsa (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x)
+      = ((boundedTransform T hsa).cfcApply
+          (fun t => Real.sqrt (1 - t * t) * truncGram n t)).toClm x := by
+  set B := boundedTransform T hsa with hB
+  have hf : ContinuousOn (fun t : ℝ => Real.sqrt (1 - t * t))
+      (spectrum ℝ B.toClm) :=
+    (Real.continuous_sqrt.comp
+      (continuous_const.sub (continuous_id.mul continuous_id))).continuousOn
+  have hg : ContinuousOn (truncGram n) (spectrum ℝ B.toClm) :=
+    (continuous_truncGram n).continuousOn
+  rw [B.cfcApply_mul _ _ hf hg, ContinuousLinearMap.mul_apply,
+    gramSqrt_eq_cfcApply hsa]
+
+/-- The defect from `x`, in norm-squared, is the companion-defect integral —
+`cfcApply_sub` against the constant symbol `1`, then the §12 isometry. -/
+theorem norm_gramSqrt_cfcApply_truncGram_sub_sq (x : H) (n : ℕ) :
+    ‖gramSqrt T hsa
+        (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) - x‖ ^ 2
+      = ∫ t, (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x) := by
+  set B := boundedTransform T hsa with hB
+  have hcomp : Continuous (fun t : ℝ => Real.sqrt (1 - t * t) * truncGram n t) :=
+    continuous_sqrt_one_sub_mul_truncGram n
+  have hdiff : ((B.cfcApply
+        (fun t => Real.sqrt (1 - t * t) * truncGram n t)).toClm x) - x
+      = (B.cfcApply
+          (fun t => Real.sqrt (1 - t * t) * truncGram n t - 1)).toClm x := by
+    rw [B.cfcApply_sub _ _ hcomp.continuousOn continuousOn_const,
+      ContinuousLinearMap.sub_apply, B.cfcApply_one,
+      ContinuousLinearMap.one_apply]
+  rw [gramSqrt_cfcApply_truncGram T hsa x n, hdiff,
+    norm_cfcApply_sq T hsa x _ (hcomp.sub continuous_const)]
+
+/-- **The defect integral vanishes.** Every point of the open window is
+eventually exact (§8), the window carries full measure (§3), and on it the
+companion sits in `[0, 1]`, so the squared defect is dominated by `1` —
+dominated convergence over the finite measure `μₓ`. No integrability
+hypothesis on `x` is needed. -/
+theorem tendsto_integral_companion_defect (x : H) :
+    Filter.Tendsto (fun n : ℕ =>
+        ∫ t, (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) x))
+      Filter.atTop (nhds 0) := by
+  set B := boundedTransform T hsa with hB
+  have hjunk : RMKSpectral.diagMeasure B x {t : ℝ | 1 ≤ |t|} = 0 := by
+    rw [← RMKSpectral.scalarPVMMeasureB_spectralBorelPVM]
+    exact scalarPVMMeasureB_junk_eq_zero T hsa x
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), |t| < 1 := by
+    rw [MeasureTheory.ae_iff]
+    have hset : {t : ℝ | ¬ |t| < 1} = {t : ℝ | 1 ≤ |t|} := by ext t; simp [not_lt]
+    rw [hset]; exact hjunk
+  have hmeas : ∀ n : ℕ, MeasureTheory.AEStronglyMeasurable
+      (fun t => (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2)
+      (RMKSpectral.diagMeasure B x) := fun n =>
+    (((continuous_sqrt_one_sub_mul_truncGram n).sub continuous_const).pow
+      2).aestronglyMeasurable
+  have hbound : ∀ n : ℕ, ∀ᵐ t ∂(RMKSpectral.diagMeasure B x),
+      ‖(Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2‖ ≤ (1 : ℝ) := by
+    intro n
+    filter_upwards [hae] with t ht
+    have ht2 : (0 : ℝ) ≤ 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+    have hle : Real.sqrt (1 - t ^ 2) * truncGram n t ≤ 1 :=
+      sqrt_mul_truncGram_le_one n ht2
+    have hge : (0 : ℝ) ≤ Real.sqrt (1 - t ^ 2) * truncGram n t :=
+      mul_nonneg (Real.sqrt_nonneg _) (truncGram_nonneg n t)
+    have htt : (1 : ℝ) - t * t = 1 - t ^ 2 := by ring
+    rw [htt, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+    nlinarith [hle, hge]
+  have hlim : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x),
+      Filter.Tendsto (fun n : ℕ =>
+        (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2)
+        Filter.atTop (nhds 0) := by
+    filter_upwards [hae] with t ht
+    obtain ⟨N, hN⟩ := exists_truncGram_exact ht
+    refine tendsto_atTop_of_eventually_const (i₀ := N) (fun n hn => ?_)
+    have hcast : ((N : ℝ) + 1) ^ 2 ≤ ((n : ℝ) + 1) ^ 2 := by
+      have : ((N : ℝ)) ≤ (n : ℝ) := Nat.cast_le.mpr hn
+      nlinarith [Nat.cast_nonneg (α := ℝ) N]
+    have hmono : 1 / ((n : ℝ) + 1) ^ 2 ≤ 1 / ((N : ℝ) + 1) ^ 2 :=
+      one_div_le_one_div_of_le (by positivity) hcast
+    have hexact : Real.sqrt (1 - t ^ 2) * truncGram n t = 1 :=
+      sqrt_mul_truncGram_eq_one n (hmono.trans hN)
+    have htt : (1 : ℝ) - t * t = 1 - t ^ 2 := by ring
+    rw [htt, hexact]
+    ring
+  have hdct := MeasureTheory.tendsto_integral_of_dominated_convergence
+    (F := fun (n : ℕ) (t : ℝ) =>
+      (Real.sqrt (1 - t * t) * truncGram n t - 1) ^ 2)
+    (f := fun _ => (0 : ℝ)) (bound := fun _ => (1 : ℝ))
+    hmeas (MeasureTheory.integrable_const 1) hbound hlim
+  simpa using hdct
+
+/-- **`√S vₙ → x`, for every `x`** — the identification half, hypothesis-free:
+the defect integral vanishes, so the norms do. -/
+theorem tendsto_gramSqrt_cfcApply_truncGram (x : H) :
+    Filter.Tendsto (fun n : ℕ => gramSqrt T hsa
+        (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x))
+      Filter.atTop (nhds x) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hsq : Filter.Tendsto (fun n : ℕ => ‖gramSqrt T hsa
+      (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) - x‖ ^ 2)
+      Filter.atTop (nhds 0) := by
+    have hcongr := tendsto_integral_companion_defect T hsa x
+    exact hcongr.congr
+      (fun n => (norm_gramSqrt_cfcApply_truncGram_sub_sq T hsa x n).symm)
+  have hroot : Filter.Tendsto (fun n : ℕ => Real.sqrt (‖gramSqrt T hsa
+      (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x) - x‖ ^ 2))
+      Filter.atTop (nhds (Real.sqrt 0)) :=
+    (Real.continuous_sqrt.tendsto 0).comp hsq
+  simpa [Real.sqrt_sq (norm_nonneg _)] using hroot
+
+/-- **THE CONVERSE, identified.** Finite transported energy puts `x` in the
+range of `√S`: the truncation vectors converge by §12's completeness argument,
+and the identification names their limit's image — `√S y = x`.
+
+Companion to `energy_identity` (§7): together they are the two directions of
+`x ∈ D(T) ↔ ∫ λ² dμₓ < ∞` at the level of `range (gramSqrt)`; the `↔` itself
+is the next brick, and supersession of
+`constructSpectralPVM_domain_scalarMeasure_axiom` is claimed only after it
+lands (s746 discipline). -/
+theorem exists_gramSqrt_eq_of_integrable (x : H)
+    (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
+    ∃ y : H, gramSqrt T hsa y = x := by
+  obtain ⟨y, hy⟩ := exists_limit_cfcApply_truncGram T hsa x hint
+  refine ⟨y, ?_⟩
+  have h1 : Filter.Tendsto (fun n : ℕ => gramSqrt T hsa
+      (((boundedTransform T hsa).cfcApply (truncGram n)).toClm x))
+      Filter.atTop (nhds (gramSqrt T hsa y)) :=
+    ((gramSqrt T hsa).continuous.tendsto y).comp hy
+  exact tendsto_nhds_unique h1 (tendsto_gramSqrt_cfcApply_truncGram T hsa x)
+
 end Cauchy
 
 end Bounds
@@ -1165,6 +1323,15 @@ example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] :
 example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (y : H)
     (hy : boundedTransformClm T hsa y = y) : y = 0 :=
   boundedTransformClm_eq_self_imp_zero hsa hy
+
+-- §13: finite transported energy lands x in range(√S) — the converse,
+-- identified. (The identification half itself is hypothesis-free:
+-- `tendsto_gramSqrt_cfcApply_truncGram` takes no integrability input.)
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (x : H)
+    (hint : MeasureTheory.Integrable (fun t => (fwdBoundedTransformFun t) ^ 2)
+      (RMKSpectral.diagMeasure (boundedTransform T hsa) x)) :
+    ∃ y : H, gramSqrt T hsa y = x :=
+  BoundedTransformLift.exists_gramSqrt_eq_of_integrable T hsa x hint
 
 end Probes
 
@@ -1232,6 +1399,14 @@ assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sq_le
 -- §12 — the Cauchy estimate (s761).
 assert_no_sorry PhysProof.BoundedTransformLift.norm_cfcApply_sq
 assert_no_sorry PhysProof.BoundedTransformLift.cfcApply_truncGram_sub
+
+-- §13 — the identification √S y = x (s765).
+assert_no_sorry PhysProof.BoundedTransformLift.continuous_sqrt_one_sub_mul_truncGram
+assert_no_sorry PhysProof.BoundedTransformLift.gramSqrt_cfcApply_truncGram
+assert_no_sorry PhysProof.BoundedTransformLift.norm_gramSqrt_cfcApply_truncGram_sub_sq
+assert_no_sorry PhysProof.BoundedTransformLift.tendsto_integral_companion_defect
+assert_no_sorry PhysProof.BoundedTransformLift.tendsto_gramSqrt_cfcApply_truncGram
+assert_no_sorry PhysProof.BoundedTransformLift.exists_gramSqrt_eq_of_integrable
 assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq
 assert_no_sorry PhysProof.BoundedTransformLift.integral_truncGram_sub_sq_le
 assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq_le

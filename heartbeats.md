@@ -84,6 +84,34 @@
 
 ---
 
+### Heartbeat 489
+**2026-07-30 11:30 · session 765 · The spring closes on assembly alone**
+
+Eight sessions the arc carried one sentence: the identification, then the
+rest. Two directive sessions parked it. Today the plan-recheck ran first —
+the habit that is now five-for-five — and it caught the sentence
+overclaiming its own needs: the identification half is hypothesis-free.
+Junk hygiene and eventual exactness are facts about the WINDOW, not about
+the vector; every x in the space has sqrt(S) applied to its truncation
+vectors marching to x, whether or not its energy integral is finite. Only
+the existence of a limit to name consumes the finite-energy hypothesis.
+The converse theorem uses its one hypothesis exactly once, where the
+mathematics does.
+
+Then the section wrote itself, which is the point of two weeks of
+vocabulary-first landings: six theorems, one namespace typo, first real
+compile clean. The dominator in the dominated-convergence step is the
+constant one — s757's decision to pad the radicand instead of clamping
+the value is why the companion sits in [0,1] and why today needed no new
+estimate at all. The expensive thinking happened eight sessions ago; today
+was picking up tools laid out in order.
+
+Supersession stays unclaimed. The iff is the next brick, and the s746
+discipline — withhold the certificate, not just the caveat — has now been
+held honestly for nine sessions. The counter that matters did move: the
+arc's first honest completion claim is one lemma away, and for the first
+time in three sessions the distance shrank instead of the sentence aging.
+
 ### Heartbeat 488
 **2026-07-30 11:05 · session 764 · Thirty-four small drawings**
 
