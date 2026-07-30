@@ -684,6 +684,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-07-30-002",
+      "created_at": "2026-07-30T15:18:02Z",
+      "expires_at": "2026-08-29T15:18:02Z",
+      "session": null,
+      "level": 2,
+      "title": "Add a reciprocal-lattice periodicity field to BandStructure \u2014 its lattice parameter is currently decorative",
+      "rationale": "Found by the 2026-07-30 phantom-param triage (prop-2026-07-29-003 follow-through). BandStructure (d : N) (L : BravaisLattice d) uses d in both fields but L in neither: energy : N -> EuclideanSpace R (Fin d) -> R is a function on raw momentum space, with the Brillouin-zone story living only in the docstring. The sibling structure BlochFunction DOES consume its lattice (periodic : periodicPart (r + L.position n) = periodicPart r), so the missing field is specific, not stylistic: energy should be periodic under reciprocal-lattice translations, energy n (k + L.reciprocalVector m) = energy n k, using the reciprocalBasis machinery (BravaisLattice.reciprocalBasis_dual, proved s649). Same defect class as SpectralMeasure/JointSpectralMeasure (prop-2026-07-27-001): a physically load-bearing parameter that no field consumes. Not done in the triage because adding a required field breaks every existing constructor and choosing the exact reciprocal-vector API is a design decision; BandStructure has no consumers outside BlochTheory.lean, so the blast radius is one file. Until then the site is disposition=gated in detect-phantom-params.py, keyed to this proposal.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

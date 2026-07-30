@@ -230,11 +230,18 @@ both as sections of associated bundles (the geometric viewpoint) and as
 equivariant functions on the principal bundle (the gauge-theoretic viewpoint).
 
 Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
-Vol. I, Section I.5. -/
+Vol. I, Section I.5.
+
+The bundle parameter `_PB` is underscore-marked as intentionally unused
+(2026-07-30 phantom-param triage): the fields need only the `MulAction G P`
+instance, but the parameter stays in the signature so that the
+correspondence theorems below relate `AssocSection PB F rho` and
+`EquivariantMap PB F rho` at the SAME bundle — the same alignment role
+`AssocSection`'s own `_PB` plays. -/
 structure EquivariantMap
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    (PB : PrincipalBundle G P M)
+    (_PB : PrincipalBundle G P M)
     (F : Type*) (rho : G → F → F) where
   toFun : P → F
   equivariant : ∀ (p : P) (g : G),

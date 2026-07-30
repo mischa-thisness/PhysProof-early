@@ -71,6 +71,34 @@ DISPOSITIONS = {
                         "prop-2026-07-27-001 — add `represents`; operator param decorative"),
     "JointSpectralMeasure": ("gated",
                              "prop-2026-07-27-001 — same decorative-operator defect"),
+    # ── 2026-07-30 triage (Mischa-directed) — each note names the EVIDENCE,
+    # per the standing rule that "resembles a known pattern" is not a
+    # disposition. Every declaration and its consumers were read.
+    "SimplicialMesh": ("by-design",
+                       "dimension index; consumed one decl later by Hinge.card_eq"
+                       " (= d − 1) via the shared parameter, and threaded through"
+                       " reggeAction / CDT's FoliatedMesh"),
+    "LieAlgebraOf": ("by-design",
+                     "placeholder-tier index: the docstring's own TODO retargets"
+                     " the type to TangentSpace I (1 : G), which consumes G;"
+                     " the parameter IS the type's identity (𝔤 = Lie(G))"),
+    "BlockSpinTransformation": ("by-design",
+                                "dimension index (blockFactor^d blocking, Balaban"
+                                " d=4 program); threaded via RG data fields"
+                                " typed `BlockSpinTransformation d`"
+                                " (RenormalizationGroup.lean:176)"),
+    "FiniteVolumeSchwingerFamily": ("by-design",
+                                    "dimension index consumed by theorem HYPOTHESES"
+                                    " (2 ≤ d) across the whole file. Recorded wart:"
+                                    " SchwingerFunction is globally 4-D-pinned"
+                                    " (Fin (4*n) in OsterwalderSchrader.lean), so a"
+                                    " d ≠ 4 family is typeable while its Schwinger"
+                                    " functions remain 4-D objects"),
+    "BandStructure": ("gated",
+                      "prop-2026-07-30-002 — lattice param L is load-bearing"
+                      " INTENT: sibling BlochFunction.periodic consumes its L;"
+                      " the missing field is reciprocal-lattice periodicity of"
+                      " `energy`"),
 }
 
 BINDER = re.compile(r"\(([^():]+?)\s*:\s*((?:[^()]|\([^()]*\))*)\)")
@@ -132,6 +160,18 @@ for path in sorted(ROOT.rglob("*.lean")):
         field_types = [fl.split(":", 1)[1] if ":" in fl else fl
                        for fl in blob.split("\n")]
         used = set(IDENT.findall(" ".join(field_types)))
+        # Sibling-binder-type usage (v4, 2026-07-30 triage): a parameter that
+        # appears in ANOTHER binder's TYPE is not phantom — it is structurally
+        # required to state that binder. The two live false positives of this
+        # class: ConnectionForm's `M`, consumed by `(PB : PrincipalBundle G P
+        # M)`; and InfiniteVolumeLimitData's `d`, consumed by `(family :
+        # FiniteVolumeSchwingerFamily d)`. v3 checked only FIELD types, so
+        # both read as unused. Mechanical rule, like the underscore rule —
+        # not an allowlist entry. (Binder-name occurrences on the left of `:`
+        # are already what `binders` collects; here we take the idents of the
+        # right-hand TYPE side of every `(… : …)` group in the header.)
+        for bm in BINDER.finditer(params_src):
+            used |= set(IDENT.findall(bm.group(2)))
         # The underscore rule: `_x` is Lean's own marker for a binder that is
         # deliberately unused, so an underscore-prefixed phantom is not a
         # finding. Mechanical convention, applied everywhere, not an allowlist.
