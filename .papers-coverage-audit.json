@@ -1,37 +1,38 @@
 {
-  "generated": "2026-07-26T15:27:16",
-  "node_count": 349,
+  "generated": "2026-07-30T09:08:08",
+  "node_count": 362,
   "stats": {
     "surface1": {
-      "with_paper_link": 293,
+      "with_paper_link": 305,
       "with_textbook_link": 47,
-      "with_arxiv_link": 175,
-      "with_ref_string": 343,
-      "with_references_db": 243,
-      "with_any_literature": 349,
-      "missing_paper_link_only": 56,
+      "with_arxiv_link": 176,
+      "with_ref_string": 356,
+      "with_references_db": 260,
+      "with_any_literature": 362,
+      "missing_paper_link_only": 57,
       "missing_all_literature": 0
     },
     "surface2": {
       "with_papers_db_entry": 245,
       "with_static_html": 245,
-      "covered_by_bespoke_pillar": 108,
-      "modal_loadable": 267,
-      "not_loadable": 82
+      "covered_by_bespoke_pillar": 109,
+      "modal_loadable": 268,
+      "not_loadable": 94
     },
     "surface3": {
       "static_wellformed_pass": 244,
       "static_wellformed_fail": 1,
-      "static_not_applicable": 104,
+      "static_not_applicable": 117,
       "render_pass": 227,
       "render_fail": 1,
-      "render_unknown": 121
+      "render_unknown": 134
     }
   },
   "missing": {
     "no_paper_link": [
       "courant_fischer_min_max",
       "kronecker_mulvec",
+      "bounded_transform_lift",
       "rmk_spectral_construction",
       "antiunitary_conjugation",
       "antiunitary_functional_calculus",
@@ -91,6 +92,7 @@
     "no_modal_paper": [
       "kronecker_mulvec",
       "signed_riesz",
+      "bounded_transform_lift",
       "rmk_spectral_construction",
       "antiunitary_conjugation",
       "antiunitary_functional_calculus",
@@ -123,6 +125,12 @@
       "unbounded_multiplication_spectrum",
       "unitary_conjugation",
       "cech_set_cohomology",
+      "moser_spindle",
+      "cmc_awareness_bridge",
+      "cmc_cognitive_cycle",
+      "common_model_graph",
+      "holographic_memory",
+      "super_turing_bands",
       "cybenko_lemma1",
       "neural_gap_axiom_audit",
       "cross_entropy_kl",
@@ -131,8 +139,10 @@
       "source_coding",
       "sparse_subframe",
       "chiang_test",
+      "common_model_compiled",
       "compression_intelligence",
       "global_workspace",
+      "language_of_thought_compiled",
       "tao_icm_compiled",
       "exposition_channel",
       "goodhart_divergence",
@@ -154,8 +164,11 @@
       "assert_not_axiom",
       "assert_not_vacuous",
       "assert_pure_kernel",
+      "cognitive_architecture_test",
       "bbn_deuterium_test",
       "neutron_interferometry_test",
+      "exposition_channel_test",
+      "language_of_thought_test",
       "proof_economy_test",
       "grav_entanglement_test",
       "graviton_dispersion_test",
@@ -639,6 +652,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 211,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "bounded_transform_lift",
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "label": "The bounded-transform lift (Stage 2)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -1885,6 +1925,33 @@
       }
     },
     {
+      "id": "moser_spindle",
+      "file": "PhysProof/Combinatorics/MoserSpindle.lean",
+      "label": "Moser Spindle (chromatic number of the plane, lower bound)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "computable_hydrogen",
       "file": "PhysProof/Computable/HydrogenSpectrum.lean",
       "label": "Computable Hydrogen Spectrum",
@@ -1986,6 +2053,33 @@
       },
       "surface3": {
         "static_wellformed": true,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "awareness_alphabet_relativity",
+      "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+      "label": "A1 alphabet-relativity \u2014 execution, not expression",
+      "pillar": "awareness",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "awareness",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
         "static_issues": [],
         "render_status": "unknown",
         "render_katex_count": null,
@@ -2367,6 +2461,141 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 102,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cmc_awareness_bridge",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "label": "CMC \u2194 AWARENESS bridge (A2 is the novel condition)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cmc_cognitive_cycle",
+      "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+      "label": "Cognitive cycle (Newell bands + the 20 Hz ceiling)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "common_model_graph",
+      "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+      "label": "Common Model of Cognition (hub theorems)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "holographic_memory",
+      "file": "PhysProof/Foundations/Cognition/HolographicMemory.lean",
+      "label": "Holographic Declarative Memory (convolution algebra + fan law)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "super_turing_bands",
+      "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
+      "label": "Super-Turing ARNNs (the finite-observation theorem)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -3505,6 +3734,33 @@
       }
     },
     {
+      "id": "common_model_compiled",
+      "file": "PhysProof/Foundations/Metatheory/CommonModelCompiled.lean",
+      "label": "The Common Model, Compiled (register sort)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "compression_intelligence",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
       "label": "Compression Is Intelligence (series thesis audit)",
@@ -3582,6 +3838,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 48,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "language_of_thought_compiled",
+      "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+      "label": "Language of Thought (Kean et al. 2026, compiled)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -3703,7 +3986,7 @@
         "has_textbook_link": false,
         "has_arxiv_link": true,
         "has_ref_string": true,
-        "has_references_db": false,
+        "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
@@ -4162,7 +4445,7 @@
         "has_textbook_link": false,
         "has_arxiv_link": true,
         "has_ref_string": true,
-        "has_references_db": false,
+        "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
@@ -4189,7 +4472,7 @@
         "has_textbook_link": false,
         "has_arxiv_link": false,
         "has_ref_string": true,
-        "has_references_db": false,
+        "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
@@ -4216,7 +4499,7 @@
         "has_textbook_link": false,
         "has_arxiv_link": true,
         "has_ref_string": true,
-        "has_references_db": false,
+        "has_references_db": true,
         "any_literature": true
       },
       "surface2": {
@@ -7501,6 +7784,33 @@
       }
     },
     {
+      "id": "cognitive_architecture_test",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "casimir_qhe_test",
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
       "label": "Casimir Effect & Quantum Hall Validation",
@@ -8017,6 +8327,33 @@
       }
     },
     {
+      "id": "exposition_channel_test",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "label": "Exposition Channel Measured (on this corpus)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "falsifiability",
       "file": "PhysProof/Validation/Falsifiability.lean",
       "label": "Falsifiability Pattern",
@@ -8175,6 +8512,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 69,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "language_of_thought_test",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "label": "Language-of-Thought Validation (Kean et al. 2026)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -8755,7 +9119,7 @@
         "has_textbook_link": false,
         "has_arxiv_link": true,
         "has_ref_string": true,
-        "has_references_db": false,
+        "has_references_db": true,
         "any_literature": true
       },
       "surface2": {

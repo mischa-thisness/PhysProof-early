@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T08:21:21.023758",
+  "generated": "2026-07-30T09:26:32.283668",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -33323,15 +33323,15 @@
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::EquivariantMap": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 234,
+      "line": 241,
       "name": "EquivariantMap",
       "kind": "structure",
-      "signature": "structure EquivariantMap {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) where toFun : P \u2192 F equivariant : \u2200 (p : P) (g : G), toFun (g \u2022 p) = rho g (toFun p) /",
-      "hash": "0b168d99c1a4ed8b"
+      "signature": "structure EquivariantMap {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (_PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) where toFun : P \u2192 F equivariant : \u2200 (p : P) (g : G), toFun (g \u2022 p) = rho g (toFun p) /",
+      "hash": "364c19505d98a17b"
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::functions_equiv_equivariant_maps": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 254,
+      "line": 261,
       "name": "functions_equiv_equivariant_maps",
       "kind": "theorem",
       "signature": "theorem functions_equiv_equivariant_maps {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) (hrho_one : \u2200 v, rho 1 v = v) (hrho_mul : \u2200 g\u2081 g\u2082 v, rho (g\u2081 * g\u2082) v = rho g\u2081 (rho g\u2082 v)) : Nonempty ((M \u2192 F) \u2243 (EquivariantMap PB F rho))",
@@ -33339,7 +33339,7 @@
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::sections_equiv_equivariant_maps": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 348,
+      "line": 355,
       "name": "sections_equiv_equivariant_maps",
       "kind": "theorem",
       "signature": "theorem sections_equiv_equivariant_maps {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) (hrho_one : \u2200 v, rho 1 v = v) (hrho_mul : \u2200 g\u2081 g\u2082 v, rho (g\u2081 * g\u2082) v = rho g\u2081 (rho g\u2082 v)) : Nonempty ((AssocSection PB F rho) \u2243 (EquivariantMap PB F rho))",
@@ -33347,7 +33347,7 @@
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::AdjointBundle": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 396,
+      "line": 403,
       "name": "AdjointBundle",
       "kind": "def",
       "signature": "def AdjointBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) : Type _",
@@ -33355,7 +33355,7 @@
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::CovariantDerivativeAssoc": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 430,
+      "line": 437,
       "name": "CovariantDerivativeAssoc",
       "kind": "def",
       "signature": "def CovariantDerivativeAssoc {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) [AddCommGroup F] [Module \u211d F] (_rho : G \u2192 F \u2192 F) (_omega : ConnectionForm G P M PB) : Type _",
@@ -33363,7 +33363,7 @@
     },
     "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean::FrameBundle": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 465,
+      "line": 472,
       "name": "FrameBundle",
       "kind": "def",
       "signature": "def FrameBundle (_E : Type*) [TopologicalSpace _E] (n : \u2115) (M : Type*) [TopologicalSpace M] : Type _",
