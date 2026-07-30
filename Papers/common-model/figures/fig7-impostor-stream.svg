@@ -1,0 +1,54 @@
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Why no finite observation can certify that a stream never repeats: the stream that loops the observed prefix agrees with the original everywhere the observer looked, so any sound finite-horizon test for aperiodicity must never fire">
+<!-- LAYOUT
+  horizon line x=330 ; two traces: original y~60..108, impostor y~160..208
+  shared prefix drawn identically x 60..330 ; divergent tails x 330..640
+  loop arrow under impostor y=224
+  verdict box x=430..660 y=112..146
+-->
+  <style>
+    .ax{stroke:#3A3A3A;stroke-width:1.2}
+    .tr{fill:none;stroke-width:2}
+    .hz{stroke:#8B6914;stroke-width:1.4;stroke-dasharray:4 3}
+    .mono{font-family:'JetBrains Mono',monospace;font-size:9.5px;fill:#1A1A1A}
+    .lbl{font-family:'Inter',sans-serif;font-size:10px;fill:#3A3A3A}
+    .lblsm{font-family:'Inter',sans-serif;font-size:9px;fill:#6A6A6A}
+    .hd{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:0.09em;fill:#6A6A6A}
+  </style>
+  <rect width="700" height="260" fill="#FBF9F3"/>
+
+  <text x="40" y="28" class="hd">THE PERIODIC IMPOSTOR</text>
+
+  <!-- shared prefix, drawn twice at the two baselines -->
+  <polyline points="60,88 90,62 120,102 150,70 180,96 210,60 240,108 270,74 300,94 330,66"
+            class="tr" stroke="#1F6E43"/>
+  <polyline points="60,188 90,162 120,202 150,170 180,196 210,160 240,208 270,174 300,194 330,166"
+            class="tr" stroke="#1F6E43"/>
+
+  <!-- divergent tails -->
+  <polyline points="330,66 360,110 390,78 420,64 450,104 480,82 510,70 540,112 570,86 600,68 630,100"
+            class="tr" stroke="#3A3A3A"/>
+  <polyline points="330,166 360,188 390,162 420,202 450,170 480,196 510,160 540,208 570,174 600,194 630,166"
+            class="tr" stroke="#B23A2B" stroke-dasharray="5 3"/>
+
+  <line x1="330" y1="46" x2="330" y2="216" class="hz"/>
+  <text x="330" y="40" class="mono" fill="#8B6914" text-anchor="middle">horizon N</text>
+
+  <text x="60" y="128" class="lblsm">observed — identical on both</text>
+  <text x="646" y="70" class="mono" fill="#3A3A3A">s</text>
+  <text x="646" y="170" class="mono" fill="#B23A2B">t</text>
+
+  <text x="40" y="150" class="lbl" fill="#3A3A3A">aperiodic stream</text>
+  <text x="40" y="240" class="lbl" fill="#B23A2B">periodic impostor: t k = s (k mod N+1)</text>
+
+  <path d="M330 222 L 630 222" stroke="#B23A2B" stroke-width="1.1" fill="none" stroke-dasharray="3 2"/>
+  <path d="M627 219 L 630 222 L 627 225" stroke="#B23A2B" stroke-width="1.1" fill="none"/>
+  <path d="M60 222 L 60 214" stroke="#B23A2B" stroke-width="1.1"/>
+  <path d="M330 222 L 330 214" stroke="#B23A2B" stroke-width="1.1"/>
+  <text x="180" y="234" class="lblsm" fill="#B23A2B" text-anchor="middle">this prefix, repeated forever</text>
+
+  <rect x="424" y="118" width="236" height="30" rx="3" fill="#FBF9F3" stroke="#8B6914" stroke-width="1.2"/>
+  <text x="542" y="137" class="mono" text-anchor="middle" fill="#8B6914">test sound ⇒ test ≡ false</text>
+
+  <line x1="40" y1="248" x2="660" y2="248" stroke="#D7D0BE" stroke-width="1"/>
+  <text x="40" y="258" class="lblsm">Redd &amp; Younger's own 10 000-point series is a finite horizon, so it is consistent with a period-10 001 device. They cite two personal communications for this; it is two lines.</text>
+</svg>

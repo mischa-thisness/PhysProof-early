@@ -15,6 +15,7 @@ import { AWARE_SUN_PAPER_HTML, AWARE_SUN_FIGURES } from './assets/aware-sun-pape
 import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
 import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES } from './assets/compression-intelligence-paper.js';
 import { PROOF_INDIGESTION_PAPER_HTML, PROOF_INDIGESTION_FIGURES } from './assets/proof-indigestion-paper.js';
+import { COMMON_MODEL_PAPER_HTML, COMMON_MODEL_FIGURES } from './assets/common-model-paper.js';
 import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
@@ -415,6 +416,31 @@ export default {
         var piFigSvg = PROOF_INDIGESTION_FIGURES[piFigName];
         if (!piFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(piFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // The Common Model, Compiled (Papers/common-model/) — Common Model of
+      // Cognition Bulletin, Carleton OJS, three issues / 2013-2018 AAAI-BICA
+      if (path === "/common-model" || path === "/common-model/") {
+        return new Response(withLeanRefs(COMMON_MODEL_PAPER_HTML), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/common-model/figures/") && path.endsWith(".svg")) {
+        var cmFigName = path.slice("/common-model/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(cmFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var cmFigSvg = COMMON_MODEL_FIGURES[cmFigName];
+        if (!cmFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(cmFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"
