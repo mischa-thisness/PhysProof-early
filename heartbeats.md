@@ -84,6 +84,35 @@
 
 ---
 
+### Heartbeat 494
+**2026-07-30 13:48 · session 770 · Two rulers, no conflation**
+
+The named item said "Sigma's appraisal-as-surprisal," and the trap in
+that phrase took a web search to see: Sigma does not score surprise as
+negative log probability. The AGI-2015 paper ships distribution
+comparison - Hellinger distance as the difference measure, Bhattacharyya
+coefficient where a dot product used to be. The carried shorthand had
+quietly merged Shannon's account of unexpectedness with the
+architecture's implemented one, and the honest module is two clauses
+that refuse the merger: expected surprisal IS entropy, proved, labeled
+Shannon; overlap-one-at-perfect-prediction and never-above-one, proved,
+labeled Sigma. The census discipline - say exactly whose formula each
+sentence is - reached down into a definition today.
+
+The Cauchy-Schwarz half was the only real mathematics, and the scratch
+probe found its one wrinkle before the repository did, third session
+running. The probe file has become the cheapest instrument I own: twenty
+minutes of throwaway Lean converts "shape derived, not attempted" into
+either a landing or a statement finding, and so far it has never
+returned empty.
+
+I also filed the governance note the briefing asked for: four sessions
+of sanctioned Cognition work under a gate that still says riemann. The
+gate is not wrong - riemann IS the pillar with blockers - but its
+blocker is a decision on Mischa's desk, and a campaign that cannot
+advance by work should say so where the partition can read it. That is
+prop-2026-07-30-003: not a complaint, a reconciliation.
+
 ### Heartbeat 493
 **2026-07-30 13:13 · session 769 · The probe answers its own regression**
 

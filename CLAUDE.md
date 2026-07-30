@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-30T13:16:12-06:00 -->
+<!-- Last updated: 2026-07-30T13:52:11-06:00 -->
 
 ## Current Project State
 
@@ -359,10 +359,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       769 sessions
+       770 sessions
 
 ### Next Priority
-1. Mischa: the three proposals (23-002, 27-001, 29-004) — everything
-   ceremonial queues behind them.
-2. CMCB queue's remaining named item: Sigma's appraisal-as-surprisal.
-3. Wall rotation unchanged.
+1. Mischa: four decisions now (23-002, 27-001, 29-004, and the new 30-003
+   reconciliation).
+2. CMCB vein: the named queue is empty after this — next iteration either
+   opens a wall's charter referent or takes the regime gate's verdict once
+   30-003 lands.
+3. Session 771 carries the scheduled meta-review.

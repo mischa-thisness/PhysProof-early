@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:59:09.586543",
+  "generated": "2026-07-30T13:33:09.070933",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -18920,6 +18920,62 @@
       "kind": "def",
       "signature": "def commonModelPermanentGaps : List String := [ \"smm_convergence_unexhibited\"",
       "hash": "b5bdd01259c89f61"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::ADLProgram": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 76,
+      "name": "ADLProgram",
+      "kind": "abbrev",
+      "signature": "abbrev ADLProgram : Type := Nat.Partrec.Code /",
+      "hash": "5f767f79becc4249"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::Bisimilar": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 81,
+      "name": "Bisimilar",
+      "kind": "def",
+      "signature": "def Bisimilar (a b : ADLProgram) : Prop := a.eval = b.eval theorem bisimilar_refl (a : ADLProgram) : Bisimilar a a",
+      "hash": "6078c380ee039645"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::bisimilar_refl": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 84,
+      "name": "bisimilar_refl",
+      "kind": "theorem",
+      "signature": "theorem bisimilar_refl (a : ADLProgram) : Bisimilar a a := rfl",
+      "hash": "2ef7e822c14b2d53"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::bisimilar_symm": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 86,
+      "name": "bisimilar_symm",
+      "kind": "theorem",
+      "signature": "theorem bisimilar_symm {a b : ADLProgram} (h : Bisimilar a b) : Bisimilar b a",
+      "hash": "d59297da39d50862"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::bisimilar_trans": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 89,
+      "name": "bisimilar_trans",
+      "kind": "theorem",
+      "signature": "theorem bisimilar_trans {a b c : ADLProgram} (hab : Bisimilar a b) (hbc : Bisimilar b c) : Bisimilar a c",
+      "hash": "2dcaddde901728b2"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::cogarch_bisim_undecidable": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 102,
+      "name": "cogarch_bisim_undecidable",
+      "kind": "theorem",
+      "signature": "theorem cogarch_bisim_undecidable (a\u2080 : ADLProgram) : \u00acComputablePred fun a : ADLProgram => Bisimilar a a\u2080",
+      "hash": "b7a3e1f1f75abbd5"
+    },
+    "PhysProof/Foundations/Cognition/BisimUndecidable.lean::architectural_reduction_no_general_test": {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "line": 136,
+      "name": "architectural_reduction_no_general_test",
+      "kind": "theorem",
+      "signature": "theorem architectural_reduction_no_general_test (a\u2080 : ADLProgram) : \u00ac\u2203 f : ADLProgram \u2192 Bool, Computable f \u2227 \u2200 a : ADLProgram, Bisimilar a a\u2080 \u2194 f a = true",
+      "hash": "351ca6a35f2c85f3"
     },
     "PhysProof/Foundations/Cognition/CognitiveCycle.lean::all": {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",

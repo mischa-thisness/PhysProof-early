@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:59:10.924191",
+  "generated": "2026-07-30T13:33:10.231729",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 353,
+    "files_audited": 354,
     "files_with_findings": 8,
-    "files_clean": 345,
+    "files_clean": 346,
     "integrity_avg": 96
   },
   "findings": [
@@ -922,6 +922,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "id": "cogarch_bisim_undecidable",
+      "label": "Architectural bisimilarity is undecidable (no general convergence test)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",

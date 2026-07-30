@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T12:59:09.158208",
+  "generated": "2026-07-30T13:33:08.670326",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -42505,6 +42505,50 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "body": "# Architectural bisimilarity is undecidable\n\nTwo CMCB claims, side by side, entail a limit neither paper states: if the\narchitecture language is Turing-complete (Romero) and convergence between\narchitectures is judged by behavioral comparison (Kralik's Architectural\nReduction), then no algorithm decides that comparison in general.",
+      "id": "cogarch_bisim_undecidable",
+      "label": "Architectural bisimilarity is undecidable (no general convergence test)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "cmc_awareness_bridge"
+      ],
+      "desc": "The s763 side-by-side claim, kernel-checked: behavioral equivalence of architecture programs to any fixed target is not a computable predicate \u2014 Rice's theorem (Mathlib's rice\u2082) applied to the equivalence class of the target's evaluation. Consequently Kralik's Architectural Reduction cannot be a GENERAL convergence test for architectures expressed in a Turing-complete description language: any computable tester must misclassify some pair.",
+      "relevance": "Neither CMCB paper states this; it follows from putting Romero's Turing-completeness claim for CogArch-ADL (architectures compose as components, Behaviour is a base type) beside Kralik's Architectural Reduction (convergence of architectures under behavioral comparison). PhysProof owns the computability side, so the composite lands here as a theorem over the code-level model. Scope, honestly: the undecidability is UNCONDITIONAL at the model level (programs as Nat.Partrec.Code); its application to CogArch-ADL rides Romero's Turing-completeness claim, which is cited, not proved here \u2014 the docstrings say exactly where the model ends and the citation begins.",
+      "diffRationale": "The core is ComputablePred.rice\u2082 on the set {c | c.eval = a\u2080.eval}: extensionality is a rewrite, nonemptiness is rfl at a\u2080, non-universality is exhibited by whichever of const 0 / const 1 disagrees with the target at input 0 (eval_const + Part.some injectivity). Probed to completion in a throwaway file BEFORE integration (pexp-763 discipline); zero axioms, zero sorrys.",
+      "ref": "PhysProof/Foundations/Cognition/A2Constraint.lean, PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Romero, An Architecture Description Language for Cognitive Architectures (CogArch-ADL), Proc. BICA (2020)",
+          "url": "https://doi.org/10.1016/j.procs.2020.02.216",
+          "type": "paper"
+        },
+        {
+          "title": "Kralik et al., Metacognition for a Common Model of Cognition, Proc. BICA (2018)",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.107",
+          "type": "paper"
+        },
+        {
+          "title": "Rice, Classes of recursively enumerable sets and their decision problems, Trans. AMS 74 (1953)",
+          "url": "https://doi.org/10.1090/S0002-9947-1953-0053041-6",
+          "type": "paper"
+        },
+        {
+          "title": "Mathlib: Computability.Halting (ComputablePred.rice\u2082)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
