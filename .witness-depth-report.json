@@ -1,12 +1,12 @@
 {
-  "generated": "2026-07-30T19:52:07.638761+00:00",
+  "generated": "2026-08-01T20:01:06.871106+00:00",
   "stats": {
     "companions_total": 67,
     "by_classification": {
-      "axiom-shim": 29,
+      "axiom-shim": 28,
       "smuggle-only": 8,
       "type-equivalent": 5,
-      "specification": 11,
+      "specification": 12,
       "no-conditional": 14
     },
     "orphan_specified_count": 2
@@ -286,7 +286,7 @@
       "conditional": {
         "name": "atoms_form_crystals",
         "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-        "line": 197,
+        "line": 198,
         "kind": "specified",
         "hypotheses": [
           "\u0394_band",
@@ -297,7 +297,7 @@
       "unconditional": {
         "name": "atoms_form_crystals_unconditional",
         "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-        "line": 219,
+        "line": 220,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -326,7 +326,7 @@
       "conditional": {
         "name": "berryKeatingConjecture",
         "file": "PhysProof/Targets/RiemannHypothesis.lean",
-        "line": 278,
+        "line": 288,
         "kind": "specified",
         "hypotheses": [
           "H",
@@ -337,7 +337,7 @@
       "unconditional": {
         "name": "berryKeatingConjecture_unconditional",
         "file": "PhysProof/Targets/RiemannHypothesis.lean",
-        "line": 507,
+        "line": 517,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -375,7 +375,7 @@
       "unconditional": {
         "name": "bit_implies_it_unconditional",
         "file": "PhysProof/Targets/ItFromBitBridge.lean",
-        "line": 597,
+        "line": 598,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1636,7 +1636,7 @@
       "conditional": {
         "name": "neural_extends_bf_gap_detection",
         "file": "PhysProof/Targets/NeuralVerification.lean",
-        "line": 1086,
+        "line": 1087,
         "kind": "specified",
         "hypotheses": [
           "H",
@@ -1899,7 +1899,7 @@
       "conditional": {
         "name": "spectralGapMatrix_continuous",
         "file": "PhysProof/Targets/NeuralVerification.lean",
-        "line": 977,
+        "line": 978,
         "kind": "genuine",
         "hypotheses": [
           "fun",
@@ -2080,7 +2080,7 @@
       "conditional": {
         "name": "spectral_gap_hierarchy",
         "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-        "line": 250,
+        "line": 251,
         "kind": "specified",
         "hypotheses": [
           "E_crystal",
@@ -2099,7 +2099,7 @@
       "unconditional": {
         "name": "spectral_gap_hierarchy_unconditional",
         "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-        "line": 314,
+        "line": 315,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -2188,7 +2188,7 @@
       "conditional": {
         "name": "stones_theorem",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2068,
+        "line": 2069,
         "kind": "specified",
         "hypotheses": [
           "A",
@@ -2204,7 +2204,7 @@
       "unconditional": {
         "name": "stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2637,
+        "line": 2638,
         "status": "done",
         "tags": [
           "capstone",
@@ -2658,7 +2658,7 @@
       "unconditional": {
         "name": "universal_approximation_scalar_unconditional",
         "file": "PhysProof/Targets/NeuralVerification.lean",
-        "line": 628,
+        "line": 629,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -2771,7 +2771,7 @@
       "conditional": {
         "name": "yang_mills_3d_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 523,
+        "line": 537,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2787,7 +2787,7 @@
       "unconditional": {
         "name": "yang_mills_3d_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 553,
+        "line": 567,
         "status": "done",
         "tags": [
           "capstone",
@@ -2861,7 +2861,7 @@
       "conditional": {
         "name": "yang_mills_existence_and_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 266,
+        "line": 267,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2881,7 +2881,7 @@
       "unconditional": {
         "name": "yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 412,
+        "line": 426,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -2915,11 +2915,9 @@
           "\u0394",
           "\u2203"
         ],
-        "witness_axioms": [
-          "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
-        ],
+        "witness_axioms": [],
         "is_specified_conditional": true,
-        "classification": "axiom-shim"
+        "classification": "specification"
       },
       "discovery_source": "sorry-db-tag"
     }

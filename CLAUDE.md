@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-07-30T13:52:11-06:00 -->
+<!-- Last updated: 2026-08-01T14:01:11-06:00 -->
 
 ## Current Project State
 
@@ -359,12 +359,12 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       770 sessions
+       771 sessions
 
 ### Next Priority
-1. Mischa: four decisions now (23-002, 27-001, 29-004, and the new 30-003
-   reconciliation).
-2. CMCB vein: the named queue is empty after this — next iteration either
-   opens a wall's charter referent or takes the regime gate's verdict once
-   30-003 lands.
-3. Session 771 carries the scheduled meta-review.
+1. Mischa: 29-004, 30-001, 30-003 remain the open decisions; plus review
+   of the 23-002 deletion-form execution (flagged in the proposal note).
+2. Session 772: the meta-review displaced from 771.
+3. Stage-2b (packaging): state `RepresentsB`, deliver `spectral_existsB`;
+   then the Stage-3 valve decision with the s771-changed landscape (the
+   clamp tie is now the carried field — see bank §11 close-out).
