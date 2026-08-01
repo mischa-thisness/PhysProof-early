@@ -519,6 +519,19 @@ Naming rule from Stage 1 applies: the remaining work is *packaging
 vocabulary*, priced small but never free. Recorded as **Stage-2b
 (packaging): state `RepresentsB`, deliver `spectral_existsB`** — open.
 
+**Stage-2b CLOSED (s772).** `RepresentsB` (domain-iff + energy clauses,
+scalar grade, family-uniform `hsa`) and `spectral_existsB` land in
+`BoundedTransformLift.lean` §15 as pure assembly of the §14 iff and the §7
+energy identity — zero new mathematics, exactly as the naming rule
+predicted. Certificate exceeds the bank's expectation: closure is the pure
+kernel set (propext, Classical.choice, Quot.sound — not even Nelson),
+pinned five ways + `#print axioms` in `SpectralGeneralCaseAudit.lean` §12.
+The off-diagonal moment clause is deliberately not a conjunct (unproved —
+stating it would be the conditional-form trap). One execution note for the
+pattern bank: Lean's variable-inclusion DROPS an unused section variable,
+so the family-uniform `hsa` parameter must be an explicit binder, not a
+section variable — the first build failed exactly there.
+
 **Design input the bank did not anticipate, for the Stage-3 valve.** The
 bank's Stage-3 descope decision ("defer operator-grade `RepresentsCB` if
 consumers only need scalar grade — decide at Stage-2 land time") now has

@@ -1,0 +1,80 @@
+-> Regenerating paper bundles...
+✓ wrote dashboard/src/assets/awareness-paper.js (249240 bytes; 7 figures)
+✓ wrote dashboard/src/assets/aware-sun-paper.js (173891 bytes; 18 figures)
+✓ wrote dashboard/src/assets/bootstrap-paper.js (220182 bytes; 2 figure(s))
+✓ wrote dashboard/src/assets/cardreader-essay.js (40106 bytes)
+✓ wrote dashboard/src/assets/chiang-reply-paper.js (93235 bytes; 2 figures)
+✓ wrote dashboard/src/assets/common-model-paper.js (106726 bytes; 7 figures)
+✓ wrote dashboard/src/assets/compression-intelligence-paper.js (100179 bytes; 4 figures)
+✓ wrote dashboard/src/assets/cyclic-universe-paper.js (180155 bytes; 5 figures)
+✓ wrote dashboard/src/assets/field-essay.js (74620 bytes)
+✓ wrote dashboard/src/assets/gup-paper.js (314684 bytes; 2 figure(s))
+✓ wrote dashboard/src/assets/in-verse-paper.js (106283 bytes; 2 figures)
+✓ wrote dashboard/src/assets/language-of-thought-paper.js (93475 bytes; 6 figures)
+✓ wrote dashboard/src/assets/proof-indigestion-paper.js (111232 bytes; 8 figures)
+✓ wrote dashboard/src/assets/riemann-paper.js (326578 bytes; 2 figure(s))
+✓ wrote dashboard/src/assets/signed-riesz-paper.js (63434 bytes; 0 figure(s))
+✓ wrote dashboard/src/assets/validation-as-proof-paper.js (155464 bytes)
+✓ wrote dashboard/src/assets/wheeler-essay.js (86958 bytes)
+✓ wrote dashboard/src/assets/workspace-essay.js (52503 bytes)
+✓ wrote dashboard/src/assets/yang-mills-paper.js (354044 bytes; 2 figure(s))
+   19 paper bundles regenerated
+-> Building dashboard...
+npm notice run physproof-dash@0.2.0 build
+npm notice run node esbuild.config.mjs
+-> Pre-deploy JS validation...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (1,730,985 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+-> Pre-deploy narrative-overclaim gate...
+narrative-audit GATE: no overclaims ✓  (non-blocking: 3 coverage gap(s))
+-> Pre-deploy Worker startup test...
+
+ ⛅️ wrangler 4.85.0
+───────────────────
+Your Worker has access to the following bindings:
+Binding                                               Resource          Mode
+env.PHYSPROOF (3997ceb3dec04d4b87bfbaaa20262a23)      KV Namespace      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://localhost:8788
+[wrangler:info] GET / 200 OK (144ms)
+[wrangler:info] GET / 200 OK (2ms)
+  ✅ Pre-deploy checks passed (JS valid, Worker started, 1966559B HTML)
+  credentials resolved via: keyring (scoped token)
+-> Deploying physproof-dash to account 0e9177e2217d7e43ef702b28ef906314...
+-> Deployed successfully to https://physproof.thisness.us/
+-> Syncing CLAUDE.md to KV...
+   CLAUDE.md synced
+-> Syncing Lean files to KV...
+   21/356 Lean files synced (incremental; 335 unchanged skipped)
+-> Syncing declaration index...
+decl-index: 8541 declarations across 356 files (423 KB raw, 106 KB gzipped) -> /home/mischa/projects/PhysProof/.decl-index.json
+-> Syncing papers...
+   235 papers synced
+-> Post-deploy verification...
+  \u2705 Layer 1 (HTML structure): 1967531 bytes, <title>PhysProof — Dependency Graph</title>
+<title>' + esc(o.title) + '</title>
+<title>' + esc(title) + '</title>
+<title>' + esc(title) + '</title>
+<title>' + esc(title) + '</title>
+<title>Precision ladder: every experiment placed at its relative uncertainty, by domain</title>
+<title>' + esc(d.title) + '</title>
+<title>Experiments per decade of measurement</title>
+<title>' + a.dec + 's: ' + a.n + ' experiment' + (a.n === 1 ? '' : 's') + '</title>
+<title>'+esc(n.label || n.id || '')+'</title>
+  ✅ Layer 2 (JS syntax): 1734822 bytes, no errors
+  Running Puppeteer smoke test against production...
+  ✅ Layer 3 (Puppeteer): 10 passed, 0 failed (core checks OK)
+-> Syncing to dashboard...
+-> Syncing to dashboard...
+  ✅ Dashboard synced (https://physproof.thisness.us)
+  All sessions already in JOURNAL/
+-> Pushing session journals...
+  ✅ Pushed 698 session journals (47 chunks, 1-way parallel)
+  ✅ Verified: session 771 present on dashboard
+  ✅ Layer 4 (API routes): 4 routes OK
+-> ✅ Dashboard verified and live at https://physproof.thisness.us/

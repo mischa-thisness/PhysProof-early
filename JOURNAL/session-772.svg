@@ -1,0 +1,111 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 772: the scalar-grade spectral tie gets its name. An unbounded spectrum squashes through the bounded transform into the window minus-one to one, the RMK construction hands back a projection-valued measure, and its diagonal measures answer two questions: which states have finite energy, and how much. The certificate stamp shows the closure is the pure kernel set. A small inset records the driverless relay handoff.">
+<!-- SESSION 772 — physics over process.
+  Left   x 20..330  : the lift — unbounded λ-axis squashed by φ⁻¹ into (−1,1), E_B boxes, pushforward arrow up to E_T
+  Middle x 350..640 : RepresentsB's two clauses as physics — domain test (∫λ²dμ_x < ∞ gate) and energy meter (‖Tx‖² dial = area under λ²)
+  Right  x 660..880 : the certificate — kernel-set stamp (propext/choice/quot) with debt ledger crossed out unborrowed; inset baton for the takeover
+  Footer y 268..292 : stage ledger
+-->
+  <style>
+    .bg{fill:#0d1117}
+    .hd{font-family:'Inter',system-ui,sans-serif;font-size:9px;font-weight:600;letter-spacing:0.1em;fill:#7d8590}
+    .ttl{font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;fill:#e6edf3}
+    .sub{font-family:'Inter',system-ui,sans-serif;font-size:9px;fill:#7d8590}
+    .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:8.5px;fill:#c9d1d9}
+    .monosm{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:7.5px;fill:#7d8590}
+    .ax{stroke:#484f58;stroke-width:0.9}
+    .g{stroke:#3fb950}.gf{fill:#3fb950}
+    .a{stroke:#d29922}.af{fill:#d29922}
+    .r{stroke:#f85149}.rf{fill:#f85149}
+    .n{stroke:#58a6ff}.nf{fill:#58a6ff}
+  </style>
+  <rect width="900" height="300" class="bg"/>
+
+  <text x="20" y="26" class="ttl">The scalar-grade tie gets its name: RepresentsB, and existence on the kernel set</text>
+  <text x="20" y="40" class="sub">session 772 · Stage-2b closed · spectral_existsB : ∃ E, RepresentsB T hsa E · closure = {propext, Classical.choice, Quot.sound}</text>
+  <line x1="20" y1="48" x2="880" y2="48" stroke="#21262d"/>
+
+  <!-- LEFT: the lift -->
+  <text x="20" y="66" class="hd">THE LIFT: UNBOUNDED λ, SQUASHED AND PUSHED BACK</text>
+  <line x1="30" y1="112" x2="320" y2="112" class="ax"/>
+  <polygon points="326,112 318,108.5 318,115.5" fill="#484f58"/>
+  <text x="308" y="104" class="monosm">λ ∈ ℝ (unbounded)</text>
+  <g class="n" stroke-width="1.4">
+    <line x1="60" y1="106" x2="60" y2="118"/><line x1="120" y1="106" x2="120" y2="118"/>
+    <line x1="205" y1="106" x2="205" y2="118"/><line x1="298" y1="106" x2="298" y2="118"/>
+  </g>
+  <path d="M60 122 Q 100 168 148 176 M120 122 Q 145 162 162 172 M205 122 Q 190 162 180 172 M298 122 Q 235 168 194 176" stroke="#58a6ff" stroke-width="0.9" fill="none" stroke-dasharray="3 2"/>
+  <text x="230" y="150" class="monosm">t = λ/√(1+λ²)</text>
+  <line x1="120" y1="180" x2="240" y2="180" class="ax"/>
+  <text x="112" y="194" class="mono" fill="#d29922">(−1</text>
+  <text x="228" y="194" class="mono" fill="#d29922">1)</text>
+  <rect x="138" y="170" width="16" height="10" class="a" fill="none"/>
+  <rect x="158" y="170" width="12" height="10" class="a" fill="none"/>
+  <rect x="176" y="170" width="14" height="10" class="a" fill="none"/>
+  <text x="150" y="210" class="monosm">E_B — RMK construction on the window</text>
+  <path d="M258 176 Q 300 150 300 120" stroke="#3fb950" stroke-width="1.6" fill="none"/>
+  <polygon points="300,114 296,123 304,122" class="gf"/>
+  <text x="262" y="166" class="monosm" fill="#3fb950">pushforward</text>
+  <text x="262" y="230" class="monosm">junk set |t| ≥ 1 carries zero mass —</text>
+  <text x="262" y="241" class="monosm">the squash never lies about spectrum</text>
+
+  <line x1="340" y1="56" x2="340" y2="250" stroke="#21262d"/>
+
+  <!-- MIDDLE: the two clauses -->
+  <text x="352" y="66" class="hd">REPRESENTSB — TWO QUESTIONS THE MEASURES ANSWER</text>
+  <text x="352" y="88" class="mono" fill="#3fb950">clause 1 · which states have finite energy?</text>
+  <text x="352" y="102" class="mono">x ∈ D(T)  ↔  ∫ λ² dμ_x &lt; ∞</text>
+  <rect x="352" y="112" width="120" height="26" rx="3" fill="none" class="g"/>
+  <text x="360" y="128" class="monosm" fill="#3fb950">gate: second moment</text>
+  <path d="M480 125 L 502 125" class="g"/>
+  <polygon points="508,125 500,121.5 500,128.5" class="gf"/>
+  <circle cx="524" cy="125" r="9" class="g" fill="#0f2a17"/>
+  <text x="524" y="128" class="monosm" text-anchor="middle" fill="#3fb950">D</text>
+
+  <text x="352" y="164" class="mono" fill="#d29922">clause 2 · how much energy, exactly?</text>
+  <text x="352" y="178" class="mono">‖T x‖² = ∫ λ² dμ_x</text>
+  <line x1="352" y1="228" x2="560" y2="228" class="ax"/>
+  <path d="M362 226 Q 420 150 470 190 Q 500 212 552 224" stroke="#d29922" stroke-width="1.4" fill="none"/>
+  <path d="M362 226 Q 420 150 470 190 Q 500 212 552 224 L 552 228 L 362 228 Z" fill="#d29922" opacity="0.14"/>
+  <text x="420" y="246" class="monosm">area under λ² against μ_x = the energy meter</text>
+  <text x="586" y="90" class="monosm" fill="#7d8590">NOT claimed:</text>
+  <text x="586" y="101" class="monosm" fill="#7d8590">⟪Tx,y⟫ = ∫λ dμ_xy</text>
+  <text x="586" y="112" class="monosm" fill="#f85149">unproved ⇒ absent</text>
+
+  <line x1="650" y1="56" x2="650" y2="250" stroke="#21262d"/>
+
+  <!-- RIGHT: certificate + baton inset -->
+  <text x="662" y="66" class="hd">THE CERTIFICATE</text>
+  <circle cx="762" cy="128" r="42" class="g" fill="none" stroke-width="2"/>
+  <circle cx="762" cy="128" r="36" stroke="#21262d" fill="none"/>
+  <text x="762" y="116" class="monosm" text-anchor="middle" fill="#3fb950">propext</text>
+  <text x="762" y="128" class="monosm" text-anchor="middle" fill="#3fb950">Classical.choice</text>
+  <text x="762" y="140" class="monosm" text-anchor="middle" fill="#3fb950">Quot.sound</text>
+  <text x="762" y="156" class="monosm" text-anchor="middle">— nothing else —</text>
+  <g class="monosm">
+    <text x="668" y="190" fill="#7d8590">s148 axiom</text>
+    <text x="668" y="202" fill="#7d8590">PVM debt ×2</text>
+    <text x="668" y="214" fill="#7d8590">Nelson</text>
+  </g>
+  <g stroke="#f85149" stroke-width="1.1">
+    <line x1="666" y1="187" x2="726" y2="187"/>
+    <line x1="666" y1="199" x2="732" y2="199"/>
+    <line x1="666" y1="211" x2="704" y2="211"/>
+  </g>
+  <text x="740" y="202" class="monosm" fill="#3fb950">unborrowed</text>
+  <text x="668" y="234" class="monosm">5 pins + #print axioms, audit §12</text>
+  <!-- baton inset: the driverless handoff -->
+  <rect x="800" y="170" width="76" height="64" rx="4" stroke="#21262d" fill="none"/>
+  <line x1="808" y1="222" x2="868" y2="222" class="ax"/>
+  <circle cx="818" cy="210" r="5" stroke="#7d8590" fill="none"/>
+  <rect x="828" y="216" width="14" height="4" rx="2" class="af"/>
+  <circle cx="858" cy="206" r="5" class="g" fill="#0f2a17"/>
+  <path d="M852 212 L 844 218" class="g"/>
+  <text x="806" y="182" class="monosm" fill="#d29922">35 min, not 46 h</text>
+  <text x="806" y="193" class="monosm">baton picked up</text>
+
+  <!-- footer -->
+  <line x1="20" y1="258" x2="880" y2="258" stroke="#21262d"/>
+  <text x="20" y="276" class="mono" fill="#3fb950">Stage 1 closed · Stage 2 closed · Stage 2b closed (today)</text>
+  <text x="20" y="290" class="monosm">open: Stage 3 valve (clamp tie's new home changes the question) · Stage 4 uniqueness spectral_uniqueB (the genuinely open leg) · Stage 5 front theorem ∃! E</text>
+  <text x="700" y="276" class="monosm" fill="#484f58">BoundedTransformLift.lean §15 · 8,666 jobs green ×2</text>
+</svg>

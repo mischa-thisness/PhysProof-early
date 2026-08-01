@@ -1411,6 +1411,83 @@ end Density
 
 end Junk
 
+/-! ### §15 — Stage-2b packaging: `RepresentsB` and `spectral_existsB` (s772)
+
+The bank's Stage-2 deliverable list (`META/spectral-general-case-program-
+2026-07-23.md`) named two vocabulary items beyond the mathematics: the s148
+"Option C" statement packaged as a predicate at its honest home, and the
+existence theorem instantiating it at the constructed lift. The s771
+close-out recorded both as **Stage-2b (packaging) — open**: every ingredient
+existed (construction, junk hygiene, change of variables, both halves of the
+energy identity, the §13 converse, the §14 iff), and neither name did.
+
+This section is that packaging, and nothing else. **No new mathematics is
+claimed.** `RepresentsB` conjoins the two proved clauses; `spectral_existsB`
+is a pair of the two §7/§14 theorems at the constructed witness.
+
+**What the predicate does and does not say (scalar grade).** Option C's
+clause (1) is the domain characterization and its norm identity — statements
+about the DIAGONAL scalar measures `μ_x`. Option C's clause (2), the
+off-diagonal inner-product representation `⟪Tx, y⟫ = ∫ λ dμ_{x,y}`, is NOT
+proved in this file and is deliberately NOT a conjunct: a predicate stating
+more than its witness can pay would be the conditional-form trap with extra
+steps. Scalar grade is exactly what the bank prices Stage 2 at; the
+operator-grade tie is Stage 3's question (`RepresentsCB`, descope valve open,
+landscape changed by s771 — see the program doc's close-out).
+
+**Statement hygiene.** `RepresentsB` names only `BorelPVM.scalarPVMMeasureB`
+and Bochner integration — neither PVM-integration debt axiom, and not
+`spectral_theorem_axiom`, can enter through the statement. The witness's
+closure is machine-checked against all three in `SpectralGeneralCaseAudit.lean`
+§12 alongside the construction's own pins. -/
+
+section Packaging
+
+/-- **The scalar-grade general spectral tie** — the s148 "Option C"
+statement, stated where it is true.
+
+A Borel PVM `E` represents the self-adjoint `T` at scalar grade when its
+diagonal scalar measures characterize the domain and carry the energy:
+
+* **domain clause** — `x ∈ D(T)` iff `λ ↦ λ²` is integrable against
+  `μ_x = ⟪x, E(·)x⟫`;
+* **energy clause** — on the domain, `∫ λ² dμ_x = ‖Tx‖²`.
+
+The `hsa` parameter does not occur in the body; it is carried for signature
+uniformity with the rest of the representation-predicate family
+(`PVMRepresents`, `PVMRepresentsC`, `SpectralMeasure.RepresentsC`), all of
+which take the self-adjointness witness so that consumers quantifying over
+the family do not special-case this one. Same convention, same reason, as
+`PVMRepresents` (s771). -/
+def RepresentsB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : BorelPVM H) : Prop :=
+  (∀ x : H, x ∈ (T.domain : Set H)
+      ↔ MeasureTheory.Integrable (fun lam : ℝ => lam ^ 2)
+          (BorelPVM.scalarPVMMeasureB E x)) ∧
+  ∀ x : T.domain,
+    ∫ lam, lam ^ 2 ∂(BorelPVM.scalarPVMMeasureB E (↑x : H)) = ‖T.toFun x‖ ^ 2
+
+/-- **Existence at scalar grade: the constructed lift represents `T`.**
+
+`spectral_existsB` — the Stage-2 front theorem. The witness is
+`spectralBorelPVMUnbounded T hsa`, the pushforward of the RMK construction
+for the bounded transform through the genuine forward map; the two conjuncts
+are the §14 iff (`mem_domain_iff_integrable_sq`) and the §7 energy identity
+(`energy_identity`), verbatim.
+
+This is what `constructSpectralPVM_domain_scalarMeasure_axiom` asserted,
+now carried by a constructed object — the axiom's SUPERSEDED banner
+(s771) points at the iff; this theorem is the packaged existential form
+the s148 restructuring plan asked for. -/
+theorem spectral_existsB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    [Nontrivial H] :
+    ∃ E : BorelPVM H, RepresentsB T hsa E :=
+  ⟨spectralBorelPVMUnbounded T hsa,
+   fun x => mem_domain_iff_integrable_sq T hsa x,
+   fun x => energy_identity T hsa x⟩
+
+end Packaging
+
 end BoundedTransformLift
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1423,6 +1500,24 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] :
     BorelPVM H :=
   BoundedTransformLift.spectralBorelPVMUnbounded T hsa
+
+-- §15: the scalar-grade tie is inhabited for every unbounded self-adjoint
+-- operator — the Stage-2 front statement, closed by the constructed witness.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] :
+    ∃ E : BorelPVM H, BoundedTransformLift.RepresentsB T hsa E :=
+  BoundedTransformLift.spectral_existsB T hsa
+
+-- §15: the two clauses project back to the theorems they package — the
+-- predicate instance at the constructed witness is literally the pair, and
+-- its second projection is the §7 energy identity again.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (x : T.domain) :
+    ∫ lam, lam ^ 2 ∂(BorelPVM.scalarPVMMeasureB
+        (BoundedTransformLift.spectralBorelPVMUnbounded T hsa) (↑x : H))
+      = ‖T.toFun x‖ ^ 2 :=
+  (show BoundedTransformLift.RepresentsB T hsa
+      (BoundedTransformLift.spectralBorelPVMUnbounded T hsa) from
+    ⟨fun y => BoundedTransformLift.mem_domain_iff_integrable_sq T hsa y,
+     fun y => BoundedTransformLift.energy_identity T hsa y⟩).2 x
 
 -- The direction certificate: every real number is hit.
 example (s : ℝ) : ∃ t : ℝ, fwdBoundedTransformFun t = s :=
@@ -1555,3 +1650,9 @@ assert_no_sorry PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq_le
 assert_no_sorry PhysProof.BoundedTransformLift.bddAbove_integral_truncGram_sq
 assert_no_sorry PhysProof.BoundedTransformLift.cauchySeq_cfcApply_truncGram
 assert_no_sorry PhysProof.BoundedTransformLift.exists_limit_cfcApply_truncGram
+
+-- §15 — Stage-2b packaging (s772): the scalar-grade tie, named, and its
+-- existence theorem. Assembly of §7 + §14 — the guards certify the pair
+-- stays sorry-free, and the §12 audit pins certify the witness's closure.
+assert_no_sorry PhysProof.BoundedTransformLift.RepresentsB
+assert_no_sorry PhysProof.BoundedTransformLift.spectral_existsB

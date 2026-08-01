@@ -363,6 +363,26 @@ assert_not_axiom_matching
 
 #print axioms PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
 
+/-! **Stage-2b pins (s772).** The packaged scalar-grade tie and its existence
+theorem carry exactly the construction's closure: free of the axiom the §14
+iff superseded, of both PVM-integration debt axioms, and of
+`spectral_theorem_axiom`. The statement of `RepresentsB` names only
+`scalarPVMMeasureB` and Bochner integration, so nothing can re-enter through
+the statement side either. -/
+
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
+  uses "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
+  uses "PhysProof.spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.BoundedTransformLift.spectral_existsB uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
+  uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+#print axioms PhysProof.BoundedTransformLift.spectral_existsB
+
 /-! ## §11 — Triage finding (s739) → REPAIRED (s771): the operator parameter
 was decorative; now it is priced
 
