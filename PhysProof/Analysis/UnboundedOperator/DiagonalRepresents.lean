@@ -421,14 +421,18 @@ theorem tendsto_truncIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
 /-- **The constructive diagonal spectral measure represents the maximal
 diagonal operator** — the first `Represents` instance in the repository
 produced by construction rather than by `spectral_theorem_axiom`. Both
-conjuncts of `SpectralMeasure.Represents` are discharged: the domain
-equality (`diagOpMax_domain_eq_integralUnbounded_domain`) and the weak-form
+conjuncts are discharged: the domain equality
+(`diagOpMax_domain_eq_integralUnbounded_domain`) and the weak-form
 agreement, which here holds in the STRONG form `(∫ λ dE) x = (diagOpMax) x`
-(`integralUnbounded_apply_eq_of_tendsto` + `tendsto_truncIntegrals_diagOpMax`). -/
+(`integralUnbounded_apply_eq_of_tendsto` + `tendsto_truncIntegrals_diagOpMax`).
+
+Since s771 the statement is the raw-pair predicate `PVMRepresents`
+(the s726 mk-form `SpectralMeasure.Represents _ _ ⟨pvm⟩` no longer
+typechecks: the structure's constructor now demands the clamp-grade tie,
+which a measurable-grade statement has no business supplying). -/
 theorem diagPVM_represents_diagOpMax (lam : ℕ → ℝ)
     (hsa : (diagOpMax lam).IsSelfAdjoint) :
-    SpectralMeasure.Represents (diagOpMax lam) hsa
-      ⟨diagPVM stdHilbertBasis lam⟩ := by
+    PVMRepresents (diagOpMax lam) hsa (diagPVM stdHilbertBasis lam) := by
   constructor
   · exact diagOpMax_domain_eq_integralUnbounded_domain lam
   · intro x hxT hxE y
@@ -488,8 +492,11 @@ lemma truncFun_idC_comp_eq_of_le (lam : ι → ℝ) {M : ℝ}
   exact truncFun_idC_of_abs_le habs
 
 /-- **The bounded diagonal operator is represented by the diagonal PVM**:
-the s719 mass-gap witness's spectral measure satisfies `Represents` — the
-compatibility law `diagSpectralMeasure`'s honesty note named as missing.
+the s719 mass-gap witness's spectral measure satisfies the measurable-grade
+representation — the compatibility law `diagSpectralMeasure`'s honesty note
+named as missing (and which, since s771, the structure itself carries at
+the CLAMP grade via its `represents` field; this theorem remains the
+measurable-grade sibling, stated raw via `PVMRepresents`).
 
 Both legs ride eventual constancy: for `N ≥ ⌈M⌉₊` the truncated integral
 IS `diagOnBasis b lam` (the truncation does nothing above the bound), so
@@ -499,8 +506,7 @@ agreement). -/
 theorem diagGapOperator_represents (b : HilbertBasis ι ℂ H') (lam : ι → ℝ)
     (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M)
     (hsa : (diagGapOperator b lam M hM).IsSelfAdjoint) :
-    SpectralMeasure.Represents (diagGapOperator b lam M hM) hsa
-      ⟨diagPVM b lam⟩ := by
+    PVMRepresents (diagGapOperator b lam M hM) hsa (diagPVM b lam) := by
   have hM0 : (0 : ℝ) ≤ M :=
     le_trans (norm_nonneg _) (hM (Classical.arbitrary ι))
   -- the truncated integral at any level, rewritten to the M-bounded diagonal
@@ -790,17 +796,19 @@ theorem tendsto_clampIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
 
 /-- **The constructive diagonal spectral measure `RepresentsC` the maximal
 diagonal operator** — the clamp-calculus mirror of
-`diagPVM_represents_diagOpMax`, and the first `RepresentsC` instance in
+`diagPVM_represents_diagOpMax`, and the first clamp-grade instance in
 the repository. Unlike the measurable instance (whose STATEMENT names
 `integralUnbounded` and so inherits both PVM Mathlib-debt axioms), this
-instance's closure is exactly what its proof uses: the kernel set, plus —
-only when instantiated at a self-adjointness witness that carries it —
-the Nelson analytic-vector axiom through `hsa`. Certified free of both
-PVM axioms in `PVMIntegrationAxiomAudit.lean`. -/
-theorem diagPVM_representsC_diagOpMax (lam : ℕ → ℝ)
-    (hsa : (diagOpMax lam).IsSelfAdjoint) :
-    SpectralMeasure.RepresentsC (diagOpMax lam) hsa
-      ⟨diagPVM stdHilbertBasis lam⟩ := by
+instance's closure is exactly what its proof uses: the kernel set only.
+Certified free of both PVM axioms in `PVMIntegrationAxiomAudit.lean`.
+
+Since s771 the statement is the raw-pair predicate `PVMRepresentsC`, and
+the vestigial `hsa` argument is GONE — the s732 form carried it for
+signature-symmetry with the measurable instance, at the price of routing
+the Nelson analytic-vector axiom through instantiations. The tie never
+consumed self-adjointness; now the signature says so. -/
+theorem diagPVM_representsC_diagOpMax (lam : ℕ → ℝ) :
+    PVMRepresentsC (diagOpMax lam) (diagPVM stdHilbertBasis lam) := by
   constructor
   · exact diagOpMax_domain_eq_clampedIntegralUnbounded_domain lam
   · intro x hxT hxE y
@@ -811,6 +819,18 @@ theorem diagPVM_representsC_diagOpMax (lam : ℕ → ℝ)
         (diagPVM stdHilbertBasis lam) x hxE
         (tendsto_clampIntegrals_diagOpMax lam x hxT)
     rw [hval]
+
+/-- **The maximal diagonal operator's certified spectral measure** — the
+first UNBOUNDED-operator `SpectralMeasure` value whose two-field
+constructor (s771) is discharged by construction: the carrier is
+`diagPVM`, the clamp-grade tie is `diagPVM_representsC_diagOpMax`. Before
+s771 the packaging `⟨diagPVM …⟩` typechecked with NO tie at all; this def
+is what "the spectral measure OF the operator" now costs — and the
+diagonal model pays it. -/
+noncomputable def diagOpMaxSpectralMeasure (lam : ℕ → ℝ)
+    (hsa : (diagOpMax lam).IsSelfAdjoint) :
+    SpectralMeasure (diagOpMax lam) hsa :=
+  ⟨diagPVM stdHilbertBasis lam, diagPVM_representsC_diagOpMax lam⟩
 
 end ClampMirror
 
@@ -830,19 +850,27 @@ end ClampMirror
 #check @diagOpMax_domain_eq_clampedIntegralUnbounded_domain
 #check @tendsto_clampIntegrals_diagOpMax
 #check @diagPVM_representsC_diagOpMax
+#check @diagOpMaxSpectralMeasure
 
 -- The Represents instance at a concrete symbol: the constant-zero spectrum.
 example (hsa : (diagOpMax (fun _ : ℕ => (0 : ℝ))).IsSelfAdjoint) :
-    SpectralMeasure.Represents _ hsa
-      ⟨diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))⟩ :=
+    PVMRepresents (diagOpMax (fun _ : ℕ => (0 : ℝ))) hsa
+      (diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))) :=
   diagPVM_represents_diagOpMax (fun _ => 0) hsa
 
 -- The RepresentsC instance at the same concrete symbol: the clamp-calculus
 -- mirror is instantiable side by side with the measurable one.
+example : PVMRepresentsC (diagOpMax (fun _ : ℕ => (0 : ℝ)))
+    (diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))) :=
+  diagPVM_representsC_diagOpMax (fun _ => 0)
+
+-- The packaged two-field SpectralMeasure at the same concrete symbol:
+-- the s771 constructor is genuinely dischargeable for an unbounded operator,
+-- and the wrapper predicate holds by construction (`representsC_of_mk`).
 example (hsa : (diagOpMax (fun _ : ℕ => (0 : ℝ))).IsSelfAdjoint) :
     SpectralMeasure.RepresentsC _ hsa
-      ⟨diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))⟩ :=
-  diagPVM_representsC_diagOpMax (fun _ => 0) hsa
+      (diagOpMaxSpectralMeasure (fun _ : ℕ => (0 : ℝ)) hsa) :=
+  SpectralMeasure.representsC_of_mk _
 
 end UnboundedOperator
 

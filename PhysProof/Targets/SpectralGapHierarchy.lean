@@ -97,6 +97,7 @@ breaks: the bridging arrow looks like a derivation, but the QCD-to-crystal link 
 import PhysProof.Physics.CondensedMatter.BandGap
 import PhysProof.Targets.SpectralGapUndecidability
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 /- REFERENCES
 OPEN: Jaffe & Witten 2000

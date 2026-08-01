@@ -170,6 +170,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 noncomputable section
 

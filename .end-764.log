@@ -1,0 +1,125 @@
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (11 parallel jobs)...
+  Learning loop:
+    Backfilled 82 sorrys from 147 journals (78 new attempts, 20 strategy fills, 7 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 4033 patterns, 321 successes, 220 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 163 axioms, (L2=53 L3=28 L4=81 L5=1), 10 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+    Pillars: refreshed .pillar-progress.json
+    Literature: refreshed .literature-index.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 682; genuine = 589; specified = 20; axiom_discharged = 73; vacuous = 1; stale = 134
+    Honesty self-test: detectors pass
+    Witness-depth: Witness-depth pairs: 67 (axiom-shim=29, no-conditional=14, smuggle-only=8, specification=11, type-equivalent=5); orphan-specified: 2
+    Trust-weighted: raw_done=682  trust_weighted=627.55  ratio=0.920
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 698 log-sessions / 50 compliance-sessions, 1358 proofs in window, avg 1.95/session, compliance-trend declining
+  Sorry: 8 open, 682 done (+0 this session), 7 ready
+  References: Scanned 352 files, found 1175 references in 250 files, 311 narratives, 322 plain-language glosses
+250 files, 1175 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 5 items, 14 file mentions,
+    Glossary semantic: 1 drift finding(s)
+    Doc freshness: clean
+    Glossary coverage: links clean
+  Vacuous: 0 (unchanged)
+  Signatures: Signatures: 7846 tracked, no drift detected since 2026-07-30T10:20:42.860501
+  Contagion: Contagion: 1 sorry'd defs, 1 downstream poisoned, 35 kernel-poisoned, 0 critical, 0 high | 0/8 milestones affected
+  Structure fields: 0 True placeholders
+  Instance sorrys: Instance sorrys: 0 instances, 0 sorry'd fields ()
+  Vacuous axioms: 30 bare Prop fields
+  Tautologies: 295 (0 false-done)
+  Nolint: no new suppressions
+  Effort audit: Effort audit: clean (0 touched, all logged)
+  Governance closing:
+    State snapshot: Honest-count:
+    Directive audit: clean
+    Meta-review: no drift
+    Proposal queue: expired 0 proposal(s)
+    Process experiments:
+      ? direction_inverted_experiments: manual metric due — measure by hand (--value) — process-experiment.py log warns loudly when --direction is o
+      ? unchecked_mechanism_claims_after_a_verified_one: manual metric due — measure by hand (--value) — read the primary source (docstring/def) before writing any W
+      ? artifacts_failing_an_ungated_checker: manual metric due — measure by hand (--value) — before shipping an artifact class, enumerate every checker t
+      ? explanations_before_first_measurement: manual metric due — measure by hand (--value) — on a RECURRING symptom, run the cheapest instrument before w
+      ? inherited_sentence_substitutions: manual metric due — measure by hand (--value) — treat a carry-forward item joining two clauses with 'i.e.' o
+      ? unattempted_lacks_claims: manual metric due — measure by hand (--value) — never publish a claim of the form 'the repository lacks X' w
+      ? ladders_built_where_lifts_existed: manual metric due — measure by hand (--value) — when an obstruction is 'my object is not in the allowed clas
+      ? incomplete_scratch_deletions: manual metric due — measure by hand (--value) — delete a scratch module with prune-stale-oleans.py --prune i
+      ? cycles_killed_by_my_own_call: manual metric due — measure by hand (--value) — launch the detached session-loop resume in its OWN Bash call
+      ? duplicate_arguments_found: manual metric due — measure by hand (--value) — index proof SHAPES (tactic-idiom sequences), not just names 
+-> Phase B: Documentation + artifacts...
+  Build status (derived from .build-clean-stamp): unknown
+✓ wrote .briefing-section-manifest.json (58 sections)
+Snapshot saved: 24 @[nolint] suppressions → .nolint-registry
+  ⚠ Doc staleness: 2 drift finding(s) — run 'make doc-stale' for detail
+    session-764.md: 70/100 (GOOD) — 11,208 bytes, 16 sections
+    density=20/20  specificity=7/15  strategy=0/15  lit=10/10  cal=3/10  orig=15/15  coverage=15/15
+  ╭─────────────────────────────────────────────────────────────╮
+  │  ⚠ JOURNAL BELOW FLOOR (70/100; honest target ≥95)
+  │  Fix the dimensions below with REAL content (no fabrication),
+  │  then re-check: make journal-lint FILE=JOURNAL/session-764.md
+  ╰─────────────────────────────────────────────────────────────╯
+  session-764.md: 70/100 (GOOD) — 4 item(s) short of max:
+    • calibration 3/10 → write Difficulty calibration as `` - `decl`: rated X, actually Y — reason `` (~3 genuine entries; one per decl whose difficulty you predicted)
+    • strategy 0/15 (0 bullets) → add `-` dash bullets >60 chars in 'What worked' / 'Proof patterns discovered' / 'What we proved' (need 5; numbered '1.' lists do not count)
+    • specificity 7/15 (2.5% backtick) → quote more decl / lemma / tactic names in `backticks` (target ~5%)
+    • In plain language (PLG): confidence rating missing (need an integer 0-100)
+    Emission: 91/100 (EXCELLENT) | ratio 100% | 12 activity, 10 thinking, 1 SVG -- gaps: 3 more activity events ⚠ 7/7 cognitive events missing a plain-language analogy
+  smoke-session-svg(generators): clean
+  SVG: session-764.svg (10485 bytes, hand-authored)
+  smoke-session-svg: 1 SVG(s) clean
+  Guards: up to date
+  CLAUDE.md + README.md: updated
+  Journal: 13/13 sections present — complete
+  Sorry docs: Docs: 26/33 sorrys documented (79%), 7 missing | Noncomputable: clean
+-> Phase C: Cleanup...
+  Activity log: archived 2307 lines to JOURNAL/activity-archive/activity-2026-07.log (kept 3000)
+  No stale worktrees
+-> Phase D: Committing + pushing...
+  Committed
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+To forgejo:mischa/PhysProof.git
+   16cf2ec1f..23197ce4a  main -> main
+  Forgejo: pushed (23197ce4a)
+-> Phase E: Syncing + emitting...
+  Dashboard: synced
+  Journals:   ✅ Pushed 691 session journals (47 chunks, 1-way parallel)
+  SourceHut: synced
+  Live feed: Audit the dashboard's node dependency graph end-to-end: (1) every module and. 8 open, 682 done
+  Daemons: stopped
+  Off-site: backup-offsite: light backup done (memory + plans → gdrive:PhysProof-Backup)
+
+→ Close-out reminder: did a heartbeat this session name a DURABLE lesson
+  (a recurring trap / reflex / gotcha)? Promote it to memory/ or a koan —
+  see the koan-backlog line in the briefing's heartbeat section.
+
++==========================================+
+|   Session 764 Complete    (697s)          |
++==========================================+
+|                                          |
+|   Done:   682 (of 690)                  |
+|   Open:   8 remaining                   |
+|   Ready:  7 for next session            |
+|   Weak:   0 bare-Prop structures        |
+|                                          |
++==========================================+

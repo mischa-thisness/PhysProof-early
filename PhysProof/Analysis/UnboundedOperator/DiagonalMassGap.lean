@@ -57,7 +57,7 @@ phase: 1
 difficulty: medium
 blocks:
 blockedBy:
-desc: Constructs the first nontrivial instance of the Clay-target predicate HasMassGap: a bounded diagonal operator whose real symbol avoids (0, Δ) and has mass at or above Δ satisfies all three conjuncts (diagPVM_hasMassGap), plus the bounded-to-unbounded self-adjointness bridge ofContinuousLinearMap_isSelfAdjoint and the existence theorem hasMassGap_exists.
+desc: Constructs the first nontrivial instance of the Clay-target predicate HasMassGap: a bounded diagonal operator whose real symbol avoids (0, Δ) and has mass at or above Δ satisfies all three conjuncts (diagPVM_hasMassGap), plus the bounded-to-unbounded self-adjointness bridge ofContinuousLinearMap_isSelfAdjoint and the existence theorem hasMassGap_exists. Since s771 diagSpectralMeasure carries the clamp-grade represents certificate (diagGapOperator_representsC_raw, eventually-constant clamp integrals above the symbol bound).
 relevance: Until s719 the repository had theorems ABOUT HasMassGap but no constructed instance OF it — this is the honest baseline of the Yang-Mills road: a mass-gapped quantum system exists and is kernel-checkable. The Clay problem is the SAME predicate for the SU(3) Yang-Mills Hamiltonian; every intermediate construction (lattice transfer matrices, continuum limits) will discharge the predicate this module instantiates first. The s719 honesty note on SpectralMeasure carrying no pvm-to-T compatibility law was CLOSED in s727 by diagGapOperator_represents (DiagonalRepresents.lean). Key theorems: diagPVM_hasMassGap, hasMassGap_exists, ofContinuousLinearMap_isSelfAdjoint.
 ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, docs/YANG-MILLS-CONSTRUCTION.md
 integrity: 100
@@ -103,6 +103,7 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 open scoped ENNReal
 open Filter Function
@@ -191,26 +192,109 @@ theorem diagGapOperator_isSelfAdjoint (b : HilbertBasis ι ℂ H) (lam : ι → 
     (diagOnBasis_isSelfAdjoint b _ M hM (fun i => by
       simp [Complex.star_def, Complex.conj_ofReal]))
 
+/-! ### The clamp-grade tie (s771, executing prop-2026-07-27-001)
+
+Since s771 the `SpectralMeasure` structure carries a `represents` field —
+the clamp-grade certificate that its `pvm` is the spectral measure *of*
+the operator, not decoration riding alongside it. For the bounded
+diagonal witness the certificate is an eventually-constant argument: once
+the clamp level `N` clears the symbol bound `M`, clamping is the
+identity on every eigenvalue (`clampId_of_abs_le`), so the clamped
+integrals `∫ clampId N d(diagPVM b lam)` stop moving — they all EQUAL the
+bounded diagonal operator. The limit is a constant sequence's limit. -/
+
+open ProjectionValuedMeasure in
+/-- **Above the symbol bound, the clamped integral IS the diagonal
+operator**: for `M ≤ N`, `∫ clampId N d(diagPVM b lam) = diagOnBasis lam`.
+Evaluation via `integralBoundedContinuous_diagPVM`, then coordinatewise
+exactness of the clamp (`clampId_of_abs_le`: `|lam i| ≤ M ≤ N`). -/
+theorem clampIntegral_diagPVM_eq_diagOnBasis_of_le (b : HilbertBasis ι ℂ H)
+    (lam : ι → ℝ) (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) (N : ℕ)
+    (hN : M ≤ (N : ℝ)) :
+    clampIntegral (diagPVM b lam) N
+      = diagOnBasis b (fun i => (lam i : ℂ)) M hM := by
+  have heval : clampIntegral (diagPVM b lam) N
+      = diagOnBasis b (fun i => clampId N (lam i)) (N : ℝ)
+          (fun i => norm_clampId_le N (lam i)) :=
+    integralBoundedContinuous_diagPVM b lam (clampId N) (N : ℝ)
+      (norm_clampId_le N) (clampId_continuous N)
+  rw [heval]
+  ext x
+  rw [diagOnBasis_apply, diagOnBasis_apply]
+  congr 1
+  apply lp.ext
+  funext i
+  simp only [mulLp_apply, smul_eq_mul]
+  have habs : |lam i| ≤ (N : ℝ) := by
+    have h := hM i
+    rw [Complex.norm_real, Real.norm_eq_abs] at h
+    exact h.trans hN
+  rw [clampId_of_abs_le N habs]
+
+open ProjectionValuedMeasure in
+/-- **The clamped integrals converge at every vector** (bounded symbol):
+they are eventually constant at the diagonal operator's value, from level
+`⌈M⌉₊` on. -/
+theorem tendsto_clampIntegrals_diagOnBasis (b : HilbertBasis ι ℂ H)
+    (lam : ι → ℝ) (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) (x : H) :
+    Tendsto (fun N : ℕ => clampIntegral (diagPVM b lam) N x) atTop
+      (nhds (diagOnBasis b (fun i => (lam i : ℂ)) M hM x)) := by
+  refine tendsto_atTop_of_eventually_const (i₀ := ⌈M⌉₊) (fun N hN => ?_)
+  rw [clampIntegral_diagPVM_eq_diagOnBasis_of_le b lam M hM N
+    ((Nat.le_ceil M).trans (Nat.cast_le.mpr hN))]
+
+open ProjectionValuedMeasure in
+/-- **The clamp domain is everything** when the symbol is bounded: a
+convergent (eventually constant) sequence of clamped integrals is
+norm-bounded. -/
+theorem mem_clampDomain_diagPVM_of_bounded (b : HilbertBasis ι ℂ H)
+    (lam : ι → ℝ) (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) (x : H) :
+    x ∈ (clampedIntegralUnbounded (diagPVM b lam)).domain := by
+  rw [mem_clampDomain_iff]
+  exact ((tendsto_clampIntegrals_diagOnBasis b lam M hM x).norm).bddAbove_range
+
+open ProjectionValuedMeasure in
+/-- **The clamp-grade tie for the diagonal witness** — exactly the
+`represents` field of `SpectralMeasure`: domain equality (both are `⊤`)
+and weak-form agreement (the clamp calculus takes the eventually-constant
+limit, which IS the bounded diagonal operator). -/
+theorem diagGapOperator_representsC_raw (b : HilbertBasis ι ℂ H)
+    (lam : ι → ℝ) (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) :
+    PVMRepresentsC (diagGapOperator b lam M hM) (diagPVM b lam) := by
+  constructor
+  · ext z
+    simp only [SetLike.mem_coe]
+    exact ⟨fun _ => mem_clampDomain_diagPVM_of_bounded b lam M hM z,
+      fun _ => trivial⟩
+  · intro x hxT hxE y
+    have happ : (clampedIntegralUnbounded (diagPVM b lam)).toFun ⟨x, hxE⟩
+        = diagOnBasis b (fun i => (lam i : ℂ)) M hM x :=
+      clampedIntegralUnbounded_apply_eq_of_tendsto _ x hxE
+        (tendsto_clampIntegrals_diagOnBasis b lam M hM x)
+    rw [happ]
+    rfl
+
 /-- The diagonal PVM packaged as the operator's `SpectralMeasure`.
 
-    **Honesty note (s719), CLOSED s727.** The in-house `SpectralMeasure`
-    structure carries no compatibility law between `pvm` and `T` — but for
-    THIS pair the compatibility is now a THEOREM:
-    `diagGapOperator_represents` (`DiagonalRepresents.lean`, s727) proves
-    `SpectralMeasure.Represents (diagGapOperator b lam M hM) hsa
-    ⟨diagPVM b lam⟩` — domain equality and value agreement against the
-    unbounded spectral integral, via the eventually-constant truncation
-    ladder. The earlier partial evidence remains as the working calculus:
+    **Honesty note (s719), CLOSED s727, STRUCTURAL since s771.** The s719
+    note observed that `SpectralMeasure` carried no compatibility law
+    between `pvm` and `T`; s727 proved the law for this pair as an
+    external theorem (`diagGapOperator_represents`,
+    `DiagonalRepresents.lean` — measurable grade); s771 (executing
+    approved prop-2026-07-27-001) moved the law INTO the structure as the
+    clamp-grade `represents` field, so this packaging now *carries* its
+    certificate: `diagGapOperator_representsC_raw` above. The earlier
+    partial evidence remains as the working calculus:
     `diagPVM_singleton_repr` (s717 — `E({r})` is the `r`-eigenprojection)
     and `integralBoundedContinuous_diagPVM` (s718 — `∫f dE` recovers
-    `diagOnBasis (f∘lam)` for continuous `f`). What stays open is the
-    structure-level law for ARBITRARY (T, pvm) pairs — the general
-    spectral theorem, multi-session. -/
+    `diagOnBasis (f∘lam)` for continuous `f`). What stays open is
+    CONSTRUCTING such a certified pair for ARBITRARY self-adjoint `T` —
+    the general spectral theorem, multi-session. -/
 noncomputable def diagSpectralMeasure (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
     (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) :
     SpectralMeasure (diagGapOperator b lam M hM)
       (diagGapOperator_isSelfAdjoint b lam M hM) :=
-  ⟨diagPVM b lam⟩
+  ⟨diagPVM b lam, diagGapOperator_representsC_raw b lam M hM⟩
 
 /-- **The first `HasMassGap` witness.** A real symbol that avoids the
     open window `(0, Δ)` and has mass at or above `Δ` gives the diagonal
@@ -261,6 +345,7 @@ namespace PhysProof
 assert_no_sorry UnboundedOperator.ofContinuousLinearMap_adjointDomain_eq_top
 assert_no_sorry UnboundedOperator.ofContinuousLinearMap_isSelfAdjoint
 assert_no_sorry UnboundedOperator.diagGapOperator_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagGapOperator_representsC_raw
 assert_no_sorry UnboundedOperator.diagPVM_hasMassGap
 assert_no_sorry UnboundedOperator.hasMassGap_exists
 end PhysProof

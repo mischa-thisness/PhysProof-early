@@ -155,6 +155,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum
 import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 noncomputable section
 
@@ -204,7 +205,10 @@ zeta(1/2 + it_n) = 0, then t_n is an eigenvalue.
 The key fields:
 - `op` : the unbounded self-adjoint operator on Hilbert space H
 - `isSelfAdjoint` : self-adjointness (ensures real spectrum)
-- `spectralMeasure` : the spectral decomposition from PhysProof's spectral theorem
+- `spectralMeasure` : the spectral decomposition from PhysProof's spectral
+  theorem — since s771 this carries its own clamp-grade `represents` tie
+  (the former standalone `represents` field is retired per approved
+  prop-2026-07-23-002; see the field docstring)
 - `zerosAreEigenvalues` : the nontrivial zeta zeros (shifted to the real line)
   lie in the point spectrum of the operator
 
@@ -230,10 +234,16 @@ structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H]
   op : UnboundedOperator H
   /-- Self-adjointness: ensures real spectrum by the spectral theorem -/
   isSelfAdjoint : op.IsSelfAdjoint
-  /-- The spectral measure from PhysProof's spectral theorem -/
+  /-- The spectral measure from PhysProof's spectral theorem. Since s771
+  (executing approved prop-2026-07-23-002 + prop-2026-07-27-001) this field
+  CARRIES the representation tie: `SpectralMeasure` gained a clamp-grade
+  `represents` field, so the separate measurable-grade `represents` field
+  this structure used to declare is gone — that retarget removes both PVM
+  Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,
+  `integralBounded_indicatorBdd_tendsto_axiom`) from the witness shape's
+  statement-inheritance. The measurable-grade tie for the diagonal witness
+  survives as the standalone theorem `diagonalBKSpectralMeasure_represents`. -/
   spectralMeasure : SpectralMeasure op isSelfAdjoint
-  /-- The spectral measure represents the operator -/
-  represents : spectralMeasure.Represents op isSelfAdjoint
   /-- Nontrivial zeta zeros (shifted to real line) are eigenvalues.
 
   If zeta(1/2 + it) = 0 for t real, then t is an eigenvalue of the
@@ -711,8 +721,12 @@ not the retired axiom — and
 noncomputable def diagonalBKSpectralMeasure :
     SpectralMeasure UnboundedOperator.zetaDiagonalOperator
       UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
-  ⟨UnboundedOperator.diagPVM UnboundedOperator.stdHilbertBasis
-    UnboundedOperator.zetaOrdinateEnum⟩
+  -- s771: the two-field constructor — the clamp-grade tie is supplied by
+  -- `diagOpMaxSpectralMeasure` (`zetaDiagonalOperator` is definitionally
+  -- `diagOpMax zetaOrdinateEnum`).
+  UnboundedOperator.diagOpMaxSpectralMeasure
+    UnboundedOperator.zetaOrdinateEnum
+    UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
 
 /-- The constructed spectral measure represents the zeta-ordinate diagonal
     operator — the s726 `Represents` bridge
@@ -748,23 +762,20 @@ theorem diagonalBKSpectralMeasure_represents :
     `#print axioms` in the inline-validation block and pinned against
     both PVM axioms in `PVMIntegrationAxiomAudit.lean`.
 
-    **Remaining measurable-statement consumer in this witness** (named,
-    not smuggled): the `BerryKeatingOperator` STRUCTURE's `represents`
-    field (this file, `structure BerryKeatingOperator`) still names the
-    measurable `Represents`, so `diagonalBerryKeatingOperator` and
-    `berryKeatingOperator_exists_diagonal` continue to statement-inherit
-    both PVM axioms through that field. Retargeting the field to
-    `RepresentsC` (or carrying both) would alter a published witness
-    shape — a Level-2/3 design decision reserved for Mischa, deliberately
-    NOT taken here. Until then, this standalone theorem carries the
-    Nelson-only closure. -/
+    **The s732 "remaining measurable-statement consumer" is RETIRED**
+    (s771): the `BerryKeatingOperator` structure's standalone measurable
+    `represents` field is gone — Mischa approved prop-2026-07-23-002 and
+    the retarget is executed by DELETION, because the `spectralMeasure`
+    field's own type now carries the clamp-grade tie (prop-2026-07-27-001)
+    and a parallel `RepresentsC` field would be vacuous
+    (`SpectralMeasure.representsC_of_mk` discharges it for every value).
+    The witness shape no longer statement-inherits either PVM debt axiom. -/
 theorem diagonalBKSpectralMeasure_representsC :
     diagonalBKSpectralMeasure.RepresentsC
       UnboundedOperator.zetaDiagonalOperator
       UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
   UnboundedOperator.diagPVM_representsC_diagOpMax
     UnboundedOperator.zetaOrdinateEnum
-    UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
 
 /-- **The diagonal Berry-Keating witness** — a `BerryKeatingOperator` on
     `ℓ²(ℕ, ℂ)` assembled from the zeta-ordinate diagonal operator.
@@ -774,10 +785,13 @@ theorem diagonalBKSpectralMeasure_representsC :
       ordinates (countable by Mathlib's discreteness of the zero set);
     * `isSelfAdjoint` — s596 diagonal arc (inherits the Nelson
       Mathlib-debt axiom);
-    * `spectralMeasure` / `represents` — CONSTRUCTED since s726: the s717
-      `diagPVM` + the `DiagonalRepresents` bridge (no
-      `spectral_theorem_axiom`; the two PVM-integration debt axioms
-      remain via the `Represents` statement itself);
+    * `spectralMeasure` — CONSTRUCTED since s726 (the s717 `diagPVM` + the
+      `DiagonalRepresents` bridge, no `spectral_theorem_axiom`); since
+      s771 it carries the clamp-grade tie INSIDE the field
+      (`diagOpMaxSpectralMeasure`), and the former standalone measurable
+      `represents` field is retired with its two PVM-integration debt
+      axioms (approved prop-2026-07-23-002 — the measurable-grade theorem
+      survives standalone as `diagonalBKSpectralMeasure_represents`);
     * `zerosAreEigenvalues` — genuine: each nontrivial zero's `isZero`
       field feeds `zetaZero_im_mem_pointSpectrum`, whose eigenvector is
       the explicit basis vector at the enumeration index (standard
@@ -791,7 +805,6 @@ noncomputable def diagonalBerryKeatingOperator :
   op := UnboundedOperator.zetaDiagonalOperator
   isSelfAdjoint := UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
   spectralMeasure := diagonalBKSpectralMeasure
-  represents := diagonalBKSpectralMeasure_represents
   zerosAreEigenvalues := fun z =>
     UnboundedOperator.zetaZero_im_mem_pointSpectrum z.isZero
 

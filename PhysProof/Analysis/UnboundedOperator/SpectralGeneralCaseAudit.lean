@@ -10,7 +10,7 @@ phase: 1
 difficulty: easy
 blocks:
 blockedBy: borel_pvm
-desc: Build-gated Stage-0 certificates (s736) — PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot.
+desc: Build-gated Stage-0 certificates (s736) — PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: §11 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and §12 added — the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq.
 relevance: The general-case program supersedes the all-sets spectral axiom pair (not provable in ZFC as quantified, s733 §0) with theorems over BorelPVM. These pins record which foundations are already clean — a regression breaks the build instead of passing silently. Placed at bank time, BEFORE Stage 1, per the ST-A7 template.
 ref: META/spectral-general-case-program-2026-07-23.md, PVMBridge.lean, BorelPVM.lean, PhysProof/Util/AssertNotAxiom.lean
 integrity: 100
@@ -81,6 +81,7 @@ import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 open PhysProof ProjectionValuedMeasure
 
@@ -362,96 +363,130 @@ assert_not_axiom_matching
 
 #print axioms PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
 
-/-! ## §11 — Triage finding (session 739): the operator parameter is decorative
+/-! ## §11 — Triage finding (s739) → REPAIRED (s771): the operator parameter
+was decorative; now it is priced
 
-Triaging the eleven NEW findings of `scripts/detect-allsets-quantification.py`
-(carried untriaged since s736) surfaced a defect the all-sets lint names but
-**mis-diagnoses**, and which no detector in the honesty battery catches.
+**The finding (s739, kept for the record).** Triaging the eleven NEW
+findings of `scripts/detect-allsets-quantification.py` surfaced a defect
+the all-sets lint names but mis-diagnoses: the wrapper structures
+`SpectralMeasure T hsa` and `JointSpectralMeasure P hsa` mentioned their
+operator parameters **in no field type**. A `SpectralMeasure T hsa` was
+the same data as a bare PVM for every choice of `T`; kernel-checked
+exhibits lived here (`spectralMeasure_param_decorative`, an `Equiv`
+between spectral measures of ARBITRARY operators with `rfl` round trips;
+`hasMassGap_param_decorative`, closing by `Iff.rfl`; and the joint twin).
+Consequence on the Clay road: `constructive_yang_mills_existence_axiom`
+asserted a `WightmanTheory` carrying *some* gapped PVM, not that the
+*energy-momentum operator's* spectrum has a gap.
 
-Ten of the eleven findings are wrappers or axioms that inherit the disclosed
-all-sets typing transitively from `ProjectionValuedMeasure`. For those the
-lint's diagnosis is inherited-and-real. But the two wrapper *structures* at
-the head of that chain,
+**The repair (s771, executing approved prop-2026-07-27-001).** Both
+structures moved to `ClampedIntegral.lean` and gained a `represents`
+field: `SpectralMeasure` carries `PVMRepresentsC T pvm` (domain equality
++ weak-form agreement against the axiom-free clamp calculus);
+`JointSpectralMeasure` carries it per component through `marginalPVM`.
+The three s739 exhibits above **no longer typecheck** — the transport
+`fun E => ⟨E.pvm⟩` is now missing exactly the field that prices the
+operator — and are replaced by the positive exhibits below. `HasMassGap`
+is textually unchanged and still reads only `E.pvm`; what changed is that
+`E`'s TYPE now ties that pvm to `T`, so the predicate speaks about `T`'s
+spectrum through the field.
 
-    structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
-      pvm : ProjectionValuedMeasure H
-
-    structure JointSpectralMeasure (P : Fin 4 → UnboundedOperator H)
-        (hsa : ∀ μ, (P μ).IsSelfAdjoint) where
-      pvm : ProjectionValuedMeasure4 H
-
-mention their operator parameters **in no field type**. The parameters are
-decorative: a `SpectralMeasure T hsa` value constrains `T` not at all, and the
-`WightmanTheory.spectralMeasureH` docstring's claim that it is "the spectral
-measure E of the Hamiltonian P_0, obtained from the spectral theorem" is a
-claim the type does not make.
-
-The three theorems below exhibit this by construction, not by assertion.
-`spectralMeasure_param_decorative` transports a `SpectralMeasure` between two
-*arbitrary* self-adjoint operators; `hasMassGap_param_decorative` closes by
-`Iff.rfl`, because `HasMassGap`'s body mentions only `E.pvm`.
-
-**What this does and does not say.** It does NOT say any theorem in the repo
-is false; every declaration here typechecks and the Clay statement is an
-`axiom`, not a proof. It says the axiom is **weaker than the Clay statement
-it is named for**: `constructive_yang_mills_existence_axiom` asserts a
-`WightmanTheory` carrying *some* PVM with a gap, not that the *energy-momentum
-operator's* spectrum has one. Discharging it as typed would not yield the
-Clay theorem.
-
-**Why the battery missed it.** `detect-phantom-enforcement.py` classifies
-every `structure` as RIGID by fiat ("`structure` introduces a genuinely new
-type; its parameters cannot be erased by unification"). That is true about
-*unification* and irrelevant to *information*: a rigid type former can still
-carry a parameter that occurs in none of its fields. The detector's own
-caveat — "A RIGID VERDICT IS NOT A PROOF OF SAFETY … checked structurally,
-not semantically" — anticipates the gap; this is the sub-case that is
-mechanically checkable and was not being checked.
-
-Fixing this is a level-2 change (it alters a public structure used across the
-Wightman/Clay road), so it is recorded here and proposed, not executed. -/
+**Why the battery missed it** (unchanged finding, detector repaired in
+the s770 phantom-param triage): `detect-phantom-enforcement.py`
+classified every `structure` as RIGID by fiat — true about *unification*,
+irrelevant to *information*: a rigid type former can still carry a
+parameter occurring in none of its fields. -/
 
 section DecorativeParameterAudit
+
+open ProjectionValuedMeasure
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H]
 
-/-- **The operator parameter of `SpectralMeasure` is decorative.** A spectral
-measure for `T₁` is *the same data* as a spectral measure for any other
-self-adjoint `T₂`; the round trip is `rfl` in both directions. Nothing in the
-type ties the carried PVM to the operator it is named for. -/
-def spectralMeasure_param_decorative {T₁ T₂ : UnboundedOperator H}
-    (h₁ : T₁.IsSelfAdjoint) (h₂ : T₂.IsSelfAdjoint) :
-    SpectralMeasure T₁ h₁ ≃ SpectralMeasure T₂ h₂ where
-  toFun E := ⟨E.pvm⟩
-  invFun E := ⟨E.pvm⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-
-/-- **The mass-gap predicate does not mention its operator.** Transporting a
-spectral measure to an arbitrary other self-adjoint operator preserves
-`HasMassGap` — by `Iff.rfl`, since the predicate's body reads only `E.pvm`.
-This is the Clay-road consequence: `qft.hasMassGap Δ` is a statement about the
-PVM a `WightmanTheory` happens to carry, not about the spectrum of
-`energyMomentumOp 0`. -/
-theorem hasMassGap_param_decorative {T₁ T₂ : UnboundedOperator H}
+/-- **Transport now costs the tie** (the s739 `Equiv` is dead). Moving a
+spectral measure from `T₁` to `T₂` is no longer free data-shuffling: it
+demands a proof that the carried PVM clamp-represents `T₂`. This def IS
+the honest residue of `spectralMeasure_param_decorative` — the same
+`⟨E.pvm, …⟩` body, now with a hole only mathematics can fill. -/
+def spectralMeasure_transport_costs_tie {T₁ T₂ : UnboundedOperator H}
     (h₁ : T₁.IsSelfAdjoint) (h₂ : T₂.IsSelfAdjoint)
-    (E : SpectralMeasure T₁ h₁) (Δ : ℝ) :
-    HasMassGap T₁ h₁ E Δ ↔
-      HasMassGap T₂ h₂ (spectralMeasure_param_decorative h₁ h₂ E) Δ :=
-  Iff.rfl
+    (E : SpectralMeasure T₁ h₁) (htie : PVMRepresentsC T₂ E.pvm) :
+    SpectralMeasure T₂ h₂ :=
+  ⟨E.pvm, htie⟩
 
-/-- The same defect in the joint (4-momentum) wrapper. -/
-def jointSpectralMeasure_param_decorative {P Q : Fin 4 → UnboundedOperator H}
-    (hP : ∀ μ, (P μ).IsSelfAdjoint) (hQ : ∀ μ, (Q μ).IsSelfAdjoint) :
-    JointSpectralMeasure P hP ≃ JointSpectralMeasure Q hQ where
-  toFun E := ⟨E.pvm⟩
-  invFun E := ⟨E.pvm⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
+/-- **A certified PVM pins its operators' domains**: two operators
+clamp-represented by the same PVM have the same domain (both equal the
+clamp domain). With the s739 decorative parameter this was unprovable —
+any PVM "represented" every operator. -/
+theorem certified_pvm_domains_eq {T₁ T₂ : UnboundedOperator H}
+    {pvm : ProjectionValuedMeasure H}
+    (h₁ : PVMRepresentsC T₁ pvm) (h₂ : PVMRepresentsC T₂ pvm) :
+    (T₁.domain : Set H) = (T₂.domain : Set H) :=
+  h₁.1.trans h₂.1.symm
+
+/-- **A certified PVM pins its operator weakly**: two operators
+clamp-represented by the same PVM agree, in inner-product form, at every
+vector of their (shared) domains. This is the theorem that says the
+`represents` field is load-bearing: carrying the same `pvm` now FORCES
+the operators to coincide where defined, which is exactly what the s739
+`Equiv` exhibited the old structure failing to demand. -/
+theorem certified_pvm_pins_operator {T₁ T₂ : UnboundedOperator H}
+    {pvm : ProjectionValuedMeasure H}
+    (h₁ : PVMRepresentsC T₁ pvm) (h₂ : PVMRepresentsC T₂ pvm)
+    (x : H) (hx₁ : x ∈ T₁.domain) (hx₂ : x ∈ T₂.domain) (y : H) :
+    @inner ℂ H _ (T₁.toFun ⟨x, hx₁⟩) y
+      = @inner ℂ H _ (T₂.toFun ⟨x, hx₂⟩) y := by
+  have hxE : x ∈ (clampedIntegralUnbounded pvm).domain := by
+    rw [← SetLike.mem_coe, ← h₁.1, SetLike.mem_coe]
+    exact hx₁
+  exact (h₁.2 x hx₁ hxE y).trans (h₂.2 x hx₂ hxE y).symm
+
+/-- The joint wrapper's transport costs four ties — one marginal per
+component (the s739 joint `Equiv` is dead for the same reason). -/
+def jointSpectralMeasure_transport_costs_tie
+    {P Q : Fin 4 → UnboundedOperator H}
+    (hP : ∀ μ, (P μ).IsSelfAdjoint) (hQ : ∀ μ, (Q μ).IsSelfAdjoint)
+    (E : JointSpectralMeasure P hP)
+    (htie : ∀ μ, PVMRepresentsC (Q μ) (E.pvm.marginalPVM μ)) :
+    JointSpectralMeasure Q hQ :=
+  ⟨E.pvm, htie⟩
 
 end DecorativeParameterAudit
 
-assert_no_sorry spectralMeasure_param_decorative
-assert_no_sorry hasMassGap_param_decorative
-assert_no_sorry jointSpectralMeasure_param_decorative
+assert_no_sorry spectralMeasure_transport_costs_tie
+assert_no_sorry certified_pvm_domains_eq
+assert_no_sorry certified_pvm_pins_operator
+assert_no_sorry jointSpectralMeasure_transport_costs_tie
+
+/-! ## §12 — The Stage-2 supersession control pair (s771)
+
+`constructSpectralPVM_domain_scalarMeasure_axiom` (`SpectralTheorem.lean`,
+private, s148/s239) asserted the second-moment domain characterization of
+`D(T)` over `constructSpectralPVM`'s integer-grid surface. Stage 2 of the
+program re-proved its content at the honest home:
+`BoundedTransformLift.mem_domain_iff_integrable_sq` (§14) — genuine
+measure-theoretic integrability of `λ ↦ λ²` against the scalar measure of
+the CONSTRUCTED `spectralBorelPVMUnbounded`. The supersession was gated on
+the represents-design proposals (prop-2026-07-23-002, prop-2026-07-27-001),
+approved 2026-07-30 and executed in s771.
+
+The pins below are the machine-checked supersession claim, per the §10
+idiom. NEGATIVE pins: the superseding theorem's closure contains neither
+the superseded axiom, nor either PVM-integration debt axiom, nor
+`spectral_theorem_axiom` — supersession would be circular if the new
+surface secretly rode the old one. The POSITIVE (presence) pin — the
+legacy private wrapper `constructSpectralPVM_domain_scalarMeasure` still
+riding its axiom — lives in `SpectralTheorem.lean`'s certificate block,
+because the wrapper is `private` and only visible there. If that pin ever
+fails, the axiom lost its last consumer and the zero-consumer deletion
+proposal fires (program Stage-5 idiom). -/
+
+assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
+  uses "constructSpectralPVM_domain_scalarMeasure_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
+  uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

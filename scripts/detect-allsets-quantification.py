@@ -112,9 +112,14 @@ KNOWN_LEGACY = {
         "binding defect here — this structure's operator parameters (T, hsa) "
         "occur in NO field type, so migrating it to BorelPVM would fix the "
         "set-quantification and leave a decorative parameter untouched. "
-        "Kernel-checked exhibit: spectralMeasure_param_decorative / "
-        "hasMassGap_param_decorative in SpectralGeneralCaseAudit.lean §11. "
-        "Level-2 fix: add a `represents` field tying pvm to T, THEN migrate."),
+        "Kernel-checked exhibit (s739, retired s771): spectralMeasure_param_"
+        "decorative / hasMassGap_param_decorative. s771: FIX EXECUTED "
+        "(approved prop-2026-07-27-001) — structure moved to "
+        "ClampedIntegral.lean with a clamp-grade `represents : "
+        "PVMRepresentsC T pvm` field; §11 now carries the repair exhibits "
+        "(spectralMeasure_transport_costs_tie, certified_pvm_pins_operator). "
+        "The all-sets inheritance via pvm remains (BorelPVM migration is "
+        "the remaining half)."),
     "spectralPVM_exists_axiom": (
         "existence over the all-sets structure — not provable in ZFC as "
         "quantified, false under CH at continuous-spectrum instances "
@@ -123,8 +128,10 @@ KNOWN_LEGACY = {
         "∃! over the wrapper — same disease inherited (s733 §0; docstring "
         "carries the finding since s736)"),
     "constructSpectralPVM_domain_scalarMeasure_axiom": (
-        "quantifies the all-sets family (content re-proved at Borel grade "
-        "in program Stage 2)"),
+        "quantifies the all-sets family. s771: SUPERSEDED — content re-proved "
+        "at Borel grade as BoundedTransformLift.mem_domain_iff_integrable_sq "
+        "(program Stage 2 closed; control pair in "
+        "SpectralGeneralCaseAudit.lean §12)"),
     "proj_inner_diag_of_measurable_agreement": (
         "papers over the same crack; its own docstring names the "
         "MeasurableSet restriction as the fix"),
@@ -166,26 +173,31 @@ KNOWN_LEGACY = {
 # all-sets diagnosis is REAL BUT NOT BINDING** — `SpectralMeasure` and
 # `JointSpectralMeasure` mention their operator parameters in no field
 # type, so migrating them to `BorelPVM` would fix the set-quantification
-# and leave the decorative parameter untouched. Kernel-checked exhibits:
-# `spectralMeasure_param_decorative` / `hasMassGap_param_decorative` /
-# `jointSpectralMeasure_param_decorative` in
-# PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean §11.
+# and leave the decorative parameter untouched. Kernel-checked exhibits
+# (s739, RETIRED s771 when the repair landed — the transports no longer
+# typecheck): `spectralMeasure_param_decorative` etc.; §11 now carries the
+# repair exhibits `spectralMeasure_transport_costs_tie` /
+# `certified_pvm_pins_operator` / `jointSpectralMeasure_transport_costs_tie`.
 TRIAGED_S739 = {
     # -- structures (4) --
     "JointSpectralMeasure": (
         "TRANSITIVE + DECORATIVE-PARAM. Wraps ProjectionValuedMeasure4 "
         "(the 4-interval sibling of the disclosed root). Its operator "
         "parameters (P, hsa) occur in no field type — see "
-        "jointSpectralMeasure_param_decorative. Migration target: a Borel "
-        "4-dim PVM *plus* a represents-field; the set-quantification fix "
-        "alone does not close the site."),
+        "jointSpectralMeasure_param_decorative (retired s771). s771: "
+        "represents-field half EXECUTED — moved to ClampedIntegral.lean "
+        "with `represents : ∀ μ, PVMRepresentsC (P μ) (pvm.marginalPVM μ)` "
+        "(marginalPVM: PVMIntegration.lean). Borel-4-dim migration remains "
+        "the open half."),
     "WightmanTheory": (
         "TRANSITIVE (2 hops). Fields spectralMeasureH / jointSpectralMeasure "
         "carry the wrappers above. No independent over-quantification in "
         "the structure itself. Disposition: follows SpectralMeasure's fix; "
         "the spectralMeasureH docstring's 'obtained from the spectral "
-        "theorem' claim is not made by the type and should be either "
-        "enforced or softened in the same change."),
+        "theorem' claim is, since s771, ENFORCED by the type: both fields' "
+        "structures now carry represents ties (prop-2026-07-27-001 "
+        "executed), so the free-field axioms asserting them assert the "
+        "ties too."),
     "WickRotation": (
         "TRANSITIVE (3 hops, via WightmanTheory). No independent defect. "
         "Follows WightmanTheory."),
@@ -195,7 +207,10 @@ TRIAGED_S739 = {
         "field to RepresentsC. Note the contrast that makes the finding "
         "sharp — BerryKeatingOperator DOES carry a represents field, so it "
         "is the one site in this family that ties its PVM to its operator. "
-        "Disposition: no new action; the open proposal covers it."),
+        "Disposition (s771): prop-2026-07-23-002 approved and EXECUTED — the "
+        "measurable-grade field is retired by deletion; the tie now lives "
+        "inside the spectralMeasure field's own type (clamp grade, no PVM "
+        "debt axioms in the witness shape)."),
     # -- axioms (7) --
     "wightman_forward_tube_analyticity_axiom": (
         "TRANSITIVE via WightmanTheory. Statement is about analytic "
@@ -207,9 +222,10 @@ TRIAGED_S739 = {
         "TRANSITIVE via WightmanTheory (HaagKastler bridge). Same."),
     "borchers_wightman_hk_gap_transfer": (
         "TRANSITIVE via WightmanTheory. Note: this one transfers a GAP "
-        "claim, so it inherits the decorative-parameter weakening as well "
-        "as the set-quantification — it transfers a property of a carried "
-        "PVM, not of an energy-momentum spectrum."),
+        "claim, so it inherited the decorative-parameter weakening as well "
+        "as the set-quantification. s771: the decorative-parameter half is "
+        "repaired (HasMassGap's E now ties its pvm to the operator); the "
+        "set-quantification inheritance remains."),
     "WickTwoPointCompatible.placeholder": (
         "TRANSITIVE via WightmanTheory (frontier placeholder, Tier-4 "
         "honest-opaque pattern). No independent defect."),
@@ -218,8 +234,9 @@ TRIAGED_S739 = {
         "vanishing off the spectrum — which is exactly the tie the "
         "decorative parameter fails to impose, so this axiom is currently "
         "carrying by assumption what the type should carry by "
-        "construction. Disposition: revisit when SpectralMeasure gains a "
-        "represents field."),
+        "construction. Disposition: the represents field landed s771 — the "
+        "revisit is now unblocked (the axiom may be restatable over the "
+        "tie; queue item, not ceremony scope)."),
     "constructive_yang_mills_existence_axiom": (
         "TRANSITIVE via WightmanTheory — and the site where the "
         "decorative-parameter defect is most consequential. Its "
@@ -228,9 +245,11 @@ TRIAGED_S739 = {
         "theory happens to carry, NOT about the spectrum of "
         "energyMomentumOp 0. Nothing false is proved (it is an axiom), but "
         "the axiom is weaker than the Clay statement it is named for. "
-        "Disposition: level-2 — recorded in the audit module and proposed; "
-        "not executed unilaterally, since the fix changes a public "
-        "structure across the Wightman/Clay road."),
+        "Disposition: level-2, EXECUTED s771 (approved prop-2026-07-27-001) — "
+        "SpectralMeasure/JointSpectralMeasure now carry represents ties, so "
+        "qft.hasMassGap Δ speaks about energyMomentumOp 0's spectrum "
+        "through the field: the axiom's assertion is STRENGTHENED to match "
+        "the Clay statement it is named for."),
 }
 
 # ── Token patterns ───────────────────────────────────────────────────────

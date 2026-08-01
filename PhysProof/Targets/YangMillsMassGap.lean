@@ -204,6 +204,7 @@ import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Physics.QFT.FreeField.ScalarField
 import PhysProof.Targets.ItFromBitBridge
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 namespace PhysProof
 
@@ -345,6 +346,19 @@ theorem yang_mills_existence_and_mass_gap
     as a Mathlib-debt item. Its full Lean formalization would require
     roughly 5,000-50,000 lines of constructive QFT infrastructure not
     currently in Mathlib.
+
+    **Assertion STRENGTHENED s771 (the s739 decorative-parameter repair,
+    approved prop-2026-07-27-001).** The s739 audit found this axiom
+    asserted LESS than the Clay statement it is named for: `hasMassGap`
+    read only the PVM the `WightmanTheory` happened to carry, because
+    `SpectralMeasure`'s operator parameter occurred in no field type.
+    Since s771 `SpectralMeasure` / `JointSpectralMeasure` carry
+    clamp-grade `represents` fields, so the Wightman fields this axiom
+    asserts are genuinely measures OF `energyMomentumOp 0` (and, for the
+    joint measure, of each `energyMomentumOp μ` through `marginalPVM`) —
+    the mass-gap clause now speaks about the Hamiltonian's spectrum. The
+    axiom's debt grew by exactly the tie its name always claimed; the
+    retirement path below is unchanged.
 
     **Mathematical content / infrastructure required to discharge:**
 

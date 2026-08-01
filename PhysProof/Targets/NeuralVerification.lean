@@ -123,6 +123,7 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 /- REFERENCES
 PAPER: George, Cruden, Zhong, Zhang & Anandkumar 2026

@@ -87,6 +87,7 @@ import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 /- REFERENCES
 PAPER: Deutsch 2013

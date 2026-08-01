@@ -93,6 +93,7 @@ import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 /- REFERENCES
 PAPER: Nachtergaele & Sims, Lieb-Robinson Bounds and the Exponential Clustering Theorem, Comm. Math. Phys. 265 (2006) 119-130

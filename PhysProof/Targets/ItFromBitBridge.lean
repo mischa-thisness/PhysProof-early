@@ -130,6 +130,7 @@ PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 set_option autoImplicit false
 

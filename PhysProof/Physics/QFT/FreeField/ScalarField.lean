@@ -248,6 +248,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Foundations.PhysicalConstants
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 namespace PhysProof
 
@@ -838,13 +839,23 @@ private axiom freeScalarField_momentum_selfAdjoint_axiom (m : ℝ) (hm : 0 < m) 
     ∀ (μ : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm μ).IsSelfAdjoint
 
 /-- **Mathlib debt axiom:** spectral measure of the free Hamiltonian P_0, with
-    spectrum {0} ∪ [m, ∞) (Prop X.45 in Reed-Simon Vol II). -/
+    spectrum {0} ∪ [m, ∞) (Prop X.45 in Reed-Simon Vol II).
+
+    **Assertion strengthened s771** (prop-2026-07-27-001 executed):
+    `SpectralMeasure` now carries a clamp-grade `represents` field, so this
+    axiom asserts the tie D(P_0) = clamp domain + weak agreement — i.e. a
+    spectral measure genuinely OF the free Hamiltonian, which is what the
+    Reed–Simon citation always claimed. The debt grew to match the name. -/
 private axiom freeScalarField_spectralMeasureH_axiom (m : ℝ) (hm : 0 < m) :
     SpectralMeasure (freeScalarField_energyMomentumOp_axiom m hm 0)
       (freeScalarField_momentum_selfAdjoint_axiom m hm 0)
 
 /-- **Mathlib debt axiom:** joint spectral measure of the 4-momentum operators
-    (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6). -/
+    (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6).
+
+    **Assertion strengthened s771** (as above): `JointSpectralMeasure` now
+    demands the per-component marginal ties
+    `∀ μ, PVMRepresentsC (P μ) (pvm.marginalPVM μ)`. -/
 private axiom freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) :
     JointSpectralMeasure (freeScalarField_energyMomentumOp_axiom m hm)
       (freeScalarField_momentum_selfAdjoint_axiom m hm)

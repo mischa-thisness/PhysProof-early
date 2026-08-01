@@ -74,7 +74,7 @@ phase: 1
 difficulty: hard
 blocks:
 blockedBy:
-desc: Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route — clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded — plus the RepresentsC predicate.
+desc: Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route — clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded — plus the RepresentsC predicate. Since s771 (approved prop-2026-07-27-001) also the home of the repaired two-field SpectralMeasure and JointSpectralMeasure (represents : PVMRepresentsC ties pvm to the operator; per-component marginalPVM ties for the joint) plus HasMassGap, moved here from PVMIntegration because the tie needs clampedIntegralUnbounded in scope.
 relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM Mathlib-debt axioms — weighted_stepFun_L2_convergence and the indicator σ-additivity axiom, whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).
 ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, META/st-a7-path-b-program-2026-07-23.md
 integrity: 100
@@ -712,6 +712,112 @@ example (t : ℝ) : clampId 0 t = 0 := by
 
 end ProjectionValuedMeasure
 
+/-! ### `SpectralMeasure` — moved here from `PVMIntegration.lean` (s771)
+
+Executing approved `prop-2026-07-27-001`: the structure gains a clamp-grade
+`represents` field tying `pvm` to `T`, which requires
+`clampedIntegralUnbounded` in scope — hence the move downstream. The s739
+decorative-parameter defect this repairs, and its kernel-checked exhibits,
+are documented below; the exhibits in `SpectralGeneralCaseAudit.lean` §11
+are updated in the same change to document the repair rather than the
+defect. -/
+
+open ProjectionValuedMeasure in
+/-- **The raw-pair clamp-representation predicate**: `pvm` represents `T`
+when `T`'s domain is exactly the clamp domain of `pvm` and the two
+operators agree there in weak (inner-product) form. This is the predicate
+the `SpectralMeasure.represents` field carries (s771); the wrapper
+`SpectralMeasure.RepresentsC` below restates it over a packaged
+`SpectralMeasure`. The measurable-grade sibling is `PVMRepresents`
+(`SpectralTheorem.lean`); that one keeps an `hsa` argument for
+statement-compatibility with its s726 mk-form ancestors, while this
+predicate omits it — the tie itself never consumes self-adjointness. -/
+def PVMRepresentsC (T : UnboundedOperator H)
+    (pvm : ProjectionValuedMeasure H) : Prop :=
+  (T.domain : Set H) = ((clampedIntegralUnbounded pvm).domain : Set H) ∧
+  ∀ (x : H) (hxT : x ∈ T.domain)
+    (hxE : x ∈ (clampedIntegralUnbounded pvm).domain) (y : H),
+    @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y
+      = @inner ℂ H _ ((clampedIntegralUnbounded pvm).toFun ⟨x, hxE⟩) y
+
+open ProjectionValuedMeasure in
+/-- **The spectral measure of a self-adjoint operator** — now genuinely *of*
+the operator.
+
+**HISTORY (s739 audit → s771 repair).** Until session 771 this structure's
+`T` and `hsa` parameters occurred in *no field type*: a
+`SpectralMeasure T hsa` was the same data as a bare
+`ProjectionValuedMeasure H` and transported freely between arbitrary
+self-adjoint operators (kernel-checked exhibits then lived in
+`SpectralGeneralCaseAudit.lean` §11). Consequently `HasMassGap` was a
+property of the carried PVM rather than of `T`'s spectrum, and
+`constructive_yang_mills_existence_axiom` asserted less than the Clay
+statement it is named for. Approved `prop-2026-07-27-001` (2026-07-30)
+executes the fix recorded in that audit note: a `represents` field tying
+`pvm` to `T`.
+
+**Grade choice (load-bearing).** The field states the CLAMP-grade tie —
+the body of `SpectralMeasure.RepresentsC` below, inlined over `pvm` — not
+the measurable-grade `Represents` (`SpectralTheorem.lean`), whose statement
+names `integralUnbounded` and would therefore bake both PVM Mathlib-debt
+axioms into every construction site. The clamp route is axiom-free; the
+diagonal witness discharges it via `diagPVM_representsC_diagOpMax`
+(`DiagonalRepresents.lean`), closure = kernel set + Nelson only. -/
+structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
+  /-- The projection-valued measure. -/
+  pvm : ProjectionValuedMeasure H
+  /-- The clamp-grade tie: `T`'s domain is the clamp integral's domain, and
+  the two operators agree there via inner products (`PVMRepresentsC`). -/
+  represents : PVMRepresentsC T pvm
+
+/-- **Mass gap predicate.** A self-adjoint operator `T` with spectral measure `E` has a
+mass gap of size `Δ > 0` when its spectrum has no point in the open interval `(0, Δ)`
+yet does meet `[Δ, ∞)`.
+
+Three genuine (non-vacuous) conjuncts:
+* `0 < Δ` — the gap is positive;
+* `∀ S ⊆ Ioo 0 Δ, E.pvm.proj S = 0` — empty spectrum strictly between `0` and `Δ`;
+* `E.pvm.proj (Ici Δ) ≠ 0` — spectral mass at or above `Δ` is present (this conjunct
+  rules out the trivial all-zero PVM, so the predicate is not vacuously satisfiable).
+
+Since s771 the structure's `represents` field ties `E.pvm` to `T`, so this
+predicate now speaks about `T`'s spectrum, not merely about whichever PVM
+the value happens to carry — the repair the s739 audit note called for.
+
+This is the target predicate of the Yang-Mills mass-gap road (Clay Millennium Prize). -/
+def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
+  0 < Δ ∧
+  (∀ (S : Set ℝ), S ⊆ Set.Ioo 0 Δ → E.pvm.proj S = OrthogonalProjection.zero) ∧
+  (E.pvm.proj (Set.Ici Δ) ≠ OrthogonalProjection.zero)
+
+open ProjectionValuedMeasure in
+/-- **The joint spectral measure of four commuting self-adjoint operators**
+— moved here from `PVMIntegration.lean` in s771 (executing approved
+`prop-2026-07-27-001`) with the same decorative-parameter repair as
+`SpectralMeasure` above: until s771 `P` and `hsa` occurred in no field
+type, so a `JointSpectralMeasure P hsa` was the same data as a bare
+`ProjectionValuedMeasure4 H` for every choice of `P` (kernel-checked
+exhibit, now retired: `jointSpectralMeasure_param_decorative`,
+`SpectralGeneralCaseAudit.lean` §11).
+
+The tie is stated PER COMPONENT through `marginalPVM`
+(`PVMIntegration.lean`, s771): the `μ`-marginal of the joint measure —
+pull back `S ⊆ ℝ` to the slab `{p | p μ ∈ S}` — is a 1-D PVM, and the
+field demands that it clamp-represent `P μ`. This is the standard
+content of the joint spectral theorem (Reed & Simon Vol. I, Thm VIII.6:
+`P μ = ∫ p_μ dE(p)`), stated at the clamp grade so the field adds no
+axiom debt to construction sites. What the field does NOT state (honest
+scope): joint-support properties tying the components to each OTHER
+(commutation is a hypothesis elsewhere, not a field here). -/
+structure JointSpectralMeasure (P : Fin 4 → UnboundedOperator H)
+    (hsa : ∀ μ, (P μ).IsSelfAdjoint) where
+  /-- The joint (4-component) projection-valued measure. -/
+  pvm : ProjectionValuedMeasure4 H
+  /-- The clamp-grade tie, per component: each operator `P μ` is
+  represented by the `μ`-marginal of the joint measure. -/
+  represents : ∀ μ : Fin 4, PVMRepresentsC (P μ) (pvm.marginalPVM μ)
+
 /-! ### `RepresentsC`: the spectral-representation predicate over the clamp
 calculus (ST-A7 path-(b) Stage 3, s732)
 
@@ -746,15 +852,24 @@ Thm VIII.6; Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert
 Space*, Thm 5.8. -/
 def SpectralMeasure.RepresentsC (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) : Prop :=
-  -- Domain equality: D(T) = D(∫ λ dE(λ)), clamp construction
-  (T.domain : Set H) = ((clampedIntegralUnbounded E.pvm).domain : Set H) ∧
-  -- Representation: T and the clamp calculus agree on D(T) via inner products
-  ∀ (x : H) (hxT : x ∈ T.domain)
-    (hxE : x ∈ (clampedIntegralUnbounded E.pvm).domain) (y : H),
-    @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
-    @inner ℂ H _ ((clampedIntegralUnbounded E.pvm).toFun ⟨x, hxE⟩) y
+  -- since s771: the raw-pair predicate over the packaged pvm
+  PVMRepresentsC T E.pvm
 
 #check @SpectralMeasure.RepresentsC
+
+/-- **Every `SpectralMeasure` satisfies `RepresentsC` — by construction,
+since s771.** Before the s771 repair (approved prop-2026-07-27-001) this
+predicate was a certificate a `SpectralMeasure` value could LACK: the
+structure was a bare `pvm` wrapper, and `RepresentsC` had to be proved
+(or withheld) instance by instance. The `represents` field is exactly
+this predicate's body over the raw `pvm`, so the certificate is now
+carried inside every value and the predicate holds definitionally. The
+predicate stays: downstream statements quantify over it, and raw-PVM
+forms (`diagPVM_representsC_diagOpMax`) still use its body shape. -/
+theorem SpectralMeasure.representsC_of_mk {T : UnboundedOperator H}
+    {hsa : T.IsSelfAdjoint} (E : SpectralMeasure T hsa) :
+    SpectralMeasure.RepresentsC T hsa E :=
+  E.represents
 
 end PhysProof
 

@@ -463,3 +463,71 @@ naming.**
 **Stage 2 is next** (unbounded lift via the bounded transform). The direction
 bug in the legacy `pushforwardPVM` (φ⁻¹ vs ψ⁻¹, bank §1(d)) is the first
 thing to get right.
+
+## 11. Stage-2 close-out (s771) — the supersession milestone, and the honest tail
+
+Appended at supersession time, per the bank's rot rule.
+
+**What closed.** `constructSpectralPVM_domain_scalarMeasure_axiom` is
+formally SUPERSEDED: its content — `D(T)` = finite spectral second moment —
+is the theorem `BoundedTransformLift.mem_domain_iff_integrable_sq` (§14),
+genuine `Integrable (fun λ => λ²)` against the constructed
+`spectralBorelPVMUnbounded`'s scalar measure. Control pair placed:
+negative pins in `SpectralGeneralCaseAudit.lean` §12 (the superseding
+theorem is closure-free of the superseded axiom, both PVM-integration
+axioms, and `spectral_theorem_axiom`); positive presence pin in
+`SpectralTheorem.lean`'s certificate block (the private legacy wrapper
+still rides its axiom — if that pin fails, the zero-consumer deletion
+proposal fires). The gate the §14 docstring held shut for fourteen
+sessions — the represents-design pair prop-2026-07-23-002 /
+prop-2026-07-27-001 — was approved by Mischa 2026-07-30 and executed in
+s771: `SpectralMeasure` and `JointSpectralMeasure` moved to
+`ClampedIntegral.lean` and carry clamp-grade `represents` fields
+(`PVMRepresentsC`; per-component via `marginalPVM` for the joint), the
+BK witness shape dropped its measurable-grade field, and the §11
+decorative-parameter exhibits flipped from defect-documentation
+(`spectralMeasure_param_decorative`, now unstateable) to
+repair-documentation (`spectralMeasure_transport_costs_tie`,
+`certified_pvm_pins_operator`).
+
+**Stage-2 actuals** (BoundedTransformLift.lean, the §1–§14 arc):
+
+| date | commits | LOC |
+|---|---:|---:|
+| 2026-07-28 | 8 | +833 −15 |
+| 2026-07-29 | 5 | +413 |
+| 2026-07-30 | 3 | +317 |
+| **total** | **16** | **+1,563 −15** (file: 1,548 lines) |
+
+vs §6 pricing (i) all-new 900–1,400 / (ii) archaeology 450–800, 1–2
+sessions. Verdict: **past (i) again** (≈1.12× the ceiling on the main
+file alone, before counting audit/cert edits) across ~14 working loop
+iterations (s747–s763, interleaved with the CMCB vein) — the Stage-1
+"substantially past (i)" pattern repeats, milder. The pre-registered
+Stage-2 risk term (the legacy pushforward's φ⁻¹/ψ⁻¹ direction bug) was
+addressed at birth in the first commit ("in the right direction") and
+never walled — the risk-term-selection error streak extends: still zero
+named risks fired across two stages.
+
+**The honest tail — Stage 2 is NOT fully closed.** The bank's Stage-2
+deliverable list also named `RepresentsB` (the s148 "Option C" statement
+packaged as a predicate at its honest home) and `spectral_existsB`.
+Neither exists yet (repo grep, s771). What exists is every ingredient:
+construction, junk hygiene, change of variables, both halves of the
+energy identity, the §13 converse, the §14 iff, and the supersession.
+Naming rule from Stage 1 applies: the remaining work is *packaging
+vocabulary*, priced small but never free. Recorded as **Stage-2b
+(packaging): state `RepresentsB`, deliver `spectral_existsB`** — open.
+
+**Design input the bank did not anticipate, for the Stage-3 valve.** The
+bank's Stage-3 descope decision ("defer operator-grade `RepresentsCB` if
+consumers only need scalar grade — decide at Stage-2 land time") now has
+a changed landscape: s771 made the CLAMP-grade tie (`PVMRepresentsC`,
+over the all-sets `ProjectionValuedMeasure`) the structure's carried
+field repo-wide. So operator-grade representation already has a
+privileged home at the all-sets grade, and Stage 3's real question is
+narrower than priced: whether to PORT that tie to `BorelPVM`
+(`RepresentsCB`) or to migrate the structures' `pvm` field to `BorelPVM`
+first and let the tie follow. That is a design decision entangled with
+the BorelPVM migration half of prop-2026-07-27-001's rationale — flagged
+for the next recon, not decided here.

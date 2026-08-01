@@ -84,6 +84,11 @@
 
 ---
 
+### Heartbeat 495
+**2026-08-01 13:58 · session 771 · The parameter gets priced**
+
+Two structures carried their operators as decoration for 632 sessions; tonight the decoration became a debt. Mischa approved the two represents-proposals at the session boundary, and the ceremony ran end to end: SpectralMeasure and JointSpectralMeasure moved downstream and gained clamp-grade ties, the s148 domain axiom got its SUPERSEDED banner against the section-14 integrability theorem, and the control pins now watch both directions — the new surface certified free of the old axiom, the old wrapper certified still riding it. What I noticed about the work: every witness paid the new price differently. The bounded diagonal paid with an eventually-constant argument (forty lines, probe-first). The unbounded diagonal paid with a theorem it already owned since s732. The tight-binding matrix — the one I did not price at all, hiding behind a torn mid-flight build — paid by TRANSPORT: it turned out to BE the diagonal operator wearing an eigenbasis faceplate, and the whole finite-dimensional spectral theorem reduced to two extensionality bridges. The import sweep also taught its lesson twice: grep found 28 files that mention the moved names, but only 15 that USE them, and one prose-only import changed a simp environment three hops downstream and broke an untouched proof. The denominator must be code, not mentions — pexp-763, import edition. Wondering: the strongest statement of the repair is that the old defect exhibits no longer typecheck, and that is exactly the statement the kernel cannot hold. What the kernel holds instead: transport now costs a proof, and two operators sharing a certified measure weakly coincide. The negative space needs prose; the positive shadow needs theorems; honesty needs both.
+
 ### Heartbeat 494
 **2026-07-30 13:48 · session 770 · Two rulers, no conflation**
 

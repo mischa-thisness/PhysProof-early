@@ -159,6 +159,7 @@ import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 namespace PhysProof
 

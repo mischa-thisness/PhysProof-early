@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T19:52:05.937952+00:00",
+  "generated": "2026-08-01T19:57:55.424852+00:00",
   "total_axioms": 163,
   "total_findings": 72,
   "findings": [
@@ -78,25 +78,25 @@
     {
       "theorem": "constructSpectralPVM_domain_scalarMeasure",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 783,
+      "line": 818,
       "axiom": "constructSpectralPVM_domain_scalarMeasure_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:764",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:799",
       "proof_preview": "constructSpectralPVM_domain_scalarMeasure_axiom T hsa"
     },
     {
       "theorem": "spectral_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2679,
+      "line": 2714,
       "axiom": "spectral_theorem_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2660",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2695",
       "proof_preview": "spectral_theorem_axiom T hsa"
     },
     {
       "theorem": "tendsto_product_tfc",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2913,
+      "line": 2948,
       "axiom": "tendsto_product_tfc_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2900",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2935",
       "proof_preview": "tendsto_product_tfc_axiom (hf_meas := hf_meas) (hg_meas := hg_meas) E f g x hx"
     },
     {
@@ -120,7 +120,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 194,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1563",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1568",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -550,25 +550,25 @@
     {
       "theorem": "berryKeatingOperatorExistenceProperty",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 456,
+      "line": 466,
       "axiom": "berry_keating_operator_existence_axiom",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:434",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:444",
       "proof_preview": "berry_keating_operator_existence_axiom"
     },
     {
       "theorem": "montgomeryPairCorrelation",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 906,
+      "line": 919,
       "axiom": "MontgomeryPairCorrelationHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:904",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:917",
       "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "connesTraceFormula",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 934,
+      "line": 947,
       "axiom": "ConnesTraceFormulaHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:932",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:945",
       "proof_preview": "ConnesTraceFormulaHolds.placeholder"
     },
     {

@@ -807,6 +807,11 @@ def mathlibDebtItems : List String :=
       --     on the in-house s635-644 spectral-measure chapter + Stone
       --     (StonesTheorem.lean). Sister consumer:
       --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above).
+      --     s771 pricing update: the structures now carry clamp-grade
+      --     `represents` fields (approved prop-2026-07-27-001), so this
+      --     build must also DISCHARGE the ties — the spectralMeasureH /
+      --     jointSpectralMeasure axioms assert them since s771 (their
+      --     assertions strengthened to match their Reed-Simon names).
       --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
       --     (same NEW file as the poincareRep group above, +~300 LOC,
       --     charter Layer 8): dΓ generators of the translation

@@ -5,7 +5,7 @@ phase: 1
 difficulty: very-hard
 blocks: pvm_bridge
 blockedBy: spectral_measure
-desc: PVM-based integration infrastructure -- functional calculus via step approximation for projection-valued measures
+desc: PVM-based integration infrastructure -- functional calculus via step approximation for projection-valued measures s771: SpectralMeasure/HasMassGap/JointSpectralMeasure moved out to ClampedIntegral.lean (decorative-parameter repair); the new marginalPVM (coordinate marginals of ProjectionValuedMeasure4) lives here.
 relevance: Defines integralBounded and integralUnbounded for PVMs, enabling the spectral functional calculus. The bounded integral is constructed as the limit of step approximations; the unbounded integral extends to measurable f via domain truncation. This is the computational engine behind the spectral theorem and mass gap definition.
 diffRationale: Builds on PVM foundations to construct integration theory. Session 157: Added Measurable f to stepApprox_convergence (FALSE without it), added cauchySeq_stepApprox_measurable with full outer/inner proof structure (inner CauchySeq sorry'd -- needs L²(μ_y) dominated convergence). Sorrys: stepApprox_convergence (file ordering + inner CauchySeq), integralBounded_indicatorBdd_tendsto, plus sorry'd measurability at 7 call sites. Continuous-f path sorry-free via cauchySeq_stepApprox.
 integrity: 100
@@ -4678,56 +4678,13 @@ theorem integralUnbounded_apply_eq_of_tendsto (E : ProjectionValuedMeasure H)
 
 end ProjectionValuedMeasure
 
-/-- **The spectral measure of a self-adjoint operator.**
-
-**AUDIT NOTE (session 739) — the operator parameters are decorative.**
-`T` and `hsa` occur in *no field type* of this structure. A
-`SpectralMeasure T hsa` value therefore constrains `T` not at all: it is
-the same data as a bare `ProjectionValuedMeasure H`, and transports freely
-between any two self-adjoint operators. Kernel-checked exhibits live in
-`PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean` §11
-(`spectralMeasure_param_decorative`, `hasMassGap_param_decorative` — the
-latter closes by `Iff.rfl`).
-
-Consequences, stated plainly so no reader has to rediscover them:
-* `HasMassGap T hsa E Δ` (below) reads only `E.pvm`, so it is a property of
-  the carried PVM, not of `T`'s spectrum.
-* `WightmanTheory.spectralMeasureH`'s docstring calls its value "the
-  spectral measure of the Hamiltonian P_0, obtained from the spectral
-  theorem". That is a claim about provenance which this type does not make.
-* `constructive_yang_mills_existence_axiom` therefore asserts the existence
-  of a Wightman theory carrying *some* PVM with a gap — weaker than the
-  Clay statement it is named for. Nothing false is proved (it is an axiom),
-  but discharging it as typed would not yield the Clay theorem.
-
-The honest fix is a `represents` field tying `pvm` to `T` (the pattern
-`BerryKeatingOperator` in `Targets/RiemannHypothesis.lean` already uses, and
-which `RepresentsC` in `ClampedIntegral.lean` supplies at operator grade).
-That is a level-2 change — it alters a public structure across the
-Wightman/Clay road — so it is recorded here and proposed, not executed
-unilaterally. Found by triaging the eleven carried findings of
-`scripts/detect-allsets-quantification.py`; missed by
-`detect-phantom-enforcement.py`, which classifies every `structure` as
-rigid by fiat and so never checks whether a parameter occurs in the fields. -/
-structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
-  pvm : ProjectionValuedMeasure H
-
-/-- **Mass gap predicate.** A self-adjoint operator `T` with spectral measure `E` has a
-mass gap of size `Δ > 0` when its spectrum has no point in the open interval `(0, Δ)`
-yet does meet `[Δ, ∞)`.
-
-Three genuine (non-vacuous) conjuncts:
-* `0 < Δ` — the gap is positive;
-* `∀ S ⊆ Ioo 0 Δ, E.pvm.proj S = 0` — empty spectrum strictly between `0` and `Δ`;
-* `E.pvm.proj (Ici Δ) ≠ 0` — spectral mass at or above `Δ` is present (this conjunct
-  rules out the trivial all-zero PVM, so the predicate is not vacuously satisfiable).
-
-This is the target predicate of the Yang-Mills mass-gap road (Clay Millennium Prize). -/
-def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
-  0 < Δ ∧
-  (∀ (S : Set ℝ), S ⊆ Ioo 0 Δ → E.pvm.proj S = OrthogonalProjection.zero) ∧
-  (E.pvm.proj (Ici Δ) ≠ OrthogonalProjection.zero)
+/- MOVED (session 771, executing approved prop-2026-07-27-001):
+`structure SpectralMeasure` and `def HasMassGap` now live in
+`PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean`, downstream of
+`clampedIntegralUnbounded`, because the structure gained a clamp-grade
+`represents` field tying `pvm` to `T` — the s739 decorative-parameter
+repair. The import direction (ClampedIntegral imports this file) made the
+field impossible to state here. Consumers import ClampedIntegral. -/
 
 structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
@@ -4741,19 +4698,36 @@ structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H]
       (fun n => Finset.sum (Finset.range n) (fun i => (proj (f i)).toClm x))
       Filter.atTop (nhds ((proj (⋃ i, f i)).toClm x))
 
-/-- **The joint spectral measure of four commuting self-adjoint operators.**
+/-- **The marginal PVM of a 4-component PVM along coordinate `μ`** (s771):
+pull back each Borel set `S ⊆ ℝ` to the slab `{p | p μ ∈ S}` and apply the
+joint projection. All four PVM laws are direct instances of the joint laws,
+because preimage commutes with `∅`/`univ`/`∩`/`⋃` and preserves
+disjointness. This is the brick that lets `JointSpectralMeasure`
+(`ClampedIntegral.lean` since s771) state its per-component `represents`
+tie: component `μ` of the joint measure is a 1-D spectral measure that the
+clamp calculus can integrate. -/
+noncomputable def ProjectionValuedMeasure4.marginalPVM
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (E4 : ProjectionValuedMeasure4 H) (μ : Fin 4) :
+    ProjectionValuedMeasure H where
+  proj S := E4.proj ((fun p => p μ) ⁻¹' S)
+  proj_empty := by rw [Set.preimage_empty, E4.proj_empty]
+  proj_univ := by rw [Set.preimage_univ, E4.proj_univ]
+  proj_inter S T := by rw [Set.preimage_inter, E4.proj_inter]
+  proj_iUnion_disjoint f hf x := by
+    have hdisj : Pairwise
+        (Disjoint on fun i => (fun p : Fin 4 → ℝ => p μ) ⁻¹' f i) :=
+      fun i j hij => (hf hij).preimage _
+    have h := E4.proj_iUnion_disjoint _ hdisj x
+    rwa [← Set.preimage_iUnion] at h
 
-**AUDIT NOTE (session 739).** Same decorative-parameter defect as
-`SpectralMeasure` above: `P` and `hsa` occur in no field type, so this is
-the same data as a bare `ProjectionValuedMeasure4 H` for every choice of
-`P`. Exhibit: `jointSpectralMeasure_param_decorative` in
-`SpectralGeneralCaseAudit.lean` §11. Same level-2 fix (add a `represents`
-field), same proposal. -/
-structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [CompleteSpace H]
-    (P : Fin 4 → UnboundedOperator H)
-    (hsa : ∀ μ, (P μ).IsSelfAdjoint) where
-  pvm : ProjectionValuedMeasure4 H
+/- MOVED (session 771, executing approved prop-2026-07-27-001):
+`structure JointSpectralMeasure` now lives in
+`PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean`, next to
+`SpectralMeasure`, because it gained a per-component clamp-grade
+`represents` field (`∀ μ, PVMRepresentsC (P μ) (pvm.marginalPVM μ)`) —
+the same s739 decorative-parameter repair. The `marginalPVM` brick above
+stays here (it is raw PVM algebra, no clamp dependency). -/
 
 end PhysProof
 

@@ -274,6 +274,7 @@ import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Linter
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
 namespace PhysProof
 
@@ -544,11 +545,24 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
       **Reference:** Reed & Simon Vol. II, Thm X.41 -/
   momentum_selfAdjoint : ∀ (μ : Fin 4), (energyMomentumOp μ).IsSelfAdjoint
   /-- The spectral measure E of the Hamiltonian P_0, obtained from the
-      spectral theorem for self-adjoint operators. -/
+      spectral theorem for self-adjoint operators.
+
+      Since s771 (approved prop-2026-07-27-001) this claim is ENFORCED by
+      the type: `SpectralMeasure` carries a clamp-grade `represents` field
+      tying its PVM to `energyMomentumOp 0`, so any construction or axiom
+      supplying this field asserts the tie — the s739 audit's finding that
+      "obtained from the spectral theorem" was a claim the type did not
+      make is repaired. -/
   spectralMeasureH : SpectralMeasure (energyMomentumOp 0) (momentum_selfAdjoint 0)
   /-- The joint spectral measure of the 4-momentum operators, obtained
       from the multi-dimensional spectral theorem for commuting
       self-adjoint operators.
+
+      Since s771, `JointSpectralMeasure` carries a per-component
+      clamp-grade tie (`∀ μ, PVMRepresentsC (energyMomentumOp μ)
+      (pvm.marginalPVM μ)`), so the spectral condition below genuinely
+      constrains the joint spectrum of the 4-momentum, not merely a
+      carried PVM.
 
       **Reference:** Reed & Simon Vol. I, Thm VIII.6 -/
   jointSpectralMeasure : JointSpectralMeasure energyMomentumOp momentum_selfAdjoint

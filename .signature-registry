@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T13:33:09.070933",
+  "generated": "2026-07-30T14:10:11.656185",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -18728,6 +18728,86 @@
       "kind": "theorem",
       "signature": "theorem a2Finitude_assert_mono (X : Type*) [PseudoMetricSpace X] (S : Set X) (hK : IsCompact S) {\u03b5 \u03b5' : \u211d} (h\u03b5\u03b5' : \u03b5 \u2264 \u03b5') (h : (a2FinitudeConstraint X S hK).assert_ \u03b5) : (a2FinitudeConstraint X S hK).assert_ \u03b5'",
       "hash": "b59c25bf537dc1f4"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::expected_appraisal_eq_entropy": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 82,
+      "name": "expected_appraisal_eq_entropy",
+      "kind": "theorem",
+      "signature": "theorem expected_appraisal_eq_entropy (d : FinDist \u03b1) : \u2211 i, d.prob i * infoContent d i = H d",
+      "hash": "edbe9c6a4a799e85"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::appraisal_zero_at_certainty": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 88,
+      "name": "appraisal_zero_at_certainty",
+      "kind": "theorem",
+      "signature": "theorem appraisal_zero_at_certainty (d : FinDist \u03b1) {i : \u03b1} (hi : d.prob i = 1) : infoContent d i = 0",
+      "hash": "9bc46a4916d2dc12"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::appraisal_antitone": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 95,
+      "name": "appraisal_antitone",
+      "kind": "theorem",
+      "signature": "theorem appraisal_antitone (d e : FinDist \u03b1) {i j : \u03b1} (hp : 0 < d.prob i) (hpq : d.prob i \u2264 e.prob j) : infoContent e j \u2264 infoContent d i",
+      "hash": "011afa9950d1cef7"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::bhattacharyya": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 110,
+      "name": "bhattacharyya",
+      "kind": "def",
+      "signature": "noncomputable def bhattacharyya (p q : FinDist \u03b1) : \u211d := \u2211 i, Real.sqrt (p.prob i * q.prob i) /",
+      "hash": "24fcca7c279f2381"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::bhattacharyya_self": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 114,
+      "name": "bhattacharyya_self",
+      "kind": "theorem",
+      "signature": "theorem bhattacharyya_self (p : FinDist \u03b1) : bhattacharyya p p = 1 := by unfold bhattacharyya have h : \u2200 i, Real.sqrt (p.prob i * p.prob i) = p.prob i",
+      "hash": "40571f411beaa2b6"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::bhattacharyya_nonneg": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 122,
+      "name": "bhattacharyya_nonneg",
+      "kind": "theorem",
+      "signature": "theorem bhattacharyya_nonneg (p q : FinDist \u03b1) : 0 \u2264 bhattacharyya p q := Finset.sum_nonneg fun _i _ => Real.sqrt_nonneg _ /",
+      "hash": "874ff2f233cb3f37"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::bhattacharyya_le_one": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 127,
+      "name": "bhattacharyya_le_one",
+      "kind": "theorem",
+      "signature": "theorem bhattacharyya_le_one (p q : FinDist \u03b1) : bhattacharyya p q \u2264 1 := by have hcs",
+      "hash": "409fb44d14a6b9b4"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::hellingerSq": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 150,
+      "name": "hellingerSq",
+      "kind": "def",
+      "signature": "noncomputable def hellingerSq (p q : FinDist \u03b1) : \u211d := 1 - bhattacharyya p q /",
+      "hash": "7ca692d306404bf0"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::hellingerSq_self": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 154,
+      "name": "hellingerSq_self",
+      "kind": "theorem",
+      "signature": "theorem hellingerSq_self (p : FinDist \u03b1) : hellingerSq p p = 0 := by unfold hellingerSq rw [bhattacharyya_self] ring /",
+      "hash": "989cc34c6a2194ef"
+    },
+    "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean::hellingerSq_mem_Icc": {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "line": 160,
+      "name": "hellingerSq_mem_Icc",
+      "kind": "theorem",
+      "signature": "theorem hellingerSq_mem_Icc (p q : FinDist \u03b1) : hellingerSq p q \u2208 Set.Icc (0 : \u211d) 1",
+      "hash": "0d8ae7ec13429add"
     },
     "PhysProof/Foundations/Cognition/AwarenessBridge.lean::corpusCurrencies": {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",

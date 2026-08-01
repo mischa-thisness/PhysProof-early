@@ -178,6 +178,8 @@ import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 
 set_option autoImplicit false
 
@@ -515,13 +517,226 @@ private def finiteDimPVM {A : Matrix n n ℂ} (hA : A.IsHermitian) :
         rw [Bool.eq_false_iff]; exact (hdec_mem k _).not.mpr this
       simp [this]
 
+/-! #### The clamp-grade tie for the finite-dimensional witness (s771)
+
+Since s771 `SpectralMeasure` carries a `represents : PVMRepresentsC T pvm`
+field (approved prop-2026-07-27-001), so packaging `finiteDimPVM` for the
+tight-binding Hamiltonian now costs a certificate. The route is transport,
+not reconstruction: the Hermitian matrix action IS `diagOnBasis` over its
+eigenvector Hilbert basis, and `finiteDimPVM` IS `diagPVM` there — so the
+bounded clamp tie `diagGapOperator_representsC_raw` (`DiagonalMassGap.lean`)
+carries over along two extensionality bridges. The general-purpose halves
+(`diagOnBasis` on a basis vector; PVM/projection extensionality) are kept
+private here — NOTE: promote to `DiagonalOnHilbertBasis.lean` /
+`SpectralMeasure.lean` when a second consumer appears. -/
+
+/-- Orthogonal projections are determined by their CLMs (the non-`proj`
+fields are proofs). -/
+private lemma projClmExt {H' : Type*} [NormedAddCommGroup H']
+    [InnerProductSpace ℂ H'] [CompleteSpace H']
+    {P Q : OrthogonalProjection H'} (h : P.toClm = Q.toClm) : P = Q := by
+  cases P; cases Q
+  simp only at h
+  subst h
+  rfl
+
+/-- A PVM is determined by its `proj` function (the laws are proofs). -/
+private lemma pvmExt {H' : Type*} [NormedAddCommGroup H']
+    [InnerProductSpace ℂ H'] [CompleteSpace H']
+    (E₁ E₂ : ProjectionValuedMeasure H') (h : E₁.proj = E₂.proj) :
+    E₁ = E₂ := by
+  cases E₁; cases E₂
+  simp only at h
+  subst h
+  rfl
+
+open UnboundedOperator in
+/-- `diagOnBasis` scales each basis vector by its symbol value. -/
+private lemma diagOnBasis_apply_basis {ι : Type*} [Nonempty ι] [DecidableEq ι]
+    {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H']
+    [CompleteSpace H'] (b : HilbertBasis ι ℂ H') (c : ι → ℂ) (M : ℝ)
+    (hM : ∀ i, ‖c i‖ ≤ M) (j : ι) :
+    diagOnBasis b c M hM (b j) = c j • b j := by
+  apply b.repr.injective
+  apply lp.ext
+  funext i
+  have h1 : (b.repr (diagOnBasis b c M hM (b j)) : ∀ _ : ι, ℂ) i
+      = c i * (b.repr (b j) : ∀ _ : ι, ℂ) i :=
+    diagOnBasis_repr_apply b c M hM (b j) i
+  rw [h1]
+  simp only [map_smul, lp.coeFn_smul, Pi.smul_apply, HilbertBasis.repr_self,
+    lp.single_apply, smul_eq_mul]
+  rcases eq_or_ne i j with rfl | hne
+  · simp
+  · simp [Pi.single_eq_of_ne hne]
+
+/-- The eigenvalue bound for the diagonal transport. -/
+private noncomputable def hermitianEigBound [Nonempty n] {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty (fun j => |hA.eigenvalues j|)
+
+private lemma hermitianEigBound_spec [Nonempty n] {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) (j : n) :
+    ‖((hA.eigenvalues j : ℝ) : ℂ)‖ ≤ hermitianEigBound hA := by
+  rw [Complex.norm_real, Real.norm_eq_abs]
+  exact Finset.le_sup' (fun j => |hA.eigenvalues j|) (Finset.mem_univ j)
+
+/-- The eigenvector Hilbert basis of a Hermitian matrix. -/
+private noncomputable def hermitianEigenHilbertBasis {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) : HilbertBasis n ℂ (EuclideanSpace ℂ n) :=
+  hA.eigenvectorBasis.toHilbertBasis
+
+/-- The matrix action on an eigenvector, EuclideanSpace form. -/
+private lemma toEuclideanLin_apply_eigenvectorBasis {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) (j : n) :
+    Matrix.toEuclideanLin A (hA.eigenvectorBasis j)
+      = (hA.eigenvalues j : ℂ) • hA.eigenvectorBasis j := by
+  rw [Matrix.toEuclideanLin_apply, hA.mulVec_eigenvectorBasis j,
+    WithLp.toLp_smul, WithLp.toLp_ofLp]
+  ext i
+  exact Complex.real_smul.symm
+
+open UnboundedOperator in
+/-- **Bridge 1**: any CLM acting as the matrix equals `diagOnBasis` over
+the eigenvector Hilbert basis. -/
+private lemma clm_eq_diagOnBasis [Nonempty n] {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) (f : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n)
+    (hf : ∀ v, f v = Matrix.toEuclideanLin A v) :
+    f = diagOnBasis (hermitianEigenHilbertBasis hA)
+        (fun j => (hA.eigenvalues j : ℂ))
+        (hermitianEigBound hA) (hermitianEigBound_spec hA) := by
+  refine ContinuousLinearMap.ext (fun x => ?_)
+  have hx : ∑ i, ((hA.eigenvectorBasis.repr x).ofLp i) • hA.eigenvectorBasis i
+      = x := hA.eigenvectorBasis.sum_repr x
+  calc f x
+      = f (∑ i, ((hA.eigenvectorBasis.repr x).ofLp i) • hA.eigenvectorBasis i) := by
+        rw [hx]
+    _ = ∑ i, ((hA.eigenvectorBasis.repr x).ofLp i) •
+          ((hA.eigenvalues i : ℂ) • hA.eigenvectorBasis i) := by
+        rw [map_sum]
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        rw [map_smul, hf, toEuclideanLin_apply_eigenvectorBasis hA i]
+    _ = ∑ i, ((hA.eigenvectorBasis.repr x).ofLp i) •
+          (diagOnBasis (hermitianEigenHilbertBasis hA)
+            (fun j => (hA.eigenvalues j : ℂ)) (hermitianEigBound hA)
+            (hermitianEigBound_spec hA) (hA.eigenvectorBasis i)) := by
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        have hb : (hermitianEigenHilbertBasis hA) i = hA.eigenvectorBasis i :=
+          congrFun (hA.eigenvectorBasis.coe_toHilbertBasis) i
+        rw [← hb, diagOnBasis_apply_basis, hb]
+    _ = diagOnBasis (hermitianEigenHilbertBasis hA)
+          (fun j => (hA.eigenvalues j : ℂ)) (hermitianEigBound hA)
+          (hermitianEigBound_spec hA) x := by
+        conv_rhs => rw [← hx]
+        rw [map_sum]
+        exact Finset.sum_congr rfl (fun i _ => (map_smul _ _ _).symm)
+
+open UnboundedOperator in
+/-- **Bridge 2, CLM level**: the eigenprojection CLM IS the diagonal
+window projection over the eigenvector Hilbert basis. -/
+private lemma eigenspaceProjectionCLM_eq_diagProj [Nonempty n]
+    {A : Matrix n n ℂ} (hA : A.IsHermitian) (S : Set ℝ) :
+    eigenspaceProjectionCLM hA S
+      = (diagProj (hermitianEigenHilbertBasis hA) hA.eigenvalues S).toClm := by
+  refine ContinuousLinearMap.ext (fun x => ?_)
+  apply (hermitianEigenHilbertBasis hA).repr.injective
+  apply lp.ext
+  funext i
+  have hR : ((hermitianEigenHilbertBasis hA).repr
+      ((diagProj (hermitianEigenHilbertBasis hA) hA.eigenvalues S).toClm x)
+      : ∀ _ : n, ℂ) i
+      = indSymbol hA.eigenvalues S i
+        * ((hermitianEigenHilbertBasis hA).repr x : ∀ _ : n, ℂ) i :=
+    diagProj_repr_apply (hermitianEigenHilbertBasis hA) hA.eigenvalues S x i
+  rw [hR]
+  have hb : ∀ j : n, (hermitianEigenHilbertBasis hA) j = hA.eigenvectorBasis j :=
+    fun j => congrFun (hA.eigenvectorBasis.coe_toHilbertBasis) j
+  have hL : eigenspaceProjectionCLM hA S x
+      = ∑ j, if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then @inner ℂ _ _ (hA.eigenvectorBasis j) x • hA.eigenvectorBasis j
+          else 0 := by
+    simp only [eigenspaceProjectionCLM, ContinuousLinearMap.sum_apply]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    by_cases hj : (Classical.dec (hA.eigenvalues j ∈ S)).decide
+    · simp [hj, InnerProductSpace.rankOne_apply]
+    · simp [hj]
+  rw [hL, map_sum, lp.coeFn_sum, Finset.sum_apply]
+  have hterm : ∀ j : n,
+      (((hermitianEigenHilbertBasis hA).repr
+        (if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then @inner ℂ _ _ (hA.eigenvectorBasis j) x • hA.eigenvectorBasis j
+          else 0)) : ∀ _ : n, ℂ) i
+        = (if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+            then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0)
+          * (if i = j then 1 else 0) := by
+    intro j
+    by_cases hj : (Classical.dec (hA.eigenvalues j ∈ S)).decide
+    · simp only [hj, if_true]
+      rw [← hb j, map_smul]
+      simp only [lp.coeFn_smul, Pi.smul_apply, HilbertBasis.repr_self,
+        lp.single_apply, smul_eq_mul]
+      rcases eq_or_ne i j with rfl | hne
+      · simp
+      · simp [Pi.single_eq_of_ne hne, if_neg hne]
+    · simp only [hj, Bool.false_eq_true, if_false, map_zero, zero_mul]
+      exact congrFun (lp.coeFn_zero _ _) i
+  simp only [hterm]
+  rw [Finset.sum_eq_single i]
+  · simp only [if_pos rfl]
+    have hxr : ((hermitianEigenHilbertBasis hA).repr x : ∀ _ : n, ℂ) i
+        = @inner ℂ _ _ (hA.eigenvectorBasis i) x := by
+      rw [hermitianEigenHilbertBasis, HilbertBasis.repr_apply_apply,
+        OrthonormalBasis.coe_toHilbertBasis]
+    rw [hxr]
+    by_cases hi : hA.eigenvalues i ∈ S
+    · simp [indSymbol_apply_mem hi, hi]
+    · simp [indSymbol_apply_notMem hi, hi]
+  · intro j _ hji
+    simp [if_neg (Ne.symm hji)]
+  · intro h; exact absurd (Finset.mem_univ i) h
+
+open UnboundedOperator in
+/-- **Bridge 2, PVM level**: `finiteDimPVM` IS `diagPVM` over the
+eigenvector Hilbert basis. -/
+private lemma finiteDimPVM_eq_diagPVM [Nonempty n] {A : Matrix n n ℂ}
+    (hA : A.IsHermitian) :
+    finiteDimPVM hA
+      = diagPVM (hermitianEigenHilbertBasis hA) hA.eigenvalues := by
+  refine pvmExt _ _ (funext fun S => ?_)
+  refine projClmExt ?_
+  show eigenspaceProjectionCLM hA S
+    = ((diagPVM (hermitianEigenHilbertBasis hA) hA.eigenvalues).proj S).toClm
+  rw [diagPVM_proj]
+  exact eigenspaceProjectionCLM_eq_diagProj hA S
+
+open UnboundedOperator in
+/-- **The clamp-grade tie for the tight-binding witness**: transport of
+`diagGapOperator_representsC_raw` along the two bridges. -/
+private lemma tbHamiltonian_representsC {N : ℕ}
+    (H_tb : TightBindingHamiltonian N) [Fact (0 < N)] :
+    PVMRepresentsC H_tb.toUnboundedOperator
+      (finiteDimPVM H_tb.matrix_isHermitian) := by
+  haveI : Nonempty (Fin N) := ⟨⟨0, Fact.out⟩⟩
+  change PVMRepresentsC (ofContinuousLinearMap H_tb.toCLM)
+    (finiteDimPVM H_tb.matrix_isHermitian)
+  rw [finiteDimPVM_eq_diagPVM H_tb.matrix_isHermitian,
+    clm_eq_diagOnBasis H_tb.matrix_isHermitian H_tb.toCLM (fun _ => rfl)]
+  exact diagGapOperator_representsC_raw
+    (hermitianEigenHilbertBasis H_tb.matrix_isHermitian)
+    H_tb.matrix_isHermitian.eigenvalues
+    (hermitianEigBound H_tb.matrix_isHermitian)
+    (hermitianEigBound_spec H_tb.matrix_isHermitian)
+
 /-- The spectral measure for a tight-binding Hamiltonian, constructed
-    from the eigenvector decomposition of the Hermitian matrix. -/
+    from the eigenvector decomposition of the Hermitian matrix. Since
+    s771 it carries the clamp-grade `represents` certificate
+    (`tbHamiltonian_representsC` — the diagonal transport above). -/
 private def tbSpectralMeasure {N : ℕ} (H_tb : TightBindingHamiltonian N)
     [Fact (0 < N)]
     (hsa : H_tb.toUnboundedOperator.IsSelfAdjoint) :
     SpectralMeasure H_tb.toUnboundedOperator hsa where
   pvm := finiteDimPVM H_tb.matrix_isHermitian
+  represents := tbHamiltonian_representsC H_tb
 
 /-- The eigenspace projection on a set containing some eigenvalue is nonzero.
     If λᵢ ∈ S for some i, then E(S)(vᵢ) = vᵢ ≠ 0. -/

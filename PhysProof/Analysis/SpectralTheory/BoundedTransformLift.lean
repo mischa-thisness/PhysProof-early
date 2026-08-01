@@ -1374,9 +1374,18 @@ finite (as genuine integrability).
 Forward is the §5 density argument; backward is §13's identified converse
 composed with `range_gramSqrt_eq_domain`. This is the honest content of the
 legacy axiom's norm clause at THIS formulation; the axiom's own integer-grid
-`BddAbove` form is a different surface, and equating the two is gated on the
-`represents`-design proposals (prop-2026-07-23-002, prop-2026-07-27-001) —
-supersession deliberately not claimed. -/
+`BddAbove` form is a different surface and is not re-derived.
+
+**SUPERSESSION CLAIMED (s771).** The gate named here through fourteen
+sessions of withholding is open: prop-2026-07-23-002 and
+prop-2026-07-27-001 were approved by Mischa 2026-07-30 and executed in
+s771, so this theorem now formally supersedes
+`constructSpectralPVM_domain_scalarMeasure_axiom`
+(`SpectralTheorem.lean`, which carries the SUPERSEDED banner). Control
+pair: `SpectralGeneralCaseAudit.lean` §12 — this theorem's closure is
+machine-checked free of the superseded axiom, both PVM-integration debt
+axioms, and `spectral_theorem_axiom`; the legacy private wrapper still
+rides its axiom (presence pin, same file as the axiom). -/
 theorem mem_domain_iff_integrable_sq (x : H) :
     x ∈ (T.domain : Set H)
       ↔ MeasureTheory.Integrable (fun lam : ℝ => lam ^ 2)

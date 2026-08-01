@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T13:33:08.670326",
+  "generated": "2026-07-30T14:10:11.059057",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -42443,6 +42443,50 @@
           "title": "Landauer, Irreversibility and heat generation in the computing process, IBM J. Res. Dev. 5 (1961)",
           "url": "https://doi.org/10.1147/rd.53.0183",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "body": "# Appraisal as unexpectedness \u2014 two clauses, honestly separated\n\nThe Common Model's emotion program names *expectedness* as an appraisal\ndimension. Two mathematical accounts of its inverse (surprise) exist side by\nside: Shannon's surprisal `\u2212log p`, and Sigma's implemented distribution\ncomparison (Hellinger / Bhattacharyya). This module proves both clauses over\nthe in-house `FinDist` vocabulary and never conflates them.",
+      "id": "sigma_appraisal_surprisal",
+      "label": "Appraisal as unexpectedness: the Shannon clause and Sigma's own measure",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "cmc_awareness_bridge"
+      ],
+      "desc": "The CMCB emotion program's expectedness appraisal, kernel-checked in two honestly separated clauses. Shannon clause: appraisal-as-surprisal re-clothes the in-house H_eq_expected_surprisal at the appraisal interface (expected appraisal IS entropy; zero at certainty; antitone in probability). Sigma clause: the architecture's DOCUMENTED apparatus is distribution comparison, not -log p \u2014 the Bhattacharyya coefficient and squared Hellinger distance, with their kernel facts proved in-house (self-similarity 1, bounds via discrete Cauchy-Schwarz, zero self-surprise).",
+      "relevance": "Larue et al. name expectedness as an appraisal dimension of the Common Model's emotion program; Rosenbloom-Gratch-Ustun implement appraisal in Sigma with the Hellinger distance as the difference measure and the Bhattacharyya coefficient replacing the dot product for desirability. This module proves the mathematics both accounts stand on, over the same FinDist vocabulary as the in-house Shannon subtree \u2014 and its scope notes say exactly which formula belongs to whom: the -log p clause is Shannon's account of unexpectedness (Tribus's surprisal), NOT attributed to Sigma; Sigma's clause is the BC/Hellinger pair its papers document.",
+      "diffRationale": "The Shannon clause is a re-clothing of proved theorems (H_eq_expected_surprisal; log monotonicity). The Sigma clause's one real inequality is BC <= 1 by discrete Cauchy-Schwarz (Finset.sum_mul_sq_le_sq_mul_sq with sqrt weights); BC(p,p)=1 telescopes through sqrt_mul_self and sum_one. Probed to completion in a throwaway file before integration (pexp-763 discipline). Zero axioms, zero sorrys.",
+      "ref": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean, PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Larue, West, Rosenbloom, Dancy, Samsonovich, Petters & Juvina, Emotion in the Common Model of Cognition, Proc. ICCM / BICA (2018)",
+          "url": "https://doi.org/10.1016/j.procs.2018.11.109",
+          "type": "paper"
+        },
+        {
+          "title": "Rosenbloom, Gratch & Ustun, Towards Emotion in Sigma: From Appraisal to Attention, AGI 2015, LNCS 9205",
+          "url": "https://doi.org/10.1007/978-3-319-21365-1_15",
+          "type": "paper"
+        },
+        {
+          "title": "Bhattacharyya, On a measure of divergence between two statistical populations, Bull. Calcutta Math. Soc. 35 (1943)",
+          "url": "https://www.jstor.org/stable/25047882",
+          "type": "paper"
+        },
+        {
+          "title": "Tribus, Thermostatics and Thermodynamics (surprisal), Van Nostrand (1961)",
+          "url": "https://archive.org/details/thermostaticsthe0000trib",
+          "type": "source"
         }
       ],
       "axiom_count": 0,

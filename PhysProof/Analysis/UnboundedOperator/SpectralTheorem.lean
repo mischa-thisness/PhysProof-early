@@ -172,6 +172,8 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Util.AssertNotAxiom
 
 noncomputable section
 
@@ -191,12 +193,19 @@ def idℂ : ℝ → ℂ := fun t => (t : ℂ)
 
 theorem idℂ_measurable : Measurable idℂ := Complex.continuous_ofReal.measurable
 
-/-- Predicate asserting that a spectral measure E represents the self-adjoint
-operator T via the spectral integral: for all x ∈ D(T) and all y ∈ H,
+/-- **Raw-PVM form of the representation predicate** (s771, executing
+prop-2026-07-27-001's migration): the measurable-grade tie stated over a bare
+`ProjectionValuedMeasure`, so hypothesis sites that quantify over raw PVMs
+(the uniqueness chain below) need no structure value — `SpectralMeasure` now
+carries a clamp-grade `represents` FIELD, so wrapping a raw PVM requires a
+proof, which pure hypothesis sites do not have and do not need.
+
+The predicate asserts that the PVM represents the self-adjoint operator T
+via the spectral integral: for all x ∈ D(T) and all y ∈ H,
 
   ⟪T x, y⟫_ℂ = ⟪(∫ λ dE(λ)) x, y⟫_ℂ
 
-where ∫ λ dE(λ) := E.pvm.integralUnbounded idℂ.
+where ∫ λ dE(λ) := pvm.integralUnbounded idℂ.
 
 The full spectral theorem states T = ∫ λ dE(λ) as unbounded operators:
 same domain and same values. We express this via inner products (weak form)
@@ -209,17 +218,25 @@ and the weak form is equivalent to the strong form by the Riesz lemma.
 Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
 Thm VIII.6; Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
 Thm 5.8. -/
-def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) : Prop :=
+def PVMRepresents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (pvm : ProjectionValuedMeasure H) : Prop :=
   -- Domain equality: D(T) = D(∫ λ dE(λ))
-  (T.domain : Set H) = ((E.pvm.integralUnbounded idℂ idℂ_measurable).domain : Set H) ∧
+  (T.domain : Set H) = ((pvm.integralUnbounded idℂ idℂ_measurable).domain : Set H) ∧
   -- Representation: T and ∫ λ dE(λ) agree on D(T) via inner products.
   -- We quantify over x : H with explicit membership hypotheses for both
   -- domains to avoid dependent-type coercion issues.
   ∀ (x : H) (hxT : x ∈ T.domain)
-    (hxE : x ∈ (E.pvm.integralUnbounded idℂ idℂ_measurable).domain) (y : H),
+    (hxE : x ∈ (pvm.integralUnbounded idℂ idℂ_measurable).domain) (y : H),
     @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
-    @inner ℂ H _ ((E.pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
+    @inner ℂ H _ ((pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
+
+/-- The measurable-grade tie for a `SpectralMeasure` value: `PVMRepresents`
+of its carried PVM. (The structure's own `represents` FIELD is the
+clamp-grade tie; this predicate is the `integralUnbounded` sibling, kept for
+the uniqueness chain and the legacy consumers.) -/
+def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) : Prop :=
+  PVMRepresents T hsa E.pvm
 
 /-- The inverse bounded transform map: `ψ(λ) = λ / √(1 + λ²)`.
 
@@ -734,7 +751,25 @@ private theorem idℂ_comp_invBT_bdd :
 -- as the correct fix path in session 147.
 -- ============================================================
 
-/-- The correct domain characterization for the spectral PVM via scalar
+/-- **SUPERSEDED (s771 — Stage 2 of `META/spectral-general-case-program-2026-07-23.md`).**
+The mathematical content of this axiom — `D(T)` is exactly the set of
+vectors with finite spectral second moment — is now a THEOREM at its
+honest home: `BoundedTransformLift.mem_domain_iff_integrable_sq`
+(`Analysis/SpectralTheory/BoundedTransformLift.lean` §14), stated as
+genuine measure-theoretic integrability against the CONSTRUCTED
+`spectralBorelPVMUnbounded`. Machine-checked control pair:
+`SpectralGeneralCaseAudit.lean` §12 (the superseding theorem's closure
+does NOT contain this axiom; the private wrapper below still does —
+presence pin in this file's certificate block). The supersession was
+gated on the represents-design proposals (prop-2026-07-23-002,
+prop-2026-07-27-001), both approved by Mischa 2026-07-30 and executed in
+s771. This integer-grid `BddAbove` surface over `constructSpectralPVM`
+remains only as the private legacy statement; it is OFF the discharge
+queue — do not attempt to prove it here, and do not add new consumers.
+
+--- original docstring (s148/s239) below ---
+
+The correct domain characterization for the spectral PVM via scalar
 measures: D(T) equals the set of vectors with finite second moment.
 
 `D(T) = {x ∈ H : sup_n Σ_{|k|≤n} k² · ⟨x, E_T(Ico(k,k+1))x⟩ < ∞}`
@@ -899,8 +934,8 @@ so (∫λ dE₁)x = (∫λ dE₂)x by inner product extensionality. -/
 private theorem integralUnbounded_idℂ_eq_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂)
     (x : H) (hxT : x ∈ T.domain)
     (hxE₁ : x ∈ (E₁.integralUnbounded idℂ idℂ_measurable).domain)
     (hxE₂ : x ∈ (E₂.integralUnbounded idℂ idℂ_measurable).domain) :
@@ -1397,7 +1432,7 @@ More precisely: for x ∈ D(T) with E representing T,
   E.ib(resolventFun z)((T-z)x) = x -/
 private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (hE : (SpectralMeasure.mk E).Represents T hsa)
+    (hE : PVMRepresents T hsa E)
     {z : ℂ} (hz : z.im ≠ 0)
     (x : H) (hxT : x ∈ T.domain)
     (hxE : x ∈ (E.integralUnbounded idℂ idℂ_measurable).domain) :
@@ -1578,8 +1613,8 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
 private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂)
     {z : ℂ} (hz : z.im ≠ 0) :
     ∀ (x y : H),
       @inner ℂ H _ ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x) y =
@@ -1695,8 +1730,8 @@ Birman–Solomjak Ch. 6; Wikipedia "Nevanlinna function" (Stieltjes inversion). 
 private axiom scalarMeasure_agree_Ico_of_represents
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂)
     (x : H) (a b : ℝ) (_hab : a < b) :
     ProjectionValuedMeasure.scalarPVMMeasure E₁ x (Set.Ico a b) =
       ProjectionValuedMeasure.scalarPVMMeasure E₂ x (Set.Ico a b)
@@ -1736,8 +1771,8 @@ Reference: Reed & Simon Vol. I, Thm VIII.6; Schmüdgen Thm 5.8. -/
 private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂)
     (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
     (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C)
     (hfc : Continuous f) :
@@ -2533,8 +2568,8 @@ Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness via moments). -/
 private theorem scalarMeasure_diag_eq_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa) :
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂) :
     ∀ (x : H) (S : Set ℝ),
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
       @inner ℂ H _ x ((E₂.proj S).toClm x) := by
@@ -2558,8 +2593,8 @@ Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness of spectral measure). -/
 private theorem proj_eq_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂)
     (S : Set ℝ) : E₁.proj S = E₂.proj S := by
   -- Step 1: Diagonal scalar measures agree (deep measure theory)
   have h_diag := scalarMeasure_diag_eq_of_represents T hsa E₁ E₂ hE₁ hE₂
@@ -2711,8 +2746,8 @@ Reference: Part of the uniqueness proof, Reed & Simon Vol I, Thm VIII.6. -/
 private theorem norm_tfc_idℂ_eq_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
-    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (hE₁ : PVMRepresents T hsa E₁)
+    (hE₂ : PVMRepresents T hsa E₂)
     (x : H) (hxT : x ∈ T.domain)
     (hxE₁ : x ∈ (E₁.integralUnbounded idℂ idℂ_measurable).domain)
     (hxE₂ : x ∈ (E₂.integralUnbounded idℂ idℂ_measurable).domain) :
@@ -3010,5 +3045,12 @@ assert_no_sorry stepApprox_eq_of_proj_Ico_eq
 -- assert_no_sorry integralBounded_inner_diag_eq_integral -- skip: transitive sorry via integralBounded chain. Source-level proof complete; kernel transitive.
 -- assert_no_sorry proj_inner_diag_of_measurable_agreement -- skip: declared as axiom (no body to check)
 assert_no_sorry constructSpectralPVM_domain_scalarMeasure
+-- s771 SUPERSESSION PRESENCE PIN (the positive half of the §12 control pair
+-- in SpectralGeneralCaseAudit.lean — it lives HERE because the wrapper is
+-- private and only visible in this module): the legacy wrapper still rides
+-- the superseded axiom. If this line ever fails, the axiom lost its last
+-- consumer and the zero-consumer deletion proposal fires (Stage-5 idiom).
+assert_uses_axiom_matching constructSpectralPVM_domain_scalarMeasure uses
+  "constructSpectralPVM_domain_scalarMeasure_axiom"
 end PhysProof
 -- ============================================================
