@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T01:47:41-06:00 -->
+<!-- Last updated: 2026-08-02T03:01:38-06:00 -->
 
 ## Current Project State
 
@@ -334,13 +334,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 8 (+1 orphaned DB record(s) with no live declaration)
+- Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 34 (= open + permanent)
-- Done: 683 — 590 genuine · 73 axiom-discharged · 20 specified (conditional-form)
-- Done (historical): 817 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Sorry tokens in source: 33 (= open + permanent)
+- Done: 684 — 591 genuine · 73 axiom-discharged · 20 specified (conditional-form)
+- Done (historical): 818 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 8
+- Ready: 7
 - Blocked: 0
 - Stuck: 0
 
@@ -359,19 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       780 sessions
+       781 sessions
 
 ### Next Priority
-1. **781: R5 recon, statement-first** — write the agreement statement,
-   check the shortcut (strong tie + multiplicativity) against the
-   classical leg (resolvent algebra + `resolventAtI` surjectivity), then
-   dispatch. If R5 lands, `spectral_uniqueBW` closes in the same or next
-   iteration and Stage 4 is DONE.
-2. Then Stage 5: `spectral_theoremB` (∃! packaging) + the deprecation
-   proposal per the bank's endgame.
-3. **Mischa:** keyring one-liner; the three lifecycle proposals; the
-   decision cluster; and soon a Stage-4-complete review moment.
-
-### Previous predictions
-
+1. **782: the post-arc recon** — the briefing re-ranks with the spine
+   complete. Candidates: the Stone-bridge consumer road (restating
+   `spectralGenerator_extends`/`stones_theorem_forward` against
+   `spectral_theoremB`), the Stage-5 pin extras, or the walls rotation.
+   Fresh landscape; statement-first as always.
+2. **Mischa's queue, now four proposals** (the 08-02 lifecycle trio +
+   the Stage-5 deletion decision) + the standing cluster + the keyring
+   one-liner (deploys still fail soft; everything ships when it lands).
 - …(truncated — see latest journal)

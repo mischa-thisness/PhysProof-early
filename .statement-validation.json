@@ -1,23 +1,13 @@
 {
-  "generated": "2026-08-02T01:47:41.039812",
+  "generated": "2026-08-02T03:01:37.520070",
   "stats": {
-    "total": 8,
+    "total": 7,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 8,
+    "valid": 7,
     "duplicate_sets": 0
   },
   "results": [
-    {
-      "name": "spectral_uniqueBW",
-      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 1005,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem spectral_uniqueBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : BorelPVM H) (h\u2081 : RepresentsBW T hsa E\u2081) (h\u2082 : RepresentsBW T hsa E\u2082) : E\u2081 = E\u2082 := by",
-      "goal_state": null
-    },
     {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",

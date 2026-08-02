@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-02T07:54:09Z",
+  "generated_at": "2026-08-02T09:01:07Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,12 +8,12 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 9,
-    "total_attackable": 9,
+    "total_open": 8,
+    "total_attackable": 8,
     "total_fatigued_blocker": 0,
     "total_permanent": 26,
     "red": 2,
-    "yellow": 7,
+    "yellow": 6,
     "green": 0,
     "zero_attempts": 0,
     "with_postmortem": 4
@@ -102,42 +102,6 @@
       ],
       "unmet": [
         "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem spectral_uniqueBW",
-      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 1005,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 6,
-      "real_attempts": 6,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 1,
-      "postmortem_written": false,
-      "ladder_max_step": 5,
-      "family_counts": {
-        "decomposition": 2,
-        "direct": 1,
-        "parallel": 3
-      },
-      "sessions_touched": [
-        774,
-        776,
-        777,
-        778,
-        779,
-        780
-      ],
-      "unmet": [
         "probes 0/3",
         "mathlib searches 0/1"
       ]

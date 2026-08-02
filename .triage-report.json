@@ -1,10 +1,9 @@
 {
-  "generated": "2026-08-02T01:53:50.685124",
-  "total_triaged": 8,
+  "generated": "2026-08-02T03:00:52.917795",
+  "total_triaged": 7,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 6,
-    "SUSPICIOUS": 1
+    "FATIGUED": 6
   },
   "results": [
     {
@@ -142,34 +141,6 @@
       ],
       "good_patterns": [],
       "blocks_count": 1
-    },
-    {
-      "name": "spectral_uniqueBW",
-      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 1005,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 6,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        },
-        {
-          "check": "type_constraint",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem without explicit domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
-        "has measurability condition",
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 0
     }
   ]
 }

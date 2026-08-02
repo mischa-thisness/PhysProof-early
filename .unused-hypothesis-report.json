@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T07:53:52.543875+00:00",
+  "generated": "2026-08-02T09:01:30.581231+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -68,19 +68,6 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by   exact hn"
-    },
-    {
-      "name": "spectral_uniqueBW",
-      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 1005,
-      "unused": [
-        "h\u2081",
-        "h\u2082"
-      ],
-      "total_hypotheses": 6,
-      "confidence": "high",
-      "self_annotated": false,
-      "proof_preview": "by   sorry"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -1580,9 +1567,9 @@
     }
   ],
   "stats": {
-    "total_findings": 128,
+    "total_findings": 127,
     "findings_with_3plus": 8,
-    "high_confidence": 14,
+    "high_confidence": 13,
     "low_confidence": 114,
     "high_confidence_3plus": 3
   }
