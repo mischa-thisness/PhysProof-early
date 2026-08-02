@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-01T19:57:19-06:00 -->
+<!-- Last updated: 2026-08-01T20:36:03-06:00 -->
 
 ## Current Project State
 
@@ -334,13 +334,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 9 (+1 orphaned DB record(s) with no live declaration)
+- Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 35 (= open + permanent)
-- Done: 682 — 589 genuine · 73 axiom-discharged · 20 specified (conditional-form)
-- Done (historical): 816 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Sorry tokens in source: 34 (= open + permanent)
+- Done: 683 — 590 genuine · 73 axiom-discharged · 20 specified (conditional-form)
+- Done (historical): 817 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 9
+- Ready: 8
 - Blocked: 0
 - Stuck: 0
 
@@ -359,16 +359,19 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       774 sessions
+       775 sessions
 
 ### Next Priority
-1. **Brick B — `spectral_existsBW`'s diagonal first moment** (bank §12
-   route: RMK/CFC tie at `id` + change of variables + truncation ladder +
-   polarization algebra). MEDIUM, 200–400 LOC. Open with the §8 anchor
-   relocation as always.
-2. **Then the uniqueness leg** (`spectral_uniqueBW`, route (ii)) — build the
-   resolvent left-inverse at BorelPVM grade from the clean §10 calculus,
-   dodging the legacy transitive sorry.
-3. **Mischa's queue grew by two**: prop-2026-08-02-001 (stub-heuristic
-   guard) and -002 (driverless-detection daemon); 30-003 is now
+1. **`spectral_uniqueBW`, first brick:** the BorelPVM-grade resolvent
+   left-inverse from the §10 calculus. Re-price route (ii) against the
+   post-§16 landscape first — twice now the price missed a drawer the file
+   already held; check whether the resolvent bricks similarly exist in
+   near-usable form (D4's SHAPE at :1613, the clean calculus at §10).
+2. **Mischa's queue unchanged** (three 08-02 lifecycle proposals; the
+   decision cluster; CF credential for deploys — the wedge-kill routine
+   holds until then).
+3. **Walls stay rotation.**
+
+### Previous predictions
+
 - …(truncated — see latest journal)

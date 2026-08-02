@@ -1,12 +1,12 @@
 {
-  "generated": "2026-08-01T20:11:57.463707",
+  "generated": "2026-08-01T20:35:18.660567",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
     "done": 683,
     "done_historical": 817,
     "provenance_census": {
-      "present": 683,
+      "present": 684,
       "axiomatized": 5,
       "vanished": 106,
       "missing": 23,
@@ -26,10 +26,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 2,
-        "done": 169,
-        "open_tokens": 2,
-        "done_tokens": 169
+        "open": 1,
+        "done": 170,
+        "open_tokens": 1,
+        "done_tokens": 170
       },
       "2": {
         "open": 1,
@@ -5089,13 +5089,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 362,
+      "line": 371,
       "name": "theorem spectral_existsBW",
       "kind": "theorem",
       "decl_name": "spectral_existsBW",
       "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -5133,13 +5133,14 @@
           "timestamp": "2026-08-01T20:30:06.570112"
         }
       ],
-      "proof_kind": "open",
+      "proof_kind": "genuine",
       "last_attempt_session": 775,
-      "last_real_attempt_session": 775
+      "last_real_attempt_session": 775,
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 388,
+      "line": 391,
       "name": "theorem spectral_uniqueBW",
       "kind": "theorem",
       "decl_name": "spectral_uniqueBW",
@@ -39679,7 +39680,7 @@
       "blockedBy": [
         "borel_pvm"
       ],
-      "desc": "Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding \u2014 uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and states the honest Stage-4/5 targets (existence + uniqueness at BW grade) as typed sorrys.",
+      "desc": "Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding \u2014 uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and \u2014 since s775 \u2014 proves EXISTENCE at the repaired grade (spectral_existsBW, via the \u00a716 first-moment chain, pure kernel set). Uniqueness (spectral_uniqueBW, bank route (ii)) is the remaining typed sorry.",
       "relevance": "The bank (META/spectral-general-case-program-2026-07-23.md) priced Stage 4 against full Option C, whose first-moment clause s772 deliberately withheld from RepresentsB as unproved. This file is the s742 pattern applied at stage scale \u2014 fix the statement before the code: the exists-unique front theorem is FALSE over RepresentsB and lives one grade up. Route (ii) for spectral_uniqueBW is pre-registered in the bank; the existence brick reduces by polarization to the diagonal first moment of the constructed lift.",
       "ref": "META/spectral-general-case-program-2026-07-23.md, BoundedTransformLift.lean",
       "integrity": "100",
@@ -39704,7 +39705,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -55921,5 +55922,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

@@ -1,27 +1,17 @@
 {
-  "generated": "2026-08-01T19:57:18.772419",
+  "generated": "2026-08-01T20:36:02.649021",
   "stats": {
-    "total": 9,
+    "total": 8,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 9,
+    "valid": 8,
     "duplicate_sets": 0
   },
   "results": [
     {
-      "name": "spectral_existsBW",
-      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 362,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem spectral_existsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : \u2203 E : BorelPVM H, RepresentsBW T hsa E := by",
-      "goal_state": null
-    },
-    {
       "name": "spectral_uniqueBW",
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 388,
+      "line": 391,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
