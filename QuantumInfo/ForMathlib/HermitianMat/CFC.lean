@@ -853,7 +853,14 @@ lemma dist_lt_of_continuous_spectrum {X : Type*} [TopologicalSpace X]
             · convert this.sub ( ContinuousWithinAt.comp ( show ContinuousWithinAt ( fun p : ℝ => f x₀ p ) T ( ( A x₀ ).H.eigenvalues i ) from ?_ ) ( continuousWithinAt_snd ) ?_ ) using 1 <;> norm_num +zetaDelta at *;
               · have := hf ( x₀, ( A x₀ ).H.eigenvalues i ) ⟨ hx₀, hA₁ x₀ hx₀ ((A x₀).H.eigenvalues_mem_spectrum_real i) ⟩
                 generalize_proofs at *; (
-                convert this.comp ( show ContinuousWithinAt ( fun p => ( x₀, p ) ) T ( ( A x₀ ).H.eigenvalues i ) from ?_ ) ?_ using 1 ;
+                -- TODO (Lean v4.31.0 upgrade): LAST REMAINING ERROR IN THIS FILE.
+                -- `typeclass instance problem is stuck: TopologicalSpace ?m` at the
+                -- `( x₀, p )` pair. Annotating `p : ℝ` and `x₀ : X` did NOT fix it,
+                -- so the undetermined type is deeper inside `ContinuousWithinAt.comp`
+                -- (likely the intermediate codomain). Next thing to try: restate as
+                -- an explicit `have hinner : ContinuousWithinAt (fun p : ℝ => ((x₀ : X), p))
+                -- (T : Set ℝ) _ := ...` with every implicit of `.comp` supplied by name.
+                convert this.comp ( show ContinuousWithinAt ( fun (p : ℝ) => ((x₀ : X), p) ) T ( ( A x₀ ).H.eigenvalues i ) from ?_ ) ?_ using 1 ;
                 generalize_proofs at *; (
                 exact ContinuousWithinAt.prodMk ( continuousWithinAt_const ) continuousWithinAt_id);
                 exact fun x hx => ⟨ hx₀, hx ⟩);
@@ -1270,8 +1277,7 @@ lemma trace_cfc_eq (A : HermitianMat d ℂ) (f : ℝ → ℝ) :
   rw [HermitianMat.mat_cfc] at h1
   rw [h2] at h1
   have h3 : (Complex.ofReal) (A.cfc f).trace = Complex.ofReal (∑ i, f (A.H.eigenvalues (e i))) := by
-    convert h1 using 1
-    simp
+    convert h1 using 1 <;> first | rfl | simp
   have h4 := Complex.ofReal_injective h3
   rw [h4]
   exact Equiv.sum_comp e (fun x => f (A.H.eigenvalues x))
@@ -1332,7 +1338,10 @@ lemma cfc_mulVec_expansion (A : HermitianMat d ℂ) (f : ℝ → ℝ) (x : Eucli
     intro x; congr; ext y; simp [ Finset.sum_ite, Finset.filter_eq, Finset.filter_and ] ; ring_nf
     rw [ Finset.sum_eq_single y ] <;> aesop;
   simp_all [mul_comm, mul_left_comm ] ; ring_nf
+  -- NOTE (Lean v4.31.0 upgrade): `convert` now emits the `A.cfc f` vs
+  -- `cfc f ↑A` congruence goal that defeq-at-reducible used to absorb.
   convert congr_arg ( fun y => ∑ j, x.ofLp j * y j ) h_cfc_def using 1
+  case e'_2 => first | rfl | simp [HermitianMat.cfc] | congr 1
   simp [ Finset.mul_sum _ _ _, mul_assoc, mul_left_comm ]
   ring_nf!
   rw [ Finset.sum_comm, Finset.sum_congr rfl ]

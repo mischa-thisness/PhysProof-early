@@ -40,9 +40,20 @@ stopped being interchangeable.
 
 ## Remaining work — `ForMathlib/HermitianMat/CFC.lean`
 
-1. **858:77** — `convert this.comp (show ContinuousWithinAt …) ?_ using 1` leaves
-   `TopologicalSpace ?m` stuck. Needs an explicit type annotation on the metavariable.
-2. **1272:98** and **1338:7** — not yet diagnosed.
+**Exactly one error left in the whole fork**, at `CFC.lean:858:77`:
+`typeclass instance problem is stuck: TopologicalSpace ?m` inside
+`convert this.comp (show ContinuousWithinAt (fun (p : ℝ) => (x₀, p)) T …) ?_ using 1`.
+
+Tried and did **not** fix it: annotating `p : ℝ`; annotating `x₀ : X`. So the
+undetermined type is deeper inside `ContinuousWithinAt.comp` — likely the
+intermediate codomain, not the pair. Next thing to try: restate as an explicit
+`have hinner : ContinuousWithinAt (fun p : ℝ => ((x₀ : X), p)) (T : Set ℝ) _ := …`
+with every implicit of `.comp` supplied by name. There is an in-place TODO at
+the site saying the same thing.
+
+(The other two CFC errors are fixed: `1272` was a `convert` artifact →
+`<;> first | rfl | simp`; `1338` was the `A.cfc f` vs `cfc f ↑A` congruence goal →
+`case e'_2 => first | rfl | simp [HermitianMat.cfc] | congr 1`.)
 
 `inner_eq_doubly_stochastic_sum` in `HermitianMat/Inner.lean` now needs
 `maxHeartbeats 4000000` (was under the default 200000). Worth revisiting whether
