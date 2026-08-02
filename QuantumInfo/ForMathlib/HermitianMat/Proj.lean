@@ -46,7 +46,7 @@ noncomputable def projector (S : Submodule 𝕜 (EuclideanSpace 𝕜 n)) : Hermi
   let P := S.subtypeL.comp S.orthogonalProjection
   ⟨P.toMatrix (EuclideanSpace.basisFun n 𝕜).toBasis (EuclideanSpace.basisFun n 𝕜).toBasis, by
     ext i j
-    simpa [EuclideanSpace.inner_single_right, EuclideanSpace.inner_single_left] using
+    simpa [EuclideanSpace.inner_single_right, EuclideanSpace.inner_single_left] using!
       S.inner_starProjection_left_eq_right (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)⟩
 
 theorem projector_add_orthogonal : projector S + projector Sᗮ = 1 := by
@@ -105,6 +105,17 @@ theorem projector_eq_sum_rankOne (b : OrthonormalBasis ι 𝕜 S) :
       constructor <;> intro h <;> simp_all +decide [ Subtype.ext_iff, b.repr_apply_apply ];
     convert h_proj using 3 ; simp +decide [ inner, EuclideanSpace.inner_single_right ];
   convert congr_arg ( fun x : EuclideanSpace ( _ ) n => x i ) ( h_proj j ) using 1 <;> simp +decide [ LinearMap.toMatrix_apply, Matrix.mulVec, dotProduct ];
+  -- TODO (Lean v4.31.0 upgrade): LAST REMAINING ERROR IN THE FORK.
+  -- `simp made no progress`; Lean notes the target is not type-correct at
+  -- `instances` transparency (semireducible unfolding in a prior step).
+  -- The goal reached here is
+  --   (∑ x, Matrix.of fun a b => (b x a) * conj ((b x) b)) i j
+  --     = ∑ x, conj ((b x) j) * (b x) i
+  -- i.e. `Matrix.sum_apply` then `mul_comm` under the sum. Doing those two
+  -- steps explicitly does NOT work either: the `rw` lands on a different goal
+  -- than the one printed, so the goal order after the preceding `convert ...
+  -- <;> simp` is not what it appears. Next thing to try: name the goals
+  -- (`case ... =>`) instead of relying on positional tactics here.
   simp +decide [ Matrix.sum_apply, mul_comm ]
 
 /--
@@ -153,8 +164,7 @@ lemma projector_support_eq_sum : A.supportProj.mat =
       exact hx fun i hi => ⟨ _, hp i hi, rfl ⟩;
   obtain ⟨ b, hb ⟩ := h_orthonormal_basis
   have h_sum_rankOne : (projector A.support).mat = ∑ i, Matrix.vecMulVec (b i) (star (b i)) := by
-    convert projector_eq_sum_rankOne _ b using 1
-    simp [h_support] at *
+    convert projector_eq_sum_rankOne _ b using 1 <;> first | rfl | simp [h_support] at *
   simp_all +decide [ Finset.sum_ite ];
   convert h_sum_rankOne using 1;
   · exact h_support ▸ rfl;

@@ -1,7 +1,7 @@
 # Lean v4.30.0-rc1 → v4.31.0 migration notes
 
-Status: **in progress.** 13 modules green; `ForMathlib/HermitianMat/CFC.lean`
-still has 3 errors. PhysProof is unaffected — it pins fork rev `c5b7505`
+Status: **in progress.** ~17 modules green, including the whole of `CFC.lean`.
+**One error left in the fork**: `ForMathlib/HermitianMat/Proj.lean:108`. PhysProof is unaffected — it pins fork rev `c5b7505`
 (the 4.30 state) and still builds green on v4.30.0-rc1.
 
 ## The dominant cause
@@ -38,22 +38,28 @@ stopped being interchangeable.
   (`conjStarAlgAut_apply` is a `@[simp]` `rfl` lemma)
 - `@[gcongr]` lemmas that lack an `f ~ g` hypothesis must now be `@[gcongr only]`
 
-## Remaining work — `ForMathlib/HermitianMat/CFC.lean`
+## The hardest single site — `CFC.lean:858` (now fixed)
 
-**Exactly one error left in the whole fork**, at `CFC.lean:858:77`:
 `typeclass instance problem is stuck: TopologicalSpace ?m` inside
-`convert this.comp (show ContinuousWithinAt (fun (p : ℝ) => (x₀, p)) T …) ?_ using 1`.
+`convert this.comp (show ContinuousWithinAt (fun p => (x₀, p)) T …) ?_ using 1`.
 
-Tried and did **not** fix it: annotating `p : ℝ`; annotating `x₀ : X`. So the
-undetermined type is deeper inside `ContinuousWithinAt.comp` — likely the
-intermediate codomain, not the pair. Next thing to try: restate as an explicit
-`have hinner : ContinuousWithinAt (fun p : ℝ => ((x₀ : X), p)) (T : Set ℝ) _ := …`
-with every implicit of `.comp` supplied by name. There is an in-place TODO at
-the site saying the same thing.
+Annotating `p : ℝ` did **not** help. Annotating `x₀ : X` did **not** help. The
+undetermined type was deeper inside `ContinuousWithinAt.comp`, reached only by
+taking the `show …  from ?_` / `?_` placeholders out of the term entirely and
+binding them as typed hypotheses first:
 
-(The other two CFC errors are fixed: `1272` was a `convert` artifact →
-`<;> first | rfl | simp`; `1338` was the `A.cfc f` vs `cfc f ↑A` congruence goal →
-`case e'_2 => first | rfl | simp [HermitianMat.cfc] | congr 1`.)
+```lean
+have hinner : ContinuousWithinAt (fun (p : ℝ) => ((x₀ : X), p)) T ((A x₀).H.eigenvalues i) :=
+  ContinuousWithinAt.prodMk continuousWithinAt_const continuousWithinAt_id
+have hmaps : Set.MapsTo (fun (p : ℝ) => ((x₀ : X), p)) T (S ×ˢ T) :=
+  fun x hx => ⟨hx₀, hx⟩
+convert this.comp hinner hmaps using 1 <;> rfl
+```
+
+**Generalisable lesson:** when 4.31 reports a stuck instance inside a `convert`
+whose arguments are `?_` placeholders, adding type ascriptions *inside* the term
+often will not reach the metavariable. Lift each placeholder into a `have` with a
+fully written type. That both fixes the elaboration order and documents the proof.
 
 `inner_eq_doubly_stochastic_sum` in `HermitianMat/Inner.lean` now needs
 `maxHeartbeats 4000000` (was under the default 200000). Worth revisiting whether
@@ -65,3 +71,18 @@ the proof can be made cheaper rather than just given more budget.
 from the *previous* (4.30) upgrade — one sorry closed, two annotated with notes
 about 4.30's `ring_nf` change. It is outside PhysProof's import closure and was
 left exactly as found.
+
+## Remaining work — `ForMathlib/HermitianMat/Proj.lean:108`
+
+`simp +decide [Matrix.sum_apply, mul_comm]` reports "made no progress", with the
+4.31 note that the target is not type-correct at `instances` transparency
+(semireducible unfolding in a prior step). The printed goal is just
+`Matrix.sum_apply` followed by `mul_comm` under the sum.
+
+Doing those two steps explicitly does **not** work: the `rw` lands on a
+*different* goal than the one printed, which means the goal order after the
+preceding `convert … <;> simp` is not what it appears. **Next thing to try:**
+name the goals with `case … =>` rather than relying on positional tactics.
+
+Two other Proj.lean errors are fixed: `49` → `simpa … using!`; `155` →
+`convert … using 1 <;> first | rfl | simp [h_support] at *`.

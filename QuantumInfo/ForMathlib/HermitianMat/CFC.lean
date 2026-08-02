@@ -860,10 +860,11 @@ lemma dist_lt_of_continuous_spectrum {X : Type*} [TopologicalSpace X]
                 -- (likely the intermediate codomain). Next thing to try: restate as
                 -- an explicit `have hinner : ContinuousWithinAt (fun p : ℝ => ((x₀ : X), p))
                 -- (T : Set ℝ) _ := ...` with every implicit of `.comp` supplied by name.
-                convert this.comp ( show ContinuousWithinAt ( fun (p : ℝ) => ((x₀ : X), p) ) T ( ( A x₀ ).H.eigenvalues i ) from ?_ ) ?_ using 1 ;
-                generalize_proofs at *; (
-                exact ContinuousWithinAt.prodMk ( continuousWithinAt_const ) continuousWithinAt_id);
-                exact fun x hx => ⟨ hx₀, hx ⟩);
+                have hinner : ContinuousWithinAt (fun (p : ℝ) => ((x₀ : X), p)) T ((A x₀).H.eigenvalues i) :=
+                  ContinuousWithinAt.prodMk continuousWithinAt_const continuousWithinAt_id
+                have hmaps : Set.MapsTo (fun (p : ℝ) => ((x₀ : X), p)) T (S ×ˢ T) :=
+                  fun x hx => ⟨ hx₀, hx ⟩
+                convert this.comp hinner hmaps using 1 <;> rfl);
               · exact fun x hx => hx.2;
             · exact hA₁ x₀ hx₀ ((A x₀).H.eigenvalues_mem_spectrum_real i) )
           generalize_proofs at *; (
