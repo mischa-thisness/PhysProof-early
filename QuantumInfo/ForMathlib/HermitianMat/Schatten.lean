@@ -204,13 +204,19 @@ lemma HermitianMat.trace_young
   -- bare `⊢ Finset d` goal, which in turn wedged `AddCommMonoid ?m`). Do the
   -- commutation as a directed rewrite, per goal.
   simp [ ← Finset.mul_sum ];
-  -- TODO (Lean v4.31.0 upgrade): this bare positional `rw` is the SECOND of two
-  -- remaining errors in the fork. It now lands on an instance-equality goal
-  -- (`Real.instLE = Real.instPreorder.toLE ↔ …`) emitted by the preceding simp.
-  -- Tried and made things WORSE (3 errors instead of 2): `all_goals try rw`,
-  -- `all_goals first | rfl | rw`, `all_goals first | rw | rfl` -- each either
-  -- skips the rewrite where it is needed or closes a goal that needed it.
-  -- Next: identify the instance goal by name (`case …`) and `rfl` only that one.
+  -- NOTE (Lean v4.31.0 upgrade): the preceding `convert` now yields the goal
+  -- `Real.instLE = Real.instPreorder.toLE ↔ <statement>`. The instance side is
+  -- true by `rfl` (same instance, different path), so collapse the Iff first;
+  -- otherwise the positional `rw` below lands on the instance equation.
+  refine Iff.intro (fun _ => ?_) (fun _ => rfl)
+  -- TODO (Lean v4.31.0 upgrade): SECOND of two remaining errors in the fork.
+  -- With the Iff collapsed above, the goal here is the real statement
+  --   ⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖(Uᴴ * V) x i‖ ^ 2
+  -- and `Finset.sum_comm` cannot fire because the inner sum still sits under
+  -- a product. Inserting `simp only [Finset.mul_sum]` to distribute first
+  -- makes it WORSE (4 errors -- it breaks the `congr! 2` block below).
+  -- Next: try `conv` to target only the RHS, or drop `sum_comm` entirely and
+  -- match `inner_eq_doubly_stochastic_sum`'s ∑∑ form directly.
   rw [ Finset.sum_comm ];
   congr! 2;
   · refine Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => ?_

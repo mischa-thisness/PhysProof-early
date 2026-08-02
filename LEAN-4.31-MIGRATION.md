@@ -141,31 +141,45 @@ That is what `LogExp.lean`'s `add_posSemidef` site needed.
 ## Remaining work — `ForMathlib/HermitianMat/Schatten.lean` (2 errors)
 
 This is the **only** file in PhysProof's import closure that is not green.
+It started at 5 errors; three are fixed.
 
-**`Schatten.lean:34`** — `schattenNorm_hermitian_pow` is a chain of five
-consecutive `convert`s. `unfold HermitianMat.trace` fails because the goal
-contains `?e'_2.convert_2`, i.e. an earlier `convert` in the chain left a
-metavariable. Not yet attacked; the chain probably wants rewriting as explicit
-`have`s (same medicine as `LogExp`'s `add_posSemidef` site).
+### `Schatten.lean:34` — `schattenNorm_hermitian_pow` (not yet attacked)
 
-**`Schatten.lean:214`** — a positional `rw [Finset.sum_comm]` that now lands on
-an instance-equality goal (`Real.instLE = Real.instPreorder.toLE ↔ …`) emitted
-by the preceding `simp`. Note that the *first* half of this site is already
-fixed: the original `simp [← Finset.mul_sum, ← Finset.sum_comm]` rewrote
-`sum_comm` right-to-left, which left the second `Finset` undetermined — it
-surfaced as a bare `⊢ Finset d` goal and wedged `AddCommMonoid ?m` two lines
-later. Splitting that into `simp [← Finset.mul_sum]` then a directed
-`rw [Finset.sum_comm]` took the file from 5 errors to 2.
+A chain of **five consecutive `convert`s**, several with `congr_arg _ _`
+metavariable arguments. `unfold HermitianMat.trace` fails because an earlier
+link in the chain left `?e'_2.convert_2` in the goal. Probing `using N` depths
+does not help. This wants the same medicine as `LogExp`'s `add_posSemidef`
+site: take the chain apart into explicit `have`s with written-out types, so no
+step depends on `convert` guessing a metavariable. Budget for it properly —
+it needs the surrounding `cfc` / `mat_cfc` definitions actually read, not
+pattern-matched.
 
-Things tried on 214 that made it **worse** (3 errors instead of 2), recorded so
-they are not retried: `all_goals try rw [Finset.sum_comm]`;
-`all_goals first | rfl | rw [Finset.sum_comm]`;
-`all_goals first | rw [Finset.sum_comm] | rfl`. Each either skips the rewrite
-where it is needed or closes a goal that needed it. **Next:** identify the
-instance goal by name (`case … => rfl`) and leave the real goal to the rewrite.
+### `Schatten.lean:~212` — the `Finset.sum_comm` rewrite (half-fixed)
 
-**Caveat on a masking construct:** the `schattenNorm_trace_as_eigenvalue_sum`
-site around line 137 currently ends with `... <;> first | rfl | skip`. The
-`skip` is a no-op alternative; it is only safe because the enclosing block
-would report unsolved goals if it fired. Worth replacing with something
-positive before this is called done.
+**Fixed part**, worth keeping: the preceding `convert` produced the goal
+`Real.instLE = Real.instPreorder.toLE ↔ <statement>` — an `Iff` whose left side
+is an instance equation reached by a different path. `rw [iff_true_intro (rfl :
+…)]` does *not* work: the ascription normalises both sides, so the resulting
+rewrite pattern (`Real.instLE = Real.instLE`) no longer matches the goal.
+`refine Iff.intro (fun _ => ?_) (fun _ => rfl)` does work and leaves the real
+statement.
+
+**Remaining part:** with the `Iff` collapsed, `rw [Finset.sum_comm]` still
+cannot fire, because the inner sum sits under a product
+(`∑ x, λ x * ∑ i, μ i * ‖…‖ ^ 2`). Inserting `simp only [Finset.mul_sum]` to
+distribute first makes it **worse** (4 errors — it breaks the `congr! 2` block
+below). Next: use `conv` to target only the RHS, or drop `sum_comm` entirely
+and match `inner_eq_doubly_stochastic_sum`'s `∑∑` form directly.
+
+**Earlier win on this same site, for the record:** the original
+`simp [← Finset.mul_sum, ← Finset.sum_comm]` rewrote `sum_comm` right-to-left,
+leaving the second `Finset` undetermined — it surfaced as a bare `⊢ Finset d`
+goal and wedged `AddCommMonoid ?m` two lines later. Splitting that into
+`simp [← Finset.mul_sum]` plus a directed `rw` fixed three errors at once.
+
+### Cleanup owed
+
+The `schattenNorm_trace_as_eigenvalue_sum` site (~line 137) currently ends
+`… <;> first | rfl | skip`. The `skip` is a masking no-op; it is only safe
+because the enclosing block would report unsolved goals if it fired. Replace it
+with something positive before this file is called done.
