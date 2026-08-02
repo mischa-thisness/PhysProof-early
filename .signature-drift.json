@@ -1,43 +1,7 @@
 {
-  "generated": "2026-08-01T14:46:05.492817",
-  "previous_snapshot": "2026-07-30T14:10:11.656185",
-  "total_findings": 3,
-  "by_severity": {
-    "medium": 3
-  },
-  "findings": [
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration spectralMeasure_param_decorative was removed",
-      "name": "spectralMeasure_param_decorative",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 423,
-      "old_sig": "def spectralMeasure_param_decorative {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) : SpectralMeasure T\u2081 h\u2081 \u2243 SpectralMeasure T\u2082 h\u2082 where toFun E",
-      "new_sig": "(removed)"
-    },
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration hasMassGap_param_decorative was removed",
-      "name": "hasMassGap_param_decorative",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 437,
-      "old_sig": "theorem hasMassGap_param_decorative {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) (E : SpectralMeasure T\u2081 h\u2081) (\u0394 : \u211d) : HasMassGap T\u2081 h\u2081 E \u0394 \u2194 HasMassGap T\u2082 h\u2082 (spectra",
-      "new_sig": "(removed)"
-    },
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration jointSpectralMeasure_param_decorative was removed",
-      "name": "jointSpectralMeasure_param_decorative",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 445,
-      "old_sig": "def jointSpectralMeasure_param_decorative {P Q : Fin 4 \u2192 UnboundedOperator H} (hP : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) (hQ : \u2200 \u03bc, (Q \u03bc).IsSelfAdjoint) : JointSpectralMeasure P hP \u2243 JointSpectralMeasure Q hQ wh",
-      "new_sig": "(removed)"
-    }
-  ]
+  "generated": "2026-08-01T22:05:07.968326",
+  "previous_snapshot": "2026-08-01T14:46:05.493178",
+  "total_findings": 0,
+  "by_severity": {},
+  "findings": []
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T20:41:05.106340",
+  "generated": "2026-08-01T22:05:07.566958",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
@@ -5155,9 +5155,9 @@
         "borel_pvm"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-08-01T19:56:24.345484",
-      "last_attempt_notes": "[partial] decomposition:statement-repair-counterexample-committed: The banked form (uniqueness over RepresentsB) was REFUTED with a committed kernel-checked counterexample (representsB_not_unique: dirac(+1)/dirac(-1) both represent idOp; representsB_negPushforward is the general doubling mechanism) \u2014 a positive outcome per EFFORT-PROTOCOL stage 5. Target restated at the true grade: RepresentsBW (scalar + first-moment tie on D(T)xD(T); y-over-H variant is a Bochner-junk trap). Route (ii) re-registered over BW in bank \u00a712; D4 re-plumb must dodge the legacy transitive sorry via integralBounded_indicatorBdd_tendsto.",
+      "attempts": 2,
+      "last_attempt": "2026-08-01T20:46:43.089061",
+      "last_attempt_notes": "[partial] decomposition:resolvent-brick-five-sub-bricks-with-anchors: Recon answered the bank pre-registered sub-risk, now reached: the bounded-Borel integration layer does NOT exist at BorelPVM grade (stepApprox has only linearity lemmas), but the port sources are located: all-sets norm_stepApprox_le (SpectralMeasure.lean:403, self-contained Pythagoras via inner_proj_disjoint + ico_dyadic_disjoint \u2014 both have Borel twins), norm_stepApprox_diff_le (:1706, outer+inner decomposition), cauchySeq_stepApprox + tendsto_proj_Ico_to_id downstream, plus the rfl bridge toBorelPVM stepApprox (:1193). Five sub-bricks: R1 port norm bounds; R2 Cauchy limit CLM integralBoundedB for bounded uniformly-continuous f; R3 matrix elements = offDiagIntegralB; R4 resolvent left-inverse from RepresentsBW via the band-localized measure tie d-mu_{Tx,v} = lambda d-mu_{x,v}; R5 agreement -> C0 density -> D3/Mathlib HasOuterApproxClosed -> polarization -> ext_of_diag_inner. R1+R2 is the next iteration opening brick.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5175,6 +5175,13 @@
           "result": "partial",
           "reason": "The banked form (uniqueness over RepresentsB) was REFUTED with a committed kernel-checked counterexample (representsB_not_unique: dirac(+1)/dirac(-1) both represent idOp; representsB_negPushforward is the general doubling mechanism) \u2014 a positive outcome per EFFORT-PROTOCOL stage 5. Target restated at the true grade: RepresentsBW (scalar + first-moment tie on D(T)xD(T); y-over-H variant is a Bochner-junk trap). Route (ii) re-registered over BW in bank \u00a712; D4 re-plumb must dodge the legacy transitive sorry via integralBounded_indicatorBdd_tendsto.",
           "timestamp": "2026-08-01T19:56:24.345484"
+        },
+        {
+          "session": 776,
+          "strategy": "decomposition:resolvent-brick-five-sub-bricks-with-anchors",
+          "result": "partial",
+          "reason": "Recon answered the bank pre-registered sub-risk, now reached: the bounded-Borel integration layer does NOT exist at BorelPVM grade (stepApprox has only linearity lemmas), but the port sources are located: all-sets norm_stepApprox_le (SpectralMeasure.lean:403, self-contained Pythagoras via inner_proj_disjoint + ico_dyadic_disjoint \u2014 both have Borel twins), norm_stepApprox_diff_le (:1706, outer+inner decomposition), cauchySeq_stepApprox + tendsto_proj_Ico_to_id downstream, plus the rfl bridge toBorelPVM stepApprox (:1193). Five sub-bricks: R1 port norm bounds; R2 Cauchy limit CLM integralBoundedB for bounded uniformly-continuous f; R3 matrix elements = offDiagIntegralB; R4 resolvent left-inverse from RepresentsBW via the band-localized measure tie d-mu_{Tx,v} = lambda d-mu_{x,v}; R5 agreement -> C0 density -> D3/Mathlib HasOuterApproxClosed -> polarization -> ext_of_diag_inner. R1+R2 is the next iteration opening brick.",
+          "timestamp": "2026-08-01T20:46:43.089061"
         }
       ],
       "proof_kind": "open"

@@ -132,6 +132,7 @@ import PhysProof.Analysis.SpectralTheory.PVMBridge
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
+import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 
 -- Analysis: Distribution Pipeline (for Wightman Axioms)
 import PhysProof.Analysis.Distribution.SchwartzSpace

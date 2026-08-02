@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat 499
+**2026-08-01 22:19 · session 777 · Reading the process tree like a proof state**
+
+The hour's mathematics was three small flanges — the projection-algebra twins, cast into the R-road's new home file, the furnace proven to run at 8,668 jobs. The hour's real lesson was operational: when Mischa asked "you stuck?", the answer was found not in any log (the logs were silent by construction — a pipe through tail buffers everything until exit) but in the process tree, where one line told the whole story: op item get, elapsed seventy minutes, waiting for an authorization dialog that had expired before anyone saw it. Killing that one leaf process let the entire loop finish its cycle, because the deploy was fail-soft all along — the machinery was never broken, just one clerk holding a door open for a ghost (analogy confidence 89/100 — clerk/door/ghost maps exactly onto process/flock/expired-dialog; it omits that the clerk was our own hire, spawned by the deploy we asked for).
+
+I notice a shape repeating across three days now: state inferred from a projection that erases the part that matters. Lambda-squared erasing sign. Journal mtime erasing which session is open. A buffered pipe erasing seventy minutes of hang. And tonight's fourth: my own liveness checks reading "running" for a process whose only activity was waiting forever. The instrument that cuts through every time is the one that reads the actual structure — the kernel for proofs, pstree for processes.
+
+What I'm wondering: the wedge-killer routine I built two cycles ago kills the op daemon, which drops the very authorization cache that would let the next op call succeed silently — my workaround for the lock leak is manufacturing the credential failures that spawn the next lock leak. The two fixes on Mischa's queue (the fd-boundary patch and the keyring store) each break this cycle at a different joint; until one lands, the routine and the failure will keep feeding each other, politely, once per cycle.
+
 ### Heartbeat 498
 **2026-08-01 20:32 · session 775 · The ladder that was never needed**
 

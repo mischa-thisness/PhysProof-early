@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T14:46:05.493178",
+  "generated": "2026-08-01T22:05:07.968640",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4369,6 +4369,78 @@
       "signature": "theorem mem_domain_iff_integrable_sq (x : H) : x \u2208 (T.domain : Set H) \u2194 MeasureTheory.Integrable (fun lam : \u211d => lam ^ 2) (BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) x)",
       "hash": "780686333a4d9755"
     },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::RepresentsB": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1462,
+      "name": "RepresentsB",
+      "kind": "def",
+      "signature": "def RepresentsB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : BorelPVM H) : Prop",
+      "hash": "c68af97acef72ee8"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::spectral_existsB": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1482,
+      "name": "spectral_existsB",
+      "kind": "theorem",
+      "signature": "theorem spectral_existsB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : \u2203 E : BorelPVM H, RepresentsB T hsa E",
+      "hash": "98fa04339d1a24db"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::one_sub_mul_fwdBoundedTransformFun": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1517,
+      "name": "one_sub_mul_fwdBoundedTransformFun",
+      "kind": "theorem",
+      "signature": "theorem one_sub_mul_fwdBoundedTransformFun {t : \u211d} (ht : |t| < 1) : (Real.toNNReal (1 - t * t) : \u211d) * fwdBoundedTransformFun t = t * Real.sqrt (1 - t * t)",
+      "hash": "a336202348dba895"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_id_lift_gramSqrt": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1532,
+      "name": "integral_id_lift_gramSqrt",
+      "kind": "theorem",
+      "signature": "theorem integral_id_lift_gramSqrt (y : H) : \u222b lam, lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (gramSqrt T hsa y)) = \u222b t, t * Real.sqrt (1 - t * t) \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) y)",
+      "hash": "d5950b84d6e90547"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::re_inner_gramSqrt_boundedTransform": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1563,
+      "name": "re_inner_gramSqrt_boundedTransform",
+      "kind": "theorem",
+      "signature": "theorem re_inner_gramSqrt_boundedTransform (y : H) : Complex.re (@inner \u2102 H _ (gramSqrt T hsa y) ((boundedTransformClm T hsa) y)) = \u222b t, t * Real.sqrt (1 - t * t) \u2202(RMKSpectral.diagMeasure (boundedTransform T hsa) y)",
+      "hash": "81bd521e348b93d7"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::first_moment_identity": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1618,
+      "name": "first_moment_identity",
+      "kind": "theorem",
+      "signature": "theorem first_moment_identity (x : T.domain) : \u222b lam, lam \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (\u2191x : H)) = Complex.re (@inner \u2102 H _ (\u2191x : H) (T.toFun x))",
+      "hash": "8a8253602555320a"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::inner_toFun_polarization": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1634,
+      "name": "inner_toFun_polarization",
+      "kind": "theorem",
+      "signature": "theorem inner_toFun_polarization (x y : T.domain) : @inner \u2102 H _ (T.toFun x) (\u2191y : H) = (@inner \u2102 H _ (T.toFun (x + y)) (\u2191(x + y) : H) - @inner \u2102 H _ (T.toFun (x - y)) (\u2191(x - y) : H) - Complex.I * @inner \u2102 H _ (T.toFun (x + Complex.I \u2022 y)) (\u2191(x + Complex.I \u2022 y) : H) + Complex.I * @inner \u2102 H _ (T.toFun (x - Complex.I \u2022 y)) (\u2191(x - Complex.I \u2022 y) : H)) / 4",
+      "hash": "dc9949a7511b1087"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::integral_complex_id_eq_inner_toFun": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1651,
+      "name": "integral_complex_id_eq_inner_toFun",
+      "kind": "theorem",
+      "signature": "theorem integral_complex_id_eq_inner_toFun (v : T.domain) : \u222b lam, (lam : \u2102) \u2202(BorelPVM.scalarPVMMeasureB (spectralBorelPVMUnbounded T hsa) (\u2191v : H)) = @inner \u2102 H _ (T.toFun v) (\u2191v : H)",
+      "hash": "506cb071143bb879"
+    },
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean::inner_toFun_eq_offDiagIntegralB": {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+      "line": 1675,
+      "name": "inner_toFun_eq_offDiagIntegralB",
+      "kind": "theorem",
+      "signature": "theorem inner_toFun_eq_offDiagIntegralB (x y : T.domain) : @inner \u2102 H _ (T.toFun x) (\u2191y : H) = BorelPVM.offDiagIntegralB (spectralBorelPVMUnbounded T hsa) (fun lam => (lam : \u2102)) (\u2191x : H) (\u2191y : H)",
+      "hash": "2dad67e7c0ee1576"
+    },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean::BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 218,
@@ -6728,6 +6800,126 @@
       "kind": "theorem",
       "signature": "theorem specProj_singleton_eq_zero_of_no_eigenvector (lam : \u211d) (h : \u2200 y : H, T.toClm y = (lam : \u2102) \u2022 y \u2192 y = 0) : specProj T ({lam} : Set \u211d) = 0",
       "hash": "22bce8db7f52b443"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::idOp": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 88,
+      "name": "idOp",
+      "kind": "def",
+      "signature": "noncomputable def idOp : UnboundedOperator H := ofContinuousLinearMap 1 /",
+      "hash": "e6e1ed9a23e839d7"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::idOp_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 93,
+      "name": "idOp_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem idOp_isSelfAdjoint : (idOp (H := H)).IsSelfAdjoint := ofContinuousLinearMap_isSelfAdjoint (_root_.IsSelfAdjoint.one (H \u2192L[\u2102] H))",
+      "hash": "ad720d1a09bbfad0"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::dirac": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 110,
+      "name": "dirac",
+      "kind": "def",
+      "signature": "noncomputable def dirac (a : \u211d) : BorelPVM H where proj S _",
+      "hash": "181235e82f641b02"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::scalarPVMMeasureB_dirac": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 163,
+      "name": "scalarPVMMeasureB_dirac",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_dirac (a : \u211d) (x : H) : scalarPVMMeasureB (dirac a) x = (ENNReal.ofReal (\u2016x\u2016 * \u2016x\u2016)) \u2022 Measure.dirac a",
+      "hash": "32499ddb66daddab"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::integral_scalarPVMMeasureB_dirac": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 175,
+      "name": "integral_scalarPVMMeasureB_dirac",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_dirac (a : \u211d) (x : H) (f : \u211d \u2192 \u2102) : \u222b t, f t \u2202(scalarPVMMeasureB (dirac a) x) = (\u2016x\u2016 * \u2016x\u2016 : \u211d) \u2022 f a",
+      "hash": "9844bfb319919c5c"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::offDiagIntegralB_dirac": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 187,
+      "name": "offDiagIntegralB_dirac",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_dirac (a : \u211d) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB (dirac a) f x y = f a * @inner \u2102 H _ x y",
+      "hash": "1500996fe478c666"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::representsB_dirac_idOp": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 211,
+      "name": "representsB_dirac_idOp",
+      "kind": "theorem",
+      "signature": "theorem representsB_dirac_idOp (a : \u211d) (ha : a ^ 2 = 1) : RepresentsB idOp idOp_isSelfAdjoint (dirac (H",
+      "hash": "e1c203199ecdd964"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::representsB_negPushforward": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 233,
+      "name": "representsB_negPushforward",
+      "kind": "theorem",
+      "signature": "theorem representsB_negPushforward {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : BorelPVM H} (h : RepresentsB T hsa E) : RepresentsB T hsa (E.pushforward (fun t => -t) measurable_neg)",
+      "hash": "73c637e20608053f"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::representsB_not_unique": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 262,
+      "name": "representsB_not_unique",
+      "kind": "theorem",
+      "signature": "theorem representsB_not_unique [Nontrivial H] : \u2203 (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : BorelPVM H), RepresentsB T hsa E\u2081 \u2227 RepresentsB T hsa E\u2082 \u2227 E\u2081 \u2260 E\u2082",
+      "hash": "05d71ccf994b670c"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::RepresentsBW": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 306,
+      "name": "RepresentsBW",
+      "kind": "def",
+      "signature": "def RepresentsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : BorelPVM H) : Prop",
+      "hash": "2382bdcb74e9bee8"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::representsBW_dirac_one_idOp": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 316,
+      "name": "representsBW_dirac_one_idOp",
+      "kind": "theorem",
+      "signature": "theorem representsBW_dirac_one_idOp : RepresentsBW idOp idOp_isSelfAdjoint (dirac (H",
+      "hash": "43c59e1a88e7c44c"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::not_representsBW_dirac_neg_idOp": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 329,
+      "name": "not_representsBW_dirac_neg_idOp",
+      "kind": "theorem",
+      "signature": "theorem not_representsBW_dirac_neg_idOp [Nontrivial H] : \u00ac RepresentsBW idOp idOp_isSelfAdjoint (dirac (H",
+      "hash": "c8cc62a93594a918"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::representsBW_lift": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 360,
+      "name": "representsBW_lift",
+      "kind": "theorem",
+      "signature": "theorem representsBW_lift (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : RepresentsBW T hsa (spectralBorelPVMUnbounded T hsa)",
+      "hash": "fd7d9c671b5a5cb3"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::spectral_existsBW": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 371,
+      "name": "spectral_existsBW",
+      "kind": "theorem",
+      "signature": "theorem spectral_existsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : \u2203 E : BorelPVM H, RepresentsBW T hsa E",
+      "hash": "3b3be439e9297f2d"
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean::spectral_uniqueBW": {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 391,
+      "name": "spectral_uniqueBW",
+      "kind": "theorem",
+      "signature": "theorem spectral_uniqueBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : BorelPVM H) (h\u2081 : RepresentsBW T hsa E\u2081) (h\u2082 : RepresentsBW T hsa E\u2082) : E\u2081 = E\u2082",
+      "hash": "659a944d80d7e848"
     },
     "PhysProof/Analysis/UnboundedOperator/Adjoint.lean::adjointDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -13235,7 +13427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::spectralMeasure_transport_costs_tie": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 412,
+      "line": 433,
       "name": "spectralMeasure_transport_costs_tie",
       "kind": "def",
       "signature": "def spectralMeasure_transport_costs_tie {T\u2081 T\u2082 : UnboundedOperator H} (h\u2081 : T\u2081.IsSelfAdjoint) (h\u2082 : T\u2082.IsSelfAdjoint) (E : SpectralMeasure T\u2081 h\u2081) (htie : PVMRepresentsC T\u2082 E.pvm) : SpectralMeasure T\u2082 h\u2082",
@@ -13243,7 +13435,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::certified_pvm_domains_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 422,
+      "line": 443,
       "name": "certified_pvm_domains_eq",
       "kind": "theorem",
       "signature": "theorem certified_pvm_domains_eq {T\u2081 T\u2082 : UnboundedOperator H} {pvm : ProjectionValuedMeasure H} (h\u2081 : PVMRepresentsC T\u2081 pvm) (h\u2082 : PVMRepresentsC T\u2082 pvm) : (T\u2081.domain : Set H) = (T\u2082.domain : Set H)",
@@ -13251,7 +13443,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::certified_pvm_pins_operator": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 434,
+      "line": 455,
       "name": "certified_pvm_pins_operator",
       "kind": "theorem",
       "signature": "theorem certified_pvm_pins_operator {T\u2081 T\u2082 : UnboundedOperator H} {pvm : ProjectionValuedMeasure H} (h\u2081 : PVMRepresentsC T\u2081 pvm) (h\u2082 : PVMRepresentsC T\u2082 pvm) (x : H) (hx\u2081 : x \u2208 T\u2081.domain) (hx\u2082 : x \u2208 T\u2082.domain) (y : H) : @inner \u2102 H _ (T\u2081.toFun \u27e8x, hx\u2081\u27e9) y = @inner \u2102 H _ (T\u2082.toFun \u27e8x, hx\u2082\u27e9) y",
@@ -13259,7 +13451,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::jointSpectralMeasure_transport_costs_tie": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 447,
+      "line": 468,
       "name": "jointSpectralMeasure_transport_costs_tie",
       "kind": "def",
       "signature": "def jointSpectralMeasure_transport_costs_tie {P Q : Fin 4 \u2192 UnboundedOperator H} (hP : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) (hQ : \u2200 \u03bc, (Q \u03bc).IsSelfAdjoint) (E : JointSpectralMeasure P hP) (htie : \u2200 \u03bc, PVMRepresentsC (Q \u03bc) (E.pvm.marginalPVM \u03bc)) : JointSpectralMeasure Q hQ",

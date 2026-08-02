@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T14:46:06.828615",
+  "generated": "2026-08-01T22:05:09.124269",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 355,
+    "files_audited": 356,
     "files_with_findings": 8,
-    "files_clean": 347,
+    "files_clean": 348,
     "integrity_avg": 96
   },
   "findings": [
@@ -323,6 +323,15 @@
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
       "id": "rmk_spectral_construction",
       "label": "Bounded spectral PVM via Riesz\u2013Markov (Stage 1)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "id": "spectral_measure_uniqueness",
+      "label": "Spectral Measure Uniqueness",
       "phase": 1,
       "integrity": 100,
       "findings": 0,
