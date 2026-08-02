@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 784 mobile: smooth glue versus the corner at a seam">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 260, 18, "Session 784")
+  (360, 40, 70, 11, "PROVED")
+  (24, 66, 400, 14, "the bracket fits, the")
+  (24, 84, 340, 14, "drawing was wrong")
+  (24, 122, 420, 14, "a corner is not a statement bug")
+  (24, 140, 400, 14, "you can restate away")
+  (40, 196, 320, 13, "fields agree: they glue")
+  (250, 306, 40, 12, "t*")
+  (40, 340, 320, 12, "one solution on all of [0,1]")
+  (40, 416, 340, 13, "fields differ: a CORNER")
+  (250, 526, 40, 12, "t*")
+  (40, 560, 380, 12, "no two-sided derivative for ANY")
+  (40, 580, 200, 12, "candidate value")
+  (24, 636, 420, 13, "the fix is a hypothesis, never a")
+  (24, 656, 260, 13, "weaker conclusion")
+  (24, 706, 420, 13, "hasDerivWithinAt_Icc_glue - kernel")
+  (24, 730, 400, 12, "ninth catch, first found by an agent")
+  (24, 790, 400, 11, "session 784 - Layer-7 Stage 1 - 2026-08-02")
+-->
+  <rect width="460" height="820" fill="#0b0e14"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#dbe6f2">Session 784</text>
+  <rect x="352" y="26" width="84" height="20" rx="10" fill="none" stroke="#7ee08a"/>
+  <text x="360" y="40" font-size="11" fill="#7ee08a">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#c7d3e0">the bracket fits, the</text>
+  <text x="24" y="84" font-size="14" fill="#c7d3e0">drawing was wrong</text>
+
+  <text x="24" y="122" font-size="14" fill="#e8d97e">a corner is not a statement bug</text>
+  <text x="24" y="140" font-size="14" fill="#e8d97e">you can restate away</text>
+
+  <!-- smooth glue -->
+  <rect x="16" y="172" width="428" height="190" rx="10" fill="#101623" stroke="#7ee08a"/>
+  <text x="40" y="196" font-size="13" fill="#7ee08a">fields agree: they glue</text>
+  <line x1="40" y1="300" x2="420" y2="300" stroke="#3a4a5c" stroke-width="1.5"/>
+  <line x1="230" y1="220" x2="230" y2="310" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 52 286 Q 140 276 230 246" stroke="#7ea8ff" stroke-width="3" fill="none"/>
+  <path d="M 230 246 Q 320 216 410 210" stroke="#e8d97e" stroke-width="3" fill="none"/>
+  <circle cx="230" cy="246" r="5" fill="#7ee08a"/>
+  <text x="250" y="306" font-size="12" fill="#8aa0b4">t*</text>
+  <text x="40" y="340" font-size="12" fill="#c7d3e0">one solution on all of [0,1]</text>
+
+  <!-- the corner -->
+  <rect x="16" y="392" width="428" height="212" rx="10" fill="#101623" stroke="#e0637e"/>
+  <text x="40" y="416" font-size="13" fill="#e0637e">fields differ: a CORNER</text>
+  <line x1="40" y1="520" x2="420" y2="520" stroke="#3a4a5c" stroke-width="1.5"/>
+  <line x1="230" y1="440" x2="230" y2="530" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 52 506 Q 140 496 230 442" stroke="#7ea8ff" stroke-width="3" fill="none"/>
+  <path d="M 230 442 Q 320 500 410 508" stroke="#ffb07e" stroke-width="3" fill="none"/>
+  <circle cx="230" cy="442" r="7" fill="none" stroke="#e0637e" stroke-width="2.5"/>
+  <line x1="220" y1="430" x2="240" y2="454" stroke="#e0637e" stroke-width="2"/>
+  <line x1="240" y1="430" x2="220" y2="454" stroke="#e0637e" stroke-width="2"/>
+  <text x="250" y="526" font-size="12" fill="#8aa0b4">t*</text>
+  <text x="40" y="560" font-size="12" fill="#e0637e">no two-sided derivative for ANY</text>
+  <text x="40" y="580" font-size="12" fill="#e0637e">candidate value</text>
+
+  <text x="24" y="636" font-size="13" fill="#e8d97e">the fix is a hypothesis, never a</text>
+  <text x="24" y="656" font-size="13" fill="#e8d97e">weaker conclusion</text>
+
+  <text x="24" y="706" font-size="13" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean" data-lean-line="684">hasDerivWithinAt_Icc_glue ↗ kernel</text>
+  <text x="24" y="730" font-size="12" fill="#c7d3e0">ninth catch, first found by an agent</text>
+
+  <text x="24" y="790" font-size="11" font-style="italic" fill="#5c6b7c">session 784 · Layer-7 Stage 1 · 2026-08-02</text>
+</svg>

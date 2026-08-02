@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 784: two solution arcs glue smoothly when the fields agree at the seam, and form a corner when they do not">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 26, 400, 15, "Session 784 - the bracket fits, the drawing was wrong")
+  (30, 43, 610, 10, "Layer-7 Stage 1: interval gluing lands pure-kernel - and the banked corollary needed a hypothesis it lacked")
+  (756, 24, 60, 10, "PROVED")
+  (52, 78, 210, 11, "fields agree at the seam: glue")
+  (250, 176, 40, 10, "t*")
+  (60, 200, 260, 10, "one solution on all of [0,1]")
+  (486, 78, 220, 11, "fields differ: a genuine CORNER")
+  (688, 176, 40, 10, "t*")
+  (492, 200, 300, 10, "no two-sided derivative for ANY value")
+  (492, 216, 240, 9, "no restatement recovers it")
+  (30, 240, 660, 11, "a corner is not a statement bug you can restate away - the fix is a hypothesis, never a weaker conclusion")
+  (30, 258, 420, 11, "hasDerivWithinAt_Icc_glue - HorizontalLiftPicard.lean")
+  (30, 274, 520, 10, "ninth statement-class catch, first found by an agent - Wilson line free")
+  (30, 296, 330, 9, "session 784 - Layer-7 Stage 1 - 2026-08-02")
+-->
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <text x="30" y="26" font-size="15" font-style="italic" fill="#dbe6f2">Session 784 · the bracket fits, the drawing was wrong</text>
+  <text x="30" y="43" font-size="10" fill="#8aa0b4">Layer-7 Stage 1: interval gluing lands pure-kernel — and the banked corollary needed a hypothesis it lacked</text>
+
+  <rect x="746" y="12" width="72" height="18" rx="9" fill="none" stroke="#7ee08a" stroke-width="1"/>
+  <text x="756" y="24" font-size="10" fill="#7ee08a">PROVED</text>
+
+  <!-- LEFT: smooth glue -->
+  <rect x="38" y="60" width="380" height="150" rx="8" fill="#101623" stroke="#7ee08a"/>
+  <text x="52" y="78" font-size="11" fill="#7ee08a">fields agree at the seam: glue</text>
+  <line x1="60" y1="170" x2="400" y2="170" stroke="#3a4a5c" stroke-width="1.2"/>
+  <line x1="230" y1="100" x2="230" y2="178" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 70 158 Q 150 150 230 126" stroke="#7ea8ff" stroke-width="2.5" fill="none"/>
+  <path d="M 230 126 Q 310 102 392 96" stroke="#e8d97e" stroke-width="2.5" fill="none"/>
+  <circle cx="230" cy="126" r="4" fill="#7ee08a"/>
+  <text x="250" y="176" font-size="10" fill="#8aa0b4">t*</text>
+  <text x="60" y="200" font-size="10" fill="#c7d3e0">one solution on all of [0,1]</text>
+
+  <!-- RIGHT: the corner -->
+  <rect x="472" y="60" width="396" height="166" rx="8" fill="#101623" stroke="#e0637e"/>
+  <text x="486" y="78" font-size="11" fill="#e0637e">fields differ: a genuine CORNER</text>
+  <line x1="492" y1="170" x2="850" y2="170" stroke="#3a4a5c" stroke-width="1.2"/>
+  <line x1="668" y1="100" x2="668" y2="178" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 500 158 Q 580 150 668 122" stroke="#7ea8ff" stroke-width="2.5" fill="none"/>
+  <path d="M 668 122 Q 740 148 830 154" stroke="#ffb07e" stroke-width="2.5" fill="none"/>
+  <circle cx="668" cy="122" r="5" fill="none" stroke="#e0637e" stroke-width="2"/>
+  <line x1="660" y1="112" x2="676" y2="132" stroke="#e0637e" stroke-width="1.5"/>
+  <line x1="676" y1="112" x2="660" y2="132" stroke="#e0637e" stroke-width="1.5"/>
+  <text x="688" y="176" font-size="10" fill="#8aa0b4">t*</text>
+  <text x="492" y="200" font-size="10" fill="#e0637e">no two-sided derivative for ANY value</text>
+  <text x="492" y="216" font-size="9" fill="#8aa0b4">no restatement recovers it</text>
+
+  <!-- Principle caption -->
+  <text x="30" y="240" font-size="11" fill="#e8d97e">a corner is not a statement bug you can restate away — the fix is a hypothesis, never a weaker conclusion</text>
+
+  <!-- Metrics -->
+  <text x="30" y="258" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean" data-lean-line="684">hasDerivWithinAt_Icc_glue · HorizontalLiftPicard.lean ↗</text>
+  <text x="30" y="274" font-size="10" fill="#8aa0b4">ninth statement-class catch, first found by an agent · Wilson line free</text>
+
+  <text x="30" y="296" font-size="9" font-style="italic" fill="#5c6b7c">session 784 · Layer-7 Stage 1 · 2026-08-02</text>
+</svg>
