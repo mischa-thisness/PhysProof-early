@@ -768,6 +768,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-02-005",
+      "created_at": "2026-08-02T15:33:35Z",
+      "expires_at": "2026-09-01T15:33:35Z",
+      "session": 784,
+      "level": 2,
+      "title": "sorry-db integrity: sorry-scan.sh standalone erases proof_kind from ~25 permanent records; the pre-commit guard's advice invites committing the erasure",
+      "rationale": "Observed and reverted during the s784 Layer-7 Stage-1 worktree shift. Mechanism: scripts/sorry-scan.sh regenerates .sorry-db WITHOUT the proof_kind field (classify-proof-kind.py is a separate lifecycle step run by make end); the sorry-db-guard pre-commit hook, when it detects a stale DB, prints 'git add .sorry-db' as the fix \u2014 so an agent or a human following that advice commits a DB with ~25 permanent-admission records stripped of their proof_kind marker. That field feeds .proof-kind-summary.json -> /api/intelligence -> the dashboard proof-kind modal and the honest-count framework's five-bucket display; erasing it silently degrades the project's primary honesty surface. The agent caught it, reverted, and reported (worktree commits 03aa12795 then ee576a28d). LIVE DB VERIFIED INTACT at s784 (26/26 permanent records carry proof_kind) because make end always runs the classifier \u2014 this is a latent trap, not a current corruption. Proposed fixes (either or both): (a) sorry-scan.sh PRESERVES existing proof_kind values for records it does not reclassify (merge rather than overwrite); (b) the guard's advice text changes from 'git add .sorry-db' to 'run make end (or python3 scripts/classify-proof-kind.py) before staging .sorry-db'. Level 2: a lifecycle-script fix touching the honest-count apparatus.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

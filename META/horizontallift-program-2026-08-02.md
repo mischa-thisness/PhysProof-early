@@ -163,6 +163,66 @@ non-abelian holonomy-group structure theory; Maxwell/lattice consumers
 (none exist yet — F1); unilateral closure or deletion of the :1497
 marker (level-2 proposal; Mischa decides).
 
+## 5b. STAGE 1 LANDED (s784) — and the corollary was false as banked
+
+Fifth worktree shift, first on Opus 5 (the model boundary crossed
+mid-program; the delegation economy held — see §5c). +367 LOC on
+`HorizontalLiftPicard.lean` (647 → 1011), zero walls, zero sorries, all
+`{propext, Classical.choice, Quot.sound}`:
+
+- `hasDerivWithinAt_Icc_glue` — **stronger than banked**: state-dependent
+  field `f : ℝ → E → E`, not the sketch's `F : ℝ → E`.
+- `hasDerivWithinAt_Icc_vacuous_of_gt`/`_of_lt` — the ⊥-filter escape,
+  closed by the DIRECT Mathlib lemma `HasFDerivWithinAt.of_notMem_closure`
+  (`FDeriv/Basic.lean:368`, applies by defeq) instead of the sketched
+  `mem_closure_iff_nhdsWithin_neBot` filter surgery.
+- `abelianLift_shiftedFTC_hasDerivWithinAt` (free base point + offset —
+  the freedom the second chart consumes),
+  `abelianHorizontalLift_concat` (gluing form),
+  `abelianHorizontalLift_concat_exists` (unconditional existence) with a
+  **fourth conjunct the bank did not price: the concatenated Wilson line**
+  `g 1 = g₀ + hol₁(0,t*) + hol₂(t*,1)`.
+
+**STATEMENT FINDING — the ninth consecutive, and the first found by an
+agent rather than the orchestrator.** The banked two-chart corollary is
+**not provable as sketched**: without `D₁.liftField t* = D₂.liftField t*`
+the splice has a genuine CORNER at the seam, where no two-sided
+within-`[0,1]` derivative exists for *any* value — no restatement
+recovers it. The hypothesis is now explicit with an in-module note on why
+it cannot be dropped. Nothing is lost: it is automatic in the case
+Stage 3 actually consumes (subdividing ONE field), and the bank's named
+fallback (shared-field corollary) is derived from the general form as
+GLUE PROBE 1.
+
+**Pricing:** (ii) 120-220 → actual 367, ≈1.7× over. The overshoot is
+entirely docstrings + probes; the six proof bodies total ~85 lines, i.e.
+**under** the low end. Same diagnosis as every stage of the spectral
+program, refined: the ARGUMENT is cheap, the NAMING and the PROSE are the
+size — and this time the prose is load-bearing (it carries the corner
+finding).
+
+## 5c. The model boundary (recorded for the meta-record)
+
+The Fable-5 credit exhaustion killed the first Stage-1 shift before its
+first commit (worktree auto-cleaned, main tree untouched, recovery ≈30 s
+— memory `agent_death_is_cheap_when_committed`). The re-dispatch ran on
+Opus 5 against the same spec. Outcome: PASS, zero walls, one route
+improvement (the direct vacuity lemma), one statement finding, one
+unpriced bonus theorem — the same shape the four Fable shifts produced.
+**Heartbeat 505 pre-registered the question** (is the delegation economy
+a property of the METHOD or of the model?); on this one data point the
+answer is METHOD.
+
+## 5d. Process finding — `.sorry-db` `proof_kind` erasure (integrity)
+
+The shift observed and reverted a real hazard: running
+`scripts/sorry-scan.sh` STANDALONE drops `"proof_kind"` from ~25 records
+(the classifier that sets it is a separate lifecycle step), and the
+pre-commit guard's advice text ("`git add .sorry-db`") therefore invites
+a commit that silently erases permanent-admission markers. Live DB
+verified intact at s784 (26/26 permanent records carry `proof_kind` —
+`make end` runs the classifier). Filed as **prop-2026-08-02-005**.
+
 ## 6. First dispatch (784)
 
 Stage 1 (the banked glue brick) — execution-ready, worktree shift, the
