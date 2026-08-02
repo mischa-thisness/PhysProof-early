@@ -11,6 +11,16 @@
         "spectral_uniqueBW"
       ]
     },
+    "r2-cauchy-integralboundedb-landed": {
+      "total": 1,
+      "success": 0,
+      "partial": 1,
+      "fail": 0,
+      "success_rate": 0.0,
+      "targets_seen": [
+        "spectral_uniqueBW"
+      ]
+    },
     "diagonal-calculus-tie-worktree": {
       "total": 1,
       "success": 1,
@@ -23,6 +33,10 @@
     }
   },
   "per_session": {
+    "779": {
+      "dispatches": 1,
+      "landings": 0
+    },
     "778": {
       "dispatches": 1,
       "landings": 0
@@ -40,6 +54,15 @@
         "fail": 0,
         "total": 1,
         "last_session": 778,
+        "last_result": "partial",
+        "last_detail": ""
+      },
+      "r2-cauchy-integralboundedb-landed": {
+        "success": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "last_session": 779,
         "last_result": "partial",
         "last_detail": ""
       }
@@ -60,6 +83,14 @@
   "dispatch_diversity": {
     "samples": [
       {
+        "session": 779,
+        "target": "spectral_uniqueBW",
+        "families": [
+          "r2-cauchy-integralboundedb-landed"
+        ],
+        "diversity": 1
+      },
+      {
         "session": 778,
         "target": "spectral_uniqueBW",
         "families": [
@@ -77,7 +108,7 @@
       }
     ],
     "avg_diversity_recent": 1.0,
-    "sample_count": 2,
+    "sample_count": 3,
     "note": "s356 baseline. Watch the rolling avg as new parallel:* dispatches accumulate; ASSIGNED-strategy framing intends diversity \u2192 3 on hot targets."
   }
 }

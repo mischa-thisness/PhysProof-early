@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T22:37:04.418106",
+  "generated": "2026-08-01T23:14:58.639916",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
@@ -5155,9 +5155,9 @@
         "borel_pvm"
       ],
       "blocks": [],
-      "attempts": 3,
-      "last_attempt": "2026-08-01T22:17:41.032215",
-      "last_attempt_notes": "[partial] direct:r0-projection-algebra-twins-landed: R-road opened in Lean: new leaf file BoundedBorelIntegration.lean (registered, builds green) with the Borel-grade projection-algebra twins proj_subset / proj_commute / proj_subset_zero \u2014 the shapes R1 outer-bound factoring and R4 band-localization consume. Also verified: the all-sets coveringFamily helpers ARE proved (the SORRY STATUS note at PVMIntegration.lean:521 is stale) but PRIVATE \u2014 s778 R1 port needs the s749 sub-drawer liberation. R1 (Pythagoras/Bessel/tendsto ports) staged for 778 with all sources anchor-read.",
+      "attempts": 4,
+      "last_attempt": "2026-08-01T23:05:04.681301",
+      "last_attempt_notes": "[partial] parallel:r1-worktree-agent-five-ports-landed: R1 COMPLETE via fresh-context worktree agent with surgical spec (531 LOC, zero sorries, pure kernel set): sum_norm_sq_proj_le (Bessel via CS-collapse), norm_stepApprox_le (Pythagoras, spelling-unified happly), norm_stepApprox_outer_le (two-liner via map_sub \u2014 the factoring lemma was NOT needed), norm_stepApprox_diff_le (verbatim triangle), tendsto_proj_Ico_to_id (over the liberated covering family, 7 private defs/lemmas re-graded through BorelPVM.proj_finite_sum). Agent walls: none; one scoped-notation fix (open Function for the on-notation). R2 next: the oscillation Cauchy estimate + integralBoundedB limit CLM \u2014 both jaws (outer via tendsto_proj_Ico, inner via uniform continuity over norm_stepApprox_diff_le) are now in place.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5189,6 +5189,13 @@
           "result": "partial",
           "reason": "R-road opened in Lean: new leaf file BoundedBorelIntegration.lean (registered, builds green) with the Borel-grade projection-algebra twins proj_subset / proj_commute / proj_subset_zero \u2014 the shapes R1 outer-bound factoring and R4 band-localization consume. Also verified: the all-sets coveringFamily helpers ARE proved (the SORRY STATUS note at PVMIntegration.lean:521 is stale) but PRIVATE \u2014 s778 R1 port needs the s749 sub-drawer liberation. R1 (Pythagoras/Bessel/tendsto ports) staged for 778 with all sources anchor-read.",
           "timestamp": "2026-08-01T22:17:41.032215"
+        },
+        {
+          "session": 778,
+          "strategy": "parallel:r1-worktree-agent-five-ports-landed",
+          "result": "partial",
+          "reason": "R1 COMPLETE via fresh-context worktree agent with surgical spec (531 LOC, zero sorries, pure kernel set): sum_norm_sq_proj_le (Bessel via CS-collapse), norm_stepApprox_le (Pythagoras, spelling-unified happly), norm_stepApprox_outer_le (two-liner via map_sub \u2014 the factoring lemma was NOT needed), norm_stepApprox_diff_le (verbatim triangle), tendsto_proj_Ico_to_id (over the liberated covering family, 7 private defs/lemmas re-graded through BorelPVM.proj_finite_sum). Agent walls: none; one scoped-notation fix (open Function for the on-notation). R2 next: the oscillation Cauchy estimate + integralBoundedB limit CLM \u2014 both jaws (outer via tendsto_proj_Ico, inner via uniform continuity over norm_stepApprox_diff_le) are now in place.",
+          "timestamp": "2026-08-01T23:05:04.681301"
         }
       ],
       "proof_kind": "open"
