@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 780: the resolvent filter inverts T minus z back to the identity on the domain; one stone left in the arch">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 26, 420, 15, "Session 780 - the keystone test-fits")
+  (30, 43, 620, 10, "R3+R4 land: matrix elements + the resolvent left-inverse - the last genuinely new step is behind us")
+  (756, 24, 60, 10, "PROVED")
+  (60, 84, 60, 11, "x in D(T)")
+  (208, 70, 90, 10, "apply T - z")
+  (388, 84, 90, 11, "(T - z) x")
+  (520, 70, 130, 10, "damping filter (t-z)^-1")
+  (734, 84, 60, 11, "x again")
+  (60, 140, 300, 10, "the filter is a TRUE left inverse on D(T)")
+  (60, 174, 340, 10, "jig: clamp x to its own band - the four-way")
+  (60, 190, 330, 10, "polarization wobble vanishes, the tie is exact")
+  (490, 140, 350, 10, "spare part on the bench: S_n(id)x converges to Tx")
+  (490, 158, 330, 10, "for EVERY catalog passing the checklist (R5 ammo)")
+  (490, 190, 200, 9, "one stone left: agreement")
+  (30, 216, 630, 11, "run any passing catalog through the damping filter and back: every state returns untouched, on the whole domain")
+  (30, 252, 470, 11, "resolvent_left_inverse_of_representsBW - SpectralUniqueness.lean")
+  (30, 270, 500, 10, "R-road 2387 LOC pure kernel - R5 agreement is the last brick to spectral_uniqueBW")
+  (30, 294, 340, 9, "session 780 - R3+R4 complete - 2026-08-02")
+-->
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <text x="30" y="26" font-size="15" font-style="italic" fill="#dbe6f2">Session 780 · the keystone test-fits</text>
+  <text x="30" y="43" font-size="10" fill="#8aa0b4">R3+R4 land: matrix elements + the resolvent left-inverse — the last genuinely new step is behind us</text>
+
+  <rect x="746" y="12" width="72" height="18" rx="9" fill="none" stroke="#7ee08a" stroke-width="1"/>
+  <text x="756" y="24" font-size="10" fill="#7ee08a">PROVED</text>
+
+  <!-- The round trip: x → (T−z)x → filter → x -->
+  <rect x="48" y="66" width="88" height="28" rx="7" fill="#101623" stroke="#7ea8ff"/>
+  <text x="60" y="84" font-size="11" fill="#7ea8ff">x ∈ D(T)</text>
+  <path d="M 140 80 L 372 80" stroke="#e8d97e" stroke-width="2" marker-end="url(#a780)"/>
+  <text x="208" y="70" font-size="10" fill="#e8d97e">apply T − z</text>
+  <rect x="376" y="66" width="100" height="28" rx="7" fill="#101623" stroke="#e8d97e"/>
+  <text x="388" y="84" font-size="11" fill="#e8d97e">(T − z) x</text>
+  <path d="M 480 80 L 716 80" stroke="#7ee08a" stroke-width="2" marker-end="url(#a780g)"/>
+  <text x="520" y="70" font-size="10" fill="#7ee08a">damping filter (t−z)⁻¹</text>
+  <rect x="720" y="66" width="90" height="28" rx="7" fill="#101623" stroke="#7ee08a"/>
+  <text x="734" y="84" font-size="11" fill="#7ee08a">x again</text>
+  <text x="60" y="140" font-size="10" fill="#c7d3e0">the filter is a TRUE left inverse on D(T)</text>
+
+  <!-- The jig -->
+  <rect x="48" y="156" width="380" height="48" rx="7" fill="#101623" stroke="#22304a"/>
+  <text x="60" y="174" font-size="10" fill="#e8d97e">jig: clamp x to its own band — the four-way</text>
+  <text x="60" y="190" font-size="10" fill="#e8d97e">polarization wobble vanishes, the tie is exact</text>
+
+  <!-- The spare part -->
+  <rect x="478" y="122" width="384" height="52" rx="7" fill="#101623" stroke="#22304a"/>
+  <text x="490" y="140" font-size="10" fill="#7ee08a">spare part on the bench: S_n(id)x → Tx</text>
+  <text x="490" y="158" font-size="10" fill="#7ee08a">for EVERY catalog passing the checklist (R5 ammo)</text>
+  <rect x="478" y="178" width="220" height="20" rx="6" fill="none" stroke="#7ea8ff" stroke-dasharray="5 4"/>
+  <text x="490" y="192" font-size="9" fill="#7ea8ff">one stone left: agreement</text>
+
+  <!-- Principle caption -->
+  <text x="30" y="216" font-size="11" fill="#e8d97e">run any passing catalog through the damping filter and back: every state returns untouched, on the whole domain</text>
+
+  <!-- Metrics -->
+  <text x="30" y="252" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean" data-lean-line="920">resolvent_left_inverse_of_representsBW · SpectralUniqueness.lean ↗</text>
+  <text x="30" y="270" font-size="10" fill="#8aa0b4">R-road 2387 LOC pure kernel · R5 agreement is the last brick to spectral_uniqueBW</text>
+
+  <text x="30" y="294" font-size="9" font-style="italic" fill="#5c6b7c">session 780 · R3+R4 complete · 2026-08-02</text>
+
+  <defs>
+    <marker id="a780" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#e8d97e"/>
+    </marker>
+    <marker id="a780g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#7ee08a"/>
+    </marker>
+  </defs>
+</svg>

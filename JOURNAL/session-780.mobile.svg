@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 780 mobile: the round trip through the damping filter returns every state">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 260, 18, "Session 780")
+  (360, 40, 70, 11, "PROVED")
+  (24, 66, 360, 14, "the keystone test-fits")
+  (24, 104, 420, 14, "the last genuinely new step")
+  (24, 122, 300, 14, "is behind us")
+  (40, 196, 120, 13, "x in D(T)")
+  (200, 260, 160, 12, "apply T - z")
+  (40, 330, 140, 13, "(T - z) x")
+  (200, 394, 220, 12, "damping filter (t-z)^-1")
+  (40, 464, 130, 13, "x again")
+  (24, 518, 400, 13, "a TRUE left inverse on the domain")
+  (24, 562, 420, 13, "jig: clamp to the band - the tie is exact")
+  (24, 584, 400, 12, "spare part: S_n(id)x -> Tx, every catalog")
+  (24, 630, 320, 13, "one stone left: agreement (R5)")
+  (24, 692, 430, 12, "resolvent_left_inverse_of_representsBW")
+  (24, 714, 300, 12, "kernel-checked - 2387 LOC road")
+  (24, 790, 400, 11, "session 780 - R3+R4 complete - 2026-08-02")
+-->
+  <rect width="460" height="820" fill="#0b0e14"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#dbe6f2">Session 780</text>
+  <rect x="352" y="26" width="84" height="20" rx="10" fill="none" stroke="#7ee08a"/>
+  <text x="360" y="40" font-size="11" fill="#7ee08a">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#c7d3e0">the keystone test-fits</text>
+
+  <text x="24" y="104" font-size="14" fill="#e8d97e">the last genuinely new step</text>
+  <text x="24" y="122" font-size="14" fill="#e8d97e">is behind us</text>
+
+  <!-- Vertical round trip -->
+  <rect x="24" y="176" width="180" height="32" rx="8" fill="#101623" stroke="#7ea8ff"/>
+  <text x="40" y="196" font-size="13" fill="#7ea8ff">x ∈ D(T)</text>
+  <path d="M 114 208 L 114 300" stroke="#e8d97e" stroke-width="2.5" marker-end="url(#am780)"/>
+  <text x="200" y="260" font-size="12" fill="#e8d97e">apply T − z</text>
+  <rect x="24" y="310" width="180" height="32" rx="8" fill="#101623" stroke="#e8d97e"/>
+  <text x="40" y="330" font-size="13" fill="#e8d97e">(T − z) x</text>
+  <path d="M 114 342 L 114 434" stroke="#7ee08a" stroke-width="2.5" marker-end="url(#am780g)"/>
+  <text x="200" y="394" font-size="12" fill="#7ee08a">damping filter (t−z)⁻¹</text>
+  <rect x="24" y="444" width="180" height="32" rx="8" fill="#101623" stroke="#7ee08a"/>
+  <text x="40" y="464" font-size="13" fill="#7ee08a">x again</text>
+
+  <text x="24" y="518" font-size="13" fill="#c7d3e0">a TRUE left inverse on the domain</text>
+
+  <text x="24" y="562" font-size="13" fill="#e8d97e">jig: clamp to the band — the tie is exact</text>
+  <text x="24" y="584" font-size="12" fill="#7ee08a">spare part: S_n(id)x → Tx, every catalog</text>
+
+  <rect x="16" y="612" width="428" height="30" rx="8" fill="none" stroke="#7ea8ff" stroke-dasharray="5 4"/>
+  <text x="24" y="632" font-size="13" fill="#7ea8ff">one stone left: agreement (R5)</text>
+
+  <text x="24" y="692" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean" data-lean-line="920">resolvent_left_inverse_of_representsBW ↗</text>
+  <text x="24" y="714" font-size="12" fill="#c7d3e0">kernel-checked · 2387 LOC road</text>
+
+  <text x="24" y="790" font-size="11" font-style="italic" fill="#5c6b7c">session 780 · R3+R4 complete · 2026-08-02</text>
+
+  <defs>
+    <marker id="am780" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#e8d97e"/>
+    </marker>
+    <marker id="am780g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#7ee08a"/>
+    </marker>
+  </defs>
+</svg>
