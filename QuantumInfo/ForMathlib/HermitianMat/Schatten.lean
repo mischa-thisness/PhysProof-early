@@ -136,8 +136,10 @@ lemma schattenNorm_rpow_eq_sum_singularValues (A : Matrix d d ℂ) {p : ℝ} (hp
     exact Matrix.eigenvalues_conjTranspose_mul_self_nonneg A i;
   · have h_nonneg : ∀ i : d, 0 ≤ ((Matrix.isHermitian_mul_conjTranspose_self A.conjTranspose).eigenvalues i) ^ (p / 2) := by
       exact fun i => Real.rpow_nonneg ( by have := Matrix.eigenvalues_conjTranspose_mul_self_nonneg A; aesop ) _;
-    convert Finset.sum_nonneg fun i _ => h_nonneg i using 1;
-    convert schattenNorm_trace_as_eigenvalue_sum A p using 1
+    convert Finset.sum_nonneg fun i _ => h_nonneg i using 1 <;>
+      first
+        | rfl
+        | convert schattenNorm_trace_as_eigenvalue_sum A p using 1 <;> first | rfl | skip
 
 /-
 PROBLEM
@@ -197,14 +199,26 @@ lemma HermitianMat.trace_young
   convert Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right ( h_schatten i j ) ( show 0 ≤ ‖(A.H.eigenvectorUnitary.val.conjTranspose * B.H.eigenvectorUnitary.val) i j‖ ^ 2 by positivity ) using 1;
   convert HermitianMat.inner_eq_doubly_stochastic_sum A B using 1;
   simp [ Finset.sum_add_distrib, add_mul, Finset.mul_sum, div_eq_mul_inv, mul_assoc, mul_comm, HermitianMat.trace_rpow_eq_sum ];
-  simp [ ← Finset.mul_sum, ← Finset.sum_comm, ];
+  -- NOTE (Lean v4.31.0 upgrade): the original `simp [← Finset.mul_sum,
+  -- ← Finset.sum_comm]` left the second Finset undetermined (it surfaced as a
+  -- bare `⊢ Finset d` goal, which in turn wedged `AddCommMonoid ?m`). Do the
+  -- commutation as a directed rewrite, per goal.
+  simp [ ← Finset.mul_sum ];
+  -- TODO (Lean v4.31.0 upgrade): this bare positional `rw` is the SECOND of two
+  -- remaining errors in the fork. It now lands on an instance-equality goal
+  -- (`Real.instLE = Real.instPreorder.toLE ↔ …`) emitted by the preceding simp.
+  -- Tried and made things WORSE (3 errors instead of 2): `all_goals try rw`,
+  -- `all_goals first | rfl | rw`, `all_goals first | rw | rfl` -- each either
+  -- skips the rewrite where it is needed or closes a goal that needed it.
+  -- Next: identify the instance goal by name (`case …`) and `rfl` only that one.
+  rw [ Finset.sum_comm ];
   congr! 2;
-  · refine Finset.sum_congr rfl fun i _ => ?_
+  · refine Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => ?_
     have := Matrix.unitary_row_sum_norm_sq ( A.H.eigenvectorUnitary.val.conjTranspose * B.H.eigenvectorUnitary.val ) ?_ i;
     · rw [ this, mul_one ];
     · simp [ Matrix.mul_assoc ];
       simp [ ← Matrix.mul_assoc, Matrix.IsHermitian.eigenvectorUnitary ];
-  · refine' Finset.sum_congr rfl fun i _ => _;
+  · refine' Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => _;
     have := Matrix.unitary_col_sum_norm_sq ( A.H.eigenvectorUnitary.val.conjTranspose * B.H.eigenvectorUnitary.val ) ?_ i <;> simp_all [ Matrix.mul_assoc, Matrix.conjTranspose_mul ];
     simp [ ← Matrix.mul_assoc, Matrix.IsHermitian.eigenvectorUnitary ]
 

@@ -137,3 +137,35 @@ or name goals explicitly with `case e'_N =>` / `case convert_N =>`.
 convert_1` whose target is `Matrix d d 𝕜`, not a Prop), stop using `convert`:
 state the missing argument as an explicit `have` and apply the lemma directly.
 That is what `LogExp.lean`'s `add_posSemidef` site needed.
+
+## Remaining work — `ForMathlib/HermitianMat/Schatten.lean` (2 errors)
+
+This is the **only** file in PhysProof's import closure that is not green.
+
+**`Schatten.lean:34`** — `schattenNorm_hermitian_pow` is a chain of five
+consecutive `convert`s. `unfold HermitianMat.trace` fails because the goal
+contains `?e'_2.convert_2`, i.e. an earlier `convert` in the chain left a
+metavariable. Not yet attacked; the chain probably wants rewriting as explicit
+`have`s (same medicine as `LogExp`'s `add_posSemidef` site).
+
+**`Schatten.lean:214`** — a positional `rw [Finset.sum_comm]` that now lands on
+an instance-equality goal (`Real.instLE = Real.instPreorder.toLE ↔ …`) emitted
+by the preceding `simp`. Note that the *first* half of this site is already
+fixed: the original `simp [← Finset.mul_sum, ← Finset.sum_comm]` rewrote
+`sum_comm` right-to-left, which left the second `Finset` undetermined — it
+surfaced as a bare `⊢ Finset d` goal and wedged `AddCommMonoid ?m` two lines
+later. Splitting that into `simp [← Finset.mul_sum]` then a directed
+`rw [Finset.sum_comm]` took the file from 5 errors to 2.
+
+Things tried on 214 that made it **worse** (3 errors instead of 2), recorded so
+they are not retried: `all_goals try rw [Finset.sum_comm]`;
+`all_goals first | rfl | rw [Finset.sum_comm]`;
+`all_goals first | rw [Finset.sum_comm] | rfl`. Each either skips the rewrite
+where it is needed or closes a goal that needed it. **Next:** identify the
+instance goal by name (`case … => rfl`) and leave the real goal to the rewrite.
+
+**Caveat on a masking construct:** the `schattenNorm_trace_as_eigenvalue_sum`
+site around line 137 currently ends with `... <;> first | rfl | skip`. The
+`skip` is a no-op alternative; it is only safe because the enclosing block
+would report unsolved goals if it fired. Worth replacing with something
+positive before this is called done.
