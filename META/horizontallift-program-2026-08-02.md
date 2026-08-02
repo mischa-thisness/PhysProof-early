@@ -288,6 +288,71 @@ pre-commit guard's `sorry-scan.sh` erased `proof_kind` from 33 records,
 854 → 821). The agent did not stage it and restored with `git checkout`.
 Second independent reproduction; the proposal stands.
 
+## 5f. STAGE 3 LANDED (s786) — the clause was never about the interval
+
++377 LOC in `HorizontalLiftPicard.lean` (in-file extension, not a new module),
+zero sorries, six declarations, **all pure kernel** (`propext`,
+`Classical.choice`, `Quot.sound` only — verified by `#print axioms`
+out-of-tree). Full build 8,669 / 0 errors.
+
+**The payload:** `exists_horizontalLift_Icc_zero_one_of_linear` — a chart-local
+horizontal lift on ALL of `[0,1]` for any bounded linear gauge field, with **no**
+hypothesized `IsPicardLindelof` premise. This is the arc's first unconditional
+existence statement.
+
+**How the clause is paid (the finding).** `mul_max_le` reads
+`M(‖x₀‖ + a)·w ≤ a`. `L` grows with the ball radius, so a bigger ball buys
+nothing by itself — which is why the clause looks unbeatable on `[0,1]`. But the
+growth is **affine with slope `M·w`**: once `M·w ≤ 1/2`, the choice
+`a = 2M‖x₀‖w + 1` closes it. Nothing in that argument mentions `[0,1]`. **The
+window length is the only thing the clause ever constrained.** A field growing
+faster than linearly in the fibre state would defeat the same trick — the
+linearity is load-bearing, not decorative.
+
+**The bricks:**
+- `hasDerivWithinAt_Icc_glue_gen` — Stage 1's glue with variable endpoints. The
+  generalisation was a **deduplication**: the Stage-1 statement became a
+  one-line instance, name and signature preserved, consumer untouched.
+- `hasDerivWithinAt_singleton_any` — the accumulation-point sibling of the two
+  `_vacuous` lemmas (Mathlib's `hasFDerivWithinAt_singleton` pins the value at
+  `0`; the base case needs `f 0 (g 0)`).
+- `exists_hasDerivWithinAt_Icc_of_windows` (+ `[0,1]` specialisation) — the
+  induction.
+- `exists_isPicardLindelof_of_linear` — the arithmetic above.
+
+**s785's open question, ANSWERED by a signature.** Carry the partial lift as a
+**total function with junk**, not on `↥(Set.Icc 0 (T n))`: the glue eats and
+returns total functions, so `if u ≤ T n then g u else h u` IS the induction
+accumulator. Eleventh consumer-decides application, and the cheapest — the
+consumer already existed.
+
+**The unpredicted decision — cap the subdivision.** The induction demands a
+window for every `n : ℕ`; `[0,1]` supplies only `N`. `T n = min (n/N) 1` keeps
+every window inside `[0,1]` where the hypotheses on `A` hold, and the degenerate
+`[1,1]` windows past `n = N` need **no case split** (`M · 0 ≤ 1/2`). This is the
+one design decision that could have been got wrong silently.
+
+**NOT DELIVERED — Gronwall uniqueness for the general linear field.** The
+Stage-3 line reads "… + Gronwall uniqueness"; that half is open.
+`abelianHorizontalLift_unique` covers the state-independent case only. Cheap now
+that `M` is in hand (`ODE_solution_unique` family against the same bound), but a
+separate brick. "Stage 3 complete" = existence + smallness discharge.
+
+**Pricing: (ii) 250–450 → actual 377, IN BAND** — the arc's first (Stage 1: 367
+vs 120–220; Stage 2: 856 vs 250–400, 2.3×). **Candidate rule: new-module stages
+overrun on the naming/prose layer; in-file extensions price accurately.** Stage 4
+is also an in-file extension — one more test.
+
+**Fourth reproduction** of the `prop-2026-08-02-005` integrity trap (guard's
+`sorry-scan.sh` erases `proof_kind` from 33 records, 853 → 820, deterministic).
+Not staged; restored.
+
+**Infrastructure:** the loop had been **silently wedged** since s785 — `op daemon`
+(1Password, spawned by deploy) inherited fd 8 and pinned `.session-loop.lock`.
+A lock-contended iteration exits 0, so a skip is indistinguishable from a clean
+no-op. Fixed with `8>&-` on the deploy spawn. **The keyring credential is now
+load-bearing**: unprovisioned, deploy falls through to `op` every iteration.
+
 ## 6. First dispatch (784)
 
 Stage 1 (the banked glue brick) — execution-ready, worktree shift, the
