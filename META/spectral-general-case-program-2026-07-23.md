@@ -708,3 +708,29 @@ R1 531 · R2 765 = 1,326 in `BoundedBorelIntegration.lean`, all
 sums; the indicator lemma family + `integralBoundedB_tendsto` +
 `Filter.Tendsto.inner` are the ingredients). Then R4 (the left-inverse
 over `RepresentsBW` — the last genuinely new step) and R5 (agreement).
+
+**R3+R4 landed s780, third agent shift, 1,061 LOC, zero walls, pure
+kernel — including the stretch.** Vocabulary fixed by writing R4's first
+line first: sampled complex-measure sums (`pvmSumB`). Landed: R3a/b
+matrix elements as pvmSumB limits; R3c restriction laws; R4a band-domain
+membership (μ_{E(S)w} = μ_w|_S); R4b band ties in both orientations;
+`resolventSymbol_norm_le`/`_uniformContinuous`;
+**`resolvent_left_inverse_of_representsBW`** (R4c); bonus
+**`tendsto_stepApprox_id_of_representsBW`** — the strong sampled-identity
+tie for an ARBITRARY representing PVM — plus level-n multiplicativity
+`stepApprox_mul_apply`. Declared route deviation, adopted: the DIAGONAL
+route (orthogonal-split ⇒ all four polarization measures of `(x, E(S)x)`
+are weighted restrictions of `μ_x` ⇒ the band tie
+`offDiagIntegralB id x (E(S)x) = ∫_S t dμ_x` is EXACT, no oscillation)
+replaced the per-cell w-pairing, which forces polarization cross-terms.
+R-road totals: R0 30 · R1 531 · R2 765 · R3+R4 1,061 ≈ 2,387 LOC.
+
+**R5 — the last brick — with a candidate shortcut.** Classical leg:
+resolvent agreement (R4c at both E's + the (T−z)-surjectivity machinery
+around `resolventAtI` in PVMBridge) → *-algebra of resolvents dense in
+C₀ → measure agreement → polarization → `ext_of_diag_inner`. Candidate
+shortcut from the bonus tie: both representing PVMs give
+`S_n^{E_i}(id)x → Tx`; combined with `stepApprox_mul_apply` and R3b the
+resolvent-algebra leg may collapse. NEXT ITERATION: recon both routes
+against the drawer (six-for-six says the statement first, the shortcut
+second), then dispatch.

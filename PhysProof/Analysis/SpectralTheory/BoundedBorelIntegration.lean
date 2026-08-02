@@ -40,6 +40,7 @@ shape the outer-bound port (R1) and the band-localization step (R4) consume.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory Set Function
@@ -1341,6 +1342,400 @@ theorem norm_integralBoundedB_le (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
   le_of_tendsto (integralBoundedB_tendsto E f C hC hf huc x).norm
     (Filter.Eventually.of_forall fun k => E.norm_stepApprox_le f C hC hf k x)
 
+/-! ## R3 — matrix elements (s780)
+
+Matrix elements of the bounded Borel integral, in the sampled-sum
+vocabulary the R4 resolvent leg and the R5 agreement leg consume:
+`pvmSumB E f n x y` is the level-`n` dyadic Riemann sum of the symbol
+against the off-diagonal complex spectral measure `μ_{x,y} = ⟪x, E(·)y⟫`.
+R3a identifies it with the matrix element of `stepApprox`; R3b passes to
+the limit — the matrix elements of `integralBoundedB` are limits of
+sampled complex-measure sums; R3c is the band-restriction law of the
+complex measure (projecting a state restricts the measure), the mechanism
+by which R4 localizes the first-moment tie to bounded bands. -/
+
+/-- **The sampled complex-measure sum**: the level-`n` dyadic Riemann sum
+of the symbol `f` against the off-diagonal complex spectral measure
+`μ_{x,y} = ⟪x, E(·)y⟫`. This is the common vocabulary of the R3–R5 legs
+of route (ii): by `inner_stepApprox_eq_pvmSumB` it IS the matrix element
+of the step approximation, and by `inner_integralBoundedB_eq_lim` its
+limit is the matrix element of the bounded Borel integral. Physically:
+the transition amplitude for `x → (∫ f dE) y`, sampled at energy
+resolution `2⁻ⁿ` over the window `[−n, n)`. -/
+noncomputable def pvmSumB (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ)
+    (x y : H) : ℂ :=
+  Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+    f (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) *
+      offDiagComplexMeasureB E x y
+        (Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n)))
+
+/-- **R3a — the matrix element of the step approximation is the sampled
+sum**: `⟪x, S_n(f) y⟫ = Σ_k f(λ_k)·μ_{x,y}(cell_k)`. The symbol
+coefficients sit in the second (ℂ-linear) slot of the inner product, so
+they exit WITHOUT conjugation, and each band term is literally the
+off-diagonal complex measure of the cell. -/
+theorem inner_stepApprox_eq_pvmSumB (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ)
+    (x y : H) :
+    @inner ℂ H _ x ((stepApprox E f n) y) = pvmSumB E f n x y := by
+  rw [stepApprox_apply_eq E f n y, inner_sum]
+  simp only [pvmSumB]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [inner_smul_right, offDiagComplexMeasureB_apply E x y measurableSet_Ico]
+
+/-- **R3b — the matrix elements of the bounded Borel integral are limits
+of sampled sums**: `pvmSumB E f n x y → ⟪x, (∫ f dE) y⟫`. Continuity of
+`⟪x, ·⟫` composed with the defining strong convergence
+`integralBoundedB_tendsto`, re-expressed through R3a. This is the bridge
+the R5 agreement leg walks: two PVMs whose complex measures agree have
+equal sampled sums, hence equal integrals in every matrix element. -/
+theorem inner_integralBoundedB_eq_lim (E : BorelPVM H) (f : ℝ → ℂ)
+    (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f)
+    (x y : H) :
+    Filter.Tendsto (fun n => pvmSumB E f n x y) Filter.atTop
+      (nhds (@inner ℂ H _ x (integralBoundedB E f C hC hf huc y))) := by
+  have h : Filter.Tendsto (fun n => @inner ℂ H _ x ((stepApprox E f n) y))
+      Filter.atTop
+      (nhds (@inner ℂ H _ x (integralBoundedB E f C hC hf huc y))) :=
+    Filter.Tendsto.inner tendsto_const_nhds
+      (integralBoundedB_tendsto E f C hC hf huc y)
+  exact h.congr (fun n => inner_stepApprox_eq_pvmSumB E f n x y)
+
+/-- **R3c — band-restriction law of the off-diagonal complex measure**:
+projecting the right state onto a band `S` restricts the measure to `S`,
+`μ_{x, E(S)y}(U) = μ_{x,y}(U ∩ S)`. Pure projection algebra
+(`proj_inter`). R4 uses this to read band-localized moments off the
+weak-operator clause of `RepresentsBW`. -/
+theorem offDiagComplexMeasureB_proj_right (E : BorelPVM H) (x y : H)
+    {S U : Set ℝ} (hS : MeasurableSet S) (hU : MeasurableSet U) :
+    offDiagComplexMeasureB E x ((E.proj S hS).toClm y) U =
+      offDiagComplexMeasureB E x y (U ∩ S) := by
+  rw [offDiagComplexMeasureB_apply E x _ hU,
+    offDiagComplexMeasureB_apply E x y (hU.inter hS),
+    E.proj_inter U S hU hS]
+  rfl
+
+/-- **Diagonal band restriction**: projecting the state onto a band `S`
+restricts the diagonal scalar spectral measure to `S`,
+`μ_{E(S)w} = μ_w|_S`. The diagonal companion of
+`offDiagComplexMeasureB_proj_right`, and the lemma that puts band states
+`E(S)w` into the operator domain in R4a (their second moment is a
+restricted — hence better — integral). -/
+theorem scalarPVMMeasureB_proj (E : BorelPVM H) (w : H) {S : Set ℝ}
+    (hS : MeasurableSet S) :
+    scalarPVMMeasureB E ((E.proj S hS).toClm w) =
+      (scalarPVMMeasureB E w).restrict S := by
+  refine Measure.ext (fun U hU => ?_)
+  rw [scalarPVMMeasureB_apply E _ U hU, Measure.restrict_apply hU,
+    scalarPVMMeasureB_apply E w (U ∩ S) (hU.inter hS)]
+  have hcomp : (E.proj U hU).toClm ((E.proj S hS).toClm w)
+      = (E.proj (U ∩ S) (hU.inter hS)).toClm w := by
+    rw [E.proj_inter U S hU hS]; rfl
+  rw [hcomp]
+
+/-! ### R3′ — band plumbing for the R4 resolvent leg (s780)
+
+Everything here is pure `BorelPVM` vocabulary consumed across the file
+boundary by R4 (`SpectralUniqueness.lean`): the level-`n` dyadic
+partition of the window as sets and as projections, the level-`n`
+multiplicativity of `stepApprox` (cells are orthogonal idempotents), the
+orthogonal-split law for diagonal measures of band-decomposed states, and
+its payoff — the diagonal band first moment of `offDiagIntegralB`. -/
+
+/-- Every level-`n` dyadic cell lies inside the closed window `[−n, n]`:
+the cells tile `[−n, n)`, so in particular each is a bounded band — the
+hypothesis shape under which R4a puts band states into the operator
+domain. -/
+theorem dyadic_cell_subset_Icc (n : ℕ) {k : ℕ} (hk : k < 2 * n * 2^n) :
+    Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+        ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n)
+      ⊆ Set.Icc (-(n : ℝ)) n := by
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := by positivity
+  intro t ht
+  obtain ⟨ht1, ht2⟩ := ht
+  have hlo : -(n : ℝ) ≤ ((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n := by
+    rw [le_div_iff₀ h2n]
+    have hZ : (-(n : ℤ) * (2 : ℤ)^n : ℤ) ≤ -(n : ℤ) * (2 : ℤ)^n + (k : ℤ) :=
+      le_add_of_nonneg_right (Int.natCast_nonneg k)
+    calc -(n : ℝ) * (2 : ℝ)^n = ((-(n : ℤ) * (2 : ℤ)^n : ℤ) : ℝ) := by
+          push_cast; ring
+      _ ≤ ((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) := by exact_mod_cast hZ
+  have hhi : ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n)
+      ≤ (n : ℝ) := by
+    rw [div_le_iff₀ h2n]
+    have hkZ : (k : ℤ) < ((2 * n * 2^n : ℕ) : ℤ) := by exact_mod_cast hk
+    have h2 : ((2 * n * 2^n : ℕ) : ℤ) = 2 * (n : ℤ) * (2 : ℤ)^n := by
+      push_cast; ring
+    rw [h2] at hkZ
+    have hZ : -(n : ℤ) * (2 : ℤ)^n + (k : ℤ) + 1 ≤ (n : ℤ) * (2 : ℤ)^n := by
+      linarith
+    calc (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1)
+        = ((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) + 1 : ℤ) : ℝ) := by push_cast; ring
+      _ ≤ (((n : ℤ) * (2 : ℤ)^n : ℤ) : ℝ) := by exact_mod_cast hZ
+      _ = (n : ℝ) * (2 : ℝ)^n := by push_cast; ring
+  exact ⟨le_trans hlo ht1, le_trans (le_of_lt ht2) hhi⟩
+
+/-- **The level-`n` dyadic cells tile the window** (set level):
+`⋃_{k < 2n·2ⁿ} [ik/2ⁿ, (ik+1)/2ⁿ) = [−n, n)` with `ik = −n·2ⁿ + k`.
+The R2 splitting lemma `Ico_eq_biUnion_Ico_step` at `c = −n`,
+`h = 1/2ⁿ`, `K = 2n·2ⁿ`, with the endpoints re-cast into the canonical
+integer-endpoint spelling. -/
+theorem dyadic_biUnion_eq_Ico (n : ℕ) :
+    (⋃ k ∈ Finset.range (2 * n * 2^n),
+      Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+        ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n))
+      = Ico (-(n : ℝ)) n := by
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := by positivity
+  have key := Ico_eq_biUnion_Ico_step (-(n : ℝ)) (1 / (2 : ℝ)^n)
+    (by positivity) (2 * n * 2^n)
+  have hend : -(n : ℝ) + ((2 * n * 2^n : ℕ) : ℝ) * (1 / (2 : ℝ)^n)
+      = (n : ℝ) := by
+    push_cast
+    field_simp
+    ring
+  rw [hend] at key
+  rw [key]
+  apply Set.iUnion₂_congr
+  intro i _
+  congr 1
+  · push_cast
+    field_simp
+  · push_cast
+    field_simp
+    ring
+
+/-- **The level-`n` dyadic cells tile the window** (operator level, applied
+form): `E([−n,n))v = Σ_{k<2n·2ⁿ} E(cell_k)v` — finite additivity
+(`proj_finite_sum`) over the set-level tiling. -/
+theorem proj_window_apply_eq_sum (E : BorelPVM H) (n : ℕ) (v : H) :
+    (E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm v =
+      Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+        (E.proj (Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+            ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n))
+          measurableSet_Ico).toClm v) := by
+  classical
+  set K := 2 * n * 2^n with hK_def
+  set g : ℕ → Set ℝ := fun k =>
+    if k < K
+    then Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+      ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n)
+    else ∅ with hg_def
+  have hgm : ∀ i, MeasurableSet (g i) := by
+    intro i
+    simp only [hg_def]
+    split_ifs
+    · exact measurableSet_Ico
+    · exact MeasurableSet.empty
+  have hg_disj : Pairwise (Disjoint on g) := by
+    intro i j hij
+    simp only [Function.onFun, hg_def]
+    split_ifs with hi hj hj
+    · apply ProjectionValuedMeasure.ico_dyadic_disjoint n
+      intro hcon
+      exact hij (by exact_mod_cast add_left_cancel hcon)
+    · exact disjoint_empty _
+    · exact Set.empty_disjoint _
+    · exact disjoint_empty _
+  have hg_tail : ∀ k, K ≤ k → g k = ∅ := by
+    intro k hk; simp [hg_def, not_lt.mpr hk]
+  have hfin := E.proj_finite_sum K g hgm hg_disj hg_tail v
+  have hg_union : ⋃ k, g k = Ico (-(n : ℝ)) n := by
+    rw [show ⋃ k, g k = ⋃ k ∈ Finset.range K,
+        Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n) from by
+      ext t
+      simp only [Set.mem_iUnion, hg_def, Finset.mem_range]
+      constructor
+      · rintro ⟨k, hk_mem⟩
+        split_ifs at hk_mem with hk
+        · exact ⟨k, hk, hk_mem⟩
+        · simp at hk_mem
+      · rintro ⟨k, hk, hk_mem⟩; exact ⟨k, by rw [if_pos hk]; exact hk_mem⟩]
+    exact dyadic_biUnion_eq_Ico n
+  rw [E.proj_congr hg_union (MeasurableSet.iUnion hgm) measurableSet_Ico]
+    at hfin
+  rw [← hfin]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Finset.mem_range] at hk
+  rw [E.proj_congr (show g k =
+      Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+        ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n) from by
+    simp only [hg_def]; rw [if_pos hk]) (hgm k) measurableSet_Ico]
+
+/-- Public restatement of the R2 spelling lemma `stepApprox_apply_eq`
+(private there by construction-order accident): `stepApprox` applied to a
+state, every cell spelled through its integer endpoint `ik = −n·2ⁿ + k`
+over `2ⁿ`. R4's strong-tie argument consumes this across the file
+boundary. -/
+theorem stepApprox_apply_dyadic (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ)
+    (x : H) :
+    (stepApprox E f n) x =
+      Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+        f (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) •
+          (E.proj (Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+              ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n))
+            measurableSet_Ico).toClm x) :=
+  stepApprox_apply_eq E f n x
+
+/-- The constant-one step approximation IS the window projection:
+`S_n(1) = E([−n,n))` in applied form. The `f·g = 1` endgame of the R4
+resolvent identity lands here. -/
+theorem stepApprox_one_apply (E : BorelPVM H) (n : ℕ) (v : H) :
+    (stepApprox E (fun _ => (1 : ℂ)) n) v =
+      (E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm v := by
+  rw [stepApprox_apply_eq, proj_window_apply_eq_sum E n v]
+  simp only [one_smul]
+
+/-- **Level-`n` multiplicativity of the step approximation**:
+`S_n(f)(S_n(g)v) = S_n(f·g)v`. The level-`n` cells are orthogonal
+idempotents (`proj_inter` + dyadic disjointness), so the double sum
+collapses to its diagonal. With `f = (t−z)⁻¹`, `g = t−z` this is the
+algebraic heart of the R4 resolvent left-inverse. -/
+theorem stepApprox_mul_apply (E : BorelPVM H) (f g : ℝ → ℂ) (n : ℕ)
+    (v : H) :
+    (stepApprox E f n) ((stepApprox E g n) v) =
+      (stepApprox E (fun t => f t * g t) n) v := by
+  rw [stepApprox_apply_eq E g n v, map_sum,
+    stepApprox_apply_eq E (fun t => f t * g t) n v]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [map_smul, stepApprox_apply_eq E f n]
+  rw [Finset.sum_eq_single k]
+  · rw [(E.proj _ measurableSet_Ico).apply_apply, smul_smul, mul_comm]
+  · intro j _ hjk
+    rw [proj_apply_proj_eq_zero_of_inter_empty E measurableSet_Ico
+      measurableSet_Ico
+      (Set.disjoint_iff_inter_eq_empty.mp
+        (ProjectionValuedMeasure.ico_dyadic_disjoint n _ _
+          (fun hcon => hjk (by exact_mod_cast add_left_cancel hcon)))) v,
+      smul_zero]
+  · intro hkn
+    exact absurd hk hkn
+
+/-- **Orthogonal-split law for diagonal measures of band-decomposed
+states**: the state `β·E(S)w + E(Sᶜ)w` has diagonal spectral measure
+`‖β‖²·μ_w|_S + μ_w|_{Sᶜ}` — inside every band `U` the two components
+live on the disjoint sub-bands `U ∩ S` and `U ∩ Sᶜ`, so the cross term
+vanishes and Pythagoras splits the mass. This is what makes the four
+polarization states of `offDiagIntegralB` at a projected second state
+computable: all four measures are weighted restrictions of ONE measure. -/
+theorem scalarPVMMeasureB_smul_proj_add_proj_compl (E : BorelPVM H)
+    (β : ℂ) (w : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    scalarPVMMeasureB E
+        (β • (E.proj S hS).toClm w + (E.proj Sᶜ hS.compl).toClm w) =
+      ENNReal.ofReal (‖β‖ * ‖β‖) • (scalarPVMMeasureB E w).restrict S
+        + (scalarPVMMeasureB E w).restrict Sᶜ := by
+  refine Measure.ext (fun U hU => ?_)
+  rw [Measure.add_apply, Measure.smul_apply, Measure.restrict_apply hU,
+    Measure.restrict_apply hU, smul_eq_mul,
+    scalarPVMMeasureB_apply E _ U hU,
+    scalarPVMMeasureB_apply E w (U ∩ S) (hU.inter hS),
+    scalarPVMMeasureB_apply E w (U ∩ Sᶜ) (hU.inter hS.compl)]
+  have happly : (E.proj U hU).toClm
+      (β • (E.proj S hS).toClm w + (E.proj Sᶜ hS.compl).toClm w)
+      = β • (E.proj (U ∩ S) (hU.inter hS)).toClm w
+        + (E.proj (U ∩ Sᶜ) (hU.inter hS.compl)).toClm w := by
+    rw [map_add, map_smul]
+    have h1 : (E.proj U hU).toClm ((E.proj S hS).toClm w)
+        = (E.proj (U ∩ S) (hU.inter hS)).toClm w := by
+      rw [E.proj_inter U S hU hS]; rfl
+    have h2 : (E.proj U hU).toClm ((E.proj Sᶜ hS.compl).toClm w)
+        = (E.proj (U ∩ Sᶜ) (hU.inter hS.compl)).toClm w := by
+      rw [E.proj_inter U Sᶜ hU hS.compl]; rfl
+    rw [h1, h2]
+  rw [happly]
+  set a := (E.proj (U ∩ S) (hU.inter hS)).toClm w with ha_def
+  set b := (E.proj (U ∩ Sᶜ) (hU.inter hS.compl)).toClm w with hb_def
+  have horth : @inner ℂ H _ (β • a) b = 0 := by
+    rw [inner_smul_left, ha_def, hb_def,
+      E.inner_proj_disjoint (hU.inter hS) (hU.inter hS.compl)
+        (Set.disjoint_left.mpr (fun t ht ht' => ht'.2 ht.2)) w w,
+      mul_zero]
+  have hexp := norm_add_sq (𝕜 := ℂ) (β • a) b
+  rw [horth, map_zero, mul_zero, add_zero, norm_smul] at hexp
+  have hpyth : ‖β • a + b‖ * ‖β • a + b‖
+      = ‖β‖ * ‖β‖ * (‖a‖ * ‖a‖) + ‖b‖ * ‖b‖ := by
+    have h1 := hexp
+    rw [pow_two, pow_two, pow_two] at h1
+    linear_combination h1
+  rw [← ENNReal.ofReal_mul (mul_nonneg (norm_nonneg β) (norm_nonneg β)),
+    ← ENNReal.ofReal_add (by positivity) (mul_self_nonneg _)]
+  exact congrArg ENNReal.ofReal hpyth
+
+/-- **The diagonal band first moment** (the Borel-grade localization
+engine): `offDiagIntegralB E id w (E(S)w) = ∫_S t dμ_w` — real, and
+supported exactly on the band. The four polarization states `w ± E(S)w`,
+`w ∓ i·E(S)w` all have the form `β·E(S)w + E(Sᶜ)w`, so by the
+orthogonal-split law their measures are weighted restrictions of `μ_w`,
+and the four-diagonal combination telescopes with weight `(4 − 0)/4 = 1`
+on the band and `(1 − 1) + (2 − 2)·i = 0` off it. R4's per-band weak tie
+is this lemma composed with the `RepresentsBW` first-moment clause. -/
+theorem offDiagIntegralB_id_proj_self (E : BorelPVM H) (w : H) {S : Set ℝ}
+    (hS : MeasurableSet S)
+    (hint : Integrable (fun t : ℝ => t) (scalarPVMMeasureB E w)) :
+    offDiagIntegralB E (fun t => (t : ℂ)) w ((E.proj S hS).toClm w) =
+      ((∫ t in S, t ∂(scalarPVMMeasureB E w) : ℝ) : ℂ) := by
+  have hintC : Integrable (fun t : ℝ => ((t : ℝ) : ℂ)) (scalarPVMMeasureB E w) :=
+    hint.abs.mono' Complex.continuous_ofReal.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun t => by
+        simp [Complex.norm_real])
+  set u := (E.proj S hS).toClm w with hu_def
+  have hcompl : (E.proj Sᶜ hS.compl).toClm w = w - u := E.proj_compl hS w
+  have hstate : ∀ β : ℂ,
+      (∫ t, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E (β • u + (w - u))))
+        = (‖β‖ * ‖β‖) •
+            (∫ t in S, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w))
+          + ∫ t in Sᶜ, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w) := by
+    intro β
+    rw [← hcompl, hu_def,
+      scalarPVMMeasureB_smul_proj_add_proj_compl E β w hS,
+      integral_add_measure
+        ((hintC.restrict (s := S)).smul_measure ENNReal.ofReal_ne_top)
+        (hintC.restrict (s := Sᶜ)),
+      integral_smul_measure, ENNReal.toReal_ofReal (mul_self_nonneg _)]
+    -- +- the two sides differ only in the `SMul ℝ ℂ` instance path
+    -- +- (NormedSpace-derived vs elaborator default); definitionally equal
+    with_unfolding_all rfl
+  have hn2 : ‖(2 : ℂ)‖ * ‖(2 : ℂ)‖ = (4 : ℝ) := by norm_num
+  have hn0 : ‖(0 : ℂ)‖ * ‖(0 : ℂ)‖ = (0 : ℝ) := by norm_num
+  have hn3 : ‖(1 - Complex.I)‖ * ‖(1 - Complex.I)‖ = (2 : ℝ) := by
+    rw [Complex.norm_mul_self_eq_normSq]
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im]
+    norm_num
+  have hn4 : ‖(1 + Complex.I)‖ * ‖(1 + Complex.I)‖ = (2 : ℝ) := by
+    rw [Complex.norm_mul_self_eq_normSq]
+    simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im,
+      Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im]
+    norm_num
+  have hI1 : (∫ t, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E (w + u)))
+      = (4 : ℝ) • (∫ t in S, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w))
+        + ∫ t in Sᶜ, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w) := by
+    rw [show w + u = (2 : ℂ) • u + (w - u) from by module, hstate 2, hn2]
+  have hI2 : (∫ t, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E (w - u)))
+      = (0 : ℝ) • (∫ t in S, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w))
+        + ∫ t in Sᶜ, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w) := by
+    rw [show w - u = (0 : ℂ) • u + (w - u) from by module, hstate 0, hn0]
+  have hI3 : (∫ t, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E (w - Complex.I • u)))
+      = (2 : ℝ) • (∫ t in S, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w))
+        + ∫ t in Sᶜ, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w) := by
+    rw [show w - Complex.I • u = (1 - Complex.I) • u + (w - u) from by module,
+      hstate (1 - Complex.I), hn3]
+  have hI4 : (∫ t, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E (w + Complex.I • u)))
+      = (2 : ℝ) • (∫ t in S, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w))
+        + ∫ t in Sᶜ, ((t : ℝ) : ℂ) ∂(scalarPVMMeasureB E w) := by
+    rw [show w + Complex.I • u = (1 + Complex.I) • u + (w - u) from by module,
+      hstate (1 + Complex.I), hn4]
+  simp only [offDiagIntegralB]
+  rw [hI1, hI2, hI3, hI4,
+    ← integral_complex_ofReal (μ := (scalarPVMMeasureB E w).restrict S)
+      (f := fun t : ℝ => t)]
+  simp only [Complex.real_smul]
+  push_cast
+  ring
+
 end BorelPVM
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1411,6 +1806,37 @@ example (E : BorelPVM H) (x : H) :
         (fun _ => norm_one.le) uniformContinuous_const x)) :=
   BorelPVM.integralBoundedB_tendsto E _ 1 zero_le_one (fun _ => norm_one.le)
     uniformContinuous_const x
+
+-- R3: matrix elements of the step approximation are sampled
+-- complex-measure sums (constant symbol shown).
+example (E : BorelPVM H) (x y : H) (n : ℕ) :
+    @inner ℂ H _ x ((BorelPVM.stepApprox E (fun _ => (1 : ℂ)) n) y)
+      = BorelPVM.pvmSumB E (fun _ => (1 : ℂ)) n x y :=
+  BorelPVM.inner_stepApprox_eq_pvmSumB E _ n x y
+
+-- R3: the sampled sums converge to the matrix element of the integral.
+example (E : BorelPVM H) (x y : H) :
+    Filter.Tendsto (fun n => BorelPVM.pvmSumB E (fun _ => (1 : ℂ)) n x y)
+      Filter.atTop
+      (nhds (@inner ℂ H _ x (BorelPVM.integralBoundedB E (fun _ => (1 : ℂ))
+        1 zero_le_one (fun _ => norm_one.le) uniformContinuous_const y))) :=
+  BorelPVM.inner_integralBoundedB_eq_lim E _ 1 zero_le_one
+    (fun _ => norm_one.le) uniformContinuous_const x y
+
+-- R3′: the constant-one step approximation is the window projection.
+example (E : BorelPVM H) (v : H) :
+    (BorelPVM.stepApprox E (fun _ => (1 : ℂ)) 3) v
+      = (E.proj (Ico (-(3 : ℝ)) 3) measurableSet_Ico).toClm v := by
+  have h := BorelPVM.stepApprox_one_apply E 3 v
+  norm_num at h ⊢
+  exact h
+
+-- R3′: level-n multiplicativity on a concrete symbol pair.
+example (E : BorelPVM H) (v : H) (n : ℕ) :
+    (BorelPVM.stepApprox E (fun t => (t : ℂ)) n)
+        ((BorelPVM.stepApprox E (fun t => (t : ℂ)) n) v)
+      = (BorelPVM.stepApprox E (fun t => (t : ℂ) * (t : ℂ)) n) v :=
+  BorelPVM.stepApprox_mul_apply E _ _ n v
 
 end Probes
 
