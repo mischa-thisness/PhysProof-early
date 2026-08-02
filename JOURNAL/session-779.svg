@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 779: the step approximations converge into the bounded Borel integral; the Cauchy theorem repays a debt axiom">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 26, 400, 15, "Session 779 - the pipe is cast")
+  (30, 43, 620, 10, "cauchySeq_stepApprox: the convergence never proved at any grade - now a theorem - integralBoundedB exists")
+  (756, 24, 60, 10, "PROVED")
+  (48, 80, 190, 11, "S_1, S_2, S_3, ... the dyadic")
+  (48, 96, 170, 11, "step operators settle")
+  (250, 186, 110, 10, "epsilon-ball: int f dE")
+  (470, 80, 260, 11, "each refinement moves the operator")
+  (470, 96, 250, 11, "no more than the symbol wobbles")
+  (486, 122, 240, 10, "oscillation <= eps on windows")
+  (486, 140, 250, 10, "outer tails die by exhaustion")
+  (486, 158, 260, 10, "contraction bound C survives limits")
+  (700, 186, 160, 9, "debt axiom: paid twin")
+  (30, 218, 640, 11, "refine the grid and the machine settles - it cannot drift further than the symbol wobbles across one cell")
+  (30, 252, 400, 11, "BorelPVM.integralBoundedB - BoundedBorelIntegration.lean")
+  (30, 270, 520, 10, "R0+R1+R2 = 1326 LOC pure kernel - R3 matrix elements next - three bricks to uniqueness")
+  (30, 294, 340, 9, "session 779 - R2 complete - 2026-08-02")
+-->
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <text x="30" y="26" font-size="15" font-style="italic" fill="#dbe6f2">Session 779 · the pipe is cast</text>
+  <text x="30" y="43" font-size="10" fill="#8aa0b4">cauchySeq_stepApprox: the convergence never proved at any grade — now a theorem — integralBoundedB exists</text>
+
+  <rect x="746" y="12" width="72" height="18" rx="9" fill="none" stroke="#7ee08a" stroke-width="1"/>
+  <text x="756" y="24" font-size="10" fill="#7ee08a">PROVED</text>
+
+  <!-- Left: convergence polygon spiraling into the epsilon-ball -->
+  <text x="48" y="80" font-size="11" fill="#c7d3e0">S₁, S₂, S₃, … the dyadic</text>
+  <text x="48" y="96" font-size="11" fill="#c7d3e0">step operators settle</text>
+  <circle cx="300" cy="150" r="26" fill="none" stroke="#7ee08a" stroke-width="1.5"/>
+  <circle cx="300" cy="150" r="4" fill="#7ee08a"/>
+  <path d="M 70 210 L 180 105 L 350 220 L 250 100 L 330 185 L 285 125 L 312 165 L 296 141"
+    stroke="#7ea8ff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  <circle cx="70" cy="210" r="3.5" fill="#7ea8ff"/>
+  <circle cx="180" cy="105" r="3.5" fill="#7ea8ff"/>
+  <circle cx="350" cy="220" r="3.5" fill="#7ea8ff"/>
+  <circle cx="250" cy="100" r="3" fill="#7ea8ff"/>
+  <circle cx="330" cy="185" r="3" fill="#7ea8ff"/>
+  <text x="250" y="186" font-size="10" fill="#7ee08a">ε-ball: ∫ f dE</text>
+
+  <!-- Right: the mechanism card -->
+  <rect x="458" y="62" width="404" height="112" rx="8" fill="#101623" stroke="#22304a"/>
+  <text x="470" y="80" font-size="11" fill="#e8d97e">each refinement moves the operator</text>
+  <text x="470" y="96" font-size="11" fill="#e8d97e">no more than the symbol wobbles</text>
+  <text x="486" y="122" font-size="10" fill="#c7d3e0">oscillation ≤ ε on windows</text>
+  <text x="486" y="140" font-size="10" fill="#c7d3e0">outer tails die by exhaustion</text>
+  <text x="486" y="158" font-size="10" fill="#c7d3e0">contraction bound C survives limits</text>
+  <rect x="690" y="176" width="172" height="20" rx="6" fill="none" stroke="#7ee08a" stroke-dasharray="0"/>
+  <text x="700" y="190" font-size="9" fill="#7ee08a">debt axiom: paid twin</text>
+
+  <!-- Principle caption -->
+  <text x="30" y="218" font-size="11" fill="#e8d97e">refine the grid and the machine settles — it cannot drift further than the symbol wobbles across one cell</text>
+
+  <!-- Metrics -->
+  <text x="30" y="252" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean" data-lean-line="1258">BorelPVM.integralBoundedB · BoundedBorelIntegration.lean ↗</text>
+  <text x="30" y="270" font-size="10" fill="#8aa0b4">R0+R1+R2 = 1326 LOC pure kernel · R3 matrix elements next · three bricks to uniqueness</text>
+
+  <text x="30" y="294" font-size="9" font-style="italic" fill="#5c6b7c">session 779 · R2 complete · 2026-08-02</text>
+</svg>
