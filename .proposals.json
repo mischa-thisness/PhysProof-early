@@ -780,6 +780,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-02-006",
+      "created_at": "2026-08-02T15:51:26Z",
+      "expires_at": "2026-09-01T15:51:26Z",
+      "session": 785,
+      "level": 3,
+      "title": "Toolchain: Lean v4.30.0-rc1 -> v4.32.2 (staged via v4.31.0)",
+      "rationale": "APPROVED BY MISCHA 2026-08-02 via plan approval (plan: research-and-evaluate-the-floating-volcano.md). Filed for the governance record per AUTONOMY.md:72 (level-3 gated: 'Change Lean version, Mathlib version, or other toolchain pins'). Evaluation findings: (1) We sit on an rc, not a stable; v4.30.0 stable shipped 2026-05-26 and was never taken. Current stable is v4.32.2 (2026-07-28). (2) Cost is empirically anchored: the last hop (29ebd774e, 4.29-rc6 -> 4.30-rc1, 1189 mathlib commits) cost 12 files/171 lines in PhysProof + 11 files/119 lines in the Lean-QuantumInfo fork. This hop is 2871 mathlib commits (~2.4x), so expect ~30-55 files / ~400-700 lines across both repos. Breakage profile last time was pure name churn (neg_neg out of a simp set, limUnder -> Filter.limUnder, Equiv.Perm.apply_inv_self renamed, div_add_div_same -> add_div) -- all 1-2 line local fixes, zero architectural damage. (3) MEASURED, NOT ASSUMED: the upgrade buys nothing strategically. Mathlib/Analysis/InnerProductSpace holds 46 entries at v4.30.0-rc1 and 46 at v4.32.2; across 2871 commits the only delta is one added file (NormDet.lean, irrelevant to spectral theory). Still no unbounded-operator spectral theorem, no PVM, no Stone's theorem in Mathlib. This is direct confirmation of the Yang-Mills construction charter premise -- treat as maintenance, not opportunity. (4) Part of the bill is already due regardless: Mathlib.Analysis.Matrix carries deprecated_module (since 2025-11-03) and is imported by 6 of our files; replacement is Mathlib.Analysis.Matrix.Normed. (5) Staged rather than single-hop because mathlib tags exist for every intermediate, keeping breakage bisectable -- 4.31 breaks on defeq/transparency (simpa using -> simpa using!, structure-instance patterns, apply/rewrite subgoal tags), 4.32 breaks on the new do elaborator (7 sites, all in Util/Assert*.lean). v4.33 deliberately NOT targeted: it flips backward.isDefEq.respectTransparency.types on by default, which should not stack on 4.31's transparency work in one migration. (6) Primary risk is silent, not loud: 199 native_decide sites + 2 @[implemented_by] fast paths are validated by the COMPILER, not the kernel, so a compiler change can alter what they accept without erroring. Guard = make kernel-trust + unchanged sorry counts. Baseline at approval: build green 8668 jobs; proof_kind census 591 genuine / 73 axiom_discharged / 26 permanent / 20 specified / 7 open / 1 vacuous / 134 stale.",
+      "status": "approved",
+      "resolved_at": "2026-08-02T15:51:45Z",
+      "resolution_note": "Approved by Mischa 2026-08-02 (session 785) via plan approval. Target v4.32.2 staged through v4.31.0; execute in s785 before Stage 2 continues, so Stage 2's write-time Trivialization recon reads the version we will actually build on."
     }
   ]
 }

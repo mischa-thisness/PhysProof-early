@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T09:36:49-06:00 -->
+<!-- Last updated: 2026-08-02T10:12:20-06:00 -->
 
 ## Current Project State
 
@@ -359,18 +359,19 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       784 sessions
+       785 sessions
 
 ### Next Priority
-1. **785: Stage 2** — the `LocallyTrivialPrincipalBundle` layer, with its
-   write-time recon on the Mathlib-`Trivialization`-shape reuse question
-   (steal the field layout, keep independence).
-2. Then Stage 3 (chart-local `[0,1]` existence by subdivision — the first
-   consumer of today's glue).
-3. **Mischa: six proposals now** (the 08-02 lifecycle trio, the Stage-5
-   spectral deletion, the sorry-db integrity fix, plus annotated 30-003),
-   the standing cluster, the Stage-3 valve, the keyring credential.
+1. **786: Stage 3** — chart-local `[0,1]` existence by subdivision past
+   Mathlib's `mul_max_le` smallness, consuming Stage 1's glue and Stage
+   2's `exists_subdivision_along_path`.
+2. Then **Stage 4 with the corrected plan** (transport then splice).
+3. **Mischa: six proposals** (lifecycle trio, spectral Stage-5 deletion,
+   sorry-db integrity — now with two independent reproductions —
+   annotated 30-003), the standing cluster, the Stage-3 valve, the
+   keyring credential.
 
 ### Previous predictions
 
+s784 predicted Stage 2 MEDIUM 250–400 with the equivariance field shape
 - …(truncated — see latest journal)

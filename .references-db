@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T09:36:01.130128",
+  "generated": "2026-08-02T10:11:32.252332",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -9094,6 +9094,87 @@
         "confidence": 75,
         "breaks": "the built-in ruler assigns negative squared lengths on this compact algebra, so length really means the square root of minus the Killing value, and the axes are directions in an abstract algebra of symmetry generators, not in physical space.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"14\" y=\"14\" width=\"36\" height=\"36\" stroke=\"var(--text3)\"/>\n  <line x1=\"26\" y1=\"14\" x2=\"26\" y2=\"50\" stroke=\"var(--text3)\" opacity=\"0.4\"/>\n  <line x1=\"38\" y1=\"14\" x2=\"38\" y2=\"50\" stroke=\"var(--text3)\" opacity=\"0.4\"/>\n  <line x1=\"14\" y1=\"26\" x2=\"50\" y2=\"26\" stroke=\"var(--text3)\" opacity=\"0.4\"/>\n  <line x1=\"14\" y1=\"38\" x2=\"50\" y2=\"38\" stroke=\"var(--text3)\" opacity=\"0.4\"/>\n  <text x=\"17\" y=\"23\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">-3</text><text x=\"29\" y=\"35\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">-9</text><text x=\"42\" y=\"47\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">0</text>\n  <text x=\"54\" y=\"24\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\">su(2)</text><text x=\"54\" y=\"36\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\">su(3)</text><text x=\"54\" y=\"48\" font-size=\"6\" fill=\"var(--text2)\" stroke=\"none\">u(1)</text>\n  <text x=\"8\" y=\"64\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">negative values = compact symmetry,</text>\n  <text x=\"8\" y=\"73\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">the inner product gauge theory needs</text></svg>"
+      }
+    },
+    "PhysProof/Geometry/FiberBundle/LocalTriviality.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)",
+          "url": "https://doi.org/10.1002/9781118165584",
+          "doi": "10.1002/9781118165584",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 1,
+          "open_access": null,
+          "description": "Chapter I, Sections 3-5: principal bundles, local trivializations, transition functions and the cocycle condition. Proposition I.5.2 (a bundle is trivial over U iff it admits a section over U) is the pattern re-graded here from the global to the local statement.",
+          "urls": [
+            "https://doi.org/10.1002/9781118165584"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Nakahara, Geometry, Topology and Physics (2nd ed., 2003)",
+          "url": "https://doi.org/10.1201/9781315275826",
+          "doi": "10.1201/9781420056945",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 338,
+          "open_access": null,
+          "description": "Section 9.3: local trivializations of a principal bundle, the transition functions g_ij and the cocycle condition on triple overlaps.",
+          "urls": [
+            "https://doi.org/10.1201/9781315275826"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Husemoller, Fibre Bundles (3rd ed., 1994)",
+          "url": "https://doi.org/10.1007/978-1-4757-2261-1",
+          "doi": "10.1007/978-1-4757-2261-1_4",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 2,
+          "open_access": null,
+          "description": "Chapter 4: principal bundles; local cross-sections and the equivalence between charts and sections.",
+          "urls": [
+            "https://doi.org/10.1007/978-1-4757-2261-1"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "[Mathlib, Bundle.Trivialization](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Field layout stolen (baseSet / open_baseSet / source_eq / target_eq / proj_toFun); no structural dependency taken.",
+          "urls": [
+            "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "[Lebesgue number lemma](https://en.wikipedia.org/wiki/Lebesgue%27s_number_lemma)",
+          "url": "https://en.wikipedia.org/wiki/Lebesgue%27s_number_lemma",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The compactness input that makes the path subdivision finite; used here through Mathlib's exists_monotone_Icc_subset_open_cover_unitInterval.",
+          "urls": [
+            "https://en.wikipedia.org/wiki/Lebesgue%27s_number_lemma"
+          ]
+        }
+      ],
+      "narrative": "A principal bundle without charts is a stage with no coordinates: every statement\nof gauge theory that begins \"in a local trivialization\" is, against such a type,\nnot false but unstateable -- which is precisely why PhysProof's topological\nhorizontal-lift marker has resisted twenty-six attempts across five sessions. This\nmodule supplies the missing layer. A LocalTrivialization over an open patch U is an\nequivariant fibrewise chart written in Mathlib's Bundle.Trivialization field layout\n-- a total map P -> M x G that is junk outside the source, continuous on the source,\ninverted on U x G, commuting with the projection and intertwining the G-action --\nbut declared independently of Mathlib's PartialHomeomorph tower, because the\nequivariance field that carries the whole content has no Mathlib counterpart. From\nthat single structure the file extracts the two functions every downstream\nconstruction actually uses: the fibre coordinate coord : P -> G and the canonical\nlocal section sect : M -> P, with continuity, with coord (g . p) = g * coord p, and\nwith the reconstruction identity coord p . sect (proj p) = p that lets a\ngroup-valued solution be pushed back into the total space. Local sections are\ntherefore proved to EXIST over every patch, with continuity -- a guarantee the bare\nPrincipalBundle could not give, since its LocalSection is a structure with no\ninhabitation theorem and no continuity field. On overlaps the charts are compared by\na transition function g_ij(x) = coord_j (sect_i x) which, because the action is on\nthe left, multiplies the fibre coordinate on the RIGHT and satisfies the cocycle law\ng_ij * g_jk = g_ik -- the mirror image of the section-based cocycle already in the\nrepository, whose composition order is reversed; the two are pinned to each other by\nan explicit theorem rather than silently identified. The bundle-level structure\nLocallyTrivialPrincipalBundle extends PrincipalBundle by an indexed open cover and a\nchart over each patch, the indexing chosen because the Lebesgue-number machinery\nthat consumes it -- Mathlib's exists_monotone_Icc_subset_open_cover_unitInterval and\nthe lebesgue_number_lemma_of_metric beneath it -- is indexed rather than set-based,\nand returns an index that names the chart. That consumer is served immediately: the\nfile proves that any continuous base path is cut into finitely many closed windows,\neach contained in a single patch, with the seam automatically lying in the overlap\nof consecutive patches. Every declaration is proved with no sorries; the global\ntrivialization already in the repository is shown to yield an instance over a\none-point index, so the new structure generalizes the old rather than replacing it.",
+      "plain": {
+        "text": "The bundle we already had was a map with dials standing over every town, but no\natlas: you could say \"there is a dial here\" and never open a page showing a whole\nregion's dials at once. This file draws the atlas pages -- over each patch of the\nmap, a chart that reads every dial in that patch as a plain (place, angle) pair,\nturning consistently when you turn the dial (the green boxed patch with its grid).\nIt proves the pages overlap consistently (the amber transition arrow: on a shared\npatch, page two's reading is page one's reading times one fixed rotation, and\nthree pages chain), that each page comes with a painted zero mark (a local\nsection, which the chart-free bundle could never guarantee), and -- the reason the\natlas exists -- that any journey across the map can be cut into finitely many legs\neach of which stays inside a single page.\n\nmultiplied on the RIGHT of the fibre coordinate; with a left action the naive\nleft-multiplied version is not even well defined, and the atlas here is purely\ntopological -- the pages have no notion of smoothness, which is exactly what the\nnext stage needs and this one refuses to pretend it has.",
+        "confidence": 78,
+        "breaks": "the \"one fixed rotation\" picture is only right because the transition is",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"6\" y1=\"66\" x2=\"74\" y2=\"66\" stroke=\"var(--text2)\"/>\n  <rect x=\"10\" y=\"58\" width=\"30\" height=\"8\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <rect x=\"32\" y=\"58\" width=\"34\" height=\"8\" stroke=\"var(--text2)\"/>\n  <rect x=\"10\" y=\"24\" width=\"30\" height=\"26\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"20\" y1=\"24\" x2=\"20\" y2=\"50\" stroke=\"var(--green)\"/>\n  <line x1=\"30\" y1=\"24\" x2=\"30\" y2=\"50\" stroke=\"var(--green)\"/>\n  <line x1=\"10\" y1=\"33\" x2=\"40\" y2=\"33\" stroke=\"var(--green)\"/>\n  <line x1=\"10\" y1=\"42\" x2=\"40\" y2=\"42\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"58\" x2=\"14\" y2=\"50\" stroke=\"var(--green)\" stroke-dasharray=\"2 2\"/>\n  <rect x=\"46\" y=\"24\" width=\"20\" height=\"26\" stroke=\"var(--text2)\"/>\n  <path d=\"M41 30 C 44 26 44 26 45 30\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <path d=\"M45 30 l -2.6 -1 l 0.4 2.8 z\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <circle cx=\"36\" cy=\"62\" r=\"2.2\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n</svg>"
       }
     },
     "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean": {
@@ -20002,13 +20083,13 @@
     }
   },
   "stats": {
-    "files_with_references": 250,
-    "files_with_narratives": 313,
-    "files_with_plain": 355,
-    "total_entries": 1175,
+    "files_with_references": 251,
+    "files_with_narratives": 314,
+    "files_with_plain": 356,
+    "total_entries": 1180,
     "by_type": {
-      "PAPER": 980,
-      "TEXTBOOK": 185,
+      "PAPER": 982,
+      "TEXTBOOK": 188,
       "EXPERIMENT": 3,
       "OPEN": 7
     }
