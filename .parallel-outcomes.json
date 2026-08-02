@@ -1,6 +1,16 @@
 {
   "scope": "all-sessions",
   "per_family": {
+    "r1-worktree-agent-five-ports-landed": {
+      "total": 1,
+      "success": 0,
+      "partial": 1,
+      "fail": 0,
+      "success_rate": 0.0,
+      "targets_seen": [
+        "spectral_uniqueBW"
+      ]
+    },
     "diagonal-calculus-tie-worktree": {
       "total": 1,
       "success": 1,
@@ -13,12 +23,27 @@
     }
   },
   "per_session": {
+    "778": {
+      "dispatches": 1,
+      "landings": 0
+    },
     "718": {
       "dispatches": 1,
       "landings": 1
     }
   },
   "per_target": {
+    "spectral_uniqueBW": {
+      "r1-worktree-agent-five-ports-landed": {
+        "success": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "last_session": 778,
+        "last_result": "partial",
+        "last_detail": ""
+      }
+    },
     "cpt_preserves_mass_gap": {
       "diagonal-calculus-tie-worktree": {
         "success": 1,
@@ -35,6 +60,14 @@
   "dispatch_diversity": {
     "samples": [
       {
+        "session": 778,
+        "target": "spectral_uniqueBW",
+        "families": [
+          "r1-worktree-agent-five-ports-landed"
+        ],
+        "diversity": 1
+      },
+      {
         "session": 718,
         "target": "cpt_preserves_mass_gap",
         "families": [
@@ -44,7 +77,7 @@
       }
     ],
     "avg_diversity_recent": 1.0,
-    "sample_count": 1,
+    "sample_count": 2,
     "note": "s356 baseline. Watch the rolling avg as new parallel:* dispatches accumulate; ASSIGNED-strategy framing intends diversity \u2192 3 on hot targets."
   }
 }

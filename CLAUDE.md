@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-01T22:20:55-06:00 -->
+<!-- Last updated: 2026-08-01T23:09:31-06:00 -->
 
 ## Current Project State
 
@@ -359,21 +359,19 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       777 sessions
+       778 sessions
 
 ### Next Priority
-1. **778: R1 proper** — liberate the private helpers (s749 pattern), port
-   the Pythagoras/Bessel/outer/diff bounds + `tendsto_proj_Ico_to_id` to
-   Borel grade in `BoundedBorelIntegration.lean`.
-2. **Then R2** — the oscillation Cauchy estimate + `integralBoundedB`.
-3. **Mischa:** the keyring one-liner when convenient; the three lifecycle
-   proposals; the decision cluster.
+1. **779: R2** — the oscillation Cauchy estimate for uniformly continuous
+   bounded symbols + the limit CLM `integralBoundedB` + its uniform bound.
+   Consider a second worktree-agent dispatch with the same spec discipline;
+   the jaws and their names are ready.
+2. R3–R5 in order; re-price after R2.
+3. **Mischa:** keyring one-liner (deploys still failing soft), the three
+   lifecycle proposals, the decision cluster.
 
 ### Previous predictions
 
-s776 predicted R1 EASY-MEDIUM transfer-class — unstarted beyond R0 (the
-operational half ate the window); prediction carries to 778 unchanged.
-
-### Predictions for next session
-
+s777 predicted R1 EASY-MEDIUM ~200–300 LOC with cast-arithmetic risk —
+direction right, size 1.8× (the liberation), risk materialized only as
 - …(truncated — see latest journal)
