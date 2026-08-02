@@ -6,6 +6,12 @@ Authors: Alex Meiburg
 import QuantumInfo.Finite.Entropy.VonNeumann
 import QuantumInfo.ForMathlib.HermitianMat.Sqrt
 
+-- NOTE (Lean v4.31.0 upgrade): defeq checking now respects transparency, which
+-- makes instance search here exceed the default `synthInstance.maxHeartbeats`
+-- (20000) -- e.g. `ContinuousSMul 𝕜 (EuclideanSpace 𝕜 n)` times out rather than
+-- failing. Nothing about the mathematics changed; only the search budget.
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 Quantities of quantum _relative entropy_, namely the (standard) quantum relative
 entropy, and generalizations such as sandwiched Rényi relative entropy.
