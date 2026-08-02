@@ -228,10 +228,9 @@ lemma Module.Basis.dualMap_toDualEquiv_symm_comp_toDualEquiv {ι R M : Type*} [F
   ext x f;
   -- Since $b.toDual$ and $b.toDualEquiv.symm$ are inverses, we have $b.toDual (b.toDualEquiv.symm f) = f$.
   have h_inv : b.toDual (b.toDualEquiv.symm f) = f := by
-    convert LinearEquiv.apply_symm_apply b.toDualEquiv f;
-  convert congr_arg ( fun g => g x ) h_inv using 1;
-  -- By definition of the dual basis, we know that $(b.toDual x) (b.toDualEquiv.symm f) = f x$.
-  simp [Module.Basis.toDual];
+    convert LinearEquiv.apply_symm_apply b.toDualEquiv f <;> first | rfl | simp;
+  convert congr_arg ( fun g => g x ) h_inv using 1 <;>
+    first | rfl | simp [Module.Basis.toDual];
   ac_rfl
 
 /--
@@ -272,7 +271,7 @@ theorem dual_dual : M.dual.dual = M := by
             refine' Submodule.eq_top_of_finrank_eq _;
             rw [ finrank_span_eq_card ];
             · simp [ Module.finrank_eq_card_basis L ];
-            · convert L.dualBasis.linearIndependent;
+            · convert L.dualBasis.linearIndependent <;> first | rfl | simp;
           exact h_dual_basis.symm ▸ Submodule.mem_top
         rw [ Finsupp.mem_span_range_iff_exists_finsupp ] at h_dual_basis;
         exact ⟨ h_dual_basis.choose, by simpa [ Finsupp.sum_fintype ] using h_dual_basis.choose_spec.symm ⟩;
