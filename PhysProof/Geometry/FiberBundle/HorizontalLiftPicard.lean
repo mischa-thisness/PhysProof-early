@@ -59,7 +59,8 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
   multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness
   condition (`L·max ≤ a−r`), which for a linear field `M(t)·g` forces the operator bound
   `< 1` over `[0,1]` — the unconditional general case needs Gronwall global existence /
-  interval gluing.
+  interval gluing. The *gluing* half of that now lands below (`hasDerivWithinAt_Icc_glue`);
+  the subdivision bookkeeping that consumes it is still open.
 * `flatHorizontalLift_constDrift_exists` — **unconditional** and **non-degenerate**:
   the flat connection with constant fibre drift `v`, whose lift `g(t) = g₀ + t·v`
   genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via
@@ -84,10 +85,21 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
   transition holonomy that satisfies the Čech 1-cocycle condition on triple overlaps and
   is an explicit coboundary — so the abelian lifts patch with no holonomy obstruction.
   All axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only).
+* **Interval gluing across a seam** (`hasDerivWithinAt_Icc_glue`,
+  `abelianLift_shiftedFTC_hasDerivWithinAt`, `abelianHorizontalLift_concat`,
+  `abelianHorizontalLift_concat_exists`) — the subdivision layer that defeats
+  Picard-Lindelöf's smallness clause. Two solutions of the *same* field on `[0,t*]` and
+  `[t*,1]` with agreeing seam states splice into one solution on `[0,1]`; at the abelian
+  layer two *different* charts do the same provided their lift fields agree at the
+  handover time, and the spliced lift's endpoint is the **concatenated Wilson line**
+  `g₀ + hol₁(0,t*) + hol₂(t*,1)`. The seam hypothesis is load-bearing, not bookkeeping:
+  without it the splice has a corner and no two-sided within-`[0,1]` derivative exists
+  there at all. Unconditional (FTC witnesses only), with genuine horizontality on
+  whichever chart owns each time.
 * It does **NOT** close `horizontalLift_exists_unconditional` (different,
   non-smooth types — bare `B × E` chart, no bundle; the holonomy patching is chart-level
-  over a *common* base path, not base-chart overlap gluing, and there is no interval gluing
-  beyond what Picard-Lindelöf already provides).
+  over a *common* base path, and the gluing is along a subdivided *time* interval, not
+  across overlapping *base* charts).
 
 Charter Layer 7 (Differential geometry / principal bundles),
 `docs/YANG-MILLS-CONSTRUCTION.md`.
@@ -581,10 +593,310 @@ assert_no_sorry abelianLift_transition_law
 
 end AbelianTrivConnectionData
 
+/-! ## Interval gluing: two chart solutions spliced across a seam
+
+Mathlib's Picard-Lindelöf carries a **smallness clause**
+(`IsPicardLindelof.mul_max_le`, `L · max ≤ a − r`), which for a general *linear* gauge
+field `M(t)·g` forces an operator bound `< 1` over the whole of `[0,1]`. The classical
+way around it is not a better one-shot theorem but a change of strategy: **subdivide**
+the unit interval into windows small enough for one Picard-Lindelöf application each,
+then **glue** the pieces back together. This section is the glue.
+
+`hasDerivWithinAt_Icc_glue` is the pure-analysis brick. Two solutions of the *same*
+field `f` — one on `[0,t*]`, one on `[t*,1]` — whose states agree at the seam splice
+into a single solution on all of `[0,1]`. Two structural facts do the work:
+`Set.Icc_union_Icc_eq_Icc` (the windows cover the interval) and
+`HasDerivWithinAt.union` (a derivative within each of two sets is a derivative within
+their union). Off its own window each piece contributes nothing — the point lies outside
+the closure of that `Icc`, the neighbourhood filter is `⊥`, and *every* vector is a
+derivative there (`HasFDerivWithinAt.of_notMem_closure`); this is the honest content of
+the two `_vacuous` lemmas below, which assert a lot and say nothing. At the seam itself
+both one-sided derivatives are live, and their **values** agree because the field is
+shared and `hseam` identifies the states — which is why `f` is a single function of
+`(t, g)` rather than two.
+
+`abelianHorizontalLift_concat_exists` is the geometric payload: two abelian charts
+`D₁, D₂` handed over at a seam time `t*` splice into one horizontal lift of the
+concatenated data on `[0,1]`, with genuine horizontality on each side and an endpoint
+that is the **sum of the two chart holonomies** — the concatenated Wilson line. Its seam
+hypothesis `D₁.liftField t* = D₂.liftField t*` is not bookkeeping and cannot be dropped:
+without it the spliced lift has a corner at `t*`, where a two-sided `[0,1]`-derivative
+does not exist at all and no restatement can recover one. It holds automatically in the
+case Stage 3 needs — subdividing a *single* field — and is exactly the abelian condition
+that the two chart potentials pull back to the same drift at the handover time.
+
+This is gluing along a subdivided *time* interval, at the chart level. It does **NOT**
+close `horizontalLift_exists_unconditional` (`Connection.lean` — a different, non-smooth,
+bundle-level statement), and it does not yet glue across overlapping *base* charts.
+Charter Layer 7.
+
+REFERENCE: Hartman, *Ordinary Differential Equations*, §II.3 (continuation of solutions);
+Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara §10.3. -/
+
+/-- **Vacuity above the window.** For `t` strictly to the right of `[a,b]` the point is
+    off `closure (Icc a b)`, so `𝓝[Icc a b] t = ⊥` and *every* vector is a derivative of
+    *every* function within that set. Not a statement about `f` or `v` — it is the
+    filter-`⊥` escape hatch that lets the gluing argument feed a piece its own window's
+    hypothesis and discard it everywhere else. -/
+theorem hasDerivWithinAt_Icc_vacuous_of_gt {f : ℝ → E} {v : E} {a b t : ℝ} (h : b < t) :
+    HasDerivWithinAt f v (Set.Icc a b) t := by
+  apply HasFDerivWithinAt.of_notMem_closure
+  rw [isClosed_Icc.closure_eq]
+  exact fun hc => absurd hc.2 (not_le.mpr h)
+
+/-- **Vacuity below the window.** Mirror of `hasDerivWithinAt_Icc_vacuous_of_gt` for `t`
+    strictly to the left of `[a,b]`. -/
+theorem hasDerivWithinAt_Icc_vacuous_of_lt {f : ℝ → E} {v : E} {a b t : ℝ} (h : t < a) :
+    HasDerivWithinAt f v (Set.Icc a b) t := by
+  apply HasFDerivWithinAt.of_notMem_closure
+  rw [isClosed_Icc.closure_eq]
+  exact fun hc => absurd hc.1 (not_le.mpr h)
+
+/-- **Interval gluing of ODE solutions across an interior seam.**
+
+    Let `f : ℝ → E → E` be a (Banach-valued, state-dependent) field and `t* ∈ [0,1]` a
+    seam time. If
+
+    * `g₁` solves `ġ = f t g` on `[0,t*]` (within-derivatives on that window),
+    * `g₂` solves the **same** field on `[t*,1]`, and
+    * the two states agree at the seam, `g₁ t* = g₂ t*`,
+
+    then the spliced function `u ↦ if u ≤ t* then g₁ u else g₂ u` solves `ġ = f t g` on
+    all of `[0,1]`.
+
+    **Why the seam works.** At `t*` both one-sided derivatives are live and the union
+    lemma needs them to carry the *same* value. They do, because the field is shared:
+    `g₁`'s left derivative is `f t* (g₁ t*)`, `g₂`'s right derivative is `f t* (g₂ t*)`,
+    and `hseam` makes those the same vector. A two-field version of this statement is
+    **false** in general — the splice acquires a corner — which is why
+    `abelianHorizontalLift_concat_exists` below must hypothesise seam compatibility of
+    the two chart fields explicitly.
+
+    This is the brick that lets Picard-Lindelöf's smallness clause be defeated by
+    subdivision: apply the existence theorem on each of finitely many short windows, then
+    glue. Charter Layer 7.
+
+    Proof: `Set.Icc_union_Icc_eq_Icc` rewrites the target set as the union of the two
+    windows; `HasDerivWithinAt.union` combines the pieces; each piece is the relevant
+    hypothesis transported along `HasDerivWithinAt.congr` (the splice agrees with `g₁` on
+    `[0,t*]`, and with `g₂` on `[t*,1]` — at the seam *through* `hseam`), or else vacuous
+    by `hasDerivWithinAt_Icc_vacuous_of_gt` / `_of_lt`. -/
+theorem hasDerivWithinAt_Icc_glue {f : ℝ → E → E} {g₁ g₂ : ℝ → E} {tStar : ℝ}
+    (ht0 : 0 ≤ tStar) (ht1 : tStar ≤ 1)
+    (h₁ : ∀ t ∈ Set.Icc (0 : ℝ) tStar,
+      HasDerivWithinAt g₁ (f t (g₁ t)) (Set.Icc (0 : ℝ) tStar) t)
+    (h₂ : ∀ t ∈ Set.Icc tStar (1 : ℝ),
+      HasDerivWithinAt g₂ (f t (g₂ t)) (Set.Icc tStar (1 : ℝ)) t)
+    (hseam : g₁ tStar = g₂ tStar) :
+    ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt (fun u => if u ≤ tStar then g₁ u else g₂ u)
+        (f t ((fun u => if u ≤ tStar then g₁ u else g₂ u) t)) (Set.Icc (0 : ℝ) 1) t := by
+  intro t ht
+  set g : ℝ → E := fun u => if u ≤ tStar then g₁ u else g₂ u with hgdef
+  -- On the left window the splice IS `g₁` (the `if` fires positively, seam included).
+  have hEq₁ : Set.EqOn g g₁ (Set.Icc (0 : ℝ) tStar) := by
+    intro s hs
+    simp only [hgdef, if_pos hs.2]
+  -- On the right window the splice IS `g₂` — at the seam only because of `hseam`.
+  have hEq₂ : Set.EqOn g g₂ (Set.Icc tStar (1 : ℝ)) := by
+    intro s hs
+    simp only [hgdef]
+    by_cases hle : s ≤ tStar
+    · rw [if_pos hle]
+      have hs' : s = tStar := le_antisymm hle hs.1
+      rw [hs', hseam]
+    · rw [if_neg hle]
+  -- LEFT piece: the hypothesis on `[0,t*]`, or vacuous above it.
+  have hL : HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : ℝ) tStar) t := by
+    by_cases hle : t ≤ tStar
+    · have htm : t ∈ Set.Icc (0 : ℝ) tStar := ⟨ht.1, hle⟩
+      rw [hEq₁ htm]
+      exact (h₁ t htm).congr (fun s hs => hEq₁ hs) (hEq₁ htm)
+    · exact hasDerivWithinAt_Icc_vacuous_of_gt (not_le.mp hle)
+  -- RIGHT piece: the hypothesis on `[t*,1]`, or vacuous below it.
+  have hR : HasDerivWithinAt g (f t (g t)) (Set.Icc tStar (1 : ℝ)) t := by
+    by_cases hge : tStar ≤ t
+    · have htm : t ∈ Set.Icc tStar (1 : ℝ) := ⟨hge, ht.2⟩
+      rw [hEq₂ htm]
+      exact (h₂ t htm).congr (fun s hs => hEq₂ hs) (hEq₂ htm)
+    · exact hasDerivWithinAt_Icc_vacuous_of_lt (not_le.mp hge)
+  have hset : Set.Icc (0 : ℝ) tStar ∪ Set.Icc tStar 1 = Set.Icc (0 : ℝ) 1 :=
+    Set.Icc_union_Icc_eq_Icc ht0 ht1
+  rw [← hset]
+  exact hL.union hR
+
+/-- **Shifted FTC witness for the abelian lift.** For a continuous drift, the primitive
+    `u ↦ c + ∫ₛᵘ liftField` solves the abelian horizontal-lift ODE `ġ = liftField t` at
+    every time, within every set. Both the base point `s` and the offset `c` are free, and
+    that freedom is precisely what lets a second chart pick up where the first left off:
+    `g₂ u = g₁ t* + ∫_{t*}^u liftField₂`. Generalises the `s = 0` witness used inside
+    `abelianHorizontalLift_exists`. -/
+theorem abelianLift_shiftedFTC_hasDerivWithinAt [CompleteSpace E]
+    (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift)
+    (c : E) (s t : ℝ) (S : Set ℝ) :
+    HasDerivWithinAt (fun u => c + ∫ x in s..u, D.liftField x) (D.liftField t) S t := by
+  have hlf : Continuous D.liftField := D.liftField_continuous hcont
+  have h : HasDerivAt (fun u => ∫ x in s..u, D.liftField x) (D.liftField t) t :=
+    intervalIntegral.integral_hasDerivAt_right
+      (hlf.intervalIntegrable s t) (hlf.stronglyMeasurableAtFilter _ _) hlf.continuousAt
+  exact (h.const_add c).hasDerivWithinAt
+
+/-- **Two-chart concatenation of abelian horizontal lifts (gluing form).**
+
+    Let `D₁, D₂` be abelian connection data handed over at a seam time `t* ∈ [0,1]`, and
+    let `g₁, g₂` be horizontal lifts of `D₁` on `[0,t*]` and of `D₂` on `[t*,1]` whose
+    fibre states agree at the seam. Then the spliced path
+    `u ↦ if u ≤ t* then g₁ u else g₂ u` is a horizontal lift on all of `[0,1]` of the
+    **concatenated field** `t ↦ if t ≤ t* then liftField₁ t else liftField₂ t`.
+
+    **The seam hypothesis is load-bearing.** `hfield : D₁.liftField t* = D₂.liftField t*`
+    cannot be dropped or weakened: without it the spliced path has a genuine corner at
+    `t*`, where the two-sided within-`[0,1]` derivative does not exist for *any* value, so
+    no restatement recovers the conclusion. It is automatic whenever the two data share a
+    field (subdivision of a single chart — the Stage-3 case, see the inline probe), and it
+    is exactly the abelian condition that the two chart potentials pull back to the same
+    drift at the handover time.
+
+    Charter Layer 7. Proof: `hasDerivWithinAt_Icc_glue` at the `g`-independent field
+    `fun t _ => if t ≤ t* then liftField₁ t else liftField₂ t`, whose right-window
+    hypothesis is discharged by `hfield` exactly at the seam. -/
+theorem abelianHorizontalLift_concat
+    (D₁ D₂ : AbelianTrivConnectionData B E) {tStar : ℝ}
+    (ht0 : 0 ≤ tStar) (ht1 : tStar ≤ 1)
+    (hfield : D₁.liftField tStar = D₂.liftField tStar)
+    (g₁ g₂ : ℝ → E)
+    (hg₁ : ∀ t ∈ Set.Icc (0 : ℝ) tStar,
+      HasDerivWithinAt g₁ (D₁.liftField t) (Set.Icc (0 : ℝ) tStar) t)
+    (hg₂ : ∀ t ∈ Set.Icc tStar (1 : ℝ),
+      HasDerivWithinAt g₂ (D₂.liftField t) (Set.Icc tStar (1 : ℝ)) t)
+    (hstate : g₁ tStar = g₂ tStar) :
+    ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt (fun u => if u ≤ tStar then g₁ u else g₂ u)
+        (if t ≤ tStar then D₁.liftField t else D₂.liftField t) (Set.Icc (0 : ℝ) 1) t := by
+  -- Left window: the `if` fires positively, so the concatenated field IS `liftField₁`.
+  have h₁ : ∀ t ∈ Set.Icc (0 : ℝ) tStar,
+      HasDerivWithinAt g₁ (if t ≤ tStar then D₁.liftField t else D₂.liftField t)
+        (Set.Icc (0 : ℝ) tStar) t := by
+    intro t ht
+    rw [if_pos ht.2]
+    exact hg₁ t ht
+  -- Right window: the `if` fires negatively away from the seam, and AT the seam it fires
+  -- positively — where `hfield` says the two fields deliver the same vector anyway.
+  have h₂ : ∀ t ∈ Set.Icc tStar (1 : ℝ),
+      HasDerivWithinAt g₂ (if t ≤ tStar then D₁.liftField t else D₂.liftField t)
+        (Set.Icc tStar (1 : ℝ)) t := by
+    intro t ht
+    by_cases hle : t ≤ tStar
+    · rw [if_pos hle]
+      have hts : t = tStar := le_antisymm hle ht.1
+      subst hts
+      rw [hfield]
+      exact hg₂ t ht
+    · rw [if_neg hle]
+      exact hg₂ t ht
+  intro t ht
+  exact hasDerivWithinAt_Icc_glue
+    (f := fun s (_ : E) => if s ≤ tStar then D₁.liftField s else D₂.liftField s)
+    ht0 ht1 h₁ h₂ hstate t ht
+
+/-- **Two-chart concatenated abelian horizontal lift: unconditional existence.**
+
+    Given two abelian charts `D₁, D₂` with continuous drifts, a seam time `t* ∈ [0,1]`
+    at which their lift fields agree, and an initial fibre point `g₀`, there exists a
+    single `g : ℝ → E` with:
+
+    1. `g 0 = g₀`                                       (initial condition);
+    2. `∀ t ∈ [0,1], HasDerivWithinAt g (if t ≤ t* then liftField₁ t else liftField₂ t) [0,1] t`
+                                                        (`g` solves the concatenated ODE
+       across both charts, on the whole interval);
+    3. `∀ t ∈ [0,1], ∀ v, HasDerivWithinAt g v [0,1] t → ω_{chart at t}(γ'(t), v) = 0`
+                                                        (**genuine horizontality**, on
+       whichever chart owns `t`: the actual velocity `v` is pinned by derivative-uniqueness
+       on `[0,1]` via `uniqueDiffOn_Icc_zero_one`, then annihilated by that chart's
+       connection form — NOT the definitional `connFormApply_liftField` tautology);
+    4. `g 1 = g₀ + hol₁(0,t*) + hol₂(t*,1)`             (**the concatenated Wilson line**:
+       the endpoint is the initial point displaced by the first chart's holonomy up to the
+       seam, then the second chart's holonomy from the seam onward).
+
+    **Unconditional**: no Picard-Lindelöf, no Lipschitz hypothesis, no smallness clause —
+    the witness is the pair of FTC primitives `g₁ u = g₀ + ∫₀ᵘ liftField₁` and
+    `g₂ u = g₁ t* + ∫_{t*}^u liftField₂` (the shifted FTC witness), spliced by
+    `abelianHorizontalLift_concat`. Conjunct 4 identifies the splice with the composite
+    Wilson line, so the holonomy layer above (`holonomy_add_adjacent`,
+    `transitionHolonomy_cocycle`) extends verbatim across the handover.
+
+    **Honest scope.** Two *time* windows, one base path, one Banach chart pair. No base-chart
+    overlap gluing, no bundle, and no closure of `horizontalLift_exists_unconditional`
+    (`Connection.lean`), which remains an open marker over a different, non-smooth type.
+    Charter Layer 7.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, §II.3-4; Nakahara §10.5 (`U(1)` Wilson line). -/
+theorem abelianHorizontalLift_concat_exists [CompleteSpace E]
+    (D₁ D₂ : AbelianTrivConnectionData B E)
+    (hcont₁ : Continuous D₁.drift) (hcont₂ : Continuous D₂.drift)
+    {tStar : ℝ} (ht0 : 0 ≤ tStar) (ht1 : tStar ≤ 1)
+    (hfield : D₁.liftField tStar = D₂.liftField tStar) (g₀ : E) :
+    ∃ g : ℝ → E,
+      g 0 = g₀ ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1,
+        HasDerivWithinAt g (if t ≤ tStar then D₁.liftField t else D₂.liftField t)
+          (Set.Icc (0 : ℝ) 1) t) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ v : E,
+        HasDerivWithinAt g v (Set.Icc (0 : ℝ) 1) t →
+          (if t ≤ tStar then D₁.connFormApply (D₁.basePath t) (D₁.baseVel t) v
+            else D₂.connFormApply (D₂.basePath t) (D₂.baseVel t) v) = 0) ∧
+      g 1 = g₀ + D₁.holonomy 0 tStar + D₂.holonomy tStar 1 := by
+  -- Chart-1 primitive from `g₀`; chart-2 primitive restarted at the chart-1 seam value.
+  have hG₁ : ∀ (t : ℝ) (S : Set ℝ),
+      HasDerivWithinAt (fun u => g₀ + ∫ x in (0 : ℝ)..u, D₁.liftField x)
+        (D₁.liftField t) S t :=
+    fun t S => abelianLift_shiftedFTC_hasDerivWithinAt D₁ hcont₁ g₀ 0 t S
+  have hG₂ : ∀ (t : ℝ) (S : Set ℝ),
+      HasDerivWithinAt (fun u =>
+          (g₀ + ∫ x in (0 : ℝ)..tStar, D₁.liftField x) + ∫ x in tStar..u, D₂.liftField x)
+        (D₂.liftField t) S t :=
+    fun t S => abelianLift_shiftedFTC_hasDerivWithinAt D₂ hcont₂
+      (g₀ + ∫ x in (0 : ℝ)..tStar, D₁.liftField x) tStar t S
+  -- The seam states agree: the chart-2 primitive starts at the chart-1 seam value.
+  have hstate : g₀ + ∫ x in (0 : ℝ)..tStar, D₁.liftField x
+      = (g₀ + ∫ x in (0 : ℝ)..tStar, D₁.liftField x)
+        + ∫ x in tStar..tStar, D₂.liftField x := by
+    simp
+  have hglue := abelianHorizontalLift_concat D₁ D₂ ht0 ht1 hfield _ _
+    (fun t _ => hG₁ t _) (fun t _ => hG₂ t _) hstate
+  refine ⟨_, ?_, hglue, ?_, ?_⟩
+  · -- initial condition: `0 ≤ t*` selects chart 1, and `∫₀⁰ = 0`
+    simp [ht0]
+  · -- genuine horizontality on whichever chart owns `t`
+    intro t ht v hv
+    have huniq : UniqueDiffWithinAt ℝ (Set.Icc (0 : ℝ) 1) t :=
+      uniqueDiffOn_Icc_zero_one t ht
+    have hv_eq : v = (if t ≤ tStar then D₁.liftField t else D₂.liftField t) :=
+      (hv.derivWithin huniq).symm.trans ((hglue t ht).derivWithin huniq)
+    by_cases hle : t ≤ tStar
+    · rw [if_pos hle] at hv_eq ⊢
+      rw [hv_eq]
+      exact D₁.connFormApply_liftField t
+    · rw [if_neg hle] at hv_eq ⊢
+      rw [hv_eq]
+      exact D₂.connFormApply_liftField t
+  · -- the concatenated Wilson line
+    by_cases h1 : (1 : ℝ) ≤ tStar
+    · have hts : tStar = 1 := le_antisymm ht1 h1
+      subst hts
+      simp [AbelianTrivConnectionData.holonomy]
+    · simp only [if_neg h1, AbelianTrivConnectionData.holonomy]
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
 assert_no_sorry abelianHorizontalLift_exists
 assert_no_sorry abelianHorizontalLift_unique
+assert_no_sorry hasDerivWithinAt_Icc_vacuous_of_gt
+assert_no_sorry hasDerivWithinAt_Icc_vacuous_of_lt
+assert_no_sorry hasDerivWithinAt_Icc_glue
+assert_no_sorry abelianLift_shiftedFTC_hasDerivWithinAt
+assert_no_sorry abelianHorizontalLift_concat
+assert_no_sorry abelianHorizontalLift_concat_exists
 
 /-! ## Inline tests (`#check` / `example`) -/
 
@@ -593,6 +905,9 @@ assert_no_sorry abelianHorizontalLift_unique
 #check @flatHorizontalLift_constDrift_exists
 #check @abelianHorizontalLift_exists
 #check @abelianHorizontalLift_unique
+#check @hasDerivWithinAt_Icc_glue
+#check @abelianHorizontalLift_concat
+#check @abelianHorizontalLift_concat_exists
 
 -- Existence + uniqueness compose into existence-AND-uniqueness of the abelian lift on
 -- `[0,1]`: for any continuous drift there is a lift, and any other lift with the same
@@ -643,5 +958,54 @@ example (g₀ : ℝ) :
   · intro x _; simp
   · exact (LipschitzWith.const (0 : ℝ)).lipschitzOnWith
   · simp
+
+-- GLUE PROBE 1 — the case Stage 3 will consume: **subdivision of a single chart**. When
+-- both windows carry the same data `D` the seam hypothesis is `rfl`, so two half-interval
+-- solutions agreeing at the seam splice into a solution of `ġ = D.liftField t` on all of
+-- `[0,1]`. This is the shared-field corollary, obtained as a *consequence* of the
+-- two-chart theorem rather than as a separate statement.
+example (D : AbelianTrivConnectionData B E) {tStar : ℝ}
+    (ht0 : 0 ≤ tStar) (ht1 : tStar ≤ 1) (g₁ g₂ : ℝ → E)
+    (hg₁ : ∀ t ∈ Set.Icc (0 : ℝ) tStar,
+      HasDerivWithinAt g₁ (D.liftField t) (Set.Icc (0 : ℝ) tStar) t)
+    (hg₂ : ∀ t ∈ Set.Icc tStar (1 : ℝ),
+      HasDerivWithinAt g₂ (D.liftField t) (Set.Icc tStar (1 : ℝ)) t)
+    (hstate : g₁ tStar = g₂ tStar) :
+    ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt (fun u => if u ≤ tStar then g₁ u else g₂ u) (D.liftField t)
+        (Set.Icc (0 : ℝ) 1) t := by
+  intro t ht
+  have h := abelianHorizontalLift_concat D D ht0 ht1 rfl g₁ g₂ hg₁ hg₂ hstate t ht
+  by_cases hle : t ≤ tStar
+  · rwa [if_pos hle] at h
+  · rwa [if_neg hle] at h
+
+-- GLUE PROBE 2 — non-vacuity with **two genuinely different charts**. Over `ℝ`, chart 1
+-- pulls back the drift `a₁(t) = t` (lift field `-t`) and chart 2 the drift `a₂(t) = 1 - t`
+-- (lift field `t - 1`); the two fields agree at the handover time `t* = 1/2` (both `-1/2`),
+-- which is exactly the seam hypothesis. The spliced lift solves a field that is the lift
+-- field of NEITHER chart alone — so the concatenation theorem is not a disguised
+-- single-chart statement.
+example : ∃ g : ℝ → ℝ, g 0 = 0 ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt g (if t ≤ (1 : ℝ) / 2 then -t else t - 1) (Set.Icc (0 : ℝ) 1) t := by
+  obtain ⟨g, hg0, hgd, -, -⟩ := abelianHorizontalLift_concat_exists (tStar := 1 / 2)
+    (⟨id, fun t => t, fun _ => (1 : ℝ →L[ℝ] ℝ)⟩ : AbelianTrivConnectionData ℝ ℝ)
+    (⟨id, fun t => 1 - t, fun _ => (1 : ℝ →L[ℝ] ℝ)⟩ : AbelianTrivConnectionData ℝ ℝ)
+    (1 : ℝ →L[ℝ] ℝ).continuous
+    ((1 : ℝ →L[ℝ] ℝ).continuous.comp (continuous_const.sub continuous_id))
+    (by norm_num) (by norm_num)
+    (by norm_num [AbelianTrivConnectionData.liftField, AbelianTrivConnectionData.drift])
+    (0 : ℝ)
+  refine ⟨g, hg0, fun t ht => ?_⟩
+  simpa [AbelianTrivConnectionData.liftField, AbelianTrivConnectionData.drift, neg_sub]
+    using hgd t ht
+
+-- GLUE PROBE 3 — the `⊥`-filter vacuity is real, not a typo: at a point strictly to the
+-- right of the window, `2` is a derivative of the constant function within `[0,1]`.
+-- (Within `[0,1]` at an interior point this would be false; off the closure everything
+-- holds, which is exactly what makes the gluing bookkeeping legal.)
+example : HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) (2 : ℝ) (Set.Icc (0 : ℝ) 1) 2 :=
+  hasDerivWithinAt_Icc_vacuous_of_gt (by norm_num)
 
 end PhysProof
