@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T14:00:27.846270",
+  "generated": "2026-08-01T19:04:26.676971",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29778,6 +29778,87 @@
       "session": 771,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Verify-first, before believing anyone.** The briefing's narrative said the build state was contested between the banner and the journals; the full build (8,666 jobs, green) settled it in twenty minu",
+      "session": 772,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The five-for-five plan recheck** ran before writing: re-read the bank's Stage-2b paragraph, the \u00a714 iff's actual statement, and `energy_identity`'s actual shape. The recheck is why the predicate has",
+      "session": 772,
+      "heading": "What worked",
+      "sorry_refs": [
+        "energy_identity"
+      ]
+    },
+    {
+      "description": "**A watcher shaped like the last failure.** The 771 coma was \"session starts, no one ingests the briefing.\" The watcher tested precisely that predicate (`briefing ingested \u2014 session 772` within 35 min",
+      "session": 772,
+      "heading": "What worked",
+      "sorry_refs": [
+        "briefing ingested \u2014 session 772"
+      ]
+    },
+    {
+      "description": "**Coordination by live feed worked twice**: the other terminal took my Brainfuck-import diagnosis from the feed and fixed it at 13:25; my takeover announcement then documented the handover in the same",
+      "session": 772,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A family-uniform parameter must be an explicit binder, not a section variable.** Lean 4's variable-inclusion drops any section variable the body does not mention \u2014 so `def RepresentsB (E : BorelPVM ",
+      "session": 772,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "def RepresentsB (E : BorelPVM H)",
+        "variable (T) (hsa)",
+        "hsa",
+        "PVMRepresents",
+        "hsa",
+        "PVMRepresents"
+      ]
+    },
+    {
+      "description": "**`include` exists for this, but explicitness is the better tool here**: Mathlib's `variable (hb : 1 < b)` + `include hb` idiom forces inclusion, but for a two-declaration section the explicit signatu",
+      "session": 772,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "include",
+        "variable (hb : 1 < b)",
+        "include hb"
+      ]
+    },
+    {
+      "description": "**An existence theorem whose witness is a pair of named theorems is the cheapest honest form**: `\u27e8witness, thm1, thm2\u27e9` with no tactic block means the guard surface (`assert_no_sorry`, axiom pins) cer",
+      "session": 772,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u27e8witness, thm1, thm2\u27e9",
+        "assert_no_sorry"
+      ]
+    },
+    {
+      "description": "**The kernel-set closure is the story, not a footnote.** The diagonal witness (s727\u2013s732) carries Nelson through its hypothesis; the general scalar-grade existence carries nothing. That asymmetry \u2014 *t",
+      "session": 772,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Heartbeat 485's lesson ran in reverse today.** s763: the compiler *flagged* binders I wrote and didn't need (theorem stronger than stated). s772: the compiler *dropped* a binder I documented and nee",
+      "session": 772,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**I caught myself writing a fraudulent probe.** The first draft of the second \u00a715 probe was a pipe chain ending in a direct call to `energy_identity` \u2014 decorative composition proving nothing about the",
+      "session": 772,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "energy_identity",
+        "RepresentsB"
+      ]
     }
   ],
   "successful_strategies": [
@@ -33574,176 +33655,6 @@
   "activity_strategies": [
     {
       "type": "discovery",
-      "context": "awareness_alphabet_relativity",
-      "description": "AlphabetRelativity.lean BUILT CLEAN (971 jobs) -- 10 theorems, zero sorrys, fully pure-kernel (no native_decide anywhere in the cone). Two signs bracket the question: closure_iff_pushforward says a faithful RELABELLING is free in both directions (the conlang analogue), and isAware_not_determined_by_"
-    },
-    {
-      "type": "strategy",
-      "context": "construction_tautology_queue",
-      "description": "Starting the disclosure queue: 22 undisclosed-high construction tautologies across 15 files. Plan: one closer-aware sentence per docstring \u2014 rfl/term-rfl sites get 'by definition', decide/native_decide sites get 'kernel computation over our own artifact' (calling a real computation a stipulation wou"
-    },
-    {
-      "type": "strategy",
-      "context": "cmcb-ingest",
-      "description": "Session 763 directive: ingest the Common Model of Cognition Bulletin (Carleton OJS \u2014 3 issues, ~70 papers from the 2013/2017/2018 AAAI-BICA symposia). Plan: formalize the CMC 5-module architecture + working-memory star-topology theorem, holographic declarative memory circular-convolution algebra, La"
-    },
-    {
-      "type": "discovery",
-      "context": "cmcb-ingest",
-      "description": "CMCB journal mapped: 3 issues, ~70 papers (2013 Integrated Cognition + 2017 Standard Model of the Mind + 2018 BICA Common Model). 15 load-bearing PDFs pulled and text-extracted (550KB): Kelly-Reitter holographic memory, Steine-Hanson/Stocco HCP-fMRI test of the CMC graph, Redd-Younger math/physics b"
-    },
-    {
-      "type": "strategy",
-      "context": "language_of_thought_compiled",
-      "description": "Claim-sort written: 14 claims from Kean et al. across SIX verdicts (2 provenInHouse / 4 empiricallyAnchored / 2 scopeBoundary / 2 selfApplied / 3 permanentGap / 1 outOfScope). Two departures from the ChiangTest template: (a) two of the exhibits are NOT rfl -- their bodies are real proofs imported by"
-    },
-    {
-      "type": "discovery",
-      "context": "K_hasGap_bounded",
-      "description": "Disclosure queue surfaced a stale claim, not just a missing label: K_hasGap_bounded's docstring sells 'K(hasGap) <= 95, the length of the gap detector program' \u2014 but the program is 102 instructions (the s646-corrected figure the paper cites), and the Lean measure gapDetectorLength counts TOP-LEVEL A"
-    },
-    {
-      "type": "discovery",
-      "context": "language_of_thought_compiled",
-      "description": "All THREE Lean modules build clean. LanguageOfThought.lean: 2198 jobs, exactly 3 sorry warnings at lines 552/594/626 -- the three intended permanent-by-design gaps, nothing else. AlphabetRelativity: 10 theorems, 0 sorrys, fully pure-kernel. LanguageOfThoughtTest: 11 theorems + 7 Measurements + Testa"
-    },
-    {
-      "type": "strategy",
-      "context": "language_of_thought_compiled",
-      "description": "Dashboard wired: bundler (93KB, 6 figures), router import + route pair with a unique lotFigName var prefix per house convention, and the Interesting Papers pill bumped 8 -> 9 with 'The Executable Alphabet'. Next: glossary entry (required SAME COMMIT per DASHBOARD-GUIDE) and both KNOWN_PAPER_* allowl"
-    },
-    {
-      "type": "strategy",
-      "context": "language_of_thought_compiled",
-      "description": "Docs wired: CLAUDE.md paper bullet, Papers/README.md prose entry + ledger row, docs/ARCHITECTURE.md tree entry. Now registering the 3 new dashboard nodes via sorry-scan (the @dashboard blocks are the node registry -- there is no separate JSON to hand-edit) then a full lake build to confirm nothing e"
-    },
-    {
-      "type": "strategy",
-      "context": "language_of_thought_compiled",
-      "description": "Committed 33fab59e (28 files, 4106 insertions). Deploying now -- deploy-dashboard.sh regenerates EVERY bundle by glob, so the new paper asset gets picked up without wiring it into a target, then runs the two-layer pre-deploy gate (static JS validation + a real wrangler dev worker startup) before tou"
-    },
-    {
-      "type": "discovery",
-      "context": "newell_bands_not_a_partition",
-      "description": "Two published-claim corrections landed as theorems, both surfaced by recomputing rather than repeating. (1) Newell's band table is NOT a partition of the time axis under EITHER reading: the verbal bands leave three robust gaps (unit-task-to-minutes 6x, hours-to-days 24x, months-to-years 12.17x, ~4.2"
-    },
-    {
-      "type": "discovery",
-      "context": "bms_normalization_refutes_text_value",
-      "description": "Validation module landed, and it settles a published disagreement the paper has with ITSELF. Steine-Hanson/Koh/Stocco report the winning Mixed-CMC model's expected posterior as 0.620 in Figure 3 and as '65%' in the Discussion text. A Bayesian model-selection posterior over a fixed model set must sum"
-    },
-    {
-      "type": "pattern",
-      "context": "docstring-is-a-proposition",
-      "description": "The pattern behind all four of this session's self-corrections: a docstring is a proposition, and nothing in the build checks it. assert_no_sorry and assert_pure_kernel say nothing about whether a theorem's docstring describes that theorem. A hypothesis written to serve the narration, a docstring as"
-    },
-    {
-      "type": "strategy",
-      "context": "language_of_thought_compiled",
-      "description": "Journal merged, not clobbered. Session 763 ran TWO directed tracks in parallel (Common Model of Cognition + language of thought) and track 1 had already written a 31KB journal. Merged surgically: 8 anchored substitutions, only 5 original lines changed and each replaced by a superset. Quality gate 95"
-    },
-    {
-      "type": "strategy",
-      "context": "phantom_params_triage",
-      "description": "Starting the 8-site phantom-param triage (the NEW bucket from prop-2026-07-29-003's wiring). Method per site: read the declaration AND its consumers, then disposition as by-design (verified DISPOSITIONS entry), decorative (underscore-mark, only after checking no named-argument use), or load-bearing-"
-    },
-    {
-      "type": "strategy",
-      "context": "session_764",
-      "description": "session 764: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "graph_audit_764",
-      "description": "Session 764 directive: full node-graph audit. Explore-agent map + baseline probes surface 7 finding classes: dead graph-audit checks (script greps shell.js, code moved to client-app.js), V-track banding gap (91 nodes land Unassigned), 21 nodes with no SEMANTIC_PATH_RULES coverage (Wheeler/, CyclicUn"
-    },
-    {
-      "type": "discovery",
-      "context": "graph_lens_rules",
-      "description": "Lens categorization repaired with a verified diff: 34 nodes moved, all intended. The 21 catch-all orphans (Wheeler/ x8, CyclicUniverse/ x8, Util asserts x3, CechSetCohomology, MoserSpindle) now carry real track/layer/pillar/cluster; 13 more got cluster-only refinements (cognition/information-theory/"
-    },
-    {
-      "type": "discovery",
-      "context": "track_lens_v_band",
-      "description": "Track lens was silently mis-banding a quarter of the graph: TRACK_NAMES and TRACK_COLORS both define V=Validation, but _TRACK_KEYS lacked the V entry, so ~91 validation/tooling nodes landed in the Unassigned band. V now owns band 109 (amber, labeled Track V - Validation); Unassigned moved to 110. Co"
-    },
-    {
-      "type": "discovery",
-      "context": "import_graph_regen",
-      "description": "The Imports overlay had been drawing a 41-day-old world: .module-import-graph.json was generated June 19 (303 modules), while the tree holds 352. Regenerated: 759 real import edges (the stale file had 587 - so 172 genuine dependency edges were invisible, including everything the spectral Stage-0/1/2"
-    },
-    {
-      "type": "pattern",
-      "context": "docstring_audit_via_narratives",
-      "description": "The narrative fleet doubled as a 54-file docstring audit: three false-prose defects fell out as side effects of agents being ORDERED to verify every claim against source before writing it (SignedRiesz sold itself as unproved scaffolding while fully proved; UnboundedMultiplicationSelfAdjoint kept two"
-    },
-    {
-      "type": "discovery",
-      "context": "planned_nodes_decision",
-      "description": "The 5 dangling category labels split 4-vs-1 on inspection: transfer_positive, spectral_truncation, spectral_measure_uniqueness and spin_statistics are genuinely-future theorems and became planned (dashed) nodes so the Deps overlay draws the commitments; but fockspace_completeness was a label pointin"
-    },
-    {
-      "type": "strategy",
-      "context": "session_765",
-      "description": "session 765: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "spectral_sqrtS_identification",
-      "description": "Session 765 primary per the briefing synthesis: close the Stage-2 spring. The identification sqrt(S) y = x is the arc's last derived step (every ingredient committed since s757-s762). Discipline first: plan-recheck against the live vocabulary - re-read cfcApply_mul and sqrt_mul_truncGram_eq_one and "
-    },
-    {
-      "type": "strategy",
-      "context": "iff_next_iteration",
-      "description": "Scoping verdict for the iff: it is a genuine brick, not assembly. energy_identity lives over scalarPVMMeasureB of the LIFTED PVM in the symbol lambda-squared; the converse consumes diagMeasure of B in the symbol fwd(t)-squared - the bridge is the scalar change of variables (measure map + integrabili"
-    },
-    {
-      "type": "strategy",
-      "context": "session_766",
-      "description": "session 766: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "bridge_already_existed",
-      "description": "The scalar change-of-variables bridge the arc carried as missing work ALREADY EXISTED: scalarPVMMeasureB_spectralBorelPVMUnbounded (s748, line 373) is the Born-rule pushforward mu-T = phi-star(mu-B), and composing it with the RMK identity names the diagonal measure in one rewrite. My duplicate colli"
-    },
-    {
-      "type": "strategy",
-      "context": "session_767",
-      "description": "session 767: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_768",
-      "description": "session 768: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_769",
-      "description": "session 769: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_770",
-      "description": "session 770: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "ceremony_stage1_probe_green",
-      "description": "Ceremony stage 1 design PROVEN in scratch before any tree edit (fourth consecutive probe-first): the moved SpectralMeasure with the clamp-grade represents field compiles, RepresentsC compatibility is definitional in both directions, and the diagonal witness constructs straight from diagPVM_represent"
-    },
-    {
-      "type": "strategy",
-      "context": "session_771",
-      "description": "session 771: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "ceremony_771_primary",
-      "description": "Session 771 opens mid-ceremony by design: Mischa approved prop-2026-07-23-002 and prop-2026-07-27-001 and directed the ceremony; the partition names it the immediate primary. Stage 1 executing: SpectralMeasure moved to ClampedIntegral with the clamp-grade represents field (probe-proven before any tr"
-    },
-    {
-      "type": "discovery",
       "context": "s771-recovery",
       "description": "Session 771 died mid-edit ~46h ago: briefing ingested 14:31, then silence \u2014 no session_end, no journal, no commit, no processes. The working tree holds its uncommitted work: a GENUINE PVMRepresents refactor in SpectralTheorem.lean (raw-PVM form of the representation predicate, executing prop-2026-07"
     },
@@ -33766,6 +33677,21 @@
       "type": "discovery",
       "context": "gapcorrectness-verified",
       "description": "Verified from the second terminal: GapCorrectness builds clean (864 jobs) after the Brainfuck import strip at 13:25 \u2014 the 501 unsolved-goals was pure import-closure enlargement, no residual damage, no edit to GapCorrectness itself needed. All three of the modules that failed the post-crash full buil"
+    },
+    {
+      "type": "strategy",
+      "context": "session_772",
+      "description": "session 772: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_772",
+      "description": "TAKEOVER: this terminal is now session 772's driver. The other terminal's loop cycled 771\u2192772 at 14:06 as its final act and went silent \u2014 no briefing ingestion for 35 minutes, no lifecycle processes, no cognitive events: the same driverless-session failure that cost 46 hours on 771, caught this time"
+    },
+    {
+      "type": "strategy",
+      "context": "session_772",
+      "description": "Objective, from the briefing partition: (1) verify the build first \u2014 trust the state banner over the journals after s771's torn history; (2) the displaced meta-review (772 carries it per s771 carry-forward; four drift proposals open incl. the fresh critical prop-2026-08-01-001); (3) Stage-2b packagi"
     }
   ],
   "effectiveness": [
@@ -38992,10 +38918,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4070,
+    "journal_insights": 4080,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 39,
+    "activity_events": 8,
     "effectiveness_scored": 341
   },
   "by_module": {

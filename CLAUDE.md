@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-01T14:01:11-06:00 -->
+<!-- Last updated: 2026-08-01T19:05:10-06:00 -->
 
 ## Current Project State
 
@@ -359,12 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       771 sessions
+       772 sessions
 
 ### Next Priority
-1. Mischa: 29-004, 30-001, 30-003 remain the open decisions; plus review
-   of the 23-002 deletion-form execution (flagged in the proposal note).
-2. Session 772: the meta-review displaced from 771.
-3. Stage-2b (packaging): state `RepresentsB`, deliver `spectral_existsB`;
-   then the Stage-3 valve decision with the s771-changed landscape (the
-   clamp tie is now the carried field — see bank §11 close-out).
+1. **Stage 4 — `spectral_uniqueB`**, the genuinely open leg. Route (ii) is
+   pre-registered in the bank: resolvent left-inverse at BorelPVM grade →
+   resolvent-algebra agreement → C₀ density → bounded-continuous agreement →
+   the D3 port → polarization → `OrthogonalProjection.ext_of_diag_inner`.
+   Priced 550–900 (ii), 1.5–2.5 sessions. *Recheck the pricing against
+   today's landscape before writing — five-for-five says so.*
+2. **Stage-3 valve decision (Mischa-adjacent):** port the clamp tie to
+   `BorelPVM` (`RepresentsCB`) or migrate the structures' `pvm` field — the
+- …(truncated — see latest journal)
