@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-02T09:35:50Z",
+  "generated_at": "2026-08-02T15:36:19Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -173,45 +173,6 @@
       ]
     },
     {
-      "name": "theorem horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1497,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 24,
-      "real_attempts": 22,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1,
-        "brute": 19,
-        "decomposition": 3
-      },
-      "sessions_touched": [
-        573,
-        576,
-        605,
-        670,
-        671,
-        680,
-        711,
-        783
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 176,
@@ -243,6 +204,47 @@
         676,
         708,
         711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1497,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 25,
+      "real_attempts": 23,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 1,
+        "brute": 19,
+        "decomposition": 3,
+        "parallel": 1
+      },
+      "sessions_touched": [
+        573,
+        576,
+        605,
+        670,
+        671,
+        680,
+        711,
+        783,
+        784
       ],
       "unmet": [
         "probes 0/3",

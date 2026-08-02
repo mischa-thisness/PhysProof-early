@@ -326,12 +326,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T03:36:19-06:00 -->
+<!-- Last updated: 2026-08-02T09:36:49-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -359,22 +359,18 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       783 sessions
+       784 sessions
 
 ### Next Priority
-1. **784: Stage 1** — the banked glue brick, worktree shift, design
-   verbatim.
-2. Then Stage 2 (the local-triviality layer) with its own write-time
-   recon on the Mathlib-`Trivialization`-shape reuse question.
-3. **Mischa's ledger unchanged** (five proposals + cluster + valve +
-   keyring); this program adds its Stage-5 proposal only at the end.
+1. **785: Stage 2** — the `LocallyTrivialPrincipalBundle` layer, with its
+   write-time recon on the Mathlib-`Trivialization`-shape reuse question
+   (steal the field layout, keep independence).
+2. Then Stage 3 (chart-local `[0,1]` existence by subdivision — the first
+   consumer of today's glue).
+3. **Mischa: six proposals now** (the 08-02 lifecycle trio, the Stage-5
+   spectral deletion, the sorry-db integrity fix, plus annotated 30-003),
+   the standing cluster, the Stage-3 valve, the keyring credential.
 
 ### Previous predictions
-
-s782 predicted a LIGHT-MEDIUM recon-and-bank with the pricing wrong in a
-predictable direction — the bank now carries that prediction inside
-itself as a pre-registered meta-note.
-
-### Predictions for next session
 
 - …(truncated — see latest journal)

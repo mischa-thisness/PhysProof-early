@@ -41,6 +41,16 @@
         "spectral_uniqueBW"
       ]
     },
+    "layer7-stage1-glue-bricks-landed": {
+      "total": 1,
+      "success": 0,
+      "partial": 1,
+      "fail": 0,
+      "success_rate": 0.0,
+      "targets_seen": [
+        "horizontalLift_exists_unconditional"
+      ]
+    },
     "diagonal-calculus-tie-worktree": {
       "total": 1,
       "success": 1,
@@ -53,6 +63,10 @@
     }
   },
   "per_session": {
+    "784": {
+      "dispatches": 1,
+      "landings": 0
+    },
     "781": {
       "dispatches": 1,
       "landings": 1
@@ -113,6 +127,17 @@
         "last_detail": ""
       }
     },
+    "horizontalLift_exists_unconditional": {
+      "layer7-stage1-glue-bricks-landed": {
+        "success": 0,
+        "partial": 1,
+        "fail": 0,
+        "total": 1,
+        "last_session": 784,
+        "last_result": "partial",
+        "last_detail": ""
+      }
+    },
     "cpt_preserves_mass_gap": {
       "diagonal-calculus-tie-worktree": {
         "success": 1,
@@ -128,6 +153,14 @@
   "hot_targets": [],
   "dispatch_diversity": {
     "samples": [
+      {
+        "session": 784,
+        "target": "horizontalLift_exists_unconditional",
+        "families": [
+          "layer7-stage1-glue-bricks-landed"
+        ],
+        "diversity": 1
+      },
       {
         "session": 781,
         "target": "spectral_uniqueBW",
@@ -170,7 +203,7 @@
       }
     ],
     "avg_diversity_recent": 1.0,
-    "sample_count": 5,
+    "sample_count": 6,
     "note": "s356 baseline. Watch the rolling avg as new parallel:* dispatches accumulate; ASSIGNED-strategy framing intends diversity \u2192 3 on hot targets."
   }
 }
