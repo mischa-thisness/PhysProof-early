@@ -1,81 +1,158 @@
-# Session 773 — 2026-08-01
+# Session 773 — The fourteen-second ghost (a machine-lifecycle session, honestly relabelled)
+
+**Date:** 2026-08-01 · **Regime:** n/a (no driver ever held this number) · **Duration:** ~5 minutes of pipeline wall-clock
+**Build:** clean at entry and exit (HEAD `617887db6`) · **Open sorrys:** 8 · **Permanent:** 26
 
 ## Goal
-(Edit with the session's actual objective — what you targeted, WHY it matters, your strategy.)
 
-**Outcome:** (N/M targets proved, K false statements found, J restructured.)
+Session 773 had no goal because session 773 had no driver — this number was
+minted BY the close-out machinery, mid-pipeline, while this terminal's
+detached `session-loop.sh resume` was closing session 772. This journal
+replaces the auto-stub that was published in its name (the stub is preserved
+in git history at `617887db6`), because a published record that says
+"(Edit with the session's actual objective)" is a false statement about the
+project wearing a template's clothes.
+
+**Outcome:** 0 targets attempted; 1 close-out executed (772's); 1 loop
+mechanism defect diagnosed at root cause; 1 level-2 proposal filed
+(prop: end-session stub heuristic, see below).
 
 ## What we proved
-- s772: mobile twin for the session SVG (the smoke gate was right)
+
+Nothing — no Lean was touched under this session number. The commit that
+carries this number's `session_end` event (`617887db6`, "s772 close") is
+session 772's close: the SVG rework that had twice blocked the smoke gate
+(15:26 twin-missing, 15:28 overlap), validated clean by this terminal at
+18:59 and committed with 772's state files.
 
 ## What we advanced but didn't complete
-(Partial progress with SPECIFIC blockers — not "stuck on X" but "X needs Y which needs Z because...")
+
+The **ghost-minting mechanism** was diagnosed to root cause, which is this
+number's one genuine contribution:
+
+`end-session.sh`'s Phase-C stub generator fires on a **journal-mtime age
+heuristic**: if the latest journal is older than 7,200 s at close time, it
+assumes the close belongs to a NEWER session whose journal is missing, and
+mints `session-(latest+1)`. Session 772's close was delayed ~4.2 h past its
+journal (14:53 → 19:05) by the two SVG-gate blocks and the driverless gap —
+so the heuristic minted 773, the `session_end` emit keyed off the
+freshly-stubbed journal and announced "session_end | 773" with placeholder
+Outcome text, and the warm start then allocated 774. Every sufficiently
+delayed close will do this again. The fix shape (filed as a level-2
+proposal, not hot-patched, per AUTONOMY.md): gate the stub generator on
+`.session-number` agreeing with `EXPECTED_SID`, not on mtime age —
+`CURRENT_SID ≥ EXPECTED_SID` means the counter itself says no session is
+missing, whatever the clock says.
 
 ## What worked / what didn't
-(Approaches that succeeded vs failed. Include rejected alternatives and WHY. What did errors REVEAL about the mathematics?)
+
+- **Worked:** checkpoint-first before the cold start. The user's standing
+  instruction was `make loop-start`; the stop ledger + resume logs showed 772
+  unclosed at the SVG gate with an unvalidated fix in the working tree. The
+  correct execution was the gate's own printed recovery (validate, then
+  `resume`) rather than a literal double-start — the same become-the-driver
+  reading s772 made, one layer earlier in the lifecycle.
+- **Worked:** the smoke gate itself. The 168-line SVG rework it forced is a
+  better artifact than the one it blocked, and validating before resuming
+  cost one command.
+- **Didn't:** the stub heuristic published a placeholder journal and a
+  placeholder `session_end` message to the live feed under this number —
+  exactly what `feedback_write_journals` exists to prevent, executed this
+  time by the machinery itself rather than by a hasty driver.
 
 ## Proof patterns discovered
-(Name the pattern, state when it applies, give the key lemma or tactic sequence.)
+
+None (no proofs). One **lifecycle pattern**, filed to memory: a session
+number can be minted by heuristic, not by a driver — before enriching or
+closing "the previous session," check WHO opened it (`session_start` event
+provenance), because the answer can be "nobody."
 
 ## Difficulty calibration
-(Expected vs actual for each sorry touched. Format: `name`: rated X, actually Y — reason.)
+
+Not applicable — no targets. The takeover-close itself: rated nothing
+(unpriced, like s772's takeover), actually ~40 minutes of forensics before
+one command; the forensics were the work.
 
 ## Literature
-(Citations for each theorem proved or attempted. Include original source, our proof vs standard, what formalization revealed. Use WebSearch for DOIs/URLs.)
+
+None consulted; no mathematics under this number. (The day's real
+literature lives in the session-772 and session-774 journals.)
 
 ## Formalization insights
-(What did formalization reveal? Cover BOTH: (a) what Lean forced us to be more precise about than textbooks — dependent-type constraints, definitional gaps, hidden hypotheses, false generalizations; and (b) what was surprising, counterintuitive, or deeply revealing about this session — why the math is secretly harder/easier/different than it appears.)
+
+None in Lean. One in the tooling layer: **a heuristic that infers state
+from wall-clock age will misfire exactly when the system is recovering from
+its other failure modes** — the 2-hour threshold encodes "sessions close
+promptly," and the sessions that don't close promptly are precisely the
+ones mid-incident. Inferring from the authoritative counter instead
+(`.session-number`) costs nothing and cannot drift with the clock.
 
 ## In plain language
-(Explain this session's core result by analogy to everyday objects, for a reader with no Lean and no physics — as concise or verbose as it needs to be. Anchor the metaphor to what was actually proved. See docs/PLAIN-LANGUAGE-PROTOCOL.md.)
 
-Analogy confidence: 30/100
-Breaks down where: placeholder stub — replace with a real analogy and an honest confidence (90–100 faithful · 60–89 good · 30–59 lossy · 0–29 mnemonic).
+A hotel's night auditor sees the last guest ledger entry is four hours old
+and concludes a guest must have arrived unrecorded — so he opens a room in
+the ledger, stamps it "occupied," and files a blank registration card. No
+guest ever existed; the old entry was just a slow checkout. This page is
+the corrected card stapled over the blank one: room 773 was opened by the
+auditor's rule of thumb, nobody slept in it, and the rule is being changed
+to consult the front-desk counter instead of the wall clock.
+
+Analogy confidence: 90/100
+
+The mapping is tight: ledger = journal directory, stale entry = 772's
+journal mtime, the auditor's rule = the 7,200 s heuristic, the blank card =
+the auto-stub, the counter = `.session-number`. What the picture omits is
+harmless scale: the "room" also emitted a public `session_end` event, and
+the correction (this page) arrives one session later rather than the same
+night.
 
 ## How this connects to the mass gap
-(How does today's work pull the thread toward Yang-Mills? Not "this is important" but HOW — through which intermediary theorems, structures, phenomena. Note the "It from Bit" angle when applicable.)
+
+Only through hygiene: the session ledger is part of the project's
+honest-count apparatus, and a phantom session with placeholder prose is
+noise in the same record that carries the real Yang-Mills bricks. Keeping
+the ledger true is the same discipline as keeping the sorry-db true, applied
+to sessions instead of theorems.
 
 ## What should happen next
-  Top 3 proof targets
-  Total: 8 open | 682 done | 0 stuck
- → 1. theorem horizontalLift_exists_unconditional
-      PhysProof/Geometry/FiberBundle/Connection.lean:1497
-      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 26
-      Last attempt: [partial] decomposition:chart-concat-design-banked: s711: wave-2 agent completed full inve...
 
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULTY — approach, lines, key risk.)
+1. Session 774 (already live as this is written): the Stage-4 opening —
+   see `JOURNAL/session-774.md`.
+2. The stub-heuristic proposal awaits Mischa (level 2).
+3. The driverless-detection proposal (s772 rec #4) — filed alongside it;
+   the two are the same failure family (lifecycle state inferred from
+   silence/age instead of from authoritative signals).
 
 ## Open questions
-(Things you noticed but couldn't resolve. Only include when genuine. Skip if nothing arose.)
+
+Should a `session_end` event ever be emittable for a session number with no
+matching `session_start`? A cheap invariant check in `emit.sh` would have
+caught this ghost at birth. Left for the proposal discussion, not
+unilaterally wired.
 
 ---
 
 ## Sorry status changes
-Scanner: 8 open, 682 done
-(no sorrys changed status today)
+
+Scanner: 8 open, 682 done — unchanged (no Lean touched under this number).
 
 ## Session audit (23 dimensions)
-Run `make integrity` for the full automated integrity suite. Copy the summary here.
+
+Not run under this number (machine-lifecycle session; the audit ran in the
+772 close it executed and in 774's cycle).
 
 ## Files modified
-- (none detected)
 
-Total: 0 .lean files modified.
+No `.lean` files. The `617887db6` close commit carries 772's SVG rework
+(`session-772.svg` 168 lines reworked, `session-772.mobile.svg` retuned) +
+lifecycle state files + this journal's auto-stub predecessor.
 
 ## Activity log highlights
-- [12:47:04] discovery **s771-recovery**: Session 771 died mid-edit ~46h ago: briefing ingested 14:31, then silence — no session_end, no journal, no commit, no processes. The working tree hold
-- [13:16:36] discovery **constructSpectralPVM_domain_scalarMeasure_axiom**: The supersession banner is UP — 4.5 months after s148 wrote the axiom's integer-grid surface, its content lives as a genuine integrability theorem ove
-- [13:16:45] discovery **constructSpectralPVM_domain_scalarMeasure_axiom**: The supersession banner is UP — 4.5 months after s148 wrote the axiom's integer-grid surface, its content lives as a genuine integrability theorem ove
-- [13:41:36] discovery **gapcorrectness-verified**: Verified from the second terminal: GapCorrectness builds clean (864 jobs) after the Brainfuck import strip at 13:25 — the 501 unsolved-goals was pure 
-- [14:01:10] insight **meta_review_drift**: meta-review detected 1 drift finding(s) — see .state/cache/meta-review-close.log
-- [14:01:12] stuck **journal_quality**: JOURNAL BELOW FLOOR (85/100, target ≥95) in JOURNAL/session-771.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (
-- [14:43:28] insight **session_772_briefing**: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="NEXT GAP: horizontalLi
-- [14:51:11] proved **spectral_existsB**: Stage-2b CLOSED: RepresentsB + spectral_existsB land at the honest home, and the certificate is stronger than the bank priced. The scalar-grade spectr
-- [15:26:48] stuck **svg_smoke**: loop paused: session-772.svg missing mobile twin (ALLOW_MISSING_TWIN=1 to override) (attempt 1/3)
-- [15:28:58] stuck **svg_smoke**: loop paused: session-772.svg text overlap / sub-floor font / oversize (attempt 2/3)
-- [16:16:21] stuck **loop_dormant**: autonomous loop appears dormant — no 'resume' for 3789s (>3600s); re-enter with: bash scripts/session-loop.sh resume "..."
-- [19:05:11] stuck **journal_quality**: JOURNAL BELOW FLOOR (91/100, target ≥95) in JOURNAL/session-772.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (
+
+- [14:55:11] stop_reason=loop_lock_contended — a second resume lost the lock cleanly
+- [15:26:48] stuck **svg_smoke**: session-772.svg missing mobile twin (attempt 1/3)
+- [15:28:58] stuck **svg_smoke**: session-772.svg text overlap / sub-floor font / oversize (attempt 2/3)
+- [16:16:21] stuck **loop_dormant**: no resume for 3789s — the driverless window this terminal's takeover ended
+- [19:02:xx] connection **loop**: takeover announced from this terminal (SVG rework validates clean; closing 772 via detached resume)
+- [19:05:19] session_end **773**: the ghost's placeholder close — the event this journal corrects
+- [19:09:57] session_start **session_774**: the warm start that allocated the next real session
