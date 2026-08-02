@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 785 mobile: patches cover the base, the path subdivides, the lift transports through the transition">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 260, 18, "Session 785")
+  (360, 40, 70, 11, "PROVED")
+  (24, 66, 340, 14, "the doorway is cut")
+  (24, 104, 420, 14, "charts, sections that exist,")
+  (24, 122, 300, 14, "transitions - and the hinge")
+  (40, 190, 300, 13, "the base, covered by patches")
+  (70, 288, 40, 12, "U_i")
+  (280, 288, 40, 12, "U_j")
+  (40, 396, 380, 12, "each path window sits in ONE patch")
+  (40, 466, 300, 13, "the lift travels by TRANSPORT")
+  (56, 570, 280, 12, "c_j = c_i * g_ij at the seam")
+  (56, 594, 320, 12, "restarting fails: the gauge law")
+  (56, 614, 200, 12, "leaves a corner")
+  (24, 668, 420, 13, "carry the door through the opening,")
+  (24, 688, 260, 13, "do not re-hang it")
+  (24, 736, 420, 13, "exists_subdivision_along_path")
+  (24, 758, 300, 12, "kernel-checked - Stage 2 done")
+  (24, 790, 400, 11, "session 785 - Layer-7 Stage 2 - 2026-08-02")
+-->
+  <rect width="460" height="820" fill="#0b0e14"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#dbe6f2">Session 785</text>
+  <rect x="352" y="26" width="84" height="20" rx="10" fill="none" stroke="#7ee08a"/>
+  <text x="360" y="40" font-size="11" fill="#7ee08a">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#c7d3e0">the doorway is cut</text>
+
+  <text x="24" y="104" font-size="14" fill="#e8d97e">charts, sections that exist,</text>
+  <text x="24" y="122" font-size="14" fill="#e8d97e">transitions — and the hinge</text>
+
+  <!-- patches + path -->
+  <rect x="16" y="164" width="428" height="256" rx="10" fill="#101623" stroke="#22304a"/>
+  <text x="40" y="190" font-size="13" fill="#c7d3e0">the base, covered by patches</text>
+  <ellipse cx="160" cy="290" rx="118" ry="56" fill="none" stroke="#7ea8ff" stroke-width="2"/>
+  <ellipse cx="290" cy="290" rx="118" ry="56" fill="none" stroke="#e8d97e" stroke-width="2"/>
+  <text x="70" y="288" font-size="12" fill="#7ea8ff">U_i</text>
+  <text x="280" y="288" font-size="12" fill="#e8d97e">U_j</text>
+  <path d="M 50 336 Q 150 250 225 290 Q 300 330 410 244" stroke="#dbe6f2" stroke-width="2.5" fill="none"/>
+  <circle cx="50" cy="336" r="4" fill="#dbe6f2"/>
+  <circle cx="140" cy="288" r="4" fill="#dbe6f2"/>
+  <circle cx="225" cy="290" r="5" fill="#7ee08a"/>
+  <circle cx="320" cy="292" r="4" fill="#dbe6f2"/>
+  <circle cx="410" cy="244" r="4" fill="#dbe6f2"/>
+  <text x="40" y="396" font-size="12" fill="#8aa0b4">each path window sits in ONE patch</text>
+
+  <!-- transport -->
+  <rect x="16" y="440" width="428" height="196" rx="10" fill="#101623" stroke="#22304a"/>
+  <text x="40" y="466" font-size="13" fill="#7ee08a">the lift travels by TRANSPORT</text>
+  <line x1="56" y1="520" x2="200" y2="520" stroke="#7ea8ff" stroke-width="3"/>
+  <path d="M 200 520 Q 224 496 250 520" stroke="#7ee08a" stroke-width="3" fill="none" marker-end="url(#am785)"/>
+  <line x1="258" y1="520" x2="410" y2="520" stroke="#e8d97e" stroke-width="3"/>
+  <circle cx="200" cy="520" r="5" fill="#7ee08a"/>
+  <text x="56" y="570" font-size="12" fill="#c7d3e0">c_j = c_i · g_ij at the seam</text>
+  <text x="56" y="594" font-size="12" fill="#e0637e">restarting fails: the gauge law</text>
+  <text x="56" y="614" font-size="12" fill="#e0637e">leaves a corner</text>
+
+  <text x="24" y="668" font-size="13" fill="#e8d97e">carry the door through the opening,</text>
+  <text x="24" y="688" font-size="13" fill="#e8d97e">do not re-hang it</text>
+
+  <text x="24" y="736" font-size="13" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Geometry/FiberBundle/LocalTriviality.lean" data-lean-line="700">exists_subdivision_along_path ↗</text>
+  <text x="24" y="758" font-size="12" fill="#c7d3e0">kernel-checked — Stage 2 done</text>
+
+  <text x="24" y="790" font-size="11" font-style="italic" fill="#5c6b7c">session 785 · Layer-7 Stage 2 · 2026-08-02</text>
+
+  <defs>
+    <marker id="am785" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#7ee08a"/>
+    </marker>
+  </defs>
+</svg>
