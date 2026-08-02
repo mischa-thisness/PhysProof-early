@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T00:22:32-06:00 -->
+<!-- Last updated: 2026-08-02T01:47:41-06:00 -->
 
 ## Current Project State
 
@@ -359,18 +359,19 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       779 sessions
+       780 sessions
 
 ### Next Priority
-1. **780: R3** — matrix elements of `integralBoundedB` (likely small: the
-   tendsto + inner-continuity composition; the indicator base cases exist).
-   Possibly R3+R4 recon in one iteration if R3 is as small as it looks.
-2. **R4** — the left-inverse over `RepresentsBW`: the band-localized
-   measure tie `dμ_{Tx,v} = λ·dμ_{x,v}` from clause (2) + `proj_inter`,
-   then `R_E(z)(T−z)x = x` on `D(T)`. The last genuinely new step.
-3. **Mischa:** keyring one-liner; three lifecycle proposals; decisions.
+1. **781: R5 recon, statement-first** — write the agreement statement,
+   check the shortcut (strong tie + multiplicativity) against the
+   classical leg (resolvent algebra + `resolventAtI` surjectivity), then
+   dispatch. If R5 lands, `spectral_uniqueBW` closes in the same or next
+   iteration and Stage 4 is DONE.
+2. Then Stage 5: `spectral_theoremB` (∃! packaging) + the deprecation
+   proposal per the bank's endgame.
+3. **Mischa:** keyring one-liner; the three lifecycle proposals; the
+   decision cluster; and soon a Stage-4-complete review moment.
 
 ### Previous predictions
 
-s778 predicted R2 MEDIUM ~200–350 with modulus risk: size 2.2× (naming,
 - …(truncated — see latest journal)

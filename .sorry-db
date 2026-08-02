@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T00:21:48.216410",
+  "generated": "2026-08-02T01:46:57.413148",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
@@ -5089,7 +5089,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 371,
+      "line": 372,
       "name": "theorem spectral_existsBW",
       "kind": "theorem",
       "decl_name": "spectral_existsBW",
@@ -5140,7 +5140,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 391,
+      "line": 1005,
       "name": "theorem spectral_uniqueBW",
       "kind": "theorem",
       "decl_name": "spectral_uniqueBW",
@@ -5155,9 +5155,9 @@
         "borel_pvm"
       ],
       "blocks": [],
-      "attempts": 5,
-      "last_attempt": "2026-08-02T00:18:03.604479",
-      "last_attempt_notes": "[partial] parallel:r2-cauchy-integralboundedb-landed: R2 COMPLETE \u2014 the arc-central new mathematics: cauchySeq_stepApprox (the Cauchy theorem never previously proved at ANY grade; the reason weighted_stepFun_L2_convergence exists as a debt axiom) + integralBoundedB (the bounded Borel integral as a CLM via mkContinuous) + defining tendsto + contraction bound, all pure kernel. Route as designed: refinement re-expansion (Ico_eq_biUnion_Ico_step induction, no floor arithmetic), Lemma A/B fine-grid expansions (sum_nbij reindexing avoided all nat-subtraction), index-general Bessel/Pythagoras engines, 3-term window split with eps/4+eps/2+eps/4 budgets. Agent strengthened the oscillation statement (eps>=0 derived). 765 LOC, zero walls. Next: R3 matrix elements (integralBoundedB vs offDiagIntegralB), then R4 the left-inverse over RepresentsBW.",
+      "attempts": 6,
+      "last_attempt": "2026-08-02T01:41:29.817606",
+      "last_attempt_notes": "[partial] parallel:r3-r4-left-inverse-landed: R3+R4 COMPLETE including the stretch, third worktree shift, 1061 LOC pure kernel: pvmSumB vocabulary + matrix elements as sum-limits (R3a/b) + restriction laws (R3c) + band-domain membership (R4a) + both band-tie orientations (R4b) + resolvent_left_inverse_of_representsBW (R4c \u2014 the last genuinely new step) + resolventSymbol bounds pair + BONUS tendsto_stepApprox_id_of_representsBW (strong sampled-identity tie for ARBITRARY BW-representing E). Agent deviation declared+adopted: diagonal route (orthogonal-split makes all four polarization measures weighted restrictions of mu_x \u2014 offDiagIntegralB id x E(S)x = int_S t dmu_x EXACTLY, no oscillation) beat the per-cell w-pairing route which forced cross-terms. R5 remaining: agreement chain; the bonus tie may shortcut the resolvent-algebra-to-C0 leg (both E give S_n(id)x the same limit Tx); level-n multiplicativity stepApprox_mul_apply also landed. spectral_uniqueBW is ONE brick away.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5203,6 +5203,13 @@
           "result": "partial",
           "reason": "R2 COMPLETE \u2014 the arc-central new mathematics: cauchySeq_stepApprox (the Cauchy theorem never previously proved at ANY grade; the reason weighted_stepFun_L2_convergence exists as a debt axiom) + integralBoundedB (the bounded Borel integral as a CLM via mkContinuous) + defining tendsto + contraction bound, all pure kernel. Route as designed: refinement re-expansion (Ico_eq_biUnion_Ico_step induction, no floor arithmetic), Lemma A/B fine-grid expansions (sum_nbij reindexing avoided all nat-subtraction), index-general Bessel/Pythagoras engines, 3-term window split with eps/4+eps/2+eps/4 budgets. Agent strengthened the oscillation statement (eps>=0 derived). 765 LOC, zero walls. Next: R3 matrix elements (integralBoundedB vs offDiagIntegralB), then R4 the left-inverse over RepresentsBW.",
           "timestamp": "2026-08-02T00:18:03.604479"
+        },
+        {
+          "session": 780,
+          "strategy": "parallel:r3-r4-left-inverse-landed",
+          "result": "partial",
+          "reason": "R3+R4 COMPLETE including the stretch, third worktree shift, 1061 LOC pure kernel: pvmSumB vocabulary + matrix elements as sum-limits (R3a/b) + restriction laws (R3c) + band-domain membership (R4a) + both band-tie orientations (R4b) + resolvent_left_inverse_of_representsBW (R4c \u2014 the last genuinely new step) + resolventSymbol bounds pair + BONUS tendsto_stepApprox_id_of_representsBW (strong sampled-identity tie for ARBITRARY BW-representing E). Agent deviation declared+adopted: diagonal route (orthogonal-split makes all four polarization measures weighted restrictions of mu_x \u2014 offDiagIntegralB id x E(S)x = int_S t dmu_x EXACTLY, no oscillation) beat the per-cell w-pairing route which forced cross-terms. R5 remaining: agreement chain; the bonus tie may shortcut the resolvent-algebra-to-C0 leg (both E give S_n(id)x the same limit Tx); level-n multiplicativity stepApprox_mul_apply also landed. spectral_uniqueBW is ONE brick away.",
+          "timestamp": "2026-08-02T01:41:29.817606"
         }
       ],
       "proof_kind": "open"
@@ -8314,8 +8321,8 @@
         "stones_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-16T17:47:39.228197",
-      "last_attempt_notes": "[session 110] [success] SpectralTheorem, THE GATEWAY",
+      "last_attempt": "2026-08-02T01:46:38.717025",
+      "last_attempt_notes": "[fail] verification:phantom-touch-not-worked: NOT attacked this session \u2014 phantom touch: the s780 proved emission for the NEW BW-grade theorem resolvent_left_inverse_of_representsBW (SpectralUniqueness.lean, pure kernel) substring-matched this legacy tracked name. The legacy all-sets ib_resolvent_left_inverse (private, rides the integralBounded_indicatorBdd_tendsto transitive sorry) was deliberately NOT re-plumbed per the s774 recon note; its functional role on the uniqueness road is superseded by the BW-grade theorem. Does not reset staleness. No proof effort applied to this target.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -8327,7 +8334,17 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "genuine",
-      "provenance": "present"
+      "provenance": "present",
+      "attempt_history": [
+        {
+          "session": 780,
+          "strategy": "verification:phantom-touch-not-worked",
+          "result": "fail",
+          "reason": "NOT attacked this session \u2014 phantom touch: the s780 proved emission for the NEW BW-grade theorem resolvent_left_inverse_of_representsBW (SpectralUniqueness.lean, pure kernel) substring-matched this legacy tracked name. The legacy all-sets ib_resolvent_left_inverse (private, rides the integralBounded_indicatorBdd_tendsto transitive sorry) was deliberately NOT re-plumbed per the s774 recon note; its functional role on the uniqueness road is superseded by the BW-grade theorem. Does not reset staleness. No proof effort applied to this target.",
+          "timestamp": "2026-08-02T01:46:38.717025"
+        }
+      ],
+      "last_attempt_session": 780
     },
     {
       "attempts": 0,

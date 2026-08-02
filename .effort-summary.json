@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-02T06:22:03Z",
+  "generated_at": "2026-08-02T07:47:12Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -109,15 +109,15 @@
     {
       "name": "theorem spectral_uniqueBW",
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 391,
+      "line": 1005,
       "status": "open",
       "difficulty": "unknown",
       "tags": [],
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 5,
-      "real_attempts": 5,
+      "attempts": 6,
+      "real_attempts": 6,
       "distinct_families": 3,
       "probes": 0,
       "mathlib_searches": 0,
@@ -127,14 +127,15 @@
       "family_counts": {
         "decomposition": 2,
         "direct": 1,
-        "parallel": 2
+        "parallel": 3
       },
       "sessions_touched": [
         774,
         776,
         777,
         778,
-        779
+        779,
+        780
       ],
       "unmet": [
         "probes 0/3",

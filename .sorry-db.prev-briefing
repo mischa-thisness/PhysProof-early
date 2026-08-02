@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T23:14:58.639916",
+  "generated": "2026-08-02T00:28:42.816970",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
@@ -5155,9 +5155,9 @@
         "borel_pvm"
       ],
       "blocks": [],
-      "attempts": 4,
-      "last_attempt": "2026-08-01T23:05:04.681301",
-      "last_attempt_notes": "[partial] parallel:r1-worktree-agent-five-ports-landed: R1 COMPLETE via fresh-context worktree agent with surgical spec (531 LOC, zero sorries, pure kernel set): sum_norm_sq_proj_le (Bessel via CS-collapse), norm_stepApprox_le (Pythagoras, spelling-unified happly), norm_stepApprox_outer_le (two-liner via map_sub \u2014 the factoring lemma was NOT needed), norm_stepApprox_diff_le (verbatim triangle), tendsto_proj_Ico_to_id (over the liberated covering family, 7 private defs/lemmas re-graded through BorelPVM.proj_finite_sum). Agent walls: none; one scoped-notation fix (open Function for the on-notation). R2 next: the oscillation Cauchy estimate + integralBoundedB limit CLM \u2014 both jaws (outer via tendsto_proj_Ico, inner via uniform continuity over norm_stepApprox_diff_le) are now in place.",
+      "attempts": 5,
+      "last_attempt": "2026-08-02T00:18:03.604479",
+      "last_attempt_notes": "[partial] parallel:r2-cauchy-integralboundedb-landed: R2 COMPLETE \u2014 the arc-central new mathematics: cauchySeq_stepApprox (the Cauchy theorem never previously proved at ANY grade; the reason weighted_stepFun_L2_convergence exists as a debt axiom) + integralBoundedB (the bounded Borel integral as a CLM via mkContinuous) + defining tendsto + contraction bound, all pure kernel. Route as designed: refinement re-expansion (Ico_eq_biUnion_Ico_step induction, no floor arithmetic), Lemma A/B fine-grid expansions (sum_nbij reindexing avoided all nat-subtraction), index-general Bessel/Pythagoras engines, 3-term window split with eps/4+eps/2+eps/4 budgets. Agent strengthened the oscillation statement (eps>=0 derived). 765 LOC, zero walls. Next: R3 matrix elements (integralBoundedB vs offDiagIntegralB), then R4 the left-inverse over RepresentsBW.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5196,6 +5196,13 @@
           "result": "partial",
           "reason": "R1 COMPLETE via fresh-context worktree agent with surgical spec (531 LOC, zero sorries, pure kernel set): sum_norm_sq_proj_le (Bessel via CS-collapse), norm_stepApprox_le (Pythagoras, spelling-unified happly), norm_stepApprox_outer_le (two-liner via map_sub \u2014 the factoring lemma was NOT needed), norm_stepApprox_diff_le (verbatim triangle), tendsto_proj_Ico_to_id (over the liberated covering family, 7 private defs/lemmas re-graded through BorelPVM.proj_finite_sum). Agent walls: none; one scoped-notation fix (open Function for the on-notation). R2 next: the oscillation Cauchy estimate + integralBoundedB limit CLM \u2014 both jaws (outer via tendsto_proj_Ico, inner via uniform continuity over norm_stepApprox_diff_le) are now in place.",
           "timestamp": "2026-08-01T23:05:04.681301"
+        },
+        {
+          "session": 779,
+          "strategy": "parallel:r2-cauchy-integralboundedb-landed",
+          "result": "partial",
+          "reason": "R2 COMPLETE \u2014 the arc-central new mathematics: cauchySeq_stepApprox (the Cauchy theorem never previously proved at ANY grade; the reason weighted_stepFun_L2_convergence exists as a debt axiom) + integralBoundedB (the bounded Borel integral as a CLM via mkContinuous) + defining tendsto + contraction bound, all pure kernel. Route as designed: refinement re-expansion (Ico_eq_biUnion_Ico_step induction, no floor arithmetic), Lemma A/B fine-grid expansions (sum_nbij reindexing avoided all nat-subtraction), index-general Bessel/Pythagoras engines, 3-term window split with eps/4+eps/2+eps/4 budgets. Agent strengthened the oscillation statement (eps>=0 derived). 765 LOC, zero walls. Next: R3 matrix elements (integralBoundedB vs offDiagIntegralB), then R4 the left-inverse over RepresentsBW.",
+          "timestamp": "2026-08-02T00:18:03.604479"
         }
       ],
       "proof_kind": "open"
