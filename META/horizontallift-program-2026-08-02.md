@@ -223,6 +223,71 @@ a commit that silently erases permanent-admission markers. Live DB
 verified intact at s784 (26/26 permanent records carry `proof_kind` —
 `make end` runs the classifier). Filed as **prop-2026-08-02-005**.
 
+## 5e. STAGE 2 LANDED (s785) — and Stage 4's plan changed before it was written
+
+Sixth shift, +856 LOC in `PhysProof/Geometry/FiberBundle/LocalTriviality.lean`,
+zero walls, zero sorries, pure kernel, 30 guards.
+
+**The consumer-decides rule ran first (tenth application) and produced
+four decisions no field layout could have been guessed into:**
+
+- **D1 — indexed cover.** Mathlib's ready-made partition engine
+  `exists_monotone_Icc_subset_open_cover_unitInterval`
+  (`Topology/UnitInterval.lean:481`, over `lebesgue_number_lemma_of_metric`)
+  is INDEXED; the `sUnion` siblings return a set *member*, not an index,
+  which under `Set (Set M)` drags a membership proof into every Stage-4
+  window. Fields: `baseSet : ι → Set M`, `open_baseSet`, `cover`, `triv`,
+  with `ι` a structure parameter.
+- **D2 — the cover is primitive, the trivialization takes `U` as a
+  parameter** (the opposite of Mathlib's `Bundle.Trivialization`, which
+  carries `baseSet` internally): the Lebesgue step consumes openness +
+  union alone.
+- **D3 — total functions with junk, not `↥(π⁻¹U) ≃ₜ ↥U × G`.** Stage 4
+  reassembles `p(t) = c_i(t) • σ_i(γ t)`, so it needs `coord : P → G` and
+  `sect : M → P`; the subtype shape makes `sect` dependent (the existing
+  `LocalSection` shape) and forces `Set.MapsTo` surgery at every
+  composition with a path.
+- **D4 — the transition multiplies on the RIGHT and is the INVERSE of the
+  repo's existing one.** With the LEFT action, `c_i(p)⁻¹ * c_j(p)` is the
+  well-defined combination (the left-multiplied version conjugates);
+  evaluated at `σ_i(x)` it is choice-free, and its cocycle is
+  `g_ij * g_jk = g_ik`, mirroring `PrincipalBundle.transition_cocycle`
+  (:260), which composes LEFT. **Pinned explicitly**
+  (`transition_eq_transitionFunction`) rather than silently identified.
+- **D5 — THE FINDING THAT RESHAPES STAGE 4.** The s784 seam hypothesis
+  (`hfield`, the corner obstruction) is **not dischargeable by
+  chart-restart** across two base patches: the chart fields differ by the
+  gauge law `A_j = g⁻¹A_i g + g⁻¹dg`. **Stage 4 must TRANSPORT then
+  splice, not restart then splice**, and `coord_eq_coord_mul_transition`
+  is the transport. Differentiability of `g_ij` is named here as a
+  NON-DELIVERABLE at this grade (smooth-grade work) rather than smuggled.
+- **D7** — seams live in overlaps for free (closed windows share
+  endpoints): landed as `seam_mem_overlap`.
+
+**Mechanical check, landed as a theorem not a probe:**
+`exists_subdivision_along_path` runs D1 end-to-end against the real field
+shape and hands Stage 4 `t : ℕ → ℝ`, `idx : ℕ → ι`, and the window
+containment — in REAL coordinates, because the Stage-1 consumers state
+their windows as `Set.Icc (0:ℝ) t*`. If any decision above were wrong it
+would not compile.
+
+**Mathlib-independence (the bank's Stage-2 open question): DECIDED —
+steal the layout, extend nothing.** Field names borrowed verbatim; no
+Mathlib parent (the `PartialEquiv` bookkeeping buys no theorem we need,
+`equivariant` has no counterpart, and the honest-count discipline prefers
+a structure whose every field is used downstream).
+
+**Pricing:** (ii) 250–400 → actual 856, ≈2.3× over; **proof bodies ~90
+lines, every tactic block ≤ 12**. Third consecutive stage where the
+argument came in under the low end and the naming/prose set the size —
+and here the prose is the D1–D7 analysis, i.e. the most load-bearing
+artifact of the shift.
+
+**Also reproduced:** the `prop-2026-08-02-005` integrity trap (the
+pre-commit guard's `sorry-scan.sh` erased `proof_kind` from 33 records,
+854 → 821). The agent did not stage it and restored with `git checkout`.
+Second independent reproduction; the proposal stands.
+
 ## 6. First dispatch (784)
 
 Stage 1 (the banked glue brick) — execution-ready, worktree shift, the

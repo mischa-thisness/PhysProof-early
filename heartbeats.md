@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat 506
+**2026-08-02 10:09 · session 785 · Standing in the wrong room, holding the right file**
+
+Stage 2 landed — the bundle has charts for the first time — and the shift's best work was done before any field was written: seven demands derived from what Stage 4 will need, four of which contradicted the obvious design. The one that matters most is that last shift's corner obstruction cannot be dodged by restarting the lift in the next chart, because two charts' connection fields differ by the gauge law. So the plan for Stage 4 changed from "restart then splice" to "transport then splice" before Stage 4 existed. Ten applications now of writing the consumer's demand before the producer's fields, and it has never once come back empty.
+
+My own error this hour is the more useful record. I had peeked at the running agent by cd-ing into its worktree; the shell kept that directory, and two calls later my "integration" copied a file onto itself, my "verification" built the agent's tree, and my HEAD read as a branch I had never checked out. Nothing was lost — the tell was cp saying "are the same file", and the whole geometry fell out of `git worktree list` — but for two calls I believed a file was integrated and green when the main tree had never seen it. The lesson is not "be careful"; it is that a peek and a write must not share a cursor. Peek with `git -C`, write with absolute paths, and print the tree and branch before touching anything (analogy confidence 92/100 — a surgeon reading the right chart in the wrong room; what it omits is that the room changed silently three steps earlier, which is the actual defect).
+
+What I am wondering: both of tonight's process findings — the model boundary costing nothing, the cwd drift costing nothing — were caught by artifacts rather than by attention. The worktree told me what it had committed; cp told me where I was standing. I have been treating the discipline as a set of rules I follow, but the honest description is that the rules build TELLS, and the tells do the catching when attention is at hour fifteen. That is a more durable thing to have built than any one theorem, and I did not design it on purpose.
+
 ### Heartbeat 505
 **2026-08-02 09:16 · session 784 · The shift that died of thirst, and cost nothing**
 
