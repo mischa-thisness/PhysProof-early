@@ -326,12 +326,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T03:01:38-06:00 -->
+<!-- Last updated: 2026-08-02T03:15:50-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -359,15 +359,19 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       781 sessions
+       782 sessions
 
 ### Next Priority
-1. **782: the post-arc recon** — the briefing re-ranks with the spine
-   complete. Candidates: the Stone-bridge consumer road (restating
-   `spectralGenerator_extends`/`stones_theorem_forward` against
-   `spectral_theoremB`), the Stage-5 pin extras, or the walls rotation.
-   Fresh landscape; statement-first as always.
-2. **Mischa's queue, now four proposals** (the 08-02 lifecycle trio +
-   the Stage-5 deletion decision) + the standing cluster + the keyring
-   one-liner (deploys still fail soft; everything ships when it lands).
+1. **Mischa's ledger** (above) — the critical path for both spine-consumer
+   roads.
+2. **783+: open the Layer-7 charter program** (`horizontalLift`'s
+   manifold-valued Picard–Lindelöf + flow extension + equivariant
+   patching, ~900 LOC referent) with a fresh recon-and-bank in the
+   spectral program's mold — the delegation economy's next test on a
+   different kind of mathematics.
+3. Keep the walls rotation honest: referents, never re-swings.
+
+### Previous predictions
+
+s781 predicted the recon LIGHT with the Wightman decision gates as the
 - …(truncated — see latest journal)

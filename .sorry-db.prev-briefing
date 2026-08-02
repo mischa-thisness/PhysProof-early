@@ -1,19 +1,19 @@
 {
-  "generated": "2026-08-02T01:53:50.538712",
+  "generated": "2026-08-02T03:08:41.518852",
   "stats": {
-    "total": 9,
-    "total_sorry_tokens": 9,
-    "done": 683,
-    "done_historical": 817,
+    "total": 8,
+    "total_sorry_tokens": 8,
+    "done": 684,
+    "done_historical": 818,
     "provenance_census": {
-      "present": 684,
+      "present": 685,
       "axiomatized": 5,
       "vanished": 106,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 8,
+    "ready": 7,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -26,10 +26,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 1,
-        "done": 170,
-        "open_tokens": 1,
-        "done_tokens": 170
+        "open": 0,
+        "done": 171,
+        "open_tokens": 0,
+        "done_tokens": 171
       },
       "2": {
         "open": 1,
@@ -5089,7 +5089,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 372,
+      "line": 383,
       "name": "theorem spectral_existsBW",
       "kind": "theorem",
       "decl_name": "spectral_existsBW",
@@ -5140,13 +5140,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-      "line": 1005,
+      "line": 1705,
       "name": "theorem spectral_uniqueBW",
       "kind": "theorem",
       "decl_name": "spectral_uniqueBW",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -5155,9 +5155,9 @@
         "borel_pvm"
       ],
       "blocks": [],
-      "attempts": 6,
-      "last_attempt": "2026-08-02T01:41:29.817606",
-      "last_attempt_notes": "[partial] parallel:r3-r4-left-inverse-landed: R3+R4 COMPLETE including the stretch, third worktree shift, 1061 LOC pure kernel: pvmSumB vocabulary + matrix elements as sum-limits (R3a/b) + restriction laws (R3c) + band-domain membership (R4a) + both band-tie orientations (R4b) + resolvent_left_inverse_of_representsBW (R4c \u2014 the last genuinely new step) + resolventSymbol bounds pair + BONUS tendsto_stepApprox_id_of_representsBW (strong sampled-identity tie for ARBITRARY BW-representing E). Agent deviation declared+adopted: diagonal route (orthogonal-split makes all four polarization measures weighted restrictions of mu_x \u2014 offDiagIntegralB id x E(S)x = int_S t dmu_x EXACTLY, no oscillation) beat the per-cell w-pairing route which forced cross-terms. R5 remaining: agreement chain; the bonus tie may shortcut the resolvent-algebra-to-C0 leg (both E give S_n(id)x the same limit Tx); level-n multiplicativity stepApprox_mul_apply also landed. spectral_uniqueBW is ONE brick away.",
+      "attempts": 7,
+      "last_attempt": "2026-08-02T02:55:56.532429",
+      "last_attempt_notes": "[success] parallel:r5-full-ladder-stage4-closed: CLOSED pure-kernel, fourth worktree shift, full ladder no fallback: resolvent lower bound (norm-sq splits, cross term dies by symmetry-realness) -> dense range at every nonreal z (annihilator + A1-prime at conj z; no surjectivity needed) -> resolvent agreement (Continuous.ext_on) -> DCT sampled-sum bridge -> the in-house Poisson engine (arctan FTC + intervalIntegral_integral_swap Fubini + 5-case DCT limit + the symmetric-shrink boundary solution: moving-endpoint atoms vanish by summability) -> Measure.ext_of_Icc (the drawer held the key stone) -> diagonal-direct assembly (no polarization needed) -> BorelPVM.ext -> sorry replaced. spectral_theoremB (exists-unique, Stage-5 front theorem) added in the same motion. Probe: dirac 1 = the constructed lift for idOp BY UNIQUENESS \u2014 the s774 counterexample story closes on its positive twin.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5210,9 +5210,19 @@
           "result": "partial",
           "reason": "R3+R4 COMPLETE including the stretch, third worktree shift, 1061 LOC pure kernel: pvmSumB vocabulary + matrix elements as sum-limits (R3a/b) + restriction laws (R3c) + band-domain membership (R4a) + both band-tie orientations (R4b) + resolvent_left_inverse_of_representsBW (R4c \u2014 the last genuinely new step) + resolventSymbol bounds pair + BONUS tendsto_stepApprox_id_of_representsBW (strong sampled-identity tie for ARBITRARY BW-representing E). Agent deviation declared+adopted: diagonal route (orthogonal-split makes all four polarization measures weighted restrictions of mu_x \u2014 offDiagIntegralB id x E(S)x = int_S t dmu_x EXACTLY, no oscillation) beat the per-cell w-pairing route which forced cross-terms. R5 remaining: agreement chain; the bonus tie may shortcut the resolvent-algebra-to-C0 leg (both E give S_n(id)x the same limit Tx); level-n multiplicativity stepApprox_mul_apply also landed. spectral_uniqueBW is ONE brick away.",
           "timestamp": "2026-08-02T01:41:29.817606"
+        },
+        {
+          "session": 781,
+          "strategy": "parallel:r5-full-ladder-stage4-closed",
+          "result": "success",
+          "reason": "CLOSED pure-kernel, fourth worktree shift, full ladder no fallback: resolvent lower bound (norm-sq splits, cross term dies by symmetry-realness) -> dense range at every nonreal z (annihilator + A1-prime at conj z; no surjectivity needed) -> resolvent agreement (Continuous.ext_on) -> DCT sampled-sum bridge -> the in-house Poisson engine (arctan FTC + intervalIntegral_integral_swap Fubini + 5-case DCT limit + the symmetric-shrink boundary solution: moving-endpoint atoms vanish by summability) -> Measure.ext_of_Icc (the drawer held the key stone) -> diagonal-direct assembly (no polarization needed) -> BorelPVM.ext -> sorry replaced. spectral_theoremB (exists-unique, Stage-5 front theorem) added in the same motion. Probe: dirac 1 = the constructed lift for idOp BY UNIQUENESS \u2014 the s774 counterexample story closes on its positive twin.",
+          "timestamp": "2026-08-02T02:55:56.532429"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "last_attempt_session": 781,
+      "last_real_attempt_session": 781,
+      "provenance": "present"
     },
     {
       "attempts": 0,
@@ -39760,7 +39770,7 @@
       "blockedBy": [
         "borel_pvm"
       ],
-      "desc": "Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding \u2014 uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and \u2014 since s775 \u2014 proves EXISTENCE at the repaired grade (spectral_existsBW, via the \u00a716 first-moment chain, pure kernel set). Uniqueness (spectral_uniqueBW, bank route (ii)) is the remaining typed sorry.",
+      "desc": "Stages 4-5 of the spectral general-case program, COMPLETE since s781. Opens with a kernel-checked statement finding \u2014 uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, proves EXISTENCE at the repaired grade (spectral_existsBW, s775, via the \u00a716 first-moment chain), proves UNIQUENESS (spectral_uniqueBW, s781: resolvent agreement on the dense range of T-z, sampled-sum matrix elements, Poisson/Stieltjes inversion of the diagonal measures, per-band projection extensionality), and packages the exists-unique front theorem spectral_theoremB \u2014 the honest successor of the legacy spectral_theorem_axiom.",
       "relevance": "The bank (META/spectral-general-case-program-2026-07-23.md) priced Stage 4 against full Option C, whose first-moment clause s772 deliberately withheld from RepresentsB as unproved. This file is the s742 pattern applied at stage scale \u2014 fix the statement before the code: the exists-unique front theorem is FALSE over RepresentsB and lives one grade up. Route (ii) for spectral_uniqueBW is pre-registered in the bank; the existence brick reduces by polarization to the diagonal first moment of the constructed lift.",
       "ref": "META/spectral-general-case-program-2026-07-23.md, BoundedTransformLift.lean",
       "integrity": "100",
@@ -39784,8 +39794,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
