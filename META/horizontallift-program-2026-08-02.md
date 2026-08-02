@@ -1,0 +1,179 @@
+# HorizontalLift / Layer-7 program — banked s783 (2026-08-02)
+
+Recon: one read-only deep-inventory agent (8 tasks, all anchors verified
+against the working tree), s783. ST-A7 template per the spectral bank
+(`META/spectral-general-case-program-2026-07-23.md`), whose §8 land-time
+re-verification rules went seven-for-seven and transfer verbatim (§7
+below). **Every claim is a floor; relocate anchors BY NAME at land time.**
+
+## 0. The finding that reshapes the target (BLOCKING, read first)
+
+**The marker cannot be closed as stated; it must be superseded.**
+`horizontalLift_exists_unconditional` (Connection.lean:1497, 26 attempts)
+quantifies over `PrincipalBundle G P M` — a structure that carries **no
+local-triviality data at all** (PrincipalBundle.lean:172: only
+`TopologicalSpace P` + `MulAction G P` + seven fields; no charts, no
+guaranteed local sections; the only `Trivialization` (:296) is a GLOBAL
+`Homeomorph P (M × G)` that need not exist). "Picard–Lindelöf on the
+trivialization chart" is **unstateable** against this type. Independently,
+the velocity `pathVelocity_coords` is `Classical.choose` of a (since s398
+*proved*, zero-axiom) existential exposing only constant-path vanishing —
+opaque forever, unpinnable by any theorem; `is_horizontal` is provable
+exactly for constant lifts. Three postmortems (s573/s576/s670) + the
+HorizontalLiftPicard.lean header agree.
+
+**Program consequence.** The end-state is the s771 supersession idiom:
+build the enriched locally-trivial bundle layer, prove existence there,
+TRANSPORT it into `HorizontalLiftOdeExistenceProperty` for the enriched
+instance class (the iter-19 Path-β property surface was explicitly built
+for consumer-free axiom retirement — recon task 9), retire the two ODE
+axioms (`horizontalLift_ode_existence` :1100, `_uniqueness` :1324, both
+L5-placeholder) with control pins, and file a level-2 restatement
+proposal for the :1497 marker (Mischa decides, deletion-form precedent
+23-002/s771). **The marker's sorry is not the target; the door is.**
+
+## 1. What exists (the drawer, anchor-verified s783)
+
+- **D1. HorizontalLiftPicard.lean (s671-673) — a FINISHED Stage-0 kit**,
+  647 lines, axiom-clean, guarded: `TrivConnectionData B E` (Banach
+  chart-local connection data), `liftField`, `connFormApply` + simp kit;
+  `horizontalLift_chartLocal_of_picardLindelof` (:221 — conditional
+  non-abelian chart lift with GENUINE horizontality via the
+  `uniqueDiffOn_Icc_zero_one` + `HasDerivWithinAt.derivWithin` pinning
+  idiom — the exact antidote to choose-opacity);
+  `flatHorizontalLift_constDrift_exists` (unconditional, time-indep PL);
+  `AbelianTrivConnectionData` + **unconditional abelian existence**
+  (:376, FTC-1, no smallness) + uniqueness (:423) + the full abelian
+  holonomy/transition layer (:477-582: `holonomy`, `holonomy_add_adjacent`,
+  canonical form, `transitionHolonomy_cocycle` Čech 1-cocycle,
+  `abelianLift_transition_law`).
+- **D2. The s711 banked glue brick — execution-ready**
+  (`META/s711-banked-bricks.md` §wave2-1): `hasDerivWithinAt_Icc_glue`
+  (two solutions on `[0,t*]`/`[t*,1]`, seam agreement ⇒ if-glued solution
+  on `[0,1]`) via `Set.Icc_union_Icc_eq_Icc` + `HasDerivWithinAt.union`
+  (verified at Mathlib Deriv/Basic.lean:407) + per-side EqOn congr +
+  ⊥-filter vacuity; abelian 2-chart corollary with shifted FTC witness.
+  Est. 120-220 LOC. Placement: append to HorizontalLiftPicard.lean.
+- **D3. Mathlib PL/Gronwall** (pinned rev): `IsPicardLindelof` (:83,
+  time-dependent, Lipschitz-on-ball + **`mul_max_le` smallness**) with
+  whole-Icc existence `exists_eq_forall_mem_Icc_hasDerivWithinAt₀`
+  (:756) and flow/Lipschitz-in-data (:765); Gronwall Icc uniqueness
+  `ODE_solution_unique_of_mem_Icc_right` (:244, EqOn-on-Icc shape).
+  **Constraint: `mul_max_le` blocks the general linear field on `[0,1]`
+  in one application** — subdivision + D2-gluing is the route.
+- **D4. Bundle-side proved stones** (PrincipalBundle.lean):
+  `fiber_is_torsor` :223, `transitionFunction` :246,
+  `transition_cocycle` :260, `Trivialization.equivariant` :296-307,
+  `global_section_iff_trivial` :324 (contains the section→homeomorph
+  construction pattern), GaugeTransformation `determined_by_function`.
+- **D5. Mathlib manifold ODE — present but unusable here**
+  (`exists_isMIntegralCurveAt_of_contMDiffAt` needs `IsManifold`;
+  gluing `isMIntegralCurveOn_piecewise` needs `BoundarylessManifold`);
+  Mathlib has **no principal bundles, no connections, no evolution
+  families** — charter premise re-verified at the pinned rev.
+- **D6. In-repo evolution bricks**: Semigroup/HilleYosida/AnalyticVector
+  (autonomous linear only; usable later, not on this road).
+- **Freedom F1: zero external consumers of the path-level API** —
+  `parallelTransport`/`holonomy`/`HorizontalPath`/`pathVelocity` are
+  consumed nowhere outside Connection.lean (lattice YM has its own
+  plaquette holonomy). Blast radius = one file + registry prose.
+- **Freedom F2: equivariance caveat** — in-file `adjointAction = id` and
+  `LieAlgebraOf` has no algebra inside Connection.lean (instances live
+  downstream). Chart-level patching states cleanly over Banach `E`;
+  bundle-level Ad-equivariance needs import rearrangement — Stage-4
+  design question, flagged not decided.
+
+## 2. Axiom visibility (this program's rows)
+
+| Axiom | File:line | Visibility | Disposition |
+|---|---|---|---|
+| `horizontalLift_ode_existence` | Connection.lean:1100 | public (L5) | superseded at the enriched type (Stage 5); retirement = control-pin pair + level-2 proposal |
+| `horizontalLift_ode_uniqueness` | Connection.lean:1324 | public (L5) | same, via Gronwall-Icc (D3) |
+| `LieAlgValued1FormIsSmooth.placeholder` | Connection.lean:183 | public (L5-adjacent) | untouched (orthogonal; form-smoothness is not on this road) |
+
+## 3. The stages
+
+### Stage 0 — the chart-local kit  — **PRE-LANDED (s671-673, D1)**
+Recorded, not priced. The genuine-horizontality idiom is the program's
+core asset.
+
+### Stage 1 — the glue brick (D2, execution-ready)
+`hasDerivWithinAt_Icc_glue` + abelian 2-chart corollary, per the banked
+design. Gap kind: **mechanical (design in hand)**.
+Price (i) 200-300 / (ii) **120-220**. 0.5 session.
+
+### Stage 2 — the local-triviality layer (the door frame)
+`LocallyTrivialPrincipalBundle` extending `PrincipalBundle`: open cover
+`U i`, equivariant fibrewise homeos `π⁻¹(U i) ≅ U i × G`
+(Trivialization-shaped, LOCAL), chart-transition functions + cocycle at
+the new layer (D4 stones re-graded), local sections exist. Gap kind:
+**interface (new structure)**.
+Price (i) 400-650 / (ii) 250-400. 1-1.5 sessions.
+
+### Stage 3 — chart-local `[0,1]` existence, general linear field
+Subdivision beats `mul_max_le`: uniform Lipschitz/bound on the compact
+window ⇒ finitely many PL applications on subintervals (D3 whole-Icc
+form) + D2-gluing by induction ⇒ chart-local lift on all of `[0,1]` +
+Gronwall uniqueness. Gap kind: **mathematical, drawer-deflated**.
+Price (i) 450-700 / (ii) 250-450. 1-2 sessions.
+
+### Stage 4 — cross-chart equivariant patching
+Lebesgue-number subdivision of `[0,1]` against the pulled-back cover;
+transport of chart solutions through transition functions (right-translation
+of the fibre solution; the abelian `transition_law` template at D1 tail);
+the F2 equivariance-design decision executes here (chart-level Banach
+statement first; bundle-level Ad only if the import graph allows).
+Gap kind: **mathematical + design**.
+Price (i) 500-800 / (ii) 300-500. 1.5-2.5 sessions.
+
+### Stage 5 — the bundle-level theorem + supersession + endgame
+Existence/uniqueness over `LocallyTrivialPrincipalBundle` (new honest
+statement); TRANSPORT into `HorizontalLiftOdeExistenceProperty` /
+`_UniquenessProperty` for the enriched class (iter-19 seam, F1 makes it
+consumer-free); control pins both ways; level-2 proposal: restate-or-
+supersede the :1497 marker + retire the two axioms (deletion-form
+precedent s771/23-002 — Mischa decides). Gap kind: **interface**.
+Price (i) 250-400 / (ii) 150-250. 0.5-1 session.
+
+## 4. PRE-REGISTERED PRICING TEST
+
+| Stage | (i) all-new | (ii) drawer-real | sessions |
+|---|---|---|---|
+| 1 glue | 200-300 | 120-220 | 0.5 |
+| 2 local-triv layer | 400-650 | 250-400 | 1-1.5 |
+| 3 chart [0,1] | 450-700 | 250-450 | 1-2 |
+| 4 patching | 500-800 | 300-500 | 1.5-2.5 |
+| 5 supersession | 250-400 | 150-250 | 0.5-1 |
+| **TOTAL** | **1,800-2,850** | **1,170-1,820** | **5-7.5** |
+
+Pre-registered risks: Stage 3's uniform-Lipschitz bookkeeping across
+subintervals; Stage 4's equivariance import-graph question (F2).
+**Meta-note, pre-registered with eyes open:** across the spectral program
+the named risks went 0-for-4 at predicting the binding obstruction while
+the §8 recheck protocol went seven-for-seven; the s783 recon has already
+delivered this program's statement-class finding (§0). Judgment rule as
+in the spectral bank §6: land actuals against BOTH columns; expect the
+naming layers, not the arguments, to set the size.
+
+## 5. Non-goals (named, not smuggled)
+
+Form-smoothness (`LieAlgValued1FormIsSmooth`); the manifold-grade
+(`IsManifold`) route (D5 — a future refinement, not this program);
+non-abelian holonomy-group structure theory; Maxwell/lattice consumers
+(none exist yet — F1); unilateral closure or deletion of the :1497
+marker (level-2 proposal; Mischa decides).
+
+## 6. First dispatch (784)
+
+Stage 1 (the banked glue brick) — execution-ready, worktree shift, the
+s711 design verbatim with its verified Mathlib names. Then Stage 2 with
+a fresh recon of Mathlib's `Trivialization`-shape reuse question
+(steal the shape, keep independence — decide at write time).
+
+## 7. Land-time re-verification (transfers verbatim)
+
+The spectral bank's §8 rules apply: relocate every anchor by declaration
+name; re-run the §2 axiom rows; re-check the Mathlib rev pins (D2's
+`HasDerivWithinAt.union`, D3's PL/Gronwall names); worktree agents commit
+early; builds via `scripts/lake-build.sh`; statement-first at every stage
+opening.
