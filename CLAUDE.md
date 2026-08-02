@@ -326,12 +326,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-01T20:36:03-06:00 -->
+<!-- Last updated: 2026-08-01T20:50:14-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
@@ -359,19 +359,18 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       775 sessions
+       776 sessions
 
 ### Next Priority
-1. **`spectral_uniqueBW`, first brick:** the BorelPVM-grade resolvent
-   left-inverse from the §10 calculus. Re-price route (ii) against the
-   post-§16 landscape first — twice now the price missed a drawer the file
-   already held; check whether the resolvent bricks similarly exist in
-   near-usable form (D4's SHAPE at :1613, the clean calculus at §10).
-2. **Mischa's queue unchanged** (three 08-02 lifecycle proposals; the
-   decision cluster; CF credential for deploys — the wedge-kill routine
-   holds until then).
-3. **Walls stay rotation.**
+1. **777: R1+R2** — port the norm-bound family, build `integralBoundedB`.
+2. Then R3–R5 in order; re-price after R2 (the twice-burned rule).
+3. Mischa's queue unchanged; deploys still gated on the CF credential
+   (the `op signin` timeout tonight — guidance given in-session: approve
+   the 1Password dialog on Legion-Cachy's display, or `secret-tool store`
+   the token directly).
 
 ### Previous predictions
 
+s775 predicted the resolvent brick MEDIUM-HARD with the E-side construction
+as key risk — CONFIRMED as the real blocker (the first accurate risk term
 - …(truncated — see latest journal)

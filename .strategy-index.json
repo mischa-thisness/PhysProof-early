@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T20:35:19.405080",
+  "generated": "2026-08-01T20:49:31.491315",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30062,6 +30062,35 @@
       "session": 775,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Recon-before-build, seventh consecutive non-empty return** \u2014 and this",
+      "session": 776,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The resolvent symbol clears the R2 hypothesis for free:** `(t\u2212z)\u207b\u00b9` for",
+      "session": 776,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(t\u2212z)\u207b\u00b9"
+      ]
+    },
+    {
+      "description": "**A risk term surviving contact is information too:** three stages of",
+      "session": 776,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A `rfl` transport lemma is a port certificate:** `stepApprox` at Borel",
+      "session": 776,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rfl",
+        "stepApprox"
+      ]
     }
   ],
   "successful_strategies": [
@@ -33942,6 +33971,21 @@
       "type": "strategy",
       "context": "spectral_existsBW",
       "description": "Iteration 775 objective: land spectral_existsBW \u2014 the diagonal first moment of the constructed lift. Recheck-first per the SUSPICIOUS flag: one design fact already de-risks the statement \u2014 on D(T)xD(T) the two inner conventions coincide (T symmetric on its domain), so clause (2) is convention-stable"
+    },
+    {
+      "type": "strategy",
+      "context": "session_776",
+      "description": "session 776: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_uniqueBW",
+      "description": "Iteration 776 objective: the uniqueness leg opens. First question is the bank's own pre-registered sub-risk, now actually reached: can the \u00a710 BorelPVM calculus integrate the bounded complex symbol (t-z)^{-1} against an arbitrary representing E directly, or does the resolvent brick first need a boun"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_uniqueBW",
+      "description": "The drawer question answered on arrival: the bounded-Borel integration layer is ABSENT at BorelPVM grade \u2014 the pre-registered sub-risk is real this time, the first bank risk to survive contact in three stages. But the quarry has the stones: the all-sets norm_stepApprox_le family is a self-contained "
     }
   ],
   "effectiveness": [
@@ -39183,10 +39227,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4111,
+    "journal_insights": 4115,
     "successful_attempts": 322,
     "failed_attempts": 220,
-    "activity_events": 16,
+    "activity_events": 19,
     "effectiveness_scored": 342
   },
   "by_module": {
