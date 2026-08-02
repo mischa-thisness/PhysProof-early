@@ -326,12 +326,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T10:12:20-06:00 -->
+<!-- Last updated: 2026-08-02T16:12:13-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -359,19 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       785 sessions
+       786 sessions
 
 ### Next Priority
-1. **786: Stage 3** — chart-local `[0,1]` existence by subdivision past
-   Mathlib's `mul_max_le` smallness, consuming Stage 1's glue and Stage
-   2's `exists_subdivision_along_path`.
-2. Then **Stage 4 with the corrected plan** (transport then splice).
-3. **Mischa: six proposals** (lifecycle trio, spectral Stage-5 deletion,
-   sorry-db integrity — now with two independent reproductions —
-   annotated 30-003), the standing cluster, the Stage-3 valve, the
-   keyring credential.
-
-### Previous predictions
-
-s784 predicted Stage 2 MEDIUM 250–400 with the equivariance field shape
+1. **787: Stage 4** — cross-chart equivariant patching, with the corrected
+   plan from s785's D5: **transport then splice**, using
+   `coord_eq_coord_mul_transition` as the transport. Stage 2's
+   `exists_subdivision_along_path` supplies the base-cover subdivision; this
+   session supplies the chart-local solutions to be transported.
+2. Then **Stage 5** — the bundle-level theorem and the two-axiom retirement
+   (level-2 proposal; Mischa decides).
+3. **Mischa: seven proposals** — the six standing ones plus the **keyring
 - …(truncated — see latest journal)

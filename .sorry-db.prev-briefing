@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T09:41:49.905140",
+  "generated": "2026-08-02T10:29:00.900629",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -19458,9 +19458,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 28,
-      "last_attempt": "2026-08-02T09:33:49.646015",
-      "last_attempt_notes": "[partial] parallel:layer7-stage1-glue-bricks-landed: Layer-7 Stage 1 COMPLETE, +367 LOC pure kernel, fifth shift (first on Opus after the Fable credit exhaustion killed shift 5a before its first commit \u2014 worktree auto-cleaned, zero cost). Landed: hasDerivWithinAt_Icc_glue (STRONGER than banked \u2014 state-dependent field), two vacuity bricks via the direct HasFDerivWithinAt.of_notMem_closure (better than the sketched filter surgery), the shifted-FTC witness, abelianHorizontalLift_concat + _exists with the unpriced concatenated-Wilson-line conjunct. NINTH statement-class catch, first by an agent: the banked two-chart corollary is FALSE as sketched (different charts leave a genuine corner at the seam; no two-sided derivative exists for any value) \u2014 seam-field hypothesis now explicit and documented undroppable; the shared-field case Stage 3 consumes is derived as a probe. Also caught: a latent integrity trap (sorry-scan.sh standalone erases proof_kind from ~25 permanent records; live DB verified intact) \u2014 prop-2026-08-02-005. Next: Stage 2, the local-triviality layer.",
+      "attempts": 29,
+      "last_attempt": "2026-08-02T10:08:34.998910",
+      "last_attempt_notes": "[partial] parallel:layer7-stage2-local-triviality-landed: Layer-7 Stage 2 COMPLETE: LocalTriviality.lean (+856 LOC, pure kernel, 30 guards) \u2014 LocalTrivialization (total-function shape + equivariance) with coord/sect API, LocallyTrivialPrincipalBundle (indexed cover + per-patch trivializations), local sections that EXIST with continuity, transitions + cocycle, the global-Trivialization bridge, and exists_subdivision_along_path as a THEOREM running Stage-4 subdivision end-to-end. The consumer-decides rule (tenth application) produced four decisions: indexed cover (Mathlibs unit-interval partition engine is indexed), total functions not subtypes (Stage 4 composes sect with a path), the transition multiplies RIGHT and is the INVERSE of the repos section-based one (pinned not identified), and D5 \u2014 the s784 seam hypothesis is NOT dischargeable by chart-restart across base patches (gauge law), so Stage 4 must TRANSPORT then splice; coord_eq_coord_mul_transition is the transport. Mathlib-independence decided (steal layout, extend nothing). Pricing 2.3x over on prose, proof bodies ~90 lines. Next: Stage 3 (chart-local [0,1] existence by subdivision, consuming Stage 1s glue).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19669,6 +19669,13 @@
           "result": "partial",
           "reason": "Layer-7 Stage 1 COMPLETE, +367 LOC pure kernel, fifth shift (first on Opus after the Fable credit exhaustion killed shift 5a before its first commit \u2014 worktree auto-cleaned, zero cost). Landed: hasDerivWithinAt_Icc_glue (STRONGER than banked \u2014 state-dependent field), two vacuity bricks via the direct HasFDerivWithinAt.of_notMem_closure (better than the sketched filter surgery), the shifted-FTC witness, abelianHorizontalLift_concat + _exists with the unpriced concatenated-Wilson-line conjunct. NINTH statement-class catch, first by an agent: the banked two-chart corollary is FALSE as sketched (different charts leave a genuine corner at the seam; no two-sided derivative exists for any value) \u2014 seam-field hypothesis now explicit and documented undroppable; the shared-field case Stage 3 consumes is derived as a probe. Also caught: a latent integrity trap (sorry-scan.sh standalone erases proof_kind from ~25 permanent records; live DB verified intact) \u2014 prop-2026-08-02-005. Next: Stage 2, the local-triviality layer.",
           "timestamp": "2026-08-02T09:33:49.646015"
+        },
+        {
+          "session": 785,
+          "strategy": "parallel:layer7-stage2-local-triviality-landed",
+          "result": "partial",
+          "reason": "Layer-7 Stage 2 COMPLETE: LocalTriviality.lean (+856 LOC, pure kernel, 30 guards) \u2014 LocalTrivialization (total-function shape + equivariance) with coord/sect API, LocallyTrivialPrincipalBundle (indexed cover + per-patch trivializations), local sections that EXIST with continuity, transitions + cocycle, the global-Trivialization bridge, and exists_subdivision_along_path as a THEOREM running Stage-4 subdivision end-to-end. The consumer-decides rule (tenth application) produced four decisions: indexed cover (Mathlibs unit-interval partition engine is indexed), total functions not subtypes (Stage 4 composes sect with a path), the transition multiplies RIGHT and is the INVERSE of the repos section-based one (pinned not identified), and D5 \u2014 the s784 seam hypothesis is NOT dischargeable by chart-restart across base patches (gauge law), so Stage 4 must TRANSPORT then splice; coord_eq_coord_mul_transition is the transport. Mathlib-independence decided (steal layout, extend nothing). Pricing 2.3x over on prose, proof bodies ~90 lines. Next: Stage 3 (chart-local [0,1] existence by subdivision, consuming Stage 1s glue).",
+          "timestamp": "2026-08-02T10:08:34.998910"
         }
       ],
       "proof_kind": "open"
@@ -47352,6 +47359,72 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+      "body": "# Local triviality for principal G-bundles\n\n`PrincipalBundle` (`Geometry/FiberBundle/PrincipalBundle.lean`) carries **no charts\nat all**: seven fields, a continuous surjective projection and a free transitive\naction, and the only `Trivialization` it knows is a *global* `Homeomorph P (M x G)`\nthat need not exist. `LocalSection` is a bare structure with no inhabitation\ntheorem. That is the reason the topological horizontal-lift marker\n`horizontalLift_exists_unconditional` (`Connection.lean`) is unclosable as stated:\n\"Picard-Lindelof on the trivialization chart\" is not even *expressible* against a\ntype with no trivialization charts.\n\nThis file builds the missing layer.\n\n## Main definitions\n\n* `PrincipalBundle.LocalTrivialization PB U` -- an equivariant fibrewise chart over\n  an open `U : Set M`, in the Mathlib `Bundle.Trivialization` FIELD SHAPE (total\n  `toFun : P -> M x G` with junk outside `proj \u207b\u00b9' U`, `ContinuousOn` on the source\n  and target) but as an INDEPENDENT structure (see \"Independence from Mathlib\").\n* `PrincipalBundle.LocalTrivialization.coord` / `.sect` -- the fibre coordinate\n  `P -> G` and the canonical local section `M -> P` extracted from a chart.\n* `PrincipalBundle.LocalTrivialization.transition` -- the `G`-valued chart\n  transition, with the cocycle law.\n* `LocallyTrivialPrincipalBundle G P M \u03b9` -- `PrincipalBundle` plus an *indexed*\n  open cover `baseSet : \u03b9 -> Set M` with `\u22c3 i, baseSet i = univ` and a chart over\n  each patch.\n* `LocallyTrivialPrincipalBundle.exists_subdivision_along_path` -- Stage 4's\n  opening move, landed here: any continuous base path is cut into finitely many\n  closed windows each of which lands in ONE patch.\n\n## THE CONSUMER DECIDES: what Stage 4 will demand of these fields\n\n*(Written before a single field was fixed; the project rule that has caught nine\nstatement-class defects. Stage 4 is equivariant cross-chart patching.)*\n\n**D1. Subdivide the path against the pulled-back cover.** Stage 4 forms\n`c i := \u03b3 \u207b\u00b9' (U i)` for `\u03b3 : [0,1] -> M` and applies a Lebesgue-number lemma\nagainst `IsCompact [0,1]`. Mathlib's ready-made engine is\n`exists_monotone_Icc_subset_open_cover_unitInterval` (root namespace,\n`Topology/UnitInterval.lean`), built on `lebesgue_number_lemma_of_metric`.\n**Both are INDEXED** (`{c : \u03b9 -> Set _}`). The `sUnion` siblings\n(`lebesgue_number_lemma_sUnion`, `..._of_metric_sUnion`) return `\u2203 s \u2208 S`, a\nset-MEMBER; Stage 4 would then have to look up the chart of that member through a\ndependent function `\u03a0 U \u2208 \ud835\udcb0, LocalTrivialization PB U`, dragging a membership\nproof into every window. The indexed form returns an INDEX, and `choose` turns\n`\u2200 n, \u2203 i, ...` into a clean `idx : \u2115 -> \u03b9`. **Decision: indexed cover**\n(`baseSet : \u03b9 -> Set M` + `\u22c3 i, baseSet i = univ`), `\u03b9` a structure PARAMETER (so\nit slots directly into the Lebesgue lemma's `{\u03b9 : Sort*}` and inflates no\nuniverse).\n\n**D2. The cover is primitive, not read off the charts.** The Lebesgue step\nconsumes openness and the union ALONE; it never touches a trivialization. So\n`baseSet` is a first-class field and `LocalTrivialization PB U` takes `U` as a\nPARAMETER -- unlike Mathlib's `Bundle.Trivialization`, which carries `baseSet` as a\nfield. This also lets the two-chart statements (`transition`, the cocycle) name\ntheir patches in the type.\n\n**D3. Solve in one patch, reassemble a path in `P`.** Stage 3 returns a\n*fibre-coordinate* solution; the path in `P` is `p(t) = c_i(t) \u2022 \u03c3_i(\u03b3 t)`. So the\nlayer must expose `coord : P -> G` and `sect : M -> P` as **total** functions with\n`ContinuousOn`, plus `proj (sect x) = x`, `coord (sect x) = 1`,\n`coord p \u2022 sect (proj p) = p`, `coord (g \u2022 p) = g * coord p`.\n**Decision: total functions with junk outside the source (Mathlib's shape), NOT a\nsubtype homeomorphism `\u21a5(\u03c0 \u207b\u00b9' U) \u2243\u209c \u21a5U x G`.** The subtype form makes `sect` a\n*dependent* function `\u2200 x \u2208 U, P` -- exactly the shape of the existing\n`PrincipalBundle.LocalSection`, which does not compose with `\u03b3` without\n`Set.MapsTo` surgery and forces a proof term into every Stage-4 term. The total\nform is also the literal localisation of the GLOBAL `Trivialization`, whose\n`toFun : P -> M x G` is already total, which makes the bridge below near-definitional.\n\n**D4. Transport the endpoint through the transition at the seam.** With a LEFT\naction (`coord (g \u2022 p) = g * coord p`, matching the global `Trivialization`'s\nconvention) the well-defined transition is `c_i(p)\u207b\u00b9 * c_j(p)`; the\nleft-multiplied `c_j(p) * c_i(p)\u207b\u00b9` is NOT well defined -- it conjugates under\n`p \u21a6 h \u2022 p`. The choice-free formula is `g_ij(x) = coord_j (sect_i x)`, and its\ncocycle law is `g_ij * g_jk = g_ik` (RIGHT order). This is the MIRROR of the\nexisting section-based `PrincipalBundle.transition_cocycle`, which composes on the\nLEFT (`g_VW * g_UV = g_UW`) because it is defined by `g \u2022 \u03c3_U = \u03c3_V`. The two are\nmutually inverse (`transition_eq_transitionFunction` below pins the relation);\nthey are different transitions and this file says so rather than conflating them.\n\n**D5. Discharge Stage 1's seam hypothesis.** `hasDerivWithinAt_Icc_glue` /\n`abelianHorizontalLift_concat` (`HorizontalLiftPicard.lean`) require the two\nwindows' lift fields to AGREE at the seam -- the s784 corner finding showed this\ncannot be dropped. Across two *base* patches the chart fields do NOT agree: they\ndiffer by the gauge law `A_j = g\u207b\u00b9 A_i g + g\u207b\u00b9 dg`. So Stage 4 may not splice raw\nchart solutions; it must splice the TRANSPORTED solution, and the seam agreement\nbecomes a statement about `g_ij` and its derivative. This layer therefore exposes\n`transition` as a base-point function with `ContinuousOn` on the overlap.\n**Named non-deliverable:** differentiability of `g_ij` (the `g\u207b\u00b9 dg` term) is a\n*smooth*-grade fact and is NOT available here. This module is purely topological;\nStage 3/4 must supply the smooth structure. It is not smuggled in.\n\n**D6. Restriction.** Stage 4 restricts a patch chart to an overlap `U_i \u2229 U_j` (and\nto a window's image). `restrict` below does that, and it is free ONLY in the total\nshape of D3 -- in the subtype shape the carrier `\u21a5(\u03c0 \u207b\u00b9' U)` itself changes.\n\n**D7. Seams live in overlaps for free.** Because the Lebesgue lemma subdivides\ninto CLOSED windows, `\u03b3(t_{n+1})` lies in both `U_{idx n}` and `U_{idx (n+1)}`\n(`seam_mem_overlap`). No extra hypothesis is needed.\n\n**Mechanical check.** `exists_subdivision_along_path` is landed as a THEOREM, not a\nprobe: it runs D1 end-to-end against the real field shape and hands Stage 4\n`t : \u2115 -> \u211d`, `idx : \u2115 -> \u03b9` and `\u2200 n, \u2200 s \u2208 Icc (t n) (t (n+1)), \u03b3 s \u2208 baseSet (idx n)`.\nIf any decision above were wrong it would not compile.\n\n## Independence from Mathlib (Stage-2 open question, decided here)\n\n`Bundle.Trivialization` extends `OpenPartialHomeomorph Z (B x F)` and is written\nfor the type-family total space `Bundle.TotalSpace F E`. PhysProof's\n`PrincipalBundle` deliberately does not use that encoding (see the implementation\nnote in `PrincipalBundle.lean`). **Decision: steal the field LAYOUT, extend\nnothing.** `LocalTrivialization` reuses Mathlib's field names -- `open_baseSet`,\n`proj_toFun`, `left_inv`/`right_inv`, `continuousOn_toFun`/`continuousOn_invFun` --\nso a future refactor onto `PartialHomeomorph` is a rename, but the structure has no\nMathlib parent. Reasons: (i) `PartialEquiv` bookkeeping (`source`, `target`,\n`map_source`, `map_target`) would have to be carried and re-proved on every\nconstruction, for no theorem we need; (ii) the equivariance field has no Mathlib\ncounterpart and is the whole point; (iii) the honest-count discipline prefers a\nstructure whose every field is used by a downstream theorem in this repository.\n\n## Honest scope\n\nTopological grade only. No smooth structure, no manifold, no differentiability of\nthe transition functions. This file does **not** close\n`horizontalLift_exists_unconditional` (`Connection.lean`) and does not claim to:\nit builds the door frame that makes the enriched statement expressible at all.\nCharter Layer 7 (`docs/YANG-MILLS-CONSTRUCTION.md`).\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Sections I.3-I.5; Nakahara Section 9.3.",
+      "id": "local_triviality",
+      "label": "Local Triviality (principal bundle charts)",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "principal_bundle"
+      ],
+      "desc": "Local trivializations of a principal G-bundle, indexed open cover, chart transitions and the cocycle law",
+      "relevance": "The horizontal-lift ODE is stateable only inside a trivialization chart; PrincipalBundle carries no charts at all, so this is the missing door frame between the bundle and Picard-Lindelof",
+      "diffRationale": "New structure layer; total-function (Mathlib Trivialization-shaped) charts with junk outside the source, plus the equivariance and cocycle algebra for a LEFT action",
+      "ref": "Kobayashi & Nomizu, Vol. I, Sections I.3-I.5; Nakahara Section 9.3",
+      "url": "https://en.wikipedia.org/wiki/Fiber_bundle",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-02",
+      "links": [
+        {
+          "title": "Wikipedia: Fiber bundle",
+          "url": "https://en.wikipedia.org/wiki/Fiber_bundle",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Wikipedia: Principal bundle",
+          "url": "https://en.wikipedia.org/wiki/Principal_bundle",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Wikipedia: Lebesgue number lemma",
+          "url": "https://en.wikipedia.org/wiki/Lebesgue%27s_number_lemma",
+          "type": "wikipedia"
+        },
+        {
+          "title": "nLab: Local trivialization",
+          "url": "https://ncatlab.org/nlab/show/local+trivialization",
+          "type": "nlab"
+        },
+        {
+          "title": "Mathlib: Bundle.Trivialization",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: FiberBundle",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I",
+          "url": "https://doi.org/10.1002/9781118165584",
+          "type": "textbook"
+        },
+        {
+          "title": "Nakahara, Geometry, Topology and Physics",
+          "url": "https://doi.org/10.1201/9781315275826",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "body": "# Principal Bundles\n\nA principal G-bundle is a fiber bundle P -> M where the fiber is a Lie group G acting\nfreely and transitively on each fiber. This is the geometric foundation for gauge theories:\nthe connection on P encodes the gauge field, and gauge transformations are bundle automorphisms.\n\n## Connection to Yang-Mills\n\nThe principal bundle is THE starting point of Yang-Mills theory. All of gauge theory\nlives on a principal G-bundle: the gauge potential (connection 1-form) is a geometric\nobject on P, the field strength (curvature 2-form) measures the failure of horizontal\ndistributions to be integrable, and gauge transformations are bundle automorphisms\ncovering the identity on M. The choice of structure group G (e.g., SU(3) for QCD,\nSU(2) x U(1) for electroweak) determines the physics.\n\n## Main definitions\n\n* `PrincipalBundle` -- structure capturing a principal G-bundle with projection,\n  G-action via Mathlib's `MulAction`, and the freeness/transitivity axioms\n* `LocalSection` -- local sections (gauge choices)\n\n## Implementation notes\n\nMathlib's `FiberBundle` class is built around type families `E : B -> Type*` and\n`TotalSpace F E`, which does not directly model principal bundles (where the total\nspace P is a single type with a projection to M). We therefore define `PrincipalBundle`\nas a standalone structure with its own projection map and Mathlib's `MulAction G P`\nfor the G-action, plus local triviality axiom. A future refactor could connect this\nto Mathlib's `FiberBundle` via the fiber family `fun x => proj \u207b\u00b9' {x}`.\n\nThe G-action uses Mathlib's `MulAction G P` (left action notation `g \u2022 p`) rather\nthan a custom right action structure. This integrates better with Mathlib's existing\ngroup action infrastructure.",
       "id": "principal_bundle",
@@ -47360,7 +47433,8 @@
       "difficulty": "hard",
       "blocks": [
         "connection",
-        "associated_bundle"
+        "associated_bundle",
+        "local_triviality"
       ],
       "blockedBy": [
         "compact_simple"
