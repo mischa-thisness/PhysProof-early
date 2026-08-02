@@ -215,27 +215,14 @@ lemma HermitianMat.trace_young
   -- true by `rfl` (same instance, different path), so collapse the Iff first;
   -- otherwise the positional `rw` below lands on the instance equation.
   refine Iff.intro (fun _ => ?_) (fun _ => rfl)
-  -- TODO (Lean v4.31.0 upgrade): the ONLY remaining error in the fork.
-  -- Goal here: ⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖C x i‖ ^ 2.
-  -- `Finset.sum_comm` cannot fire (inner sum sits under a product), but the
-  -- indices ALREADY line up with `inner_eq_doubly_stochastic_sum`'s
-  -- ∑ i ∑ j (λ i * μ j) * ‖C i j‖ ^ 2 -- so no commutation is wanted at all,
-  -- only distribution + reassociation. Ruled out, each giving 3 errors:
-  --   * `simp only [Finset.mul_sum, mul_assoc]`  (breaks the congr! block below)
-  --   * `rw [inner_eq_doubly_stochastic_sum A B]` (does not fire: the lemma
-  --     opens with `let C := …`, so `rw` cannot match it)
-  --   * deleting this line outright
-  --   * pinning sum_comm's Finsets AND codomain:
-  --     `← Finset.sum_comm (β := ℝ) (s := univ) (t := univ)` -- the stuck
-  --     `AddCommMonoid ?m` survives, so that metavariable does NOT come from
-  --     sum_comm at all; it comes from the `convert` chain further up.
-  --   * `refine (inner_eq_doubly_stochastic_sum A B).trans ?_` -- this DOES
-  --     discharge this goal, but then the `congr! 2` block below is orphaned
-  --     and the theorem's other goals (case e'_4) go unproved. So the two
-  --     must be replaced together, as suspected.
-  -- The real fix is probably to replace this line AND the `congr! 2` block
-  -- below together, proving the doubly-stochastic identity directly, rather
-  -- than steering the old convert/congr scaffold.
+  -- NOTE (Lean v4.31.0 upgrade): the leading `convert Finset.sum_le_sum …`
+  -- now leaves the double sum's two INDEX SETS as bare goals
+  --   case convert_1 : Finset d        (the outer index set)
+  --   case convert_2 : d → Finset d    (the inner one, per outer index)
+  -- 4.30 unified these silently. Supplying them restores what the rest of
+  -- this proof already assumed.
+  case convert_1 => exact Finset.univ
+  case convert_2 => exact fun _ => Finset.univ
   rw [ Finset.sum_comm ];
   congr! 2;
   · refine Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => ?_
