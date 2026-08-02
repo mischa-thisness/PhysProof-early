@@ -142,7 +142,7 @@ theorem funext_mstate [Fintype dIn] [DecidableEq dIn] {Λ₁ Λ₂ : HPMap dIn d
 /-- Hermitian-preserving maps are functions from `HermitianMat`s to `HermitianMat`s. -/
 noncomputable instance instFunLike : FunLike (HPMap dIn dOut ℂ) (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   coe Λ ρ := ⟨Λ.map ρ.1, Λ.HP ρ.2⟩
-  coe_injective' x y h := funext_hermitian fun M ↦
+  coe_injective x y h := funext_hermitian fun M ↦
     by simpa using congrFun h M
 
 noncomputable instance [Fintype dIn] : ContinuousLinearMapClass
@@ -171,7 +171,7 @@ theorem injective_toHPMap : (PMap.toHPMap (dIn := dIn) (dOut := dOut) (𝕜 := �
 /-- Positive maps are functions from `HermitianMat`s to `HermitianMat`s. -/
 noncomputable instance instFunLike : FunLike (PMap dIn dOut ℂ) (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   coe := DFunLike.coe ∘ toHPMap
-  coe_injective' := DFunLike.coe_injective'.comp injective_toHPMap
+  coe_injective := DFunLike.coe_injective.comp injective_toHPMap
 
 set_option synthInstance.maxHeartbeats 40000 in
 noncomputable instance instLinearMapClass : LinearMapClass (PMap dIn dOut ℂ) ℝ (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
@@ -217,7 +217,7 @@ theorem injective_toPMap : (PTPMap.toPMap (dIn := dIn) (dOut := dOut) (𝕜 := �
 /-- Positive trace-preserving maps are functions from `HermitianMat`s to `HermitianMat`s. -/
 noncomputable instance instFunLike : FunLike (PTPMap dIn dOut ℂ) (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   coe := DFunLike.coe ∘ toPMap
-  coe_injective' := DFunLike.coe_injective'.comp injective_toPMap
+  coe_injective := DFunLike.coe_injective.comp injective_toPMap
 
 noncomputable instance instLinearMapClass : LinearMapClass (PTPMap dIn dOut ℂ) ℝ (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_add f x y := map_add f.toPMap x y
@@ -241,7 +241,7 @@ noncomputable instance instMFunLike [DecidableEq dIn] [DecidableEq dOut] :
     (Λ.toHPMap ρ.M) (HermitianMat.zero_le_iff.mpr (Λ.pos ρ.psd)) (by
       rw [HermitianMat.trace_eq_one_iff, ← ρ.tr']
       exact Λ.TP ρ)
-  coe_injective' x y h := injective_toPMap <| PMap.injective_toHPMap <|
+  coe_injective x y h := injective_toPMap <| PMap.injective_toHPMap <|
     HPMap.funext_mstate fun ρ ↦ by
       have := congr($h ρ);
       rwa [MState.ext_iff, HermitianMat.ext_iff] at this
@@ -287,7 +287,7 @@ theorem injective_toPTPMap : (CPTPMap.toPTPMap (dIn := dIn) (dOut := dOut) (𝕜
 -- /-- Positive trace-preserving maps are functions from `HermitianMat`s to `HermitianMat`s. -/
 -- instance instFunLike : FunLike (CPTPMap dIn dOut 𝕜) (HermitianMat dIn 𝕜) (HermitianMat dOut 𝕜) where
 --   coe :=  DFunLike.coe ∘ toPTPMap
---   coe_injective' := DFunLike.coe_injective'.comp injective_toPTPMap
+--   coe_injective := DFunLike.coe_injective.comp injective_toPTPMap
 
 -- set_option synthInstance.maxHeartbeats 40000 in
 -- instance instLinearMapClass : LinearMapClass (CPTPMap dIn dOut 𝕜) ℝ (HermitianMat dIn 𝕜) (HermitianMat dOut 𝕜) where
@@ -308,7 +308,7 @@ theorem injective_toPTPMap : (CPTPMap.toPTPMap (dIn := dIn) (dOut := dOut) (𝕜
 /-- `CPTPMap`s are functions from `MState`s to `MState`s. -/
 noncomputable instance instMFunLike [DecidableEq dOut] : FunLike (CPTPMap dIn dOut) (MState dIn) (MState dOut) where
   coe := DFunLike.coe ∘ toPTPMap
-  coe_injective' := DFunLike.coe_injective'.comp injective_toPTPMap
+  coe_injective := DFunLike.coe_injective.comp injective_toPTPMap
 
 -- @[norm_cast]
 -- theorem val_apply_MState [DecidableEq dOut] (M : CPTPMap dIn dOut) (ρ : MState dIn) :
@@ -343,7 +343,7 @@ theorem injective_toPMap : (PUMap.toPMap (dIn := dIn) (dOut := dOut) (𝕜 := �
 /-- `PUMap`s are functions from `HermitianMat`s to `HermitianMat`s. -/
 noncomputable instance instFunLike : FunLike (PUMap dIn dOut ℂ) (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   coe Λ := Λ.toPMap
-  coe_injective' := (DFunLike.coe_injective' (F := PMap dIn dOut ℂ)).comp injective_toPMap
+  coe_injective := (DFunLike.coe_injective (F := PMap dIn dOut ℂ)).comp injective_toPMap
 
 noncomputable instance instLinearMapClass : LinearMapClass (PUMap dIn dOut ℂ) ℝ (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_add f x y := HermitianMat.ext <| LinearMap.map_add f.toLinearMap x y
@@ -383,7 +383,7 @@ theorem injective_toPMap : (CPMap.toPMap ∘ CPUMap.toCPMap (dIn := dIn) (dOut :
 /-- `CPUMap`s are functions from `HermitianMat`s to `HermitianMat`s. -/
 noncomputable instance instFunLike : FunLike (CPUMap dIn dOut ℂ) (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   coe Λ := Λ.toPMap
-  coe_injective' := (DFunLike.coe_injective' (F := PMap dIn dOut ℂ)).comp injective_toPMap
+  coe_injective := (DFunLike.coe_injective (F := PMap dIn dOut ℂ)).comp injective_toPMap
 
 noncomputable instance instLinearMapClass : LinearMapClass (CPUMap dIn dOut ℂ) ℝ (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_add f x y := HermitianMat.ext <| LinearMap.map_add f.toLinearMap x y

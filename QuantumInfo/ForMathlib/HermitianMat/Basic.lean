@@ -60,7 +60,7 @@ theorem H (A : HermitianMat n α) : A.mat.IsHermitian :=
 
 instance instFun : FunLike (HermitianMat n α) n (n → α) where
   coe M := (M : Matrix n n α)
-  coe_injective' _ _ h := HermitianMat.ext h
+  coe_injective _ _ h := HermitianMat.ext h
 
 @[simp]
 theorem mat_apply {A : HermitianMat n α} {i j : n} : A.mat i j = A i j := by
@@ -203,7 +203,7 @@ instance : AddCommGroup (HermitianMat n α) :=
 @[simp, norm_cast]
 theorem mat_finset_sum (f : ι → HermitianMat n α) (s : Finset ι) :
     (∑ i ∈ s, f i).mat = ∑ i ∈ s, (f i).mat := by
-  apply AddSubgroup.val_finset_sum
+  apply AddSubgroup.val_finsetSum
 
 section module
 
@@ -513,8 +513,10 @@ theorem ker_orthogonal_eq_support : A.kerᗮ = A.support := by
 @[simp]
 theorem support_orthogonal_eq_range : A.supportᗮ = A.ker := by
   rw [ker, support]
-  convert ContinuousLinearMap.orthogonal_range A.lin
-  simp
+  -- NOTE (Lean v4.31.0 upgrade): `convert` now emits the `WithLp.instModule` vs
+  -- `PiLp.innerProductSpace.toModule` diamond goals (e'_9/e'_10) that defeq-at-
+  -- reducible used to absorb; they are the same instance, so `rfl` closes them.
+  convert ContinuousLinearMap.orthogonal_range A.lin <;> first | rfl | simp
 
 end eigenspace
 

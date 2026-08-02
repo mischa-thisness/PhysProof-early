@@ -265,7 +265,7 @@ lemma compoundMatrix_diagonal (f : d → ℂ) (k : ℕ) :
     -- Since the row corresponding to $i$ in the submatrix is all zeros, the determinant of this submatrix is zero.
     have h_det_zero : Matrix.det (Matrix.of (fun i j => if (S.val.orderEmbOfFin S.2 i) = (T.val.orderEmbOfFin T.2 j) then f (T.val.orderEmbOfFin T.2 j) else 0) : Matrix (Fin k) (Fin k) ℂ) = 0 := by
       rw [Matrix.det_eq_zero_of_row_eq_zero j]; aesop
-    convert h_det_zero using 1
+    convert h_det_zero using 1 <;> first | rfl | simp [compoundMatrix]
 
 /--
 The eigenvalues of the compound matrix of a Hermitian matrix are the products
@@ -293,7 +293,7 @@ lemma singularValues_compoundMatrix_eq (M : Matrix d d ℂ) (k : ℕ) :
             exact hU.1.symm ▸ by simp
           -- Since the identity matrix's compound matrix is the identity matrix, we can conclude that the product is the identity matrix.
           have h_id : compoundMatrix (1 : Matrix d d ℂ) k = 1 := by
-            convert compoundMatrix_diagonal (fun _ => 1) k using 1; aesop
+            convert compoundMatrix_diagonal (fun _ => 1) k using 1 <;> first | rfl | aesop
           grind
         have h_unitary' : compoundMatrix U k * (compoundMatrix U k).conjTranspose = 1 := by
           rw [← mul_eq_one_comm, h_unitary]
@@ -422,7 +422,7 @@ lemma singularValues_compoundMatrix_perm (M : Matrix d d ℂ) (k : ℕ) :
           have h_unitary : Uᴴ * U = 1 := by
             exact hU.1.symm ▸ by simp
           have h_id : compoundMatrix (1 : Matrix d d ℂ) k = 1 := by
-            convert compoundMatrix_diagonal (fun _ => 1) k using 1; aesop
+            convert compoundMatrix_diagonal (fun _ => 1) k using 1 <;> first | rfl | aesop
           grind
         have h_unitary' : compoundMatrix U k * (compoundMatrix U k).conjTranspose = 1 := by
           rw [← mul_eq_one_comm, h_unitary]
@@ -548,7 +548,7 @@ lemma exists_subset_prod_eq_sorted_prod (M : Matrix d d ℂ) (k : ℕ)
       have h_perm : Multiset.ofList (List.ofFn (singularValuesSorted M)) = Multiset.ofList (List.ofFn (singularValues M ∘ (Fintype.equivFin d).symm)) := by
         have h_sorted : List.ofFn (singularValuesSorted M) = Multiset.sort (Multiset.map (singularValues M) Finset.univ.val) (· ≥ ·) := by
           refine' List.ext_get _ _ <;> simp
-          exact fun n h₁ h₂ => rfl
+          first | rfl | (intro n h₁ h₂; rfl) | (intro n h₁; rfl) | (intro n; rfl)
         simp [h_sorted, List.ofFn_eq_map]
         refine' Multiset.eq_of_le_of_card_le _ _ <;> simp [Multiset.le_iff_count]
         intro a; rw [Multiset.count_map]; simp [List.count]
@@ -722,8 +722,8 @@ lemma quadratic_form_le_singularValuesSorted_sq {e : Type*} [Fintype e] [Decidab
     simp [Matrix.IsHermitian]) h v)
   apply_rules [mul_le_mul_of_nonneg_right, Finset.sup'_le]
   · intro i _
-    convert eigenvalue_le_singularValuesSorted_sq A h i using 1
-    simp [Matrix.conjTranspose_conjTranspose]
+    convert eigenvalue_le_singularValuesSorted_sq A h i using 1 <;>
+      first | rfl | simp [Matrix.conjTranspose_conjTranspose]
   · simp [dotProduct]
     exact Finset.sum_nonneg fun _ _ => add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
 
@@ -818,8 +818,8 @@ lemma rpow_preserves_weak_log_maj {n : ℕ}
       ∏ i : Fin k, (fun j => y j ^ r) ⟨i.val, by omega⟩ := by
   intro k hk
   convert Real.rpow_le_rpow _ (h_log_maj k hk) hr.le using 1 <;>
-    norm_num [Real.finset_prod_rpow _ _ fun i _ => hx_nn _,
-              Real.finset_prod_rpow _ _ fun i _ => hy_nn _]
+    norm_num [Real.finsetProd_rpow _ _ fun i _ => hx_nn _,
+              Real.finsetProd_rpow _ _ fun i _ => hy_nn _]
   exact Finset.prod_nonneg fun _ _ => hx_nn _
 
 /-
@@ -882,7 +882,7 @@ lemma sum_mul_log_nonneg_of_weak_log_maj {n : ℕ}
     · refine' congr rfl (Finset.sum_bij (fun i hi => ⟨i, by omega⟩) _ _ _ _) <;> simp [Fin.add_def, Nat.mod_eq_of_lt]
       · intro a _ b _ hab; exact Fin.ext (by simpa [Fin.ext_iff] using hab)
       · intro b hb
-        have hbn : (b : ℕ) < n := by simpa using hb
+        have hbn : (b : ℕ) < n := by simpa using! hb
         exact ⟨⟨b, by omega⟩, Finset.mem_univ _, by ext; simp⟩
   -- Since $D_k \geq 0$ for all $k$, we have $x_{n-1} D_{n-1} \geq 0$ and $(x_i - x_{i+1}) D_i \geq 0$ for all $i$.
   have h_nonneg : ∀ k : Fin n, 0 ≤ D k := by

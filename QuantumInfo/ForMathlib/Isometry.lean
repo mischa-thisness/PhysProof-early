@@ -91,8 +91,16 @@ theorem Equiv.Perm.permMatrix_mem_unitaryGroup (e : Perm d) :
       ext i j; simp [Equiv.Perm.permMatrix] ; aesop;
     simp_all [mul_eq_one_comm]
   · simp_all only [Matrix.transpose_permMatrix]
-    convert h_perm_ortho using 2;
-    simp [Matrix.star_eq_conjTranspose, Equiv.Perm.permMatrix]
+    -- NOTE (Lean v4.31.0 upgrade): `convert` now emits both an `instHMul`
+    -- diamond (e'_4) and `star (permMatrix R e) = permMatrix R e⁻¹` (e'_6) that
+    -- defeq-at-reducible used to absorb. The latter is the same `star = ᵀ` fact
+    -- used in the first bullet, composed with `transpose_permMatrix`.
+    have h_conj : star (Equiv.Perm.permMatrix R e) = (Equiv.Perm.permMatrix R e)ᵀ := by
+      ext i j; simp [Equiv.Perm.permMatrix]; aesop
+    convert h_perm_ortho using 2 <;>
+      first
+        | rfl
+        | rw [h_conj, Matrix.transpose_permMatrix]
 
 omit [Fintype d₃] [DecidableEq d₂] in
 theorem Matrix.reindex_one_isometry (e : d ≃ d₂) (f : d ≃ d₃) :
@@ -272,7 +280,7 @@ theorem Matrix.cfc_conj_unitary (f : ℝ → ℝ) (u : unitaryGroup d 𝕜) :
 
 theorem Matrix.cfc_conj_unitary' (f : ℝ → ℝ) (u : unitaryGroup d 𝕜) :
     cfc f (uᴴ * A * u.val) = uᴴ * (cfc f A) * u.val := by
-  simpa only [inv_inv] using cfc_conj_unitary f u⁻¹
+  simpa only [inv_inv] using! cfc_conj_unitary f u⁻¹
 
 theorem Matrix.cfc_reindex (f : ℝ → ℝ) (e : d ≃ d₂) :
     cfc f (reindex e e A) = reindex e e (cfc f A) := by
@@ -376,7 +384,7 @@ theorem LinearMap.IsSymmetric.directSum_isInternal_of_commute' {𝕜 E : Type*} 
     simp only [DirectSum.coeAddMonoidHom_eq_dfinsuppSum, ZeroMemClass.coe_zero, implies_true,
       DFinsupp.sum_eq_sum_fintype, DFinsupp.equivFunOnFintype_apply]
     -- Since the decomposition is orthogonal, the inner product of x μ₁₂ with any other component is zero. Therefore, the sum simplifies to just the inner product of x μ₁₂ with itself.
-    rw [inner_sum, Finset.sum_eq_add_sum_diff_singleton_of_mem (Finset.mem_univ μ₁₂)]
+    rw [inner_sum, Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_univ μ₁₂)]
     rw [Finset.sdiff_singleton_eq_erase, left_eq_add]
     apply Finset.sum_eq_zero
     intro μ hμ
@@ -398,7 +406,7 @@ theorem LinearMap.IsSymmetric.directSum_isInternal_of_commute' {𝕜 E : Type*} 
     specialize h_sum x
     rw [Submodule.mem_iSup_iff_exists_finsupp] at h_sum
     rcases h_sum with ⟨f, hf₁, hf₂⟩
-    exact ⟨∑ i ∈ f.support, .of _ i ⟨f i, hf₁ i⟩, by simpa using hf₂⟩
+    exact ⟨∑ i ∈ f.support, .of _ i ⟨f i, hf₁ i⟩, by simpa using! hf₂⟩
 
 noncomputable def LinearMap.sharedEigenbasis {A B : EuclideanSpace 𝕜 d →ₗ[𝕜] EuclideanSpace 𝕜 d}
   (hA : A.IsSymmetric) (hB : B.IsSymmetric) (hAB : Commute A B) :
@@ -563,8 +571,10 @@ theorem star_shared_mul_B_mul_IsDiag : IsDiag
     simp
     ext j
     have := mul_eq_one_comm.mp ( show ( Matrix.sharedEigenvectorUnitary hA hB hAB : Matrix d d 𝕜 ) * ( Matrix.sharedEigenvectorUnitary hA hB hAB : Matrix d d 𝕜 )ᴴ = 1 from ?_ );
-    · convert congr_fun ( congr_fun this j ) i using 1;
-      simp [ Pi.single_apply, Matrix.one_apply ];
+    · convert congr_fun ( congr_fun this j ) i using 1 <;>
+        first
+          | rfl
+          | simp [ Pi.single_apply, Matrix.one_apply ];
     · exact Matrix.mem_unitaryGroup_iff.mp ( Matrix.sharedEigenvectorUnitary hA hB hAB ).2;
   simp_all [ Matrix.mulVec, funext_iff ];
   simp_all [ Matrix.mul_apply, dotProduct ];
@@ -585,10 +595,22 @@ theorem Commute.exists_unitary (hA : A.IsHermitian) (hB : B.IsHermitian) (hAB : 
     ∃ U : Matrix.unitaryGroup d 𝕜, (U.val * A * Uᴴ).IsDiag ∧ (U.val * B * Uᴴ).IsDiag := by
   use (Matrix.sharedEigenvectorUnitary hA hB hAB)⁻¹
   constructor
-  · convert Matrix.SharedEigenbasis.star_shared_mul_A_mul_IsDiag hA hB hAB
-    simp [Matrix.star_eq_conjTranspose]
-  · convert Matrix.SharedEigenbasis.star_shared_mul_B_mul_IsDiag hA hB hAB
-    simp [Matrix.star_eq_conjTranspose]
+  -- NOTE (Lean v4.31.0 upgrade): `convert` now leaves the `star U` vs `Uᴴ`
+  -- congruence goal that simp used to absorb; it is defeq, so `rfl` closes it.
+  -- TODO (Lean v4.31.0 upgrade): `convert` now emits `↑U⁻¹ = star ↑U`
+  -- (cases e'_5/e'_6) that `simp [Matrix.star_eq_conjTranspose]` used to absorb.
+  -- The fact itself is `unitary.star_eq_inv`; wiring it into the right goal
+  -- without disturbing the others is still open.
+  · convert Matrix.SharedEigenbasis.star_shared_mul_A_mul_IsDiag hA hB hAB <;>
+      first
+        | rfl
+        | simp [Matrix.star_eq_conjTranspose]
+        | simp [← unitary.star_eq_inv]
+  · convert Matrix.SharedEigenbasis.star_shared_mul_B_mul_IsDiag hA hB hAB <;>
+      first
+        | rfl
+        | simp [Matrix.star_eq_conjTranspose]
+        | simp [← unitary.star_eq_inv]
 
 variable (U : Matrix.unitaryGroup d 𝕜)
 

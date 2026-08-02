@@ -22,12 +22,14 @@ open Module.End
 @[simp]
 theorem unitary_star_apply_eq (U : unitary (E →ₗ[𝕜] E)) (v : E) :
     (star U.val) (U.val v) = v := by
-  rw [← mul_apply, (unitary.mem_iff.mp U.prop).left, one_apply]
+  -- NOTE (Lean v4.31.0 upgrade): unqualified `mul_apply`/`one_apply` no longer
+  -- resolve here; go through the unitary accessor applied at `v`.
+  exact congrArg (fun f : E →ₗ[𝕜] E => f v) (Unitary.star_mul_self_of_mem U.prop)
 
 @[simp]
 theorem unitary_apply_star_eq (U : unitary (E →ₗ[𝕜] E)) (v : E) :
     U.val ((star U.val) v) = v := by
-  rw [← mul_apply, (unitary.mem_iff.mp U.prop).right, one_apply]
+  exact congrArg (fun f : E →ₗ[𝕜] E => f v) (Unitary.mul_star_self_of_mem U.prop)
 
 /-- Conjugating a linear map by a unitary operator gives a map whose μ-eigenspace is
   isomorphic (same dimension) as those of the original linear map. -/

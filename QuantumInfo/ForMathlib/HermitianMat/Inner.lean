@@ -168,8 +168,10 @@ theorem inner_eq_re_trace : ⟪A, B⟫ = RCLike.re (A.mat * B.mat).trace := by
 
 theorem inner_eq_trace_rc : ⟪A, B⟫ = (A.mat * B.mat).trace := by
   rw [inner_eq_re_trace, ← RCLike.conj_eq_iff_re]
-  convert (Matrix.trace_conjTranspose (A.mat * B.mat)).symm using 1
-  rw [Matrix.conjTranspose_mul, A.H, B.H, Matrix.trace_mul_comm]
+  convert (Matrix.trace_conjTranspose (A.mat * B.mat)).symm using 1 <;>
+    first
+      | rfl
+      | rw [Matrix.conjTranspose_mul, A.H, B.H, Matrix.trace_mul_comm]
 
 theorem inner_self_nonneg: 0 ≤ ⟪A, A⟫ := by
   simp_rw [inner_eq_re_trace, Matrix.trace, Matrix.diag, Matrix.mul_apply, map_sum]
@@ -386,8 +388,10 @@ noncomputable instance instNormedGroup : NormedAddCommGroup (HermitianMat d 𝕜
 
 theorem norm_eq_frobenius (A : HermitianMat d 𝕜) :
     ‖A‖ = (∑ i : d, ∑ j : d, ‖A i j‖ ^ 2) ^ (1 / 2 : ℝ) := by
-  convert ← Matrix.frobenius_norm_def A.mat
-  exact Real.rpow_ofNat _ 2
+  convert ← Matrix.frobenius_norm_def A.mat <;>
+    first
+      | rfl
+      | exact Real.rpow_ofNat _ 2
 
 theorem norm_eq_sqrt_inner_self (A : HermitianMat d 𝕜) : ‖A‖ = √(⟪A, A⟫) := by
   rw [norm_eq_frobenius, ← Real.sqrt_eq_rpow]
@@ -456,8 +460,10 @@ theorem Matrix.IsHermitian_isClosed : IsClosed { A : Matrix n n 𝕜 | A.IsHermi
   conv =>
     enter [1, 1, A]
     rw [Matrix.IsHermitian, ← sub_eq_zero]
+  -- NOTE (Lean v4.31.0 upgrade): `convert` no longer pins the singleton point,
+  -- leaving `?m : Matrix n n 𝕜` as a side goal; `rfl` assigns it to 0.
   convert isClosed_singleton.preimage (f := fun (x : Matrix n n 𝕜) ↦ (x.conjTranspose - x))
-    (by fun_prop) using 1
+    (by fun_prop) using 1 <;> first | rfl | exact 0
 
 open ComplexOrder
 
@@ -527,6 +533,10 @@ theorem norm_eq_trace_sq : ‖A‖ ^ 2 = (A.mat ^ 2).trace := by
 end innerproductspace
 
 --TODO: Cleanup, ew what?
+-- NOTE (Lean v4.31.0 upgrade): defeq checking now respects transparency, which
+-- makes this eigendecomposition proof cost more than the default 200000
+-- heartbeats. The proof is unchanged; only the budget is raised.
+set_option maxHeartbeats 4000000 in
 /--
 The inner product ⟪A, B⟫ equals ∑_{ij} a_i b_j w_{ij} where a_i, b_j are eigenvalues
 and w_{ij} = ‖C_{ij}‖² for C = U_A^* U_B unitary.
@@ -551,7 +561,11 @@ lemma inner_eq_doubly_stochastic_sum {d : Type*} [Fintype d] [DecidableEq d]
   -- Since $B$ is Hermitian, its eigenvector matrix is unitary, and thus $(A.H.eigenvectorUnitary : Matrix d d ℂ).conjTranspose * B.mat * (A.H.eigenvectorUnitary : Matrix d d ℂ)$ is diagonal with the eigenvalues of $B$ on the diagonal.
   have h_diag_B : (A.H.eigenvectorUnitary : Matrix d d ℂ).conjTranspose * B.mat * (A.H.eigenvectorUnitary : Matrix d d ℂ) = (A.H.eigenvectorUnitary : Matrix d d ℂ).conjTranspose * (B.H.eigenvectorUnitary : Matrix d d ℂ) * Matrix.diagonal (fun i => B.H.eigenvalues i : d → ℂ) * (B.H.eigenvectorUnitary : Matrix d d ℂ).conjTranspose * (A.H.eigenvectorUnitary : Matrix d d ℂ) := by
     have h_diag_B : B.mat = (B.H.eigenvectorUnitary : Matrix d d ℂ) * Matrix.diagonal (fun i => B.H.eigenvalues i : d → ℂ) * (B.H.eigenvectorUnitary : Matrix d d ℂ).conjTranspose := by
-      convert B.H.spectral_theorem using 1;
+      -- NOTE (Lean v4.31.0 upgrade): Mathlib restated `spectral_theorem` via
+      -- `Unitary.conjStarAlgAut` rather than an explicit `U * D * Uᴴ`.
+      convert B.H.spectral_theorem using 1
+      simp [Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
+        Function.comp_def, Matrix.mul_assoc]
     grind;
   -- Since $C = U_A^* U_B$ is unitary, we have $C_{ij} = \langle u_i, v_j \rangle$ where $u_i$ and $v_j$ are the eigenvectors of $A$ and $B$, respectively.
   set C : Matrix d d ℂ := (A.H.eigenvectorUnitary : Matrix d d ℂ).conjTranspose * (B.H.eigenvectorUnitary : Matrix d d ℂ)
@@ -566,6 +580,12 @@ lemma inner_eq_doubly_stochastic_sum {d : Type*} [Fintype d] [DecidableEq d]
     simp [ Matrix.diagonal, Finset.sum_ite_eq ];
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring;
   convert congr_arg Complex.re hC_trace using 1;
-  convert congr_arg Complex.re h_trace_diag using 1;
-  rw [ h_diag_A, h_diag_B ] ; simp [ Matrix.mul_assoc ] ;
+  convert congr_arg Complex.re h_trace_diag using 1 <;>
+    first
+      | exact inner_eq_re_trace ..
+      | rfl
+      | (rw [ h_diag_A, h_diag_B ] ; simp [ Matrix.mul_assoc ]) ;
   simp +zetaDelta at *
+  -- NOTE (Lean v4.31.0 upgrade): the closing `x = (↑x : ℂ).re` step (for the
+  -- real-valued eigenvalue sum) is no longer absorbed; discharge it explicitly.
+  all_goals exact (Complex.ofReal_re _).symm

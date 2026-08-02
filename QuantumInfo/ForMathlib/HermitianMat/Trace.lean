@@ -131,8 +131,13 @@ theorem trace_diagonal {T : Type*} [Fintype T] [DecidableEq T] (f : T → ℝ) :
 
 theorem sum_eigenvalues_eq_trace [DecidableEq n] (A : HermitianMat n 𝕜) :
     ∑ i, A.H.eigenvalues i = A.trace := by
-  convert congrArg RCLike.re A.H.sum_eigenvalues_eq_trace
-  rw [RCLike.ofReal_re]
+  -- NOTE (Lean v4.31.0 upgrade): `convert` now also emits
+  -- `A.trace = RCLike.re (↑A).trace` (case e'_3), which is `trace_eq_re_trace`.
+  convert congrArg RCLike.re A.H.sum_eigenvalues_eq_trace <;>
+    first
+      | rw [RCLike.ofReal_re]
+      | exact trace_eq_re_trace _
+      | exact trace_eq_re_trace
 
 --Proving that traces are 0 or 1 is common enough that we have a convenience lemma here for turning
 --statements about HermitianMat traces into Matrix traces.

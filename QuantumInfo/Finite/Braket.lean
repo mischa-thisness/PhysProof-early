@@ -56,11 +56,11 @@ variable {d : Type*} [Fintype d]
 
 instance instFunLikeKet : FunLike (Ket d) d ℂ where
   coe ψ := ψ.vec
-  coe_injective' _ _ h := by rwa [Ket.mk.injEq]
+  coe_injective _ _ h := by rwa [Ket.mk.injEq]
 
 instance instFunLikeBra : FunLike (Bra d) d ℂ where
   coe ψ := ψ.vec
-  coe_injective' _ _ h := by rwa [Bra.mk.injEq]
+  coe_injective _ _ h := by rwa [Bra.mk.injEq]
 
 def dot (ξ : Bra d) (ψ : Ket d) : ℂ := ∑ x, (ξ x) * (ψ x)
 
@@ -205,7 +205,7 @@ def Bra.basis (i : d) : Bra d :=
 /-- A Bra can be viewed as a function from Ket's to ℂ. -/
 instance instFunLikeBraket : FunLike (Bra d) (Ket d) ℂ where
   coe ξ := dot ξ
-  coe_injective' x y h := by
+  coe_injective x y h := by
     ext i
     simpa [Ket.basis, dot, Ket.apply] using congrFun h (Ket.basis i)
 

@@ -64,7 +64,7 @@ theorem cfc_eq_cfc_iff_eqOn (f g : ℝ → ℝ) :
   rw [HermitianMat.ext_iff, mat_cfc, mat_cfc]
   exact _root_.cfc_eq_cfc_iff_eqOn A.H
 
-@[gcongr]
+@[gcongr only]
 nonrec theorem cfc_congr (hfg : Set.EqOn f g (spectrum ℝ A.mat)) :
     A.cfc f = A.cfc g := by
   ext1
@@ -408,7 +408,7 @@ theorem continuousOn_cfc_fun {T : Set ℝ}
   apply Continuous.subtype_mk
   conv => enter [1, x]; apply A.cfc_toMat_eq_sum_smul_proj (f x)
   unfold Set.restrict at hf
-  apply continuous_finset_sum _
+  apply continuous_finsetSum _
   rw [A.H.spectrum_real_eq_range_eigenvalues] at hA
   refine fun i _ ↦ Continuous.smul (hf _ (by grind)) (by fun_prop)
 
@@ -683,7 +683,7 @@ lemma spectrum_subset_of_isOpen (A₀ : HermitianMat d ℂ) (U : Set ℝ)
     generalize_proofs at *; (
     obtain ⟨ i, hi, hi' ⟩ := ht₂ x hx
     generalize_proofs at *; (
-    exact ⟨ ε i - |x - i|, sub_pos.mpr ( by simpa [ abs_sub_comm ] using hi' ), fun B hB s hs => h i ( ht₁ i hi ) B ( lt_of_lt_of_le hB ( min_le_of_left_le ( hδ_min i hi ) ) ) s ( by rw [ abs_lt ] at *; constructor <;> linarith [ abs_le.mp ( show |x - i| ≤ |x - i| by rfl ) ] ) ⟩))))))
+    exact ⟨ ε i - |x - i|, sub_pos.mpr ( by simpa [ abs_sub_comm, Real.dist_eq ] using! hi' ), fun B hB s hs => h i ( ht₁ i hi ) B ( lt_of_lt_of_le hB ( min_le_of_left_le ( hδ_min i hi ) ) ) s ( by rw [ abs_lt ] at *; constructor <;> linarith [ abs_le.mp ( show |x - i| ≤ |x - i| by rfl ) ] ) ⟩))))))
   generalize_proofs at *; (
   -- For any $B$ with $\|B - A₀\| < \delta$, if $t \in \sigma(B)$, then $t \notin K$.
   have h_not_in_K : ∀ B : HermitianMat d ℂ, ‖B - A₀‖ < δ → ∀ t ∈ spectrum ℝ B.mat, t ∉ K := by
@@ -692,7 +692,7 @@ lemma spectrum_subset_of_isOpen (A₀ : HermitianMat d ℂ) (U : Set ℝ)
     have h_unit : IsUnit (B.mat - algebraMap ℝ (Matrix d d ℂ) t) := by
       exact hε_t B hB t ( by simpa using hε_t_pos )
     generalize_proofs at *; (
-    exact ht ( by simpa [ sub_eq_iff_eq_add ] using h_unit.neg ))
+    exact ht ( by simpa [ sub_eq_iff_eq_add ] using! h_unit.neg ))
   generalize_proofs at *; (
   filter_upwards [ Metric.ball_mem_nhds A₀ ( show 0 < Min.min δ 1 by positivity ) ] with B hB
   intro t ht
@@ -1066,7 +1066,7 @@ lemma intervalIntegrable_sum_smul_const (T₁ T₂ : ℝ) {μ : Measure ℝ} (g 
     (P : d → Matrix d d 𝕜) (hg : ∀ i, IntervalIntegrable (fun t ↦ g t i) μ T₁ T₂) :
     IntervalIntegrable (fun t ↦ ∑ i, g t i • P i) μ T₁ T₂ := by
   simp_all [intervalIntegrable_iff]
-  exact integrable_finset_sum _ fun i _ ↦ Integrable.smul_const (hg i) _
+  exact integrable_finsetSum _ fun i _ ↦ Integrable.smul_const (hg i) _
 
 /--
 A function to Hermitian matrices is integrable iff its matrix values are integrable.
@@ -1125,7 +1125,7 @@ lemma integral_cfc_eq_cfc_integral (T₁ T₂ : ℝ) {μ : Measure ℝ} (f : ℝ
     ∫ t in T₁..T₂, A.cfc (f t) ∂μ = A.cfc (fun u ↦ ∫ t in T₁..T₂, f t u ∂μ) := by
   ext1
   rw [ integral_toMat ];
-  · rw [ intervalIntegral.integral_congr fun t ht ↦ HermitianMat.cfc_toMat_eq_sum_smul_proj A ( f t ), intervalIntegral.integral_finset_sum ];
+  · rw [ intervalIntegral.integral_congr fun t ht ↦ HermitianMat.cfc_toMat_eq_sum_smul_proj A ( f t ), intervalIntegral.integral_finsetSum ];
     · rw [ Finset.sum_congr rfl fun i _ ↦ intervalIntegral.integral_smul_const _ _ ];
       exact Eq.symm (cfc_toMat_eq_sum_smul_proj A fun u ↦ ∫ (t : ℝ) in T₁..T₂, f t u ∂μ);
     · simp_all [ intervalIntegrable_iff ];

@@ -49,9 +49,9 @@ theorem ciInf_eq_min_cInf_inter_diff (S T : Set ι)
     constructor
     <;> (
       apply le_ciInf
-      simp only [Subtype.forall, Set.mem_diff, Set.mem_inter_iff, and_imp]
+      simp only [Subtype.forall, Set.mem_sdiff, Set.mem_inter_iff, and_imp]
       refine fun a ha hb ↦ ciInf_le ?_ (⟨a, ha⟩ : S)
-      simpa [Set.range] using hf;
+      simpa [Set.range] using! hf;
     )
   · have _ : Nonempty S := .map (fun (x : (S ∩ T : Set _)) ↦ ⟨x, x.2.1⟩) ‹_›
     apply le_csInf (Set.range_nonempty _)
@@ -66,12 +66,11 @@ theorem lt_ciInf_iff (hf : BddBelow (Set.range f)) :
     a < iInf f ↔ ∃ b, a < b ∧ ∀ (i : ι), b ≤ f i :=
   ⟨(⟨iInf f, ·, (ciInf_le hf ·)⟩), fun ⟨_, hb₁, hb₂⟩ ↦ lt_of_lt_of_le hb₁ (le_ciInf hb₂)⟩
 
-theorem ciSup_sup_eq (hf : BddAbove (Set.range f)) (hg : BddAbove (Set.range g)) : ⨆ x, f x ⊔ g x = (⨆ x, f x) ⊔ ⨆ x, g x :=
-  le_antisymm (ciSup_le fun _ => sup_le_sup (le_ciSup hf _) <| le_ciSup hg _)
-    (sup_le (ciSup_mono (hf.range_max hg) fun _ => le_sup_left) <| ciSup_mono (hf.range_max hg) fun _ => le_sup_right)
-
-theorem ciInf_inf_eq (hf : BddBelow (Set.range f)) (hg : BddBelow (Set.range g)) : ⨅ x, f x ⊓ g x = (⨅ x, f x) ⊓ ⨅ x, g x :=
-  ciSup_sup_eq (α := αᵒᵈ) hf hg
+-- NOTE (Lean v4.31.0 upgrade): `ciSup_sup_eq` and `ciInf_inf_eq` were upstreamed
+-- into Mathlib (Mathlib/Order/ConditionallyCompleteLattice/Indexed.lean, lines
+-- 171 and 188) with identical signatures, so the local copies that used to live
+-- here now clash ("has already been declared"). Deleted; uses below resolve to
+-- Mathlib's versions.
 
 theorem sup_ciSup (hf : BddAbove (Set.range f)) : a ⊔ ⨆ x, f x = ⨆ x, a ⊔ f x := by
   rw [ciSup_sup_eq (by simp) hf, ciSup_const]
@@ -142,6 +141,11 @@ theorem LowerSemicontinuousOn.max {α : Type*} [TopologicalSpace α] {S : Set α
     (hf : LowerSemicontinuousOn f S) (hg : LowerSemicontinuousOn g S) :
     LowerSemicontinuousOn (fun x ↦ max (f x) (g x)) S := by
   convert lowerSemicontinuousOn_ciSup (s := S) (f := fun (i : Bool) x' ↦ if i then f x' else g x') ?_ ?_
+  -- NOTE (Lean v4.31.0 upgrade): defeq checking now respects transparency, so
+  -- `convert` no longer silently identifies ℝ's `Preorder` instance with the one
+  -- reached via `ConditionallyCompleteLattice`. They are the same instance by
+  -- different paths, so the extra congruence goal closes by `rfl`.
+  · rfl
   · rw [ciSup_eq_of_forall_le_of_forall_lt_exists_gt] <;> aesop
   · simp
   · simp [hf, hg]
@@ -203,7 +207,7 @@ theorem ciInf_le_ciInf_of_subset {α β : Type*} [ConditionallyCompleteLattice �
     intro y hy
     obtain ⟨w_1, ⟨left_1, right_1⟩⟩ : f y ∈ f '' t := by
       use y, hst hy
-    exact le_trans ( ciInf_le (by simpa [ Set.range ] using hf ) ⟨ w_1, left_1 ⟩ ) ( by simp[right_1] );
+    exact le_trans ( ciInf_le (by simpa [ Set.range ] using! hf ) ⟨ w_1, left_1 ⟩ ) ( by simp[right_1] );
   apply le_csInf
   · exact ⟨_, ⟨⟨_, hs.choose_spec⟩, rfl⟩⟩;
   · aesop
@@ -354,7 +358,7 @@ private theorem sion_exists_min_lowerSemi (a : ℝ) (hc : ∀ y₀ : T, ⨅ (x :
       refine abs_le.mpr ⟨?_, ?_⟩ <;> linarith [h_lower_bound (xn (1 / (n + 1))), hxn (1 / (n + 1)) (by positivity)]
     obtain ⟨x, subseq, hsubseq₁, hsubseq₂⟩ : ∃ x : S, ∃ subseq : ℕ → ℕ,
         StrictMono subseq ∧ Filter.Tendsto (fun n => xn (subseq n)) Filter.atTop (nhds x) := by
-      simpa using (isCompact_iff_isCompact_univ.mp hS₁).isSeqCompact (x := xn) fun _ ↦ trivial
+      simpa using! (isCompact_iff_isCompact_univ.mp hS₁).isSeqCompact (x := xn) fun _ ↦ trivial
     use x
     refine le_of_forall_pos_le_add fun ε εpos ↦ ?_
     rw [← tsub_le_iff_right]
@@ -574,8 +578,8 @@ private lemma sion_exists_min_fin
       use ⟨yₙ, hyₙ⟩
       rw [lt_ciInf_iff]; swap
       · --BddBelow (Set.range fun x : S => f (↑x) yₙ)
-        convert (hfc₂ yₙ hyₙ).bddBelow hS₁
-        ext; simp
+        have hbb := (hfc₂ yₙ hyₙ).bddBelow hS₁
+        rwa [Set.image_eq_range] at hbb
       use b, hab
       intro i
       exact (hS'_e i i.2).le
@@ -614,8 +618,8 @@ private lemma sion_exists_min_fin
         refine ciInf_le_of_le ?_ ⟨x.val, hS'_sub x.2⟩ ?_
         · --BddBelow (Set.range fun x => max (f (↑x) yₙ) (⨆ a, f ↑x ↑a))
           apply BddBelow.range_mono (h := fun x ↦ le_max_left _ _)
-          convert (hfc₂ yₙ hyₙ).bddBelow hS₁
-          ext; simp
+          have hbb := (hfc₂ yₙ hyₙ).bddBelow hS₁
+          rwa [Set.image_eq_range] at hbb
         · have := x.2.2
           simp [this, hb.le.trans this]
     specialize @ih S'
@@ -633,8 +637,8 @@ private lemma sion_exists_min_fin
       apply hy₀'.trans_le
       gcongr
       · --BddBelow (Set.range fun x : S => f (↑x) y₀')
-        convert (hfc₂ y₀' y₀'.2).bddBelow hS₁
-        ext; simp
+        have hbb := (hfc₂ y₀' y₀'.2).bddBelow hS₁
+        rwa [Set.image_eq_range] at hbb
       exact le_sup_left
     have hS_diff_ne : (S \ S').Nonempty :=
       Set.nonempty_of_ssubset (hS'_sub.ssubset_of_ne hS'eq)

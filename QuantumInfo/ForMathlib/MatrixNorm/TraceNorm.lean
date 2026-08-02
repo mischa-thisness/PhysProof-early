@@ -140,8 +140,10 @@ theorem traceNorm_zero_iff (A : Matrix m n R) : A.traceNorm = 0 ↔ A = 0 := by
 /-- Trace norm is linear under scalar multiplication. Property 9.1.2 in Wilde -/
 theorem traceNorm_smul (A : Matrix m n R) (c : R) : (c • A).traceNorm = ‖c‖ * A.traceNorm := by
   have h : (c • A)ᴴ * (c • A) = (‖c‖^2:R) • (Aᴴ * A) := by
-    rw [conjTranspose_smul, RCLike.star_def, mul_smul, smul_mul, smul_smul]
-    rw [RCLike.mul_conj c]
+    -- NOTE (Lean v4.31.0 upgrade): unqualified `mul_smul`/`smul_mul` now resolve
+    -- to the algebra lemmas rather than the `Matrix.*` ones, so qualify them.
+    rw [conjTranspose_smul, RCLike.star_def, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    rw [RCLike.conj_mul]
   rw [traceNorm, h]
   open MatrixOrder in
   have : RCLike.re (trace (‖c‖ • CFC.sqrt (Aᴴ * A))) = ‖c‖ * traceNorm A := by

@@ -89,7 +89,7 @@ instance : LinearOrderedCommMonoidWithZero Prob where
     intros a ha b h hb
     rw [← Subtype.coe_lt_coe]
     exact mul_lt_mul_of_pos_left hb ha
-  zero_le a := a.2.1
+  isBot_zero a := a.2.1
   bot_le a := a.2.1
 
 @[simp]
@@ -441,18 +441,18 @@ theorem le_negLog_of_le_exp {p : Prob} {x : ℝ} (h : p ≤ Real.exp (-x)) : ENN
         replace h := Real.strictMonoOn_log hp (Real.exp_pos _) h
         rw [Real.log_exp] at h
         rw [← ENNReal.toReal_lt_toReal ofReal_ne_top coe_ne_top, toReal_ofReal hx]
-        simpa using lt_neg_of_lt_neg h
+        simpa using! lt_neg_of_lt_neg h
       · apply le_of_eq
         rw [← ENNReal.toReal_eq_toReal_iff' ofReal_ne_top coe_ne_top,
           coe_toReal]
         simp only [h, Real.log_exp, neg_neg, toReal_ofReal hx]; norm_cast
   · trans 0
     · simp only [nonpos_iff_eq_zero, ofReal_eq_zero, le_of_not_ge hx]
-    · exact _root_.zero_le _
+    · exact _root_.zero_le
 
 @[aesop (rule_sets := [finiteness]) safe apply]
 theorem negLog_ne_top {p : Prob} (hp : 0 < p.val) : —log p ≠ ∞ := by
-  simpa [negLog] using ne_of_gt hp
+  simpa [negLog] using! ne_of_gt hp
 
 theorem negLog_eq_neg_ENNReal_log (p : Prob) : —log p = -ENNReal.log p := by
   rw [negLog]

@@ -271,8 +271,7 @@ theorem zero_dotProduct_zero_iff : (∀ x : m → 𝕜, 0 = star x ⬝ᵥ A.mulV
     ext i j
     have h₂ := fun x ↦ (PosSemidef.dotProduct_mulVec_zero_iff hA x).mp (h x).symm
     classical have : DecidableEq m := inferInstance
-    convert congrFun (h₂ (Pi.single j 1)) i using 1
-    simp
+    convert congrFun (h₂ (Pi.single j 1)) i using 1 <;> simp
   · rintro rfl
     simp
 
@@ -588,14 +587,12 @@ def traceRight (m : Matrix (d₁ × d) (d₂ × d) R) : Matrix d₁ d₂ R :=
 variable [Fintype d₁] [Fintype d₂] in
 @[simp]
 theorem traceLeft_trace (A : Matrix (d₁ × d₂) (d₁ × d₂) R) : A.traceLeft.trace = A.trace := by
-  convert (Fintype.sum_prod_type_right _).symm
-  rfl
+  exact (Fintype.sum_prod_type_right (fun p ↦ A p p)).symm
 
 variable [Fintype d₁] [Fintype d₂] in
 @[simp]
 theorem traceRight_trace (A : Matrix (d₁ × d₂) (d₁ × d₂) R) : A.traceRight.trace = A.trace := by
-  convert (Fintype.sum_prod_type _).symm
-  rfl
+  exact (Fintype.sum_prod_type (fun p ↦ A p p)).symm
 
 variable [StarAddMonoid R] in
 theorem IsHermitian.traceLeft {A : Matrix (d × d₁) (d × d₁) R} (hA : A.IsHermitian) : A.traceLeft.IsHermitian := by
@@ -755,11 +752,11 @@ theorem IsHermitian.cfc_eigenvalues {M : Matrix d d 𝕜} (hM : M.IsHermitian) (
         norm_num +zetaDelta at *;
       refine' Polynomial.funext fun t => _;
       convert h_char_poly t using 1;
-      · simp [ Matrix.det_apply', Polynomial.eval_finset_sum ];
+      · simp [ Matrix.det_apply', Polynomial.eval_finsetSum ];
         simp [ Matrix.one_apply, Polynomial.eval_prod ];
         congr! 3;
         aesop;
-      · simp [ Matrix.det_apply', Polynomial.eval_finset_sum ];
+      · simp [ Matrix.det_apply', Polynomial.eval_finsetSum ];
         simp [ Matrix.one_apply, Polynomial.eval_prod ];
         exact Finset.sum_congr rfl fun _ _ => by congr; ext; aesop;
     simp_all [ Matrix.charmatrix, Matrix.det_diagonal ];
@@ -797,15 +794,15 @@ lemma IsHermitian.eigenvalues_eq_of_unitary_similarity_diagonal {d 𝕜 : Type*}
         intro t
         have h_det : Matrix.det (t • 1 - U * Matrix.diagonal (fun i => (f i : 𝕜)) * Uᴴ) = Matrix.det (U * (t • 1 - Matrix.diagonal (fun i => (f i : 𝕜))) * Uᴴ) := by
           simp [ mul_sub, sub_mul, Matrix.mul_assoc ];
-          rw [ show U * Uᴴ = 1 from by simpa [mul_eq_one_comm] using hU.2 ];
+          rw [ show U * Uᴴ = 1 from by simpa [mul_eq_one_comm] using! hU.2 ];
         rw [h_det, Matrix.det_mul_comm, ← mul_assoc]
         rw [← star_eq_conjTranspose, Matrix.UnitaryGroup.star_mul_self ⟨U, hU⟩]
         simp
       refine' Polynomial.funext fun t => _;
       convert h_det t using 1 <;> simp [ Matrix.charpoly, Matrix.det_apply' ];
-      · simp [ Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_prod, Matrix.one_apply ];
+      · simp [ Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_prod, Matrix.one_apply ];
         exact Finset.sum_congr rfl fun _ _ => by congr; ext; aesop;
-      · simp [ Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_prod, Matrix.one_apply ];
+      · simp [ Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_prod, Matrix.one_apply ];
         exact Finset.sum_congr rfl fun _ _ => by congr; ext; aesop;
     rw [ h, h_char_poly ];
   -- The roots of the characteristic polynomial of A are its eigenvalues (by `IsHermitian.charpoly_roots_eq_eigenvalues`).
@@ -1046,7 +1043,7 @@ private lemma spectrum_prod_le {d d₂ : Type*}
   obtain ⟨_, ha, _, hb, h₁, ⟨a', rfl⟩, ⟨b', rfl⟩⟩ : ∃ a ∈ spectrum 𝕜 A, ∃ b ∈ spectrum 𝕜 B,
       x = a * b ∧
       a ∈ Set.range (algebraMap ℝ 𝕜) ∧ b ∈ Set.range (algebraMap ℝ 𝕜) := by
-    obtain ⟨a, ha, b, hb, hx_eq⟩ := spectrum_prod_complex hA hB x (by convert hx using 1);
+    obtain ⟨a, ha, b, hb, hx_eq⟩ := spectrum_prod_complex hA hB x (by convert hx using 1 <;> rfl);
     have ha' := ha
     have hb' := hb
     rw [hA.spectrum_eq_image_range] at ha
@@ -1219,8 +1216,13 @@ lemma sub_iInf_eignevalues (hA : A.IsHermitian) :
       simp_all only [mul_assoc, mul_comm, mul_left_comm, RCLike.star_def] ;
       rw [ ← mul_assoc ];
       exact mul_nonneg h_nonneg ( sub_nonneg_of_le <| mod_cast h_eigenvalue i );
-    convert Finset.sum_nonneg fun i _ => h_sum_nonneg i;
-    rw [ hΛ.1 ]
+    -- NOTE (Lean v4.31.0 upgrade): `convert` now emits the coercion goal
+    -- `⇑(starRingEnd ℂ) = star` that defeq-at-reducible used to absorb.
+    convert Finset.sum_nonneg fun i _ => h_sum_nonneg i <;>
+      first
+        | rw [ hΛ.1 ]
+        | (funext z; exact starRingEnd_apply z)
+        | rfl
 
 lemma iInf_eigenvalues_le_dotProduct_mulVec (hA : A.IsHermitian) (v : d → ℂ) :
     iInf hA.eigenvalues * (star v ⬝ᵥ v) ≤ star v ⬝ᵥ A *ᵥ v := by
@@ -1422,7 +1424,13 @@ theorem IsHermitian.spectrum_subset_Iic_of_sub {d 𝕜 : Type*} [Fintype d] [Dec
     specialize h (Set.neg_mem_neg.mpr hμ)
     rw [← Set.mem_neg, Set.neg_Ici] at h
     convert h
-    rw [iInf, iSup, ← spectrum_real_eq_range_eigenvalues, ← spectrum_real_eq_range_eigenvalues]
+    -- NOTE (Lean v4.31.0 upgrade): defeq now respects transparency, so `convert`
+    -- emits the `Preorder` congruence goal it used to absorb; it closes by `rfl`.
+    case e'_2 => rfl
+    -- NOTE (Lean v4.31.0 upgrade): `rw [iInf, iSup]` no longer unfolds via
+    -- equation theorems; go through `sInf_range` / `sSup_range` instead.
+    rw [← sInf_range, ← sSup_range,
+      ← spectrum_real_eq_range_eigenvalues, ← spectrum_real_eq_range_eigenvalues]
     rw [← spectrum.neg_eq, csInf_neg ?_ (A.finite_real_spectrum.bddAbove), neg_neg]
     exact IsSelfAdjoint.spectrum_nonempty hA.isSelfAdjoint
   · convert hl using 1
