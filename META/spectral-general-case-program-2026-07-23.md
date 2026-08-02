@@ -688,3 +688,23 @@ factoring lemma was dead weight); the covering family was liberated
 `norm_stepApprox_diff_le` (inner, killed by uniform continuity) +
 `tendsto_proj_Ico_to_id` (outer) — the Cauchy estimate, the limit CLM
 `integralBoundedB`, and its uniform bound are the deliverables.
+
+**R2 landed s779** — the arc-central new mathematics, second agent shift,
+765 LOC, zero walls, pure kernel: `cauchySeq_stepApprox` (the Cauchy
+theorem never previously proved at ANY grade — the fact the
+`weighted_stepFun_L2_convergence` debt axiom asserted, built honestly for
+the uniformly-continuous bounded class), `integralBoundedB` (mkContinuous
+packaging), defining tendsto + contraction bound. Route exactly as
+designed: refinement re-expansion by induction (no floor arithmetic),
+Lemma A/B fine-grid expansions with `sum_nbij'` reindexing (avoided all
+ℕ-subtraction in the inverse map), index-general Bessel/Pythagoras
+engines, 3-term window split. The agent strengthened the oscillation
+statement (ε ≥ 0 derived from hosc). Running R-road totals: R0 30 LOC ·
+R1 531 · R2 765 = 1,326 in `BoundedBorelIntegration.lean`, all
+{propext, Classical.choice, Quot.sound}.
+
+**R3 is next**: matrix elements — `⟪x, integralBoundedB E f … y⟫ =` the
+`offDiagIntegralB`-side value (dominated convergence over the sampled
+sums; the indicator lemma family + `integralBoundedB_tendsto` +
+`Filter.Tendsto.inner` are the ingredients). Then R4 (the left-inverse
+over `RepresentsBW` — the last genuinely new step) and R5 (agreement).

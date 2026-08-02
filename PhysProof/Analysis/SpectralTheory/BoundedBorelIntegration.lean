@@ -601,6 +601,746 @@ theorem tendsto_proj_Ico_to_id (E : BorelPVM H) (x : H) :
   exact htend.comp (Filter.tendsto_atTop_atTop_of_monotone
     (fun a b h => by omega) (fun b => ⟨b, by omega⟩))
 
+/-! ## R2 — the Cauchy limit and `integralBoundedB` (s779)
+
+The heart of the bounded functional calculus at Borel grade: for a bounded
+uniformly continuous symbol `f`, the dyadic step approximations
+`stepApprox E f n x` form a Cauchy sequence for every state `x`, and the
+limits assemble into a continuous linear map `integralBoundedB` with the
+contraction bound `‖(∫ f dE) x‖ ≤ C·‖x‖`. This leg is genuinely new at
+every grade of the repository — the legacy all-sets route *axiomatized*
+exactly this convergence for the measurable class
+(`weighted_stepFun_L2_convergence`, the debt axiom the program bank names).
+Building the limit honestly for the uniformly continuous bounded class —
+which contains the resolvent symbol `t ↦ (t − z)⁻¹` for `Im z ≠ 0`, with
+modulus bound `1/|Im z|`, the consumer of record for `spectral_uniqueBW`
+route (ii) — retires the reason that debt existed, on the grade where the
+spectral theorem is true.
+
+The Cauchy argument has two jaws from R1 and a hinge built here:
+- **refinement re-expansion** — each level-`n` dyadic cell is the disjoint
+  union of its `2^(m−n)` level-`m` subcells, so `stepApprox E f n` and
+  `stepApprox E f m` both expand over the *same* fine grid on the window
+  `[−n, n)` (cells outside the window annihilate windowed states);
+- **oscillation estimate** — on a common fine cell the two expansions
+  sample `f` at gridpoints at distance `≤ 1/2ⁿ`, so Pythagoras over the
+  orthogonal fine components plus the Bessel bound turn uniform continuity
+  into `‖S_m y − S_n y‖ ≤ ε·‖x‖` on windowed states `y`;
+- **window exhaustion** — `tendsto_proj_Ico_to_id` (R1) makes the windowed
+  state as close to `x` as needed, while `norm_stepApprox_le` (R1) controls
+  the two off-window corrections uniformly in the resolution. -/
+
+/-- **Interval splitting into consecutive translates**: `[c, c + K·h)` is
+the union of the `K` width-`h` cells `[c + i·h, c + (i+1)·h)`. At
+`h = 1/2^m`, `K = 2^(m−n)` this is the refinement re-expansion of a coarse
+dyadic cell at set level. Induction on `K` over
+`Set.Ico_union_Ico_eq_Ico`; no floor arithmetic needed. -/
+private theorem Ico_eq_biUnion_Ico_step (c h : ℝ) (hh : 0 ≤ h) (K : ℕ) :
+    Ico c (c + K * h) =
+      ⋃ i ∈ Finset.range K, Ico (c + i * h) (c + (i + 1) * h) := by
+  induction K with
+  | zero => simp
+  | succ K ih =>
+    rw [Finset.range_add_one, Finset.set_biUnion_insert, ← ih, Set.union_comm,
+      Set.Ico_union_Ico_eq_Ico
+        (le_add_of_nonneg_right (by positivity))
+        (by linarith [hh])]
+    congr 1
+    push_cast
+    ring
+
+/-- **A coarse dyadic cell is the union of its fine subcells** (set level):
+for `n ≤ m`, `[a/2ⁿ, (a+1)/2ⁿ)` is the union over `i < 2^(m−n)` of
+`[jᵢ/2^m, (jᵢ+1)/2^m)` with `jᵢ = a·2^(m−n) + i`. The cast-arithmetic core
+of the R2 refinement step (the s778 covering-family idiom one level down). -/
+private theorem dyadic_coarse_eq_biUnion_fine {n m : ℕ} (hnm : n ≤ m) (a : ℤ) :
+    Ico ((a : ℝ) / (2 : ℝ)^n) (((a : ℝ) + 1) / (2 : ℝ)^n) =
+      ⋃ i ∈ Finset.range (2^(m-n)),
+        Ico (((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+          ((((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m) := by
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := by positivity
+  have h2m : (0 : ℝ) < (2 : ℝ)^m := by positivity
+  have hpowR : (2 : ℝ)^n * (2 : ℝ)^(m-n) = (2 : ℝ)^m := by
+    rw [← pow_add]; congr 1; omega
+  have key := Ico_eq_biUnion_Ico_step ((a : ℝ) / (2 : ℝ)^n) (1 / (2 : ℝ)^m)
+    (by positivity) (2^(m-n))
+  have hend : (a : ℝ) / (2 : ℝ)^n + ((2^(m-n) : ℕ) : ℝ) * (1 / (2 : ℝ)^m) =
+      ((a : ℝ) + 1) / (2 : ℝ)^n := by
+    push_cast
+    field_simp
+    linear_combination hpowR
+  rw [hend] at key
+  rw [key]
+  apply Set.iUnion₂_congr
+  intro i _
+  congr 1
+  · push_cast
+    field_simp
+    linear_combination (-(a : ℝ)) * hpowR
+  · push_cast
+    field_simp
+    linear_combination (-(a : ℝ)) * hpowR
+
+/-- **Refinement re-expansion at operator level**: the window projection of
+a coarse dyadic cell applied to any state is the finite sum of its fine
+subcell projections — `proj_finite_sum` (finite additivity) over the
+set-level split `dyadic_coarse_eq_biUnion_fine`. -/
+private theorem proj_dyadic_coarse_apply (E : BorelPVM H) {n m : ℕ}
+    (hnm : n ≤ m) (a : ℤ) (z : H) :
+    (E.proj (Ico ((a : ℝ) / (2 : ℝ)^n) (((a : ℝ) + 1) / (2 : ℝ)^n))
+      measurableSet_Ico).toClm z =
+    Finset.sum (Finset.range (2^(m-n))) (fun i =>
+      (E.proj (Ico (((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+          ((((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+        measurableSet_Ico).toClm z) := by
+  classical
+  set M := 2^(m-n) with hM_def
+  set g : ℕ → Set ℝ := fun i =>
+    if i < M
+    then Ico (((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+      ((((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m)
+    else ∅ with hg_def
+  have hgm : ∀ i, MeasurableSet (g i) := by
+    intro i
+    simp only [hg_def]
+    split_ifs
+    · exact measurableSet_Ico
+    · exact MeasurableSet.empty
+  have hg_disj : Pairwise (Disjoint on g) := by
+    intro i j hij
+    simp only [Function.onFun, hg_def]
+    split_ifs with hi hj hj
+    · apply ProjectionValuedMeasure.ico_dyadic_disjoint m
+      intro hcon
+      exact hij (by exact_mod_cast add_left_cancel hcon)
+    · exact disjoint_empty _
+    · exact Set.empty_disjoint _
+    · exact disjoint_empty _
+  have hg_tail : ∀ k, M ≤ k → g k = ∅ := by
+    intro k hk; simp [hg_def, not_lt.mpr hk]
+  have hfin := E.proj_finite_sum M g hgm hg_disj hg_tail z
+  have hg_union : ⋃ k, g k =
+      Ico ((a : ℝ) / (2 : ℝ)^n) (((a : ℝ) + 1) / (2 : ℝ)^n) := by
+    rw [show ⋃ k, g k = ⋃ i ∈ Finset.range M,
+        Ico (((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+          ((((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m) from by
+      ext t
+      simp only [Set.mem_iUnion, hg_def, Finset.mem_range]
+      constructor
+      · rintro ⟨k, hk_mem⟩
+        split_ifs at hk_mem with hk
+        · exact ⟨k, hk, hk_mem⟩
+        · simp at hk_mem
+      · rintro ⟨k, hk, hk_mem⟩; exact ⟨k, by rw [if_pos hk]; exact hk_mem⟩]
+    exact (dyadic_coarse_eq_biUnion_fine hnm a).symm
+  rw [E.proj_congr hg_union (MeasurableSet.iUnion hgm) measurableSet_Ico]
+    at hfin
+  rw [← hfin]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.mem_range] at hi
+  rw [E.proj_congr (show g i =
+      Ico (((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+        ((((a * (2 : ℤ)^(m-n) + (i : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m) from by
+    simp only [hg_def]; rw [if_pos hi]) (hgm i) measurableSet_Ico]
+
+/-- The R1 dyadic-endpoint `happly` restatement, extracted as a reusable
+lemma: `stepApprox` applied to a state, with every cell spelled through its
+integer endpoint `ik = −n·2ⁿ + k` over `2ⁿ` (the spelling
+`ico_dyadic_disjoint` and the refinement lemmas consume). -/
+private theorem stepApprox_apply_eq (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ)
+    (x : H) :
+    (stepApprox E f n) x =
+      Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+        f (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) •
+          (E.proj (Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+              ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n))
+            measurableSet_Ico).toClm x) := by
+  simp only [stepApprox, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smul_apply]
+  congr 1
+  ext k
+  push_cast
+  ring_nf
+
+/-- **Coarse expansion over the fine grid** (Lemma B of the oscillation
+estimate): `stepApprox E f n` applied to any state re-expands as a sum over
+the level-`m` fine grid of the window `[−n, n)`, each fine cell carrying the
+symbol sampled at its *coarse* gridpoint. Pure finite additivity inside
+each coarse cell — no window hypothesis needed. -/
+private theorem stepApprox_coarse_apply_eq (E : BorelPVM H) (f : ℝ → ℂ)
+    {n m : ℕ} (hnm : n ≤ m) (z : H) :
+    (stepApprox E f n) z =
+      Finset.sum (Finset.range (2 * n * 2^n) ×ˢ Finset.range (2^(m-n)))
+        (fun p =>
+          f (((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) •
+            (E.proj (Ico
+                ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+                    + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+                (((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+                    + (p.2 : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+              measurableSet_Ico).toClm z) := by
+  rw [stepApprox_apply_eq E f n z, Finset.sum_product]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [proj_dyadic_coarse_apply E hnm (-(n : ℤ) * (2 : ℤ)^n + (k : ℤ)) z,
+    Finset.smul_sum]
+
+/-- **General Bessel bound**: for any finite pairwise-disjoint measurable
+family, the projected components of a state are pairwise orthogonal and
+their total energy is at most `‖x‖²`. Index-type-general upgrade of the R1
+dyadic Bessel bound `sum_norm_sq_proj_le`, consumed by the R2 oscillation
+estimate over the pair-indexed fine grid. -/
+private theorem sum_norm_sq_proj_le_of_disjoint (E : BorelPVM H) {ι : Type*}
+    (S : Finset ι) (g : ι → Set ℝ) (hg : ∀ i, MeasurableSet (g i))
+    (hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Disjoint (g i) (g j)) (x : H) :
+    Finset.sum S (fun i => ‖(E.proj (g i) (hg i)).toClm x‖ *
+      ‖(E.proj (g i) (hg i)).toClm x‖) ≤ ‖x‖ * ‖x‖ := by
+  set v : ι → H := fun i => (E.proj (g i) (hg i)).toClm x with hv_def
+  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (v i) (v j) = 0 := by
+    intro i hi j hj hij
+    simp only [v]
+    exact E.inner_proj_disjoint (hg i) (hg j) (hdisj i hi j hj hij) x x
+  have hpyth := ProjectionValuedMeasure.norm_sq_sum_orthogonal S v hortho
+  set w := Finset.sum S v with hw_def
+  have hinner_eq : ∀ k, @inner ℂ H _ (v k) (v k) = @inner ℂ H _ x (v k) := by
+    intro k
+    simp only [v]
+    set P := E.proj (g k) (hg k)
+    calc @inner ℂ H _ (P.toClm x) (P.toClm x)
+        = @inner ℂ H _ x (P.toClm (P.toClm x)) := by rw [P.self_adjoint]
+      _ = @inner ℂ H _ x (P.toClm x) := by rw [P.apply_apply]
+  have hwnorm_eq : ‖w‖ * ‖w‖ = RCLike.re (@inner ℂ H _ x w) := by
+    rw [hpyth]
+    have hre : Finset.sum S (fun k => ‖v k‖ * ‖v k‖) =
+        Finset.sum S (fun k => RCLike.re (@inner ℂ H _ x (v k))) := by
+      congr 1; ext k
+      rw [show ‖v k‖ * ‖v k‖ = RCLike.re (@inner ℂ H _ (v k) (v k)) from
+        (inner_self_eq_norm_mul_norm (𝕜 := ℂ) (v k)).symm, hinner_eq]
+    rw [hre, ← map_sum, inner_sum]
+  have hCS : RCLike.re (@inner ℂ H _ x w) ≤ ‖x‖ * ‖w‖ :=
+    le_trans (RCLike.re_le_norm _) (norm_inner_le_norm x w)
+  have hw_le : ‖w‖ ≤ ‖x‖ := by
+    by_cases hw : ‖w‖ = 0
+    · rw [hw]; exact norm_nonneg x
+    · have hwpos : 0 < ‖w‖ := lt_of_le_of_ne (norm_nonneg w) (Ne.symm hw)
+      nlinarith
+  calc Finset.sum S (fun i => ‖v i‖ * ‖v i‖)
+      = ‖w‖ * ‖w‖ := hpyth.symm
+    _ ≤ ‖x‖ * ‖x‖ := mul_le_mul hw_le hw_le (norm_nonneg w) (norm_nonneg x)
+
+/-- **Uniform bound for disjointly-supported combinations**: coefficients
+bounded by `B` on pairwise-disjoint cells give `‖Σ cᵢ • E(gᵢ)x‖ ≤ B·‖x‖` —
+Pythagoras over the orthogonal components plus the general Bessel bound.
+This converts the per-cell oscillation `‖f(s) − f(t)‖ ≤ ε` of a uniformly
+continuous symbol into the operator estimate of
+`norm_stepApprox_window_diff_le`. -/
+private theorem norm_sum_smul_proj_le (E : BorelPVM H) {ι : Type*}
+    (S : Finset ι) (c : ι → ℂ) (g : ι → Set ℝ) (hg : ∀ i, MeasurableSet (g i))
+    (hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Disjoint (g i) (g j))
+    {B : ℝ} (hB : 0 ≤ B) (hc : ∀ i ∈ S, ‖c i‖ ≤ B) (x : H) :
+    ‖Finset.sum S (fun i => c i • (E.proj (g i) (hg i)).toClm x)‖ ≤
+      B * ‖x‖ := by
+  set pv : ι → H := fun i => (E.proj (g i) (hg i)).toClm x with hpv_def
+  set w : ι → H := fun i => c i • pv i with hw_def
+  have hortho_pv : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (pv i) (pv j) = 0 := by
+    intro i hi j hj hij
+    simp only [pv]
+    exact E.inner_proj_disjoint (hg i) (hg j) (hdisj i hi j hj hij) x x
+  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (w i) (w j) = 0 := by
+    intro i hi j hj hij
+    simp only [w, inner_smul_left, inner_smul_right]
+    rw [hortho_pv i hi j hj hij]
+    ring
+  have hpyth := ProjectionValuedMeasure.norm_sq_sum_orthogonal S w hortho
+  suffices hsq : ‖Finset.sum S w‖ * ‖Finset.sum S w‖ ≤
+      B * B * (‖x‖ * ‖x‖) by
+    have h1 := norm_nonneg (Finset.sum S w)
+    have h2 := mul_nonneg hB (norm_nonneg x)
+    by_contra hcon
+    have hlt : B * ‖x‖ < ‖Finset.sum S w‖ := not_le.mp hcon
+    have hsq_lt : B * B * (‖x‖ * ‖x‖) <
+        ‖Finset.sum S w‖ * ‖Finset.sum S w‖ := by nlinarith
+    linarith
+  rw [hpyth]
+  have key : ∀ a b : ℝ, 0 ≤ a → a ≤ B → 0 ≤ b →
+      a * b * (a * b) ≤ B * B * (b * b) := by
+    intro a b ha0 haB hb0
+    have hab : a * b * (a * b) = a * a * (b * b) := by ring
+    rw [hab]
+    exact mul_le_mul (mul_le_mul haB haB ha0 hB) le_rfl (mul_self_nonneg _)
+      (mul_self_nonneg _)
+  have hbound : ∀ i ∈ S, ‖w i‖ * ‖w i‖ ≤ B * B * (‖pv i‖ * ‖pv i‖) := by
+    intro i hi
+    simp only [w, norm_smul]
+    exact key _ _ (norm_nonneg _) (hc i hi) (norm_nonneg _)
+  have hsum : Finset.sum S (fun i => ‖w i‖ * ‖w i‖) ≤
+      B * B * Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) := by
+    calc Finset.sum S (fun i => ‖w i‖ * ‖w i‖)
+        ≤ Finset.sum S (fun i => B * B * (‖pv i‖ * ‖pv i‖)) :=
+          Finset.sum_le_sum hbound
+      _ = B * B * Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) := by
+          rw [← Finset.mul_sum]
+  have hbessel : Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) ≤ ‖x‖ * ‖x‖ :=
+    sum_norm_sq_proj_le_of_disjoint E S g hg hdisj x
+  linarith [mul_le_mul_of_nonneg_left hbessel (mul_self_nonneg (a := B))]
+
+/-- Projections onto sets with empty intersection annihilate in
+composition, in applied form: `E(S)(E(T)x) = 0` when `S ∩ T = ∅`.
+`proj_inter` + `proj_congr` + `proj_empty` — the mechanism by which fine
+cells outside the window `[−n, n)` kill windowed states in the R2
+oscillation estimate. -/
+private theorem proj_apply_proj_eq_zero_of_inter_empty (E : BorelPVM H)
+    {S T : Set ℝ} (hS : MeasurableSet S) (hT : MeasurableSet T)
+    (h : S ∩ T = ∅) (x : H) :
+    (E.proj S hS).toClm ((E.proj T hT).toClm x) = 0 := by
+  have h1 : (E.proj (S ∩ T) (hS.inter hT)).toClm x =
+      (E.proj S hS).toClm ((E.proj T hT).toClm x) := by
+    rw [E.proj_inter S T hS hT]; rfl
+  rw [← h1, E.proj_congr h (hS.inter hT) MeasurableSet.empty, E.proj_empty]
+  simp [OrthogonalProjection.zero]
+
+/-- **Window expansion over the fine grid** (Lemma A of the oscillation
+estimate): on a windowed state `y = E([−n,n))x`, the level-`m` step
+approximation collapses to the fine cells inside the window — level-`m`
+cells outside `[−n, n)` annihilate `y` by the projection algebra, and the
+survivors reindex as (coarse cell k, subcell i) pairs. The symbol is
+sampled at the *fine* gridpoints, in contrast to
+`stepApprox_coarse_apply_eq`; the difference of the two expansions is the
+oscillation sum. -/
+private theorem stepApprox_window_apply_eq (E : BorelPVM H) (f : ℝ → ℂ)
+    {n m : ℕ} (hnm : n ≤ m) (x : H) :
+    (stepApprox E f m)
+        ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x) =
+      Finset.sum (Finset.range (2 * n * 2^n) ×ˢ Finset.range (2^(m-n)))
+        (fun p =>
+          f ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+              + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m) •
+            (E.proj (Ico
+                ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+                    + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+                (((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+                    + (p.2 : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+              measurableSet_Ico).toClm
+              ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)) := by
+  have hpowN : (2 : ℕ)^n * 2^(m-n) = 2^m := by rw [← pow_add]; congr 1; omega
+  have hpowZ : (2 : ℤ)^n * (2 : ℤ)^(m-n) = (2 : ℤ)^m := by
+    rw [← pow_add]; congr 1; omega
+  have h2m : (0 : ℝ) < (2 : ℝ)^m := by positivity
+  rw [stepApprox_apply_eq E f m
+    ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)]
+  calc Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        f (((-(m : ℤ) * (2 : ℤ)^m + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m) •
+          (E.proj (Ico
+              (((-(m : ℤ) * (2 : ℤ)^m + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+              ((((-(m : ℤ) * (2 : ℤ)^m + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+            measurableSet_Ico).toClm
+            ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x))
+      = Finset.sum (Finset.Ico ((m - n) * 2^m) ((m + n) * 2^m)) (fun k =>
+        f (((-(m : ℤ) * (2 : ℤ)^m + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m) •
+          (E.proj (Ico
+              (((-(m : ℤ) * (2 : ℤ)^m + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+              ((((-(m : ℤ) * (2 : ℤ)^m + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+            measurableSet_Ico).toClm
+            ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)) := by
+        refine (Finset.sum_subset ?_ ?_).symm
+        · intro k' hk'
+          rw [Finset.mem_Ico] at hk'
+          rw [Finset.mem_range]
+          calc k' < (m + n) * 2^m := hk'.2
+            _ ≤ 2 * m * 2^m := Nat.mul_le_mul_right _ (by omega)
+        · intro k' _ hk''
+          have hcell : Ico
+              (((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+              ((((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m)
+              ∩ Ico (-(n : ℝ)) (n : ℝ) = ∅ := by
+            apply Set.eq_empty_iff_forall_notMem.mpr
+            rintro t ⟨⟨ht1, ht2⟩, ht3, ht4⟩
+            rcases Nat.lt_or_ge k' ((m + n) * 2^m) with hlt2 | hge
+            · have hlt : k' < (m - n) * 2^m := by
+                rcases Nat.lt_or_ge k' ((m - n) * 2^m) with h | h
+                · exact h
+                · exact absurd (Finset.mem_Ico.mpr ⟨h, hlt2⟩) hk''
+              have hkZ : (k' : ℤ) < ((m : ℤ) - n) * (2 : ℤ)^m := by
+                have hc1 : ((m - n : ℕ) : ℤ) = (m : ℤ) - n := by omega
+                calc (k' : ℤ) < (((m - n) * 2^m : ℕ) : ℤ) := by
+                      exact_mod_cast hlt
+                  _ = ((m : ℤ) - n) * (2 : ℤ)^m := by push_cast [hc1]; ring
+              have hz : ((((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) : ℤ) : ℝ) + 1) /
+                  (2 : ℝ)^m) ≤ -(n : ℝ) := by
+                rw [div_le_iff₀ h2m]
+                have hZ : -(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) + 1 ≤
+                    -(n : ℤ) * (2 : ℤ)^m := by linarith
+                calc (((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) : ℤ) : ℝ) + 1)
+                    = ((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) + 1 : ℤ) : ℝ) := by
+                      push_cast; ring
+                  _ ≤ ((-(n : ℤ) * (2 : ℤ)^m : ℤ) : ℝ) := by
+                      exact_mod_cast hZ
+                  _ = -(n : ℝ) * (2 : ℝ)^m := by push_cast; ring
+              linarith
+            · have hkZ : ((m : ℤ) + n) * (2 : ℤ)^m ≤ (k' : ℤ) := by
+                calc ((m : ℤ) + n) * (2 : ℤ)^m
+                    = (((m + n) * 2^m : ℕ) : ℤ) := by push_cast; ring
+                  _ ≤ (k' : ℤ) := by exact_mod_cast hge
+              have hz : (n : ℝ) ≤
+                  ((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m := by
+                rw [le_div_iff₀ h2m]
+                have hZ : (n : ℤ) * (2 : ℤ)^m ≤
+                    -(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) := by linarith
+                calc (n : ℝ) * (2 : ℝ)^m
+                    = (((n : ℤ) * (2 : ℤ)^m : ℤ) : ℝ) := by push_cast; ring
+                  _ ≤ ((-(m : ℤ) * (2 : ℤ)^m + (k' : ℤ) : ℤ) : ℝ) := by
+                      exact_mod_cast hZ
+              linarith
+          rw [proj_apply_proj_eq_zero_of_inter_empty E measurableSet_Ico
+            measurableSet_Ico hcell x, smul_zero]
+    _ = Finset.sum (Finset.range ((m + n) * 2^m - (m - n) * 2^m)) (fun r =>
+        f (((-(m : ℤ) * (2 : ℤ)^m + ((m - n) * 2^m + r : ℕ) : ℤ) : ℝ) /
+            (2 : ℝ)^m) •
+          (E.proj (Ico
+              (((-(m : ℤ) * (2 : ℤ)^m + ((m - n) * 2^m + r : ℕ) : ℤ) : ℝ) /
+                (2 : ℝ)^m)
+              ((((-(m : ℤ) * (2 : ℤ)^m + ((m - n) * 2^m + r : ℕ) : ℤ) : ℝ) + 1) /
+                (2 : ℝ)^m))
+            measurableSet_Ico).toClm
+            ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)) :=
+      Finset.sum_Ico_eq_sum_range _ _ _
+    _ = Finset.sum (Finset.range (2 * n * 2^n * 2^(m-n))) (fun r =>
+        f (((-(m : ℤ) * (2 : ℤ)^m + ((m - n) * 2^m + r : ℕ) : ℤ) : ℝ) /
+            (2 : ℝ)^m) •
+          (E.proj (Ico
+              (((-(m : ℤ) * (2 : ℤ)^m + ((m - n) * 2^m + r : ℕ) : ℤ) : ℝ) /
+                (2 : ℝ)^m)
+              ((((-(m : ℤ) * (2 : ℤ)^m + ((m - n) * 2^m + r : ℕ) : ℤ) : ℝ) + 1) /
+                (2 : ℝ)^m))
+            measurableSet_Ico).toClm
+            ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)) := by
+      rw [show (m + n) * 2^m - (m - n) * 2^m = 2 * n * 2^n * 2^(m-n) from by
+        rw [← Nat.sub_mul, mul_assoc, hpowN]
+        congr 1
+        omega]
+    _ = Finset.sum (Finset.range (2 * n * 2^n) ×ˢ Finset.range (2^(m-n)))
+        (fun p =>
+          f ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+              + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m) •
+            (E.proj (Ico
+                ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+                    + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+                (((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+                    + (p.2 : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+              measurableSet_Ico).toClm
+              ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)) := by
+      refine (Finset.sum_nbij'
+        (i := fun p : ℕ × ℕ => p.1 * 2^(m-n) + p.2)
+        (j := fun r => (r / 2^(m-n), r % 2^(m-n))) ?_ ?_ ?_ ?_ ?_).symm
+      · rintro ⟨p1, p2⟩ hp
+        rw [Finset.mem_product] at hp
+        obtain ⟨hp1, hp2⟩ := hp
+        rw [Finset.mem_range] at hp1 hp2 ⊢
+        have h5 : p1 + 1 ≤ 2 * n * 2^n := hp1
+        calc p1 * 2^(m-n) + p2 < p1 * 2^(m-n) + 2^(m-n) :=
+              Nat.add_lt_add_left hp2 _
+          _ = (p1 + 1) * 2^(m-n) := by ring
+          _ ≤ 2 * n * 2^n * 2^(m-n) := Nat.mul_le_mul_right _ h5
+      · intro r hr
+        rw [Finset.mem_range] at hr
+        rw [Finset.mem_product]
+        constructor
+        · rw [Finset.mem_range]
+          exact (Nat.div_lt_iff_lt_mul (by positivity)).mpr hr
+        · rw [Finset.mem_range]
+          exact Nat.mod_lt _ (by positivity)
+      · rintro ⟨p1, p2⟩ hp
+        rw [Finset.mem_product] at hp
+        obtain ⟨hp1, hp2⟩ := hp
+        rw [Finset.mem_range] at hp2
+        dsimp only
+        rw [Prod.mk.injEq]
+        constructor
+        · rw [mul_comm, Nat.mul_add_div (by positivity),
+            Nat.div_eq_of_lt hp2, add_zero]
+        · rw [mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hp2]
+      · intro r _
+        dsimp only
+        rw [mul_comm]
+        exact Nat.div_add_mod r (2^(m-n))
+      · rintro ⟨p1, p2⟩ _
+        have hik : (-(m : ℤ) * (2 : ℤ)^m +
+            (((m - n) * 2^m + (p1 * 2^(m-n) + p2) : ℕ) : ℤ) : ℤ) =
+            (-(n : ℤ) * (2 : ℤ)^n + (p1 : ℤ)) * (2 : ℤ)^(m-n) + (p2 : ℤ) := by
+          have hc1 : ((m - n : ℕ) : ℤ) = (m : ℤ) - n := by omega
+          push_cast [hc1]
+          linear_combination (n : ℤ) * hpowZ
+        exact congrArg (fun j : ℤ =>
+          f ((j : ℝ) / (2 : ℝ)^m) •
+            (E.proj (Ico ((j : ℝ) / (2 : ℝ)^m) (((j : ℝ) + 1) / (2 : ℝ)^m))
+              measurableSet_Ico).toClm
+              ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x))
+          hik.symm
+
+/-- **The oscillation estimate** (the heart of R2). On a windowed state
+`y = E([−n,n))x`, two step approximations at resolutions `n ≤ m` differ by
+at most `ε·‖x‖` whenever the symbol oscillates by at most `ε` over
+distances `≤ 1/2ⁿ`. Both operators expand over the same level-`m` fine grid
+(`stepApprox_window_apply_eq` / `stepApprox_coarse_apply_eq`); on each fine
+cell the sampled gridpoints lie in one coarse cell, so every coefficient of
+the difference has norm `≤ ε`; Pythagoras + Bessel
+(`norm_sum_smul_proj_le`) finish. Physically: refining the energy
+resolution of a spectral Riemann sum moves the operator by no more than the
+symbol's modulus of continuity — uniform in the state. -/
+theorem norm_stepApprox_window_diff_le (E : BorelPVM H) (f : ℝ → ℂ)
+    {n m : ℕ} (hnm : n ≤ m) (x : H) {ε : ℝ}
+    (hosc : ∀ s t : ℝ, |s - t| ≤ 1 / 2^n → ‖f s - f t‖ ≤ ε) :
+    ‖(stepApprox E f m)
+        ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x) -
+      (stepApprox E f n)
+        ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)‖ ≤
+      ε * ‖x‖ := by
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := by positivity
+  have h2m : (0 : ℝ) < (2 : ℝ)^m := by positivity
+  have hpowR : (2 : ℝ)^n * (2 : ℝ)^(m-n) = (2 : ℝ)^m := by
+    rw [← pow_add]; congr 1; omega
+  have hε : 0 ≤ ε := by
+    have h0 := hosc 0 0 (by simp only [sub_self, abs_zero]; positivity)
+    simpa using h0
+  rw [stepApprox_window_apply_eq E f hnm x,
+    stepApprox_coarse_apply_eq E f hnm
+      ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x),
+    ← Finset.sum_sub_distrib]
+  simp only [← sub_smul]
+  have hyx : ‖(E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x‖ ≤ ‖x‖ :=
+    OrthogonalProjection.norm_apply_le _ x
+  refine le_trans (norm_sum_smul_proj_le E
+    (Finset.range (2 * n * 2^n) ×ˢ Finset.range (2^(m-n)))
+    (fun p =>
+      f ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+          + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m) -
+        f (((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n))
+    (fun p => Ico
+        ((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+            + (p.2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m)
+        (((((-(n : ℤ) * (2 : ℤ)^n + (p.1 : ℤ)) * (2 : ℤ)^(m-n)
+            + (p.2 : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^m))
+    (fun _ => measurableSet_Ico) ?_ hε ?_
+    ((E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x))
+    (mul_le_mul_of_nonneg_left hyx hε)
+  · -- Pairwise disjointness of the fine cells: the pair index is read off
+    -- the ℤ endpoint by Euclidean uniqueness.
+    rintro ⟨p1, p2⟩ hp ⟨q1, q2⟩ hq hpq
+    simp only [Finset.mem_product, Finset.mem_range] at hp hq
+    have hpowZ : (2 : ℤ)^n * (2 : ℤ)^(m-n) = (2 : ℤ)^m := by
+      rw [← pow_add]; congr 1; omega
+    apply ProjectionValuedMeasure.ico_dyadic_disjoint m
+    intro hcon
+    apply hpq
+    have hM0 : (0 : ℤ) < (2 : ℤ)^(m-n) := by positivity
+    have hp2 : (p2 : ℤ) < (2 : ℤ)^(m-n) := by
+      calc (p2 : ℤ) < ((2^(m-n) : ℕ) : ℤ) := by exact_mod_cast hp.2
+        _ = (2 : ℤ)^(m-n) := by push_cast; ring
+    have hq2 : (q2 : ℤ) < (2 : ℤ)^(m-n) := by
+      calc (q2 : ℤ) < ((2^(m-n) : ℕ) : ℤ) := by exact_mod_cast hq.2
+        _ = (2 : ℤ)^(m-n) := by push_cast; ring
+    have hp2' : (0 : ℤ) ≤ (p2 : ℤ) := Int.natCast_nonneg _
+    have hq2' : (0 : ℤ) ≤ (q2 : ℤ) := Int.natCast_nonneg _
+    have h1 : (p1 : ℤ) * (2 : ℤ)^(m-n) + p2 =
+        (q1 : ℤ) * (2 : ℤ)^(m-n) + q2 := by linarith [hcon]
+    have h11 : (p1 : ℤ) = (q1 : ℤ) := by
+      rcases lt_trichotomy (p1 : ℤ) (q1 : ℤ) with hlt | heq | hgt
+      · exfalso
+        have hle : (p1 : ℤ) + 1 ≤ q1 := Int.add_one_le_iff.mpr hlt
+        have h2 : ((p1 : ℤ) + 1) * (2 : ℤ)^(m-n) ≤
+            (q1 : ℤ) * (2 : ℤ)^(m-n) :=
+          mul_le_mul_of_nonneg_right hle (le_of_lt hM0)
+        linarith [h1, h2, hp2, hq2']
+      · exact heq
+      · exfalso
+        have hle : (q1 : ℤ) + 1 ≤ p1 := Int.add_one_le_iff.mpr hgt
+        have h2 : ((q1 : ℤ) + 1) * (2 : ℤ)^(m-n) ≤
+            (p1 : ℤ) * (2 : ℤ)^(m-n) :=
+          mul_le_mul_of_nonneg_right hle (le_of_lt hM0)
+        linarith [h1, h2, hq2, hp2']
+    have h22 : (p2 : ℤ) = (q2 : ℤ) := by
+      rw [h11] at h1
+      linarith
+    rw [Prod.mk.injEq]
+    exact ⟨by exact_mod_cast h11, by exact_mod_cast h22⟩
+  · -- Every coefficient is an oscillation of `f` over distance `≤ 1/2ⁿ`:
+    -- fine and coarse gridpoints of the same cell differ by `p₂/2^m < 1/2ⁿ`.
+    rintro ⟨p1, p2⟩ hp
+    simp only [Finset.mem_product, Finset.mem_range] at hp
+    apply hosc
+    have hsplit : ((((-(n : ℤ) * (2 : ℤ)^n + (p1 : ℤ)) * (2 : ℤ)^(m-n)
+        + (p2 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^m) =
+        (((-(n : ℤ) * (2 : ℤ)^n + (p1 : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) +
+          (p2 : ℝ) / (2 : ℝ)^m := by
+      push_cast
+      field_simp
+      linear_combination (-(n : ℝ) * 2^n + p1) * hpowR
+    rw [hsplit, add_sub_cancel_left, abs_of_nonneg (by positivity),
+      div_le_iff₀ h2m]
+    have hkey : (1 : ℝ) / 2^n * 2^m = (2 : ℝ)^(m-n) := by
+      field_simp
+      linear_combination -hpowR
+    have hp2R : (p2 : ℝ) ≤ (2 : ℝ)^(m-n) := by
+      have h := hp.2
+      have hlt : (p2 : ℝ) < ((2^(m-n) : ℕ) : ℝ) := by exact_mod_cast h
+      calc (p2 : ℝ) ≤ ((2^(m-n) : ℕ) : ℝ) := le_of_lt hlt
+        _ = (2 : ℝ)^(m-n) := by push_cast; ring
+    calc (p2 : ℝ) ≤ (2 : ℝ)^(m-n) := hp2R
+      _ = 1 / 2^n * 2^m := hkey.symm
+
+/-- **The Cauchy theorem** (R2's central new result — never previously
+proved at any grade in this repository; the legacy measurable-class route
+rode the `weighted_stepFun_L2_convergence` axiom instead). For a bounded
+uniformly continuous symbol, the dyadic step approximations converge on
+every state: given `ε`, uniform continuity chooses the resolution beyond
+which the inner (windowed) oscillation is small, window exhaustion
+(`tendsto_proj_Ico_to_id`) chooses the window beyond which the outer
+corrections are small, and the uniform bound `norm_stepApprox_le` prices
+both outer legs of the three-term split
+`S_m x − S_N x = S_m(x−y) + (S_m y − S_N y) − S_N(x−y)`. -/
+theorem cauchySeq_stepApprox (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    CauchySeq (fun n => (stepApprox E f n) x) := by
+  rw [Metric.cauchySeq_iff']
+  intro ε hε
+  set ε₁ := ε / 2 / (‖x‖ + 1) with hε₁_def
+  have hε₁ : 0 < ε₁ := by positivity
+  obtain ⟨δ, hδ, hδf⟩ := Metric.uniformContinuous_iff.mp huc ε₁ hε₁
+  obtain ⟨N₁, hN₁⟩ : ∃ N₁ : ℕ, (1 : ℝ) / 2^N₁ < δ := by
+    obtain ⟨N₁, hN₁⟩ := exists_pow_lt_of_lt_one hδ
+      (by norm_num : (1 : ℝ) / 2 < 1)
+    exact ⟨N₁, by rwa [div_pow, one_pow] at hN₁⟩
+  set η := ε / (4 * (C + 1)) with hη_def
+  have hη : 0 < η := by positivity
+  obtain ⟨N₂, hN₂⟩ := Metric.tendsto_atTop.mp (E.tendsto_proj_Ico_to_id x) η hη
+  set N := max N₁ N₂ with hN_def
+  refine ⟨N, fun m' hm' => ?_⟩
+  have hosc : ∀ s t : ℝ, |s - t| ≤ 1 / 2^N → ‖f s - f t‖ ≤ ε₁ := by
+    intro s t hst
+    have hmono : (1 : ℝ) / 2^N ≤ 1 / 2^N₁ := by
+      apply one_div_le_one_div_of_le (by positivity)
+      exact pow_le_pow_right₀ one_le_two (le_max_left _ _)
+    have hlt : dist s t < δ := by
+      rw [Real.dist_eq]
+      linarith
+    have hd := hδf hlt
+    rw [dist_eq_norm] at hd
+    exact hd.le
+  rw [dist_eq_norm]
+  set y := (E.proj (Ico (-(N : ℝ)) N) measurableSet_Ico).toClm x with hy_def
+  have hsplit : (stepApprox E f m') x - (stepApprox E f N) x =
+      ((stepApprox E f m') x - (stepApprox E f m') y) +
+        ((stepApprox E f m') y - (stepApprox E f N) y) +
+        ((stepApprox E f N) y - (stepApprox E f N) x) := by
+    abel
+  have h1 : ‖(stepApprox E f m') x - (stepApprox E f m') y‖ ≤
+      C * ‖x - y‖ := by
+    rw [← map_sub]
+    exact E.norm_stepApprox_le f C hC hf m' _
+  have h3 : ‖(stepApprox E f N) y - (stepApprox E f N) x‖ ≤
+      C * ‖x - y‖ := by
+    rw [← map_sub, show y - x = -(x - y) from by abel, map_neg, norm_neg]
+    exact E.norm_stepApprox_le f C hC hf N _
+  have h2 : ‖(stepApprox E f m') y - (stepApprox E f N) y‖ ≤ ε₁ * ‖x‖ :=
+    E.norm_stepApprox_window_diff_le f hm' x hosc
+  have hxy : ‖x - y‖ < η := by
+    have hd := hN₂ N (le_max_right _ _)
+    rw [dist_eq_norm] at hd
+    rw [show x - y = -(y - x) from by abel, norm_neg]
+    exact hd
+  have hb1 : C * ‖x - y‖ ≤ C * η := mul_le_mul_of_nonneg_left hxy.le hC
+  have hb2 : C * η ≤ ε / 4 := by
+    have hηval : η * (4 * (C + 1)) = ε := by
+      rw [hη_def]; field_simp
+    nlinarith [hηval, hη.le, hC]
+  have hb3 : ε₁ * ‖x‖ < ε / 2 := by
+    have hlt : ‖x‖ / (‖x‖ + 1) < 1 :=
+      (div_lt_one (by positivity)).mpr (by linarith [norm_nonneg x])
+    have heq : ε₁ * ‖x‖ = (ε / 2) * (‖x‖ / (‖x‖ + 1)) := by
+      rw [hε₁_def]; ring
+    rw [heq]
+    calc (ε / 2) * (‖x‖ / (‖x‖ + 1)) < (ε / 2) * 1 :=
+          mul_lt_mul_of_pos_left hlt (by positivity)
+      _ = ε / 2 := mul_one _
+  calc ‖(stepApprox E f m') x - (stepApprox E f N) x‖
+      = ‖((stepApprox E f m') x - (stepApprox E f m') y) +
+          ((stepApprox E f m') y - (stepApprox E f N) y) +
+          ((stepApprox E f N) y - (stepApprox E f N) x)‖ := by rw [hsplit]
+    _ ≤ ‖(stepApprox E f m') x - (stepApprox E f m') y‖ +
+          ‖(stepApprox E f m') y - (stepApprox E f N) y‖ +
+          ‖(stepApprox E f N) y - (stepApprox E f N) x‖ := norm_add₃_le
+    _ < ε := by linarith [h1, h2, h3, hb1, hb2, hb3]
+
+/-- Existence of the strong limit of the step approximations — the Cauchy
+sequence converges in the complete space `H`. Private plumbing for
+`integralBoundedB`; the public defining property is
+`integralBoundedB_tendsto`. -/
+private theorem exists_stepApprox_limit (E : BorelPVM H) (f : ℝ → ℂ)
+    (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f)
+    (x : H) :
+    ∃ y : H, Filter.Tendsto (fun n => (stepApprox E f n) x)
+      Filter.atTop (nhds y) :=
+  cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC hf huc x)
+
+/-- **The bounded Borel integral** `∫ f dE` for a bounded uniformly
+continuous symbol: the strong limit of the dyadic step approximations,
+packaged as a continuous linear map with operator bound `C`. This is the
+existence half of the bounded functional calculus at Borel grade — the
+Cauchy leg the legacy `weighted_stepFun_L2_convergence` debt axiom asserted
+for the measurable class, built honestly here for the class the uniqueness
+argument needs (the resolvent symbol `(t − z)⁻¹`, `Im z ≠ 0`, is bounded by
+`1/|Im z|` and uniformly continuous). Linearity passes through the limit;
+continuity comes from `norm_stepApprox_le` + `le_of_tendsto`. -/
+noncomputable def integralBoundedB (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) :
+    H →L[ℂ] H :=
+  LinearMap.mkContinuous
+    { toFun := fun x => (exists_stepApprox_limit E f C hC hf huc x).choose
+      map_add' := fun x y => by
+        have hx := (exists_stepApprox_limit E f C hC hf huc x).choose_spec
+        have hy := (exists_stepApprox_limit E f C hC hf huc y).choose_spec
+        have hxy :=
+          (exists_stepApprox_limit E f C hC hf huc (x + y)).choose_spec
+        exact tendsto_nhds_unique hxy
+          ((hx.add hy).congr fun k => (map_add (stepApprox E f k) x y).symm)
+      map_smul' := fun c x => by
+        simp only [RingHom.id_apply]
+        have hx := (exists_stepApprox_limit E f C hC hf huc x).choose_spec
+        have hcx :=
+          (exists_stepApprox_limit E f C hC hf huc (c • x)).choose_spec
+        exact tendsto_nhds_unique hcx
+          ((hx.const_smul c).congr fun k =>
+            (map_smul (stepApprox E f k) c x).symm) }
+    C
+    (fun x => by
+      have hx := (exists_stepApprox_limit E f C hC hf huc x).choose_spec
+      exact le_of_tendsto hx.norm
+        (Filter.Eventually.of_forall fun k =>
+          E.norm_stepApprox_le f C hC hf k x))
+
+/-- **The defining property of `integralBoundedB`**: the step
+approximations converge strongly to it. This is the statement shape the
+Stage-1 tie theorem and the R4/R5 resolvent legs consume. -/
+theorem integralBoundedB_tendsto (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop
+      (nhds (integralBoundedB E f C hC hf huc x)) :=
+  (exists_stepApprox_limit E f C hC hf huc x).choose_spec
+
+/-- **The contraction bound** `‖(∫ f dE) x‖ ≤ C·‖x‖`: the sup-norm bound of
+the symbol is an operator bound for the integral — norms pass to strong
+limits. For the resolvent symbol this is the classical
+`‖R_E(z)‖ ≤ 1/|Im z|`. -/
+theorem norm_integralBoundedB_le (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    ‖integralBoundedB E f C hC hf huc x‖ ≤ C * ‖x‖ :=
+  le_of_tendsto (integralBoundedB_tendsto E f C hC hf huc x).norm
+    (Filter.Eventually.of_forall fun k => E.norm_stepApprox_le f C hC hf k x)
+
 end BorelPVM
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -646,6 +1386,31 @@ example (E : BorelPVM H) (x : H) :
       (fun (n : ℕ) => (E.proj (Ico (-(n : ℝ)) n) measurableSet_Ico).toClm x)
       Filter.atTop (nhds x) :=
   E.tendsto_proj_Ico_to_id x
+
+-- R2: for a bounded uniformly continuous symbol the step approximations
+-- form a Cauchy sequence on every state (constant symbol shown).
+example (E : BorelPVM H) (x : H) :
+    CauchySeq (fun n => (BorelPVM.stepApprox E (fun _ => (1 : ℂ)) n) x) :=
+  E.cauchySeq_stepApprox _ 1 zero_le_one (fun _ => norm_one.le)
+    uniformContinuous_const x
+
+-- R2: the limit CLM obeys the contraction bound ‖(∫ f dE) x‖ ≤ C·‖x‖.
+example (E : BorelPVM H) (x : H) :
+    ‖BorelPVM.integralBoundedB E (fun _ => (1 : ℂ)) 1 zero_le_one
+        (fun _ => norm_one.le) uniformContinuous_const x‖ ≤ 1 * ‖x‖ :=
+  BorelPVM.norm_integralBoundedB_le E _ 1 zero_le_one (fun _ => norm_one.le)
+    uniformContinuous_const x
+
+-- R2: the defining property — the step approximations converge strongly
+-- to the bounded Borel integral.
+example (E : BorelPVM H) (x : H) :
+    Filter.Tendsto
+      (fun n => (BorelPVM.stepApprox E (fun _ => (1 : ℂ)) n) x)
+      Filter.atTop
+      (nhds (BorelPVM.integralBoundedB E (fun _ => (1 : ℂ)) 1 zero_le_one
+        (fun _ => norm_one.le) uniformContinuous_const x)) :=
+  BorelPVM.integralBoundedB_tendsto E _ 1 zero_le_one (fun _ => norm_one.le)
+    uniformContinuous_const x
 
 end Probes
 
