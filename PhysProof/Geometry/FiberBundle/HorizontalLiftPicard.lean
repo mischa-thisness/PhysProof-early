@@ -1013,6 +1013,175 @@ theorem exists_hasDerivWithinAt_Icc_zero_one_of_windows
   have h := exists_hasDerivWithinAt_Icc_of_windows hTmono hT0 g₀ hstep N
   rwa [hTN] at h
 
+/-! ### The smallness clause, discharged for a linear field
+
+The horizontal-lift field of a gauge connection is `f t x = −(A t) x` with `A t` a
+*continuous linear* map — the case the charter cares about. For such a field the
+Picard-Lindelöf premise is not an assumption to be carried but an arithmetic fact about
+the window, and this is where the `mul_max_le` obstruction is actually paid off.
+
+The obstruction, stated honestly: with `‖A t‖ ≤ M`, the field's sup-norm over
+`closedBall x₀ a` is `L = M(‖x₀‖ + a)`, so the clause `L · w ≤ a` reads
+
+  `M(‖x₀‖ + a)·w ≤ a`.
+
+`L` grows with the ball radius `a`, so enlarging the ball does *not* by itself buy room —
+which is exactly why the clause looks unbeatable on `[0,1]`. But the growth is affine
+with slope `M·w`, so once `M·w < 1` the inequality becomes satisfiable, and a large
+enough `a` closes it. Here the choice is made concrete: demand `M·w ≤ 1/2` and take
+`a = 2M‖x₀‖w + 1`, whence `L·w ≤ a − 1/2 ≤ a`.
+
+Two consequences worth naming. First, the window length is the *only* thing constrained:
+nothing above mentions `[0,1]`. Second, the bound `a` depends on `‖x₀‖`, so each window
+needs its own ball — which is precisely why the induction's `hstep` quantifies over the
+starting state. -/
+
+/-- **Picard-Lindelöf for a linear field on a short window.**
+
+    For `f t x = −(A t) x` with `‖A t‖ ≤ M` on `[tmin, tmax]`, continuous in `t`, and a
+    window short enough that `M · (tmax − tmin) ≤ 1/2`, the Picard-Lindelöf hypothesis
+    holds — with a ball radius and sup-norm bound produced by the proof rather than
+    supplied by the caller.
+
+    The Lipschitz constant is `M` (a linear map is `‖A t‖`-Lipschitz), the sup-norm bound
+    over `closedBall x₀ a` is `L = M(‖x₀‖ + a)`, and the smallness clause closes at
+    `a = 2M‖x₀‖(tmax − tmin) + 1`. Charter Layer 7. -/
+theorem exists_isPicardLindelof_of_linear
+    {A : ℝ → (E →L[ℝ] E)} {tmin tmax : ℝ} (t₀ : Set.Icc tmin tmax) (x₀ : E) (M : ℝ≥0)
+    (hA : ∀ t ∈ Set.Icc tmin tmax, ‖A t‖ ≤ (M : ℝ))
+    (hcont : ∀ x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc tmin tmax))
+    (hsmall : (M : ℝ) * (tmax - tmin) ≤ 1 / 2) :
+    ∃ a L : ℝ≥0, IsPicardLindelof (fun t x => -(A t x)) t₀ x₀ a 0 L M := by
+  obtain ⟨htmin, htmax⟩ := t₀.2
+  have hM0 : (0 : ℝ) ≤ (M : ℝ) := M.coe_nonneg
+  have hw0 : (0 : ℝ) ≤ tmax - tmin := by linarith
+  have hc0 : (0 : ℝ) ≤ ‖x₀‖ := norm_nonneg _
+  -- the ball radius that closes the clause, and the sup-norm bound it forces
+  set av : ℝ := 2 * (M : ℝ) * ‖x₀‖ * (tmax - tmin) + 1 with hav
+  have hav0 : (0 : ℝ) ≤ av := by positivity
+  set Lv : ℝ := (M : ℝ) * (‖x₀‖ + av) with hLv
+  have hLv0 : (0 : ℝ) ≤ Lv := by positivity
+  refine ⟨⟨av, hav0⟩, ⟨Lv, hLv0⟩, ?_, ?_, ?_, ?_⟩
+  · -- Lipschitz: a linear map is `‖A t‖`-Lipschitz, and `‖A t‖ ≤ M`.
+    intro t ht
+    refine LipschitzOnWith.of_dist_le_mul fun x _ y _ => ?_
+    have hlin : ‖(A t) x - (A t) y‖ ≤ ‖A t‖ * ‖x - y‖ := by
+      rw [← map_sub]; exact (A t).le_opNorm _
+    have hd : dist (-(A t x)) (-(A t y)) = ‖(A t) x - (A t) y‖ := by
+      rw [dist_neg_neg, dist_eq_norm]
+    rw [hd, dist_eq_norm]
+    exact le_trans hlin (mul_le_mul_of_nonneg_right (hA t ht) (norm_nonneg _))
+  · -- continuity in time, on the ball
+    intro x _
+    exact hcont x
+  · -- sup-norm bound: `‖A t x‖ ≤ M‖x‖ ≤ M(‖x₀‖ + a)` on the ball
+    intro t ht x hx
+    have hxb : ‖x‖ ≤ ‖x₀‖ + av := by
+      have hd : dist x x₀ ≤ av := by simpa using hx
+      have h1 : ‖x - x₀‖ ≤ av := by rwa [dist_eq_norm] at hd
+      have h2 : ‖x‖ - ‖x₀‖ ≤ ‖x - x₀‖ := norm_sub_norm_le x x₀
+      linarith
+    calc ‖-(A t) x‖ = ‖(A t) x‖ := norm_neg _
+      _ ≤ ‖A t‖ * ‖x‖ := (A t).le_opNorm _
+      _ ≤ (M : ℝ) * (‖x₀‖ + av) := by
+          apply mul_le_mul (hA t ht) hxb (norm_nonneg _) hM0
+  · -- the smallness clause: `L·w ≤ a − 1/2 ≤ a`
+    have hmax : max (tmax - (t₀ : ℝ)) ((t₀ : ℝ) - tmin) ≤ tmax - tmin := by
+      apply max_le <;> linarith
+    have hmax0 : (0 : ℝ) ≤ max (tmax - (t₀ : ℝ)) ((t₀ : ℝ) - tmin) :=
+      le_trans (by linarith) (le_max_left _ _)
+    have key : Lv * (tmax - tmin) ≤ av := by
+      have hMa : (M : ℝ) * (tmax - tmin) * av ≤ av / 2 := by nlinarith
+      have hMc : (M : ℝ) * ‖x₀‖ * (tmax - tmin) = (av - 1) / 2 := by rw [hav]; ring
+      rw [hLv]; nlinarith
+    show (⟨Lv, hLv0⟩ : ℝ≥0) * max (tmax - (t₀ : ℝ)) ((t₀ : ℝ) - tmin)
+        ≤ ((⟨av, hav0⟩ : ℝ≥0) : ℝ) - ((0 : ℝ≥0) : ℝ)
+    simp only [NNReal.coe_mk, NNReal.coe_zero, sub_zero]
+    calc Lv * max (tmax - (t₀ : ℝ)) ((t₀ : ℝ) - tmin)
+        ≤ Lv * (tmax - tmin) := mul_le_mul_of_nonneg_left hmax hLv0
+      _ ≤ av := key
+
+/-- **Chart-local horizontal lift on ALL of `[0,1]`, for a linear field — unconditional.**
+
+    The Stage-3 payload. For a gauge field `A` bounded by `M` and continuous in time on
+    `[0,1]`, the horizontal-lift ODE `ġ = −(A t) g` has a solution on the **whole** unit
+    interval, from any initial fibre point. No `IsPicardLindelof` premise is hypothesized:
+    contrast `horizontalLift_chartLocal_of_picardLindelof`, whose name carries
+    `_of_picardLindelof` precisely because it assumes what this theorem proves.
+
+    **How the smallness clause is paid.** Mathlib's Picard-Lindelöf cannot be applied to
+    `[0,1]` directly — `mul_max_le` would force an operator bound below `1` over the whole
+    interval. Instead the interval is cut into `N = ⌈2M⌉ + 1` windows, each short enough
+    that `M · (window) ≤ 1/2`, which is exactly the hypothesis
+    `exists_isPicardLindelof_of_linear` needs; the windows are then reassembled by
+    `exists_hasDerivWithinAt_Icc_zero_one_of_windows`. The bound `M` is a *hypothesis*, not
+    a constraint discovered by the proof: any bounded linear field works, however large.
+
+    **The subdivision is capped at `1`** (`T n = min (n/N) 1`) rather than running off the
+    end. The induction demands a window for every `n : ℕ`, and past `n = N` those windows
+    are the degenerate `[1,1]`; the capped subdivision keeps them inside `[0,1]`, where the
+    hypotheses on `A` hold, and Picard-Lindelöf handles a degenerate window without a case
+    split (`M · 0 ≤ 1/2`). Charter Layer 7. -/
+theorem exists_horizontalLift_Icc_zero_one_of_linear [CompleteSpace E]
+    {A : ℝ → (E →L[ℝ] E)} (M : ℝ≥0)
+    (hA : ∀ t ∈ Set.Icc (0 : ℝ) 1, ‖A t‖ ≤ (M : ℝ))
+    (hcont : ∀ x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc (0 : ℝ) 1))
+    (g₀ : E) :
+    ∃ g : ℝ → E, g 0 = g₀ ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        HasDerivWithinAt g (-(A t (g t))) (Set.Icc (0 : ℝ) 1) t := by
+  have hM0 : (0 : ℝ) ≤ (M : ℝ) := M.coe_nonneg
+  -- Enough windows that each is short enough for one Picard-Lindelöf application.
+  set N : ℕ := ⌈2 * (M : ℝ)⌉₊ + 1 with hNdef
+  have hN0 : 0 < N := Nat.succ_pos _
+  have hNR : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN0
+  have h2M : 2 * (M : ℝ) ≤ (N : ℝ) := by
+    have hceil := Nat.le_ceil (2 * (M : ℝ))
+    have : ((⌈2 * (M : ℝ)⌉₊ : ℕ) : ℝ) + 1 = (N : ℝ) := by rw [hNdef]; push_cast; ring
+    linarith
+  -- The subdivision, capped at 1 so that every window stays inside `[0,1]`.
+  set T : ℕ → ℝ := fun n => min ((n : ℝ) / (N : ℝ)) 1 with hTdef
+  have hT0 : T 0 = 0 := by simp [hTdef]
+  have hTN : T N = 1 := by
+    simp only [hTdef]
+    rw [div_self (ne_of_gt hNR), min_self]
+  have hTmono : Monotone T := by
+    intro p q hpq
+    have hpq' : (p : ℝ) ≤ (q : ℝ) := Nat.cast_le.mpr hpq
+    simp only [hTdef]
+    exact min_le_min (by gcongr) le_rfl
+  have hTnonneg : ∀ n, (0 : ℝ) ≤ T n := fun n => le_min (by positivity) (by norm_num)
+  have hTle1 : ∀ n, T n ≤ 1 := fun n => min_le_right _ _
+  have hwidth : ∀ n : ℕ, T (n + 1) - T n ≤ 1 / (N : ℝ) := by
+    intro n
+    have hpos : (0 : ℝ) < 1 / (N : ℝ) := by positivity
+    have hsucc : (((n + 1 : ℕ) : ℝ)) / (N : ℝ) = (n : ℝ) / (N : ℝ) + 1 / (N : ℝ) := by
+      push_cast; ring
+    simp only [hTdef, hsucc, min_def]
+    split_ifs <;> linarith
+  -- Every window is short enough, so Picard-Lindelöf applies on it.
+  refine exists_hasDerivWithinAt_Icc_zero_one_of_windows (f := fun t x => -(A t x))
+    hTmono hT0 hTN g₀ ?_
+  intro n x
+  have hsub : Set.Icc (T n) (T (n + 1)) ⊆ Set.Icc (0 : ℝ) 1 :=
+    Set.Icc_subset_Icc (hTnonneg n) (hTle1 (n + 1))
+  have hsmall : (M : ℝ) * (T (n + 1) - T n) ≤ 1 / 2 := by
+    have h1 : (M : ℝ) * (T (n + 1) - T n) ≤ (M : ℝ) * (1 / (N : ℝ)) :=
+      mul_le_mul_of_nonneg_left (hwidth n) hM0
+    have h2 : (M : ℝ) * (1 / (N : ℝ)) ≤ 1 / 2 := by
+      have hu : (0 : ℝ) ≤ 1 / (N : ℝ) := by positivity
+      have hNu : (N : ℝ) * (1 / (N : ℝ)) = 1 := by field_simp
+      have hmul := mul_le_mul_of_nonneg_right h2M hu
+      rw [hNu] at hmul
+      linarith
+    linarith
+  obtain ⟨a, L, hPL⟩ := exists_isPicardLindelof_of_linear
+    (A := A) (⟨T n, ⟨le_rfl, hTmono (Nat.le_succ n)⟩⟩) x M
+    (fun t ht => hA t (hsub ht))
+    (fun y => (hcont y).mono hsub)
+    hsmall
+  exact hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
 assert_no_sorry abelianHorizontalLift_exists
@@ -1027,6 +1196,8 @@ assert_no_sorry hasDerivWithinAt_singleton_any
 assert_no_sorry hasDerivWithinAt_Icc_glue_gen
 assert_no_sorry exists_hasDerivWithinAt_Icc_of_windows
 assert_no_sorry exists_hasDerivWithinAt_Icc_zero_one_of_windows
+assert_no_sorry exists_isPicardLindelof_of_linear
+assert_no_sorry exists_horizontalLift_Icc_zero_one_of_linear
 
 /-! ## Inline tests (`#check` / `example`) -/
 
@@ -1142,6 +1313,30 @@ example : HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) (2 : ℝ) (Set.Icc (0 : �
 #check @hasDerivWithinAt_Icc_glue_gen
 #check @exists_hasDerivWithinAt_Icc_of_windows
 #check @exists_hasDerivWithinAt_Icc_zero_one_of_windows
+#check @exists_isPicardLindelof_of_linear
+#check @exists_horizontalLift_Icc_zero_one_of_linear
+
+-- STAGE-3 PROBE — subdivision bought something the one-shot route cannot have. Take
+-- `E = ℝ` and the constant gauge field `A t = 10·id`. A single Picard-Lindelöf
+-- application on `[0,1]` would need `L · 1 ≤ a` with `L = 10(|g₀| + a)`, i.e. `10a ≤ a`,
+-- which fails for EVERY `a > 0` — on this field the whole-interval route is not merely
+-- harder, it is unavailable. Cutting `[0,1]` into `⌈2·10⌉ + 1 = 21` windows makes each
+-- application legal, and the theorem returns a solution of `ġ = −10g` on all of `[0,1]`
+-- (the decaying exponential). This is the probe that distinguishes Stage 3 from Stage 1.
+example (g₀ : ℝ) :
+    ∃ g : ℝ → ℝ, g 0 = g₀ ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        HasDerivWithinAt g (-(((10 : ℝ) • ContinuousLinearMap.id ℝ ℝ) (g t)))
+          (Set.Icc (0 : ℝ) 1) t := by
+  refine exists_horizontalLift_Icc_zero_one_of_linear
+    (A := fun _ => (10 : ℝ) • ContinuousLinearMap.id ℝ ℝ) 10 (fun t _ => ?_)
+    (fun x => continuousOn_const) g₀
+  rw [norm_smul]
+  have hid : ‖ContinuousLinearMap.id ℝ ℝ‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+  have h10 : ‖(10 : ℝ)‖ = 10 := by norm_num
+  have hc : ((10 : ℝ≥0) : ℝ) = 10 := by norm_num
+  rw [h10, hc]
+  linarith
 
 -- STAGE-3 PROBE — the subdivision induction is not vacuous, on a **state-dependent**
 -- field. Every earlier non-vacuity witness in this file is abelian, i.e. the field does
