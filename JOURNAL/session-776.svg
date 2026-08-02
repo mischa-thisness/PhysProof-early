@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 776: the uniqueness leg decomposed into five bricks R1 to R5, all open, with the port quarry marked">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 26, 460, 15, "Session 776 - the survey before the casting")
+  (30, 43, 600, 10, "uniqueness recon: the missing layer is real - first bank risk to survive contact - five bricks named")
+  (770, 24, 50, 10, "OPEN")
+  (52, 88, 100, 11, "R1 norm port")
+  (216, 88, 90, 11, "R2 Cauchy")
+  (382, 88, 100, 11, "R3 matrix el.")
+  (546, 88, 110, 11, "R4 left-inverse")
+  (712, 88, 110, 11, "R5 agreement")
+  (52, 104, 110, 9, "Pythagoras twin")
+  (216, 104, 120, 9, "integralBoundedB")
+  (382, 104, 110, 9, "offDiag identity")
+  (546, 104, 120, 9, "band-localized tie")
+  (712, 104, 100, 9, "C0 + ext_of_diag")
+  (60, 168, 340, 10, "quarry: norm_stepApprox_le family (all-sets)")
+  (60, 184, 300, 10, "transport: toBorelPVM stepApprox = rfl")
+  (490, 168, 350, 10, "the one genuinely new step: R4, over RepresentsBW")
+  (30, 214, 620, 11, "the last theorem needs a layer nobody has cast - but the mold, alloy, and a same-bore pipe are in the workshop")
+  (30, 252, 380, 11, "spectral_uniqueBW - SpectralUniqueness.lean")
+  (30, 270, 480, 10, "Stage 4 remaining: uniqueness only - 9 open / 683 done - route (ii) decomposed")
+  (30, 294, 340, 9, "session 776 - uniqueness recon - 2026-08-02")
+-->
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <text x="30" y="26" font-size="15" font-style="italic" fill="#dbe6f2">Session 776 · the survey before the casting</text>
+  <text x="30" y="43" font-size="10" fill="#8aa0b4">uniqueness recon: the missing layer is real — first bank risk to survive contact — five bricks named</text>
+
+  <rect x="760" y="12" width="60" height="18" rx="9" fill="none" stroke="#7ea8ff" stroke-dasharray="4 3"/>
+  <text x="770" y="24" font-size="10" fill="#7ea8ff">OPEN</text>
+
+  <!-- The five-brick chain, all dashed (open) -->
+  <g stroke="#7ea8ff" fill="none" stroke-dasharray="5 4">
+    <rect x="42" y="70" width="130" height="46" rx="7"/>
+    <rect x="208" y="70" width="130" height="46" rx="7"/>
+    <rect x="374" y="70" width="130" height="46" rx="7"/>
+    <rect x="540" y="70" width="130" height="46" rx="7"/>
+    <rect x="706" y="70" width="130" height="46" rx="7"/>
+  </g>
+  <g stroke="#3a4a5c" stroke-width="1.5">
+    <line x1="172" y1="93" x2="206" y2="93"/>
+    <line x1="338" y1="93" x2="372" y2="93"/>
+    <line x1="504" y1="93" x2="538" y2="93"/>
+    <line x1="670" y1="93" x2="704" y2="93"/>
+  </g>
+  <text x="52" y="88" font-size="11" fill="#c7d3e0">R1 norm port</text>
+  <text x="216" y="88" font-size="11" fill="#c7d3e0">R2 Cauchy</text>
+  <text x="382" y="88" font-size="11" fill="#c7d3e0">R3 matrix el.</text>
+  <text x="546" y="88" font-size="11" fill="#e8d97e">R4 left-inverse</text>
+  <text x="712" y="88" font-size="11" fill="#c7d3e0">R5 agreement</text>
+  <text x="52" y="104" font-size="9" fill="#8aa0b4">Pythagoras twin</text>
+  <text x="216" y="104" font-size="9" fill="#8aa0b4">integralBoundedB</text>
+  <text x="382" y="104" font-size="9" fill="#8aa0b4">offDiag identity</text>
+  <text x="546" y="104" font-size="9" fill="#8aa0b4">band-localized tie</text>
+  <text x="712" y="104" font-size="9" fill="#8aa0b4">C₀ + ext_of_diag</text>
+
+  <!-- The quarry -->
+  <rect x="48" y="150" width="370" height="48" rx="7" fill="#101623" stroke="#22304a"/>
+  <text x="60" y="168" font-size="10" fill="#7ee08a">quarry: norm_stepApprox_le family (all-sets)</text>
+  <text x="60" y="184" font-size="10" fill="#7ee08a">transport: toBorelPVM stepApprox = rfl</text>
+  <path d="M 240 148 Q 220 130 180 118" stroke="#7ee08a" stroke-width="1.5" fill="none" marker-end="url(#a776)"/>
+
+  <rect x="478" y="150" width="392" height="48" rx="7" fill="#101623" stroke="#22304a"/>
+  <text x="490" y="168" font-size="10" fill="#e8d97e">the one genuinely new step: R4, over RepresentsBW</text>
+  <text x="490" y="184" font-size="10" fill="#8aa0b4">dμ_{Tx,v} = λ·dμ_{x,v} on bounded bands</text>
+
+  <!-- Principle caption -->
+  <text x="30" y="214" font-size="11" fill="#e8d97e">the last theorem needs a layer nobody has cast — but the mold, alloy, and a same-bore pipe are in the workshop</text>
+
+  <!-- Metrics -->
+  <text x="30" y="252" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean" data-lean-line="391">spectral_uniqueBW · SpectralUniqueness.lean ↗</text>
+  <text x="30" y="270" font-size="10" fill="#8aa0b4">Stage 4 remaining: uniqueness only · 9 open / 683 done · route (ii) decomposed</text>
+
+  <text x="30" y="294" font-size="9" font-style="italic" fill="#5c6b7c">session 776 · uniqueness recon · 2026-08-02</text>
+
+  <defs>
+    <marker id="a776" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#7ee08a"/>
+    </marker>
+  </defs>
+</svg>

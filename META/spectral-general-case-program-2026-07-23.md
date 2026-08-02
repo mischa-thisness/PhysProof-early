@@ -640,3 +640,37 @@ damage, RCLike-vs-Complex coercion, one linear_combination coefficient).
 left-inverse at BorelPVM grade from the clean §10 calculus (NOT a re-plumb
 of the legacy D4, which rides the `integralBounded_indicatorBdd_tendsto`
 transitive sorry).
+
+### Uniqueness recon (s776) — the sub-risk is real, and the quarry is stocked
+
+The s776 recon reached the pre-registered Stage-4 sub-risk and it SURVIVED
+contact — the first bank risk to do so in three stages: the bounded-Borel
+integration layer is ABSENT at BorelPVM grade (`BorelPVM.stepApprox` has
+only congr/add/smul/neg/sub). The port inventory, verified by anchor:
+
+- All-sets `norm_stepApprox_le` (SpectralMeasure.lean:403) — self-contained
+  Pythagoras; its ingredients (`inner_proj_disjoint`, `ico_dyadic_disjoint`,
+  `norm_sq_sum_orthogonal`) all have Borel twins or are measure-free.
+- `norm_stepApprox_outer_le` (:1682) + `norm_stepApprox_diff_le` (:1706,
+  the s153-corrected outer+inner decomposition) + `cauchySeq_stepApprox` /
+  `tendsto_proj_Ico_to_id` downstream.
+- The `rfl` bridge: `BorelPVM.stepApprox E.toBorelPVM f n =
+  ProjectionValuedMeasure.stepApprox E f n` (BorelPVM.lean:1193).
+
+**The five sub-bricks (R1–R5):**
+R1. Port the norm-bound family to Borel grade (~100-180 LOC).
+R2. Cauchy → the limit CLM `integralBoundedB E f` for bounded uniformly
+    continuous `f` (the resolvent symbol `(t−z)⁻¹`, `Im z ≠ 0`, qualifies
+    with modulus `1/|Im z|`).
+R3. Matrix elements: `⟪x, integralBoundedB E f y⟫ = offDiagIntegralB`-side
+    identity (dominated convergence over the sampled sums; the indicator
+    lemma family is the base case).
+R4. The resolvent left-inverse from `RepresentsBW`: the band-localized
+    measure tie `dμ_{Tx,v} = λ·dμ_{x,v}` (clause (2) + `proj_inter` at
+    bounded bands, which clause (1) keeps inside `D(T)`).
+R5. Resolvent agreement E₁/E₂ → C₀ density → bounded-continuous agreement
+    (D3 port or Mathlib `HasOuterApproxClosed.ext_of_forall_lintegral_eq…`,
+    already imported by SpectralTheorem) → polarization →
+    `OrthogonalProjection.ext_of_diag_inner`.
+
+R1+R2 is the 777 opening brick.
