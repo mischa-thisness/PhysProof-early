@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-01T19:05:10-06:00 -->
+<!-- Last updated: 2026-08-01T19:57:19-06:00 -->
 
 ## Current Project State
 
@@ -334,13 +334,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 7 (+1 orphaned DB record(s) with no live declaration)
+- Open: 9 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 33 (= open + permanent)
+- Sorry tokens in source: 35 (= open + permanent)
 - Done: 682 — 589 genuine · 73 axiom-discharged · 20 specified (conditional-form)
 - Done (historical): 816 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 7
+- Ready: 9
 - Blocked: 0
 - Stuck: 0
 
@@ -359,15 +359,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       772 sessions
+       774 sessions
 
 ### Next Priority
-1. **Stage 4 — `spectral_uniqueB`**, the genuinely open leg. Route (ii) is
-   pre-registered in the bank: resolvent left-inverse at BorelPVM grade →
-   resolvent-algebra agreement → C₀ density → bounded-continuous agreement →
-   the D3 port → polarization → `OrthogonalProjection.ext_of_diag_inner`.
-   Priced 550–900 (ii), 1.5–2.5 sessions. *Recheck the pricing against
-   today's landscape before writing — five-for-five says so.*
-2. **Stage-3 valve decision (Mischa-adjacent):** port the clamp tie to
-   `BorelPVM` (`RepresentsCB`) or migrate the structures' `pvm` field — the
+1. **Brick B — `spectral_existsBW`'s diagonal first moment** (bank §12
+   route: RMK/CFC tie at `id` + change of variables + truncation ladder +
+   polarization algebra). MEDIUM, 200–400 LOC. Open with the §8 anchor
+   relocation as always.
+2. **Then the uniqueness leg** (`spectral_uniqueBW`, route (ii)) — build the
+   resolvent left-inverse at BorelPVM grade from the clean §10 calculus,
+   dodging the legacy transitive sorry.
+3. **Mischa's queue grew by two**: prop-2026-08-02-001 (stub-heuristic
+   guard) and -002 (driverless-detection daemon); 30-003 is now
 - …(truncated — see latest journal)

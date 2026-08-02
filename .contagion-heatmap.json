@@ -51,6 +51,16 @@
       "poisons": []
     },
     {
+      "id": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "heat": 0.445,
+      "score": 39,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "heat": 0.345,
@@ -63,8 +73,18 @@
       "poisons": []
     },
     {
-      "id": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "id": "spectral_existsBW",
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "heat": 0.265,
+      "score": 3,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "spectral_uniqueBW",
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
       "heat": 0.265,
       "score": 3,
       "is_frontier": false,
@@ -73,5 +93,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-08-01T19:04:27.150263"
+  "generated": "2026-08-01T19:56:36.259313"
 }

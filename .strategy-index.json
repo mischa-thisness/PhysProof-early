@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T19:04:26.676971",
+  "generated": "2026-08-01T19:56:35.790524",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -29859,6 +29859,123 @@
         "energy_identity",
         "RepresentsB"
       ]
+    },
+    {
+      "description": "**Worked:** checkpoint-first before the cold start. The user's standing",
+      "session": 773,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the smoke gate itself. The 168-line SVG rework it forced is a",
+      "session": 773,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't:** the stub heuristic published a placeholder journal and a",
+      "session": 773,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The recheck discipline, sixth consecutive catch \u2014 and this one moved a",
+      "session": 774,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Scratch-probe-first, fifth consecutive non-empty return.** Round 1",
+      "session": 774,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A second statement near-miss caught at design time:** the first draft of",
+      "session": 774,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: deploy.** `loop_publish` failed on missing Cloudflare",
+      "session": 774,
+      "heading": "What worked",
+      "sorry_refs": [
+        "loop_publish"
+      ]
+    },
+    {
+      "description": "**Didn't work, then did: the PLG emit format.** Inline `(plg N/100)` text",
+      "session": 774,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(plg N/100)"
+      ]
+    },
+    {
+      "description": "**Statement recheck at stage boundaries beats risk-term pricing.** A",
+      "session": 774,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The Bochner-junk quantifier trap.** Any predicate clause of the form",
+      "session": 774,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*false at the true witness* (today) or *vacuously permissive* (the s718",
+      "session": 774,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Polarization collapse for atomic PVMs.** `offDiagIntegralB (dirac a) f x y",
+      "session": 774,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*defined* as the four-diagonal combination, any per-diagonal evaluation",
+      "session": 774,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lean's total Bochner integral turned a textbook-true-looking clause",
+      "session": 774,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*evaluate*, to junk, and the clause becomes a definite falsehood at the",
+      "session": 774,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`integrable_dirac` carries an `\u2016f a\u2016\u2091 < \u221e` hypothesis** \u2014 trivially",
+      "session": 774,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "integrable_dirac",
+        "\u2016f a\u2016\u2091 < \u221e"
+      ]
+    },
+    {
+      "description": "**The s772 binder lesson applied preemptively:** `RepresentsBW` carries",
+      "session": 774,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "RepresentsBW"
+      ]
+    },
+    {
+      "description": "**The tooling face of the same coin (ghost-773):** a lifecycle heuristic",
+      "session": 774,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -33692,6 +33809,36 @@
       "type": "strategy",
       "context": "session_772",
       "description": "Objective, from the briefing partition: (1) verify the build first \u2014 trust the state banner over the journals after s771's torn history; (2) the displaced meta-review (772 carries it per s771 carry-forward; four drift proposals open incl. the fresh critical prop-2026-08-01-001); (3) Stage-2b packagi"
+    },
+    {
+      "type": "strategy",
+      "context": "session_774",
+      "description": "session 774: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "spectral_uniqueB",
+      "description": "Reshaped Stage-4 opening, in the s742 pattern (fix the statement before the code): Brick A = BorelPVM negation pushforward + representsB preservation + a concrete two-witness non-uniqueness theorem, kernel-checked documentation that scalar grade under-determines the measure. Brick B = the diagonal f"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_uniqueB",
+      "description": "Scratch package CLEAN, zero sorries, first full round: diracBorelPVM (all four laws proved \u2014 sigma-additivity by eventually-constant partial sums), its scalar measure = norm-sq-scaled Mathlib dirac, RepresentsB instances at the identity operator for a = +1 and a = -1, the negation-pushforward invari"
+    },
+    {
+      "type": "pattern",
+      "context": "spectral_uniqueBW",
+      "description": "Statement recheck at stage boundaries beats risk-term pricing: the bank's pre-registered risks are now 0-for-3 stages at predicting the actual first obstruction, while its own section-8 recheck protocol is 3-for-3 at catching it. A pre-registered route can be walked flawlessly toward a false target;"
+    },
+    {
+      "type": "pattern",
+      "context": "RepresentsBW",
+      "description": "The Bochner-junk quantifier trap, second sighting (s718 was the dyadic variant): any clause forall y, inner = integral, where the integral finiteness depends on y, can be FALSE at the true witness because Lean totalizes diverging integrals to 0. First draft of RepresentsBW quantified y over H; the f"
+    },
+    {
+      "type": "discovery",
+      "context": "loop_lock_wedge",
+      "description": "Root-caused tonight's silent loop wedge: op daemon (the 1Password CLI background cache, spawned by the s772-close deploy attempt) inherited fd 8 \u2014 the session-loop lock flock \u2014 because only the start-daemons call sites close that fd, not the publish/deploy path. The resume exited, the daemon kept th"
     }
   ],
   "effectiveness": [
@@ -38918,10 +39065,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4080,
+    "journal_insights": 4098,
     "successful_attempts": 321,
     "failed_attempts": 220,
-    "activity_events": 8,
+    "activity_events": 14,
     "effectiveness_scored": 341
   },
   "by_module": {

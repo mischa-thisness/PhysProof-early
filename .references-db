@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T19:04:23.611355",
+  "generated": "2026-08-01T19:56:32.736537",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1761,6 +1761,9 @@
         "breaks": "\"Energy returned\" elides that re\u27e8v, f(T)v\u27e9 can be negative for signed tones (it is a quadratic form, not a physical power); and the filters E(S) exist only for measurable S \u2014 the \"any question\" intuition is exactly the over-quantification the Borel grade repairs.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"30\" y=\"26\" width=\"22\" height=\"20\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <text x=\"34\" y=\"39\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\">T ?</text>\n  <path d=\"M6 30 q4 -6 8 0 t8 0\" stroke=\"var(--amber)\"/>\n  <path d=\"M6 40 q3 -4 6 0 t6 0 t6 0\" stroke=\"var(--amber)\"/>\n  <path d=\"M24 34 L30 34\" stroke=\"var(--amber)\"/>\n  <text x=\"4\" y=\"22\" font-size=\"6\" fill=\"var(--amber)\" stroke=\"none\">test tones</text>\n  <line x1=\"52\" y1=\"36\" x2=\"60\" y2=\"36\" stroke=\"var(--green)\"/>\n  <rect x=\"64\" y=\"40\" width=\"3\" height=\"12\" fill=\"var(--green)\" stroke=\"none\"/>\n  <rect x=\"68\" y=\"34\" width=\"3\" height=\"18\" fill=\"var(--green)\" stroke=\"none\"/>\n  <rect x=\"72\" y=\"44\" width=\"3\" height=\"8\" fill=\"var(--green)\" stroke=\"none\"/>\n  <text x=\"50\" y=\"62\" font-size=\"6\" fill=\"var(--green)\" stroke=\"none\">frequency map</text>\n  <text x=\"6\" y=\"74\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">4 solo readings recover the cross-talk</text></svg>"
       }
+    },
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": {
+      "narrative": "Stage 4 of the spectral general-case program was banked as \"uniqueness at\nBorel grade\": the front theorem `spectral_theoremB : \u2203! E, RepresentsB T hsa E`.\nThe session-774 pricing recheck \u2014 the five-for-five discipline the arc's own\njournals mandate \u2014 found the statement is FALSE as banked. `RepresentsB`\n(landed s772) carries exactly two clauses, the domain characterization and the\nenergy identity, and both only ever see the scalar measures through `\u03bb\u00b2`.\nSquaring forgets signs: pushing any representing PVM forward along `t \u21a6 \u2212t`\npreserves both clauses, so every witness asymmetric about the origin doubles.\nThe concrete two-witness pair is the identity operator with the Dirac PVMs at\n+1 and \u22121.\n\nThe repair is the clause s772 deliberately withheld because it was unproved:\nthe first-moment tie `\u27eaTx, y\u27eb = \u222b \u03bb d\u03bc_{x,y}`, stated here with BOTH states in\nthe domain (with `y` free in `H` the four polarization integrals can silently\ndegenerate to Bochner-junk `0` off the domain, making the clause false at the\nintended witness \u2014 a second statement near-miss caught at design time).\n`RepresentsBW` = `RepresentsB` + that clause. This file proves the repaired\ngrade actually discriminates \u2014 the mirror Dirac witness FAILS it \u2014 and states\nthe honest Stage-4/5 targets over it as typed sorrys: existence (the\npolarization-reduced diagonal first moment of the constructed lift) and\nuniqueness (the bank's route (ii): resolvent left-inverse at BorelPVM grade \u2192\nresolvent-algebra agreement \u2192 C\u2080 density \u2192 bounded-continuous agreement \u2192 D3\nport \u2192 polarization \u2192 projection extensionality)."
     },
     "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": {
       "references": [
@@ -19997,7 +20000,7 @@
   },
   "stats": {
     "files_with_references": 250,
-    "files_with_narratives": 311,
+    "files_with_narratives": 312,
     "files_with_plain": 355,
     "total_entries": 1175,
     "by_type": {

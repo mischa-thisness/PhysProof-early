@@ -1,8 +1,8 @@
 {
-  "generated": "2026-08-01T19:04:25.829523",
+  "generated": "2026-08-01T19:56:35.044896",
   "stats": {
-    "total": 8,
-    "total_sorry_tokens": 8,
+    "total": 10,
+    "total_sorry_tokens": 10,
     "done": 682,
     "done_historical": 816,
     "provenance_census": {
@@ -13,7 +13,7 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 7,
+    "ready": 9,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -26,9 +26,9 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 0,
+        "open": 2,
         "done": 169,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 169
       },
       "2": {
@@ -5086,6 +5086,88 @@
       "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 362,
+      "name": "theorem spectral_existsBW",
+      "kind": "theorem",
+      "decl_name": "spectral_existsBW",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "borel_pvm"
+      ],
+      "blocks": [],
+      "attempts": 1,
+      "last_attempt": "2026-08-01T19:56:24.438760",
+      "last_attempt_notes": "[partial] decomposition:bw-predicate-first-inhabitation: Built the predicate + its first concrete inhabitation: representsBW_dirac_one_idOp proves RepresentsBW idOp hsa (dirac 1) \u2014 an instance of the existsBW shape at the identity operator \u2014 via the new engine offDiagIntegralB_dirac (four-diagonal polarization collapses to f(a)\u00b7\u27eax,y\u27eb). Remaining for the general witness: the DIAGONAL first moment of spectralBorelPVMUnbounded (RMK diagMeasure_integral at a cutoff id-symbol + \u00a74 CoV + truncation ladder; |\u03bb|\u22641+\u03bb\u00b2 integrability), then the polarization algebra. Priced MEDIUM 200-400 LOC.",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 774,
+          "strategy": "decomposition:bw-predicate-first-inhabitation",
+          "result": "partial",
+          "reason": "Built the predicate + its first concrete inhabitation: representsBW_dirac_one_idOp proves RepresentsBW idOp hsa (dirac 1) \u2014 an instance of the existsBW shape at the identity operator \u2014 via the new engine offDiagIntegralB_dirac (four-diagonal polarization collapses to f(a)\u00b7\u27eax,y\u27eb). Remaining for the general witness: the DIAGONAL first moment of spectralBorelPVMUnbounded (RMK diagMeasure_integral at a cutoff id-symbol + \u00a74 CoV + truncation ladder; |\u03bb|\u22641+\u03bb\u00b2 integrability), then the polarization algebra. Priced MEDIUM 200-400 LOC.",
+          "timestamp": "2026-08-01T19:56:24.438760"
+        }
+      ],
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "line": 388,
+      "name": "theorem spectral_uniqueBW",
+      "kind": "theorem",
+      "decl_name": "spectral_uniqueBW",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "borel_pvm"
+      ],
+      "blocks": [],
+      "attempts": 1,
+      "last_attempt": "2026-08-01T19:56:24.345484",
+      "last_attempt_notes": "[partial] decomposition:statement-repair-counterexample-committed: The banked form (uniqueness over RepresentsB) was REFUTED with a committed kernel-checked counterexample (representsB_not_unique: dirac(+1)/dirac(-1) both represent idOp; representsB_negPushforward is the general doubling mechanism) \u2014 a positive outcome per EFFORT-PROTOCOL stage 5. Target restated at the true grade: RepresentsBW (scalar + first-moment tie on D(T)xD(T); y-over-H variant is a Bochner-junk trap). Route (ii) re-registered over BW in bank \u00a712; D4 re-plumb must dodge the legacy transitive sorry via integralBounded_indicatorBdd_tendsto.",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 774,
+          "strategy": "decomposition:statement-repair-counterexample-committed",
+          "result": "partial",
+          "reason": "The banked form (uniqueness over RepresentsB) was REFUTED with a committed kernel-checked counterexample (representsB_not_unique: dirac(+1)/dirac(-1) both represent idOp; representsB_negPushforward is the general doubling mechanism) \u2014 a positive outcome per EFFORT-PROTOCOL stage 5. Target restated at the true grade: RepresentsBW (scalar + first-moment tie on D(T)xD(T); y-over-H variant is a Bochner-junk trap). Route (ii) re-registered over BW in bank \u00a712; D4 re-plumb must dodge the legacy transitive sorry via integralBounded_indicatorBdd_tendsto.",
+          "timestamp": "2026-08-01T19:56:24.345484"
+        }
+      ],
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -39576,6 +39658,44 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "body": "# Spectral measure uniqueness (Stage 4): the statement finding, and the repaired grade\n\nUniqueness of the representing Borel PVM fails at scalar grade \u2014 kernel-checked\ncounterexample \u2014 and is restored at the weak-operator grade `RepresentsBW`.",
+      "id": "spectral_measure_uniqueness",
+      "label": "Spectral Measure Uniqueness",
+      "phase": 1,
+      "difficulty": "very-hard",
+      "blocks": [],
+      "blockedBy": [
+        "borel_pvm"
+      ],
+      "desc": "Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding \u2014 uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and states the honest Stage-4/5 targets (existence + uniqueness at BW grade) as typed sorrys.",
+      "relevance": "The bank (META/spectral-general-case-program-2026-07-23.md) priced Stage 4 against full Option C, whose first-moment clause s772 deliberately withheld from RepresentsB as unproved. This file is the s742 pattern applied at stage scale \u2014 fix the statement before the code: the exists-unique front theorem is FALSE over RepresentsB and lives one grade up. Route (ii) for spectral_uniqueBW is pre-registered in the bank; the existence brick reduces by polarization to the diagonal first moment of the constructed lift.",
+      "ref": "META/spectral-general-case-program-2026-07-23.md, BoundedTransformLift.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VIII.6",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Thm 5.8",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        },
+        {
+          "title": "Rudin, Real and Complex Analysis, 3rd ed., Thm 2.14 (RMK)",
+          "url": "https://doi.org/10.1007/978-3-642-61715-9",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
