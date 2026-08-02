@@ -136,9 +136,13 @@ theorem pow_half_mul (hA : 0 ≤ A) :
   · norm_num
 
 theorem rpow_pos {A : HermitianMat d 𝕜} (hA : 0 < A) {p : ℝ} : 0 < A ^ p := by
-  convert cfc_pos_of_pos hA _ _
-  · exact fun i hi => Real.rpow_pos_of_pos hi _
-  · rcases eq_or_ne p 0 with h | h <;> simp [h]
+  -- NOTE (Lean v4.31.0 upgrade): `convert` now exposes the `_ _` arguments as
+  -- their own goals, so the positional bullets addressed the wrong ones.
+  convert cfc_pos_of_pos hA _ _ <;>
+    first
+      | rfl
+      | exact fun i hi => Real.rpow_pos_of_pos hi _
+      | (rcases eq_or_ne p 0 with h | h <;> simp [h])
 
 theorem rpow_nonneg (hA : 0 ≤ A) {p : ℝ} : 0 ≤ A ^ p := by
   apply cfc_nonneg_of_nonneg hA
@@ -188,7 +192,8 @@ lemma rpow_inv_eq_neg_rpow (hA : A.mat.PosDef) (p : ℝ) : (A ^ p)⁻¹ = A ^ (-
   -- By definition of matrix inverse, if $(A^p) * (A^{-p}) = 1$, then $(A^{-p})$ is the inverse of $(A^p)$.
   have h_inv_def : (A ^ p).mat⁻¹ = (A ^ (-p)).mat := by
     exact Matrix.inv_eq_right_inv h_inv;
-  convert congr_fun ( congr_fun h_inv_def i ) j using 1
+  convert congr_fun ( congr_fun h_inv_def i ) j using 1 <;>
+    first | rfl | simp | simp [HermitianMat.mat]
 
 open ComplexOrder in
 lemma sandwich_le_one (hB : B.mat.PosDef) (h : A ≤ B) :
@@ -212,8 +217,10 @@ lemma rpow_neg_mul_rpow_self (hA : A.mat.PosDef) (p : ℝ) :
         exact Matrix.IsHermitian.cfc_eigenvalues (H A) fun x => x.rpow p;
       aesop;
     exact h_pos_def p hA;
-  convert Matrix.nonsing_inv_mul _ _;
-  exact isUnit_iff_ne_zero.mpr h_pos_def.det_pos.ne'
+  convert Matrix.nonsing_inv_mul _ _ <;>
+    first
+      | rfl
+      | exact isUnit_iff_ne_zero.mpr h_pos_def.det_pos.ne'
 
 open ComplexOrder in
 lemma isUnit_rpow_toMat (hA : A.mat.PosDef) (p : ℝ) : IsUnit (A ^ p).mat := by

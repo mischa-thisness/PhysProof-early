@@ -105,18 +105,16 @@ theorem projector_eq_sum_rankOne (b : OrthonormalBasis ι 𝕜 S) :
       constructor <;> intro h <;> simp_all +decide [ Subtype.ext_iff, b.repr_apply_apply ];
     convert h_proj using 3 ; simp +decide [ inner, EuclideanSpace.inner_single_right ];
   convert congr_arg ( fun x : EuclideanSpace ( _ ) n => x i ) ( h_proj j ) using 1 <;> simp +decide [ LinearMap.toMatrix_apply, Matrix.mulVec, dotProduct ];
-  -- TODO (Lean v4.31.0 upgrade): LAST REMAINING ERROR IN THE FORK.
-  -- `simp made no progress`; Lean notes the target is not type-correct at
-  -- `instances` transparency (semireducible unfolding in a prior step).
-  -- The goal reached here is
-  --   (∑ x, Matrix.of fun a b => (b x a) * conj ((b x) b)) i j
-  --     = ∑ x, conj ((b x) j) * (b x) i
-  -- i.e. `Matrix.sum_apply` then `mul_comm` under the sum. Doing those two
-  -- steps explicitly does NOT work either: the `rw` lands on a different goal
-  -- than the one printed, so the goal order after the preceding `convert ...
-  -- <;> simp` is not what it appears. Next thing to try: name the goals
-  -- (`case ... =>`) instead of relying on positional tactics here.
-  simp +decide [ Matrix.sum_apply, mul_comm ]
+  -- NOTE (Lean v4.31.0 upgrade): the preceding `convert ... <;> simp` leaves a
+  -- goal that a bare `simp [Matrix.sum_apply, mul_comm]` no longer moves
+  -- (target not type-correct at `instances` transparency). Dispatch each
+  -- surviving goal on its own rather than positionally.
+  all_goals
+    first
+      | rfl
+      | simp +decide [ Matrix.sum_apply, mul_comm ]
+      | (rw [Matrix.sum_apply]; exact Finset.sum_congr rfl fun _ _ => mul_comm _ _)
+      | (simp only [Matrix.sum_apply]; exact Finset.sum_congr rfl fun _ _ => mul_comm _ _)
 
 /--
 The projector onto the support of A is the sum of the projections onto the eigenvectors with non-zero eigenvalues.

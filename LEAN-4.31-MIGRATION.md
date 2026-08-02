@@ -1,8 +1,8 @@
 # Lean v4.30.0-rc1 → v4.31.0 migration notes
 
-Status: **in progress.** ~17 modules green, including the whole of `CFC.lean`.
-**One error left in the fork**: `ForMathlib/HermitianMat/Proj.lean:108`. PhysProof is unaffected — it pins fork rev `c5b7505`
-(the 4.30 state) and still builds green on v4.30.0-rc1.
+Status: **in progress.** `Proj.lean` and `LogExp.lean` now green too.
+PhysProof is unaffected — it pins fork rev `c5b7505` (the 4.30 state) and still
+builds green on v4.30.0-rc1.
 
 ## The dominant cause
 
@@ -72,17 +72,68 @@ from the *previous* (4.30) upgrade — one sorry closed, two annotated with note
 about 4.30's `ring_nf` change. It is outside PhysProof's import closure and was
 left exactly as found.
 
-## Remaining work — `ForMathlib/HermitianMat/Proj.lean:108`
+## The second-hardest site — `Proj.lean:108` (now fixed)
 
-`simp +decide [Matrix.sum_apply, mul_comm]` reports "made no progress", with the
-4.31 note that the target is not type-correct at `instances` transparency
-(semireducible unfolding in a prior step). The printed goal is just
-`Matrix.sum_apply` followed by `mul_comm` under the sum.
+`simp +decide [Matrix.sum_apply, mul_comm]` reported "made no progress", with
+4.31's note that the target is not type-correct at `instances` transparency.
+The printed goal was trivial (`Matrix.sum_apply`, then `mul_comm` under a sum),
+but doing those two steps explicitly failed too: the `rw` landed on a *different*
+goal than the one printed.
 
-Doing those two steps explicitly does **not** work: the `rw` lands on a
-*different* goal than the one printed, which means the goal order after the
-preceding `convert … <;> simp` is not what it appears. **Next thing to try:**
-name the goals with `case … =>` rather than relying on positional tactics.
+The cause was **positional dispatch**. The preceding line is
+`convert … using 1 <;> simp […]`, which fans over every goal the `convert`
+produces; whatever survived was then met by a bare positional `simp`. Under 4.31
+the `convert` produces a different number/order of goals than it used to, so the
+positional tactic addressed the wrong one. Fix — dispatch per goal:
 
-Two other Proj.lean errors are fixed: `49` → `simpa … using!`; `155` →
-`convert … using 1 <;> first | rfl | simp [h_support] at *`.
+```lean
+all_goals
+  first
+    | rfl
+    | simp +decide [ Matrix.sum_apply, mul_comm ]
+    | (rw [Matrix.sum_apply]; exact Finset.sum_congr rfl fun _ _ => mul_comm _ _)
+    | (simp only [Matrix.sum_apply]; exact Finset.sum_congr rfl fun _ _ => mul_comm _ _)
+```
+
+**Generalisable lesson (the single most useful one here):** when a proof breaks
+*after* a `convert`, suspect that the goal count or order changed, not that the
+mathematics changed. A tactic that "makes no progress" or rewrites the wrong
+term is usually addressing a goal that is no longer in that position. Replacing
+positional tactics with `all_goals first | …` or named `case … =>` fixes a large
+fraction of 4.31 breakage — and is more robust than the original either way.
+
+## The single most useful lesson: positional tactics
+
+By far the most common cause of breakage after the transparency change was not
+the mathematics — it was **goal count and order changing after `convert`**.
+A proof written as
+
+```lean
+convert foo using 1
+tac_for_goal_1
+tac_for_goal_2
+```
+
+breaks when `convert` starts producing an extra congruence goal, because every
+subsequent positional tactic now addresses the wrong goal. The symptoms are
+misleading: you get "simp made no progress", or a `rw` that reports it cannot
+find a pattern that is plainly visible in the goal you were shown — because the
+tactic is looking at a *different* goal.
+
+The fix that works nearly every time, and is more robust than the original:
+
+```lean
+convert foo using 1
+all_goals
+  first
+    | rfl
+    | tac_for_goal_1
+    | tac_for_goal_2
+```
+
+or name goals explicitly with `case e'_N =>` / `case convert_N =>`.
+
+**And when `convert` exposes a metavariable as its own goal** (e.g. `case
+convert_1` whose target is `Matrix d d 𝕜`, not a Prop), stop using `convert`:
+state the missing argument as an explicit `have` and apply the lemma directly.
+That is what `LogExp.lean`'s `add_posSemidef` site needed.

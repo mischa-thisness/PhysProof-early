@@ -124,8 +124,8 @@ theorem log_one : (1 : HermitianMat d 𝕜).log = 0 := by
 theorem log_smul_of_pos (A : HermitianMat d 𝕜) (hx : x ≠ 0) :
     (x • A).log = Real.log x • A.supportProj + A.log := by
   ext1
-  convert A.H.log_smul_of_ne_zero hx
-  simp [cfc, log, supportProj_eq_cfc]
+  convert A.H.log_smul_of_ne_zero hx <;>
+    first | rfl | simp [cfc, log, supportProj_eq_cfc]
 
 theorem log_smul {A : HermitianMat d 𝕜} {x : ℝ} (hx : x ≠ 0) [NonSingular A] :
     (x • A).log = Real.log x • 1 + A.log := by
@@ -357,9 +357,14 @@ theorem logApprox_eq_log_add_error
     (x : HermitianMat d 𝕜) (hx : x.mat.PosDef) (T : ℝ) (hT : 0 < T) :
     logApprox x T = x.log + x.cfc (fun u => Real.log ((1 + T) / (u + T))) := by
   have h_logApprox : ∫ t in (0)..T, ((1 + t)⁻¹ • (1 : HermitianMat d 𝕜) - (x + t • 1)⁻¹) = x.cfc (fun u => Real.log u + Real.log ((1 + T) / (u + T))) := by
-    convert logApprox_eq_cfc_scalar x hx T hT using 1;
-    apply cfc_congr_of_posDef hx;
-    exact fun u hu => Eq.symm ( scalarLogApprox_eq u T hu.out hT );
+    -- NOTE (Lean v4.31.0 upgrade): `convert` changed the goal order, so the
+    -- positional `apply` below was landing on the wrong goal. Dispatch per goal.
+    convert logApprox_eq_cfc_scalar x hx T hT using 1
+    all_goals
+      first
+        | rfl
+        | (apply cfc_congr_of_posDef hx
+           exact fun u hu => Eq.symm ( scalarLogApprox_eq u T hu.out hT ))
   have h_cfc_add : x.cfc (fun u => Real.log u + Real.log ((1 + T) / (u + T))) = x.cfc Real.log + x.cfc (fun u => Real.log ((1 + T) / (u + T))) := by
     apply cfc_add;
   exact h_logApprox.trans h_cfc_add
@@ -411,7 +416,7 @@ theorem log_mono (hA : A.mat.PosDef) (hAB : A ≤ B) : A.log ≤ B.log := by
   have hB : B.mat.PosDef := posDef_of_posDef_le hA hAB
   apply le_of_tendsto_of_tendsto (tendsto_logApprox hA) (tendsto_logApprox hB)
   rw [Filter.EventuallyLE, Filter.eventually_atTop]
-  exact ⟨1, fun T hT => by simpa using logApprox_mono hA hB hAB T ( zero_lt_one.trans_le hT )⟩
+  exact ⟨1, fun T hT => by simpa using! logApprox_mono hA hB hAB T ( zero_lt_one.trans_le hT )⟩
 
 /-- Monotonicity of exp on commuting operators. -/
 theorem le_of_exp_commute (hAB₂ : A.exp ≤ B.exp) :
@@ -543,14 +548,19 @@ lemma integrable_inv_shift {A : HermitianMat d 𝕜} (hA : A.mat.PosDef) (b : �
   have h_inv : ∀ t : ℝ, 0 ≤ t → IsUnit (A + t • 1).mat := by
     intro t ht
     have h_pos_def : (A + t • 1).mat.PosDef := by
-      convert hA.add_posSemidef _ using 1
-      constructor <;> simp [*]
-      · simp [ Matrix.IsHermitian];
-      · simp [ Matrix.one_apply, Finsupp.sum ];
-        intro x
-        refine Finset.sum_nonneg fun i _ => ?_
-        split_ifs <;> simp [ *, mul_comm, RCLike.mul_conj ]
-        positivity
+      -- NOTE (Lean v4.31.0 upgrade): the old `convert hA.add_posSemidef _ using 1`
+      -- now exposes the matrix metavariable `?convert_1` as its own goal, so
+      -- `convert` is the wrong tool. State the PosSemidef side explicitly and
+      -- combine, which is both robust and closer to the intent.
+      have h_psd : ((t • (1 : HermitianMat d 𝕜)) : HermitianMat d 𝕜).mat.PosSemidef := by
+        constructor
+        · simp [ Matrix.IsHermitian ]
+        · simp [ Matrix.one_apply, Finsupp.sum ]
+          intro x
+          refine Finset.sum_nonneg fun i _ => ?_
+          split_ifs <;> simp [ *, mul_comm, RCLike.mul_conj ]
+          positivity
+      simpa using hA.add_posSemidef h_psd
     exact Matrix.PosDef.isUnit h_pos_def
   have h_inv_cont : ContinuousOn (fun t : ℝ => (A + t • 1).mat⁻¹) (Set.Icc 0 b) := by
     intro t ht
@@ -596,9 +606,16 @@ theorem logApprox_concave {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike �
     · exact ( (h_integrable hx).1.smul a |> fun h => h.add ( (h_integrable hy).1.smul b ) ) |> fun h => h.mono_measure ( MeasureTheory.Measure.restrict_mono ( Set.Ioc_subset_Ioc le_rfl le_rfl ) le_rfl );
     · exact h_int2.1.mono_set (Set.Ioc_subset_Ioc le_rfl le_rfl)
     · filter_upwards [ MeasureTheory.ae_restrict_mem measurableSet_Ioc ] with t ht using h_integral_mono t <| Set.Ioc_subset_Icc_self ht;
-  convert h_integral_mono using 1;
-  rw [ intervalIntegral.integral_add ( by exact (h_integrable hx).smul a ) ( by exact (h_integrable hy).smul b ), intervalIntegral.integral_smul, intervalIntegral.integral_smul ]
-  rw [logApprox, logApprox]
+  -- NOTE (Lean v4.31.0 upgrade): `convert` now yields an extra goal (e'_4,
+  -- `(a • x + b • y).logApprox T = ∫ …`), so the positional rewrites below must
+  -- be dispatched per goal rather than in sequence.
+  convert h_integral_mono using 1
+  all_goals
+    first
+      | rfl
+      | (rw [ intervalIntegral.integral_add ( by exact (h_integrable hx).smul a ) ( by exact (h_integrable hy).smul b ), intervalIntegral.integral_smul, intervalIntegral.integral_smul ]
+         rw [logApprox, logApprox])
+      | rw [logApprox]
 
 open ComplexOrder in
 /--
