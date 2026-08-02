@@ -326,12 +326,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-01T20:50:14-06:00 -->
+<!-- Last updated: 2026-08-01T22:20:55-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
@@ -359,18 +359,21 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       776 sessions
+       777 sessions
 
 ### Next Priority
-1. **777: R1+R2** — port the norm-bound family, build `integralBoundedB`.
-2. Then R3–R5 in order; re-price after R2 (the twice-burned rule).
-3. Mischa's queue unchanged; deploys still gated on the CF credential
-   (the `op signin` timeout tonight — guidance given in-session: approve
-   the 1Password dialog on Legion-Cachy's display, or `secret-tool store`
-   the token directly).
+1. **778: R1 proper** — liberate the private helpers (s749 pattern), port
+   the Pythagoras/Bessel/outer/diff bounds + `tendsto_proj_Ico_to_id` to
+   Borel grade in `BoundedBorelIntegration.lean`.
+2. **Then R2** — the oscillation Cauchy estimate + `integralBoundedB`.
+3. **Mischa:** the keyring one-liner when convenient; the three lifecycle
+   proposals; the decision cluster.
 
 ### Previous predictions
 
-s775 predicted the resolvent brick MEDIUM-HARD with the E-side construction
-as key risk — CONFIRMED as the real blocker (the first accurate risk term
+s776 predicted R1 EASY-MEDIUM transfer-class — unstarted beyond R0 (the
+operational half ate the window); prediction carries to 778 unchanged.
+
+### Predictions for next session
+
 - …(truncated — see latest journal)

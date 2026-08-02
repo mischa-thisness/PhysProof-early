@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T22:05:07.566958",
+  "generated": "2026-08-01T22:20:10.713918",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
@@ -5191,9 +5191,7 @@
           "timestamp": "2026-08-01T22:17:41.032215"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 777,
-      "last_real_attempt_session": 777
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -39531,6 +39529,41 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+      "body": "# Bounded-Borel integration at Borel grade (Stage 4, R-road)\n\nThe integration layer `spectral_uniqueBW`'s resolvent route consumes.\nOpened s777; the norm-bound ports and the Cauchy limit are the next bricks.",
+      "id": "bounded_borel_integration",
+      "label": "Bounded-Borel Integration (BorelPVM)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "spectral_measure_uniqueness"
+      ],
+      "blockedBy": [
+        "borel_pvm"
+      ],
+      "desc": "The bounded-symbol integration layer at Borel grade \u2014 the missing pipe the s776 uniqueness recon identified (the first pre-registered bank risk to survive contact in three stages). Target shape R1-R5 per the program bank \u00a712: port the norm_stepApprox_le family, build the Cauchy limit CLM integralBoundedB for bounded uniformly continuous symbols (the resolvent symbol (t-z)^{-1} is the consumer), matrix elements = offDiagIntegralB, then the resolvent left-inverse over RepresentsBW. Opened s777 with the projection-algebra twins; the Pythagoras/Bessel ports are the s778 brick.",
+      "relevance": "spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence debt axiom precisely because this Cauchy leg was never completed \u2014 building it at Borel grade for the continuous-bounded class retires the REASON the debt existed, on the grade where the spectral theorem is true.",
+      "ref": "META/spectral-general-case-program-2026-07-23.md \u00a712, BorelPVM.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VIII.5-VIII.6",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Ch. 4-5",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "body": "# The bounded-transform lift\n\nStage 2 of the spectral general-case program: `E_T` from `E_B`, in the right\ndirection.",
       "id": "bounded_transform_lift",
@@ -55938,5 +55971,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

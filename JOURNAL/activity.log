@@ -4656,3 +4656,9 @@
 [22:19:26] context |  | 718731/1000000
 [22:19:27] limits |  | 5h:30/100/5433,7d:39/100/322833,ts:1785644367
 [22:19:28] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 9,   "sorrys_done": 683,   "build_status": "clean",   "build_age_s": 108,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     10,     9,     9,     9   ],   "session_elapsed_min": 201,   "ts": "2026-08-01T22:19:28" }
+[22:20:30] context |  | 725210/1000000
+[22:20:31] limits |  | 5h:30/100/5368,7d:39/100/322768,ts:1785644431
+[22:20:32] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 9,   "sorrys_done": 683,   "build_status": "clean",   "build_age_s": 172,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     10,     9,     9,     9   ],   "session_elapsed_min": 203,   "ts": "2026-08-01T22:20:32" }
+[22:20:51] pipeline_step | honesty | counts: 590g / 20s / 73a / 1v (+0 silent-axd, 0 stuck)
+[22:20:54] pipeline_step | phase_a | end: scan complete — 9 open, 683 done (+0), 8 ready
+[22:20:56] stuck | journal_quality | JOURNAL BELOW FLOOR (81/100, target ≥95) in JOURNAL/session-777.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication).
