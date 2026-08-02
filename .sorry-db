@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-01T19:56:35.044896",
+  "generated": "2026-08-01T20:11:57.463707",
   "stats": {
-    "total": 10,
-    "total_sorry_tokens": 10,
-    "done": 682,
-    "done_historical": 816,
+    "total": 9,
+    "total_sorry_tokens": 9,
+    "done": 683,
+    "done_historical": 817,
     "provenance_census": {
       "present": 683,
       "axiomatized": 5,
@@ -13,7 +13,7 @@
       "unverifiable": 0
     },
     "vacuous": 1,
-    "ready": 9,
+    "ready": 8,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -5093,7 +5093,7 @@
       "name": "theorem spectral_existsBW",
       "kind": "theorem",
       "decl_name": "spectral_existsBW",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -5104,9 +5104,9 @@
         "borel_pvm"
       ],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-08-01T19:56:24.438760",
-      "last_attempt_notes": "[partial] decomposition:bw-predicate-first-inhabitation: Built the predicate + its first concrete inhabitation: representsBW_dirac_one_idOp proves RepresentsBW idOp hsa (dirac 1) \u2014 an instance of the existsBW shape at the identity operator \u2014 via the new engine offDiagIntegralB_dirac (four-diagonal polarization collapses to f(a)\u00b7\u27eax,y\u27eb). Remaining for the general witness: the DIAGONAL first moment of spectralBorelPVMUnbounded (RMK diagMeasure_integral at a cutoff id-symbol + \u00a74 CoV + truncation ladder; |\u03bb|\u22641+\u03bb\u00b2 integrability), then the polarization algebra. Priced MEDIUM 200-400 LOC.",
+      "attempts": 2,
+      "last_attempt": "2026-08-01T20:30:06.570112",
+      "last_attempt_notes": "[success] direct:density-law-absorbs-the-pole: CLOSED pure-kernel in one session. The priced truncation ladder was never needed: at sqrt-S-shifted states the \u00a75 density law gives (1-t\u00b2)\u00b7phi(t) = t\u00b7sqrt(1-t\u00b2), bounded continuous, so RMK applies directly; operator side via self-adjoint cfc mover + cfcApply_mul/congr + cutoff strip; polarization free (offDiagIntegralB is defined as the four-diagonal combination; hand-rolled inner_map_polarization for T.toFun compiled first try). \u00a716 of BoundedTransformLift.lean + closure in SpectralUniqueness.lean.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5124,9 +5124,18 @@
           "result": "partial",
           "reason": "Built the predicate + its first concrete inhabitation: representsBW_dirac_one_idOp proves RepresentsBW idOp hsa (dirac 1) \u2014 an instance of the existsBW shape at the identity operator \u2014 via the new engine offDiagIntegralB_dirac (four-diagonal polarization collapses to f(a)\u00b7\u27eax,y\u27eb). Remaining for the general witness: the DIAGONAL first moment of spectralBorelPVMUnbounded (RMK diagMeasure_integral at a cutoff id-symbol + \u00a74 CoV + truncation ladder; |\u03bb|\u22641+\u03bb\u00b2 integrability), then the polarization algebra. Priced MEDIUM 200-400 LOC.",
           "timestamp": "2026-08-01T19:56:24.438760"
+        },
+        {
+          "session": 775,
+          "strategy": "direct:density-law-absorbs-the-pole",
+          "result": "success",
+          "reason": "CLOSED pure-kernel in one session. The priced truncation ladder was never needed: at sqrt-S-shifted states the \u00a75 density law gives (1-t\u00b2)\u00b7phi(t) = t\u00b7sqrt(1-t\u00b2), bounded continuous, so RMK applies directly; operator side via self-adjoint cfc mover + cfcApply_mul/congr + cutoff strip; polarization free (offDiagIntegralB is defined as the four-diagonal combination; hand-rolled inner_map_polarization for T.toFun compiled first try). \u00a716 of BoundedTransformLift.lean + closure in SpectralUniqueness.lean.",
+          "timestamp": "2026-08-01T20:30:06.570112"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 775,
+      "last_real_attempt_session": 775
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
@@ -55912,8 +55921,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

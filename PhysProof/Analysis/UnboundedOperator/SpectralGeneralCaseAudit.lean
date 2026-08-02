@@ -530,7 +530,26 @@ axioms — the finding stands on the pure kernel set, so it cannot be an
 artifact of the axiom layer whose successor program it corrects. The two
 open Stage-4 targets (`spectral_existsBW`, `spectral_uniqueBW`) are typed
 sorrys by design and are NOT pinned here — their pins land with their
-proofs, per the Group-3 withholding precedent (s739-s746). -/
+proofs, per the Group-3 withholding precedent (s739-s746).
+
+**s775 update:** `spectral_existsBW` landed (the §16 first-moment chain —
+no truncation ladder; the density law bounds the symbol), so its pins go
+in below. `spectral_uniqueBW` remains the open leg; its pin stays
+withheld. -/
+
+assert_no_sorry PhysProof.BoundedTransformLift.first_moment_identity
+assert_no_sorry PhysProof.BoundedTransformLift.inner_toFun_eq_offDiagIntegralB
+assert_no_sorry PhysProof.BoundedTransformLift.representsBW_lift
+assert_no_sorry PhysProof.BoundedTransformLift.spectral_existsBW
+
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
+  uses "spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.BoundedTransformLift.spectral_existsBW uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
+  uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
 assert_no_sorry PhysProof.BoundedTransformLift.representsB_not_unique
 assert_no_sorry PhysProof.BoundedTransformLift.representsB_negPushforward

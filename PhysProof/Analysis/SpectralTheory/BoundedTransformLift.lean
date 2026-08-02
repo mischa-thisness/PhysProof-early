@@ -1488,6 +1488,208 @@ theorem spectral_existsB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
 
 end Packaging
 
+/-! ### §16 — The first moment, and Option C's clause (2) (s775)
+
+The s774 statement finding (`SpectralUniqueness.lean`) showed scalar grade
+cannot see the sign of the spectrum; the repaired grade `RepresentsBW` adds
+the first-moment tie. This section proves that tie AT THE CONSTRUCTED LIFT —
+Option C's clause (2), the one s772 honestly withheld.
+
+**No truncation ladder.** The bank priced this brick with a ladder for the
+unbounded symbol `φ`. It is not needed: evaluating at a state `√S y` and
+applying the §5 density law multiplies the integrand by `(1 − t²)`, and
+`(1 − t²)·φ(t) = t·√(1 − t²)` is BOUNDED continuous — the RMK identity
+applies directly. The s759 pattern, positive direction: the plan priced the
+strongest step imaginable; the file already contained the weaker one that
+suffices.
+
+The polarization step is free by design: `offDiagIntegralB` is *defined* as
+the four-diagonal combination, and the sesquilinear form
+`(x, y) ↦ ⟪Tx, y⟫` polarizes identically (the `inner_map_polarization'`
+algebra, hand-rolled here for `T.toFun` on the domain submodule). -/
+
+section FirstMoment
+
+variable (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H]
+
+/-- On `|t| < 1`, the §5 density factor times the lifting symbol is the
+bounded symbol `t·√(1 − t²)`: `(1 − t·t)·φ(t) = t·√(1 − t·t)`. -/
+theorem one_sub_mul_fwdBoundedTransformFun {t : ℝ} (ht : |t| < 1) :
+    (Real.toNNReal (1 - t * t) : ℝ) * fwdBoundedTransformFun t
+      = t * Real.sqrt (1 - t * t) := by
+  have hpos : (0 : ℝ) < 1 - t ^ 2 := by nlinarith [abs_lt.mp ht]
+  have hs : Real.sqrt (1 - t ^ 2) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hpos)
+  have hsq2 : Real.sqrt (1 - t ^ 2) ^ 2 = 1 - t ^ 2 := Real.sq_sqrt hpos.le
+  have h1 : (1 : ℝ) - t * t = 1 - t ^ 2 := by ring
+  rw [Real.coe_toNNReal _ (by nlinarith), fwdBoundedTransformFun, h1]
+  field_simp
+  linear_combination (-t) * hsq2
+
+/-- **The measure-side chain**: the first moment of the lifted measure at a
+state `√S y` is the integral of the BOUNDED symbol `t·√(1 − t²)` against the
+bounded-side measure at `y`. Change of variables (§4), then the density law
+(§5), then the junk-set hygiene (§3) to evaluate the product a.e. -/
+theorem integral_id_lift_gramSqrt (y : H) :
+    ∫ lam, lam ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (gramSqrt T hsa y))
+      = ∫ t, t * Real.sqrt (1 - t * t)
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) y) := by
+  rw [integral_scalarPVMMeasureB_lift T hsa _ (g := fun lam : ℝ => lam)
+      (by fun_prop),
+    RMKSpectral.scalarPVMMeasureB_spectralBorelPVM,
+    integral_diagMeasure_gramSqrt T hsa y
+      (g := fun t => fwdBoundedTransformFun t)
+      measurable_fwdBoundedTransformFun]
+  have hjunk : RMKSpectral.diagMeasure (boundedTransform T hsa) y
+      {t : ℝ | 1 ≤ |t|} = 0 := by
+    rw [← RMKSpectral.scalarPVMMeasureB_spectralBorelPVM]
+    exact scalarPVMMeasureB_junk_eq_zero T hsa y
+  have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) y),
+      |t| < 1 := by
+    rw [MeasureTheory.ae_iff]
+    have hset : {t : ℝ | ¬ |t| < 1} = {t : ℝ | 1 ≤ |t|} := by
+      ext t; simp [not_lt]
+    rw [hset]; exact hjunk
+  refine MeasureTheory.integral_congr_ae ?_
+  filter_upwards [hae] with t ht
+  exact one_sub_mul_fwdBoundedTransformFun ht
+
+/-- **The operator-side chain**: `Re ⟪√S y, B y⟫` is the SAME bounded-symbol
+integral. `√S` moves across the inner product (cfc values are self-adjoint),
+`√S ∘ B` is the calculus value of `√(1 − t²)·t` (`gramSqrt_eq_cfcApply` +
+`cfcApply_id` + `cfcApply_mul`), the cutoff repackages it as a `C_c` symbol
+(`cfcApply_congr` on the spectrum), and the RMK identity
+(`diagMeasure_integral`) lands the integral; the cutoff strips a.e. -/
+theorem re_inner_gramSqrt_boundedTransform (y : H) :
+    Complex.re (@inner ℂ H _ (gramSqrt T hsa y)
+        ((boundedTransformClm T hsa) y))
+      = ∫ t, t * Real.sqrt (1 - t * t)
+          ∂(RMKSpectral.diagMeasure (boundedTransform T hsa) y) := by
+  classical
+  set B' := boundedTransform T hsa with hB'
+  have hmove : @inner ℂ H _ (gramSqrt T hsa y) ((boundedTransformClm T hsa) y)
+      = @inner ℂ H _ y (gramSqrt T hsa ((boundedTransformClm T hsa) y)) := by
+    rw [← gramSqrt_eq_cfcApply hsa]
+    exact (B'.cfcApply (fun t => Real.sqrt (1 - t * t))).self_adjoint y _
+  have hBclm : (boundedTransformClm T hsa) = B'.toClm := rfl
+  have hid : (B'.cfcApply (fun t : ℝ => t)).toClm = B'.toClm := by
+    simpa using B'.cfcApply_id
+  have hmul : (B'.cfcApply (fun t => Real.sqrt (1 - t * t) * t)).toClm
+      = ((B'.cfcApply (fun t => Real.sqrt (1 - t * t))).toClm).comp
+          ((B'.cfcApply (fun t : ℝ => t)).toClm) :=
+    B'.cfcApply_mul _ _ (by fun_prop) (by fun_prop)
+  have hcomp : gramSqrt T hsa ((boundedTransformClm T hsa) y)
+      = (B'.cfcApply (fun t => Real.sqrt (1 - t * t) * t)).toClm y := by
+    rw [hmul, ContinuousLinearMap.comp_apply, hid, hBclm,
+      ← gramSqrt_eq_cfcApply hsa]
+  set sqrtCM : ContinuousMap ℝ ℝ :=
+    ⟨fun t => Real.sqrt (1 - t * t), by fun_prop⟩ with hsq
+  set fcc : CompactlySupportedContinuousMap ℝ ℝ :=
+    ((sqrtCM * ContinuousMap.id ℝ) • RMKSpectral.cutoff B') with hfcc
+  have hcongr : (B'.cfcApply (fun t => Real.sqrt (1 - t * t) * t)).toClm
+      = (B'.cfcApply (⇑fcc)).toClm := by
+    refine B'.cfcApply_congr (fun t htmem => ?_)
+    have hcut : RMKSpectral.cutoff B' t = 1 :=
+      RMKSpectral.cutoff_eqOn_spectrum B' t htmem
+    show Real.sqrt (1 - t * t) * t
+        = ((sqrtCM * ContinuousMap.id ℝ) • RMKSpectral.cutoff B') t
+    have hv : ((sqrtCM * ContinuousMap.id ℝ) • RMKSpectral.cutoff B') t
+        = (Real.sqrt (1 - t * t) * t) * RMKSpectral.cutoff B' t := rfl
+    rw [hv, hcut, mul_one]
+  rw [hmove, hcomp, hcongr, ← RMKSpectral.diagMeasure_integral B' y fcc]
+  have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B' y),
+      t ∈ spectrum ℝ B'.toClm := by
+    rw [MeasureTheory.ae_iff]
+    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B' y
+  refine MeasureTheory.integral_congr_ae ?_
+  filter_upwards [haesp] with t ht
+  have hcut : RMKSpectral.cutoff B' t = 1 :=
+    RMKSpectral.cutoff_eqOn_spectrum B' t ht
+  have hv : (⇑fcc) t
+      = (Real.sqrt (1 - t * t) * t) * RMKSpectral.cutoff B' t := rfl
+  rw [hv, hcut, mul_one, mul_comm]
+
+/-- **The first-moment identity** on every element of `D(T)`:
+`∫ λ dμ^T_x = Re ⟪x, Tx⟫`.
+
+The sibling of the §7 `energy_identity` one moment down — and the diagonal
+form of Option C's clause (2). Both chains meet at the bounded symbol
+`t·√(1 − t²)`; the final step is `B y = T(√S y)`, which is `rfl`. -/
+theorem first_moment_identity (x : T.domain) :
+    ∫ lam, lam ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (↑x : H))
+      = Complex.re (@inner ℂ H _ (↑x : H) (T.toFun x)) := by
+  obtain ⟨y, hy⟩ := mem_range_gramSqrt_of_mem_domain hsa x
+  have hx : (⟨gramSqrt T hsa y, gramSqrt_maps_to_domain hsa y⟩ : T.domain) = x :=
+    Subtype.ext hy
+  rw [← hy, ← hx]
+  rw [integral_id_lift_gramSqrt T hsa y,
+    ← re_inner_gramSqrt_boundedTransform T hsa y,
+    boundedTransformClm_apply hsa y]
+
+omit [Nontrivial H] in
+/-- The complex polarization of the form `(x, y) ↦ ⟪Tx, y⟫` on the domain —
+`inner_map_polarization'`'s algebra, for `T.toFun` on the submodule. Pure
+sesquilinear bookkeeping; no self-adjointness used. -/
+theorem inner_toFun_polarization (x y : T.domain) :
+    @inner ℂ H _ (T.toFun x) (↑y : H)
+      = (@inner ℂ H _ (T.toFun (x + y)) (↑(x + y) : H)
+          - @inner ℂ H _ (T.toFun (x - y)) (↑(x - y) : H)
+          - Complex.I * @inner ℂ H _ (T.toFun (x + Complex.I • y))
+              (↑(x + Complex.I • y) : H)
+          + Complex.I * @inner ℂ H _ (T.toFun (x - Complex.I • y))
+              (↑(x - Complex.I • y) : H)) / 4 := by
+  simp only [map_add, map_sub, map_smul, Submodule.coe_add, Submodule.coe_sub,
+    Submodule.coe_smul_of_tower, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
+    Complex.conj_I, ← pow_two, Complex.I_sq, mul_add, ← mul_assoc, mul_neg,
+    neg_neg, one_mul, neg_one_mul, mul_sub, sub_sub]
+  ring
+
+/-- The ℂ-valued first moment at a domain state is the form's diagonal value:
+`∫ λ dμ_v = ⟪Tv, v⟫` (real by symmetry, so the coercion is exact). -/
+theorem integral_complex_id_eq_inner_toFun (v : T.domain) :
+    ∫ lam, (lam : ℂ) ∂(BorelPVM.scalarPVMMeasureB
+        (spectralBorelPVMUnbounded T hsa) (↑v : H))
+      = @inner ℂ H _ (T.toFun v) (↑v : H) := by
+  rw [integral_complex_ofReal (f := fun lam : ℝ => lam),
+    first_moment_identity T hsa v]
+  have hsym : @inner ℂ H _ (T.toFun v) (↑v : H)
+      = @inner ℂ H _ (↑v : H) (T.toFun v) := hsa.isSymmetric v v
+  have hconj : (starRingEnd ℂ) (@inner ℂ H _ (T.toFun v) (↑v : H))
+      = @inner ℂ H _ (T.toFun v) (↑v : H) := by
+    rw [inner_conj_symm]
+    exact hsym.symm
+  have hre := Complex.conj_eq_iff_re.mp hconj
+  rw [hsym] at hre ⊢
+  exact hre
+
+/-- **Option C's clause (2), proved at the constructed lift**:
+`⟪Tx, y⟫ = ∫ λ dμ_{x,y}` for `x, y ∈ D(T)`, with the right-hand side the
+four-diagonal polarization `offDiagIntegralB`. Both sides polarize their
+diagonals identically, and the diagonals are `first_moment_identity`.
+
+This is the clause `RepresentsB` (s772, §15) deliberately withheld as
+unproved, now paid — the weak-operator grade `RepresentsBW`
+(`SpectralUniqueness.lean`) is inhabited at the constructed witness. -/
+theorem inner_toFun_eq_offDiagIntegralB (x y : T.domain) :
+    @inner ℂ H _ (T.toFun x) (↑y : H)
+      = BorelPVM.offDiagIntegralB (spectralBorelPVMUnbounded T hsa)
+          (fun lam => (lam : ℂ)) (↑x : H) (↑y : H) := by
+  rw [inner_toFun_polarization T x y]
+  simp only [BorelPVM.offDiagIntegralB]
+  have k1 := integral_complex_id_eq_inner_toFun T hsa (x + y)
+  have k2 := integral_complex_id_eq_inner_toFun T hsa (x - y)
+  have k3 := integral_complex_id_eq_inner_toFun T hsa (x - Complex.I • y)
+  have k4 := integral_complex_id_eq_inner_toFun T hsa (x + Complex.I • y)
+  simp only [Submodule.coe_add, Submodule.coe_sub,
+    Submodule.coe_smul_of_tower] at k1 k2 k3 k4
+  rw [k1, k2, k3, k4]
+  simp only [Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul_of_tower]
+  ring
+
+end FirstMoment
+
 end BoundedTransformLift
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/

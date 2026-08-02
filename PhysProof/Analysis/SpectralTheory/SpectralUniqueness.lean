@@ -5,7 +5,7 @@ phase: 1
 difficulty: very-hard
 blocks:
 blockedBy: borel_pvm
-desc: Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding — uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and states the honest Stage-4/5 targets (existence + uniqueness at BW grade) as typed sorrys.
+desc: Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding — uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and — since s775 — proves EXISTENCE at the repaired grade (spectral_existsBW, via the §16 first-moment chain, pure kernel set). Uniqueness (spectral_uniqueBW, bank route (ii)) is the remaining typed sorry.
 relevance: The bank (META/spectral-general-case-program-2026-07-23.md) priced Stage 4 against full Option C, whose first-moment clause s772 deliberately withheld from RepresentsB as unproved. This file is the s742 pattern applied at stage scale — fix the statement before the code: the exists-unique front theorem is FALSE over RepresentsB and lives one grade up. Route (ii) for spectral_uniqueBW is pre-registered in the bank; the existence brick reduces by polarization to the diagonal first moment of the constructed lift.
 ref: META/spectral-general-case-program-2026-07-23.md, BoundedTransformLift.lean
 integrity: 100
@@ -63,6 +63,7 @@ port → polarization → projection extensionality).
 
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
+import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -342,33 +343,35 @@ theorem not_representsBW_dirac_neg_idOp [Nontrivial H] :
   have hinner : @inner ℂ H _ x₀ x₀ = 0 := by linear_combination h / 2
   exact hx₀ (inner_self_eq_zero.mp hinner)
 
-/-! ## Stage 4, part 3 — the honest open targets
+/-! ## Stage 4, part 3 — existence closed at the repaired grade; uniqueness open
 
-Existence and uniqueness at the repaired grade. Both are stated over
-`RepresentsBW` — the grade at which the exists-unique front theorem is the
-true classical statement (Reed & Simon Thm VIII.6, Schmüdgen Thm 5.8). -/
+Both targets are stated over `RepresentsBW` — the grade at which the
+exists-unique front theorem is the true classical statement (Reed & Simon
+Thm VIII.6, Schmüdgen Thm 5.8). Existence closed in s775 via the §16
+first-moment chain of `BoundedTransformLift.lean`; uniqueness remains the
+genuinely open Stage-4 leg. -/
 
-/-- **UNCONDITIONAL weak-operator-grade existence — OPEN.**
+/-- **The constructed lift represents at weak-operator grade** (s775).
 
-The constructed lift `spectralBorelPVMUnbounded` should satisfy the
-first-moment tie. By polarization (`offDiagIntegralB` is *defined* as the
-four-diagonal combination) the obligation reduces to the DIAGONAL first
-moment `Re ⟪x, Tx⟫ = ∫ λ dμ_x` for `x ∈ D(T)`, which on the bounded side is
-the RMK construction's own defining property at the symbol `id`, transported
-through the §4 change of variables; integrability of `|λ|` comes from
-`|λ| ≤ 1 + λ²` and the §14 second-moment characterization.
+The scalar clauses are `spectral_existsB`'s pair (s772); the first-moment
+clause is `inner_toFun_eq_offDiagIntegralB` (§16 of the lift file, s775) —
+proved with NO truncation ladder: the density law turns the unbounded
+symbol into `t·√(1 − t²)`, bounded, and the RMK identity applies directly. -/
+theorem representsBW_lift (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    [Nontrivial H] :
+    RepresentsBW T hsa (spectralBorelPVMUnbounded T hsa) :=
+  ⟨⟨fun x => mem_domain_iff_integrable_sq T hsa x,
+    fun x => energy_identity T hsa x⟩,
+   fun x y => inner_toFun_eq_offDiagIntegralB T hsa x y⟩
 
-Companion to `spectral_existsB` (scalar grade, proved s772). -/
+/-- **Weak-operator-grade existence** — the Stage-4 existence half, CLOSED
+(s775): every unbounded self-adjoint operator has a Borel PVM representing
+it at the grade that reads signs. Companion to `spectral_existsB` (scalar
+grade, s772); the witness is the same constructed lift. -/
 theorem spectral_existsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     [Nontrivial H] :
-    ∃ E : BorelPVM H, RepresentsBW T hsa E := by
-  sorry
-  -- NOTE: session 774 (Stage-4 opening). The witness is
-  -- `spectralBorelPVMUnbounded T hsa`; the missing brick is its diagonal
-  -- first moment (bounded-side CFC tie at the symbol `id` + change of
-  -- variables + truncation ladder for the unbounded symbol), then the
-  -- polarization algebra. Route sketched in the docstring; priced as the
-  -- next brick of `META/spectral-general-case-program-2026-07-23.md` §12.
+    ∃ E : BorelPVM H, RepresentsBW T hsa E :=
+  ⟨spectralBorelPVMUnbounded T hsa, representsBW_lift T hsa⟩
 
 /-- **UNCONDITIONAL weak-operator-grade uniqueness — OPEN. The genuine
 Stage-4 leg.**
@@ -451,3 +454,10 @@ example [Nontrivial H] :
 end Probes
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry BoundedTransformLift.spectral_existsBW
+end PhysProof
+-- ============================================================

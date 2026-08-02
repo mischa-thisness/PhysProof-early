@@ -609,3 +609,34 @@ first obstruction was the STATEMENT — a class no per-stage risk term in this
 bank has ever named, though the bank's own §8 protocol (statement
 re-verification at stage start) is exactly what caught it. The protocol,
 not the pricing, carried the day.
+
+### Brick B CLOSED (s775) — existence at BW grade, and the ladder that wasn't
+
+`spectral_existsBW` is PROVED, pure kernel set, one session after it was
+stated. §16 of `BoundedTransformLift.lean` (~200 landed LOC incl. prose):
+`one_sub_mul_fwdBoundedTransformFun` → `integral_id_lift_gramSqrt`
+(CoV §4 + density law §5 + junk hygiene §3) →
+`re_inner_gramSqrt_boundedTransform` (self-adjoint cfc mover +
+`gramSqrt_eq_cfcApply` + `cfcApply_id`/`_mul`/`_congr` + cutoff + RMK
+`diagMeasure_integral`) → `first_moment_identity` on all of `D(T)` →
+`inner_toFun_polarization` (hand-rolled `inner_map_polarization'` for
+`T.toFun`; compiled first try) → `integral_complex_id_eq_inner_toFun`
+(realness via `IsSelfAdjoint.isSymmetric`) →
+`inner_toFun_eq_offDiagIntegralB` (clause 2) → `representsBW_lift` +
+`spectral_existsBW` in `SpectralUniqueness.lean`.
+
+**The priced ladder was never needed.** s774 priced this brick MEDIUM with
+a truncation ladder for the unbounded symbol `φ`. Evaluating at `√S`-shifted
+states, the §5 density law multiplies the integrand by `(1 − t²)`, and
+`(1 − t²)·φ(t) = t·√(1 − t²)` is bounded continuous — the RMK identity
+applies with no limit argument. The s759 pattern's positive face, second
+consecutive instance at this stage: the §6 energy identity had already made
+the same move for `φ²` and the plan did not read it back. Five scratch
+rounds, zero mathematical walls; every error was mechanical (rewrite-all
+damage, RCLike-vs-Complex coercion, one linear_combination coefficient).
+
+**Stage 4 remaining: `spectral_uniqueBW` only** — route (ii) over
+`RepresentsBW`, the genuinely open leg. First brick: the resolvent
+left-inverse at BorelPVM grade from the clean §10 calculus (NOT a re-plumb
+of the legacy D4, which rides the `integralBounded_indicatorBdd_tendsto`
+transitive sorry).
