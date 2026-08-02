@@ -53,6 +53,19 @@ Nothing in that argument mentions `[0,1]`. **The window length is the only
 thing the clause ever constrained** — the interval was never the obstruction,
 and the title of this journal is the whole finding.
 
+## What we advanced but didn't complete
+
+- **Gronwall uniqueness for the general linear field.** In Stage 3's scope,
+  not landed — see *Scope not delivered* below. The Lipschitz bound `M` this
+  session established is exactly what the `ODE_solution_unique` family wants,
+  so the brick is cheap now, but it is a brick and it is open.
+- **Stage 4** — cross-chart equivariant patching, with s785's D5 correction
+  (transport, don't restart). This session supplies the chart-local solutions
+  Stage 4 will transport; nothing of Stage 4 itself is written.
+- **The two-subdivision question**, newly visible and newly open: Stage 2's
+  subdivision comes from the base cover, Stage 3's from the field bound, and
+  they are different. Stage 4 needs them reconciled or one of them re-derived.
+
 ## What worked / what didn't
 
 - **The open question answered itself, by a signature.** s785 asked whether
