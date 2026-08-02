@@ -1,16 +1,6 @@
 {
   "nodes": [
     {
-      "id": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.55,
-      "score": 60,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "heat": 0.52,
@@ -61,6 +51,16 @@
       "poisons": []
     },
     {
+      "id": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "heat": 0.37,
+      "score": 24,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "heat": 0.345,
@@ -73,5 +73,5 @@
       "poisons": []
     }
   ],
-  "generated": "2026-08-02T03:15:07.073474"
+  "generated": "2026-08-02T03:35:36.465752"
 }

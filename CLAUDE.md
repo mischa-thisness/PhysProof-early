@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T03:15:50-06:00 -->
+<!-- Last updated: 2026-08-02T03:36:19-06:00 -->
 
 ## Current Project State
 
@@ -359,19 +359,22 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       782 sessions
+       783 sessions
 
 ### Next Priority
-1. **Mischa's ledger** (above) — the critical path for both spine-consumer
-   roads.
-2. **783+: open the Layer-7 charter program** (`horizontalLift`'s
-   manifold-valued Picard–Lindelöf + flow extension + equivariant
-   patching, ~900 LOC referent) with a fresh recon-and-bank in the
-   spectral program's mold — the delegation economy's next test on a
-   different kind of mathematics.
-3. Keep the walls rotation honest: referents, never re-swings.
+1. **784: Stage 1** — the banked glue brick, worktree shift, design
+   verbatim.
+2. Then Stage 2 (the local-triviality layer) with its own write-time
+   recon on the Mathlib-`Trivialization`-shape reuse question.
+3. **Mischa's ledger unchanged** (five proposals + cluster + valve +
+   keyring); this program adds its Stage-5 proposal only at the end.
 
 ### Previous predictions
 
-s781 predicted the recon LIGHT with the Wightman decision gates as the
+s782 predicted a LIGHT-MEDIUM recon-and-bank with the pricing wrong in a
+predictable direction — the bank now carries that prediction inside
+itself as a pre-registered meta-note.
+
+### Predictions for next session
+
 - …(truncated — see latest journal)

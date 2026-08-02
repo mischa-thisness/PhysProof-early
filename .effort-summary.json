@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-02T09:15:21Z",
+  "generated_at": "2026-08-02T09:35:50Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -140,44 +140,6 @@
       ]
     },
     {
-      "name": "theorem horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1497,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 23,
-      "real_attempts": 21,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 1,
-        "brute": 19,
-        "decomposition": 2
-      },
-      "sessions_touched": [
-        573,
-        576,
-        605,
-        670,
-        671,
-        680,
-        711
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 562,
@@ -204,6 +166,45 @@
         649,
         676,
         711
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1497,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 24,
+      "real_attempts": 22,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 1,
+        "brute": 19,
+        "decomposition": 3
+      },
+      "sessions_touched": [
+        573,
+        576,
+        605,
+        670,
+        671,
+        680,
+        711,
+        783
       ],
       "unmet": [
         "probes 0/3",
