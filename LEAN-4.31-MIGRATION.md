@@ -143,16 +143,33 @@ That is what `LogExp.lean`'s `add_posSemidef` site needed.
 This is the **only** file in PhysProof's import closure that is not green.
 It started at 5 errors; three are fixed.
 
-### `Schatten.lean:34` — `schattenNorm_hermitian_pow` (not yet attacked)
+### `Schatten.lean:34` — `schattenNorm_hermitian_pow` (**FIXED**)
 
-A chain of **five consecutive `convert`s**, several with `congr_arg _ _`
-metavariable arguments. `unfold HermitianMat.trace` fails because an earlier
-link in the chain left `?e'_2.convert_2` in the goal. Probing `using N` depths
-does not help. This wants the same medicine as `LogExp`'s `add_posSemidef`
-site: take the chain apart into explicit `have`s with written-out types, so no
-step depends on `convert` guessing a metavariable. Budget for it properly —
-it needs the surrounding `cfc` / `mat_cfc` definitions actually read, not
-pattern-matched.
+Was a chain of five consecutive `convert`s whose `congr_arg _` metavariables
+4.31 no longer resolves. Rewriting it as the actual argument took ~20 minutes
+once the definitions were read rather than pattern-matched:
+
+```lean
+unfold schattenNorm
+congr 1
+rw [← Matrix.IsHermitian.cfc_eq]
+have hmat : A.mat.conjTranspose * A.mat.conjTranspose.conjTranspose = (A ^ (2 : ℕ)).mat := by
+  rw [HermitianMat.mat_pow, sq]
+  rw [A.H, A.H]          -- two occurrences: the outer ᴴ and the one nested inside it
+rw [hmat, ← HermitianMat.mat_cfc, HermitianMat.cfc_sq_rpow_eq_cfc_rpow A hA p hp,
+  ← HermitianMat.trace_eq_re_trace]
+rfl                       -- `A ^ p` is definitionally `A.cfc (Real.rpow · p)`
+```
+
+The four facts it needed, all of which are `rfl` or one-liners once located:
+`Matrix.IsHermitian.cfc_eq : cfc f A = hA.cfc f` (Mathlib),
+`HermitianMat.mat_pow : (A ^ n).mat = A.mat ^ n`,
+`HermitianMat.mat_cfc : (A.cfc f).mat = cfc f A.mat`,
+`HermitianMat.trace_eq_re_trace : A.trace = RCLike.re A.mat.trace`.
+
+**Lesson:** the convert chain was never doing anything subtle — it was hiding a
+four-step rewrite behind metavariable guessing. Writing the steps out is shorter,
+faster to compile, and says what the proof means.
 
 ### `Schatten.lean:~212` — the `Finset.sum_comm` rewrite (half-fixed)
 

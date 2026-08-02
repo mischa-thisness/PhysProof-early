@@ -29,16 +29,22 @@ For a positive Hermitian matrix A, ||A||_p = (Tr(A^p))^(1/p).
 -/
 theorem schattenNorm_hermitian_pow {A : HermitianMat d ℂ} (hA : 0 ≤ A) {p : ℝ} (hp : 0 < p) :
     schattenNorm A.mat p = (A ^ p).trace ^ (1/p) := by
-  convert congr_arg (· ^ (1 / p)) _ using 1
-  convert congr_arg _ (A.cfc_sq_rpow_eq_cfc_rpow hA p hp) using 1
-  unfold HermitianMat.trace
-  convert rfl
-  convert (A ^ 2).mat_cfc (· ^ (p / 2))
-  ext
-  simp only [HermitianMat.conjTranspose_mat, HermitianMat.mat_pow]
-  convert rfl using 2
-  rw [sq]
-  exact Matrix.IsHermitian.cfc_eq _ _
+  -- NOTE (Lean v4.31.0 upgrade): this was a chain of five `convert`s whose
+  -- `congr_arg _` metavariables 4.31 no longer resolves. Written out directly:
+  --   schattenNorm A p  =  re (cfc (·^(p/2)) (Aᴴ * A)).trace ^ (1/p)   [definition]
+  --   Aᴴ * A            =  (A ^ 2).mat                                 [A Hermitian]
+  --   (A^2).cfc (·^(p/2)) = A.cfc (·^p) = A ^ p                        [cfc_sq_rpow_eq_cfc_rpow]
+  --   re (A^p).mat.trace  = (A^p).trace                                [trace_eq_re_trace]
+  unfold schattenNorm
+  congr 1
+  rw [← Matrix.IsHermitian.cfc_eq]
+  have hmat : A.mat.conjTranspose * A.mat.conjTranspose.conjTranspose = (A ^ (2 : ℕ)).mat := by
+    rw [HermitianMat.mat_pow, sq]
+    rw [A.H, A.H]
+  rw [hmat, ← HermitianMat.mat_cfc, HermitianMat.cfc_sq_rpow_eq_cfc_rpow A hA p hp,
+    ← HermitianMat.trace_eq_re_trace]
+  -- `A ^ p` is by definition `A.rpow p = A.cfc (Real.rpow · p)`.
+  rfl
 
 lemma schattenNorm_nonneg (A : Matrix d d ℂ) (p : ℝ) :
     0 ≤ schattenNorm A p := by
@@ -209,14 +215,19 @@ lemma HermitianMat.trace_young
   -- true by `rfl` (same instance, different path), so collapse the Iff first;
   -- otherwise the positional `rw` below lands on the instance equation.
   refine Iff.intro (fun _ => ?_) (fun _ => rfl)
-  -- TODO (Lean v4.31.0 upgrade): SECOND of two remaining errors in the fork.
-  -- With the Iff collapsed above, the goal here is the real statement
-  --   ⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖(Uᴴ * V) x i‖ ^ 2
-  -- and `Finset.sum_comm` cannot fire because the inner sum still sits under
-  -- a product. Inserting `simp only [Finset.mul_sum]` to distribute first
-  -- makes it WORSE (4 errors -- it breaks the `congr! 2` block below).
-  -- Next: try `conv` to target only the RHS, or drop `sum_comm` entirely and
-  -- match `inner_eq_doubly_stochastic_sum`'s ∑∑ form directly.
+  -- TODO (Lean v4.31.0 upgrade): the ONLY remaining error in the fork.
+  -- Goal here: ⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖C x i‖ ^ 2.
+  -- `Finset.sum_comm` cannot fire (inner sum sits under a product), but the
+  -- indices ALREADY line up with `inner_eq_doubly_stochastic_sum`'s
+  -- ∑ i ∑ j (λ i * μ j) * ‖C i j‖ ^ 2 -- so no commutation is wanted at all,
+  -- only distribution + reassociation. Ruled out, each giving 3 errors:
+  --   * `simp only [Finset.mul_sum, mul_assoc]`  (breaks the congr! block below)
+  --   * `rw [inner_eq_doubly_stochastic_sum A B]` (does not fire: the lemma
+  --     opens with `let C := …`, so `rw` cannot match it)
+  --   * deleting this line outright
+  -- The real fix is probably to replace this line AND the `congr! 2` block
+  -- below together, proving the doubly-stochastic identity directly, rather
+  -- than steering the old convert/congr scaffold.
   rw [ Finset.sum_comm ];
   congr! 2;
   · refine Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => ?_
