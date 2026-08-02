@@ -184,7 +184,7 @@ instance instContinuousOrderHomClass : ContinuousOrderHomClass (PMap dIn dOut �
     (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_continuous f := ContinuousMapClass.map_continuous f.toHPMap
   map_monotone f x y h := by
-    simpa using f.pos h
+    simpa using! f.pos h
 
 /-- Positive-presering maps also preserve positivity on, specifically, Hermitian matrices. -/
 @[simp]
@@ -227,7 +227,7 @@ instance instHContinuousOrderHomClass : ContinuousOrderHomClass (PTPMap dIn dOut
     (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_continuous f := ContinuousMapClass.map_continuous f.toPMap
   map_monotone f x y h := by
-    simpa using f.pos h
+    simpa using! f.pos h
 
 /-- PTP maps also preserve positivity on Hermitian matrices. -/
 @[simp]
@@ -355,7 +355,7 @@ instance instHContinuousOrderHomClass : ContinuousOrderHomClass (PUMap dIn dOut 
     (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_continuous f := ContinuousMapClass.map_continuous f.toPMap
   map_monotone f x y h := by
-    simpa using f.pos h
+    simpa using! f.pos h
 
 instance instOneHomClass : OneHomClass (PUMap dIn dOut ℂ)
     (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
@@ -395,7 +395,7 @@ instance instHContinuousOrderHomClass : ContinuousOrderHomClass (CPUMap dIn dOut
     (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where
   map_continuous f := ContinuousMapClass.map_continuous f.toPMap
   map_monotone f x y h := by
-    simpa using f.pos h
+    simpa using! f.pos h
 
 instance instOneHomClass : OneHomClass (CPUMap dIn dOut ℂ)
     (HermitianMat dIn ℂ) (HermitianMat dOut ℂ) where

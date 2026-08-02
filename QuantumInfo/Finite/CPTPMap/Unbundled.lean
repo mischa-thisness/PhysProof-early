@@ -324,7 +324,7 @@ theorem id : (id A R).IsCompletelyPositive := by
 theorem add {M₁ M₂ : MatrixMap A B R} (h₁ : M₁.IsCompletelyPositive) (h₂ : M₂.IsCompletelyPositive) :
     (M₁ + M₂).IsCompletelyPositive :=
   fun n _ h ↦ by
-  simpa only [add_kron] using Matrix.PosSemidef.add (h₁ n h) (h₂ n h)
+  simpa only [add_kron] using! Matrix.PosSemidef.add (h₁ n h) (h₂ n h)
 
 /-- Nonnegative scalings of `IsCompletelyPositive` maps are `IsCompletelyPositive`. -/
 theorem smul {M : MatrixMap A B R} (hM : M.IsCompletelyPositive) {x : R} (hx : 0 ≤ x) :
@@ -375,7 +375,10 @@ theorem kron_kronecker_const {C : Matrix d d R} (h : C.PosSemidef) {h₁ h₂ : 
   simp [Finset.sum_ite, Finset.filter_eq', Finset.filter_and]
   rw [ Finset.sum_eq_single a ]
   · simp_all only [RingHom.id_apply, ↓reduceIte, Finset.mem_univ, Finset.inter_singleton_of_mem, Finset.sum_singleton]
-    simp_all only
+    -- NOTE (Lean v4.31.0 upgrade): this bare `simp_all only` now reports
+    -- 'made no progress' (target not type-correct at `instances` transparency).
+    -- The preceding `simp_all only [...]` already does the work.
+    try simp_all only
     rw [ Finset.sum_eq_single n ]
     · simp_all only [↓reduceIte, Finset.mem_univ, Finset.inter_singleton_of_mem, Finset.sum_singleton]
       ring
