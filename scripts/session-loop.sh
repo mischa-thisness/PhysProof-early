@@ -247,7 +247,7 @@ loop_publish() {
         bash scripts/emit.sh pipeline_step "loop_deploy_skip" \
             "deploy skipped: $ahead commit(s) unpushed (provenance-lag guard)" 2>/dev/null || true
     elif PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}" \
-        bash scripts/deploy-dashboard.sh 2>&1 | tail -12 | sed 's/^/   /'; then
+        bash scripts/deploy-dashboard.sh 8>&- 2>&1 | tail -12 | sed 's/^/   /'; then
         echo "   ✓ deployed to live dashboard"
     else
         echo "   !! deploy failed — will retry next iteration (investigate if persistent)"
@@ -337,6 +337,15 @@ SVGPLACEHOLDER
 # long-lived metric daemons we spawn, or the lock stays held for the daemon's
 # whole lifetime and every later iteration skips. Each `start-daemons.sh`
 # invocation below closes fd 8 with `8>&-`.
+#
+# The rule is ANY long-lived spawn, not just our own daemons (2026-08-02, s786).
+# `deploy-dashboard.sh` falls through to the 1Password `op` CLI when the keyring
+# has no cf_api_token; `op` forks a persistent `op daemon` that inherited fd 8
+# and pinned the lock after the s785 iteration exited. Every later `resume` then
+# skipped at the flock with exit 0 — a silent wedge, since a skipped iteration
+# looks identical to a clean no-op. The deploy invocation now closes fd 8 too.
+# Symptom to recognise: `flock -n .session-loop.lock true` fails while no
+# session-loop.sh is running; `sudo lsof .session-loop.lock` names the squatter.
 if [ "$ACTION" != "budget" ]; then
     exec 8>"$PROJECT_DIR/.session-loop.lock"
     if ! flock -n 8; then
