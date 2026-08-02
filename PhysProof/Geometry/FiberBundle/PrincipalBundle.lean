@@ -3,7 +3,7 @@ id: principal_bundle
 label: Principal G-Bundles
 phase: 2
 difficulty: hard
-blocks: connection, associated_bundle
+blocks: connection, associated_bundle, local_triviality
 blockedBy: compact_simple
 milestone: true
 desc: Principal fiber bundles with structure group G and free transitive G-action on fibers

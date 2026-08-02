@@ -103,6 +103,7 @@ import PhysProof.Algebra.LieGroup.SU2Irreps
 -- Geometry: Manifolds & Fiber Bundles
 import PhysProof.Geometry.Riemannian.HodgeStar
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
+import PhysProof.Geometry.FiberBundle.LocalTriviality
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import PhysProof.Geometry.FiberBundle.ConnectionKernelAudit
