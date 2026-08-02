@@ -734,3 +734,64 @@ shortcut from the bonus tie: both representing PVMs give
 resolvent-algebra leg may collapse. NEXT ITERATION: recon both routes
 against the drawer (six-for-six says the statement first, the shortcut
 second), then dispatch.
+
+## 13. STAGE 4 CLOSED (s781) — `spectral_uniqueBW` proved, `spectral_theoremB` on the books
+
+Appended at close time, per the rot rule.
+
+**The s781 recon first DECLINED the shortcut** (statement-first, now
+seven-for-seven: the strong tie carries first-moment data only — exactly
+what both witnesses already share; it cannot separate measures) and then
+CHEAPENED the classical leg: the resolvent lower bound
+`‖(T−z)x‖² = ‖(T−Re z)x‖² + Im²z·‖x‖²` gives dense range at EVERY
+nonreal `z` via the annihilator argument (`ker(T−z̄) = 0` kills the
+orthogonal complement) — no surjectivity machinery, no `resolventAtI`
+dependency. Fourth agent shift, full ladder, NO fallback taken:
+
+- **A**: lower bound + dense range + `resolvent_agree` (`Continuous.ext_on`
+  over the dense range, R4c at both witnesses).
+- **B**: `tendsto_pvmSumB_self_integral` (DCT over piecewise-sampled step
+  functions) → equal genuine resolvent integrals against both diagonal
+  measures, at every nonreal `z`.
+- **C**: the in-house Poisson engine — `im_resolventSymbol` →
+  Poisson-kernel imaginary part → arctan FTC →
+  `intervalIntegral_integral_swap` Fubini → 5-case DCT limit →
+  **`Measure.ext_of_Icc`** (the C0 drawer recon found it at
+  Mathlib `BorelSpace/Order.lean:570` — it collapsed the entire σ-algebra
+  assembly). The feared boundary bookkeeping dissolved: symmetric shrink
+  `Ioo(a−1/(n+1), b+1/(n+1)) ↓ Icc a b` makes the MOVING endpoint atoms
+  vanish by summability of disjoint singleton masses. No countable-atom
+  set, no continuity-point selection.
+- **D**: with measure equality at ALL states, the band assembly is
+  diagonal-direct (`ext_of_diag_inner` per band — polarization never
+  needed) → `BorelPVM.ext` (written) → **the `spectral_uniqueBW` sorry
+  replaced, statement unchanged** → **`spectral_theoremB : ∃! E,
+  RepresentsBW T hsa E`** packaged in the same motion. Probe of record:
+  `BorelPVM.dirac 1 = spectralBorelPVMUnbounded idOp …` BY UNIQUENESS —
+  the s774 counterexample story closes on its positive twin.
+
+**Kernel closure of both: `{propext, Classical.choice, Quot.sound}`.**
+
+**Pricing test, Stage 4 (pre-registered §6: (i) 1,000–1,600 / (ii)
+550–900 / 1.5–2.5 sessions).** Actuals, counting the whole Stage-4 arc
+s774–s781: statement repair + existence + R0–R5 ≈ 3,400 R-road LOC +
+~560 (s774 statement layer) + ~215 (s775 §16) across 8 sessions — past
+BOTH columns again (×2+ the (i) ceiling), the fourth consecutive stage to
+do so, with the now-standard diagnosis: the priced argument was never the
+cost; the naming layers (liberations, engine rooms, spelling lemmas)
+were. Two pre-registered risk terms existed for this stage; the
+resolvent-algebra→C₀ sub-risk half-fired (the layer WAS missing — s776,
+the first surviving risk) and half-dissolved (SW never needed;
+`ext_of_Icc` + Poisson replaced it). The statement-recheck protocol went
+seven-for-seven across the stage and refuted/repaired/cheapened at every
+single application. **Delegation record**: four fresh-context worktree
+shifts, four PASSes, zero walls reaching the 3-attempt ladder, three
+agent improvements over the orchestrator's own routes (R1 dead-lemma
+drop, R2 hypothesis strengthening, R4 diagonal route) — route specs that
+carry purposes license safe deviation.
+
+**Remaining (Stage-5 endgame, small)**: the deletion-or-banner decision
+for the four superseded private axioms/wrappers is **prop-2026-08-02-004**
+(Mischa); audit §13 pins for the two new theorems landed s781; the
+consumer road (Stone bridge, `cpt_preserves_mass_gap`) is the next
+program after this bank closes.

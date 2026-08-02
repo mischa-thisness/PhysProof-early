@@ -41,6 +41,7 @@ shape the outer-bound port (R1) and the band-localization step (R4) consume.
 
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory Set Function
@@ -1736,6 +1737,205 @@ theorem offDiagIntegralB_id_proj_self (E : BorelPVM H) (w : H) {S : Set ℝ}
   push_cast
   ring
 
+/-! ## R5-support — sampled diagonal sums are genuine integrals (s781)
+
+The bridge the R5 agreement argument walks from operator language to
+measure language: on the diagonal `(x, x)` the sampled complex-measure
+sum `pvmSumB` is a Riemann–Stieltjes sum of the symbol against the
+scalar spectral measure `μ_x`, and for bounded uniformly continuous
+symbols it converges to the genuine Bochner integral `∫ f dμ_x`.
+Combined with R3b (`inner_integralBoundedB_eq_lim`) this identifies
+`⟪x, (∫ f dE) x⟫ = ∫ f dμ_x` — so agreement of two integrals at
+operator grade transfers to agreement of the two diagonal measures'
+integrals, which is what the R5 measure-uniqueness leg consumes. -/
+
+/-- **Diagonal collapse of the off-diagonal complex measure**:
+`μ_{x,x}(S) = μ_x(S)` — the transition amplitude of a state with itself
+is the Born-rule probability mass, real and nonnegative. Optional in R3;
+derived here because the R5 diagonal sampled sums run through it. -/
+theorem offDiagComplexMeasureB_self (E : BorelPVM H) (x : H) {S : Set ℝ}
+    (hS : MeasurableSet S) :
+    offDiagComplexMeasureB E x x S = ((scalarPVMMeasureB E x S).toReal : ℂ) := by
+  rw [offDiagComplexMeasureB_apply E x x hS, E.inner_proj_collapse x x hS,
+    scalarPVMMeasureB_apply E x S hS,
+    ENNReal.toReal_ofReal (mul_self_nonneg _)]
+  apply Complex.ext
+  · rw [Complex.ofReal_re]
+    have h := inner_self_eq_norm_mul_norm (𝕜 := ℂ) ((E.proj S hS).toClm x)
+    simpa using h
+  · rw [Complex.ofReal_im]
+    have h := inner_self_im (𝕜 := ℂ) ((E.proj S hS).toClm x)
+    simpa using h
+
+/-- **Extensionality for Borel PVMs**: two projection-valued measures with
+the same band projections are equal. The four law fields are propositions
+over the `proj` data, so the data field decides — the last plumbing brick
+of the R5 uniqueness chain (`spectral_uniqueBW` ends here). -/
+theorem ext {E₁ E₂ : BorelPVM H}
+    (h : ∀ (S : Set ℝ) (hS : MeasurableSet S), E₁.proj S hS = E₂.proj S hS) :
+    E₁ = E₂ := by
+  cases E₁
+  cases E₂
+  simp only [mk.injEq]
+  funext S hS
+  exact h S hS
+
+/-- The Bochner integral of a constant-value indicator against any measure,
+in mul form: `∫ χ_S·c dμ = μ(S)·c`. The `change` re-elaborates the ℝ-smul
+of `integral_indicator_const` at the default instance path (the two paths
+are definitionally but not syntactically equal — the s780
+`offDiagIntegralB_id_proj_self` instance-path lesson). -/
+private theorem integral_indicator_const_complex (μ : MeasureTheory.Measure ℝ)
+    (c : ℂ) {S : Set ℝ} (hS : MeasurableSet S) :
+    ∫ t, S.indicator (fun _ => c) t ∂μ = ((μ S).toReal : ℂ) * c := by
+  rw [MeasureTheory.integral_indicator_const c hS, MeasureTheory.measureReal_def]
+  change ((μ S).toReal : ℝ) • c = ((μ S).toReal : ℂ) * c
+  rw [RCLike.real_smul_eq_coe_mul]
+  -- +- the two coercions ℝ → ℂ differ only in the instance path
+  with_unfolding_all rfl
+
+/-- **The diagonal sampled sums converge to the genuine integral**
+(R5-support, s781): for a bounded uniformly continuous symbol,
+`pvmSumB E f n x x → ∫ f dμ_x`. The sampled sum is the integral of the
+piecewise-sampled step function `f(gridpoint of the cell containing t)`
+(zero outside the window `[−n, n)`); the step functions converge to `f`
+pointwise (uniform continuity + shrinking cells + eventual window
+membership) under the constant dominator `C` against the finite measure
+`μ_x`, and dominated convergence closes. Physically: refining the energy
+resolution of the Born-rule Riemann sum recovers the exact spectral
+expectation of the symbol. -/
+theorem tendsto_pvmSumB_self_integral (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    Filter.Tendsto (fun n => pvmSumB E f n x x) Filter.atTop
+      (nhds (∫ t, f t ∂(scalarPVMMeasureB E x))) := by
+  set μ := scalarPVMMeasureB E x with hμ_def
+  -- +- the piecewise-sampled step functions
+  set g : ℕ → ℝ → ℂ := fun n t =>
+    Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+      (Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n)).indicator
+        (fun _ => f (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)) t)
+    with hg_def
+  -- +- the sampled sum IS the integral of the step function
+  have hsum_eq : ∀ n, pvmSumB E f n x x = ∫ t, g n t ∂μ := by
+    intro n
+    simp only [hg_def]
+    rw [MeasureTheory.integral_finset_sum _ (fun k _ =>
+      (MeasureTheory.integrable_const _).indicator measurableSet_Ico)]
+    simp only [pvmSumB]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [integral_indicator_const_complex μ _ measurableSet_Ico,
+      offDiagComplexMeasureB_self E x measurableSet_Ico, ← hμ_def, mul_comm]
+  -- +- every cell sits inside the window
+  have hsub : ∀ n : ℕ, ∀ k ∈ Finset.range (2 * n * 2^n),
+      Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n)
+        ⊆ Ico (-(n : ℝ)) n := by
+    intro n k hk
+    rw [← dyadic_biUnion_eq_Ico n]
+    exact fun t' ht' => Set.mem_iUnion₂.mpr ⟨k, hk, ht'⟩
+  -- +- evaluation on the cell containing t
+  have heval : ∀ n : ℕ, ∀ j ∈ Finset.range (2 * n * 2^n),
+      ∀ t ∈ Ico (((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n),
+      g n t = f (((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) := by
+    intro n j hj t ht
+    simp only [hg_def]
+    rw [Finset.sum_eq_single j]
+    · rw [Set.indicator_of_mem ht]
+    · intro k _ hkj
+      rw [Set.indicator_of_notMem]
+      intro htk
+      exact Set.disjoint_left.mp
+        (ProjectionValuedMeasure.ico_dyadic_disjoint n _ _
+          (fun hcon => hkj (by exact_mod_cast add_left_cancel hcon))) htk ht
+    · intro hj'
+      exact absurd hj hj'
+  -- +- zero off the window
+  have hzero : ∀ n : ℕ, ∀ t : ℝ, t ∉ Ico (-(n : ℝ)) n → g n t = 0 := by
+    intro n t ht
+    simp only [hg_def]
+    apply Finset.sum_eq_zero
+    intro k hk
+    rw [Set.indicator_of_notMem]
+    exact fun htk => ht (hsub n k hk htk)
+  -- +- window membership yields a cell
+  have hcell : ∀ n : ℕ, ∀ t ∈ Ico (-(n : ℝ)) n,
+      ∃ j ∈ Finset.range (2 * n * 2^n),
+        t ∈ Ico (((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n) := by
+    intro n t ht
+    have hmem : t ∈ ⋃ k ∈ Finset.range (2 * n * 2^n),
+        Ico (((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n)
+          ((((-(n : ℤ) * (2 : ℤ)^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n) := by
+      rw [dyadic_biUnion_eq_Ico n]
+      exact ht
+    obtain ⟨j, hj, htj⟩ := Set.mem_iUnion₂.mp hmem
+    exact ⟨j, hj, htj⟩
+  -- +- uniform bound
+  have hbound : ∀ n : ℕ, ∀ t : ℝ, ‖g n t‖ ≤ C := by
+    intro n t
+    by_cases htw : t ∈ Ico (-(n : ℝ)) n
+    · obtain ⟨j, hj, htj⟩ := hcell n t htw
+      rw [heval n j hj t htj]
+      exact hf _
+    · rw [hzero n t htw, norm_zero]
+      exact hC
+  -- +- pointwise convergence
+  have hlim : ∀ t : ℝ, Filter.Tendsto (fun n => g n t) Filter.atTop
+      (nhds (f t)) := by
+    intro t
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    obtain ⟨δ, hδ0, hδ⟩ := Metric.uniformContinuous_iff.mp huc ε hε
+    obtain ⟨N₁, hN₁⟩ : ∃ N₁ : ℕ, (1 : ℝ) / 2^N₁ < δ := by
+      obtain ⟨N₁, hN₁⟩ := exists_pow_lt_of_lt_one hδ0
+        (by norm_num : (1 : ℝ) / 2 < 1)
+      exact ⟨N₁, by rwa [div_pow, one_pow] at hN₁⟩
+    obtain ⟨N₂, hN₂⟩ := exists_nat_gt |t|
+    refine ⟨max N₁ N₂, fun n hn => ?_⟩
+    have hN₁n : N₁ ≤ n := le_trans (le_max_left _ _) hn
+    have hN₂n : N₂ ≤ n := le_trans (le_max_right _ _) hn
+    have htw : t ∈ Ico (-(n : ℝ)) n := by
+      have habs : |t| < (n : ℝ) :=
+        lt_of_lt_of_le hN₂ (by exact_mod_cast hN₂n)
+      obtain ⟨h1, h2⟩ := abs_lt.mp habs
+      exact ⟨h1.le, h2⟩
+    obtain ⟨j, hj, htj⟩ := hcell n t htw
+    rw [heval n j hj t htj]
+    apply hδ
+    obtain ⟨ht1, ht2⟩ := htj
+    have h2n : (0 : ℝ) < (2 : ℝ)^n := by positivity
+    have hup : t < ((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n
+        + 1 / 2^n := by
+      rw [add_div] at ht2
+      exact ht2
+    have hd : dist (((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) t
+        < 1 / 2^n := by
+      rw [Real.dist_eq]
+      rw [abs_lt]
+      constructor <;> [linarith; linarith [(by positivity : (0:ℝ) < 1 / 2^n)]]
+    have hmono : (1 : ℝ) / 2^n ≤ 1 / 2^N₁ :=
+      one_div_le_one_div_of_le (by positivity)
+        (pow_le_pow_right₀ one_le_two hN₁n)
+    calc dist (((-(n : ℤ) * (2 : ℤ)^n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n) t
+        < 1 / 2^n := hd
+      _ ≤ 1 / 2^N₁ := hmono
+      _ < δ := hN₁
+  -- +- dominated convergence
+  have hdct := MeasureTheory.tendsto_integral_of_dominated_convergence
+    (F := g) (f := f) (μ := μ) (bound := fun _ => C)
+    (fun n => by
+      apply Measurable.aestronglyMeasurable
+      apply Finset.measurable_sum
+      intro k _
+      exact measurable_const.indicator measurableSet_Ico)
+    (MeasureTheory.integrable_const C)
+    (fun n => Filter.Eventually.of_forall (hbound n))
+    (Filter.Eventually.of_forall hlim)
+  exact hdct.congr (fun n => (hsum_eq n).symm)
+
 end BorelPVM
 
 /-! ## Inline probes (CLAUDE.md core principle 6) -/
@@ -1837,6 +2037,27 @@ example (E : BorelPVM H) (v : H) (n : ℕ) :
         ((BorelPVM.stepApprox E (fun t => (t : ℂ)) n) v)
       = (BorelPVM.stepApprox E (fun t => (t : ℂ) * (t : ℂ)) n) v :=
   BorelPVM.stepApprox_mul_apply E _ _ n v
+
+-- R5-support: Borel PVMs are determined by their band projections.
+example (E₁ E₂ : BorelPVM H)
+    (h : ∀ (S : Set ℝ) (hS : MeasurableSet S), E₁.proj S hS = E₂.proj S hS) :
+    E₁ = E₂ :=
+  BorelPVM.ext h
+
+-- R5-support: the diagonal complex measure is the scalar measure.
+example (E : BorelPVM H) (x : H) :
+    BorelPVM.offDiagComplexMeasureB E x x univ
+      = ((BorelPVM.scalarPVMMeasureB E x univ).toReal : ℂ) :=
+  BorelPVM.offDiagComplexMeasureB_self E x MeasurableSet.univ
+
+-- R5-support: for the constant-one symbol the sampled diagonal sums
+-- converge to the total mass ∫ 1 dμ_x.
+example (E : BorelPVM H) (x : H) :
+    Filter.Tendsto (fun n => BorelPVM.pvmSumB E (fun _ => (1 : ℂ)) n x x)
+      Filter.atTop
+      (nhds (∫ _, (1 : ℂ) ∂(BorelPVM.scalarPVMMeasureB E x))) :=
+  BorelPVM.tendsto_pvmSumB_self_integral E _ 1 zero_le_one
+    (fun _ => norm_one.le) uniformContinuous_const x
 
 end Probes
 

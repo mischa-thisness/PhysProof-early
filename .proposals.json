@@ -756,6 +756,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-02-004",
+      "created_at": "2026-08-02T08:56:38Z",
+      "expires_at": "2026-09-01T08:56:38Z",
+      "session": 781,
+      "level": 2,
+      "title": "Stage-5 endgame: deprecate-and-delete spectral_theorem_axiom + spectral_theorem (+ spectralPVM_exists_axiom pair) \u2014 superseded by the proved spectral_theoremB",
+      "rationale": "The bank's Stage-5 endgame (META/spectral-general-case-program-2026-07-23.md \u00a74-\u00a75, \u00a70: deletion = level-2 proposal for Mischa) is now actionable: spectral_theoremB (\u2203! E, RepresentsBW T hsa E) is PROVED on the pure kernel set (s781, SpectralUniqueness.lean), the honest successor of the private spectral_theorem_axiom whose all-sets statement the s733 recon showed unprovable-in-ZFC (false under CH at continuous-spectrum instances; Banach-Kuratowski/Ulam). Zero-live-consumer status was verified at s738-739 recon (spectral_theorem/borelFunctionalCalculus term-mode consumers = 0) and should be re-verified at execution per bank \u00a78 step 3. Proposed action: delete the private spectral_theorem_axiom + its choose-wrapper spectral_theorem (SpectralTheorem.lean:2629 region) and the private spectralPVM_exists_axiom + bounded_spectral_theorem (PVMBridge.lean:422/:468 \u2014 superseded by boundedBorelPVM_tie s746) after a fresh consumer grep; retain the \u00a70 independence finding in the docstring graveyard (a tombstone comment at each site, per the axiom-discharge protocol) and the audit presence pins flip from assert-uses to absence. Alternative if preferred: deprecation banner only, deletion deferred. All four are PRIVATE; blast radius is the defining files + audit pins. Mischa decides deletion vs banner per AUTONOMY (Level 4 protects substantial deletions; this proposal supplies the justification trail).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

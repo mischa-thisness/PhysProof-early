@@ -1,0 +1,81 @@
+╔══════════════════════════════════════════════════════════════╗
+║  SESSION LOOP — iteration 9 (warm restart)                ║
+╚══════════════════════════════════════════════════════════════╝
+-> Journal exists: JOURNAL/session-780.md
++==========================================+
+|   Session End — Full Pipeline            |
++==========================================+
+-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)...
+  Learning loop:
+    Backfilled 82 sorrys from 147 journals (78 new attempts, 20 strategy fills, 7 legacy migrated)
+    Reclassify: no blockers resolved
+  No metadata updates needed.
+    Strategy index: 4143 patterns, 322 successes, 220 failures
+  Innovation intelligence:
+    Triage: updated .triage-report.json
+    Sketches: updated .sketch-db.json
+    Priority: updated .priority-ranking.json
+      Axiom debt: 163 axioms, (L2=53 L3=28 L4=81 L5=1), 10 unused
+  Empirical alignment:
+    Effort: updated .effort-summary.json
+    Stratification: updated .axiom-stratification.json
+    Conditional-form: updated .conditional-form-report.json
+    Axiom matrix: updated .axiom-dependency-matrix.json
+    Benchmark: updated data/experiment-benchmark.json
+    Pillars: refreshed .pillar-progress.json
+    Literature: refreshed .literature-index.json
+  Honesty audit (session 247):
+    Axiom-discharge: updated .axiom-discharge-report.json
+    Exfalso-vacuous: updated .exfalso-vacuous-report.json
+    Unused-hypothesis: updated .unused-hypothesis-report.json
+    Proof-kind: done (headline) = 683; genuine = 590; specified = 20; axiom_discharged = 73; vacuous = 1; stale = 134
+    Honesty self-test: detectors pass
+    Witness-depth: Witness-depth pairs: 67 (axiom-shim=28, no-conditional=14, smuggle-only=8, specification=12, type-equivalent=5); orphan-specified: 2
+    Trust-weighted: raw_done=683  trust_weighted=628.55  ratio=0.920
+  Intelligence loop:
+      Auto-calibration: 0 changes needed.
+      Analytics: 714 log-sessions / 50 compliance-sessions, 1365 proofs in window, avg 1.91/session, compliance-trend stable
+  Sorry: 9 open, 683 done (+0 this session), 8 ready
+  References: Scanned 357 files, found 1175 references in 250 files, 313 narratives, 355 plain-language glosses
+250 files, 1175 entries
+  Truth audit:
+    Statement validation: 0 suspicious, 0 likely-bug
+    Build queue: In-house build queue (a.k.a. Mathlib-gap categories): 5 items, 14 file mentions,
+    Glossary semantic: 1 drift finding(s)
+    Doc freshness: clean
+    Glossary coverage: links clean
+  Vacuous: 0 (first baseline)
+  Signatures: stable
+  Contagion: (skipped — no .lean changes)
+  Structure fields: 0 True placeholders
+  Instance sorrys: (skipped — no .lean changes)
+  Tautologies: 0 (0 false-done)
+  Nolint: no new suppressions
+
+  !! EFFORT AUDIT FAILED — targets touched without logged attempts
+
+     Effort audit — session 780
+       Targets touched in .sorry-db: 2
+         logged: 1
+         NOT logged: 1
+     
+       [FAIL] 1 target(s) touched but have NO session-780 attempt logged:
+         - theorem ib_resolvent_left_inverse
+             file: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1433
+             1 activity event(s): proved
+             log an attempt:
+               python3 scripts/attempt-log.py ib_resolvent_left_inverse --session 780 \
+                   --strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'
+     
+       See docs/EFFORT-PROTOCOL.md for strategy prefixes + post-mortem format.
+       Override with EFFORT_AUDIT_SKIP=1 (logs a dashboard event; use sparingly).
+
+     To fix: log the missing attempts via scripts/attempt-log.py (see above)
+     To override (use sparingly): EFFORT_AUDIT_SKIP=1 make end MSG="s780: R3+R4 COMPLETE incl. the stretch — pvmSumB matrix elements + resolvent_left_inverse_of_representsBW (the last genuinely new step) + bonus strong tie for arbitrary representing PVMs, 1061 LOC pure kernel, third worktree shift; R5 agreement is the single remaining brick to spectral_uniqueBW; two paved routes (classical resolvent-algebra vs the strong-tie shortcut), recon statement-first next"
+     Full protocol: docs/EFFORT-PROTOCOL.md
+
+
+  !! LOOP STOPPED — end-session.sh --warm exited non-zero (fail-closed).
+     The session did NOT close cleanly; nothing was published.
+     Investigate (core integrity step / commit failure), then re-run:
+     bash scripts/session-loop.sh resume "s780: R3+R4 COMPLETE incl. the stretch — pvmSumB matrix elements + resolvent_left_inverse_of_representsBW (the last genuinely new step) + bonus strong tie for arbitrary representing PVMs, 1061 LOC pure kernel, third worktree shift; R5 agreement is the single remaining brick to spectral_uniqueBW; two paved routes (classical resolvent-algebra vs the strong-tie shortcut), recon statement-first next"

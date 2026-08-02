@@ -551,6 +551,31 @@ assert_not_axiom PhysProof.BoundedTransformLift.spectral_existsBW uses
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
+/-! **s781 — Stage 4 CLOSED.** `spectral_uniqueBW` proved (full R-road ladder:
+resolvent lower bound → dense range at every nonreal `z` → resolvent
+agreement → DCT sampled-sum bridge → in-house Poisson measure-uniqueness
+(`Measure.ext_of_Icc` the Mathlib key) → diagonal-direct band assembly →
+`BorelPVM.ext`) and `spectral_theoremB : ∃! E, RepresentsBW T hsa E` — the
+honest successor of the private `spectral_theorem_axiom` — landed in the
+same motion. Pins below per the Group-3 land-with-the-proof idiom. The
+Stage-5 deletion proposal is prop-2026-08-02-004. -/
+
+assert_no_sorry PhysProof.BoundedTransformLift.spectral_uniqueBW
+assert_no_sorry PhysProof.BoundedTransformLift.spectral_theoremB
+
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB
+  uses "spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.BoundedTransformLift.spectral_theoremB uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB
+  uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_uniqueBW
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_uniqueBW
+  uses "spectralPVM_exists_axiom"
+
 assert_no_sorry PhysProof.BoundedTransformLift.representsB_not_unique
 assert_no_sorry PhysProof.BoundedTransformLift.representsB_negPushforward
 assert_no_sorry PhysProof.BoundedTransformLift.representsBW_dirac_one_idOp

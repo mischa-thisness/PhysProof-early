@@ -5,7 +5,7 @@ phase: 1
 difficulty: very-hard
 blocks:
 blockedBy: borel_pvm
-desc: Stage 4 of the spectral general-case program. Opens with a kernel-checked statement finding — uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, and — since s775 — proves EXISTENCE at the repaired grade (spectral_existsBW, via the §16 first-moment chain, pure kernel set). Uniqueness (spectral_uniqueBW, bank route (ii)) is the remaining typed sorry.
+desc: Stages 4-5 of the spectral general-case program, COMPLETE since s781. Opens with a kernel-checked statement finding — uniqueness FAILS at the landed scalar grade (RepresentsB): the Dirac Borel PVMs at +1 and -1 both represent the identity operator, and the negation pushforward doubles every asymmetric witness. Defines the repaired weak-operator grade RepresentsBW (scalar clauses + first-moment tie on the domain), proves it kills the mirror witness, proves EXISTENCE at the repaired grade (spectral_existsBW, s775, via the §16 first-moment chain), proves UNIQUENESS (spectral_uniqueBW, s781: resolvent agreement on the dense range of T-z, sampled-sum matrix elements, Poisson/Stieltjes inversion of the diagonal measures, per-band projection extensionality), and packages the exists-unique front theorem spectral_theoremB — the honest successor of the legacy spectral_theorem_axiom.
 relevance: The bank (META/spectral-general-case-program-2026-07-23.md) priced Stage 4 against full Option C, whose first-moment clause s772 deliberately withheld from RepresentsB as unproved. This file is the s742 pattern applied at stage scale — fix the statement before the code: the exists-unique front theorem is FALSE over RepresentsB and lives one grade up. Route (ii) for spectral_uniqueBW is pre-registered in the bank; the existence brick reduces by polarization to the diagonal first moment of the constructed lift.
 ref: META/spectral-general-case-program-2026-07-23.md, BoundedTransformLift.lean
 integrity: 100
@@ -40,12 +40,18 @@ the domain (with `y` free in `H` the four polarization integrals can silently
 degenerate to Bochner-junk `0` off the domain, making the clause false at the
 intended witness — a second statement near-miss caught at design time).
 `RepresentsBW` = `RepresentsB` + that clause. This file proves the repaired
-grade actually discriminates — the mirror Dirac witness FAILS it — and states
-the honest Stage-4/5 targets over it as typed sorrys: existence (the
+grade actually discriminates — the mirror Dirac witness FAILS it — and then
+closes both Stage-4/5 targets over it: existence (s775, the
 polarization-reduced diagonal first moment of the constructed lift) and
-uniqueness (the bank's route (ii): resolvent left-inverse at BorelPVM grade →
-resolvent-algebra agreement → C₀ density → bounded-continuous agreement → D3
-port → polarization → projection extensionality).
+uniqueness (s781, the R-road: A1 vertical split → A2 dense range of `T − z`
+via the adjoint domain → A3 resolvent agreement over the R4c left inverse →
+B sampled-sum matrix elements → C Poisson/Stieltjes inversion of the
+diagonal measures → per-band projection extensionality → `BorelPVM.ext`).
+The C₀/Stone–Weierstrass leg of the banked route (ii) was replaced by the
+route-(i) Stieltjes-inversion engine at the measure level after the C0
+recon found no Mathlib shortcut; everything else is route (ii) as
+pre-registered. `spectral_theoremB` packages `∃!` — Stage 5's front
+theorem, the honest successor of the legacy `spectral_theorem_axiom`.
 -/
 
 /- REFERENCES
@@ -64,6 +70,11 @@ port → polarization → projection extensionality).
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory Set
@@ -344,13 +355,13 @@ theorem not_representsBW_dirac_neg_idOp [Nontrivial H] :
   have hinner : @inner ℂ H _ x₀ x₀ = 0 := by linear_combination h / 2
   exact hx₀ (inner_self_eq_zero.mp hinner)
 
-/-! ## Stage 4, part 3 — existence closed at the repaired grade; uniqueness open
+/-! ## Stage 4, part 3 — existence closed at the repaired grade (s775)
 
 Both targets are stated over `RepresentsBW` — the grade at which the
 exists-unique front theorem is the true classical statement (Reed & Simon
 Thm VIII.6, Schmüdgen Thm 5.8). Existence closed in s775 via the §16
-first-moment chain of `BoundedTransformLift.lean`; uniqueness remains the
-genuinely open Stage-4 leg. -/
+first-moment chain of `BoundedTransformLift.lean`; uniqueness closed in
+s781 via the R-road (parts 4–6 below). -/
 
 /-- **The constructed lift represents at weak-operator grade** (s775).
 
@@ -987,31 +998,760 @@ theorem resolvent_left_inverse_of_representsBW (T : UnboundedOperator H)
       (T.toFun x - z • (↑x : H)))
     hkey
 
-/-- **UNCONDITIONAL weak-operator-grade uniqueness — OPEN. The genuine
-Stage-4 leg.**
+/-! ## Stage 4, part 5 — R5: the agreement argument (s781)
 
-Route (ii), pre-registered in the program bank: resolvent left-inverse at
-BorelPVM grade (D4 re-plumb, dodging the legacy transitive sorry through
-`integralBounded_indicatorBdd_tendsto`) → resolvent-algebra agreement →
-Stone–Weierstrass / C₀ density → bounded-continuous agreement → the D3
-`scalarMeasure_eq_of_bounded_integrals_agree` port → polarization →
-`OrthogonalProjection.ext_of_diag_inner`. The first-moment clause supplies
-the measure-level tie `dμ_{Tx,v} = λ · dμ_{x,v}` on bands (via clause (1),
-which puts `E(S)v` in the domain for bounded `S`), which is what the
-resolvent leg consumes.
+Route (ii)'s closing chain. Step A: the A1 vertical-component split
+`‖(T−z)x‖² = ‖(T−Re z)x‖² + Im²z·‖x‖²` (cross term killed by symmetry),
+its lower-bound corollary A1′, the dense-range theorem A2 for `T − z`
+off the real axis (orthogonal-complement + adjoint-domain + A1′ at `z̄`),
+and the resolvent-agreement theorem A3: two weak-operator-grade
+representing PVMs have the same resolvent at every non-real `z`,
+because both resolvents are left inverses of `T − z` (R4c) on a dense
+range (A2). -/
+
+omit [CompleteSpace H] in
+/-- The ℂ-valued self-inner-product is the coerced squared norm. Complex
+twin of `inner_self_eq_norm_mul_norm`, stated with the `Complex.ofReal`
+coercion the polarization plumbing in this file uses. -/
+private theorem inner_self_complex (v : H) :
+    @inner ℂ H _ v v = ((‖v‖ ^ 2 : ℝ) : ℂ) := by
+  apply Complex.ext
+  · rw [Complex.ofReal_re, pow_two]
+    exact inner_self_eq_norm_mul_norm (𝕜 := ℂ) v
+  · rw [Complex.ofReal_im]
+    exact inner_self_im (𝕜 := ℂ) v
+
+/-- **A1 — the vertical-component split**: for self-adjoint `T` and any
+`z : ℂ`, `‖(T − z)x‖² = ‖(T − Re z)x‖² + (Im z)²·‖x‖²` on the domain.
+Expanding `‖u − (Im z·i)·x‖²`, the cross term is
+`2·Re[(Im z·i)·⟪u, x⟫]` with `u = (T − Re z)x`; symmetry of `T` makes
+`⟪Tx, x⟫` — hence `⟪u, x⟫` — real, and multiplying a real by `i` has no
+real part. Physically: the defect of a self-adjoint operator against a
+non-real spectral parameter splits orthogonally into a horizontal
+(real-shift) and a vertical (imaginary) component — the vertical one
+can never be cancelled. -/
+theorem norm_sub_smul_sq (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (z : ℂ) (x : T.domain) :
+    ‖T.toFun x - z • (↑x : H)‖ ^ 2
+      = ‖T.toFun x - (z.re : ℂ) • (↑x : H)‖ ^ 2
+        + z.im ^ 2 * ‖(↑x : H)‖ ^ 2 := by
+  have hsplit : T.toFun x - z • (↑x : H)
+      = (T.toFun x - (z.re : ℂ) • (↑x : H))
+        - ((z.im : ℂ) * Complex.I) • (↑x : H) := by
+    rw [show z • (↑x : H) = (z.re : ℂ) • (↑x : H)
+        + ((z.im : ℂ) * Complex.I) • (↑x : H) from by
+      rw [← add_smul, Complex.re_add_im]]
+    abel
+  -- +- the diagonal form ⟪(T − Re z)x, x⟫ is real, by symmetry
+  have hreal : ∃ r : ℝ,
+      @inner ℂ H _ (T.toFun x - (z.re : ℂ) • (↑x : H)) (↑x : H)
+        = (r : ℂ) := by
+    have hsym : @inner ℂ H _ (T.toFun x) (↑x : H)
+        = @inner ℂ H _ (↑x : H) (T.toFun x) := hsa.isSymmetric x x
+    have hconj : (starRingEnd ℂ) (@inner ℂ H _ (T.toFun x) (↑x : H))
+        = @inner ℂ H _ (T.toFun x) (↑x : H) := by
+      rw [inner_conj_symm]
+      exact hsym.symm
+    have hre := Complex.conj_eq_iff_re.mp hconj
+    refine ⟨(@inner ℂ H _ (T.toFun x) (↑x : H)).re
+      - z.re * ‖(↑x : H)‖ ^ 2, ?_⟩
+    rw [inner_sub_left, inner_smul_left, Complex.conj_ofReal,
+      inner_self_complex]
+    conv_lhs => rw [← hre]
+    push_cast
+    ring
+  obtain ⟨r, hr⟩ := hreal
+  rw [hsplit, norm_sub_sq (𝕜 := ℂ), inner_smul_right, hr]
+  have hcross : RCLike.re (((z.im : ℂ) * Complex.I) * (r : ℂ)) = 0 := by
+    simp
+  rw [hcross, mul_zero, sub_zero]
+  have hnormw : ‖((z.im : ℂ) * Complex.I) • (↑x : H)‖ ^ 2
+      = z.im ^ 2 * ‖(↑x : H)‖ ^ 2 := by
+    rw [norm_smul, mul_pow, norm_mul, Complex.norm_I, mul_one,
+      Complex.norm_real, Real.norm_eq_abs, sq_abs]
+  rw [hnormw]
+
+/-- **A1′ — the resolvent-defect lower bound**: `|Im z|·‖x‖ ≤ ‖(T − z)x‖`
+on the domain of a self-adjoint operator — the vertical component of the
+A1 split alone. Both the injectivity of `T − z` and (through the adjoint
+at `z̄`) the dense-range leg A2 consume exactly this estimate. -/
+theorem abs_im_mul_norm_le_norm_sub_smul (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (z : ℂ) (x : T.domain) :
+    |z.im| * ‖(↑x : H)‖ ≤ ‖T.toFun x - z • (↑x : H)‖ := by
+  have h := norm_sub_smul_sq T hsa z x
+  have h1 : (|z.im| * ‖(↑x : H)‖) ^ 2
+      ≤ ‖T.toFun x - z • (↑x : H)‖ ^ 2 := by
+    rw [h, mul_pow, sq_abs]
+    nlinarith [sq_nonneg ‖T.toFun x - (z.re : ℂ) • (↑x : H)‖]
+  nlinarith [mul_nonneg (abs_nonneg z.im) (norm_nonneg (↑x : H)),
+    norm_nonneg (T.toFun x - z • (↑x : H))]
+
+/-- **A2 — dense range of `T − z` off the real axis**: for self-adjoint
+`T` and `Im z ≠ 0`, `{Tx − z·x : x ∈ D(T)}` is dense in `H`.
+
+Orthogonal-complement argument: a vector `w` annihilating the range
+satisfies `⟪w, Tx⟫ = ⟪z̄·w, x⟫` for all `x ∈ D(T)` — which is literally
+the defining property of membership in `D(T*)` with Riesz witness
+`z̄·w`; self-adjointness (domain equality + value agreement, with the
+witness pinned by density) turns `w` into a domain element with
+`Tw = z̄·w`, and the A1′ lower bound at `z̄` (imaginary part `−Im z ≠ 0`)
+collapses `w = 0`. Physically: a self-adjoint Hamiltonian admits no
+approximate eigenstate at a non-real energy, so driving the system at a
+complex frequency reaches every target state to arbitrary precision. -/
+theorem dense_range_sub_smul (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (z : ℂ) (hz : z.im ≠ 0) :
+    Dense (Set.range (fun x : T.domain => T.toFun x - z • (↑x : H))) := by
+  set L : T.domain →ₗ[ℂ] H := T.toFun - z • T.domain.subtype with hL_def
+  have hLapply : ∀ x : T.domain, L x = T.toFun x - z • (↑x : H) := by
+    intro x
+    simp [hL_def, LinearMap.sub_apply, LinearMap.smul_apply,
+      Submodule.subtype_apply]
+  have hrange_eq : ((LinearMap.range L : Submodule ℂ H) : Set H)
+      = Set.range (fun x : T.domain => T.toFun x - z • (↑x : H)) := by
+    ext w
+    simp only [SetLike.mem_coe, LinearMap.mem_range, Set.mem_range]
+    constructor
+    · rintro ⟨x, hx⟩
+      exact ⟨x, by rw [← hLapply x]; exact hx⟩
+    · rintro ⟨x, hx⟩
+      exact ⟨x, by rw [hLapply x]; exact hx⟩
+  rw [← hrange_eq, Submodule.dense_iff_topologicalClosure_eq_top,
+    ← Submodule.orthogonal_orthogonal_eq_closure]
+  have horth : (LinearMap.range L)ᗮ = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro w hw
+    rw [Submodule.mem_orthogonal] at hw
+    -- +- annihilating the range = the adjoint-domain shape at witness z̄·w
+    have hw' : ∀ x : T.domain, @inner ℂ H _ w (T.toFun x)
+        = @inner ℂ H _ ((starRingEnd ℂ) z • w) (↑x : H) := by
+      intro x
+      have h0 : @inner ℂ H _ (T.toFun x - z • (↑x : H)) w = 0 := by
+        have hLx := hw (L x) (LinearMap.mem_range_self L x)
+        rwa [hLapply x] at hLx
+      have h1 : @inner ℂ H _ w (T.toFun x - z • (↑x : H)) = 0 := by
+        have hc := congrArg (starRingEnd ℂ) h0
+        rwa [inner_conj_symm, map_zero] at hc
+      rw [inner_sub_right, sub_eq_zero] at h1
+      rw [h1, inner_smul_right, inner_smul_left, Complex.conj_conj]
+    have hmem : w ∈ T.adjointDomain := ⟨(starRingEnd ℂ) z • w, hw'⟩
+    have hw_dom : w ∈ (T.domain : Set H) := by
+      rw [hsa.1]
+      exact hmem
+    -- +- the Riesz witness is pinned by density, so Tw = z̄·w
+    have hval := hsa.2 ⟨w, hw_dom⟩ hmem
+    have hchoose : (⟨w, hmem⟩ : T.adjointDomain).property.choose
+        = (starRingEnd ℂ) z • w := by
+      apply T.domain_dense.eq_of_inner_left ℂ
+      intro v hv
+      rw [← (⟨w, hmem⟩ : T.adjointDomain).property.choose_spec ⟨v, hv⟩,
+        hw' ⟨v, hv⟩]
+    have hTw : T.toFun ⟨w, hw_dom⟩ = (starRingEnd ℂ) z • w :=
+      hval.symm.trans hchoose
+    -- +- A1′ at z̄ collapses w
+    have hzero : T.toFun ⟨w, hw_dom⟩
+        - (starRingEnd ℂ) z • ((⟨w, hw_dom⟩ : T.domain) : H) = 0 := by
+      rw [show ((⟨w, hw_dom⟩ : T.domain) : H) = w from rfl, hTw, sub_self]
+    have hlow := abs_im_mul_norm_le_norm_sub_smul T hsa ((starRingEnd ℂ) z)
+      ⟨w, hw_dom⟩
+    rw [hzero, norm_zero, Complex.conj_im, abs_neg] at hlow
+    have hnorm : ‖w‖ = 0 := by
+      have habs : 0 < |z.im| := abs_pos.mpr hz
+      have hle : |z.im| * ‖w‖ ≤ 0 := hlow
+      nlinarith [norm_nonneg w]
+    exact norm_eq_zero.mp hnorm
+  rw [horth, Submodule.bot_orthogonal_eq_top]
+
+/-- **A3 — resolvent agreement**: two Borel PVMs representing `T` at
+weak-operator grade have the SAME resolvent operator at every non-real
+`z` — `∫ (t−z)⁻¹ dE₁ = ∫ (t−z)⁻¹ dE₂` as continuous linear maps. Both
+are left inverses of `T − z` on the domain (R4c), so they agree on
+`range (T − z)`; that range is dense (A2), and continuous maps agreeing
+on a dense set agree everywhere. This is the operator-level half of the
+agreement argument; B2 pushes it down to the diagonal spectral
+measures. -/
+theorem resolvent_agree (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : BorelPVM H)
+    (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂)
+    (z : ℂ) (hz : z.im ≠ 0)
+    (hC : (0 : ℝ) ≤ 1 / |z.im|)
+    (hf : ∀ t : ℝ, ‖((t : ℂ) - z)⁻¹‖ ≤ 1 / |z.im|)
+    (huc : UniformContinuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)) :
+    BorelPVM.integralBoundedB E₁ (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+        (1 / |z.im|) hC hf huc
+      = BorelPVM.integralBoundedB E₂ (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+        (1 / |z.im|) hC hf huc := by
+  have hdense := dense_range_sub_smul T hsa z hz
+  have hfun : ⇑(BorelPVM.integralBoundedB E₁ (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+        (1 / |z.im|) hC hf huc)
+      = ⇑(BorelPVM.integralBoundedB E₂ (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+        (1 / |z.im|) hC hf huc) := by
+    refine Continuous.ext_on hdense (ContinuousLinearMap.continuous _)
+      (ContinuousLinearMap.continuous _) ?_
+    rintro v ⟨x, rfl⟩
+    rw [resolvent_left_inverse_of_representsBW T hsa E₁ h₁ z hz hC hf huc x,
+      resolvent_left_inverse_of_representsBW T hsa E₂ h₂ z hz hC hf huc x]
+  exact ContinuousLinearMap.ext (fun w => congrFun hfun w)
+
+/-- **B2 — the diagonal resolvent integrals agree**: for two Borel PVMs
+representing `T` at weak-operator grade, every state `x`, and every
+non-real `z`, `∫ (t−z)⁻¹ dμ¹_x = ∫ (t−z)⁻¹ dμ²_x` — the operator-level
+agreement (A3), read through the matrix-element bridge. The chain: the
+sampled sums `pvmSumB` at `(x, x)` converge BOTH to the matrix element
+`⟪x, R_E(z)x⟫` (R3b) and to the genuine integral `∫ (t−z)⁻¹ dμ_x`
+(R5-support B1), so the two are equal; A3 makes the matrix elements
+agree across the two PVMs. This is the step where uniqueness leaves
+operator theory and becomes a statement about measures on ℝ. -/
+theorem integral_resolvent_eq_of_representsBW (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E₁ E₂ : BorelPVM H)
+    (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂)
+    (z : ℂ) (hz : z.im ≠ 0) (x : H) :
+    ∫ t, ((t : ℂ) - z)⁻¹ ∂(BorelPVM.scalarPVMMeasureB E₁ x)
+      = ∫ t, ((t : ℂ) - z)⁻¹ ∂(BorelPVM.scalarPVMMeasureB E₂ x) := by
+  have hC : (0 : ℝ) ≤ 1 / |z.im| := by positivity
+  have hf := resolventSymbol_norm_le hz
+  have huc := resolventSymbol_uniformContinuous hz
+  -- +- matrix element = genuine integral, per PVM (R3b + B1 + limit uniqueness)
+  have hkey : ∀ E : BorelPVM H,
+      @inner ℂ H _ x (BorelPVM.integralBoundedB E
+          (fun t : ℝ => ((t : ℂ) - z)⁻¹) (1 / |z.im|) hC hf huc x)
+        = ∫ t, ((t : ℂ) - z)⁻¹ ∂(BorelPVM.scalarPVMMeasureB E x) :=
+    fun E => tendsto_nhds_unique
+      (BorelPVM.inner_integralBoundedB_eq_lim E _ _ hC hf huc x x)
+      (BorelPVM.tendsto_pvmSumB_self_integral E _ _ hC hf huc x)
+  rw [← hkey E₁, ← hkey E₂,
+    resolvent_agree T hsa E₁ E₂ h₁ h₂ z hz hC hf huc]
+
+/-! ## Stage 4, part 6 — R5, step C: measure uniqueness from resolvent
+integrals (s781)
+
+The drawer decides (bank §12 C0 recon): Mathlib has no
+Stieltjes-from-resolvent tool — `Measure.ext_of_charFun` needs Fourier
+data and `ext_of_forall_lintegral_eq_of_IsFiniteMeasure` needs ALL
+bounded continuous functions (a Stone–Weierstrass leg away). Route β is
+therefore built here in full: the imaginary part of the resolvent
+transform is the Poisson kernel; integrating over `[a, b]` and swapping
+(Fubini for the explicit bounded kernel) yields
+`∫ arctan((b−t)/y) − arctan((a−t)/y) dμ`; as `y ↓ 0` dominated
+convergence produces `π·μ(Ioo a b) + (π/2)·μ{a} + (π/2)·μ{b}`; a
+symmetric shrink at both endpoints then recovers every `μ(Icc a b)` —
+the moving endpoint atoms vanish because disjoint singletons of a
+finite measure are summable — and `Measure.ext_of_Icc` closes. -/
+
+/-- **The Poisson kernel is the imaginary part of the resolvent symbol**:
+`Im (t − (s + iy))⁻¹ = y/((t−s)² + y²)`. -/
+private theorem im_resolventSymbol (y s t : ℝ) :
+    (((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I))⁻¹).im
+      = y / ((t - s) ^ 2 + y ^ 2) := by
+  rw [Complex.inv_im]
+  have hre : ((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I)).re = t - s := by simp
+  have him : ((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I)).im = -y := by simp
+  rw [Complex.normSq_apply, hre, him]
+  ring_nf
+
+/-- **The Poisson transform is computable from the resolvent transform**:
+against any finite measure, `∫ y/((t−s)²+y²) dμ = Im ∫ (t−(s+iy))⁻¹ dμ`.
+`integral_im` moves `Im` through the Bochner integral (the resolvent
+symbol is bounded continuous, hence integrable). -/
+private theorem integral_poisson_eq_im_integral (μ : Measure ℝ)
+    [IsFiniteMeasure μ] (y s : ℝ) (hy : y ≠ 0) :
+    ∫ t, y / ((t - s) ^ 2 + y ^ 2) ∂μ
+      = (∫ t, ((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I))⁻¹ ∂μ).im := by
+  have hzim : ((s : ℂ) + (y : ℂ) * Complex.I).im ≠ 0 := by
+    simpa using hy
+  have hint : Integrable
+      (fun t : ℝ => ((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I))⁻¹) μ := by
+    refine (integrable_const (1 / |((s : ℂ) + (y : ℂ) * Complex.I).im|)).mono'
+      ((resolventSymbol_uniformContinuous hzim).continuous.aestronglyMeasurable) ?_
+    exact Filter.Eventually.of_forall (fun t => resolventSymbol_norm_le hzim t)
+  have h2 := integral_im hint
+  simp only [RCLike.im_to_complex] at h2
+  calc ∫ t, y / ((t - s) ^ 2 + y ^ 2) ∂μ
+      = ∫ t, (((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I))⁻¹).im ∂μ :=
+        integral_congr_ae (Filter.Eventually.of_forall fun t =>
+          (im_resolventSymbol y s t).symm)
+    _ = (∫ t, ((t : ℂ) - ((s : ℂ) + (y : ℂ) * Complex.I))⁻¹ ∂μ).im := h2
+
+/-- **The window integral of the Poisson kernel is an arctan difference**:
+`∫_a^b y/((t−s)²+y²) ds = arctan((b−t)/y) − arctan((a−t)/y)` for `y > 0`.
+Fundamental theorem of calculus at the antiderivative
+`s ↦ arctan((s−t)/y)`. -/
+private theorem integral_poissonKernel_eq_arctan (y t a b : ℝ) (hy : 0 < y) :
+    ∫ s in a..b, y / ((t - s) ^ 2 + y ^ 2)
+      = Real.arctan ((b - t) / y) - Real.arctan ((a - t) / y) := by
+  have hy' : y ≠ 0 := hy.ne'
+  have hderiv : ∀ s ∈ Set.uIcc a b,
+      HasDerivAt (fun u : ℝ => Real.arctan ((u - t) / y))
+        (y / ((t - s) ^ 2 + y ^ 2)) s := by
+    intro s _
+    have h1 : HasDerivAt (fun u : ℝ => (u - t) / y) (1 / y) s := by
+      simpa using ((hasDerivAt_id s).sub_const t).div_const y
+    have h2 := (Real.hasDerivAt_arctan ((s - t) / y)).comp s h1
+    have heq : 1 / (1 + ((s - t) / y) ^ 2) * (1 / y)
+        = y / ((t - s) ^ 2 + y ^ 2) := by
+      have hD1 : (1 : ℝ) + ((s - t) / y) ^ 2 ≠ 0 := by positivity
+      have hD2 : (t - s) ^ 2 + y ^ 2 ≠ 0 := by positivity
+      field_simp
+      ring
+    rw [heq] at h2
+    exact h2
+  have hcont : Continuous fun s : ℝ => y / ((t - s) ^ 2 + y ^ 2) := by
+    refine continuous_const.div (by fun_prop) (fun s => ?_)
+    positivity
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv
+    (hcont.intervalIntegrable a b)]
+
+/-- **Fubini for the Poisson kernel**: the `μ`-integral of the arctan
+difference is the window integral of the Poisson transform. The kernel
+is jointly continuous and bounded by `1/y`, and both measures (Lebesgue
+on the window, `μ` on ℝ) are finite, so `intervalIntegral_integral_swap`
+applies. -/
+private theorem integral_arctan_diff_eq (μ : Measure ℝ) [IsFiniteMeasure μ]
+    (y a b : ℝ) (hy : 0 < y) (hab : a ≤ b) :
+    ∫ t, (Real.arctan ((b - t) / y) - Real.arctan ((a - t) / y)) ∂μ
+      = ∫ s in a..b, (∫ t, y / ((t - s) ^ 2 + y ^ 2) ∂μ) := by
+  haveI hfin : IsFiniteMeasure (volume.restrict (Set.uIoc a b)) := by
+    constructor
+    rw [Measure.restrict_apply_univ, Set.uIoc_of_le hab]
+    exact measure_Ioc_lt_top
+  have hker_cont : Continuous fun p : ℝ × ℝ =>
+      y / ((p.2 - p.1) ^ 2 + y ^ 2) := by
+    refine continuous_const.div (by fun_prop) (fun p => ?_)
+    positivity
+  have hint : Integrable
+      (Function.uncurry fun s t => y / ((t - s) ^ 2 + y ^ 2))
+      ((volume.restrict (Set.uIoc a b)).prod μ) := by
+    refine (integrable_const (1 / y)).mono'
+      hker_cont.aestronglyMeasurable ?_
+    refine Filter.Eventually.of_forall fun p => ?_
+    show ‖y / ((p.2 - p.1) ^ 2 + y ^ 2)‖ ≤ 1 / y
+    rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg hy.le (by positivity))]
+    rw [div_le_div_iff₀ (by positivity) hy]
+    nlinarith [sq_nonneg (p.2 - p.1)]
+  rw [MeasureTheory.intervalIntegral_integral_swap hint]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
+  show Real.arctan ((b - t) / y) - Real.arctan ((a - t) / y)
+    = ∫ s in a..b, y / ((t - s) ^ 2 + y ^ 2)
+  rw [integral_poissonKernel_eq_arctan y t a b hy]
+
+/-- **The Stieltjes inversion limit**: as `y = 1/(n+1) ↓ 0`, the arctan
+integrals converge to `π·μ(Ioo a b) + (π/2)·μ{a} + (π/2)·μ{b}` —
+dominated convergence under the constant bound `π`, with the pointwise
+limit `π` strictly inside, `π/2` at the endpoints, `0` outside. -/
+private theorem tendsto_integral_arctan_diff (μ : Measure ℝ)
+    [IsFiniteMeasure μ] (a b : ℝ) (hab : a < b) :
+    Filter.Tendsto (fun n : ℕ =>
+      ∫ t, (Real.arctan ((b - t) / (1 / ((n : ℝ) + 1)))
+        - Real.arctan ((a - t) / (1 / ((n : ℝ) + 1)))) ∂μ)
+      Filter.atTop
+      (nhds (Real.pi * (μ (Set.Ioo a b)).toReal
+        + Real.pi / 2 * (μ {a}).toReal
+        + Real.pi / 2 * (μ {b}).toReal)) := by
+  set f : ℝ → ℝ := fun t =>
+    Real.pi * (Set.Ioo a b).indicator (fun _ => (1 : ℝ)) t
+    + Real.pi / 2 * ({a} : Set ℝ).indicator (fun _ => (1 : ℝ)) t
+    + Real.pi / 2 * ({b} : Set ℝ).indicator (fun _ => (1 : ℝ)) t with hf_def
+  have hint_f : ∫ t, f t ∂μ
+      = Real.pi * (μ (Set.Ioo a b)).toReal
+        + Real.pi / 2 * (μ {a}).toReal + Real.pi / 2 * (μ {b}).toReal := by
+    have hI1 : Integrable ((Set.Ioo a b).indicator (fun _ => (1 : ℝ))) μ :=
+      (integrable_const _).indicator measurableSet_Ioo
+    have hI2 : Integrable (({a} : Set ℝ).indicator (fun _ => (1 : ℝ))) μ :=
+      (integrable_const _).indicator (measurableSet_singleton a)
+    have hI3 : Integrable (({b} : Set ℝ).indicator (fun _ => (1 : ℝ))) μ :=
+      (integrable_const _).indicator (measurableSet_singleton b)
+    have hI1' : Integrable (fun t : ℝ =>
+        Real.pi * (Set.Ioo a b).indicator (fun _ => (1 : ℝ)) t) μ :=
+      hI1.const_mul _
+    have hI2' : Integrable (fun t : ℝ =>
+        Real.pi / 2 * ({a} : Set ℝ).indicator (fun _ => (1 : ℝ)) t) μ :=
+      hI2.const_mul _
+    have hI3' : Integrable (fun t : ℝ =>
+        Real.pi / 2 * ({b} : Set ℝ).indicator (fun _ => (1 : ℝ)) t) μ :=
+      hI3.const_mul _
+    have hI12' : Integrable (fun t : ℝ =>
+        Real.pi * (Set.Ioo a b).indicator (fun _ => (1 : ℝ)) t
+          + Real.pi / 2 * ({a} : Set ℝ).indicator (fun _ => (1 : ℝ)) t) μ :=
+      hI1'.add hI2'
+    simp only [hf_def]
+    rw [integral_add hI12' hI3', integral_add hI1' hI2',
+      integral_const_mul, integral_const_mul, integral_const_mul,
+      integral_indicator_const _ measurableSet_Ioo,
+      integral_indicator_const _ (measurableSet_singleton a),
+      integral_indicator_const _ (measurableSet_singleton b)]
+    simp [MeasureTheory.measureReal_def]
+  -- +- limits of the arctan arguments
+  have harg : ∀ c : ℝ, 0 < c → Filter.Tendsto
+      (fun n : ℕ => c / (1 / ((n : ℝ) + 1))) Filter.atTop Filter.atTop := by
+    intro c hc
+    have h1 : Filter.Tendsto (fun n : ℕ => (n : ℝ) + 1)
+        Filter.atTop Filter.atTop :=
+      Filter.tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
+    have h2 := h1.const_mul_atTop hc
+    refine h2.congr fun n => ?_
+    rw [one_div, div_inv_eq_mul, mul_comm]
+  have hargneg : ∀ c : ℝ, c < 0 → Filter.Tendsto
+      (fun n : ℕ => c / (1 / ((n : ℝ) + 1))) Filter.atTop Filter.atBot := by
+    intro c hc
+    have h1 : Filter.Tendsto (fun n : ℕ => (n : ℝ) + 1)
+        Filter.atTop Filter.atTop :=
+      Filter.tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
+    have h2 := h1.const_mul_atTop_of_neg hc
+    refine h2.congr fun n => ?_
+    rw [one_div, div_inv_eq_mul, mul_comm]
+  have htop : ∀ c : ℝ, 0 < c → Filter.Tendsto
+      (fun n : ℕ => Real.arctan (c / (1 / ((n : ℝ) + 1))))
+      Filter.atTop (nhds (Real.pi / 2)) :=
+    fun c hc => (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp
+      (harg c hc)
+  have hbot : ∀ c : ℝ, c < 0 → Filter.Tendsto
+      (fun n : ℕ => Real.arctan (c / (1 / ((n : ℝ) + 1))))
+      Filter.atTop (nhds (-(Real.pi / 2))) :=
+    fun c hc => (Real.tendsto_arctan_atBot.mono_right nhdsWithin_le_nhds).comp
+      (hargneg c hc)
+  have hzero : Filter.Tendsto
+      (fun n : ℕ => Real.arctan ((0 : ℝ) / (1 / ((n : ℝ) + 1))))
+      Filter.atTop (nhds 0) := by
+    simp only [zero_div, Real.arctan_zero]
+    exact tendsto_const_nhds
+  -- +- the pointwise limit, five cases
+  have hlim : ∀ t : ℝ, Filter.Tendsto (fun n : ℕ =>
+      Real.arctan ((b - t) / (1 / ((n : ℝ) + 1)))
+        - Real.arctan ((a - t) / (1 / ((n : ℝ) + 1))))
+      Filter.atTop (nhds (f t)) := by
+    intro t
+    rcases lt_trichotomy t a with hta | hta | hta
+    · have hfval : f t = 0 := by
+        simp only [hf_def]
+        rw [Set.indicator_of_notMem (fun h => lt_asymm hta h.1),
+          Set.indicator_of_notMem
+            (by simp only [Set.mem_singleton_iff]; exact hta.ne),
+          Set.indicator_of_notMem
+            (by simp only [Set.mem_singleton_iff]; exact (hta.trans hab).ne)]
+        ring
+      rw [hfval]
+      have h3 := (htop (b - t) (by linarith)).sub (htop (a - t) (by linarith))
+      rw [sub_self] at h3
+      exact h3
+    · subst hta
+      have hfval : f t = Real.pi / 2 := by
+        simp only [hf_def]
+        rw [Set.indicator_of_notMem (fun h => lt_irrefl t h.1),
+          Set.indicator_of_mem (Set.mem_singleton t),
+          Set.indicator_of_notMem
+            (by simp only [Set.mem_singleton_iff]; exact hab.ne)]
+        ring
+      rw [hfval]
+      have h2 : Filter.Tendsto (fun n : ℕ =>
+          Real.arctan ((t - t) / (1 / ((n : ℝ) + 1))))
+          Filter.atTop (nhds 0) := by
+        simp only [sub_self]
+        exact hzero
+      have h3 := (htop (b - t) (by linarith)).sub h2
+      rw [sub_zero] at h3
+      exact h3
+    · rcases lt_trichotomy t b with htb | htb | htb
+      · have hfval : f t = Real.pi := by
+          simp only [hf_def]
+          rw [Set.indicator_of_mem (Set.mem_Ioo.mpr ⟨hta, htb⟩),
+            Set.indicator_of_notMem
+              (by simp only [Set.mem_singleton_iff]; exact hta.ne'),
+            Set.indicator_of_notMem
+              (by simp only [Set.mem_singleton_iff]; exact htb.ne)]
+          ring
+        rw [hfval]
+        have h3 := (htop (b - t) (by linarith)).sub (hbot (a - t) (by linarith))
+        have hval : Real.pi / 2 - -(Real.pi / 2) = Real.pi := by ring
+        rw [hval] at h3
+        exact h3
+      · subst htb
+        have hfval : f t = Real.pi / 2 := by
+          simp only [hf_def]
+          rw [Set.indicator_of_notMem (fun h => lt_irrefl t h.2),
+            Set.indicator_of_notMem
+              (by simp only [Set.mem_singleton_iff]; exact hab.ne'),
+            Set.indicator_of_mem (Set.mem_singleton t)]
+          ring
+        rw [hfval]
+        have h1 : Filter.Tendsto (fun n : ℕ =>
+            Real.arctan ((t - t) / (1 / ((n : ℝ) + 1))))
+            Filter.atTop (nhds 0) := by
+          simp only [sub_self]
+          exact hzero
+        have h3 := h1.sub (hbot (a - t) (by linarith))
+        have hval : (0 : ℝ) - -(Real.pi / 2) = Real.pi / 2 := by ring
+        rw [hval] at h3
+        exact h3
+      · have hfval : f t = 0 := by
+          simp only [hf_def]
+          rw [Set.indicator_of_notMem (fun h => lt_asymm htb h.2),
+            Set.indicator_of_notMem
+              (by simp only [Set.mem_singleton_iff]
+                  exact (hab.trans htb).ne'),
+            Set.indicator_of_notMem
+              (by simp only [Set.mem_singleton_iff]; exact htb.ne')]
+          ring
+        rw [hfval]
+        have h3 := (hbot (b - t) (by linarith)).sub (hbot (a - t) (by linarith))
+        rw [sub_self] at h3
+        exact h3
+  -- +- dominated convergence under the constant bound π
+  have hbdd : ∀ (n : ℕ) (t : ℝ),
+      ‖Real.arctan ((b - t) / (1 / ((n : ℝ) + 1)))
+        - Real.arctan ((a - t) / (1 / ((n : ℝ) + 1)))‖ ≤ Real.pi := by
+    intro n t
+    rw [Real.norm_eq_abs, abs_le]
+    have h1 := Real.arctan_lt_pi_div_two ((b - t) / (1 / ((n : ℝ) + 1)))
+    have h2 := Real.neg_pi_div_two_lt_arctan ((b - t) / (1 / ((n : ℝ) + 1)))
+    have h3 := Real.arctan_lt_pi_div_two ((a - t) / (1 / ((n : ℝ) + 1)))
+    have h4 := Real.neg_pi_div_two_lt_arctan ((a - t) / (1 / ((n : ℝ) + 1)))
+    constructor <;> linarith
+  have hdct := MeasureTheory.tendsto_integral_of_dominated_convergence
+    (F := fun n t => Real.arctan ((b - t) / (1 / ((n : ℝ) + 1)))
+      - Real.arctan ((a - t) / (1 / ((n : ℝ) + 1))))
+    (f := f) (μ := μ) (bound := fun _ => Real.pi)
+    (fun n => ((Real.continuous_arctan.comp (by fun_prop)).sub
+      (Real.continuous_arctan.comp (by fun_prop))).aestronglyMeasurable)
+    (integrable_const Real.pi)
+    (fun n => Filter.Eventually.of_forall (hbdd n))
+    (Filter.Eventually.of_forall hlim)
+  rw [hint_f] at hdct
+  exact hdct
+
+/-- **C — measure uniqueness from resolvent-integral agreement** (the R5
+Poisson/Stieltjes-inversion engine): two finite Borel measures on ℝ with
+equal resolvent transforms at every non-real `z` are EQUAL. Chain:
+imaginary parts give Poisson-transform agreement; the arctan/Fubini
+identity gives agreement of `π·μ(Ioo a b) + ½π·(endpoint atoms)` for all
+`a < b`; a symmetric shrink `(a − 1/(n+1), b + 1/(n+1)) ↓ [a, b]` kills
+the moving endpoint atoms (disjoint singletons of a finite measure are
+summable, so their masses tend to zero) and recovers every closed
+interval; `Measure.ext_of_Icc` closes. -/
+theorem measure_ext_of_integral_resolvent_eq (μ ν : Measure ℝ)
+    [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (h : ∀ z : ℂ, z.im ≠ 0 →
+      ∫ t, ((t : ℂ) - z)⁻¹ ∂μ = ∫ t, ((t : ℂ) - z)⁻¹ ∂ν) :
+    μ = ν := by
+  -- +- 1. the Poisson transforms agree
+  have hpoisson : ∀ y : ℝ, 0 < y → ∀ s : ℝ,
+      ∫ t, y / ((t - s) ^ 2 + y ^ 2) ∂μ
+        = ∫ t, y / ((t - s) ^ 2 + y ^ 2) ∂ν := by
+    intro y hy s
+    have hzim : ((s : ℂ) + (y : ℂ) * Complex.I).im ≠ 0 := by
+      simpa using hy.ne'
+    rw [integral_poisson_eq_im_integral μ y s hy.ne',
+      integral_poisson_eq_im_integral ν y s hy.ne', h _ hzim]
+  -- +- 2. the arctan-difference integrals agree
+  have hG : ∀ (a b : ℝ), a ≤ b → ∀ y : ℝ, 0 < y →
+      ∫ t, (Real.arctan ((b - t) / y) - Real.arctan ((a - t) / y)) ∂μ
+        = ∫ t, (Real.arctan ((b - t) / y)
+            - Real.arctan ((a - t) / y)) ∂ν := by
+    intro a b hab y hy
+    rw [integral_arctan_diff_eq μ y a b hy hab,
+      integral_arctan_diff_eq ν y a b hy hab]
+    apply intervalIntegral.integral_congr
+    intro s _
+    exact hpoisson y hy s
+  -- +- 3. the G-functional agrees at every a < b
+  have hGlim : ∀ (a b : ℝ), a < b →
+      Real.pi * (μ (Set.Ioo a b)).toReal + Real.pi / 2 * (μ {a}).toReal
+        + Real.pi / 2 * (μ {b}).toReal
+      = Real.pi * (ν (Set.Ioo a b)).toReal + Real.pi / 2 * (ν {a}).toReal
+        + Real.pi / 2 * (ν {b}).toReal := by
+    intro a b hab
+    refine tendsto_nhds_unique
+      ((tendsto_integral_arctan_diff μ a b hab).congr fun n => ?_)
+      (tendsto_integral_arctan_diff ν a b hab)
+    exact hG a b hab.le _ (by positivity)
+  -- +- 4. equality on every closed interval, by symmetric shrink
+  have hIcc : ∀ ⦃a b : ℝ⦄, a ≤ b → μ (Set.Icc a b) = ν (Set.Icc a b) := by
+    intro a b hab
+    have he_pos : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) :=
+      fun n => by positivity
+    set s : ℕ → Set ℝ :=
+      fun n => Set.Ioo (a - 1 / ((n : ℝ) + 1)) (b + 1 / ((n : ℝ) + 1))
+      with hs_def
+    have hanti : Antitone s := by
+      intro m n hmn
+      have hstep : 1 / ((n : ℝ) + 1) ≤ 1 / ((m : ℝ) + 1) :=
+        one_div_le_one_div_of_le (by positivity)
+          (by exact_mod_cast Nat.succ_le_succ hmn)
+      simp only [hs_def]
+      exact Set.Ioo_subset_Ioo (by linarith) (by linarith)
+    have hinter : ⋂ n, s n = Set.Icc a b := by
+      ext t
+      simp only [hs_def, Set.mem_iInter, Set.mem_Ioo, Set.mem_Icc]
+      constructor
+      · intro hall
+        constructor
+        · by_contra hlt
+          rw [not_le] at hlt
+          obtain ⟨n, hn⟩ := exists_nat_one_div_lt
+            (show (0 : ℝ) < a - t by linarith)
+          have hcon := (hall n).1
+          linarith
+        · by_contra hlt
+          rw [not_le] at hlt
+          obtain ⟨n, hn⟩ := exists_nat_one_div_lt
+            (show (0 : ℝ) < t - b by linarith)
+          have hcon := (hall n).2
+          linarith
+      · intro ht n
+        exact ⟨by linarith [he_pos n, ht.1], by linarith [he_pos n, ht.2]⟩
+    -- continuity from above, in toReal form
+    have hcont : ∀ (ρ : Measure ℝ), IsFiniteMeasure ρ →
+        Filter.Tendsto (fun n => (ρ (s n)).toReal) Filter.atTop
+          (nhds ((ρ (Set.Icc a b)).toReal)) := by
+      intro ρ hρ
+      haveI := hρ
+      have h0 := MeasureTheory.tendsto_measure_iInter_atTop (μ := ρ)
+        (fun n => measurableSet_Ioo.nullMeasurableSet) hanti
+        ⟨0, measure_ne_top ρ _⟩
+      rw [hinter] at h0
+      exact (ENNReal.tendsto_toReal (measure_ne_top ρ _)).comp h0
+    -- the moving endpoint atoms vanish
+    have hatom : ∀ (ρ : Measure ℝ), IsFiniteMeasure ρ →
+        ∀ g : ℕ → ℝ, Function.Injective g →
+        Filter.Tendsto (fun n => (ρ {g n}).toReal) Filter.atTop (nhds 0) := by
+      intro ρ hρ g hg
+      haveI := hρ
+      have hdisj : Pairwise (Function.onFun Disjoint
+          fun n => ({g n} : Set ℝ)) := by
+        intro m n hmn
+        simp only [Function.onFun, Set.disjoint_singleton_left,
+          Set.mem_singleton_iff]
+        exact fun hcon => hmn (hg hcon)
+      have htsum : (∑' n, ρ {g n}) ≠ ⊤ := by
+        rw [← MeasureTheory.measure_iUnion hdisj
+          (fun n => measurableSet_singleton (g n))]
+        exact measure_ne_top ρ _
+      have h0 := ENNReal.tendsto_atTop_zero_of_tsum_ne_top htsum
+      have h1 := (ENNReal.tendsto_toReal (by simp)).comp h0
+      simpa using h1
+    have hinjA : Function.Injective
+        (fun n : ℕ => a - 1 / ((n : ℝ) + 1)) := by
+      intro m n hmn
+      simp only at hmn
+      have h1 : 1 / ((m : ℝ) + 1) = 1 / ((n : ℝ) + 1) := by linarith
+      have hm0 : ((m : ℝ) + 1) ≠ 0 := by positivity
+      have hn0 : ((n : ℝ) + 1) ≠ 0 := by positivity
+      field_simp at h1
+      have h2 : (m : ℝ) = (n : ℝ) := by linarith
+      exact_mod_cast h2
+    have hinjB : Function.Injective
+        (fun n : ℕ => b + 1 / ((n : ℝ) + 1)) := by
+      intro m n hmn
+      simp only at hmn
+      have h1 : 1 / ((m : ℝ) + 1) = 1 / ((n : ℝ) + 1) := by linarith
+      have hm0 : ((m : ℝ) + 1) ≠ 0 := by positivity
+      have hn0 : ((n : ℝ) + 1) ≠ 0 := by positivity
+      field_simp at h1
+      have h2 : (m : ℝ) = (n : ℝ) := by linarith
+      exact_mod_cast h2
+    have hμlim := (((hcont μ ‹_›).const_mul Real.pi).add
+        ((hatom μ ‹_› _ hinjA).const_mul (Real.pi / 2))).add
+        ((hatom μ ‹_› _ hinjB).const_mul (Real.pi / 2))
+    have hνlim := (((hcont ν ‹_›).const_mul Real.pi).add
+        ((hatom ν ‹_› _ hinjA).const_mul (Real.pi / 2))).add
+        ((hatom ν ‹_› _ hinjB).const_mul (Real.pi / 2))
+    have hterm : ∀ n : ℕ,
+        Real.pi * (μ (s n)).toReal
+          + Real.pi / 2 * (μ {a - 1 / ((n : ℝ) + 1)}).toReal
+          + Real.pi / 2 * (μ {b + 1 / ((n : ℝ) + 1)}).toReal
+        = Real.pi * (ν (s n)).toReal
+          + Real.pi / 2 * (ν {a - 1 / ((n : ℝ) + 1)}).toReal
+          + Real.pi / 2 * (ν {b + 1 / ((n : ℝ) + 1)}).toReal := by
+      intro n
+      have hab' : a - 1 / ((n : ℝ) + 1) < b + 1 / ((n : ℝ) + 1) := by
+        have := he_pos n
+        linarith
+      simpa only [hs_def] using
+        hGlim (a - 1 / ((n : ℝ) + 1)) (b + 1 / ((n : ℝ) + 1)) hab'
+    have hlimeq := tendsto_nhds_unique (hμlim.congr hterm) hνlim
+    simp only [mul_zero, add_zero] at hlimeq
+    have htoReal : (μ (Set.Icc a b)).toReal = (ν (Set.Icc a b)).toReal :=
+      mul_left_cancel₀ Real.pi_ne_zero hlimeq
+    exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top μ _)
+      (measure_ne_top ν _)).mp htoReal
+  -- +- 5. closed intervals determine the measure
+  exact MeasureTheory.Measure.ext_of_Icc μ ν hIcc
+
+/-- **Weak-operator-grade uniqueness — the Stage-4 R-road, CLOSED (s781).**
+
+Two Borel PVMs representing the same self-adjoint operator at
+weak-operator grade are EQUAL. The agreement chain, R0–R5 end to end:
+lower bound `‖(T−z)x‖ ≥ |Im z|·‖x‖` (A1, symmetry kills the cross term)
+→ dense range of `T − z` off the real axis (A2, adjoint-domain
+membership + A1′ at `z̄`) → resolvent agreement `R_{E₁}(z) = R_{E₂}(z)`
+(A3: both are R4c left inverses on the dense range) → equal diagonal
+resolvent transforms (B2: matrix elements are limits of sampled sums,
+R3b + B1) → equal diagonal spectral measures (C: Poisson-kernel
+Stieltjes inversion, symmetric shrink, `Measure.ext_of_Icc`) → equal
+band projections (diagonal collapse +
+`OrthogonalProjection.ext_of_diag_inner`) → equal PVMs (`BorelPVM.ext`).
+
+Physically: the energy content a self-adjoint Hamiltonian assigns to
+every state at every complex driving frequency pins down the full
+band-resolved spectral decomposition — there is exactly one way to
+distribute a self-adjoint operator over energy bands.
 
 The scalar-grade analogue of this statement is FALSE
-(`representsB_not_unique`) — the strengthened hypothesis is not decorative. -/
+(`representsB_not_unique`) — the strengthened hypothesis is not
+decorative: the first-moment clause is exactly what the strong tie
+`tendsto_stepApprox_id_of_representsBW` consumes. Route (ii) of the
+program bank, with the C₀/Stone–Weierstrass leg replaced by the
+pre-registered route-(i) fallback engine at the measure level (Stieltjes
+inversion) — the C0 recon found no Mathlib shortcut and the Poisson
+route is self-contained. -/
 theorem spectral_uniqueBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : BorelPVM H)
     (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂) :
     E₁ = E₂ := by
-  sorry
-  -- NOTE: session 774 (Stage-4 opening). Bank route (ii), priced 550-900 LOC
-  -- over 1.5-2.5 sessions BEFORE the s774 statement repair; re-price at the
-  -- first uniqueness brick. The pre-registered sub-risk is the
-  -- resolvent-algebra → C₀ leg; named fallback is route (i) Stieltjes
-  -- inversion (~500-800 LOC).
+  -- +- the diagonal spectral measures agree at every state (B2 + C)
+  have hμ : ∀ x : H, BorelPVM.scalarPVMMeasureB E₁ x
+      = BorelPVM.scalarPVMMeasureB E₂ x := fun x =>
+    measure_ext_of_integral_resolvent_eq _ _
+      (fun z hz => integral_resolvent_eq_of_representsBW T hsa E₁ E₂ h₁ h₂ z hz x)
+  -- +- band projections agree: diagonal matrix elements are measure masses
+  refine BorelPVM.ext (fun S hS => ?_)
+  refine OrthogonalProjection.ext_of_diag_inner _ _ (fun x => ?_)
+  rw [E₁.inner_proj_collapse x x hS, E₂.inner_proj_collapse x x hS,
+    inner_self_complex, inner_self_complex]
+  have h1 := congrArg (fun ρ : MeasureTheory.Measure ℝ => ρ S) (hμ x)
+  simp only at h1
+  rw [BorelPVM.scalarPVMMeasureB_apply E₁ x S hS,
+    BorelPVM.scalarPVMMeasureB_apply E₂ x S hS] at h1
+  have h2 : ‖(E₁.proj S hS).toClm x‖ * ‖(E₁.proj S hS).toClm x‖
+      = ‖(E₂.proj S hS).toClm x‖ * ‖(E₂.proj S hS).toClm x‖ :=
+    (ENNReal.ofReal_eq_ofReal_iff (mul_self_nonneg _)
+      (mul_self_nonneg _)).mp h1
+  have h3 : ‖(E₁.proj S hS).toClm x‖ ^ 2 = ‖(E₂.proj S hS).toClm x‖ ^ 2 := by
+    rw [pow_two, pow_two]
+    exact h2
+  exact_mod_cast h3
+
+/-! ## Stage 5 — the exists-unique front theorem -/
+
+/-- **The spectral theorem at Borel grade** (Stage 5's front theorem,
+s781): every unbounded self-adjoint operator on a nontrivial complex
+Hilbert space is represented by EXACTLY ONE Borel PVM at the
+sign-reading weak-operator grade. Existence is the constructed lift
+(`representsBW_lift`, s775 — RMK + bounded transform + the §16
+first-moment chain); uniqueness is the R-road agreement argument
+(`spectral_uniqueBW`, s781).
+
+Per the program bank §0/§5 this is the honest successor of the legacy
+private `spectral_theorem_axiom`: the exists-unique statement that axiom
+asserted — at the grade where it is actually true (`RepresentsB`
+uniqueness is FALSE, `representsB_not_unique`) — now carried by a
+kernel-checked term with no spectral axioms, over measurable bands only
+(the all-sets `proj` field is what made the axiom's existence half
+unprovable in ZFC). Its deprecation remains a level-2 proposal. -/
+theorem spectral_theoremB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    [Nontrivial H] :
+    ∃! E : BorelPVM H, RepresentsBW T hsa E :=
+  ⟨spectralBorelPVMUnbounded T hsa, representsBW_lift T hsa,
+   fun E hE => spectral_uniqueBW T hsa E (spectralBorelPVMUnbounded T hsa)
+     hE (representsBW_lift T hsa)⟩
 
 end BoundedTransformLift
 
@@ -1086,6 +1826,33 @@ example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : BorelPVM H)
   BoundedTransformLift.resolvent_left_inverse_of_representsBW T hsa E hbw
     Complex.I (by simp) _ _ _ x
 
+-- R5/A1′: the resolvent-defect lower bound, instantiated at z = i.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    |Complex.I.im| * ‖(↑x : H)‖ ≤ ‖T.toFun x - Complex.I • (↑x : H)‖ :=
+  BoundedTransformLift.abs_im_mul_norm_le_norm_sub_smul T hsa Complex.I x
+
+-- R5/C: the measure-uniqueness engine's hypothesis is reflexively
+-- dischargeable — the statement is not vacuously strong.
+example (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ] :
+    μ = μ :=
+  BoundedTransformLift.measure_ext_of_integral_resolvent_eq μ μ
+    (fun _ _ => rfl)
+
+-- R5: uniqueness pins the two known representations of the identity to
+-- each other — the Dirac PVM at +1 IS the constructed lift.
+example [Nontrivial H] :
+    BorelPVM.dirac (H := H) 1
+      = BoundedTransformLift.spectralBorelPVMUnbounded
+          UnboundedOperator.idOp UnboundedOperator.idOp_isSelfAdjoint :=
+  BoundedTransformLift.spectral_uniqueBW _ _ _ _
+    BoundedTransformLift.representsBW_dirac_one_idOp
+    (BoundedTransformLift.representsBW_lift _ _)
+
+-- Stage 5: the front theorem projects back to weak-operator existence.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] :
+    ∃ E : BorelPVM H, BoundedTransformLift.RepresentsBW T hsa E :=
+  (BoundedTransformLift.spectral_theoremB T hsa).exists
+
 end Probes
 
 end PhysProof
@@ -1094,5 +1861,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry BoundedTransformLift.spectral_existsBW
+assert_no_sorry BoundedTransformLift.spectral_uniqueBW
 end PhysProof
 -- ============================================================
