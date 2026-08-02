@@ -681,6 +681,52 @@ theorem hasDerivWithinAt_Icc_vacuous_of_lt {f : ℝ → E} {v : E} {a b t : ℝ}
     hypothesis transported along `HasDerivWithinAt.congr` (the splice agrees with `g₁` on
     `[0,t*]`, and with `g₂` on `[t*,1]` — at the seam *through* `hseam`), or else vacuous
     by `hasDerivWithinAt_Icc_vacuous_of_gt` / `_of_lt`. -/
+theorem hasDerivWithinAt_Icc_glue_gen {f : ℝ → E → E} {g₁ g₂ : ℝ → E} {a b c : ℝ}
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (h₁ : ∀ t ∈ Set.Icc a b, HasDerivWithinAt g₁ (f t (g₁ t)) (Set.Icc a b) t)
+    (h₂ : ∀ t ∈ Set.Icc b c, HasDerivWithinAt g₂ (f t (g₂ t)) (Set.Icc b c) t)
+    (hseam : g₁ b = g₂ b) :
+    ∀ t ∈ Set.Icc a c,
+      HasDerivWithinAt (fun u => if u ≤ b then g₁ u else g₂ u)
+        (f t ((fun u => if u ≤ b then g₁ u else g₂ u) t)) (Set.Icc a c) t := by
+  intro t ht
+  set g : ℝ → E := fun u => if u ≤ b then g₁ u else g₂ u with hgdef
+  -- On the left window the splice IS `g₁` (the `if` fires positively, seam included).
+  have hEq₁ : Set.EqOn g g₁ (Set.Icc a b) := by
+    intro s hs
+    simp only [hgdef, if_pos hs.2]
+  -- On the right window the splice IS `g₂` — at the seam only because of `hseam`.
+  have hEq₂ : Set.EqOn g g₂ (Set.Icc b c) := by
+    intro s hs
+    simp only [hgdef]
+    by_cases hle : s ≤ b
+    · rw [if_pos hle]
+      have hs' : s = b := le_antisymm hle hs.1
+      rw [hs', hseam]
+    · rw [if_neg hle]
+  -- LEFT piece: the hypothesis on `[a,b]`, or vacuous above it.
+  have hL : HasDerivWithinAt g (f t (g t)) (Set.Icc a b) t := by
+    by_cases hle : t ≤ b
+    · have htm : t ∈ Set.Icc a b := ⟨ht.1, hle⟩
+      rw [hEq₁ htm]
+      exact (h₁ t htm).congr (fun s hs => hEq₁ hs) (hEq₁ htm)
+    · exact hasDerivWithinAt_Icc_vacuous_of_gt (not_le.mp hle)
+  -- RIGHT piece: the hypothesis on `[b,c]`, or vacuous below it.
+  have hR : HasDerivWithinAt g (f t (g t)) (Set.Icc b c) t := by
+    by_cases hge : b ≤ t
+    · have htm : t ∈ Set.Icc b c := ⟨hge, ht.2⟩
+      rw [hEq₂ htm]
+      exact (h₂ t htm).congr (fun s hs => hEq₂ hs) (hEq₂ htm)
+    · exact hasDerivWithinAt_Icc_vacuous_of_lt (not_le.mp hge)
+  have hset : Set.Icc a b ∪ Set.Icc b c = Set.Icc a c :=
+    Set.Icc_union_Icc_eq_Icc hab hbc
+  rw [← hset]
+  exact hL.union hR
+
+/-- **Interval gluing across an interior seam, on the unit interval.** The `a = 0`,
+    `c = 1` case of `hasDerivWithinAt_Icc_glue_gen` — the form the two-chart
+    concatenation consumes. Retained under its Stage-1 name and signature; the proof
+    now delegates rather than duplicating. -/
 theorem hasDerivWithinAt_Icc_glue {f : ℝ → E → E} {g₁ g₂ : ℝ → E} {tStar : ℝ}
     (ht0 : 0 ≤ tStar) (ht1 : tStar ≤ 1)
     (h₁ : ∀ t ∈ Set.Icc (0 : ℝ) tStar,
@@ -690,40 +736,8 @@ theorem hasDerivWithinAt_Icc_glue {f : ℝ → E → E} {g₁ g₂ : ℝ → E} 
     (hseam : g₁ tStar = g₂ tStar) :
     ∀ t ∈ Set.Icc (0 : ℝ) 1,
       HasDerivWithinAt (fun u => if u ≤ tStar then g₁ u else g₂ u)
-        (f t ((fun u => if u ≤ tStar then g₁ u else g₂ u) t)) (Set.Icc (0 : ℝ) 1) t := by
-  intro t ht
-  set g : ℝ → E := fun u => if u ≤ tStar then g₁ u else g₂ u with hgdef
-  -- On the left window the splice IS `g₁` (the `if` fires positively, seam included).
-  have hEq₁ : Set.EqOn g g₁ (Set.Icc (0 : ℝ) tStar) := by
-    intro s hs
-    simp only [hgdef, if_pos hs.2]
-  -- On the right window the splice IS `g₂` — at the seam only because of `hseam`.
-  have hEq₂ : Set.EqOn g g₂ (Set.Icc tStar (1 : ℝ)) := by
-    intro s hs
-    simp only [hgdef]
-    by_cases hle : s ≤ tStar
-    · rw [if_pos hle]
-      have hs' : s = tStar := le_antisymm hle hs.1
-      rw [hs', hseam]
-    · rw [if_neg hle]
-  -- LEFT piece: the hypothesis on `[0,t*]`, or vacuous above it.
-  have hL : HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : ℝ) tStar) t := by
-    by_cases hle : t ≤ tStar
-    · have htm : t ∈ Set.Icc (0 : ℝ) tStar := ⟨ht.1, hle⟩
-      rw [hEq₁ htm]
-      exact (h₁ t htm).congr (fun s hs => hEq₁ hs) (hEq₁ htm)
-    · exact hasDerivWithinAt_Icc_vacuous_of_gt (not_le.mp hle)
-  -- RIGHT piece: the hypothesis on `[t*,1]`, or vacuous below it.
-  have hR : HasDerivWithinAt g (f t (g t)) (Set.Icc tStar (1 : ℝ)) t := by
-    by_cases hge : tStar ≤ t
-    · have htm : t ∈ Set.Icc tStar (1 : ℝ) := ⟨hge, ht.2⟩
-      rw [hEq₂ htm]
-      exact (h₂ t htm).congr (fun s hs => hEq₂ hs) (hEq₂ htm)
-    · exact hasDerivWithinAt_Icc_vacuous_of_lt (not_le.mp hge)
-  have hset : Set.Icc (0 : ℝ) tStar ∪ Set.Icc tStar 1 = Set.Icc (0 : ℝ) 1 :=
-    Set.Icc_union_Icc_eq_Icc ht0 ht1
-  rw [← hset]
-  exact hL.union hR
+        (f t ((fun u => if u ≤ tStar then g₁ u else g₂ u) t)) (Set.Icc (0 : ℝ) 1) t :=
+  hasDerivWithinAt_Icc_glue_gen ht0 ht1 h₁ h₂ hseam
 
 /-- **Shifted FTC witness for the abelian lift.** For a continuous drift, the primitive
     `u ↦ c + ∫ₛᵘ liftField` solves the abelian horizontal-lift ODE `ġ = liftField t` at
@@ -887,6 +901,118 @@ theorem abelianHorizontalLift_concat_exists [CompleteSpace E]
       simp [AbelianTrivConnectionData.holonomy]
     · simp only [if_neg h1, AbelianTrivConnectionData.holonomy]
 
+/-! ## Stage 3: subdivision — from finitely many windows to the whole interval
+
+Stage 1 glued **two** windows. The smallness clause
+(`IsPicardLindelof.mul_max_le`, `L · max (tmax − t₀) (t₀ − tmin) ≤ a − r`) is not
+defeated by two windows but by *finitely many*, so the brick this section adds is the
+**induction**: per-window solvability, from an arbitrary starting state, yields a
+solution on the whole of `[0, T N]`.
+
+Two design points, both forced by the consumer rather than by taste.
+
+**The glue needed a general right endpoint.** `hasDerivWithinAt_Icc_glue` splices
+`[0,t*]` to `[t*,1]`, with the `1` hardcoded. The induction splices `[0, T n]` to
+`[T n, T (n+1)]`, so the endpoint must be a variable. `hasDerivWithinAt_Icc_glue_gen`
+below is that statement; the Stage-1 name is retained verbatim as a one-line corollary,
+so its existing consumer (`abelianHorizontalLift_concat`) is untouched.
+
+**The lift is carried as a TOTAL function with junk off-window**, not as a function on
+`↥(Set.Icc 0 (T n))`. This was the open question left by Stage 2, and the answer comes
+from the glue: `hasDerivWithinAt_Icc_glue_gen` consumes and produces total functions, so
+a dependent carrier would force a coercion at every induction step and buy nothing. The
+`if u ≤ T n then g u else h u` splice is literally the induction's accumulator.
+
+**What the base case actually says.** At `N = 0` the window `Set.Icc 0 (T 0)` collapses
+to the singleton `{0}`, where *every* vector is a derivative — the same filter-`⊥`
+vacuity that powers the off-window pieces of the glue, in its accumulation-point form
+(`hasDerivWithinAt_singleton_any`). The base case is therefore honest but empty: it
+asserts a lot and says nothing, and all the content lives in the successor step.
+
+The per-window hypothesis `hstep` quantifies over **every** starting state `x`, because
+window `n+1` starts wherever window `n` happened to end, which is not known in advance.
+That is exactly the shape Picard-Lindelöf delivers on a short window, which is what the
+next section discharges.
+
+Charter Layer 7. REFERENCE: Hartman, *Ordinary Differential Equations*, §II.3
+(continuation of solutions); Kobayashi & Nomizu, Vol. I, Theorem II.3.1. -/
+
+/-- **Any vector is a derivative within a singleton.** `x` is not an accumulation point
+    of `{x}`, so the little-o condition defining the derivative is imposed along the
+    trivial filter and holds for every candidate value. The accumulation-point sibling of
+    `hasDerivWithinAt_Icc_vacuous_of_gt` / `_of_lt`: those escape via a point off the
+    window's closure, this one via a window with empty interior. Mathlib's
+    `hasFDerivWithinAt_singleton` fixes the derivative at `0`; the induction's base case
+    needs the value `f 0 (g 0)`, so the arbitrary-value form is stated here. -/
+theorem hasDerivWithinAt_singleton_any (g : ℝ → E) (v : E) (x : ℝ) :
+    HasDerivWithinAt g v {x} x := by
+  apply HasFDerivWithinAt.of_not_accPt
+  rw [accPt_iff_clusterPt, Filter.inf_principal]
+  simp [ClusterPt]
+
+/-- **Subdivision induction: finitely many windows compose into one solution.**
+
+    Let `T : ℕ → ℝ` be a monotone subdivision starting at `T 0 = 0`. If the field `f` is
+    solvable on each window `[T n, T (n+1)]` **from an arbitrary initial state**, then for
+    every `N` there is a single `g : ℝ → E` with `g 0 = g₀` solving `ġ = f t g` on all of
+    `[0, T N]`.
+
+    This is the theorem that turns Picard-Lindelöf's smallness clause from an obstruction
+    into a bookkeeping cost: the clause constrains how long one window may be, and this
+    induction says the window length is all it constrains.
+
+    The quantification over the starting state in `hstep` is load-bearing — window `n+1`
+    begins at whatever value the accumulated solution reached at `T n`, which no
+    hypothesis fixes in advance.
+
+    Proof: induction on `N`. The base case is the singleton window `{0}`, where every
+    vector is a derivative (`hasDerivWithinAt_singleton_any`). The successor step feeds
+    the accumulated solution's terminal value into `hstep` and splices with
+    `hasDerivWithinAt_Icc_glue_gen`. Charter Layer 7. -/
+theorem exists_hasDerivWithinAt_Icc_of_windows
+    {f : ℝ → E → E} {T : ℕ → ℝ} (hTmono : Monotone T) (hT0 : T 0 = 0) (g₀ : E)
+    (hstep : ∀ (n : ℕ) (x : E), ∃ g : ℝ → E, g (T n) = x ∧
+      ∀ t ∈ Set.Icc (T n) (T (n + 1)),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) :
+    ∀ N : ℕ, ∃ g : ℝ → E, g 0 = g₀ ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) (T N),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : ℝ) (T N)) t := by
+  intro N
+  induction N with
+  | zero =>
+      -- The window is `[0, T 0] = [0,0] = {0}`: honest, and empty of content.
+      refine ⟨fun _ => g₀, rfl, ?_⟩
+      intro t ht
+      rw [hT0, Set.Icc_self, Set.mem_singleton_iff] at ht
+      subst ht
+      rw [hT0, Set.Icc_self]
+      exact hasDerivWithinAt_singleton_any _ _ _
+  | succ n ih =>
+      obtain ⟨g, hg0, hgd⟩ := ih
+      -- The next window starts where the accumulated solution ended.
+      obtain ⟨h, hh0, hhd⟩ := hstep n (g (T n))
+      have h0Tn : (0 : ℝ) ≤ T n := by rw [← hT0]; exact hTmono (Nat.zero_le n)
+      have hTnn : T n ≤ T (n + 1) := hTmono (Nat.le_succ n)
+      refine ⟨fun u => if u ≤ T n then g u else h u, ?_, ?_⟩
+      · simpa [if_pos h0Tn] using hg0
+      · exact hasDerivWithinAt_Icc_glue_gen h0Tn hTnn hgd hhd hh0.symm
+
+/-- **Subdivision induction, specialised to the unit interval.** A monotone subdivision
+    with `T 0 = 0` that *reaches* `1` at some index `N` carries per-window solvability all
+    the way to a solution on `[0,1]` — the interval the horizontal-lift problem is posed
+    on. Immediate from `exists_hasDerivWithinAt_Icc_of_windows` at `N`. Charter Layer 7. -/
+theorem exists_hasDerivWithinAt_Icc_zero_one_of_windows
+    {f : ℝ → E → E} {T : ℕ → ℝ} {N : ℕ}
+    (hTmono : Monotone T) (hT0 : T 0 = 0) (hTN : T N = 1) (g₀ : E)
+    (hstep : ∀ (n : ℕ) (x : E), ∃ g : ℝ → E, g (T n) = x ∧
+      ∀ t ∈ Set.Icc (T n) (T (n + 1)),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) :
+    ∃ g : ℝ → E, g 0 = g₀ ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1,
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : ℝ) 1) t := by
+  have h := exists_hasDerivWithinAt_Icc_of_windows hTmono hT0 g₀ hstep N
+  rwa [hTN] at h
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
 assert_no_sorry abelianHorizontalLift_exists
@@ -897,6 +1023,10 @@ assert_no_sorry hasDerivWithinAt_Icc_glue
 assert_no_sorry abelianLift_shiftedFTC_hasDerivWithinAt
 assert_no_sorry abelianHorizontalLift_concat
 assert_no_sorry abelianHorizontalLift_concat_exists
+assert_no_sorry hasDerivWithinAt_singleton_any
+assert_no_sorry hasDerivWithinAt_Icc_glue_gen
+assert_no_sorry exists_hasDerivWithinAt_Icc_of_windows
+assert_no_sorry exists_hasDerivWithinAt_Icc_zero_one_of_windows
 
 /-! ## Inline tests (`#check` / `example`) -/
 
@@ -1007,5 +1137,32 @@ example : ∃ g : ℝ → ℝ, g 0 = 0 ∧
 -- holds, which is exactly what makes the gluing bookkeeping legal.)
 example : HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) (2 : ℝ) (Set.Icc (0 : ℝ) 1) 2 :=
   hasDerivWithinAt_Icc_vacuous_of_gt (by norm_num)
+
+#check @hasDerivWithinAt_singleton_any
+#check @hasDerivWithinAt_Icc_glue_gen
+#check @exists_hasDerivWithinAt_Icc_of_windows
+#check @exists_hasDerivWithinAt_Icc_zero_one_of_windows
+
+-- STAGE-3 PROBE — the subdivision induction is not vacuous, on a **state-dependent**
+-- field. Every earlier non-vacuity witness in this file is abelian, i.e. the field does
+-- not read the fibre state (`f t g = liftField t`), so gluing them exercises none of the
+-- `f t (g t)` bookkeeping. Here `f t g = g` genuinely reads the state: over the two-window
+-- subdivision `T n = n/2` (so `T 0 = 0`, `T 2 = 1`) each window is solved from an
+-- arbitrary starting value `x` by `u ↦ x·exp(u − T n)`, and the induction returns a single
+-- solution of `ġ = g` on all of `[0,1]` — the exponential, reassembled from two pieces.
+example : ∃ g : ℝ → ℝ, g 0 = 1 ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivWithinAt g (g t) (Set.Icc (0 : ℝ) 1) t := by
+  apply exists_hasDerivWithinAt_Icc_zero_one_of_windows
+    (f := fun _ (g : ℝ) => g) (T := fun n : ℕ => (n : ℝ) / 2) (N := 2)
+  · exact fun p q hpq => by
+      have : (p : ℝ) ≤ (q : ℝ) := Nat.cast_le.mpr hpq
+      linarith
+  · norm_num
+  · norm_num
+  · intro n x
+    refine ⟨fun u => x * Real.exp (u - (n : ℝ) / 2), by simp, ?_⟩
+    intro t _
+    have h1 : HasDerivAt (fun u : ℝ => u - (n : ℝ) / 2) 1 t := (hasDerivAt_id t).sub_const _
+    simpa using (h1.exp.const_mul x).hasDerivWithinAt
 
 end PhysProof
