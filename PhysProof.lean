@@ -131,6 +131,7 @@ import PhysProof.Analysis.UnboundedOperator.HilleYosida
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
+import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
 
 -- Analysis: Distribution Pipeline (for Wightman Axioms)
 import PhysProof.Analysis.Distribution.SchwartzSpace

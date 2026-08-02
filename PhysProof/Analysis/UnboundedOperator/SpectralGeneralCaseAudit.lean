@@ -80,6 +80,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
+import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
 import PhysProof.Util.AssertNotAxiom
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 
@@ -510,3 +511,42 @@ assert_not_axiom PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq use
   weighted_stepFun_L2_convergence
 assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+/-! ## §13 — The Stage-4 statement finding (s774)
+
+Stage 4 was banked as uniqueness at Borel grade over `RepresentsB`
+(`spectral_theoremB : ∃! E, RepresentsB T hsa E` at Stage 5). The s774
+pricing recheck — run BEFORE any uniqueness code, per the arc's
+five-for-five discipline — found that front theorem FALSE as banked: both
+`RepresentsB` clauses factor through `λ²`, so the negation pushforward
+preserves them and every asymmetric witness doubles
+(`SpectralUniqueness.lean`). The repaired grade `RepresentsBW` adds the
+first-moment tie on `D(T) × D(T)`; the discrimination pair certifies the
+repair does real work.
+
+The pins below certify the finding's closure: the counterexample, the
+mechanism theorem, and the discrimination pair ride NONE of the four legacy
+axioms — the finding stands on the pure kernel set, so it cannot be an
+artifact of the axiom layer whose successor program it corrects. The two
+open Stage-4 targets (`spectral_existsBW`, `spectral_uniqueBW`) are typed
+sorrys by design and are NOT pinned here — their pins land with their
+proofs, per the Group-3 withholding precedent (s739-s746). -/
+
+assert_no_sorry PhysProof.BoundedTransformLift.representsB_not_unique
+assert_no_sorry PhysProof.BoundedTransformLift.representsB_negPushforward
+assert_no_sorry PhysProof.BoundedTransformLift.representsBW_dirac_one_idOp
+assert_no_sorry PhysProof.BoundedTransformLift.not_representsBW_dirac_neg_idOp
+assert_no_sorry PhysProof.BorelPVM.offDiagIntegralB_dirac
+
+assert_not_axiom_matching PhysProof.BoundedTransformLift.representsB_not_unique
+  uses "spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.representsB_not_unique
+  uses "PhysProof.spectral_theorem_axiom"
+assert_not_axiom PhysProof.BoundedTransformLift.representsB_not_unique uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom_matching PhysProof.BoundedTransformLift.representsB_not_unique
+  uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.not_representsBW_dirac_neg_idOp
+  uses "spectralPVM_exists_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.not_representsBW_dirac_neg_idOp
+  uses "PhysProof.spectral_theorem_axiom"

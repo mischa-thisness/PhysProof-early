@@ -544,3 +544,68 @@ narrower than priced: whether to PORT that tie to `BorelPVM`
 first and let the tie follow. That is a design decision entangled with
 the BorelPVM migration half of prop-2026-07-27-001's rationale — flagged
 for the next recon, not decided here.
+
+## 12. Stage-4 opening (s774) — the statement finding: uniqueness is FALSE at scalar grade
+
+Appended at recon time, per the bank's rot rule. The s772 close-out ordered
+"recheck the pricing against today's landscape before writing — five-for-five
+says so." The recheck ran BEFORE any route-(ii) code and fired at the
+STATEMENT level, extending five-for-five to six:
+
+**The banked Stage-5 front theorem `spectral_theoremB : ∃! E, RepresentsB` is
+FALSE over the landed `RepresentsB`.** The bank (s733) priced Stages 4-5
+against full Option C — the s148 in-file sketch at SpectralTheorem.lean
+:707-735 has TWO clauses, domain/energy AND the first-moment inner-product
+tie. s772 landed `RepresentsB` with only the first, deliberately and
+honestly, because the second was unproved at the lift. But both landed
+clauses factor through `λ²`, and `(−λ)² = λ²`: the negation pushforward
+`E ↦ (t ↦ −t)_* E` preserves `RepresentsB` for EVERY operator and witness,
+so every witness asymmetric about the origin doubles. Concrete pair: the
+identity operator with the Dirac Borel PVMs at `+1` and `−1`.
+
+**Landed (SpectralUniqueness.lean, new Stage-4 home file, s774; all on the
+pure kernel set {propext, Classical.choice, Quot.sound}, pinned in
+SpectralGeneralCaseAudit.lean §13):**
+
+- `UnboundedOperator.idOp` + `idOp_isSelfAdjoint`; `BorelPVM.dirac` (all four
+  laws proved; σ-additivity by eventually-constant partial sums);
+  `scalarPVMMeasureB_dirac` (= `‖x‖² • Measure.dirac a`);
+  `offDiagIntegralB_dirac` — the four-diagonal combination collapses by the
+  Mathlib polarization identity to `f(a) · ⟪x,y⟫`.
+- `representsB_dirac_idOp` (any `a² = 1`), `representsB_negPushforward` (the
+  general doubling mechanism), `representsB_not_unique` (the refutation).
+- **The repaired grade**: `RepresentsBW := RepresentsB ∧ first-moment tie on
+  `D(T) × D(T)`` — with a second statement near-miss caught at design time:
+  quantifying the tie's `y` over all of `H` would let the four polarization
+  Bochner integrals silently degenerate to junk `0` off the domain, making
+  the clause false at the intended witness. On `D(T) × D(T)` nothing is lost:
+  clause (1) puts `E(S)v` in `D(T)` for every bounded band `S`, so route (ii)
+  lives entirely inside the domain square.
+- **The repair discriminates, kernel-checked both ways**:
+  `representsBW_dirac_one_idOp` (BW inhabited) and
+  `not_representsBW_dirac_neg_idOp` (BW refuses the mirror witness).
+
+**Open, stated as typed sorrys (the honest Stage-4/5 targets, now entering
+`.sorry-db`):**
+
+- `spectral_existsBW` — the constructed lift satisfies the first-moment tie.
+  Polarization reduces the obligation to the DIAGONAL first moment
+  `Re ⟪x, Tx⟫ = ∫ λ dμ_x` on `D(T)` (offDiagIntegralB is *defined* as the
+  four-diagonal combination): bounded-side RMK/CFC tie at the symbol `id` +
+  §4 change of variables + truncation ladder; integrability from
+  `|λ| ≤ 1 + λ²` against the §14 second moment. THE NEXT BRICK.
+- `spectral_uniqueBW` — route (ii) verbatim from §4 Stage 4, now over the
+  grade at which it is true. The D4 re-plumb must DODGE the legacy transitive
+  sorry (`ib_resolvent_left_inverse` rides
+  `integralBounded_indicatorBdd_tendsto` — s774 recon note); the §10-era
+  BorelPVM calculus is the clean substitute. Re-price at the first
+  uniqueness brick: the 550-900 (ii) figure predates the statement repair,
+  and both prior stages ran past (i).
+
+**Pattern-bank note.** The risk-term-selection error streak is now BROKEN in
+an unanticipated direction: the pre-registered Stage-4 sub-risk (the
+resolvent-algebra → C₀ leg) has not yet even been reached, and the actual
+first obstruction was the STATEMENT — a class no per-stage risk term in this
+bank has ever named, though the bank's own §8 protocol (statement
+re-verification at stage start) is exactly what caught it. The protocol,
+not the pricing, carried the day.
