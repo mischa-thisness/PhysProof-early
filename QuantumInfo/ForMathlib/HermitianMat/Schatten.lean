@@ -139,7 +139,7 @@ lemma schattenNorm_rpow_eq_sum_singularValues (A : Matrix d d ℂ) {p : ℝ} (hp
     convert Finset.sum_nonneg fun i _ => h_nonneg i using 1 <;>
       first
         | rfl
-        | convert schattenNorm_trace_as_eigenvalue_sum A p using 1 <;> first | rfl | skip
+        | convert schattenNorm_trace_as_eigenvalue_sum A p using 1 <;> rfl
 
 /-
 PROBLEM

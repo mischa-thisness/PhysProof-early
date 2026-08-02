@@ -177,9 +177,11 @@ leaving the second `Finset` undetermined — it surfaced as a bare `⊢ Finset d
 goal and wedged `AddCommMonoid ?m` two lines later. Splitting that into
 `simp [← Finset.mul_sum]` plus a directed `rw` fixed three errors at once.
 
-### Cleanup owed
+### Cleanup done
 
-The `schattenNorm_trace_as_eigenvalue_sum` site (~line 137) currently ends
-`… <;> first | rfl | skip`. The `skip` is a masking no-op; it is only safe
-because the enclosing block would report unsolved goals if it fired. Replace it
-with something positive before this file is called done.
+The `schattenNorm_trace_as_eigenvalue_sum` site (~line 139) briefly ended
+`… <;> first | rfl | skip`. The `skip` was dead — removing it changes nothing,
+so `rfl` was closing that goal all along. It now reads `<;> rfl`. Worth the
+check: a `| skip` alternative is exactly the shape that can silently hide an
+unproved goal, and it should never be left in on the assumption that it is
+harmless.
