@@ -225,6 +225,14 @@ lemma HermitianMat.trace_young
   --   * `rw [inner_eq_doubly_stochastic_sum A B]` (does not fire: the lemma
   --     opens with `let C := …`, so `rw` cannot match it)
   --   * deleting this line outright
+  --   * pinning sum_comm's Finsets AND codomain:
+  --     `← Finset.sum_comm (β := ℝ) (s := univ) (t := univ)` -- the stuck
+  --     `AddCommMonoid ?m` survives, so that metavariable does NOT come from
+  --     sum_comm at all; it comes from the `convert` chain further up.
+  --   * `refine (inner_eq_doubly_stochastic_sum A B).trans ?_` -- this DOES
+  --     discharge this goal, but then the `congr! 2` block below is orphaned
+  --     and the theorem's other goals (case e'_4) go unproved. So the two
+  --     must be replaced together, as suspected.
   -- The real fix is probably to replace this line AND the `congr! 2` block
   -- below together, proving the doubly-stochastic identity directly, rather
   -- than steering the old convert/congr scaffold.

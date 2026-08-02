@@ -171,28 +171,43 @@ The four facts it needed, all of which are `rfl` or one-liners once located:
 four-step rewrite behind metavariable guessing. Writing the steps out is shorter,
 faster to compile, and says what the proof means.
 
-### `Schatten.lean:~212` — the `Finset.sum_comm` rewrite (half-fixed)
+### `Schatten.lean:~231` — the last error in the fork
 
-**Fixed part**, worth keeping: the preceding `convert` produced the goal
+**Fixed part**, keep it: the preceding `convert` produced
 `Real.instLE = Real.instPreorder.toLE ↔ <statement>` — an `Iff` whose left side
 is an instance equation reached by a different path. `rw [iff_true_intro (rfl :
-…)]` does *not* work: the ascription normalises both sides, so the resulting
-rewrite pattern (`Real.instLE = Real.instLE`) no longer matches the goal.
-`refine Iff.intro (fun _ => ?_) (fun _ => rfl)` does work and leaves the real
-statement.
+…)]` does **not** work (the ascription normalises both sides, so the rewrite
+pattern `Real.instLE = Real.instLE` no longer matches the goal as displayed).
+`refine Iff.intro (fun _ => ?_) (fun _ => rfl)` does work.
 
-**Remaining part:** with the `Iff` collapsed, `rw [Finset.sum_comm]` still
-cannot fire, because the inner sum sits under a product
-(`∑ x, λ x * ∑ i, μ i * ‖…‖ ^ 2`). Inserting `simp only [Finset.mul_sum]` to
-distribute first makes it **worse** (4 errors — it breaks the `congr! 2` block
-below). Next: use `conv` to target only the RHS, or drop `sum_comm` entirely
-and match `inner_eq_doubly_stochastic_sum`'s `∑∑` form directly.
+**Remaining:** with the `Iff` collapsed, the goal is
 
-**Earlier win on this same site, for the record:** the original
-`simp [← Finset.mul_sum, ← Finset.sum_comm]` rewrote `sum_comm` right-to-left,
-leaving the second `Finset` undetermined — it surfaced as a bare `⊢ Finset d`
-goal and wedged `AddCommMonoid ?m` two lines later. Splitting that into
-`simp [← Finset.mul_sum]` plus a directed `rw` fixed three errors at once.
+    ⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖C x i‖ ^ 2
+
+whose indices already line up with `inner_eq_doubly_stochastic_sum`'s
+`∑ i ∑ j (λ i * μ j) * ‖C i j‖ ^ 2`. **No commutation is wanted** — only
+distribution and reassociation. `rw [Finset.sum_comm]` cannot fire because the
+inner sum sits under a product.
+
+Five approaches ruled out, each recorded in-place so they are not retried
+(all give 3 errors instead of 1):
+
+| Attempt | Outcome |
+|---|---|
+| `simp only [Finset.mul_sum, mul_assoc]` | breaks the `congr! 2` block below |
+| `rw [inner_eq_doubly_stochastic_sum A B]` | does not fire — the lemma opens with `let C := …` |
+| deleting the line outright | downstream block mismatches |
+| `← Finset.sum_comm (β := ℝ) (s := univ) (t := univ)` | stuck `AddCommMonoid ?m` **survives** — so that metavariable does not come from `sum_comm` at all, it comes from the `convert` chain further up |
+| `refine (inner_eq_doubly_stochastic_sum A B).trans ?_` | **discharges this goal**, but orphans the `congr! 2` block, leaving the theorem's other goals (`case e'_4`) unproved |
+
+The last row is the informative one. This goal *can* be closed cleanly; what
+blocks it is that the `congr! 2` block below is proving the theorem's *other*
+goals (the doubly-stochastic row/column sums). **The fix is to restructure the
+whole tail of `HermitianMat.trace_young` at once** — enumerate what the four
+goals actually are after the two leading `convert`s, and prove each by name
+(`case … =>`) instead of steering the 4.30 scaffold positionally. That is the
+same medicine that fixed `schattenNorm_hermitian_pow` above; it just needs a
+clear head and one sitting.
 
 ### Cleanup done
 
