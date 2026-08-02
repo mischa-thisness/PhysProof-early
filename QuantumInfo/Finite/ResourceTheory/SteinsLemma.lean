@@ -105,8 +105,9 @@ private theorem Lemma6 {m : ℕ} (hm : 0 < m) (ρ σf : MState (H i)) (σₘ : M
           have : (ε : ℝ) < 1 := hε
           linarith
         have hz2 : (ENNReal.ofNNReal ⟨α - 1, pf2⟩) ≠ 0 := by
-          -- TODO: Lean 4.30 broke positivity here; NNReal anonymous constructor issue
-          sorry
+          simp only [ne_eq, ENNReal.coe_eq_zero, ← NNReal.coe_ne_zero]
+          show (⟨α - 1, pf2⟩ : NNReal).val ≠ 0
+          linarith
         finiteness
 
       change ∀ n, x n ≤ y n + z at h_lem5
@@ -1025,6 +1026,10 @@ private theorem EquationS88 (ρ : MState (H i)) (σ : (n : ℕ) → ↑IsFree) {
   rw [← ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)]
   rw [ENNReal.toReal_ofReal]; swap
   · -- TODO: Lean 4.30 ring_nf normalization change broke add_assoc chain
+    -- The v4.30 ring_nf normalizes ⟪↑(state), P⟫ form (not ⟪state.M, P⟫)
+    -- and flattens (a - a*b) into a*(1-b), breaking the original manual proof.
+    -- Needs MState.exp_val_le_one, HermitianMat.projLE_le_one, inner_ge_zero,
+    -- inner_mono with hE2, and nlinarith.
     sorry
   repeat rw [ENNReal.toReal_add (by finiteness) (by finiteness)]
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul]
@@ -1509,6 +1514,11 @@ private theorem EquationS62
         simp [inner_sub_right]
         ring_nf
         -- TODO: Lean 4.30 ring_nf normalization change broke EquationS88 unification
+        -- The v4.30 ring_nf normalizes the LHS differently than EquationS88's internal ring_nf.
+        -- EquationS88's conclusion groups (ε2 - ε2 * ⟪...⟫) while v4.30 flattens to
+        -- ε2 - ε2 * ⟪...⟫. Also beta-reduction of let-bound P1/P2 differs.
+        -- Fix: either modify EquationS88 to normalize consistently with v4.30,
+        -- or use `convert` with careful `congr`/`ring` decomposition.
         sorry
 
   clear hE_pos
@@ -1539,6 +1549,9 @@ private theorem EquationS62
       convert ← hliminfP1 using 1
       dsimp
       -- TODO: Lean 4.30 NNReal anonymous constructor coercion change
+      -- In v4.30, ⟨val, proof⟩ : NNReal elaborates as Subtype.mk, not NNReal.mk,
+      -- so rw [← ENNReal.ofReal_eq_coe_nnreal] fails to match the pattern.
+      -- Need to bridge ↑⟨val, h⟩ to ENNReal.ofReal val for map_liminf_of_continuousAt.
       sorry
     · have hlimsupP2' ε2 (hε2 : 0 < ε2) :
           Filter.atTop.limsup (fun n ↦ ⟪P2 ε2 n, ℰ n (ρ ⊗ᵣ^[n])⟫) = 0 := by
@@ -1958,8 +1971,8 @@ theorem GeneralizedQSteinsLemma {i : ι} (ρ : MState (H i)) {ε : Prob} (hε : 
           --This should just be `simp` or `bound` at this point. TODO.
           simp only [Prob.toNNReal]
           rw [← ENNReal.coe_one, ENNReal.coe_lt_coe]
-          -- TODO: Lean 4.30 NNReal anonymous constructor coercion
-          sorry
+          exact_mod_cast (show (1 - ε' : Prob).val < 1 from by
+            simp [Prob.coe_one_minus]; exact hε'.1)
         · right; exact ENNReal.sub_ne_top hσ₁_top
       suffices h : ∀ (m k : ℕ), R2 ρ (σₖ (m + k)) - R1 ρ ε ≤ (1 - ε')^k * (R2 ρ (σₖ m) - R1 ρ ε) by
         convert h 0; simp

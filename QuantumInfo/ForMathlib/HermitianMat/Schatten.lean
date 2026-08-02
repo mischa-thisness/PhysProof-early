@@ -223,16 +223,35 @@ lemma HermitianMat.trace_young
   -- this proof already assumed.
   case convert_1 => exact Finset.univ
   case convert_2 => exact fun _ => Finset.univ
-  rw [ Finset.sum_comm ];
-  congr! 2;
-  · refine Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => ?_
-    have := Matrix.unitary_row_sum_norm_sq ( A.H.eigenvectorUnitary.val.conjTranspose * B.H.eigenvectorUnitary.val ) ?_ i;
-    · rw [ this, mul_one ];
-    · simp [ Matrix.mul_assoc ];
-      simp [ ← Matrix.mul_assoc, Matrix.IsHermitian.eigenvectorUnitary ];
-  · refine' Finset.sum_congr (rfl : (Finset.univ : Finset d) = Finset.univ) fun i _ => _;
-    have := Matrix.unitary_col_sum_norm_sq ( A.H.eigenvectorUnitary.val.conjTranspose * B.H.eigenvectorUnitary.val ) ?_ i <;> simp_all [ Matrix.mul_assoc, Matrix.conjTranspose_mul ];
-    simp [ ← Matrix.mul_assoc, Matrix.IsHermitian.eigenvectorUnitary ]
+  -- NOTE (Lean v4.31.0 upgrade): the 4.30 script steered the remaining goals
+  -- positionally. There are three, so name them.
+  --   e'_3 / (untagged) : ⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖C x i‖ ^ 2
+  --   e'_4              : (A^p).trace/p + (B^q).trace/q = ∑ i ∑ j (…) * ‖C i j‖ ^ 2
+  case e'_4 =>
+    -- `C = Uᴴ V` is unitary: a star of a unitary times a unitary.
+    have hCunit : (A.H.eigenvectorUnitary.val.conjTranspose * B.H.eigenvectorUnitary.val)
+        ∈ unitary (Matrix d d ℂ) :=
+      mul_mem (Unitary.star_mem A.H.eigenvectorUnitary.2) B.H.eigenvectorUnitary.2
+    have hrow : ∀ i, ∑ j, ‖(A.H.eigenvectorUnitary.val.conjTranspose *
+        B.H.eigenvectorUnitary.val) i j‖ ^ 2 = 1 := fun i =>
+      Matrix.unitary_row_sum_norm_sq _ (Unitary.mul_star_self_of_mem hCunit) i
+    have hcol : ∀ j, ∑ i, ‖(A.H.eigenvectorUnitary.val.conjTranspose *
+        B.H.eigenvectorUnitary.val) i j‖ ^ 2 = 1 := fun j =>
+      Matrix.unitary_col_sum_norm_sq _ (Unitary.star_mul_self_of_mem hCunit) j
+    rw [HermitianMat.trace_rpow_eq_sum, HermitianMat.trace_rpow_eq_sum,
+      Finset.sum_div, Finset.sum_div]
+    simp only [add_mul, Finset.sum_add_distrib]
+    congr 1
+    · refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← Finset.mul_sum, hrow i, mul_one]
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [← Finset.mul_sum, hcol j, mul_one]
+  case e'_3 =>
+    refine (HermitianMat.inner_eq_doubly_stochastic_sum A B).trans ?_
+    simp only [Finset.mul_sum, mul_assoc]
+  refine (HermitianMat.inner_eq_doubly_stochastic_sum A B).trans ?_
+  simp only [Finset.mul_sum, mul_assoc]
 
 /-- For PSD `A` and Hermitian `B`, the product
 `C = A^{1/2} * B` satisfies `C^* C = (A.conj B.mat).mat = B * A * B`. -/

@@ -171,64 +171,39 @@ The four facts it needed, all of which are `rfl` or one-liners once located:
 four-step rewrite behind metavariable guessing. Writing the steps out is shorter,
 faster to compile, and says what the proof means.
 
-### `Schatten.lean:~226` — the last error in the fork (**fully diagnosed**)
+### `Schatten.lean` — `HermitianMat.trace_young` (**FIXED**)
 
-`HermitianMat.trace_young`. The 4.30 script steers the tail positionally; 4.31
-changes what the leading `convert`s produce. `trace_state` gives the real
-picture, which is worth having written down:
-
-**After the two leading `convert`s there are FIVE goals, two of which are bare
-metavariables:**
+The last error in the fork, and the one that most rewarded printing the goal
+state instead of theorising about it. `trace_state` showed that after the two
+leading `convert`s there are **five** goals, two of them bare metavariables:
 
 | goal | target |
 |---|---|
-| *(untagged)* | `⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖C x i‖ ^ 2` |
-| `case e'_3` | same shape |
-| `case e'_4` | `(A ^ p).trace / p + (B ^ q).trace / q = ∑ i ∑ j (λ i ^ p / p + μ j ^ q / q) * ‖C i j‖ ^ 2` |
+| *(untagged)* + `case e'_3` | `⟪A, B⟫_ℝ = ∑ x, λ x * ∑ i, μ i * ‖C x i‖ ^ 2` |
+| `case e'_4` | `(A^p).trace/p + (B^q).trace/q = ∑ᵢ∑ⱼ (λᵢ^p/p + μⱼ^q/q)‖Cᵢⱼ‖²` |
 | `case convert_1` | `Finset d` — the outer index set |
 | `case convert_2` | `d → Finset d` — the inner index set |
 
-**Landed:** the two metavariable goals are now supplied explicitly
-(`case convert_1 => exact Finset.univ`, `case convert_2 => exact fun _ => Finset.univ`).
-4.30 unified them silently. This is the same class of defect as the reversed
-`sum_comm` rewrite — 4.31 stops guessing index sets.
+**Three fixes, each addressing a different 4.31 behaviour:**
 
-**Verified to work but not landed** (it needs the `e'_4` block replaced in the
-same edit, so the file would be temporarily worse):
+1. **Index sets.** `case convert_1 => exact Finset.univ` /
+   `case convert_2 => exact fun _ => Finset.univ`. 4.30 unified these silently.
+2. **The two `⟪A,B⟫` goals.** `refine (inner_eq_doubly_stochastic_sum A B).trans ?_`
+   then `simp only [Finset.mul_sum, mul_assoc]`. Note `rw` with that lemma does
+   **not** work — it opens with `let C := …`, so only `.trans` gets at it.
+3. **`e'_4` proved directly.** `congr! 2` no longer splits it (checked at depths
+   1–5: one goal every time), so the 4.30 script's two bullets were simply
+   wrong. The identity is honest and short once written out: expand with
+   `add_mul` + `Finset.sum_add_distrib`, push the `/p` inside with
+   `Finset.sum_div`, then use that `C = Uᴴ V` is unitary so its squared-norm row
+   and column sums are 1 (`Matrix.unitary_row_sum_norm_sq` /
+   `unitary_col_sum_norm_sq`), with `HermitianMat.trace_rpow_eq_sum` on the left.
+   The `μ` half — and only that half — genuinely wants `Finset.sum_comm`.
 
-```lean
-case e'_3 =>
-  refine (HermitianMat.inner_eq_doubly_stochastic_sum A B).trans ?_
-  simp only [Finset.mul_sum, mul_assoc]
--- and the identical two lines for the untagged goal
-```
-
-That closes **both** `⟪A, B⟫` goals. Confirmed by build: with those in place the
-only errors left are inside `e'_4`.
-
-**What `e'_4` needs.** `congr! 2` no longer splits it — at depths 1, 2, 3, 4 and 5
-it yields exactly one goal, so the 4.30 script's two bullets are simply wrong now.
-The goal is an honest identity that should be proved directly:
-
-    (A^p).trace/p + (B^q).trace/q = ∑ i ∑ j (λᵢ^p/p + μⱼ^q/q) ‖C i j‖²
-
-Expand the RHS with `add_mul` + `Finset.sum_add_distrib`, then use that `C` is
-unitary so its squared-norm row and column sums are 1:
-
-- `HermitianMat.trace_rpow_eq_sum (A) (p) : (A ^ p).trace = ∑ i, A.H.eigenvalues i ^ p`
-- `Matrix.unitary_row_sum_norm_sq (C) (hC : C * Cᴴ = 1) (i)` — row sums
-- `Matrix.unitary_col_sum_norm_sq (C) (hC : Cᴴ * C = 1) (j)` — column sums
-
-i.e. `∑ᵢ∑ⱼ (λᵢ^p/p)‖Cᵢⱼ‖² = ∑ᵢ (λᵢ^p/p) · 1` and symmetrically for the `μ` half
-(that one wants `Finset.sum_comm` first — the *one* place in this proof where a
-commutation genuinely is wanted).
-
-Approaches ruled out on the `⟪A,B⟫` goal, recorded so they are not retried:
-`simp only [Finset.mul_sum, mul_assoc]` alone; `rw [inner_eq_doubly_stochastic_sum]`
-(does not fire — the lemma opens with `let C := …`); deleting the line;
-pinning `sum_comm`'s Finsets *and* codomain (`(β := ℝ) (s := univ) (t := univ)`) —
-the stuck `AddCommMonoid ?m` survives, proving that metavariable comes from the
-`convert` chain, not from `sum_comm`.
+Two API details that cost a build each:
+`Unitary.star_mem` must be qualified (bare `star_mem` demands a `StarMemClass`
+instance the `unitary` submonoid does not carry); and the `case` blocks must be
+ordered so that `e'_4` precedes `e'_3`.
 
 ### Cleanup done
 

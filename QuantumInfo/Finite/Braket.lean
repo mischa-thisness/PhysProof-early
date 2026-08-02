@@ -103,12 +103,12 @@ theorem Bra.normalized (ψ : Bra d) : ∑ x, Complex.normSq (ψ x) = 1 := by
 /-- Any Bra can be turned into a Ket by conjugating the elements. -/
 @[coe]
 def Ket.to_bra (ψ : Ket d) : Bra d :=
-  ⟨conj ψ, by simpa using ψ.2⟩
+  ⟨conj ψ, by simpa using! ψ.2⟩
 
 /-- Any Ket can be turned into a Bra by conjugating the elements. -/
 @[coe]
 def Bra.to_ket (ψ : Bra d) : Ket d :=
-  ⟨conj ψ, by simpa using ψ.2⟩
+  ⟨conj ψ, by simpa using! ψ.2⟩
 
 instance instBraOfKet : Coe (Ket d) (Bra d) := ⟨Ket.to_bra⟩
 
