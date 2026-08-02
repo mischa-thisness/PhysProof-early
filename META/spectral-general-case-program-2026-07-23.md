@@ -674,3 +674,17 @@ R5. Resolvent agreement E₁/E₂ → C₀ density → bounded-continuous agreem
     `OrthogonalProjection.ext_of_diag_inner`.
 
 R1+R2 is the 777 opening brick.
+
+**R0 landed s777** (the projection-algebra twins, new leaf file
+`BoundedBorelIntegration.lean`). **R1 landed s778** — all five norm-bound
+theorems, 531 LOC, zero sorries, pure kernel set, via a fresh-context
+worktree agent working a surgical spec (every source anchor + proof body
+pre-read by the orchestrator): the Bessel bound went CHEAPER than the
+all-sets original (Cauchy–Schwarz collapse, no dyadicFamily plumbing);
+the outer bound needed only `map_sub` + the uniform bound (the all-sets
+factoring lemma was dead weight); the covering family was liberated
+(7 private defs/lemmas re-graded through `proj_finite_sum`). No walls.
+**R2 is the live brick**: the two jaws are in place —
+`norm_stepApprox_diff_le` (inner, killed by uniform continuity) +
+`tendsto_proj_Ico_to_id` (outer) — the Cauchy estimate, the limit CLM
+`integralBoundedB`, and its uniform bound are the deliverables.
