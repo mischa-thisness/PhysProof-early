@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 775 mobile: the density factor flattens the pole; existence proved">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 260, 18, "Session 775")
+  (360, 40, 70, 11, "PROVED")
+  (24, 66, 410, 14, "existence lands - the ladder")
+  (24, 84, 410, 14, "was never needed")
+  (24, 122, 410, 14, "the measure itself supplies the")
+  (24, 140, 410, 14, "factor that tames the blow-up")
+  (24, 196, 340, 13, "phi(t) = t/sqrt(1-t2) diverges")
+  (40, 356, 380, 12, "the unbounded lifting symbol")
+  (170, 396, 120, 14, "x (1-t2)")
+  (24, 452, 330, 13, "t sqrt(1-t2): bounded by 1/2")
+  (40, 606, 300, 12, "RMK integrates it directly")
+  (24, 656, 420, 13, "first_moment_identity - kernel-checked")
+  (24, 676, 410, 12, "int lam d-mu = Re<x,Tx> on all of D(T)")
+  (24, 708, 300, 12, "spectral_existsBW - PROVED")
+  (24, 740, 280, 12, "uniqueBW - the open leg")
+  (24, 790, 400, 11, "session 775 - Stage-4 existence closed - 2026-08-02")
+-->
+  <rect width="460" height="820" fill="#0b0e14"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#dbe6f2">Session 775</text>
+  <rect x="352" y="26" width="84" height="20" rx="10" fill="none" stroke="#7ee08a"/>
+  <text x="360" y="40" font-size="11" fill="#7ee08a">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#c7d3e0">existence lands — the ladder</text>
+  <text x="24" y="84" font-size="14" fill="#c7d3e0">was never needed</text>
+
+  <text x="24" y="122" font-size="14" fill="#e8d97e">the measure itself supplies the</text>
+  <text x="24" y="140" font-size="14" fill="#e8d97e">factor that tames the blow-up</text>
+
+  <!-- Diagram 1: the diverging symbol -->
+  <rect x="16" y="172" width="428" height="212" rx="10" fill="#101623" stroke="#22304a"/>
+  <text x="24" y="196" font-size="13" fill="#e0637e">φ(t) = t/√(1−t²) diverges</text>
+  <line x1="40" y1="310" x2="420" y2="310" stroke="#3a4a5c" stroke-width="2"/>
+  <line x1="56" y1="220" x2="56" y2="330" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="404" y1="220" x2="404" y2="330" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 62 226 Q 110 296 230 310 Q 350 324 398 376" stroke="#e0637e" stroke-width="3" fill="none"/>
+  <text x="40" y="356" font-size="12" fill="#8aa0b4">the unbounded lifting symbol</text>
+
+  <!-- Arrow between -->
+  <path d="M 230 388 L 230 424" stroke="#e8d97e" stroke-width="2.5" marker-end="url(#am775)"/>
+  <text x="170" y="402" font-size="14" fill="#e8d97e">× (1−t²)</text>
+
+  <!-- Diagram 2: the bounded arc -->
+  <rect x="16" y="430" width="428" height="204" rx="10" fill="#101623" stroke="#22304a"/>
+  <text x="24" y="452" font-size="13" fill="#7ee08a">t·√(1−t²): bounded by ½</text>
+  <line x1="40" y1="560" x2="420" y2="560" stroke="#3a4a5c" stroke-width="2"/>
+  <line x1="40" y1="512" x2="420" y2="512" stroke="#22304a" stroke-width="1" stroke-dasharray="5 4"/>
+  <path d="M 56 560 Q 140 496 230 560 Q 320 624 404 560" stroke="#7ee08a" stroke-width="3" fill="none"/>
+  <text x="40" y="606" font-size="12" fill="#8aa0b4">RMK integrates it directly</text>
+
+  <!-- Exact statement -->
+  <text x="24" y="656" font-size="13" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean" data-lean-line="1600">first_moment_identity ↗ kernel-checked</text>
+  <text x="24" y="676" font-size="12" fill="#c7d3e0">∫λ dμ = Re⟪x,Tx⟫ on all of D(T)</text>
+  <text x="24" y="708" font-size="12" fill="#7ee08a">spectral_existsBW — PROVED</text>
+  <rect x="16" y="724" width="428" height="28" rx="8" fill="none" stroke="#7ea8ff" stroke-dasharray="5 4"/>
+  <text x="24" y="742" font-size="12" fill="#7ea8ff">uniqueBW — the open leg</text>
+
+  <text x="24" y="790" font-size="11" font-style="italic" fill="#5c6b7c">session 775 · Stage-4 existence closed · 2026-08-02</text>
+
+  <defs>
+    <marker id="am775" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#e8d97e"/>
+    </marker>
+  </defs>
+</svg>

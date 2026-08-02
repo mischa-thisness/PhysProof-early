@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 775: the density factor flattens the lifting symbol's pole; existence at the sign-reading grade is proved">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 26, 500, 15, "Session 775 - existence lands, the ladder was never needed")
+  (30, 43, 580, 10, "spectral_existsBW proved pure-kernel - the priced truncation ladder dissolved into the density law")
+  (752, 24, 55, 10, "PROVED")
+  (48, 78, 240, 11, "phi(t) = t/sqrt(1-t2) diverges at the edges")
+  (60, 185, 210, 10, "the unbounded lifting symbol")
+  (355, 100, 76, 12, "x (1-t2)")
+  (352, 130, 90, 10, "density law S5")
+  (490, 78, 250, 11, "t sqrt(1-t2) - bounded by one half")
+  (505, 185, 200, 10, "RMK integrates it directly")
+  (735, 100, 130, 9, "uniqueBW - OPEN")
+  (30, 214, 620, 11, "shift the state and the measure itself supplies the factor that tames the blow-up - no approximation ladder")
+  (30, 252, 430, 11, "first_moment_identity - BoundedTransformLift.lean")
+  (30, 270, 520, 10, "int lam d-mu = Re<x,Tx> on all of D(T) - clause (2) paid - kernel set propext/Choice/Quot")
+  (30, 294, 340, 9, "session 775 - Stage-4 existence closed - 2026-08-02")
+-->
+  <rect width="900" height="300" fill="#0b0e14"/>
+
+  <text x="30" y="26" font-size="15" font-style="italic" fill="#dbe6f2">Session 775 · existence lands, the ladder was never needed</text>
+  <text x="30" y="43" font-size="10" fill="#8aa0b4">spectral_existsBW proved pure-kernel · the priced truncation ladder dissolved into the density law</text>
+
+  <rect x="742" y="12" width="76" height="18" rx="9" fill="none" stroke="#7ee08a" stroke-width="1"/>
+  <text x="752" y="24" font-size="10" fill="#7ee08a">PROVED</text>
+
+  <!-- Left: the diverging symbol -->
+  <rect x="38" y="60" width="300" height="140" rx="8" fill="#101623" stroke="#22304a"/>
+  <text x="48" y="78" font-size="11" fill="#e0637e">φ(t) = t/√(1−t²) diverges</text>
+  <line x1="58" y1="150" x2="318" y2="150" stroke="#3a4a5c" stroke-width="1.5"/>
+  <line x1="70" y1="90" x2="70" y2="165" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="306" y1="90" x2="306" y2="165" stroke="#22304a" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M 74 96 Q 100 140 188 150 Q 276 160 302 204" stroke="#e0637e" stroke-width="2.5" fill="none"/>
+  <text x="60" y="185" font-size="10" fill="#8aa0b4">the unbounded lifting symbol</text>
+
+  <!-- The density-law arrow -->
+  <path d="M 348 122 L 442 122" stroke="#e8d97e" stroke-width="2.5" marker-end="url(#a775)"/>
+  <text x="355" y="100" font-size="12" fill="#e8d97e">× (1−t²)</text>
+  <text x="352" y="140" font-size="10" fill="#c7d3e0">density law §5</text>
+
+  <!-- Right: the bounded arc -->
+  <rect x="478" y="60" width="392" height="140" rx="8" fill="#101623" stroke="#22304a"/>
+  <text x="490" y="78" font-size="11" fill="#7ee08a">t·√(1−t²) — bounded by ½</text>
+  <line x1="498" y1="150" x2="850" y2="150" stroke="#3a4a5c" stroke-width="1.5"/>
+  <path d="M 510 150 Q 590 108 674 150 Q 758 192 838 150" stroke="#7ee08a" stroke-width="2.5" fill="none"/>
+  <line x1="498" y1="118" x2="850" y2="118" stroke="#22304a" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="505" y="185" font-size="10" fill="#8aa0b4">RMK integrates it directly</text>
+  <rect x="726" y="88" width="140" height="22" rx="6" fill="none" stroke="#7ea8ff" stroke-dasharray="5 4"/>
+  <text x="735" y="103" font-size="9" fill="#7ea8ff">uniqueBW — OPEN</text>
+
+  <!-- Principle caption -->
+  <text x="30" y="214" font-size="11" fill="#e8d97e">shift the state and the measure itself supplies the factor that tames the blow-up — no approximation ladder</text>
+
+  <!-- Metrics -->
+  <text x="30" y="252" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean" data-lean-line="1600">first_moment_identity · BoundedTransformLift.lean ↗</text>
+  <text x="30" y="270" font-size="10" fill="#8aa0b4">∫λ dμ = Re⟪x,Tx⟫ on all of D(T) · clause (2) paid · kernel set {propext, Choice, Quot.sound}</text>
+
+  <text x="30" y="294" font-size="9" font-style="italic" fill="#5c6b7c">session 775 · Stage-4 existence closed · 2026-08-02</text>
+
+  <defs>
+    <marker id="a775" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#e8d97e"/>
+    </marker>
+  </defs>
+</svg>
