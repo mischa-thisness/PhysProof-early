@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 778 mobile: Bessel circle and the five R1 bounds">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 40, 260, 18, "Session 778")
+  (360, 40, 70, 11, "PROVED")
+  (24, 66, 400, 14, "five fittings in one shift")
+  (24, 104, 420, 14, "R1 lands: the norm-bound family")
+  (24, 122, 360, 14, "531 LOC - zero walls - pure kernel")
+  (36, 196, 300, 13, "Bessel: components fit inside")
+  (36, 216, 260, 13, "the energy circle")
+  (90, 434, 300, 12, "sum of squares never exceeds the state")
+  (36, 486, 280, 13, "the five bounds, one family")
+  (48, 514, 360, 12, "norm_le: contraction x sup-norm")
+  (48, 536, 340, 12, "outer_le: annular tail control")
+  (48, 558, 360, 12, "diff_le: two-scale decomposition")
+  (48, 580, 380, 12, "tendsto: windows recover the state")
+  (48, 602, 320, 12, "bessel: the energy budget")
+  (24, 654, 280, 13, "R2 jaws ready - Cauchy next")
+  (24, 700, 420, 13, "BorelPVM.norm_stepApprox_le - kernel-checked")
+  (24, 790, 400, 11, "session 778 - R1 complete - 2026-08-02")
+-->
+  <rect width="460" height="820" fill="#0b0e14"/>
+
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#dbe6f2">Session 778</text>
+  <rect x="352" y="26" width="84" height="20" rx="10" fill="none" stroke="#7ee08a"/>
+  <text x="360" y="40" font-size="11" fill="#7ee08a">PROVED</text>
+  <text x="24" y="66" font-size="14" fill="#c7d3e0">five fittings in one shift</text>
+
+  <text x="24" y="104" font-size="14" fill="#e8d97e">R1 lands: the norm-bound family</text>
+  <text x="24" y="122" font-size="14" fill="#e8d97e">531 LOC — zero walls — pure kernel</text>
+
+  <!-- Bessel circle -->
+  <rect x="16" y="170" width="428" height="290" rx="10" fill="#101623" stroke="#22304a"/>
+  <text x="36" y="196" font-size="13" fill="#c7d3e0">Bessel: components fit inside</text>
+  <text x="36" y="216" font-size="13" fill="#c7d3e0">the energy circle</text>
+  <circle cx="230" cy="330" r="86" fill="none" stroke="#7ea8ff" stroke-width="2"/>
+  <line x1="230" y1="330" x2="298" y2="330" stroke="#7ee08a" stroke-width="4"/>
+  <line x1="298" y1="330" x2="298" y2="284" stroke="#e8d97e" stroke-width="4"/>
+  <line x1="298" y1="284" x2="266" y2="284" stroke="#ffb07e" stroke-width="4"/>
+  <line x1="266" y1="284" x2="266" y2="264" stroke="#e0637e" stroke-width="4"/>
+  <line x1="230" y1="330" x2="266" y2="264" stroke="#dbe6f2" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="230" cy="330" r="3" fill="#dbe6f2"/>
+  <circle cx="266" cy="264" r="4" fill="#dbe6f2"/>
+  <text x="90" y="434" font-size="12" fill="#8aa0b4">sum of squares never exceeds the state</text>
+
+  <!-- The five bounds -->
+  <rect x="16" y="466" width="428" height="160" rx="10" fill="#101623" stroke="#22304a"/>
+  <text x="36" y="486" font-size="13" fill="#7ee08a">the five bounds, one family</text>
+  <text x="48" y="514" font-size="12" fill="#c7d3e0">norm_le: contraction × sup-norm</text>
+  <text x="48" y="536" font-size="12" fill="#c7d3e0">outer_le: annular tail control</text>
+  <text x="48" y="558" font-size="12" fill="#c7d3e0">diff_le: two-scale decomposition</text>
+  <text x="48" y="580" font-size="12" fill="#c7d3e0">tendsto: windows recover the state</text>
+  <text x="48" y="602" font-size="12" fill="#c7d3e0">bessel: the energy budget</text>
+
+  <text x="24" y="654" font-size="13" fill="#e8d97e">R2 jaws ready — Cauchy next</text>
+
+  <text x="24" y="700" font-size="13" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean" data-lean-line="447">BorelPVM.norm_stepApprox_le ↗ kernel-checked</text>
+
+  <text x="24" y="790" font-size="11" font-style="italic" fill="#5c6b7c">session 778 · R1 complete · 2026-08-02</text>
+</svg>
