@@ -156,6 +156,7 @@ PAPER: Egan & Lineweaver, "A larger estimate of the entropy of the universe", Ap
 import PhysProof.Validation.QuantumGravity.BekensteinTest
 import PhysProof.Validation.QuantumGravity.BoussoBoundTest
 import PhysProof.Validation.CosmologyGravity.GravitationalWaveTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -499,3 +500,21 @@ theorem face_static_triangle_eq :
 
 end Holography
 end PhysProof
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Holography
+assert_pure_kernel canonicalBekensteinBoussoTriangle_bekenstein
+assert_pure_kernel canonicalBekensteinBoussoTriangle_bousso
+assert_pure_kernel canonicalBekensteinBoussoTriangle_saturation
+assert_pure_kernel canonicalTriangle_saturation_equals_one
+assert_pure_kernel bekenstein_bousso_tetrahedron_all_positive
+end PhysProof.Holography
+-- ============================================================

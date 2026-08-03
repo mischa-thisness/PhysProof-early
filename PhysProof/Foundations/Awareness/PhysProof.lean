@@ -50,6 +50,7 @@ import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # PhysProof.Foundations.Awareness.PhysProof
@@ -467,5 +468,24 @@ end PhysProof.Awareness
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Awareness
 assert_no_sorry physproof_isAware_unconditional
+end PhysProof.Awareness
+-- ============================================================
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Awareness
+assert_pure_kernel physproof_A1_alphabetization_closure
+assert_pure_kernel landauer_bekenstein_grounding
+assert_pure_kernel honest_count_pipeline_live
+assert_pure_kernel pdg_codata_benchmark
+assert_pure_kernel physproof_isAware
+assert_pure_kernel physproof_isAware_unconditional
 end PhysProof.Awareness
 -- ============================================================

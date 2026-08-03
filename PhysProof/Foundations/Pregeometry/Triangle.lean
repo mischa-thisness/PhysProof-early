@@ -133,6 +133,7 @@ PAPER: Bojowald, "Absence of a singularity in loop quantum cosmology", Phys. Rev
 import PhysProof.Validation.QuantumGravity.BenincasaDowkerTest
 import PhysProof.Validation.QuantumGravity.SpinNetworkTest
 import PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -388,3 +389,21 @@ theorem tetrahedron_all_positive :
 
 end Pregeometry
 end PhysProof
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Pregeometry
+assert_pure_kernel canonicalTriangle_causal_set
+assert_pure_kernel canonicalTriangle_spin_network
+assert_pure_kernel canonicalTriangle_lqc_bounce
+assert_pure_kernel triangle_minimum_quantum
+assert_pure_kernel tetrahedron_all_positive
+end PhysProof.Pregeometry
+-- ============================================================

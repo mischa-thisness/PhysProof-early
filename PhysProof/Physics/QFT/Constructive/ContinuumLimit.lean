@@ -153,6 +153,7 @@ infrared bounds that no one has yet achieved.
 
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 namespace PhysProof.Constructive
 
@@ -335,5 +336,20 @@ assert_no_sorry ContinuumLimitExists
 assert_no_sorry ContinuumMassGap
 assert_no_sorry yang_mills_continuum_limit
 assert_no_sorry yang_mills_continuum_limit_unconditional
+end PhysProof.Constructive
+-- ============================================================
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Constructive
+assert_pure_kernel yang_mills_continuum_limit
+assert_pure_kernel yang_mills_continuum_limit_unconditional
 end PhysProof.Constructive
 -- ============================================================

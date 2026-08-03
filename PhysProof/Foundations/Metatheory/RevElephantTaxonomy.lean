@@ -48,6 +48,7 @@ breaks: The bijection drawing cannot show that the real weight lives in the exhi
 -/
 
 import PhysProof.Foundations.Awareness.Core
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # PhysProof.Foundations.Metatheory.RevElephantTaxonomy
@@ -304,3 +305,22 @@ example : ∀ k : ProofKind, ∃ p : Phenomenon, classifyPhenomenon k = p := by
 -- the case for/against adding a sixth bucket.
 
 end PhysProof.Metatheory.RevElephant
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Metatheory.RevElephant
+assert_pure_kernel anamorphosis_exhibit
+assert_pure_kernel blocked_exhibit
+assert_pure_kernel cornucopia_exhibit
+assert_pure_kernel diagonalisation_exhibit
+assert_pure_kernel phantom_exhibit
+assert_pure_kernel five_to_four_correspondence
+end PhysProof.Metatheory.RevElephant
+-- ============================================================

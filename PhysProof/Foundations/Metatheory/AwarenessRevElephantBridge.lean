@@ -33,6 +33,7 @@ breaks: The bridge dramatizes A2/A3 as genuinely spanning the gap, but the theor
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
@@ -336,5 +337,23 @@ end PhysProof.Metatheory.RevElephant
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Metatheory.RevElephant
 assert_no_sorry state_to_measurement_closure_via_A2_A3
+end PhysProof.Metatheory.RevElephant
+-- ============================================================
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Metatheory.RevElephant
+assert_pure_kernel formula_to_is_closure_via_A4
+assert_pure_kernel syntax_to_semantics_closure_via_A1
+assert_pure_kernel P_to_Q_partial_closure_via_awareness
+assert_pure_kernel state_to_measurement_closure_via_A2_A3
+assert_pure_kernel state_to_measurement_closure_via_A2_A3_unconditional
 end PhysProof.Metatheory.RevElephant
 -- ============================================================

@@ -127,6 +127,7 @@ PAPER: Isi, Farr, Giesler, Chatziioannou, "Testing the black-hole area law with 
 
 import PhysProof.Validation.CosmologyGravity.GravitationalWaveTest
 import PhysProof.Validation.QuantumGravity.BekensteinTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -327,3 +328,19 @@ theorem gw150914_horizon_area_theorem_matches_derived :
 
 end Holography
 end PhysProof
+
+-- ============================================================
+-- Pure-kernel guards (session 787).
+-- A `collectAxioms` census over the 19 headline anchors measured every
+-- theorem in this module as resting on nothing but propext,
+-- Classical.choice and Quot.sound. These guards turn that measurement
+-- into a build invariant: if a future edit routes any of these through a
+-- project axiom, a `sorry`, or a `native_decide` (which discharges via the
+-- compiled evaluator and adds a generated axiom), the BUILD fails rather
+-- than the docstring quietly going stale. See docs/AXIOM-LEDGER.md.
+namespace PhysProof.Holography
+assert_pure_kernel gw150914_final_area_exceeds_initial_sum
+assert_pure_kernel canonicalHawkingAreaWitness_verified
+assert_pure_kernel area_theorem_falsifier
+end PhysProof.Holography
+-- ============================================================
