@@ -139,10 +139,10 @@ convert_1` whose target is `Matrix d d 𝕜`, not a Prop), stop using `convert`:
 state the missing argument as an explicit `have` and apply the lemma directly.
 That is what `LogExp.lean`'s `add_posSemidef` site needed.
 
-## Remaining work — `ForMathlib/HermitianMat/Schatten.lean` (2 errors)
+## `ForMathlib/HermitianMat/Schatten.lean` (**FIXED** — kept for the lessons)
 
-This is the **only** file in PhysProof's import closure that is not green.
-It started at 5 errors; three are fixed.
+Started at 5 errors; all closed. The two write-ups below are the ones worth
+keeping, because each is a distinct 4.31 behaviour.
 
 ### `Schatten.lean:34` — `schattenNorm_hermitian_pow` (**FIXED**)
 
