@@ -1,0 +1,321 @@
+# The Axiom Ledger
+
+> What it would take for PhysProof to have zero axioms, and what it would take
+> for its theorems to be anchored to experiment. Established session 787
+> (2026-08-03). Every number here was measured, not estimated; the method is
+> given so each can be re-run.
+>
+> Companion documents: `docs/YANG-MILLS-CONSTRUCTION.md` (the in-house build
+> charter), `docs/AXIOM-DISCHARGE-PROTOCOL.md` (how to retire an axiom
+> honestly), `docs/WITNESS-DEPTH.md` (the fifth honest-count dimension),
+> `docs/VALIDATION-AS-PROOF.md` (why benchmarks are theorems).
+
+## 0. The headline
+
+**"Zero axioms" is four different questions, and PhysProof was only ever
+counting one of them.**
+
+| Trust layer | Size | Retirable? |
+|---|---|---|
+| Project `axiom` declarations | **163** (L2 66 · L3 28 · L4 68 · L5 1) | Partly — §2 |
+| Generated `native_decide` axioms | **0 in every headline anchor** (was 30 max) | **Done s787** — §3 |
+| Kernel axioms `propext`, `Classical.choice`, `Quot.sound` | **3** | **No** — floor, not debt |
+| Declared gaps (`sorry`) | 7 open + 26 permanent-by-design | 7 yes; 26 never, by design |
+
+The second row is the one nobody was counting. `.axiom-stratification.json`
+counts source-level `axiom` declarations. `scripts/detect-kernel-trust-extension.py`
+counts *escape sites*. Neither reports what `#print axioms` actually returns —
+and on this toolchain `native_decide` mints a **named per-use axiom**
+(`Foo._native.native_decide.ax_1_3`), not the single `Lean.ofReduceBool` the
+detector's methodology was written against. Generated axioms therefore fell
+between the two nets and appeared in no ledger at all.
+
+## 1. What is actually true today
+
+Measured with a `Lean.collectAxioms` metaprogram over every theorem in the 19
+headline anchors named by `.kernel-trust-report.json`:
+
+```
+363 theorems      341 pure (93.9%)      0 compiler-trusted      22 impure
+```
+
+The 22 break down cleanly and none of them is a surprise:
+
+- **16 permanent-by-design sorrys** — `HonestGaps` 3, `CompressionIntelligence` 3,
+  `TaoICM` 3, `Awareness/Sun` 3, `ChiangTest` 2, `SheafOfSorries` 2. These are
+  the project's documented admissions. They are *supposed* to be there; closing
+  one without a paper revision would falsify the framework.
+- **6 Yang-Mills theorems**, and here is the leverage: **every one of them is
+  gated by `compact_simple_classification`** (Killing–Cartan). `free_scalar_has_mass_gap`
+  additionally carries 17 `freeScalarField_*` axioms;
+  `*_unconditional` variants add `constructive_yang_mills_existence_axiom` and
+  `os_reconstruction_*`.
+
+Reproduce with a scratch file and `lake env lean` (no rebuild needed when the
+oleans are current):
+
+```lean
+import PhysProof.Foundations.ItFromBit.ItFromBit
+#print axioms PhysProof.it_from_bit
+```
+
+### The tool that settles any purity question
+
+`assert_pure_kernel` (`PhysProof/Util/AssertPureKernel.lean`) fails the **build**
+unless a declaration's transitive axiom closure is exactly the standard three.
+It existed with 265 uses and had never been pointed at the AWARENESS capstone,
+any Triangle family, or the Yang-Mills continuum limit. Session 787 added **50** guards across twelve headline modules
+(bringing the repo total to 273).
+
+**Prefer a guard over a sentence.** Nothing in the build checks a docstring —
+which is exactly how `ItFromBit.lean` came to advertise "a complete,
+kernel-checked theorem" while `it_from_bit` carried 23 generated axioms.
+
+## 2. The 163 project axioms, split four ways
+
+Only two of these four classes are *work*.
+
+### 2a. Mathematical debt — retire by construction (the large majority)
+
+Provable theorems nobody has written in Lean yet. Data cannot help; only proof
+can. Killing–Cartan classification, Stone's theorem bijection, OS reconstruction,
+the five `IsDefEq` Lean4Lean ports, E₈/G₂/Spin10 existence, the unbounded
+spectral theorem.
+
+**Highest leverage first.** From `.axiom-stratification.json`'s `trust_scores`,
+the number of the 368 graph nodes each axiom sits above:
+
+| Axiom | Nodes | Charter layer |
+|---|---|---|
+| `spectral_theorem_axiom` + 4 siblings | **44 each** | Layer 1 |
+| `su_n_simply_connected_axiom` | 43 | Layer 6 |
+| `stones_theorem_bijection_nontrivial_axiom` | 41 | Layer 1 |
+| `compact_simple_classification` + `KillingFormNegativeDefinite` | 34 each | Layer 6 |
+
+**Charter Layer 1 (spectral) + Layer 6 (Killing–Cartan) is the entire
+high-leverage core.** Roughly seven axioms gate ~44 nodes apiece, and
+Killing–Cartan alone gates every Yang-Mills headline result. Everything else is
+a long tail.
+
+Encouraging context: **239 of 368 nodes (65%) already have an empty axiom
+closure.** The axiom-free majority exists; what remains is concentrated.
+
+### 2b. Quantitative physics — retire by empirical discharge
+
+A subset of the level-4 axioms assert *bounds, constants, or inequalities*.
+Those can be discharged against cited data rather than proved from more
+primitive mathematics. This is the least-explored class; §4 gives the mechanism
+and the honesty criterion.
+
+### 2c. Frontier conjecture — retires only when the physics settles
+
+58 axioms are listed in `frontierResearchItems`: spinfoam continuum limit,
+dimensional emergence, CDT. **No amount of formalization retires these.** They
+belong in the same category as the 26 permanent sorrys — declared open
+questions, not debt — and reporting them alongside build-queue items makes the
+headline "163 axioms" read worse than the situation warrants.
+
+### 2d. The kernel three — a floor
+
+Anything touching `ℝ` carries `propext`, `Classical.choice`, `Quot.sound`.
+Reaching literal zero means abandoning Mathlib's reals for a constructive
+development: a rewrite of essentially everything, in exchange for a number.
+**Don't.** Report the three; do not chase them.
+
+### The classifier misreports, mechanically
+
+`scripts/axiom-stratification.py` assigns level 2 **only** by membership in
+`mathlibDebtItems` (`PhysProof/Axioms/MathLibDebt.lean`) and defaults everything
+else to level 4, "Physics Extended."
+
+18 axioms were sitting in that default. A source triage of all 18 (s787) found:
+
+- **Zero are frontier conjectures.** Every one is buildable.
+- 14 are level-2 in-house build items, 3 are level-3 established literature, and
+  **1 is not an axiom at all** — `contagion.` is a stratification parser artifact
+  that matches a continuation line of a diagnostic string literal in `Linter.lean`.
+- **13 of the 18 open their docstring with the literal words "Mathlib debt axiom
+  (session 23…)"** and yet appear nowhere in `mathlibDebtItems`.
+
+So the default bucket was asserting "the physics is unsettled" about items whose
+only obstacle is unwritten Lean — including `spectral_theorem_axiom` and
+`su_n_simply_connected_axiom`, two of the most load-bearing axioms in the repo.
+The fix is a registry correction, not a script change.
+
+**Applied s787.** Thirteen were added to `mathlibDebtItems` with named in-house
+targets and LOC estimates. The stratification moved **L2 53 → 66, L4 81 → 68**;
+the headline 163 is unchanged, but it now separates buildable debt from declared-
+open physics. Five remain unclassified *deliberately*: `contagion.` (not an
+axiom), `correspondence_falsifier_specified_to_H1` (a paper-§6 falsifier CLAUDE.md
+preserves by design — the correspondence must be able to fail), and the three
+level-3 literature items (`su_n_simply_connected_axiom`, `strong_qd_implies_approx_sbs`,
+`gribov_no_global_gauge_axiom`), which want a level-3 route the classifier reaches
+only by docstring reference-keyword heuristics.
+
+### A false axiom, found and repaired
+
+The same triage surfaced something worse than an unproved axiom.
+`gribov_no_global_gauge_axiom` (session 239) quantified over an **arbitrary**
+topology τ on the connection space and concluded no continuous gauge slice
+exists. Instantiate at the discrete topology: continuity is free, and the
+set-theoretic slice that `IsContinuousGaugeSlice`'s own docstring notes always
+exists by choice becomes a continuous one. `False` was derivable.
+
+The physical content lived entirely in a parenthetical — "a topology τ
+(*representing the Sobolev W^{k,p} topology*)". The type carried none of it.
+
+Repaired s787 with an opaque `GribovAdmissibleTopology` hypothesis, and the
+necessity of that hypothesis is now the **theorem**
+`gribov_hypothesis_is_necessary`, which exhibits the offending continuous slice.
+Contamination was zero (the consumer had no call sites), but it was live for 548
+sessions. **A false axiom is strictly worse than an open one:** everything
+downstream is unsound rather than merely unproved.
+
+## 3. What it cost to get compiler trust to zero
+
+Recorded because the *reasoning* was the expensive part, not the work.
+
+Session 787 retired 16 `native_decide` sites to kernel `decide`. Every single
+one had an in-file sentence explaining why it could not be done:
+
+| Claim, as written in the source | Verdict |
+|---|---|
+| "`bfParse` is well-founded-recursive, so the kernel cannot reduce it" | Half true. It blocks the *elaborator's* `whnf`, so plain `decide` fails — but `decide +kernel` closes all seven sites in ~1s. |
+| BF runs at 1200–1250 fuel are "well past" kernel reach | False. **Fuel is an upper bound, not a step count.** The program halts long before exhausting it. Plain `decide`, ~1s, zero axioms. |
+| Gribov holds "for any topology τ (representing Sobolev)" | False, and the axiom was inconsistent. |
+| `tenRep_dim : Nat.choose 5 2 = 10` needed `native_decide` | False. `decide` and `rfl` both work. (`norm_num` does **not** — no `Nat.choose` extension.) |
+
+Results: `it_from_bit` 26 axioms → 3. `physproof_isAwareRich` 33 → 3.
+`tenRep_dim`, `triangleAdmissible_singlet`, `K_hasGap_bounded` → **no axioms at
+all**, not even the kernel three. `GapCorrectnessComputation.lean` now builds in
+**7 seconds**; its own header still warns of "25 min native_decide rebuilds."
+
+The enabling option is `set_option maxRecDepth` — **trust-free**, unlike
+`native_decide` it adds no axiom.
+
+> **The pattern worth carrying forward.** All four claims were *stated reasons*
+> that had never been executed. A justification written once at the moment of
+> difficulty hardens into a fact that every later reader inherits instead of
+> tests — including its own author an hour later. Logged as process experiment
+> `pexp-787-01` with a falsifier; see heartbeat 513.
+
+## 4. The empirical half: what "derived from experimental validation" can mean
+
+### The literal reading is a category error, and the repo already proves it
+
+`Measurement.falsifies` is `mt hTheory hViolation : ¬T`. **Every arrow in the
+validation scaffold runs experiment → refutation, never experiment → theorem.**
+`HonestGaps.is_implies_ought_gap` and the deliberately *partial*
+`formula_to_is_closure_via_A4` are the same fact from two other directions.
+
+The naive positive version is axiom-**increasing**: postulating "the measured
+value is X" *adds* an axiom. It is also exactly the `conditional-form` pattern
+`make conditional-form` flags as specification-not-proof.
+
+### The sound version turns on ℚ
+
+`Measurement.value` and `.uncertainty` are **rational**. Interval containment of
+a rational literal interval inside a concrete theoretical bound is a *decidable
+arithmetic fact* — `norm_num` or `decide` closes it. The resulting theorem is
+unconditional, hypothesis-free, and axiom-free: **the citation carries the
+empirical warrant, the kernel carries the inference.**
+
+The repo already does this, twice, unnamed and ungeneralized:
+`Foundations/Awareness/Empirical.lean:161` (`physproof_A4_empirical`, nine
+PDG/CODATA measurements) and `Foundations/Holography/AreaTheorem.lean:177`
+(`gw150914_final_area_exceeds_initial_sum`, `M_f² > M₁² + M₂²` by `norm_num` on
+three cited literals).
+
+**The missing layer:** `Measurement.interval : Set ℝ` and
+`consistentWith : Set ℝ → Prop`. There is no ℚ-level band predicate anywhere, so
+there is currently no Prop in the scaffold that `decide` can close. That is what
+`PhysProof/Validation/EmpiricalDischarge.lean` supplies.
+
+### The honesty criterion
+
+A genuine empirical discharge is separated from conditional-form smuggling by:
+**the empirical premise must be `decide`/`norm_num`-closable from rational
+literals, not an assumed opaque `Prop`.** Necessary but not sufficient — the
+certificate must additionally rule out four degeneracies:
+
+- `claim` indexed by the **measured rational value** (`ℚ → Prop`), not a bare
+  `Prop`. This is load-bearing: with a bare `Prop`, the derivation field is
+  provably equivalent to the claim itself and the certificate is decoration.
+- `refutable` — some `q` falsifies the claim (excludes `claim = True`).
+- `notTheWindow` — some `q` outside `[lo,hi]` satisfies it (excludes
+  `claim = the window`).
+- `strict` + `discriminating` — the datum sits strictly inside, and the window
+  is not arbitrarily wide relative to the error bar.
+
+### The coverage number nobody had measured
+
+Denominator = the physics-contentful stratum (Validation + Physics + Foundations
++ ComputableAnalysis) = **3498** theorems.
+
+| Measure | Count | Share |
+|---|---|---|
+| Touch a cited `Measurement` in their statement | 711 | 20.3% |
+| …outside `Validation/` | 41 / 2407 | **1.7%** |
+| Carry a falsifier chain (generous tier-1 ∪ tier-2) | 112 | **3.2%** |
+| **Actually take the modus-tollens step** | **19** | **0.54%** |
+| Already unconditional rational-arithmetic over cited data | 208 | 5.9% |
+
+276 `Measurement` defs across 74 files; 245 carry a non-empty DOI; 21 are named
+in no theorem at all. **283 positive consistency assertions vs 19 completed
+refutations — the scaffold is ~15× more often used to say "agrees" than to
+refute anything.** `TestablePrediction.falsify` has **zero call sites**: dead API.
+
+Caveats, stated because the numbers are unflattering and should not be
+over-trusted either way: "consumes a measurement" is name-occurrence in the
+statement, so it counts drift-locks and metadata theorems and is inflated
+substantially; tier-2 falsifiers match any negation including in binders, so 112
+is generous and **19 is the number to defend**; the 3498 denominator includes
+pure infrastructure no measurement could bear on.
+
+**The 208 is the opportunity.** Those theorems are *already* unconditional,
+hypothesis-free, axiom-free arithmetic over cited rational literals. They are the
+positive direction, already practised, never named. Giving them a type and a
+criterion is the whole of the near-term work.
+
+## 5. What it would actually take
+
+**Zero project axioms.** ~81 mathematical (L2+L3) retire by construction. At the
+project's measured throughput — 106,788 code LOC over 787 sessions = **136
+code-LOC/session** lifetime, ~210 since s397 — the charter's ~100k LOC lands
+somewhere in **200–500 sessions**, depending on whether the charter's estimate
+counts raw or code lines. That is a floor, not a forecast: the historical rate is
+dominated by easier material than Balaban RG (25k LOC alone). The 58 frontier
+conjectures do not retire at any LOC cost.
+
+**Zero compiler trust.** Done for the headline set (s787). ~90 `native_decide`
+sites remain in the wider BF subtree; the s787 evidence says most are likely
+kernel-reducible for the price of `maxRecDepth`.
+
+**Zero kernel axioms.** Not a goal. Report the three.
+
+**Empirical anchoring.** The reachable target is not "all theorems derived from
+experiment" — that is unachievable and the repo proves why. It is: *every
+physics-contentful theorem is connected to at least one cited `Measurement` by a
+falsifier chain, and every quantitative bound is discharged by decidable rational
+arithmetic over published literals rather than asserted.* Today that is 3.2% by a
+generous count and 0.54% strictly.
+
+### The end state, concretely
+
+- `#print axioms` on every headline returns exactly `[propext, Classical.choice, Quot.sound]` ✅ **achieved s787**
+- every such claim is `assert_pure_kernel`-guarded, so it cannot silently stop being true ✅ **50 guards, s787**
+- the axiom census separates build-queue debt from declared-open physics ⏳
+- every physics-contentful theorem has a falsifier chain to a cited datum ⏳ 3.2%
+- remaining open physics lives as *declared* conjectures, never as axioms sitting silently in proof closures ⏳
+
+### The guard that stays
+
+From `docs/AXIOM-DISCHARGE-PROTOCOL.md`, and it is the right instinct:
+
+> **If a session ends with "all axioms discharged": roll back.** That outcome
+> implies hidden weakening rather than legitimate progress.
+
+Session 787 is a case in point in both directions. Sixteen axioms genuinely went
+away, and the same afternoon a *false* one was found that had been quietly
+sitting in the build for 548 sessions. Counting axioms down is not the same as
+being right, and the ledger is only worth as much as the honesty of the counting.

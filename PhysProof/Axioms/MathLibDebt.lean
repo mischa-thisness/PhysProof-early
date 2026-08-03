@@ -944,6 +944,70 @@ def mathlibDebtItems : List String :=
       --     §6, discharging this axiom as a theorem.
       --   Consumer: GUP pillar (gup release track) — this is the
       --   single axiom-kind blocker on that track as of s711.
+    -- ══════════════════════════════════════════════════════════════
+    -- Session 787: thirteen axioms that were NEVER TRIAGED.
+    --
+    -- `scripts/axiom-stratification.py` assigns level 2 only by membership
+    -- in THIS list and defaults everything else to level 4 "Physics
+    -- Extended" — i.e. research-frontier, retires-only-when-the-physics-
+    -- settles. Eighteen axioms were sitting in that default. A source
+    -- triage of all eighteen (s787) found ZERO frontier conjectures: every
+    -- one is buildable. Thirteen of the eighteen even OPEN their docstring
+    -- with the literal words "Mathlib debt axiom (session 23…)" while
+    -- appearing nowhere in this list. Two of them —
+    -- `spectral_theorem_axiom` and `su_n_simply_connected_axiom` — sit in
+    -- the axiom closure of 44 and 43 of the project's 368 graph nodes
+    -- respectively, so the default bucket was asserting "the physics is
+    -- unsettled" about two of the most load-bearing build-queue items in
+    -- the repository. See docs/AXIOM-LEDGER.md §2.
+    --
+    -- Deliberately NOT added: `correspondence_falsifier_specified_to_H1`
+    -- (SheafOfSorries) — a paper-§6 falsifier axiom that CLAUDE.md
+    -- preserves by design, since the correspondence must be able to FAIL
+    -- under its hypotheses. It is not debt. Also not added:
+    -- `contagion.`, which is not an axiom at all but a stratification
+    -- parser artifact matching a continuation line of a diagnostic string
+    -- literal in Linter.lean.
+    "spectral_theorem_axiom",
+    "spectralPVM_exists_axiom",
+    "tendsto_product_tfc_axiom",
+    "integralBounded_indicatorBdd_tendsto_axiom",
+      -- Charter Layer 1 (functional analysis). The retirement is SUPERSEDE,
+      -- not prove: restate at Borel grade against `BorelPVM` alongside
+      -- `spectral_theoremB` (Stage 5 of
+      -- META/spectral-general-case-program-2026-07-23.md, Stage 1 landed
+      -- s746 as `boundedBorelPVM_tie`), then DELETE the all-sets axioms
+      -- and their `Exists.choose` routes. ~1.5-3 k LOC for spectral_theoremB
+      -- + ~500-800 to migrate the spectralPVM consumers + ~600-1000 for
+      -- product multiplicativity + ~400-700 for continuity-from-below.
+      -- Do NOT attempt to repair the dyadic-sampling route: s192/s342
+      -- proved the factored pointwise step FALSE for general measurable f.
+    "cameron_martin_withDensity_axiom",
+      -- Charter Layer 3 (measure theory on infinite-dimensional spaces).
+      -- Cameron-Martin quasi-invariance for Gaussian measures. ~800 LOC.
+    "gaugeElement_inv_continuous_axiom",
+      -- Charter Layer 7 (principal bundles). Continuity of inversion in the
+      -- gauge group. ~200-350 LOC.
+    "son_simple_axiom",
+    "psu_simple_axiom",
+      -- Charter Layer 6 (compact simple Lie groups). Simplicity of so(n) and
+      -- psu(n) as Lie algebras. ~1.2-1.8 k and ~600-900 LOC respectively.
+      -- Sibling `su_n_simply_connected_axiom` is level 3 (established
+      -- literature, ~2-3 k LOC) and stays out of this list.
+    "countEigsBelow_eq_spectrum_count",
+    "bisectLimit_is_eigenvalue_axiom",
+    "bisectNth_converges_to_ith_axiom",
+      -- Foundations/ComputableAnalysis/FiniteDimSpectral.lean. Outside
+      -- Layers 1-15 (computable spectral bisection is not on the YM road)
+      -- but squarely provable in-house: ~400-600 LOC for the eigenvalue
+      -- count and ~100-150 each for the bisection limit/convergence pair.
+    "relu_discriminatory_axiom",
+      -- Foundations/ComputableAnalysis/CybenkoLemma1.lean. ReLU is
+      -- discriminatory in Cybenko's sense. ~150 LOC.
+    "uniq_through_adapter",
+      -- Foundations/Metatheory/Lean4LeanAdapter.lean. Rides with the
+      -- Lean4Lean port that also retires the five IsDefEq axioms
+      -- (Carneiro arXiv:2403.14064). ~2 k LOC for the whole adapter.
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
