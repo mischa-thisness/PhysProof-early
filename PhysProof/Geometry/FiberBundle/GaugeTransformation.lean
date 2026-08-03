@@ -622,13 +622,42 @@ def IsContinuousGaugeSlice
     (∀ ω, σ ω ∈ S ∧ GaugeEquivalent ω (σ ω)) ∧
     @Continuous _ _ τ τ σ
 
-/-- **Mathlib debt axiom (session 239):** Singer's theorem on the
-    non-existence of a continuous global gauge slice for non-abelian gauge
-    theories.
+/-- **Gribov-admissible topology.** An opaque predicate standing for "τ carries
+    the structure Singer's theorem actually needs" — in the intended reading, the
+    Sobolev `W^{k,p}` topology on irreducible connections, for which the orbit
+    projection `A → A/G` is a genuine principal bundle.
+
+    **Why this predicate exists (session 787 — statement repair).** Until s787 the
+    Gribov axiom below quantified over an ARBITRARY `τ` and concluded that no
+    continuous gauge slice exists. That statement is **false**, and
+    `gribov_hypothesis_is_necessary` immediately below is a machine-checked proof
+    of its falsity: instantiate at the discrete topology `⊥`, where every map is
+    continuous, and a set-theoretic slice — which the `IsContinuousGaugeSlice`
+    docstring itself notes always exists by choice — becomes a continuous one. A
+    false axiom is strictly worse than an unproved one: it makes everything
+    downstream unsound. Nothing outside this file consumed the theorem, so no
+    result was contaminated, but the axiom was live in the build.
+
+    The predicate is deliberately opaque, per the project's documented idiom for
+    debt that cannot yet be stated (`memory/feedback_true_placeholder_fix_pattern`):
+    it adds no content, and it removes the falsity by making the discrete topology
+    simply fail to qualify. It becomes a real definition when Layer 5 (Sobolev
+    spaces) and Layer 7 (gauge orbit space) of the construction charter land — at
+    which point this predicate is *defined*, not axiomatized, and the axiom below
+    becomes provable rather than assumed. -/
+opaque GribovAdmissibleTopology
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (τ : TopologicalSpace (ConnectionForm G P M PB)) : Prop
+
+/-- **Mathlib debt axiom (session 239; statement repaired session 787):**
+    Singer's theorem on the non-existence of a continuous global gauge slice for
+    non-abelian gauge theories.
 
     **Mathematical content.** For non-abelian gauge group G and any
-    topology τ on the space of connections (representing, physically, the
-    Sobolev W^{k,p} topology), there is no set `S` that forms a
+    Gribov-admissible topology τ on the space of connections (in the intended
+    reading, the Sobolev W^{k,p} topology), there is no set `S` that forms a
     continuous gauge slice in the sense of `IsContinuousGaugeSlice`. This
     is the Gribov ambiguity (Singer 1978): the orbit projection
     `A → A/G` is a non-trivial principal G-bundle, and a continuous
@@ -655,8 +684,50 @@ def IsContinuousGaugeSlice
     * Donaldson & Kronheimer, *Geometry of 4-Manifolds*, §4.2.5. -/
 private axiom gribov_no_global_gauge_axiom
     (τ : TopologicalSpace (ConnectionForm G P M PB))
+    (hτ : GribovAdmissibleTopology τ)
     (hG : ¬ ∀ (g h : G), g * h = h * g) :
     ¬ ∃ (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice τ S
+
+/-- **The `GribovAdmissibleTopology` hypothesis is necessary, not decorative.**
+
+    Dropping it makes the Gribov statement FALSE, and this is the proof. Take the
+    discrete topology `⊥`: every map out of it is continuous, so the
+    continuity requirement in `IsContinuousGaugeSlice` costs nothing, and the
+    set-theoretic slice built by choosing one representative per gauge orbit
+    (`Quotient.out` on the setoid from `gaugeEquivalent_equiv`) is a *continuous*
+    gauge slice. So the unrestricted claim "for every topology τ, no continuous
+    gauge slice exists" fails at τ = ⊥ whenever the gauge group is non-abelian.
+
+    This is why the axiom above carries `hτ`. Between sessions 239 and 787 it did
+    not, and the unrestricted form was inconsistent — `False` was derivable from
+    it together with any non-abelian `G`. No result was contaminated (nothing
+    outside this file ever invoked `gribov_no_global_gauge`), but the defect was
+    real and live. Session 787 found it while triaging the 18 axioms that the
+    stratification script had silently defaulted to "physics-extended".
+
+    Physically this is the right shape: the Gribov obstruction is a statement
+    about the *topology* of the gauge orbit space, so it must depend on which
+    topology the connection space carries. A theorem that held for every topology,
+    including ones with no analytic content, was always suspicious on its face. -/
+theorem gribov_hypothesis_is_necessary
+    (hG : ¬ ∀ (g h : G), g * h = h * g) :
+    ∃ (τ : TopologicalSpace (ConnectionForm G P M PB))
+      (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice τ S := by
+  classical
+  letI inst : Setoid (ConnectionForm G P M PB) := ⟨GaugeEquivalent, gaugeEquivalent_equiv⟩
+  refine ⟨⊥, Set.range (fun q : Quotient inst => q.out), ?_, ?_⟩
+  · -- A choice of one representative per orbit is a set-theoretic gauge slice.
+    intro ω
+    refine ⟨(Quotient.mk inst ω).out, ⟨⟨Quotient.mk inst ω, rfl⟩, ?_⟩, ?_⟩
+    · exact Quotient.exact (Quotient.out_eq (Quotient.mk inst ω)).symm
+    · rintro ω'' ⟨⟨q, rfl⟩, hequiv⟩
+      have hq : Quotient.mk inst ω = q := by
+        rw [Quotient.eq_iff_equiv.mpr hequiv, Quotient.out_eq]
+      rw [hq]
+  · -- and in the discrete topology the selection map is continuous for free.
+    refine ⟨fun ω => (Quotient.mk inst ω).out, fun ω => ⟨⟨Quotient.mk inst ω, rfl⟩, ?_⟩, ?_⟩
+    · exact Quotient.exact (Quotient.out_eq (Quotient.mk inst ω)).symm
+    · exact continuous_bot
 
 /-- The Gribov problem (Singer's theorem):
     For a non-abelian gauge theory, no *continuous* global gauge slice exists
@@ -665,11 +736,18 @@ private axiom gribov_no_global_gauge_axiom
 
     The hypothesis requires:
     1. The gauge group G is non-abelian (excludes U(1) -- Coulomb gauge works for QED)
-    2. A topology τ on the connection space (representing the Sobolev W^{k,p} topology)
+    2. A topology τ on the connection space, AND `GribovAdmissibleTopology τ` --
+       the s787 statement repair. Item 2 used to be "a topology τ (representing
+       the Sobolev W^{k,p} topology)", with the parenthesis carrying the whole
+       physical content and the TYPE carrying none of it. Over an arbitrary τ the
+       statement is false; `gribov_hypothesis_is_necessary` proves it by
+       exhibiting a continuous gauge slice in the discrete topology.
 
     Key mathematical point: a set-theoretic gauge slice always exists by AC,
     but the orbit projection A -> A/G has non-trivial topology for non-abelian G,
-    preventing a continuous global section.
+    preventing a continuous global section. Note this is precisely why the
+    admissibility hypothesis cannot be dropped -- "non-trivial topology" is a
+    premise about τ, so a τ-free statement could never have been right.
 
     Discharged in session 239 via `gribov_no_global_gauge_axiom`
     (Mathlib-debt; research-level, requires Sobolev / infinite-dim
@@ -679,9 +757,10 @@ private axiom gribov_no_global_gauge_axiom
     SEE ALSO: Donaldson & Kronheimer, Geometry of 4-Manifolds, Ch. 4 -/
 theorem gribov_no_global_gauge
     (τ : TopologicalSpace (ConnectionForm G P M PB))
+    (hτ : GribovAdmissibleTopology τ)
     (hG : ¬ ∀ (g h : G), g * h = h * g) :
     ¬ ∃ (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice τ S :=
-  gribov_no_global_gauge_axiom τ hG
+  gribov_no_global_gauge_axiom τ hτ hG
 
 end PhysProof
 
