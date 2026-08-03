@@ -66,12 +66,23 @@ fully written type. That both fixes the elaboration order and documents the proo
 `maxHeartbeats 4000000` (was under the default 200000). Worth revisiting whether
 the proof can be made cheaper rather than just given more budget.
 
-## Untouched by design
+## `ResourceTheory/SteinsLemma.lean` — swept in by accident
 
-`ForMathlib/ResourceTheory/SteinsLemma.lean` carries pre-existing uncommitted WIP
-from the *previous* (4.30) upgrade — one sorry closed, two annotated with notes
-about 4.30's `ring_nf` change. It is outside PhysProof's import closure and was
-left exactly as found.
+This file carried pre-existing **uncommitted** WIP from the *previous* (4.30)
+upgrade — one sorry closed, two annotated with notes about 4.30's `ring_nf`
+change. The stated intent was to leave it untouched and unstaged, since it is
+outside PhysProof's import closure and is not this migration's work.
+
+**It was nonetheless committed**, in `b2bc153`, by a broad
+`git add -A -- QuantumInfo`. The commit message for `b2bc153` does not mention
+it. Nothing was lost or altered — the content is exactly as it was found, and it
+is an improvement — but the provenance is now misattributed to a Schatten commit.
+Flagged rather than rewritten: history is not worth rewriting for this, but the
+record should say what happened.
+
+Lesson, and it is in the project memory already: `git add -A -- <dir>` sweeps
+whatever else happens to be dirty in that directory. Stage explicit paths when
+there is known unrelated WIP in the tree.
 
 ## The second-hardest site — `Proj.lean:108` (now fixed)
 
