@@ -43,11 +43,14 @@ and this paragraph used to say its downstream theorems "trust the compiler" and
 therefore deliberately carried assert_no_sorry but NOT assert_pure_kernel. That
 was measured and the premise did not hold — decide +kernel closes it, and
 bfInterp_empty_probe, with axiom traces of exactly propext, Classical.choice,
-Quot.sound. Both now carry assert_pure_kernel. What REMAINS compiler-trusted
-here is not the parse but the fuelled interpreter runs reached through
-gapDetectorUnary_correct, which inherit 23 generated native_decide axioms from
-the BF execution lemmas in the ItFromBit subtree; that is why physproof_isAwareRich
-is still not pure while physproof_isAware is. See docs/AXIOM-LEDGER.md. The interpreter is TOTAL by fuel
+Quot.sound. Both now carry assert_pure_kernel. An earlier revision of this same
+paragraph then claimed the residual compiler trust was irreducible — the fuelled
+interpreter runs reached through gapDetectorUnary_correct, 23 generated axioms
+from the BF execution lemmas. That was the session's FOURTH false trust-claim and
+it fell the same afternoon: fuel is an upper bound, not a step count, so plain
+kernel `decide` closes those runs in about a second each. physproof_isAwareRich
+is now pure (33 axioms to 3), as is it_from_bit, and NOTHING in the rich A1
+chain is compiler-trusted. See docs/AXIOM-LEDGER.md and heartbeat 513. The interpreter is TOTAL by fuel
 bounding — this is stated openly: it is not a universal partial interpreter, and
 the Partrec/SRT embedding remains blocked by exactly that total-vs-partial
 signature mismatch (see FixedPoint.lean's witness-depth note).

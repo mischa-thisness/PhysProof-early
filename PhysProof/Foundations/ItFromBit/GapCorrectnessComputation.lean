@@ -67,6 +67,8 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 import Mathlib.Util.AssertNoSorry
 
+set_option maxRecDepth 100000
+
 /-!
 # GapCorrectnessComputation: Computational Verification Backbone
 
@@ -423,7 +425,7 @@ theorem scanAndOutput_output
     have hmin : 60 ≤ fuel := by omega
     rcases hcur with rfl | rfl <;> rcases hfA with rfl | rfl <;>
       rcases hfB with rfl | rfl <;> rcases hfC with rfl | rfl <;>
-      exact bfRun_map_output_fuel_ge' _ _ 60 fuel _ hmin (by native_decide)
+      exact bfRun_map_output_fuel_ge' _ _ 60 fuel _ hmin (by decide)
   | cons b bs ih_rem =>
     have hb : b = 1 ∨ b = 2 := hrem b (List.Mem.head _)
     have hbs : ∀ v ∈ bs, v = 1 ∨ v = 2 := fun v hv => hrem v (List.Mem.tail _ hv)
@@ -606,7 +608,7 @@ theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8)
     -- 4 cases for (b0, b1)
     have hmin : 1250 ≤ fuel := by omega
     rcases hb0 with rfl | rfl <;> rcases hb1 with rfl | rfl <;>
-    exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by native_decide)
+    exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by decide)
   | cons b bs =>
     -- Composition: phase12 step-through + scanAndOutput_output
     -- After phase12, the program reaches the scan loop with the right flags.
@@ -665,14 +667,14 @@ theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8)
 /-- The BF program on empty input produces [0]. -/
 theorem bfGap_empty (fuel : Nat) (hfuel : 1200 ≤ fuel) :
     bfRunOnInput gapDetectorUnaryAST [] fuel = some [0] :=
-  bfRunOnInput_fuel_ge _ _ 1200 fuel _ hfuel (by native_decide)
+  bfRunOnInput_fuel_ge _ _ 1200 fuel _ hfuel (by decide)
 
 /-- The BF program on single-byte input produces [0]. -/
 theorem bfGap_single (b : UInt8) (hb : b = 1 ∨ b = 2)
     (fuel : Nat) (hfuel : 1220 ≤ fuel) :
     bfRunOnInput gapDetectorUnaryAST [b] fuel = some [0] := by
   rcases hb with rfl | rfl <;>
-  exact bfRunOnInput_fuel_ge _ _ 1220 fuel _ hfuel (by native_decide)
+  exact bfRunOnInput_fuel_ge _ _ 1220 fuel _ hfuel (by decide)
 
 /-! ## Bitmap Divmod2 Loop Infrastructure -/
 

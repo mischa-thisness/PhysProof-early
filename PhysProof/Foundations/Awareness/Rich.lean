@@ -351,3 +351,14 @@ assert_pure_kernel thermostat_not_isAwareRich
 assert_pure_kernel declared_strictly_below_rich
 end PhysProof.Awareness
 -- ============================================================
+
+-- ============================================================
+-- s787: pure-kernel lock. These carried generated native_decide axioms until
+-- the BF execution lemmas were retired to kernel `decide`. The guard makes
+-- "kernel-checked" a build invariant instead of a docstring claim — which is
+-- exactly how it managed to be false here for so long.
+namespace PhysProof.Awareness
+assert_pure_kernel physproof_isAwareRich
+assert_pure_kernel physproof_isAwareRich_to_declared
+end PhysProof.Awareness
+-- ============================================================
