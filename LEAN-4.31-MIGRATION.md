@@ -1,9 +1,16 @@
 # Lean v4.30.0-rc1 → v4.31.0 migration notes
 
-Status: **one file from green.** Everything in PhysProof's import closure builds
-except `Finite/Entropy/SSA.lean` (27 errors). See **START HERE** at the bottom.
-PhysProof is unaffected — it pins fork rev `c5b7505` (the 4.30 state) and still
-builds green on v4.30.0-rc1.
+Status: **PhysProof's import closure is GREEN on v4.31.0.** All five modules
+PhysProof imports — `Finite.MState`, `Finite.CPTPMap.Bundled`,
+`Finite.CPTPMap.CPTP`, `Finite.Entropy.VonNeumann`, `Finite.Entropy.SSA` —
+build clean (8602 jobs, 0 errors, 0 sorrys). The nine public SSA results
+depend on `propext`, `Classical.choice`, `Quot.sound` and nothing else.
+
+**Five files OUTSIDE PhysProof's closure are still broken** (56 errors, none
+touched by this work; see *Remaining out-of-closure breakage* below).
+
+PhysProof itself is untouched — it still pins fork rev `c5b7505` (the 4.30
+state) and builds on v4.30.0-rc1. Re-pinning is a separate decision.
 
 ## The dominant cause
 
@@ -229,15 +236,16 @@ harmless.
 
 ---
 
-# START HERE (resume point)
-
-Everything in PhysProof's import closure is **green** except one file:
-
-    QuantumInfo/Finite/Entropy/SSA.lean   -- 27 errors
+# SSA.lean — the last file in the closure (**DONE**)
 
 Green: `ForMathlib/*` (all), `ClassicalInfo/*`, `Finite/Braket`, `Finite/MState`,
 `Finite/Unitary`, `Finite/CPTPMap/{Unbundled,Bundled,CPTP,Dual}`,
-`Finite/Entropy/VonNeumann`.
+`Finite/Entropy/VonNeumann`, `Finite/Entropy/SSA`.
+
+SSA went 27 → 17 → 14 → 7 → 5 → **0** in five build cycles. An SSA-only rebuild
+is ~23 s, which is the single most useful fact about working on this file: it is
+cheap enough to print a goal rather than reason about it, and every cycle below
+was driven by the previous cycle's actual error text.
 
 ## Before touching SSA, read the patterns table above
 
@@ -265,37 +273,91 @@ theorising instead. Budget one build for the truth.
    `synthInstance.maxHeartbeats` and stop hunting for the instance. This alone
    took SSA from 40 errors to 27.
 
-## The 27, by line
+## The correction worth recording: the 27 *did* cluster
 
-| line | error |
+The prior note in this file said the 27 errors "do **not** cluster — each wants
+its goal read individually." That was wrong, and believing it would have cost a
+day. **16 of the 27 were one shape**: 4.31's `convert` emits congruence goals
+that defeq-at-reducible used to absorb, and every one of them closes by `rfl`.
+Two families:
+
+- *instance equalities* — `Complex.instRing = NormedField.toNormedCommRing.toRing`,
+  `Complex.partialOrder = RCLike.toPartialOrder`,
+  `Complex.instStarRing = Complex.instRCLike.toStarRing`,
+  `Complex.instRing = Complex.instField.toDivisionRing.toRing`;
+- *coercion equalities* — `↑A⁻¹ = (↑A)⁻¹` and `↑(A.reindex e) = Matrix.reindex e e ↑A`,
+  which are literally `HermitianMat.mat_inv` and `HermitianMat.mat_reindex`,
+  **both `@[simp]` and both proved by `rfl`**.
+
+So the highest-yield single edit in this file was appending `<;> rfl` to a
+`convert`. That one move (11 sites) took 27 → 14. The lesson generalises: before
+reading 27 goals one at a time, read all 27 goal *statements* and sort them.
+The doc's own advice — print the goals — pays off at the level of the whole file,
+not just the hard site.
+
+The two `IsUnit … .det` sites (`convert Matrix.nonsing_inv_mul _ _` and
+`convert Matrix.nonsing_inv_nonsing_inv _ _`) are the same story wearing a
+disguise: the extra `rfl` goal *displaced* the side-goal, so the following
+`exact isUnit_iff_ne_zero.mpr …` reported a type mismatch against a coercion
+equation. Symptom looks like a broken term; cause is goal order.
+
+## The genuinely individual sites (7 of them)
+
+| site | cause | fix |
+|---|---|---|
+| `V_sigma_isometry` | `simp [V_sigma]` now unfolds `⇑e.symm` to a raw `Prod.swap ∘ Prod.map id Prod.swap`, which no longer matches `Matrix.submatrix_mul_equiv` | drop the `simp`; `unfold` + `Matrix.reindex_apply`, `conjTranspose_submatrix`, `submatrix_mul_equiv` |
+| `T₁_isometry` | ditto, via `convert congr_arg (Matrix.reindex …) h_kron` leaving both an entrywise goal *and* `1 = reindex … 1` | same shape as `V_sigma_isometry`: `T₁_mat` reindexes only *columns*, so the summed index is untouched and `submatrix_mul_equiv` applies directly |
+| `inner_kron_one_eq_inner_traceRight` | `aesop_cat` drops the `Finset.filter` membership hypotheses before reaching `Finset.sum_bij`'s injectivity goal | keep `aesop_cat` for the other three goals; give injectivity an explicit proof that `simp only [Finset.mem_filter, …] at h₁ h₂` first |
+| `inner_one_kron_eq_inner_traceLeft` | new congruence goal `⟪B, M.traceLeft⟫ = ⟪B, (M.reindex prodComm).traceRight⟫` | the file **already contained** this proof inline at the `W_mat` site — lift it to a `have` and dispatch |
+| `hermitianMat_log_inv_eq_neg` | `?_` inside `show … from funext fun x => ?_` no longer lands where `x` is in scope, and `convert` reorders the two remaining goals | lift the `?_` to a named `have` (the doc's own CFC lesson), then dispatch per goal |
+| `wm_inner_lhs` | `convert congr_arg₂ (· + ·) _ _` exposed **bare `ℝ` metavariables as goals** (`⊢ ℝ`), so `ext` reported "no extensionality theorem for `ℝ`" | stop using `convert`: split with `HermitianMat.inner_add_left` and prove each summand as its own `have` |
+| `MState.approx_by_pd` | `convert h_pos_def _ _ _ _ _ ⟨_, _⟩` exposed `Matrix d₁ d₁ ℂ` and `ℝ` metavariables as goals | apply the lemma directly with explicit arguments; rename the two shadowed `h_pos_def`s so both are referenceable |
+
+The last two are the doc's existing rule — *when `convert` exposes a metavariable
+as its own goal, stop using `convert`* — and they are the only two sites here
+that needed the proof rewritten rather than redispatched.
+
+### A trap this file adds to the list
+
+`Edit`-style substring replacement will happily match a 4-space-indented line
+with a 2-space-indented pattern, silently re-indenting the replacement block and
+moving tactics out of their enclosing `have`. It surfaced as
+`Finset.sum_bij … has type ∑ … = ∑ … but is expected to have type ⟪M, A ⊗ₖ 1⟫ = …`
+— i.e. the tactic had escaped one block outward. Build after every batch; the
+error is loud but the cause is invisible in the diff.
+
+## Remaining out-of-closure breakage (NOT this migration's work)
+
+A full `lake build` of the fork still fails with **56 errors in 5 files**, none
+of which PhysProof imports and none of which import `SSA.lean`:
+
+| file | errors |
 |---|---|
-| 216 | Application type mismatch |
-| 249, 379, 404, 427, 534 | unsolved goals |
-| 774, 782, 804, 835 | unsolved goals |
-| 827, 845 | Type mismatch |
-| 872 | aesop failed |
-| 879, 888, 902, 911 | unsolved goals |
-| 897 | Application type mismatch |
-| 898 | Unknown identifier `x`, plus two `simp` made-no-progress |
-| 919 | No applicable extensionality theorem |
-| 921 | rewrite failed |
-| 995 | Type mismatch |
-| 1053 | typeclass instance problem is stuck |
-| 1066 | unsolved goals |
-| 1246 | Type mismatch: After simplification |
+| `QuantumInfo/Finite/Entropy/Relative.lean` | 40 |
+| `QuantumInfo/ForMathlib/LimSupInf.lean` | 6 |
+| `QuantumInfo/Finite/POVM.lean` | 2 |
+| `QuantumInfo/Finite/Qubit/Basic.lean` | 1 |
+| `QuantumInfo/Finite/Ensemble.lean` | 1 |
 
-Unlike every other file here these do **not** cluster — each wants its goal read
-individually. Densest region is 872–921 (11 errors), probably one theorem.
+`ResourceTheory/SteinsLemma.lean` is also outside the closure (see the
+accidental-commit note above). These are upstream-fork debt, not PhysProof
+blockers; `lake build <the five modules>` is the gate that matters.
 
 ## After SSA is green
 
-1. `git push forgejo main` (not done yet — the fork has 15 unpushed commits).
-2. Capture the new fork rev.
-3. In PhysProof: `lean-toolchain` → `v4.31.0`; `lakefile.toml` mathlib `rev` →
-   `v4.31.0` and `quantumInfo` `rev` → the new fork rev; `lake update`;
-   `lake exe cache get`; full build.
+1. `git push forgejo main`. ✅
+2. Capture the new fork rev. ✅
+3. **Not done — decide first.** In PhysProof: `lean-toolchain` → `v4.31.0`;
+   `lakefile.toml` mathlib `rev` → `v4.31.0` and `quantumInfo` `rev` → the new
+   fork rev; `lake update`; `lake exe cache get`; full build.
 4. PhysProof's own exposure, measured: **244** `simpa … using` sites, **101**
    `convert` sites, 5 `Set.mem_diff`, 2 `rw [iInf]`, zero `coe_injective'`,
    zero `*_finset_sum`. About 4× the fork by size — but PhysProof's proofs are
    hand-written rather than machine-generated, so expect fewer breaks per LOC
    than this fork produced.
+
+   Now that the fork's real cost is known, the honest reading is that the
+   `<;> rfl` cluster is the dominant term and it is *mechanical*: the count of
+   `convert` sites (101) is a better predictor of PhysProof's work than the
+   count of `simpa … using` sites (244), because `using!` is a one-token fix
+   while a displaced `convert` goal is a diagnosis. Budget against the 101.

@@ -212,8 +212,14 @@ V_sigma is an isometry.
 -/
 theorem V_sigma_isometry [Nonempty dB] (σBC : HermitianMat (dB × dC) ℂ) (hσ : σBC.mat.PosDef) :
     (V_sigma σBC).conjTranspose * (V_sigma σBC) = 1 := by
-  simp [V_sigma]
-  exact V_rho_isometry _ (hσ.reindex _)
+  -- NOTE (4.31): `simp [V_sigma]` now unfolds the `Equiv` coercion to a raw
+  -- `Prod.swap ∘ Prod.map id Prod.swap`, which no longer matches
+  -- `Matrix.submatrix_mul_equiv`. Keep the equiv intact and cancel it explicitly.
+  have hV := V_rho_isometry (σBC.reindex (Equiv.prodComm dB dC))
+    (hσ.reindex (Equiv.prodComm dB dC))
+  unfold V_sigma
+  rw [Matrix.reindex_apply, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv, hV]
+  simp
 
 /-
 Definition of W_mat with correct reindexing.
@@ -250,9 +256,14 @@ theorem Matrix.opNorm_mul_le {l m n 𝕜 : Type*} [Fintype l] [Fintype m] [Finty
     intro A B
     have h_comp : Matrix.toEuclideanLin (A * B) = Matrix.toEuclideanLin A ∘ₗ Matrix.toEuclideanLin B := by
       ext; simp [toEuclideanLin]
-    convert ContinuousLinearMap.opNorm_comp_le ( Matrix.toEuclideanLin A |> LinearMap.toContinuousLinearMap ) ( Matrix.toEuclideanLin B |> LinearMap.toContinuousLinearMap ) using 1;
-    unfold Matrix.opNorm;
-    exact congr_arg _ ( by aesop );
+    convert ContinuousLinearMap.opNorm_comp_le ( Matrix.toEuclideanLin A |> LinearMap.toContinuousLinearMap ) ( Matrix.toEuclideanLin B |> LinearMap.toContinuousLinearMap ) using 1
+    -- NOTE (4.31): `convert` now emits an extra congruence goal, so the positional
+    -- tactics below must be dispatched per-goal rather than in sequence.
+    all_goals
+      first
+        | rfl
+        | (unfold Matrix.opNorm; exact congr_arg _ (by aesop))
+        | (unfold Matrix.opNorm; rfl)
   exact h_opNorm_mul_le A B
 
 theorem Matrix.opNorm_reindex_proven {l m n p : Type*} [Fintype l] [Fintype m] [Fintype n] [Fintype p]
@@ -377,7 +388,9 @@ theorem HermitianMat.PosDef_reindex {d d₂ : Type*} [Fintype d] [DecidableEq d]
     [Fintype d₂] [DecidableEq d₂] (A : HermitianMat d ℂ) (e : d ≃ d₂)
     (hA : A.mat.PosDef) :
     (A.reindex e).mat.PosDef := by
-  convert hA.reindex e
+  -- NOTE (4.31): `convert` now emits the instance-equality and `mat_reindex` congruence
+  -- goals that defeq-at-reducible used to absorb; all of them are `rfl`.
+  convert hA.reindex e <;> rfl
 
 /-- The sandwich matrix S used in the proof of intermediate_ineq.
   This is derived from W_mat_sq_le_one by algebraic manipulation (conjugation and simplification). -/
@@ -404,7 +417,7 @@ private lemma W_mat_sq_eq_conj [Nonempty dA] [Nonempty dB] [Nonempty dC]
       have h_inv_pos : (σBC.traceLeft⁻¹ : HermitianMat dC ℂ).mat.PosDef := by
         have h_inv_pos : (σBC.traceLeft : Matrix dC dC ℂ).PosDef := by
           exact PosDef_traceLeft σBC hσ;
-        convert h_inv_pos.inv using 1;
+        convert h_inv_pos.inv using 1 <;> rfl
       convert h_inv_pos.posSemidef using 1;
       exact zero_le_iff;
   have h_simp : (ρAB.sqrt : Matrix (dA × dB) (dA × dB) ℂ) ⊗ₖ (σBC.traceLeft⁻¹.sqrt : Matrix dC dC ℂ) * (ρAB.sqrt : Matrix (dA × dB) (dA × dB) ℂ) ⊗ₖ (σBC.traceLeft⁻¹.sqrt : Matrix dC dC ℂ) = (ρAB : Matrix (dA × dB) (dA × dB) ℂ) ⊗ₖ (σBC.traceLeft⁻¹ : Matrix dC dC ℂ) := by
@@ -438,7 +451,7 @@ private lemma S_mat_conj_rhs_eq_one [Nonempty dA] [Nonempty dB] [Nonempty dC]
             rw [h_inv];
           convert h_inv using 1 ; simp [ mul_assoc, hσ.det_pos.ne' ]
         exact h_inv.symm;
-      convert h_comm_inv h_comm using 1;
+      convert h_comm_inv h_comm using 1 <;> rfl
     exact h_comm_inv h_comm;
   have h_comm : σBC.sqrt.mat * σBC⁻¹.mat * σBC.sqrt.mat = σBC.mat * σBC⁻¹.mat := by
     rw [ mul_assoc, ← h_comm.eq ];
@@ -544,10 +557,13 @@ private lemma T₁_isometry [Nonempty dB]
     · ext i j
       simp [Matrix.one_apply]
       aesop
-  convert congr_arg (Matrix.reindex (Equiv.prodAssoc dA dB dC).symm (Equiv.prodAssoc dA dB dC).symm) h_kron using 1
-  ext i j
-  simp [Matrix.one_apply]
-  aesop
+  -- NOTE (4.31): the old `convert congr_arg (Matrix.reindex …) h_kron using 1` produced
+  -- both an entrywise goal and a separate `1 = reindex … 1`, so the positional
+  -- `ext / simp / aesop` addressed the wrong one. `T₁_mat` reindexes only its *columns*,
+  -- so the summed index is untouched and `submatrix_mul_equiv` applies directly.
+  unfold T₁_mat
+  rw [Matrix.reindex_apply, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv, h_kron]
+  simp
 
 set_option maxHeartbeats 400000 in
 private lemma T₂_sq_le_one [Nonempty dB]
@@ -772,15 +788,21 @@ theorem intermediate_ineq [Nonempty dA] [Nonempty dB] [Nonempty dC]
     ρAB ⊗ₖ (σBC.traceLeft)⁻¹ ≤
       (ρAB.traceRight ⊗ₖ σBC⁻¹).reindex (Equiv.prodAssoc dA dB dC).symm := by
   have h_sorted : (ρAB.traceRight⁻¹.sqrt.mat ⊗ₖ σBC.sqrt.mat).reindex (Equiv.prodAssoc dA dB dC).symm (Equiv.prodAssoc dA dB dC).symm * (ρAB ⊗ₖ (σBC.traceLeft)⁻¹).mat * (ρAB.traceRight⁻¹.sqrt.mat ⊗ₖ σBC.sqrt.mat).reindex (Equiv.prodAssoc dA dB dC).symm (Equiv.prodAssoc dA dB dC).symm ≤ (1 : Matrix ((dA × dB) × dC) ((dA × dB) × dC) ℂ) := by
-    convert W_mat_sq_le_one ρAB σBC hρ hσ using 1;
-    convert W_mat_sq_eq_conj ρAB σBC hρ hσ |> Eq.symm using 1;
+    convert W_mat_sq_le_one ρAB σBC hρ hσ using 1
+    all_goals first
+      | rfl
+      | (unfold S_mat; rfl)
+      | (convert W_mat_sq_eq_conj ρAB σBC hρ hσ |> Eq.symm using 1 <;>
+          first | rfl | (unfold S_mat; rfl))
   convert h_sorted using 1;
   rw [HermitianMat.le_iff];
   rw [ ← S_mat_conj_rhs_eq_one ρAB σBC hρ hσ ];
   simp only [ Matrix.posSemidef_iff_dotProduct_mulVec ]
   constructor <;> intro h <;> simp_all
-  · convert h_sorted using 1;
-    convert S_mat_conj_rhs_eq_one ρAB σBC hρ hσ using 1;
+  · convert h_sorted using 1
+    all_goals first
+      | rfl
+      | (convert S_mat_conj_rhs_eq_one ρAB σBC hρ hσ using 1 <;> rfl)
   · have := S_mat_isUnit ρAB σBC hρ hσ;
     cases' this.nonempty_invertible with u hu;
     have h_pos_semidef : Matrix.PosSemidef ((S_mat ρAB σBC)⁻¹ * (S_mat ρAB σBC * ((ρAB.traceRight ⊗ₖ σBC⁻¹).reindex (Equiv.prodAssoc dA dB dC).symm).mat * S_mat ρAB σBC - S_mat ρAB σBC * (ρAB ⊗ₖ (σBC.traceLeft)⁻¹).mat * S_mat ρAB σBC) * (S_mat ρAB σBC)⁻¹ᴴ) := by
@@ -823,8 +845,10 @@ theorem operator_ineq_SSA [Nonempty dA] [Nonempty dB] [Nonempty dC]
     · apply HermitianMat.inv_reindex
     · convert rfl;
       apply HermitianMat.ext;
-      convert Matrix.nonsing_inv_nonsing_inv _ _;
-      exact isUnit_iff_ne_zero.mpr ( hσ.det_pos.ne' );
+      convert Matrix.nonsing_inv_nonsing_inv _ _
+      all_goals first
+        | rfl
+        | exact isUnit_iff_ne_zero.mpr ( hσ.det_pos.ne' )
   have h_inv_symm : (ρAB ⊗ₖ σBC.traceLeft⁻¹)⁻¹ = ρAB⁻¹ ⊗ₖ σBC.traceLeft := by
     have h_inv_symm : (ρAB ⊗ₖ σBC.traceLeft⁻¹)⁻¹ = ρAB⁻¹ ⊗ₖ (σBC.traceLeft⁻¹)⁻¹ := by
       convert HermitianMat.inv_kronecker ρAB ( σBC.traceLeft⁻¹ ) using 1;
@@ -833,7 +857,7 @@ theorem operator_ineq_SSA [Nonempty dA] [Nonempty dB] [Nonempty dC]
           exact PosDef_traceLeft σBC hσ;
         -- Since σBC.traceLeft is positive definite, its inverse is also positive definite, and hence non-singular.
         have h_inv_pos_def : (σBC.traceLeft⁻¹).mat.PosDef := by
-          convert h_inv_symm.inv using 1;
+          convert h_inv_symm.inv using 1 <;> rfl
         exact nonSingular_of_posDef h_inv_pos_def;
     convert h_inv_symm using 1;
     have h_inv_symm : (σBC.traceLeft⁻¹)⁻¹ = σBC.traceLeft := by
@@ -841,8 +865,10 @@ theorem operator_ineq_SSA [Nonempty dA] [Nonempty dB] [Nonempty dC]
         have h_inv_symm : (σBC.traceLeft⁻¹).mat * σBC.traceLeft.mat = 1 := by
           have h_inv_symm : σBC.traceLeft.mat.PosDef := by
             exact PosDef_traceLeft σBC hσ
-          convert Matrix.nonsing_inv_mul _ _;
-          exact isUnit_iff_ne_zero.mpr h_inv_symm.det_pos.ne';
+          convert Matrix.nonsing_inv_mul _ _
+          all_goals first
+            | rfl
+            | exact isUnit_iff_ne_zero.mpr h_inv_symm.det_pos.ne'
         exact h_inv_symm
       have h_inv_symm : (σBC.traceLeft⁻¹ : HermitianMat dC ℂ).mat⁻¹ = σBC.traceLeft.mat := by
         rw [ Matrix.inv_eq_right_inv h_inv_symm ];
@@ -851,6 +877,11 @@ theorem operator_ineq_SSA [Nonempty dA] [Nonempty dB] [Nonempty dC]
   have h_inv_symm : (ρAB.traceRight⁻¹ ⊗ₖ σBC).reindex (Equiv.prodAssoc dA dB dC).symm ≤ ρAB⁻¹ ⊗ₖ σBC.traceLeft := by
     aesop;
   convert HermitianMat.reindex_le_reindex_iff ( Equiv.prodAssoc dA dB dC ) _ _ |>.2 h_inv_symm using 1
+  -- NOTE (4.31): the extra congruence goal is `X = (X.reindex e.symm).reindex e`,
+  -- closed by `reindex_reindex` + `reindex_refl`.
+  all_goals first
+    | rfl
+    | simp
 
 open scoped InnerProductSpace RealInnerProductSpace
 
@@ -869,7 +900,16 @@ private lemma inner_kron_one_eq_inner_traceRight
     simp [ Matrix.traceRight, Matrix.one_apply, mul_comm ];
     simp only [Finset.sum_sigma', Finset.mul_sum _ _ _];
     rw [ ← Finset.sum_filter ];
-    refine' Finset.sum_bij ( fun x _ => ⟨ x.snd.1, x.fst.1, x.fst.2 ⟩ ) _ _ _ _ <;> aesop_cat;
+    -- NOTE (4.31): `aesop_cat` drops the `Finset.filter` membership hypotheses before
+    -- reaching the injectivity goal, so that one goal gets an explicit proof.
+    refine' Finset.sum_bij ( fun x _ => ⟨ x.snd.1, x.fst.1, x.fst.2 ⟩ ) _ _ _ _
+    all_goals first
+      | aesop_cat
+      | (intro a₁ h₁ a₂ h₂ heq
+         simp only [Finset.mem_filter, Finset.mem_sigma, Finset.mem_univ, true_and] at h₁ h₂
+         obtain ⟨u₁, v₁⟩ := a₁
+         obtain ⟨u₂, v₂⟩ := a₂
+         simp_all [Sigma.ext_iff, Prod.ext_iff])
   exact congr_arg Complex.re h_partial_trace
 
 omit [DecidableEq d₂] in
@@ -877,11 +917,20 @@ open HermitianMat in
 private lemma inner_one_kron_eq_inner_traceLeft
     (B : HermitianMat d₂ ℂ) (M : HermitianMat (d₁ × d₂) ℂ) :
     ⟪(1 : HermitianMat d₁ ℂ) ⊗ₖ B, M⟫ = ⟪B, M.traceLeft⟫ := by
-  convert inner_kron_one_eq_inner_traceRight B ( M.reindex ( Equiv.prodComm d₁ d₂ ) ) using 1;
-  refine' congr_arg ( fun x : ℂ => x.re ) _;
-  refine' Finset.sum_bij ( fun x y => ( x.2, x.1 ) ) _ _ _ _ <;> simp [ Matrix.mul_apply ];
-  intro a b; rw [ ← Equiv.sum_comp ( Equiv.prodComm d₁ d₂ ) ]
-  simp [ Matrix.one_apply, mul_comm ]
+  -- NOTE (4.31): `convert` now also emits the `traceRight ∘ reindex prodComm = traceLeft`
+  -- congruence goal, so dispatch per goal instead of positionally.
+  have htr : (M.reindex (Equiv.prodComm d₁ d₂)).traceRight = M.traceLeft := by
+    ext i j; simp only [HermitianMat.traceRight, HermitianMat.traceLeft,
+      Matrix.traceRight, Matrix.traceLeft, HermitianMat.reindex,
+      Matrix.reindex_apply, HermitianMat.mat_mk, Matrix.of_apply,
+      Matrix.submatrix_apply, Equiv.prodComm_symm, Equiv.prodComm_apply, Prod.swap]
+  convert inner_kron_one_eq_inner_traceRight B ( M.reindex ( Equiv.prodComm d₁ d₂ ) ) using 1
+  all_goals first
+    | rw [htr]
+    | (refine' congr_arg ( fun x : ℂ => x.re ) _;
+       refine' Finset.sum_bij ( fun x y => ( x.2, x.1 ) ) _ _ _ _ <;> simp [ Matrix.mul_apply ];
+       intro a b; rw [ ← Equiv.sum_comp ( Equiv.prodComm d₁ d₂ ) ];
+       simp [ Matrix.one_apply, mul_comm ])
 
 open HermitianMat in
 private lemma hermitianMat_log_inv_eq_neg
@@ -892,34 +941,49 @@ private lemma hermitianMat_log_inv_eq_neg
       exact Eq.symm HermitianMat.cfc_inv;
     rw [ h_log_inv, HermitianMat.log ];
     exact Eq.symm (HermitianMat.cfc_comp A (fun x => x⁻¹) Real.log);
+  -- NOTE (4.31): the `?_` placeholder inside the `show … from` no longer lands in a
+  -- goal position where `x` is in scope, and `convert` reorders the two remaining
+  -- goals. Lift it to a named `have` and dispatch per goal.
+  have hfun : Real.log ∘ (fun x : ℝ => x⁻¹) = -Real.log := by
+    funext x
+    by_cases hx : x = 0 <;> simp [ hx, Real.log_inv ]
   simp [ HermitianMat.log ];
-  convert congr_arg ( fun f => A.cfc f ) ( show Real.log ∘ ( fun x => x⁻¹ ) = -Real.log from funext fun x => ?_ ) using 1
-  · exact Eq.symm (HermitianMat.cfc_neg A Real.log);
-  · by_cases hx : x = 0 <;> simp [ hx, Real.log_inv ]
+  convert congr_arg ( fun f => A.cfc f ) hfun using 1
+  all_goals first
+    | rfl
+    | exact Eq.symm (HermitianMat.cfc_neg A Real.log)
+    | exact h_log_inv
+    | simpa [ HermitianMat.log ] using h_log_inv
 
 private lemma PosDef_assoc'_traceRight
     (ρ : MState (d₁ × d₂ × d₃)) (hρ : ρ.M.mat.PosDef) :
     ρ.assoc'.traceRight.M.mat.PosDef := by
   have _ := ρ.nonempty |> nonempty_prod.mp |>.right |> nonempty_prod.mp |>.right
   apply PosDef_traceRight
-  convert hρ.reindex (Equiv.prodAssoc d₁ d₂ d₃).symm
+  convert hρ.reindex (Equiv.prodAssoc d₁ d₂ d₃).symm <;> rfl
 
 private lemma wm_inner_lhs [Nonempty d₁] [Nonempty d₂] [Nonempty d₃]
     (ρ : MState (d₁ × d₂ × d₃)) :
     ⟪(-ρ.assoc'.traceRight.M.traceRight.log) ⊗ₖ (1 : HermitianMat (d₂ × d₃) ℂ) +
      (1 : HermitianMat d₁ ℂ) ⊗ₖ ρ.traceLeft.M.log, ρ.M⟫ =
     Sᵥₙ ρ.traceRight - Sᵥₙ ρ.traceLeft := by
-  convert congr_arg₂ ( · + · ) _ _ using 1;
-  convert inner_add_left _ _ _ using 1;
-  · rw [ Sᵥₙ_eq_neg_trace_log ];
+  -- NOTE (4.31): the original `convert congr_arg₂ (· + ·) _ _ using 1` exposed bare
+  -- `ℝ` metavariables as goals (so every positional tactic below addressed the wrong
+  -- one). Split the sum with `inner_add_left` and prove each summand separately.
+  have h1 : ⟪(-ρ.assoc'.traceRight.M.traceRight.log) ⊗ₖ (1 : HermitianMat (d₂ × d₃) ℂ), ρ.M⟫
+      = Sᵥₙ ρ.traceRight := by
+    rw [ Sᵥₙ_eq_neg_trace_log ];
     convert inner_kron_one_eq_inner_traceRight _ _ using 1;
     simp [ HermitianMat.traceRight ];
     congr! 2;
     congr! 1;
     ext i j; simp [ Matrix.traceRight ] ;
     exact Fintype.sum_prod_type fun x => ρ.m (i, x) (j, x)
-  · rw [ Sᵥₙ_eq_neg_trace_log ];
+  have h2 : ⟪(1 : HermitianMat d₁ ℂ) ⊗ₖ ρ.traceLeft.M.log, ρ.M⟫ = -Sᵥₙ ρ.traceLeft := by
+    rw [ Sᵥₙ_eq_neg_trace_log ];
     simp [ inner_one_kron_eq_inner_traceLeft ]
+  rw [ HermitianMat.inner_add_left, h1, h2 ]
+  ring
 
 private lemma wm_inner_rhs [Nonempty d₁] [Nonempty d₂] [Nonempty d₃]
     (ρ : MState (d₁ × d₂ × d₃)) :
@@ -976,11 +1040,11 @@ private lemma MState.approx_by_pd
     exact ⟨ by positivity, by rw [ div_le_iff₀ ] <;> linarith ⟩⟩ (MState.uniform) ρ
   refine' ⟨ ρn, _, _ ⟩;
   · intro n
-    have h_pos_def : (ρn n).M = (1 - εn n) • ρ.M + εn n • (MState.uniform (d := d₁)).M := by
+    have h_mix : (ρn n).M = (1 - εn n) • ρ.M + εn n • (MState.uniform (d := d₁)).M := by
       refine' add_comm _ _ |> Eq.trans <| _;
       congr! 1
       aesop;
-    have h_pos_def : ∀ (A : Matrix d₁ d₁ ℂ), A.PosSemidef → ∀ (B : Matrix d₁ d₁ ℂ), B.PosDef → ∀ (ε : ℝ), 0 < ε ∧ ε < 1 → (1 - ε) • A + ε • B ∈ {M : Matrix d₁ d₁ ℂ | M.PosDef} := by
+    have h_mix_pd : ∀ (A : Matrix d₁ d₁ ℂ), A.PosSemidef → ∀ (B : Matrix d₁ d₁ ℂ), B.PosDef → ∀ (ε : ℝ), 0 < ε ∧ ε < 1 → (1 - ε) • A + ε • B ∈ {M : Matrix d₁ d₁ ℂ | M.PosDef} := by
       intro A hA B hB ε hε
       simp only [ Matrix.posSemidef_iff_dotProduct_mulVec, Matrix.posDef_iff_dotProduct_mulVec ] at *
       constructor <;> simp_all
@@ -990,12 +1054,17 @@ private lemma MState.approx_by_pd
           exact add_pos_of_nonneg_of_pos ( mul_nonneg ( sub_nonneg.2 <| mod_cast hε.2.le ) <| mod_cast hA.2 x ) <| mul_pos ( mod_cast hε.1 ) <| mod_cast hB.2 hx_ne_zero;
         convert h_pos using 1 ; simp [ Matrix.add_mulVec ] ; ring_nf!
         simp [ Matrix.mulVec, dotProduct, Finset.mul_sum _ _ _, mul_assoc, mul_left_comm, sub_mul, mul_sub ] ; ring!;
-    convert h_pos_def _ _ _ _ _ ⟨ _, _ ⟩ <;> norm_num [ * ];
-    congr! 1
-    exact psd ρ
-    · exact uniform_posDef;
-    · exact one_div_pos.mpr ( by linarith );
-    · exact div_lt_one ( by positivity ) |>.2 ( by linarith )
+    -- NOTE (4.31): the old `convert h_mix_pd _ _ _ _ _ ⟨_, _⟩` exposed bare
+    -- `Matrix d₁ d₁ ℂ` and `ℝ` metavariables as their own goals, so every positional
+    -- tactic after it addressed the wrong goal. Apply the lemma directly instead.
+    have hε : (0:ℝ) < εn n ∧ εn n < 1 :=
+      ⟨one_div_pos.mpr ( by linarith ), div_lt_one ( by positivity ) |>.2 ( by linarith )⟩
+    have hpd := h_mix_pd ρ.m (psd ρ) (MState.uniform (d := d₁)).m uniform_posDef (εn n) hε
+    simp only [Set.mem_setOf_eq] at hpd
+    have hmat : (ρn n).M.mat = (1 - εn n) • ρ.m + εn n • (MState.uniform (d := d₁)).m := by
+      rw [h_mix]; simp
+    rw [hmat]
+    exact hpd
   · -- Show that the sequence ρn converges to ρ.
     have h_conv : Filter.Tendsto (fun n => εn n • (MState.uniform : MState d₁).M + (1 - εn n) • ρ.M) Filter.atTop (nhds ρ.M) := by
       exact le_trans ( Filter.Tendsto.add ( Filter.Tendsto.smul ( tendsto_const_nhds.div_atTop <| Filter.tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop ) tendsto_const_nhds ) ( Filter.Tendsto.smul ( tendsto_const_nhds.sub <| tendsto_const_nhds.div_atTop <| Filter.tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop ) tendsto_const_nhds ) ) ( by simp );
@@ -1049,8 +1118,13 @@ private lemma MState.assoc'_continuous :
   have h_reindex_cont : Continuous (fun ρ : HermitianMat (d₁ × d₂ × d₃) ℂ => ρ.reindex (Equiv.prodAssoc d₁ d₂ d₃).symm) := by
     apply continuous_induced_rng.mpr;
     fun_prop (disch := norm_num);
-  convert h_reindex_cont.comp _ using 2;
-  exact Continuous_HermitianMat
+  -- NOTE (4.31): the `_` placeholder leaves `DecidableEq ?m` stuck. Bind it first.
+  have hM : Continuous (MState.M (d := d₁ × d₂ × d₃)) := Continuous_HermitianMat
+  convert h_reindex_cont.comp hM using 2
+  all_goals first
+    | rfl
+    | (funext ρ; rfl)
+    | (funext ρ; simp [MState.assoc', MState.assoc, MState.SWAP, MState.relabel])
 
 /-- Weak monotonicity, version with partial traces. -/
 lemma Sᵥₙ_wm (ρ : MState (d₁ × d₂ × d₃)) :
@@ -1063,7 +1137,10 @@ lemma Sᵥₙ_wm (ρ : MState (d₁ × d₂ × d₃)) :
     constructor <;> refine' Filter.Tendsto.add _ _;
     · exact Sᵥₙ_continuous.continuousAt.tendsto.comp ( MState.traceRight_continuous.continuousAt.tendsto.comp hρn );
     · exact Sᵥₙ_continuous.comp ( MState.traceLeft_continuous.comp ( MState.traceLeft_continuous ) ) |> fun h => h.continuousAt.tendsto.comp hρn;
-    · convert Sᵥₙ_continuous.continuousAt.tendsto.comp ( MState.traceRight_continuous.continuousAt.tendsto.comp ( MState.assoc'_continuous.continuousAt.tendsto.comp hρn ) ) using 1;
+    · convert Sᵥₙ_continuous.continuousAt.tendsto.comp ( MState.traceRight_continuous.continuousAt.tendsto.comp ( MState.assoc'_continuous.continuousAt.tendsto.comp hρn ) ) using 1
+      all_goals first
+        | rfl
+        | (funext n; rfl)
     · exact Sᵥₙ_continuous.continuousAt.tendsto.comp ( MState.traceLeft_continuous.continuousAt.tendsto.comp hρn );
   have ⟨_, hn23⟩ := nonempty_prod.mp h_ne123
   have ⟨_, _⟩ := nonempty_prod.mp hn23
@@ -1243,7 +1320,7 @@ theorem Sᵥₙ_weak_monotonicity (ρ : MState (dA × dB × dC)) :
   simp only [qConditionalEnt, MState.traceRight_left_assoc', Sᵥₙ_of_SWAP_eq]
   rw [add_sub, sub_add_eq_add_sub, le_sub_iff_add_le, le_sub_iff_add_le, zero_add]
   nth_rw 2 [add_comm]
-  simpa using Sᵥₙ_wm ρ.SWAP.assoc.SWAP.assoc
+  simpa using! Sᵥₙ_wm ρ.SWAP.assoc.SWAP.assoc
 
 /-- Strong subadditivity, stated in terms of conditional entropies.
   Also called the data processing inequality. H(A|BC) ≤ H(A|B). -/
