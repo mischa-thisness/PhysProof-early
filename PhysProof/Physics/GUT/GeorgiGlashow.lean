@@ -113,6 +113,7 @@ import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 noncomputable section
 
@@ -548,8 +549,17 @@ def fiveBarRep : LieGroupRep SU5 (Fin 5 → ℂ) where
     This is the second exterior power of the fundamental representation.
     dim(∧²ℂ⁵) = C(5,2) = 10.
 
-    Reference: Georgi & Glashow (1974), Baez & Huerta §3.3 -/
-theorem tenRep_dim : Nat.choose 5 2 = 10 := by native_decide
+    Reference: Georgi & Glashow (1974), Baez & Huerta §3.3
+
+    Trust base (s787): this was `native_decide` until session 787, which put
+    `Lean.ofReduceBool`-style compiler trust under a grand-unification result
+    in order to compute a binomial coefficient. Plain `decide` reduces
+    `Nat.choose 5 2 = 10` in the kernel, so the declaration is now pure —
+    `assert_pure_kernel` below makes that a build invariant rather than a
+    claim in prose. -/
+theorem tenRep_dim : Nat.choose 5 2 = 10 := by decide
+
+assert_pure_kernel tenRep_dim
 
 /-!
 ### Adjoint representation decomposition

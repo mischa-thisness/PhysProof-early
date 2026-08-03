@@ -62,6 +62,7 @@ import PhysProof.Algebra.LieGroup.Representations
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # SU(2) Spin-j Irreducible Representations
@@ -197,9 +198,18 @@ theorem triangleAdmissible_trivial (j : SpinLabel) :
     triangleAdmissible 0 j j :=
   ⟨le_add_self, le_add_self, le_add_self, by show (0 + j + j) % 2 = 0; simp [double_mod_two]⟩
 
-/-- The fundamental coupling (1, 1, 0) is admissible (two spin-1/2 couple to spin 0). -/
+/-- The fundamental coupling (1, 1, 0) is admissible (two spin-1/2 couple to spin 0).
+
+    Trust base (s787): this was `native_decide` until session 787. The goal is a
+    conjunction of three `Nat` comparisons and one `% 2` check on literals, which
+    the kernel reduces directly through the `Decidable` instance above, so the
+    compiled evaluator was never needed. Before the change `#print axioms` on this
+    theorem returned exactly one generated `native_decide` axiom and nothing else;
+    it now returns the empty list. -/
 theorem triangleAdmissible_singlet :
-    triangleAdmissible 1 1 0 := by native_decide
+    triangleAdmissible 1 1 0 := by decide
+
+assert_pure_kernel triangleAdmissible_singlet
 
 /-- Triangle admissibility is symmetric in all three arguments. -/
 theorem triangleAdmissible_perm12 {j1 j2 j3 : SpinLabel}
