@@ -1,6 +1,7 @@
 # Lean v4.30.0-rc1 → v4.31.0 migration notes
 
-Status: **in progress.** `Proj.lean` and `LogExp.lean` now green too.
+Status: **one file from green.** Everything in PhysProof's import closure builds
+except `Finite/Entropy/SSA.lean` (27 errors). See **START HERE** at the bottom.
 PhysProof is unaffected — it pins fork rev `c5b7505` (the 4.30 state) and still
 builds green on v4.30.0-rc1.
 
@@ -213,3 +214,77 @@ so `rfl` was closing that goal all along. It now reads `<;> rfl`. Worth the
 check: a `| skip` alternative is exactly the shape that can silently hide an
 unproved goal, and it should never be left in on the assumption that it is
 harmless.
+
+
+---
+
+# START HERE (resume point)
+
+Everything in PhysProof's import closure is **green** except one file:
+
+    QuantumInfo/Finite/Entropy/SSA.lean   -- 27 errors
+
+Green: `ForMathlib/*` (all), `ClassicalInfo/*`, `Finite/Braket`, `Finite/MState`,
+`Finite/Unitary`, `Finite/CPTPMap/{Unbundled,Bundled,CPTP,Dual}`,
+`Finite/Entropy/VonNeumann`.
+
+## Before touching SSA, read the patterns table above
+
+Roughly 80 % of everything fixed in this migration was one of five shapes.
+The two highest-yield:
+
+- `simpa … using h` → **`simpa … using! h`**
+- a proof that breaks *after* a `convert` → the goal count/order changed, so
+  positional tactics now address the wrong goal. Use
+  `convert X <;> first | rfl | <original tactic>` or name goals with `case … =>`.
+
+**When stuck, run `trace_state`.** Every hard site in this migration gave way
+immediately once the goals were printed, and every regression came from
+theorising instead. Budget one build for the truth.
+
+**Two traps that cost the most time:**
+
+1. Inside `first | a | b | c`, a *partial* tactic (`congr! 1`, `constructor`)
+   counts as SUCCESS while leaving subgoals, so `first` stops and the leftovers
+   never reach later alternatives. Symptom: the error jumps out to the enclosing
+   `by` and names a goal your alternatives obviously handle. Use only total
+   tactics as alternatives, or close the partial one (`congr! 1 <;> rfl`).
+2. A `failed to synthesize` whose message *also* mentions a heartbeat timeout is
+   a **budget** problem, not a missing instance. Raise
+   `synthInstance.maxHeartbeats` and stop hunting for the instance. This alone
+   took SSA from 40 errors to 27.
+
+## The 27, by line
+
+| line | error |
+|---|---|
+| 216 | Application type mismatch |
+| 249, 379, 404, 427, 534 | unsolved goals |
+| 774, 782, 804, 835 | unsolved goals |
+| 827, 845 | Type mismatch |
+| 872 | aesop failed |
+| 879, 888, 902, 911 | unsolved goals |
+| 897 | Application type mismatch |
+| 898 | Unknown identifier `x`, plus two `simp` made-no-progress |
+| 919 | No applicable extensionality theorem |
+| 921 | rewrite failed |
+| 995 | Type mismatch |
+| 1053 | typeclass instance problem is stuck |
+| 1066 | unsolved goals |
+| 1246 | Type mismatch: After simplification |
+
+Unlike every other file here these do **not** cluster — each wants its goal read
+individually. Densest region is 872–921 (11 errors), probably one theorem.
+
+## After SSA is green
+
+1. `git push forgejo main` (not done yet — the fork has 15 unpushed commits).
+2. Capture the new fork rev.
+3. In PhysProof: `lean-toolchain` → `v4.31.0`; `lakefile.toml` mathlib `rev` →
+   `v4.31.0` and `quantumInfo` `rev` → the new fork rev; `lake update`;
+   `lake exe cache get`; full build.
+4. PhysProof's own exposure, measured: **244** `simpa … using` sites, **101**
+   `convert` sites, 5 `Set.mem_diff`, 2 `rw [iInf]`, zero `coe_injective'`,
+   zero `*_finset_sum`. About 4× the fork by size — but PhysProof's proofs are
+   hand-written rather than machine-generated, so expect fewer breaks per LOC
+   than this fork produced.
