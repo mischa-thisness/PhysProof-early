@@ -19,6 +19,7 @@ import PhysProof.Validation.Measurement
 import PhysProof.Validation.Consistency
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.EmpiricalDischarge
 import PhysProof.Validation.ParticlePhysics.BellTest
 import PhysProof.Validation.QuantumGravity.BekensteinTest
 import PhysProof.Validation.QuantumGravity.BoussoBoundTest

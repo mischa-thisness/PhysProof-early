@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-03T15:19:43.294127",
+  "generated": "2026-08-03T15:23:55.224064",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -53705,6 +53705,36 @@
         {
           "title": "Chou et al. 2017: Interferometric Constraints on Quantum Geometrical Shear Noise Correlations",
           "url": "https://arxiv.org/abs/1703.08503",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "id": "empirical_discharge",
+      "label": "Empirical Discharge -- the positive direction, honestly",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "The missing dual of Measurement.falsifies. The validation scaffold's only inference rule is modus tollens (experiment -> refutation); nothing lets a datum DISCHARGE a claim. This module supplies the sound positive direction and, more importantly, the criterion that separates it from conditional-form smuggling.",
+      "relevance": "Measurement.value and .uncertainty are RATIONAL, so interval containment against a concrete theoretical window is a DECIDABLE arithmetic fact. When decide/norm_num closes it, the resulting theorem is unconditional, hypothesis-free and axiom-free: the citation carries the empirical warrant and the kernel carries the inference. 208 theorems in the repo already do exactly this; none of them was typed as a discharge or stated a criterion.",
+      "diffRationale": "One decidable rational band predicate with an exact iff-bridge to the existing real-valued consistentWith, an enclosure lemma for irrational theory edges, and a certificate structure whose four anti-degeneracy fields are the actual content. No new axioms; pure-kernel guarded.",
+      "ref": "docs/AXIOM-LEDGER.md section 4; docs/VALIDATION-AS-PROOF.md; Popper (1959)",
+      "url": "https://physproof.thisness.us/validation-as-proof",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "/validation-as-proof",
           "type": "paper"
         }
       ],

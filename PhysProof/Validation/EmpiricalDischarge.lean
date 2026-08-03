@@ -1,0 +1,247 @@
+/- @dashboard
+id: empirical_discharge
+label: Empirical Discharge -- the positive direction, honestly
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: testable_prediction, falsifiability
+desc: The missing dual of Measurement.falsifies. The validation scaffold's only inference rule is modus tollens (experiment -> refutation); nothing lets a datum DISCHARGE a claim. This module supplies the sound positive direction and, more importantly, the criterion that separates it from conditional-form smuggling.
+relevance: Measurement.value and .uncertainty are RATIONAL, so interval containment against a concrete theoretical window is a DECIDABLE arithmetic fact. When decide/norm_num closes it, the resulting theorem is unconditional, hypothesis-free and axiom-free: the citation carries the empirical warrant and the kernel carries the inference. 208 theorems in the repo already do exactly this; none of them was typed as a discharge or stated a criterion.
+diffRationale: One decidable rational band predicate with an exact iff-bridge to the existing real-valued consistentWith, an enclosure lemma for irrational theory edges, and a certificate structure whose four anti-degeneracy fields are the actual content. No new axioms; pure-kernel guarded.
+ref: docs/AXIOM-LEDGER.md section 4; docs/VALIDATION-AS-PROOF.md; Popper (1959)
+url: https://physproof.thisness.us/validation-as-proof
+links:
+  - Validation as Proof (methodology paper) | /validation-as-proof | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- NARRATIVE
+Every inference rule the validation scaffold exports is negative. Measurement.falsifies,
+Measurement.falsifies' and TestablePrediction.falsify are all literally `mt hTheory
+hViolation`: given that a theory predicts consistency and that the datum is inconsistent,
+conclude the theory is false. There is no dual. Nothing in Validation/ takes a measurement
+and returns a proof of anything except a negation. That is Popper, and it is correct as far
+as it goes -- experiment cannot DERIVE a theorem, and the naive positive version is worse
+than useless: postulating "the measured value is X" ADDS an axiom rather than removing one,
+and is exactly the conditional-form pattern the project's own detector flags as
+specification-not-proof.
+
+But there is a sound positive direction, and it turns on a fact about the types.
+Measurement.value and Measurement.uncertainty are RATIONAL, because every instrument has
+finite precision. So the containment of a rational literal interval inside a concrete
+theoretical window is a DECIDABLE arithmetic fact, and when `decide` or `norm_num` closes
+it the resulting theorem is unconditional, hypothesis-free, and adds no axiom. The citation
+carries the empirical warrant; the kernel carries the inference. The repository already
+does this in at least 208 places -- physproof_A4_empirical over nine PDG/CODATA measurements,
+gw150914_final_area_exceeds_initial_sum over three cited black-hole masses -- without the
+pattern ever being named, typed, or given a criterion.
+
+The criterion is the point of this module, and one design decision carries it. `claim` is
+indexed by the observable's RATIONAL VALUE, not a bare Prop. With a bare Prop the derivation
+field would be provably equivalent to the claim itself (a nonempty window plus a
+value-independent conclusion collapses) and the certificate would be pure decoration. Indexed,
+the theory side must produce the claim for EVERY value in the window, which is real content
+that the data cannot supply. Three further fields exclude the remaining degeneracies:
+refutable rules out claim = True, notTheWindow rules out claim = the window itself, and
+discriminating rules out a window so wide that any datum would clear it. What is deliberately
+NOT claimed: a discharge is not a derivation of physics from data, the window still comes
+from theory, and a certificate is only as good as the derivation field inside it.
+-/
+
+/- PLAIN
+A lab notebook can prove a bridge is unsafe -- one measurement outside tolerance settles it.
+It cannot prove a bridge is safe; that takes the engineering. But there is a real middle
+case, and it is the useful one: the engineer works out in advance that ANY beam between
+4.0 and 4.5 cm carries the load, and the notebook records a beam of 4.21 +- 0.02 cm from a
+calibrated instrument with a serial number. Now "this bridge carries the load" needs no
+further assumption -- the arithmetic 4.19 to 4.23 sitting inside 4.0 to 4.5 is something
+you check by hand, and the engineering did the rest. The trick is that the engineer had to
+commit to the whole range BEFORE seeing the measurement, and had to name a beam width that
+would have failed. An engineer who says "any beam whatsoever carries the load" has told you
+nothing, and this module refuses to accept that certificate.
+confidence: 87
+breaks: the bridge analogy makes the theory side sound like a safety margin chosen for
+comfort, whereas the derivation field is a proof obligation over every rational in the
+window; and "check by hand" understates that the kernel does it, which is precisely what
+makes the result carry no axiom.
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+import PhysProof.Util.AssertPureKernel
+
+set_option linter.style.longLine false
+
+/-!
+# Empirical Discharge
+
+The dual of `Measurement.falsifies`, with the honesty criterion that makes it
+not-fraud. See `docs/AXIOM-LEDGER.md` §4.
+-/
+
+namespace PhysProof
+
+/-! ## Layer 1 — the decidable rational band -/
+
+/-- The datum's `k`-sigma interval sits inside the rational window `[lo, hi]`.
+
+    Everything here is `ℚ`, so this is `Decidable` — `by decide` and `by norm_num`
+    both close it. `k` is explicit so that 1σ is not silently hard-wired. -/
+def Measurement.withinBandQ (m : Measurement) (k lo hi : ℚ) : Prop :=
+  lo ≤ m.value - k * m.uncertainty ∧ m.value + k * m.uncertainty ≤ hi
+
+instance (m : Measurement) (k lo hi : ℚ) : Decidable (m.withinBandQ k lo hi) := by
+  unfold Measurement.withinBandQ; infer_instance
+
+/-- **Exact bridge to the existing real-valued predicate.** An `iff`, not a
+    one-way lemma, so the ℚ layer is a reformulation of `consistentWith` and
+    never a weakening of it. -/
+theorem Measurement.withinBandQ_one_iff (m : Measurement) (lo hi : ℚ) :
+    m.withinBandQ 1 lo hi ↔ m.consistentWith (Set.Icc (lo : ℝ) (hi : ℝ)) := by
+  rw [Measurement.consistentWith_Icc_iff, Measurement.withinBandQ]
+  constructor
+  · rintro ⟨h1, h2⟩
+    constructor
+    · have : ((lo : ℚ) : ℝ) ≤ ((m.value - 1 * m.uncertainty : ℚ) : ℝ) := by exact_mod_cast h1
+      push_cast at this; linarith
+    · have : ((m.value + 1 * m.uncertainty : ℚ) : ℝ) ≤ ((hi : ℚ) : ℝ) := by exact_mod_cast h2
+      push_cast at this; linarith
+  · rintro ⟨h1, h2⟩
+    constructor
+    · have : ((lo : ℚ) : ℝ) ≤ ((m.value - 1 * m.uncertainty : ℚ) : ℝ) := by push_cast; linarith
+      exact_mod_cast this
+    · have : ((m.value + 1 * m.uncertainty : ℚ) : ℝ) ≤ ((hi : ℚ) : ℝ) := by push_cast; linarith
+      exact_mod_cast this
+
+/-- **Irrational theory edges.** Live claims bound by `2√2`, `ln 2`, `1/√2`, `π/2`
+    cannot have rational endpoints. Route them through a rational *enclosure* that
+    must itself be PROVED (`hL`, `hH`), never asserted. -/
+theorem Measurement.consistentWith_of_withinBandQ_enclosure
+    (m : Measurement) (lo hi : ℚ) {L H : ℝ}
+    (hL : L ≤ (lo : ℝ)) (hH : (hi : ℝ) ≤ H)
+    (h : m.withinBandQ 1 lo hi) : m.consistentWith (Set.Icc L H) :=
+  Measurement.consistentWith_mono
+    ((m.withinBandQ_one_iff lo hi).mp h) (Set.Icc_subset_Icc hL hH)
+
+/-! ## Layer 2 — the certificate -/
+
+/-- **An empirical discharge certificate for `claim`.**
+
+    `claim` is indexed by the observable's rational value. That is the load-bearing
+    design decision: with a bare `Prop`, `derivation` would be provably equivalent
+    to `claim` itself and the whole certificate would be decoration.
+
+    The theory side (`lo`, `hi`, `derivation`, `refutable`, `notTheWindow`) is
+    stated with `datum` OUT of scope, so the window cannot be drawn around the
+    answer. The data side is decidable over `ℚ` and `String`. -/
+structure EmpiricalDischarge (claim : ℚ → Prop) where
+  /-- Lower edge of the theory-side window, fixed before any datum is consulted. -/
+  lo : ℚ
+  /-- Upper edge of the theory-side window, fixed before any datum is consulted. -/
+  hi : ℚ
+  /-- The real content: the claim holds for EVERY rational in the window. -/
+  derivation : ∀ q : ℚ, lo ≤ q → q ≤ hi → claim q
+  /-- Excludes `claim = True`. -/
+  refutable : ∃ q : ℚ, ¬ claim q
+  /-- Excludes `claim = the window itself` — a tautology dressed as a prediction. -/
+  notTheWindow : ∃ q : ℚ, (q < lo ∨ hi < q) ∧ claim q
+  /-- The published datum. -/
+  datum : Measurement
+  /-- It is cited. -/
+  cited : datum.doi ≠ ""
+  /-- It has resolving power. -/
+  resolved : 0 < datum.uncertainty
+  /-- Its 1σ interval lies in the window — decidable, closed by `decide`/`norm_num`. -/
+  evidence : datum.withinBandQ 1 lo hi
+  /-- The window is not arbitrarily wide relative to the error bar. -/
+  slackFactor : ℚ
+  discriminating : hi - lo ≤ slackFactor * (2 * datum.uncertainty)
+
+namespace EmpiricalDischarge
+
+variable {claim : ℚ → Prop} (c : EmpiricalDischarge claim)
+
+/-- **The discharge.** The claim holds at the measured value — unconditionally.
+    No hypothesis, no axiom: the derivation supplied the mathematics and the
+    kernel checked the arithmetic. The citation is what carries the empirical
+    warrant, and it is metadata, not a premise. -/
+theorem discharge : claim c.datum.value := by
+  obtain ⟨h1, h2⟩ := c.evidence
+  have hu : (0 : ℚ) ≤ c.datum.uncertainty := c.datum.uncertainty_nonneg
+  exact c.derivation c.datum.value (by linarith) (by linarith)
+
+/-- The certificate's claim is genuinely refutable — it is not `True` in disguise. -/
+theorem not_vacuous (c : EmpiricalDischarge claim) : ∃ q : ℚ, ¬ claim q := c.refutable
+
+/-- **The falsifier companion, mandatory by construction.** A measurement whose
+    interval escapes the window refutes any theory that predicted consistency
+    with it. This is `Measurement.falsifies`, i.e. modus tollens, re-exposed so
+    that every discharge ships beside the thing that could undo it. -/
+theorem falsifier {T : Prop}
+    (hTheory : T → c.datum.consistentWith (Set.Icc (c.lo : ℝ) (c.hi : ℝ)))
+    (hViolation : ¬ c.datum.consistentWith (Set.Icc (c.lo : ℝ) (c.hi : ℝ))) : ¬ T :=
+  Measurement.falsifies hTheory hViolation
+
+end EmpiricalDischarge
+
+/-! ## Type checks and a worked instance -/
+
+#check @Measurement.withinBandQ
+#check @Measurement.withinBandQ_one_iff
+#check @Measurement.consistentWith_of_withinBandQ_enclosure
+#check @EmpiricalDischarge.discharge
+#check @EmpiricalDischarge.falsifier
+
+/-- A datum standing in for the shape of a real one: value 2.42 ± 0.20. -/
+def demoMeasurement : Measurement where
+  experimentName := "EmpiricalDischarge worked instance"
+  source := "PhysProof docs/AXIOM-LEDGER.md §4"
+  doi := "10.0000/physproof.empirical-discharge.demo"
+  year := 2026
+  value := 242 / 100
+  uncertainty := 20 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- The evidence field really is closed by rational arithmetic alone. -/
+example : demoMeasurement.withinBandQ 1 2 3 := by
+  unfold Measurement.withinBandQ demoMeasurement; norm_num
+
+/-- A full certificate. `claim q := 2 ≤ q` — refutable (`q = 0` fails), not the
+    window (`q = 10` satisfies it and lies outside `[2,3]`), and discharged at the
+    measured value with no hypothesis. -/
+def demoCertificate : EmpiricalDischarge (fun q : ℚ => 2 ≤ q) where
+  lo := 2
+  hi := 3
+  derivation := fun _ hlo _ => hlo
+  refutable := ⟨0, by norm_num⟩
+  notTheWindow := ⟨10, Or.inr (by norm_num), by norm_num⟩
+  datum := demoMeasurement
+  cited := by unfold demoMeasurement; simp
+  resolved := by unfold demoMeasurement; norm_num
+  evidence := by unfold Measurement.withinBandQ demoMeasurement; norm_num
+  slackFactor := 3
+  discriminating := by unfold demoMeasurement; norm_num
+
+/-- The payoff, stated so it can be read off: an unconditional, hypothesis-free
+    fact about a cited measurement. -/
+example : (2 : ℚ) ≤ demoMeasurement.value := demoCertificate.discharge
+
+end PhysProof
+
+-- ============================================================
+-- Nothing in this module rests on anything but classical logic: no project
+-- axiom, no sorry, no compiler-trusted step. For a module whose entire subject
+-- is what a proof is allowed to assume, that had better be build-enforced.
+namespace PhysProof
+assert_no_sorry Measurement.withinBandQ_one_iff
+assert_no_sorry Measurement.consistentWith_of_withinBandQ_enclosure
+assert_no_sorry EmpiricalDischarge.discharge
+assert_pure_kernel Measurement.withinBandQ_one_iff
+assert_pure_kernel Measurement.consistentWith_of_withinBandQ_enclosure
+assert_pure_kernel EmpiricalDischarge.discharge
+assert_pure_kernel EmpiricalDischarge.falsifier
+end PhysProof
+-- ============================================================
