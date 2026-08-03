@@ -8,7 +8,7 @@ blockedBy: awareness_capstone, awareness_rich_witness
 witness_level: intended
 desc: A3 at the rich witness grade — a REAL in-Lean classifier (bfClassify) that sorts BF programs into the five ProofKind buckets by their observed behaviour, proved surjective onto ALL five buckets with concrete program witnesses. The stub classifier's range is {genuine, unclassified}; stub_classifier_not_surjective proves it fails the rich grade.
 relevance: Core A3 is one .genuine fibre — satisfiable by a classifier that says "genuine" once and nothing else. A3Rich demands full range: every honest-count bucket is REACHABLE, so the classifier is a real partition, not a rubber stamp. The Python pipeline's runtime semantics stays the disclosed extra-Lean boundary (Searle boundary, per the s340 note); what moves in-kernel is that the rich system's classifier demonstrably distinguishes all five verdict classes on real programs.
-diffRationale: One behavioural classifier over decodeProgram + bfRunOnInput, the A3Rich predicate, five witness lemmas (native_decide — bfParse is WF-recursive, same idiom as parse_unary), the generic A3Rich→A3 bridge, and the stub-exclusion theorem (pure-kernel). NOTE: the planned generated live-count drift-lock file was deliberately NOT built — locking live JSON counts into Lean breaks the build on every session's recount; the honest lock is the classifier's own surjectivity, which is drift-proof.
+diffRationale: One behavioural classifier over decodeProgram + bfRunOnInput, the A3Rich predicate, five witness lemmas (decide +kernel since s787 — they were native_decide on the false premise that WF-recursive bfParse is kernel-irreducible; it blocks the elaborator's whnf, not the kernel's evaluator), the generic A3Rich→A3 bridge, and the stub-exclusion theorem. All pure-kernel. NOTE: the planned generated live-count drift-lock file was deliberately NOT built — locking live JSON counts into Lean breaks the build on every session's recount; the honest lock is the classifier's own surjectivity, which is drift-proof.
 ref: PROTOCOLS.md § Honest-Count Framework (session 247); PhysProof.lean A3 permanent-boundary note; docs/WITNESS-DEPTH.md
 url: https://physproof.thisness.us/awareness
 links:
@@ -37,9 +37,13 @@ A3Rich (like A1Rich) is a type-level stub/rich separation, not a docstring one.
 Honest boundaries, restated: (1) the Python pipeline's runtime semantics
 (classify-proof-kind.py actually running at every build) remains the disclosed
 permanent extra-Lean boundary — no Lean predicate reaches it; (2) the five
-witness lemmas are native_decide because bfParse is well-founded-recursive
-(kernel-irreducible), the same posture as parse_unary; the stub-exclusion
-theorem avoids the parser entirely and is pure-kernel; (3) the planned
+witness lemmas were native_decide, justified in-file by the claim that
+well-founded-recursive bfParse is kernel-irreducible — session 787 measured that
+claim and it is false: decide +kernel closes all five with axiom traces reading
+exactly propext, Classical.choice, Quot.sound. WF recursion blocks the
+elaborator's definitional unfolding (so plain decide fails) but not the kernel's
+own evaluator. All five now carry assert_pure_kernel, so A3's surjectivity lock
+no longer places the Lean compiler inside the trusted base; (3) the planned
 "generated drift-lock file binding live .proof-kind-summary.json counts" from
 the design was REJECTED during implementation: hard-coding live counts into a
 Lean file breaks the build at every recount — a lock that fires on honest
@@ -176,28 +180,40 @@ theorem A3Rich.toHonestlyClassifies {S : PhysicalAwareSystem} (h : A3Rich S) :
 Witness programs (as byte words of their BF source):
 `[]` (empty), `","` `"."` = `[44, 46]` (echo one byte), `"."` = `[46]`
 (constant output), `"+"` = `[43]` (halt silently), `"+[]"` = `[43, 91, 93]`
-(diverge). Proofs are `native_decide`: `bfParse` is well-founded-recursive, so
-the kernel cannot reduce it — the same disclosed posture as `parse_unary`. -/
+(diverge).
+
+Trust base, corrected in session 787. These five were `native_decide`, and this
+paragraph used to justify that by asserting "`bfParse` is well-founded-recursive,
+so the kernel CANNOT reduce it". That justification was false, and the five
+witnesses are the proof: `decide +kernel` closes every one of them, and the
+re-proved axiom traces read exactly `[propext, Classical.choice, Quot.sound]`.
+Well-founded recursion blocks *definitional* unfolding in the elaborator's
+`whnf`, which is why plain `decide` is not enough — but `decide +kernel` hands
+the `Decidable` instance to the kernel's own evaluator, which gets there. So the
+five below are now kernel-checked, and A3's surjectivity lock no longer puts the
+Lean compiler inside the trusted base. The genuinely compiler-trusted material
+in this project's BF subtree is the *fuelled interpreter* runs (thousands of
+steps), not these short parses. -/
 
 /-- The empty word classifies `vacuous`. -/
 theorem bfClassify_vacuous : bfClassify [] = ProofKind.vacuous := by
-  native_decide
+  decide +kernel
 
 /-- The echo program `,.` classifies `genuine` — its output tracks its input. -/
 theorem bfClassify_genuine : bfClassify [44, 46] = ProofKind.genuine := by
-  native_decide
+  decide +kernel
 
 /-- The constant program `.` classifies `specified` — same output either way. -/
 theorem bfClassify_specified : bfClassify [46] = ProofKind.specified := by
-  native_decide
+  decide +kernel
 
 /-- The silent program `+` classifies `axiomDischarged` — halts, shows nothing. -/
 theorem bfClassify_axiomDischarged : bfClassify [43] = ProofKind.axiomDischarged := by
-  native_decide
+  decide +kernel
 
 /-- The divergent program `+[]` classifies `unclassified` — outlives its fuel. -/
 theorem bfClassify_unclassified : bfClassify [43, 91, 93] = ProofKind.unclassified := by
-  native_decide
+  decide +kernel
 
 /-- **Full range.** Every `ProofKind` bucket is realised by a concrete
     program — the rich classifier's five-bucket taxonomy is genuinely
@@ -260,5 +276,11 @@ assert_no_sorry stub_fails_A3Rich
 assert_pure_kernel A3Rich.toHonestlyClassifies
 assert_pure_kernel stub_classifier_not_surjective
 assert_pure_kernel stub_fails_A3Rich
+-- s787: kernel-checked via `decide +kernel`; purity now build-enforced.
+assert_pure_kernel bfClassify_vacuous
+assert_pure_kernel bfClassify_genuine
+assert_pure_kernel bfClassify_specified
+assert_pure_kernel bfClassify_axiomDischarged
+assert_pure_kernel bfClassify_unclassified
 end PhysProof.Awareness
 -- ============================================================

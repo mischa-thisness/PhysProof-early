@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-03T14:45:49.113987",
+  "generated": "2026-08-03T14:53:18.099363",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -9769,7 +9769,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 316,
+      "line": 320,
       "missing_typeclasses": [],
       "name": "theorem K_not_computable",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -9817,7 +9817,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] CanSimulate + mutual simulation",
-      "line": 403,
+      "line": 407,
       "missing_typeclasses": [],
       "name": "theorem invariance_theorem",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -42424,7 +42424,7 @@
       "witness_level": "intended",
       "desc": "A3 at the rich witness grade \u2014 a REAL in-Lean classifier (bfClassify) that sorts BF programs into the five ProofKind buckets by their observed behaviour, proved surjective onto ALL five buckets with concrete program witnesses. The stub classifier's range is {genuine, unclassified}; stub_classifier_not_surjective proves it fails the rich grade.",
       "relevance": "Core A3 is one .genuine fibre \u2014 satisfiable by a classifier that says \"genuine\" once and nothing else. A3Rich demands full range: every honest-count bucket is REACHABLE, so the classifier is a real partition, not a rubber stamp. The Python pipeline's runtime semantics stays the disclosed extra-Lean boundary (Searle boundary, per the s340 note); what moves in-kernel is that the rich system's classifier demonstrably distinguishes all five verdict classes on real programs.",
-      "diffRationale": "One behavioural classifier over decodeProgram + bfRunOnInput, the A3Rich predicate, five witness lemmas (native_decide \u2014 bfParse is WF-recursive, same idiom as parse_unary), the generic A3Rich\u2192A3 bridge, and the stub-exclusion theorem (pure-kernel). NOTE: the planned generated live-count drift-lock file was deliberately NOT built \u2014 locking live JSON counts into Lean breaks the build on every session's recount; the honest lock is the classifier's own surjectivity, which is drift-proof.",
+      "diffRationale": "One behavioural classifier over decodeProgram + bfRunOnInput, the A3Rich predicate, five witness lemmas (decide +kernel since s787 \u2014 they were native_decide on the false premise that WF-recursive bfParse is kernel-irreducible; it blocks the elaborator's whnf, not the kernel's evaluator), the generic A3Rich\u2192A3 bridge, and the stub-exclusion theorem. All pure-kernel. NOTE: the planned generated live-count drift-lock file was deliberately NOT built \u2014 locking live JSON counts into Lean breaks the build on every session's recount; the honest lock is the classifier's own surjectivity, which is drift-proof.",
       "ref": "PROTOCOLS.md \u00a7 Honest-Count Framework (session 247); PhysProof.lean A3 permanent-boundary note; docs/WITNESS-DEPTH.md",
       "url": "https://physproof.thisness.us/awareness",
       "links": [
@@ -42452,7 +42452,7 @@
       "witness_level": "intended",
       "desc": "The genuine A1 substrate the capstone's docstrings have promised since s258 \u2014 the 102-instruction Brainfuck gap detector, its verified fuel-bounded interpreter, and the unary spectrum encoding \u2014 packaged as a real Alphabetizer over the UInt8 alphabet. NonDegenerate + A1Rich definitions exclude the constant-map stub (stub_fails_A1Rich is a THEOREM); bf_unrestrictedSRT_false machine-checks why the pre-s647 unrestricted SRT quantifier was false for any real interpreter.",
       "relevance": "WITNESS-DEPTH.md concedes Lean cannot see the stub/intended gap because both levels prove the same proposition. This module ends that: A1Rich is a DIFFERENT proposition, the stub provably fails it, and the intended witness (gapDetectorUnary_correct, sorry-free since the 2026-06 audit) provably satisfies its closure half. The in-repo \"Phase 2.2 BF-alphabet restructure\" carry-forward (PhysProof.lean) is executed here additively \u2014 physproofSystem itself is untouched.",
-      "diffRationale": "One decode bridge (bytes \u2192 bfParse), one fuel-policy interpreter, the closure theorem routed through gapDetectorUnary_correct, two non-degeneracy probes, the stub-exclusion pair, and the unrestricted-SRT refutation. decodeProgram_gapCode is native_decide (mirrors parse_unary's own idiom); everything not downstream of it is assert_pure_kernel guarded.",
+      "diffRationale": "One decode bridge (bytes \u2192 bfParse), one fuel-policy interpreter, the closure theorem routed through gapDetectorUnary_correct, two non-degeneracy probes, the stub-exclusion pair, and the unrestricted-SRT refutation. decodeProgram_gapCode is decide +kernel since s787 (it was native_decide, mirroring parse_unary's idiom, on the false premise that WF-recursive bfParse is beyond the kernel); it and bfInterp_empty_probe now carry assert_pure_kernel too.",
       "ref": "gapDetectorUnary_correct (GapCorrectness.lean:313); parse_unary (GapDetector.lean:592); docs/WITNESS-DEPTH.md; Papers/awareness/ \u00a75.1",
       "url": "https://physproof.thisness.us/awareness",
       "links": [

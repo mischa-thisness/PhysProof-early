@@ -428,13 +428,13 @@ theorem kernel_simulable_by_bf
             computation.steps + 2, by omega, ?_⟩
     change bfRunOnInput _ _ _ = some [1]
     exact bfRunOnInput_fuel_ge _ _ 2 (computation.steps + 2) _
-      (by omega) (by native_decide)
+      (by omega) (by decide)
   | reject =>
     refine ⟨[BFInstruction.output], [],
             computation.steps + 1, by omega, ?_⟩
     change bfRunOnInput _ _ _ = some [0]
     exact bfRunOnInput_fuel_ge _ _ 1 (computation.steps + 1) _
-      (by omega) (by native_decide)
+      (by omega) (by decide)
 
 /-! ## Part III: The Landauer Bridge
 

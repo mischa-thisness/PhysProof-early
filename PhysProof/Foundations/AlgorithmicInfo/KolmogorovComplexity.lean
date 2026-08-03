@@ -238,7 +238,11 @@ Reference: The program is defined in GapDetector.lean. -/
 theorem K_hasGap_bounded :
     gapDetectorLength ≤ 95 := by
   -- Computes gapDetectorUnaryAST.length (= 29 top-level nodes; see docstring)
-  native_decide
+  -- s787: was `native_decide`, which made this the ONLY axiom this theorem
+  -- carried — its trace read `[K_hasGap_bounded._native.native_decide.ax_1_1]`
+  -- and not even propext. Plain `decide` reduces the length computation in the
+  -- kernel; the trace is now empty.
+  decide
 
 -- Concrete verification: the AST really does have a specific length.
 #eval gapDetectorUnaryAST.length

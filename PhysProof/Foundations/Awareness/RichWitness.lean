@@ -8,7 +8,7 @@ blockedBy: awareness_capstone, bf_gap_correctness
 witness_level: intended
 desc: The genuine A1 substrate the capstone's docstrings have promised since s258 — the 102-instruction Brainfuck gap detector, its verified fuel-bounded interpreter, and the unary spectrum encoding — packaged as a real Alphabetizer over the UInt8 alphabet. NonDegenerate + A1Rich definitions exclude the constant-map stub (stub_fails_A1Rich is a THEOREM); bf_unrestrictedSRT_false machine-checks why the pre-s647 unrestricted SRT quantifier was false for any real interpreter.
 relevance: WITNESS-DEPTH.md concedes Lean cannot see the stub/intended gap because both levels prove the same proposition. This module ends that: A1Rich is a DIFFERENT proposition, the stub provably fails it, and the intended witness (gapDetectorUnary_correct, sorry-free since the 2026-06 audit) provably satisfies its closure half. The in-repo "Phase 2.2 BF-alphabet restructure" carry-forward (PhysProof.lean) is executed here additively — physproofSystem itself is untouched.
-diffRationale: One decode bridge (bytes → bfParse), one fuel-policy interpreter, the closure theorem routed through gapDetectorUnary_correct, two non-degeneracy probes, the stub-exclusion pair, and the unrestricted-SRT refutation. decodeProgram_gapCode is native_decide (mirrors parse_unary's own idiom); everything not downstream of it is assert_pure_kernel guarded.
+diffRationale: One decode bridge (bytes → bfParse), one fuel-policy interpreter, the closure theorem routed through gapDetectorUnary_correct, two non-degeneracy probes, the stub-exclusion pair, and the unrestricted-SRT refutation. decodeProgram_gapCode is decide +kernel since s787 (it was native_decide, mirroring parse_unary's idiom, on the false premise that WF-recursive bfParse is beyond the kernel); it and bfInterp_empty_probe now carry assert_pure_kernel too.
 ref: gapDetectorUnary_correct (GapCorrectness.lean:313); parse_unary (GapDetector.lean:592); docs/WITNESS-DEPTH.md; Papers/awareness/ §5.1
 url: https://physproof.thisness.us/awareness
 links:
@@ -37,12 +37,17 @@ The module also lands bf_unrestrictedSRT_false: for this interpreter, the
 pre-s647 UNRESTRICTED Kleene-fixed-point quantifier is refutable via the explicit
 diagonal operator srtDiagonal — machine-checking, on the actual rich instance,
 the s647 audit's classical argument for why ComputedByCode restriction was
-necessary and not cosmetic. Honesty posture: decodeProgram_gapCode is closed by
-native_decide, mirroring parse_unary's own proof idiom in GapDetector.lean —
-theorems downstream of it (the closure, the probes, the SRT refutation) trust the
-compiler in exactly the way 165 existing native_decide uses do, and are guarded
-by assert_no_sorry but deliberately NOT assert_pure_kernel; the stub-exclusion
-results, which avoid it, carry both guards. The interpreter is TOTAL by fuel
+necessary and not cosmetic. Honesty posture, revised s787: decodeProgram_gapCode
+was closed by native_decide, mirroring parse_unary's idiom in GapDetector.lean,
+and this paragraph used to say its downstream theorems "trust the compiler" and
+therefore deliberately carried assert_no_sorry but NOT assert_pure_kernel. That
+was measured and the premise did not hold — decide +kernel closes it, and
+bfInterp_empty_probe, with axiom traces of exactly propext, Classical.choice,
+Quot.sound. Both now carry assert_pure_kernel. What REMAINS compiler-trusted
+here is not the parse but the fuelled interpreter runs reached through
+gapDetectorUnary_correct, which inherit 23 generated native_decide axioms from
+the BF execution lemmas in the ItFromBit subtree; that is why physproof_isAwareRich
+is still not pure while physproof_isAware is. See docs/AXIOM-LEDGER.md. The interpreter is TOTAL by fuel
 bounding — this is stated openly: it is not a universal partial interpreter, and
 the Partrec/SRT embedding remains blocked by exactly that total-vs-partial
 signature mismatch (see FixedPoint.lean's witness-depth note).
@@ -155,13 +160,18 @@ def gapOutput (spec : FiniteSpectrum) : List UInt8 :=
 
 /-- Decoding the gap detector's byte word recovers its AST.
 
-    Proof is `native_decide`, mirroring `parse_unary`'s own idiom
-    (GapDetector.lean:592) for exactly this class of concrete-literal parse
-    fact. Downstream theorems inherit the compiler-trust posture; they carry
-    `assert_no_sorry` but deliberately not `assert_pure_kernel`. -/
+    Trust base, corrected in session 787. This was `native_decide`, on the
+    reasoning that a concrete-literal parse fact through well-founded-recursive
+    `bfParse` was out of the kernel's reach. It is not: `decide +kernel` closes
+    it and the re-proved axiom trace is exactly
+    `[propext, Classical.choice, Quot.sound]`. Plain `decide` does not suffice —
+    well-founded recursion blocks the elaborator's definitional unfolding — but
+    `decide +kernel` routes the `Decidable` instance through the kernel's own
+    evaluator. This theorem is therefore kernel-checked and now carries
+    `assert_pure_kernel` rather than the compiler-trust caveat it used to. -/
 theorem decodeProgram_gapCode :
     decodeProgram gapCode = some gapDetectorUnaryAST := by
-  native_decide
+  decide +kernel
 
 /-! ## The closure theorem (rich A1, existential half) -/
 
@@ -240,11 +250,13 @@ theorem gapOutput_nonconstant : gapOutput [0, 2] ≠ gapOutput [0] := by
   decide
 
 /-- The empty program produces no output on the probe — computed fact.
-    `native_decide` because `bfParse` (inside `decodeProgram`) uses
-    well-founded recursion the kernel cannot reduce definitionally —
-    the same reason `parse_unary` itself is `native_decide`. -/
+    Was `native_decide` on the ground that `bfParse` (inside `decodeProgram`)
+    uses well-founded recursion "the kernel cannot reduce definitionally".
+    Half right, corrected s787: it blocks the *elaborator's* definitional
+    unfolding, so plain `decide` fails, but `decide +kernel` closes it and the
+    axiom trace comes back `[propext, Classical.choice, Quot.sound]`. -/
 theorem bfInterp_empty_probe : bfInterp [] probeInput = [] := by
-  native_decide
+  decide +kernel
 
 /-- The gap detector answers `[1]` (gap present) on the probe. -/
 theorem bfInterp_gapCode_probe : bfInterp gapCode probeInput = [1] := by
@@ -361,5 +373,8 @@ assert_pure_kernel stub_not_nonDegenerate
 assert_pure_kernel stub_fails_A1Rich
 assert_pure_kernel not_nonDegenerate_of_constant_f
 assert_pure_kernel gapOutput_nonconstant
+-- s787: kernel-checked via `decide +kernel`; purity now build-enforced.
+assert_pure_kernel decodeProgram_gapCode
+assert_pure_kernel bfInterp_empty_probe
 end PhysProof.Awareness
 -- ============================================================
