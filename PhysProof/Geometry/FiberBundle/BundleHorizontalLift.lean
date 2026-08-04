@@ -402,7 +402,30 @@ theorem uniqueness_axiom_refutes_zero_witness
   uniqueness_property_refutes_zero_witness ω hp₀ hfree
     (horizontalLift_ode_uniqueness ω (fun _ => x))
 
-/-! ### S5e. THE TWO ODE AXIOMS ARE JOINTLY INCONSISTENT
+/-! ### S5e. THE INCONSISTENCY, AND THE CONTAINMENT APPLIED IN s787
+
+**Status: the defect below was real and is now contained.** `prop-2026-08-04-006` was
+approved at option (1): `[Nontrivial G]` was added to `horizontalLift_ode_existence`
+(and propagated to `horizontalLift_exists`, `parallelTransport`, `holonomy` and their
+siblings). The derivation recorded here no longer elaborates — it now fails at
+`failed to synthesize Nontrivial PUnit`, which is precisely the step the patch targets.
+
+**Read the next sentence carefully. This is containment, not a consistency proof.**
+Nobody has shown the patched pair is consistent. What is shown is that the *known*
+route is closed, and `degenerate_iff_subsingleton_group` below proves that route was
+exactly the trivial-structure-group case. The `mfderivWithin` restatement (option 2)
+remains the standing target, and it is the only route that removes the underlying cause
+— a horizontality condition that talks about `Classical.choose` rather than a derivative.
+
+The theorems in this section are kept, unchanged and still true, because they are what
+makes the containment checkable: they say precisely what would go wrong if the
+hypothesis were ever dropped.
+
+---
+
+**The original finding.**
+
+THE TWO ODE AXIOMS WERE JOINTLY INCONSISTENT
 
 This supersedes the weaker "not conservative" reading recorded earlier in this module.
 The uniqueness axiom does not merely decide the opaque choice — the **pair** decides it
@@ -433,6 +456,37 @@ live consumers (`horizontalLift_exists`, `horizontalLift_unique`). Filed for dec
 Anything proved from *both* axioms is vacuous; anything proved from *one* is unaffected by
 this argument.
 -/
+
+/-- **The degeneracy the contradiction exploited is exactly a trivial structure group.**
+
+    If the projection is injective and the total space is inhabited, `G` is a
+    subsingleton: `action_preserves_fiber` gives `π (g • p) = π p`, injectivity gives
+    `g • p = p`, and `action_free` gives `g = 1`.
+
+    This is the justification for the shape of the s787 patch. An injective projection is
+    what let "σ covers γ" pin `σ = γ`, and that is available *only* when the structure
+    group is trivial — so `[Nontrivial G]` excludes it precisely, without excluding
+    anything else. -/
+theorem subsingleton_group_of_proj_injective {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P]
+    [TopologicalSpace M] (PB : PrincipalBundle G P M)
+    (hinj : Function.Injective PB.proj) (p : P) : Subsingleton G := by
+  constructor
+  intro a b
+  have ha : a • p = p := hinj (PB.action_preserves_fiber p a)
+  have hb : b • p = p := hinj (PB.action_preserves_fiber p b)
+  rw [PB.action_free p a ha, PB.action_free p b hb]
+
+/-- **Contrapositive — the form the patch relies on.** A nontrivial structure group
+    forbids an injective projection, so the degenerate instantiation is unreachable
+    under `[Nontrivial G]`. -/
+theorem proj_not_injective_of_nontrivial {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P]
+    [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (p : P) :
+    ¬ Function.Injective PB.proj := by
+  intro hinj
+  obtain ⟨a, b, hab⟩ := exists_pair_ne G
+  exact hab ((subsingleton_group_of_proj_injective PB hinj p).allEq a b)
 
 /-- **The existence property, at an identity bundle, forces the zero reading — for every
     path.** The degenerate bundle `G = PUnit`, `M = P`, `π = id` is what makes this bite:
@@ -482,6 +536,8 @@ assert_no_sorry uniqueness_property_refutes_zero_witness
 assert_no_sorry uniqueness_axiom_refutes_zero_witness
 assert_no_sorry existence_property_forces_zero
 assert_no_sorry ode_axiom_pair_unsatisfiable
+assert_no_sorry subsingleton_group_of_proj_injective
+assert_no_sorry proj_not_injective_of_nontrivial
 
 /-! ### Control pins (the s771 supersession idiom, negative half only)
 
@@ -513,6 +569,8 @@ assert_pure_kernel horizontal_of_const_path
 assert_pure_kernel existence_property_forces_zero
 assert_pure_kernel uniqueness_property_refutes_zero_witness
 assert_pure_kernel ode_axiom_pair_unsatisfiable
+assert_pure_kernel subsingleton_group_of_proj_injective
+assert_pure_kernel proj_not_injective_of_nontrivial
 assert_pure_kernel CrossChartWitness.exists_bundle_horizontalLift_twoPatch
 
 assert_not_axiom_matching exists_bundle_horizontalLift uses

@@ -557,6 +557,52 @@ forms on the same bundle would be equal. If so the "space of connections" in thi
 is a single point, which bears on Curvature / gauge-orbit / holonomy content built on it.
 Reported, not formalized: it belongs to the gauge layer, not to Layer 7.
 
+## 5i. THE SOUNDNESS DEFECT, AND ITS CONTAINMENT (s787)
+
+**Executing option B (a docstring pass) uncovered that the two ODE axioms were JOINTLY
+INCONSISTENT.** `False` was derivable from `horizontalLift_ode_existence` +
+`horizontalLift_ode_uniqueness` (+ the smooth placeholder, which only inhabits
+`ConnectionForm` and does no logical work).
+
+**Mechanism — the existence axiom was far stronger than it looked.** Instantiated at the
+degenerate bundle `G := PUnit`, `M := P`, `π := id`, the conjunct "σ covers γ" pins
+`σ = γ` *exactly*. So the axiom, handed an arbitrary path, returned that very path
+certified horizontal — and horizontality *is* "velocity coordinates vanish"
+(`horizontality_iff_velocity_zero`). Hence existence **alone** proved
+`pathVelocity_coords σ t = 0` for every `σ`, `t`, over every `P`: exactly the "zero
+reading" the docstrings had called unrecoverable. Uniqueness proves the negation.
+
+Surfaced by an adversarial docstring-audit agent. **I rebuilt the derivation
+independently before acting** — different bundle for the uniqueness half, after the
+product route hit the `Prod.mulAction` diamond — and confirmed the axiom closure myself.
+
+**Containment applied (option 1, `prop-2026-08-04-006`, Mischa approved):**
+`[Nontrivial G]` added to `horizontalLift_ode_existence` and propagated to nine
+consumers (`horizontalLift_exists`, `parallelTransport`, `parallelTransport_fiber`,
+`parallelTransport_same_fiber`, `holonomy`, `holonomy_spec`, `holonomyGroup`,
+`parallelTransport_const_loop`, `holonomyGroup_one_mem`).
+
+**Why that hypothesis is exactly right, and proved:**
+`subsingleton_group_of_proj_injective` — an injective projection plus an inhabited total
+space forces `Subsingleton G` (`action_preserves_fiber` + `action_free`). So the injective
+projection that made "covers γ" pin the lift is available *only* for a trivial structure
+group. `proj_not_injective_of_nontrivial` is the contrapositive the patch leans on. The
+old derivation now fails at `failed to synthesize Nontrivial PUnit` — verified.
+
+**THIS IS CONTAINMENT, NOT A CONSISTENCY PROOF.** Nobody has shown the patched pair is
+consistent; the known route is closed and the closed route is provably the trivial-group
+case. Two honest costs: the patch excludes trivial-structure-group bundles, for which the
+classical theorem *is* true — so the axiom is now weaker than the mathematics it stands
+for; and the uniqueness axiom was **not** patched. The `mfderivWithin` restatement
+(option 2) is the only route that removes the cause, because it replaces a horizontality
+condition about `Classical.choose` with one about an actual derivative.
+
+**Formal record, landed safely:** `existence_property_forces_zero`,
+`uniqueness_property_refutes_zero_witness`, `ode_axiom_pair_unsatisfiable` — all take the
+axioms' *statements* as hypotheses rather than invoking the global axioms, so proving the
+inconsistency does not import it. All `assert_pure_kernel`. They remain true after the
+patch; they simply can no longer be instantiated *from* the axioms.
+
 ## 6. First dispatch (784)
 
 Stage 1 (the banked glue brick) — execution-ready, worktree shift, the
