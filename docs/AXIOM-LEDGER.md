@@ -171,12 +171,15 @@ Contamination was zero (the consumer had no call sites), but it was live for 548
 sessions. **A false axiom is strictly worse than an open one:** everything
 downstream is unsound rather than merely unproved.
 
-## 3. What it cost to get compiler trust to zero
+## 3. What it cost to get compiler trust off the headline results
 
 Recorded because the *reasoning* was the expensive part, not the work.
 
-Session 787 retired 16 `native_decide` sites to kernel `decide`. Every single
-one had an in-file sentence explaining why it could not be done:
+Session 787 retired 16 `native_decide` sites to kernel `decide` in the headline
+closure — enough to take every one of the 19 anchors to zero compiler trust — and
+then swept the remaining 88 sites in the wider ItFromBit subtree, of which 46
+converted. Every one of the first 16 had an in-file sentence explaining why it
+could not be done:
 
 | Claim, as written in the source | Verdict |
 |---|---|
@@ -207,11 +210,30 @@ and the boundary turns out to be sharp and cheap to state:
 | `Nat.choose`, `UInt8` arithmetic sweeps | instant |
 | **256 runs × 22000 fuel** ≈ 5.6 M steps (`bitmap_correct_{zero,nonzero}_tail`) | **~20 min, then dies at `whnf`** (500000 heartbeats) |
 | **15 872 runs × 600 fuel** ≈ 9.5 M steps (`scanIterFrameCheck`, ×5 theorems) | **~33 min, then dies at `whnf`** |
+| `GapCorrectnessStructureNative` (×12) — its own comments record **2,023,680 cases / ~90 min** | **>34 min, no completion** |
+| `GapCorrectnessStructureScanChecks` (×23) — its own comments record a **~16 min** `native_decide` pass | **>37 min, no completion** |
 
-So of the 88 remaining sites, the large majority convert for free and **seven do
-not** — the two bitmap sweeps and the five frame checks. Those seven keep
-`native_decide`, disclosed at the site with the measurement above rather than
-with a guess. Nothing headline depends on any of them: they serve the *bitmap*
+So of the 88 remaining sites, **46 convert** and **42 do not**, and the split is
+almost perfectly aligned with a decision made eight hundred sessions ago. This
+subtree was sharded by compile cost in session 157, after a monolithic file hit
+Lean's compiled-code size limit and crashed with exit code 134. The three files
+that sharding isolated as "the slow half" — `GapCorrectnessStructureScanChecks`
+(23), `GapCorrectnessStructureNative` (12), `GapCorrectnessFrames` (5) — are
+exactly the three that stay compiler-trusted. The five it left as ordinary all
+converted. **The s157 sharding was already a measurement of this threshold**;
+nobody had framed it as one.
+
+The exception is the informative case. `GapCorrectnessComputation.lean` was also
+shelved as "heavy", yet 18 of its 20 sites convert in about a second each and
+only two do not — and those two carried the *entire* twenty-minute build. So the
+file-level sharding was correct about which files were expensive and wrong about
+why: it attributed to twenty sites a cost that belonged to two. That is the same
+error as the blanket justification, one level up. Cost, like trust, does not
+distribute evenly just because the container is uniform.
+
+Every one of the 42 keeps `native_decide` with the measurement recorded rather
+than a guess, and every file carries a banner stating its own converted/retained
+split, so no single sentence covers sites of different cost again. Nothing headline depends on any of them: they serve the *bitmap*
 detector, while `it_from_bit` runs on the *unary* one and its closure is the
 standard three.
 
@@ -279,6 +301,38 @@ certificate must additionally rule out four degeneracies:
   `claim = the window`).
 - `strict` + `discriminating` — the datum sits strictly inside, and the window
   is not arbitrarily wide relative to the error bar.
+
+### When an empirical discharge actually carries content (s787)
+
+The four fields above rule out fraud. They do not by themselves make a
+certificate *interesting* — a claim can pass all of them and still be
+`lo ≤ q` wearing a physics name, in which case `derivation` is `fun _ h _ => h`
+and the theory side contributed nothing.
+
+A survey of all 276 `Measurement` defs found that `derivation` escapes that
+degeneracy in **exactly two situations**, and it is worth stating them as a
+selection rule:
+
+1. **Irrational theory edge.** The claim names a real constant the rational
+   window must be *proved* to enclose — `2√2` (Tsirelson), `1/√2` (standard
+   quantum limit), `ln 2` (Szilard), `log₂ 3` (superdense-coding no-go), `π`
+   (Dirac Berry phase). The enclosure is real mathematics that the datum cannot
+   supply, and `consistentWith_of_withinBandQ_enclosure` exists precisely to
+   carry it. Several of these enclosure lemmas are *already proved* in the
+   relevant `Validation/` files, so certifying them types existing content
+   rather than inventing it.
+
+2. **Discrete spectrum.** The claim quantifies over a discrete set that the
+   window then pins to a single element — "exactly three neutrino generations"
+   (LEP `N_ν = 2.9840 ± 0.0082` excluding every other natural number),
+   "a Laughlin charge `e/m` for odd `m`" (FQHE `0.33 ± 0.02` and `0.25 ± 0.02`),
+   "excludes Brans–Dicke for every `ω ≤ 400`" (PPN `γ`). Here the derivation is
+   a genuine ∀-statement over a set the measurement never mentions.
+
+Outside those two shapes, an honest certificate is usually possible but usually
+decorative, and the honest thing is to say so in its `honesty_self_audit` rather
+than ship it. The existing `junLandauerDischarge` is borderline by this rule and
+its docstring admits it.
 
 ### The coverage number nobody had measured
 
