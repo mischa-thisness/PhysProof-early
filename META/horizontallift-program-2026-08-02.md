@@ -437,6 +437,126 @@ a `LocalTrivialization`, but nothing performs the bridge); continuity of the ass
 path; chart-independence of horizontality (still needs transition differentiability,
 the standing smooth-grade non-deliverable); Gronwall uniqueness (still open from s786).
 
+## 5h. STAGE 5 LANDED (s787) — the bundle-level lift, and a NEGATIVE result that closes the endgame
+
+New module `BundleHorizontalLift.lean`. Stage 5 was chartered to retire the two ODE
+axioms. **It could not, and the reason is now three machine-checked theorems rather than
+a docstring.** That negative result is the stage's most valuable output.
+
+### The positive half — the statement the programme was built to reach
+
+`exists_bundle_horizontalLift`: for a locally trivial principal bundle with fibre
+`Multiplicative E`, a continuous base path `γ`, and a per-chart gauge field bounded
+uniformly in the chart index and continuous in time, there exist a subdivision, a patch
+assignment, a windowwise family **each member of which solves the actual gauge equation
+`ġ = −A_i(t)·g` on its own window**, and a single `p : ℝ → P` with `π ∘ p = γ` on `[0,1]`.
+
+This is Stage 4 with the abstract `Sol` **replaced by the real equation**, so the
+theorem can no longer be satisfied by the constant junk that `trivial_Sol_still_satisfies`
+exhibits. The grade bridge is `G := Multiplicative E`; `exists_solOde` discharges Stage
+4's solver hypothesis from Stage 3's `[a,b]` payload. One hazard paid explicitly: Stage 4
+quantifies `hsolve` over **all** `lo hi` while Stage 3 needs `lo ≤ hi`; on a reversed
+pair the window is empty and the ODE condition is vacuous, so the constant function
+serves — stated, not hidden.
+
+Exercised on the Stage-4 two-patch witness (`exists_bundle_horizontalLift_twoPatch`),
+whose transition is not `1` and whose structure group is not a subsingleton.
+
+### The negative half — why the axioms cannot be retired, proved
+
+The third conjunct of `HorizontalLiftOdeExistenceProperty` is
+`ω.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G`. Three new theorems:
+
+- **`connectionForm_apply_coords`** — `ω.form.apply p ⟨p, c⟩ = ⟨c⟩` for **every**
+  connection form. `reproduces_fundamental` plus the placeholder definition of
+  `fundamentalVectorField` do not merely forbid a degenerate `ω`; they **determine it
+  completely**. The connection is not a parameter one could choose badly — on this
+  surface it is not a parameter at all. *(My first written explanation said the weaker,
+  wrong thing — that `reproduces_fundamental` prevents degeneracy. Corrected in-module
+  and replaced by this theorem.)*
+- **`horizontality_iff_velocity_zero`** — the conjunct is therefore **equivalent** to
+  `pathVelocity_coords σ t = fun _ => 0`, for every `ω`, `σ`, `t`. It says nothing about
+  the connection and everything about an opaque function.
+- **`horizontal_of_const_path`** — and it is discharged exactly where the one available
+  specification reaches: constant lifts.
+
+`pathVelocity_coords` is `Classical.choose` of a **`Prop`**-valued existential. Proof
+irrelevance means the zero witness written in its own proof is unrecoverable — this is
+the point I nearly got wrong in the other direction, having seen the explicit witness in
+the source and inferred the projection would reduce. It does not.
+
+**So the obstruction is in the axioms' own statement, not in the bundle**, and no
+local-triviality work can reach it. This independently confirms §0 and the three
+postmortems (s573/s576/s670), upgrading them from prose to kernel-checked theorems.
+
+### A named fraud route (adversarial finding, recorded in-module)
+
+Uniqueness is **not** vacuous — its horizontality hypotheses are satisfiable, since the
+constant lift really is horizontal, so there is no `exfalso` shortcut. But it **is**
+provable at `Subsingleton G` / `Subsingleton P`, with three of five hypotheses unused. A
+"retirement" that quietly instantiated the enriched class at a trivial structure group
+would typecheck and would be fraud. Named in `§ S5d` so it is not walked into.
+
+### Control pins — negative half only, and the asymmetry is the point
+
+`assert_pure_kernel` on all five new results, plus `assert_not_axiom_matching` naming the
+two axioms this stage was chartered to retire. These certify the new lift **owes nothing**
+to those axioms. The **positive** presence pin of the s771 supersession idiom is
+deliberately NOT written: it would assert a supersession that has not happened.
+
+### Governance
+
+`prop-2026-08-04-004` filed (level 2, Mischa decides; supersedes `-003`, which I withdrew
+minutes after filing to correct a factual gap). Three options — (A) restate over a real
+derivative (`mfderivWithin`, a change of statement, multi-session), (B) keep both and
+re-document as *statement*-blocked rather than Mathlib-blocked, (C) deprecate-and-delete in
+the s771 idiom. Recommendation: **(B) now, (A) as the standing target**. The current
+docstrings say the blocker is missing manifold-valued Picard-Lindelöf infrastructure; the
+real blocker is that the conclusion quantifies over a `Classical.choose` of a `Prop`.
+**Nothing was retired this session.** Both axioms are untouched.
+
+**DECISION TAKEN (s787, Mischa in-session): option (B).** `prop-2026-08-04-004`
+approved — keep both axioms, re-document them as **statement**-blocked rather than
+Mathlib-blocked. Executed the same session: both `Connection.lean` docstrings rewritten
+and the `Axioms/MathLibDebt.lean` registry entry reclassified in place. Option (A) — the
+`mfderivWithin` restatement — remains the standing target; option (C) is not taken.
+**No axiom was retired, deleted, or restated.** Two stale facts were corrected while
+rewriting (`pathVelocity_coords` has not been an axiom since s398; the axiom
+`pathVelocity_const_coords` it cited no longer exists), and one outright false sentence
+was withdrawn — the old uniqueness docstring claimed the horizontality hypotheses "hold
+vacuously", which `horizontality_iff_velocity_zero` refutes. One claim of my own was
+softened on review: "the value off the constant locus is *independent*" became the weaker
+and defensible "no theorem can pin it from the property alone", because Lean cannot prove
+its own independence results.
+
+**A trap found while doing it, and reported not fixed** (`prop-2026-08-04-005`):
+`axiom-stratification.py`'s `load_mathlib_debt_items` harvests *any* double-quoted string
+from the `mathlibDebtItems` block, and its own comment wrongly asserts that Lean comments
+cannot contain quotes. Ten phantom "axioms" are currently in the debt registry, all of
+them prose fragments. **My option-B comment tripped it too** — the phrase `"Mathlib debt"`
+in quotes created an eleventh; I caught it on a post-edit check and rephrased. Same root
+cause as the open `prop-2026-08-04-001`. Not fixed unilaterally: it moves classification
+data that the briefing, dashboard and integrity suite consume.
+
+**§0's "consumer-free" premise is FALSE — corrected here.** §0 says the iter-19 Path-β
+surface "was explicitly built for consumer-free axiom retirement". It was not achieved:
+both axioms have live consumers —
+`Connection.lean:1465` destructures `horizontalLift_ode_existence` inside
+`horizontalLift_exists`, and `:1530` applies `horizontalLift_ode_uniqueness` inside
+`horizontalLift_unique`; both are registered in `Axioms/MathLibDebt.lean:483-484`. Any
+deletion-form option must restate or re-prove those two consumers first, which prices
+option (C) well above what §0 implies. (One recon agent reported "consumer-free"; an
+adversarial judge contradicted it; a direct grep settled it against the agent. Recorded
+because the wrong answer was the one that agreed with the plan.)
+
+### Collateral finding, not pursued here
+
+`ConnectionForm` appears to be a **subsingleton** — with `form_apply_basePoint_indep`
+(`GaugeTransformation.lean`) added to `connectionForm_apply_coords`, any two connection
+forms on the same bundle would be equal. If so the "space of connections" in this model
+is a single point, which bears on Curvature / gauge-orbit / holonomy content built on it.
+Reported, not formalized: it belongs to the gauge layer, not to Layer 7.
+
 ## 6. First dispatch (784)
 
 Stage 1 (the banked glue brick) — execution-ready, worktree shift, the

@@ -1049,45 +1049,101 @@ def HorizontalLiftOdeExistenceProperty
     This axiomatizes the Picard-Lindelof existence theorem applied to the horizontal
     lift ODE on the total space P.
 
-    ## Why this is an axiom and not a theorem (session 252 analysis)
+    ## Why this is an axiom and not a theorem — STATEMENT-blocked, not Mathlib-blocked
+    ## (session 252 analysis, corrected and sharpened in session 787)
 
-    Session 252 attempted to discharge this as a theorem and found it *provably
-    unprovable* in the current placeholder framework:
+    **The blocker is this axiom's own statement, not missing upstream infrastructure.**
+    Earlier revisions of this docstring filed the gap under "missing Mathlib
+    infrastructure", which reads as *wait for Mathlib*. That is wrong, and the
+    correction is the substance of proposal `prop-2026-08-04-004` (approved,
+    option B). Shipping manifold-valued Picard-Lindelöf tomorrow would not make
+    this axiom provable, because its conclusion does not mention a derivative.
 
-    - The velocity used in the conclusion is `pathVelocity σ t`, which unfolds
-      to `⟨σ t, pathVelocity_coords σ t⟩`. The function `pathVelocity_coords`
-      is itself an `axiom` with NO specification beyond its type
-      `(σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : ℕ → ℝ`.
-    - The only axiom constraining its values is `pathVelocity_const_coords`,
-      which forces `fun _ => 0` ONLY for constant paths. For *any* non-constant
-      γ (hence non-constant σ covering γ), we have no way to bound
-      `pathVelocity_coords σ t`. In particular, we cannot prove
-      `ω.form.apply (σ t) (pathVelocity σ t) = 0` for any non-constant σ.
-    - Mathlib's `IsPicardLindelof.exists_forall_mem_Icc_hasDerivWithinAt`
-      (`Mathlib/Analysis/ODE/PicardLindelof.lean`) requires `[NormedAddCommGroup E]
-      [NormedSpace ℝ E]` on the state space and `HasDerivAt` semantics — our
-      `P` has only `[TopologicalSpace P]`.
-    - Architectural upgrade required: re-type `TangentData P` as
-      `TangentSpace I p` for a smooth atlas `I` on `P`, replace
-      `pathVelocity_coords` with `mfderivWithin I (modelWithCornersSelf ℝ ℝ)
-      σ t`, then apply Mathlib's Picard-Lindelöf. This is a multi-session
-      refactor that touches all of `Connection.lean` (roughly 900 lines) plus
-      `Curvature.lean` and the Yang-Mills pipeline that depend on it.
+    Session 787 replaced the prose argument with theorems, all in
+    `PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean`:
 
-    Classified as **Level 5 (Placeholder)** in `.axiom-stratification.json`
-    starting session 252 — this is a genuine epistemic gap awaiting smooth-
-    manifold infrastructure, not a physics-extended construction axiom.
+    - `connectionForm_apply_coords` — **ω is not a parameter here.**
+      `reproduces_fundamental` together with the placeholder
+      `fundamentalVectorField` force `ω.form.apply p ⟨p, c⟩ = ⟨c⟩` for *every*
+      connection form. The connection contributes nothing to conjunct 3; it is
+      eliminable from the goal entirely.
+    - `horizontality_iff_velocity_zero` — consequently conjunct 3 is
+      **equivalent** to `pathVelocity_coords σ t = fun _ => 0`, for every `ω`,
+      every `σ`, every `t`.
+    - `horizontal_of_const_path` — and that is discharged exactly where the one
+      available specification reaches: constant lifts.
 
-    ## Missing Mathlib infrastructure
+    Why no specification is forthcoming: `pathVelocity σ t` unfolds to
+    `⟨σ t, pathVelocity_coords σ t⟩`, and since session 346
+    `pathVelocity_coords` is **not an axiom** — it is `Classical.choose`
+    (`Exists.choose`) applied to `pathVelocity_coords_property`, itself a
+    *proved theorem* since session 398. Its sole specification is that theorem's own
+    existential body, constant-path vanishing. Proof irrelevance means the zero
+    assignment written in that proof is **unrecoverable**: nothing can prove
+    `pathVelocity_coords` equals it *from the property alone*, and the property is
+    non-categorical — non-zero witnesses satisfy it too.
 
-    To upgrade this to a theorem we need:
-    * `SmoothManifoldWithCorners I P` (Mathlib, ready)
-    * `MFDeriv` for paths in `P` (Mathlib, ready)
-    * `IsPicardLindelof f t₀ x₀ a r L K` instance for the horizontal-lift
-      vector field on `TangentSpace I p` (gap — needs manifold-valued
-      Picard-Lindelöf; Mathlib has only Banach-space version)
-    * Local-to-global extension: composing local flows to cover `[0,1]`
-      (standard but unformalized for manifolds in Mathlib)
+    **But the axioms themselves do pin it, in both directions, which is fatal.**
+    See the uniqueness sibling's docstring: `existence_property_forces_zero`
+    shows THIS axiom entails `pathVelocity_coords σ t = fun _ => 0` for *every*
+    `σ` and `t`, and the uniqueness axiom entails the negation. The pair is
+    inconsistent (`ode_axiom_pair_unsatisfiable`).
+
+    (Resist the temptation to upgrade that to "the value is *independent*". Lean
+    cannot prove its own independence results, and the argument here establishes
+    only that the obvious route is closed: nothing *available* determines the
+    choice. One direction is in fact known consistent — `horizontalLift_ode_uniqueness`
+    positively implies the choice is non-zero, see its docstring — but the other
+    direction has not been exhibited, so "independent" would be an overclaim.)
+
+    (Two facts in the pre-787 text were stale and are corrected above.
+    `pathVelocity_coords` stopped being an axiom in **s346** (commit 4557c1900,
+    iter-18), which typed it as a `def`; **s398** then retired the remaining
+    axiom `pathVelocity_coords_property` to a theorem, which is what makes the
+    `Classical.choose` above a choice from a *proved* existential. And the axiom
+    `pathVelocity_const_coords` the old text cited is gone — but the **name is
+    still live**, as a theorem below in this file; do not read "the axiom is
+    retired" as "the identifier is absent".)
+
+    ## Its recorded classification says the opposite of this note — deliberately
+
+    `.axiom-stratification.json` currently records this axiom at **Level 2,
+    "Mathlib Debt"** — not Level 5. The history: s252's effort-protocol analysis
+    put it at L5 (Placeholder), and **s342 promoted it to L2** by listing it in
+    `PhysProof.Axioms.mathlibDebtItems`, where it still sits. (Pre-787 revisions
+    of this docstring claimed L5 in the present tense; that had been false for
+    ~445 sessions, and I re-asserted it once before an audit caught it.)
+
+    That label is **the thing this note corrects, not evidence for it.** Option B
+    of `prop-2026-08-04-004` deliberately keeps both names in `mathlibDebtItems`
+    — removing them would change `#print axioms` bookkeeping and the audit
+    surface for an axiom that is still live and still undischarged. So the
+    machine-readable classification will keep reading "Mathlib Debt" while this
+    prose says the diagnosis is wrong. That tension is intended and is recorded
+    here so the next reader does not resolve it by trusting the label.
+
+    ## What a real discharge would require (option A, the standing target)
+
+    Not an upstream wait but a **restatement**: re-type `TangentData P` as
+    `TangentSpace I p` for a smooth atlas `I`, replace `pathVelocity_coords`
+    with `mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t` so the conclusion
+    speaks about an actual derivative, and only *then* apply Picard-Lindelöf.
+    That is a change of statement, not a discharge of this one, and a
+    multi-session refactor touching this file (~1,800 lines) plus
+    `Curvature.lean` and the Yang-Mills pipeline. The Mathlib pieces it would additionally need —
+    a manifold-valued `IsPicardLindelof` and local-to-global flow composition —
+    are genuinely absent upstream, but they are prerequisites for the *restated*
+    theorem, not for this one.
+
+    ## What HAS been built underneath it (sessions 784-787)
+
+    Layer 7 now proves, over a `LocallyTrivialPrincipalBundle` and with no
+    appeal to this axiom, the first two of the three conjuncts and a genuine
+    chart-local ODE for the third: `exists_bundle_horizontalLift` gives a
+    subdivision, a windowwise family each solving `ġ = −A_i(t)·g` on its own
+    window, and a single path over `γ` — all pure-kernel. It does **not**
+    supersede this axiom, because conjunct 3 as written here is unreachable for
+    the reason above. See that module's `§ S5d`.
 
     **Iter-19 (session 346):** conclusion restated via the named property
     `HorizontalLiftOdeExistenceProperty`, mirroring the iter-15
@@ -1279,41 +1335,80 @@ def HorizontalLiftOdeUniquenessProperty
     and the horizontal lift is a linear projection). Picard-Lindelof gives local
     uniqueness; compactness of [0,1] gives global uniqueness.
 
-    ## Why this is an axiom and not a theorem (session 252 analysis)
+    ## Why this is an axiom and not a theorem — STATEMENT-blocked, not Mathlib-blocked
+    ## (session 252 analysis, corrected in session 787)
 
-    Session 252 attempted to discharge this as a theorem and found it *provably
-    unprovable* in the current placeholder framework:
+    See `horizontalLift_ode_existence` for the shared analysis: the velocity in the
+    horizontality hypotheses is `Classical.choose` of a `Prop`-valued existential
+    whose only clause is constant-path vanishing, so nothing connects a path's
+    trajectory to its "velocity" in the way Gronwall requires. As there, the
+    blocker is this statement, not missing upstream infrastructure; the real fix
+    is the `mfderivWithin` restatement (option A of `prop-2026-08-04-004`).
 
-    - Even if both hypotheses `h_horiz₁`, `h_horiz₂` hold vacuously (because
-      `pathVelocity_coords` is an opaque axiom with no value constraints),
-      there is no machinery in the placeholder framework to conclude
-      `σ₁ t = σ₂ t` pointwise. Two distinct functions `[0,1] → P` can
-      both satisfy `π ∘ σᵢ = γ`, start at the same point, and each carry
-      an opaque axiomatic velocity; nothing in the placeholder tangent
-      apparatus connects σ's trajectory to its velocity in the way
-      Gronwall's lemma requires.
-    - Mathlib's `ODE_solution_unique` and `ODE_solution_unique_of_eventually`
-      (`Mathlib/Analysis/ODE/Gronwall.lean`) operate on curves in a Banach
-      space and require `HasDerivAt f (v t (f t)) t` — a derivative relation
-      between the curve and a vector field. We have no such relation here:
-      `pathVelocity σ t` is an axiomatic function of σ, not the derivative
-      of σ.
-    - Architectural upgrade required: see `horizontalLift_ode_existence`
-      docstring. This uniqueness axiom is downstream of the same smooth-
-      manifold refactor.
+    **One claim in the pre-787 text was false and is withdrawn.** It said the
+    horizontality hypotheses "hold vacuously (because `pathVelocity_coords` is an
+    opaque axiom with no value constraints)". They do not hold vacuously — by
+    `horizontality_iff_velocity_zero` each is *equivalent* to that path's velocity
+    coordinates vanishing, which is a real, satisfiable-but-not-automatic condition
+    (`horizontal_of_const_path` satisfies it; nothing is known off the constant
+    locus). And `pathVelocity_coords` is not an axiom — since s398 it is
+    `Classical.choose` (a `def` since s346) of `pathVelocity_coords_property`,
+    a proved theorem since s398 — carrying exactly one constraint.
 
-    Classified as **Level 5 (Placeholder)** in `.axiom-stratification.json`
-    starting session 252. See `horizontalLift_ode_existence` for the
-    missing-Mathlib-infrastructure inventory.
+    ## THIS AXIOM IS NOT CONSERVATIVE — read before restating or retiring it
 
-    ## Missing Mathlib infrastructure
+    Unlike its existence sibling, this axiom **decides something about the opaque
+    choice**, and what it decides contradicts the only witness anyone has written
+    down.
 
-    To upgrade this to a theorem we need (in addition to the existence
-    prerequisites):
-    * `ODE_solution_unique_of_eventually` or an equivalent manifold-valued
-      uniqueness statement (gap — Mathlib has Banach-space version)
-    * A bridge showing the horizontal-lift right-hand side is Lipschitz
-      in the TangentSpace metric (requires a metric/bundle metric on TP)
+    `BundleHorizontalLift.uniqueness_axiom_refutes_zero_witness` proves: on any
+    bundle carrying a genuinely free action, *this axiom implies*
+    `∃ σ t, pathVelocity_coords σ t ≠ fun _ => 0`. But the zero assignment is
+    precisely the witness used to prove `pathVelocity_coords_property`
+    (`⟨fun _ _ _ => 0, fun _ _ => rfl⟩`). Under the zero reading every path would
+    be horizontal, so uniqueness would identify the constant lift at `p₀` with one
+    that jumps to `g • p₀` — contradicting freeness.
+
+    **And it is worse than non-conservativity: the two axioms are jointly
+    INCONSISTENT.** An earlier s787 draft of this note said "this is not an
+    inconsistency"; that was wrong and is withdrawn. The existence axiom does not
+    merely tolerate the zero reading — it *entails* it. Instantiate it at the
+    degenerate bundle `G = PUnit`, `M = P`, `π = id`, where "covers `γ`" pins
+    `σ = γ` exactly; the axiom then hands back the given path certified
+    horizontal, i.e. with vanishing velocity coordinates, for an *arbitrary*
+    path (`BundleHorizontalLift.existence_property_forces_zero`). Together with
+    the refutation above this yields `False`
+    (`BundleHorizontalLift.ode_axiom_pair_unsatisfiable`, which takes both
+    statements as hypotheses so that proving the inconsistency does not import
+    it).
+
+    **Consequence.** Anything proved from *both* axioms is vacuous. Anything
+    proved from *one* is untouched by this argument — `horizontalLift_exists`
+    uses only existence, `horizontalLift_unique` only uniqueness. Repairing this
+    requires changing at least one axiom and is a level-2+ decision, filed
+    separately; option B of `prop-2026-08-04-004` authorised re-documentation
+    only, which is what this note is.
+
+    **A fraud route, named so it is not walked into.** This property is not
+    vacuous, so there is no `exfalso` shortcut — but it *is* provable at
+    `Subsingleton G` or `Subsingleton P`, with three of its five hypotheses
+    unused. A "retirement" that quietly instantiated an enriched class at a
+    trivial structure group would typecheck and would prove nothing about
+    parallel transport.
+
+    Recorded at **Level 2, "Mathlib Debt"** in `.axiom-stratification.json`
+    (s252 put it at L5; s342 promoted it by listing it in `mathlibDebtItems`).
+    As with its existence sibling, that label is what this note corrects, not
+    support for it — see `horizontalLift_ode_existence` for why option B keeps
+    the listing deliberately.
+
+    ## What a restatement would additionally need (option A)
+
+    Beyond the existence prerequisites: a manifold-valued counterpart of
+    `ODE_solution_unique_of_eventually` (`Mathlib/Analysis/ODE/Gronwall.lean` has
+    only the Banach-space version), and a bridge showing the horizontal-lift
+    right-hand side is Lipschitz in the TangentSpace metric. Both are prerequisites
+    for the *restated* theorem, not for this one.
 
     **Iter-19 (session 346):** conclusion restated via the named property
     `HorizontalLiftOdeUniquenessProperty`, structurally typing the

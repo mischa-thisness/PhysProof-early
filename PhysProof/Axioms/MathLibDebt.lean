@@ -487,20 +487,54 @@ def mathlibDebtItems : List String :=
       -- structural typing kept the bare conclusions but exposed
       -- HorizontalLiftOdeExistenceProperty / UniquenessProperty
       -- with Path-β projections).
-      -- Charter (s397, in-house) retirement plan:
+      --
+      -- *** s787 RECLASSIFICATION (prop-2026-08-04-004, approved,
+      -- option B): these two are STATEMENT-blocked, NOT Mathlib-
+      -- blocked. They are listed here for #print axioms continuity
+      -- and because they remain undischarged — but the
+      -- Mathlib-debt label is the wrong diagnosis, and the
+      -- retirement plan below was written against it. Shipping manifold-valued Picard-Lindelöf
+      -- would NOT make either provable: their conclusions do not
+      -- mention a derivative. They quantify over `pathVelocity`,
+      -- i.e. Classical.choose of a Prop-valued existential whose
+      -- only clause is constant-path vanishing; proof irrelevance
+      -- makes the zero witness in its own proof unrecoverable.
+      -- Proved in s787 (BundleHorizontalLift.lean):
+      --   connectionForm_apply_coords      — ω is not a parameter;
+      --                                      every connection form is
+      --                                      the coordinate identity
+      --   horizontality_iff_velocity_zero  — the horizontality
+      --                                      conjunct is EQUIVALENT to
+      --                                      the velocity coords
+      --                                      vanishing, for every ω
+      --   horizontal_of_const_path         — discharged exactly at
+      --                                      constant lifts, nowhere else
+      -- AND, for the uniqueness axiom only:
+      --   uniqueness_axiom_refutes_zero_witness — it is NOT
+      --     conservative. It implies the opaque choice is non-zero,
+      --     refuting the canonical witness used to prove
+      --     pathVelocity_coords_property. Any restatement must carry
+      --     that hidden content.
+      -- The real route is a RESTATEMENT over mfderivWithin (option A,
+      -- standing target), not an upstream wait. Both axioms have live
+      -- consumers: horizontalLift_exists uses the existence axiom and
+      -- horizontalLift_unique uses the uniqueness axiom, both in
+      -- Connection.lean. (Cited by NAME, not line: the s787 docstring
+      -- rewrite shifted these by ~55 lines, which invalidated the line
+      -- numbers an earlier draft of this very comment carried.) So any
+      -- deletion-form option must restate those two consumers first. ***
+      --
+      -- Superseded retirement plan, kept for the record (it assumed
+      -- the Mathlib-debt diagnosis):
       --   * PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
       --     (NEW, ~500 LOC, charter Layer 7): the smooth-manifold-
       --     with-corners specialization of Picard-Lindelöf needed
       --     to pull pathVelocity_coords σ into ker(ω) of the
-      --     connection 1-form. Composes Mathlib's
-      --     Mathlib.Analysis.ODE.PicardLindelof (Lipschitz-existence)
-      --     with PhysProof's TangentSpace + ConnectionForm
-      --     infrastructure. The architectural upgrade — wiring
-      --     PhysProof's TangentSpace into Mathlib's
-      --     SmoothManifoldWithCorners — is the precondition; that
-      --     wiring is itself a ~600 LOC contribution to charter
-      --     Layer 7 entry-point file
-      --     PhysProof/Geometry/FiberBundle/PrincipalBundle.lean.
+      --     connection 1-form. NOTE: that file was in fact built
+      --     (s671, s674, s784, s786, s787) and is now ~1,470 LOC of
+      --     landed chart-local ODE theory — and it did not, and
+      --     cannot, discharge these two. That is the evidence for the
+      --     reclassification above.
     "pathVelocity_coords",
     "pathVelocity_const_coords",
       -- Coordinate representation of pathVelocity for curves in the
