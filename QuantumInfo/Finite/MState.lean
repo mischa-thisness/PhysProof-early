@@ -84,7 +84,10 @@ open Lean Meta Mathlib.Meta.Positivity in
 Note: we must not call `whnfR` on `e` because `MState.M` is a structure
 projection (reducible), so `whnfR` would reduce it and destroy the pattern. -/
 @[positivity MState.M _]
-def evalMStateM : PositivityExt where eval {_u _α} _zα _pα e := do
+-- NOTE (v4.32.2): `Strictness` gained an `Option Q(PartialOrder _)` index, so
+-- `.positive` only typechecks once `pα?` is known to be `some`.
+def evalMStateM : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let ρ := e.appArg!
   pure (.positive (← mkAppM ``MState.pos #[ρ]))
 

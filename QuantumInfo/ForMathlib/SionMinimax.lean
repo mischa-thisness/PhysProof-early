@@ -8,7 +8,10 @@ import Mathlib.Analysis.Convex.Quasiconvex
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.Data.Fintype.Order
-import Mathlib.Topology.Semicontinuous
+-- NOTE (v4.32.2): `Mathlib.Topology.Semicontinuous` was split into the
+-- `Mathlib.Topology.Semicontinuity` directory; `lowerSemicontinuousOn_ciSup`
+-- and the `LowerSemicontinuousOn` API now live in its `Basic`.
+import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
 @[simp]
@@ -265,24 +268,37 @@ theorem LeftOrdContinuous.comp_lowerSemicontinuousOn_strong_assumptions {α γ �
   {s : Set α} {g : γ → δ} {f : α → γ} (hg : LeftOrdContinuous g) (hf : LowerSemicontinuousOn f s) (hg2 : Monotone g) :
     LowerSemicontinuousOn (g ∘ f) s := by
   intros x hx y hy
+  -- NOTE (v4.32.2): Mathlib STRENGTHENED `LeftOrdContinuous` to quantify only over
+  -- nonempty sets (`∀ ⦃s⦄ ⦃x⦄, s.Nonempty → IsLUB s x → IsLUB (f '' s) (f x)`). The
+  -- old proof applied it to `Set.Iio (f x)` unconditionally and leaned on the empty
+  -- case being vacuously fine. That case now needs its own argument: `Iio (f x) = ∅`
+  -- says `f x` is the minimum of γ, so `f x ≤ f z` everywhere and monotonicity of `g`
+  -- alone gives `y < g (f x) ≤ g (f z)` on all of `univ`.
   have hU : ∃ U ∈ nhds x, ∀ z ∈ U ∩ s, g (f z) > y := by
-    simp_all only [Set.mem_inter_iff, gt_iff_lt, and_imp]
-    obtain ⟨z, hz1, hz2⟩ : ∃ z, y < g z ∧ z < f x := by
-      obtain ⟨z, hz⟩ : ∃ z, z < f x ∧ y < g z := by
-        by_contra h_contra
-        simp only [not_exists, not_and, not_lt] at h_contra
-        have h_exists_z : ∃ z, z < f x ∧ g z > y := by
-          have h_lub : IsLUB (Set.Iio (f x)) (f x) := by
-            exact isLUB_Iio
-          have := hg h_lub;
-          have := this.exists_between hy
-          simp_all only [Set.mem_image, Set.mem_Iio, exists_exists_and_eq_and, gt_iff_lt]
-          grind
-        exact h_exists_z.choose_spec.2.not_ge ( h_contra _ h_exists_z.choose_spec.1 );
-      aesop
-    specialize hf x hx z hz2
-    rw [ eventually_nhdsWithin_iff ] at hf
-    exact ⟨_, hf, fun _ hx hx' ↦ hz1.trans_le (hg2 (hx hx').le)⟩
+    rcases Set.eq_empty_or_nonempty (Set.Iio (f x)) with hIio | hIio
+    · refine ⟨Set.univ, Filter.univ_mem, fun z _ => ?_⟩
+      have hmin : f x ≤ f z := by
+        by_contra hlt
+        have : f z ∈ Set.Iio (f x) := Set.mem_Iio.mpr (not_le.mp hlt)
+        simp [hIio] at this
+      exact lt_of_lt_of_le hy (hg2 hmin)
+    · simp_all only [Set.mem_inter_iff, gt_iff_lt, and_imp]
+      obtain ⟨z, hz1, hz2⟩ : ∃ z, y < g z ∧ z < f x := by
+        obtain ⟨z, hz⟩ : ∃ z, z < f x ∧ y < g z := by
+          by_contra h_contra
+          simp only [not_exists, not_and, not_lt] at h_contra
+          have h_exists_z : ∃ z, z < f x ∧ g z > y := by
+            have h_lub : IsLUB (Set.Iio (f x)) (f x) := by
+              exact isLUB_Iio
+            have := hg hIio h_lub;
+            have := this.exists_between hy
+            simp_all only [Set.mem_image, Set.mem_Iio, exists_exists_and_eq_and, gt_iff_lt]
+            grind
+          exact h_exists_z.choose_spec.2.not_ge ( h_contra _ h_exists_z.choose_spec.1 );
+        aesop
+      specialize hf x hx z hz2
+      rw [ eventually_nhdsWithin_iff ] at hf
+      exact ⟨_, hf, fun _ hx hx' ↦ hz1.trans_le (hg2 (hx hx').le)⟩
   simp only [Set.mem_inter_iff, and_imp] at hU
   obtain ⟨w, ⟨left, right⟩⟩ := hU
   exact Filter.eventually_inf_principal.2 (Filter.mem_of_superset left right)
@@ -668,7 +684,11 @@ private lemma sion_exists_min_fin
         ext
         simp [S']
       rw [hS'_compl] at hS_diff_ne ⊢
-      rw [Set.coe_setOf] at hS_diff_ne
+      -- NOTE (v4.32.2): `rw [Set.coe_setOf]` rewrote this into `{z // …}`, which is no
+      -- longer the shape instance search matches when `le_ciInf` asks for
+      -- `Nonempty ↑{z | …}`. Bind it as a local instance in the coercion form instead
+      -- (the two are definitionally the same type).
+      haveI : Nonempty ↑{z | z ∈ S ∧ b < f z yₙ} := hS_diff_ne
       refine hab.trans_le ?_
       simp
       apply le_ciInf

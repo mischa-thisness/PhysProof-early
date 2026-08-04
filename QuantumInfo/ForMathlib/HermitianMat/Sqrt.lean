@@ -70,7 +70,10 @@ theorem sqrt_posDef {A : HermitianMat d 𝕜} (hA : A.mat.PosDef) :
 open Lean Meta Mathlib.Meta.Positivity in
 /-- Positivity extension for `HermitianMat.sqrt` -/
 @[positivity HermitianMat.sqrt _]
-def evalHermitianMatSqrt : PositivityExt where eval {_u _α} _zα _pα e := do
+-- NOTE (v4.32.2): `Strictness` gained an `Option Q(PartialOrder _)` index, so
+-- `.positive`/`.nonnegative` only typecheck once `pα?` is known to be `some`.
+def evalHermitianMatSqrt : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app _sqrt (A : Expr) ← whnfR e | throwError "not sqrt application"
   try
     let (isStrictA, pfA) ← bestResult A

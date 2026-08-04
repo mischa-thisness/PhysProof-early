@@ -110,7 +110,12 @@ open Lean Meta Mathlib.Meta.Positivity in
 /-- Positivity extension for `HermitianMat.trace`: nonneg when the matrix is nonneg,
 positive when the matrix is positive. -/
 @[positivity HermitianMat.trace _]
-def evalHermitianMatTrace : PositivityExt where eval {_u _α} _zα _pα e := do
+-- NOTE (v4.32.2): `Strictness` gained an `Option Q(PartialOrder _)` index, so
+-- `.positive`/`.nonnegative` only typecheck once `pα?` is known to be `some`.
+-- Every extension below therefore matches on it first and returns `.none` when
+-- there is no order to speak of (positivity is only asking about `≠ 0` there).
+def evalHermitianMatTrace : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app _tr (A : Expr) ← whnfR e | throwError "not HermitianMat.trace"
   let (isStrict, pfA) ← bestResult A
   if isStrict then
@@ -214,9 +219,10 @@ open Lean Meta Mathlib.Meta.Positivity in
 /-- Positivity extension for `Matrix`: looks for `A.PosSemidef` or `A.PosDef` in the
 local context (including syntactic `And` conjunctions) to prove `0 ≤ A` or `0 < A`. -/
 @[positivity (_ : HermitianMat _ _)]
-def evalMatrixPSD : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalMatrixPSD : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some pα => do
   let lctx ← getLCtx
-  let mut best : Strictness _zα _pα e := .none
+  let mut best : Strictness _zα e (some pα) := .none
   for ldecl in lctx do
     if ldecl.isImplementationDetail then continue
     let ty := ldecl.type
@@ -291,10 +297,11 @@ open Lean Meta Mathlib.Meta.Positivity in
 /-- Positivity extension for `HermitianMat`: looks for `A.mat.PosSemidef` or `A.mat.PosDef` in
 the local context (including syntactic `And` conjunctions) to prove `0 ≤ A` or `0 < A`. -/
 @[positivity (_ : HermitianMat _ _)]
-def evalHermitianMatPSD : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalHermitianMatPSD : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some pα => do
   trace[Tactic.positivity] "evalHermitianMatPSD: {e}"
   let lctx ← getLCtx
-  let mut best : Strictness _zα _pα e := .none
+  let mut best : Strictness _zα e (some pα) := .none
   for ldecl in lctx do
     if ldecl.isImplementationDetail then continue
     let ty := ldecl.type
@@ -311,7 +318,8 @@ def evalHermitianMatPSD : PositivityExt where eval {_u _α} _zα _pα e := do
 open Lean Meta Mathlib.Meta.Positivity in
 /-- Positivity extension for `HermitianMat.kronecker`: nonneg when both factors are. -/
 @[positivity HermitianMat.kronecker _ _]
-def evalHermitianMatKronecker : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalHermitianMatKronecker : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app (.app _kron A) B ← whnfR e | throwError "not HermitianMat.kronecker"
   let (isStrictA, pfA) ← bestResult A
   let (isStrictB, pfB) ← bestResult B
@@ -337,7 +345,8 @@ theorem conj_pos [DecidableEq n] {A : HermitianMat n 𝕜} {M : Matrix m n 𝕜}
 open Lean Meta Mathlib.Meta.Positivity in
 /-- Positivity extension for `HermitianMat.conj`: nonneg when the inner matrix is. -/
 @[positivity HermitianMat.conj _ _]
-def evalHermitianMatConj : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalHermitianMatConj : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app (.app _coe conjM) (A : Expr) ← whnfR e | throwError "not conj application"
   let M := conjM.appArg!
   let (_, pfA) ← bestResult A
@@ -555,7 +564,8 @@ private theorem _root_.Matrix.eigenvalues_nonneg [DecidableEq n] {M : Matrix n n
 
 /-- Positivity extension for `A.mat` where `A : HermitianMat`: nonneg when `0 ≤ A`. -/
 @[positivity HermitianMat.mat _]
-def evalHermitianMatMat : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalHermitianMatMat : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app _matFn (A : Expr) ← whnfR e | throwError "not HermitianMat.mat"
   match ← bestResult A with
   | (true, pa) =>
@@ -565,7 +575,8 @@ def evalHermitianMatMat : PositivityExt where eval {_u _α} _zα _pα e := do
 
 /-- Positivity extension for `A.mat` where `A : HermitianMat`: nonneg when `0 ≤ A`. -/
 @[positivity Subtype.val (_ : HermitianMat _ _)]
-def evalHermitianMatVal : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalHermitianMatVal : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   /- Note: we must not call `whnf` on `e` because `Subtype.val` is a structure
   projection (reducible), so `whnf` would reduce it and destroy the pattern. -/
   let A := e.appArg!
@@ -577,14 +588,16 @@ def evalHermitianMatVal : PositivityExt where eval {_u _α} _zα _pα e := do
 
 /-- Positivity extension for `M * Mᴴ` as a Matrix: always nonneg. -/
 @[positivity HMul.hMul _ (Matrix.conjTranspose _)]
-def evalMatrixSelfMulConjTranspose : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalMatrixSelfMulConjTranspose : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app (.app _hmul _M) Mstar ← whnfR e | throwError "not HMul application"
   let .app _conjTranspose M' ← whnfR Mstar | throwError "not M * conjTranspose"
   pure (.nonnegative (← mkAppM ``Matrix.nonneg_self_mul_conjTranspose #[M']))
 
 /-- Positivity extension for `Mᴴ * M` as a Matrix: always nonneg. -/
 @[positivity HMul.hMul (Matrix.conjTranspose _) _]
-def evalMatrixConjTransposeMulSelf : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalMatrixConjTransposeMulSelf : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app (.app _hmul Mstar) _M ← whnfR e | throwError "not HMul application"
   let .app _conjTranspose M' ← whnfR Mstar | throwError "not conjTranspose * M"
   pure (.nonnegative (← mkAppM ``Matrix.nonneg_conjTranspose_mul_self #[M']))
@@ -592,7 +605,8 @@ def evalMatrixConjTransposeMulSelf : PositivityExt where eval {_u _α} _zα _pα
 /-- Positivity extension for `⟨M, (pf : M.IsHermitian)⟩` as a HermitianMat:
 equivalent to `0 ≤ M` in `MatrixOrder`. -/
 @[positivity (Subtype.mk _ _ : HermitianMat _ _)]
-def evalHermitianMatMk : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalHermitianMatMk : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app (.app _mkFn val) _proof ← whnfR e | throwError "not Subtype.mk"
   match ← bestResult val with
   | (true, pa) =>
@@ -604,7 +618,8 @@ def evalHermitianMatMk : PositivityExt where eval {_u _α} _zα _pα e := do
 Will try to prove `0 ≤ M` in the `MatrixOrder`. If the proof is `A.H`, i.e. M comes from a
 HermitianMat, this will give `0 ≤ A.mat` which becomes `0 ≤ A` later. -/
 @[positivity Matrix.IsHermitian.eigenvalues _ _]
-def evalMatrixEigenvalues : PositivityExt where eval {_u _α} _zα _pα e := do
+def evalMatrixEigenvalues : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
   let .app (.app _eigenvaluesFn hProof) _i ← whnfR e | throwError "not eigenvalues application"
   let pType ← inferType hProof
   if pType.isAppOf  ``Matrix.IsHermitian then

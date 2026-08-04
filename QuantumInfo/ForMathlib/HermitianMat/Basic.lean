@@ -316,7 +316,10 @@ theorem one_zpow : ((1 : HermitianMat m α) ^ z) = 1 := by
   ext1; simp
 
 @[simp]
-theorem zpow_neg_one : A ^ (-1) = A⁻¹ := by
+-- NOTE (v4.32.2): the exponent must be annotated. 4.32 elaborates the bare `-1`
+-- against `ℕ` (reporting a missing `Neg ℕ`) rather than defaulting to `ℤ`; the
+-- neighbouring `zpow_zero`/`zpow_one` already carry the same ascription.
+theorem zpow_neg_one : A ^ (-1 : ℤ) = A⁻¹ := by
   ext1; exact A.mat.zpow_neg_one
 
 @[simp]

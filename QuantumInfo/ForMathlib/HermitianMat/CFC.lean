@@ -851,15 +851,22 @@ lemma dist_lt_of_continuous_spectrum {X : Type*} [TopologicalSpace X]
             have := hf (x₀, (A x₀).H.eigenvalues i) ⟨hx₀, ?_⟩
             generalize_proofs at *;
             · convert this.sub ( ContinuousWithinAt.comp ( show ContinuousWithinAt ( fun p : ℝ => f x₀ p ) T ( ( A x₀ ).H.eigenvalues i ) from ?_ ) ( continuousWithinAt_snd ) ?_ ) using 1 <;> norm_num +zetaDelta at *;
+              -- NOTE (v4.32.2): `convert … using 1` now leaves THREE goals here, not two.
+              -- `norm_num +zetaDelta` no longer discharges the leading Pi-subtraction
+              -- rewrite, so it gets its own bullet and the two `?_` goals keep their
+              -- original order behind it. (Printing the goals is what found this; the
+              -- symptom was `rfl` failing on a nonsensical `_ = _ ↔ ContinuousWithinAt _`.)
+              · first
+                  | rfl
+                  | (funext p; rfl)
+                  | (ext p; simp [Pi.sub_apply, Function.comp_apply])
               · have := hf ( x₀, ( A x₀ ).H.eigenvalues i ) ⟨ hx₀, hA₁ x₀ hx₀ ((A x₀).H.eigenvalues_mem_spectrum_real i) ⟩
                 generalize_proofs at *; (
-                -- TODO (Lean v4.31.0 upgrade): LAST REMAINING ERROR IN THIS FILE.
-                -- `typeclass instance problem is stuck: TopologicalSpace ?m` at the
-                -- `( x₀, p )` pair. Annotating `p : ℝ` and `x₀ : X` did NOT fix it,
-                -- so the undetermined type is deeper inside `ContinuousWithinAt.comp`
-                -- (likely the intermediate codomain). Next thing to try: restate as
-                -- an explicit `have hinner : ContinuousWithinAt (fun p : ℝ => ((x₀ : X), p))
-                -- (T : Set ℝ) _ := ...` with every implicit of `.comp` supplied by name.
+                -- NOTE (v4.31.0): `typeclass instance problem is stuck: TopologicalSpace ?m`
+                -- at the `( x₀, p )` pair. Annotating `p : ℝ` and `x₀ : X` did NOT fix it —
+                -- the undetermined type sits deeper inside `ContinuousWithinAt.comp`. The
+                -- fix is to lift each `?_` placeholder into a `have` with a fully written
+                -- type, which both fixes elaboration order and documents the proof.
                 have hinner : ContinuousWithinAt (fun (p : ℝ) => ((x₀ : X), p)) T ((A x₀).H.eigenvalues i) :=
                   ContinuousWithinAt.prodMk continuousWithinAt_const continuousWithinAt_id
                 have hmaps : Set.MapsTo (fun (p : ℝ) => ((x₀ : X), p)) T (S ×ˢ T) :=

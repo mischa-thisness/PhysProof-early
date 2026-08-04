@@ -166,7 +166,15 @@ lemma projector_support_eq_sum : A.supportProj.mat =
   simp_all +decide [ Finset.sum_ite ];
   convert h_sum_rankOne using 1;
   · exact h_support ▸ rfl;
-  · refine' Finset.sum_bij ( fun i hi => ⟨ i, by simpa using hi ⟩ ) _ _ _ _ <;> simp +decide [ Finset.mem_filter ]
+  -- NOTE (v4.32.2): `simp` no longer closes the value-agreement component of
+  -- `Finset.sum_bij` — that one needs `hb` explicitly. Total alternatives come
+  -- first so the partial `simp` cannot swallow the goal and mask them.
+  · refine' Finset.sum_bij ( fun i hi => ⟨ i, by simpa using hi ⟩ ) _ _ _ _ <;>
+      first
+        | (intro a ha; rw [hb a ha])
+        | (intro a ha; simp only [hb a ha])
+        | simp +decide [ Finset.mem_filter, hb ]
+        | simp +decide [ Finset.mem_filter ]
 
 /-
 `HermitianMat.supportProj` as a cfc.

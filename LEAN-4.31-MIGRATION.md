@@ -1,10 +1,18 @@
 # Lean v4.30.0-rc1 → v4.31.0 migration notes
 
-Status: **PhysProof's import closure is GREEN on v4.31.0.** All five modules
-PhysProof imports — `Finite.MState`, `Finite.CPTPMap.Bundled`,
-`Finite.CPTPMap.CPTP`, `Finite.Entropy.VonNeumann`, `Finite.Entropy.SSA` —
-build clean (8602 jobs, 0 errors, 0 sorrys). The nine public SSA results
-depend on `propext`, `Classical.choice`, `Quot.sound` and nothing else.
+*(This file covers the whole v4.30.0-rc1 → v4.31.0 → v4.32.2 arc. The filename is
+kept for stable references.)*
+
+Status: **PhysProof's import closure is GREEN on v4.32.2** — the destination
+toolchain, not just the v4.31.0 waypoint. All five modules PhysProof imports —
+`Finite.MState`, `Finite.CPTPMap.Bundled`, `Finite.CPTPMap.CPTP`,
+`Finite.Entropy.VonNeumann`, `Finite.Entropy.SSA` — build clean (8699 jobs,
+0 errors, 0 sorrys). The nine public SSA results depend on `propext`,
+`Classical.choice`, `Quot.sound` and nothing else, at both toolchains.
+
+The v4.31.0 state is preserved as rev `f970ef4` if it is ever needed; `main` has
+moved on to v4.32.2. See **The v4.32.2 hop** below — its break profile shares
+almost nothing with 4.31's.
 
 **Five files OUTSIDE PhysProof's closure are still broken** (56 errors, none
 touched by this work; see *Remaining out-of-closure breakage* below).
@@ -325,6 +333,69 @@ moving tactics out of their enclosing `have`. It surfaced as
 `Finset.sum_bij … has type ∑ … = ∑ … but is expected to have type ⟪M, A ⊗ₖ 1⟫ = …`
 — i.e. the tactic had escaped one block outward. Build after every batch; the
 error is loud but the cause is invisible in the diff.
+
+## The v4.32.2 hop
+
+**Nine files, and a completely different break profile from 4.31.** Where 4.31
+was one shape (`convert` emitting `rfl`-able congruence goals), 4.32.2 was six
+unrelated ones. Do not carry 4.31 intuitions into it.
+
+| cause | sites | fix |
+|---|---|---|
+| `Mathlib.Tactic.Positivity`: `Strictness` gained an `Option Q(PartialOrder _)` index | **13** extensions | see idiom below |
+| `Mathlib.Topology.Semicontinuous` split into the `…Semicontinuity/` directory | 1 import | → `Mathlib.Topology.Semicontinuity.Basic` |
+| **`LeftOrdContinuous` STRENGTHENED** to quantify only over nonempty sets | 1 theorem | genuine new case split — see below |
+| `A ^ (-1)` now elaborates the exponent at `ℕ` (reports a missing `Neg ℕ`) | 1 | ascribe `(-1 : ℤ)` |
+| `linarith` no longer sees through an unreduced `((fun x => 1) + id) t` | 3 | `simp only [Pi.add_apply, id_eq]` first |
+| `convert … using 1` yielding an `Iff` of two props where it used to yield an equality of two functions | 1 | drop the now-inapplicable `ext`; apply the `_iff_` lemma directly |
+
+### The positivity idiom (13 sites — the bulk of the hop)
+
+`Strictness` is now indexed by `Option Q(PartialOrder $α)`, so `.positive` and
+`.nonnegative` only typecheck once `pα?` is known to be `some`. The match must be
+**the body itself**, with `do` *inside* the branch — a `match` written inside a
+`do` block does not refine the expected type, and you get the identical error
+back:
+
+```lean
+def evalFoo : PositivityExt where eval {_u _α} _zα pα? e :=
+  match pα? with | none => pure .none | some _pα => do
+  …                                   -- body continues at the SAME indentation
+```
+
+For extensions that keep a running `Strictness` value, the argument order also
+moved (`Strictness zα e pα?`, `e` before the order instance):
+`let mut best : Strictness _zα e (some pα) := .none`.
+
+### `LeftOrdContinuous` — the one real mathematical change
+
+Mathlib now defines it as
+`∀ ⦃s⦄ ⦃x⦄, s.Nonempty → IsLUB s x → IsLUB (f '' s) (f x)`.
+`LeftOrdContinuous.comp_lowerSemicontinuousOn_strong_assumptions` applied it to
+`Set.Iio (f x)` unconditionally and leaned on the empty case being vacuously
+fine. That case now needs its own argument, and it has one: `Iio (f x) = ∅` says
+`f x` is the minimum of γ, so `f x ≤ f z` everywhere and `Monotone g` alone gives
+`y < g (f x) ≤ g (f z)` on all of `univ`. The theorem statement is unchanged.
+
+**This is the only place in the hop where the mathematics moved rather than the
+syntax.** Worth checking whether PhysProof uses `LeftOrdContinuous` anywhere
+before its own hop.
+
+### The counting lesson: at 4.32 the error count goes UP before it goes down
+
+Fixing a root error *unmasks* its dependents, which had been hidden behind
+`bad import`. The sequence for the five target modules was
+**2 → 27 → 3 → 6 → 2 → 1 → 2 → 1 → 0**, and the 27 was one file's worth of
+positivity extensions that the first fix revealed. An early full-repo build
+reported **80 errors of which 72 were `bad import` cascade and only 8 were
+real** — and even the 8 were a floor, not a total.
+
+Always split root errors from cascade before quoting a number:
+
+```sh
+grep "^error: " build.log | grep -vc "bad import"   # root
+grep "^error: " build.log | grep -c  "bad import"   # cascade
+```
 
 ## Remaining out-of-closure breakage (NOT this migration's work)
 

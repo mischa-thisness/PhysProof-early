@@ -410,10 +410,17 @@ theorem rpowApprox_mono {A B : HermitianMat d ℂ} (hA : A.mat.PosDef) (hB : B.m
         exact ContinuousOn.smul ( h_det_cont.inv₀ fun t ht => by specialize h_cont_inv t ht.1 ht.2; exact h_cont_inv.det_pos.ne' ) h_adj_cont
       exact h_cont_inv
     have h_cont_inv : ContinuousOn (fun t : ℝ => (1 + t)⁻¹ • (1 : HermitianMat d ℂ) - (A + t • 1 : Matrix d d ℂ)⁻¹) (Set.Icc 0 T) := by
-      exact ContinuousOn.sub ( ContinuousOn.smul ( ContinuousOn.inv₀ ( continuousOn_const.add continuousOn_id ) fun t ht => by linarith [ ht.1 ] ) continuousOn_const ) h_cont_inv
+      exact ContinuousOn.sub ( ContinuousOn.smul ( ContinuousOn.inv₀ ( continuousOn_const.add continuousOn_id ) fun t ht => by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) continuousOn_const ) h_cont_inv
+    -- NOTE (v4.32.2): `convert … using 1` now leaves an `Iff` between the two
+    -- `ContinuousOn` statements rather than an equality of the two functions, so
+    -- `ext` no longer applies. The two sides differ only by `Pi.smul` unfolding
+    -- and the `HermitianMat` coercion, both definitional.
     convert h_cont.smul h_cont_inv using 1
-    ext
-    exact continuousOn_iff_coe _
+    first
+      | exact continuousOn_iff_coe _
+      | (rw [continuousOn_iff_coe]; rfl)
+      | (ext; exact continuousOn_iff_coe _)
+      | (rw [continuousOn_iff_coe]; simp [Pi.smul_apply])
   · have h_cont_tq : ContinuousOn (fun t : ℝ => t ^ q) (Set.Icc 0 T) := by
       exact continuousOn_id.rpow_const fun x hx => Or.inr hq
     have h_cont_inv : ContinuousOn (fun t : ℝ => (B + t • 1)⁻¹) (Set.Icc 0 T) := by
@@ -549,12 +556,12 @@ lemma scalarRpowApprox_tendsto {x : ℝ} (hx : 0 < x) (hq : 0 < q) (hq1 : q < 1)
       · exact ( intervalIntegral.intervalIntegrable_rpow' ( by linarith ) ).1.div_const _;
       · apply Measurable.aestronglyMeasurable
         fun_prop
-      · filter_upwards [ ae_restrict_mem measurableSet_Ioc ] with t ht using by rw [ Real.norm_of_nonneg ( div_nonneg ( Real.rpow_nonneg ht.1.le _ ) ( by linarith [ ht.1 ] ) ) ] ; exact div_le_div_of_nonneg_left ( Real.rpow_nonneg ht.1.le _ ) ( by linarith [ ht.1 ] ) ( by linarith [ ht.1 ] ) ;
+      · filter_upwards [ ae_restrict_mem measurableSet_Ioc ] with t ht using by rw [ Real.norm_of_nonneg ( div_nonneg ( Real.rpow_nonneg ht.1.le _ ) ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) ) ] ; exact div_le_div_of_nonneg_left ( Real.rpow_nonneg ht.1.le _ ) ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) ;
     · apply Integrable.mono' (g := fun t => t ^ ( q - 1 ) / ( 1 + 0 ))
       · exact ( intervalIntegral.intervalIntegrable_rpow' ( by linarith ) ).1.div_const _;
       · apply Measurable.aestronglyMeasurable
         fun_prop
-      · filter_upwards [ ae_restrict_mem measurableSet_Ioc ] with t ht using by rw [ Real.norm_of_nonneg ( div_nonneg ( Real.rpow_nonneg ( by linarith [ ht.1 ] ) _ ) ( by linarith [ ht.1 ] ) ) ] ; exact div_le_div_of_nonneg_left ( Real.rpow_nonneg ( by linarith [ ht.1 ] ) _ ) ( by linarith [ ht.1 ] ) ( by linarith [ ht.1 ] ) ;
+      · filter_upwards [ ae_restrict_mem measurableSet_Ioc ] with t ht using by rw [ Real.norm_of_nonneg ( div_nonneg ( Real.rpow_nonneg ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) _ ) ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) ) ] ; exact div_le_div_of_nonneg_left ( Real.rpow_nonneg ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) _ ) ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) ( by first | linarith [ ht.1 ] | (simp only [Pi.add_apply, id_eq]; linarith [ ht.1 ]) ) ;
   have h_int_1 : Filter.Tendsto (fun T => ∫ t in (0)..T, t ^ (q - 1) / (1 + t)) Filter.atTop (nhds (rpowConst q)) := by
     apply intervalIntegral_tendsto_integral_Ioi
     · exact rpowConst_integrableOn hq hq1
