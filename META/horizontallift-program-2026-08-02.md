@@ -353,6 +353,90 @@ A lock-contended iteration exits 0, so a skip is indistinguishable from a clean
 no-op. Fixed with `8>&-` on the deploy spawn. **The keyring credential is now
 load-bearing**: unprovisioned, deploy falls through to `op` every iteration.
 
+## 5g. STAGE 4 LANDED (s787) — transport, splice, assemble, and the first nontrivial transition
+
+New module `PhysProof/Geometry/FiberBundle/CrossChartLift.lean` (imports BOTH the
+bundle layer and the ODE layer — no cycle, probe-verified), plus the `[a,b]`
+generalisation of Stage 3 in `HorizontalLiftPicard.lean`.
+
+**Method note.** The seam law was verified **four independent ways before a line
+landed**: my own scratch probe, then three adversarial lenses each of which re-derived
+it by elaboration rather than agreeing with the plan. Zero refutations. That is the
+statement-verification protocol run at fleet scale, and it paid twice (below).
+
+**The seam law (S4b).** `chartPoint e c x := c • σ_e(x)` is the bridge from a
+`G`-valued chart solution back to `P`. Its three properties are the whole algebra:
+
+- `coord_chartPoint` / `proj_chartPoint` — it is a section of `coord` over `x`;
+- **`chartPoint_eq_iff`** — `chartPoint e₁ c₁ x = chartPoint e₂ c₂ x ↔ c₂ = c₁ * g₁₂(x)`,
+  **both directions**. `←` builds the transported splice; `→` certifies the assembly.
+
+The handedness (transition on the **RIGHT**, index order `i j`) is *forced*, not
+chosen, and is reached by two independent routes — via `sect_eq_transition_smul` +
+freeness, and via `coord_eq_coord_mul_transition`. The two agree. Freeness in
+cancellation form (`PrincipalBundle.smul_left_cancel`) was missing from the repo and is
+now named; it had been open-coded inline three times.
+
+**What is single-valued (the design decision).** Chart coordinates genuinely disagree
+across a seam — that is D5, not a defect. So a single `G`-valued curve on `[0,1]` is
+the WRONG object. The assembled datum is a *family* `c : ℕ → ℝ → G` (a Čech 0-cochain
+of local solutions) plus the seam transport; what is single-valued is the point of `P`.
+
+**S4c/S4d — the induction and the assembly.** `exists_transported_family` builds the
+family (solver quantified over the starting coordinate, same reason as Stage 3);
+`chartPoint_seam_agree` proves the induced bundle points agree at every seam; and
+`exists_crossChart_pointCurve` assembles one `p : ℝ → P` with `π (p s) = γ s` on
+`[0,1]`.
+
+**The adversary's first catch: "therefore" was carrying ~45 LOC.** "Seams agree
+THEREFORE one curve" is not free. The windows are closed and overlap at endpoints; the
+subdivision is only `Monotone`, so past the index where `t` reaches `1` **every** later
+window is `[1,1]` and infinitely many windows contain that point. An `if`-cascade is
+impossible (the window count is an existential). Three new bricks were required and
+none existed: `exists_window_index` (covering), `window_agree` (any two windows
+containing a time agree — the non-adjacent case forces `s` to be exactly the shared
+endpoint), `exists_assembled` (`Classical.epsilon` choice of window).
+
+**The adversary's second catch, and the honest fix.** With `Sol := fun _ _ _ _ => True`
+the *entire* conclusion holds with constant "solutions" and a discontinuous `p`. So the
+theorem's content is the **patching**, not the lifting. Landed as the in-file theorem
+`trivial_Sol_still_satisfies` — the boundary is exhibited, not described. The word
+"horizontal" is refused throughout; horizontality lives entirely in whatever `Sol` the
+caller supplies (Stage 5).
+
+**S4e — the degeneracy that mattered most, and its repair.** Before this session
+`LocallyTrivialPrincipalBundle` had exactly ONE inhabitant anywhere in the repo: the
+one-patch `Unit`-indexed bridge. So in every instance that existed, `i = j`,
+`baseSet = univ`, `transition = 1` — the whole cross-chart layer collapsed to its
+diagonal. True, and **unwitnessed**: exactly the `docs/WITNESS-DEPTH.md` shape, one
+grep away from reading as discharged. Now closed by a real two-patch witness:
+`ℝ × G → ℝ` covered by `Iio 1` and `Ioi 0`, second chart twisted by a constant `h`
+(the twist is on the RIGHT because the action is on the LEFT — that commutation is
+exactly why a right-twisted chart is legal). On it:
+
+- `transition_twoPatch : transition false true x = h⁻¹` — **the first nontrivial
+  transition function exhibited in this project**;
+- `chartPoint_twoPatch_ne` — the same coordinate names DIFFERENT points in the two
+  charts, so the seam law does real work;
+- `subdivision_crosses_seam` — for `γ = id`, EVERY subdivision must use both patches
+  (`γ 0 ∉ Ioi 0`, `γ 1 ∉ Iio 1`). **The transport is not merely applicable; it is
+  unavoidable.**
+
+**Stage 3 `[a,b]` (the enabling generalisation).** Base-cover windows are not `[0,1]`,
+so `exists_horizontalLift_Icc_of_linear` generalises the Stage-3 payload to an
+arbitrary window and arbitrary initial value: `N = ⌈2M(b−a)⌉₊ + 1`,
+`T n = min (a + n(b−a)/N) b`, one genuinely new hypothesis `hab : a ≤ b`.
+`exists_isPicardLindelof_of_linear` needed **no change** — it was already stated over
+an arbitrary `[tmin,tmax]`. The induction generalised by a near-pure rename, with the
+`[0,1]` version retained as a one-line corollary (the s786 deduplication pattern,
+second application).
+
+**NOT delivered, named:** the `G`-vs-Banach instantiation (probe-verified that
+`Multiplicative E` supplies `Group`/`TopologicalSpace`/`IsTopologicalGroup` and accepts
+a `LocalTrivialization`, but nothing performs the bridge); continuity of the assembled
+path; chart-independence of horizontality (still needs transition differentiability,
+the standing smooth-grade non-deliverable); Gronwall uniqueness (still open from s786).
+
 ## 6. First dispatch (784)
 
 Stage 1 (the banked glue brick) — execution-ready, worktree shift, the

@@ -969,18 +969,18 @@ theorem hasDerivWithinAt_singleton_any (g : ℝ → E) (v : E) (x : ℝ) :
     vector is a derivative (`hasDerivWithinAt_singleton_any`). The successor step feeds
     the accumulated solution's terminal value into `hstep` and splices with
     `hasDerivWithinAt_Icc_glue_gen`. Charter Layer 7. -/
-theorem exists_hasDerivWithinAt_Icc_of_windows
-    {f : ℝ → E → E} {T : ℕ → ℝ} (hTmono : Monotone T) (hT0 : T 0 = 0) (g₀ : E)
+theorem exists_hasDerivWithinAt_Icc_of_windows_gen
+    {f : ℝ → E → E} {T : ℕ → ℝ} {a : ℝ} (hTmono : Monotone T) (hT0 : T 0 = a) (g₀ : E)
     (hstep : ∀ (n : ℕ) (x : E), ∃ g : ℝ → E, g (T n) = x ∧
       ∀ t ∈ Set.Icc (T n) (T (n + 1)),
         HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) :
-    ∀ N : ℕ, ∃ g : ℝ → E, g 0 = g₀ ∧
-      ∀ t ∈ Set.Icc (0 : ℝ) (T N),
-        HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : ℝ) (T N)) t := by
+    ∀ N : ℕ, ∃ g : ℝ → E, g a = g₀ ∧
+      ∀ t ∈ Set.Icc a (T N),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc a (T N)) t := by
   intro N
   induction N with
   | zero =>
-      -- The window is `[0, T 0] = [0,0] = {0}`: honest, and empty of content.
+      -- The window is `[a, T 0] = [a,a] = {a}`: honest, and empty of content.
       refine ⟨fun _ => g₀, rfl, ?_⟩
       intro t ht
       rw [hT0, Set.Icc_self, Set.mem_singleton_iff] at ht
@@ -991,11 +991,24 @@ theorem exists_hasDerivWithinAt_Icc_of_windows
       obtain ⟨g, hg0, hgd⟩ := ih
       -- The next window starts where the accumulated solution ended.
       obtain ⟨h, hh0, hhd⟩ := hstep n (g (T n))
-      have h0Tn : (0 : ℝ) ≤ T n := by rw [← hT0]; exact hTmono (Nat.zero_le n)
+      have h0Tn : a ≤ T n := by rw [← hT0]; exact hTmono (Nat.zero_le n)
       have hTnn : T n ≤ T (n + 1) := hTmono (Nat.le_succ n)
       refine ⟨fun u => if u ≤ T n then g u else h u, ?_, ?_⟩
       · simpa [if_pos h0Tn] using hg0
       · exact hasDerivWithinAt_Icc_glue_gen h0Tn hTnn hgd hhd hh0.symm
+
+/-- **Subdivision induction anchored at `0`.** The `a = 0` case of
+    `exists_hasDerivWithinAt_Icc_of_windows_gen`, retained under its Stage-3 name and
+    signature; the proof now delegates rather than duplicating. -/
+theorem exists_hasDerivWithinAt_Icc_of_windows
+    {f : ℝ → E → E} {T : ℕ → ℝ} (hTmono : Monotone T) (hT0 : T 0 = 0) (g₀ : E)
+    (hstep : ∀ (n : ℕ) (x : E), ∃ g : ℝ → E, g (T n) = x ∧
+      ∀ t ∈ Set.Icc (T n) (T (n + 1)),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) :
+    ∀ N : ℕ, ∃ g : ℝ → E, g 0 = g₀ ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) (T N),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : ℝ) (T N)) t :=
+  exists_hasDerivWithinAt_Icc_of_windows_gen hTmono hT0 g₀ hstep
 
 /-- **Subdivision induction, specialised to the unit interval.** A monotone subdivision
     with `T 0 = 0` that *reaches* `1` at some index `N` carries per-window solvability all
@@ -1176,6 +1189,99 @@ theorem exists_horizontalLift_Icc_zero_one_of_linear [CompleteSpace E]
       linarith
     linarith
   obtain ⟨a, L, hPL⟩ := exists_isPicardLindelof_of_linear
+    (A := A) (⟨T n, ⟨le_rfl, hTmono (Nat.le_succ n)⟩⟩) x M
+    (fun t ht => hA t (hsub ht))
+    (fun y => (hcont y).mono hsub)
+    hsmall
+  exact hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
+
+/-- **Subdivision induction reaching an arbitrary right endpoint.** Instantiating
+    `exists_hasDerivWithinAt_Icc_of_windows_gen` at an index where the subdivision has
+    reached `b`. This is the `[a,b]` sibling of
+    `exists_hasDerivWithinAt_Icc_zero_one_of_windows`. Charter Layer 7. -/
+theorem exists_hasDerivWithinAt_Icc_ab_of_windows
+    {f : ℝ → E → E} {T : ℕ → ℝ} {N : ℕ} {a b : ℝ}
+    (hTmono : Monotone T) (hT0 : T 0 = a) (hTN : T N = b) (g₀ : E)
+    (hstep : ∀ (n : ℕ) (x : E), ∃ g : ℝ → E, g (T n) = x ∧
+      ∀ t ∈ Set.Icc (T n) (T (n + 1)),
+        HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) :
+    ∃ g : ℝ → E, g a = g₀ ∧
+      ∀ t ∈ Set.Icc a b, HasDerivWithinAt g (f t (g t)) (Set.Icc a b) t := by
+  have h := exists_hasDerivWithinAt_Icc_of_windows_gen hTmono hT0 g₀ hstep N
+  rwa [hTN] at h
+
+/-- **Chart-local horizontal lift on an ARBITRARY window `[a,b]` — unconditional.**
+
+    The `[a,b]` generalisation of `exists_horizontalLift_Icc_zero_one_of_linear`, and
+    the form Stage 4 actually consumes: a base-cover window handed over by
+    `LocallyTrivialPrincipalBundle.exists_subdivision_along_path` is *not* `[0,1]`, and
+    the lift on it must start from wherever the previous window's transported endpoint
+    landed — so both the window and the initial value have to be free.
+
+    The proof is the `[0,1]` proof with the interval length restored to the arithmetic:
+    the window count becomes `N = ⌈2M(b−a)⌉₊ + 1` and the subdivision
+    `T n = min (a + n(b−a)/N) b`, so that each window again satisfies `M·w ≤ 1/2`, the
+    hypothesis `exists_isPicardLindelof_of_linear` needs. That lemma required no change
+    at all — it was already stated over an arbitrary `[tmin, tmax]`.
+
+    One genuinely new hypothesis appears: `hab : a ≤ b`. At `[0,1]` it was discharged
+    silently by `norm_num`; here it is load-bearing twice over (it gives `0 ≤ b − a` for
+    the positivity side-conditions, and `T 0 = a` needs `min (a + 0) b = a`).
+    Charter Layer 7. -/
+theorem exists_horizontalLift_Icc_of_linear [CompleteSpace E]
+    {A : ℝ → (E →L[ℝ] E)} {a b : ℝ} (hab : a ≤ b) (M : ℝ≥0)
+    (hA : ∀ t ∈ Set.Icc a b, ‖A t‖ ≤ (M : ℝ))
+    (hcont : ∀ x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc a b))
+    (g₀ : E) :
+    ∃ g : ℝ → E, g a = g₀ ∧
+      ∀ t ∈ Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t := by
+  have hM0 : (0 : ℝ) ≤ (M : ℝ) := M.coe_nonneg
+  have hba0 : (0 : ℝ) ≤ b - a := by linarith
+  set N : ℕ := ⌈2 * (M : ℝ) * (b - a)⌉₊ + 1 with hNdef
+  have hN0 : 0 < N := Nat.succ_pos _
+  have hNR : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN0
+  have h2M : 2 * (M : ℝ) * (b - a) ≤ (N : ℝ) := by
+    have hceil := Nat.le_ceil (2 * (M : ℝ) * (b - a))
+    have hc : ((⌈2 * (M : ℝ) * (b - a)⌉₊ : ℕ) : ℝ) + 1 = (N : ℝ) := by
+      rw [hNdef]; push_cast; ring
+    linarith
+  set T : ℕ → ℝ := fun n => min (a + (n : ℝ) * (b - a) / (N : ℝ)) b with hTdef
+  have hT0 : T 0 = a := by simp [hTdef, hab]
+  have hTN : T N = b := by
+    have hc : ((N : ℕ) : ℝ) * (b - a) / (N : ℝ) = b - a := by field_simp
+    simp only [hTdef]
+    rw [hc]
+    exact min_eq_right (by linarith)
+  have hTmono : Monotone T := by
+    intro p q hpq
+    have hpq' : (p : ℝ) ≤ (q : ℝ) := Nat.cast_le.mpr hpq
+    simp only [hTdef]
+    refine min_le_min ?_ le_rfl
+    have hstep : (p : ℝ) * (b - a) / (N : ℝ) ≤ (q : ℝ) * (b - a) / (N : ℝ) := by gcongr
+    linarith
+  have hTge : ∀ n, a ≤ T n := fun n => by rw [← hT0]; exact hTmono (Nat.zero_le n)
+  have hTle : ∀ n, T n ≤ b := fun n => min_le_right _ _
+  have hwidth : ∀ n : ℕ, T (n + 1) - T n ≤ (b - a) / (N : ℝ) := by
+    intro n
+    have hpos : (0 : ℝ) ≤ (b - a) / (N : ℝ) := by positivity
+    have hsucc : a + (((n + 1 : ℕ) : ℝ)) * (b - a) / (N : ℝ)
+        = (a + (n : ℝ) * (b - a) / (N : ℝ)) + (b - a) / (N : ℝ) := by push_cast; ring
+    simp only [hTdef, hsucc, min_def]
+    split_ifs <;> linarith
+  refine exists_hasDerivWithinAt_Icc_ab_of_windows (f := fun t x => -(A t x))
+    (N := N) hTmono hT0 hTN g₀ ?_
+  intro n x
+  have hsub : Set.Icc (T n) (T (n + 1)) ⊆ Set.Icc a b :=
+    Set.Icc_subset_Icc (hTge n) (hTle (n + 1))
+  have hsmall : (M : ℝ) * (T (n + 1) - T n) ≤ 1 / 2 := by
+    have h1 : (M : ℝ) * (T (n + 1) - T n) ≤ (M : ℝ) * ((b - a) / (N : ℝ)) :=
+      mul_le_mul_of_nonneg_left (hwidth n) hM0
+    have h2 : (M : ℝ) * ((b - a) / (N : ℝ)) ≤ 1 / 2 := by
+      rw [mul_div_assoc'] at *
+      rw [div_le_iff₀ hNR]
+      linarith
+    linarith
+  obtain ⟨aa, L, hPL⟩ := exists_isPicardLindelof_of_linear
     (A := A) (⟨T n, ⟨le_rfl, hTmono (Nat.le_succ n)⟩⟩) x M
     (fun t ht => hA t (hsub ht))
     (fun y => (hcont y).mono hsub)

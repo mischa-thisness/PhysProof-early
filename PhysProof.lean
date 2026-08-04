@@ -107,6 +107,7 @@ import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.LocalTriviality
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
+import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.ConnectionKernelAudit
 import PhysProof.Geometry.FiberBundle.Curvature
 import PhysProof.Geometry.FiberBundle.KillingForm
