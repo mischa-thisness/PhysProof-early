@@ -130,6 +130,7 @@ PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.EmpiricalDischarge
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -399,5 +400,110 @@ theorem neutrino_long_chain_3gen_seesaw_bundle :
    not_four_generations⟩
 
 #check neutrino_long_chain_3gen_seesaw_bundle
+
+
+/-! ## Empirical discharge certificate (session-787 idiom)
+
+**IMPORT REQUIRED.** This file imports only `PhysProof.Validation.TestablePrediction`
+(line 132); add `import PhysProof.Validation.EmpiricalDischarge`.
+
+The theory side is *integrality*: `N_ν` counts light neutrino species with SM
+couplings, so it is a natural number, and anomaly cancellation requires complete
+generations. The window is `[2.9, 3.1]` — the SM band this file already commits
+to in three places (the `@experiment` YAML `theory_bound: "[2.9, 3.1]"`,
+`three_generations`, and the `TestablePrediction NeutrinoGenerationTest`
+instance), all of which predate this certificate.
+
+**Honesty inheritance, mandatory.** `three_outside_lep_one_sigma` (above) proves
+`2.9840 + 0.0082 < 3`: the integer 3 lies OUTSIDE the 2006 LEP 1σ interval, a
+≈1.95σ-low pull. This certificate discharges "the unique integer species count
+the datum can be pointing at is 3", which is true. It must NOT be read as "the
+LEP measurement agrees with 3 at 1σ", which is FALSE by this file's own literals.
+-/
+
+/-- **The species-count claim, indexed by the measured value.** Exactly one
+    natural number lies within half a unit of `q`, and that number is 3.
+
+    The existence conjunct is not decoration: without it the ∀-half would be
+    *vacuously true* at every half-integer (at `q = 7/2` no natural number is
+    strictly within `1/2`, so "all of them equal 3" holds emptily). With it,
+    the claim is exactly `q ∈ (5/2, 7/2)`. -/
+def uniquelyThreeLightSpecies (q : ℚ) : Prop :=
+  (∃ n : ℕ, (n : ℚ) - 1/2 < q ∧ q < (n : ℚ) + 1/2) ∧
+  (∀ n : ℕ, (n : ℚ) - 1/2 < q → q < (n : ℚ) + 1/2 → n = 3)
+
+/-- **The certificate**, over LEP EWWG, Phys. Rept. 427, 257 (2006):
+    N_ν = 2.9840 ± 0.0082.
+
+    * `derivation` — over ℕ, not over the window: `q ≥ 2.9` and `q < n + 1/2`
+      force `n > 12/5` hence `n ≥ 3`; `q ≤ 3.1` and `n - 1/2 < q` force
+      `n < 18/5` hence `n ≤ 3`. Two cast steps and `omega`. `fun _ h _ => h`
+      cannot typecheck here.
+    * `refutable` — `q = 5` fails: `n = 5` satisfies both bounds and `5 ≠ 3`.
+      A five-light-species world is a real (now excluded) alternative.
+    * `notTheWindow` — `q = 2.7` lies outside `[2.9, 3.1]` and still uniquely
+      selects 3. Pre-LEP determinations had uncertainties of this size, so the
+      witness is a physically realizable measurement outcome.
+    * `discriminating` — 0.2 ≤ 13 × (2σ) = 0.2132. **slackFactor 13 is the
+      honest weak point**: see the module note above. -/
+def lepNeutrinoCountDischarge : EmpiricalDischarge uniquelyThreeLightSpecies where
+  lo := 29/10
+  hi := 31/10
+  derivation := by
+    intro q hlo hhi
+    unfold uniquelyThreeLightSpecies
+    constructor
+    · refine ⟨3, ?_, ?_⟩
+      · have h3 : ((3 : ℕ) : ℚ) = 3 := by norm_num
+        rw [h3]; linarith
+      · have h3 : ((3 : ℕ) : ℚ) = 3 := by norm_num
+        rw [h3]; linarith
+    · intro n h1 h2
+      have hu : (n : ℚ) < 4 := by linarith
+      have hl : (2 : ℚ) < (n : ℚ) := by linarith
+      have hu' : n < 4 := by exact_mod_cast hu
+      have hl' : 2 < n := by exact_mod_cast hl
+      omega
+  refutable := ⟨5, by
+    intro h
+    unfold uniquelyThreeLightSpecies at h
+    have h5 := h.2 5 (by norm_num) (by norm_num)
+    omega⟩
+  notTheWindow := ⟨27/10, Or.inl (by norm_num), by
+    unfold uniquelyThreeLightSpecies
+    constructor
+    · refine ⟨3, ?_, ?_⟩
+      · have h3 : ((3 : ℕ) : ℚ) = 3 := by norm_num
+        rw [h3]; norm_num
+      · have h3 : ((3 : ℕ) : ℚ) = 3 := by norm_num
+        rw [h3]; norm_num
+    · intro n h1 h2
+      have hu : (n : ℚ) < 4 := by linarith
+      have hl : (2 : ℚ) < (n : ℚ) := by linarith
+      have hu' : n < 4 := by exact_mod_cast hu
+      have hl' : 2 < n := by exact_mod_cast hl
+      omega⟩
+  datum := neutrino_generations_lep
+  cited := by unfold neutrino_generations_lep; simp
+  resolved := by unfold neutrino_generations_lep; norm_num
+  evidence := by unfold Measurement.withinBandQ neutrino_generations_lep; norm_num
+  slackFactor := 13
+  discriminating := by unfold neutrino_generations_lep; norm_num
+
+/-- **The discharge.** Unconditional, hypothesis-free, axiom-free: the LEP
+    invisible-Z width admits exactly one integer light-neutrino count, and it
+    is 3. The positive-direction dual of `not_four_generations` above. -/
+theorem lep_nnu_uniquely_three :
+    uniquelyThreeLightSpecies neutrino_generations_lep.value :=
+  lepNeutrinoCountDischarge.discharge
+
+/-- Read off concretely: no natural number other than 3 lies within half a
+    unit of the LEP value. -/
+example : ∀ n : ℕ, (n : ℚ) - 1/2 < neutrino_generations_lep.value →
+    neutrino_generations_lep.value < (n : ℚ) + 1/2 → n = 3 :=
+  lep_nnu_uniquely_three.2
+
+#check lepNeutrinoCountDischarge
+#check lep_nnu_uniquely_three
 
 end PhysProof

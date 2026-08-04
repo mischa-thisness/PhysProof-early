@@ -140,6 +140,7 @@ import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.ParticlePhysics.GUTTest
 import PhysProof.Validation.ParticleZooTest
+import PhysProof.Validation.EmpiricalDischarge
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -414,5 +415,107 @@ theorem z_mass_cross_file_kernel_lock :
 #check w_boson_mass_cdf
 #check cdf_w_mass_as_measurement_disjoint
 #check z_mass_cross_file_kernel_lock
+
+
+/-! ## Empirical discharge certificate (session-787 idiom)
+
+**IMPORT REQUIRED.** This file's import block (lines 139-142) does NOT yet
+carry `import PhysProof.Validation.EmpiricalDischarge`; add it. No cycle:
+`EmpiricalDischarge` imports only `TestablePrediction`, `Falsifiability`
+and `Util.AssertPureKernel`.
+
+The theory side is the Standard-Model electroweak-fit prediction
+`m_W = 80.357 ± 0.006 GeV`, the number this file already commits to in the
+`WBosonMassTest` instance docstring (line 227). It is fixed by `M_Z`, `G_F`,
+`α`, `m_t`, `m_H` — inputs entirely independent of any W-mass measurement.
+The window is that prediction widened to **3 σ_theory**: `[80.339, 80.375]`.
+-/
+
+/-- **Kernel lock: the CDF II literals used in the claim below are exactly
+    `w_boson_mass_cdf`'s own 1σ endpoints.** If that Measurement is ever
+    re-encoded, this breaks rather than drifting silently. -/
+example :
+    w_boson_mass_cdf.value - w_boson_mass_cdf.uncertainty = 804241/10000 ∧
+    w_boson_mass_cdf.value + w_boson_mass_cdf.uncertainty = 804429/10000 := by
+  unfold w_boson_mass_cdf; norm_num
+
+/-- **The W-mass claim, indexed by the measured value.** Two conjuncts, each
+    quantified over an entire *external* 1σ interval rather than over its
+    central value:
+
+    1. `q` lies more than 30 MeV below **every** value in the CDF II 2022
+       interval `[80.4241, 80.4429]` GeV — the 2022 anomaly is excluded, not
+       merely unconfirmed;
+    2. `q` lies within 50 MeV of **every** value in the SM electroweak-fit
+       interval `80.357 ± 0.006` GeV.
+
+    The quantifiers are the content: the conclusion survives replacing either
+    external number by any point of its own error bar. -/
+def wMassSMFitCompatibleExcludesCDF (q : ℚ) : Prop :=
+  (∀ m : ℚ, 804241/10000 ≤ m → m ≤ 804429/10000 → q + 3/100 < m) ∧
+  (∀ p : ℚ, 80351/1000 ≤ p → p ≤ 80363/1000 → -(5/100) ≤ q - p ∧ q - p ≤ 5/100)
+
+/-- **The certificate**, over CMS 2024 (arXiv:2412.13872): 80.3602 ± 0.0099 GeV.
+
+    * `derivation` — holds at every rational of `[80.339, 80.375]`, and both
+      conjuncts are ∀-statements, so `fun _ h _ => h` cannot typecheck here.
+    * `refutable` — the claim is **false at the CDF II central value**
+      80.4335 GeV. The best possible refuter: the certificate would not exist
+      had CDF been right.
+    * `notTheWindow` — 80.39 GeV satisfies the claim and lies outside the
+      window (3.0σ above CMS, 4.6σ below CDF): an ordinary alternative
+      outcome for a W-mass measurement, not a physical absurdity.
+    * `discriminating` — window width 0.036 GeV ≤ 2 × (2σ) = 0.0396 GeV. -/
+def cmsWMassDischarge : EmpiricalDischarge wMassSMFitCompatibleExcludesCDF where
+  lo := 80339/1000
+  hi := 80375/1000
+  derivation := by
+    intro q hlo hhi
+    unfold wMassSMFitCompatibleExcludesCDF
+    constructor
+    · intro m hm1 _
+      linarith
+    · intro p hp1 hp2
+      constructor
+      · linarith
+      · linarith
+  refutable := ⟨804335/10000, by
+    intro h
+    unfold wMassSMFitCompatibleExcludesCDF at h
+    have hc := h.1 (804335/10000) (by norm_num) (by norm_num)
+    norm_num at hc⟩
+  notTheWindow := ⟨8039/100, Or.inr (by norm_num), by
+    unfold wMassSMFitCompatibleExcludesCDF
+    constructor
+    · intro m hm1 _
+      linarith
+    · intro p hp1 hp2
+      constructor
+      · linarith
+      · linarith⟩
+  datum := w_boson_mass_cms
+  cited := by unfold w_boson_mass_cms; simp
+  resolved := by unfold w_boson_mass_cms; norm_num
+  evidence := by unfold Measurement.withinBandQ w_boson_mass_cms; norm_num
+  slackFactor := 2
+  discriminating := by unfold w_boson_mass_cms; norm_num
+
+/-- **The discharge.** Unconditional, hypothesis-free, axiom-free: the CMS 2024
+    W mass is SM-electroweak-fit compatible and sits strictly below the whole
+    CDF II interval. The DOI carries the empirical warrant; the kernel carries
+    the inference. The positive-direction dual of `cdf_anomaly_inconsistent`
+    and `cdf_w_mass_as_measurement_disjoint` above. -/
+theorem cms_w_mass_sm_compatible_not_cdf :
+    wMassSMFitCompatibleExcludesCDF w_boson_mass_cms.value :=
+  cmsWMassDischarge.discharge
+
+/-- Read off concretely: the CMS value clears every point of the CDF II
+    interval by more than 30 MeV. -/
+example : ∀ m : ℚ, 804241/10000 ≤ m → m ≤ 804429/10000 →
+    w_boson_mass_cms.value + 3/100 < m :=
+  cms_w_mass_sm_compatible_not_cdf.1
+
+#check cmsWMassDischarge
+#check cms_w_mass_sm_compatible_not_cdf
 
 end PhysProof
