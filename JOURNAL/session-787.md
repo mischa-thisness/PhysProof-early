@@ -158,9 +158,15 @@ After the headline anchors were clean, 88 `native_decide` sites remained, all in
 the ItFromBit subtree. Converting them turned out to be the session's second real
 finding, because the answer is neither "all of them" nor "none of them".
 
-**Converted to kernel `decide` / `decide +kernel`** (no axiom, verified by build):
-Brainfuck 10 (**1 s**), GapCorrectnessComputation 18 of 20 (**7 s**), GapDetector 2
-including `parse_unary`, Compiler 4, TuringComplete 4.
+**Final: 46 of 88 converted, 42 retained.** Converted (no axiom, build-verified):
+Brainfuck 10 (**1 s**), GapCorrectnessComputation 18 of 20 (**7 s**),
+GapCorrectness 8, GapDetector 2 including `parse_unary`, Compiler 4,
+TuringComplete 4. Full `lake build` clean in 623 s; `it_from_bit`,
+`physproof_isAwareRich`, `parse_unary` and `jun_is_landauer_compatible` all
+re-probed afterwards and all read exactly `[propext, Classical.choice,
+Quot.sound]`. Reverting the four heavy modules does **not** reintroduce axioms
+into `it_from_bit` — they were never in its closure, which I checked rather than
+inferred.
 
 **Retained as `native_decide`, each disclosed at its own site with the measured
 cost** rather than a justification:
@@ -190,6 +196,33 @@ top of it, and every repair dry-run on copies before touching the tree.
 
 The second correction, logged as `pexp-787-02`: a correction that names no
 threshold is the same failure mode as the claim it replaces. Heartbeat 514.
+
+## The sweep landed under another session's commit message
+
+Two sessions ran as 787 in this one working tree — this one on the trust base,
+the other on Layer-7 Stages 4 and 5. They share a git index. At 21:34 I staged
+the twelve files of the sweep; the other session committed in the same second,
+and `git commit` reported *"no changes added to commit"* because its commit,
+`16452da21`, had already taken all twelve.
+
+The content is safe and correct — the sweep is in the tree, the build is clean,
+the axiom probes pass. What is wrong is the **record**: `16452da21`'s message
+describes Stage 5's bundle-level lift and its negative result, and says nothing
+about 46 `native_decide` retirements, a restated `@[implemented_by]` disclosure,
+or 35 restored prose lines. It was pushed before I noticed, and rewriting a
+pushed commit belongs to Mischa, not to me. So the accounting lives here instead.
+
+**Files carried by `16452da21` that belong to this session's work:**
+`PhysProof/Foundations/ItFromBit/{Brainfuck, Compiler, GapCorrectness,
+GapCorrectnessComputation, GapCorrectnessFrames, GapCorrectnessStructureNative,
+GapCorrectnessStructureScanChecks, GapDetector, Interpreter, TuringComplete}.lean`,
+`PhysProof/Validation/LandauerTest.lean`, `.sorry-db`.
+
+I had announced the claim on the live feed an hour earlier — which files were
+mine, and that we shared the lake flock. That was necessary and not sufficient:
+announcing does not make `git add` atomic. The mitigation that would actually
+have worked is committing in smaller, faster batches, which I had already started
+doing for the build-independent half and should have done here too.
 
 ## Sorry status changes
 
