@@ -38,7 +38,7 @@ would have written.
 > theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across <!-- AUTO-STATE:session -->786<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->787<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -108,7 +108,7 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> <!-- AUTO-STATE:session -->786<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> <!-- AUTO-STATE:session -->787<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
 > library, a public dashboard, and seven published papers:
 > *The Participatory Proof* (AWARENESS), *The In-Verse
 > Elephant* (in reply to Curt Jaimungal), *Validation as Proof*
@@ -121,7 +121,7 @@ about it" framings.
 > have probably seen:
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->852<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->684 = 591 genuine + 20 specified + 73 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline -->,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->684 = 591 genuine + 21 specified + 72 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline

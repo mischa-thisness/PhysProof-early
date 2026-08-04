@@ -193,6 +193,39 @@ all**, not even the kernel three. `GapCorrectnessComputation.lean` now builds in
 The enabling option is `set_option maxRecDepth` — **trust-free**, unlike
 `native_decide` it adds no axiom.
 
+### Where the kernel actually stops (measured, s787)
+
+The old prose said "the kernel cannot run a Brainfuck interpreter." That is false
+at the scales this repository actually uses, but it is not false at *every* scale,
+and the boundary turns out to be sharp and cheap to state:
+
+| Goal shape | Kernel `decide` |
+|---|---|
+| Single BF run to ~1250 fuel | ~1 s, zero axioms |
+| 16-way case split at 60 fuel each | ~1 s |
+| Parse of the 102-instruction program (`bfParse`, WF-recursive) | needs `decide +kernel`, then ~1 s |
+| `Nat.choose`, `UInt8` arithmetic sweeps | instant |
+| **256 runs × 22000 fuel** ≈ 5.6 M steps (`bitmap_correct_{zero,nonzero}_tail`) | **~20 min, then dies at `whnf`** (500000 heartbeats) |
+| **15 872 runs × 600 fuel** ≈ 9.5 M steps (`scanIterFrameCheck`, ×5 theorems) | **~33 min, then dies at `whnf`** |
+
+So of the 88 remaining sites, the large majority convert for free and **seven do
+not** — the two bitmap sweeps and the five frame checks. Those seven keep
+`native_decide`, disclosed at the site with the measurement above rather than
+with a guess. Nothing headline depends on any of them: they serve the *bitmap*
+detector, while `it_from_bit` runs on the *unary* one and its closure is the
+standard three.
+
+The threshold sits between roughly **10³ and 10⁶ total interpreter steps**. Both
+sides of it were previously covered by one sentence.
+
+The practical lesson is that the cost was never "the kernel is slow at BF." Two
+sites carried the entire 20-minute build; with them reverted the same module
+compiles in **7 seconds**. A blanket justification covering all 24 sites in that
+file hid a spread of more than three orders of magnitude between the cheapest
+thing it excused and the dearest. That is the characteristic damage a slogan
+does — not only asserting something false, but making a spread invisible by
+covering it evenly.
+
 > **The pattern worth carrying forward.** All four claims were *stated reasons*
 > that had never been executed. A justification written once at the moment of
 > difficulty hardens into a fact that every later reader inherits instead of

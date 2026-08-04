@@ -792,6 +792,30 @@
       "status": "approved",
       "resolved_at": "2026-08-02T15:51:45Z",
       "resolution_note": "Approved by Mischa 2026-08-02 (session 785) via plan approval. Target v4.32.2 staged through v4.31.0; execute in s785 before Stage 2 continues, so Stage 2's write-time Trivialization recon reads the version we will actually build on."
+    },
+    {
+      "id": "prop-2026-08-03-001",
+      "created_at": "2026-08-03T20:39:53Z",
+      "expires_at": "2026-09-02T20:39:53Z",
+      "session": 787,
+      "level": 2,
+      "title": "sorry-db-guard: advised fix silently erases all 26 permanent-by-design tags",
+      "rationale": "The pre-commit sorry-db-guard rebuilds .sorry-db with sorry-scan.sh and, on drift, advises 'git add .sorry-db && git commit --amend --no-edit'. But sorry-scan.sh does not write proof_kind \u2014 classify-proof-kind.py does \u2014 so the rebuilt DB has 0 proof_kind:permanent entries where the committed one has 26. Following the guard's own advice therefore erases the tag protecting every permanent-by-design admission (HonestGaps, ChiangTest, aware-sun, compression-intelligence, language-of-thought), which AUTONOMY.md invariant 2 exists to preserve. The same rebuild also drops meta.vacuous_count, which end-session.sh reads with a -1 fallback, so a subsequent 'make end' compares AFTER=0 against BEFORE=-1 and prints a spurious VACUOUS REGRESSION. Reproduced in s787 while committing two native_decide retirements. Proposed fix: have the guard run classify-proof-kind.py after sorry-scan.sh before comparing hashes, and preserve the meta block across rebuilds; and change the advised remediation text from a bare 'git add' to the scan+classify sequence. Workaround used this session: run classify-proof-kind.py and restore meta.vacuous_count from detect-vacuous.py --json by hand.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-04-001",
+      "created_at": "2026-08-04T00:07:39Z",
+      "expires_at": "2026-09-03T00:07:39Z",
+      "session": 787,
+      "level": 2,
+      "title": "axiom-stratification.py invents a phantom axiom named 'contagion.' from a string literal in Linter.lean",
+      "rationale": "The stratification scanner's AXIOM_LINE_RE matches a continuation line of a multi-line STRING LITERAL inside checkSorryInDef in PhysProof/Linter.lean \u2014 the text of a linter diagnostic that reads '... axiom contagion. Downstream code inheriting this value gets an ...'. The result is a phantom entry named 'contagion.' in .axiom-stratification.json, counted in the headline 163 and defaulted to level 4 (Physics Extended), i.e. reported as an unsettled physics conjecture. Found during the s787 triage of the 18 unclassified axioms; it is the only one of the 18 that is not an axiom at all. Fix is ~15-30 Python LOC: give the axiom regex string-literal awareness (or reuse the comment/string stripper that scripts/detect-kernel-trust-extension.py already implements and documents as the s439 detector-hygiene rule). Deliberately not fixed inline this session because it touches honest-count tooling; documented in docs/AXIOM-LEDGER.md section 2 instead. Effect when fixed: headline axiom count 163 -> 162, and one phantom leaves the level-4 bucket.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

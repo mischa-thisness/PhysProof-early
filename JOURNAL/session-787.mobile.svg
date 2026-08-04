@@ -1,0 +1,98 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 787, portrait. Four stated reasons from the PhysProof source, each struck through in red with its refutation in green below it. Then the axiom closure of it_from_bit collapsing from twenty-six bars, twenty-three red and three green, down to three green bars. Footer: nineteen of nineteen headline anchors carry zero compiler trust.">
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 22px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .claim{font:400 13px ui-monospace,SFMono-Regular,monospace;fill:#8b949e}
+      .fix{font:600 13px ui-monospace,SFMono-Regular,monospace;fill:#3fb950}
+      .num{font:700 34px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .lbl{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .strike{stroke:#f85149;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="820"/>
+
+  <text class="ttl" x="26" y="46">The reason</text>
+  <text class="ttl" x="26" y="74">nobody ran</text>
+  <text class="sub" x="26" y="98">session 787 · four stated reasons</text>
+  <text class="sub" x="26" y="116">all four false on execution</text>
+
+  <g transform="translate(26,152)">
+    <g>
+      <text class="claim" x="0" y="12">"bfParse is WF-recursive, so</text>
+      <text class="claim" x="0" y="30">the kernel cannot reduce it"</text>
+      <line class="strike" x1="0" y1="8" x2="272" y2="8"/>
+      <line class="strike" x1="0" y1="26" x2="248" y2="26"/>
+      <text class="fix" x="0" y="52">→ decide +kernel · 7 sites · ~1s</text>
+    </g>
+    <g transform="translate(0,86)">
+      <text class="claim" x="0" y="12">BF at 1200 fuel is past</text>
+      <text class="claim" x="0" y="30">kernel reach</text>
+      <line class="strike" x1="0" y1="8" x2="228" y2="8"/>
+      <line class="strike" x1="0" y1="26" x2="112" y2="26"/>
+      <text class="fix" x="0" y="52">→ fuel is a BOUND, not a count</text>
+    </g>
+    <g transform="translate(0,172)">
+      <text class="claim" x="0" y="12">Gribov "for any topology τ</text>
+      <text class="claim" x="0" y="30">(representing Sobolev)"</text>
+      <line class="strike" x1="0" y1="8" x2="252" y2="8"/>
+      <line class="strike" x1="0" y1="26" x2="216" y2="26"/>
+      <text class="fix" x="0" y="52">→ FALSE. τ discrete ⊢ False</text>
+      <text class="fix" x="0" y="70">   live 548 sessions</text>
+    </g>
+    <g transform="translate(0,276)">
+      <text class="claim" x="0" y="12">Nat.choose 5 2 = 10 needs</text>
+      <text class="claim" x="0" y="30">native_decide</text>
+      <line class="strike" x1="0" y1="8" x2="256" y2="8"/>
+      <line class="strike" x1="0" y1="26" x2="128" y2="26"/>
+      <text class="fix" x="0" y="52">→ decide · rfl · zero axioms</text>
+    </g>
+  </g>
+
+  <line x1="26" y1="518" x2="434" y2="518" stroke="#21262d" stroke-width="1"/>
+
+  <g transform="translate(26,548)">
+    <text class="lbl" x="0" y="0">#print axioms it_from_bit</text>
+    <g transform="translate(0,16)">
+      <g fill="#f85149">
+        <rect x="0"   y="0" width="6" height="34" rx="1"/><rect x="9"   y="0" width="6" height="34" rx="1"/>
+        <rect x="18"  y="0" width="6" height="34" rx="1"/><rect x="27"  y="0" width="6" height="34" rx="1"/>
+        <rect x="36"  y="0" width="6" height="34" rx="1"/><rect x="45"  y="0" width="6" height="34" rx="1"/>
+        <rect x="54"  y="0" width="6" height="34" rx="1"/><rect x="63"  y="0" width="6" height="34" rx="1"/>
+        <rect x="72"  y="0" width="6" height="34" rx="1"/><rect x="81"  y="0" width="6" height="34" rx="1"/>
+        <rect x="90"  y="0" width="6" height="34" rx="1"/><rect x="99"  y="0" width="6" height="34" rx="1"/>
+        <rect x="108" y="0" width="6" height="34" rx="1"/><rect x="117" y="0" width="6" height="34" rx="1"/>
+        <rect x="126" y="0" width="6" height="34" rx="1"/><rect x="135" y="0" width="6" height="34" rx="1"/>
+        <rect x="144" y="0" width="6" height="34" rx="1"/><rect x="153" y="0" width="6" height="34" rx="1"/>
+        <rect x="162" y="0" width="6" height="34" rx="1"/><rect x="171" y="0" width="6" height="34" rx="1"/>
+        <rect x="180" y="0" width="6" height="34" rx="1"/><rect x="189" y="0" width="6" height="34" rx="1"/>
+        <rect x="198" y="0" width="6" height="34" rx="1"/>
+      </g>
+      <g fill="#3fb950">
+        <rect x="207" y="0" width="6" height="34" rx="1"/><rect x="216" y="0" width="6" height="34" rx="1"/>
+        <rect x="225" y="0" width="6" height="34" rx="1"/>
+      </g>
+    </g>
+    <text class="lbl" x="0" y="70">26 = 3 kernel + 23 generated</text>
+    <text class="lbl" x="0" y="88">the docstring said "kernel-checked"</text>
+    <text class="lbl" x="0" y="106">the whole time</text>
+
+    <path d="M108 122 l0 22 m-5 -6 l5 6 l5 -6" stroke="#7d8590" stroke-width="1.6" fill="none"/>
+
+    <g transform="translate(0,156)">
+      <g fill="#3fb950">
+        <rect x="0" y="0" width="6" height="34" rx="1"/><rect x="9" y="0" width="6" height="34" rx="1"/>
+        <rect x="18" y="0" width="6" height="34" rx="1"/>
+      </g>
+      <text class="num" x="36" y="30">3</text>
+      <text class="lbl" x="0" y="56">propext · Classical.choice · Quot.sound</text>
+      <text class="lbl" x="0" y="74">now true — and assert_pure_kernel</text>
+      <text class="lbl" x="0" y="92">keeps it true</text>
+    </g>
+  </g>
+
+  <text class="sub" x="26" y="790">19/19 anchors · 0 compiler-trusted</text>
+  <text class="sub" x="26" y="808">50 guards · 1 false axiom repaired</text>
+</svg>
