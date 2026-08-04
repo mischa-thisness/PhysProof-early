@@ -576,7 +576,29 @@ Surfaced by an adversarial docstring-audit agent. **I rebuilt the derivation
 independently before acting** — different bundle for the uniqueness half, after the
 product route hit the `Prod.mulAction` diamond — and confirmed the axiom closure myself.
 
-**Containment applied (option 1, `prop-2026-08-04-006`, Mischa approved):**
+**THE CONTAINMENT FAILED — corrected in place.** An adversarial re-attack broke the
+*patched* pair (`Attack.boom : False`, zero sorries, closure containing both axioms,
+verified by me against the patched tree). The second route needs no degenerate group at
+all: horizontality **does not see the bundle**
+(`horizontality_bundle_independent`) — it reduces to `pathVelocity_coords σ t = 0`, which
+mentions only the path and the total space. So take existence at a well-behaved bundle to
+get a horizontal lift of a *non-constant* path, transfer horizontality for free, then
+apply uniqueness at a bundle on the **same total space whose base is a single point**,
+where "covers γ" is vacuous and uniqueness collapses every horizontal path to a constant
+(`horizontal_collapses_to_const_of_subsingleton_base`). Both structure groups in the
+derivation are `Nontrivial`.
+
+**So option (1) is the wrong SHAPE of fix, not merely too weak.** The biting degeneracy is
+on the **base**, not the group, and it is reachable from any total space. No hypothesis on
+`G` — on either axiom — can close it. The `[Nontrivial G]` now on the existence axiom buys
+nothing and costs the trivial-structure-group case, for which the classical theorem is
+true; whether to revert is filed (`prop-2026-08-04-007`), not taken.
+
+**I reported this containment as working before the re-attack returned. That was wrong,
+and the correction is the reason the re-attack was run at all.**
+
+**Containment as applied (option 1, `prop-2026-08-04-006`, Mischa approved) — retained but
+ineffective:**
 `[Nontrivial G]` added to `horizontalLift_ode_existence` and propagated to nine
 consumers (`horizontalLift_exists`, `parallelTransport`, `parallelTransport_fiber`,
 `parallelTransport_same_fiber`, `holonomy`, `holonomy_spec`, `holonomyGroup`,
@@ -589,9 +611,10 @@ projection that made "covers γ" pin the lift is available *only* for a trivial 
 group. `proj_not_injective_of_nontrivial` is the contrapositive the patch leans on. The
 old derivation now fails at `failed to synthesize Nontrivial PUnit` — verified.
 
-**THIS IS CONTAINMENT, NOT A CONSISTENCY PROOF.** Nobody has shown the patched pair is
-consistent; the known route is closed and the closed route is provably the trivial-group
-case. Two honest costs: the patch excludes trivial-structure-group bundles, for which the
+**AND IT DID NOT HOLD.** The known route was closed; a second one was found immediately.
+The closed route is provably the trivial-group case, which is what made the patch look
+principled — but the *class* of routes is far larger, because horizontality is
+bundle-blind. Two honest costs: the patch excludes trivial-structure-group bundles, for which the
 classical theorem *is* true — so the axiom is now weaker than the mathematics it stands
 for; and the uniqueness axiom was **not** patched. The `mfderivWithin` restatement
 (option 2) is the only route that removes the cause, because it replaces a horizontality

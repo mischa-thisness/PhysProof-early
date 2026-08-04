@@ -404,22 +404,35 @@ theorem uniqueness_axiom_refutes_zero_witness
 
 /-! ### S5e. THE INCONSISTENCY, AND THE CONTAINMENT APPLIED IN s787
 
-**Status: the defect below was real and is now contained.** `prop-2026-08-04-006` was
-approved at option (1): `[Nontrivial G]` was added to `horizontalLift_ode_existence`
-(and propagated to `horizontalLift_exists`, `parallelTransport`, `holonomy` and their
-siblings). The derivation recorded here no longer elaborates — it now fails at
-`failed to synthesize Nontrivial PUnit`, which is precisely the step the patch targets.
+**Status: the defect below is REAL and is NOT contained. The s787 patch FAILED.**
 
-**Read the next sentence carefully. This is containment, not a consistency proof.**
-Nobody has shown the patched pair is consistent. What is shown is that the *known*
-route is closed, and `degenerate_iff_subsingleton_group` below proves that route was
-exactly the trivial-structure-group case. The `mfderivWithin` restatement (option 2)
-remains the standing target, and it is the only route that removes the underlying cause
-— a horizontality condition that talks about `Classical.choose` rather than a derivative.
+`prop-2026-08-04-006` was approved at option (1) and `[Nontrivial G]` was added to
+`horizontalLift_ode_existence`. That closes the *original* derivation (which used
+`G := PUnit`) — but an adversarial re-attack broke the patched pair by a second route,
+and the second route shows **no bundle-side hypothesis can work at all**:
 
-The theorems in this section are kept, unchanged and still true, because they are what
-makes the containment checkable: they say precisely what would go wrong if the
-hypothesis were ever dropped.
+* `horizontality_bundle_independent` (below) — horizontality depends only on the path and
+  the total space, never on the bundle. So a path certified horizontal by one bundle is
+  horizontal for *every* bundle structure on the same total space.
+* `horizontal_collapses_to_const_of_subsingleton_base` (below) — uniqueness over a
+  **single-point base** says every horizontal path is constant, and no hypothesis on `G`
+  touches that.
+
+Combine them: take existence at a well-behaved bundle (nontrivial group, nontrivial base)
+to get a horizontal lift of a *non-constant* path; transfer horizontality for free; apply
+uniqueness at a point-based bundle on the same total space; conclude the path is constant.
+Contradiction. Both structure groups involved are `Nontrivial`, so **strengthening the
+group hypothesis on either axiom cannot help** — the biting degeneracy is on the **base**,
+and it is reachable from any total space whatever.
+
+**Therefore option (1) is not merely insufficient, it is the wrong shape of fix**, and the
+`[Nontrivial G]` hypothesis currently on the existence axiom buys nothing while excluding
+trivial-structure-group bundles for which the classical theorem is true. Whether to revert
+it is a decision, not a cleanup; filed rather than taken.
+
+The only route that removes the cause is option (2), the `mfderivWithin` restatement:
+the defect exists because horizontality is a claim about `Classical.choose` instead of
+about a derivative, which is exactly what makes it blind to the bundle.
 
 ---
 
@@ -503,6 +516,55 @@ theorem existence_property_forces_zero {P : Type} [TopologicalSpace P]
   have h := (horizontality_iff_velocity_zero ω σ t).mp (hhor t)
   rwa [hσ] at h
 
+/-- **HORIZONTALITY DOES NOT SEE THE BUNDLE.** Two connection forms on *any* two
+    principal-bundle structures that merely share a total space `P` agree, pointwise,
+    about which paths are horizontal — because by `horizontality_iff_velocity_zero` each
+    side reduces to the same bundle-free statement `pathVelocity_coords σ t = 0`.
+
+    **This is why no hypothesis on the bundle can repair the inconsistency.** The two
+    axioms need not be instantiated at the same bundle. One may take existence at a
+    well-behaved bundle (nontrivial group, nontrivial base) to obtain a horizontal path,
+    transfer horizontality across this lemma for free, and then apply uniqueness at a
+    *degenerate* bundle on the same total space — one whose base is a single point, where
+    "covers γ" is vacuous and uniqueness collapses every horizontal path to a constant.
+
+    That is exactly how the s787 `[Nontrivial G]` containment was defeated. The
+    degeneracy that bites is on the **base**, not on the group, and it is reachable from
+    any total space whatever. -/
+theorem horizontality_bundle_independent
+    {G₁ : Type*} [Group G₁] [TopologicalSpace G₁] [IsTopologicalGroup G₁]
+    {G₂ : Type*} [Group G₂] [TopologicalSpace G₂] [IsTopologicalGroup G₂]
+    {P : Type*} [TopologicalSpace P] [MulAction G₁ P] [MulAction G₂ P]
+    {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂]
+    {PB₁ : PrincipalBundle G₁ P M₁} {PB₂ : PrincipalBundle G₂ P M₂}
+    (ω₁ : ConnectionForm G₁ P M₁ PB₁) (ω₂ : ConnectionForm G₂ P M₂ PB₂)
+    (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) :
+    ω₁.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G₁
+      ↔ ω₂.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G₂ :=
+  (horizontality_iff_velocity_zero ω₁ σ t).trans
+    (horizontality_iff_velocity_zero ω₂ σ t).symm
+
+/-- **Uniqueness over a single-point base collapses horizontal to constant.** When the
+    base is a subsingleton the `covers` hypotheses of the uniqueness property are free, so
+    the property says outright that any horizontal path starting at `p₀` *is* the constant
+    path at `p₀`. No hypothesis on the structure group prevents this — the group may be as
+    nontrivial as you like. -/
+theorem horizontal_collapses_to_const_of_subsingleton_base
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    [Subsingleton M] {PB : PrincipalBundle G P M} (ω : ConnectionForm G P M PB)
+    {x : M} (huniq : HorizontalLiftOdeUniquenessProperty ω (fun _ => x))
+    (σ : Set.Icc (0 : ℝ) 1 → P)
+    (hhor : ∀ t, ω.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G)
+    (t : Set.Icc (0 : ℝ) 1) :
+    σ t = σ ⟨0, by norm_num⟩ := by
+  have hconstlift : ∀ u, ω.form.apply ((fun _ => σ ⟨0, by norm_num⟩) u)
+      (pathVelocity (fun _ => σ ⟨0, by norm_num⟩) u) = LieAlgebraOf.zero G :=
+    fun u => horizontal_of_const_path ω _ u
+  exact huniq σ (fun _ => σ ⟨0, by norm_num⟩) rfl
+    (fun _ => Subsingleton.elim _ _) (fun _ => Subsingleton.elim _ _)
+    hhor hconstlift t
+
 /-- **THE PAIR IS UNSATISFIABLE.** Both axioms' statements, over a common total space
     `P`, yield `False`: existence (at an identity bundle) forces the opaque velocity to
     vanish everywhere, uniqueness (at any bundle with a genuinely moved point) forbids it.
@@ -536,6 +598,8 @@ assert_no_sorry uniqueness_property_refutes_zero_witness
 assert_no_sorry uniqueness_axiom_refutes_zero_witness
 assert_no_sorry existence_property_forces_zero
 assert_no_sorry ode_axiom_pair_unsatisfiable
+assert_no_sorry horizontality_bundle_independent
+assert_no_sorry horizontal_collapses_to_const_of_subsingleton_base
 assert_no_sorry subsingleton_group_of_proj_injective
 assert_no_sorry proj_not_injective_of_nontrivial
 
@@ -569,6 +633,8 @@ assert_pure_kernel horizontal_of_const_path
 assert_pure_kernel existence_property_forces_zero
 assert_pure_kernel uniqueness_property_refutes_zero_witness
 assert_pure_kernel ode_axiom_pair_unsatisfiable
+assert_pure_kernel horizontality_bundle_independent
+assert_pure_kernel horizontal_collapses_to_const_of_subsingleton_base
 assert_pure_kernel subsingleton_group_of_proj_injective
 assert_pure_kernel proj_not_injective_of_nontrivial
 assert_pure_kernel CrossChartWitness.exists_bundle_horizontalLift_twoPatch
