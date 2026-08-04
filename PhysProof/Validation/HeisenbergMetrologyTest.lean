@@ -274,6 +274,7 @@ PAPER: Bollinger, Itano, Wineland, Heinzen, "Optimal frequency measurements with
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.EmpiricalDischarge
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -779,5 +780,120 @@ theorem nagata_visibility_exact_threshold_matches_derived :
     simp only [nagata_four_photon_visibility]; push_cast; norm_num
 
 #check nagata_visibility_exact_threshold_matches_derived
+
+
+/-! ## Empirical discharge certificate (Nagata 2007 four-photon visibility)
+
+The metrology counterpart of `junLandauerDischarge` (LandauerTest.lean). Every
+other theorem in this file runs the negative / consistency direction; this one
+runs `EmpiricalDischarge`'s positive direction: an unconditional,
+hypothesis-free, axiom-free physical claim about a cited measurement.
+
+**Theory window `[71/100, 1]`, fixed with the datum out of scope.**
+
+* Lower edge — the sub-SQL visibility threshold at `N = 4` is `V > 1/√2`
+  (Nagata et al. 2007; the same scheme-specific criterion this file already
+  pins in `nagata_visibility_exact_threshold_matches_derived`). `1/√2 =
+  0.70710678…` is IRRATIONAL, so the rational edge is its two-digit
+  *over*-approximation `71/100`: `lo ≤ q` then really does deliver
+  `1/√2 < q`, and the enclosure has to be PROVED
+  (`inv_sqrt_two_lt_rat`), never asserted.
+* Upper edge — `1`, the visibility ceiling of any interferometer.
+
+**Honest scope, inherited verbatim from
+`nagata_visibility_exact_threshold_matches_derived`:** the `1/√2`
+threshold formula is Nagata 2007's CITED, scheme-specific premise (realistic
+visibility losses included) — the naive criterion `V > 1/√N` would give
+`1/2` at `N = 4`. This certificate does not derive that threshold, nor the GLM
+Heisenberg inequality. What the kernel supplies is the `√2` enclosure and
+the interval arithmetic.
+
+**Honest scope of the upper conjunct:** `q ≤ 1` IS the window's upper edge,
+so only the lower conjunct is non-degenerate. `notTheWindow` is therefore
+witnessed BELOW `lo`, at `V = 0.708` — a slightly worse but entirely realizable
+four-photon source that still clears `1/√2`.
+-/
+
+/-- **Rational enclosure of `1/√2` from above.** For any rational `r` with
+    `141421 * r > 100000`, `1/√2 < r`. Proved from the six-digit bracket
+    `1.41421 ≤ √2` — the same bracket
+    `nagata_visibility_exact_threshold_matches_derived` uses. The hypothesis is
+    decidable rational arithmetic, so call sites close it with
+    `norm_num` / `linarith`. -/
+theorem inv_sqrt_two_lt_rat {r : ℚ} (h : (100000 : ℚ) < 141421 * r) :
+    1 / Real.sqrt 2 < (r : ℝ) := by
+  have hs : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h_lo : (141421 / 100000 : ℝ) ≤ Real.sqrt 2 :=
+    Real.le_sqrt_of_sq_le (by norm_num)
+  have hr : (100000 : ℝ) < 141421 * (r : ℝ) := by exact_mod_cast h
+  have hrpos : (0 : ℝ) < (r : ℝ) := by linarith
+  have hstep : (r : ℝ) * (141421 / 100000) ≤ (r : ℝ) * Real.sqrt 2 :=
+    mul_le_mul_of_nonneg_left h_lo (le_of_lt hrpos)
+  rw [div_lt_iff₀ hs]
+  linarith
+
+/-- `1/2 ≤ 1/√2`: the naive `1/√N` criterion at `N = 4` does NOT
+    clear the scheme threshold. Proved from `√2 ≤ 1.41422 < 2`. -/
+theorem half_le_inv_sqrt_two : (1 : ℝ) / 2 ≤ 1 / Real.sqrt 2 := by
+  have hs : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h_hi : Real.sqrt 2 ≤ (141422 / 100000 : ℝ) :=
+    le_of_lt ((Real.sqrt_lt' (by norm_num)).mpr (by norm_num))
+  exact one_div_le_one_div_of_le hs (by linarith)
+
+/-- **Sub-SQL certification at `N = 4`.** The fringe visibility strictly exceeds
+    the `1/√2` threshold (so the four-photon NOON interferometer beats the
+    standard quantum limit) and does not exceed the interferometric ceiling `1`. -/
+def beatsSubSQLThresholdN4 (q : ℚ) : Prop :=
+  1 / Real.sqrt 2 < (q : ℝ) ∧ (q : ℝ) ≤ 1
+
+/-- **The certificate**, over Nagata et al. 2007 (Science 316, 726):
+    `V = 0.82 ± 0.06`. `slackFactor 5/2`; the tight requirement is
+    `29/12 ≈ 2.417`. -/
+def nagataSubSQLDischarge : EmpiricalDischarge beatsSubSQLThresholdN4 where
+  lo := 71 / 100
+  hi := 1
+  derivation := by
+    intro q hlo hhi
+    unfold beatsSubSQLThresholdN4
+    refine ⟨inv_sqrt_two_lt_rat (by linarith), ?_⟩
+    exact_mod_cast hhi
+  refutable := ⟨1 / 2, by
+    unfold beatsSubSQLThresholdN4
+    rintro ⟨h, -⟩
+    have hcast : ((1 / 2 : ℚ) : ℝ) = 1 / 2 := by norm_num
+    rw [hcast] at h
+    linarith [half_le_inv_sqrt_two]⟩
+  notTheWindow := ⟨177 / 250, Or.inl (by norm_num), by
+    unfold beatsSubSQLThresholdN4
+    refine ⟨inv_sqrt_two_lt_rat (by norm_num), ?_⟩
+    push_cast
+    norm_num⟩
+  datum := nagata_four_photon_visibility
+  cited := by unfold nagata_four_photon_visibility; simp
+  resolved := by unfold nagata_four_photon_visibility; norm_num
+  evidence := by
+    unfold Measurement.withinBandQ nagata_four_photon_visibility; norm_num
+  slackFactor := 5 / 2
+  discriminating := by unfold nagata_four_photon_visibility; norm_num
+
+/-- **The discharge.** Unconditional, hypothesis-free, axiom-free: the Nagata
+    2007 four-photon visibility beats the `1/√2` sub-SQL threshold and
+    respects the interferometric ceiling. The DOI carries the empirical
+    warrant; the kernel carries the inference (including the `√2`
+    enclosure). Contrast `nagata_visibility_exact_threshold_matches_derived`
+    above, which states CONSISTENCY of the same datum with `[1/√2, 1]`. -/
+theorem nagata_beats_subSQL_threshold :
+    beatsSubSQLThresholdN4 nagata_four_photon_visibility.value :=
+  nagataSubSQLDischarge.discharge
+
+/-- Read off concretely: the Nagata central visibility strictly exceeds
+    `1/√2`. -/
+example : 1 / Real.sqrt 2 < (nagata_four_photon_visibility.value : ℝ) :=
+  nagata_beats_subSQL_threshold.1
+
+#check inv_sqrt_two_lt_rat
+#check half_le_inv_sqrt_two
+#check nagataSubSQLDischarge
+#check nagata_beats_subSQL_threshold
 
 end PhysProof
