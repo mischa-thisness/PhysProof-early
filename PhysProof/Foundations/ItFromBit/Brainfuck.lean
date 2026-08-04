@@ -84,6 +84,32 @@ breaks: The loop shows only the proven print-then-parse direction; it omits the 
 
 import Mathlib.Util.AssertNoSorry
 
+/- TRUST BASE — session 787
+The prose in this file below describes the pre-s787 state, when these proofs were
+discharged by `native_decide` (the COMPILED evaluator, which adds one generated
+axiom per use). That history is left exactly as written, because it is true
+history and rewriting it would be the same defect this pass exists to fix.
+
+Current state: All 10 sites in this file are now closed by kernel `decide` /
+`decide +kernel`, which adds no axiom.
+
+The old blanket justification — "the kernel cannot run a Brainfuck interpreter
+over thousands of fuel steps" — was measured in s787 and is false below roughly
+10^3 interpreter steps and true above roughly 10^6. It covered both sides with
+one sentence, and in `GapCorrectnessComputation.lean` two sites out of twenty
+carried a twenty-minute build that fell to seven seconds once they were
+reverted. The underlying error was reading *fuel* as a step count; fuel is an
+upper bound and these programs halt well before exhausting it.
+
+`set_option maxRecDepth` (raised where needed) is TRUST-FREE: unlike
+`native_decide` it adds no axiom. See docs/AXIOM-LEDGER.md section 3.
+-/
+
+
+-- s787: kernel `decide` needs more than the default 512 frames. This option is
+-- TRUST-FREE: unlike the `native_decide` it replaces, it adds no axiom.
+set_option maxRecDepth 100000
+
 /- REFERENCES
 PAPER: Mueller 1993
   url: https://esolangs.org/wiki/Brainfuck
@@ -463,49 +489,49 @@ private theorem plv_prepend :
     plv ((bfInstrListToString prog).toList ++ suffix) =
     (plv suffix).map fun ⟨is, r⟩ => (prog ++ is, r)
   | [], suffix => by
-    have : (bfInstrListToString []).toList = [] := by native_decide
+    have : (bfInstrListToString []).toList = [] := by decide +kernel
     rw [this, List.nil_append]
     cases plv suffix with | none => rfl | some v => simp [Option.map]
   | .moveRight :: is, suffix => by
     simp only [bfInstrListToString, String.toList_append,
-      show BFInstruction.moveRight.toStr.toList = ['>'] from by native_decide,
+      show BFInstruction.moveRight.toStr.toList = ['>'] from by decide +kernel,
       List.cons_append, List.nil_append]
     rw [plv_char '>' .moveRight _ (fun r => by simp [parseLoop]),
         plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
   | .moveLeft :: is, suffix => by
     simp only [bfInstrListToString, String.toList_append,
-      show BFInstruction.moveLeft.toStr.toList = ['<'] from by native_decide,
+      show BFInstruction.moveLeft.toStr.toList = ['<'] from by decide +kernel,
       List.cons_append, List.nil_append]
     rw [plv_char '<' .moveLeft _ (fun r => by simp [parseLoop]),
         plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
   | .increment :: is, suffix => by
     simp only [bfInstrListToString, String.toList_append,
-      show BFInstruction.increment.toStr.toList = ['+'] from by native_decide,
+      show BFInstruction.increment.toStr.toList = ['+'] from by decide +kernel,
       List.cons_append, List.nil_append]
     rw [plv_char '+' .increment _ (fun r => by simp [parseLoop]),
         plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
   | .decrement :: is, suffix => by
     simp only [bfInstrListToString, String.toList_append,
-      show BFInstruction.decrement.toStr.toList = ['-'] from by native_decide,
+      show BFInstruction.decrement.toStr.toList = ['-'] from by decide +kernel,
       List.cons_append, List.nil_append]
     rw [plv_char '-' .decrement _ (fun r => by simp [parseLoop]),
         plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
   | .output :: is, suffix => by
     simp only [bfInstrListToString, String.toList_append,
-      show BFInstruction.output.toStr.toList = ['.'] from by native_decide,
+      show BFInstruction.output.toStr.toList = ['.'] from by decide +kernel,
       List.cons_append, List.nil_append]
     rw [plv_char '.' .output _ (fun r => by simp [parseLoop]),
         plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
   | .input :: is, suffix => by
     simp only [bfInstrListToString, String.toList_append,
-      show BFInstruction.input.toStr.toList = [','] from by native_decide,
+      show BFInstruction.input.toStr.toList = [','] from by decide +kernel,
       List.cons_append, List.nil_append]
     rw [plv_char ',' .input _ (fun r => by simp [parseLoop]),
         plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
   | .loop body :: is, suffix => by
     simp only [bfInstrListToString, BFInstruction.toStr, String.toList_append,
-      show "[".toList = ['['] from by native_decide,
-      show "]".toList = [']'] from by native_decide,
+      show "[".toList = ['['] from by decide +kernel,
+      show "]".toList = [']'] from by decide +kernel,
       List.cons_append, List.nil_append, List.append_assoc]
     rw [plv_open, plv_prepend body, plv_close]
     simp only [Option.map, Option.bind, List.append_nil]
@@ -521,7 +547,7 @@ theorem parse_instrListToString (prog : List BFInstruction) :
   simp only [bfParse, instrListToString]
   have key := plv_prepend prog []
   simp only [List.append_nil] at key
-  have h0 : plv [] = some ([], []) := by native_decide
+  have h0 : plv [] = some ([], []) := by decide +kernel
   rw [h0] at key; simp only [Option.map, List.append_nil] at key
   simp only [plv, Option.map] at key
   split at key <;> simp_all [List.isEmpty]

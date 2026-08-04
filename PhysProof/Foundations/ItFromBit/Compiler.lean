@@ -92,6 +92,32 @@ PAPER: Minsky, "Computation: Finite and Infinite Machines" (1967)
 
 import PhysProof.Foundations.ItFromBit.RegisterMachine
 
+/- TRUST BASE — session 787
+The prose in this file below describes the pre-s787 state, when these proofs were
+discharged by `native_decide` (the COMPILED evaluator, which adds one generated
+axiom per use). That history is left exactly as written, because it is true
+history and rewriting it would be the same defect this pass exists to fix.
+
+Current state: All 4 sites in this file are now closed by kernel `decide` /
+`decide +kernel`, which adds no axiom.
+
+The old blanket justification — "the kernel cannot run a Brainfuck interpreter
+over thousands of fuel steps" — was measured in s787 and is false below roughly
+10^3 interpreter steps and true above roughly 10^6. It covered both sides with
+one sentence, and in `GapCorrectnessComputation.lean` two sites out of twenty
+carried a twenty-minute build that fell to seven seconds once they were
+reverted. The underlying error was reading *fuel* as a step count; fuel is an
+upper bound and these programs halt well before exhausting it.
+
+`set_option maxRecDepth` (raised where needed) is TRUST-FREE: unlike
+`native_decide` it adds no axiom. See docs/AXIOM-LEDGER.md section 3.
+-/
+
+
+-- s787: kernel `decide` needs more than the default 512 frames. This option is
+-- TRUST-FREE: unlike the `native_decide` it replaces, it adds no axiom.
+set_option maxRecDepth 100000
+
 set_option autoImplicit false
 
 namespace PhysProof
@@ -386,14 +412,14 @@ private def trivialRM : RegisterMachine :=
   { instructions := [.halt], numRegisters := 0 }
 
 /-- The trivial RM compiles to a non-empty BF program. -/
-example : (compile trivialRM).length > 0 := by native_decide
+example : (compile trivialRM).length > 0 := by decide +kernel
 
 /-- A simple RM: increment R0 then halt. -/
 private def incThenHalt : RegisterMachine :=
   { instructions := [.inc 0, .halt], numRegisters := 1 }
 
 /-- The inc-then-halt RM compiles to a non-empty BF program. -/
-example : (compile incThenHalt).length > 0 := by native_decide
+example : (compile incThenHalt).length > 0 := by decide +kernel
 
 /-! ## 8.5 Simulation Sanity Checks (Computational Verification)
 
@@ -403,10 +429,10 @@ the compilation strategy is correct. -/
 
 /-- The compiled trivial RM (just halt) terminates via `bfRun`. -/
 example : (bfRun (compile trivialRM) (BFState.initial []) 500).isSome = true := by
-  native_decide
+  decide +kernel
 
 /-- The compiled inc-then-halt RM terminates via `bfRun`. -/
 example : (bfRun (compile incThenHalt) (BFState.initial []) 5000).isSome = true := by
-  native_decide
+  decide +kernel
 
 end PhysProof

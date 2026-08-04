@@ -67,6 +67,29 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 import Mathlib.Util.AssertNoSorry
 
+/- TRUST BASE — session 787
+The prose in this file below describes the pre-s787 state, when these proofs were
+discharged by `native_decide` (the COMPILED evaluator, which adds one generated
+axiom per use). That history is left exactly as written, because it is true
+history and rewriting it would be the same defect this pass exists to fix.
+
+Current state: 18 of the 20 sites in this file are now closed by kernel
+`decide` / `decide +kernel`; 2 keep `native_decide` and are disclosed
+individually at their own declarations with the measured cost.
+
+The old blanket justification — "the kernel cannot run a Brainfuck interpreter
+over thousands of fuel steps" — was measured in s787 and is false below roughly
+10^3 interpreter steps and true above roughly 10^6. It covered both sides with
+one sentence, and in `GapCorrectnessComputation.lean` two sites out of twenty
+carried a twenty-minute build that fell to seven seconds once they were
+reverted. The underlying error was reading *fuel* as a step count; fuel is an
+upper bound and these programs halt well before exhausting it.
+
+`set_option maxRecDepth` (raised where needed) is TRUST-FREE: unlike
+`native_decide` it adds no axiom. See docs/AXIOM-LEDGER.md section 3.
+-/
+
+
 set_option maxRecDepth 100000
 
 /-!
@@ -463,13 +486,13 @@ theorem scanAndOutput_output
 -- Computational verification: scan loop + phase 4 on concrete ScanStates.
 -- These examples verify the scan loop correctness for specific inputs.
 private example : (bfRun ([BFInstruction.loop scanBody] ++ phase4)
-    (mkScanBFState 1 1 0 2 []) 50).map BFState.outputBuf = some [1] := by native_decide
+    (mkScanBFState 1 1 0 2 []) 50).map BFState.outputBuf = some [1] := by decide +kernel
 private example : (bfRun ([BFInstruction.loop scanBody] ++ phase4)
-    (mkScanBFState 1 1 1 2 []) 60).map BFState.outputBuf = some [1] := by native_decide
+    (mkScanBFState 1 1 1 2 []) 60).map BFState.outputBuf = some [1] := by decide +kernel
 private example : (bfRun ([BFInstruction.loop scanBody] ++ phase4)
-    (mkScanBFState 1 1 0 1 [2]) 70).map BFState.outputBuf = some [1] := by native_decide
+    (mkScanBFState 1 1 0 1 [2]) 70).map BFState.outputBuf = some [1] := by decide +kernel
 private example : (bfRun ([BFInstruction.loop scanBody] ++ phase4)
-    (mkScanBFState 1 1 0 1 [1, 2]) 90).map BFState.outputBuf = some [1] := by native_decide
+    (mkScanBFState 1 1 0 1 [1, 2]) 90).map BFState.outputBuf = some [1] := by decide +kernel
 
 /-! ## Phase 1+2 Step-Throughs -/
 
@@ -512,7 +535,7 @@ private def phase34 : List BFInstruction :=
 
 /-- `gapDetectorUnaryAST = phase12 ++ phase34`. Verified by native_decide. -/
 private theorem gapDetectorUnaryAST_eq_phases :
-    gapDetectorUnaryAST = phase12 ++ phase34 := by native_decide
+    gapDetectorUnaryAST = phase12 ++ phase34 := by decide +kernel
 
 /-! ### Phase 1+2 step-through
 
@@ -843,7 +866,7 @@ theorem dm2_loop_correct (n : Nat) (hn : n ≤ 255) (q : UInt8)
   by_cases hk0 : k = 0
   · -- k = 0: loop exits immediately (cell 0 = 0)
     subst hk0
-    have h0 : (0 : Nat).toUInt8 = 0 := by native_decide
+    have h0 : (0 : Nat).toUInt8 = 0 := by decide +kernel
     refine ⟨fuel - 1, by omega, ?_⟩
     rw [h0, show fuel = (fuel - 1) + 1 from by omega,
       dm2_loop_exit rest inp outp 0 q prog (fuel - 1)]
@@ -851,7 +874,7 @@ theorem dm2_loop_correct (n : Nat) (hn : n ≤ 255) (q : UInt8)
   · by_cases hk1 : k = 1
     · -- k = 1: dm2_step0 then loop exit
       subst hk1
-      have h1eq : (1 : Nat).toUInt8 = 1 := by native_decide
+      have h1eq : (1 : Nat).toUInt8 = 1 := by decide +kernel
       refine ⟨fuel - 48, by omega, ?_⟩
       rw [h1eq, show fuel = (fuel - 47) + 47 from by omega,
         dm2_step0 1 q (by decide) rest inp outp prog (fuel - 47)]
@@ -859,7 +882,7 @@ theorem dm2_loop_correct (n : Nat) (hn : n ≤ 255) (q : UInt8)
         show fuel - 47 = (fuel - 48) + 1 from by omega,
         dm2_loop_exit rest inp outp 1 q prog (fuel - 48)]
       simp only [show 1 % 2 = 1 from by omega, show 1 / 2 = 0 from by omega]
-      simp [show (0 : Nat).toUInt8 = 0 from by native_decide]
+      simp [show (0 : Nat).toUInt8 = 0 from by decide +kernel]
     · -- k ≥ 2: dm2_step0 + dm2_step1 + IH on (k - 2)
       have hk_ge2 : k ≥ 2 := by omega
       -- UInt8 arithmetic helpers
@@ -940,27 +963,27 @@ private theorem uint8_or_ne_zero_right (x y : UInt8) (hy : y ≠ 0) : x ||| y �
 /-- For `0 < n < 8`: shifting 1 left by `n` then AND with 1 gives 0 (bit 0 is clear). -/
 private theorem shift_one_and_one_zero' (n : Nat) (hn : 0 < n) (hn8 : n < 8) :
     ((1 : UInt8) <<< n.toUInt8) &&& 1 = 0 := by
-  interval_cases n <;> native_decide
+  interval_cases n <;> decide +kernel
 
 /-- For `n < 8` and `n ≠ 1`: `((1 <<< n) >>> 1) &&& 1 = 0` (bit 1 unaffected). -/
 private theorem shift_shr1_and1_zero' (n : Nat) (hn : n < 8) (hn1 : n ≠ 1) :
     (((1 : UInt8) <<< n.toUInt8) >>> (1 : UInt8)) &&& 1 = 0 := by
-  interval_cases n <;> simp_all <;> native_decide
+  interval_cases n <;> simp_all <;> decide +kernel
 
 /-- For `n < 2`: `(1 <<< n) >>> 2 = 0` (bits 0-1 vanish under right-shift by 2). -/
 private theorem shift_shr2_zero' (n : Nat) (hn : n < 2) :
     ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) = 0 := by
-  interval_cases n <;> native_decide
+  interval_cases n <;> decide +kernel
 
 /-- For `2 ≤ n < 8`: `(1 <<< n) >>> 2 ≠ 0` (some bit survives right-shift by 2). -/
 private theorem shift_shr2_ne_zero' (n : Nat) (hn2 : 2 ≤ n) (hn8 : n < 8) :
     ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) ≠ 0 := by
-  interval_cases n <;> native_decide
+  interval_cases n <;> decide +kernel
 
 /-- For `n < 8`: `1 <<< n ≠ 0` (a single set bit is always nonzero in UInt8). -/
 private theorem shift_one_ne_zero' (n : Nat) (hn : n < 8) :
     ((1 : UInt8) <<< n.toUInt8) ≠ 0 := by
-  interval_cases n <;> native_decide
+  interval_cases n <;> decide +kernel
 
 /-! ## Bitmap Encoding Lemmas -/
 
@@ -1023,7 +1046,7 @@ private theorem bitmap_foldl_shr1_and1 (spec : List Nat) (acc : UInt8) :
       split
       · rfl
       · rw [uint8_shr_or, uint8_and_or_distrib,
-            show (((1 : UInt8) <<< (1 : UInt8)) >>> (1 : UInt8)) &&& 1 = 1 from by native_decide]
+            show (((1 : UInt8) <<< (1 : UInt8)) >>> (1 : UInt8)) &&& 1 = 1 from by decide +kernel]
         exact uint8_and1_or_one (acc >>> 1)
     · rw [show (hd :: tl).contains 1 = tl.contains 1 from by
         rw [List.contains_cons]; simp [BEq.beq, decide_eq_true_eq]; omega]
@@ -1137,7 +1160,7 @@ theorem encodeBitmap_byte0_bit0 (spec : FiniteSpectrum) :
     spec.foldl (fun (a : UInt8) (level : Nat) =>
       if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
       else a) 0 := by simp [encodeBitmap]
-  rw [h, bitmap_foldl_and1, show (0 : UInt8) &&& 1 = 0 from by native_decide]
+  rw [h, bitmap_foldl_and1, show (0 : UInt8) &&& 1 = 0 from by decide +kernel]
 
 /-- Bit 1 of byte 0 corresponds to level 1 in the spectrum. -/
 theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) :
@@ -1148,7 +1171,7 @@ theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) :
       if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
       else a) 0 := by simp [encodeBitmap]
   rw [h, bitmap_foldl_shr1_and1,
-      show ((0 : UInt8) >>> (1 : UInt8)) &&& 1 = 0 from by native_decide]
+      show ((0 : UInt8) >>> (1 : UInt8)) &&& 1 = 0 from by decide +kernel]
 
 /-- byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum. -/
 theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum)
@@ -1223,13 +1246,43 @@ private def bitmapCheckByte0 (byte0 : UInt8) (tail : List UInt8) (fuel : Nat) : 
   | some output => output == expected
   | none => false
 
-/-- All 256 byte0 values with zero tail produce correct output. -/
+/-- All 256 byte0 values with zero tail produce correct output. 
+
+    **Compiler-trusted, and here is the number (s787).** This is one of only two
+    sites in this file that kernel `decide` cannot take. The goal runs the bitmap
+    detector 256 times at 22000 fuel each -- about 5.6 million interpreter steps.
+    A kernel attempt costs roughly 20 minutes and then dies at `whnf` with the
+    500000-heartbeat budget exhausted; reverting just this site and its sibling
+    took the module from 20 minutes to 7 seconds. So `native_decide` stays, and
+    what a reader trusts here is the Lean compiler, its C runtime and the CPU --
+    `#print axioms` names the generated axiom plainly. The other 18 sites in this
+    file WERE converted to kernel `decide` in s787; the blanket justification
+    that used to cover all of them hid a spread of three orders of magnitude.
+    Nothing headline depends on this: it serves the BITMAP detector, while
+    `it_from_bit` runs on the UNARY one and its closure is the standard three.
+    See docs/AXIOM-LEDGER.md section 3.
+    -/
 private theorem bitmap_correct_zero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (List.replicate 31 0) 22000) = true := by
   native_decide
 
-/-- All 256 byte0 values with a nonzero tail produce correct output. -/
+/-- All 256 byte0 values with a nonzero tail produce correct output. 
+
+    **Compiler-trusted, and here is the number (s787).** This is one of only two
+    sites in this file that kernel `decide` cannot take. The goal runs the bitmap
+    detector 256 times at 22000 fuel each -- about 5.6 million interpreter steps.
+    A kernel attempt costs roughly 20 minutes and then dies at `whnf` with the
+    500000-heartbeat budget exhausted; reverting just this site and its sibling
+    took the module from 20 minutes to 7 seconds. So `native_decide` stays, and
+    what a reader trusts here is the Lean compiler, its C runtime and the CPU --
+    `#print axioms` names the generated axiom plainly. The other 18 sites in this
+    file WERE converted to kernel `decide` in s787; the blanket justification
+    that used to cover all of them hid a spread of three orders of magnitude.
+    Nothing headline depends on this: it serves the BITMAP detector, while
+    `it_from_bit` runs on the UNARY one and its closure is the standard three.
+    See docs/AXIOM-LEDGER.md section 3.
+    -/
 private theorem bitmap_correct_nonzero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (1 :: List.replicate 30 0) 22000) = true := by
@@ -1299,7 +1352,7 @@ theorem bitmap_run_zero_tail (byte0 : UInt8) :
     rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hcheck
   simp only [bitmapCheckByte0, bitmapExpected] at hcheck ⊢
   simp only [show (List.replicate 31 (0 : UInt8)).any
-    (fun x => x != 0) = false from by native_decide,
+    (fun x => x != 0) = false from by decide +kernel,
     Bool.false_or] at hcheck ⊢
   revert hcheck
   match bfRunOnInput gapDetectorBitmapAST
@@ -1321,7 +1374,7 @@ theorem bitmap_run_nonzero_tail (byte0 : UInt8) :
     rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hcheck
   simp only [bitmapCheckByte0, bitmapExpected] at hcheck ⊢
   simp only [show ((1 : UInt8) :: List.replicate 30 (0 : UInt8)).any
-    (fun x => x != 0) = true from by native_decide,
+    (fun x => x != 0) = true from by decide +kernel,
     Bool.true_or, Bool.or_true] at hcheck ⊢
   revert hcheck
   match bfRunOnInput gapDetectorBitmapAST

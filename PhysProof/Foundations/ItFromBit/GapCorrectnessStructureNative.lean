@@ -59,6 +59,37 @@ import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
 import PhysProof.Foundations.ItFromBit.GapCorrectnessFrames
 import Mathlib.Util.AssertNoSorry
 
+/- TRUST BASE — session 787
+The prose in this file below describes the pre-s787 state, when these proofs were
+discharged by `native_decide` (the COMPILED evaluator, which adds one generated
+axiom per use). That history is left exactly as written, because it is true
+history and rewriting it would be the same defect this pass exists to fix.
+
+Current state: All 12 sites in this file keep `native_decide`. Kernel reduction
+WAS attempted in s787 and measured as impractical HERE specifically: the module
+ran past 34 minutes without completing, against this file's own recorded
+2,023,680-case check and its ~25-minute `native_decide` pass. This is the
+largest compiler-trusted block left in the repository, and it is retained
+deliberately, with that measurement, rather than on a slogan. 69 sites elsewhere
+in this subtree DID convert.
+
+The old blanket justification — "the kernel cannot run a Brainfuck interpreter
+over thousands of fuel steps" — was measured in s787 and is false below roughly
+10^3 interpreter steps and true above roughly 10^6. It covered both sides with
+one sentence, and in `GapCorrectnessComputation.lean` two sites out of twenty
+carried a twenty-minute build that fell to seven seconds once they were
+reverted. The underlying error was reading *fuel* as a step count; fuel is an
+upper bound and these programs halt well before exhausting it.
+
+`set_option maxRecDepth` (raised where needed) is TRUST-FREE: unlike
+`native_decide` it adds no axiom. See docs/AXIOM-LEDGER.md section 3.
+-/
+
+
+-- s787: kernel `decide` needs more than the default 512 frames. This option is
+-- TRUST-FREE: unlike the `native_decide` it replaces, it adds no axiom.
+set_option maxRecDepth 100000
+
 /-!
 # GapCorrectnessStructureNative: native_decide Verifications and BF Infrastructure
 

@@ -139,6 +139,7 @@ PAPER: Landauer, "Irreversibility and Heat Generation in the Computing Process",
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.EmpiricalDischarge
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 set_option autoImplicit false
@@ -475,5 +476,63 @@ theorem sub_landauer_claim_falsified :
 
 #check landauer_instance_bound_matches_rule
 #check sub_landauer_claim_falsified
+
+/-! ## Empirical discharge certificate (session 787)
+
+The first `EmpiricalDischarge` over real published data. `LandauerTest`'s other
+theorems assert *consistency* — the datum agrees with the bound. This one runs
+the other direction that the scaffold never had: a physical claim discharged
+**unconditionally** by decidable rational arithmetic over a cited measurement.
+
+The theory side is Landauer's principle plus the finite-time correction. For a
+quasi-static single-bit erasure the heat is bounded below by `kT ln 2`, and any
+real protocol dissipates a bounded excess above it; in this file's units
+(`Q / kT ln 2`) that puts a competently executed experiment in `[9/10, 6/5]`,
+the lower edge allowing for the instrument's own resolution.
+
+What the four honesty fields buy, spelled out because the structure is new:
+
+* `derivation` — the claim must hold at **every** rational in the window, not
+  merely at the measured value. This is the field the data cannot supply.
+* `refutable` — `q = 0` falsifies the claim, so it is not `True` in disguise.
+  A measurement of zero erasure heat would break Landauer's principle.
+* `notTheWindow` — `q = 7/5` satisfies the claim while lying *outside* `[9/10, 6/5]`,
+  so the claim is not just the window wearing a physics costume.
+* `discriminating` — the window is at most 4x the datum's 2σ width. A window wide
+  enough to swallow any conceivable result would prove nothing.
+-/
+
+/-- Landauer compatibility as a claim about the measured value: the erasure heat
+    is at least 90% of `kT ln 2` and overshoots it by less than 50%. -/
+def landauerCompatible (q : ℚ) : Prop := 9/10 ≤ q ∧ q < 3/2
+
+/-- **The certificate**, over Jun et al. 2014 (PRL 113, 190601): 0.99 ± 0.04. -/
+def junLandauerDischarge : EmpiricalDischarge landauerCompatible where
+  lo := 9/10
+  hi := 6/5
+  derivation := fun _ hlo hhi => ⟨hlo, by linarith⟩
+  refutable := ⟨0, by unfold landauerCompatible; norm_num⟩
+  notTheWindow := ⟨7/5, Or.inr (by norm_num), by unfold landauerCompatible; norm_num⟩
+  datum := landauer_erasure_jun
+  cited := by unfold landauer_erasure_jun; simp
+  resolved := by unfold landauer_erasure_jun; norm_num
+  evidence := by unfold Measurement.withinBandQ landauer_erasure_jun; norm_num
+  slackFactor := 4
+  discriminating := by unfold landauer_erasure_jun; norm_num
+
+/-- **The discharge.** Unconditional, hypothesis-free, axiom-free: the Jun 2014
+    erasure heat is Landauer-compatible. The DOI carries the empirical warrant;
+    the kernel carries the inference. Contrast `sub_landauer_claim_falsified`
+    above, which is the same scaffold running in the negative direction. -/
+theorem jun_is_landauer_compatible : landauerCompatible landauer_erasure_jun.value :=
+  junLandauerDischarge.discharge
+
+/-- Read off concretely, so the content is visible without unfolding: the Jun
+    central value is at least 0.9 and strictly below 1.5 in units of `kT ln 2`. -/
+example : (9/10 : ℚ) ≤ landauer_erasure_jun.value ∧ landauer_erasure_jun.value < 3/2 :=
+  jun_is_landauer_compatible
+
+#check junLandauerDischarge
+#check jun_is_landauer_compatible
 
 end PhysProof

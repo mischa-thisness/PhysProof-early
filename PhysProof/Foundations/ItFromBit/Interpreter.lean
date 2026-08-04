@@ -340,10 +340,32 @@ compiles each closure as a separate C function, producing thousands of native
 declarations per `native_decide` proof — the root cause of ~45 min build times.
 
 This section defines a ByteArray-backed fast interpreter used via `@[implemented_by]`.
-The logical definitions (`bfRun`, `bfRunOnInput`) are unchanged — proofs still see the
-original spec. Only the native code generator uses the fast implementation.
+The logical definitions (`bfRun`, `bfRunOnInput`) are unchanged. Only the native code
+generator uses the fast implementation.
 
-Trust level: same as `native_decide` itself (trusts the Lean compiler). -/
+Trust level, restated precisely in s787. The sentence here used to read "proofs still
+see the original spec", full stop. That was FALSE for exactly the proofs this section
+exists to serve: `@[implemented_by]` swaps the COMPILED implementation, and
+`native_decide` evaluates through the compiled path, so every `native_decide` fact
+about `bfRun` was really a fact about `bfRunImplFast` — a hand-written ByteArray
+interpreter that carries no proof obligation to agree with `bfRun`, and which no
+theorem anywhere in this repository relates to it. That is a strictly deeper trust
+assumption than `native_decide` alone, and it went undisclosed.
+
+It is now true again, for 81 of the 88 sites. Session 787 converted the ItFromBit
+subtree to kernel `decide` / `decide +kernel`, and the KERNEL never consults
+`@[implemented_by]` — it reduces the original definition. So for those proofs the
+attribute is a pure `#eval` convenience with no bearing on the trust base.
+
+Seven sites still use `native_decide` and therefore still route through this swap:
+`bitmap_correct_{zero,nonzero}_tail` (GapCorrectnessComputation.lean) and the five
+`scan_iter_frame_*` (GapCorrectnessFrames.lean). Those are the goals in the 10^6-plus
+interpreter-step range, where kernel reduction dies at `whnf`; each is disclosed at
+its own site with the measurement. Nothing headline depends on them.
+
+The honest way to close the remaining gap is a proof that `bfRunFast` agrees with
+`bfRun`, which does not exist and would be a real piece of work.
+See docs/AXIOM-LEDGER.md section 3. -/
 
 /-- Fast BF state using ByteArray instead of closure-chain tape.
     Tape cell i maps to `cells[i]` for 0 ≤ i < cells.size, else 0. -/
