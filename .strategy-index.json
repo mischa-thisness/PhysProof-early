@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T17:04:08.771211",
+  "generated": "2026-08-05T17:16:16.010941",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30894,6 +30894,53 @@
       "session": 795,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Reading the structure instead of the fault report.** Two `grep`s and an `awk` over the",
+      "session": 796,
+      "heading": "What worked",
+      "sorry_refs": [
+        "grep",
+        "awk"
+      ]
+    },
+    {
+      "description": "**Noticing that a governance decision had silently repaired part of it.**",
+      "session": 796,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Correcting the source rather than only the log.** The attempt-log entry supersedes the",
+      "session": 796,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Checking the sibling target's record while I was in there.** `spectralMeasureH`'s tie",
+      "session": 796,
+      "heading": "What worked",
+      "sorry_refs": [
+        "spectralMeasureH"
+      ]
+    },
+    {
+      "description": "**Not overclaiming the consequence.** The target is still open, still needs a structure",
+      "session": 796,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*correctly described*. Those are different, and the commit says so.",
+      "session": 796,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A derived record decays differently from source prose, and the difference matters.** Source",
+      "session": 796,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34863,6 +34910,16 @@
       "type": "discovery",
       "context": "uv_stability",
       "description": "the direct attack found what the docstring did NOT say. The statement demands only coupling_out < coupling_in \u2014 DECREASE, with no RATE. But the physics fixes the rate: CouplingRecursion says g_k^-2 = g_(k-1)^-2 + b0 + r_k with |r_k| bounded, so g_k^-2 grows at most LINEARLY and g_k decays like 1/sqr"
+    },
+    {
+      "type": "strategy",
+      "context": "session_796",
+      "description": "session 796: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "cpt_preserves_mass_gap",
+      "description": "falsifier run 2 of 3. Attacking the most-attempted wall in the project - 31 logged attempts. Its documented blocker is a STRUCTURAL claim: 'WightmanTheory carries poincareRep, energyMomentumOp, spectralMeasureH as independent fields with NO Stone-theorem bridge, so no data path connects the intertwi"
     }
   ],
   "effectiveness": [
@@ -40121,10 +40178,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4232,
+    "journal_insights": 4239,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 31,
+    "activity_events": 33,
     "effectiveness_scored": 343
   },
   "by_module": {

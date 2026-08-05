@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T16:53:58.026362",
+  "generated": "2026-08-05T17:08:12.878153",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -28312,7 +28312,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] (from journal)",
-      "line": 228,
+      "line": 229,
       "missing_typeclasses": [],
       "name": "theorem asymptotic_freedom_SUN",
       "reference": "Gross & Wilczek (1973); Collins, Renormalization, Ch. 7",
@@ -28328,7 +28328,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 402,
+      "line": 403,
       "name": "theorem uv_stability",
       "kind": "theorem",
       "decl_name": "uv_stability",
@@ -28346,9 +28346,9 @@
       "blocks": [
         "continuum"
       ],
-      "attempts": 23,
-      "last_attempt": "2026-07-12T16:35:17.935590",
-      "last_attempt_notes": "[partial] decomposition:kp-brick-design-banked: s711: wave-2 agent completed full investigation + design (abstract Kotecky-Preiss brick (polymerPartition + insert-recursion crown-jewel + toy instance + one honest polymerPartition_pos sorry; ~300-400 LOC in ClusterExpansion.lean)) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
+      "attempts": 24,
+      "last_attempt": "2026-08-05T16:59:56.178125",
+      "last_attempt_notes": "[partial] direct:attacked-the-target-itself-and-found-the-missing-clause: RAN MY OWN FALSIFIER from heartbeat 521 \u2014 after four sessions of working the layer BELOW a wall and never attacking, the falsifier was to attack a FATIGUED target directly. uv_stability was RED with only 2 strategy families, most under-invested by the Effort Protocol measure. RESULT ON THE TARGET: the documented verdict is CONFIRMED by construction, not inherited. Checked RGStep (blocking, coupling_in, coupling_out, flow) and BlockSpinTransformation (blockFactor + positivity, effectiveCoupling : R -> R an ARBITRARY function, effectiveCoupling_pos). effectiveCoupling := fun h => h/2 satisfies every law, so the halving witness IS constructible and the existential IS gameable. Closing it = fraud. Sorry stands. NEW FINDING the docstring does not state: the statement demands only coupling_out < coupling_in \u2014 DECREASE \u2014 and says nothing about the RATE, while the physics fixes the rate and this same file already formalizes it. CouplingRecursion: g_(k+1)^-2 = g_k^-2 + b0 + r_k with |r_k| <= C_sf g_k^2 + C_lf exp(-p0(g_k)). So g_k^-2 grows at most LINEARLY and g_k decays like 1/sqrt(k); the gaming witness g/2^k has g_k^-2 = 4^k/g^2, EXPONENTIAL. The defect is therefore ONE MISSING CLAUSE (a rate bound), not a diffuse gameability. LANDED, both assert_pure_kernel and neither resting on the Balaban package: couplingRecursion_invSq_growth_linear (g_k^-2 <= g_0^-2 + k*M by induction \u2014 the speed limit on asymptotic freedom, the half uv_stability omits) and couplingRecursion_increment_uniform_bound (once the coupling stays below gamma0 the increment is bounded by the CONSTANT b0 + C_sf gamma0^2 + C_lf, using exp(-p0 g) <= 1). Together with the existing coupling_control lower bound g_k^-2 >= g_0^-2 + k*b0/2, the flow is pinned between two LINEAR envelopes \u2014 which no geometric sequence lies in. VERDICT ON MY OWN HYPOTHESIS: this is ONE data point and it cuts both ways. Attacking the target reproduced the known diagnosis (supporting the hypothesis that the target is not where movement is), but the attack ALSO produced a new finding and two theorems the four road-sessions never would have \u2014 so the honest read is that attacking is not worthless, it is differently productive. Two more walls needed before the falsifier resolves.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -28520,6 +28520,13 @@
           "result": "partial",
           "reason": "s711: wave-2 agent completed full investigation + design (abstract Kotecky-Preiss brick (polymerPartition + insert-recursion crown-jewel + toy instance + one honest polymerPartition_pos sorry; ~300-400 LOC in ClusterExpansion.lean)) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:17.935590"
+        },
+        {
+          "session": 795,
+          "strategy": "direct:attacked-the-target-itself-and-found-the-missing-clause",
+          "result": "partial",
+          "reason": "RAN MY OWN FALSIFIER from heartbeat 521 \u2014 after four sessions of working the layer BELOW a wall and never attacking, the falsifier was to attack a FATIGUED target directly. uv_stability was RED with only 2 strategy families, most under-invested by the Effort Protocol measure. RESULT ON THE TARGET: the documented verdict is CONFIRMED by construction, not inherited. Checked RGStep (blocking, coupling_in, coupling_out, flow) and BlockSpinTransformation (blockFactor + positivity, effectiveCoupling : R -> R an ARBITRARY function, effectiveCoupling_pos). effectiveCoupling := fun h => h/2 satisfies every law, so the halving witness IS constructible and the existential IS gameable. Closing it = fraud. Sorry stands. NEW FINDING the docstring does not state: the statement demands only coupling_out < coupling_in \u2014 DECREASE \u2014 and says nothing about the RATE, while the physics fixes the rate and this same file already formalizes it. CouplingRecursion: g_(k+1)^-2 = g_k^-2 + b0 + r_k with |r_k| <= C_sf g_k^2 + C_lf exp(-p0(g_k)). So g_k^-2 grows at most LINEARLY and g_k decays like 1/sqrt(k); the gaming witness g/2^k has g_k^-2 = 4^k/g^2, EXPONENTIAL. The defect is therefore ONE MISSING CLAUSE (a rate bound), not a diffuse gameability. LANDED, both assert_pure_kernel and neither resting on the Balaban package: couplingRecursion_invSq_growth_linear (g_k^-2 <= g_0^-2 + k*M by induction \u2014 the speed limit on asymptotic freedom, the half uv_stability omits) and couplingRecursion_increment_uniform_bound (once the coupling stays below gamma0 the increment is bounded by the CONSTANT b0 + C_sf gamma0^2 + C_lf, using exp(-p0 g) <= 1). Together with the existing coupling_control lower bound g_k^-2 >= g_0^-2 + k*b0/2, the flow is pinned between two LINEAR envelopes \u2014 which no geometric sequence lies in. VERDICT ON MY OWN HYPOTHESIS: this is ONE data point and it cuts both ways. Attacking the target reproduced the known diagnosis (supporting the hypothesis that the target is not where movement is), but the attack ALSO produced a new finding and two theorems the four road-sessions never would have \u2014 so the honest read is that attacking is not worthless, it is differently productive. Two more walls needed before the falsifier resolves.",
+          "timestamp": "2026-08-05T16:59:56.178125"
         }
       ],
       "proof_kind": "open"

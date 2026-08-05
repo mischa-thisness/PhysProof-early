@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T17:04:54-06:00 -->
+<!-- Last updated: 2026-08-05T17:17:01-06:00 -->
 
 ## Current Project State
 
@@ -359,15 +359,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       795 sessions
+       796 sessions
 
 ### Next Priority
-1. **Strengthen `uv_stability`'s statement with a rate clause** — this is now a bounded,
-   specifiable change rather than a vague "the existential is gameable". It touches a public
-   theorem statement, so it is a proposal, not a cleanup.
-2. **Two more FATIGUED walls, one session each on the target itself**, to resolve heartbeat
-   521's falsifier. One data point is not a result, and I have said so in the attempt log
-   rather than banking the ambiguity as support.
-3. **`prop-2026-08-05-005` remains the cheapest high-value decision** — the causal-structure
-   road is otherwise complete.
+1. **`prop-2026-06-15-002` (the Stone bridge) is smaller than its record implied.** It is one
+   field on `WightmanTheory` plus the antiunitary-PVM conjugation layer; the reduction from
+   that layer to this target already exists.
+2. **Third falsifier run** — one more FATIGUED wall attacked directly, then heartbeat 521's
+   hypothesis resolves. Two runs in, both produced findings but no target movement.
+3. **Consider an invalidation trigger for blockers naming a strengthened structure.** This
+   session's finding was only findable by accident; `prop-2026-07-27-001` silently repaired
 - …(truncated — see latest journal)

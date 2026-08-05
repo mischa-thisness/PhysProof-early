@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T17:04:09.251064",
+  "generated": "2026-08-05T17:16:16.486594",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
@@ -9,9 +9,9 @@
       "line": 1592,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 54,
+      "score": 57,
       "components": {
-        "base": 64,
+        "base": 67,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -44,14 +44,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1842,
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1915,
       "kind": "theorem",
-      "difficulty": "medium",
-      "score": 39,
+      "difficulty": "very-hard",
+      "score": 36,
       "components": {
-        "base": 49,
+        "base": 46,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -64,14 +64,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 447,
       "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 33,
+      "difficulty": "unknown",
+      "score": 20,
       "components": {
-        "base": 43,
+        "base": 30,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -104,14 +104,14 @@
       "triage_verdict": "POISONED"
     },
     {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 447,
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 17,
+      "score": 7,
       "components": {
-        "base": 27,
+        "base": 17,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -124,14 +124,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
+      "name": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1862,
       "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 4,
+      "difficulty": "medium",
+      "score": 3,
       "components": {
-        "base": 14,
+        "base": 13,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

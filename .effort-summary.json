@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-05T23:04:23Z",
+  "generated_at": "2026-08-05T23:16:31Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -256,50 +256,6 @@
       ]
     },
     {
-      "name": "theorem cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1842,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 31,
-      "real_attempts": 27,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 4,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 3,
-        "brute": 19,
-        "decomposition": 7,
-        "parallel": 1
-      },
-      "sessions_touched": [
-        145,
-        655,
-        672,
-        711,
-        714,
-        715,
-        716,
-        717,
-        718,
-        719,
-        720,
-        736
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 447,
@@ -337,6 +293,52 @@
         792,
         793,
         794
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1862,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 32,
+      "real_attempts": 28,
+      "distinct_families": 5,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 4,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 3,
+        "brute": 19,
+        "decomposition": 7,
+        "parallel": 1,
+        "direct": 1
+      },
+      "sessions_touched": [
+        145,
+        655,
+        672,
+        711,
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        736,
+        796
       ],
       "unmet": [
         "probes 0/3",
