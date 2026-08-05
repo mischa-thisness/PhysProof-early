@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T16:25:52-06:00 -->
+<!-- Last updated: 2026-08-05T16:49:26-06:00 -->
 
 ## Current Project State
 
@@ -359,14 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       793 sessions
+       794 sessions
 
 ### Next Priority
-1. **`prop-2026-08-05-005` is now cheap to say yes to.** Two sessions ago attaching a causal
-   order to `GlobHypSpacetime` meant committing to unbuilt geometry. The interface exists,
-   its laws are proved, and it has a working model on flat spacetime. The remaining question
-   is only which of the three attachment shapes to use.
-2. **Then restate `haagKastler_is_lcqft_on_minkowski_unconditional`** with genuine locality
-   and covariance clauses. Not before — s791's finding stands.
-3. **Poincaré covariance is the next unbuilt piece.** Locality is now expressible;
+1. **`prop-2026-08-05-005` is the whole remaining gap.** Attach `HasCausalOrder` to
+   `GlobHypSpacetime`; three shapes costed, I lean at the optional mixin. Everything else on
+   this road is built and proved.
+2. **Then restate the target** with real isotony-as-law, locality and covariance clauses —
+   all three now expressible.
+3. **Zeeman's theorem is the honest next unbuilt piece** if this road continues: causal
+   automorphisms of Minkowski are exactly orthochronous Poincaré plus dilations. This session
+   proved the easy direction and claims nothing about the converse.
 - …(truncated — see latest journal)

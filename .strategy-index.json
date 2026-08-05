@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T16:25:06.426253",
+  "generated": "2026-08-05T16:48:41.497514",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30819,6 +30819,45 @@
         "lorentzInner",
         "NormedSpace"
       ]
+    },
+    {
+      "description": "**Proving the hypothesis is necessary instead of asserting it.** `IsOrthochronous` reads",
+      "session": 794,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsOrthochronous"
+      ]
+    },
+    {
+      "description": "**Declining the heavier machinery that was already in the repo.** `WightmanAxioms.lean`",
+      "session": 794,
+      "heading": "What worked",
+      "sorry_refs": [
+        "WightmanAxioms.lean"
+      ]
+    },
+    {
+      "description": "**Stating `IsLorentzMap` at exactly the strength consumed.** The temptation is",
+      "session": 794,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsLorentzMap"
+      ]
+    },
+    {
+      "description": "**Building on the previous two sessions' output rather than restarting.** `futurePointingCausal_sub` and `lorentzInner_nonpos_of_futureCausal`",
+      "session": 794,
+      "heading": "What worked",
+      "sorry_refs": [
+        "futurePointingCausal_sub",
+        "lorentzInner_nonpos_of_futureCausal"
+      ]
+    },
+    {
+      "description": "**Invariance of a structure and invariance of a form are different theorems, and the gap is",
+      "session": 794,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34763,6 +34802,16 @@
       "type": "strategy",
       "context": "minkowski_causal_order",
       "description": "s792's named next brick, and it is tractable after all. lorentzInner is CONCRETE on Fin 4 -> R with signature (-,+,+,+), so transitivity of the causal order reduces to: the Lorentz product of two future-pointing causal vectors is <= 0. That is 3-variable Cauchy-Schwarz in SQUARED form, which is the "
+    },
+    {
+      "type": "strategy",
+      "context": "session_794",
+      "description": "session 794: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "poincare_covariance",
+      "description": "third of the three properties s791 found missing. Poincare covariance at the interface level does NOT need the spin cover: an orthochronous Lorentz map preserves the causal order because it preserves the Lorentz form (so the causal clause transfers) and the future direction on causal vectors (so the"
     }
   ],
   "effectiveness": [
@@ -40021,10 +40070,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4221,
+    "journal_insights": 4226,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 26,
+    "activity_events": 28,
     "effectiveness_scored": 343
   },
   "by_module": {
