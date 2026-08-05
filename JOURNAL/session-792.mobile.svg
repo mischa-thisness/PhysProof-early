@@ -1,0 +1,74 @@
+<svg viewBox="0 0 460 760" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 792, portrait. Mathlib has no Lorentzian geometry; the project already had a causal order twice over; the gap was the interface. A light cone with a green event at its apex and two red points on the spacelike slice joined by a dashed line, labelled neither reaches the other. Below, three stacked boxes: HaagKastler and CausalSet where causal structure exists, the new bracket HasCausalOrder with SpacelikeSeparatedRegions, and GlobHypSpacetime carrying only carrier, dim and two opaque Props.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (26, 58, 200, 26, "the bracket,")
+       (26, 90, 230, 26, "not the theory")
+       (26, 116, 260, 13, "session 792 - causal structure")
+       (26, 158, 250, 13, "Mathlib: no Lorentzian, none")
+       (26, 180, 270, 13, "the project: causal order, twice")
+       (26, 212, 260, 15, "the gap was the interface")
+       (26, 420, 300, 12, "spacelike - neither reaches the other")
+       (40, 494, 240, 14, "HaagKastler - CausalSet")
+       (40, 516, 220, 12, "causal structure EXISTS")
+       (40, 586, 230, 14, "HasCausalOrder")
+       (40, 608, 260, 12, "SpacelikeSeparatedRegions")
+       (40, 678, 230, 14, "GlobHypSpacetime")
+       (40, 700, 280, 12, "carrier - dim - 2 opaque Props")
+       (26, 738, 300, 12, "6 laws - all pure kernel")
+  -->
+  <!-- PRINCIPLE: A missing interface and a missing theory look identical from inside a
+       blocked proof. The difference only shows when you search files with no import
+       relationship to the one you are stuck in — which is where a dependency query cannot
+       look. The light cone is drawn because the object at issue IS the light cone: the order
+       of what reaches what, strictly less than a metric and exactly enough for locality. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 26px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 15px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .mono{font:400 12px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .bx{font:600 14px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .cone{stroke:#d29922;stroke-width:1.7;fill:none}
+      .void{stroke:#f85149;stroke-width:1.7;fill:none;stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="760"/>
+
+  <text class="ttl" x="26" y="58">the bracket,</text>
+  <text class="ttl" x="26" y="90">not the theory</text>
+  <text class="sub" x="26" y="116">session 792 · causal structure</text>
+
+  <text class="sub" x="26" y="158">Mathlib: no Lorentzian, none</text>
+  <text class="sub" x="26" y="180">the project: causal order, twice</text>
+  <text class="hit" x="26" y="212">the gap was the interface</text>
+
+  <!-- light cone -->
+  <path class="cone" d="M230 326 L146 246 M230 326 L314 246 M230 334 L146 414 M230 334 L314 414"/>
+  <path class="cone" d="M146 246 L314 246 M146 414 L314 414" opacity=".35"/>
+  <circle cx="230" cy="330" r="5.5" fill="#3fb950"/>
+  <circle cx="136" cy="330" r="5.5" fill="#f85149"/>
+  <circle cx="324" cy="330" r="5.5" fill="#f85149"/>
+  <path class="void" d="M146 330 L216 330 M244 330 L314 330"/>
+  <text class="mono" x="26" y="420">spacelike — neither reaches the other</text>
+
+  <!-- the two layers and the bracket -->
+  <rect x="26" y="474" width="408" height="54" rx="4" fill="#161b22" stroke="#3fb950" stroke-width="1.4"/>
+  <text class="bx" x="40" y="494">HaagKastler · CausalSet</text>
+  <text class="mono" x="40" y="516">causal structure EXISTS</text>
+
+  <rect x="26" y="566" width="408" height="54" rx="4" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+  <text class="bx" x="40" y="586">HasCausalOrder</text>
+  <text class="mono" x="40" y="608">SpacelikeSeparatedRegions</text>
+
+  <rect x="26" y="658" width="408" height="54" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+  <text class="bx" x="40" y="678">GlobHypSpacetime</text>
+  <text class="mono" x="40" y="700">carrier · dim · 2 opaque Props</text>
+
+  <path d="M230 528 L230 558" stroke="#3fb950" stroke-width="1.8" fill="none"/>
+  <path d="M225 552 L230 558 L235 552" stroke="#3fb950" stroke-width="1.8" fill="none"/>
+  <path d="M230 620 L230 650" stroke="#d29922" stroke-width="1.8" fill="none"/>
+  <path d="M225 644 L230 650 L235 644" stroke="#d29922" stroke-width="1.8" fill="none"/>
+
+  <text class="mono" x="26" y="738">6 laws · all pure kernel</text>
+</svg>
