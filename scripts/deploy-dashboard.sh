@@ -251,13 +251,23 @@ fi
 OP_CF_ITEM="${OP_CF_ITEM:-buzlgp6tlch7m26crxckb6kjcq}"
 if [ -z "$CRED_SOURCE" ]; then
     echo "-> Fetching Cloudflare credentials from 1Password..."
-    # Scoped token first ("Deploy API Token" field on the Cloudflare item);
-    # absent field falls through silently to the legacy Global API Key.
-    CF_API_TOKEN=$(op item get "$OP_CF_ITEM" --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
+    # `timeout -s KILL 20` is load-bearing, for the same reason layer 2 above
+    # carries one (2026-06-15: a locked keyring hung a deploy 32 min). When the
+    # 1Password desktop app wants an unlock/biometric authorization and there
+    # is no one to answer it — a detached deploy, a cron run, an autonomous
+    # loop — `op item get` blocks INDEFINITELY. Layer 2 was given a timeout at
+    # the time and layer 3 was not, so the hang simply moved one layer down:
+    # s789 reproduced it, and it is the likeliest cause of the 2026-08-04
+    # deploy that built its bundle and never advanced `.last-lean-sync`.
+    # 20 s is generous for an unlocked vault and still fails fast enough that
+    # the operator gets the credential-options message instead of a silent
+    # stall. Scoped token first ("Deploy API Token" field on the Cloudflare
+    # item); an absent field falls through to the legacy Global API Key.
+    CF_API_TOKEN=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
     if [ -n "$CF_API_TOKEN" ]; then
         CRED_SOURCE="1password (scoped token)"
     else
-        CF_API_KEY=$(op item get "$OP_CF_ITEM" --fields label="Global API Key" --reveal 2>/dev/null || echo "")
+        CF_API_KEY=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Global API Key" --reveal 2>/dev/null || echo "")
         if [ -n "$CF_API_KEY" ]; then
             CRED_SOURCE="1password (global key)"
         fi
