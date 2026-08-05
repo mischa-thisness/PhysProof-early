@@ -1,7 +1,109 @@
 {
-  "generated": "2026-08-01T22:05:07.968326",
-  "previous_snapshot": "2026-08-01T14:46:05.493178",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-08-05T13:26:46.333008",
+  "previous_snapshot": "2026-08-01T22:05:07.968640",
+  "total_findings": 9,
+  "by_severity": {
+    "high": 9
+  },
+  "findings": [
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "horizontalLift_exists",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1552,
+      "old_sig": "theorem horizontalLift_exists {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 ",
+      "new_sig": "theorem horizontalLift_exists {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBu"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "parallelTransport",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1645,
+      "old_sig": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P ",
+      "new_sig": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : Princ"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "parallelTransport_fiber",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1655,
+      "old_sig": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (",
+      "new_sig": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : Principal"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "parallelTransport_same_fiber",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1668,
+      "old_sig": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P",
+      "new_sig": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : Prin"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "holonomy",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1698,
+      "old_sig": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : C",
+      "new_sig": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundl"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "holonomy_spec",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1710,
+      "old_sig": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : Connec",
+      "new_sig": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "holonomyGroup",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1726,
+      "old_sig": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : Connection",
+      "new_sig": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} "
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "parallelTransport_const_loop",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1747,
+      "old_sig": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P",
+      "new_sig": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : Prin"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "trivial_injection",
+      "severity": "high",
+      "description": "trivial appeared in signature",
+      "name": "holonomyGroup_one_mem",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1785,
+      "old_sig": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 ",
+      "new_sig": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBu"
+    }
+  ]
 }

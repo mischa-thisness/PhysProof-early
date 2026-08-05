@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "generated_at": "2026-08-02T22:12:12Z",
+  "generated_at": "2026-08-05T20:13:56Z",
   "sessions_audited": 10,
   "directives_total": 41,
   "counts_by_status": {
     "unaudited": 36,
-    "warn": 1,
-    "pass": 4
+    "pass": 5
   },
   "results": [
     {
@@ -39,16 +38,16 @@
     },
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
-      "status": "warn",
-      "evidence": "14 session_end events \u2014 verify not manual",
-      "count": 14,
+      "status": "pass",
+      "evidence": "no session_end events detected",
+      "count": 0,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~3.4 SVG/session (24 feed + 10 session artworks over 10 sessions; target 1)",
-      "count": 3,
+      "evidence": "~1.3 SVG/session (3 feed + 10 session artworks over 10 sessions; target 1)",
+      "count": 1,
       "rule": "audit_svg_emissions"
     },
     {

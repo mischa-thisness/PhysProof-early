@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T22:12:06.576963+00:00",
+  "generated": "2026-08-05T20:13:50.937922+00:00",
   "total_axioms": 163,
   "total_findings": 72,
   "findings": [
@@ -38,9 +38,9 @@
     {
       "theorem": "clebschGordanDecomp_unconditional",
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 376,
+      "line": 386,
       "axiom": "clebschGordan_equivariant_iso_inhabited_axiom",
-      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:356",
+      "axiom_location": "PhysProof/Algebra/LieGroup/SU2Irreps.lean:366",
       "proof_preview": "clebschGordan_equivariant_iso_inhabited_axiom j1 j2"
     },
     {
@@ -120,7 +120,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 194,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1568",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1666",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -350,18 +350,18 @@
     {
       "theorem": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1519,
+      "line": 1614,
       "axiom": "horizontalLift_ode_uniqueness",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1324",
+      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1419",
       "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
     },
     {
       "theorem": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 680,
+      "line": 758,
       "axiom": "gribov_no_global_gauge_axiom",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:656",
-      "proof_preview": "gribov_no_global_gauge_axiom \u03c4 hG"
+      "axiom_location": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:685",
+      "proof_preview": "gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG"
     },
     {
       "theorem": "anomaly_cancels_spin10_spinor",

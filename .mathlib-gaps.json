@@ -1,9 +1,9 @@
 {
-  "generated": "2026-08-01T22:05:08.114888",
+  "generated": "2026-08-05T13:26:46.477656",
   "stats": {
     "active_gaps": 5,
     "total_file_mentions": 14,
-    "total_blocked_sorrys": 4
+    "total_blocked_sorrys": 3
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -99,12 +99,12 @@
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 659,
+          "line": 693,
           "comment": "-- Mathlib gap: no notion of analytic vector for an unbounded"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1028,
+          "line": 1126,
           "comment": "-- LCQFT framework not yet in Mathlib)"
         },
         {
@@ -130,14 +130,9 @@
       ],
       "blocked_sorrys": [
         {
-          "name": "spectral_uniqueBW",
-          "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
-          "line": 391
-        },
-        {
           "name": "horizontalLift_exists_unconditional",
           "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-          "line": 1497
+          "line": 1592
         },
         {
           "name": "cpt_preserves_mass_gap",

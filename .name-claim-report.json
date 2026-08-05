@@ -1,7 +1,7 @@
 {
-  "generated": "2026-07-30T03:21:48.448024+00:00",
+  "generated": "2026-08-05T19:31:08.494160+00:00",
   "advisory": true,
-  "files_scanned": 352,
+  "files_scanned": 361,
   "total_findings": 15,
   "by_check": {
     "polarity": 7,
@@ -14,7 +14,7 @@
   "findings": [
     {
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 2402,
+      "line": 2415,
       "decl_name": "specProj_iUnion_disjoint",
       "check": "polarity",
       "severity": "medium",
@@ -23,7 +23,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
-      "line": 355,
+      "line": 372,
       "decl_name": "diagProj_iUnion_disjoint",
       "check": "polarity",
       "severity": "medium",
@@ -32,7 +32,7 @@
     },
     {
       "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
-      "line": 370,
+      "line": 385,
       "decl_name": "newell_bins_not_disjoint",
       "check": "polarity",
       "severity": "medium",
@@ -41,7 +41,7 @@
     },
     {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 643,
+      "line": 647,
       "decl_name": "modulatory_strictly_below_mixed",
       "check": "polarity",
       "severity": "medium",
@@ -50,7 +50,7 @@
     },
     {
       "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
-      "line": 653,
+      "line": 657,
       "decl_name": "direct_strictly_below_mixed",
       "check": "polarity",
       "severity": "medium",

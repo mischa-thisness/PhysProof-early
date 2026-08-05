@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-01T22:05:09.124269",
+  "generated": "2026-08-05T13:26:47.646486",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 356,
+    "files_audited": 361,
     "files_with_findings": 8,
-    "files_clean": 348,
+    "files_clean": 353,
     "integrity_avg": 96
   },
   "findings": [
@@ -299,6 +299,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+      "id": "bounded_borel_integration",
+      "label": "Bounded-Borel Integration (BorelPVM)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
@@ -1842,6 +1851,16 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+      "id": "local_triviality",
+      "label": "Local Triviality (principal bundle charts)",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-02"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "id": "principal_bundle",
       "label": "Principal G-Bundles",
@@ -2615,7 +2634,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-01"
+      "auditDate": "2026-08-05"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2728,7 +2747,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-01"
+      "auditDate": "2026-08-05"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -2955,6 +2974,15 @@
       "phase": 10,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "id": "empirical_discharge",
+      "label": "Empirical Discharge -- the positive direction, honestly",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T22:11:43.981375+00:00",
+  "generated": "2026-08-05T20:13:28.568228+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
@@ -22,7 +22,7 @@
     {
       "name": "state_to_measurement_closure_via_A2_A3",
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 229,
+      "line": 230,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hA2, hA3",
       "self_annotated": true,
@@ -94,7 +94,7 @@
     {
       "name": "yang_mills_continuum_limit",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 275,
+      "line": 276,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: \u0394, h\u0394, gap, hgap_pos, hgap_tendsto",
       "self_annotated": true,
@@ -200,11 +200,21 @@
       "counted_as_done": true
     }
   ],
-  "tautological": [],
+  "tautological": [
+    {
+      "name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 758,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": true
+    }
+  ],
   "stats": {
-    "total_theorems": 5840,
+    "total_theorems": 5895,
     "conditional_count": 22,
-    "tautological_count": 0
+    "tautological_count": 1
   },
-  "done_count_adjustment": "20 theorems counted as 'done' are actually conditional-form"
+  "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form"
 }

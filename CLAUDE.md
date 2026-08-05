@@ -326,18 +326,18 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-02T16:12:13-06:00 -->
+<!-- Last updated: 2026-08-05T14:13:57-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 33 (= open + permanent)
-- Done: 684 — 591 genuine · 73 axiom-discharged · 20 specified (conditional-form)
+- Done: 684 — 591 genuine · 72 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 818 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 7
@@ -359,15 +359,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       786 sessions
+       788 sessions
 
 ### Next Priority
-1. **787: Stage 4** — cross-chart equivariant patching, with the corrected
-   plan from s785's D5: **transport then splice**, using
-   `coord_eq_coord_mul_transition` as the transport. Stage 2's
-   `exists_subdivision_along_path` supplies the base-cover subdivision; this
-   session supplies the chart-local solutions to be transported.
-2. Then **Stage 5** — the bundle-level theorem and the two-axiom retirement
-   (level-2 proposal; Mischa decides).
-3. **Mischa: seven proposals** — the six standing ones plus the **keyring
+1. **`prop-2026-08-04-007` needs a decision, and its urgency has changed.** It reads as
+   "latent defect, bounded, nothing currently broken." The truth is "live defect, two
+   vacuous theorems in the tree, bounded only because a build guard now says so."
+   `prop-2026-08-05-001` carries the correction.
+2. **Restate `parallelTransport_const_loop` and `holonomyGroup_one_mem` over the ODE
+   properties as hypotheses** — the honest repair, and the idiom already used for
+   `existence_property_forces_zero` and `ode_axiom_pair_unsatisfiable`. Both become
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-03T21:19:08.744975+00:00",
+  "generated": "2026-08-05T20:13:27.255386+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -348,7 +348,7 @@
     {
       "name": "horizontalLift_ode_existence",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1100,
+      "line": 1156,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -356,7 +356,7 @@
     {
       "name": "horizontalLift_ode_uniqueness",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1324,
+      "line": 1419,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -372,7 +372,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1632,
+      "line": 1666,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -3641,6 +3641,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "axiom_cooccurrence",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "bbn_deuterium_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4056,6 +4062,12 @@
     },
     {
       "node_id": "electron_gminus2_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "empirical_discharge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4927,11 +4939,11 @@
       "4": 68,
       "5": 1
     },
-    "avg_trust_level": 2.06,
-    "avg_node_trust_level": 2.06,
+    "avg_trust_level": 2.05,
+    "avg_node_trust_level": 2.05,
     "avg_axiom_level": 3.02,
-    "nodes_total": 368,
-    "nodes_at_level_0_1": 239,
+    "nodes_total": 370,
+    "nodes_at_level_0_1": 241,
     "nodes_at_level_3_plus": 107
   }
 }

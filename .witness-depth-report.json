@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-02T22:12:08.294558+00:00",
+  "generated": "2026-08-05T20:13:52.618900+00:00",
   "stats": {
     "companions_total": 67,
     "by_classification": {
@@ -9,7 +9,7 @@
       "specification": 12,
       "no-conditional": 14
     },
-    "orphan_specified_count": 2
+    "orphan_specified_count": 3
   },
   "pairs": [
     {
@@ -511,7 +511,7 @@
       "conditional": {
         "name": "clebschGordanDecomp",
         "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-        "line": 268,
+        "line": 278,
         "kind": "genuine",
         "hypotheses": [
           "j1",
@@ -522,7 +522,7 @@
       "unconditional": {
         "name": "clebschGordanDecomp_unconditional",
         "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-        "line": 376,
+        "line": 386,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1227,7 +1227,7 @@
       "conditional": {
         "name": "horizontalLift_exists",
         "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1457,
+        "line": 1552,
         "kind": "genuine",
         "hypotheses": [
           "hp",
@@ -1241,7 +1241,7 @@
       "unconditional": {
         "name": "horizontalLift_exists_unconditional",
         "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1497,
+        "line": 1592,
         "status": "open",
         "tags": [],
         "hypotheses": [
@@ -1786,7 +1786,7 @@
       "conditional": {
         "name": "physproof_isAware",
         "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-        "line": 402,
+        "line": 403,
         "kind": "?",
         "hypotheses": [],
         "conclusion_preview": "PhysicalAwareSystem.IsAware physproofSystem 0.03"
@@ -1794,7 +1794,7 @@
       "unconditional": {
         "name": "physproof_isAware_unconditional",
         "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-        "line": 439,
+        "line": 440,
         "status": "done",
         "tags": [],
         "hypotheses": [],
@@ -2143,7 +2143,7 @@
       "conditional": {
         "name": "state_to_measurement_closure_via_A2_A3",
         "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-        "line": 229,
+        "line": 230,
         "kind": "specified",
         "hypotheses": [
           "S",
@@ -2157,7 +2157,7 @@
       "unconditional": {
         "name": "state_to_measurement_closure_via_A2_A3_unconditional",
         "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-        "line": 251,
+        "line": 252,
         "status": "source-only",
         "tags": [],
         "hypotheses": [
@@ -2833,7 +2833,7 @@
       "unconditional": {
         "name": "yang_mills_continuum_limit_unconditional",
         "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-        "line": 322,
+        "line": 323,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -2936,6 +2936,13 @@
       "line": 1828,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "OSReconstructionWithMassGapProperty.exists_pos_gap_unconditional"
+    },
+    {
+      "conditional_name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 758,
+      "classification": "TAUTOLOGICAL",
+      "expected_companion": "gribov_no_global_gauge_unconditional"
     }
   ],
   "methodology": "For each `_unconditional` companion (tagged honest-unconditional or named with the suffix), compute the conditional partner and extract the depth gap: smuggled hypotheses, witness axioms, and proof-kind delta. Orphan-specified are conditional-form capstones with no `_unconditional` companion; the session-247 convention requires every conditional-form capstone to have one."

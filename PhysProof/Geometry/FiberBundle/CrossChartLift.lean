@@ -528,10 +528,14 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- The left action on the trivial bundle `ℝ × G`.
 
-    `local`, deliberately: a globally-registered `MulAction G (ℝ × G)` would sit in a
-    diamond with `Prod.instMulAction` for any downstream file that happens to have
-    `MulAction G ℝ` in scope. This witness needs the action only inside this section. -/
-local instance : MulAction G (ℝ × G) where
+    `scoped`, deliberately, and the compiler confirmed the reason: Mathlib's
+    `Prod.mulAction` really does apply to `ℝ × G` for suitable `G`, so a globally
+    registered instance here would sit in a diamond with it (a downstream file elaborating
+    `chartPoint` on this bundle synthesised `Prod.mulAction` and reported it *not*
+    definitionally equal to this one). `scoped` keeps the diamond out of every file that
+    does not ask for it, while letting a consumer opt in with
+    `open scoped PhysProof.CrossChartWitness`. -/
+scoped instance : MulAction G (ℝ × G) where
   smul g p := (p.1, g * p.2)
   one_smul p := by
     show ((p.1, 1 * p.2) : ℝ × G) = p
