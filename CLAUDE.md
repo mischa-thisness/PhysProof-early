@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T15:43:06-06:00 -->
+<!-- Last updated: 2026-08-05T15:58:05-06:00 -->
 
 ## Current Project State
 
@@ -359,13 +359,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       791 sessions
+       792 sessions
 
 ### Next Priority
-1. **Promote the Lorentzian-metric / causal-structure layer on `GlobHypSpacetime` to a
-   first-class build-queue item.** It is currently phrased as half of `lcqft_to_hkTheory_recovery`'s named referent; this session shows it gates at least two walls, and it must precede any
-   statement fix rather than accompany one.
-2. **Do not attempt `haagKastler_is_lcqft_on_minkowski_unconditional` again until it lands.**
-   The `sorry` is not the obstruction and re-swinging cannot help — the honest theorem is
-   not yet typeable. The docstring now says so at source, so the next reader does not have
+1. **Decide `prop-2026-08-05-005`** — attach `HasCausalOrder` to `GlobHypSpacetime`. Three
+   options costed; I lean at the optional-mixin variant as the only one that cannot break a
+   live consumer.
+2. **Prove Minkowski's relation is a `HasCausalOrder`** — reflexivity is immediate,
+   transitivity is the reverse triangle inequality for causal vectors. That is the brick that
+   makes the interface bite on the case the target is actually about.
+3. **Then, and only then, restate `haagKastler_is_lcqft_on_minkowski_unconditional`** with real
 - …(truncated — see latest journal)

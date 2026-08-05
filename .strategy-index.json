@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:42:20.368796",
+  "generated": "2026-08-05T15:57:20.677544",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30736,6 +30736,46 @@
         "direct:",
         "verification:"
       ]
+    },
+    {
+      "description": "**Searching for the thing before building it.** Core Principle 2 is \"Mathlib-eager,",
+      "session": 792,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Building as a new module rather than editing `GlobHypSpacetime`.** That kept the whole",
+      "session": 792,
+      "heading": "What worked",
+      "sorry_refs": [
+        "GlobHypSpacetime"
+      ]
+    },
+    {
+      "description": "**Proving the anti-degeneracy law rather than assuming it.**",
+      "session": 792,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Declining `PartialOrder` for a stated physical reason.** The easy move is to reuse",
+      "session": 792,
+      "heading": "What worked",
+      "sorry_refs": [
+        "PartialOrder"
+      ]
+    },
+    {
+      "description": "**Staying off the parallel session's target.** The rotation named",
+      "session": 792,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A missing interface and a missing theory look identical from inside a blocked proof.** Both",
+      "session": 792,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34655,6 +34695,21 @@
       "type": "pattern",
       "context": "method_transfer",
       "description": "REUSABLE, and it is a NEGATIVE result about my own best move: the s790 degeneracy-certificate trick did NOT transfer here, and the difference is one I had to check rather than feel. For Wightman the certificate was strictly WEAKER than the target (stated with no WightmanTheory in scope), so it could"
+    },
+    {
+      "type": "strategy",
+      "context": "session_792",
+      "description": "session 792: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "causal_structure_reprice",
+      "description": "RE-PRICING the s791 referent, and it shrinks. s791 found HK locality UNSTATEABLE because GlobHypSpacetime has no causal relation \u2014 still true. What is new: the causal structure is NOT missing from the project. HaagKastler.lean has MinkowskiSpace, lorentzInner, a real causalComplement and an HKTheory"
+    },
+    {
+      "type": "strategy",
+      "context": "causal_structure_layer",
+      "description": "approach: land the bracket as a NEW module so nothing existing is modified (Level 1). Abstract HasCausalOrder class + SpacelikeSeparated + SpacelikeSeparatedRegions with genuinely proved laws, whose payoff is that HK locality becomes TYPEABLE. Attaching it to GlobHypSpacetime is the Level-2 step and"
     }
   ],
   "effectiveness": [
@@ -39913,10 +39968,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4209,
+    "journal_insights": 4215,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 21,
+    "activity_events": 24,
     "effectiveness_scored": 343
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:42:17.255527",
+  "generated": "2026-08-05T15:57:17.583715",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -11278,6 +11278,43 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"40\" y1=\"14\" x2=\"40\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <path d=\"M 20,29 Q 40,9 60,29\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <polyline points=\"23.5,26 20,29.2 16.5,26.5\" stroke=\"var(--green)\"/>\n  <polyline points=\"56.5,26 60,29.2 63.5,26.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"20\" cy=\"33\" r=\"3.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"60\" cy=\"33\" r=\"3.4\" stroke=\"var(--green)\"/>\n  <polyline points=\"24,33 31,33 28.5,30.5 31,33 28.5,35.5\" stroke=\"var(--green)\"/>\n  <polyline points=\"56,33 49,33 51.5,30.5 49,33 51.5,35.5\" stroke=\"var(--green)\"/>\n  <line x1=\"22\" y1=\"54\" x2=\"58\" y2=\"54\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <polygon points=\"40,54 36,62 44,62\" stroke=\"var(--amber)\"/>\n  <line x1=\"22\" y1=\"54\" x2=\"22\" y2=\"59\" stroke=\"var(--amber)\"/>\n  <line x1=\"18\" y1=\"59\" x2=\"26\" y2=\"59\" stroke=\"var(--amber)\"/>\n  <line x1=\"58\" y1=\"54\" x2=\"58\" y2=\"59\" stroke=\"var(--amber)\"/>\n  <line x1=\"54\" y1=\"59\" x2=\"62\" y2=\"59\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/QFT/Axioms/CausalStructure.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Haag, R., \"Local Quantum Physics: Fields, Particles, Algebras\", 2nd ed. (Springer, 1996)",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. III.1 \u2014 the locality axiom over causal complements this module makes statable",
+          "urls": [
+            "https://doi.org/10.1007/978-3-642-61458-3"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Brunetti, R., Fredenhagen, K. & Verch, R., \"The generally covariant locality principle\", CMP 237 (2003) 31-68",
+          "url": null,
+          "doi": "10.1007/s00220-003-0815-7",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The locally covariant framework whose LCQFT layer lacked a causal relation",
+          "urls": []
+        }
+      ],
+      "narrative": "Session 791 re-verified `haagKastler_is_lcqft_on_minkowski_unconditional` and found the\nreason 28 attempts had failed: its docstring promises isotony, Einstein causality and\nPoincar\u00e9 covariance, and two of those three are not merely missing from the type \u2014 they\ncannot be written. Locality says spacelike-separated regions give commuting subalgebras,\nand `GlobHypSpacetime` carries exactly `carrier : Type*`, `dim : \u2115` and two opaque\nplaceholder `Prop`s. There is no metric and no causal relation, so \"spacelike separated\"\nhas nowhere to live.\n\nSession 792 then found the complementary fact: the causal structure is not missing from\nthe *project*. `HaagKastler.lean` carries `MinkowskiSpace`, `lorentzInner`, a genuine\n`causalComplement` and an `HKTheory.locality` field;\n`Foundations/Pregeometry/CausalSet.lean` carries an abstract partial-order causal layer,\nsorry-free, with `causalPast`, `causalFuture` and `IsAntichain`. Mathlib, checked, has\nneither Lorentzian geometry nor causal structure. So the gap between the LCQFT layer and\nthe Haag-Kastler layer is not a missing theory. It is a missing *interface*.\n\nThis module supplies that interface, deliberately as a new file that modifies nothing:\n`HasCausalOrder` axiomatises a reflexive, transitive causal precedence;\n`SpacelikeSeparated` is the derived unrelatedness of two points; and\n`SpacelikeSeparatedRegions` lifts it to sets, which is the form Einstein causality actually\nquantifies over. The laws proved here are the ones a locality argument uses without\nremarking on them \u2014 symmetry, monotonicity under shrinking regions, vacuity on the empty\nregion, and the fact that a region is spacelike from itself exactly when it is empty (the\nlast is the sharp one: it rules out the degenerate reading in which \"all regions commute\nwith themselves\" would trivialise the axiom).\n\nThe payoff is `localityIsTypeable`, which is not a deep theorem \u2014 it is a Prop that could\nnot be written before this file existed, exhibited to show that it now can be. Attaching\nthis interface to `GlobHypSpacetime` changes a structure with live consumers and is a\nlevel-2 decision, so it is proposed rather than taken.",
+      "plain": {
+        "text": "Two events in spacetime are \"spacelike separated\" when neither can influence the other \u2014\nno signal, not even light, has time to travel between them. Einstein causality says\nmeasurements in two such regions cannot disturb each other, which in this framework means\ntheir observables commute.\n\nTo *say* that, you need a notion of which events can reach which. The project already had\nthat notion in two places \u2014 a concrete one for flat spacetime, and an abstract order-based\none for discrete spacetime models \u2014 but the layer where the general theory lives had no\nnotion of reachability at all, so the sentence \"these two regions cannot influence each\nother\" could not be written there, let alone proved. This file supplies the missing\nvocabulary and proves the small facts any argument about it leans on: that separation is\nsymmetric, that shrinking a separated region keeps it separated, and that the only region\nseparated from itself is the empty one.\n\nis axiomatised here is only the resulting order relation, which is strictly less\ninformation \u2014 a causal order determines the conformal geometry (Malament 1977) but not the\nvolume element. Nothing here proves that any particular relation is the causal order of an\nactual spacetime.",
+        "confidence": 90,
+        "breaks": "The metaphor's \"signal travel time\" is a metric fact about Lorentzian geometry; what",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"14\" y1=\"66\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"66\" y1=\"66\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"14\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"66\" y1=\"14\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"3.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"18\" r=\"3\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"62\" r=\"3\" stroke=\"var(--green)\"/>\n  <circle cx=\"16\" cy=\"40\" r=\"3.4\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <circle cx=\"64\" cy=\"40\" r=\"3.4\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <path d=\"M22 40 h13 M45 40 h13\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n</svg>"
+      }
+    },
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": {
       "references": [
         {
@@ -20117,13 +20154,13 @@
     }
   },
   "stats": {
-    "files_with_references": 252,
-    "files_with_narratives": 316,
-    "files_with_plain": 358,
-    "total_entries": 1181,
+    "files_with_references": 253,
+    "files_with_narratives": 317,
+    "files_with_plain": 359,
+    "total_entries": 1183,
     "by_type": {
-      "PAPER": 983,
-      "TEXTBOOK": 188,
+      "PAPER": 984,
+      "TEXTBOOK": 189,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

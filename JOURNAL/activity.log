@@ -3574,3 +3574,82 @@
 [15:43:01] pipeline_step | honesty | counts: 591g / 21s / 72a / 1v (+0 silent-axd, 0 stuck)
 [15:43:04] pipeline_step | phase_a | end: scan complete — 8 open, 684 done (+0), 7 ready
 [15:43:05] insight | meta_review_drift | meta-review detected 1 drift finding(s) — see .state/cache/meta-review-close.log
+[15:43:12] pipeline_step | phase_d | end: pushed ecb29ae40 to Forgejo
+[15:43:12] session_end | 791 | The wall rotation surfaced `haagKastler_is_lcqft_on_minkowski_unconditional` — 28 prior. 8 open, 684 done
+[15:43:12] context |  | 557863/1000000
+[15:43:13] limits |  | 5h:14/100/9406,7d:76/100/1006,ts:1785966193
+[15:43:14] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 1655,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 136,   "ts": "2026-08-05T15:43:14" }
+[15:43:37] context |  | 557863/1000000
+[15:43:39] limits |  | 5h:14/100/9380,7d:76/100/980,ts:1785966219
+[15:43:40] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 1681,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 137,   "ts": "2026-08-05T15:43:40" }
+[15:45:49] pipeline_step | complete | session 791 complete: +0 proofs, 684 done, 212s
+[15:46:43] context |  | 557863/1000000
+[15:46:45] limits |  | 5h:14/100/9195,7d:76/100/795,ts:1785966405
+[15:46:45] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 1866,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 140,   "ts": "2026-08-05T15:46:45" }
+[15:46:45] pipeline_step | loop_deploy_fail | make deploy failed after the iteration
+[15:47:01] calibration | loop_iter_5 | [auto] iteration 4 closed (4 manual cognitive events, floor 10): s791: STATEMENT RE-VERIFICATION that changes a wall's classification (the briefing's second success criterion). haagKastler_is_lcqft_on_minkowski_unconditional, 28 prior attempts: its docstring promises isotony + Einstein causality + Poincare covariance; the type carries isotony as DATA ONLY (a map with no functoriality law) and the other two are not merely absent but UNSTATEABLE — structure GlobHypSpacetime carries exactly carrier, dim and two opaque placeholder Props, so no metric and no causal relation exist and 'spacelike sep
+[15:47:03] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 3 blocker(s); see release-audit.py --what-blocks riemann
+[15:47:04] session_start | session_792 | session 792 starting
+[15:47:05] pipeline_step | axle:session/792 | AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)
+[15:47:26] pipeline_step | build | session 792: build clean
+[15:47:29] pipeline_step | integrity | session 792: warm start — integrity skipped
+[15:47:48] pipeline_step | honesty | counts: 591g / 21s / 72a / 1v (+0 silent-axd, 0 stuck)
+[15:47:48] context |  | 557863/1000000
+[15:47:49] pipeline_step | integrity | session 792: all checks complete (0 failures)
+[15:47:49] briefing | session_792 | compose start
+[15:47:49] briefing | session_792 | warming helpers in parallel (QW-12)
+[15:47:50] limits |  | 5h:14/100/9130,7d:76/100/730,ts:1785966470
+[15:47:50] briefing | session_792 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[15:47:50] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 24,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 141,   "ts": "2026-08-05T15:47:50" }
+[15:48:53] context |  | 557863/1000000
+[15:48:55] limits |  | 5h:14/100/9065,7d:76/100/665,ts:1785966535
+[15:48:55] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 89,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 142,   "ts": "2026-08-05T15:48:55" }
+[15:48:57] briefing | session_792 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[15:48:57] briefing | session_792 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[15:48:57] briefing | session_792 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[15:49:01] briefing | session_792 | tier: SELF-AUDIT (blind spots · instructions)
+[15:49:01] briefing | session_792 | REFERENCE tier → .session-briefing.reference.md (61KB, lazy)
+[15:49:01] briefing | session_792 | SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)
+[15:49:01] briefing | session_792 | compose complete · 111KB · 41 sections
+[15:49:01] pipeline_step | briefing | session 792: briefing written (111KB)
+[15:49:06] context |  | 0/1000000
+[15:49:07] context |  | 557863/1000000
+[15:49:08] limits |  | 5h:14/100/9052,7d:76/100/652,ts:1785966548
+[15:49:08] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 102,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 142,   "ts": "2026-08-05T15:49:08" }
+[15:49:09] build | 792 | session start: build clean (42046 lines, 0 sorry)
+[15:49:20] strategy | session_792 | session 792: briefing ingested; specific strategy events to follow as work begins
+[15:49:21] session_start | session_792 | briefing ingested — session 792 active
+[15:49:22] insight | session_792_briefing | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field"><defs><linearGradient id="pn8b93fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16203f"/><stop offset="1" stop-color="#0a0f1f"/></linearGradient><linearGradient id="br8b93fa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b93fa"/><stop offset="1" stop-color="#fabc8b"/></linearGradient><radialGradient id="gl8b93fa" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fabc8b" stop-opacity="0.32"/><stop offset="1" stop-color="#fabc8b" stop-opacity="0"/></radialGradient></defs><rect width="900" height="122" rx="4" fill="url(#pn8b93fa)"/><ellipse cx="745" cy="58" rx="154" ry="54" fill="url(#gl8b93fa)"/><rect width="900" height="4" rx="2" fill="url(#br8b93fa)"/><g opacity="0.95"><circle cx="743" cy="64" r="32.2" fill="#ffffff" opacity="0.16"/><circle cx="743" cy="64" r="36" fill="none" stroke="#8b93fa" stroke-width="2" opacity="0.7"/><polyline points="749,25 754,29 749,32" fill="none" stroke="#8b93fa" stroke-width="1.1" opacity="0.7"/><circle cx="779" cy="64" r="2.4" fill="#8b93fa" opacity="0.9"/><line x1="779" y1="64" x2="805" y2="64" stroke="#8b93fa" stroke-width="1.5" opacity="0.85"/><polyline points="801,67 805,64 801,61" fill="none" stroke="#8b93fa" stroke-width="1.5" opacity="0.85"/><line x1="779" y1="64" x2="799" y2="47" stroke="#fabc8b" stroke-width="1.7" opacity="0.95"/><polyline points="798,51 799,47 794,47" fill="none" stroke="#fabc8b" stroke-width="1.7" opacity="0.95"/><path d="M805 64 A26 26 0 0 0 799 47" fill="none" stroke="#fabc8b" stroke-width="1" opacity="0.6"/><text x="711" y="69" fill="#8b93fa" font-size="8" opacity="0.7">C</text><text x="807" y="54" fill="#fabc8b" font-size="9" opacity="0.95">θ</text></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">NEXT GAP</text></g><text x="80" y="19" fill="#5b6aa0" font-size="8.5">session 792 · build CLEAN · 99% proved</text><text x="14" y="40" fill="#e8edff" font-size="14" font-weight="600">horizontalLift_exists_unconditional</text><text x="14" y="79" fill="#ffffff" font-size="10" font-style="italic" opacity="0.95">carrying a frame around a loop rotates it — that twist is the field</text><text x="14" y="101" font-size="9" data-lean-file="PhysProof/Geometry/FiberBundle/Connection.lean" data-lean-line="1592" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">Connection.lean:1592 ↗</text></svg>
+[15:49:22] context |  | 557863/1000000
+[15:49:23] limits |  | 5h:14/100/9037,7d:76/100/637,ts:1785966563
+[15:49:24] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 118,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 142,   "ts": "2026-08-05T15:49:24" }
+[15:49:58] context |  | 560640/1000000
+[15:50:00] limits |  | 5h:14/100/9000,7d:76/100/600,ts:1785966600
+[15:50:01] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 154,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 143,   "ts": "2026-08-05T15:50:01" }
+[15:50:51] discovery | causal_structure_reprice | RE-PRICING the s791 referent, and it shrinks. s791 found HK locality UNSTATEABLE because GlobHypSpacetime has no causal relation — still true. What is new: the causal structure is NOT missing from the project. HaagKastler.lean has MinkowskiSpace, lorentzInner, a real causalComplement and an HKTheory.locality field; Pregeometry/CausalSet.lean has an abstract PartialOrder causal layer, sorry-free, with causalPast/causalFuture/IsAntichain. Mathlib has NOTHING (no Lorentzian, no causal). So the referent is not 'build Lorentzian geometry' - it is 'GlobHypSpacetime carries no way to expose a causal  || The wing exists and the fuselage exists; nobody built the mounting bracket. (plg 91/100)
+[15:50:52] strategy | causal_structure_layer | approach: land the bracket as a NEW module so nothing existing is modified (Level 1). Abstract HasCausalOrder class + SpacelikeSeparated + SpacelikeSeparatedRegions with genuinely proved laws, whose payoff is that HK locality becomes TYPEABLE. Attaching it to GlobHypSpacetime is the Level-2 step and stays a proposal. || Build the bracket and prove it holds weight, before asking to drill into the airframe.
+[15:51:04] context |  | 566434/1000000
+[15:51:05] limits |  | 5h:14/100/8935,7d:76/100/535,ts:1785966665
+[15:51:06] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 219,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 144,   "ts": "2026-08-05T15:51:06" }
+[15:52:06] lakebuild | Physics.QFT.Axioms.CausalStructure | PASS 1s · 511 lines · 6 warn · 0 sorry
+[15:52:09] context |  | 574305/1000000
+[15:52:10] limits |  | 5h:14/100/8869,7d:76/100/469,ts:1785966730
+[15:52:11] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 285,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 145,   "ts": "2026-08-05T15:52:11" }
+[15:53:07] lakebuild | PhysProof | PASS 16s · 42070 lines · 3994 warn · 0 sorry
+[15:53:14] context |  | 585341/1000000
+[15:53:15] limits |  | 5h:14/100/8804,7d:76/100/404,ts:1785966795
+[15:53:16] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 8,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 146,   "ts": "2026-08-05T15:53:16" }
+[15:54:19] context |  | 590096/1000000
+[15:54:20] limits |  | 5h:14/100/8739,7d:76/100/339,ts:1785966860
+[15:54:21] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 73,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     8,     7   ],   "session_elapsed_min": 147,   "ts": "2026-08-05T15:54:21" }
+[15:55:24] context |  | 597420/1000000
+[15:55:25] limits |  | 5h:14/100/8674,7d:76/100/274,ts:1785966925
+[15:55:26] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 138,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     7   ],   "session_elapsed_min": 148,   "ts": "2026-08-05T15:55:26" }
+[15:56:29] context |  | 601553/1000000
+[15:56:30] limits |  | 5h:14/100/8609,7d:76/100/209,ts:1785966990
+[15:56:31] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 203,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     7   ],   "session_elapsed_min": 150,   "ts": "2026-08-05T15:56:31" }
+[15:57:34] context |  | 608182/1000000
+[15:57:35] limits |  | 5h:14/100/8544,7d:76/100/144,ts:1785967055
+[15:57:36] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 268,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     8,     8,     8,     8,     7   ],   "session_elapsed_min": 151,   "ts": "2026-08-05T15:57:36" }
+[15:58:01] pipeline_step | honesty | counts: 591g / 21s / 72a / 1v (+0 silent-axd, 0 stuck)
+[15:58:04] pipeline_step | phase_a | end: scan complete — 8 open, 684 done (+0), 7 ready
