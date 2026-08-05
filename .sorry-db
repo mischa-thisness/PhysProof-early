@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T17:04:08.015568",
+  "generated": "2026-08-05T17:08:12.878153",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -24526,9 +24526,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 31,
-      "last_attempt": "2026-07-23T21:10:46.089366",
-      "last_attempt_notes": "[partial] verification:charter-road-brick-not-an-attack: NOT attacked this session (wall-rotation gate: FATIGUED, do-not-re-swing until referent lands). Honest road note: s736 landed Stage 0 of the spectral general-case program (BorelPVM + D5 port + certificates) \u2014 the program that per its bank \u00a75 LIGHTENS this wall (gap (b), the PVM side of the Stone bridge, falls when Stages 1-2 land). This entry is a verification-class note and deliberately does NOT claim attack credit or reset the staleness clock.",
+      "attempts": 32,
+      "last_attempt": "2026-08-05T17:12:46.030403",
+      "last_attempt_notes": "[partial] direct:blocker-reverify-at-source-supersedes-the-s655-record: FALSIFIER RUN 2 OF 3 (heartbeat 521). Attacked the most-attempted wall in the project directly. Target NOT closed, sorry stands. THE TRACKED BLOCKER DESCRIPTION IS STALE BY 116 SESSIONS and this entry supersedes it. The s655 record \u2014 carried into every briefing since \u2014 says poincareRep, energyMomentumOp and spectralMeasureH are three independent fields with NO data path connecting the intertwining hypothesis to the goal. HALF OF THAT IS NOW FALSE: since s771 (prop-2026-07-27-001, approved) SpectralMeasure carries a clamp-grade represents field, so spectralMeasureH IS tied to energyMomentumOp 0 BY THE TYPE. Verified by reading WightmanAxioms.lean field list at source, not inferred. WHAT SURVIVES IS SHARPER AND IS ONE MISSING LINK: poincareRep and energyMomentumOp remain independent fields, and the claim that P generates translations (U(a,1) = e^{iP.a}) appears ONLY in the docstring at WightmanAxioms.lean:533 \u2014 there is no field asserting it. So the honest blocker is: WightmanTheory has no Stone-theorem field, and adding one is a structure change with live consumers (level 2). Combined with s711 already having landed cpt_preserves_mass_gap_of_pvm_commutes (the reduction from the antiunitary-PVM-conjugation output to this conjunct), the remaining distance is exactly that one field plus the conjugation layer. INVERSION WORTH RECORDING: here the SOURCE docstring was accurate and the DERIVED tracking record had gone stale \u2014 the opposite of this run four other findings, where prose was wrong and code was right. A stale blocker is as costly as a false one: it told 116 sessions of readers the gap was three links wide when it is one. Source docstring updated in place with the correction and the confirmation route. Build clean 8279 jobs.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24757,9 +24757,18 @@
           "result": "partial",
           "reason": "NOT attacked this session (wall-rotation gate: FATIGUED, do-not-re-swing until referent lands). Honest road note: s736 landed Stage 0 of the spectral general-case program (BorelPVM + D5 port + certificates) \u2014 the program that per its bank \u00a75 LIGHTENS this wall (gap (b), the PVM side of the Stone bridge, falls when Stages 1-2 land). This entry is a verification-class note and deliberately does NOT claim attack credit or reset the staleness clock.",
           "timestamp": "2026-07-23T21:10:46.089366"
+        },
+        {
+          "session": 796,
+          "strategy": "direct:blocker-reverify-at-source-supersedes-the-s655-record",
+          "result": "partial",
+          "reason": "FALSIFIER RUN 2 OF 3 (heartbeat 521). Attacked the most-attempted wall in the project directly. Target NOT closed, sorry stands. THE TRACKED BLOCKER DESCRIPTION IS STALE BY 116 SESSIONS and this entry supersedes it. The s655 record \u2014 carried into every briefing since \u2014 says poincareRep, energyMomentumOp and spectralMeasureH are three independent fields with NO data path connecting the intertwining hypothesis to the goal. HALF OF THAT IS NOW FALSE: since s771 (prop-2026-07-27-001, approved) SpectralMeasure carries a clamp-grade represents field, so spectralMeasureH IS tied to energyMomentumOp 0 BY THE TYPE. Verified by reading WightmanAxioms.lean field list at source, not inferred. WHAT SURVIVES IS SHARPER AND IS ONE MISSING LINK: poincareRep and energyMomentumOp remain independent fields, and the claim that P generates translations (U(a,1) = e^{iP.a}) appears ONLY in the docstring at WightmanAxioms.lean:533 \u2014 there is no field asserting it. So the honest blocker is: WightmanTheory has no Stone-theorem field, and adding one is a structure change with live consumers (level 2). Combined with s711 already having landed cpt_preserves_mass_gap_of_pvm_commutes (the reduction from the antiunitary-PVM-conjugation output to this conjunct), the remaining distance is exactly that one field plus the conjugation layer. INVERSION WORTH RECORDING: here the SOURCE docstring was accurate and the DERIVED tracking record had gone stale \u2014 the opposite of this run four other findings, where prose was wrong and code was right. A stale blocker is as costly as a false one: it told 116 sessions of readers the gap was three links wide when it is one. Source docstring updated in place with the correction and the confirmation route. Build clean 8279 jobs.",
+          "timestamp": "2026-08-05T17:12:46.030403"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 796,
+      "last_real_attempt_session": 796
     },
     {
       "attempt_history": [
@@ -56391,8 +56400,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

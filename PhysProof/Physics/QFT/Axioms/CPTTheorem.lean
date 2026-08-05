@@ -1829,6 +1829,26 @@ theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by
     is exactly the Stone bridge itself (prop-2026-06-15-002,
     `META/stone-bridge-plan-2026-06-14.md`).
 
+    **s796 re-verification — the gap is now ONE field, and the tracked blocker
+    description is stale.** The `.sorry-db` attempt history (from s655, carried
+    into every briefing since) says `poincareRep`, `energyMomentumOp` and
+    `spectralMeasureH` are three independent fields with no data path between
+    them. Half of that is no longer true: since **s771** (`prop-2026-07-27-001`)
+    `SpectralMeasure` carries a clamp-grade `represents` field, so
+    `spectralMeasureH` **is** tied to `energyMomentumOp 0` by the type. Read
+    `WightmanAxioms.lean`'s field list to confirm.
+
+    What survives is sharper and is a single missing link: `poincareRep` and
+    `energyMomentumOp` are still independent, and the claim that `P` generates
+    translations — `U(a,1) = e^{iP·a}` — appears **only in the docstring** at
+    `WightmanAxioms.lean:533`, not in any field. So the honest statement of this
+    target's blocker is: *`WightmanTheory` has no field asserting Stone's theorem*,
+    and adding one is a structure change with live consumers.
+
+    Note the inversion worth recording: here the **source** docstring was accurate
+    and the **derived** tracking record had gone stale, which is the opposite of
+    this project's usual defect direction.
+
     History: before session 647 this theorem concluded only the two PROVED
     conjuncts while its name and docstring claimed the spectral statement
     (audit finding 37: Δ, the gap, the vacuum-fixing and intertwining
