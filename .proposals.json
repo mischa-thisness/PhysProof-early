@@ -948,6 +948,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-05-006",
+      "created_at": "2026-08-05T23:26:21Z",
+      "expires_at": "2026-09-04T23:26:21Z",
+      "session": 797,
+      "level": 2,
+      "title": "Blocker descriptions go stale silently - 3 of 3 audited were wrong. Add a re-verification trigger, because .proposals.json and .sorry-db do not talk",
+      "rationale": "EVIDENCE, gathered by running my own falsifier across s795-s797. I attacked three FATIGUED walls directly. None moved. ALL THREE had a stale or mis-scoped recorded blocker.\n\nuv_stability (s795) - the record says the existential is gameable, which is true, but omits that the missing piece is ONE CLAUSE (a rate bound) already expressible in the same file via CouplingRecursion two hundred lines below. Landed the two bounds that state it.\n\ncpt_preserves_mass_gap (s796) - the record (s655, carried into every briefing for 116 sessions) says three fields have no data path. HALF FALSE since s771: prop-2026-07-27-001 gave SpectralMeasure a clamp-grade represents field, tying spectralMeasureH to energyMomentumOp 0 BY THE TYPE. The surviving gap is one missing field, not three.\n\nlatticeGapSurvivesContinuumLimit_unconditional (s797) - the record says the restatement is blocked on TransferMatrix.lean exporting defined eigenvalue functions. They exist, proved, no axiom, no sorry, for the 2-D SU(N) window. TransferMatrix.lean OWN docstring says it does not touch the LatticeLimit sorry - the correct file knew, and nothing propagated.\n\nTHE MECHANISM, the same one each time. Blockers are claims about the CURRENT tree, stored in .sorry-db attempt history, and nothing re-checks them. They rot when a DIFFERENT file changes, so unlike a docstring - which rots where a reader will eventually look - a stale blocker is only refutable by opening a file nobody attacking that target has any reason to open. Two of the three were repaired by approved proposals executed for unrelated reasons; .proposals.json and .sorry-db have no cross-reference at all.\n\nCOST: a stale blocker is as expensive as a false one. The cpt record told 116 sessions of readers the gap was three links wide when it is one. That is exactly what makes a target look unattackable and keeps the never-give-up gate cycling it forever.\n\nPROPOSED, cheapest first:\n(a) At close-out, for every APPROVED proposal that names a structure or type, grep open-sorry blocker texts for that name and print a re-verify list. Roughly ten lines in the learning loop; catches the s771 case exactly.\n(b) Add a blocker_verified_session field to .sorry-db entries and surface staleness in the briefing, e.g. \"blocker last verified s655, 142 sessions ago\", next to the attempt count. Cheap, and makes the age visible where the decision is made.\n(c) On any session that touches file X, flag open sorrys whose blocker text mentions X.\nI recommend (a) plus (b). (c) is noisier and I would not start there.\n\nWHY LEVEL 2: it changes what the briefing composer and the learning loop emit, which is lifecycle tooling, and (b) adds a field to .sorry-db that other consumers read.\n\nNOT PROPOSED: re-auditing every blocker now. Three of three is a striking rate but it is three; the fix should be a trigger, not a sweep.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
