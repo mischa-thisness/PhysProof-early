@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-03T22:24:58.256098",
+  "generated": "2026-08-05T13:57:40.931612",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -12395,7 +12395,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 114] [success] native_decide, 256 BF runs",
-      "line": 1265,
+      "line": 1264,
       "missing_typeclasses": [],
       "name": "theorem bitmap_correct_zero_tail",
       "reference": "",
@@ -12441,7 +12441,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 114] [success] native_decide, 256 BF runs",
-      "line": 1286,
+      "line": 1284,
       "missing_typeclasses": [],
       "name": "theorem bitmap_correct_nonzero_tail",
       "reference": "",
@@ -19423,7 +19423,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-11T12:42:48.894123",
       "last_attempt_notes": "[session 78] [success] +5 cascade",
-      "line": 1457,
+      "line": 1552,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_exists",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -19439,7 +19439,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1497,
+      "line": 1592,
       "name": "theorem horizontalLift_exists_unconditional",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists_unconditional",
@@ -19721,7 +19721,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [fail] (from journal)",
-      "line": 1519,
+      "line": 1614,
       "missing_typeclasses": [],
       "name": "theorem horizontalLift_unique",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -19769,7 +19769,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1550,
+      "line": 1645,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -19817,7 +19817,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1603,
+      "line": 1698,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19864,7 +19864,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1631,
+      "line": 1726,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19912,7 +19912,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1652,
+      "line": 1764,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -19959,7 +19959,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1690,
+      "line": 1810,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -52872,6 +52872,32 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Util/AxiomCooccurrence.lean",
+      "body": "# axiom co-occurrence guard\n\nA build-gated assertion that no declaration anywhere in the environment\ndepends on both members of a named axiom pair.",
+      "id": "axiom_cooccurrence",
+      "label": "axiom co-occurrence guard",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A build-gated whole-environment sweep that fails compilation if any declaration's transitive axiom closure contains two named axioms at once. Written for the s787 finding that horizontalLift_ode_existence and horizontalLift_ode_uniqueness are jointly inconsistent while no single declaration currently uses both.",
+      "relevance": "When two axioms are known to be jointly inconsistent but neither can yet be retired, the only thing standing between the project and a proof of False is that no declaration happens to reach both. Session 787 established that property by hand and called it \"a property of today's code that any new theorem using both would destroy.\" This command turns that observation into a build invariant, so the destroying commit fails to compile instead of shipping.",
+      "ref": "PhysProof/Util/AssertPureKernel.lean, Lean.collectAxioms, PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "body": "/- @experiment\n- name: awareness_A1_witness_length\n  display_name: \"AWARENESS A1 \u2014 alphabetization-closure witness length\"\n  lean_def: awareness_A1_witness_length\n  value: 0\n  uncertainty: 0\n  unit: \"characters\"\n  theory_bound: \"[0, 1000]\"\n  theory_bound_name: \"A1 Alphabetization closure (\u2203 code, ...) \u2014 1000-char sanity cap\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.1 (2026)\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A2_temperature_kelvin\n  display_name: \"AWARENESS A2 \u2014 substrate temperature (ambient)\"\n  lean_def: awareness_A2_temperature\n  value: 295\n  uncertainty: 5\n  unit: \"K\"\n  theory_bound: \"(0, 500]\"\n  theory_bound_name: \"A2 Landauer-Bekenstein positivity (T > 0)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.2 (2026); Landauer 1961\"\n  doi: \"10.1147/rd.53.0183\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A3_genuine_fibre_distinct_kinds\n  display_name: \"AWARENESS A3 \u2014 honest-count classifier distinct buckets\"\n  lean_def: awareness_A3_classifier_buckets\n  value: 2\n  uncertainty: 0\n  unit: \"buckets\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"A3 Honest self-accounting (nontrivial classifier)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.3 (2026); session 247 classifier\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A4_error_budget\n  display_name: \"AWARENESS A4 \u2014 empirical-coupling error budget\"\n  lean_def: awareness_A4_error_budget\n  value: 3\n  uncertainty: 0\n  unit: \"percent\"\n  theory_bound: \"[0, 10]\"\n  theory_bound_name: \"A4 Empirical anchoring (|pred - meas| \u2264 \u03b5\u00b7err)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.4 (2026); PDG 2024\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"",
       "id": "awareness_test",
@@ -56130,8 +56156,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

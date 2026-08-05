@@ -1,0 +1,88 @@
+<svg viewBox="0 0 460 760" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 788, portrait. A struck-through quotation from session 787 claiming no live declaration contains both ODE axioms. Below it, two axiom boxes joined by a red bottom sign reading proves False. Below those, a vertical column of declaration cells: one green cell with a single line to one axiom, and two red cells each with two lines reaching both axioms, named parallelTransport_const_loop and holonomyGroup_one_mem. Footer: 774,015 swept, 2 vacuous, guard two-sided.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (26, 50, 232, 24, "The parenthetical")
+       (26, 80, 244, 24, "that said checked")
+       (26, 106, 250, 13, "session 788 axiom co-occurrence")
+       (26, 150, 300, 12, "s787: no live declaration contains")
+       (26, 168, 200, 12, "BOTH axioms (checked)")
+       (26, 206, 120, 13, "the sweep read")
+       (26, 240, 180, 40, "774,015")
+       (196, 240, 60, 40, "2")
+       (26, 262, 150, 12, "closures swept")
+       (196, 262, 200, 12, "reach BOTH")
+       (36, 336, 190, 13, "horizontalLift_ode_")
+       (36, 356, 100, 13, "existence")
+       (250, 336, 190, 13, "horizontalLift_ode_")
+       (250, 356, 110, 13, "uniqueness")
+       (176, 402, 108, 13, "together: F False")
+       (26, 466, 260, 13, "one control - one axiom only")
+       (26, 570, 260, 13, "parallelTransport_const_loop")
+       (26, 640, 260, 13, "holonomyGroup_one_mem")
+       (26, 712, 300, 13, "guard live on every build")
+       (26, 734, 380, 12, "a third carrier breaks it - so does a repair")
+  -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 24px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .num{font:700 40px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .numbad{font:700 40px ui-sans-serif,system-ui,sans-serif;fill:#f85149}
+      .mono{font:400 13px ui-monospace,SFMono-Regular,monospace;fill:#e6edf3}
+      .bad{font:600 13px ui-monospace,SFMono-Regular,monospace;fill:#f85149}
+      .grn{font:600 13px ui-monospace,SFMono-Regular,monospace;fill:#3fb950}
+      .gone{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#6e7681}
+      .axbox{fill:#161b22;stroke:#7d8590;stroke-width:1.2}
+      .redln{stroke:#f85149;stroke-width:1.6;fill:none;opacity:.9}
+      .grnln{stroke:#3fb950;stroke-width:1.5;fill:none;opacity:.9}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="760"/>
+
+  <text class="ttl" x="26" y="50">The parenthetical</text>
+  <text class="ttl" x="26" y="80">that said “checked”</text>
+  <text class="sub" x="26" y="106">session 788 · axiom co-occurrence</text>
+
+  <text class="gone" x="26" y="150">s787: “no live declaration contains</text>
+  <text class="gone" x="26" y="168">BOTH axioms (checked)”</text>
+  <line x1="26" y1="146" x2="326" y2="146" stroke="#f85149" stroke-width="1.6"/>
+  <line x1="26" y1="164" x2="226" y2="164" stroke="#f85149" stroke-width="1.6"/>
+
+  <text class="sub" x="26" y="206">the sweep read every one:</text>
+  <text class="num" x="26" y="240">774,015</text>
+  <text class="numbad" x="196" y="240">2</text>
+  <text class="sub" x="26" y="262">closures swept</text>
+  <text class="sub" x="196" y="262">reach BOTH → vacuous</text>
+
+  <!-- the inconsistent pair -->
+  <rect class="axbox" x="26" y="318" width="200" height="52" rx="4"/>
+  <text class="mono" x="36" y="336">horizontalLift_ode_</text>
+  <text class="mono" x="36" y="356">existence</text>
+  <rect class="axbox" x="240" y="318" width="200" height="52" rx="4"/>
+  <text class="mono" x="250" y="336">horizontalLift_ode_</text>
+  <text class="mono" x="250" y="356">uniqueness</text>
+  <line x1="226" y1="344" x2="240" y2="344" stroke="#f85149" stroke-width="2.4"/>
+  <text class="bad" x="176" y="402">together: ⊢ False</text>
+  <path d="M126 370 L216 392" stroke="#f85149" stroke-width="1.6" fill="none"/>
+  <path d="M340 370 L262 392" stroke="#f85149" stroke-width="1.6" fill="none"/>
+
+  <!-- three declarations, drawn as cells with their edges upward -->
+  <path class="grnln" d="M40 452 L110 372"/>
+  <rect x="26" y="452" width="16" height="16" rx="2" fill="#3fb950"/>
+  <text class="grn" x="26" y="466" transform="translate(24,0)">one control — one axiom only</text>
+
+  <path class="redln" d="M40 556 L112 372"/>
+  <path class="redln" d="M40 556 L336 372"/>
+  <rect x="26" y="548" width="18" height="18" rx="2" fill="#f85149"/>
+  <text class="bad" x="52" y="570">parallelTransport_const_loop</text>
+
+  <path class="redln" d="M40 626 L118 372"/>
+  <path class="redln" d="M40 626 L342 372"/>
+  <rect x="26" y="618" width="18" height="18" rx="2" fill="#f85149"/>
+  <text class="bad" x="52" y="640">holonomyGroup_one_mem</text>
+
+  <line x1="26" y1="676" x2="434" y2="676" stroke="#21262d" stroke-width="1.4"/>
+  <text class="sub" x="26" y="712">guard live in PhysProof.lean, every build</text>
+  <text class="gone" x="26" y="734">a third carrier breaks it — so does a repair</text>
+</svg>
