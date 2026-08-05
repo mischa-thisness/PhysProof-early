@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:57:19.928259",
+  "generated": "2026-08-05T16:13:13.381010",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -25275,9 +25275,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 30,
-      "last_attempt": "2026-08-05T15:54:11.023105",
-      "last_attempt_notes": "[partial] decomposition:build-the-missing-interface-and-reprice-the-referent: Target NOT closed (still unstateable per s791) but its REFERENT is re-priced and its first brick is landed. s791 said the blocker is the Lorentzian-metric layer on GlobHypSpacetime, which reads as build Lorentzian differential geometry. Checked what exists instead of inferring: Mathlib has NOTHING (no Lorentzian, no causal \u2014 searched); HaagKastler.lean already has MinkowskiSpace, lorentzInner, a genuine causalComplement by Lorentz interval, and an HKTheory.locality field; Foundations/Pregeometry/CausalSet.lean already has an abstract causal order (PartialOrder + LocallyFiniteOrder), SORRY-FREE, with causalPast/causalFuture/IsAntichain and proved monotonicity. So the causal structure is NOT missing from the project \u2014 the BRACKET between the layer that has it and the layer that needs it is. Landed PhysProof/Physics/QFT/Axioms/CausalStructure.lean as a NEW module modifying nothing: class HasCausalOrder (reflexive+transitive, deliberately NOT PartialOrder since antisymmetry would exclude closed causal curves), SpacelikeSeparated, SpacelikeSeparatedRegions, six laws all assert_pure_kernel \u2014 symmetry at both levels, monotonicity under shrinking, empty-region vacuity, no point spacelike from itself, and spacelikeSeparatedRegions_self_iff (a region is spacelike from ITSELF iff EMPTY, which is what stops regions-commute-with-themselves from trivialising the axiom). Payoff localityIsTypeable: the HK locality axiom stated over an arbitrary spacetime carrying a causal order \u2014 a Prop that could not be written at this layer before. NOT taken, filed prop-2026-08-05-005: attaching a HasCausalOrder instance to GlobHypSpacetime is level 2 (live consumers). Also its own brick: Minkowski transitivity is the reverse triangle inequality for causal vectors, genuine Lorentzian work, unclaimed. Full build clean 8674 jobs / 10170 declarations.",
+      "attempts": 31,
+      "last_attempt": "2026-08-05T16:21:27.517393",
+      "last_attempt_notes": "[partial] direct:minkowski-instance-landed-the-interface-now-bites: Target still NOT closed and still unstateable at GlobHypSpacetime, but s792 named Minkowski transitivity as the brick that makes the new interface bite, and this session landed it. PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean: lorentzInner_apply (coordinate unfolding through Matrix.diagonal/mulVec), FuturePointingCausal, lorentzInner_nonpos_of_futureCausal (the reverse triangle inequality \u2014 two future-pointing causal vectors have nonpositive Lorentz product, which IS the physics: two legal signals cannot compose into an illegal one), minkowskiPrecedes_refl, minkowskiPrecedes_trans, and instance HasCausalOrder (Fin 4 -> R). All assert_pure_kernel. Plus spacelikeSeparated_spatial_displacement, the witness that SpacelikeSeparated is non-vacuous on Minkowski. METHOD WORTH KEEPING: the textbook proof writes the causal condition as |u-vec| <= u0 and applies Cauchy-Schwarz to NORMS, which drags square roots through every step and is awkward to formalize. Squaring first makes it polynomial: (sum ui vi)^2 <= (sum ui^2)(sum vi^2) <= u0^2 v0^2, and the gap is the Lagrange identity, a sum of exactly three squares, so nlinarith closes it from three sq_nonneg hints with no sqrt anywhere. TACTIC NOTE: norm_num resolves Fin 4 literal equality at 0 and 1 but NOT at 2 and 3 \u2014 needed explicit `by decide` haves for (2 : Fin 4) = 0 and (3 : Fin 4) = 0, and Matrix.cons_val_two/three for ![...] evaluation. Found by trace_state rather than guessing, second time this run. Remaining for the target, unchanged: attaching HasCausalOrder to GlobHypSpacetime is prop-2026-08-05-005 (level 2, live consumers), and only after that can the honest recovery statement be typed.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25498,9 +25498,18 @@
           "result": "partial",
           "reason": "Target NOT closed (still unstateable per s791) but its REFERENT is re-priced and its first brick is landed. s791 said the blocker is the Lorentzian-metric layer on GlobHypSpacetime, which reads as build Lorentzian differential geometry. Checked what exists instead of inferring: Mathlib has NOTHING (no Lorentzian, no causal \u2014 searched); HaagKastler.lean already has MinkowskiSpace, lorentzInner, a genuine causalComplement by Lorentz interval, and an HKTheory.locality field; Foundations/Pregeometry/CausalSet.lean already has an abstract causal order (PartialOrder + LocallyFiniteOrder), SORRY-FREE, with causalPast/causalFuture/IsAntichain and proved monotonicity. So the causal structure is NOT missing from the project \u2014 the BRACKET between the layer that has it and the layer that needs it is. Landed PhysProof/Physics/QFT/Axioms/CausalStructure.lean as a NEW module modifying nothing: class HasCausalOrder (reflexive+transitive, deliberately NOT PartialOrder since antisymmetry would exclude closed causal curves), SpacelikeSeparated, SpacelikeSeparatedRegions, six laws all assert_pure_kernel \u2014 symmetry at both levels, monotonicity under shrinking, empty-region vacuity, no point spacelike from itself, and spacelikeSeparatedRegions_self_iff (a region is spacelike from ITSELF iff EMPTY, which is what stops regions-commute-with-themselves from trivialising the axiom). Payoff localityIsTypeable: the HK locality axiom stated over an arbitrary spacetime carrying a causal order \u2014 a Prop that could not be written at this layer before. NOT taken, filed prop-2026-08-05-005: attaching a HasCausalOrder instance to GlobHypSpacetime is level 2 (live consumers). Also its own brick: Minkowski transitivity is the reverse triangle inequality for causal vectors, genuine Lorentzian work, unclaimed. Full build clean 8674 jobs / 10170 declarations.",
           "timestamp": "2026-08-05T15:54:11.023105"
+        },
+        {
+          "session": 793,
+          "strategy": "direct:minkowski-instance-landed-the-interface-now-bites",
+          "result": "partial",
+          "reason": "Target still NOT closed and still unstateable at GlobHypSpacetime, but s792 named Minkowski transitivity as the brick that makes the new interface bite, and this session landed it. PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean: lorentzInner_apply (coordinate unfolding through Matrix.diagonal/mulVec), FuturePointingCausal, lorentzInner_nonpos_of_futureCausal (the reverse triangle inequality \u2014 two future-pointing causal vectors have nonpositive Lorentz product, which IS the physics: two legal signals cannot compose into an illegal one), minkowskiPrecedes_refl, minkowskiPrecedes_trans, and instance HasCausalOrder (Fin 4 -> R). All assert_pure_kernel. Plus spacelikeSeparated_spatial_displacement, the witness that SpacelikeSeparated is non-vacuous on Minkowski. METHOD WORTH KEEPING: the textbook proof writes the causal condition as |u-vec| <= u0 and applies Cauchy-Schwarz to NORMS, which drags square roots through every step and is awkward to formalize. Squaring first makes it polynomial: (sum ui vi)^2 <= (sum ui^2)(sum vi^2) <= u0^2 v0^2, and the gap is the Lagrange identity, a sum of exactly three squares, so nlinarith closes it from three sq_nonneg hints with no sqrt anywhere. TACTIC NOTE: norm_num resolves Fin 4 literal equality at 0 and 1 but NOT at 2 and 3 \u2014 needed explicit `by decide` haves for (2 : Fin 4) = 0 and (3 : Fin 4) = 0, and Matrix.cons_val_two/three for ![...] evaluation. Found by trace_state rather than guessing, second time this run. Remaining for the target, unchanged: attaching HasCausalOrder to GlobHypSpacetime is prop-2026-08-05-005 (level 2, live consumers), and only after that can the honest recovery statement be typed.",
+          "timestamp": "2026-08-05T16:21:27.517393"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 793,
+      "last_real_attempt_session": 793
     },
     {
       "attempts": 0,
@@ -56335,8 +56344,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
