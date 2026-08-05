@@ -156,6 +156,27 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     cannot be made build-safe yet. Until that export lands, the current
     existential + preserved `sorry` + this flag is the honest holding pattern.
 
+    **s797 re-verification — the export LANDED, and this blocker is stale for
+    the 2-D window.** `TransferMatrix.lean` now carries `transferEv0`,
+    `transferEv1`, `transferEv_ordered`, `latticeMassGap_transferEv_eq` and
+    `latticeGapSurvives_2D_SUN_export` — all defined (non-existential), all
+    proved, no axiom and no `sorry`, for the 2-D SU(N) exactly-solvable
+    subclass, with `gapBound = g²N/2` achieved with equality at every `a > 0`.
+    That is precisely the closure shape this paragraph asks for.
+
+    So the blocker as written — *the restatement is blocked on an export that
+    has not landed* — is **half true**, and the true half is a different
+    sentence: the export exists for **2-D SU(N)**, and what remains open is the
+    **4-D general case**, which needs the Mathlib-debt axiom
+    `transferMatrix_spectral_square_root_exists` (spectral theorem / Mercer for
+    compact self-adjoint integral operators on `L²(Gᴺ, Haar)`) plus Balaban RG
+    and the cluster expansion.
+
+    `TransferMatrix.lean`'s own section docstring already says *"this brick does
+    NOT touch the LatticeLimit.lean sorry"* — so the file that is right knew,
+    and nothing propagated it here. The `sorry` below is still correct; the
+    reason recorded for it was not.
+
     **Closure requires** Balaban's multi-scale RG (1984-1989) for UV
     stability + Glimm-Jaffe-Spencer cluster expansion to control the
     infrared, establishing that the spectral gap of the lattice

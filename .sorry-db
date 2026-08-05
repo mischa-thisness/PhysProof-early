@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T17:16:15.283634",
+  "generated": "2026-08-05T17:20:59.288134",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -28099,9 +28099,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 24,
-      "last_attempt": "2026-07-12T16:35:03.227625",
-      "last_attempt_notes": "[partial] decomposition:transfer-eigenvalue-export-brick: s711: landed the s573-approved export SHAPE as genuine theorems in TransferMatrix.lean (+73 LOC, build clean, 10 assert_no_sorry guards): transferEv0/transferEv1 as DEFINED functions (not existential witnesses \u2014 the s573 gaming is unavailable) for the 2D SU(N) exactly-solvable subclass (Migdal/heat-kernel spectrum), eigenvalue ordering, LatticeMassGap = g^2*N/2 a-INDEPENDENT (why the gap survives a->0 here), and latticeGapSurvives_2D_SUN_export (uniform positive lower bound across ALL spacings). The 4D general case (Mercer + Balaban + cluster expansion) stays the open LatticeLimit.lean sorry, untouched \u2014 this brick supplies the closure shape and proves it on the exactly-solvable window.",
+      "attempts": 25,
+      "last_attempt": "2026-08-05T17:25:06.556210",
+      "last_attempt_notes": "[partial] direct:blocker-reverify-third-of-three-export-already-landed: FALSIFIER RUN 3 OF 3 (heartbeat 521) \u2014 COMPLETE. Target NOT closed, sorry stands and is still correct; the RECORDED REASON was not. LatticeLimit.lean says the honest restatement (tie latticeGap to LatticeMassGap over DEFINED transfer-matrix eigenvalues rather than to some function) is \"blocked on TransferMatrix.lean exporting defined non-existential eigenvalue functions transferEv0/transferEv1\", and that \"until that export lands, the current existential + preserved sorry is the honest holding pattern\". IT LANDED. TransferMatrix.lean carries transferEv0, transferEv1, transferEv_ordered, latticeMassGap_transferEv_eq and latticeGapSurvives_2D_SUN_export \u2014 defined, proved, no axiom, no sorry \u2014 for the 2-D SU(N) exactly-solvable window, gapBound = g^2*N/2 with equality at every a>0. So the blocker is HALF TRUE and the true half is a different sentence: the export exists for 2-D, what remains open is 4-D, which needs the Mathlib-debt axiom transferMatrix_spectral_square_root_exists plus Balaban RG plus cluster expansion. SHARPEST PART: TransferMatrix.lean own section docstring says \"this brick does NOT touch the LatticeLimit.lean sorry\" \u2014 the file that is RIGHT knew the other file was stale and nothing propagated it. Source docstring corrected in place. FALSIFIER RESOLVES, and the answer is neither of the two I predicted. Three attacks on three FATIGUED walls produced ZERO movement on any target \u2014 supporting the hypothesis that the target is not where mathematics happens \u2014 but all three found the recorded blocker STALE or MIS-SCOPED (uv_stability: missing the rate clause, already expressible in-file; cpt_preserves_mass_gap: half-repaired by prop-2026-07-27-001 in s771 and never updated; this one: the named export already landed). So attacking a fatigued wall does not move the target \u2014 IT AUDITS THE RECORD, and the record was wrong three times out of three. That is a better reason to do it occasionally than the one I was testing for.",
       "tags": [
         "honest-unconditional"
       ],
@@ -28282,9 +28282,18 @@
           "result": "partial",
           "reason": "s711: landed the s573-approved export SHAPE as genuine theorems in TransferMatrix.lean (+73 LOC, build clean, 10 assert_no_sorry guards): transferEv0/transferEv1 as DEFINED functions (not existential witnesses \u2014 the s573 gaming is unavailable) for the 2D SU(N) exactly-solvable subclass (Migdal/heat-kernel spectrum), eigenvalue ordering, LatticeMassGap = g^2*N/2 a-INDEPENDENT (why the gap survives a->0 here), and latticeGapSurvives_2D_SUN_export (uniform positive lower bound across ALL spacings). The 4D general case (Mercer + Balaban + cluster expansion) stays the open LatticeLimit.lean sorry, untouched \u2014 this brick supplies the closure shape and proves it on the exactly-solvable window.",
           "timestamp": "2026-07-12T16:35:03.227625"
+        },
+        {
+          "session": 797,
+          "strategy": "direct:blocker-reverify-third-of-three-export-already-landed",
+          "result": "partial",
+          "reason": "FALSIFIER RUN 3 OF 3 (heartbeat 521) \u2014 COMPLETE. Target NOT closed, sorry stands and is still correct; the RECORDED REASON was not. LatticeLimit.lean says the honest restatement (tie latticeGap to LatticeMassGap over DEFINED transfer-matrix eigenvalues rather than to some function) is \"blocked on TransferMatrix.lean exporting defined non-existential eigenvalue functions transferEv0/transferEv1\", and that \"until that export lands, the current existential + preserved sorry is the honest holding pattern\". IT LANDED. TransferMatrix.lean carries transferEv0, transferEv1, transferEv_ordered, latticeMassGap_transferEv_eq and latticeGapSurvives_2D_SUN_export \u2014 defined, proved, no axiom, no sorry \u2014 for the 2-D SU(N) exactly-solvable window, gapBound = g^2*N/2 with equality at every a>0. So the blocker is HALF TRUE and the true half is a different sentence: the export exists for 2-D, what remains open is 4-D, which needs the Mathlib-debt axiom transferMatrix_spectral_square_root_exists plus Balaban RG plus cluster expansion. SHARPEST PART: TransferMatrix.lean own section docstring says \"this brick does NOT touch the LatticeLimit.lean sorry\" \u2014 the file that is RIGHT knew the other file was stale and nothing propagated it. Source docstring corrected in place. FALSIFIER RESOLVES, and the answer is neither of the two I predicted. Three attacks on three FATIGUED walls produced ZERO movement on any target \u2014 supporting the hypothesis that the target is not where mathematics happens \u2014 but all three found the recorded blocker STALE or MIS-SCOPED (uv_stability: missing the rate clause, already expressible in-file; cpt_preserves_mass_gap: half-repaired by prop-2026-07-27-001 in s771 and never updated; this one: the named export already landed). So attacking a fatigued wall does not move the target \u2014 IT AUDITS THE RECORD, and the record was wrong three times out of three. That is a better reason to do it occasionally than the one I was testing for.",
+          "timestamp": "2026-08-05T17:25:06.556210"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 797,
+      "last_real_attempt_session": 797
     },
     {
       "attempt_history": [
@@ -56398,8 +56407,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
