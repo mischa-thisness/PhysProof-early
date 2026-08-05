@@ -149,11 +149,11 @@ Seven new analysis tools, two new Lean modules, seven new Makefile targets:
 
 Surfaces in the AWARENESS briefing section as a gap signal. Outputs: `.papers-coverage-audit.json` + `reports/papers-coverage-YYYYMMDD.md`. Single-writer apply pipeline (`scripts/apply-paper-links.py`) consumes agent-emitted JSON to splice citations into Lean `@dashboard` blocks without worktree merges.
 
-**Narrow ceiling ≈ 225 / 242 (93 %)** (live: `.papers-coverage-audit.json` `surface1.with_paper_link`). The gap is structurally honest: project-internal scaffolding nodes (Brainfuck gap-detector shards, `interactive_explore` REPL, `convention` metric-signature housekeeping, `ulift_inner_product` Mathlib implementation details) have *no* peer-reviewed primary literature because the primary source IS PhysProof. Empty `papers_to_add` is the correct verdict for those — the metric reflects what is, not a remediation backlog.
+**Narrow ceiling** — live in `.papers-coverage-audit.json` at `stats.surface1.with_paper_link` over `node_count` (305 of 362 at the 2026-07-30 run; the note's old "≈ 225 / 242 (93 %)" predated two node-count growth arcs, and the JSON path had drifted a level since it was written — read `stats.surface1`, not `surface1`). The gap is structurally honest: project-internal scaffolding nodes (Brainfuck gap-detector shards, `interactive_explore` REPL, `convention` metric-signature housekeeping, `ulift_inner_product` Mathlib implementation details) have *no* peer-reviewed primary literature because the primary source IS PhysProof. Empty `papers_to_add` is the correct verdict for those — the metric reflects what is, not a remediation backlog.
 
 ## Empirical Grounding (Session 214, expanded through 294)
 
-Benchmark: a per-domain experiment corpus across the `PhysProof/Validation/*.lean` files in 7 domains, every physics domain ≥ 20 experiments. Live counts (experiments · files · per-domain breakdown) come from `make benchmark` → `data/experiment-benchmark.json` (61 Validation files at session 579).
+Benchmark: a per-domain experiment corpus across the `PhysProof/Validation/*.lean` files in 7 domains, every physics domain ≥ 20 experiments. Live counts (experiments · files · per-domain breakdown) come from `make benchmark` → `data/experiment-benchmark.json`: currently <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> Validation files (<!-- AUTO-STATE:experiments-passfail -->227 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->).
 
 Anchor modules: `Validation/ParticleZooTest.lean` (13 PDG 2024 masses + Z width + lifetimes), `Validation/FundamentalConstantsTest.lean` (8 CODATA 2022 constants, proves 3.1σ shift in α between 2018 and 2022), `Validation/MutationTest.lean` (deliberate-error testing), `Interactive/Explore.lean` (guided REPL), `Computable/HydrogenSpectrum.lean` (bridges computable/noncomputable gap).
 
@@ -172,9 +172,10 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 
 **Live counts — source of truth, regenerate via `make honesty` + `make axiom-matrix`.** Do not hardcode these here; they drift every session. Per-session closure history lives in `JOURNAL/`, not in this manual.
 - **Headline done** = genuine + specified (conditional-form) + axiom-discharged + vacuous, tracked in `.proof-kind-summary.json` and mirrored into CLAUDE.md § Current Project State. The attackable pool is routed live by `scripts/_sorry_classify.py`; the permanent paper-§8 admissions stay out of it.
-- **Axiom total + stratification** (L2 mathlib-debt · L3 physics-standard · L4 physics-extended · L5 placeholder, plus the per-node trust-weighted average against the ≥ 2.20 target) tracked in `.axiom-stratification.json` (`make stratification`). L5 placeholder is held at 0 by the all-pillars-shaped campaign; L4 carries the frontier-research items tagged with DOI/arXiv handles (the s341–342 `frontierResearchItems` mechanism distinguishes deferred research-frontier physics from removable placeholders).
+- **Axiom total + stratification** (L2 mathlib-debt · L3 physics-standard · L4 physics-extended · L5 placeholder, plus the per-node trust-weighted average against the ≥ 2.20 target) tracked in `.axiom-stratification.json` (`make stratification`). Live: <!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> at <!-- AUTO-STATE:axioms:levels -->L2 66 · L3 28 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->2.08<!-- /AUTO-STATE:axioms:trust-avg -->. L4 carries the frontier-research items tagged with DOI/arXiv handles (the s341–342 `frontierResearchItems` mechanism distinguishes deferred research-frontier physics from removable placeholders).
+  - **L5 = 0 is the campaign target, not a standing fact.** This note asserted "L5 placeholder is held at 0" through s788, by which time it was false. A non-zero L5 means one of two things, and they need opposite responses: a genuinely removable placeholder, or a *ledger omission* — a properly-cited debt axiom that happens to match the `opaque P : Prop; axiom P.placeholder : P` shape and was never registered in `frontierResearchItems` / `mathlibDebtItems` (`scripts/axiom-stratification.py`, the two ledger checks that run before the name heuristic). The current single entry, `KillingFormNegativeDefinite.placeholder`, is the second kind: s648 created it by *removing* a degenerate-witness fake proof, so the level rose as the tree got more honest. Check the ledgers before reading L5 as a regression.
 - **Dashboard node total** tracked in `.axiom-stratification.json` `stats.nodes_total`.
-- **Axiom experimental coverage** (~⅓ of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
+- **Axiom experimental coverage** (<!-- AUTO-STATE:axioms:coverage-pct -->42.9%<!-- /AUTO-STATE:axioms:coverage-pct --> of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
 - Briefing shows: trust-level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
 ## Lifecycle Wiring (Session 311)
@@ -203,7 +204,7 @@ detail):
   `export-module-import-graph.py`. Non-fatal — surface-only.
 
 Manual aggregators: `make governance-full` (all 6 governance scripts),
-`make integrity` (all 34 standalone integrity checks; the live figure is
+`make integrity` (all <!-- AUTO-STATE:integrity-checks -->37<!-- /AUTO-STATE:integrity-checks --> standalone integrity checks; the live figure is
 `$(words $(INTEGRITY_CHECKS))` — never 23, which is retired branding per
 `docs/AUDIT-PROTOCOL.md`). Neither needs to
 be invoked by hand in the normal flow — `make end` now reaches them.
@@ -240,10 +241,16 @@ boundary:
   `.session-number` (lag ≤ 2 allowed — the completed count naturally
   trails the running session by 1).
 
-Self-healing surface: README/STRATEGY status prose is wrapped in
-`<!-- AUTO-STATE:KEY -->` regions (12 renderer keys as of s646 — counts,
-session, axioms, experiments, pass/fail, domains, headline breakdown,
-open/stuck). Prefer extending `update-doc-state.py` RENDERERS over
+Self-healing surface: status prose across README, ROADMAP, OPERATIONS,
+CONTRIBUTING, STRATEGY, PITCHES and `docs/*.md` is wrapped in
+`<!-- AUTO-STATE:KEY -->` regions (25 renderer keys as of s789 — counts,
+session, axioms + levels + trust-avg + coverage-pct, experiments, pass/fail,
+domains, headline breakdown, open/stuck, integrity-checks, dashboard-nodes,
+heartbeats, lean-files, lean-loc, narrative/reference files, nolint-entries,
+sorry tokens/permanent). Bare `python3 scripts/update-doc-state.py` now covers
+`DEFAULT_TARGETS` (the root manuals) as well as `docs/*.md`; before s789 the
+root manuals could not host a marker at all, which is where the drift
+concentrated. Prefer extending `update-doc-state.py` RENDERERS over
 hand-writing a live count into any always-loaded doc.
 
 ## Briefing Audit Tooling (Session 308)

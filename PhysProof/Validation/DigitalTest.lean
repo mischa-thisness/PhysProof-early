@@ -14,6 +14,7 @@ links:
   - Hogan 2009: Holographic Noise in Interferometers | https://arxiv.org/abs/0905.4803 | paper
   - Chou et al. 2016: The Holometer — An Instrument to Probe Planckian Quantum Geometry | https://arxiv.org/abs/1611.08265 | paper
   - Chou et al. 2017: Interferometric Constraints on Quantum Geometrical Shear Noise Correlations | https://arxiv.org/abs/1703.08503 | paper
+ref: Chou et al. (Holometer) 2017, Interferometric Constraints on Quantum Geometrical Shear Noise (Phys. Rev. Lett. 117, 111102); CODATA 2022 Planck length
 ---
 /- @experiment
 - name: planck_length_codata

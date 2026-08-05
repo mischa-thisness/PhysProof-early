@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T14:46:13-06:00 -->
+<!-- Last updated: 2026-08-05T15:17:58-06:00 -->
 
 ## Current Project State
 
@@ -359,14 +359,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       789 sessions
+       790 sessions
 
 ### Next Priority
-1. **Place a co-occurrence guard on the free-scalar-field cluster.** Five theorems at 17
-   declared axioms each is the densest region of the map; a guard there covers many pairs
-   for one line, reusing `assert_axiom_cooccurrence_confined`.
-2. **Decide `prop-2026-08-04-007`** — still the highest-stakes open item, still carrying two
-   vacuous theorems, with `prop-2026-08-05-001` holding the correction to its containment
-   claim.
-3. **Decide `prop-2026-08-05-002`** (honest-count bucket for "vacuous because the axiom set
+1. **Cartan matrices are the named next brick.** `dynkinType_rank_dim_classifies` states
+   exactly what the current invariant cannot do; the fix is to compare Cartan matrices
+   rather than root counts, which separates `B₆` from `C₆` from `E₆`. That is a bounded,
+   in-house construction and it now has a theorem to beat.
+2. **Then tie `Φ` to `G` via a maximal torus** — the larger, already-disclosed gap. Until
+   that lands, `lieDim G` is group-independent and `yangMillsFieldContent`'s index type is
+   decoupled from the actual gauge group.
 - …(truncated — see latest journal)

@@ -1,28 +1,8 @@
 {
-  "generated": "2026-08-05T14:45:28.960329",
+  "generated": "2026-08-05T15:17:07.177175",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
-    {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 54,
-      "components": {
-        "base": 64,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -46,7 +26,7 @@
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 176,
+      "line": 177,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": 40,
@@ -84,11 +64,11 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1842,
+      "name": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1592,
       "kind": "theorem",
-      "difficulty": "medium",
+      "difficulty": "unknown",
       "score": 39,
       "components": {
         "base": 49,
@@ -104,14 +84,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1592,
+      "name": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1842,
       "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 24,
+      "difficulty": "medium",
+      "score": 39,
       "components": {
-        "base": 34,
+        "base": 49,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -142,6 +122,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "POISONED"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1915,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 18,
+      "components": {
+        "base": 28,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
     }
   ]
 }

@@ -13,6 +13,7 @@ relevance: The proton mass is the physical manifestation of the Yang-Mills mass 
 links:
   - Navas et al. (Particle Data Group) 2024: Review of particle physics | https://doi.org/10.1103/PhysRevD.110.030001 | paper
   - d'Enterria et al. 2024: The strong coupling constant — state of the art and the decade ahead | https://arxiv.org/abs/2404.13618 | paper
+ref: PDG 2024, Quantum Chromodynamics review (alpha_s(M_Z)); CODATA 2022 proton mass
 ---
 /- @experiment
 - name: strong_coupling_mz

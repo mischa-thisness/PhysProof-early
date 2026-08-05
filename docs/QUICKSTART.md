@@ -22,7 +22,7 @@ Between these sit the bridges: Kolmogorov complexity, constructor theory, the Be
 
 ```
 PhysProof.lean                  Root re-exporter (the public API)
-PhysProof/                      The Lean library — 218 files, ~132k LOC
+PhysProof/                      The Lean library (live counts: README § Project status)
 ├── Foundations/                Structural proofs (AWARENESS, ItFromBit, Pregeometry, …)
 ├── Physics/                    QFT, Quantum, Gauge, …
 ├── Analysis/                   Operator theory, spectral theorem, Stone, …

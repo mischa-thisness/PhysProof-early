@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T03:21:46.209120+00:00",
+  "generated": "2026-08-05T20:56:29.085786+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -87,7 +87,7 @@
     {
       "name": "yang_mills_continuum_limit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 322,
+      "line": 323,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 1` closing an \u2203/Nonempty conclusion",
@@ -132,8 +132,8 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 352,
-    "done_theorems_scanned": 5627,
+    "files_scanned": 362,
+    "done_theorems_scanned": 5855,
     "open_sorries_checked": 7,
     "registry_entries": 4,
     "registry_missing": false,

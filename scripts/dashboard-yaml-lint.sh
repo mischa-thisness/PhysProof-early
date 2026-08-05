@@ -55,8 +55,19 @@ fi
 LEAN_DIR="PhysProof"
 REQUIRED_FIELDS="id label phase difficulty desc"
 RECOMMENDED_FIELDS="blocks blockedBy ref"
-VALID_DIFFICULTIES="trivial easy medium hard very-hard very_hard"
-MAX_PHASE=10
+# Session 789: the schema had drifted BELOW the vocabulary the project actually
+# uses, so 12 correct nodes failed the lint and the errors were read as noise.
+#   · `medium-hard` is used across Pregeometry and LCQFT.
+#   · `millennium` is the honest grade for the Clay-problem targets (Riemann,
+#     GrandUnification) and the SheafOfSorries research direction — downgrading
+#     them to `very-hard` would be the linter editing a claim.
+#   · `permanent` is HonestGaps' grade for the paper-§8 admissions, which are
+#     permanent BY DESIGN and must never read as a difficulty to be overcome.
+#   · phase 11 (Čech set-cohomology, s711/s713) is a real phase; the ceiling
+#     was simply never raised when it landed.
+# Widen the schema to match the data; do not narrow the data to match a schema.
+VALID_DIFFICULTIES="trivial easy medium medium-hard hard very-hard very_hard millennium permanent"
+MAX_PHASE=11
 
 TOTAL_FILES=0
 VALID_FILES=0

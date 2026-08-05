@@ -34,9 +34,9 @@ and siblings as the template.
 
 **Silent findings**: the session-247 audit exposed a class of "silent
 axiom-discharged" theorems — detected by the scanner but not tracked in
-`.sorry-db`. As of session 273 the silent count is 0: the 60 silent findings
+`.sorry-db`. The silent count has been 0 since session 273: the 60 silent findings
 flagged in 247 were converted into tracked sorrys or honest theorems across
-sessions 248–265. Keep this at 0: any new axiom-discharge must either live
+sessions 248–265 (live: `.proof-kind-summary.json` `silent_findings`). Keep this at 0: any new axiom-discharge must either live
 in `.sorry-db` or in `PhysProof/Axioms/MathLibDebt.lean` with a retirement
 plan that names the **in-house** file the discharge will live in (per the
 Yang-Mills construction charter, `docs/YANG-MILLS-CONSTRUCTION.md` §1).

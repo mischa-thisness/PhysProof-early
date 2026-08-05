@@ -57,4 +57,30 @@ if [ -f dashboard/esbuild.config.mjs ]; then
     echo "  ✅ dashboard bundle builds clean"
 fi
 
+# 3. Numeric-freshness gate on the dashboard's hand-written prose (session 789).
+#
+#    check-doc-freshness.py now scans these files, but its other trigger —
+#    doc-freshness-guard.sh — only fires when a JOURNAL/session-NNN.md is
+#    staged. A dashboard-only commit that INTRODUCES a frozen count would
+#    therefore go unflagged until the next close-out, which is how "199
+#    experiments across 61 Validation/ files" survived roughly 200 sessions.
+#    This hook already triggers on exactly ^dashboard/src/, so gate here and
+#    the drift fails in the same session someone types it.
+FRESH_OUT=$(python3 scripts/check-doc-freshness.py \
+    dashboard/src/html/client-app.js \
+    dashboard/src/html/glossary.js \
+    dashboard/src/lib/bundled-data.js 2>&1) || {
+    echo ""
+    echo "❌ Dashboard prose quotes a stale project statistic:"
+    echo "$FRESH_OUT" | sed 's/^/   /'
+    echo ""
+    echo "   Fix: use a {{token}} (resolved by ppLive at render time) or an"
+    echo "        <!-- AUTO-STATE:key --> marker, rather than a literal."
+    echo "   Deliberate historical citation? Add a 'freshness-ok: <reason>'"
+    echo "        comment on the same line."
+    echo "   Bypass (NOT recommended): SKIP_DASHBOARD_CHECK=1 git commit ..."
+    exit 1
+}
+echo "  ✅ dashboard prose carries no stale project statistic"
+
 exit 0

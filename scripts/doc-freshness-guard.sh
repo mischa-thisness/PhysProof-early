@@ -42,7 +42,7 @@ echo ""
 echo "🔍 Doc-freshness guard (journal staged → close-out commit)..."
 
 # ── 1. Self-heal AUTO-STATE regions and re-stage what changed ──────────
-HEAL_OUT=$(python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md 2>/dev/null || true)
+HEAL_OUT=$(python3 scripts/update-doc-state.py 2>/dev/null || true)
 echo "$HEAL_OUT" | sed -n 's/^updated \(.*\)/  AUTO-STATE healed: \1/p'
 echo "$HEAL_OUT" | sed -n 's/^updated [0-9]* marker(s) in \(.*\)$/\1/p' | while read -r f; do
     [ -n "$f" ] && git add -- "$f" 2>/dev/null
@@ -63,7 +63,7 @@ if ! freshness_ok; then
         echo "  drift detected — regenerating CLAUDE.md + README (build-clean stamp is current)..."
         if BUILD_STATUS=clean bash scripts/update-claude-context.sh >/dev/null 2>&1; then
             git add -- CLAUDE.md README.md 2>/dev/null
-            python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md >/dev/null 2>&1 || true
+            python3 scripts/update-doc-state.py >/dev/null 2>&1 || true
             git add -- CLAUDE.md README.md 2>/dev/null
         fi
     fi

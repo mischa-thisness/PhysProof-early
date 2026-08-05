@@ -188,18 +188,22 @@ DYNAMIC
 mv CLAUDE.md.tmp CLAUDE.md
 echo "CLAUDE.md updated with current project state."
 
-# Also update README.md project status table if it exists
-if [ -f README.md ] && grep -q "Open sorrys" README.md; then
-    LEAN_FILES=$(find PhysProof -name "*.lean" | wc -l | tr -d ' ')
-    LEAN_LINES=$(find PhysProof -name "*.lean" -exec cat {} + 2>/dev/null | wc -l | tr -d ' ')
-    OPEN_SORRYS=$(python3 -c "import json; print(json.load(open('.sorry-db')).get('stats',{}).get('total','?'))" 2>/dev/null || echo "?")
-    DEF_COUNT=$(grep -rE "^(noncomputable )?def |^structure |^class |^instance " PhysProof/ --include="*.lean" 2>/dev/null | wc -l | tr -d ' ')
-    THM_COUNT=$(grep -rE "^(protected )?theorem |^(protected )?lemma " PhysProof/ --include="*.lean" 2>/dev/null | wc -l | tr -d ' ')
-    sed -i "s/| Lean source files | .*/| Lean source files | $LEAN_FILES |/" README.md 2>/dev/null || true
-    sed -i "s/| Lines of Lean | .*/| Lines of Lean | ${LEAN_LINES} |/" README.md 2>/dev/null || true
-    sed -i "s/| Open sorrys | .*/| Open sorrys | ${OPEN_SORRYS} (precisely typed) |/" README.md 2>/dev/null || true
-    sed -i "s/| Development sessions | .*/| Development sessions | ${SESSION_COUNT} |/" README.md 2>/dev/null || true
-    sed -i "s/| Definitions & structures | .*/| Definitions \& structures | ${DEF_COUNT} |/" README.md 2>/dev/null || true
-    sed -i "s/| Theorems & lemmas | .*/| Theorems \& lemmas | ${THM_COUNT} |/" README.md 2>/dev/null || true
-    echo "README.md project status updated."
-fi
+# README.md is NOT touched here any more (session 789).
+#
+# This block used to sed four rows of the project-status table. That made
+# README a two-writer file: these `s/| Row | .*/.../` expressions replace
+# everything after the second pipe, so any AUTO-STATE marker placed in those
+# rows was destroyed on the next run — while `update-doc-state.py` refilled
+# markers elsewhere in the same table. The two writers disagreed in public:
+# the sed-written "Development sessions" row read 788 while the marker-written
+# session count two hundred lines below read 789.
+#
+# Two of the six seds were already dead (the "Definitions & structures" and
+# "Theorems & lemmas" rows no longer exist), and a third published a number
+# this script's own comment at the top of the file identifies as wrong —
+# `stats.total` counts orphaned records, so it printed 8 where the source has 7.
+#
+# Those rows are now AUTO-STATE markers (`lean-files`, `lean-loc`,
+# `counts:open` + `sorrys:permanent` + `sorrys:open-tokens`, `session`) filled
+# by scripts/update-doc-state.py, which runs at four lifecycle points instead
+# of this one. Single writer. Do not re-add a sed here.

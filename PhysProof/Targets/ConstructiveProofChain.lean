@@ -161,13 +161,27 @@ namespace PhysProof.Constructive
 
 Each step in the constructive QFT pipeline has one of four statuses:
 - `proved`: All key results in the module have genuine proofs (no sorry).
+  "Genuine" is the honest-count classifier's sense: a module carrying a
+  `specified` (conditional-form) or `axiom_discharged` declaration is NOT
+  `proved`, even at zero open sorrys.
 - `partial`: Some key results are proved, others remain sorry'd.
 - `sorryD`: The core result is sorry'd (awaiting mathematical progress).
 - `millennium`: This step IS the millennium problem itself.
 
 The status reflects the state of the PhysProof formalization, not the state
 of mathematical knowledge (e.g., cluster expansion convergence is known
-mathematically but our Lean proof may still be partial). -/
+mathematically but our Lean proof may still be partial).
+
+Two things `proved` deliberately does NOT assert:
+- **Axiom-freedom.** A `proved` step may still rest on named project axioms;
+  that dependence is tracked by the trust stratification, and
+  `scripts/proof-chain-lint.py` reports it as an advisory rather than a
+  defect. Read `proved` as "no sorry, all genuine", never as "unconditional".
+- **That `millennium` is a weaker token count.** A `millennium` step can be
+  sorry-free — the Mass Gap has been since s250 — and remain wholly open,
+  because its closure runs through axioms rather than proofs (see
+  `Targets/YangMillsMassGap.lean`). `millennium` is a claim about the
+  mathematics, not about the file, and is never upgraded by sorry counting. -/
 inductive ProofStatus where
   | proved : ProofStatus
   | partiallyDone : ProofStatus

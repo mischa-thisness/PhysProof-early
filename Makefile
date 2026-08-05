@@ -64,7 +64,7 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 27 standalone checks"
+	@echo "  make integrity         Run ALL $(words $(INTEGRITY_CHECKS)) standalone checks"
 	@echo "  make test              Fail-fast test umbrella: bound-widening gate +"
 	@echo "                         honesty-detector self-test"
 	@echo "  make install-hooks     git config core.hooksPath .githooks (once per clone)"

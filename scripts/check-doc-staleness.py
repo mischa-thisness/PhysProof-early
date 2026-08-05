@@ -242,9 +242,23 @@ def main() -> int:
         print("warning: .session-number or .proof-kind-summary.json missing — "
               "results incomplete", file=sys.stderr)
 
+    # Session 789: scan the root manuals too. This scanner covered `docs/`
+    # only, so README, CLAUDE.md, OPERATIONS.md, ROADMAP.md, CONTRIBUTING.md,
+    # PROTOCOLS.md, AUTONOMY.md and DIRECTIVES.md were entirely out of reach —
+    # and those root manuals are exactly where the drift had concentrated
+    # (ROADMAP's current-state block sat frozen at session 307 for 480+
+    # sessions). Pointless before the strip_auto_state latch fix above: with
+    # the latch bug, 78% of README was blanked before any pattern ran.
+    ROOT_DOCS = (
+        "README.md", "CLAUDE.md", "ROADMAP.md", "OPERATIONS.md",
+        "CONTRIBUTING.md", "PROTOCOLS.md", "AUTONOMY.md", "DIRECTIVES.md",
+    )
     docs_dir = PROJECT_DIR / "docs"
+    targets = [PROJECT_DIR / n for n in ROOT_DOCS if (PROJECT_DIR / n).exists()]
+    targets += sorted(docs_dir.rglob("*.md"))
+
     all_findings: list[dict] = []
-    for path in sorted(docs_dir.rglob("*.md")):
+    for path in targets:
         rel = str(path.relative_to(PROJECT_DIR))
         if any(rel.startswith(excl) for excl in EXCLUDED_DIRS):
             continue

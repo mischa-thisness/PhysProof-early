@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T13:26:47.646486",
+  "generated": "2026-08-05T14:56:34.026153",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 361,
+    "files_audited": 362,
     "files_with_findings": 8,
-    "files_clean": 353,
+    "files_clean": 354,
     "integrity_avg": 96
   },
   "findings": [
@@ -2781,6 +2781,15 @@
       "file": "PhysProof/Util/AssertPureKernel.lean",
       "id": "assert_pure_kernel",
       "label": "assert_pure_kernel command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AxiomCooccurrence.lean",
+      "id": "axiom_cooccurrence",
+      "label": "axiom co-occurrence guard",
       "phase": 0,
       "integrity": 100,
       "findings": 0,

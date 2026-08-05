@@ -13,6 +13,7 @@ relevance: Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the p
 links:
   - Super-Kamiokande 2014: Search for Proton Decay via p → νK+ using 260 kiloton·year data of Super-Kamiokande | https://arxiv.org/abs/1408.1195 | paper
   - Murayama & Pierce 2002: Not Even Decoupling Can Save Minimal Supersymmetric SU(5) | https://arxiv.org/abs/hep-ph/0108104 | paper
+ref: Super-Kamiokande 2020, Search for proton decay via p -> e+ pi0 (Phys. Rev. D 102, 112011); PDG 2024, Electroweak Model review
 ---
 /- @experiment
 - name: proton_lifetime_limit

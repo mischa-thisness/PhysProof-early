@@ -32,6 +32,19 @@ Supported keys:
 - `counts:headline`  — "814 = 726 genuine + 20 specified + 67 axiom-discharged
                         + 1 vacuous" breakdown
 - `counts:open`      — non-stuck open count (the attackable pool)
+- `integrity-checks` — $(words $(INTEGRITY_CHECKS)), parsed from the Makefile
+- `dashboard-nodes`  — live dashboard node total
+- `heartbeats`       — heartbeats.json count
+- `lean-files`       — PhysProof/**/*.lean file count
+- `lean-loc`         — total lines of Lean
+- `axioms:coverage-pct` — % of axioms with experimental coverage
+- `axioms:levels`    — "L2 66 · L3 28 · L4 68 · L5 1" trust histogram
+- `axioms:trust-avg` — average per-node trust level
+- `narrative-files`  — files carrying a `/- NARRATIVE` block
+- `reference-files`  — files carrying a `/- REFERENCES` block
+- `nolint-entries`   — .nolint-registry entry count
+- `sorrys:open-tokens` — raw sorry tokens (includes orphaned DB records)
+- `sorrys:permanent` — permanent-by-design admissions
 
 Markers whose current inner content is single-line are refilled inline
 (no newline padding), so they can sit mid-sentence in prose; markers
@@ -40,7 +53,7 @@ with multi-line content keep the original block style.
 Add a new key by extending `RENDERERS` at the bottom of this file.
 
 Usage:
-    python3 scripts/update-doc-state.py                 # all docs/*.md
+    python3 scripts/update-doc-state.py                 # DEFAULT_TARGETS + docs/*.md
     python3 scripts/update-doc-state.py docs/STRATEGY.md
     python3 scripts/update-doc-state.py --dry-run       # report only
 
@@ -201,6 +214,130 @@ def render_counts_open() -> str:
     return str(load_counts().get("counts", {}).get("open", "?"))
 
 
+# ── Session 789 additions ────────────────────────────────────────────────
+# Every key below retires a literal that had gone stale in a prose surface.
+# Six of them read the filesystem or the Makefile rather than a JSON report;
+# that is deliberate — `integrity-checks` in particular must come from the
+# same expression `Makefile`'s own closing line prints, or a doc literal and
+# the suite can disagree, which is exactly how six surfaces drifted to
+# 22/23/24/27/33/34 against a live 37.
+
+
+def _load_json(name: str) -> dict:
+    path = PROJECT_DIR / name
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def _lean_files() -> list[Path]:
+    return sorted((PROJECT_DIR / "PhysProof").rglob("*.lean"))
+
+
+def render_integrity_checks() -> str:
+    """$(words $(INTEGRITY_CHECKS)) — parsed from the Makefile itself."""
+    try:
+        text = (PROJECT_DIR / "Makefile").read_text()
+    except OSError:
+        return "(integrity-check count unavailable)"
+    m = re.search(r"^INTEGRITY_CHECKS\s*:?=\s*((?:.*\\\n)*.*)$", text, re.M)
+    if not m:
+        return "(integrity-check count unavailable)"
+    return str(len(m.group(1).replace("\\\n", " ").split()))
+
+
+def render_dashboard_nodes() -> str:
+    n = _load_json(".axiom-stratification.json").get("stats", {}).get("nodes_total")
+    if n is None:
+        n = len(_load_json(".sorry-db").get("nodes", [])) or None
+    return str(n) if n else "(node count unavailable)"
+
+
+def render_heartbeats() -> str:
+    n = _load_json("heartbeats.json").get("count")
+    return str(n) if n else "(heartbeat count unavailable)"
+
+
+def render_lean_files() -> str:
+    n = len(_lean_files())
+    return str(n) if n else "(file count unavailable)"
+
+
+def render_lean_loc() -> str:
+    total = 0
+    for p in _lean_files():
+        try:
+            total += p.read_text(errors="replace").count("\n")
+        except OSError:
+            continue
+    return str(total) if total else "(LOC unavailable)"
+
+
+def render_axiom_coverage_pct() -> str:
+    pct = _load_json(".axiom-dependency-matrix.json").get("stats", {}).get("coverage_pct")
+    if pct is None:
+        pct = _load_json(".axiom-dependency-matrix.json").get("coverage_pct")
+    return f"{pct}%" if pct is not None else "(axiom coverage unavailable)"
+
+
+def render_axiom_levels() -> str:
+    by = load_axioms().get("stats", {}).get("by_level") or {}
+    if not by:
+        return "(axiom levels unavailable)"
+    return " · ".join(f"L{lvl} {by[lvl]}" for lvl in sorted(by, key=int))
+
+
+def render_axiom_trust_avg() -> str:
+    avg = load_axioms().get("stats", {}).get("avg_trust_level")
+    return str(avg) if avg is not None else "(trust average unavailable)"
+
+
+def _count_block_files(tag: str) -> int:
+    needle = f"/- {tag}"
+    n = 0
+    for p in _lean_files():
+        try:
+            if needle in p.read_text(errors="replace"):
+                n += 1
+        except OSError:
+            continue
+    return n
+
+
+def render_narrative_files() -> str:
+    n = _count_block_files("NARRATIVE")
+    return str(n) if n else "(NARRATIVE count unavailable)"
+
+
+def render_reference_files() -> str:
+    n = _count_block_files("REFERENCES")
+    return str(n) if n else "(REFERENCES count unavailable)"
+
+
+def render_nolint_entries() -> str:
+    path = PROJECT_DIR / ".nolint-registry"
+    if not path.exists():
+        return "(nolint registry unavailable)"
+    lines = [
+        ln for ln in path.read_text().splitlines()
+        if ln.strip() and not ln.lstrip().startswith("#")
+    ]
+    return str(len(lines))
+
+
+def render_sorrys_open_tokens() -> str:
+    n = _load_json(".sorry-db").get("stats", {}).get("total_sorry_tokens")
+    return str(n) if n is not None else "?"
+
+
+def render_sorrys_permanent() -> str:
+    n = _load_json(".sorry-db").get("stats", {}).get("permanent")
+    return str(n) if n is not None else "?"
+
+
 RENDERERS = {
     "session": render_session,
     "counts": render_counts,
@@ -214,7 +351,36 @@ RENDERERS = {
     "validation-files": render_validation_files,
     "experiments-passfail": render_experiments_passfail,
     "experiments-domains": render_experiments_domains,
+    # s789
+    "integrity-checks": render_integrity_checks,
+    "dashboard-nodes": render_dashboard_nodes,
+    "heartbeats": render_heartbeats,
+    "lean-files": render_lean_files,
+    "lean-loc": render_lean_loc,
+    "axioms:coverage-pct": render_axiom_coverage_pct,
+    "axioms:levels": render_axiom_levels,
+    "axioms:trust-avg": render_axiom_trust_avg,
+    "narrative-files": render_narrative_files,
+    "reference-files": render_reference_files,
+    "nolint-entries": render_nolint_entries,
+    "sorrys:open-tokens": render_sorrys_open_tokens,
+    "sorrys:permanent": render_sorrys_permanent,
 }
+
+# Files that may host markers. Callers used to pass explicit target lists, so
+# OPERATIONS.md / CONTRIBUTING.md / ROADMAP.md could not host a marker at all —
+# one placed there would sit unfilled forever. Bare invocation now covers the
+# root manuals as well as docs/*.md.
+DEFAULT_TARGETS = [
+    "README.md",
+    "CLAUDE.md",
+    "ROADMAP.md",
+    "OPERATIONS.md",
+    "PROTOCOLS.md",
+    "CONTRIBUTING.md",
+    "AUTONOMY.md",
+    "DIRECTIVES.md",
+]
 
 
 def process_file(path: Path, dry_run: bool) -> tuple[int, list[str]]:
@@ -254,7 +420,8 @@ def main() -> int:
     if args:
         targets = [Path(a).resolve() for a in args]
     else:
-        targets = sorted((PROJECT_DIR / "docs").glob("*.md"))
+        targets = [PROJECT_DIR / n for n in DEFAULT_TARGETS]
+        targets += sorted((PROJECT_DIR / "docs").glob("*.md"))
 
     total_updates = 0
     all_unknown: list[tuple[Path, str]] = []

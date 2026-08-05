@@ -540,7 +540,7 @@ Example:
 - **Let `make end` emit `session_end` automatically** — the lifecycle handles it
 - Build events auto-emit via PostToolUse hook on `lake build` — the hook handles it for you
 - **Quality over quantity.** One genuine `wrong` event is worth ten decorative SVGs.
-- **Compliance monitoring.** `emission-compliance.py` tracks emission quality at session end. As of session 614 the score rewards **volume** (45 pts, the dominant term — full credit needs 15 events, no more saturation at ~10), **thinking** events (25 pts, up to 6), **type diversity** (10 pts, distinct cognitive types), **message richness** (10 pts, events >120 chars carrying the reasoning), and a figure/SVG (10 pts). Watchdog/auto/decoration events no longer count as cognition. Check your score: `make compliance`. The intelligence summary in the session briefing shows last session's score and gaps.
+- **Compliance monitoring.** `emission-compliance.py` tracks emission quality at session end. Since session 614 the score has rewarded **volume** (45 pts, the dominant term — full credit needs 15 events, no more saturation at ~10), **thinking** events (25 pts, up to 6), **type diversity** (10 pts, distinct cognitive types), **message richness** (10 pts, events >120 chars carrying the reasoning), and a figure/SVG (10 pts). Watchdog/auto/decoration events no longer count as cognition. Check your score: `make compliance`. The intelligence summary in the session briefing shows last session's score and gaps.
 
 ## API Endpoints
 

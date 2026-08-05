@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:11:06.424054",
+  "generated": "2026-08-05T15:17:05.390322",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -357,7 +357,7 @@
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
       "status": "done",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 0,
       "description": "The classification theorem: every compact simple Lie group corresponds to a Dynkin diagram type.",
       "strategy": "Construct maximal torus, root system, match to Dynkin type",
@@ -396,7 +396,8 @@
         }
       ],
       "last_attempt_session": 790,
-      "last_real_attempt_session": 790
+      "last_real_attempt_session": 790,
+      "calibration_source": "auto-calibrate (de-escalation)"
     },
     {
       "attempts": 0,
@@ -26863,13 +26864,11 @@
           "timestamp": "2026-08-05T15:14:29.752012"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 790,
-      "last_real_attempt_session": 790
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1955,
+      "line": 1985,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -56288,5 +56287,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

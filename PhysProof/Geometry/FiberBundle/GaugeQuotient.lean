@@ -14,6 +14,7 @@ links:
   - Mitter & Viallet 1981: On the bundle of connections and the gauge orbit manifold in Yang-Mills theory | https://doi.org/10.1007/BF01209307 | paper
   - Singer 1978: Some remarks on the Gribov ambiguity | https://doi.org/10.1007/BF01609119 | paper
   - Rudolph-Schmidt-Volobuev 2002: On a certain stratification of the gauge orbit space | https://arxiv.org/abs/math-ph/0104026 | paper
+ref: Singer 1978, Some remarks on the Gribov ambiguity (Comm. Math. Phys. 60(1) 7-12); Kobayashi & Nomizu, Vol. I, Ch. II
 ---
 # Gauge Quotient Space
 

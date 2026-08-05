@@ -233,7 +233,7 @@ echo "   $(python3 scripts/freshness-watchdog.py --summary 2>/dev/null || echo '
 # the build below (once BUILD_STATUS is known), so every session BEGINS
 # with an accurate self-description even when the previous close-out
 # bypassed end-session.sh.
-python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md 2>/dev/null | sed -n 's/^updated /   AUTO-STATE healed: /p' || true
+python3 scripts/update-doc-state.py 2>/dev/null | sed -n 's/^updated /   AUTO-STATE healed: /p' || true
 DOC_DRIFT=$(python3 scripts/check-doc-freshness.py 2>/dev/null | grep -c "claimed " || true)
 DOC_DRIFT=${DOC_DRIFT:-0}
 echo "   Doc freshness: $([ "$DOC_DRIFT" -eq 0 ] && echo "fresh" || echo "${DOC_DRIFT} drift finding(s) — will self-heal after build")"

@@ -52,6 +52,37 @@ REFERENCE: Kobayashi & Nomizu, *Foundations of Differential Geometry* Vol. I,
 Theorem II.3.1 (existence of the horizontal lift) and §II.3 generally.
 -/
 
+/- @dashboard
+id: bundle_horizontal_lift
+label: Bundle-Level Horizontal Lift
+phase: 2
+difficulty: hard
+blocks:
+blockedBy: cross_chart_lift, connection
+desc: Stage 5 — the first statement in the repository that is genuinely a horizontal lift over a bundle, plus the proof that the two Connection.lean ODE axioms cannot be retired by it
+relevance: Supplies the Sol predicate Stage 4 left as a hypothesis, bridging the bundle layer's multiplicative Group G to the ODE layer's additive Banach E via G := Multiplicative E. exists_bundle_horizontalLift delivers a subdivision, a patch assignment, a windowwise family each solving the actual gauge equation, and a single p over gamma on [0,1].
+diffRationale: The headline deliverable is partly NEGATIVE and that is the point. ode_axiom_pair_unsatisfiable shows the two Connection.lean ODE axioms are jointly inconsistent, and existence_property_forces_zero plus horizontality_bundle_independent show why no bundle-side fix can work — horizontality is bundle-blind, so the obstruction is not a missing theorem but that the axioms quantify over an opaque object. Retirement is a level-2 decision reserved to the user. Still NOT the Kobayashi-Nomizu statement: horizontality remains per-chart, and neither continuity nor uniqueness of the assembled path is claimed.
+ref: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and §II.3
+url: https://en.wikipedia.org/wiki/Parallel_transport
+links:
+  - Wikipedia: Parallel transport | https://en.wikipedia.org/wiki/Parallel_transport | wikipedia
+  - Wikipedia: Connection on a principal bundle | https://en.wikipedia.org/wiki/Connection_(principal_bundle) | wikipedia
+  - Mathlib: Picard-Lindelöf | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/PicardLindelof.html | mathlib
+  - Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I | https://doi.org/10.1002/9781118165584 | textbook
+  - Nakahara, Geometry, Topology and Physics §10.3 | https://doi.org/10.1201/9781315275826 | textbook
+integrity: 90
+findings: 0
+contagion: 0
+auditDate: 2026-08-05
+---
+# Bundle-Level Horizontal Lift
+
+Stage 5 of the Layer-7 build. Two results of opposite sign: a genuine bundle-level
+lift theorem, and a proof that the ODE axiom pair it was meant to retire is jointly
+unsatisfiable — with the obstruction located in the axioms' own statement, not in
+any missing lemma.
+-/
+
 import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Util.AssertPureKernel

@@ -467,7 +467,7 @@ export const MASSGAP_PIPELINE = [
       { label: 'Ratio m(0\u207a\u207a)/\u221a\u03c3', value: '3.89(5) \u2014 universal, independent of \u03b2', source: 'Teper 1998' },
       { label: 'N_c scaling', value: 'm_gap/\u221a\u03c3 \u2192 const as N_c \u2192 \u221e (large-N limit)', source: 'Lucini-Teper-Wenger 2004' },
       { label: 'What remains to prove', value: 'Existence of the continuum limit + Wightman axioms + \u0394 > 0, rigorously', source: 'Clay Millennium Problem' },
-      { label: 'PhysProof status', value: '8 open sorrys on the path (all honest _unconditional companions); 811 theorems done', source: 'This project (session 574)' },
+      { label: 'PhysProof status', value: '{{open_sorrys}} sorry tokens on the path (plus {{permanent_sorrys}} permanent-by-design admissions); {{headline_done}} on the honest headline count', source: 'This project (live)' },
     ],
     validation: 'YangMillsMassGap.lean states the prize theorem. The entire pipeline above provides overwhelming numerical evidence: \u0394 \u2248 1.71 GeV with <3% uncertainty, confirmed by 5+ independent groups over 20+ years. What PhysProof adds is the formal mathematical proof.'
   }

@@ -784,7 +784,7 @@ var PHASE_NARRATIVES = {
     massGap: "This is the primary proof strategy. On the lattice, the mass gap is the spectral gap of the transfer matrix: \\u0394 = -log(\\u03bb\\u2081/\\u03bb\\u2080), where \\u03bb\\u2080, \\u03bb\\u2081 are the two largest eigenvalues. This is computable (finite-dimensional linear algebra). The hard part is proving \\u0394 remains strictly positive through both the thermodynamic limit (infinite volume) and the continuum limit (a \\u2192 0). Cluster expansions provide exponential decay of correlations; asymptotic freedom provides ultraviolet control \\u2014 together they form the two arms of the pincer.",
     itFromBit: "A lattice is a finite information system: each link carries a group element from a compact Lie group. The Wilson action is a sum of local terms \\u2014 each plaquette contributes independently. The continuum limit asks whether the physics (specifically the mass gap) survives as the information density diverges to infinity. That a finite-information description yields infinite-resolution physics is itself an \\u2018It from Bit\\u2019 phenomenon.",
     digitalPhysics: "Lattice QCD is the computational engine of modern particle physics. Every prediction of hadron masses, every determination of the strong coupling constant, every check of confinement comes from Monte Carlo sampling of the Wilson action on supercomputers. This phase formalizes the mathematical foundation beneath that entire computational enterprise: the theorems that justify why sampling on a finite grid tells you about continuous spacetime. Phase 4 is where digital-physics moves from conjecture to controlled approximation.",
-    awareness: "Phase 4 is the most empirically-coupled phase in the project: lattice predictions match experiment at the percent level for hadron masses, glueball spectra, and decay constants. AWARENESS condition A4 (predictions agree with benchmark within \\u03b5) acquires its sharpest content here \\u2014 the Validation/ benchmark files (199 experiments, 7 domains) include lattice-derived predictions whose A4 \\u03b5-bound is operational, not metaphysical."
+    awareness: "Phase 4 is the most empirically-coupled phase in the project: lattice predictions match experiment at the percent level for hadron masses, glueball spectra, and decay constants. AWARENESS condition A4 (predictions agree with benchmark within \\u03b5) acquires its sharpest content here \\u2014 the Validation/ benchmark files ({{experiments}} experiments, {{domains}} domains) include lattice-derived predictions whose A4 \\u03b5-bound is operational, not metaphysical."
   },
   5: {
     title: "The Prize",
@@ -882,7 +882,7 @@ var LENS_NARRATIVES = {
       body: "The top-down formalization of physics. Unbounded operator spectral theory, Stone's theorem, Wightman/OS axioms, Fock space, Yang-Mills, GUT embeddings, AWARENESS. Every theorem about quantum reality lives here. Layer 3 meets Layer 1 at the boundary where the proof checker (computation) verifies a theorem about quantum fields (physics) — the closure of the It-from-Bit loop.",
       massGap: "The actual proof target lives here. \`yang_mills_existence_and_mass_gap\` is a Layer-3 theorem; the entire dependency DAG terminates at this signature. Layer 3 supplies the meaning of \\u0394 = inf{\\u03bb > 0 : \\u03bb \\u2208 \\u03c3(H)} and the typeclass over which the theorem quantifies (compact simple Lie groups).",
       itFromBit: "Layer 3 is the top-down half of It-from-Bit. The spectral structure of the universe IS what Layer 1's bits are about. Without Layer 3 there is nothing for Layer 1 to be about; without Layer 1 there is no machine to check Layer 3. The two layers are mutually constituting; the It-from-Bit loop closes at their seam.",
-      digitalPhysics: "Layer 3 statements are validated by Layer 1 computations: every Validation/ benchmark file is a Layer-3 prediction (a theoretical bound from QFT) checked against a Layer-1 numerical computation (lattice Monte Carlo, certified spectral approximation). Digital physics here is concrete \\u2014 199 experiments across 7 domains.",
+      digitalPhysics: "Layer 3 statements are validated by Layer 1 computations: every Validation/ benchmark file is a Layer-3 prediction (a theoretical bound from QFT) checked against a Layer-1 numerical computation (lattice Monte Carlo, certified spectral approximation). Digital physics here is concrete \\u2014 {{experiments}} experiments across {{domains}} domains.",
       awareness: "Layer 3 supplies the A4 (empirical coupling) content of AWARENESS. Every Validation/ TestablePrediction is a Layer-3 prediction the predicate compares against measurement. Falsifying any of them falsifies AWARENESS as instantiated by PhysProof; the predicate is genuinely Popperian, not metaphysical."
     }
   },
@@ -962,11 +962,11 @@ var LENS_NARRATIVES = {
     V: {
       title: "Track V — Validation",
       subtitle: "PDG, CODATA, falsifiers, empirical benchmarks",
-      body: "Empirical grounding of the formal proofs. ~199 experiments across 61 Validation/ files in 7 domains: particle_physics 67 · information_theory 31 · condensed_matter 27 · cosmology_gravity 25 · quantum_gravity 24 · quantum_info 23 · other 2 (197 pass / 2 fail). Each file a TestablePrediction (measurement + theoretical bound + consistency proof + Popper falsifier). Track V is what makes 'empirically-certified formal physics' more than a slogan.",
+      body: "Empirical grounding of the formal proofs. {{experiments}} experiments across {{validation_files}} Validation/ files in {{domains}} domains: {{experiments_domains}} ({{experiments_passfail}}). Each file a TestablePrediction (measurement + theoretical bound + consistency proof + Popper falsifier). Track V is what makes 'empirically-certified formal physics' more than a slogan.",
       massGap: "Track V's lattice-QCD predictions for hadron masses include the lightest glueball (\\u22481.7 GeV) \\u2014 the cleanest experimental analogue of the Yang-Mills mass gap. Every PDG mass entry that the lattice reproduces is a partial empirical witness for the gap statement.",
-      itFromBit: "The validation files are where bits-derived predictions meet measured-its. Each file is a small fixed point of the It-from-Bit loop: a formal theorem (bit) compared against a measurement (it). The 199 experiments are 199 instances of the loop closing.",
+      itFromBit: "The validation files are where bits-derived predictions meet measured-its. Each file is a small fixed point of the It-from-Bit loop: a formal theorem (bit) compared against a measurement (it). Every validation experiment is one more instance of the loop closing.",
       digitalPhysics: "Track V calibrates the digital-physics conjecture. Each TestablePrediction is a Popper-falsifier: 'if the measured value disagrees by more than \\u03b5, the theory is false'. Digital physics here is operational, not metaphysical \\u2014 it lives or dies on the next experiment.",
-      awareness: "Track V IS the operational content of AWARENESS condition A4 (empirical coupling). 'Predictions agree with benchmark within \\u03b5' is Track V's TestablePrediction shape lifted into the predicate. The 199 experiments are the predicate's witness set; falsifying any of them falsifies AWARENESS as instantiated by PhysProof."
+      awareness: "Track V IS the operational content of AWARENESS condition A4 (empirical coupling). 'Predictions agree with benchmark within \\u03b5' is Track V's TestablePrediction shape lifted into the predicate. The validation experiments are the predicate's witness set; falsifying any of them falsifies AWARENESS as instantiated by PhysProof."
     },
     UNASSIGNED: {
       title: "Unassigned",
@@ -1817,6 +1817,83 @@ function absTime(iso) {
   return d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
+// ── Live-count tokens in narrative prose (session 789) ───────────────────
+// The lore objects below (PHASE_NARRATIVES, LENS_NARRATIVES, TIMELINE_EVENTS,
+// MASSGAP_PIPELINE) are hand-written prose that used to quote project
+// statistics as literals. Every one of them had rotted — the experiment and
+// Validation-file counts understated by ~14%, and the theorem count was
+// quoting a pre-reclassification headline hundreds of sessions old. Both were
+// invisible because no guard scanned this file. Write {{token}} and it resolves
+// against the same API payloads renderStats() reads.
+//
+// Rules this must obey, all of them learned the hard way in this file:
+//   · No regex literals — esbuild double-escapes them inside the template
+//     literal and V8 then fails to parse (see renderInline just below).
+//     split/join only.
+//   · Token names mirror scripts/update-doc-state.py RENDERERS keys, so the
+//     JS resolver and the Python marker renderer are visibly one contract.
+//   · An UNRESOLVED token is the correct failure mode. If intelData has not
+//     loaded, "{{experiments}}" renders literally — ugly, self-reporting, and
+//     strictly better than a stale fallback number, which is the exact bug
+//     this mechanism exists to retire.
+//   · Runs AFTER esc(), which is safe: esc only rewrites & < > " ', none of
+//     which appear in a token, so tokens survive escaping byte-identical.
+function ppLiveTokens() {
+  var t = {};
+  var eb = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
+  var ebs = (eb && eb.stats) || null;
+  if (ebs) {
+    if (ebs.total_experiments != null) t['experiments'] = String(ebs.total_experiments);
+    if (ebs.total_files != null) t['validation_files'] = String(ebs.total_files);
+    if (ebs.pass_count != null && ebs.fail_count != null) {
+      t['experiments_passfail'] = ebs.pass_count + ' pass / ' + ebs.fail_count + ' fail';
+    }
+    var dom = ebs.domains || null;
+    if (dom) {
+      var keys = Object.keys(dom);
+      t['domains'] = String(keys.length);
+      keys.sort(function(a, b) { return dom[b] - dom[a] || (a < b ? -1 : 1); });
+      var parts = [];
+      for (var i = 0; i < keys.length; i++) parts.push(keys[i] + ' ' + dom[keys[i]]);
+      t['experiments_domains'] = parts.join(' · ');
+    }
+  }
+  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
+  var pkc = (pk && pk.counts) || null;
+  if (pk && pk.headline_done != null) t['headline_done'] = String(pk.headline_done);
+  if (pkc) {
+    if (pkc.genuine != null) t['genuine'] = String(pkc.genuine);
+    if (pk.headline_done != null && pkc.genuine != null) {
+      t['headline_breakdown'] = pkc.genuine + ' genuine + ' + (pkc.specified || 0)
+        + ' specified + ' + (pkc.axiom_discharged || 0) + ' axiom-discharged + '
+        + (pkc.vacuous || 0) + ' vacuous';
+    }
+  }
+  var st = (typeof appData !== 'undefined' && appData && appData.state
+            && appData.state.sorry_db && appData.state.sorry_db.stats) || null;
+  if (st) {
+    if (st.total_sorry_tokens != null) t['open_sorrys'] = String(st.total_sorry_tokens);
+    if (st.permanent != null) t['permanent_sorrys'] = String(st.permanent);
+    if (st.done != null && t['headline_done'] == null) t['headline_done'] = String(st.done);
+  }
+  var sess = (typeof appData !== 'undefined' && appData && appData.state
+              && appData.state.sorry_db && appData.state.sorry_db.session);
+  if (sess != null) t['session'] = String(sess);
+  return t;
+}
+
+function ppLive(s) {
+  if (!s || s.indexOf('{{') < 0) return s;
+  var t = ppLiveTokens();
+  var keys = Object.keys(t);
+  for (var i = 0; i < keys.length; i++) {
+    s = s.split('{{' + keys[i] + '}}').join(t[keys[i]]);
+  }
+  return s;
+}
+
+function escLive(s) { return ppLive(esc(s)); }
 function renderInline(s) {
   var h = esc(s);
   // Parse markdown links [text](url) and bold **text** without regex literals
@@ -7131,7 +7208,7 @@ function renderHeaderHtml(navHtml) {
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
     + '<p><strong>The gapped turnstile</strong> \u2014 The two horizontal bars form a broken turnstile symbol (\u22A2), which in logic and type theory means \u201Cproves\u201D or \u201Cthe context entails the term.\u201D The gap between them serves double duty:</p>'
     + '<p>\u2022 It\u2019s the <strong>mass gap</strong> (\u0394 > 0) from the Yang-Mills problem \u2014 the spectral gap between vacuum and the first excited state, the sharpest open challenge where this program meets irreducible physics</p>'
-    + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory has formalized (spectral theory, the Wightman axioms, lattice gauge fields, quantum information, causal pregeometry) and what remains unconstructed (the continuum limit, non-perturbative path integrals, the mass gap theorem itself). The project lives in this gap \u2014 800+ proofs deep (812 genuine, 6,553 declarations across 611 sessions) and narrowing it \u2014 with every open problem named rather than hidden, the honest-count discipline that keeps genuine proofs distinct from vacuous \u201cdone\u201d work</p>'
+    + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory has formalized (spectral theory, the Wightman axioms, lattice gauge fields, quantum information, causal pregeometry) and what remains unconstructed (the continuum limit, non-perturbative path integrals, the mass gap theorem itself). The project lives in this gap \u2014 hundreds of proofs deep and narrowing it \u2014 with every open problem named rather than hidden, the honest-count discipline that keeps genuine proofs distinct from vacuous \u201cdone\u201d work</p>'
     + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the project\u2019s principal tracks \u2014 analysis, geometry, computation, information, pregeometry, and the self-referential foundations (AWARENESS and the honest-count framework) \u2014 six threads of a wider build (unification, computable analysis) that converge as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining what we formalize next, from the GW250114 horizon area to the quantum cyclic universe\u2019s clock that strikes once.</p>'
     + '</div></div>'
     + '<a href="#" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
@@ -12985,7 +13062,7 @@ function _renderNarrativeSections(n) {
     if (v === undefined || v === null || v === '') return;
     any = true;
     html += '<div style="font-size:11px;font-weight:600;color:' + s.color + ';margin-top:14px;margin-bottom:6px">' + s.label + '</div>'
-         +  '<div style="color:var(--text)">' + esc(v) + '</div>';
+         +  '<div style="color:var(--text)">' + escLive(v) + '</div>';
   });
   if (!any) return '';
   return '<div style="border-top:1px solid var(--border);padding-top:4px;margin-top:14px">' + html + '</div>';
@@ -12997,7 +13074,7 @@ function _renderNarrativeBody(n, color, bandTag) {
     + (bandTag ? '<span style="font-size:11px;color:var(--text3);background:color-mix(in srgb, ' + color + ' 12%, transparent);padding:2px 8px;border-radius:4px">' + esc(bandTag) + '</span>' : '')
     + '</div>'
     + (n.subtitle ? '<div style="font-size:11px;color:' + color + ';opacity:0.7;margin-bottom:14px;font-style:italic">' + esc(n.subtitle) + '</div>' : '')
-    + '<div style="color:var(--text);margin-bottom:6px">' + esc(n.body).replace(/\\n\\n/g, '</div><div style="color:var(--text);margin-top:14px">') + '</div>'
+    + '<div style="color:var(--text);margin-bottom:6px">' + escLive(n.body).replace(/\\n\\n/g, '</div><div style="color:var(--text);margin-top:14px">') + '</div>'
     + _renderNarrativeSections(n);
   return html;
 }
@@ -13500,7 +13577,7 @@ function leanCopyRangeRef() {
 }
 
 // ===// Declaration outline.
-// 8093 declarations across 342 files, several over a thousand lines; Ctrl+F was
+// thousands of declarations across hundreds of files, several over a thousand lines; Ctrl+F was
 // the only way to find one. Built from the declaration index, grouped by
 // namespace, flagged where a declaration sits on a sorry or a detector finding.
 var leanOutlineRows = [];
@@ -18276,7 +18353,7 @@ var TIMELINE_EVENTS = [
   { year: 2024, label: 'PhysProof project started', type: 'physproof', description: "Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler's It from Bit as twin anchors.", claimId: 'mass-gap' },
   { year: 2025, label: 'BellTheorem.lean sorry-free', type: 'physproof', description: 'CHSH inequality and Tsirelson bound formally verified. First complete proof connecting to experimental Bell tests.', claimId: 'bell-nonlocality' },
   { year: 2025.3, label: 'Spectral theory library formalized', type: 'physproof', description: "Unbounded operators, spectral measures, PVMs, Stone's theorem — the mathematical backbone of quantum mechanics.", claimId: 'spectral-prediction' },
-  { year: 2026, label: '811 theorems proved in Lean4', type: 'physproof', description: 'PhysProof reaches 811 formally verified theorems (723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) spanning 9 physics domains. 8 open sorrys remain, all honest _unconditional companions.', claimId: 'mass-gap' },
+  { year: 2026, label: '{{headline_done}} theorems done in Lean4', type: 'physproof', description: 'PhysProof reaches {{headline_done}} declarations on the honest headline count ({{headline_breakdown}}) spanning 9 physics domains. {{open_sorrys}} sorry tokens remain, plus {{permanent_sorrys}} permanent-by-design admissions that are not a backlog.', claimId: 'mass-gap' },
   // GUT timeline
   { year: 1974, label: 'Georgi-Glashow SU(5) GUT', type: 'theorem', description: 'Georgi and Glashow propose the first Grand Unified Theory: SM \\u2282 SU(5). Predicts proton decay and sin\\u00b2\\u03b8_W = 3/8.', claimId: 'gut-unification' },
   { year: 1975.5, label: 'Pati-Salam model', type: 'theorem', description: 'Pati and Salam propose SU(4)\\u00d7SU(2)\\u00d7SU(2): lepton number as the 4th color. First left-right symmetric GUT.', claimId: 'gut-unification' },
@@ -18422,9 +18499,9 @@ function renderTimeline(containerSelector) {
     .attr('cursor', 'pointer')
     .on('mouseover', function(event, d) {
       d3.select(this).transition().duration(150).attr('r', radii[d.type] + 3);
-      tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+      tip.innerHTML = '<strong>' + escLive(d.label) + '</strong><br>'
         + '<span style="color:' + colors[d.type] + '">' + Math.floor(d.year) + '</span><br>'
-        + '<span style="font-size:12px;opacity:0.8">' + esc(d.description) + '</span>';
+        + '<span style="font-size:12px;opacity:0.8">' + escLive(d.description) + '</span>';
       tip.style.opacity = '1';
       tip.style.left = (event.clientX + 12) + 'px';
       tip.style.top = (event.clientY - 10) + 'px';
@@ -19640,7 +19717,7 @@ function renderMassGapPipeline(sorryDb) {
     step.data.forEach(function(d) {
       html += '<div class="pipeline-datum">'
         + '<span class="pipeline-datum-label">' + esc(d.label) + '</span>'
-        + '<span class="pipeline-datum-value">' + esc(d.value) + '</span>'
+        + '<span class="pipeline-datum-value">' + escLive(d.value) + '</span>'
         + '</div>';
     });
     html += '</div>';

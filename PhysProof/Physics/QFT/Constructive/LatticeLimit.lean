@@ -13,6 +13,7 @@ relevance: The central technical challenge of the constructive QFT approach to Y
 links:
   - Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D | https://arxiv.org/abs/2506.00284 | paper
   - Magnen-Rivasseau-Senorh 2014: Renormalized Four Dimensional Gauge Invariant Quantum Yang-Mills Theory and Mass Gap | https://arxiv.org/abs/1406.4177 | paper
+ref: Wilson 1974, Confinement of Quarks (Phys. Rev. D 10, 2445); Osterwalder & Seiler 1978, Gauge field theories on a lattice (Ann. Phys. 110, 440)
 ---
 # Lattice Mass Gap Survives the Continuum Limit
 

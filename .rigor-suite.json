@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-27T14:43:55.213645+00:00",
+  "generated": "2026-08-05T21:08:49.728866+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -9,7 +9,7 @@
       "family": "physics",
       "asks": "Are units homogeneous, and do Measurement tags match reality?",
       "present": true,
-      "generated": "2026-07-27T02:26:07.469926+00:00",
+      "generated": "2026-07-30T01:56:28.390053+00:00",
       "counts": {
         "critical": 0,
         "high": 16,
@@ -21,7 +21,7 @@
       "actionable": 16,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 348
       },
       "scale": "severity",
       "native": null
@@ -34,7 +34,7 @@
       "family": "physics",
       "asks": "Is the experimental data metrologically coherent?",
       "present": true,
-      "generated": "2026-07-27T02:26:07.816422+00:00",
+      "generated": "2026-07-30T01:56:39.438688+00:00",
       "counts": {
         "critical": 2,
         "high": 5,
@@ -56,7 +56,7 @@
       "family": "physics",
       "asks": "How many decades of room did this test have before it failed?",
       "present": true,
-      "generated": "2026-07-27T02:26:11.416559+00:00",
+      "generated": "2026-07-30T01:22:08.981236+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -68,7 +68,7 @@
       "actionable": 0,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 342
       },
       "scale": "native",
       "native": {
@@ -96,7 +96,7 @@
       "family": "physics",
       "asks": "Could any experimental outcome trigger this falsifier?",
       "present": true,
-      "generated": "2026-07-27T02:26:13.851203+00:00",
+      "generated": "2026-07-30T01:57:46.197084+00:00",
       "counts": {
         "critical": 0,
         "high": 2,
@@ -108,7 +108,7 @@
       "actionable": 2,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 348
       },
       "scale": "severity",
       "native": null
@@ -121,19 +121,19 @@
       "family": "honesty",
       "asks": "Was the correspondence proved, or stipulated and read back?",
       "present": true,
-      "generated": "2026-07-27T02:26:16.375944+00:00",
+      "generated": "2026-08-05T20:56:33.568255+00:00",
       "counts": {
         "critical": 0,
-        "high": 24,
-        "medium": 11,
-        "low": 64,
-        "informational": 91
+        "high": 1,
+        "medium": 10,
+        "low": 52,
+        "informational": 143
       },
-      "total": 190,
-      "actionable": 24,
+      "total": 206,
+      "actionable": 1,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 362
       },
       "scale": "severity",
       "native": null
@@ -146,19 +146,19 @@
       "family": "honesty",
       "asks": "Machine-checked, or kernel-checked?",
       "present": true,
-      "generated": "2026-07-27T02:26:20.892795+00:00",
+      "generated": "2026-08-02T15:53:37.742585+00:00",
       "counts": {
         "critical": 0,
-        "high": 93,
-        "medium": 6,
+        "high": 90,
+        "medium": 9,
         "low": 4,
         "informational": 0
       },
       "total": 103,
-      "actionable": 93,
+      "actionable": 90,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 357
       },
       "scale": "severity",
       "native": null
@@ -171,7 +171,7 @@
       "family": "honesty",
       "asks": "Has an n-condition predicate earned its advertised arity?",
       "present": true,
-      "generated": "2026-07-27T02:26:22.078070+00:00",
+      "generated": "2026-07-30T01:22:20.023355+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -183,7 +183,7 @@
       "actionable": 0,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 342
       },
       "scale": "native",
       "native": {
@@ -208,7 +208,7 @@
       "family": "honesty",
       "asks": "Can anything in the corpus supply this hypothesis?",
       "present": true,
-      "generated": "2026-07-27T02:26:25.008475+00:00",
+      "generated": "2026-07-30T01:22:23.063712+00:00",
       "counts": {
         "critical": 0,
         "high": 10,
@@ -220,7 +220,7 @@
       "actionable": 10,
       "scope": {
         "metric": "files_scanned",
-        "value": 341
+        "value": 342
       },
       "scale": "severity",
       "native": null
@@ -233,7 +233,7 @@
       "family": "honesty",
       "asks": "Does \"the type system enforces this\" have a mechanism behind it?",
       "present": true,
-      "generated": "2026-07-27T14:43:15.510297+00:00",
+      "generated": "2026-07-30T01:22:25.476786+00:00",
       "counts": {
         "critical": 0,
         "high": 1,
@@ -255,30 +255,20 @@
   "reports_present": 9,
   "by_severity": {
     "critical": 2,
-    "high": 151,
-    "medium": 119,
-    "low": 101,
-    "informational": 215
+    "high": 125,
+    "medium": 121,
+    "low": 89,
+    "informational": 267
   },
-  "total_findings": 588,
-  "actionable": 153,
+  "total_findings": 604,
+  "actionable": 127,
   "families": {
     "physics": 25,
-    "honesty": 128
+    "honesty": 102
   },
-  "selftests": {
-    "dimensional-homogeneity": true,
-    "measurement-hygiene": true,
-    "empirical-slack": true,
-    "unfalsifiable-prediction": true,
-    "construction-tautology": true,
-    "kernel-trust": true,
-    "conjunct-independence": true,
-    "orphan-premise": true,
-    "phantom-enforcement": true
-  },
-  "selftests_passed": 9,
-  "selftests_total": 9,
+  "selftests": {},
+  "selftests_passed": null,
+  "selftests_total": null,
   "native_scale_detectors": [
     "empirical-slack",
     "conjunct-independence"

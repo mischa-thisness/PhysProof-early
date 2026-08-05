@@ -591,7 +591,8 @@ PID_GUARDS=$!
 # CLAUDE.md + README.md update + AUTO-STATE refill + freshness check (s646)
 (
     BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>&1
-    python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md 2>&1 || true
+    python3 scripts/update-doc-state.py 2>&1 || true
+    python3 scripts/update-doc-state.py dashboard/src/html/glossary.js 2>&1 || true
     python3 scripts/check-doc-freshness.py 2>&1 | grep -v ": fresh$" || true
 ) > "$TMPDIR_END/claude-update" &
 PID_CLAUDE=$!

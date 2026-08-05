@@ -837,7 +837,14 @@ PID_CLAUDE=$!
 # None blocks the session end; all are informational (the pre-commit
 # doc-freshness guard is the blocking layer).
 (
-    python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md 2>&1 || echo "(doc-state update failed)"
+    # Bare invocation = DEFAULT_TARGETS (root manuals) + docs/*.md. Before s789
+    # this passed an explicit list, so ROADMAP/OPERATIONS/CONTRIBUTING/PROTOCOLS
+    # could not host a marker at all — which is exactly where the drift pooled.
+    # glossary.js is appended here and NOT in doc-freshness-guard.sh: the
+    # pre-commit hook runs check-dashboard-build.sh before that guard, so
+    # rewriting a dashboard source there would land after its own validation.
+    python3 scripts/update-doc-state.py 2>&1 || echo "(doc-state update failed)"
+    python3 scripts/update-doc-state.py dashboard/src/html/glossary.js 2>&1 || true
     echo ""
     python3 scripts/check-doc-staleness.py --summary 2>&1 || true
     echo ""

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-05T20:45:43Z",
+  "generated_at": "2026-08-05T21:17:22Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -116,9 +116,9 @@
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 22,
-      "real_attempts": 21,
-      "distinct_families": 3,
+      "attempts": 23,
+      "real_attempts": 22,
+      "distinct_families": 4,
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 3,
@@ -127,12 +127,14 @@
       "family_counts": {
         "verification": 1,
         "decomposition": 2,
-        "brute": 19
+        "brute": 19,
+        "direct": 1
       },
       "sessions_touched": [
         655,
         674,
-        711
+        711,
+        790
       ],
       "unmet": [
         "probes 0/3",
@@ -175,7 +177,7 @@
     {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 176,
+      "line": 177,
       "status": "open",
       "difficulty": "unknown",
       "tags": [

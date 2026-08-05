@@ -64,6 +64,37 @@ Theorem II.3.1 and §I.5 (local triviality + transition cocycle); Hartman,
 *Ordinary Differential Equations*, §II.3 (continuation of solutions).
 -/
 
+/- @dashboard
+id: cross_chart_lift
+label: Cross-Chart Equivariant Patching
+phase: 2
+difficulty: hard
+blocks: bundle_horizontal_lift
+blockedBy: local_triviality, horizontal_lift_picard
+desc: Transport-then-splice assembly of chart-local horizontal lifts across patch boundaries, with seam agreement in the total space
+relevance: Stage 4 of the Layer-7 horizontal-lift build. Charts disagree about fibre coordinates by the gauge law A_j = g inv A_i g + g inv dg, so restarting a solve from the same number silently moves the point of P. The repair is coord_eq_coord_mul_transition as transport; what is single-valued is the point of P, not any one G-valued curve, so the assembled datum is a Cech-style family of per-window solutions plus seam transport.
+diffRationale: Hard rather than very-hard because the algebra is three chartPoint properties plus induction, but the honest scope is narrow: horizontality stays per-chart (chart-independent horizontality needs differentiable transitions, a NON-DELIVERABLE at this grade since s785), no continuity of the glued path is claimed, and per-window solvability is a hypothesis rather than a theorem.
+ref: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and §I.5
+url: https://en.wikipedia.org/wiki/Parallel_transport
+links:
+  - Wikipedia: Parallel transport | https://en.wikipedia.org/wiki/Parallel_transport | wikipedia
+  - Wikipedia: Fiber bundle construction theorem | https://en.wikipedia.org/wiki/Fiber_bundle_construction_theorem | wikipedia
+  - nLab: Cech cocycle | https://ncatlab.org/nlab/show/Cech+cocycle | nlab
+  - Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I | https://doi.org/10.1002/9781118165584 | textbook
+  - Hartman, Ordinary Differential Equations §II.3 (continuation of solutions) | https://doi.org/10.1137/1.9780898719222 | textbook
+integrity: 90
+findings: 0
+contagion: 0
+auditDate: 2026-08-05
+---
+# Cross-Chart Equivariant Patching
+
+Stage 4 of the horizontal-lift construction: carry a chart-local solution across a
+patch boundary by transporting the coordinate first, then splicing. Sorry-free; the
+open content is named in "Honest scope" in the module docstring above rather than
+left implicit.
+-/
+
 import PhysProof.Geometry.FiberBundle.LocalTriviality
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import Mathlib.Util.AssertNoSorry

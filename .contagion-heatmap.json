@@ -1,16 +1,6 @@
 {
   "nodes": [
     {
-      "id": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.52,
-      "score": 54,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "heat": 0.5,
@@ -41,8 +31,8 @@
       "poisons": []
     },
     {
-      "id": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "id": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "heat": 0.445,
       "score": 39,
       "is_frontier": false,
@@ -51,10 +41,10 @@
       "poisons": []
     },
     {
-      "id": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.37,
-      "score": 24,
+      "id": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "heat": 0.445,
+      "score": 39,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -71,7 +61,17 @@
         "verdictByte"
       ],
       "poisons": []
+    },
+    {
+      "id": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.34,
+      "score": 18,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
     }
   ],
-  "generated": "2026-08-05T14:45:28.960616"
+  "generated": "2026-08-05T15:17:07.177520"
 }

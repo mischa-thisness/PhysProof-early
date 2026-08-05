@@ -10,6 +10,7 @@ relevance: Closes the loop in Wheeler's "It from Bit" — if the abstract BF gap
   computes hasGap correctly (proved in GapCorrectness.lean), and if the physical hardware
   faithfully executes BF programs (this file), then the physical silicon IS computing the
   mass gap. The Lean kernel checking this proof is itself running on that silicon.
+ref: Wheeler 1990, Information, Physics, Quantum: The Search for Links; Landauer 1991, Information is Physical (Physics Today 44(5) 23)
 ---
 # Verified Hardware-in-the-Loop for Digital Physics
 

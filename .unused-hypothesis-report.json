@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T20:46:05.965870+00:00",
+  "generated": "2026-08-05T21:17:46.807604+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -340,6 +340,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply resolventSet_mem_of_dist_lt A (\u2191s : \u2102) hs_res (\u2191s' : \u2102)         have hdist : \u2016(\u2191s' : \u2102) - (\u2191s : \u2102)\u2016 = |s' - s| := by     rw [\u2190 Complex.ofReal_sub]; e"
+    },
+    {
+      "name": "dynkinType_rank_dim_classifies",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 724,
+      "unused": [
+        "hr",
+        "hd"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>     first       | rfl       | omega       | nlinarith  "
     },
     {
       "name": "eigenvalues_in_top_range_ge_bottom",
@@ -846,6 +859,18 @@
       "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
     },
     {
+      "name": "dynkinType_dimCollision_sound",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 744,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   cases \u03c3 <;> cases \u03c4 <;>     simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]"
+    },
+    {
       "name": "eigenvalues_in_bottom_range_le_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
       "line": 509,
@@ -1076,7 +1101,7 @@
     {
       "name": "latticeGapSurvivesContinuumLimit",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 111,
+      "line": 112,
       "unused": [
         "hbound"
       ],
@@ -1567,10 +1592,10 @@
     }
   ],
   "stats": {
-    "total_findings": 127,
+    "total_findings": 129,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 114,
+    "low_confidence": 116,
     "high_confidence_3plus": 3
   }
 }

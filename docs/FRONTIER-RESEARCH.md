@@ -291,6 +291,6 @@ PhysProof is the **only project** with:
 - Causal set + holographic foundations for quantum gravity
 - The bridge from BF Turing completeness to physical mass gap
 
-**Caveat:** These contributions are structurally novel but still carry sorry density — the unbounded operator module has 18 active sorrys concentrated in SpectralTheorem (13) and StonesTheorem (3). The infrastructure is a well-typed blueprint with working import chains and correct signatures, increasingly backed by genuine proofs (540 done, 112 open project-wide). The gap between "structure exists" and "theorems proved" is narrowing but remains the central challenge.
+**Caveat:** These contributions are structurally novel but still carry sorry density — the unbounded operator module has 18 active sorrys concentrated in SpectralTheorem (13) and StonesTheorem (3). The infrastructure is a well-typed blueprint with working import chains and correct signatures, increasingly backed by genuine proofs (540 done against 112 open when this section was written; live counts in `.proof-kind-summary.json`, and the ratio has moved by more than an order of magnitude since). The gap between "structure exists" and "theorems proved" is narrowing but remains the central challenge.
 
 The `stepApprox_convergence` architectural blocker (see §4, "The Critical Path") is on the critical path for the entire field of formalized QFT.

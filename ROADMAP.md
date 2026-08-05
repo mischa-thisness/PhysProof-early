@@ -4,24 +4,32 @@ Forward-looking view. For session-by-session state, see [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Current state (session 307, April 2026)
+## Current state (session <!-- AUTO-STATE:session -->790<!-- /AUTO-STATE:session -->)
 
-**Open sorrys: 5.** Two FockSpace Mathlib-blockers (`SymmetricPower` InnerProductSpace instance) + three permanent `HonestGaps` admissions from the *In-Verse Elephant* paper §8 (Is→Ought, Predicate→Extension, Vagueness-Ontological).
+Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
+they track the live source-of-truth files rather than a snapshot. This block
+was frozen at session 307 until the session-789 documentation audit.
 
-**Honest done: 765.** 681 genuine + 19 specified (conditional-form) + 65 axiom-discharged + 0 vacuous. Silent axiom-discharge count: 0.
+**Open sorrys: <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable**, plus <!-- AUTO-STATE:sorrys:permanent -->26<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8 `HonestGaps`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`) which are **not** a backlog.
 
-**Axioms: 133 across ~54 files.** 10 at Mathlib-debt (L2), 27 physics-standard (L3), 27 physics-extended (L4), 69 placeholder (L5). Average trust level ≈2.55. About 33% have experimental-benchmark coverage.
+**Honest done: <!-- AUTO-STATE:counts:headline -->684 = 591 genuine + 21 specified + 72 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->852<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
-**Validation experiments: 176 across 51 files in 7 domains.** All five physics domains crossed the ≥ 20 threshold in session 294.
+**Axioms: <!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 66 · L3 28 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.08<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->42.9%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
+
+**Validation experiments: <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->227 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
+
+**Library: <!-- AUTO-STATE:lean-files -->362<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->250901<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->372<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
 ## The three anchors
 
 ### I. Yang-Mills mass gap (Clay Prize, $1M)
-Full scaffolding formalized. Theorem statement typechecks. Core proof is `sorry` as expected — the mathematical techniques to discharge it do not yet exist in the literature.
+Full scaffolding formalized. Theorem statement typechecks. The file has carried zero open sorrys since s250 — read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their `_unconditional` companions discharge against named axioms. **The axioms, not the proofs, carry the millennium content.** `ConstructiveProofChain.lean` records this as `status := .millennium`, and `scripts/proof-chain-lint.py` is explicitly forbidden from "upgrading" it on a sorry count.
 
-**Near-term:** none. The FockSpace sorrys (2 open) block downstream constructive-QFT work; waiting for Mathlib's symmetric-power InnerProductSpace instance (tracked: `docs/FOCKSPACE-BLUEPRINT.md`).
+**Near-term:** the [Yang-Mills Construction Charter](docs/YANG-MILLS-CONSTRUCTION.md) (s397) governs. PhysProof builds every layer of constructive 4-D QFT mathematics in-house; there are no Mathlib blockers on this road, only build-queue items. Current fronts: the spectral-theory stack (bounded Borel functional calculus, PVM uniqueness) and the fiber-bundle horizontal-lift layer (charter Layer 7).
+
+*(The FockSpace / `SymmetricPower` blocker listed here through s307 was closed in-house in sessions 328–329 — see [docs/archive/FOCKSPACE-BLUEPRINT.md](docs/archive/FOCKSPACE-BLUEPRINT.md).)*
 
 ### II. Wheeler's "It from Bit"
 `ItFromBit` capstone complete (0 sorry, 0 axiom). Cubitt–Perez-Garcia–Wolf undecidability formalized on the other side of the boundary. Bell's theorem rules out the hidden-variable misreading.
@@ -64,26 +72,54 @@ Paper: *The In-Verse Elephant, Compiled* (`Papers/in-verse-elephant/`). Four new
 
 ---
 
-## Active blockers
+## Compiled-paper line (sessions 306 → 763)
 
-1. **FockSpace / SymmetricPower Mathlib debt (2 open sorrys).** See `docs/FOCKSPACE-BLUEPRINT.md`. Requires ~500-line refactor in a dedicated 5-hour block; Mathlib v4.30 tracking infrastructure recently landed.
-2. **Mathlib debt axioms (10 at L2).** Tracked in `PhysProof/Axioms/MathLibDebt.lean`. Retirement plans exist for 6; the remaining 4 depend on Mathlib-upstream work.
+The In-Verse Elephant established a repeatable move: take a serious outside
+argument, compile it into a machine-checkable register-sort of claims, and let
+the verdict distribution be the result. Each paper contributes its own
+permanent-by-design admissions under the same DO-NOT-DISCHARGE policy.
+
+| Paper | Session | Lean anchor |
+|---|---|---|
+| *The Participatory Proof* (AWARENESS) | 257, rich-witness layer 706 | `Foundations/Awareness/` |
+| *The In-Verse Elephant, Compiled* | 306 | `Foundations/Metatheory/{RevElephantTaxonomy,AwarenessRevElephantBridge,SheafOfSorries,HonestGaps}.lean` |
+| *Validation as Proof* | methodology, May 2026 | `docs/VALIDATION-AS-PROOF.md` |
+| *The Clock That Strikes Once* | 610–611 | `Physics/Cosmology/CyclicUniverse/` |
+| *The Deepfake Medium, Compiled* (Chiang) | 613 | `Foundations/Metatheory/ChiangTest.lean` |
+| *Compression Is Intelligence, Compiled* | 614 | `Foundations/InformationTheory/`, `Metatheory/CompressionIntelligence.lean` |
+| *The Aware Sun, Compiled* | V4 at 706 | `Foundations/Awareness/Sun.lean`, `InformationThermodynamics/` |
+| *Proof Indigestion, Compiled* (Tao ICM) | 738 | `Foundations/ProofEconomy/`, `Metatheory/TaoICM.lean` |
+| *The Executable Alphabet, Compiled* (LoT) | 763 | `Foundations/Awareness/AlphabetRelativity.lean`, `Metatheory/LanguageOfThought.lean` |
+
+**Near-term:** no forced cadence. A paper lands when an outside argument is
+sharp enough that compiling it would change what we believe.
+
+---
+
+## Active build queue
+
+The s397 charter retired the word "blocker" for anything Mathlib-shaped. What
+used to be a blocker list is a build queue: each entry is mathematics this
+repository will construct, not a ticket waiting on someone else.
+
+1. **In-house debt axioms (L2, currently <!-- AUTO-STATE:axioms:levels -->L2 66 · L3 28 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->).** Tracked in `PhysProof/Axioms/MathLibDebt.lean` and inventoried in [docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md) — read that document as the build queue its charter banner says it is.
+2. **The L5 placeholder.** One axiom sits at L5: `KillingFormNegativeDefinite.placeholder` (`PhysProof/Algebra/LieGroup/CompactSimple.lean`). It exists *because* s648 removed a degenerate-witness fake proof and replaced it with an honest named debt axiom — the level went 0 → 1 as the tree got more honest. It matches the `opaque P : Prop; axiom P.placeholder : P` shape that `axiom-stratification.py`'s ledgers exempt, but was never registered in `frontierResearchItems` or `mathlibDebtItems`. Whether it is L2 (Knapp Cor. IV.4.29, textbook) or L4 (blocked on our own placeholder `LieAlgebraOf` type) is an open classification call.
+3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->2.08<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
 
 ---
 
 ## Invariants to protect
 
 - **Silent axiom-discharge count = 0.** If a new §4 / §5 / §6 closure theorem lands in `Foundations/Metatheory/`, register it in `.sorry-db` at the same time.
-- **Every capstone has an `_unconditional` honest companion.** Set currently: 19 conditional-form capstones, each with a companion. See `yang_mills_existence_and_mass_gap_unconditional` as template.
+- **Every capstone has an `_unconditional` honest companion.** The live conditional-form set is tracked in `.conditional-form-report.json` (`make conditional-form`); see `yang_mills_existence_and_mass_gap_unconditional` as template. Note that many apparent "missing companions" are deliberate refusals, not gaps.
 - **Proved count is honest.** The five honest-count detectors (`make honesty`) must run clean before any release.
 
 ---
 
 ## Out of scope / closed
 
-- **Additional §8 `HonestGaps` admissions.** The three are canonical; new ones require paper revision.
-- **Aggressive sorry-count reduction.** The remaining 5 are either Mathlib-upstream-blocked (FockSpace) or permanent-by-design (HonestGaps). Per session-307 retrospective, the "ready-proof pool" for loop-mode work has been exhausted.
-- **Loop-mode autonomous sessions** for the remaining work. Size-floor rule added to LAND criteria. Clay-class and permanent-admission work is session-paced, not loop-paced.
+- **Discharging any permanent-by-design admission.** The set has grown well past the original three §8 gaps — every compiled-paper module contributes its own (`ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`). In each case the `sorry` **is** the published admission; closing one without a corresponding paper revision would falsify the framework. Live count: <!-- AUTO-STATE:sorrys:permanent -->26<!-- /AUTO-STATE:sorrys:permanent -->.
+- **Sorry-count reduction as a goal in itself.** The count is already near its honest floor; the remaining work is depth (retiring axioms, raising witness grade) rather than token removal.
 
 ---
 

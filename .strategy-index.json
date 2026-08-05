@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T14:45:28.482670",
+  "generated": "2026-08-05T15:17:06.656688",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30675,6 +30675,34 @@
       "session": 789,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "**Checking the sentence before trying to prove it.** My first plan was to prove the",
+      "session": 790,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Stating the exception list in both directions.** `dynkinType_rank_dim_classifies` alone",
+      "session": 790,
+      "heading": "What worked",
+      "sorry_refs": [
+        "dynkinType_rank_dim_classifies"
+      ]
+    },
+    {
+      "description": "**Printing the failing goals instead of inferring them.** Two tactic chains failed on four",
+      "session": 790,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`assert_not_axiom` on the result.** The three theorems are proved *without*",
+      "session": 790,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_not_axiom"
+      ]
     }
   ],
   "successful_strategies": [
@@ -34569,6 +34597,16 @@
       "type": "discovery",
       "context": "axiom_pair_census",
       "description": "SHARPER, and it falls straight out of the arithmetic: any declaration whose closure holds 17 declared axioms forces ALL C(17,2)=136 pairs to co-occur. So the free-scalar-field cluster alone accounts for 136 of the 244 - FIFTY-SIX PERCENT of the entire joint-inconsistency surface comes from one closu"
+    },
+    {
+      "type": "strategy",
+      "context": "compact_simple_classification",
+      "description": "approach: land the CORRECTED separation as an in-house theorem pair - dynkinType_rank_dim_classifies (rank+dim equal implies equal OR a named collision) and its converse (the named collisions are real). Verified exhaustively in Python to rank 40 first: the ONLY collisions are B_n/C_n for every n, pl"
+    },
+    {
+      "type": "discovery",
+      "context": "lean_nat_truncated_sub",
+      "description": "the last 4 of 81 cases resisted every tactic: exceptional-vs-D_n, with hr : 6 = n and hd : 78 = n * (2 * n - 1). omega refused because TRUNCATED NAT SUBTRACTION makes the term nonlinear and it will not substitute into it. subst_vars FIRST, then omega on all-literal arithmetic, closes them instantly."
     }
   ],
   "effectiveness": [
@@ -39827,10 +39865,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4200,
+    "journal_insights": 4204,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 16,
+    "activity_events": 18,
     "effectiveness_scored": 343
   },
   "by_module": {

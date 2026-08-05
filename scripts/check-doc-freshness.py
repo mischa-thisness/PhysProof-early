@@ -35,6 +35,13 @@ from pathlib import Path
 from typing import Callable
 
 
+# The pre-existing helpers below open cwd-relative paths (this script has
+# always assumed it runs from the repo root). The s789 lookups read the
+# Makefile and scripts/, so they resolve from __file__ instead — strictly more
+# robust, and it leaves the existing convention untouched.
+ROOT = Path(__file__).resolve().parent.parent
+
+
 def _load_json(path: str) -> dict:
     try:
         with open(path) as f:
@@ -56,6 +63,59 @@ def live_benchmark_files() -> int | None:
 def live_axiom_count() -> int | None:
     data = _load_json(".axiom-stratification.json")
     return data.get("stats", {}).get("total_axioms")
+
+
+# ── Session 789 live sources ──────────────────────────────────────────────
+# Added after an audit found six surfaces claiming 22 / 23 / 24 / 27 / 33 / 34
+# standalone integrity checks against a live 37, plus a README node count 31%
+# low and a heartbeat count 44% low. None of the three had a rule.
+
+
+def live_integrity_check_count() -> int | None:
+    """$(words $(INTEGRITY_CHECKS)) — read from the Makefile itself.
+
+    Sourcing it here rather than from a snapshot means a doc literal and the
+    suite's own closing line cannot disagree, which is the drift that
+    produced six mutually-inconsistent numbers.
+    """
+    try:
+        text = (ROOT / "Makefile").read_text()
+    except OSError:
+        return None
+    m = re.search(r"^INTEGRITY_CHECKS\s*:?=\s*((?:.*\\\n)*.*)$", text, re.M)
+    if not m:
+        return None
+    return len(m.group(1).replace("\\\n", " ").split())
+
+
+def live_integrity_dimension_count() -> int | None:
+    """len(integrity-summary.py CHECKS) — the FROZEN 22.
+
+    The inverse rule. Every other integrity rule pulls a literal UP toward
+    the standalone-target count; this one pins the *reported dimensions* at
+    whatever `integrity-summary.py` actually lists, so a future session
+    "helpfully" raising 22 to match 37 fails too. The retired "23" branding
+    fails both. See docs/AUDIT-PROTOCOL.md and memory project_doc_count_traps.
+    """
+    try:
+        text = (ROOT / "scripts" / "integrity-summary.py").read_text()
+    except OSError:
+        return None
+    m = re.search(r"^CHECKS\s*=\s*\[(.*?)^\]", text, re.M | re.S)
+    if not m:
+        return None
+    return len(re.findall(r"^\s*\(", m.group(1), re.M))
+
+
+def live_dashboard_nodes() -> int | None:
+    n = _load_json(".axiom-stratification.json").get("stats", {}).get("nodes_total")
+    if n is None:
+        n = len(_load_json(".sorry-db").get("nodes", [])) or None
+    return n
+
+
+def live_heartbeat_count() -> int | None:
+    return _load_json("heartbeats.json").get("count")
 
 
 def live_axiom_level(level: int) -> int | None:
@@ -230,7 +290,66 @@ CHECKS: list[
         live_session_number,
         2.5,
     ),
+    # ── s789: the integrity-count family ──────────────────────────────────
+    # Two-sided fence. The first three pull a "standalone checks" literal up
+    # to $(words $(INTEGRITY_CHECKS)); the fourth pins the *reported
+    # dimensions* at integrity-summary.py's frozen list. The retired "23"
+    # branding fails both, by construction. The lookahead on the first rule
+    # requires "check(s)" nearby so it skips unrelated phrasings such as
+    # DASHBOARD-GUIDE's "18 standalone pages".
+    (
+        re.compile(r"\b(\d{1,3})\s+standalone\b(?=[^\n]{0,40}?\bchecks?\b)"),
+        "standalone integrity checks (Makefile INTEGRITY_CHECKS)",
+        live_integrity_check_count,
+        None,
+    ),
+    (
+        re.compile(r"`?make integrity`?\s+(?:Run|runs?)\s+(?:ALL\s+|all\s+)?(\d{1,3})\b"),
+        "make integrity check count (Makefile INTEGRITY_CHECKS)",
+        live_integrity_check_count,
+        None,
+    ),
+    (
+        re.compile(r"\b(\d{1,3})\s+checks?\s+in\s+parallel\b"),
+        "integrity checks in parallel (Makefile INTEGRITY_CHECKS)",
+        live_integrity_check_count,
+        None,
+    ),
+    (
+        re.compile(
+            r"[Ii]ntegrity[^.\n]{0,90}?\b(\d{1,3})\s+"
+            r"(?:reported\s+|documented\s+)?dimensions?\b"
+        ),
+        "integrity DIMENSIONS — frozen (scripts/integrity-summary.py CHECKS)",
+        live_integrity_dimension_count,
+        None,
+    ),
+    (
+        re.compile(r"\|\s*Dashboard nodes\s*\|\s*(\d{2,4})\b"),
+        "dashboard nodes (axiom-stratification stats.nodes_total)",
+        live_dashboard_nodes,
+        None,
+    ),
+    (
+        re.compile(r"\|\s*Heartbeats[^|\n]*\|\s*(\d{2,4})\s*\|"),
+        "heartbeats (heartbeats.json count)",
+        live_heartbeat_count,
+        None,
+    ),
 ]
+
+
+# Explicit per-line exemption (session 789). Some numbers in these docs are
+# deliberately historical — "the s247 run that established the split saw 653
+# genuine" is a record of a finding, and refreshing it would destroy the
+# content. check-doc-staleness.py has PAST_TENSE_HINTS for this; the exact
+# linter had nothing, so the only ways to silence it were to delete real
+# history or to let a permanent finding sit in the output until nobody read it.
+#
+# Write `freshness-ok: <reason>` in a comment on the same line. The reason is
+# mandatory and unparsed — it exists so `grep -rn "freshness-ok"` reads as an
+# auditable list of deliberate historical citations rather than a mute pragma.
+FRESHNESS_OK = re.compile(r"freshness-ok:\s*\S")
 
 
 def lint_file(
@@ -241,8 +360,11 @@ def lint_file(
     Session 335: claimed/live may be float (trust-weighted avg) — the
     tolerance field on the CHECK entry decides exact vs approximate
     comparison.
+
+    Session 789: lines carrying a `freshness-ok: <reason>` pragma are skipped.
     """
     content = Path(path).read_text()
+    lines = content.splitlines()
     findings: list[tuple[int, str, str, float | int, float | int]] = []
     for pattern, label, live_lookup, tolerance in CHECKS:
         live = live_lookup()
@@ -266,6 +388,8 @@ def lint_file(
             # Find the line number of this match.
             offset = m.start()
             line_num = content[:offset].count("\n") + 1
+            if line_num <= len(lines) and FRESHNESS_OK.search(lines[line_num - 1]):
+                continue
             findings.append((line_num, label, literal, claimed, live))
     # Sort by line number so output is readable top-to-bottom.
     findings.sort(key=lambda t: t[0])
@@ -358,6 +482,76 @@ SELF_TEST_FIXTURES = [
         f"{_live_or(2, live_session_number) - 1} sessions",
         lambda ns: ns == 0,
     ),
+    # ── Session 789 fixtures ──────────────────────────────────────────────
+    # Each pins one of the drifts the s789 audit found in the wild, using the
+    # exact wording that was live at the time.
+    (
+        "integrity-standalone-stale",
+        "PhysProof uses an automated integrity system: `make integrity` "
+        "runs 24 standalone checks (22 reported dimensions).",
+        lambda ns: ns >= 1,
+    ),
+    (
+        "integrity-standalone-fresh-dynamic",
+        f"`make integrity` runs "
+        f"{_live_or(0, live_integrity_check_count)} standalone checks.",
+        lambda ns: ns == 0,
+    ),
+    (
+        # THE GUARD ON THE GUARD. The 22 reported dimensions are frozen to
+        # integrity-summary.py's CHECKS list; "23" is retired branding that
+        # keeps trying to come back. A future session raising 22 toward the
+        # standalone count must fail here.
+        "integrity-dimensions-frozen-23-must-fail",
+        "Reference document for the integrity system (23 documented dimensions).",
+        lambda ns: ns >= 1,
+    ),
+    (
+        "integrity-dimensions-frozen-ok-dynamic",
+        f"Reference document for the integrity system "
+        f"({_live_or(22, live_integrity_dimension_count)} documented dimensions).",
+        lambda ns: ns == 0,
+    ),
+    (
+        # The lookahead must not fire on unrelated "N standalone <noun>".
+        "integrity-standalone-decoy",
+        "The guide ships 18 standalone pages of reference material.",
+        lambda ns: ns == 0,
+    ),
+    (
+        "dashboard-nodes-stale",
+        "| Dashboard nodes | 253 (across phases 0-11) |",
+        lambda ns: ns >= 1,
+    ),
+    (
+        "dashboard-nodes-fresh-dynamic",
+        f"| Dashboard nodes | {_live_or(0, live_dashboard_nodes)} (across phases 0-11) |",
+        lambda ns: ns == 0,
+    ),
+    (
+        "heartbeats-stale",
+        "| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |",
+        lambda ns: ns >= 1,
+    ),
+    (
+        "heartbeats-fresh-dynamic",
+        f"| Heartbeats ([`heartbeats.md`](heartbeats.md)) | "
+        f"{_live_or(0, live_heartbeat_count)} |",
+        lambda ns: ns == 0,
+    ),
+    (
+        # The pragma must suppress a real finding, and only on its own line.
+        "freshness-ok-pragma-suppresses",
+        "`make integrity` runs 24 standalone checks. "
+        "<!-- freshness-ok: historical citation, s789 audit -->",
+        lambda ns: ns == 0,
+    ),
+    (
+        "freshness-ok-pragma-is-line-scoped",
+        "<!-- freshness-ok: this reason covers THIS line only -->\n"
+        "`make integrity` runs 24 standalone checks.",
+        lambda ns: ns >= 1,
+    ),
 ]
 
 
@@ -400,17 +594,46 @@ def main(argv: list[str]) -> int:
         # trust-avg "≈1.86 exceeding the 2.20 target"). The manuals were
         # de-hardcoded to source-of-truth pointers; registering them here
         # guards against any future session re-introducing a frozen count.
+        #
+        # s789 widened the list twice over, after an audit found this checker
+        # printing "All doc files pass" while README carried a 31%-wrong node
+        # count and the dashboard quoted "199 experiments across 61 files"
+        # against a live 231/66. Neither was a rule gap — the existing rules
+        # matched those strings on the first try. The files were simply never
+        # scanned. Two lessons encoded here:
+        #   · The DASHBOARD is a doc. `client-app.js` and `glossary.js` are
+        #     1.5 MB of hand-written prose and by far the most-read surface in
+        #     the project; lint_file is read_text + regex, so format is
+        #     irrelevant. This is where the worst drift lived, unguarded.
+        #   · Reference-only docs rot hardest, precisely because nobody
+        #     re-reads them. QUICKSTART was 40% wrong about the library size.
+        # Deliberately absent: dashboard/src/lib/lean-refs.js (module-comment
+        # prose, invites false positives) and anything under Papers/, whose
+        # counts are pinned to snapshot c7d74337 and enforced separately by
+        # scripts/paper-numbers.py --check.
         args = [
             "CLAUDE.md",
             "README.md",
+            "ROADMAP.md",
             "AUTONOMY.md",
             "DIRECTIVES.md",
             "PROTOCOLS.md",
             "OPERATIONS.md",
+            "CONTRIBUTING.md",
             "docs/ARCHITECTURE.md",
             "docs/SESSION-PROTOCOL.md",
             "docs/VALIDATION-AS-PROOF.md",
             "docs/STRATEGY.md",
+            "docs/AUDIT-PROTOCOL.md",
+            "docs/QUICKSTART.md",
+            "docs/WITNESS-DEPTH.md",
+            "docs/FRONTIER-RESEARCH.md",
+            "docs/DASHBOARD-GUIDE.md",
+            "docs/DASHBOARD-GLOSSARY.md",
+            "docs/PITCHES.md",
+            "dashboard/src/html/client-app.js",
+            "dashboard/src/html/glossary.js",
+            "dashboard/src/lib/bundled-data.js",
         ]
     total = 0
     for path in args:

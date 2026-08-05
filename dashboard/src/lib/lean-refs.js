@@ -8,10 +8,12 @@
 //   3. declaration names   spectral_theorem_axiom, norm_cfcApply_sq_eq_integral
 //   4. build locations     BorelPVM.lean:311:14
 //
-// Declaration names dominate: 579 distinct resolvable ones appear in the last
-// 40 journals, 311 more in the heartbeats, and 1118 file references sit dead in
-// the papers, essays and glossary — which are standalone pages that never even
-// had openLeanFile() in scope.
+// Declaration names dominate: several hundred distinct resolvable ones appear
+// across the recent journals, several hundred more in the heartbeats, and over
+// a thousand file references sat dead in the papers, essays and glossary —
+// standalone pages that never even had openLeanFile() in scope. (Exact counts
+// deliberately not carried here; they drift every session and this is a
+// module comment, not a measurement.)
 //
 // This module is the one implementation, shared by both surfaces. In the SPA it
 // upgrades references in place and hands clicks to the rich viewer already
