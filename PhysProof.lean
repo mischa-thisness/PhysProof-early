@@ -8,6 +8,7 @@ import PhysProof.Linter
 import PhysProof.Util.AssertNotAxiom
 import PhysProof.Util.AssertNotVacuous
 import PhysProof.Util.AssertPureKernel
+import PhysProof.Util.AxiomCooccurrence
 
 -- Foundations
 import PhysProof.Foundations.Units
@@ -454,6 +455,30 @@ import PhysProof.Foundations.Cognition.AppraisalSurprisal
 import PhysProof.Validation.CognitiveArchitectureTest
 import PhysProof.Foundations.Metatheory.CommonModelCompiled
 import PhysProof.Interactive.Explore
+
+-- ============================================================
+-- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
+--
+-- `horizontalLift_ode_existence` and `horizontalLift_ode_uniqueness` were found
+-- JOINTLY INCONSISTENT in session 787 (see BundleHorizontalLift.lean § S5e).
+-- The [Nontrivial G] containment attempted there FAILED under adversarial
+-- re-attack, and the general obstruction is landed as two pure-kernel theorems:
+-- horizontality is bundle-blind, so no bundle-side hypothesis can work. The
+-- repair is a decision on nine signatures — prop-2026-08-04-007, open.
+--
+-- Until it lands, `False` is derivable from the pair, so any declaration whose
+-- axiom closure reaches BOTH proves nothing. Exactly two do. Session 787's own
+-- record asserted that none did; this line is what turned that assertion into a
+-- measurement, and the measurement refuted it.
+--
+-- The assertion below is two-sided: a NEW carrier breaks the build, and so does
+-- a listed name that stops carrying both (so the list cannot rot into a silent
+-- suppression list). When the axioms are repaired, this line fails and must be
+-- deleted — that failure is the intended notification.
+-- ============================================================
+assert_axiom_cooccurrence_confined
+  PhysProof.horizontalLift_ode_existence PhysProof.horizontalLift_ode_uniqueness to
+  PhysProof.holonomyGroup_one_mem PhysProof.parallelTransport_const_loop
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

@@ -1260,8 +1260,7 @@ private def bitmapCheckByte0 (byte0 : UInt8) (tail : List UInt8) (fuel : Nat) : 
     that used to cover all of them hid a spread of three orders of magnitude.
     Nothing headline depends on this: it serves the BITMAP detector, while
     `it_from_bit` runs on the UNARY one and its closure is the standard three.
-    See docs/AXIOM-LEDGER.md section 3.
-    -/
+    See docs/AXIOM-LEDGER.md section 3. -/
 private theorem bitmap_correct_zero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (List.replicate 31 0) 22000) = true := by
@@ -1281,8 +1280,7 @@ private theorem bitmap_correct_zero_tail :
     that used to cover all of them hid a spread of three orders of magnitude.
     Nothing headline depends on this: it serves the BITMAP detector, while
     `it_from_bit` runs on the UNARY one and its closure is the standard three.
-    See docs/AXIOM-LEDGER.md section 3.
-    -/
+    See docs/AXIOM-LEDGER.md section 3. -/
 private theorem bitmap_correct_nonzero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (1 :: List.replicate 30 0) 22000) = true := by
@@ -1352,8 +1350,7 @@ theorem bitmap_run_zero_tail (byte0 : UInt8) :
     rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hcheck
   simp only [bitmapCheckByte0, bitmapExpected] at hcheck ⊢
   simp only [show (List.replicate 31 (0 : UInt8)).any
-    (fun x => x != 0) = false from by decide +kernel,
-    Bool.false_or] at hcheck ⊢
+    (fun x => x != 0) = false from by decide +kernel] at hcheck ⊢
   revert hcheck
   match bfRunOnInput gapDetectorBitmapAST
     (byte0 :: List.replicate 31 (0 : UInt8)) 22000 with

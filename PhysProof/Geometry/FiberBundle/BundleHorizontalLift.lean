@@ -468,6 +468,42 @@ what a docstring pass may do: at least one of the two axioms has to change, and 
 live consumers (`horizontalLift_exists`, `horizontalLift_unique`). Filed for decision.
 Anything proved from *both* axioms is vacuous; anything proved from *one* is unaffected by
 this argument.
+
+---
+
+**s788 CORRECTION — the blast radius is NOT zero. Two declarations are vacuous today.**
+
+Session 787 recorded, in the `prop-2026-08-04-007` rationale and in commit `1df43df2c`,
+that "no live declaration's closure contains BOTH axioms (**checked**: `horizontalLift_exists`
+and `parallelTransport`/`holonomy` carry existence only; `horizontalLift_unique` carries
+uniqueness only)". The parenthetical asserts a verification that did not happen. A
+whole-environment `collectAxioms` sweep (`PhysProof/Util/AxiomCooccurrence.lean`, s788)
+over all 774,015 declarations finds **two** carriers, confirmed independently with
+`#print axioms`:
+
+| declaration | how it reaches both |
+|---|---|
+| `parallelTransport_const_loop` | `horizontalLift_exists` (existence) **and** `horizontalLift_unique` (uniqueness), both in its own proof |
+| `holonomyGroup_one_mem`        | inherits the pair through `parallelTransport_const_loop` |
+
+By the paragraph directly above, **both are vacuous as of this writing** — each is
+derivable from `False`, so neither is evidence for its own statement. Their *statements*
+are true mathematics (Kobayashi–Nomizu II.3.2); what they lack is a proof.
+
+The seven other consumers named in s787's list do check out: `horizontalLift_exists`,
+`parallelTransport`, `parallelTransport_fiber`, `parallelTransport_same_fiber`, `holonomy`,
+`holonomy_spec` and `holonomyGroup` carry existence only, and `horizontalLift_unique`
+carries uniqueness only. The claim was right about the design and wrong about the code —
+`parallelTransport_const_loop` needs uniqueness *by construction* (it identifies the chosen
+lift with the constant path), and its own docstring at `Connection.lean` says so in
+English, three hundred lines below the axiom it was said not to use.
+
+**Now enforced rather than observed.** `PhysProof.lean` carries
+`assert_axiom_cooccurrence_confined … to holonomyGroup_one_mem parallelTransport_const_loop`,
+which fails the build if any *further* declaration reaches both, and also fails if either
+listed name stops reaching both — so the list cannot rot into a silent suppression list,
+and a genuine repair is forced to update it. What was "a property of today's code that any
+new theorem using both would destroy" is now a property the build checks.
 -/
 
 /-- **The degeneracy the contradiction exploited is exactly a trivial structure group.**

@@ -1735,6 +1735,23 @@ def holonomyGroup
 
 /-- Parallel transport along a constant loop returns the starting point.
 
+    **⚠ VACUOUS AS OF SESSION 788 — this theorem currently proves nothing.**
+    Its proof uses `horizontalLift_exists` (which carries
+    `horizontalLift_ode_existence`) *and* `horizontalLift_unique` (which carries
+    `horizontalLift_ode_uniqueness`). Session 787 established that those two axioms are
+    **jointly inconsistent** — see `BundleHorizontalLift.lean` § S5e — so `False` is
+    derivable from the pair and anything proved from both is derivable from `False`.
+    Session 787's record asserted that no declaration reached both; a whole-environment
+    `collectAxioms` sweep (`PhysProof/Util/AxiomCooccurrence.lean`) found this one and
+    `holonomyGroup_one_mem`, and `#print axioms` confirms both.
+
+    The *statement* is true mathematics (Kobayashi–Nomizu II.3.2). What it lacks is a
+    proof, and it will keep lacking one until the axiom pair is repaired
+    (`prop-2026-08-04-007`, open — the `[Nontrivial G]` containment FAILED, and the
+    `mfderivWithin` restatement is the only route that removes the cause). Recorded rather
+    than deleted, and pinned by `assert_axiom_cooccurrence_confined` in `PhysProof.lean`
+    so the set of such theorems cannot grow silently.
+
     For the constant loop γ(t) = π(p), the horizontal lift is γ̃(t) = p (the constant
     path at p), so the parallel transport endpoint γ̃(1) = p.
 
@@ -1775,6 +1792,14 @@ theorem parallelTransport_const_loop
   exact h_eq ⟨1, by norm_num⟩
 
 /-- The identity element is always in the holonomy group (from the constant loop).
+
+    **⚠ VACUOUS AS OF SESSION 788 — this theorem currently proves nothing.** It consumes
+    `parallelTransport_const_loop`, and so inherits that theorem's dependence on the
+    jointly-inconsistent axiom pair `horizontalLift_ode_existence` /
+    `horizontalLift_ode_uniqueness`. See the warning on `parallelTransport_const_loop`
+    directly above, `BundleHorizontalLift.lean` § S5e, and the whole-project guard in
+    `PhysProof.lean`. The statement is true mathematics; the proof is not currently
+    evidence for it.
 
     For any connection ω and point p, the constant loop γ(t) = π(p) has trivial
     holonomy: parallel transport along a constant loop returns to the starting point,
@@ -1837,6 +1862,11 @@ assert_no_sorry ConnectionForm.connectionForm_apply_zero
 assert_no_sorry ConnectionForm.horizontalLift_zero
 assert_no_sorry ConnectionForm.horizontalSpace_equivariant
 assert_no_sorry ConnectionForm.horizontalLift_equivariant
+-- ⚠ The next two are sorry-free and VACUOUS (s788): they reach BOTH members of the
+-- jointly-inconsistent ODE axiom pair, so `assert_no_sorry` passing says nothing about
+-- them. This is precisely the gap `assert_no_sorry` cannot see — it checks for `sorryAx`,
+-- not for a contradictory axiom set. The whole-project guard in `PhysProof.lean` is what
+-- pins them. See BundleHorizontalLift.lean § S5e.
 assert_no_sorry holonomyGroup_one_mem  -- proved: depends on parallelTransport_const_loop
 assert_no_sorry parallelTransport_const_loop  -- proved via horizontalLift_unique + const path
 end PhysProof

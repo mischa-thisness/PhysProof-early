@@ -217,8 +217,7 @@ private def scanIterFrameCheck (c8 c9 c11 : UInt8) : Bool :=
     the ItFromBit subtree 81 sites DID convert to kernel `decide` in s787 -- the
     old "the kernel cannot run a BF interpreter" justification was false below
     roughly 10^3 interpreter steps and true above roughly 10^6, and covered both
-    with one sentence. See docs/AXIOM-LEDGER.md section 3.
-    -/
+    with one sentence. See docs/AXIOM-LEDGER.md section 3. -/
 theorem scan_iter_frame_0 : scanIterFrameCheck 0 0 0 = true := by native_decide
 
 /-- Frame condition verified with cells 8, 9, 11 = 255. 
@@ -232,8 +231,7 @@ theorem scan_iter_frame_0 : scanIterFrameCheck 0 0 0 = true := by native_decide
     the ItFromBit subtree 81 sites DID convert to kernel `decide` in s787 -- the
     old "the kernel cannot run a BF interpreter" justification was false below
     roughly 10^3 interpreter steps and true above roughly 10^6, and covered both
-    with one sentence. See docs/AXIOM-LEDGER.md section 3.
-    -/
+    with one sentence. See docs/AXIOM-LEDGER.md section 3. -/
 theorem scan_iter_frame_255 : scanIterFrameCheck 255 255 255 = true := by native_decide
 
 /-- Frame condition verified with (c8, c9, c11) = (0, 1, 0) — Phase 1-4 output case. 
@@ -247,8 +245,7 @@ theorem scan_iter_frame_255 : scanIterFrameCheck 255 255 255 = true := by native
     the ItFromBit subtree 81 sites DID convert to kernel `decide` in s787 -- the
     old "the kernel cannot run a BF interpreter" justification was false below
     roughly 10^3 interpreter steps and true above roughly 10^6, and covered both
-    with one sentence. See docs/AXIOM-LEDGER.md section 3.
-    -/
+    with one sentence. See docs/AXIOM-LEDGER.md section 3. -/
 theorem scan_iter_frame_010 : scanIterFrameCheck 0 1 0 = true := by native_decide
 
 /-- Frame condition verified with (c8, c9, c11) = (1, 0, 0) — Phase 1-4 output case. 
@@ -262,8 +259,7 @@ theorem scan_iter_frame_010 : scanIterFrameCheck 0 1 0 = true := by native_decid
     the ItFromBit subtree 81 sites DID convert to kernel `decide` in s787 -- the
     old "the kernel cannot run a BF interpreter" justification was false below
     roughly 10^3 interpreter steps and true above roughly 10^6, and covered both
-    with one sentence. See docs/AXIOM-LEDGER.md section 3.
-    -/
+    with one sentence. See docs/AXIOM-LEDGER.md section 3. -/
 theorem scan_iter_frame_100 : scanIterFrameCheck 1 0 0 = true := by native_decide
 
 /-- Frame condition verified with (c8, c9, c11) = (1, 1, 0) — Phase 1-4 output case. 
@@ -277,8 +273,7 @@ theorem scan_iter_frame_100 : scanIterFrameCheck 1 0 0 = true := by native_decid
     the ItFromBit subtree 81 sites DID convert to kernel `decide` in s787 -- the
     old "the kernel cannot run a BF interpreter" justification was false below
     roughly 10^3 interpreter steps and true above roughly 10^6, and covered both
-    with one sentence. See docs/AXIOM-LEDGER.md section 3.
-    -/
+    with one sentence. See docs/AXIOM-LEDGER.md section 3. -/
 theorem scan_iter_frame_110 : scanIterFrameCheck 1 1 0 = true := by native_decide
 
 /-- The frame condition holds for all (c8, c9, c11) that Phase 1-4 can produce.
