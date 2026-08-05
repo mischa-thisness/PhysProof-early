@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T14:13:57-06:00 -->
+<!-- Last updated: 2026-08-05T14:46:13-06:00 -->
 
 ## Current Project State
 
@@ -359,14 +359,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       788 sessions
+       789 sessions
 
 ### Next Priority
-1. **`prop-2026-08-04-007` needs a decision, and its urgency has changed.** It reads as
-   "latent defect, bounded, nothing currently broken." The truth is "live defect, two
-   vacuous theorems in the tree, bounded only because a build guard now says so."
-   `prop-2026-08-05-001` carries the correction.
-2. **Restate `parallelTransport_const_loop` and `holonomyGroup_one_mem` over the ODE
-   properties as hypotheses** — the honest repair, and the idiom already used for
-   `existence_property_forces_zero` and `ode_axiom_pair_unsatisfiable`. Both become
+1. **Place a co-occurrence guard on the free-scalar-field cluster.** Five theorems at 17
+   declared axioms each is the densest region of the map; a guard there covers many pairs
+   for one line, reusing `assert_axiom_cooccurrence_confined`.
+2. **Decide `prop-2026-08-04-007`** — still the highest-stakes open item, still carrying two
+   vacuous theorems, with `prop-2026-08-05-001` holding the correction to its containment
+   claim.
+3. **Decide `prop-2026-08-05-002`** (honest-count bucket for "vacuous because the axiom set
 - …(truncated — see latest journal)

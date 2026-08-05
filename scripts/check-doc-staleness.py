@@ -90,6 +90,12 @@ CURRENT_STATE_PREFIXES = re.compile(
 
 AUTO_STATE_OPEN = re.compile(r"<!-- AUTO-STATE:[A-Za-z0-9:_-]+ -->")
 AUTO_STATE_CLOSE = re.compile(r"<!-- /AUTO-STATE:[A-Za-z0-9:_-]+ -->")
+# Inline pair (open + close on ONE line) — the dominant marker style in
+# README/STRATEGY/PITCHES. Stripped up front because the line-walk below
+# handles only the block form; see strip_auto_state.
+AUTO_STATE_INLINE = re.compile(
+    r"<!-- AUTO-STATE:([A-Za-z0-9:_-]+) -->.*?<!-- /AUTO-STATE:\1 -->"
+)
 
 EXCLUDED_DIRS = ("docs/audit-archive/", "docs/archive/", "docs/milestones/")
 
@@ -130,7 +136,16 @@ def load_current_state() -> dict:
 
 
 def strip_auto_state(text: str) -> str:
-    """Replace everything between AUTO-STATE marks with blanks (line-preserving)."""
+    """Replace everything between AUTO-STATE marks with blanks (line-preserving).
+
+    Inline pairs are removed FIRST. Without that pass the line-walk below
+    latched: the OPEN branch `continue`d before the CLOSE branch could run,
+    so a marker that opened and closed on the same line set `inside = True`
+    forever and blanked the rest of the file. Measured before the fix:
+    339 of README's 433 non-blank lines (78%) were invisible to this
+    scanner, including the whole Project-status table.
+    """
+    text = AUTO_STATE_INLINE.sub("", text)
     lines = text.splitlines(keepends=True)
     inside = False
     out = []

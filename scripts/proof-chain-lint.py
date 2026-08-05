@@ -18,6 +18,7 @@ import os
 
 CHAIN_FILE = "PhysProof/Targets/ConstructiveProofChain.lean"
 SORRY_DB = ".sorry-db"
+AXIOM_STRAT = ".axiom-stratification.json"
 
 
 def parse_chain_steps(path):

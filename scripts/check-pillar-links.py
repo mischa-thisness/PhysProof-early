@@ -24,8 +24,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Session 789: the graph client was extracted from shell.js into client-app.js
+# on 2026-07-29, taking PILLAR_LINKS with it. graph-audit.py was repaired for
+# this at the time (see its header note); THIS script was missed and had been
+# exiting 1 with "FATAL: could not locate ..." ever since — a drift alarm that
+# ran zero checks. Read BOTH files and concatenate, so a future re-merge or
+# second extraction keeps the check alive either way.
 SHELL = ROOT / "dashboard" / "src" / "html" / "shell.js"
+CLIENT_APP = ROOT / "dashboard" / "src" / "html" / "client-app.js"
 CRITERIA = ROOT / "docs" / "pillar-criteria.json"
+
+
+def _read_text(path: Path) -> str:
+    try:
+        return path.read_text()
+    except FileNotFoundError:
+        return ""
+
+
+def ui_source() -> str:
+    """Concatenated dashboard client source that may carry PILLAR_LINKS."""
+    return _read_text(CLIENT_APP) + "\n" + _read_text(SHELL)
 
 # UI pillar id -> pillar-criteria.json key (None = no criteria entry by design).
 PILLAR_MAP = {
@@ -57,10 +76,14 @@ ALLOWED_UI_ONLY = {
 
 
 def extract_pillar_links(text: str):
-    """Pull {id -> [prefixes]} out of the PILLAR_LINKS array in shell.js."""
+    """Pull {id -> [prefixes]} out of the PILLAR_LINKS array in the client source."""
     m = re.search(r"var PILLAR_LINKS = \[(.*?)\n\];", text, re.DOTALL)
     if not m:
-        raise SystemExit("FATAL: could not locate `var PILLAR_LINKS = [...]` in shell.js")
+        raise SystemExit(
+            "FATAL: could not locate `var PILLAR_LINKS = [...]` in "
+            "client-app.js or shell.js — if the array moved again, add its new "
+            "home to ui_source()."
+        )
     block = m.group(1)
     out = {}
     # Each entry: { id: 'x', ... prefixes: ['a', 'b', ...] }
@@ -88,7 +111,7 @@ def reconciles(ui_prefix: str, scope_norm) -> bool:
 
 def main() -> int:
     gate = "--gate" in sys.argv
-    ui = extract_pillar_links(SHELL.read_text())
+    ui = extract_pillar_links(ui_source())
     criteria = json.loads(CRITERIA.read_text()).get("pillars", {})
 
     problems = []

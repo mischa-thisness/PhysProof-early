@@ -130,7 +130,17 @@ def render_axioms() -> str:
     a = load_axioms()
     if not a:
         return "(axioms unavailable)"
-    total = a.get("total_axioms") or len(a.get("axioms", []))
+    # The producer writes the count under `stats`, not at top level. Reading
+    # the top-level key alone silently fell through to len(axioms) — which
+    # happens to agree today, so this is behaviour-preserving, but it was
+    # reading a different quantity than check-doc-freshness.py's
+    # live_axiom_count() and would diverge the moment they stop matching.
+    stats = a.get("stats", {})
+    total = (
+        stats.get("total_axioms")
+        or a.get("total_axioms")
+        or len(a.get("axioms", []))
+    )
     return f"{total} axioms"
 
 
@@ -161,7 +171,10 @@ def render_experiments_passfail() -> str:
 
 
 def render_experiments_domains() -> str:
-    domains = load_benchmark().get("stats", {}).get("by_domain") or {}
+    # Key is `domains`, not `by_domain`. The old spelling never matched, so
+    # this renderer emitted "(domain breakdown unavailable)" into README from
+    # the day it was written.
+    domains = load_benchmark().get("stats", {}).get("domains") or {}
     if not domains:
         return "(domain breakdown unavailable)"
     ordered = sorted(domains.items(), key=lambda kv: (-kv[1], kv[0]))

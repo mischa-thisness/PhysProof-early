@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T14:13:11.869739",
+  "generated": "2026-08-05T14:45:28.482670",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30643,6 +30643,38 @@
         "git add -A",
         "CrossChartLift.lean"
       ]
+    },
+    {
+      "description": "**Asking the cheap question before the expensive one.** Checking 13,041 pairs for joint",
+      "session": 789,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Auditing my own first run, and finding it wrong.** The census initially reported 204",
+      "session": 789,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Refusing to report a near-miss as agreement.** `.axiom-dependency-matrix.json` says 163",
+      "session": 789,
+      "heading": "What worked",
+      "sorry_refs": [
+        ".axiom-dependency-matrix.json"
+      ]
+    },
+    {
+      "description": "**Taking the cross-check that was exact.** Session 787's journal records 42 retained",
+      "session": 789,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Keeping the claim narrower than the data.** The census asserts nothing about whether any",
+      "session": 789,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34512,6 +34544,31 @@
       "type": "pattern",
       "context": "axiom_cooccurrence_guard",
       "description": "REUSABLE: a guard for a defect you cannot yet fix must be TWO-SIDED. One-sided ('nothing new may join') decays into a permanent suppression list the moment the defect is repaired - the names stay, meaning nothing, and nobody notices. Make the listed names FAIL when they stop being true, and every su"
+    },
+    {
+      "type": "discovery",
+      "context": "concurrent_committer",
+      "description": "SECOND reproduction in two sessions: end-session.sh blanket-stages the tree, so the s788 close-out commit 9f9462ee6 absorbed CrossChartLift.lean - another session's Layer-7 Stage-4 work (local instance -> scoped instance, with a corrected diamond docstring). Content safe, attribution wrong. I avoide"
+    },
+    {
+      "type": "strategy",
+      "context": "789",
+      "description": "iteration 2 target: the axiom-pair CENSUS. Today's finding leaves an unbounded worry (163 axioms = 13,203 pairs, is any other pair inconsistent?). But a pair that never meets in any declaration's closure cannot hurt us even if inconsistent. So the bounded, answerable question is: WHICH pairs actuall"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_pair_census",
+      "description": "second detector-audit catch in one session, my own tool this time: the census's first number (204 project axioms / 510 pairs) CONFLATED hand-written axioms with generated native_decide ones. gapDetectorBitmap_correct's '23 project axioms' are 23 compiler-trust axioms minted per native_decide site - "
+    },
+    {
+      "type": "pattern",
+      "context": "axiom_pair_census",
+      "description": "REUSABLE: a CLOSURE-based census cannot hallucinate an axiom, because it only ever sees what a proof actually used. The project's source-parsing censuses can and do - prop-2026-08-04-001 and -005 both report PHANTOM axioms harvested from quoted strings in a registry. When two instruments disagree ab"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_pair_census",
+      "description": "SHARPER, and it falls straight out of the arithmetic: any declaration whose closure holds 17 declared axioms forces ALL C(17,2)=136 pairs to co-occur. So the free-scalar-field cluster alone accounts for 136 of the 244 - FIFTY-SIX PERCENT of the entire joint-inconsistency surface comes from one closu"
     }
   ],
   "effectiveness": [
@@ -39770,10 +39827,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4195,
+    "journal_insights": 4200,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 11,
+    "activity_events": 16,
     "effectiveness_scored": 343
   },
   "by_module": {

@@ -302,7 +302,9 @@ sweep landed under another session's commit message."* Its stated mitigation was
 in smaller, faster batches — an operator habit. Two sessions later the same script did the
 same thing to a different session. Filed at source as `prop-2026-08-05-003`.
 
-Nothing is lost: the content is committed, correct and pushed. What is corrupted is the
+Nothing is lost: the content is committed, correct and pushed — `lake build` is clean and
+the swept edit is an improvement (`scoped instance` is the right call, and its new docstring
+cites an actual elaboration failure rather than a predicted one). What is corrupted is the
 **record** — `git blame`, session attribution, and any future reconstruction of which
 session produced which mathematics. Both commits are pushed, so per AUTONOMY Level 4
 neither may be rewritten. This paragraph is the accounting, in the same place and for the
