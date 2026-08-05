@@ -1,0 +1,77 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 795. Left: the uv_stability statement says the coupling must decrease and nothing about the rate, which is one missing clause. Right: a plot of inverse-squared coupling against RG step. Two straight envelopes, an upper bound of g0 inverse squared plus k times M and a lower bound plus k times b-zero over two, enclose a shaded corridor in which the real renormalisation-group flow lies. The gaming witness g over two to the k curves steeply upward out of the corridor within a few steps.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (28, 44, 160, 22, "the rule says")
+       (28, 70, 230, 22, "the ball must fall")
+       (28, 94, 210, 12, "session 795 - uv_stability")
+       (28, 134, 250, 12, "the statement says DECREASE")
+       (28, 152, 254, 12, "and nothing about the RATE")
+       (28, 190, 176, 15, "one missing clause")
+       (28, 222, 244, 11, "g_k^-2 grows at most linearly")
+       (28, 240, 218, 11, "the cheat's grows like 4^k")
+       (28, 266, 268, 11, "sorry stands - now for a stated reason")
+       (388, 72, 30, 11, "g^-2")
+       (846, 262, 8, 11, "k")
+       (694, 104, 86, 11, "+ k M")
+       (700, 206, 104, 11, "+ k b0/2")
+       (498, 74, 54, 11, "g / 2^k")
+       (742, 158, 74, 11, "real flow")
+  -->
+  <!-- PRINCIPLE: An existential can be gameable because a law is ABSENT or because a law is
+       PRESENT BUT WEAK, and the repairs differ. Here effectiveCoupling_pos is present and
+       excludes almost nothing; the absent law is the rate. Both envelopes were already
+       expressible in the same file — the lower one proved as coupling_control, the upper one
+       proved here — so the missing clause was never unbuilt mathematics, only unwritten.
+       Drawn as a corridor because that is literally what the two bounds are: the real flow
+       is trapped between two straight lines, and an exponential leaves it immediately. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 22px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 15px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .mono{font:400 11px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .lbl{font:400 11px ui-monospace,SFMono-Regular,monospace;fill:#d29922}
+      .bad{font:600 11px ui-monospace,SFMono-Regular,monospace;fill:#f85149}
+      .ok{font:400 11px ui-monospace,SFMono-Regular,monospace;fill:#3fb950}
+      .ax{stroke:#30363d;stroke-width:1.2}
+      .env{stroke:#d29922;stroke-width:1.6;fill:none}
+      .flow{stroke:#3fb950;stroke-width:2.4;fill:none}
+      .cheat{stroke:#f85149;stroke-width:2.4;fill:none}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="300"/>
+
+  <text class="ttl" x="28" y="44">the rule says</text>
+  <text class="ttl" x="28" y="70">the ball must fall</text>
+  <text class="sub" x="28" y="94">session 795 · uv_stability</text>
+
+  <text class="sub" x="28" y="134">the statement says DECREASE</text>
+  <text class="sub" x="28" y="152">and nothing about the RATE</text>
+  <text class="hit" x="28" y="190">one missing clause</text>
+
+  <text class="mono" x="28" y="222">g_k⁻² grows at most linearly</text>
+  <text class="mono" x="28" y="240">the cheat's grows like 4ᵏ</text>
+  <text class="mono" x="28" y="266">sorry stands — now for a stated reason</text>
+
+  <!-- axes -->
+  <line class="ax" x1="380" y1="248" x2="856" y2="248"/>
+  <line class="ax" x1="380" y1="248" x2="380" y2="62"/>
+  <text class="mono" x="388" y="72">g⁻²</text>
+  <text class="mono" x="846" y="262">k</text>
+
+  <!-- the corridor: two linear envelopes, both proved -->
+  <path d="M380 240 L856 96 L856 186 L380 240 Z" fill="#d29922" opacity="0.10"/>
+  <path class="env" d="M380 240 L856 96"/>
+  <path class="env" d="M380 240 L856 186"/>
+  <text class="lbl" x="694" y="104">+ k·M</text>
+  <text class="lbl" x="700" y="206">+ k·b₀/2</text>
+
+  <!-- the real flow lives inside -->
+  <path class="flow" d="M380 240 Q 620 178 856 140"/>
+  <text class="ok" x="742" y="158">real flow</text>
+
+  <!-- the gaming witness leaves immediately -->
+  <path class="cheat" d="M380 240 Q 452 232 486 172 T 520 66"/>
+  <text class="bad" x="498" y="74">g / 2ᵏ</text>
+</svg>
