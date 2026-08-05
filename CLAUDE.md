@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T15:58:05-06:00 -->
+<!-- Last updated: 2026-08-05T16:25:52-06:00 -->
 
 ## Current Project State
 
@@ -359,14 +359,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       792 sessions
+       793 sessions
 
 ### Next Priority
-1. **Decide `prop-2026-08-05-005`** — attach `HasCausalOrder` to `GlobHypSpacetime`. Three
-   options costed; I lean at the optional-mixin variant as the only one that cannot break a
-   live consumer.
-2. **Prove Minkowski's relation is a `HasCausalOrder`** — reflexivity is immediate,
-   transitivity is the reverse triangle inequality for causal vectors. That is the brick that
-   makes the interface bite on the case the target is actually about.
-3. **Then, and only then, restate `haagKastler_is_lcqft_on_minkowski_unconditional`** with real
+1. **`prop-2026-08-05-005` is now cheap to say yes to.** Two sessions ago attaching a causal
+   order to `GlobHypSpacetime` meant committing to unbuilt geometry. The interface exists,
+   its laws are proved, and it has a working model on flat spacetime. The remaining question
+   is only which of the three attachment shapes to use.
+2. **Then restate `haagKastler_is_lcqft_on_minkowski_unconditional`** with genuine locality
+   and covariance clauses. Not before — s791's finding stands.
+3. **Poincaré covariance is the next unbuilt piece.** Locality is now expressible;
 - …(truncated — see latest journal)

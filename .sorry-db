@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T16:13:13.381010",
+  "generated": "2026-08-05T16:25:05.617580",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -25507,9 +25507,7 @@
           "timestamp": "2026-08-05T16:21:27.517393"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 793,
-      "last_real_attempt_session": 793
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -49626,6 +49624,41 @@
       "sorry_count": 1
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "body": "# Minkowski is a causal order\n\nFlat spacetime's causal relation satisfies the `HasCausalOrder` laws.",
+      "id": "minkowski_causal",
+      "label": "Minkowski is a causal order",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "causal_structure"
+      ],
+      "blockedBy": [
+        "causal_structure"
+      ],
+      "desc": "The proof that flat spacetime's causal relation really is a HasCausalOrder \u2014 reflexive and transitive. Transitivity is the reverse triangle inequality for causal vectors, reduced here to the Lagrange identity and closed without square roots.",
+      "relevance": "Session 792 built the HasCausalOrder interface and left the Minkowski instance explicitly unclaimed, naming transitivity as its own brick. This is that brick. Without it the interface is an empty vocabulary; with it, the Haag-Kastler locality axiom is not merely typeable but typeable at the spacetime the recovery theorem is actually about.",
+      "ref": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean, PhysProof/Foundations/Convention.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Wikipedia: Causal structure",
+          "url": "https://en.wikipedia.org/wiki/Causal_structure",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Hawking & Ellis, The Large Scale Structure of Space-Time",
+          "url": "https://doi.org/10.1017/CBO9780511524646",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
       "body": "# Osterwalder-Schrader Axioms\n\n## Research by Gemini\n\n**What it is:** The \"Euclidean\" equivalent of the Wightman axioms. By executing a Wick rotation (transforming real time $t$ to imaginary time $i\\tau$), the Minkowski spacetime becomes Euclidean. Path integrals become mathematically well-defined Gaussian measures modulo interacting parts.\n\n**Role in PhysProof:** A critical step. Establishing Yang-Mills on a lattice, taking the continuum limit, and then using the OS Reconstruction Theorem (specifically Reflection Positivity) is the standard rigorous mathematical path to defining a QFT.\n\nThe Osterwalder-Schrader (OS) axioms reformulate quantum field theory in\nEuclidean signature, replacing Minkowski time t with imaginary time tau = it.\nThis \"Wick rotation\" transforms the oscillatory unitary group e^{-iHt} into\nthe decaying contraction semigroup e^{-H*tau}, which is far better behaved\nanalytically. Nearly all rigorous constructions of interacting QFTs (phi^4 in\n2D and 3D, Gross-Neveu, etc.) work in the Euclidean framework first.\n\nThe key insight is **reflection positivity** (OS2): the Euclidean time\nreflection tau -> -tau induces a positive-semidefinite inner product on\nobservables localized in the future half-space {tau > 0}. This is the\nEuclidean substitute for Hilbert-space unitarity, and it is what makes\nthe OS reconstruction theorem possible.\n\nFor the Yang-Mills mass gap problem, the OS axioms are central: the most\npromising attack strategy is to construct the Euclidean theory via lattice\ngauge theory, prove exponential decay of correlations (the Euclidean mass\ngap), and then invoke OS reconstruction to obtain the physical Minkowski\ntheory.\n\n## The OS axioms (Osterwalder-Schrader 1973/1975)\n\n**OS0 -- Schwinger functions:** There exists a sequence of tempered\n    distributions S_n in S'(R^{4n}) (the Schwinger functions / Euclidean\n    n-point functions).\n\n**OS1 -- Euclidean covariance:** The Schwinger functions are covariant\n    under the Euclidean group E(4) = O(4) x| R^4.\n\n**OS2 -- Reflection positivity:** For test functions supported in\n    the positive-time half-space {tau > 0}, the Euclidean inner product\n    defined by the Schwinger functions is positive semi-definite.\n\n**OS3 -- Permutation symmetry:** For bosons (resp. fermions), the\n    Schwinger functions are symmetric (resp. antisymmetric) under\n    permutation of arguments.\n\n**OS4 -- Cluster decomposition:** S_n(x_1,...,x_n) -> S_k(...) S_{n-k}(...)\n    as any group of arguments is translated to spatial infinity.\n\n## Main definitions\n\n- `SchwingerFunction`    : the n-point Schwinger function S_n\n- `OSTheory`             : structure packaging the OS axioms\n- `isReflectionPositive` : the key OS2 axiom for a measure\n- `OSTheory.hasMassGap`  : mass gap as exponential decay of S_2\n\n## Sorry status\n\n`isReflectionPositive` (standalone definition) has a placeholder support condition.\nThe `OSTheory` fields all carry real mathematical content (no `True` placeholders).",
       "id": "os_axioms",
@@ -56344,5 +56377,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

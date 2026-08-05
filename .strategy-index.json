@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:57:20.677544",
+  "generated": "2026-08-05T16:25:06.426253",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30776,6 +30776,49 @@
       "session": 792,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Squaring before comparing, which removed every square root.** The textbook argument",
+      "session": 793,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Printing the goal instead of inferring it, again.** `lorentzInner_apply` failed twice on",
+      "session": 793,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lorentzInner_apply"
+      ]
+    },
+    {
+      "description": "**Landing the non-vacuity witness in the same file as the instance.** An instance says the",
+      "session": 793,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Building on `Fin 4 \u2192 \u211d` rather than inventing a spacetime type.** That is what",
+      "session": 793,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Fin 4 \u2192 \u211d"
+      ]
+    },
+    {
+      "description": "**The difficulty of a theorem is a property of its encoding, not of the theorem.** The",
+      "session": 793,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*prediction* was defensible. If the file had defined `lorentzInner` through a `NormedSpace`",
+      "session": 793,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "lorentzInner",
+        "NormedSpace"
+      ]
     }
   ],
   "successful_strategies": [
@@ -34710,6 +34753,16 @@
       "type": "strategy",
       "context": "causal_structure_layer",
       "description": "approach: land the bracket as a NEW module so nothing existing is modified (Level 1). Abstract HasCausalOrder class + SpacelikeSeparated + SpacelikeSeparatedRegions with genuinely proved laws, whose payoff is that HK locality becomes TYPEABLE. Attaching it to GlobHypSpacetime is the Level-2 step and"
+    },
+    {
+      "type": "strategy",
+      "context": "session_793",
+      "description": "session 793: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "minkowski_causal_order",
+      "description": "s792's named next brick, and it is tractable after all. lorentzInner is CONCRETE on Fin 4 -> R with signature (-,+,+,+), so transitivity of the causal order reduces to: the Lorentz product of two future-pointing causal vectors is <= 0. That is 3-variable Cauchy-Schwarz in SQUARED form, which is the "
     }
   ],
   "effectiveness": [
@@ -39968,10 +40021,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4215,
+    "journal_insights": 4221,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 24,
+    "activity_events": 26,
     "effectiveness_scored": 343
   },
   "by_module": {

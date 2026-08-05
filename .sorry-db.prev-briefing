@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:47:29.019831",
+  "generated": "2026-08-05T16:13:13.381010",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -25275,9 +25275,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 29,
-      "last_attempt": "2026-08-05T15:37:52.151484",
-      "last_attempt_notes": "[partial] direct:statement-reverify-at-source-typeability-of-the-three-promised-clauses: GENUINE attempt. Read the live statement and, crucially, the STRUCTURE it quantifies over. Finding sharpens s606 from \"witness-shallow AND trivially inhabitable\" to a typeability result. The docstring promises three properties; the Nonempty Sigma carries: (i) isotony as DATA ONLY \u2014 the middle factor is a map O1 subset O2 -> (subalg O1 -> subalg O2) with NO functoriality law, so an arbitrary family satisfies it; (ii) Einstein causality/HK locality ABSENT and UNSTATEABLE; (iii) Poincare covariance ABSENT for the same reason. Verified at source: structure GlobHypSpacetime carries exactly carrier : Type*, dim : N, and two OPAQUE placeholder Props (IsGloballyHyperbolicP, HasCauchySurfaceP). There is no metric and no causal relation, so \"spacelike separated\" cannot be expressed at this layer AT ALL \u2014 the locality clause is not missing from the type, it has nowhere to live. DELIBERATELY DID NOT write the degeneracy certificate that worked for Wightman_massGap_implies_OS_massGap in s790: there the certificate had a strictly weaker statement (no WightmanTheory in scope) so it could not discharge the target; HERE the degenerate inhabitant subalg := fun _ => PEmpty with both maps by PEmpty.elim has EXACTLY the targets statement, so writing it under any name IS closing the target = fraud per Physical Realism. The pattern does not transfer and I checked rather than assumed. CONSEQUENCE FOR THE ROAD, now explicit: this target is blocked on a STATEMENT, and the statement is blocked on the metric layer, so strengthening it in place is NOT available as a cheaper alternative \u2014 the Lorentzian-metric/causal-structure layer on GlobHypSpacetime must land FIRST, before the honest theorem can be typed let alone proved. Named referent unchanged (lcqft_to_hkTheory_recovery + metric layer, charter L7/9) but now ordered. Docstring corrected in place. Build clean 8279 jobs.",
+      "attempts": 30,
+      "last_attempt": "2026-08-05T15:54:11.023105",
+      "last_attempt_notes": "[partial] decomposition:build-the-missing-interface-and-reprice-the-referent: Target NOT closed (still unstateable per s791) but its REFERENT is re-priced and its first brick is landed. s791 said the blocker is the Lorentzian-metric layer on GlobHypSpacetime, which reads as build Lorentzian differential geometry. Checked what exists instead of inferring: Mathlib has NOTHING (no Lorentzian, no causal \u2014 searched); HaagKastler.lean already has MinkowskiSpace, lorentzInner, a genuine causalComplement by Lorentz interval, and an HKTheory.locality field; Foundations/Pregeometry/CausalSet.lean already has an abstract causal order (PartialOrder + LocallyFiniteOrder), SORRY-FREE, with causalPast/causalFuture/IsAntichain and proved monotonicity. So the causal structure is NOT missing from the project \u2014 the BRACKET between the layer that has it and the layer that needs it is. Landed PhysProof/Physics/QFT/Axioms/CausalStructure.lean as a NEW module modifying nothing: class HasCausalOrder (reflexive+transitive, deliberately NOT PartialOrder since antisymmetry would exclude closed causal curves), SpacelikeSeparated, SpacelikeSeparatedRegions, six laws all assert_pure_kernel \u2014 symmetry at both levels, monotonicity under shrinking, empty-region vacuity, no point spacelike from itself, and spacelikeSeparatedRegions_self_iff (a region is spacelike from ITSELF iff EMPTY, which is what stops regions-commute-with-themselves from trivialising the axiom). Payoff localityIsTypeable: the HK locality axiom stated over an arbitrary spacetime carrying a causal order \u2014 a Prop that could not be written at this layer before. NOT taken, filed prop-2026-08-05-005: attaching a HasCausalOrder instance to GlobHypSpacetime is level 2 (live consumers). Also its own brick: Minkowski transitivity is the reverse triangle inequality for causal vectors, genuine Lorentzian work, unclaimed. Full build clean 8674 jobs / 10170 declarations.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25491,6 +25491,13 @@
           "result": "partial",
           "reason": "GENUINE attempt. Read the live statement and, crucially, the STRUCTURE it quantifies over. Finding sharpens s606 from \"witness-shallow AND trivially inhabitable\" to a typeability result. The docstring promises three properties; the Nonempty Sigma carries: (i) isotony as DATA ONLY \u2014 the middle factor is a map O1 subset O2 -> (subalg O1 -> subalg O2) with NO functoriality law, so an arbitrary family satisfies it; (ii) Einstein causality/HK locality ABSENT and UNSTATEABLE; (iii) Poincare covariance ABSENT for the same reason. Verified at source: structure GlobHypSpacetime carries exactly carrier : Type*, dim : N, and two OPAQUE placeholder Props (IsGloballyHyperbolicP, HasCauchySurfaceP). There is no metric and no causal relation, so \"spacelike separated\" cannot be expressed at this layer AT ALL \u2014 the locality clause is not missing from the type, it has nowhere to live. DELIBERATELY DID NOT write the degeneracy certificate that worked for Wightman_massGap_implies_OS_massGap in s790: there the certificate had a strictly weaker statement (no WightmanTheory in scope) so it could not discharge the target; HERE the degenerate inhabitant subalg := fun _ => PEmpty with both maps by PEmpty.elim has EXACTLY the targets statement, so writing it under any name IS closing the target = fraud per Physical Realism. The pattern does not transfer and I checked rather than assumed. CONSEQUENCE FOR THE ROAD, now explicit: this target is blocked on a STATEMENT, and the statement is blocked on the metric layer, so strengthening it in place is NOT available as a cheaper alternative \u2014 the Lorentzian-metric/causal-structure layer on GlobHypSpacetime must land FIRST, before the honest theorem can be typed let alone proved. Named referent unchanged (lcqft_to_hkTheory_recovery + metric layer, charter L7/9) but now ordered. Docstring corrected in place. Build clean 8279 jobs.",
           "timestamp": "2026-08-05T15:37:52.151484"
+        },
+        {
+          "session": 792,
+          "strategy": "decomposition:build-the-missing-interface-and-reprice-the-referent",
+          "result": "partial",
+          "reason": "Target NOT closed (still unstateable per s791) but its REFERENT is re-priced and its first brick is landed. s791 said the blocker is the Lorentzian-metric layer on GlobHypSpacetime, which reads as build Lorentzian differential geometry. Checked what exists instead of inferring: Mathlib has NOTHING (no Lorentzian, no causal \u2014 searched); HaagKastler.lean already has MinkowskiSpace, lorentzInner, a genuine causalComplement by Lorentz interval, and an HKTheory.locality field; Foundations/Pregeometry/CausalSet.lean already has an abstract causal order (PartialOrder + LocallyFiniteOrder), SORRY-FREE, with causalPast/causalFuture/IsAntichain and proved monotonicity. So the causal structure is NOT missing from the project \u2014 the BRACKET between the layer that has it and the layer that needs it is. Landed PhysProof/Physics/QFT/Axioms/CausalStructure.lean as a NEW module modifying nothing: class HasCausalOrder (reflexive+transitive, deliberately NOT PartialOrder since antisymmetry would exclude closed causal curves), SpacelikeSeparated, SpacelikeSeparatedRegions, six laws all assert_pure_kernel \u2014 symmetry at both levels, monotonicity under shrinking, empty-region vacuity, no point spacelike from itself, and spacelikeSeparatedRegions_self_iff (a region is spacelike from ITSELF iff EMPTY, which is what stops regions-commute-with-themselves from trivialising the axiom). Payoff localityIsTypeable: the HK locality axiom stated over an arbitrary spacetime carrying a causal order \u2014 a Prop that could not be written at this layer before. NOT taken, filed prop-2026-08-05-005: attaching a HasCausalOrder instance to GlobHypSpacetime is level 2 (live consumers). Also its own brick: Minkowski transitivity is the reverse triangle inequality for causal vectors, genuine Lorentzian work, unclaimed. Full build clean 8674 jobs / 10170 declarations.",
+          "timestamp": "2026-08-05T15:54:11.023105"
         }
       ],
       "proof_kind": "open"
@@ -49457,6 +49464,40 @@
       "axiom_count": 2,
       "status": "ready",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
+      "body": "# Causal structure\n\nThe abstract causal-order interface that makes Einstein causality statable.",
+      "id": "causal_structure",
+      "label": "Causal structure \u2014 the missing bracket",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "haag_kastler",
+        "lcqft"
+      ],
+      "blockedBy": [],
+      "desc": "An abstract causal-order interface with spacelike separation for regions, built so that the Haag-Kastler locality axiom becomes TYPEABLE over a spacetime that carries it. Written for the session 791 finding that locality is not merely absent from the LCQFT layer but unstateable there.",
+      "relevance": "Session 791 established that haagKastler_is_lcqft_on_minkowski_unconditional cannot be honestly stated \u2014 GlobHypSpacetime carries only carrier, dim and two opaque placeholder Props, so \"spacelike separated\" has nowhere to live. Session 792 found the causal structure is not missing from the project at all: HaagKastler.lean has a concrete Minkowski causalComplement and Pregeometry/CausalSet.lean has an abstract partial-order causal layer. What was missing is the bracket between them. This module is that bracket, and its payoff is localityIsTypeable \u2014 a Prop that could not previously be written.",
+      "ref": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean, PhysProof/Foundations/Pregeometry/CausalSet.lean, PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Haag, Local Quantum Physics, Ch. III.1",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "type": "textbook"
+        },
+        {
+          "title": "Brunetti, Fredenhagen & Verch, The generally covariant locality principle, CMP 237 (2003)",
+          "url": "https://doi.org/10.1007/s00220-003-0815-7",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:57:17.583715",
+  "generated": "2026-08-05T16:25:03.258684",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -11513,6 +11513,31 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <polygon points=\"9,11 23,9 25,22 11,24\" stroke=\"var(--text2)\"/>\n  <polygon points=\"7,42 31,40 33,61 9,64\" stroke=\"var(--text2)\"/>\n  <polygon points=\"12,46 22,45 23,55 13,56\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"26\" x2=\"16\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <polyline points=\"13,35 16,39 19,35\" stroke=\"var(--text2)\"/>\n  <circle cx=\"61\" cy=\"16\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"61\" cy=\"51\" r=\"7\" stroke=\"var(--text2)\"/>\n  <line x1=\"27\" y1=\"16\" x2=\"54\" y2=\"16\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"34\" y1=\"51\" x2=\"53\" y2=\"51\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"61\" y1=\"23\" x2=\"61\" y2=\"43\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"58,40 61,44 64,40\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <rect x=\"44\" y=\"66\" width=\"13\" height=\"11\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"44\" y1=\"71.5\" x2=\"57\" y2=\"71.5\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"50.5\" y1=\"66\" x2=\"50.5\" y2=\"77\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <path d=\"M58 68 Q66 62 61 58\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Hawking, S. W. & Ellis, G. F. R., \"The Large Scale Structure of Space-Time\" (CUP, 1973)",
+          "url": "https://doi.org/10.1017/CBO9780511524646",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. 6 \u2014 causal structure; the transitivity of the causal relation on Minkowski space",
+          "urls": [
+            "https://doi.org/10.1017/CBO9780511524646"
+          ]
+        }
+      ],
+      "narrative": "Session 792 built `HasCausalOrder` as the interface the LCQFT layer was missing, and\ndeliberately left the Minkowski instance unclaimed: reflexivity is immediate, but\ntransitivity is the reverse triangle inequality for causal vectors, which is genuine\nLorentzian work rather than an unfolding. This module is that brick.\n\nThe mathematics is smaller than its reputation once the signature is written out.\n`lorentzInner` is concrete \u2014 `\u27eax,y\u27eb = \u2212x\u2080y\u2080 + x\u2081y\u2081 + x\u2082y\u2082 + x\u2083y\u2083` on `Fin 4 \u2192 \u211d` \u2014 so\n\"future-pointing causal\" says exactly `0 \u2264 u\u2080` and `u\u2081\u00b2 + u\u2082\u00b2 + u\u2083\u00b2 \u2264 u\u2080\u00b2`. Transitivity\nneeds `\u27eau,v\u27eb \u2264 0` for two such vectors, i.e. `u\u2081v\u2081 + u\u2082v\u2082 + u\u2083v\u2083 \u2264 u\u2080v\u2080`, and squaring both\nsides turns that into three-variable Cauchy\u2013Schwarz:\n\n  (\u03a3 u\u1d62v\u1d62)\u00b2 \u2264 (\u03a3 u\u1d62\u00b2)(\u03a3 v\u1d62\u00b2) \u2264 u\u2080\u00b2v\u2080\u00b2\n\nThe first inequality is the Lagrange identity, whose defect is a sum of exactly three\nsquares \u2014 `(u\u2081v\u2082\u2212u\u2082v\u2081)\u00b2 + (u\u2081v\u2083\u2212u\u2083v\u2081)\u00b2 + (u\u2082v\u2083\u2212u\u2083v\u2082)\u00b2` \u2014 so the whole argument goes through\n`nlinarith` with those three hints and **no square roots anywhere**. That is worth recording:\nthe textbook proof reaches for `\u2016u\u20d7\u2016 \u2264 u\u2080` and then Cauchy\u2013Schwarz on norms, and the square\nroots are exactly what makes it awkward to formalize. Squaring first avoids them.\n\nThe instance is on `Fin 4 \u2192 \u211d`, which is what `MinkowskiSpace` unfolds to. Nothing here\nattaches a causal order to `GlobHypSpacetime` \u2014 that remains `prop-2026-08-05-005`.",
+      "plain": {
+        "text": "\"One event can affect another\" means a signal \u2014 at most light-speed \u2014 gets from the first to\nthe second. For that to be a sensible notion of *order*, two things must hold: every event\ncan affect itself, and if A can affect B and B can affect C, then A can affect C. The second\nis the one with content: it says light-speed travel composes, that you cannot chain two\nlegal journeys into an illegal one.\n\nWritten out in coordinates it becomes a statement about three numbers being smaller than\nanother three, and the whole thing collapses to a classical algebraic identity: a certain\nquantity equals a sum of three squares, and squares are never negative. No geometry, no\nsquare roots \u2014 just the observation that something is a sum of squares and therefore cannot\nbe negative.\n\npaths or time evolution \u2014 it is a static inequality between two coordinate vectors. And\n\"at most light-speed\" is the *conclusion* of the causal condition, not an input: what is\nassumed is the sign of a quadratic form.",
+        "confidence": 88,
+        "breaks": "The \"signal\" picture suggests something travelling, but the proof never mentions",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"14\" y1=\"70\" x2=\"40\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"66\" y1=\"70\" x2=\"40\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"70\" r=\"3.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"26\" y1=\"44\" x2=\"40\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <line x1=\"54\" y1=\"44\" x2=\"40\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"44\" r=\"3.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"30\" r=\"3.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <path d=\"M46 68 Q62 50 46 32\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <path d=\"M46 32 l0 5 m0 -5 l-5 1\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <rect x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"1.5\" stroke=\"var(--green)\"/>\n  <rect x=\"26\" y=\"8\" width=\"14\" height=\"14\" rx=\"1.5\" stroke=\"var(--green)\"/>\n  <rect x=\"44\" y=\"8\" width=\"14\" height=\"14\" rx=\"1.5\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
     "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": {
       "references": [
         {
@@ -20154,13 +20179,13 @@
     }
   },
   "stats": {
-    "files_with_references": 253,
-    "files_with_narratives": 317,
-    "files_with_plain": 359,
-    "total_entries": 1183,
+    "files_with_references": 254,
+    "files_with_narratives": 318,
+    "files_with_plain": 360,
+    "total_entries": 1184,
     "by_type": {
       "PAPER": 984,
-      "TEXTBOOK": 189,
+      "TEXTBOOK": 190,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

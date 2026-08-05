@@ -178,7 +178,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Stuck (permanent) | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (paper-§8 + chiang-reply + compression permanent-by-design admissions, do-not-discharge by policy) |
 | Axioms | <!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 66 · L3 28 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->2.07<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->42.9%<!-- /AUTO-STATE:axioms:coverage-pct --> have experimental coverage via the dependency graph |
 | Experiments | <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->227 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
-| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->373<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
+| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->374<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->519<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->793<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->37<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
