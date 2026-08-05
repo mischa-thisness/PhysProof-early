@@ -131,6 +131,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 noncomputable section
 
@@ -476,6 +477,76 @@ structure CouplingRecursion where
   /-- Remainder bound: |r_k| ≤ C_sf · (g_k)² + C_lf · exp(-p₀(g_k)) -/
   remainder_bound : ∀ k, |r k| ≤ C_sf * (g k) ^ 2 + C_lf * Real.exp (-p₀ (g k))
 
+/-! ### What the `uv_stability` existential is missing — session 795
+
+Attacking `uv_stability` directly (rather than its road) reproduces the documented verdict
+— the existential is gameable and the `sorry` must stand — but it also turns up something
+the docstring does not say, and the difference matters for what a repair would look like.
+
+The statement demands only `(rg_steps k).coupling_out < (rg_steps k).coupling_in`: the
+coupling **decreases**. It says nothing about the **rate**. The physics fixes the rate, and
+it is already formalized in this file: `CouplingRecursion` above says
+`g_{k+1}⁻² = g_k⁻² + b₀ + r_k` with `|r_k|` bounded, so `g_k⁻²` grows *at most linearly*
+and `g_k` therefore decays like `1/√k`.
+
+The gaming witness `g / 2^k` has `g_k⁻² = 4^k / g²` — exponential growth, wildly faster
+than any `CouplingRecursion` permits. So the defect is sharper than "an existential over the
+gap-defining data is gameable": it is **one missing clause**, and the clause is a rate bound
+that this file already knows how to state.
+
+`couplingRecursion_invSq_growth_linear` below is that bound, proved. It is the shape any
+honest strengthening of `uv_stability` has to demand of its `rg_steps`. -/
+
+/-- **The inverse-square coupling grows at most linearly.**
+
+From `g_{k+1}⁻² = g_k⁻² + b₀ + r_k` and a uniform bound `M` on `b₀ + r_k`, induction gives
+`g_k⁻² ≤ g_0⁻² + k·M`. Physically: asymptotic freedom has a *speed limit* — the coupling
+must decrease, but the one-loop recursion caps how fast, and `g_k ≳ 1/√(k·M)` follows.
+
+This is the half of asymptotic freedom that `uv_stability`'s existential omits.
+`coupling_control` below supplies the matching lower bound `g_k⁻² ≥ g_0⁻² + k·b₀/2`; the two
+together pin the flow between two linear envelopes, which no geometric sequence lies in. -/
+theorem couplingRecursion_invSq_growth_linear (rec : CouplingRecursion) (M : ℝ)
+    (hM : ∀ k, rec.b₀ + rec.r k ≤ M) :
+    ∀ k, (rec.g k)⁻¹ ^ 2 ≤ (rec.g 0)⁻¹ ^ 2 + k * M := by
+  intro k
+  induction k with
+  | zero => simp
+  | succ n ih =>
+    have hstep := rec.recursion n
+    have hb := hM n
+    push_cast
+    rw [hstep]
+    linarith
+
+/-- **The remainder is uniformly bounded once the coupling is.**
+
+`|r_k| ≤ C_sf·g_k² + C_lf·exp(−p₀(g_k))`, and `exp(−p₀ g) ≤ 1` whenever `p₀ g ≥ 0` — which
+`hp₀_pos` supplies. So on a run where the coupling stays below `γ₀`, the increment
+`b₀ + r_k` is bounded by the *constant* `b₀ + C_sf·γ₀² + C_lf`, and
+`couplingRecursion_invSq_growth_linear` applies with that `M`.
+
+The point is the constant: the bound does not grow with `k`. A geometric coupling sequence
+has increments `∝ 4^k`, so it fails this for all large `k` — which is why the halving witness
+that games `uv_stability` is not a renormalisation-group flow. -/
+theorem couplingRecursion_increment_uniform_bound (rec : CouplingRecursion) (γ₀ : ℝ)
+    (hγ₀ : 0 < γ₀) (hbound : ∀ k, rec.g k ≤ γ₀) :
+    ∀ k, rec.b₀ + rec.r k ≤ rec.b₀ + rec.C_sf * γ₀ ^ 2 + rec.C_lf := by
+  intro k
+  have hrem := rec.remainder_bound k
+  have hr_le : rec.r k ≤ rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p₀ (rec.g k)) :=
+    (abs_le.mp hrem).2
+  have hgk : 0 < rec.g k := rec.hg_pos k
+  have hsq : (rec.g k) ^ 2 ≤ γ₀ ^ 2 := by
+    have := hbound k
+    nlinarith [hgk.le]
+  have hexp : Real.exp (-rec.p₀ (rec.g k)) ≤ 1 := by
+    have hp := rec.hp₀_pos _ hgk
+    exact Real.exp_le_one_iff.mpr (by linarith)
+  have hCsf := rec.hC_sf
+  have hClf := rec.hC_lf
+  nlinarith [hr_le, hsq, hexp, hCsf.le, hClf.le]
+
 /-- **Coupling control (Prop 4.1 from Balaban's Paper 86).**
 
 If the initial coupling g₀ is small enough that the remainder bound
@@ -781,6 +852,12 @@ theorem linkDecayProduct_independent_of_k (d : ℕ) (vol : ℝ) (k : ℕ) :
   rw [mul_assoc, mul_assoc, ← zpow_add₀ h2]
   have : (d : ℤ) * (k : ℤ) + -(d : ℤ) * (k : ℤ) = 0 := by ring
   rw [this, zpow_zero, mul_one]
+
+-- s795: the two rate-bound theorems are pure kernel — they rest on classical logic alone,
+-- NOT on the Balaban structural package, which is the point: they say what uv_stability's
+-- existential is missing without assuming any of the ~500 pages it stands for.
+assert_pure_kernel couplingRecursion_invSq_growth_linear
+assert_pure_kernel couplingRecursion_increment_uniform_bound
 
 end PhysProof.Constructive
 
