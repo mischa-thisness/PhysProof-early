@@ -1934,6 +1934,36 @@ theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [Decidable
   -- REFERENCE: Osterwalder & Schrader (1975), Thm 3.1; Glimm & Jaffe Ch. 6;
   --   Streater & Wightman, PCT, Spin and Statistics, §2.4.
 
+/-- **Why the `sorry` above must stay — mechanized, session 790.**
+
+The audit note on `Wightman_massGap_implies_OS_massGap` says its conclusion is
+*gameable*: `∃ os : OSTheory, os.hasMassGap Δ` follows from `0 < Δ` alone, because
+`trivialOSTheory` has zero kernel and therefore a mass gap at every positive `Δ`.
+That has been prose in a comment since the 2026-06-11 audit, and four separate
+sessions have re-derived it by reading. This theorem states it, so the kernel checks
+it.
+
+**What it does and does not do.** It proves the *conclusion* of that theorem from
+`0 < Δ` alone. It is deliberately **not** stated with a `WightmanTheory` in scope and
+must never be used to discharge `Wightman_massGap_implies_OS_massGap`: doing so would
+reinstate exactly the vacuous close the audit reverted, since the witness is
+independent of the physics. The named implication's content is the Wick rotation —
+analytic continuation of the Wightman functions into the forward tube, matching the
+continued decay rate to the spectral gap — and that remains open.
+
+**It is also a tripwire, which is the part worth keeping.** The gameability is a
+property of today's `OSTheory` / `hasMassGap` definitions, not a law. If a future
+revision strengthens either one so the zero-kernel theory no longer counts as having a
+gap, **this theorem stops compiling** — and that failure is the signal that
+`Wightman_massGap_implies_OS_massGap` has become honestly attackable. A prose note
+cannot fire; this can.
+
+REFERENCE: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975); the degeneracy is
+recorded in `trivialOSTheory_hasMassGap` (`OsterwalderSchrader.lean`). -/
+theorem OS_massGap_existential_is_hypothesis_free {Δ : ℝ} (hΔ : 0 < Δ) :
+    ∃ os : OSTheory, os.hasMassGap Δ :=
+  ⟨trivialOSTheory, trivialOSTheory_hasMassGap hΔ⟩
+
 /-! ### Wightman -> OS direction -/
 
 /-- Every Wightman theory gives rise to an OS theory via Wick rotation.

@@ -218,3 +218,42 @@ plainly rather than letting the dashboard imply three idle sessions.
   theorems cited, per the standing rule that a docstring is a proposition.
 - **Full `lake build` launched detached** per the long-build protocol; result recorded in
   the commit rather than assumed here.
+
+## Addendum — the close-out gate stopped the loop, and it was right twice
+
+`session-loop.sh resume` exited **1**, fail-closed, before publishing anything. Two
+independent gates fired and both were correct:
+
+1. **Effort audit.** I emitted a `strategy` event naming `compact_simple_classification` —
+   a live `.sorry-db` target — and never logged an attempt. Touching a target in the feed
+   without logging it is exactly the drift the audit exists to catch.
+2. **Never-give-up gate.** This iteration did proof work all afternoon and advanced **zero**
+   of the 7 attackable RED targets. Landing theorems *on a charter road* is not the same as
+   attacking an open sorry, and the gate knows the difference. I did not reach for
+   `EFFORT_AUDIT_SKIP=1`.
+
+Both are now honoured rather than overridden.
+
+The attempt logged against `Wightman_massGap_implies_OS_massGap` is genuine and its
+deliverable is new. The target's conclusion, `∃ os : OSTheory, os.hasMassGap Δ`, is a
+theorem of `0 < Δ` alone — `trivialOSTheory` has zero kernel and therefore a gap at every
+positive `Δ`, which is why both `_qft` and `_hqft` carry underscore prefixes. Closing it is
+the vacuous close the 2026-06-11 audit reverted, so I did not close it.
+
+What was missing is that this **gameability had been prose in a comment for four sessions**,
+re-derived by reading in s655, s674, s709 and again today.
+`OS_massGap_existential_is_hypothesis_free` states it, so the kernel checks it — explicitly
+forbidden from discharging the named implication, and stated without a `WightmanTheory` in
+scope so it cannot be misused as one.
+
+Its second role is the one worth keeping: **it is a tripwire.** The gameability is a
+property of today's `OSTheory` / `hasMassGap` definitions, not a law. If a future revision
+strengthens either so the zero-kernel theory no longer counts as gapped, this theorem
+**stops compiling**, and that failure is the signal that
+`Wightman_massGap_implies_OS_massGap` has become honestly attackable. A prose note cannot
+fire. This can.
+
+The file's own NOTE says *"no honest statement refactor short of that construction removes
+the gameability."* That is true of the target, and I did not refute it. What does not follow
+— and what four sessions read past — is that the gameability therefore cannot be
+**mechanized**. It can, and now it is.
