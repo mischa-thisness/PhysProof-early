@@ -94,6 +94,8 @@ import PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+import PhysProof.Util.AssertNotAxiom
 
 /- REFERENCES
 TEXTBOOK: Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002
@@ -668,6 +670,92 @@ theorem DynkinType.dim_pos : ∀ τ : DynkinType, 0 < τ.dim := by
   | F₄ => simp [DynkinType.dim]
   | G₂ => simp [DynkinType.dim]
 
+/-! ### How far the (rank, root-count) invariant actually classifies — session 790
+
+`HasDynkinType` below identifies a Dynkin type by exactly two numbers: the rank, and the
+root count `dim − rank`. Its docstring has claimed since session 647 that *"within a fixed
+rank the count separates all types except the dual pair `B_n` vs `C_n`"*.
+
+**That claim is false, at exactly one rank.** `B₆ = 𝔰𝔬(13)` has dimension `6·13 = 78`,
+`C₆ = 𝔰𝔭(12)` has dimension `6·13 = 78`, and `E₆` has dimension `78`. All three have rank
+6 and therefore `72` roots. This is a genuine coincidence of the Killing–Cartan dimension
+formulas, not an artifact of the encoding, and it means the invariant cannot tell `E₆` from
+`𝔰𝔬(13)` or `𝔰𝔭(12)` — which matters here, because `E₆` is a gauge group this repository
+uses on the grand-unification road.
+
+The two theorems below replace the sentence with the exact statement, in both directions:
+`dynkinType_rank_dim_classifies` says the invariant separates everything *except* a named
+list of collisions, and `dynkinType_dimCollision_sound` says every entry of that list is a
+real collision, so the exception list is tight rather than defensive. Together they say the
+`(rank, dim)` fibres are precisely: singletons, the `B_n`/`C_n` dual pairs, and the single
+rank-6 triple `{B₆, C₆, E₆}`.
+-/
+
+/-- The exceptional coincidences of the `(rank, dim)` invariant on Dynkin types.
+
+Two families, and by `dynkinType_rank_dim_classifies` these are all of them:
+
+* the **dual pairs** `B_n` / `C_n`, which share the dimension formula `n(2n+1)` for every
+  `n ≥ 3` — the classical `𝔰𝔬(2n+1)` / `𝔰𝔭(2n)` duality;
+* the **rank-6 triple**, where `E₆` joins `B₆` and `C₆` at dimension 78.
+
+Stated as a relation rather than an equation so that both directions can be proved. -/
+def DynkinType.dimCollision : DynkinType → DynkinType → Prop
+  | .B m _, .C n _ => m = n
+  | .C m _, .B n _ => m = n
+  | .B m _, .E₆    => m = 6
+  | .E₆,    .B n _ => n = 6
+  | .C m _, .E₆    => m = 6
+  | .E₆,    .C n _ => n = 6
+  | _,      _      => False
+
+/-- **The invariant classifies, up to the named collisions.** If two Dynkin types share a
+rank and a dimension — equivalently a rank and a root count, since `roots = dim − rank` —
+then they are equal, or they are one of the collisions listed in `DynkinType.dimCollision`.
+
+This is the corrected form of the claim in `HasDynkinType`'s docstring, which named only
+the `B_n`/`C_n` dual pair and missed `E₆`.
+
+The proof is by exhaustive case analysis. Most of the 81 constructor pairs die on rank
+alone (the five exceptional types have fixed, pairwise-distinct ranks 6, 7, 8, 4, 2); the
+classical–classical cases reduce to arithmetic that `omega` closes against each family's
+rank bound — e.g. `A_n` and `B_n` agree only at `n ≤ 1`, which `2 ≤ n` forbids, and `A_n`
+and `D_n` agree only at `n = 3`, which `4 ≤ n` forbids. -/
+theorem dynkinType_rank_dim_classifies (σ τ : DynkinType)
+    (hr : σ.rank = τ.rank) (hd : σ.dim = τ.dim) :
+    σ = τ ∨ σ.dimCollision τ := by
+  cases σ <;> cases τ <;>
+    simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision] <;>
+    first
+      | rfl
+      | omega
+      | nlinarith
+      | (subst_vars; omega)
+      | (subst_vars; norm_num)
+      | (subst_vars; rfl)
+      | (right; omega)
+      | (left; rfl)
+      | tauto
+
+/-- **The exception list is tight**: every pair `DynkinType.dimCollision` names really does
+share a rank and a dimension. Paired with `dynkinType_rank_dim_classifies`, this pins the
+fibres of the `(rank, dim)` invariant exactly — no collision is missing from the list, and
+no entry of the list is a defensive over-approximation. -/
+theorem dynkinType_dimCollision_sound (σ τ : DynkinType) (h : σ.dimCollision τ) :
+    σ.rank = τ.rank ∧ σ.dim = τ.dim := by
+  cases σ <;> cases τ <;>
+    simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]
+
+/-- **The witness that broke the docstring**, exhibited concretely: `𝔰𝔬(13)`, `𝔰𝔭(12)` and
+`E₆` are three pairwise-distinct compact simple types of rank 6 and dimension 78, hence
+with 72 roots each. So the `(rank, root-count)` data `HasDynkinType` records is strictly
+weaker than a Dynkin type even after the `B`/`C` dual pair is accounted for. -/
+theorem dynkinType_rank6_dim78_triple :
+    (DynkinType.B 6 (by norm_num)).rank = 6 ∧ (DynkinType.B 6 (by norm_num)).dim = 78 ∧
+    (DynkinType.C 6 (by norm_num)).rank = 6 ∧ (DynkinType.C 6 (by norm_num)).dim = 78 ∧
+    DynkinType.E₆.rank = 6 ∧ DynkinType.E₆.dim = 78 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [DynkinType.rank, DynkinType.dim]
+
 /-- A necessary-condition encoding for "G has Dynkin type τ".
 
     **Honesty note (session 647 audit) — G does not occur in the body.**
@@ -686,11 +774,25 @@ theorem DynkinType.dim_pos : ∀ τ : DynkinType, 0 < τ.dim := by
     **Root count.** For every Dynkin type, dim 𝔤 = rank + |Φ| (Cartan
     decomposition 𝔤 = 𝔥 ⊕ ⊕ 𝔤_α with one-dimensional root spaces), so
     |Φ| = τ.dim − τ.rank: A₂ has 8 − 2 = 6 roots, B₂ has 10 − 2 = 8, G₂ has
-    14 − 2 = 12. Within a fixed rank the count separates all types except
-    the dual pair B_n vs C_n (both have 2n² roots), which would need
-    Cartan-matrix data to distinguish. (Until the session 647 audit the
-    formula here simplified to 2·τ.dim — a root count no irreducible root
-    system has, which made the predicate unsatisfiable for every τ.)
+    14 − 2 = 12. (Until the session 647 audit the formula here simplified
+    to 2·τ.dim — a root count no irreducible root system has, which made
+    the predicate unsatisfiable for every τ.)
+
+    **Exactly how weak this invariant is — corrected in session 790, and now
+    a theorem rather than a sentence.** This docstring previously claimed
+    that within a fixed rank the count "separates all types except the dual
+    pair B_n vs C_n". That is **false at rank 6**: B₆ = 𝔰𝔬(13) and
+    C₆ = 𝔰𝔭(12) both have dimension 6·13 = 78, and so does E₆, so all three
+    have 72 roots. The invariant cannot tell E₆ from 𝔰𝔬(13) or 𝔰𝔭(12) —
+    which bites here, because E₆ appears on this repository's
+    grand-unification road.
+
+    `dynkinType_rank_dim_classifies` and `dynkinType_dimCollision_sound`
+    (above) now state the truth in both directions: the (rank, dim) fibres
+    are exactly the singletons, the B_n/C_n dual pairs, and the single
+    rank-6 triple {B₆, C₆, E₆}; `dynkinType_rank6_dim78_triple` exhibits
+    the counterexample. Distinguishing any of these still needs
+    Cartan-matrix data.
 
     **Reference:** Knapp, *Lie Groups Beyond an Introduction*, Ch. VI;
     Humphreys, *Introduction to Lie Algebras*, Ch. III -/
@@ -1204,5 +1306,15 @@ assert_no_sorry givensRotation_det
 assert_no_sorry givensRotation_orthogonal
 assert_no_sorry lieDim_pos
 assert_no_sorry compact_simple_classification
+
+-- s790: the three (rank, dim) classification results are pure-kernel — they rest on
+-- classical logic alone and in particular NOT on `compact_simple_classification`, the
+-- Killing–Cartan axiom this file postulates. That independence is the point: they are
+-- honest facts about the DynkinType arithmetic, provable without assuming the
+-- classification they measure the weakness of.
+assert_pure_kernel dynkinType_rank_dim_classifies
+assert_pure_kernel dynkinType_dimCollision_sound
+assert_pure_kernel dynkinType_rank6_dim78_triple
+assert_not_axiom dynkinType_rank_dim_classifies uses compact_simple_classification
 end PhysProof
 -- ============================================================
