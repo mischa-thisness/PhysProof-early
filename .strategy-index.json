@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T16:48:41.497514",
+  "generated": "2026-08-05T17:04:08.771211",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30858,6 +30858,42 @@
       "session": 794,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Running the falsifier I wrote, on the target I had been avoiding.** The hypothesis was",
+      "session": 795,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reading the structures rather than the theorem.** The gameability verdict has been in",
+      "session": 795,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Noticing that the missing clause was already formalized in the same file.**",
+      "session": 795,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Keeping the new theorems off the Balaban package.** They quantify over any",
+      "session": 795,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*about the fields of the types involved*, and confirming it means opening them. Here it",
+      "session": 795,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A predicate can name a physical law and constrain none of it.**",
+      "session": 795,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34812,6 +34848,21 @@
       "type": "strategy",
       "context": "poincare_covariance",
       "description": "third of the three properties s791 found missing. Poincare covariance at the interface level does NOT need the spin cover: an orthochronous Lorentz map preserves the causal order because it preserves the Lorentz form (so the causal clause transfers) and the future direction on causal vectors (so the"
+    },
+    {
+      "type": "strategy",
+      "context": "session_795",
+      "description": "session 795: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "uv_stability",
+      "description": "running my OWN falsifier from heartbeat 521. I claimed that on a many-attempt target, work on the layer BELOW beats work on the target - after four sessions of doing exactly that and never attacking. The falsifier was: take a FATIGUED wall and spend a session on the target ITSELF. uv_stability is RE"
+    },
+    {
+      "type": "discovery",
+      "context": "uv_stability",
+      "description": "the direct attack found what the docstring did NOT say. The statement demands only coupling_out < coupling_in \u2014 DECREASE, with no RATE. But the physics fixes the rate: CouplingRecursion says g_k^-2 = g_(k-1)^-2 + b0 + r_k with |r_k| bounded, so g_k^-2 grows at most LINEARLY and g_k decays like 1/sqr"
     }
   ],
   "effectiveness": [
@@ -40070,10 +40121,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4226,
+    "journal_insights": 4232,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 28,
+    "activity_events": 31,
     "effectiveness_scored": 343
   },
   "by_module": {

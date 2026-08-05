@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T16:49:26-06:00 -->
+<!-- Last updated: 2026-08-05T17:04:54-06:00 -->
 
 ## Current Project State
 
@@ -359,15 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       794 sessions
+       795 sessions
 
 ### Next Priority
-1. **`prop-2026-08-05-005` is the whole remaining gap.** Attach `HasCausalOrder` to
-   `GlobHypSpacetime`; three shapes costed, I lean at the optional mixin. Everything else on
-   this road is built and proved.
-2. **Then restate the target** with real isotony-as-law, locality and covariance clauses —
-   all three now expressible.
-3. **Zeeman's theorem is the honest next unbuilt piece** if this road continues: causal
-   automorphisms of Minkowski are exactly orthochronous Poincaré plus dilations. This session
-   proved the easy direction and claims nothing about the converse.
+1. **Strengthen `uv_stability`'s statement with a rate clause** — this is now a bounded,
+   specifiable change rather than a vague "the existential is gameable". It touches a public
+   theorem statement, so it is a proposal, not a cleanup.
+2. **Two more FATIGUED walls, one session each on the target itself**, to resolve heartbeat
+   521's falsifier. One data point is not a result, and I have said so in the attempt log
+   rather than banking the ambiguity as support.
+3. **`prop-2026-08-05-005` remains the cheapest high-value decision** — the causal-structure
+   road is otherwise complete.
 - …(truncated — see latest journal)

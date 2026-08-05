@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T22:49:19.149757+00:00",
+  "generated": "2026-08-05T23:04:46.466203+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -609,7 +609,7 @@
     {
       "name": "asymptotic_freedom_SUN",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 228,
+      "line": 229,
       "unused": [
         "hN"
       ],
@@ -785,6 +785,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h\u03b8\u03c0 : \u03b8 \u2264 Real.pi := by have := Real.pi_pos; linarith   have hmono : Real.cos \u03b8 \u2264 Real.cos (Real.arccos r) :=     Real.cos_le_cos_of_nonneg_of_le_pi ("
+    },
+    {
+      "name": "couplingRecursion_increment_uniform_bound",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 532,
+      "unused": [
+        "h\u03b3\u2080"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro k   have hrem := rec.remainder_bound k   have hr_le : rec.r k \u2264 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) :=     (abs_le.mp "
     },
     {
       "name": "courantFischerValue_ge_top",
@@ -1592,10 +1604,10 @@
     }
   ],
   "stats": {
-    "total_findings": 129,
+    "total_findings": 130,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 116,
+    "low_confidence": 117,
     "high_confidence_3plus": 3
   }
 }
