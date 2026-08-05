@@ -277,3 +277,40 @@ definitional `rfl` / `True`-conclusion tautology, which misdescribes this mechan
   (soundness correction), `prop-2026-08-05-002` (honest-count taxonomy).
 - **Not done**: the repo-wide `native_decide` sweep (s787's own #1, 42 sites retained), and
   Charter Layer 6 (Killing–Cartan). Both deferred to the finding that arrived first.
+
+## Post-close correction — the close-out commit swept another session's file
+
+Written after `session-loop.sh resume` had already run and pushed.
+
+The loop's close-out commit **`9f9462ee6`** absorbed
+`PhysProof/Geometry/FiberBundle/CrossChartLift.lean` — **not this session's work**. It
+belongs to the parallel Layer-7 Stage-4 session: eight insertions, four deletions, turning
+`local instance : MulAction G (ℝ × G)` into a `scoped instance` and rewriting its docstring
+to record that the compiler *confirmed* the `Prod.mulAction` diamond rather than merely
+predicting it. Good work, correctly committed, described nowhere in the message that carries
+it.
+
+The cause is `end-session.sh` blanket-staging the working tree. Both of my **manual**
+commits this session staged file-by-file and swept nothing — the file was still dirty and
+untouched immediately before I invoked `resume`. So the discipline lived in the operator
+and not in the script, which is the worst place for it, because the script is what runs
+unattended.
+
+This is the **second reproduction in two consecutive sessions**: s787's `16452da21`
+absorbed twelve ItFromBit files the same way, and that session documented it under *"The
+sweep landed under another session's commit message."* Its stated mitigation was to commit
+in smaller, faster batches — an operator habit. Two sessions later the same script did the
+same thing to a different session. Filed at source as `prop-2026-08-05-003`.
+
+Nothing is lost: the content is committed, correct and pushed. What is corrupted is the
+**record** — `git blame`, session attribution, and any future reconstruction of which
+session produced which mathematics. Both commits are pushed, so per AUTONOMY Level 4
+neither may be rewritten. This paragraph is the accounting, in the same place and for the
+same reason s787 wrote its own.
+
+One more artifact worth naming, since it is the third mtime-as-content instance today:
+CLAUDE.md's auto-generated block closed the session with *"Build not verified at session
+end (.lean files changed after the last verified clean build)."* No `.lean` file was
+content-dirty; `SU2Irreps.lean` is git-clean with an mtime roughly half an hour in the
+future. The loop's own next build step reported **clean** two minutes later. The heuristic
+reads timestamps, and one of the clocks is wrong.
