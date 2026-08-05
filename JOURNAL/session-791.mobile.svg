@@ -1,0 +1,83 @@
+<svg viewBox="0 0 460 760" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 791, portrait. 28 attempts read the docstring's theorem against the type's theorem, and they are different theorems. Three promised properties stacked vertically: isotony's arrow lands on a box reading a map with no functoriality law; Einstein causality and Poincare covariance have dashed arrows that stop short and end in crosses, because GlobHypSpacetime carries only carrier, dim and two opaque placeholder Props. Footer: blocked on a statement, and the statement is blocked on the metric layer.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (26, 58, 260, 26, "the clause has")
+       (26, 90, 290, 26, "nowhere to live")
+       (26, 116, 290, 13, "session 791 - haagKastler recovery")
+       (26, 160, 320, 13, "28 attempts read the docstring's")
+       (26, 180, 330, 13, "theorem against the type's theorem")
+       (26, 214, 260, 15, "they are different theorems")
+       (26, 264, 200, 13, "the docstring promises")
+       (26, 300, 150, 15, "(i) isotony")
+       (60, 348, 260, 12, "a map - no functoriality law")
+       (26, 404, 230, 15, "(ii) Einstein causality")
+       (60, 452, 190, 12, "a causal relation - ABSENT")
+       (26, 508, 250, 15, "(iii) Poincare covariance")
+       (60, 556, 210, 12, "a metric + isometries - ABSENT")
+       (26, 620, 400, 12, "structure GlobHypSpacetime:")
+       (26, 640, 400, 12, "carrier - dim - 2 opaque placeholder Props")
+       (26, 690, 330, 14, "blocked on a STATEMENT")
+       (26, 714, 360, 13, "and the statement is blocked")
+       (26, 734, 260, 13, "on the metric layer")
+  -->
+  <!-- PRINCIPLE: A statement is only as expressive as the types under it. Two of the three
+       promised properties cannot be WRITTEN, because the structure they would constrain has
+       no metric and no causal relation. "Absent" and "unstateable" are different diagnoses:
+       the first is a statement fix, the second reorders the work into building a layer. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 26px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 15px ui-sans-serif,system-ui,sans-serif;fill:#f85149}
+      .hd{font:600 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .item{font:400 15px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .need{font:400 12px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .mono{font:400 12px ui-monospace,SFMono-Regular,monospace;fill:#6e7681}
+      .big{font:600 14px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .ok{stroke:#d29922;stroke-width:1.8;fill:none}
+      .no{stroke:#f85149;stroke-width:1.8;fill:none;stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="760"/>
+
+  <text class="ttl" x="26" y="58">the clause has</text>
+  <text class="ttl" x="26" y="90">nowhere to live</text>
+  <text class="sub" x="26" y="116">session 791 · haagKastler recovery</text>
+
+  <text class="sub" x="26" y="160">28 attempts read the docstring's</text>
+  <text class="sub" x="26" y="180">theorem against the type's theorem</text>
+  <text class="hit" x="26" y="214">they are different theorems</text>
+
+  <line x1="26" y1="236" x2="434" y2="236" stroke="#21262d" stroke-width="1.3"/>
+  <text class="hd" x="26" y="264">the docstring promises</text>
+
+  <!-- (i) lands -->
+  <text class="item" x="26" y="300">(i) isotony</text>
+  <path class="ok" d="M40 312 L40 336"/>
+  <path class="ok" d="M36 330 L40 336 L44 330"/>
+  <rect x="54" y="334" width="272" height="24" rx="3" fill="#161b22" stroke="#d29922" stroke-width="1.3"/>
+  <text class="need" x="60" y="350">a map — no functoriality law</text>
+
+  <!-- (ii) stops short -->
+  <text class="item" x="26" y="404">(ii) Einstein causality</text>
+  <path class="no" d="M40 416 L40 436"/>
+  <circle cx="40" cy="448" r="8" fill="none" stroke="#f85149" stroke-width="2"/>
+  <path d="M35 443 L45 453 M45 443 L35 453" stroke="#f85149" stroke-width="2"/>
+  <text class="need" x="60" y="452">a causal relation — ABSENT</text>
+
+  <!-- (iii) stops short -->
+  <text class="item" x="26" y="508">(iii) Poincaré covariance</text>
+  <path class="no" d="M40 520 L40 540"/>
+  <circle cx="40" cy="552" r="8" fill="none" stroke="#f85149" stroke-width="2"/>
+  <path d="M35 547 L45 557 M45 547 L35 557" stroke="#f85149" stroke-width="2"/>
+  <text class="need" x="60" y="556">a metric + isometries — ABSENT</text>
+
+  <line x1="26" y1="592" x2="434" y2="592" stroke="#21262d" stroke-width="1.3"/>
+  <text class="mono" x="26" y="620">structure GlobHypSpacetime:</text>
+  <text class="mono" x="26" y="640">carrier · dim · 2 opaque placeholder Props</text>
+
+  <text class="big" x="26" y="690">blocked on a STATEMENT</text>
+  <text class="sub" x="26" y="714">and the statement is blocked</text>
+  <text class="sub" x="26" y="734">on the metric layer</text>
+</svg>
