@@ -1,0 +1,70 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 794. Left: preserving the Lorentz form is not enough, so IsOrthochronous is load-bearing and is now a theorem. Right: two identical double light cones. Under a boost the vector stays in the future lobe and the order is preserved, marked green. Under time reversal the same vector lands in the past lobe and the order is reversed, marked red — even though the Lorentz form is preserved exactly in both cases.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (28, 44, 158, 22, "the mirror is")
+       (28, 70, 190, 22, "not a rotation")
+       (28, 94, 250, 12, "session 794 - Poincare covariance")
+       (28, 136, 240, 12, "preserving the Lorentz form")
+       (28, 154, 120, 12, "is not enough")
+       (28, 192, 260, 13, "IsOrthochronous is load-bearing")
+       (28, 214, 200, 12, "- and now a theorem")
+       (28, 256, 268, 11, "both maps preserve the form exactly")
+       (424, 92, 44, 12, "boost")
+       (626, 92, 96, 12, "time reversal")
+       (398, 274, 130, 12, "order preserved")
+       (620, 274, 124, 12, "order reversed")
+  -->
+  <!-- PRINCIPLE: Invariance of a FORM and invariance of a STRUCTURE are different theorems,
+       and the gap here is exactly a discrete symmetry. The Lorentz form is preserved by the
+       full O(1,3) — four connected components — while the causal ORDER is preserved by only
+       the orthochronous half. That factor of two is invisible in the sentence "Lorentz
+       transformations preserve causality" and becomes unavoidable the moment you prove it,
+       because the time clause of MinkowskiPrecedes has nowhere to come from. Drawn as the
+       same cone twice with the vector in different lobes, because that IS the counterexample. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 22px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 13px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .hd{font:600 12px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .mono{font:400 11px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .okl{font:600 12px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .nol{font:600 12px ui-sans-serif,system-ui,sans-serif;fill:#f85149}
+      .cone{stroke:#30363d;stroke-width:1.4;fill:none}
+      .vok{stroke:#3fb950;stroke-width:2.6;fill:none}
+      .vno{stroke:#f85149;stroke-width:2.6;fill:none}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="300"/>
+
+  <text class="ttl" x="28" y="44">the mirror is</text>
+  <text class="ttl" x="28" y="70">not a rotation</text>
+  <text class="sub" x="28" y="94">session 794 · Poincaré covariance</text>
+
+  <text class="sub" x="28" y="136">preserving the Lorentz form</text>
+  <text class="sub" x="28" y="154">is not enough</text>
+  <text class="hit" x="28" y="192">IsOrthochronous is load-bearing</text>
+  <text class="sub" x="28" y="214">— and now a theorem</text>
+  <text class="mono" x="28" y="256">both maps preserve the form exactly</text>
+
+  <line x1="330" y1="40" x2="330" y2="286" stroke="#21262d" stroke-width="1.2"/>
+
+  <!-- boost: vector stays in the future lobe -->
+  <text class="hd" x="424" y="92">boost</text>
+  <path class="cone" d="M460 180 L408 112 M460 180 L512 112 M408 112 L512 112"/>
+  <path class="cone" d="M460 180 L408 248 M460 180 L512 248 M408 248 L512 248"/>
+  <circle cx="460" cy="180" r="4" fill="#7d8590"/>
+  <path class="vok" d="M460 180 L438 128"/>
+  <path class="vok" d="M433 136 L438 128 L444 133"/>
+  <text class="okl" x="398" y="274">order preserved ✓</text>
+
+  <!-- time reversal: same cone, vector now in the past lobe -->
+  <text class="hd" x="626" y="92">time reversal</text>
+  <path class="cone" d="M680 180 L628 112 M680 180 L732 112 M628 112 L732 112"/>
+  <path class="cone" d="M680 180 L628 248 M680 180 L732 248 M628 248 L732 248"/>
+  <circle cx="680" cy="180" r="4" fill="#7d8590"/>
+  <path class="vno" d="M680 180 L702 232"/>
+  <path class="vno" d="M697 224 L702 232 L691 231"/>
+  <text class="nol" x="620" y="274">order reversed ✗</text>
+</svg>

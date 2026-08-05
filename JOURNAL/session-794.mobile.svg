@@ -1,0 +1,70 @@
+<svg viewBox="0 0 460 760" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 794, portrait. Preserving the Lorentz form is not enough, so IsOrthochronous is load-bearing and now a theorem. Two identical double light cones stacked: under a boost the vector stays in the future lobe and the order is preserved, green; under time reversal the same vector lands in the past lobe and the order is reversed, red. Both maps preserve the Lorentz form exactly.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (26, 58, 200, 26, "the mirror is")
+       (26, 90, 240, 26, "not a rotation")
+       (26, 116, 270, 13, "session 794 - Poincare covariance")
+       (26, 158, 260, 13, "preserving the Lorentz form")
+       (26, 178, 130, 13, "is not enough")
+       (26, 214, 290, 15, "IsOrthochronous is load-bearing")
+       (26, 236, 210, 13, "- and now a theorem")
+       (26, 288, 60, 14, "boost")
+       (26, 466, 130, 14, "time reversal")
+       (26, 442, 180, 13, "order preserved")
+       (26, 640, 170, 13, "order reversed")
+       (26, 712, 320, 13, "both maps preserve the form")
+       (26, 734, 200, 13, "exactly")
+  -->
+  <!-- PRINCIPLE: Invariance of a FORM and invariance of a STRUCTURE are different theorems.
+       The Lorentz form is preserved by the full O(1,3); the causal ORDER only by the
+       orthochronous half. That factor of two is invisible in "Lorentz transformations
+       preserve causality" and unavoidable the moment you prove it. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 26px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 15px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .hd{font:600 14px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .okl{font:600 13px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .nol{font:600 13px ui-sans-serif,system-ui,sans-serif;fill:#f85149}
+      .cone{stroke:#30363d;stroke-width:1.5;fill:none}
+      .vok{stroke:#3fb950;stroke-width:3;fill:none}
+      .vno{stroke:#f85149;stroke-width:3;fill:none}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="760"/>
+
+  <text class="ttl" x="26" y="58">the mirror is</text>
+  <text class="ttl" x="26" y="90">not a rotation</text>
+  <text class="sub" x="26" y="116">session 794 · Poincaré covariance</text>
+
+  <text class="sub" x="26" y="158">preserving the Lorentz form</text>
+  <text class="sub" x="26" y="178">is not enough</text>
+  <text class="hit" x="26" y="214">IsOrthochronous is load-bearing</text>
+  <text class="sub" x="26" y="236">— and now a theorem</text>
+
+  <!-- boost -->
+  <text class="hd" x="26" y="288">boost</text>
+  <path class="cone" d="M280 360 L212 300 M280 360 L348 300 M212 300 L348 300"/>
+  <path class="cone" d="M280 360 L212 420 M280 360 L348 420 M212 420 L348 420"/>
+  <circle cx="280" cy="360" r="4.5" fill="#7d8590"/>
+  <path class="vok" d="M280 360 L252 314"/>
+  <path class="vok" d="M247 323 L252 314 L259 320"/>
+  <text class="okl" x="26" y="442">order preserved ✓</text>
+
+  <line x1="26" y1="486" x2="434" y2="486" stroke="#21262d" stroke-width="1.3"/>
+
+  <!-- time reversal -->
+  <text class="hd" x="26" y="466">time reversal</text>
+  <path class="cone" d="M280 558 L212 498 M280 558 L348 498 M212 498 L348 498"/>
+  <path class="cone" d="M280 558 L212 618 M280 558 L348 618 M212 618 L348 618"/>
+  <circle cx="280" cy="558" r="4.5" fill="#7d8590"/>
+  <path class="vno" d="M280 558 L308 604"/>
+  <path class="vno" d="M303 596 L308 604 L297 603"/>
+  <text class="nol" x="26" y="640">order reversed ✗</text>
+
+  <line x1="26" y1="676" x2="434" y2="676" stroke="#21262d" stroke-width="1.3"/>
+  <text class="sub" x="26" y="712">both maps preserve the form</text>
+  <text class="sub" x="26" y="734">exactly</text>
+</svg>
