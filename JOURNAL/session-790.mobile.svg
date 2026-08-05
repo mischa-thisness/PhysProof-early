@@ -1,0 +1,90 @@
+<svg viewBox="0 0 460 760" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 790, portrait. The claim that root count separates every Dynkin type except the B-n C-n dual pair, struck through. Below, a tall scatter of simple Lie types plotted by rank against dimension: every rank column resolves into separate points except rank 6, where three types land on one point at dimension 78 — B6 which is so(13), C6 which is sp(12), and E6. Footer names the two theorems that replaced the sentence.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (26, 56, 300, 24, "so(13), sp(12), E6")
+       (26, 86, 300, 24, "all have dimension 78")
+       (26, 112, 280, 13, "session 790 - rank 6 - 72 roots")
+       (26, 156, 320, 13, "the docstring: root count separates")
+       (26, 176, 300, 13, "every type except the pair Bn / Cn")
+       (26, 212, 260, 14, "true at every rank but one")
+       (26, 256, 30, 12, "dim")
+       (26, 660, 34, 12, "rank")
+       (208, 316, 200, 13, "three types, one point")
+       (208, 336, 210, 12, "B6 so(13) C6 sp(12) E6")
+       (26, 700, 300, 13, "dynkinType_rank_dim_classifies")
+       (26, 722, 300, 13, "dynkinType_dimCollision_sound")
+       (26, 744, 340, 12, "both directions - the list is tight")
+  -->
+  <!-- PRINCIPLE: An invariant is only as strong as the fibres of the map computing it. Rank
+       and dimension pin down every simple Lie type but one; at rank 6 the fibre has size
+       three, so no predicate built from those two numbers can tell an exceptional group from
+       two classical ones. Drawn as a scatter because the collision IS the mathematics. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 24px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .gone{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#6e7681}
+      .hit{font:600 14px ui-sans-serif,system-ui,sans-serif;fill:#f85149}
+      .hitl{font:600 13px ui-sans-serif,system-ui,sans-serif;fill:#f85149}
+      .hitm{font:400 12px ui-monospace,SFMono-Regular,monospace;fill:#f85149}
+      .mono{font:400 13px ui-monospace,SFMono-Regular,monospace;fill:#3fb950}
+      .tick{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#6e7681}
+      .ax{stroke:#30363d;stroke-width:1.3}
+      .pt{fill:#7d8590}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="760"/>
+
+  <text class="ttl" x="26" y="56">𝔰𝔬(13), 𝔰𝔭(12), E₆</text>
+  <text class="ttl" x="26" y="86">all have dimension 78</text>
+  <text class="sub" x="26" y="112">session 790 · rank 6 · 72 roots</text>
+
+  <text class="gone" x="26" y="156">the docstring: root count separates</text>
+  <text class="gone" x="26" y="176">every type except the pair B_n / C_n</text>
+  <line x1="26" y1="152" x2="346" y2="152" stroke="#f85149" stroke-width="1.5"/>
+  <line x1="26" y1="172" x2="326" y2="172" stroke="#f85149" stroke-width="1.5"/>
+
+  <text class="hit" x="26" y="212">true at every rank but one</text>
+
+  <!-- scatter: rank on x, dim on y -->
+  <line class="ax" x1="60" y1="640" x2="434" y2="640"/>
+  <line class="ax" x1="60" y1="640" x2="60" y2="240"/>
+  <text class="tick" x="26" y="256">dim</text>
+  <text class="tick" x="26" y="660">rank</text>
+  <text class="tick" x="66" y="660">1</text>
+  <text class="tick" x="118" y="660">2</text>
+  <text class="tick" x="170" y="660">3</text>
+  <text class="tick" x="222" y="660">4</text>
+  <text class="tick" x="274" y="660">5</text>
+  <text class="tick" x="326" y="660">6</text>
+  <text class="tick" x="378" y="660">7</text>
+
+  <g class="pt">
+    <circle cx="70" cy="631" r="3.4"/>
+    <circle cx="122" cy="617" r="3.4"/><circle cx="122" cy="611" r="3.4"/><circle cx="122" cy="600" r="3.4"/>
+    <circle cx="174" cy="598" r="3.4"/><circle cx="174" cy="582" r="3.4"/>
+    <circle cx="226" cy="573" r="3.4"/><circle cx="226" cy="562" r="3.4"/><circle cx="226" cy="539" r="3.4"/><circle cx="226" cy="496" r="3.4"/>
+    <circle cx="278" cy="542" r="3.4"/><circle cx="278" cy="514" r="3.4"/><circle cx="278" cy="486" r="3.4"/>
+    <circle cx="330" cy="506" r="3.4"/><circle cx="330" cy="456" r="3.4"/>
+    <circle cx="382" cy="465" r="3.4"/><circle cx="382" cy="387" r="3.4"/><circle cx="382" cy="349" r="3.4"/><circle cx="382" cy="274" r="3.4"/>
+  </g>
+
+  <!-- the one column that does not resolve -->
+  <circle cx="330" cy="404" r="12" fill="none" stroke="#f85149" stroke-width="2.2"/>
+  <circle cx="330" cy="404" r="4.5" fill="#f85149"/>
+  <path d="M300 350 L322 396" stroke="#f85149" stroke-width="1.3" fill="none"/>
+  <text class="hitl" x="208" y="316">three types, one point</text>
+  <text class="hitm" x="208" y="336">B₆ 𝔰𝔬(13) · C₆ 𝔰𝔭(12) · E₆</text>
+
+  <!-- the known B/C dual pairs -->
+  <g fill="none" stroke="#d29922" stroke-width="1.4">
+    <circle cx="174" cy="582" r="7.5"/><circle cx="226" cy="539" r="7.5"/>
+    <circle cx="278" cy="486" r="7.5"/><circle cx="382" cy="349" r="7.5"/>
+  </g>
+
+  <line x1="26" y1="682" x2="434" y2="682" stroke="#21262d" stroke-width="1.4"/>
+  <text class="mono" x="26" y="700">dynkinType_rank_dim_classifies</text>
+  <text class="mono" x="26" y="722">dynkinType_dimCollision_sound</text>
+  <text class="sub" x="26" y="744">both directions — the list is tight</text>
+</svg>
