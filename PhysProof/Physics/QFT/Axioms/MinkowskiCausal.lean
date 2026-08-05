@@ -212,6 +212,80 @@ theorem spacelikeSeparated_spatial_displacement :
     norm_num [Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons,
       Matrix.head_cons] at hc
 
+/-! ### Poincaré covariance of the causal order — session 794
+
+The third of the three properties session 791 found missing from the LCQFT layer. It does
+**not** need the spin cover `PoincareCover` that `WightmanAxioms.lean` carries: covariance
+of the *causal order* is a statement about a map preserving a quadratic form and a time
+direction, and that is all the two theorems below use. -/
+
+/-- **A Lorentz map**: additive on differences, and preserving the Lorentz form.
+
+Stated over differences rather than as full linearity because that is exactly what the
+causal order sees — `MinkowskiPrecedes` mentions `y - x` and nothing else — so demanding
+linearity would be assuming more than the theorem uses. -/
+structure IsLorentzMap (L : (Fin 4 → ℝ) → (Fin 4 → ℝ)) : Prop where
+  /-- `L` carries differences to differences. -/
+  map_sub : ∀ x y, L (x - y) = L x - L y
+  /-- `L` preserves the Lorentz form — the defining property. -/
+  map_inner : ∀ x y, lorentzInner (L x) (L y) = lorentzInner x y
+
+/-- **Orthochronous**: `L` preserves the future direction on causal vectors.
+
+This is the clause that rules out time reversal. Preserving the Lorentz form alone is not
+enough — `x ↦ -x` preserves it and reverses every causal relation — so covariance of an
+*order* needs strictly more than invariance of the form. -/
+def IsOrthochronous (L : (Fin 4 → ℝ) → (Fin 4 → ℝ)) : Prop :=
+  ∀ u, FuturePointingCausal u → 0 ≤ (L u) 0
+
+/-- **The causal order is Lorentz covariant.** An orthochronous Lorentz map carries causal
+pairs to causal pairs — observers related by a boost agree about what can influence what,
+which is the content of "Einstein causality is frame-independent".
+
+Both clauses transfer for different reasons, and it is worth separating them: the causal
+clause because `L` preserves the form, the time clause because `L` is orthochronous. Drop
+either hypothesis and the theorem fails — time reversal is the counterexample to dropping
+the second. -/
+theorem minkowskiPrecedes_lorentz_invariant {L : (Fin 4 → ℝ) → (Fin 4 → ℝ)}
+    (hL : IsLorentzMap L) (hO : IsOrthochronous L) {x y : Fin 4 → ℝ}
+    (h : MinkowskiPrecedes x y) : MinkowskiPrecedes (L x) (L y) := by
+  have hfc : FuturePointingCausal (y - x) := futurePointingCausal_sub h
+  constructor
+  · have hpos := hO _ hfc
+    rw [hL.map_sub] at hpos
+    simp only [Pi.sub_apply] at hpos
+    linarith
+  · rw [← hL.map_sub, hL.map_inner]
+    exact h.2
+
+/-- **The causal order is translation invariant.** Shifting the origin changes no causal
+relation — immediate, because `MinkowskiPrecedes` sees only differences, which is the same
+structural fact that let `IsLorentzMap` be stated over differences above. -/
+theorem minkowskiPrecedes_translation_invariant (a : Fin 4 → ℝ) {x y : Fin 4 → ℝ}
+    (h : MinkowskiPrecedes x y) : MinkowskiPrecedes (x + a) (y + a) := by
+  constructor
+  · simp only [Pi.add_apply]
+    linarith [h.1]
+  · have hdiff : (y + a) - (x + a) = y - x := by
+      funext i; simp only [Pi.add_apply, Pi.sub_apply]; ring
+    rw [hdiff]
+    exact h.2
+
+/-- **Time reversal is the sharp counterexample**, and it is why `IsOrthochronous` is not
+decoration: negation preserves the Lorentz form exactly, yet reverses every nontrivial
+causal relation. Exhibited on a concrete pair so the necessity of the hypothesis is a
+theorem rather than a remark. -/
+theorem timeReversal_preserves_form_but_reverses_order :
+    (∀ x y : Fin 4 → ℝ, lorentzInner (-x) (-y) = lorentzInner x y) ∧
+    ¬ MinkowskiPrecedes (-(0 : Fin 4 → ℝ)) (-(![1, 0, 0, 0] : Fin 4 → ℝ)) := by
+  constructor
+  · intro x y
+    simp only [lorentzInner_apply, Pi.neg_apply]
+    ring
+  · rintro ⟨ht, -⟩
+    simp only [Pi.neg_apply, Pi.zero_apply, neg_zero] at ht
+    norm_num [Matrix.cons_val_zero] at ht
+
 -- ============================================================
 -- Mechanical-honesty guards (session 793)
 --
@@ -225,6 +299,12 @@ assert_pure_kernel lorentzInner_nonpos_of_futureCausal
 assert_pure_kernel minkowskiPrecedes_refl
 assert_pure_kernel minkowskiPrecedes_trans
 assert_pure_kernel spacelikeSeparated_spatial_displacement
+-- s794: Poincaré covariance of the causal order — the third of the three properties
+-- s791 found missing. Note the counterexample theorem is guarded too: it is what makes
+-- IsOrthochronous load-bearing rather than decorative.
+assert_pure_kernel minkowskiPrecedes_lorentz_invariant
+assert_pure_kernel minkowskiPrecedes_translation_invariant
+assert_pure_kernel timeReversal_preserves_form_but_reverses_order
 -- ============================================================
 
 end PhysProof
