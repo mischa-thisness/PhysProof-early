@@ -1,0 +1,80 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 796. Left: 31 attempts read the tracked blocker and walked away; the gap is one link, not three; one wire was soldered in session 771 and nobody updated the note. Right: three WightmanTheory fields in a chain — poincareRep, energyMomentumOp, spectralMeasureH. The link between the first two is dashed red and marked missing, docstring only; the link between the last two is solid green and marked tied by the type since s771.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (28, 44, 200, 22, "the fault report")
+       (28, 70, 210, 22, "nobody updated")
+       (28, 94, 262, 12, "session 796 - cpt_preserves_mass_gap")
+       (28, 134, 218, 12, "31 attempts read the note")
+       (28, 152, 140, 12, "and walked away")
+       (28, 190, 250, 15, "the gap is ONE link, not three")
+       (28, 220, 262, 11, "s655: no data path connects them")
+       (28, 252, 240, 11, "one wire was soldered in s771")
+       (28, 270, 250, 11, "and nobody updated the note")
+       (476, 118, 108, 11, "missing - docstring only")
+       (700, 118, 132, 11, "tied by the type - s771")
+       (366, 160, 108, 12, "poincareRep")
+       (566, 160, 148, 12, "energyMomentumOp")
+       (766, 160, 122, 12, "spectralMeasureH")
+       (474, 208, 132, 11, "the one missing field")
+       (700, 208, 130, 11, "repaired, unrecorded")
+  -->
+  <!-- PRINCIPLE: A derived record decays differently from source prose. A docstring rots when
+       the code beneath it changes and nobody re-reads; an attempt history or triage verdict
+       rots when a DIFFERENT file changes, because nothing links the two. The first is caught
+       by anyone reading the file. The second is caught by nobody — the file that would refute
+       it is not the file anyone is looking at. Here prop-2026-07-27-001 strengthened
+       SpectralMeasure for unrelated reasons and silently made a tracked blocker half-wrong. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 22px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 15px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .gone{font:400 11px ui-sans-serif,system-ui,sans-serif;fill:#6e7681}
+      .mono{font:400 11px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .fld{font:600 12px ui-monospace,SFMono-Regular,monospace;fill:#e6edf3}
+      .bad{font:600 11px ui-monospace,SFMono-Regular,monospace;fill:#f85149}
+      .ok{font:600 11px ui-monospace,SFMono-Regular,monospace;fill:#3fb950}
+      .box{fill:#161b22;stroke:#30363d;stroke-width:1.3}
+      .no{stroke:#f85149;stroke-width:2.2;fill:none;stroke-dasharray:6 5}
+      .yes{stroke:#3fb950;stroke-width:2.4;fill:none}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="300"/>
+
+  <text class="ttl" x="28" y="44">the fault report</text>
+  <text class="ttl" x="28" y="70">nobody updated</text>
+  <text class="sub" x="28" y="94">session 796 · cpt_preserves_mass_gap</text>
+
+  <text class="sub" x="28" y="134">31 attempts read the note</text>
+  <text class="sub" x="28" y="152">and walked away</text>
+  <text class="hit" x="28" y="190">the gap is ONE link, not three</text>
+
+  <text class="gone" x="28" y="220">s655: no data path connects them</text>
+  <line x1="28" y1="216" x2="290" y2="216" stroke="#f85149" stroke-width="1.3"/>
+  <text class="mono" x="28" y="252">one wire was soldered in s771</text>
+  <text class="mono" x="28" y="270">and nobody updated the note</text>
+
+  <!-- the three WightmanTheory fields, in a chain -->
+  <rect class="box" x="356" y="140" width="138" height="34" rx="4"/>
+  <text class="fld" x="366" y="160">poincareRep</text>
+
+  <rect class="box" x="556" y="140" width="166" height="34" rx="4"/>
+  <text class="fld" x="566" y="160">energyMomentumOp</text>
+
+  <rect class="box" x="756" y="140" width="130" height="34" rx="4"/>
+  <text class="fld" x="766" y="160">spectralMeasureH</text>
+
+  <!-- link 1: genuinely missing -->
+  <path class="no" d="M496 157 L554 157"/>
+  <circle cx="525" cy="157" r="9" fill="#0d1117" stroke="#f85149" stroke-width="2"/>
+  <path d="M520 152 L530 162 M530 152 L520 162" stroke="#f85149" stroke-width="2"/>
+  <text class="bad" x="476" y="118">missing — docstring only</text>
+  <text class="bad" x="474" y="208">the one missing field</text>
+
+  <!-- link 2: repaired in s771, unrecorded -->
+  <path class="yes" d="M724 157 L754 157"/>
+  <path class="yes" d="M746 151 L754 157 L746 163"/>
+  <text class="ok" x="700" y="118">tied by the type — s771</text>
+  <text class="ok" x="700" y="208">repaired, unrecorded</text>
+</svg>

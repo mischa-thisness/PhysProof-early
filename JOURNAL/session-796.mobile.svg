@@ -1,0 +1,75 @@
+<svg viewBox="0 0 460 760" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 796, portrait. 31 attempts read the tracked blocker and walked away; the gap is one link, not three. Three WightmanTheory fields stacked vertically — poincareRep, energyMomentumOp, spectralMeasureH. The link between the first two is dashed red and marked missing, docstring only. The link between the last two is solid green and marked tied by the type since s771: repaired for unrelated reasons and never recorded.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (26, 58, 240, 26, "the fault report")
+       (26, 90, 250, 26, "nobody updated")
+       (26, 116, 270, 13, "session 796 - cpt_preserves_mass_gap")
+       (26, 158, 250, 13, "31 attempts read the note")
+       (26, 178, 170, 13, "and walked away")
+       (26, 216, 290, 16, "the gap is ONE link, not three")
+       (26, 252, 300, 12, "s655: no data path connects them")
+       (44, 322, 130, 14, "poincareRep")
+       (200, 386, 200, 12, "missing - docstring only")
+       (44, 470, 180, 14, "energyMomentumOp")
+       (200, 534, 210, 12, "tied by the type - s771")
+       (44, 618, 170, 14, "spectralMeasureH")
+       (26, 686, 300, 13, "one wire was soldered in s771")
+       (26, 708, 300, 13, "and nobody updated the note")
+       (26, 740, 280, 13, "the note is now correct")
+  -->
+  <!-- PRINCIPLE: A derived record decays differently from source prose. A docstring rots when
+       the code beneath it changes; an attempt history rots when a DIFFERENT file changes,
+       because nothing links the two — and the file that would refute it is not the file
+       anyone is looking at. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 26px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 13px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 16px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .gone{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#6e7681}
+      .mono{font:400 13px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .fld{font:600 14px ui-monospace,SFMono-Regular,monospace;fill:#e6edf3}
+      .bad{font:600 12px ui-monospace,SFMono-Regular,monospace;fill:#f85149}
+      .ok{font:600 12px ui-monospace,SFMono-Regular,monospace;fill:#3fb950}
+      .box{fill:#161b22;stroke:#30363d;stroke-width:1.4}
+      .no{stroke:#f85149;stroke-width:2.4;fill:none;stroke-dasharray:7 6}
+      .yes{stroke:#3fb950;stroke-width:2.6;fill:none}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="460" height="760"/>
+
+  <text class="ttl" x="26" y="58">the fault report</text>
+  <text class="ttl" x="26" y="90">nobody updated</text>
+  <text class="sub" x="26" y="116">session 796 · cpt_preserves_mass_gap</text>
+
+  <text class="sub" x="26" y="158">31 attempts read the note</text>
+  <text class="sub" x="26" y="178">and walked away</text>
+  <text class="hit" x="26" y="216">the gap is ONE link, not three</text>
+  <text class="gone" x="26" y="252">s655: no data path connects them</text>
+  <line x1="26" y1="248" x2="326" y2="248" stroke="#f85149" stroke-width="1.4"/>
+
+  <!-- three fields, stacked -->
+  <rect class="box" x="26" y="300" width="330" height="38" rx="4"/>
+  <text class="fld" x="44" y="322">poincareRep</text>
+
+  <path class="no" d="M120 342 L120 448"/>
+  <circle cx="120" cy="394" r="11" fill="#0d1117" stroke="#f85149" stroke-width="2.2"/>
+  <path d="M114 388 L126 400 M126 388 L114 400" stroke="#f85149" stroke-width="2.2"/>
+  <text class="bad" x="200" y="386">missing — docstring only</text>
+
+  <rect class="box" x="26" y="448" width="330" height="38" rx="4"/>
+  <text class="fld" x="44" y="470">energyMomentumOp</text>
+
+  <path class="yes" d="M120 490 L120 592"/>
+  <path class="yes" d="M114 584 L120 592 L126 584"/>
+  <text class="ok" x="200" y="534">tied by the type — s771</text>
+
+  <rect class="box" x="26" y="596" width="330" height="38" rx="4"/>
+  <text class="fld" x="44" y="618">spectralMeasureH</text>
+
+  <line x1="26" y1="660" x2="434" y2="660" stroke="#21262d" stroke-width="1.3"/>
+  <text class="mono" x="26" y="686">one wire was soldered in s771</text>
+  <text class="mono" x="26" y="708">and nobody updated the note</text>
+  <text class="sub" x="26" y="740">the note is now correct</text>
+</svg>
