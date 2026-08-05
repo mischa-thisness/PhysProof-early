@@ -1,0 +1,81 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 793. Left: two legal signals cannot compose into an illegal one, so the Lorentz product of u and v is nonpositive; the textbook route goes through norms and square roots. Centre: a light cone with vector u from the apex, vector v continuing from its tip, and the dashed resultant u plus v still inside the cone. Right: the Lagrange identity — the quantity (sum u squared)(sum v squared) minus (sum u v) squared equals three drawn squares added together, each nonnegative, which is why the causal order is transitive.">
+  <!-- LAYOUT SKETCH — one row per text run: (x, y, est_width, font_size, "content")
+       (28, 44, 160, 22, "three squares")
+       (28, 70, 230, 22, "and no square roots")
+       (28, 94, 262, 12, "session 793 - Minkowski is a causal order")
+       (28, 134, 226, 12, "two legal signals cannot")
+       (28, 152, 248, 12, "compose into an illegal one")
+       (28, 188, 120, 15, "<u,v> <= 0")
+       (28, 220, 236, 11, "textbook: |u| <= u0, then")
+       (28, 238, 226, 11, "Cauchy-Schwarz on norms")
+       (28, 256, 236, 11, "square roots everywhere")
+       (386, 262, 150, 11, "u + v stays inside")
+       (440, 204, 8, 11, "u")
+       (410, 140, 8, 11, "v")
+       (640, 140, 8, 12, "+")
+       (724, 140, 8, 12, "+")
+       (566, 88, 200, 12, "(Su2)(Sv2) - (Suv)2  =")
+       (566, 196, 210, 11, "each a square, each >= 0")
+       (566, 216, 160, 11, "Lagrange identity")
+       (566, 252, 268, 12, "so <u,v> <= 0 - the order is transitive")
+  -->
+  <!-- PRINCIPLE: The difficulty of a theorem is a property of its encoding, not of the
+       theorem. The reverse triangle inequality is real Lorentzian geometry, and the textbook
+       route through norms drags Real.sqrt into every step. Squaring both sides of a
+       nonnegative comparison is free and turns the whole argument polynomial — at which
+       point the gap IS the Lagrange identity, a sum of exactly three squares, and squares
+       are never negative. Drawn as three literal squares because that is the proof. -->
+  <defs>
+    <style>
+      .bg{fill:#0d1117}
+      .ttl{font:600 22px ui-sans-serif,system-ui,sans-serif;fill:#e6edf3}
+      .sub{font:400 12px ui-sans-serif,system-ui,sans-serif;fill:#7d8590}
+      .hit{font:600 15px ui-sans-serif,system-ui,sans-serif;fill:#3fb950}
+      .gone{font:400 11px ui-sans-serif,system-ui,sans-serif;fill:#6e7681}
+      .mono{font:400 11px ui-monospace,SFMono-Regular,monospace;fill:#7d8590}
+      .eq{font:400 12px ui-monospace,SFMono-Regular,monospace;fill:#e6edf3}
+      .cone{stroke:#30363d;stroke-width:1.4;fill:none}
+      .vec{stroke:#3fb950;stroke-width:2.2;fill:none}
+      .res{stroke:#d29922;stroke-width:2;fill:none;stroke-dasharray:5 4}
+      .sq{fill:#161b22;stroke:#3fb950;stroke-width:1.8}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="300"/>
+
+  <text class="ttl" x="28" y="44">three squares</text>
+  <text class="ttl" x="28" y="70">and no square roots</text>
+  <text class="sub" x="28" y="94">session 793 · Minkowski is a causal order</text>
+
+  <text class="sub" x="28" y="134">two legal signals cannot</text>
+  <text class="sub" x="28" y="152">compose into an illegal one</text>
+  <text class="hit" x="28" y="188">⟪u,v⟫ ≤ 0</text>
+
+  <text class="gone" x="28" y="220">textbook: ‖u⃗‖ ≤ u₀, then</text>
+  <text class="gone" x="28" y="238">Cauchy–Schwarz on norms</text>
+  <text class="gone" x="28" y="256">→ square roots everywhere</text>
+  <line x1="28" y1="252" x2="264" y2="252" stroke="#f85149" stroke-width="1.3"/>
+
+  <!-- the cone, and two causal steps composing inside it -->
+  <path class="cone" d="M430 246 L336 100 M430 246 L524 100 M336 100 L524 100"/>
+  <path class="vec" d="M430 246 L398 172"/>
+  <path class="vec" d="M398 172 L374 116"/>
+  <circle cx="430" cy="246" r="3.6" fill="#3fb950"/>
+  <circle cx="398" cy="172" r="3.6" fill="#3fb950"/>
+  <circle cx="374" cy="116" r="3.6" fill="#3fb950"/>
+  <path class="res" d="M430 246 L374 116"/>
+  <text class="mono" x="440" y="204">u</text>
+  <text class="mono" x="410" y="140">v</text>
+  <text class="mono" x="386" y="262">u + v stays inside</text>
+
+  <!-- the Lagrange identity, drawn -->
+  <text class="eq" x="566" y="88">(Σu²)(Σv²) − (Σuv)²  =</text>
+  <rect class="sq" x="576" y="108" width="52" height="52" rx="3"/>
+  <text class="eq" x="640" y="140">+</text>
+  <rect class="sq" x="660" y="108" width="52" height="52" rx="3"/>
+  <text class="eq" x="724" y="140">+</text>
+  <rect class="sq" x="744" y="108" width="52" height="52" rx="3"/>
+  <text class="mono" x="566" y="196">each a square, each ≥ 0</text>
+  <text class="mono" x="566" y="216">Lagrange identity</text>
+  <text class="eq" x="566" y="252">so ⟪u,v⟫ ≤ 0 — the order is transitive</text>
+</svg>
