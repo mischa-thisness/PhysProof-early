@@ -143,6 +143,67 @@ private def sweepCooccurrence (na nb : Name) : CommandElabM (Nat × Array Name) 
       offenders := offenders.push n
   return (names.size, offenders)
 
+/-- Is `n` an axiom declared inside this project rather than in Mathlib or Lean core?
+
+Criterion, stated plainly because it is a heuristic and not a lookup: the fully-qualified
+name has `PhysProof` as one of its components. This catches public axioms
+(`PhysProof.horizontalLift_ode_existence`) and `private` ones, whose mangled form
+`_private.PhysProof.….0.PhysProof.foo` still carries the component. It cannot produce a
+false positive against Mathlib or core, since no name there contains `PhysProof`. -/
+private def isProjectAxiom (n : Name) : Bool :=
+  n.components.any (· == `PhysProof)
+
+/-- Is `n` a **generated** compiler-trust axiom rather than a declared one?
+
+`native_decide` mints a fresh axiom per use, named `Foo._native.native_decide.ax_1_1`.
+These live in the `PhysProof` namespace and so pass `isProjectAxiom`, but they are a
+different trust story from a hand-written `axiom`: one is recorded mathematical debt, the
+other is "the Lean compiler and the CPU computed this correctly."
+
+Separating them is not cosmetic. The census's own first run conflated the two and reported
+`gapDetectorBitmap_correct` as carrying 23 project axioms; all 23 are generated
+`native_decide` axioms and none is declared debt. Cf. the s787 finding that these generated
+axioms fall between both of the project's existing censuses. -/
+private def isGeneratedNativeAxiom (n : Name) : Bool :=
+  n.components.any (· == `native_decide)
+
+/-- A hand-written `axiom` declared in this project: the recorded-debt sense of "project
+axiom", excluding compiler-generated ones. -/
+private def isDeclaredProjectAxiom (n : Name) : Bool :=
+  isProjectAxiom n && !isGeneratedNativeAxiom n
+
+/-- Every unordered pair of project axioms that meet inside **some** declaration's axiom
+closure, together with the census totals.
+
+This is the surface on which a joint-inconsistency defect could actually bite. Two axioms
+that never co-occur cannot damage anything even if they contradict each other, because no
+proof rests on both; the pairs listed here are exactly the ones for which "are these two
+mutually satisfiable?" is a question with live stakes. It is a *map of where to look*, not a
+consistency claim about anything on it. -/
+private def censusPairs :
+    CommandElabM (Nat × Nat × Nat × Nat × Array (Name × Nat)) := do
+  let env ← getEnv
+  let names := allConstantNames env
+  let mut seenDeclared : NameSet := {}
+  let mut seenNative : NameSet := {}
+  let mut pairs : Std.HashSet (Name × Name) := {}
+  let mut heaviest : Array (Name × Nat) := #[]
+  for n in names do
+    let axs ← collectAxioms n
+    for a in axs do
+      if isGeneratedNativeAxiom a then seenNative := seenNative.insert a
+    let proj := (axs.filter isDeclaredProjectAxiom).qsort Name.lt
+    for a in proj do
+      seenDeclared := seenDeclared.insert a
+    if proj.size ≥ 2 then
+      for i in [:proj.size] do
+        for j in [i+1:proj.size] do
+          pairs := pairs.insert (proj[i]!, proj[j]!)
+      if proj.size ≥ 6 then
+        heaviest := heaviest.push (n, proj.size)
+  let top := (heaviest.qsort (fun a b => a.2 > b.2)).extract 0 10
+  return (names.size, seenDeclared.toList.length, seenNative.toList.length, pairs.size, top)
+
 /-- Render at most `cap` offender names for an error message. -/
 private def renderOffenders (offenders : Array Name) (cap : Nat := 12) : String :=
   let shown := offenders.toList.take cap
@@ -252,3 +313,48 @@ elab "#axiom_cooccurrence " a:ident b:ident : command => do
     logInfo m!"#axiom_cooccurrence: scanned {scanned} declaration(s); \
                {offenders.size} depend on BOTH '{na}' and '{nb}':\
                {renderOffenders offenders}"
+
+open PhysProof.Util in
+/-- `#axiom_pair_census` — how many pairs of project axioms actually MEET?
+
+Session 788 measured one axiom pair and found it jointly inconsistent with two live
+carriers. The obvious next worry is unbounded: the project declares on the order of 160
+axioms, hence on the order of 13,000 pairs, and nobody has checked any of the others.
+
+This narrows it to the part that can bite. A pair that never appears together in **any**
+declaration's axiom closure is harmless even if the two axioms contradict each other,
+because no proof rests on both — exactly the property that bounded the s788 defect. So the
+live surface is the set of pairs that DO co-occur, and this command counts it.
+
+Reports: declarations scanned · distinct declared project axioms reached by some proof ·
+generated `native_decide` axioms (counted apart, never paired) · distinct co-occurring pairs
+· the declarations carrying the most declared axioms at once, which are the natural places
+for a new co-occurrence to appear. It makes no claim about the consistency of anything it
+lists.
+
+**Measured s789**, over 774,024 declarations: **162** declared project axioms reached by
+some proof, **42** generated `native_decide` axioms, and **244** distinct co-occurring
+pairs — against `162 × 161 / 2 = 13,041` pairs that are combinatorially possible. The live
+surface is under 2 % of the naive worry. Heaviest carriers are the free-scalar-field cluster
+(`freeScalarField`, `freeScalarField_isWightman`, `free_scalar_has_mass_gap`,
+`OS_reconstruction_unconditional`, `hydrogen_hamiltonian_selfadjoint_unconditional`) at 17
+declared axioms each, then the `Spin(10)` grand-unification pair at 10 and 9.
+
+Two independent cross-checks on that run, both from instruments this module did not write:
+`.axiom-dependency-matrix.json` reports **163** axioms in total against this census's 162
+*reached*, and session 787's journal records exactly **42** retained `native_decide` sites.
+The second agrees exactly. The first is close but should not be read as agreement — two open
+proposals (`prop-2026-08-04-001`, `prop-2026-08-04-005`) report *phantom* entries in the
+source-parsed axiom registries, harvested from quoted strings. A closure-based census cannot
+invent an axiom, because it only ever sees what a proof actually used; that is a reason to
+prefer it here, not a reason to assume the two numbers describe the same set. -/
+elab "#axiom_pair_census" : command => do
+  let (scanned, declared, native, pairs, heaviest) ← censusPairs
+  let rows := String.intercalate "\n  " (heaviest.toList.map (fun (n, k) => s!"{k}  {n}"))
+  logInfo m!"#axiom_pair_census: scanned {scanned} declaration(s).\n\
+             DECLARED project axioms reached by some proof: {declared}\n\
+             (generated native_decide axioms, counted separately and excluded from \
+             pairing: {native})\n\
+             DISTINCT CO-OCCURRING PAIRS of declared axioms — the surface on which a joint \
+             inconsistency could bite: {pairs}\n\
+             heaviest carriers (declared project axioms in one closure):\n  {rows}"
