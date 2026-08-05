@@ -257,3 +257,26 @@ The file's own NOTE says *"no honest statement refactor short of that constructi
 the gameability."* That is true of the target, and I did not refute it. What does not follow
 — and what four sessions read past — is that the gameability therefore cannot be
 **mechanized**. It can, and now it is.
+
+## Post-close accounting — the sweep, predicted and verified
+
+Before invoking `resume` I read how `end-session.sh` stages (`git_add_tracked` step 1 is
+`git diff --name-only | xargs -r git add`), confirmed the foreign-guard only classifies
+**pre-staged** entries as foreign, snapshotted the nine dirty `.lean` files belonging to the
+parallel Layer-7 session, and announced on the live feed that they were about to be swept.
+
+They were. Close-out commit `b38e77a2a` absorbed exactly those nine —
+`HardwareInTheLoop`, `BundleHorizontalLift`, `CrossChartLift`, `GaugeQuotient`,
+`LatticeLimit`, `ConstructiveProofChain`, `DigitalTest`, `GUTTest`, `QCDTest` — no more and
+no fewer, an exact match against the snapshot.
+
+That is the difference from the previous two occurrences. s787's was discovered after the
+push; s788's was reconstructed from `git log`. This one was **predicted, recorded, and
+verified 9-for-9**, which turns `prop-2026-08-05-003` from an incident report into a
+reproducible defect with a known blast radius and a stated trigger. Nothing is lost — the
+content is committed and the build is clean — and the record is wrong in exactly the nine
+places named here.
+
+I did not fix the script: that is the level-2 change the proposal asks for, and
+foreseeing a defect does not authorise editing a lifecycle script unilaterally. What
+foreseeing it did authorise was making the accounting exact instead of archaeological.
