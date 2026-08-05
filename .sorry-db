@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:33:09.077886",
+  "generated": "2026-08-05T15:42:19.624726",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -25257,7 +25257,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 407,
+      "line": 447,
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -25493,9 +25493,7 @@
           "timestamp": "2026-08-05T15:37:52.151484"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 791,
-      "last_real_attempt_session": 791
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -25519,7 +25517,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 457,
+      "line": 497,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -25535,7 +25533,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 481,
+      "line": 521,
       "name": "theorem relative_cauchy_evolution_unconditional",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution_unconditional",
@@ -25600,7 +25598,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 510,
+      "line": 550,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -25616,7 +25614,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 535,
+      "line": 575,
       "name": "theorem minkowski_recovers_poincare_unconditional",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare_unconditional",
@@ -56296,5 +56294,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

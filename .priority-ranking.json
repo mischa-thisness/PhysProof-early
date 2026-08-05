@@ -1,17 +1,17 @@
 {
-  "generated": "2026-08-05T15:17:07.177175",
+  "generated": "2026-08-05T15:42:20.844336",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
     {
-      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 407,
+      "name": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1592,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 50,
+      "score": 42,
       "components": {
-        "base": 60,
+        "base": 52,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -64,11 +64,11 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1592,
+      "name": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1842,
       "kind": "theorem",
-      "difficulty": "unknown",
+      "difficulty": "medium",
       "score": 39,
       "components": {
         "base": 49,
@@ -84,14 +84,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1842,
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1915,
       "kind": "theorem",
-      "difficulty": "medium",
-      "score": 39,
+      "difficulty": "very-hard",
+      "score": 21,
       "components": {
-        "base": 49,
+        "base": 31,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -124,14 +124,14 @@
       "triage_verdict": "POISONED"
     },
     {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 447,
       "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 18,
+      "difficulty": "unknown",
+      "score": 14,
       "components": {
-        "base": 28,
+        "base": 24,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

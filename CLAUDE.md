@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T15:17:58-06:00 -->
+<!-- Last updated: 2026-08-05T15:43:06-06:00 -->
 
 ## Current Project State
 
@@ -359,14 +359,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       790 sessions
+       791 sessions
 
 ### Next Priority
-1. **Cartan matrices are the named next brick.** `dynkinType_rank_dim_classifies` states
-   exactly what the current invariant cannot do; the fix is to compare Cartan matrices
-   rather than root counts, which separates `B₆` from `C₆` from `E₆`. That is a bounded,
-   in-house construction and it now has a theorem to beat.
-2. **Then tie `Φ` to `G` via a maximal torus** — the larger, already-disclosed gap. Until
-   that lands, `lieDim G` is group-independent and `yangMillsFieldContent`'s index type is
-   decoupled from the actual gauge group.
+1. **Promote the Lorentzian-metric / causal-structure layer on `GlobHypSpacetime` to a
+   first-class build-queue item.** It is currently phrased as half of `lcqft_to_hkTheory_recovery`'s named referent; this session shows it gates at least two walls, and it must precede any
+   statement fix rather than accompany one.
+2. **Do not attempt `haagKastler_is_lcqft_on_minkowski_unconditional` again until it lands.**
+   The `sorry` is not the obstruction and re-swinging cannot help — the honest theorem is
+   not yet typeable. The docstring now says so at source, so the next reader does not have
 - …(truncated — see latest journal)

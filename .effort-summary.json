@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-05T21:17:22Z",
+  "generated_at": "2026-08-05T21:42:35Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -257,16 +257,16 @@
     {
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 407,
+      "line": 447,
       "status": "open",
       "difficulty": "unknown",
       "tags": [],
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 27,
-      "real_attempts": 22,
-      "distinct_families": 3,
+      "attempts": 28,
+      "real_attempts": 23,
+      "distinct_families": 4,
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 4,
@@ -276,7 +276,8 @@
         "legacy": 2,
         "verification": 3,
         "brute": 21,
-        "decomposition": 1
+        "decomposition": 1,
+        "direct": 1
       },
       "sessions_touched": [
         468,
@@ -286,7 +287,8 @@
         649,
         672,
         709,
-        711
+        711,
+        791
       ],
       "unmet": [
         "probes 0/3",

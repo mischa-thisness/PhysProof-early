@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T20:56:29.085786+00:00",
+  "generated": "2026-08-05T21:22:29.718827+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -38,7 +38,7 @@
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 176,
+      "line": 177,
       "realism_risk": "high",
       "reasons": [
         "registered refused escape (shape constant-lambda, refused since s579) \u2014 RESTATE before proving; do not close as typed"
@@ -76,9 +76,18 @@
       "proof_preview": "by                                             refine \u27e8{ instructions := [.halt], numRegisters := 1 }, fun _ _ _ => ?_\u27e9   exact \u27e8\u27e80, fun _ ="
     },
     {
+      "name": "OS_massGap_existential_is_hypothesis_free",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1963,
+      "check": "stub-structure-witness",
+      "severity": "high",
+      "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
+      "proof_preview": "\u27e8trivialOSTheory, trivialOSTheory_hasMassGap h\u0394\u27e9"
+    },
+    {
       "name": "Wightman_to_OS",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1955,
+      "line": 1985,
       "check": "stub-structure-witness",
       "severity": "high",
       "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
@@ -133,7 +142,7 @@
   "registry_violations": [],
   "stats": {
     "files_scanned": 362,
-    "done_theorems_scanned": 5855,
+    "done_theorems_scanned": 5859,
     "open_sorries_checked": 7,
     "registry_entries": 4,
     "registry_missing": false,
@@ -145,7 +154,7 @@
       "trivialOSTheory": "OSTheory"
     },
     "mode_a_count": 5,
-    "mode_b_count": 8,
+    "mode_b_count": 9,
     "registry_violation_count": 0,
     "mode_b_critical": 0
   }

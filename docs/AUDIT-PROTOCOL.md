@@ -210,7 +210,7 @@ Prevents weakening type signatures to make a sorry disappear. Detection patterns
 | `synTaut` | Batteries | syntactic tautologies (`a = a`) | 3 |
 | `checkUnivs` | Batteries | bad `max u v` universe levels | 6 |
 
-The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (<!-- AUTO-STATE:nolint-entries -->16<!-- /AUTO-STATE:nolint-entries --> entries).
+The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (<!-- AUTO-STATE:nolint-entries -->24<!-- /AUTO-STATE:nolint-entries --> entries).
 
 **13 informational linters** (don't block build): unusedArguments (~156), docBlame (~75), simpNF/simpVarHead/simpComm, dupNamespace, defLemma, unusedHavesSuffices, structureInType, checkType/nonClassInstance, deprecatedNoSince/tacticDocs.
 

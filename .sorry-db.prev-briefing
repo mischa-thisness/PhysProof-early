@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T14:54:07.103514",
+  "generated": "2026-08-05T15:33:09.077886",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -220,7 +220,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 113] [success] (from journal)",
-      "line": 292,
+      "line": 294,
       "missing_typeclasses": [],
       "name": "theorem liealgebra_simple",
       "reference": "Knapp, Lie Groups Beyond an Introduction, Thm IV.8",
@@ -257,7 +257,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T21:22:31.699081",
       "last_attempt_notes": "",
-      "line": 347,
+      "line": 349,
       "missing_typeclasses": [],
       "name": "theorem killingForm_negative_definite",
       "reference": "Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.29",
@@ -336,7 +336,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 113] [success] (from journal)",
-      "line": 498,
+      "line": 500,
       "missing_typeclasses": [],
       "name": "theorem center_finite",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -357,7 +357,7 @@
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
       "status": "done",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 0,
       "description": "The classification theorem: every compact simple Lie group corresponds to a Dynkin diagram type.",
       "strategy": "Construct maximal torus, root system, match to Dynkin type",
@@ -371,9 +371,9 @@
         "principal_bundle",
         "ym_mass_gap"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-15T16:19:56.782784",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-08-05T15:12:33.908490",
+      "last_attempt_notes": "[partial] decomposition:measure-the-axiom-gap-instead-of-retiring-it: Did NOT attempt retirement (Knapp Ch. VI, ~300pp, multi-session charter build). Instead landed three pure-kernel theorems that MEASURE how far the axiom falls short of its name, on its own road: dynkinType_rank_dim_classifies, dynkinType_dimCollision_sound, dynkinType_rank6_dim78_triple. Statement finding en route: HasDynkinType docstring claimed root count separates all types except the B_n/C_n dual pair \u2014 FALSE at rank 6 where B6=so(13), C6=sp(12), E6 all have dim 78 / 72 roots (verified exhaustively to rank 40 before writing Lean). So the axiom, whose HasDynkinType body does not mention G at all (s647), is ALSO weaker than advertised as a statement about abstract types. assert_not_axiom pins the three results independent of the axiom itself. Named next brick: Cartan-matrix comparison, which separates B6/C6/E6; then tie the root system to G via a maximal torus.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -385,7 +385,19 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "stale",
-      "provenance": "axiomatized"
+      "provenance": "axiomatized",
+      "attempt_history": [
+        {
+          "session": 790,
+          "strategy": "decomposition:measure-the-axiom-gap-instead-of-retiring-it",
+          "result": "partial",
+          "reason": "Did NOT attempt retirement (Knapp Ch. VI, ~300pp, multi-session charter build). Instead landed three pure-kernel theorems that MEASURE how far the axiom falls short of its name, on its own road: dynkinType_rank_dim_classifies, dynkinType_dimCollision_sound, dynkinType_rank6_dim78_triple. Statement finding en route: HasDynkinType docstring claimed root count separates all types except the B_n/C_n dual pair \u2014 FALSE at rank 6 where B6=so(13), C6=sp(12), E6 all have dim 78 / 72 roots (verified exhaustively to rank 40 before writing Lean). So the axiom, whose HasDynkinType body does not mention G at all (s647), is ALSO weaker than advertised as a statement about abstract types. assert_not_axiom pins the three results independent of the axiom itself. Named next brick: Cartan-matrix comparison, which separates B6/C6/E6; then tie the root system to G via a maximal torus.",
+          "timestamp": "2026-08-05T15:12:33.908490"
+        }
+      ],
+      "last_attempt_session": 790,
+      "last_real_attempt_session": 790,
+      "calibration_source": "auto-calibrate (de-escalation)"
     },
     {
       "attempts": 0,
@@ -410,7 +422,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T16:57:11.590812",
       "last_attempt_notes": "encoding fix: replaced sorry Prop with root system count match (session 148)",
-      "line": 697,
+      "line": 799,
       "missing_typeclasses": [],
       "name": "def HasDynkinType",
       "reference": "Knapp, Lie Groups Beyond an Introduction, Ch. VI",
@@ -447,7 +459,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341194",
       "last_attempt_notes": "Recalibrated: easy \u2192 medium. Blocked by sorry-d lieDim definition",
-      "line": 790,
+      "line": 892,
       "missing_typeclasses": [],
       "name": "theorem lieDim_pos",
       "reference": "Knapp, Ch. IV",
@@ -494,7 +506,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 58] [success] (from journal)",
-      "line": 1080,
+      "line": 1182,
       "missing_typeclasses": [],
       "name": "theorem givensRotation_orthogonal",
       "reference": "",
@@ -541,7 +553,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 58] [success] (from journal)",
-      "line": 1123,
+      "line": 1225,
       "missing_typeclasses": [],
       "name": "theorem givensRotation_det",
       "reference": "Golub & Van Loan, Matrix Computations, \u00a75.1",
@@ -13329,7 +13341,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-08T19:40:54.334974",
       "last_attempt_notes": "",
-      "line": 47,
+      "line": 48,
       "missing_typeclasses": [],
       "name": "theorem hardware_preserves_gap_detection",
       "reference": "",
@@ -26669,9 +26681,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 23,
-      "last_attempt": "2026-07-11T15:46:01.549848",
-      "last_attempt_notes": "[partial] decomposition:spectral-laplace-first-brick: s711 fleet: brick 1 of the honest Wick rotation landed sorry-free in WickRotation.lean (+509 LOC): schwingerTwoPoint = spectral Laplace transform via the s635-s644 bounded functional calculus; FULL decay lemma schwingerTwoPoint_decay proved (E([Delta,inf)) fixes v => |S(tau)| <= exp(-Delta tau)||v||^2) with axiom-clean Bessel lemmas + nonvacuity under hasMassGap. #print-verified: only the documented weighted_stepFun_L2_convergence debt axiom at the limit level. Remaining on this road: S_n extension + osFromWightman witness with reflection positivity + discharge (multi-session, named in the section docstring).",
+      "attempts": 24,
+      "last_attempt": "2026-08-05T15:14:29.752012",
+      "last_attempt_notes": "[partial] direct:mechanize-the-degeneracy-instead-of-closing-it: GENUINE attempt, target NOT closed and deliberately so. Re-read the live statement: conclusion is the bare existential \u2203 os : OSTheory, os.hasMassGap Delta, and trivialOSTheory (zero kernel) satisfies hasMassGap at every Delta > 0, so the conclusion is a theorem of 0 < Delta alone and both _qft and _hqft are dead (the underscore prefixes already say so). Closing it = the vacuous close the 2026-06-11 audit reverted = fraud per the Physical Realism Principle. WHAT I DID INSTEAD, and it is new: the gameability had been PROSE in a comment since that audit, re-derived by reading in s655/s674/s709/s790. Landed OS_massGap_existential_is_hypothesis_free \u2014 the conclusion proved from 0 < Delta alone, kernel-checked, explicitly forbidden from discharging the named implication. Its second role is the valuable one: it is a TRIPWIRE. The gameability is a property of the current OSTheory/hasMassGap definitions, not a law; if either is strengthened so the zero-kernel theory no longer has a gap, this theorem STOPS COMPILING and that failure is the signal the target has become honestly attackable. Tested the file NOTE claim \"no honest statement refactor short of that construction removes the gameability\" \u2014 it holds for the target itself, but it does not follow that the gameability cannot be MECHANIZED, which is what was missing. Named referent unchanged: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. Build clean 8292 jobs.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26843,13 +26855,20 @@
           "result": "partial",
           "reason": "s711 fleet: brick 1 of the honest Wick rotation landed sorry-free in WickRotation.lean (+509 LOC): schwingerTwoPoint = spectral Laplace transform via the s635-s644 bounded functional calculus; FULL decay lemma schwingerTwoPoint_decay proved (E([Delta,inf)) fixes v => |S(tau)| <= exp(-Delta tau)||v||^2) with axiom-clean Bessel lemmas + nonvacuity under hasMassGap. #print-verified: only the documented weighted_stepFun_L2_convergence debt axiom at the limit level. Remaining on this road: S_n extension + osFromWightman witness with reflection positivity + discharge (multi-session, named in the section docstring).",
           "timestamp": "2026-07-11T15:46:01.549848"
+        },
+        {
+          "session": 790,
+          "strategy": "direct:mechanize-the-degeneracy-instead-of-closing-it",
+          "result": "partial",
+          "reason": "GENUINE attempt, target NOT closed and deliberately so. Re-read the live statement: conclusion is the bare existential \u2203 os : OSTheory, os.hasMassGap Delta, and trivialOSTheory (zero kernel) satisfies hasMassGap at every Delta > 0, so the conclusion is a theorem of 0 < Delta alone and both _qft and _hqft are dead (the underscore prefixes already say so). Closing it = the vacuous close the 2026-06-11 audit reverted = fraud per the Physical Realism Principle. WHAT I DID INSTEAD, and it is new: the gameability had been PROSE in a comment since that audit, re-derived by reading in s655/s674/s709/s790. Landed OS_massGap_existential_is_hypothesis_free \u2014 the conclusion proved from 0 < Delta alone, kernel-checked, explicitly forbidden from discharging the named implication. Its second role is the valuable one: it is a TRIPWIRE. The gameability is a property of the current OSTheory/hasMassGap definitions, not a law; if either is strengthened so the zero-kernel theory no longer has a gap, this theorem STOPS COMPILING and that failure is the signal the target has become honestly attackable. Tested the file NOTE claim \"no honest statement refactor short of that construction removes the gameability\" \u2014 it holds for the target itself, but it does not follow that the gameability cannot be MECHANIZED, which is what was missing. Named referent unchanged: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. Build clean 8292 jobs.",
+          "timestamp": "2026-08-05T15:14:29.752012"
         }
       ],
       "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1955,
+      "line": 1985,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -28026,7 +28045,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 176,
+      "line": 177,
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "kind": "theorem",
       "decl_name": "latticeGapSurvivesContinuumLimit_unconditional",
@@ -38458,7 +38477,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 184,
+      "line": 185,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -38505,7 +38524,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] QCD validation",
-      "line": 213,
+      "line": 214,
       "missing_typeclasses": [],
       "name": "theorem proton_mass_supports_gap",
       "reference": "",
@@ -44550,6 +44569,7 @@
       ],
       "desc": "Bridge between abstract BF computation and physical hardware execution.",
       "relevance": "Closes the loop in Wheeler's \"It from Bit\" \u2014 if the abstract BF gap detector",
+      "ref": "Wheeler 1990, Information, Physics, Quantum: The Search for Links; Landauer 1991, Information is Physical (Physics Today 44(5) 23)",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -46942,6 +46962,58 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "body": "# Bundle-Level Horizontal Lift\n\nStage 5 of the Layer-7 build. Two results of opposite sign: a genuine bundle-level\nlift theorem, and a proof that the ODE axiom pair it was meant to retire is jointly\nunsatisfiable \u2014 with the obstruction located in the axioms' own statement, not in\nany missing lemma.",
+      "id": "bundle_horizontal_lift",
+      "label": "Bundle-Level Horizontal Lift",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "cross_chart_lift",
+        "connection"
+      ],
+      "desc": "Stage 5 \u2014 the first statement in the repository that is genuinely a horizontal lift over a bundle, plus the proof that the two Connection.lean ODE axioms cannot be retired by it",
+      "relevance": "Supplies the Sol predicate Stage 4 left as a hypothesis, bridging the bundle layer's multiplicative Group G to the ODE layer's additive Banach E via G := Multiplicative E. exists_bundle_horizontalLift delivers a subdivision, a patch assignment, a windowwise family each solving the actual gauge equation, and a single p over gamma on [0,1].",
+      "diffRationale": "The headline deliverable is partly NEGATIVE and that is the point. ode_axiom_pair_unsatisfiable shows the two Connection.lean ODE axioms are jointly inconsistent, and existence_property_forces_zero plus horizontality_bundle_independent show why no bundle-side fix can work \u2014 horizontality is bundle-blind, so the obstruction is not a missing theorem but that the axioms quantify over an opaque object. Retirement is a level-2 decision reserved to the user. Still NOT the Kobayashi-Nomizu statement: horizontality remains per-chart, and neither continuity nor uniqueness of the assembled path is claimed.",
+      "ref": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and \u00a7II.3",
+      "url": "https://en.wikipedia.org/wiki/Parallel_transport",
+      "integrity": "90",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-05",
+      "links": [
+        {
+          "title": "Wikipedia: Parallel transport",
+          "url": "https://en.wikipedia.org/wiki/Parallel_transport",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Wikipedia: Connection on a principal bundle",
+          "url": "https://en.wikipedia.org/wiki/Connection_(principal_bundle)",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Mathlib: Picard-Lindel\u00f6f",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/PicardLindelof.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I",
+          "url": "https://doi.org/10.1002/9781118165584",
+          "type": "textbook"
+        },
+        {
+          "title": "Nakahara, Geometry, Topology and Physics \u00a710.3",
+          "url": "https://doi.org/10.1201/9781315275826",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "body": "# Connections on Principal Bundles\n\nAn Ehresmann connection on a principal G-bundle pi : P -> M is a G-equivariant\nsplitting of the short exact sequence of vector bundles:\n\n  0 -> VP -> TP -> pi*TM -> 0\n\nwhere VP = ker(dpi) is the vertical subbundle. Equivalently, it is a Lie-algebra-valued\n1-form omega in Omega^1(P; g) satisfying two axioms.\n\n## Connection to Yang-Mills\n\nA gauge connection IS the mathematical object of Yang-Mills theory. The Yang-Mills\ngauge potential A_mu is the local representative of a connection 1-form omega on a\nprincipal G-bundle. In local coordinates, A = A_mu dx^mu where each A_mu takes values\nin the Lie algebra g. The curvature F = dA + A wedge A is the Yang-Mills field strength.\nThe entire Yang-Mills action S[A] = int Tr(F wedge *F) is defined in terms of this\nconnection and its curvature. Parallel transport of the connection around a closed loop\ngives the Wilson loop, the fundamental gauge-invariant observable.\n\n## Main definitions\n\n* `ConnectionForm` -- the connection 1-form omega : TP -> g\n* `HorizontalDistribution` -- the horizontal subbundle ker(omega)\n* `HorizontalLift` -- lift of a vector field from M to P\n* `ConnectionForm.IsFlat` -- the connection has zero curvature\n* `HorizontalPath` -- a horizontal lift of a path (parallel transport)\n\n## Physics background\n\nIn Yang-Mills theory:\n- M is spacetime (Minkowski space R^{3,1} or Euclidean R^4)\n- G is the gauge group (SU(N) for QCD with N=3, SU(2) for weak force, U(1) for EM)\n- P is the principal G-bundle of gauge frames\n- omega is the Yang-Mills potential, written in local coordinates as A = A_mu dx^mu\n  where A_mu in g (Lie algebra valued)\n- The curvature F = dA + A wedge A is the field strength tensor (electromagnetic field for U(1))",
       "id": "connection",
@@ -47047,6 +47119,60 @@
           "title": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. II",
           "url": "https://doi.org/10.1002/9781118788561",
           "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+      "body": "# Cross-Chart Equivariant Patching\n\nStage 4 of the horizontal-lift construction: carry a chart-local solution across a\npatch boundary by transporting the coordinate first, then splicing. Sorry-free; the\nopen content is named in \"Honest scope\" in the module docstring above rather than\nleft implicit.",
+      "id": "cross_chart_lift",
+      "label": "Cross-Chart Equivariant Patching",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [
+        "bundle_horizontal_lift"
+      ],
+      "blockedBy": [
+        "local_triviality",
+        "horizontal_lift_picard"
+      ],
+      "desc": "Transport-then-splice assembly of chart-local horizontal lifts across patch boundaries, with seam agreement in the total space",
+      "relevance": "Stage 4 of the Layer-7 horizontal-lift build. Charts disagree about fibre coordinates by the gauge law A_j = g inv A_i g + g inv dg, so restarting a solve from the same number silently moves the point of P. The repair is coord_eq_coord_mul_transition as transport; what is single-valued is the point of P, not any one G-valued curve, so the assembled datum is a Cech-style family of per-window solutions plus seam transport.",
+      "diffRationale": "Hard rather than very-hard because the algebra is three chartPoint properties plus induction, but the honest scope is narrow: horizontality stays per-chart (chart-independent horizontality needs differentiable transitions, a NON-DELIVERABLE at this grade since s785), no continuity of the glued path is claimed, and per-window solvability is a hypothesis rather than a theorem.",
+      "ref": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and \u00a7I.5",
+      "url": "https://en.wikipedia.org/wiki/Parallel_transport",
+      "integrity": "90",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-05",
+      "links": [
+        {
+          "title": "Wikipedia: Parallel transport",
+          "url": "https://en.wikipedia.org/wiki/Parallel_transport",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Wikipedia: Fiber bundle construction theorem",
+          "url": "https://en.wikipedia.org/wiki/Fiber_bundle_construction_theorem",
+          "type": "wikipedia"
+        },
+        {
+          "title": "nLab: Cech cocycle",
+          "url": "https://ncatlab.org/nlab/show/Cech+cocycle",
+          "type": "nlab"
+        },
+        {
+          "title": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I",
+          "url": "https://doi.org/10.1002/9781118165584",
+          "type": "textbook"
+        },
+        {
+          "title": "Hartman, Ordinary Differential Equations \u00a7II.3 (continuation of solutions)",
+          "url": "https://doi.org/10.1137/1.9780898719222",
+          "type": "textbook"
         }
       ],
       "axiom_count": 0,
@@ -47187,6 +47313,7 @@
       ],
       "desc": "Configuration space A/G as quotient of connections by gauge transformations.",
       "relevance": "The physical configuration space of Yang-Mills theory is A/G \u2014 connections",
+      "ref": "Singer 1978, Some remarks on the Gribov ambiguity (Comm. Math. Phys. 60(1) 7-12); Kobayashi & Nomizu, Vol. I, Ch. II",
       "links": [
         {
           "title": "Mitter & Viallet 1981: On the bundle of connections and the gauge orbit manifold in Yang-Mills theory",
@@ -50311,6 +50438,7 @@
       ],
       "desc": "The lattice mass gap survives the continuum limit a \u2192 0.",
       "relevance": "The central technical challenge of the constructive QFT approach to Yang-Mills:",
+      "ref": "Wilson 1974, Confinement of Quarks (Phys. Rev. D 10, 2445); Osterwalder & Seiler 1978, Gauge field theories on a lattice (Ann. Phys. 110, 440)",
       "links": [
         {
           "title": "Mosaffa 2025: A Constructive Proof of Existence and Mass Gap for Pure SU(3) Yang-Mills in 4D",
@@ -53717,6 +53845,7 @@
       ],
       "desc": "Validates digital spacetime models against Holometer null result and Planck length data.",
       "relevance": "If spacetime is emergent from bits (Wheeler's \"It from Bit\"), it might exhibit",
+      "ref": "Chou et al. (Holometer) 2017, Interferometric Constraints on Quantum Geometrical Shear Noise (Phys. Rev. Lett. 117, 111102); CODATA 2022 Planck length",
       "links": [
         {
           "title": "Hogan 2009: Holographic Noise in Interferometers",
@@ -54472,6 +54601,7 @@
       ],
       "desc": "Validates GUT candidates against proton decay limits and the weak mixing angle.",
       "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton",
+      "ref": "Super-Kamiokande 2020, Search for proton decay via p -> e+ pi0 (Phys. Rev. D 102, 112011); PDG 2024, Electroweak Model review",
       "links": [
         {
           "title": "Super-Kamiokande 2014: Search for Proton Decay via p \u2192 \u03bdK+ using 260 kiloton\u00b7year data of Super-Kamiokande",
@@ -54695,6 +54825,7 @@
       ],
       "desc": "Validates the strong coupling constant and proton mass against theoretical predictions.",
       "relevance": "The proton mass is the physical manifestation of the Yang-Mills mass gap \u2014 99%",
+      "ref": "PDG 2024, Quantum Chromodynamics review (alpha_s(M_Z)); CODATA 2022 proton mass",
       "links": [
         {
           "title": "Navas et al. (Particle Data Group) 2024: Review of particle physics",

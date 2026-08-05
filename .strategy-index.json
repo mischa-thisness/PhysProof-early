@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:17:06.656688",
+  "generated": "2026-08-05T15:42:20.368796",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30703,6 +30703,39 @@
       "sorry_refs": [
         "assert_not_axiom"
       ]
+    },
+    {
+      "description": "**Checking whether the previous iteration's winning move transferred, instead of assuming",
+      "session": 791,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reading the structure, not just the theorem.** The finding is not in",
+      "session": 791,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Refusing the cheaper alternative I had already half-drafted.** \"Strengthen the statement",
+      "session": 791,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Naming the sequencing constraint in the source, not just the journal.** The docstring on",
+      "session": 791,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Logging the attempt as `direct:` rather than `verification:`.** This was a genuine",
+      "session": 791,
+      "heading": "What worked",
+      "sorry_refs": [
+        "direct:",
+        "verification:"
+      ]
     }
   ],
   "successful_strategies": [
@@ -34607,6 +34640,21 @@
       "type": "discovery",
       "context": "lean_nat_truncated_sub",
       "description": "the last 4 of 81 cases resisted every tactic: exceptional-vs-D_n, with hr : 6 = n and hd : 78 = n * (2 * n - 1). omega refused because TRUNCATED NAT SUBTRACTION makes the term nonlinear and it will not substitute into it. subst_vars FIRST, then omega on all-literal arithmetic, closes them instantly."
+    },
+    {
+      "type": "discovery",
+      "context": "concurrent_committer",
+      "description": "PREDICTION VERIFIED 9-FOR-9. Before cycling I snapshotted the foreign dirty .lean files and announced the sweep would happen. My close-out commit b38e77a2a absorbed exactly those nine files, no more and no fewer. This is the THIRD occurrence in four sessions and the first that was foreseen, snapshot"
+    },
+    {
+      "type": "strategy",
+      "context": "session_791",
+      "description": "session 791: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "method_transfer",
+      "description": "REUSABLE, and it is a NEGATIVE result about my own best move: the s790 degeneracy-certificate trick did NOT transfer here, and the difference is one I had to check rather than feel. For Wightman the certificate was strictly WEAKER than the target (stated with no WightmanTheory in scope), so it could"
     }
   ],
   "effectiveness": [
@@ -39865,10 +39913,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4204,
+    "journal_insights": 4209,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 18,
+    "activity_events": 21,
     "effectiveness_scored": 343
   },
   "by_module": {
