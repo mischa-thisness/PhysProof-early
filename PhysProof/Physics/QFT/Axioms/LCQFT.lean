@@ -403,7 +403,47 @@ theorem haagKastler_is_lcqft_on_minkowski :
     theorem* tying LCQFT to `HKTheory`.
 
     Companion to `haagKastler_is_lcqft_on_minkowski` above (session 468,
-    witness-depth lift per s247 template). -/
+    witness-depth lift per s247 template).
+
+    **s791 statement re-verification — the paragraph above describes a theorem
+    that cannot currently be written.** This sharpens the standing classification
+    (s606: "witness-shallow AND trivially inhabitable") with the reason the
+    `sorry` has survived 28 attempts, which is not difficulty.
+
+    Of the three properties the paragraph promises, count what the `Nonempty`
+    below actually carries:
+
+    * **(i) isotony — present as DATA only.** The middle factor is a *map*
+      `O₁ ⊆ O₂ → (subalg O₁ → subalg O₂)`. There is no law on it: no
+      functoriality, no compatibility with composition or identity, so an
+      arbitrary family of maps satisfies it.
+    * **(ii) Einstein causality / Haag–Kastler locality — ABSENT, and
+      UNSTATEABLE.** Locality is "spacelike-separated regions give commuting
+      subalgebras", and `GlobHypSpacetime` (above) carries exactly `carrier :
+      Type*`, `dim : ℕ`, and two opaque placeholder `Prop`s
+      (`IsGloballyHyperbolicP`, `HasCauchySurfaceP`). There is **no metric and no
+      causal relation**, so "spacelike separated" cannot be expressed at this
+      layer at all — the clause is not missing from the type, it has nowhere to
+      live.
+    * **(iii) Poincaré covariance — ABSENT for the same reason.** The Poincaré
+      action needs the isometry group of a metric this structure does not have.
+
+    So the type is `Nonempty` of a Sigma whose only Prop-valued content is
+    `O₁ ⊆ O₂`. It is inhabited by the empty assignment (`subalg := fun _ =>
+    PEmpty`, both maps by `PEmpty.elim`) for **every** `A` and `M_Mink`,
+    regardless of whether `A` satisfies Einstein causality — which is the whole
+    physics. That degenerate inhabitant escapes all four honest-count detectors,
+    and writing it would be fraud under the Physical Realism Principle, so the
+    `sorry` stands.
+
+    **Consequence for the road.** This target is not blocked on a proof; it is
+    blocked on a *statement*, and the statement is blocked on the metric layer.
+    The named referent is unchanged — `lcqft_to_hkTheory_recovery` in
+    `HaagKastler.lean` plus a Lorentzian-metric / causal-structure layer on
+    `GlobHypSpacetime` — but the ordering is now explicit: **the metric layer
+    comes first, because until it lands the honest theorem cannot be typed, let
+    alone proved.** Strengthening this statement in place is therefore not
+    available as a cheaper alternative. -/
 theorem haagKastler_is_lcqft_on_minkowski_unconditional
     (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :
     -- Honest recovery: there is a sub-algebra assignment witnessing the

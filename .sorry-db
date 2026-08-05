@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T15:17:05.390322",
+  "generated": "2026-08-05T15:33:09.077886",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -25275,9 +25275,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 28,
-      "last_attempt": "2026-07-12T16:35:18.024144",
-      "last_attempt_notes": "[partial] decomposition:causal-layer-design-banked: s711: wave-2 agent completed full investigation + design (CausalGlobHypSpacetime layer + Minkowski instance design) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
+      "attempts": 29,
+      "last_attempt": "2026-08-05T15:37:52.151484",
+      "last_attempt_notes": "[partial] direct:statement-reverify-at-source-typeability-of-the-three-promised-clauses: GENUINE attempt. Read the live statement and, crucially, the STRUCTURE it quantifies over. Finding sharpens s606 from \"witness-shallow AND trivially inhabitable\" to a typeability result. The docstring promises three properties; the Nonempty Sigma carries: (i) isotony as DATA ONLY \u2014 the middle factor is a map O1 subset O2 -> (subalg O1 -> subalg O2) with NO functoriality law, so an arbitrary family satisfies it; (ii) Einstein causality/HK locality ABSENT and UNSTATEABLE; (iii) Poincare covariance ABSENT for the same reason. Verified at source: structure GlobHypSpacetime carries exactly carrier : Type*, dim : N, and two OPAQUE placeholder Props (IsGloballyHyperbolicP, HasCauchySurfaceP). There is no metric and no causal relation, so \"spacelike separated\" cannot be expressed at this layer AT ALL \u2014 the locality clause is not missing from the type, it has nowhere to live. DELIBERATELY DID NOT write the degeneracy certificate that worked for Wightman_massGap_implies_OS_massGap in s790: there the certificate had a strictly weaker statement (no WightmanTheory in scope) so it could not discharge the target; HERE the degenerate inhabitant subalg := fun _ => PEmpty with both maps by PEmpty.elim has EXACTLY the targets statement, so writing it under any name IS closing the target = fraud per Physical Realism. The pattern does not transfer and I checked rather than assumed. CONSEQUENCE FOR THE ROAD, now explicit: this target is blocked on a STATEMENT, and the statement is blocked on the metric layer, so strengthening it in place is NOT available as a cheaper alternative \u2014 the Lorentzian-metric/causal-structure layer on GlobHypSpacetime must land FIRST, before the honest theorem can be typed let alone proved. Named referent unchanged (lcqft_to_hkTheory_recovery + metric layer, charter L7/9) but now ordered. Docstring corrected in place. Build clean 8279 jobs.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25484,9 +25484,18 @@
           "result": "partial",
           "reason": "s711: wave-2 agent completed full investigation + design (CausalGlobHypSpacetime layer + Minkowski instance design) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:18.024144"
+        },
+        {
+          "session": 791,
+          "strategy": "direct:statement-reverify-at-source-typeability-of-the-three-promised-clauses",
+          "result": "partial",
+          "reason": "GENUINE attempt. Read the live statement and, crucially, the STRUCTURE it quantifies over. Finding sharpens s606 from \"witness-shallow AND trivially inhabitable\" to a typeability result. The docstring promises three properties; the Nonempty Sigma carries: (i) isotony as DATA ONLY \u2014 the middle factor is a map O1 subset O2 -> (subalg O1 -> subalg O2) with NO functoriality law, so an arbitrary family satisfies it; (ii) Einstein causality/HK locality ABSENT and UNSTATEABLE; (iii) Poincare covariance ABSENT for the same reason. Verified at source: structure GlobHypSpacetime carries exactly carrier : Type*, dim : N, and two OPAQUE placeholder Props (IsGloballyHyperbolicP, HasCauchySurfaceP). There is no metric and no causal relation, so \"spacelike separated\" cannot be expressed at this layer AT ALL \u2014 the locality clause is not missing from the type, it has nowhere to live. DELIBERATELY DID NOT write the degeneracy certificate that worked for Wightman_massGap_implies_OS_massGap in s790: there the certificate had a strictly weaker statement (no WightmanTheory in scope) so it could not discharge the target; HERE the degenerate inhabitant subalg := fun _ => PEmpty with both maps by PEmpty.elim has EXACTLY the targets statement, so writing it under any name IS closing the target = fraud per Physical Realism. The pattern does not transfer and I checked rather than assumed. CONSEQUENCE FOR THE ROAD, now explicit: this target is blocked on a STATEMENT, and the statement is blocked on the metric layer, so strengthening it in place is NOT available as a cheaper alternative \u2014 the Lorentzian-metric/causal-structure layer on GlobHypSpacetime must land FIRST, before the honest theorem can be typed let alone proved. Named referent unchanged (lcqft_to_hkTheory_recovery + metric layer, charter L7/9) but now ordered. Docstring corrected in place. Build clean 8279 jobs.",
+          "timestamp": "2026-08-05T15:37:52.151484"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 791,
+      "last_real_attempt_session": 791
     },
     {
       "attempts": 0,
@@ -56287,8 +56296,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
