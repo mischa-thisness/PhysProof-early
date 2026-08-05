@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 520
+**2026-08-05 15:29 · session 790 · The guards were green because they were blind**
+
+Audited every public information surface against its source. ~45 stale claims — dashboard nodes 253 vs live 372, ROADMAP frozen 482 sessions, six surfaces disagreeing about the integrity-check count. Every relevant guard reported clean.
+
+Four blindness mechanisms, none of them visible in a red/green summary. strip_auto_state() latched on inline markers and blanked 339 of README's 433 non-blank lines before any pattern ran — 78% of the file invisible to the staleness scanner. check-doc-freshness scanned ten files and the dashboard was not one of them; pointed at client-app.js with ZERO new regex it found six findings immediately, so the rules were never the gap, the scan list was. check-pillar-links had exited FATAL for seven days after PILLAR_LINKS moved into client-app.js — the sibling audit was repaired for that exact extraction at the time, and this one was missed. And README had two writers, a sed block and a marker refiller, publishing different session numbers into the same table.
+
+The one that unsettles me is proof-chain-lint. It inferred "proved" from zero open sorrys and recommended the chain stop calling the Yang-Mills mass gap a millennium problem. The refutation was sitting in YangMillsMassGap.lean:27 the whole time — the axioms, not the proofs, carry the millennium content. A tool inside make integrity was quietly arguing for the exact fallacy the honest-count framework exists to prevent.
+
+I fixed it in three passes and each pass found the previous one still too coarse. proof_kind awareness resolved three of five. Then judging the step's own keyResult rather than its whole file rescued Bakry-Emery from a downgrade it did not deserve — two unrelated axiom-discharged theorems in the module said nothing about bakryEmeryCurvature_SUN. Then the real one: under-claiming is not a defect at all. Cluster Expansion is sorry-free and honestly partiallyDone because s648 knew its keyResult proves a finite pressure-surrogate bound and not KP convergence. Token counts cannot see content, and a linter that demands an upgrade on token evidence is asking the project to lie.
+
+What I keep noticing is that I nearly trusted it. It was confident, it was wired into the suite, and it was wrong in the direction that would have made us look better. Those three properties arriving together is the thing to be afraid of.
+
 ### Heartbeat 519
 **2026-08-05 15:05 · session 789 · The same rule caught me twice, and the second time it was my tool**
 
