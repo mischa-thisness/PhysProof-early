@@ -7,7 +7,7 @@ blocks: common_model_compiled, cmc_awareness_bridge
 blockedBy: common_model_graph, proof_pipeline
 witness_level: intended
 domain: cognitive-architecture
-desc: Newell's twelve-level time-scale ladder (Unified Theories of Cognition 1990, Fig. 3-3) as a decidable structure, and the derived throughput consequence of the Common Model's own assumptions. Genuine theorems: the ladder is strictly increasing and each of the four bands spans exactly three orders of magnitude, eleven in total from 100 microseconds to 10^7 seconds; the Common Model's ~50 ms cognitive cycle sits STRICTLY between Newell's neural-circuit level (10 ms) and deliberate-act level (100 ms), which is the quantitative content of Redd and Younger's claim that the deliberate act sits one to two levels above the neural circuit; a Newell deliberate act is 2 cognitive cycles and a unit task 200. Then, by reusing the in-house series-parallel capacity algebra from Foundations/ProofEconomy: assumptions A3 (parallelism across and within modules) and A4 (serial action selection at ~50 ms) TOGETHER entail a hard 20 Hz ceiling on deliberate acts, invariant under arbitrary module parallelism, with an explicit Amdahl bound on what module acceleration can buy.
+desc: Newell's twelve-level time-scale ladder (Unified Theories of Cognition 1990, Fig. 3-3) as a decidable structure, and the derived throughput consequence of the Common Model's own assumptions. Table arithmetic, disclosed as such at each declaration: the ladder is strictly increasing and each of the four bands spans exactly three orders of magnitude, eleven in total from 100 microseconds to 10^7 seconds — these read back the stipulated `exponent` table and serve as fences against editing it, not as findings about cognition. Genuine theorems: the Common Model's ~50 ms cognitive cycle sits STRICTLY between Newell's neural-circuit level (10 ms) and deliberate-act level (100 ms), which is the quantitative content of Redd and Younger's claim that the deliberate act sits one to two levels above the neural circuit; a Newell deliberate act is 2 cognitive cycles and a unit task 200. Then, by reusing the in-house series-parallel capacity algebra from Foundations/ProofEconomy: assumptions A3 (parallelism across and within modules) and A4 (serial action selection at ~50 ms) TOGETHER entail a hard 20 Hz ceiling on deliberate acts, invariant under arbitrary module parallelism, with an explicit Amdahl bound on what module acceleration can buy.
 relevance: The Common Model states its parallelism and its serial cognitive cycle as two separate assumptions and draws no consequence from their conjunction. The conjunction is a bottleneck, and a bottleneck has a theorem: adding modules, or making any module arbitrarily fast, cannot raise the rate of deliberate acts above the cycle rate. This is the same mathematics as the proof-economy pipeline — a serial stage downstream of a parallel supply — reused across domains, which is the point of having built it in-house.
 diffRationale: NewellLevel (12 constructors) with exponent and band functions; strict monotonicity and per-band span by decide over an explicit level list; the cycle-placement inequalities by norm_num on rationals; the throughput results by direct application of Net.saturation, Net.nonbottleneck_speedup_useless and Net.speedup_le_amdahl to a two-stage cmcNet. Cross-subtree import of Foundations/ProofEconomy/Pipeline is deliberate and documented. Zero sorrys, zero axioms.
 ref: Newell, Unified Theories of Cognition (Harvard UP, 1990), Fig. 3-3; Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 13-26 (2017), assumptions A3-A5; Redd & Younger, "A Mathematical and Physical Base for A Standard Model of the Mind", AAAI FS-17-05 431-436 (2017); Jackson, "Thoughts on bands of action", CMCB 1(3) 710-716 (2020); Amdahl (1967)
@@ -258,7 +258,14 @@ end NewellLevel
 
 /-- **The ladder is strictly increasing.** Consecutive levels differ by exactly
     one order of magnitude, so listing them in order is not an arbitrary choice
-    of presentation. -/
+    of presentation.
+
+    DEFINITIONAL (`decide`): the exponents are STIPULATED one screen above, so
+    what this checks is that the table was *transcribed* consistently with
+    Newell's one-decade-per-rung scheme — not that human action is organised
+    that way. The empirical claim belongs to Newell 1990 Fig. 3-3 and no kernel
+    can check it. Its value is as a fence: edit `exponent` and this stops
+    compiling. -/
 theorem newellLadder_strictMono :
     ∀ p ∈ NewellLevel.all.zip NewellLevel.all.tail,
       p.2.exponent = p.1.exponent + 1 := by decide
@@ -272,7 +279,25 @@ theorem newellBands_span_three :
     (NewellLevel.all.filter (fun l => l.band = NewellBand.social)).length = 3 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
-/-- **Eleven orders of magnitude from bottom to top.** -/
+/-- **Eleven orders of magnitude from bottom to top.**
+
+    DEFINITIONAL (`decide`): this is the subtraction `7 - (-4)`, over two
+    entries of the `exponent` table stipulated one screen above. It carries no
+    independent mathematical content — given `all_length` (twelve rungs) and
+    `newellLadder_strictMono` (step exactly one), a span of eleven is forced,
+    so this theorem is a corollary of two facts already stated here.
+
+    What it is FOR is the fence: change any endpoint of `exponent`, or add or
+    drop a rung, and this stops compiling. What no kernel can check, and what
+    the substance actually rests on, is whether the table faithfully
+    transcribes Newell's Fig. 3-3 — that is a citation claim, checkable only
+    against the book.
+
+    Contrast the genuinely load-bearing results later in this file
+    (`cyclePeriod_strictly_between`, the 20 Hz ceiling, the Amdahl bound):
+    those consume the in-house capacity algebra and the Common Model's own
+    assumptions, and would fail for reasons no re-typing of a table could
+    produce. -/
 theorem newellLadder_spans_eleven_decades :
     NewellLevel.months.exponent - NewellLevel.organelle.exponent = 11 := by decide
 

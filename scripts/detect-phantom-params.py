@@ -104,12 +104,23 @@ DISPOSITIONS = {
 BINDER = re.compile(r"\(([^():]+?)\s*:\s*((?:[^()]|\([^()]*\))*)\)")
 # Unicode-aware: \w covers Greek, fraktur, subscripts; add Lean's ' ! ?
 IDENT = re.compile(r"[\w'!?]+", re.UNICODE)
+# The parent-structure application in an `extends` clause, up to `where` or the
+# end of the header. Multiple parents are comma-separated and all are captured
+# by the single run to end-of-header.
+EXTENDS = re.compile(r"\bextends\b(.*)", re.DOTALL)
 
-sites = []
-scanned = 0
+def scan_source(text, relpath):
+    """Scan ONE Lean source. Returns (sites, structures_scanned).
 
-for path in sorted(ROOT.rglob("*.lean")):
-    lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
+    Extracted from the module-level loop in v5 (s790) so the three mechanical
+    rules — underscore, sibling-binder, extends — can be regression-tested.
+    Each was added after a live false positive, and nothing failed when the
+    earlier two were written, so a future refactor could silently drop one and
+    the detector would just start reporting phantom defects that are not.
+    """
+    sites = []
+    scanned = 0
+    lines = text.split("\n")
     depth = 0  # block-comment nesting
     for i, line in enumerate(lines):
         raw = line
@@ -172,22 +183,112 @@ for path in sorted(ROOT.rglob("*.lean")):
         # right-hand TYPE side of every `(… : …)` group in the header.)
         for bm in BINDER.finditer(params_src):
             used |= set(IDENT.findall(bm.group(2)))
+        # EXTENDS rule (v5, s790). Same shape as the sibling-binder rule above,
+        # and the third mechanical rule rather than an allowlist entry. A
+        # parameter consumed by the parent-structure application in an
+        # `extends` clause is structurally required — you cannot state the
+        # parent without it — even though it appears in no field of the CHILD's
+        # own `where` block. The module docstring listed "`extends` clauses
+        # approximated" as a declared limit and then never implemented any
+        # handling, so the clause sat inside `params_src` and was scanned only
+        # for binders, never for uses.
+        #
+        # The live false positive this closes: LocallyTrivialPrincipalBundle
+        # (`extends PrincipalBundle G P M`), whose G and P read as phantom
+        # while the parent's every field consumes them. It was the sole NEW
+        # site, so the gate was red on a defect that did not exist.
+        for em in EXTENDS.finditer(params_src):
+            used |= set(IDENT.findall(em.group(1)))
         # The underscore rule: `_x` is Lean's own marker for a binder that is
         # deliberately unused, so an underscore-prefixed phantom is not a
         # finding. Mechanical convention, applied everywhere, not an allowlist.
         phantom = [b for b in binders
                    if b not in used and not b.startswith("_")]
         if phantom:
-            sites.append((str(path.relative_to(ROOT.parent)), i + 1,
-                          m.group(1), phantom))
+            sites.append((relpath, i + 1, m.group(1), phantom))
+    return sites, scanned
+
+
+sites = []
+scanned = 0
+for path in sorted(ROOT.rglob("*.lean")):
+    _s, _n = scan_source(
+        path.read_text(encoding="utf-8", errors="replace"),
+        str(path.relative_to(ROOT.parent)))
+    sites.extend(_s)
+    scanned += _n
+
+
+# ── Self-test (v5, s790) ─────────────────────────────────────────────────
+# Each mechanical rule was added after a live false positive, and each time
+# NOTHING FAILED to say the previous rule was still needed. A refactor could
+# silently drop one and the detector would quietly start reporting phantom
+# defects that are not defects — which is how the gate went red on
+# LocallyTrivialPrincipalBundle. These fixtures are the tripwire: remove a
+# rule and the corresponding case flips to a finding.
+SELF_TEST_CASES = [
+    # (name, source, expected phantom binder names)
+    ("extends-consumes-params",
+     "structure Child (G : Type*) (P : Type*) (M : Type*) (i : Type*)\n"
+     "    extends Parent G P M where\n"
+     "  sel : i -> Set M\n",
+     []),  # G, P consumed by `extends`; M and i by the field
+    ("extends-rule-removed-would-flag",
+     "structure Child2 (G : Type*) (M : Type*)\n"
+     "    extends Parent G where\n"
+     "  sel : Set M\n",
+     []),  # G ONLY reachable through `extends` — the load-bearing case
+    ("sibling-binder-consumes",
+     # Faithful to ConnectionForm, the live case the v4 rule was written for:
+     # M appears ONLY inside the sibling binder PB's type, never in a field.
+     "structure Conn (G : Type*) (P : Type*) (M : Type*)\n"
+     "    (PB : PrincipalBundle G P M) where\n"
+     "  form : P -> G\n"
+     "  compat : PB.proj = PB.proj\n",
+     []),
+    ("underscore-marked-unused",
+     "structure Assoc (_PB : Type*) (_rho : Type*) (X : Type*) where\n"
+     "  car : X\n",
+     []),
+    ("genuine-phantom-still-caught",
+     "structure Quantity2 (d : Dim) where\n"
+     "  val : Real\n",
+     ["d"]),  # the POSITIVE control — a real phantom must still fire
+    ("docstring-mention-is-not-a-use",
+     "structure Doc (d : Dim) where\n"
+     "  /-- mentions d in prose only -/\n"
+     "  val : Real\n",
+     ["d"]),
+]
+
+
+def self_test() -> int:
+    failures = []
+    for name, src, expected in SELF_TEST_CASES:
+        found, _ = scan_source(src, "fixture.lean")
+        got = sorted(b for _f, _l, _n, ph in found for b in ph)
+        if got != sorted(expected):
+            failures.append(f"  {name}: expected {sorted(expected)}, got {got}")
+    if failures:
+        print("SELF-TEST FAILURES:")
+        print("\n".join(failures))
+        return 2
+    print(f"SELF-TEST: {len(SELF_TEST_CASES)} fixtures PASS")
+    return 0
+
 
 ap = argparse.ArgumentParser(description=__doc__,
                              formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--summary", action="store_true", help="one line, for suites")
+ap.add_argument("--self-test", action="store_true",
+                help="regression-test the three mechanical rules; modifies nothing")
 ap.add_argument("--json", action="store_true", help="machine-readable")
 ap.add_argument("--gate", action="store_true",
                 help="exit 1 if any NEW (undisposed) site exists")
 args = ap.parse_args()
+
+if args.self_test:
+    raise SystemExit(self_test())
 
 buckets = {"by-design": [], "gated": [], "NEW": []}
 for p, ln, nm, ph in sites:

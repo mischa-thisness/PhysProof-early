@@ -32,7 +32,7 @@ SHELL := /bin/bash
 # recipe-only target must join a .PHONY line.
 .PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth degenerate-witness degenerate-witness-gate name-claim-lint trust-factor
 # Wired 2026-07-29 resolving prop-2026-07-24-001 / prop-2026-07-29-003.
-.PHONY: phantom-params phantom-params-full phantom-params-gate allsets-lint allsets-lint-full
+.PHONY: phantom-params phantom-params-full phantom-params-gate phantom-params-self-test allsets-lint allsets-lint-full
 # Gate joined the suite 2026-07-29 after the 22-high disclosure queue cleared.
 .PHONY: construction-tautology-gate
 
@@ -418,8 +418,10 @@ test-bound-widening:
 # the first red test; honesty-self-test is defined under Honest-count.
 test: test-bound-widening honesty-self-test
 	@python3 scripts/check-glossary-coverage.py --self-test
+	@python3 scripts/check-doc-freshness.py --self-test
+	@python3 scripts/detect-phantom-params.py --self-test
 	@echo ""
-	@echo "Test umbrella green (3 gate harnesses: bound-widening, honesty self-test, glossary-coverage)."
+	@echo "Test umbrella green (5 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params)."
 
 vacuous:
 ifdef UPDATE
@@ -1154,6 +1156,11 @@ phantom-enforcement-gate:  ; @python3 scripts/detect-phantom-enforcement.py --ga
 phantom-params:            ; @python3 scripts/detect-phantom-params.py --summary
 phantom-params-full:       ; @python3 scripts/detect-phantom-params.py
 phantom-params-gate:       ; @python3 scripts/detect-phantom-params.py --gate --summary
+# s790: the gate's three mechanical rules (underscore / sibling-binder /
+# extends) each landed after a live false positive, and nothing ever failed to
+# say a rule was still needed. Regression-tests them, incl. a positive control
+# so a rule that swallows EVERYTHING also fails.
+phantom-params-self-test:  ; @python3 scripts/detect-phantom-params.py --self-test
 
 # All-sets quantification. Wired 2026-07-29 resolving prop-2026-07-24-001,
 # whose precondition ("--gate flip only after the 11 NEW findings are each
