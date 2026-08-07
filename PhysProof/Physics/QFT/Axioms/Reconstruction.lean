@@ -1881,14 +1881,15 @@ theorem OS_massGap_implies_Wightman_massGap_unconditional
   --   existential weakening (drop nontriviality) from the principled
   --   Mathlib-debt axiom
   --   `os_reconstruction_with_mass_gap_and_nontriviality_axiom`.
-  -- CLASSIFICATION (corrected 2026-06-11 audit): axiom-backed existential
-  --   weakening, NOT a `genuine` proof. The body's only content is one
-  --   invocation of the axiom followed by dropping a conjunct. The
-  --   syntactic detector (`detect-axiom-discharge.py`) happens not to fire
-  --   on the `obtain`-then-rebuild shape, but escaping a scanner is not a
-  --   classification — "the sorry scanner counts tokens; you carry the
-  --   honesty discipline beyond what scanners detect" (CLAUDE.md, Core
-  --   Principle 5). The axiom dependency is visible via `#print axioms`.
+  -- CLASSIFICATION (corrected 2026-06-11 audit; MECHANIZED s797): axiom-backed
+  --   existential weakening — `axiom_discharged`, NOT a `genuine` proof. The
+  --   body's only content is one invocation of the axiom followed by
+  --   dropping a conjunct. The 2026-06-11 correction observed that the
+  --   syntactic detector happens not to fire on the `obtain`-then-rebuild
+  --   shape but that escaping a scanner is not a classification (Core
+  --   Principle 5); as of s797 the shape IS detected —
+  --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild) — and the
+  --   .sorry-db record now matches this comment instead of contradicting it.
   -- REFERENCE: Osterwalder & Schrader (1973/1975); Glimm & Jaffe Ch. 7.
 
 /-- The Wightman mass gap implies the Euclidean mass gap (converse direction).

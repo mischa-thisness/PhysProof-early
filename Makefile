@@ -344,7 +344,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -873,6 +873,14 @@ doc-stale: ; @python3 scripts/check-doc-staleness.py
 # audit): it exited FATAL for 7 days once and nobody could notice. Fails
 # closed on a regex/structure break by design; that is the point.
 pillar-links: ; @python3 scripts/check-pillar-links.py
+
+# Conclusion-defeq-to-axiom semantic detector (s797, Bundle B): catches
+# axiom discharge that dodges the first-token pattern (obtain-rebuild /
+# axiom-chain / transitive laundering — the route the millennium closures
+# used and self-documented). Gate = red iff a HIGH finding's theorem is
+# still classified genuine in .sorry-db.
+conclusion-defeq:      ; @python3 scripts/detect-conclusion-defeq-axiom.py
+conclusion-defeq-gate: ; @python3 scripts/detect-conclusion-defeq-axiom.py --gate --summary
 
 # Unified dispatcher for the 6 push-* scripts. Session 311 (Tier 5 of
 # audit) added this so the distinct-purpose scripts have one discoverable

@@ -1504,11 +1504,17 @@ theorem lattice_to_wightman_unconditional {G : Type*}
   --   (trivially true for the trivial vacuum) + the principled
   --   Mathlib-debt axiom `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
   --   (see `Reconstruction.lean`).
-  -- CLASSIFICATION: `genuine` proof-kind — first tactic is `set`, not
-  --   `exact`/`apply`/`refine` of the axiom, so not flagged by
-  --   `detect-axiom-discharge.py`. The proof does genuine composition:
-  --   instantiates an OS theory, supplies a gap witness, constructs a
-  --   `Nonempty` instance, invokes the axiom, and repackages the output.
+  -- CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B): `axiom_discharged`.
+  --   Instantiating the trivial OS theory, supplying `Δ = 1`, and building
+  --   a `Nonempty` instance are the axiom's INPUTS; the terminal `exact`
+  --   repackages its output verbatim. The prior comment argued `genuine`
+  --   from the first tactic being `set`, "so not flagged by
+  --   detect-axiom-discharge.py" — escaping a syntactic scanner is not a
+  --   classification (Core Principle 5). Detected mechanically by
+  --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild). Contrast the
+  --   `_strong` companion below, whose third conjunct is discharged by a
+  --   genuine inner-product-positivity derivation and which the detector
+  --   correctly does NOT flag.
   -- PHYSICAL STATUS: the current `ymOSTheory` is a trivial-vacuum
   --   placeholder. Replacing it with the genuine YM Euclidean measure
   --   (the Clay Millennium Problem) would give the physically meaningful

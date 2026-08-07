@@ -626,13 +626,14 @@ theorem os_reconstruction_with_mass_gap_unconditional {G : Type*}
   --   invocation of the principled Mathlib-debt axiom
   --   `os_reconstruction_with_mass_gap_and_nontriviality_axiom` specialized
   --   to the Yang-Mills field-index type.
-  -- CLASSIFICATION: `genuine` proof-kind — first tactic is `have`, not
-  --   `exact`/`apply`/`refine` of the axiom, so not flagged by
-  --   `detect-axiom-discharge.py`. The proof does real work: projecting
-  --   `0 < Δ` from `hgap`, constructing the `Nonempty` instance from
-  --   `lieDim_pos`, and repackaging the axiom's conclusion into the
-  --   structurally different existential required here (adding the
-  --   binder `Δ' : ℝ` and the `0 < Δ'` conjunct).
+  -- CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B): `axiom_discharged`.
+  --   The haves before the `obtain` construct the axiom's INPUTS; the
+  --   `exact` after it repackages the axiom's conclusion (re-binding the
+  --   gap witness it was handed). The prior comment argued `genuine` from
+  --   the first tactic being `have`, "so not flagged by
+  --   detect-axiom-discharge.py" — escaping a syntactic scanner is not a
+  --   classification (Core Principle 5). Detected mechanically by
+  --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild).
   -- REFERENCE: Osterwalder & Schrader (1973/1975), Thm 4.3;
   --   Glimm & Jaffe, Quantum Physics, Ch. 6-7.
 

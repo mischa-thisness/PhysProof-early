@@ -459,10 +459,14 @@ theorem yang_mills_existence_and_mass_gap_unconditional
   --   `mathlibDebtItems`. When Balaban's UV stability + cluster expansion
   --   + Schwinger-Dyson + mass-gap-transfer are formalized, replace this
   --   axiom with a composed proof.
-  -- CLASSIFICATION: `genuine` proof-kind — first tactic is `obtain`, not
-  --   `exact`/`apply`/`refine` of the axiom. The proof does genuine
-  --   structural work: destructuring the axiom's 8-tuple output and
-  --   rebuilding the target existential tuple.
+  -- CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B): `axiom_discharged`.
+  --   The body destructures the axiom's 8-tuple and rebuilds the IDENTICAL
+  --   tuple — an eta-expanded axiom application. The prior comment argued
+  --   `genuine` from the first tactic being `obtain` rather than
+  --   `exact`/`apply`/`refine` of the axiom; escaping a syntactic scanner
+  --   is not a classification (Core Principle 5). Detected mechanically by
+  --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild) and folded
+  --   into the axiom_discharged bucket by classify-proof-kind.py.
 
 -- The Yang-Mills mass gap theorem statement
 #check @yang_mills_existence_and_mass_gap
@@ -610,13 +614,15 @@ theorem yang_mills_3d_mass_gap_unconditional
   --   `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
   --   (see `Reconstruction.lean`). This parallels the 4D-lattice
   --   closure `lattice_to_wightman_unconditional` in `MassGapFromLattice.lean`.
-  -- CLASSIFICATION: `genuine` proof-kind — first tactic is `set`, not
-  --   `exact`/`apply`/`refine` of the axiom. The proof does genuine
-  --   composition: instantiates an OS theory, supplies a gap witness,
-  --   constructs the `Nonempty` instance, and repackages the axiom's
-  --   output into the (structurally different) target existential
-  --   (adding the gap-witness binder `Δ : ℝ` and the positivity
-  --   conjunct `0 < Δ`).
+  -- CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B): `axiom_discharged`.
+  --   Everything before the `obtain` builds the AXIOM'S INPUTS (a trivial
+  --   OS theory, `0 < 1`, a `Nonempty` instance); everything after it
+  --   repackages the axiom's output with the literal witness `Δ = 1`.
+  --   Input-construction does not earn the conclusion — the conclusion's
+  --   entire warrant is the axiom's assertion. The prior comment argued
+  --   `genuine` from the first tactic being `set`; escaping a syntactic
+  --   scanner is not a classification. Detected mechanically by
+  --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild).
   -- PHYSICAL NOTE: The proof uses the *trivial* vacuum (Schwinger
   --   functions identically zero for n ≥ 1). The substantive content —
   --   that the *genuine* 3D Yang-Mills vacuum has exponential decay —

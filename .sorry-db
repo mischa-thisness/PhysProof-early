@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T17:20:59.288134",
+  "generated": "2026-08-06T20:48:47.644637",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -19446,7 +19446,7 @@
       "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -19935,7 +19935,7 @@
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "vacuous",
       "provenance": "present"
     },
     {
@@ -19982,7 +19982,7 @@
       "strategy": "The constant loop \u03b3(t) = \u03c0(p) has horizontal lift \u03b3\u0303(t) = p (constant),",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "vacuous",
       "provenance": "present"
     },
     {
@@ -24421,7 +24421,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -24504,7 +24504,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -26692,7 +26692,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -28080,7 +28080,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 177,
+      "line": 198,
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "kind": "theorem",
       "decl_name": "latticeGapSurvivesContinuumLimit_unconditional",
@@ -28291,9 +28291,7 @@
           "timestamp": "2026-08-05T17:25:06.556210"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 797,
-      "last_real_attempt_session": 797
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -35665,7 +35663,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -36224,7 +36222,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -37277,7 +37275,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -38325,7 +38323,7 @@
       ],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -38450,7 +38448,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "axiom_discharged",
       "provenance": "present"
     },
     {
@@ -42921,7 +42919,7 @@
       ],
       "witness_level": "intended",
       "domain": "cognitive-architecture",
-      "desc": "Newell's twelve-level time-scale ladder (Unified Theories of Cognition 1990, Fig. 3-3) as a decidable structure, and the derived throughput consequence of the Common Model's own assumptions. Genuine theorems: the ladder is strictly increasing and each of the four bands spans exactly three orders of magnitude, eleven in total from 100 microseconds to 10^7 seconds; the Common Model's ~50 ms cognitive cycle sits STRICTLY between Newell's neural-circuit level (10 ms) and deliberate-act level (100 ms), which is the quantitative content of Redd and Younger's claim that the deliberate act sits one to two levels above the neural circuit; a Newell deliberate act is 2 cognitive cycles and a unit task 200. Then, by reusing the in-house series-parallel capacity algebra from Foundations/ProofEconomy: assumptions A3 (parallelism across and within modules) and A4 (serial action selection at ~50 ms) TOGETHER entail a hard 20 Hz ceiling on deliberate acts, invariant under arbitrary module parallelism, with an explicit Amdahl bound on what module acceleration can buy.",
+      "desc": "Newell's twelve-level time-scale ladder (Unified Theories of Cognition 1990, Fig. 3-3) as a decidable structure, and the derived throughput consequence of the Common Model's own assumptions. Table arithmetic, disclosed as such at each declaration: the ladder is strictly increasing and each of the four bands spans exactly three orders of magnitude, eleven in total from 100 microseconds to 10^7 seconds \u2014 these read back the stipulated `exponent` table and serve as fences against editing it, not as findings about cognition. Genuine theorems: the Common Model's ~50 ms cognitive cycle sits STRICTLY between Newell's neural-circuit level (10 ms) and deliberate-act level (100 ms), which is the quantitative content of Redd and Younger's claim that the deliberate act sits one to two levels above the neural circuit; a Newell deliberate act is 2 cognitive cycles and a unit task 200. Then, by reusing the in-house series-parallel capacity algebra from Foundations/ProofEconomy: assumptions A3 (parallelism across and within modules) and A4 (serial action selection at ~50 ms) TOGETHER entail a hard 20 Hz ceiling on deliberate acts, invariant under arbitrary module parallelism, with an explicit Amdahl bound on what module acceleration can buy.",
       "relevance": "The Common Model states its parallelism and its serial cognitive cycle as two separate assumptions and draws no consequence from their conjunction. The conjunction is a bottleneck, and a bottleneck has a theorem: adding modules, or making any module arbitrarily fast, cannot raise the rate of deliberate acts above the cycle rate. This is the same mathematics as the proof-economy pipeline \u2014 a serial stage downstream of a parallel supply \u2014 reused across domains, which is the point of having built it in-house.",
       "diffRationale": "NewellLevel (12 constructors) with exponent and band functions; strict monotonicity and per-band span by decide over an explicit level list; the cycle-placement inequalities by norm_num on rationals; the throughput results by direct application of Net.saturation, Net.nonbottleneck_speedup_useless and Net.speedup_le_amdahl to a two-stage cmcNet. Cross-subtree import of Foundations/ProofEconomy/Pipeline is deliberate and documented. Zero sorrys, zero axioms.",
       "ref": "Newell, Unified Theories of Cognition (Harvard UP, 1990), Fig. 3-3; Laird, Lebiere & Rosenbloom, AI Magazine 38(4) 13-26 (2017), assumptions A3-A5; Redd & Younger, \"A Mathematical and Physical Base for A Standard Model of the Mind\", AAAI FS-17-05 431-436 (2017); Jackson, \"Thoughts on bands of action\", CMCB 1(3) 710-716 (2020); Amdahl (1967)",

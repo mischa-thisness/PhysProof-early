@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-05T23:16:55.190517+00:00",
+  "generated": "2026-08-07T19:26:36.132633+00:00",
   "counts": {
-    "genuine": 591,
+    "genuine": 580,
     "specified": 21,
-    "axiom_discharged": 72,
-    "vacuous": 1,
+    "axiom_discharged": 81,
+    "vacuous": 3,
     "stale": 134,
     "stuck": 0,
     "ready": 0,
@@ -13,8 +13,8 @@
     "other": 26
   },
   "total_declarations": 852,
-  "honest_genuine_count": 591,
-  "headline_done": 684,
+  "honest_genuine_count": 580,
+  "headline_done": 682,
   "stale_excluded": 134,
   "duplicate_entries_skipped": 0,
   "vacuous_detail": [
@@ -27,12 +27,27 @@
         "tautological",
         "tracked-tautology"
       ]
+    },
+    {
+      "name": "parallelTransport_const_loop",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
+    },
+    {
+      "name": "holonomyGroup_one_mem",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
     }
   ],
-  "vacuous_undisclosed": [],
+  "vacuous_undisclosed": [
+    "parallelTransport_const_loop",
+    "holonomyGroup_one_mem"
+  ],
   "silent_findings": {
     "specified": 0,
-    "axiom_discharged": 0,
+    "axiom_discharged": 1,
     "vacuous": 0,
     "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts"
   },

@@ -506,14 +506,17 @@ theorem berryKeatingOperatorExistenceProperty :
     4. Repackage the first five pieces into the strictly weaker
        five-binder existential.
 
-    This is structurally NOT naked axiom dispatch: the proof projects
-    via `obtain` from the property witness, performing a genuine
-    destructure-and-weaken on the property's existential structure.
-    The property's conclusion is strictly stronger (it includes the
-    universal critical-line reconstruction conjunct, which implies RH);
-    this proof drops that conjunct, performing a logical weakening.
-    The first tactic is `obtain`, not `exact`/`apply`/`refine` of the
-    axiom. -/
+    CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B):
+    `axiom_discharged` (transitively). The proof destructures
+    `berryKeatingOperatorExistenceProperty` — a theorem whose own body is
+    a naked application of `berry_keating_operator_existence_axiom` — and
+    rebuilds a weaker existential (dropping the critical-line conjunct).
+    The weakening is real logic but trivial; the conclusion's entire
+    warrant is the axiom's assertion. The prior paragraph here argued
+    "structurally NOT naked axiom dispatch" from the first tactic being
+    `obtain`; escaping a syntactic scanner is not a classification (Core
+    Principle 5). Detected by detect-conclusion-defeq-axiom.py
+    (mode obtain_rebuild_transitive). -/
 theorem berryKeatingConjecture_unconditional :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
       (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) := by

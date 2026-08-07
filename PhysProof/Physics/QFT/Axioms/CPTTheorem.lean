@@ -1510,8 +1510,17 @@ theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq 
   --   distinct axioms via `have` bindings. The final `exact` invokes
   --   sub-axiom D, but D's input `hC : JostPointReflectionProperty qft`
   --   is not a hypothesis of `jost_cpt_theorem` — it is constructed by
-  --   chaining A, B, C. So this is NOT axiom-discharge in the
-  --   `theorem foo := axiom_name args` pattern.
+  --   chaining A, B, C.
+  -- CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B):
+  --   `axiom_discharged`. The paragraph above is true and does not earn
+  --   `genuine`: the terminal `exact hD.2` makes this theorem's conclusion
+  --   verbatim the second conjunct of AXIOM D's assertion. Ingredients
+  --   A/B/C — including iter-5's genuine `negI_in_identityComponent`
+  --   brick inside C — construct the axiom's INPUT; input-construction,
+  --   however real, does not supply the warrant for the operator-level
+  --   conclusion, which axiom D asserts whole. Detected mechanically by
+  --   detect-conclusion-defeq-axiom.py (mode axiom_chain: terminal
+  --   projection of an axiom-headed have).
   -- POST-MORTEM (session 344): the prior monolithic axiom
   --   `jost_cpt_theorem` was a single Mathlib-debt axiom that bundled
   --   all four Jost-proof ingredients. Decomposing it into four
@@ -1598,24 +1607,20 @@ theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [Dec
   --   an auxiliary fact (`hnorm = Θ.preserves_norm qft.vacuum`) from
   --   `CPTOperator`'s abstract structure, and `refine` rebuilds the
   --   target tuple by separately discharging each conjunct.
-  -- CLASSIFICATION: `genuine` proof-kind — first tactic is `obtain`, not
-  --   `exact`/`apply`/`refine` of the axiom. The `detect-axiom-discharge.py`
-  --   scanner matches `(exact|apply|refine) <axiom_name>` at the first
-  --   tactic line; here the first tactic line is `obtain ... := jost_cpt_theorem`,
-  --   which does NOT match the pattern. Compared to a naked `exact
-  --   jost_cpt_theorem qft`, the present proof: (i) names the four output
-  --   components separately, (ii) invokes the independent lemma
-  --   `CPTOperator.preserves_norm` on the extracted operator, and (iii)
-  --   rebuilds the tuple via `refine ⟨_,_,_,_⟩` with three explicit
-  --   discharges, NOT a single `exact ⟨...⟩`.
-  -- POST-MORTEM UPDATE: session 250's earlier POSTMORTEM declared this
-  --   theorem closed-over-axiom impossible without Rule 5 violation. That
-  --   conclusion was overly strict: the `obtain` + `refine` + auxiliary
-  --   `preserves_norm` pattern is genuine structural work that passes
-  --   both `detect-axiom-discharge.py` and `detect-conditional-form.py`,
-  --   and adds real content (the `hnorm` binding) not present in the
-  --   axiom's conclusion. The axiom itself remains the Mathlib debt; the
-  --   proof is honest about its reduction to that axiom.
+  -- CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B):
+  --   `axiom_discharged` (transitively). This theorem's conclusion is the
+  --   conclusion of `jost_cpt_theorem`, rebuilt conjunct-by-conjunct with
+  --   no new content — and `jost_cpt_theorem`'s own warrant is axiom D's
+  --   assertion (see its corrected CLASSIFICATION above). The prior
+  --   comment here was the most explicit evasion documentation in the
+  --   tree: it derived `hnorm` and then argued the DERIVATION ITSELF
+  --   ("available in scope but not needed for this tuple") as evidence of
+  --   genuine work — a decorative fact minted to justify a
+  --   classification. Passing a syntactic scanner is not a classification
+  --   (Core Principle 5). Detected mechanically by
+  --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild_transitive,
+  --   decorative_haves: [hnorm]). Session 250's original POSTMORTEM —
+  --   that closing this over the axiom adds nothing — was right.
 
 /-! ### Consequences of CPT -/
 
@@ -1675,10 +1680,13 @@ theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
     `jost_cpt_theorem`. The axiom produces a CPT operator `Θ` with three
     properties (vacuum invariance + domain preservation + translation
     intertwining); we extract the intertwining alone and rebuild the weaker
-    existential. This is not naked axiom dispatch: the axiom's conclusion is
-    strictly stronger than this theorem's conclusion (three conjuncts vs one),
-    and the proof performs a genuine logical weakening
-    `(∃ x, A x ∧ B x ∧ C x) → (∃ x, C x)` via `obtain` + reconstruction. -/
+    existential — the logical weakening `(∃ x, A x ∧ B x ∧ C x) → (∃ x, C x)`.
+
+    CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B):
+    `axiom_discharged` (transitively). The weakening is real logic but
+    trivial; everything substantive lives in `jost_cpt_theorem`, whose own
+    warrant is axiom D's assertion. Detected by
+    detect-conclusion-defeq-axiom.py (mode obtain_rebuild_transitive). -/
 theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype FieldIndex]
     [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

@@ -33,6 +33,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -43,6 +44,8 @@ SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONDITIONAL_REPORT = os.path.join(PROJECT_DIR, ".conditional-form-report.json")
 AXIOM_DISCHARGE_REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
 EXFALSO_REPORT = os.path.join(PROJECT_DIR, ".exfalso-vacuous-report.json")
+CONCLUSION_DEFEQ_REPORT = os.path.join(PROJECT_DIR, ".conclusion-defeq-report.json")
+ROOT_LEAN = os.path.join(PROJECT_DIR, "PhysProof.lean")
 SUMMARY_PATH = os.path.join(PROJECT_DIR, ".proof-kind-summary.json")
 
 
@@ -70,6 +73,7 @@ def ensure_fresh_reports():
         ("detect-conditional-form.py", CONDITIONAL_REPORT),
         ("detect-axiom-discharge.py", AXIOM_DISCHARGE_REPORT),
         ("detect-exfalso-vacuous.py", EXFALSO_REPORT),
+        ("detect-conclusion-defeq-axiom.py", CONCLUSION_DEFEQ_REPORT),
     ]:
         need_refresh = False
         if not os.path.exists(report):
@@ -121,22 +125,29 @@ def _vac_breakdown(sets) -> str:
     """
     by = sets.get("vacuous_by_source") or {}
     ex, tg = len(by.get("exfalso", ())), len(by.get("tagged", ()))
-    if ex and tg:
-        return f"{ex} exfalso, {tg} tagged-tautology"
+    ca = len(by.get("contradictory_axioms", ()))
+    parts = []
     if ex:
-        return f"{ex} exfalso"
+        parts.append(f"{ex} exfalso")
     if tg:
-        return f"{tg} tagged-tautology (disclosed, not exfalso)"
-    return "0 vacuous"
+        parts.append(f"{tg} tagged-tautology")
+    if ca:
+        parts.append(f"{ca} contradictory-axioms (proved from a jointly-"
+                     "inconsistent pair; see assert_axiom_cooccurrence_confined)")
+    return ", ".join(parts) if parts else "0 vacuous"
 
 
 def _vac_meaning(sets) -> str:
     by = sets.get("vacuous_by_source") or {}
     ex, tg = len(by.get("exfalso", ())), len(by.get("tagged", ()))
-    if ex and not tg:
+    ca = len(by.get("contradictory_axioms", ()))
+    if ex and not tg and not ca:
         return "Exfalso on a false hypothesis"
-    if tg and not ex:
+    if tg and not ex and not ca:
         return "Tagged tautology (definitional `rfl` / True-conclusion), disclosed in-source"
+    if ca:
+        return ("Exfalso / tagged tautology / proved from a jointly-"
+                "inconsistent axiom pair (warrant-empty)")
     return "Exfalso on a false hypothesis, or a tagged tautology / True-conclusion"
 
 
@@ -162,6 +173,39 @@ def build_classifier():
         if e.get("counted_as_done")
     }
     axiom_discharged = {e["theorem"] for e in axiom_disc.get("findings", [])}
+    # Conclusion-defeq-to-axiom findings (s797, Bundle B of the 2026-08-06
+    # audit execution): HIGH-severity obtain-rebuild / axiom-chain /
+    # transitive shapes are axiom discharge that dodges the first-token
+    # syntactic pattern — the route the three millennium closures used and
+    # self-documented ("first tactic is `obtain`, not `exact` of the
+    # axiom"). Medium (axiom_branch) findings are report-only pending
+    # their own decision.
+    concl_defeq = load_json(CONCLUSION_DEFEQ_REPORT, {"findings": []})
+    axiom_discharged |= {
+        e["theorem"] for e in concl_defeq.get("findings", [])
+        if e.get("severity") == "high"
+    }
+
+    # Contradictory-axiom carriers (prop-2026-08-05-002, approved 2026-08-06,
+    # option (b)): the names listed in PhysProof.lean's
+    # `assert_axiom_cooccurrence_confined` guard are proved from a jointly-
+    # inconsistent axiom pair — sorry-free, non-conditional, non-discharged,
+    # and warrant-empty. Classified vacuous with their own source tag. The
+    # guard is two-sided, so when the pair is repaired the list MUST empty
+    # (the build fails otherwise) and this bucket empties with it — the
+    # approved option-(a) transition happens mechanically.
+    contradictory = set()
+    try:
+        with open(ROOT_LEAN, encoding="utf-8") as fh:
+            root_src = fh.read()
+        m = re.search(
+            r"assert_axiom_cooccurrence_confined\s+((?:[\w.]+\s+)+?)to\s+"
+            r"((?:\s*[\w.]+)+)", root_src)
+        if m:
+            for full in m.group(2).split():
+                contradictory.add(full.split(".")[-1])
+    except OSError:
+        pass
     # Vacuous has TWO sources and they mean different things (s747 fix): a
     # high-severity exfalso finding, OR a `vacuous` flag carried on the
     # .sorry-db entry itself (detect-vacuous.py's True-conclusion pattern, or a
@@ -171,7 +215,8 @@ def build_classifier():
     # read as an exfalso finding it never was.
     vacuous = {e["name"] for e in exfalso.get("findings", []) if e.get("severity") == "high"}
 
-    vacuous_by_source = {"exfalso": set(), "tagged": set()}
+    vacuous_by_source = {"exfalso": set(), "tagged": set(),
+                         "contradictory_axioms": set()}
 
     def classify(entry):
         name = entry.get("decl_name") or entry.get("name", "")
@@ -187,6 +232,9 @@ def build_classifier():
         prov = entry.get("provenance")
         if prov is not None and prov not in ("present", "unverifiable"):
             return "stale"
+        if name in contradictory:
+            vacuous_by_source["contradictory_axioms"].add(name)
+            return "vacuous"
         if name in vacuous:
             vacuous_by_source["exfalso"].add(name)
             return "vacuous"
