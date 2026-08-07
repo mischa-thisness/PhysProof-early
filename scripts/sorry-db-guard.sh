@@ -7,18 +7,30 @@
 # database is silently stale relative to the source. This guard catches
 # that case.
 #
+# ── 2026-08-06 rewrite (prop-2026-08-02-005 + prop-2026-08-03-001, approved) ──
+# The pre-rewrite guard had two defects, both landed on the permanent-
+# admission records:
+#   1. It ran sorry-scan.sh against the LIVE .sorry-db and left the rebuilt
+#      DB on disk. sorry-scan.sh does not write `proof_kind` (that is
+#      classify-proof-kind.py's job, run by `make end`), so the guard's own
+#      diagnosis erased proof_kind from all 26 permanent-by-design records
+#      plus the meta block (whose absence makes `make end` print a spurious
+#      VACUOUS REGRESSION against a -1 fallback).
+#   2. Its advice text ("git add .sorry-db && git commit --amend") invited
+#      committing exactly that erasure.
+# This version is DIAGNOSIS-ONLY: it snapshots .sorry-db, rebuilds, compares
+# a NORMALIZED view (proof_kind / meta / generated-timestamp stripped, so
+# classifier-owned fields and clock noise can never create or mask drift),
+# and ALWAYS restores the original working-tree DB before exiting.
+#
 # Behaviour:
 #   * No staged .lean files          → exit 0 silently (no-op).
 #   * Staged .lean + .sorry-db too   → exit 0 (assume the rebuild was done).
-#   * Staged .lean, .sorry-db NOT    → run sorry-scan.sh, diff result,
-#     staged                            warn if it would change. STRICT=1
-#                                       env var escalates warn → block.
+#   * Staged .lean, .sorry-db NOT    → rebuild on a snapshot, compare
+#     staged                            normalized, warn if it would change.
+#                                       STRICT=1 escalates warn → block.
 #
 # Bypass: git commit --no-verify (standard) or SKIP_SORRY_DB_GUARD=1.
-#
-# Wired into .git/hooks/pre-commit alongside the gitleaks and bound-
-# widening checks. Cheap enough (~1s when nothing changed) to run on
-# every commit.
 
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -57,8 +69,42 @@ if [ ! -x "$SCRIPT_DIR/sorry-scan.sh" ]; then
     exit 0
 fi
 
-# Snapshot current .sorry-db hash, run sorry-scan, compare.
-OLD_HASH=$(sha256sum .sorry-db 2>/dev/null | cut -d' ' -f1 || echo "absent")
+# Normalized hash: classifier-owned fields (proof_kind), the meta block,
+# and the generated timestamp are stripped before hashing, so only the
+# scanner-owned catalogue content participates in the drift comparison.
+normalized_hash() {
+    python3 - "$1" <<'PYEOF'
+import hashlib, json, sys
+try:
+    with open(sys.argv[1], encoding='utf-8') as f:
+        db = json.load(f)
+except Exception:
+    print("unparseable")
+    sys.exit(0)
+db.pop('generated', None)
+db.pop('meta', None)
+stats = db.get('stats')
+if isinstance(stats, dict):
+    stats.pop('meta', None)
+for s in db.get('sorrys', []) or []:
+    if isinstance(s, dict):
+        s.pop('proof_kind', None)
+print(hashlib.sha256(
+    json.dumps(db, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
+PYEOF
+}
+
+OLD_HASH=$( [ -f .sorry-db ] && normalized_hash .sorry-db || echo "absent" )
+
+# Snapshot so the guard can never mutate the working DB (diagnosis-only).
+SNAP=".sorry-db.guard-snapshot"
+[ -f .sorry-db ] && cp .sorry-db "$SNAP" 2>/dev/null || true
+restore_snapshot() {
+    if [ -f "$SNAP" ]; then
+        mv -f "$SNAP" .sorry-db 2>/dev/null || true
+    fi
+}
+trap restore_snapshot EXIT
 
 # Quiet sorry-scan: redirect stdout, keep stderr for genuine errors.
 if ! bash "$SCRIPT_DIR/sorry-scan.sh" >/dev/null 2>&1; then
@@ -67,15 +113,20 @@ if ! bash "$SCRIPT_DIR/sorry-scan.sh" >/dev/null 2>&1; then
     exit 0
 fi
 
-NEW_HASH=$(sha256sum .sorry-db 2>/dev/null | cut -d' ' -f1 || echo "absent")
+NEW_HASH=$( [ -f .sorry-db ] && normalized_hash .sorry-db || echo "absent" )
+
+# Restore the original DB now (trap also covers early exits above).
+restore_snapshot
+trap - EXIT
 
 if [ "$OLD_HASH" = "$NEW_HASH" ]; then
-    # Rebuild produced no change — the staged .lean changes don't affect
-    # the sorry catalogue (e.g., docstring edits, namespace-only changes).
+    # Rebuild produced no normalized change — the staged .lean changes don't
+    # affect the sorry catalogue (docstring edits, namespace-only changes,
+    # or classifier/timestamp-only churn).
     exit 0
 fi
 
-# Real drift: rebuild changed .sorry-db. Decide whether to warn or block.
+# Real drift: rebuild changed the scanner-owned catalogue content.
 LEAN_COUNT=$(echo "$STAGED_LEAN" | wc -l)
 STRICT="${STRICT:-0}"
 
@@ -93,17 +144,18 @@ cat >&2 <<EOF
   ║  sorry-db-guard: $SEVERITY                                  ║
   ╚══════════════════════════════════════════════════════════╝
 
-  Staged $LEAN_COUNT .lean file(s), but \`.sorry-db\` is NOT staged.
-  A fresh \`bash scripts/sorry-scan.sh\` changed the database
-  (sha256 $(echo "$OLD_HASH" | cut -c1-8) → $(echo "$NEW_HASH" | cut -c1-8)).
+  Staged $LEAN_COUNT .lean file(s), but \`.sorry-db\` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  $(echo "$OLD_HASH" | cut -c1-8) → $(echo "$NEW_HASH" | cut -c1-8)).
+  Your working-tree .sorry-db was NOT modified by this check.
 
-  The commit will go in with a stale \`.sorry-db\`. To fix:
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
       git add .sorry-db && git commit --amend --no-edit
 
-  Or, if the drift is intended (e.g., docstring-only changes that
-  happened to perturb the scanner output non-meaningfully):
-      git checkout .sorry-db   # discard the rebuild
-      git commit ...           # proceed with the original
+  Or, if the drift is intended noise, proceed as-is — \`make end\` runs
+  the full scan+classify pipeline at close-out.
 
   Bypass switches:
       SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check

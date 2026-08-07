@@ -1259,10 +1259,24 @@ if [ -n "$LATEST_JOURNAL" ]; then
     EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
 
     JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+    # Ghost-session gate (prop-2026-08-02-001, approved 2026-08-06): journal
+    # age is a CLOCK inference and misfires exactly when the system is
+    # recovering from a delayed close (s772 minted ghost s773 this way). The
+    # authoritative allocation record is .session-number: a stub for
+    # EXPECTED_SID is legitimate ONLY if that session number was actually
+    # allocated. Otherwise: loud warning, no mint.
+    AUTH_SID=$(cat .session-number 2>/dev/null | grep -E '^[0-9]+$' | head -1 || echo 0)
+    AUTH_SID=${AUTH_SID:-0}
     if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
-        echo "  ⚠ Auto-generating journal stub for session ${EXPECTED_SID}..."
-        bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
-        LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+        if [ "$AUTH_SID" -ge "$EXPECTED_SID" ] 2>/dev/null; then
+            echo "  ⚠ Auto-generating journal stub for session ${EXPECTED_SID} (allocated per .session-number=${AUTH_SID})..."
+            bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
+            LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+        else
+            echo "  ⚠ GHOST-SESSION GATE: journal gap inferred from mtime (age ${JOURNAL_AGE}s)"
+            echo "     but .session-number=${AUTH_SID} < expected ${EXPECTED_SID} — session ${EXPECTED_SID}"
+            echo "     never started; REFUSING to mint a ghost stub (prop-2026-08-02-001)."
+        fi
     fi
 fi
 
