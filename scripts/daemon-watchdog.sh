@@ -55,6 +55,15 @@ if [ -f .session-loop-state.json ] && [ -f .session-loop-yield ]; then
     fi
 fi
 
+# ── Driverless-session detection (prop-2026-08-02-002, 2026-08-07) ──────
+# Cognition-shaped sibling of the dormancy check above: session_start emitted
+# + briefing composed but never ingested → one-shot 'stuck' alert. Hosted here
+# rather than on the start-daemons roster (the proposal's placement) because
+# this watchdog already runs on the timer/Stop-hook cadence and hosts the
+# sibling dormancy check; a roster slot would add a long-lived process for
+# what is a periodic stateless scan. Non-fatal by contract.
+bash scripts/driverless-watchdog.sh 2>/dev/null || true
+
 # Inverter health (2026-08-06 audit): the healthy-exit used to test ONLY
 # sysmetrics, so a wedged inverter was invisible to the watchdog by
 # construction — exactly the live incident (heartbeat 514s stale on a 60s
