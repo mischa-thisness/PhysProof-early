@@ -234,12 +234,10 @@ EXPERIMENT: Lamb & Retherford, Fine Structure of the Hydrogen Atom by a Microwav
   cited_by: 1003
   "Lamb shift measurement confirming QED predictions -- motivating the axiomatic approach to QFT"
 
-PAPER: Wilson (1969)
-  url: https://en.wikipedia.org/wiki/Operator_product_expansion
-  doi: 10.5962/bhl.title.33044
-  arxiv: 1701.00255v2
-  abstract: We prove that the Real Johnson-Wilson theories ER(n) are homotopy associative and commutative ring spectra up to phantom maps. We further show that ER(n) represents an associatively and commutatively multiplicative cohomology theory on the categor...
-  open_access: https://arxiv.org/pdf/1701.00255v2
+PAPER: Wilson (1969), "Non-Lagrangian Models of Current Algebra", Phys. Rev. 179, 1499
+  url: https://doi.org/10.1103/PhysRev.179.1499
+  doi: 10.1103/PhysRev.179.1499
+  note: s797 scrub — enrichment had grafted a Biodiversity-Heritage-Library DOI and a Real-Johnson-Wilson-homotopy abstract onto the OPE citation
 
 PAPER: Jaffe & Witten
   url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf

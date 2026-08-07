@@ -108,12 +108,7 @@ PAPER: Standard analysis, see e.g. Rudin, Principles, Ch. 3
   doi: 10.1142/9781860949302
   cited_by: 12
 
-PAPER: Standard real analysis
-  url: https://doi.org/10.2307/44151865
-  doi: 10.2307/44151865
-  arxiv: 2010.14777v2
-  abstract: Traditional member-based two-step design approaches included in current structural codes for steel structures, as well as more recent system-based direct-design alternatives, require building rigorous structural reliability frameworks for the cali...
-  open_access: https://doi.org/10.1016/j.jcsr.2020.106378
+PAPER: Standard real analysis (folklore; no external citation — grafted fields removed s797)
 -/
 
 import PhysProof.Physics.QFT.Constructive.ClusterExpansion

@@ -172,9 +172,6 @@ PAPER: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
 PAPER: Artin, Algebra, Ch. 5
   url: https://doi.org/10.1007/978-3-0348-9124-0
   doi: 10.1007/978-3-0348-9124-0
-  arxiv: 0911.5129v3
-  abstract: We show that there are exactly three types of Hilbert series of Artin-Schelter regular algebras of dimension five with two generators. One of these cases (the most extreme) may not be realized by an enveloping algebra of a graded Lie algebra. This...
-  cited_by: 16
   open_access: https://arxiv.org/pdf/0911.5129v3
 
 PAPER: Hall, Lie Groups, Prop. 3.23
@@ -188,9 +185,6 @@ PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.o
 PAPER: Hall, Lie Groups, Cor. 3.47
   url: https://doi.org/10.1007/978-0-387-21554-9_1
   doi: 10.1007/978-0-387-21554-9_1
-  arxiv: 1303.0936v1
-  abstract: Assume that a finite almost simple group with simple socle isomorphic to an exceptional group of Lie type possesses a solvable Hall subgroup. Then there exist four conjugates of the subgroup such that their intersection is trivial.
-  open_access: https://arxiv.org/pdf/1303.0936v1
 -/
 
 /- NARRATIVE

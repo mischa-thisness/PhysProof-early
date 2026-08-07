@@ -110,9 +110,6 @@ TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2
 TEXTBOOK: Simon, The P(phi)_2 Euclidean (Quantum) Field Theory, Princeton 1974
   url: https://press.princeton.edu/books/paperback/9780691081441/the-pphi2-euclidean-quantum-field-theory
   doi: 10.1515/9781400868759
-  arxiv: 1411.4413v2
-  abstract: A joint measurement is presented of the branching fractions $B^0_s\toμ^+μ^-$ and $B^0\toμ^+μ^-$ in proton-proton collisions at the LHC by the CMS and LHCb experiments. The data samples were collected in 2011 at a centre-of-mass energy of 7 TeV, an...
-  cited_by: 11
   open_access: https://doi.org/10.1038/nature14474
   "First rigorous construction using reflection positivity in 2D scalar field theory"
 

@@ -111,9 +111,6 @@ PAPER: Bleecker, Gauge Theory and Variational Principles, Ch. 2
 
 PAPER: [Jackson §11.6](https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321)
   url: https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321
-  arxiv: 2307.10948v2
-  abstract: We report the measurement of the inclusive cross sections for $e^+e^-$$\rightarrow$nOCH (where nOCH denotes non-open charm hadrons) with improved precision at center-of-mass (c.m.) energies from 3.645 to 3.871 GeV. We observe three resonances: $\m...
-  open_access: https://doi.org/10.1103/PhysRevLett.132.191902
 -/
 
 /- NARRATIVE

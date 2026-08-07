@@ -121,9 +121,6 @@ PAPER: [Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](http
 PAPER: Wilson, Phys. Rev. D 10 (1974);
   url: https://doi.org/10.1103/physrevd.10.2445
   doi: 10.1103/physrevd.10.2445
-  arxiv: 2407.18001v2
-  abstract: A measurement of the time-dependent ratio of the $D^0\rightarrow K^+π^-$ to $\overline{D}^0\rightarrow K^+π^-$ decay rates is reported. The analysis uses a sample of proton-proton collisions corresponding to an integrated luminosity of 6 fb$^{-1}$...
-  cited_by: 3431
   open_access: https://doi.org/10.1103/PhysRevD.111.012001
 
 PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
@@ -156,14 +153,10 @@ PAPER: Reed & Simon, Vol. I, Thm VI.15
   doi: 10.1016/b978-0-12-585001-8.50004-0
   cited_by: 5
 
-PAPER: Seiler (1982), Theorem 2.1
-
-PAPER: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
-  url: https://doi.org/10.33196/9783704679406
-  doi: 10.33196/9783704679406
-  arxiv: 1811.00682v1
-  abstract: The observation of the non-Keplerian behavior of propeller structures in Saturn's outer A ring (Tiscareno et al. 2010, Seiler et al. 2017, Spahn et al. 2018) raises the question, how the propeller responds to the wandering of the central embedded ...
-  open_access: https://doi.org/10.3847/1538-4365/ab26b0
+PAPER: Seiler (1982), "Gauge Theories as a Problem of Constructive QFT and Statistical Mechanics", Springer LNP 159, Theorem 2.1; Reed & Simon IV, Thm XIII.43
+  url: https://doi.org/10.1007/3-540-11559-5
+  doi: 10.1007/3-540-11559-5
+  note: s797 scrub — enrichment had grafted a Saturn's-rings-propellers abstract and an Austrian-publisher DOI onto Seiler 1982 (the duplicate bare entry was merged)
 
 PAPER: [Balaban (1984-1989), 14 papers](https://scholar.google.com/scholar?q=Balaban%20%281984-1989%29%2C%2014%20papers)
   url: https://scholar.google.com/scholar?q=Balaban%20%281984-1989%29%2C%2014%20papers

@@ -67,9 +67,6 @@ breaks: Prime/factoring captures 'no proper normal subgroups' but drops the cont
 PAPER: Hall, Lie Groups, Cor. 3.47
   url: https://doi.org/10.1007/978-0-387-21554-9_1
   doi: 10.1007/978-0-387-21554-9_1
-  arxiv: 1303.0936v1
-  abstract: Assume that a finite almost simple group with simple socle isomorphic to an exceptional group of Lie type possesses a solvable Hall subgroup. Then there exist four conjugates of the subgroup such that their intersection is trivial.
-  open_access: https://arxiv.org/pdf/1303.0936v1
 
 PAPER: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
   url: https://doi.org/10.2307/1968858

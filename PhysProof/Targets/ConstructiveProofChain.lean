@@ -93,12 +93,9 @@ PAPER: Eriksson 2602.0117v2
   cited_by: 115
   "Master Map viXra paper — Section 7.6 cross-paper dependency table"
 
-PAPER: Wilson 1974
+PAPER: Wilson 1974, "Confinement of Quarks", Phys. Rev. D 10, 2445
   url: https://doi.org/10.1103/PhysRevD.10.2445
-  doi: 10.1007/978-1-349-02417-9
-  arxiv: 1412.1355v1
-  abstract: The study of active region tilt angles and their variations in different time scales plays an important role in revealing the subsurface dynamics of magnetic flux ropes and in understanding the dynamo mechanism. In order to reveal the exact charac...
-  cited_by: 121
+  doi: 10.1103/PhysRevD.10.2445
   open_access: https://doi.org/10.1093/mnras/stu2572
   "Confinement of quarks — foundational lattice gauge theory paper"
 

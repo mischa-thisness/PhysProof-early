@@ -970,7 +970,19 @@ archive:
 sorry-list: ; @python3 scripts/update-sorry.py --list
 sorry-ready: ; @python3 scripts/update-sorry.py --list-ready
 scan-references: ; @python3 scripts/scan-references.py
-research: ; @echo "Enriching references from scholarly APIs..." && python3 scripts/enrich-references.py
+# DISABLED by default (s797, 2026-08-06 audit): batch enrichment grafted
+# wrong papers onto 12 flagship files (solar tilt angles on Wilson 1974,
+# Saturn's rings on Seiler 1982, LHCb charm on Simon's P(phi)_2, an RSV
+# vaccine abstract, ...) — scrubbed s797. The s738 title-check guard blocks
+# the known false-match shapes, but re-enabling batch writes to Lean source
+# requires the explicit opt-in below.
+research:
+	@if [ "$${PHYSPROOF_ALLOW_ENRICHMENT:-0}" = "1" ]; then \
+	  echo "Enriching references from scholarly APIs..." && python3 scripts/enrich-references.py; \
+	else \
+	  echo "make research is DISABLED (s797 citation-graft scrub — 12 files had wrong abstracts)."; \
+	  echo "Re-enable one run with: PHYSPROOF_ALLOW_ENRICHMENT=1 make research"; \
+	fi
 research-stats: ; @python3 scripts/enrich-references.py --stats
 
 # Citation-graft audit (s738). The pre-s738 enricher could accept a scholarly

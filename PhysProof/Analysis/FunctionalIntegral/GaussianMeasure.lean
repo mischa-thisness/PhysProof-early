@@ -129,12 +129,7 @@ PAPER: [Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)
   cited_by: 6
   open_access: https://arxiv.org/pdf/1305.5990v1
 
-PAPER: Standard measurability argument
-  url: https://doi.org/10.31237/osf.io/s867j
-  doi: 10.31237/osf.io/s867j
-  arxiv: 2404.19754v1
-  abstract: We construct a succinct classical argument system for QMA, the quantum analogue of NP, from generic and standard cryptographic assumptions. Previously, building on the prior work of Mahadev (FOCS '18), Bartusek et al. (CRYPTO '22) also constructed...
-  open_access: https://arxiv.org/pdf/2404.19754v1
+PAPER: Standard measurability argument (measure-theory folklore; no external citation — grafted fields removed s797)
 
 PAPER: Bogachev, Gaussian Measures, Thm 2.4.1
   url: https://doi.org/10.1090/surv/062/03

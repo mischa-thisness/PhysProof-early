@@ -91,9 +91,7 @@ PAPER: Gibbings, Dimensional Analysis (2011)
 
 PAPER: Novak & Escardio 2023
   url: https://arxiv.org/abs/2509.13142
-  doi: 10.46584/lm.v31i1.990
-  abstract: Respiratory syncytial virus (RSV) causes substantial morbidity and mortality in older adults. In May 2023, two RSV vaccines were approved for prevention of RSV lower respiratory tract disease in adults aged ≥60 years. In June 2023, CDC recommended...
-  cited_by: 51
+  note: UNVERIFIED citation (s797 scrub) — the auto-enrichment had grafted an RSV-vaccine abstract and a bogus DOI here; grafts removed, entry itself still needs manual verification
   "Formalizing Dimensional Analysis in Lean. Presents a Lean 4 formalization of dimensional analysis using integer exponent vectors, similar to the approach used here."
 -/
 
