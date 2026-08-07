@@ -195,9 +195,13 @@ def scan_file(path: Path, state: dict) -> list[dict]:
         # Skip section headers (provenance usually lives here).
         if stripped.startswith("#"):
             continue
-        # Skip markdown table rows (provenance-heavy).
-        if stripped.startswith("|") and stripped.endswith("|"):
-            continue
+        # Markdown table rows ARE scanned (2026-08-06 audit): the blanket
+        # skip here made the entire README Project-status table invisible —
+        # the exact surface the s789 incident blamed, un-blanked by the
+        # strip_auto_state fix at :147 and then discarded again one screen
+        # later. Provenance-shaped table rows are still filtered by the
+        # PAST_TENSE_HINTS and "(session N)" skips below, which apply
+        # per-line regardless of table membership.
         # Skip past-tense / provenance phrases.
         if PAST_TENSE_HINTS.search(line):
             continue

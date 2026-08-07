@@ -108,6 +108,32 @@ log_stop_reason() {
     local detail="$*"
     local ts
     ts=$(date '+%Y-%m-%d %H:%M:%S')
+    # Storm dedup (2026-08-06 audit): a retry loop stuck on one gate once
+    # wrote 1,079 identical svg_overlap lines in two days (2026-05-23/24) —
+    # 96% of the log — which then skewed every later stop-reason statistic.
+    # An identical kind repeating within 10 minutes logs once with a
+    # counter marker instead of a new line each retry.
+    local last_line last_kind
+    last_line=$(tail -1 .session-loop-stops.log 2>/dev/null || echo "")
+    last_kind=$(printf '%s' "$last_line" | grep -oP 'stop_reason=\K[a-z_]+' || echo "")
+    if [ "$last_kind" = "$kind" ]; then
+        local last_ts last_epoch now_epoch
+        last_ts=$(printf '%s' "$last_line" | grep -oP '^\[\K[0-9-]+ [0-9:]+')
+        last_epoch=$(date -d "$last_ts" +%s 2>/dev/null || echo 0)
+        now_epoch=$(date +%s)
+        if [ $((now_epoch - last_epoch)) -lt 600 ]; then
+            # Same reason within 10 min: annotate the last line's repeat
+            # count rather than appending a duplicate.
+            if printf '%s' "$last_line" | grep -q ' (xrepeat '; then
+                local n
+                n=$(printf '%s' "$last_line" | grep -oP ' \(xrepeat \K[0-9]+')
+                sed -i "\$s/ (xrepeat ${n})\$/ (xrepeat $((n + 1)))/" .session-loop-stops.log 2>/dev/null || true
+            else
+                sed -i "\$s/\$/ (xrepeat 2)/" .session-loop-stops.log 2>/dev/null || true
+            fi
+            return 0
+        fi
+    fi
     echo "[$ts] stop_reason=$kind | $detail" >> .session-loop-stops.log 2>/dev/null || true
     bash scripts/emit.sh pipeline_step "loop_stop" "kind=$kind | $detail" 2>/dev/null || true
 }

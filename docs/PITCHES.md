@@ -31,14 +31,14 @@ would have written.
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> <!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
+> <!-- AUTO-STATE:axioms -->162 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
 > retired its four instance-specific axioms to stub-witness
 > theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across <!-- AUTO-STATE:session -->796<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->797<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -108,7 +108,7 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> <!-- AUTO-STATE:session -->796<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> <!-- AUTO-STATE:session -->797<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
 > library, a public dashboard, and seven published papers:
 > *The Participatory Proof* (AWARENESS), *The In-Verse
 > Elephant* (in reply to Curt Jaimungal), *Validation as Proof*
@@ -127,7 +127,7 @@ about it" framings.
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. <!-- AUTO-STATE:axioms -->163 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->162 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.

@@ -636,10 +636,12 @@ def main(argv: list[str]) -> int:
             "dashboard/src/lib/bundled-data.js",
         ]
     total = 0
+    scanned = 0
     for path in args:
         if not Path(path).exists():
             print(f"skip: {path} not found")
             continue
+        scanned += 1
         findings = lint_file(path)
         if findings:
             print(f"{path}:")
@@ -661,13 +663,24 @@ def main(argv: list[str]) -> int:
             total += len(findings)
         else:
             print(f"{path}: fresh")
+    # Denominator assertion ({scanned: N} pattern, 2026-08-06 audit): this
+    # guard used to print "All doc files pass" and exit 0 after scanning ZERO
+    # files when run from the wrong cwd — a green light with no denominator.
+    # A zero-file scan is a broken scan, never a pass.
+    print(f"\n{{scanned: {scanned}}} of {len(args)} listed doc files")
+    if scanned == 0:
+        print(
+            "FAIL: zero files scanned — wrong cwd or every listed path "
+            "missing; a scan with an empty denominator proves nothing"
+        )
+        return 2
     if total > 0:
         print(
             f"\n{total} numeric-drift finding(s) — review each "
             "and refresh against the live source (see session 296)"
         )
         return 1
-    print("\nAll doc files pass numeric-freshness check")
+    print("All doc files pass numeric-freshness check")
     return 0
 
 

@@ -344,7 +344,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -420,8 +420,9 @@ test: test-bound-widening honesty-self-test
 	@python3 scripts/check-glossary-coverage.py --self-test
 	@python3 scripts/check-doc-freshness.py --self-test
 	@python3 scripts/detect-phantom-params.py --self-test
+	@$(MAKE) rigor-selftest --no-print-directory
 	@echo ""
-	@echo "Test umbrella green (5 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params)."
+	@echo "Test umbrella green (6 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params, rigor-selftest)."
 
 vacuous:
 ifdef UPDATE
@@ -604,8 +605,11 @@ glossary-semantic:
 glossary-coverage:
 	@python3 scripts/check-glossary-coverage.py --gate
 
+# Drift findings (rc=1) stay advisory; a BROKEN scan (rc=2: zero files
+# scanned) fails the target — `|| true` used to make this entry unfailable
+# even when the guard was green-because-blind (2026-08-06 audit).
 doc-freshness:
-	@python3 scripts/check-doc-freshness.py || true
+	@python3 scripts/check-doc-freshness.py; rc=$$?; [ $$rc -ne 2 ] || exit $$rc
 
 validate-statements:
 	@python3 scripts/validate-statements.py
@@ -865,6 +869,11 @@ orphans: ; @python3 scripts/check-orphans.py $(if $(VERBOSE),--verbose,)
 doc-state: ; @python3 scripts/update-doc-state.py $(if $(DRY),--dry-run,)
 doc-stale: ; @python3 scripts/check-doc-staleness.py
 
+# Pillar-links UI guard — was wired to NOTHING for its whole life (2026-08-06
+# audit): it exited FATAL for 7 days once and nobody could notice. Fails
+# closed on a regex/structure break by design; that is the point.
+pillar-links: ; @python3 scripts/check-pillar-links.py
+
 # Unified dispatcher for the 6 push-* scripts. Session 311 (Tier 5 of
 # audit) added this so the distinct-purpose scripts have one discoverable
 # front door. Existing callers keep invoking the underlying scripts
@@ -1035,9 +1044,12 @@ honesty:
 	@python3 scripts/classify-proof-kind.py --markdown
 	@echo ""
 	@echo "── Honesty machinery self-test ────────────────────────────"
+	@# The || echo used to swallow a red self-test into exit 0, and the
+	@# success line claimed "5 detectors" while the harness runs 10+1
+	@# (2026-08-06 audit). A red self-test now fails this target.
 	@python3 scripts/test-honesty-detectors.py --quiet \
-	  && echo "  All 5 detectors pass against tests/honesty-fraud-corpus/" \
-	  || echo "  FAIL: see .honesty-self-test.json"
+	  && echo "  All detectors pass against tests/honesty-fraud-corpus/ (see .honesty-self-test.json for the roster)" \
+	  || { echo "  FAIL: see .honesty-self-test.json"; exit 1; }
 	@echo ""
 	@bash scripts/emit-honesty-events.sh 2>/dev/null || true
 
@@ -1206,3 +1218,15 @@ rigor-gate:
 	@python3 scripts/detect-unfalsifiable-prediction.py --gate --summary
 	@python3 scripts/detect-kernel-trust-extension.py --gate --summary
 	@python3 scripts/detect-phantom-enforcement.py --gate --summary
+
+# Advisory form for INTEGRITY_CHECKS (prop-2026-08-04-002, approved): the
+# rigor gates must be RUN by the lifecycle — "measured only when a human
+# types the target" is how s787 found 88 undisclosed native_decide sites —
+# but the dimensional gate carries 16 pre-existing high findings, so strict
+# wiring would go red on day one. Advisory = every finding printed at every
+# `make integrity`, exit always 0. Promote to strict by moving `rigor-gate`
+# itself into INTEGRITY_CHECKS once the high queue is cleared.
+# (kernel-trust-gate is wired STRICT — its queue was cleared in the s787
+# disclosure arc and it has been green since; a regression should fail.)
+rigor-gate-advisory:
+	@$(MAKE) rigor-gate --no-print-directory || echo "  (rigor-gate ADVISORY: findings above do not fail integrity yet — clear the high queue, then wire strict)"
