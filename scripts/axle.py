@@ -92,9 +92,11 @@ def axle_emit(verb: str, decl: str, etype: str, message: str, depth: int = 3) ->
     """Best-effort: surface an AXLE result on the live proof-activity feed via emit.sh.
 
     The target is namespaced `axle:<verb>/<decl>` so AXLE work is FEED-VISIBLE but
-    COMPLIANCE-NEUTRAL: emission-compliance.py and _cognitive_silence.py exclude the
-    `axle:` prefix from Claude's MANUAL-cognition count (AXLE is machine activity, not
-    Claude's reasoning). Off via PHYSPROOF_AXLE_EMIT=0. Never raises.
+    COMPLIANCE-NEUTRAL: emission-compliance.py excludes the `axle:` prefix from
+    Claude's MANUAL-cognition count (AXLE is machine activity, not Claude's
+    reasoning). Off via PHYSPROOF_AXLE_EMIT=0. Never raises.
+    (The 2026-08-06 audit found this docstring also citing _cognitive_silence.py
+    as a live consumer — that script had no callers and was archived s797.)
     """
     if os.environ.get("PHYSPROOF_AXLE_EMIT", "1") == "0" or not EMIT_SH.exists():
         return

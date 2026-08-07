@@ -344,7 +344,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate cooccurrence-guard
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -881,6 +881,12 @@ pillar-links: ; @python3 scripts/check-pillar-links.py
 # still classified genuine in .sorry-db.
 conclusion-defeq:      ; @python3 scripts/detect-conclusion-defeq-axiom.py
 conclusion-defeq-gate: ; @python3 scripts/detect-conclusion-defeq-axiom.py --gate --summary
+
+# Axiom-cooccurrence confinement (s797, Bundle C): standalone re-execution of
+# the ODE-pair guard via collectAxioms over the whole environment (~11s from
+# warm .oleans). Two-sided by design — see scripts/lean/CooccurrenceGuard.lean.
+cooccurrence-guard:
+	@lake env lean scripts/lean/CooccurrenceGuard.lean && echo "  cooccurrence-guard: ODE-pair carriers confined (2 listed, 2 found)"
 
 # Unified dispatcher for the 6 push-* scripts. Session 311 (Tier 5 of
 # audit) added this so the distinct-purpose scripts have one discoverable

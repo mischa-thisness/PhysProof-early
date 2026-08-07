@@ -91,6 +91,10 @@ tests/node_modules/
 # never by any script; 31 were git-tracked before the 2026-08-06 audit
 # (untracked in s797). No script reads them back.
 .loop-resume-*.log
+# Raw full-build / deploy console logs (~15 MB each): six were git-tracked
+# (~90 MB committed) with zero consumers — untracked s797, files stay on disk.
+.build-*.log
+.deploy-*.log
 # Per-session foreign-lean snapshot (prop-2026-08-05-003) — transient
 .session-lean-snapshot
 .session-loop.lock
