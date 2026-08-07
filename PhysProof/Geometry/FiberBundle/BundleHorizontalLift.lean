@@ -457,13 +457,20 @@ group hypothesis on either axiom cannot help** — the biting degeneracy is on t
 and it is reachable from any total space whatever.
 
 **Therefore option (1) is not merely insufficient, it is the wrong shape of fix**, and the
-`[Nontrivial G]` hypothesis currently on the existence axiom buys nothing while excluding
-trivial-structure-group bundles for which the classical theorem is true. Whether to revert
-it is a decision, not a cleanup; filed rather than taken.
+`[Nontrivial G]` hypothesis bought nothing while excluding trivial-structure-group
+bundles for which the classical theorem is true. The revert decision was filed as
+`prop-2026-08-04-007` and **approved 2026-08-06**: session 797 removed `[Nontrivial G]`
+from `horizontalLift_ode_existence` and its nine s787 consumers, restoring the pre-patch
+signatures. The pair is inconsistent either way — the revert trades a useless hypothesis
+for honest generality, and the original `PUnit` derivation is again expressible from the
+global axioms, which is what `assert_axiom_cooccurrence_confined` (`PhysProof.lean`)
+continues to pin to exactly two carriers.
 
 The only route that removes the cause is option (2), the `mfderivWithin` restatement:
 the defect exists because horizontality is a claim about `Classical.choose` instead of
-about a derivative, which is exactly what makes it blind to the bundle.
+about a derivative, which is exactly what makes it blind to the bundle. That road is now
+open: its first brick, the chart-local derivative-based horizontality interface, is
+`HorizontalVelocity.lean` (s797); consumers migrate in a later session.
 
 ---
 

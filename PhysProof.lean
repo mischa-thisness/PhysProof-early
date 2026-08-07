@@ -110,6 +110,7 @@ import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.BundleHorizontalLift
+import PhysProof.Geometry.FiberBundle.HorizontalVelocity
 import PhysProof.Geometry.FiberBundle.ConnectionKernelAudit
 import PhysProof.Geometry.FiberBundle.Curvature
 import PhysProof.Geometry.FiberBundle.KillingForm
@@ -465,8 +466,10 @@ import PhysProof.Interactive.Explore
 -- JOINTLY INCONSISTENT in session 787 (see BundleHorizontalLift.lean § S5e).
 -- The [Nontrivial G] containment attempted there FAILED under adversarial
 -- re-attack, and the general obstruction is landed as two pure-kernel theorems:
--- horizontality is bundle-blind, so no bundle-side hypothesis can work. The
--- repair is a decision on nine signatures — prop-2026-08-04-007, open.
+-- horizontality is bundle-blind, so no bundle-side hypothesis can work.
+-- prop-2026-08-04-007 was approved 2026-08-06: the containment was REVERTED
+-- (s797) and the mfderivWithin restatement is chartered — first brick in
+-- Geometry/FiberBundle/HorizontalVelocity.lean; consumers migrate later.
 --
 -- Until it lands, `False` is derivable from the pair, so any declaration whose
 -- axiom closure reaches BOTH proves nothing. Exactly two do. Session 787's own

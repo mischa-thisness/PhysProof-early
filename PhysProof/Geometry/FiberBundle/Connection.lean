@@ -1154,7 +1154,7 @@ def HorizontalLiftOdeExistenceProperty
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 -/
 axiom horizontalLift_ode_existence
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1550,7 +1550,7 @@ theorem HorizontalLiftOdeUniquenessProperty.existsUnique_lift
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 -/
 theorem horizontalLift_exists
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1643,7 +1643,7 @@ theorem horizontalLift_unique
     it at t = 1. The axiom `horizontalLift_ode_existence` is the single point where
     ODE existence theory (Picard-Lindelof) is assumed. -/
 noncomputable def parallelTransport
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1653,7 +1653,7 @@ noncomputable def parallelTransport
 
 /-- The parallel-transported point lies in the fiber over γ(1). -/
 theorem parallelTransport_fiber
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1666,7 +1666,7 @@ theorem parallelTransport_fiber
     starting point. This is because parallelTransport lands in the fiber over γ(1),
     and for a loop γ(0) = γ(1). -/
 theorem parallelTransport_same_fiber
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1696,7 +1696,7 @@ theorem parallelTransport_same_fiber
     2. Since p and p' are in the same fiber, ∃! g, g • p = p'
     3. We return that unique g -/
 noncomputable def holonomy
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1708,7 +1708,7 @@ noncomputable def holonomy
 
 /-- The holonomy element satisfies g • p = parallelTransport(ω, γ, p). -/
 theorem holonomy_spec
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
@@ -1724,7 +1724,7 @@ theorem holonomy_spec
     around closed loops based at π(p). The holonomy group is a subgroup
     of G; its Lie algebra equals the curvature Lie algebra (Ambrose-Singer). -/
 def holonomyGroup
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) : Set G :=
@@ -1747,8 +1747,10 @@ def holonomyGroup
 
     The *statement* is true mathematics (Kobayashi–Nomizu II.3.2). What it lacks is a
     proof, and it will keep lacking one until the axiom pair is repaired
-    (`prop-2026-08-04-007`, open — the `[Nontrivial G]` containment FAILED, and the
-    `mfderivWithin` restatement is the only route that removes the cause). Recorded rather
+    (`prop-2026-08-04-007`, approved 2026-08-06: the failed `[Nontrivial G]` containment
+    was REVERTED in s797, and the `mfderivWithin` restatement — the only route that
+    removes the cause — is chartered; its first brick is the derivative-based
+    horizontality interface in `HorizontalVelocity.lean`). Recorded rather
     than deleted, and pinned by `assert_axiom_cooccurrence_confined` in `PhysProof.lean`
     so the set of such theorems cannot grow silently.
 
@@ -1762,7 +1764,7 @@ def holonomyGroup
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 theorem parallelTransport_const_loop
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) :
@@ -1808,7 +1810,7 @@ theorem parallelTransport_const_loop
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 theorem holonomyGroup_one_mem
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G]
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) :
