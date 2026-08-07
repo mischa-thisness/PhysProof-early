@@ -438,6 +438,14 @@ probability of an outcome is determined by how many short PROGRAMS
 field of `ComputableMeasure` gives μ(x) ≤ 2^k · M(x), hence
 M(x) ≥ 2^{-k} · μ(x) = c · μ(x).
 
+**Honesty note (audit 2026-08-06):** read "Proof" above literally — this
+theorem is definitional repackaging, not the Li–Vitányi Thm 4.3.3 content.
+`ComputableMeasure` carries no computability: `descriptionLength` is a bare
+ℕ tied to no program, and `dominated_by_prior` IS this conclusion multiplied
+through by `2^k`, so the body below is algebra (divide by `2^k`). The hard
+direction — lower semicomputability ⇒ dominance — is unformalized (see the
+structure docstring). Theorem 12 in BornRuleFromBits inherits this status.
+
 Reference: Li & Vitanyi (2019), Theorem 4.3.3. -/
 theorem solomonoff_dominance :
     ∀ (U : PrefixFreeInterpreter) (μ : ComputableMeasure U),

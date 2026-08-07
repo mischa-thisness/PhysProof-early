@@ -1248,7 +1248,16 @@ A lattice Hamiltonian either:
 1. Has a spectral gap (-> exponential correlation decay, "gapped phase")
 2. Is gapless (-> at least power-law correlation decay, "critical" or "gapless phase")
 
-There is no middle ground. This is a phase classification theorem. -/
+There is no middle ground. This is a phase classification theorem.
+
+**Honesty note (2026-08-07 audit).** The proof is a single `by_cases` on
+`∃ Δ, HasMassGap …` — classical excluded middle with the negation pushed
+through the quantifier (the `0 < Δ` hypothesis is discarded unused). It
+holds verbatim for ANY predicate in place of `HasMassGap`; no spectral
+structure is consumed. The decay physics advertised above lives in
+`spectral_gap_implies_exponential_decay` /
+`exponential_decay_implies_spectral_gap`, not here: this statement records
+only that the two phases are formally exhaustive. -/
 theorem spectral_gap_dichotomy
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)

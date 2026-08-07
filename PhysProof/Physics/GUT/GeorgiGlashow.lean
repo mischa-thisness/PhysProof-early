@@ -628,9 +628,16 @@ SUSY SU(5) and SO(10) models have longer proton lifetimes.
 
     This is a dimension-6 operator suppressed by M_X² ∼ M_GUT².
 
-    Reference: Georgi & Glashow (1974); Nath & Perez, Phys. Rep. 441 (2007) -/
-theorem proton_decay_dimension6_operator :
-    ∃ (d : ℕ), d = 6 ∧ d > 4 := by
+    Reference: Georgi & Glashow (1974); Nath & Perez, Phys. Rep. 441 (2007)
+
+    NOTE (s797, 2026-08-06 audit): demoted from a named theorem
+    (`proton_decay_dimension6_operator`) to an `example` — the statement was
+    `∃ d, d = 6 ∧ d > 4`, a pinned-witness numeral tautology equivalent to
+    `6 > 4`; no formal operator-dimension structure exists for it to
+    reference. The physics lives in the prose above; the sibling
+    bookkeeping facts in GUT/ received the same s647-idiom treatment
+    (`su5_adjointDim`, `patiSalam_new_bosons`, `goldstone_count`). -/
+example : ∃ (d : ℕ), d = 6 ∧ d > 4 := by
   exact ⟨6, rfl, by norm_num⟩
 
 /-- The proton lifetime scales as M_X⁴ in SU(5). -/

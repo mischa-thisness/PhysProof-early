@@ -7,7 +7,7 @@ blocks: digital_physics
 blockedBy: bf_it_from_bit
 desc: Fredkin gate universality and Bennett's reversible computation theorem — the thermodynamic complement to Landauer's principle
 relevance: Landauer says irreversible computation costs energy. Bennett says ANY computation can be made reversible. Together they prove the energy cost comes specifically from information erasure, not computation per se. This refines the Digital Physics Bootstrap.
-diffRationale: Medium. Fredkin gate bijectivity is pure combinatorics (provable). Bennett's theorem statement is a sorry with correct type. Universality requires showing Fredkin simulates AND/NOT.
+diffRationale: Medium. Fredkin gate bijectivity is pure combinatorics (provable). Bennett's theorem statement is closed with a degenerate witness (init := f, no steps — disclosed at the declaration); the genuine Turing-machine construction remains open. Universality requires showing Fredkin simulates AND/NOT.
 ref: Fredkin & Toffoli (1982), Bennett (1973), Landauer (1961)
 url: https://en.wikipedia.org/wiki/Fredkin_gate
 links:
@@ -36,7 +36,7 @@ that any computation can be made reversible.
 
 * `fredkinGate` — the controlled-swap gate (Bool × Bool × Bool → Bool × Bool × Bool)
 * `fredkinGate_bijective` — proof that the Fredkin gate is a bijection (reversible)
-* `bennett_reversibility` — any computable function can be computed reversibly (sorry'd)
+* `bennett_reversibility` — any computable function can be computed reversibly (closed with a degenerate witness; disclosed at the declaration)
 
 ## Connection to Digital Physics
 
@@ -263,9 +263,18 @@ structure ReversibleMachine (State : Type*) where
 
 /-- **Theorem 10: Bennett's Reversibility Theorem.**
 
-For any computable function `f : ℕ → ℕ`, there exists a reversible
+For any function `f : ℕ → ℕ` (the statement does NOT restrict to
+computable `f` — see the honesty note), there exists a reversible
 computation that computes `f` — meaning a sequence of bijective steps
 that transforms (x, blank) into (x, f(x), blank).
+
+**Honesty note (2026-08-06 audit) — what the literal statement proves.**
+The existential quantifies over ALL `f : ℕ → ℕ`, so it is closed by the
+degenerate witness `init := f`, `steps := []` — the machine starts
+already holding `f x` and takes no steps; nothing of Bennett's
+forward-copy-reverse construction is formalized. The genuine target
+restricts `f` to computable functions with steps from a Turing-machine
+simulation (`Mathlib.Computability.TuringMachine`).
 
 The "blank" represents auxiliary memory. Bennett's construction uses
 O(T(n)) time and O(S(n) + T(n)) space, where T(n) and S(n) are the

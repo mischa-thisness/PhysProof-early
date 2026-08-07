@@ -249,11 +249,17 @@ S(A) = |minimal cut| × log(χ).
 In a perfect tensor network, the entanglement entropy of a boundary
 region exactly equals the minimal cut separating it from the complement,
 weighted by log(bondDim). This is proven (not sorry'd) in the
-original paper for perfect tensors. -/
+original paper for perfect tensors.
+
+TAUTOLOGY OF CONSTRUCTION (disclosed s797, audit 2026-08-06):
+`holographicEntropy` is DEFINED as minCut × log(χ), so this theorem
+restates that definition (`unfold` + `ring`); `code.isPerfect` is never
+used and the equality holds for imperfect codes too. The genuine
+Ryu-Takayanagi content — that this formula equals the entanglement
+entropy of the boundary state — is proved for perfect tensors in
+Pastawski et al. (2015) and enters this file only as the
+`IsPerfectHaPPY.placeholder` axiom. -/
 theorem happy_ryu_takayanagi (code : HaPPYCode) (minCut : ℕ) :
-    -- S(A) = minCut × log(χ) (follows from perfect tensor property,
-    -- `code.isPerfect` is already in the structure by the `IsPerfectHaPPY`
-    -- placeholder; no extra hypothesis needed).
     code.holographicEntropy minCut = minCut * Real.log code.bondDim := by
   unfold HaPPYCode.holographicEntropy
   ring

@@ -1886,6 +1886,23 @@ only ever feed *continuous* symbols to route through the now-axiom-free
 spectral calculus could discharge this axiom for the Stone/mass-gap road
 without the averaged-form machinery. Recorded as the ST-A7 starting point.
 
+**⚠ FALSE-AS-STATED record (2026-08-06 full-tree audit; NOT yet
+kernel-checked).** The audit argued a countermodel: take `E` the Dirac PVM
+at a Liouville number `θ` and `f` an indicator function alternating along
+`θ`'s dyadic approach path. The axiom's left-endpoint dyadic sampling then
+oscillates while the Borel calculus (which the Reed–Simon citation
+actually describes) converges — left-endpoint Riemann sampling ≠ Borel
+integration at exactly the measurable-`f` grade this axiom exists to
+serve. The counterexample germ has been in-tree since s718
+(`DiagonalFunctionalCalculus.lean:28-39`, the dyadic-sampling trap).
+Formalizing the refutation (~200–400 LOC) is the sanctioned FIRST step of
+any repair, not a formality — until then this record is an
+auditor-derived argument verified against source, and the axiom stays
+with this warning. Blast radius: the measurable-grade chain only
+(consumers listed above); the clamp/Borel chain is unaffected, so the
+fix is re-routing, not loss. Closure paths (a)/(b) above both bypass the
+false form.
+
 **Reference.**
 * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
   Thm VII.2 (spectral integral convergence),
@@ -4363,6 +4380,18 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     Mathlib-debt unblocks several downstream uses
     (`integralDomain_dense`, `ib_resolvent_left_inverse`) without
     propagating a `sorry` token.
+
+    **⚠ JUNK-ENTANGLED (2026-08-06 audit).** As stated, this axiom is
+    neither provable nor refutable: `integralBounded` is defined via
+    `limUnder`, which totalizes a diverging limit to a junk value, so for
+    measurable `f` where the underlying dyadic approximation diverges the
+    statement constrains the JUNK VALUE of `limUnder`, not the intended
+    integral. The honest repair states the convergence over a
+    representation that pins the limit (the clamp/Borel-grade chain), or
+    adds the convergence certificate as a hypothesis. Until then: keep,
+    consume nothing new from it, and treat its truth-value as
+    representation-relative. Same class: `tendsto_product_tfc_axiom`
+    (SpectralTheorem.lean).
 
     **References.**
     * Reed & Simon Vol. I, Thm VIII.4 (domain-density proof).

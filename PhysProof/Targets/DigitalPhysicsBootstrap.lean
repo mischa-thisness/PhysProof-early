@@ -985,6 +985,17 @@ typechecker:
 The self-referential loop now has machine-checked trust at every link
 except the sorry'd compilation steps (RM encoding, BF compilation).
 
+**Honesty note (audit 2026-08-06).** Of the three hypotheses only
+`h_itfrombit` is load-bearing: the conclusion's second conjunct is that
+hypothesis verbatim, and its first conjunct is independently satisfiable
+(`bfRunOnInput [] [] 0 = some []`). `h_sound` — the Lean4Lean soundness
+statement, the only link that mentions the VERIFIED typechecker — is
+never used in the proof, and `h_tc_bf` is trivially satisfiable by the
+empty program and nowhere mentions `Metatheory.typeCheck`. The
+"verified" strengthening over `digital_physics_bootstrap` is therefore
+prose, not type; an s648-style restatement that ties the detector's
+output to `typeCheck`'s verdict remains open.
+
 Reference: arXiv:2403.14064 + ItFromBit.lean + TuringComplete.lean -/
 theorem verified_digital_physics_bootstrap
     -- Link 1: The verified typechecker is BF-simulable

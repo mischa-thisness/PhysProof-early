@@ -1170,7 +1170,18 @@ Under the Digital Physics Axioms (from DigitalPhysicsBootstrap.lean):
 5. BF gap detection is correct (it_from_bit from ItFromBit.lean)
 
 Therefore: the chain BF → Neural Networks → Verified Bounds → Lean Kernel → BF
-is a self-consistent computational loop for detecting spectral gaps. -/
+is a self-consistent computational loop for detecting spectral gaps.
+
+**Honesty note (recovered-audit verification, 2026-08-07).** This theorem is
+conditional-form scaffolding, not a proof of the thesis. Hypothesis 2, labeled
+"UAT," is `∀ f hf ε hε, ∃ m : ℕ, m > 0` — trivially true (`m = 1`, all binders
+unused) and silent about approximation; the genuine UAT is
+`universal_approximation_scalar_unconditional` earlier in this file. The
+conclusion is hypothesis 3 with binders renamed, and the proof discards
+hypotheses 1-2, so the axiom-trace comment below (it_from_bit / sorryAx)
+describes the *intended* dependence, not the proof term. The content of this
+declaration is its docstring's loop diagram; the theorem itself certifies
+nothing. -/
 theorem neural_simulation_thesis :
     -- The It-from-Bit theorem for discrete spectra
     (∀ (spec : FiniteSpectrum) (fuel : ℕ)
@@ -1178,7 +1189,8 @@ theorem neural_simulation_thesis :
       (∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])
     →
-    -- The UAT: neural networks can approximate any continuous function
+    -- A placeholder standing where the UAT belongs (see honesty note in
+    -- the docstring: trivially true, silent about approximation)
     (∀ (f : ℝ → ℝ) (hf : Continuous f) (ε : ℝ) (hε : 0 < ε),
       ∃ (m : ℕ), m > 0)
     →

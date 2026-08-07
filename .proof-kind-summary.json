@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-07T19:26:36.132633+00:00",
+  "generated": "2026-08-07T19:35:28.743928+00:00",
   "counts": {
-    "genuine": 580,
+    "genuine": 578,
     "specified": 21,
     "axiom_discharged": 81,
-    "vacuous": 3,
+    "vacuous": 5,
     "stale": 134,
     "stuck": 0,
     "ready": 0,
@@ -13,8 +13,8 @@
     "other": 26
   },
   "total_declarations": 852,
-  "honest_genuine_count": 580,
-  "headline_done": 682,
+  "honest_genuine_count": 578,
+  "headline_done": 680,
   "stale_excluded": 134,
   "duplicate_entries_skipped": 0,
   "vacuous_detail": [
@@ -29,6 +29,12 @@
       ]
     },
     {
+      "name": "quantumDiscord_nonneg",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
+    },
+    {
       "name": "parallelTransport_const_loop",
       "source": "tagged",
       "disclosed": false,
@@ -39,11 +45,19 @@
       "source": "tagged",
       "disclosed": false,
       "disclosure_tags": []
+    },
+    {
+      "name": "wilsonAction_continuum_limit",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
     }
   ],
   "vacuous_undisclosed": [
+    "quantumDiscord_nonneg",
     "parallelTransport_const_loop",
-    "holonomyGroup_one_mem"
+    "holonomyGroup_one_mem",
+    "wilsonAction_continuum_limit"
   ],
   "silent_findings": {
     "specified": 0,

@@ -12,13 +12,13 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Open sorrys: <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable**, plus <!-- AUTO-STATE:sorrys:permanent -->26<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8 `HonestGaps`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`) which are **not** a backlog.
 
-**Honest done: <!-- AUTO-STATE:counts:headline -->682 = 580 genuine + 21 specified + 81 axiom-discharged + 3 vacuous<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->852<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
+**Honest done: <!-- AUTO-STATE:counts:headline -->680 = 578 genuine + 21 specified + 81 axiom-discharged + 5 vacuous<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->852<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
 **Axioms: <!-- AUTO-STATE:axioms -->162 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 66 · L3 28 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.06<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->42.9%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
 
 **Validation experiments: <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->227 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->364<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->251661<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->374<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->364<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->251773<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->374<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 

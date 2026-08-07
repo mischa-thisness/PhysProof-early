@@ -1106,6 +1106,14 @@ the inner algebra factoring through an intermediate algebra to the outer one).
 - It holds for massive theories (mass gap m > 0) by the Buchholz-Wichmann theorem
 - It is strictly stronger than Haag duality and implies nuclearity
 
+**Honesty note (audit 2026-08-06).** As formalized, this structure is
+inhabited by EVERY `HKTheory`: `embed_compatible` gives
+`embed O₂ (inclusion O₁ O₂ h a) = embed O₁ a`, so the bound holds with
+`C = 1` identically — for gapless theories too. The field carries none of
+the Buchholz-Wichmann content (no compact containment `O₁ ⊂⊂ O₂`, no
+intermediate type I factor, no nuclearity); a faithful statement is a
+build-queue item.
+
 Reference: Buchholz & Wichmann, Causal independence and the energy-level
 density of states in local quantum field theory, CMP 106 (1986);
 D'Antoni & Longo, Interpolation by type I factors and the flip automorphism,
@@ -1124,10 +1132,11 @@ structure SplitProperty (hk : HKTheory) where
       ∃ (C : ℝ), 0 < C ∧
         ∀ (a : hk.net.algebra O₁),
           ‖hk.net.embed O₂ (hk.net.inclusion O₁ O₂ h a)‖ ≤ C * ‖hk.net.embed O₁ a‖
-  -- SORRY STATUS: The split property structure
-  -- DIFFICULTY: Hard — the type I factor intermediate is difficult to express
-  --   in Lean without von Neumann algebra infrastructure. The nuclearity
-  --   formulation (bounded nuclear norm of inclusion map) is more tractable.
+  -- STATUS (corrected s797, audit 2026-08-06): as stated this field is
+  --   satisfied by C = 1 for every HKTheory via embed_compatible — see the
+  --   Honesty note in the docstring. The prior "DIFFICULTY: Hard" comment
+  --   described the INTENDED type-I-factor/nuclearity statement, not this
+  --   one; the faithful formulation is the hard build-queue item.
   -- REFERENCE: Buchholz & Wichmann, CMP 106 (1986)
 
 /-- The Petz recovery fidelity bound: C * exp(-2mr).

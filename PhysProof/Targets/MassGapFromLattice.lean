@@ -277,9 +277,14 @@ noncomputable def wilsonAction {G : Type*} [Group G] {N : ℕ}
     lattice spacing a, the leading term reproduces the YM action density:
       (1/N) Re Tr(U_p) = 1 - (a^4 / 2N) Tr(F^2) + O(a^6)
     where U_p = exp(i a^2 F) is the plaquette holonomy.
-    This theorem asserts that for each lattice spacing a > 0, the Wilson
-    action can be decomposed as a continuum contribution plus a lattice
-    artifact correction that vanishes as a -> 0 (bounded by a^2). -/
+    **⚠ VACUOUS AS STATED — the conclusion does not mention the Wilson
+    action** (audit 2026-08-06, disclosed s797). What is proved is only
+    `∀ a > 0, ∃ correction, |correction| ≤ a²`, witnessed by
+    `correction = 0`; `wilsonAction`, the gauge field, and the coupling
+    never appear in the conclusion. The decomposition sketched above is
+    the INTENDED statement, not the proved one — see the TODO in the
+    proof body for the strengthened form. Tracked as proof_kind:vacuous
+    in .sorry-db. -/
 theorem wilsonAction_continuum_limit {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     (_g : ℝ) (_hg : 0 < _g) :

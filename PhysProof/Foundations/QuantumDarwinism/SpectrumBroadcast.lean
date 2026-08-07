@@ -396,6 +396,13 @@ theorem quantumDiscord_nonneg
   · -- Every element r is ≤ vonNeumannEntropy ρ
     intro r ⟨_, hr_bound, _, _⟩
     exact hr_bound
+  -- SORRY STATUS: DEGENERATE (audit 2026-08-06) — the sSup set's only
+  -- basis-dependent conjunct (∀ k, 0 ≤ measOutcomeProb ρ (b k)) is the theorem
+  -- measOutcomeProb_nonneg, so the set is exactly [0, S(ρ_SF)] and
+  -- classicalCorrelation ρ = S(ρ_SF) for EVERY state: quantumDiscord ρ ≡ 0 and
+  -- this theorem proves 0 ≤ 0. The data-processing-inequality narrative above is
+  -- NOT formalized; honest repair needs conditional states + measured
+  -- conditional entropy. Retagged proof_kind:vacuous s797.
 
 /-! ## Part III: Strong Quantum Darwinism -/
 
