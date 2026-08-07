@@ -126,7 +126,10 @@ KNOWN_LEGACY = {
         "(s733 §0; docstring carries the finding since s736)"),
     "spectral_theorem_axiom": (
         "∃! over the wrapper — same disease inherited (s733 §0; docstring "
-        "carries the finding since s736)"),
+        "carried the finding since s736). DELETED s797 (prop-2026-08-02-004): "
+        "superseded by the proved spectral_theoremB; tombstone in "
+        "SpectralTheorem.lean preserves the finding. Entry kept dormant so a "
+        "re-introduction under the same name is flagged as known-legacy."),
     "constructSpectralPVM_domain_scalarMeasure_axiom": (
         "quantifies the all-sets family. s771: SUPERSEDED — content re-proved "
         "at Borel grade as BoundedTransformLift.mem_domain_iff_integrable_sq "

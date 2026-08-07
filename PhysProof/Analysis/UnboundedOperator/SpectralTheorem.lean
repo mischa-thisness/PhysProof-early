@@ -8,7 +8,7 @@ blockedBy: spectral_measure
 milestone: true
 desc: T = ∫ λ dE(λ) — the spectral theorem for unbounded self-adjoint operators
 relevance: THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.
-diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. The former open sorry (spectral_theorem) closed — currently backed by the private in-house spectral_theorem_axiom, whose discharge is charter Layer-2 build-queue work. functionalCalculus_comp removed session 194 (placeholder with sorry in RHS).
+diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. The former open sorry (spectral_theorem) was closed s239 by the private in-house spectral_theorem_axiom; both were DELETED s797 (prop-2026-08-02-004) — superseded by the proved spectral_theoremB (SpectralUniqueness.lean, s781), with a tombstone at the former site preserving the s733 ZFC-independence finding. functionalCalculus_comp removed session 194 (placeholder with sorry in RHS).
 integrity: 100
 findings: 0
 contagion: 0
@@ -44,7 +44,9 @@ projection-valued measure giving its spectral decomposition T = ∫ λ dE(λ).
 
 ## Main results
 
-* `spectral_theorem` — existence and uniqueness of the spectral measure.
+* `spectral_theorem` — DELETED s797 (prop-2026-08-02-004); superseded by
+  the proved `spectral_theoremB` (SpectralUniqueness.lean, s781). See the
+  tombstone comment at the former site below.
 * `borelFunctionalCalculus` — the Borel functional calculus
   f(T) = ∫ f(λ) dE(λ) for measurable functions f.
 * `functionalCalculus_comp` — the functional calculus preserves
@@ -2626,94 +2628,62 @@ private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelf
   simp only [ProjectionValuedMeasure.mk.injEq] at h_proj_eq ⊢
   exact h_proj_eq
 
-/-- **Mathlib debt axiom (session 239):** Spectral theorem for unbounded
-    self-adjoint operators.
+/- ══════════════════════════════════════════════════════════════════════
+TOMBSTONE — deleted s797, prop-2026-08-02-004 (approved by Mischa
+2026-08-06: "DELETE with tombstone comments preserving the
+ZFC-independence finding; fresh consumer grep before deletion per
+bank §8 step 3").
 
-    **Mathematical content.** Every self-adjoint operator T on a Hilbert
-    space H admits a unique projection-valued measure E on ℝ such that
-    `T = ∫ λ dE(λ)` — formally, `E.Represents T hsa`. This is Reed-Simon
-    Vol I Thm VIII.6 (Schmüdgen Thm 5.8).
+`spectral_theorem_axiom` (private axiom, s239) and its front wrapper
+`theorem spectral_theorem` stood here. Both asserted, for every
+self-adjoint unbounded operator T on a complex Hilbert space:
 
-    **Mathlib gap.** Mathlib v4.30 has the continuous functional calculus
-    for self-adjoint elements of C*-algebras and the compact-operator
-    spectral theorem, but does not have the general PVM-form spectral
-    theorem for unbounded self-adjoint operators on a complex Hilbert
-    space. PhysProof's `constructSpectralPVM` attempted to build the
-    witness via bounded transform + pushforward, but sessions 092-148
-    identified that the pushforward PVM concentrates in (-1,1) and does
-    not satisfy `Represents` against the integer-grid integralBounded
-    definition. The correct construction requires scalar-PVM-measure
-    infrastructure not yet available. Session 148's
-    `constructSpectralPVM_domain_scalarMeasure` is the honest domain
-    characterization (energy identity), but wiring it into `Represents`
-    requires structural changes.
-
-    **Why axiom.** The spectral theorem is the cornerstone of functional
-    analysis. Axiomatizing it directly with a Reed-Simon citation
-    unblocks all downstream consumers (Stone's theorem, mass gap,
-    Borel functional calculus) without carrying forward the intermediate
-    machinery's structural issues.
-
-    **Independence finding (recorded session 736; recon session 733 —
-    NOT the textbook statement).** As quantified, the existence half of
-    this `∃!` is *not provable in ZFC* and is *false under CH* at
-    continuous-spectrum instances — inherited from the all-sets
-    `ProjectionValuedMeasure` (SpectralMeasure.lean), whose
-    `proj_inter` / `proj_iUnion_disjoint` are quantified over arbitrary
-    subsets of ℝ with no measurability hypothesis. For the bounded
-    multiplication operator by the coordinate on L²[0,1], an all-sets
-    representing PVM would induce a σ-additive, total-mass-1,
-    singleton-vanishing extension of Lebesgue measure to ALL subsets of
-    [0,1]: impossible under CH (Banach–Kuratowski 1929), of
-    real-valued-measurable-cardinal strength in ZFC (Ulam 1930). The
-    argument is spelled out in the `spectralPVM_exists_axiom` docstring
-    (PVMBridge.lean), which has the same disease in its existence half;
-    `proj_inner_diag_of_measurable_agreement` above papers over the
-    same crack, and its docstring already names the fix — restrict the
-    PVM `proj` field to `MeasurableSet` arguments. Reed–Simon VIII.6 /
-    Schmüdgen 5.8 assert the *Borel* statement, which this axiom's type
-    cannot express. (Metatheoretic, textbook-level, NOT formalized.)
-
-    **Program consequence.** Superseded, not discharged: the honest
-    replacement is `spectral_theoremB` over `BorelPVM` (`proj` on
-    measurable sets only), Stage 5 of
-    `META/spectral-general-case-program-2026-07-23.md`. This axiom and
-    the front `spectral_theorem` have zero live term-mode consumers
-    (s733 recon; re-verified s736) and are headed for
-    deprecated-with-zero-consumers; deletion is a level-2 proposal for
-    Mischa.
-
-    **References.**
-    * Reed & Simon, Vol. I, Thm VIII.6 (spectral theorem for unbounded
-      self-adjoint ops).
-    * Schmüdgen, K., *Unbounded Self-adjoint Operators on Hilbert Space*,
-      Springer GTM 265 (2012), Thm 5.8.
-    * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
-      Reidel 1987, Ch. 5.
-    * Banach & Kuratowski, Fund. Math. 14 (1929); Ulam, Fund. Math. 16
-      (1930) — the measure-extension obstruction. -/
-private axiom spectral_theorem_axiom (T : UnboundedOperator H)
-    (hsa : T.IsSelfAdjoint) :
     ∃! (E : SpectralMeasure T hsa), E.Represents T hsa
 
-/-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
+— existence and uniqueness of an ALL-SETS projection-valued spectral
+measure with T = ∫ λ dE(λ), cited to Reed & Simon Vol. I Thm VIII.6 and
+Schmüdgen GTM 265 Thm 5.8 (which assert the *Borel* statement — a
+statement this type could not express).
 
-Every self-adjoint operator T on a Hilbert space H admits a unique
-projection-valued measure (spectral measure) E on ℝ such that
+WHY DELETED. Superseded by the PROVED front theorem
+`spectral_theoremB : ∃! E, RepresentsBW T hsa E`
+(`Analysis/SpectralTheory/SpectralUniqueness.lean`; existence
+`spectral_existsBW` s775, uniqueness `spectral_uniqueBW` s781), stated
+over `BorelPVM` (proj restricted to measurable sets) and proved on the
+pure kernel axiom set. Zero live term-mode consumers at deletion time
+(s733 recon, re-verified s736 and s738-739; fresh grep re-verified at
+execution, s797 — the one historical consumer, the Berry–Keating
+witness in Targets/RiemannHypothesis.lean, was re-founded on the
+constructed `diagPVM` in s726).
 
-  T = ∫ λ dE(λ)
+ZFC-INDEPENDENCE FINDING (s733 recon, recorded s736 — PRESERVED here
+per the approval; this is real mathematics, not bookkeeping). As
+quantified, the existence half of the `∃!` was *not provable in ZFC*
+and is *false under CH* at continuous-spectrum instances — inherited
+from the all-sets `ProjectionValuedMeasure` (SpectralMeasure.lean),
+whose `proj_inter` / `proj_iUnion_disjoint` are quantified over
+arbitrary subsets of ℝ with no measurability hypothesis. For the
+bounded multiplication operator by the coordinate on L²[0,1], an
+all-sets representing PVM would induce a σ-additive, total-mass-1,
+singleton-vanishing extension of Lebesgue measure to ALL subsets of
+[0,1]: impossible under CH (Banach–Kuratowski 1929), of
+real-valued-measurable-cardinal strength in ZFC (Ulam 1930). The
+metatheoretic argument is textbook-level and NOT formalized.
 
-in the sense that D(T) = D(∫ λ dE(λ)) and ⟪Tx, y⟫ = ⟪(∫ λ dE(λ))x, y⟫
-for all x ∈ D(T), y ∈ H.
+The same disease sits in `spectralPVM_exists_axiom` (PVMBridge.lean),
+which SURVIVES this deletion pass: the s797 fresh consumer grep found
+it still live-consumed via `spectralPVM_exists` → `spectralPVM` →
+`constructSpectralPVM` (this file) → the statement of
+`constructSpectralPVM_domain_scalarMeasure_axiom`. Its deletion waits
+on the spectralPVM-consumer migration (~500-800 LOC, priced in
+Axioms/MathLibDebt.lean).
 
-Discharged in session 239 via `spectral_theorem_axiom` (Mathlib-debt;
-see that axiom for the upstream-gap analysis and citations).
-
-Reference: Reed & Simon Vol. I, Thm VIII.6;
-Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
-theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    ∃! (E : SpectralMeasure T hsa), E.Represents T hsa :=
-  spectral_theorem_axiom T hsa
+References: Reed & Simon Vol. I Thm VIII.6; Schmüdgen, *Unbounded
+Self-adjoint Operators on Hilbert Space*, Springer GTM 265 (2012),
+Thm 5.8; Birman & Solomyak, *Spectral Theory of Self-Adjoint
+Operators*, Reidel 1987, Ch. 5; Banach & Kuratowski, Fund. Math. 14
+(1929); Ulam, Fund. Math. 16 (1930).
+══════════════════════════════════════════════════════════════════════ -/
 
 /-- **Borel Functional Calculus for Unbounded Self-Adjoint Operators.**
 
@@ -3006,7 +2976,10 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
   exact (hE.2 x hx_T hx_FC y).symm
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
-#print axioms spectral_theorem
+-- s797 (prop-2026-08-02-004): `#print axioms spectral_theorem` removed —
+-- the declaration was deleted (tombstone above); the successor's trace is
+-- `#print axioms PhysProof.BoundedTransformLift.spectral_theoremB` in
+-- SpectralGeneralCaseAudit.lean.
 #print axioms functionalCalculus_polynomial
 
 end PhysProof

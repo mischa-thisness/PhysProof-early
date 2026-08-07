@@ -10,7 +10,7 @@ phase: 1
 difficulty: easy
 blocks:
 blockedBy: borel_pvm
-desc: Build-gated Stage-0 certificates (s736) — PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: §11 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and §12 added — the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq.
+desc: Build-gated Stage-0 certificates (s736) — PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: §11 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and §12 added — the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq. s797: the axiom-backed front theorems deleted with tombstones (prop-2026-08-02-004) — spectral_theorem_axiom controls flipped from assert-uses to absence, the spectralPVM_exists_axiom control re-homed to spectralPVM (that axiom survives: live consumer chain found at the fresh grep).
 relevance: The general-case program supersedes the all-sets spectral axiom pair (not provable in ZFC as quantified, s733 §0) with theorems over BorelPVM. These pins record which foundations are already clean — a regression breaks the build instead of passing silently. Placed at bank time, BEFORE Stage 1, per the ST-A7 template.
 ref: META/spectral-general-case-program-2026-07-23.md, PVMBridge.lean, BorelPVM.lean, PhysProof/Util/AssertNotAxiom.lean
 integrity: 100
@@ -38,12 +38,16 @@ Stage-1/2 foundation, and every declaration is pinned clean of BOTH
 PVM-integration axioms AND the bounded spectral existence axiom it will
 supersede. (2) The D5 scalar/polarization layer of `SpectralMeasure.lean` and
 its s736 Borel port (`BorelPVM.lean`) are pinned clean of all four axioms —
-the new layer is certified clean at birth. (3) Positive controls: the two
-axiom-backed front theorems (`bounded_spectral_theorem`, `spectral_theorem`)
-are asserted to USE their axioms, so a rename or retirement of either axiom
-fails these lines first and forces a re-audit of every string pin above —
-the mechanism that keeps string-matching pins from rotting into vacuous
-truths.
+the new layer is certified clean at birth. (3) Positive controls: a
+declaration known to carry each surviving pinned axiom is asserted to USE
+it, so a rename or retirement fails these lines first and forces a re-audit
+of every string pin above — the mechanism that keeps string-matching pins
+from rotting into vacuous truths. (s797, prop-2026-08-02-004: the two
+axiom-backed front theorems `bounded_spectral_theorem` and
+`spectral_theorem` were deleted with tombstones; `spectral_theorem_axiom`
+is gone from the environment — its string pins are vacuously green by
+design — and the `spectralPVM_exists_axiom` control re-homed to
+`spectralPVM`, which still rides it.)
 
 The private axioms (`spectralPVM_exists_axiom`, `spectral_theorem_axiom`,
 `integralBounded_indicatorBdd_tendsto_axiom`) are invisible to cross-module
@@ -92,15 +96,28 @@ If any control line fails, the named axiom was renamed or retired: every
 string pin in this file must then be re-audited before the build is trusted
 again (the anti-rot policy from the s731 ST-A7 certificates). -/
 
--- The bounded front theorem rides the bounded existence axiom (by design,
--- until Stage 1 supersedes it).
-assert_uses_axiom_matching bounded_spectral_theorem uses
+-- s797 (prop-2026-08-02-004): the two axiom-backed front theorems
+-- (`bounded_spectral_theorem`, `spectral_theorem`) were DELETED with
+-- tombstones (superseded by `boundedBorelPVM_tie` s746 and
+-- `spectral_theoremB` s781, both proved). The controls flip accordingly:
+--
+-- (a) `spectralPVM_exists_axiom` SURVIVES (fresh consumer grep found the
+-- live chain spectralPVM_exists → spectralPVM → constructSpectralPVM →
+-- constructSpectralPVM_domain_scalarMeasure_axiom's statement), so its
+-- presence control re-homes to `spectralPVM`, the surviving choose base —
+-- keeping every string pin on that axiom below honest.
+assert_uses_axiom_matching spectralPVM uses
   "PhysProof.spectralPVM_exists_axiom"
 
--- The unbounded front theorem rides the unbounded axiom (by design, until
--- Stage 5 supersedes it).
-assert_uses_axiom_matching spectral_theorem uses
-  "PhysProof.spectral_theorem_axiom"
+-- (b) `spectral_theorem_axiom` is GONE from the environment. The suite now
+-- expects ABSENCE: the former assert-uses control is retired, and the §13
+-- negative pins on the successor (`spectral_theoremB` and the Stage-4
+-- battery, `assert_not_axiom_matching … "PhysProof.spectral_theorem_axiom"`)
+-- become the standing guard — they fire if an axiom matching the deleted
+-- name is ever re-introduced into the successor's closure. Note the string
+-- pins naming "PhysProof.spectral_theorem_axiom" below are now vacuously
+-- green BY DESIGN (deletion, not rename — the anti-rot re-audit happened
+-- here, s797).
 
 -- The measurable calculus carries both PVM-integration axioms (the ST-A7
 -- controls, re-asserted here so this file is self-guarding).
@@ -274,10 +291,10 @@ assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
 assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
   "PhysProof.spectral_theorem_axiom"
 
--- Audit trail: the true axiom footprints of the two front theorems, for the
--- record alongside the controls above.
-#print axioms bounded_spectral_theorem
-#print axioms spectral_theorem
+-- Audit trail: the front theorems were deleted s797 (prop-2026-08-02-004);
+-- the surviving axiom-backed base's footprint stands in their place, for
+-- the record alongside the controls above.
+#print axioms spectralPVM
 
 /-! ## Group 3 — the Stage-1 supersession pair (s746, withheld since s739)
 
@@ -290,7 +307,8 @@ pair goes in now.
 Read the two halves together — neither is worth much alone:
 
 * the POSITIVE control at the top of this file asserts that
-  `bounded_spectral_theorem` **does** ride `spectralPVM_exists_axiom`. If that
+  `spectralPVM` **does** ride `spectralPVM_exists_axiom` (re-homed s797 from
+  the deleted `bounded_spectral_theorem`, prop-2026-08-02-004). If that
   line ever passes silently after a rename, every string pin here is vacuous.
 * the NEGATIVE controls below assert that the replacement —
   `boundedBorelPVM_tie` and the whole §10.15 chain under it — rides **none**

@@ -1872,7 +1872,8 @@ route was made genuinely axiom-free in s573 (ST-A6) — verified mechanically by
 `PVMIntegrationAxiomAudit.lean` via the new `assert_not_axiom` command. A
 `#print axioms` sweep over the measurable consumers confirms this axiom is
 still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`,
-`borelFunctionalCalculus`, and `spectral_theorem`: the *measurable* functional
+`borelFunctionalCalculus`, and `spectral_theorem` (the last deleted s797,
+prop-2026-08-02-004): the *measurable* functional
 calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
 Two honest closure paths remain, both multi-session: (a) build the averaged
 dyadic form (conditional expectation against the dyadic filtration + Mathlib

@@ -201,7 +201,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs 41 standalone checks as of 2026-08-07 — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line), audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs 43 standalone checks as of 2026-08-07 — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -337,9 +337,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 33 (= open + permanent)
-- Done: 684 — 591 genuine · 72 axiom-discharged · 21 specified (conditional-form)
+- Done: 680 — 578 genuine · 81 axiom-discharged · 21 specified (conditional-form) — s797 honest-count correction (2026-08-06 audit Bundle B)
 - Done (historical): 818 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
-- Vacuous: 1 (trivial/True — not real proofs)
+- Vacuous: 5 (2 contradictory-axioms carriers + 2 s797 retags + 1 tagged tautology — not real proofs)
 - Ready: 7
 - Blocked: 0
 - Stuck: 0

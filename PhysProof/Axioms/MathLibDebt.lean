@@ -1002,7 +1002,11 @@ def mathlibDebtItems : List String :=
     -- `contagion.`, which is not an axiom at all but a stratification
     -- parser artifact matching a continuation line of a diagnostic string
     -- literal in Linter.lean.
-    "spectral_theorem_axiom",
+    -- "spectral_theorem_axiom" — entry REMOVED s797 (prop-2026-08-02-004):
+    -- the axiom was DELETED (superseded by the proved spectral_theoremB,
+    -- s781; tombstone in SpectralTheorem.lean preserves the s733
+    -- ZFC-independence finding). spectralPVM_exists_axiom stays: its
+    -- spectralPVM consumer chain is still live (fresh grep s797).
     "spectralPVM_exists_axiom",
     "tendsto_product_tfc_axiom",
     "integralBounded_indicatorBdd_tendsto_axiom",

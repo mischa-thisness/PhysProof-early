@@ -54,7 +54,10 @@ def atomic_write_json(path, obj):
 MILESTONES = [
     "yang_mills_existence_and_mass_gap",
     "free_scalar_has_mass_gap",
-    "spectral_theorem",
+    # s797 (prop-2026-08-02-004): spectral_theorem deleted (superseded by the
+    # proved spectral_theoremB, SpectralUniqueness.lean s781) — track the
+    # successor.
+    "spectral_theoremB",
     "stones_theorem",
     "it_from_bit",
     "lattice_to_wightman",

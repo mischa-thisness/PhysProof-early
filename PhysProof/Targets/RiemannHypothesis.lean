@@ -43,7 +43,9 @@ the critical line becomes Re(s) = 1/2 via the substitution s = 1/2 + it.
 PhysProof has unique infrastructure for this connection:
 - `UnboundedOperator` -- the Berry-Keating operator is necessarily unbounded
 - `IsSelfAdjoint` -- self-adjointness is the key condition for real spectrum
-- `spectral_theorem` -- existence of spectral decomposition
+- constructed spectral decomposition (`diagPVM` + the `DiagonalRepresents`
+  bridge since s726; the legacy `spectral_theorem` was deleted s797,
+  prop-2026-08-02-004)
 - `pointSpectrum` -- eigenvalue characterization
 
 ## Main definitions

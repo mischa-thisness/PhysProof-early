@@ -763,7 +763,9 @@ import subprocess, re, tempfile, os
 milestones = [
     ('yang_mills_existence_and_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
     ('free_scalar_has_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
-    ('spectral_theorem', 'PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean'),
+    # s797 (prop-2026-08-02-004): spectral_theorem deleted; trace its proved
+    # successor spectral_theoremB instead (fully-qualified — root context).
+    ('PhysProof.BoundedTransformLift.spectral_theoremB', 'PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean'),
     ('stones_theorem', 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean'),
     ('it_from_bit', 'PhysProof/Foundations/ItFromBit/ItFromBit.lean'),
 ]
