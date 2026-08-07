@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -133,6 +134,68 @@ def _eval_theorem_blocker(thm_name: str, db: dict) -> Tuple[bool, str]:
     return True, f"status={status}, tags={tags}"
 
 
+_DECL_KEYWORDS = r"(?:noncomputable\s+)?(?:private\s+)?(?:protected\s+)?(?:theorem|lemma|def|instance|abbrev)"
+
+
+def _referent_theorem_done(thm: str, db: dict) -> Tuple[bool, str]:
+    """Strict referent check (prop-2026-07-11-001): a referent counts as done
+    iff it is status=done in .sorry-db, or absent from .sorry-db entirely
+    (proved-and-untagged; source presence separately enforced via
+    `referent_file`). Deliberately STRICTER than _eval_theorem_blocker:
+    a named-blocked / permanent-by-design sorry does NOT count — a referent
+    must be kernel-checked, not excused."""
+    s = _sorry_by_name(db, thm)
+    if s is None:
+        return True, "untracked in .sorry-db (assumed proved)"
+    if s.get("status") == "done":
+        return True, "status=done"
+    return False, f"status={s.get('status', '?')}, tags={s.get('tags') or []}"
+
+
+def _eval_in_house_referent(b: dict, db: dict) -> Tuple[bool, str]:
+    """In-house-referent clearing path (prop-2026-07-11-001) for
+    infrastructure / mathlib_pr_series blockers.
+
+    Per the s397 Yang-Mills construction charter, Mathlib PRs are never the
+    retirement plan for in-house infrastructure. A criteria blocker entry may
+    instead carry `referent_theorems: [...]` (+ optional `referent_file`):
+    the blocker clears iff EVERY listed theorem is done per
+    _referent_theorem_done AND, when `referent_file` is given, the file
+    exists AND textually declares each referent (guards against a typo'd or
+    deleted referent silently clearing via the untracked-therefore-assumed-
+    proved branch). Honesty-preserving by construction: clearing rides
+    kernel-checked theorems, never ledger status flips.
+
+    Returns (cleared, reason)."""
+    thms = b.get("referent_theorems") or []
+    if not thms:
+        return False, "no referent_theorems listed"
+    ref_file = b.get("referent_file")
+    file_text: Optional[str] = None
+    if ref_file:
+        ref_path = PROJECT_DIR / ref_file
+        if not ref_path.exists():
+            return False, f"referent_file missing: {ref_file}"
+        try:
+            file_text = ref_path.read_text(encoding="utf-8", errors="replace")
+        except Exception:
+            return False, f"referent_file unreadable: {ref_file}"
+    unmet: List[str] = []
+    for thm in thms:
+        if file_text is not None and not re.search(
+            rf"^\s*{_DECL_KEYWORDS}\s+{re.escape(thm)}\b", file_text, re.MULTILINE
+        ):
+            unmet.append(f"{thm} (no declaration found in {ref_file})")
+            continue
+        done, why = _referent_theorem_done(thm, db)
+        if not done:
+            unmet.append(f"{thm} ({why})")
+    if unmet:
+        return False, "in-house referent(s) not done: " + "; ".join(unmet)
+    where = f" in {ref_file}" if ref_file else ""
+    return True, f"cleared via in-house referent(s){where}: " + ", ".join(thms)
+
+
 def _eval_pillar(pillar_key: str, criteria: dict) -> Dict[str, Any]:
     """Evaluate one pillar; return structured verdict + blocker list."""
     pillars = criteria.get("pillars", {})
@@ -197,6 +260,22 @@ def _eval_pillar(pillar_key: str, criteria: dict) -> Dict[str, Any]:
             for thm in p.get("headline_theorems", []):
                 pass  # already handled above
         elif kind in ("mathlib_pr", "mathlib_pr_series", "infrastructure"):
+            # In-house-referent clearing path (prop-2026-07-11-001): a criteria
+            # entry carrying `referent_theorems` opts OUT of the ledger path —
+            # per the s397 charter, infrastructure retires against kernel-
+            # checked in-house theorems, not Mathlib PR status. Not offered
+            # for kind=mathlib_pr (genuine PR campaigns keep the ledger path).
+            if kind in ("infrastructure", "mathlib_pr_series") and b.get("referent_theorems"):
+                cleared, reason = _eval_in_house_referent(b, db or {})
+                if not cleared:
+                    blockers.append({
+                        "kind": kind,
+                        "name": name,
+                        "reason": reason,
+                        "action": b.get("action"),
+                        "estimated_sessions": b.get("estimated_sessions"),
+                    })
+                continue
             # These are tracked by mathlib-contribution-tracker; treat as named-blocker
             # cleared only if they appear in the ledger AND status is in-flight.
             # Same filter the v4.0.0 release-gate uses at _eval_mathlib_upstream.

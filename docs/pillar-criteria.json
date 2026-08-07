@@ -1,6 +1,7 @@
 {
   "_comment": "Source of truth for pillar completion criteria. Human-readable mirror at docs/PILLAR-COMPLETION-CRITERIA.md. Consumed by scripts/release-audit.py.",
-  "_version": "1.0.0",
+  "_version": "1.1.0",
+  "_changelog": "1.1.0 (2026-08-07, prop-2026-07-11-001): in-house-referent clearing path (referent_theorems + referent_file) for infrastructure/mathlib_pr_series blockers; wired live-tree-verified referents for riemann {riemann_zeta_specialization, berry_keating_spectral_bridge} and gup {higgs_mechanism, beta_function_coupling_unification}; residue_theorem left honestly open on the ledger path.",
   "_target_release": "v4.0.0",
   "_generated_at_session": 340,
   "pillars": {
@@ -159,13 +160,26 @@
           "kind": "infrastructure",
           "name": "higgs_mechanism",
           "action": "formalize symmetry breaking; lemmas + capstone in PhysProof/Physics/GUT/SymmetryBreaking.lean",
-          "estimated_sessions": 8
+          "estimated_sessions": 8,
+          "referent_theorems": [
+            "stabilizer_is_standard_model"
+          ],
+          "referent_file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+          "referent_note": "verified 2026-08-07: .sorry-db status=done proof_kind=genuine + assert_no_sorry guard at source. The Elitzur/FMS statements (elitzur_theorem_statement, fms_mechanism_statement) remain opaque-Prop placeholder axioms and are deliberately NOT referents — the breaking is named openly as not literally spontaneous."
         },
         {
           "kind": "infrastructure",
           "name": "beta_function_coupling_unification",
           "action": "RGE infrastructure + coupling unification proof",
-          "estimated_sessions": 8
+          "estimated_sessions": 8,
+          "referent_theorems": [
+            "sm_couplings_do_not_unify",
+            "mssm_couplings_do_not_unify_exactly",
+            "mssm_crossing_scales_agree",
+            "sm_crossing_scales_disagree"
+          ],
+          "referent_file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+          "referent_note": "verified 2026-08-07: the four s708 kernel-checked unification theorems; file carries zero sorry tokens and zero axiom declarations; proofs are nlinarith/norm_num over the structure fields (no native_decide)."
         },
         {
           "kind": "mathlib_pr",
@@ -202,13 +216,26 @@
           "kind": "infrastructure",
           "name": "riemann_zeta_specialization",
           "action": "RZ as specialization of Mathlib's Hurwitz zeta + functional equation",
-          "estimated_sessions": 10
+          "estimated_sessions": 10,
+          "referent_theorems": [
+            "countable_riemannZetaZeros",
+            "countable_im_riemannZetaZeros",
+            "zetaZero_im_mem_pointSpectrum"
+          ],
+          "referent_file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+          "referent_note": "verified 2026-08-07: PhysProof consumes Mathlib's riemannZeta directly (NontrivialZetaZero.isZero : riemannZeta val = 0 in Targets/RiemannHypothesis.lean feeds zetaZero_im_mem_pointSpectrum; countability rides Mathlib's isDiscrete_riemannZetaZeros). All three assert_no_sorry-guarded; in-file #print axioms shows the countability chain + point-spectrum membership are standard-axioms-only."
         },
         {
           "kind": "infrastructure",
           "name": "berry_keating_spectral_bridge",
           "action": "connect PhysProof PVM stack to RH spectral formulation",
-          "estimated_sessions": 15
+          "estimated_sessions": 15,
+          "referent_theorems": [
+            "berryKeatingOperator_exists_diagonal",
+            "diagonalBKSpectralMeasure_represents"
+          ],
+          "referent_file": "PhysProof/Targets/RiemannHypothesis.lean",
+          "referent_note": "verified 2026-08-07: the s711 diagonal instantiation (BerryKeatingOperator witnessed on DiagH via zetaDiagonalOperator + constructive diagPVM Represents bridge, spectral_theorem_axiom and berry_keating_operator_existence_axiom both absent from its closure per the in-file #print axioms block). Openly weak by design: one-directional inclusion only, no Berry-Keating naturality, no progress toward RH claimed."
         }
       ],
       "out_of_scope": [

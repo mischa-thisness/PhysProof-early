@@ -352,6 +352,10 @@ BACKFILL_OUT=$(python3 scripts/backfill-sorry-from-journals.py --summary 2>/dev/
 echo "    $BACKFILL_OUT"
 RECLASS_OUT=$(python3 scripts/reclassify-unblocked.py --summary 2>/dev/null || echo "(reclassify unavailable)")
 echo "    $RECLASS_OUT"
+# Blocker re-verify trigger (prop-2026-08-05-006 part (a)): approved proposals
+# that name a structure vs open-sorry blocker prose — advisory, never fatal
+REVERIFY_OUT=$(python3 scripts/blocker-reverify-trigger.py 2>/dev/null || echo "(blocker-reverify unavailable)")
+echo "$REVERIFY_OUT" | sed 's/^/    [blocker-reverify] /' || true
 python3 scripts/extract-session-errors.py --apply --from-journals 2>/dev/null || true
 STRAT_OUT=$(python3 scripts/strategy-index.py --rebuild --summary 2>/dev/null || echo "(strategy index unavailable)")
 echo "    $STRAT_OUT"
