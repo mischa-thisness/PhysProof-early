@@ -58,9 +58,12 @@ Bell test experiments (Hensen, Giustina, Shalm) are proved pairwise consistent d
 using different technologies across three continents. The three alpha_s measurements at
 different energy scales are proved pairwise disjoint, rigorously confirming monotone
 decrease (asymptotic freedom) even accounting for uncertainties. The W and Z boson masses
-are proved disjoint, confirming they are genuinely distinct particles. The entire lattice
-QCD glueball spectrum (0++ < 2++ < 0-+) is proved well-resolved with disjoint mass
-intervals. This module makes a fundamentally different epistemic claim from "experiment
+are proved disjoint, confirming they are genuinely distinct particles. In the lattice
+QCD glueball spectrum (0++ < 2++ < 0-+) the ground state is proved resolved from both
+excited states, while the 2++/0-+ excited pair honestly overlaps once the full
+stat ⊕ syst uncertainties are used (s797 correction — the old "entire spectrum
+well-resolved" claim rested on dropped systematics).
+This module makes a fundamentally different epistemic claim from "experiment
 matches theory" -- it tests experimental reproducibility itself.
 -/
 
@@ -281,26 +284,28 @@ theorem alpha_s_running_fully_resolved :
 
 /-! ## Glueball spectrum internal consistency -/
 
-/-- The extremal glueball pair (0++ vs 0−+) is disjoint — the third pair the
-    "no pair overlaps" claim below needs (s704): `1.710 + 0.050 = 1.760 <
-    2.525 = 2.560 − 0.035`. -/
+/-- The extremal glueball pair (0++ vs 0−+) is disjoint — with the full
+    stat ⊕ syst uncertainties (s797): `1.710 + 0.094 = 1.804 <
+    2.435 = 2.560 − 0.125`. -/
 theorem glueball_0pp_0mp_disjoint :
     glueball_0pp.disjointFrom glueball_0mp :=
   Measurement.disjointFrom_of_upper_lt_lower _ _
     (by simp [glueball_0pp, glueball_0mp]; norm_num)
 
-/-- The entire glueball mass spectrum is ordered with disjoint intervals:
-    0++ < 2++ < 0-+. No pair of glueball states has overlapping mass
-    intervals, confirming the spectrum is well-resolved.
-
-    All THREE pairs since s704 — the docstring said "no pair" while only the
-    two adjacent pairs were proved; the extremal `0++/0−+` pair
-    (`glueball_0pp_0mp_disjoint`) completes it. -/
+/-- **What the glueball spectrum honestly resolves** (restated s797,
+    2026-08-06 audit). The 0++ ground state — THE MASS GAP — is resolved
+    from both excited states at combined 1σ. The 2++/0−+ excited pair is
+    NOT: their intervals overlap once the ±120 MeV systematics both records
+    used to drop are restored (2.514 > 2.435). The previous statement here
+    asserted all three pairs disjoint ("the spectrum is well-resolved") and
+    was provable only over the understated errors; the overlap conjunct is
+    now stated positively rather than hidden. See
+    `glueball_2pp_0mp_overlap` (GlueballTest.lean) for the full story. -/
 theorem glueball_spectrum_resolved :
     glueball_0pp.disjointFrom glueball_2pp ∧
-    glueball_2pp.disjointFrom glueball_0mp ∧
-    glueball_0pp.disjointFrom glueball_0mp :=
-  ⟨glueball_0pp_2pp_disjoint, glueball_2pp_0mp_disjoint, glueball_0pp_0mp_disjoint⟩
+    glueball_0pp.disjointFrom glueball_0mp ∧
+    (∃ x : ℝ, x ∈ glueball_2pp.interval ∧ x ∈ glueball_0mp.interval) :=
+  ⟨glueball_0pp_2pp_disjoint, glueball_0pp_0mp_disjoint, glueball_2pp_0mp_overlap⟩
 
 /-! ## Type checks -/
 
@@ -367,9 +372,12 @@ theorem crossvalidation_long_chain_4_domain_meta_witness :
     (alpha_s_1tev.disjointFrom alpha_s_mz ∧
      alpha_s_mz.disjointFrom alpha_s_tau ∧
      alpha_s_1tev.disjointFrom alpha_s_tau) ∧
+    -- s797: the glueball conjunct now carries the HONEST spectrum shape —
+    -- ground state resolved from both excited states, excited pair
+    -- overlapping once the dropped ±120 MeV systematics were restored.
     (glueball_0pp.disjointFrom glueball_2pp ∧
-     glueball_2pp.disjointFrom glueball_0mp ∧
-     glueball_0pp.disjointFrom glueball_0mp) :=
+     glueball_0pp.disjointFrom glueball_0mp ∧
+     (∃ x : ℝ, x ∈ glueball_2pp.interval ∧ x ∈ glueball_0mp.interval)) :=
   ⟨bell_2015_pairwise_consistent,
    w_z_distinct_particles,
    alpha_s_running_fully_resolved,

@@ -7,11 +7,12 @@ difficulty: easy
 blocks: ym_mass_gap
 blockedBy: measurement, consistency, falsifiability
 desc: Hydrogen spectral line validation -- Rydberg formula predictions vs CODATA measurements
-relevance: The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) dominates the ~1.3 THz residual (a ~23 GHz remainder is relativistic/Lamb).
+relevance: The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures (Matveev et al. 2013; s797 correction — the encoded value is Matveev's, previously mis-cited to Parthey 2011), is among the most precisely measured physical constants. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) dominates the ~1.3 THz residual (a ~23 GHz remainder is relativistic/Lamb).
 diffRationale: Easy. All proofs are either norm_num, ring, or mechanical interval containment. Zero sorrys expected.
-ref: Parthey et al. (2011), CODATA 2018
+ref: Matveev et al. (2013), CODATA 2018
 url: https://en.wikipedia.org/wiki/Rydberg_formula
 links:
+  - Matveev et al. 2013: Precision Measurement of the Hydrogen 1S-2S Frequency via a 920-km Fiber Link | https://doi.org/10.1103/PhysRevLett.110.230801 | paper
   - Parthey et al. 2011: Improved Measurement of the Hydrogen 1S-2S Transition Frequency | https://arxiv.org/abs/1107.3101 | paper
 integrity: 100
 findings: 0
@@ -32,7 +33,7 @@ contagion: 0
   year: 2018
   lab: "CODATA"
 - name: hydrogen_1s_2s
-  display_name: "Hydrogen 1S-2S transition (Parthey 2011)"
+  display_name: "Hydrogen 1S-2S transition (Matveev 2013)"
   lean_def: hydrogen_1s_2s
   value: 2466061413187018
   uncertainty: 11
@@ -40,9 +41,9 @@ contagion: 0
   theory_bound: "[2465000000000000, 2468000000000000]"
   theory_bound_name: "Rydberg prediction interval"
   pass: true
-  reference: "Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)"
-  doi: "10.1103/PhysRevLett.107.203001"
-  year: 2011
+  reference: "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)"
+  doi: "10.1103/PhysRevLett.110.230801"
+  year: 2013
   lab: "MPQ Garching"
 -/
 
@@ -78,7 +79,7 @@ constant (as a frequency) and the 1S-2S measurement, then prove:
 ## Main definitions
 
 - `rydbergFrequency`         : R_inf * c = 3289841960250800 +- 6400 Hz (CODATA 2018)
-- `hydrogen_1s_2s`           : nu = 2466061413187018 +- 11 Hz (Parthey 2011)
+- `hydrogen_1s_2s`           : nu = 2466061413187018 +- 11 Hz (Matveev 2013; s797 correction)
 - `rydbergTransition`        : transition frequency formula R * (1/n1^2 - 1/n2^2)
 - `energy_ratio`             : generic energy level ratio (n1/n2)^2
 
@@ -116,7 +117,7 @@ which will ultimately validate the Yang-Mills mass gap.
 /- NARRATIVE
 This file validates the Rydberg formula E_n = -R_inf/n^2 against the most precisely
 measured atomic transition in physics: the hydrogen 1S-2S frequency at 2466061413187018
-+- 11 Hz (Parthey et al. 2011, 15 significant figures). The structural prediction
++- 11 Hz (Matveev et al. 2013, 15 significant figures; s797 correction). The structural prediction
 E_2/E_1 = 1/4 is proved as pure rational arithmetic, and the transition formula
 f_{1S->2S} = R_inf*c*3/4 is derived algebraically. The simple Rydberg prediction
 overshoots the measurement by ~1.32 THz; this well-understood residual is dominated
@@ -129,6 +130,7 @@ falsification chains.
 -/
 
 /- REFERENCES
+PAPER: Matveev et al., "Precision Measurement of the Hydrogen 1S-2S Frequency via a 920-km Fiber Link", PRL 110, 230801 (2013)
 PAPER: Parthey et al., "Improved Measurement of the Hydrogen 1S-2S Transition Frequency", PRL 107, 203001 (2011)
   url: https://doi.org/10.1103/PhysRevLett.107.203001
   doi: 10.1103/PhysRevLett.107.203001
@@ -198,7 +200,9 @@ def rydbergFrequency : Measurement where
 
 /-- Hydrogen 1S-2S two-photon transition frequency.
 
-    nu_{1S-2S} = 2466061413187018 +- 11 Hz (Parthey et al., 2011).
+    nu_{1S-2S} = 2466061413187018 +- 11 Hz (Matveev et al., 2013;
+    the record cited Parthey et al. 2011 until s797 — that measurement was
+    2466061413187035 +- 10 Hz).
 
     This is the most precisely measured atomic transition frequency in physics,
     determined by two-photon spectroscopy of atomic hydrogen at the Max-Planck
@@ -208,14 +212,18 @@ def rydbergFrequency : Measurement where
     The 15-digit value is encoded exactly as a rational number Q in Lean -- no
     floating-point approximation is needed because Q supports arbitrary precision. -/
 def hydrogen_1s_2s : Measurement where
-  experimentName := "Hydrogen 1S-2S transition (Parthey 2011)"
-  source := "Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)"
-  doi := "10.1103/PhysRevLett.107.203001"
-  year := 2011
-  value := 2466061413187018   -- Hz
+  experimentName := "Hydrogen 1S-2S transition (Matveev 2013)"
+  source := "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)"
+  doi := "10.1103/PhysRevLett.110.230801"
+  year := 2013
+  value := 2466061413187018   -- Hz — Matveev et al. 2013's value
   uncertainty := 11            -- Hz
   uncertainty_nonneg := by norm_num
   dimension := Dimension.frequency  -- Hz (time⁻¹), per the V4 rate-tag standard
+  -- RECORD CORRECTED s797 (2026-08-06 audit): this value/uncertainty pair
+  -- (…018 ± 11 Hz) is Matveev et al. 2013's, but the record cited Parthey
+  -- et al. 2011 — whose measurement was 2466061413187035 ± 10 Hz. Source,
+  -- year, and DOI now match the numbers.
 
 /-- **Dimension audit (pass 28).** Both frequency measurements in this file
     carry the honest `Dimension.frequency = ⟨0,0,-1,0,0,0,0⟩` tag (Hz = s⁻¹),

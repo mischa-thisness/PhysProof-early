@@ -118,9 +118,9 @@ scalar glueball at 1.71 GeV IS the mass gap — the central target of the entire
 
 ## Main definitions
 
-- `glueball_0pp` : lightest scalar glueball 0++ = 1.71 ± 0.05 GeV
-- `glueball_2pp` : tensor glueball 2++ = 2.39 ± 0.03 GeV
-- `glueball_0mp` : pseudoscalar glueball 0-+ = 2.56 ± 0.035 GeV
+- `glueball_0pp` : lightest scalar glueball 0++ = 1.710 ± 0.094 GeV (stat ⊕ syst, s797)
+- `glueball_2pp` : tensor glueball 2++ = 2.390 ± 0.124 GeV (stat ⊕ syst, s797)
+- `glueball_0mp` : pseudoscalar glueball 0-+ = 2.560 ± 0.125 GeV (stat ⊕ syst, s797)
 - `string_tension` : √σ = 0.440 ± 0.010 GeV
 - `pion_mass_pdg`  : m_π± = 139.57039 ± 0.00018 MeV (pseudo-Goldstone boson)
 
@@ -201,26 +201,36 @@ namespace PhysProof
 
 /-- Lightest scalar glueball (0++) mass from lattice QCD.
     THIS IS THE MASS GAP — the energy of the lightest pure-glue bound state.
-    Reference: Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999). -/
+    Reference: Chen et al., Phys. Rev. D 73, 014516 (2006): 1710 ± 50 (stat)
+    ± 80 (syst) MeV; total uncertainty in quadrature √(50²+80²) ≈ 94 MeV.
+
+    RECORD CORRECTED s797 (2026-08-06 audit): these central values are Chen
+    et al. 2006's, but the record cited Morningstar & Peardon 1999 (whose
+    0++ is 1730 ± 50 ± 80) AND silently dropped the ±80 systematic —
+    understating the headline mass-gap uncertainty ~2×. Source, year, DOI,
+    and total uncertainty now honest. -/
 def glueball_0pp : Measurement where
   experimentName := "Lightest scalar glueball 0++ (lattice QCD)"
-  source := "Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)"
-  doi := "10.1103/PhysRevD.60.034509"
-  year := 1999
+  source := "Chen et al., Phys. Rev. D 73, 014516 (2006)"
+  doi := "10.1103/PhysRevD.73.014516"
+  year := 2006
   value := 1710 / 1000 -- 1.710 GeV
-  uncertainty := 50 / 1000 -- ± 0.050 GeV
+  uncertainty := 94 / 1000 -- ± 0.094 GeV = √(50² + 80²) MeV, stat ⊕ syst
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
 /-- Tensor glueball (2++) mass from lattice QCD.
-    Reference: Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999). -/
+    Reference: Chen et al., Phys. Rev. D 73, 014516 (2006): 2390 ± 30 (stat)
+    ± 120 (syst) MeV; total uncertainty √(30²+120²) ≈ 124 MeV.
+    (Record corrected s797 — same mis-attribution + dropped systematic as
+    `glueball_0pp` above.) -/
 def glueball_2pp : Measurement where
   experimentName := "Tensor glueball 2++ (lattice QCD)"
-  source := "Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)"
-  doi := "10.1103/PhysRevD.60.034509"
-  year := 1999
+  source := "Chen et al., Phys. Rev. D 73, 014516 (2006)"
+  doi := "10.1103/PhysRevD.73.014516"
+  year := 2006
   value := 2390 / 1000 -- 2.390 GeV
-  uncertainty := 30 / 1000 -- ± 0.030 GeV
+  uncertainty := 124 / 1000 -- ± 0.124 GeV = √(30² + 120²) MeV, stat ⊕ syst
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -232,7 +242,7 @@ def glueball_0mp : Measurement where
   doi := "10.1103/PhysRevD.73.014516"
   year := 2006
   value := 2560 / 1000 -- 2.560 GeV
-  uncertainty := 35 / 1000 -- ± 0.035 GeV
+  uncertainty := 125 / 1000 -- ± 0.125 GeV = √(35² + 120²) MeV, stat ⊕ syst (s797: systematic restored)
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -410,19 +420,35 @@ theorem glueball_0mp_positive :
 /-! ## Interval disjointness: glueball mass hierarchy is rigorous -/
 
 /-- The scalar (0++) and tensor (2++) glueball intervals are disjoint.
-    0++ upper: 1.760, 2++ lower: 2.360. Gap = 0.600 GeV.
+    0++ upper: 1.804, 2++ lower: 2.266. Gap = 0.462 GeV (with the full
+    stat ⊕ syst uncertainties restored s797).
     This is the rigorous version of mass_hierarchy — not just central values. -/
 theorem glueball_0pp_2pp_disjoint :
     glueball_0pp.disjointFrom glueball_2pp := by
   apply Measurement.disjointFrom_of_upper_lt_lower
   simp [glueball_0pp, glueball_2pp]; norm_num
 
-/-- The tensor (2++) and pseudoscalar (0-+) glueball intervals are disjoint.
-    2++ upper: 2.420, 0-+ lower: 2.525. Gap = 0.105 GeV. -/
-theorem glueball_2pp_0mp_disjoint :
-    glueball_2pp.disjointFrom glueball_0mp := by
-  apply Measurement.disjointFrom_of_upper_lt_lower
-  simp [glueball_2pp, glueball_0mp]; norm_num
+/-- **The tensor (2++) and pseudoscalar (0-+) glueball intervals OVERLAP**
+    once the full uncertainties are honest: 2++ upper 2.390 + 0.124 = 2.514
+    vs 0-+ lower 2.560 − 0.125 = 2.435.
+
+    CORRECTED s797 (2026-08-06 audit): the previous theorem here asserted
+    `disjointFrom` — "2++ upper: 2.420, 0-+ lower: 2.525, gap 0.105" — which
+    was provable ONLY because both records silently dropped their ±120 MeV
+    systematics. With Chen et al. 2006's stat ⊕ syst totals the two excited
+    states are NOT resolved at combined 1σ; only the 0++ ground state is
+    resolved from both (see `glueball_0pp_2pp_disjoint` and
+    `glueball_0pp_0mp_disjoint`). A false resolution claim backed by
+    understated errors is exactly what this Validation layer exists to
+    catch. -/
+theorem glueball_2pp_0mp_overlap :
+    ∃ x : ℝ, x ∈ glueball_2pp.interval ∧ x ∈ glueball_0mp.interval := by
+  -- Explicit witness 2.450 GeV: inside 2++ [2.266, 2.514] and 0-+ [2.435, 2.685].
+  -- (CrossValidation's `Measurement.intervals_overlap` helper lives downstream
+  -- of this file and cannot be used here.)
+  refine ⟨49/20, ?_, ?_⟩ <;>
+    · simp only [Measurement.interval, Set.mem_Icc, glueball_2pp, glueball_0mp]
+      norm_num
 
 /-! ## Falsification chains -/
 
@@ -458,7 +484,7 @@ theorem heavy_glueball_falsified (T : Prop)
 #check chiral_scale_hierarchy_chain
 #check naive_pion_below_sigma_false
 #check glueball_0pp_2pp_disjoint
-#check glueball_2pp_0mp_disjoint
+#check glueball_2pp_0mp_overlap
 #check massless_spectrum_falsified
 #check heavy_glueball_falsified
 #check GlueballMassGapTest

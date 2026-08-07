@@ -80,13 +80,13 @@ TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory (1995)
   url: https://doi.org/10.1201/9780429503559
   doi: 10.1201/9780429503559
   cited_by: 359
-  "Appendix: Conventions and Feynman Rules. Establishes the (-,+,+,+) metric signature used here."
+  "Appendix: Conventions and Feynman Rules. Uses the (+,-,-,-) ('mostly-minus') signature; our choice of (-,+,+,+) requires sign awareness when translating. (Attribution corrected s797 — the 2026-08-06 audit found the P&S/Weinberg signature attributions exactly swapped.)"
 
 TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I (1995)
   url: https://doi.org/10.1017/CBO9781139644167
   doi: 10.1017/cbo9781139644174
   cited_by: 1196
-  "Chapter 2: Relativistic Quantum Mechanics. Uses (+,-,-,-) signature; our choice of (-,+,+,+) requires sign awareness when translating."
+  "Chapter 2: Relativistic Quantum Mechanics. Uses the (-,+,+,+) ('mostly-plus') signature adopted here — Weinberg's eta = diag(-1,+1,+1,+1). (Attribution corrected s797.)"
 
 TEXTBOOK: Misner, Thorne & Wheeler, Gravitation (1973)
   url: https://doi.org/10.1002/asna.19752960110
