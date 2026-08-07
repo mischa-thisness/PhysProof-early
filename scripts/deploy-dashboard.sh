@@ -285,7 +285,10 @@ if [ -z "$CRED_SOURCE" ]; then
         echo "  keyring and future deploys will not prompt again."
         exit 1
     fi
-    CF_ANALYTICS_TOKEN=$(op item get "$OP_CF_ITEM" --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
+    # timeout: op blocks indefinitely on a locked vault, and it forks the
+    # `op daemon` that pinned the loop lock in the s786 fd-8 incident. Its
+    # three sibling calls above all carry this bound; this one was left bare.
+    CF_ANALYTICS_TOKEN=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
 
     # Opportunistically cache to keyring so next deploy skips op entirely.
     # Cache failure is loud but non-fatal (set -e would otherwise abort the
@@ -325,7 +328,7 @@ else
     printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
 fi
 
-DEPLOY_RESPONSE=$(curl -sf -X PUT \
+DEPLOY_RESPONSE=$(curl -sf --connect-timeout 10 --max-time 120 -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
     -H @"$CF_HEADERS_FILE" \
     -F "metadata=@-;type=application/json;filename=metadata.json" <<METADATA \
@@ -362,7 +365,7 @@ fi
 kv_put_file() {
     local key="$1"
     local file="$2"
-    curl -sf -X PUT \
+    curl -sf --connect-timeout 10 --max-time 120 -X PUT \
         "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}" \
         -H @"$CF_HEADERS_FILE" \
         -H "Content-Type: application/octet-stream" \
@@ -536,7 +539,7 @@ fi
 echo "-> Post-deploy verification..."
 sleep 5  # Pause for Cloudflare edge propagation (2s was too short, caused false failures)
 
-PROD_HTML=$(curl -sf "https://${DOMAIN}/?_deploy_check=$(date +%s)" 2>/dev/null || echo "")
+PROD_HTML=$(curl -sf --connect-timeout 10 --max-time 30 "https://${DOMAIN}/?_deploy_check=$(date +%s)" 2>/dev/null || echo "")
 PROD_LEN=${#PROD_HTML}
 PROD_TITLE=$(echo "$PROD_HTML" | grep -o '<title>[^<]*</title>' || echo "no title")
 PROD_OK=true

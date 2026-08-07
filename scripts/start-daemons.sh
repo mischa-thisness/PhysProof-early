@@ -146,7 +146,21 @@ live_pids() {
         [ "$pid" = "$$" ] && continue
         pid_matches "$pid" "$name" && out="${out}${pid}"$'\n'
     done
-    printf '%s' "$out" | sed '/^$/d' | sort -n
+    out="$(printf '%s' "$out" | sed '/^$/d' | sort -n)"
+    # Drop child subshells (2026-08-06 audit): bash's command-substitution
+    # subshells carry the parent daemon's argv, so pgrep -f matches them and
+    # the dedupe below would SIGKILL a healthy in-flight poll as a
+    # "duplicate". A candidate whose PPID is itself a candidate is a child
+    # of the real daemon, not a second daemon — exclude it.
+    local filtered="" ppid
+    for pid in $out; do
+        ppid=$(awk '{print $4}' "/proc/$pid/stat" 2>/dev/null || echo 0)
+        if printf '%s\n' "$out" | grep -qx "$ppid"; then
+            continue
+        fi
+        filtered="${filtered}${pid}"$'\n'
+    done
+    printf '%s' "$filtered" | sed '/^$/d'
 }
 
 # ── Ensure exactly one healthy daemon of a kind ───────────────────
@@ -198,6 +212,14 @@ start_sysmetrics() {
         nohup python3 "$SCRIPT_DIR/emit-sysmetrics.py" --interval 30 \
             </dev/null >/dev/null 2>&1 9>&- &
         local pid=$!
+        # Verify the process survived startup before registering it — a daemon
+        # that exits on its own flock failure used to be registered with a
+        # fresh heartbeat, masking its death for 3x interval (2026-08-06 audit).
+        sleep 1
+        if ! kill -0 "$pid" 2>/dev/null; then
+            echo "   Sysmetrics daemon: FAILED to start (PID $pid exited immediately) — NOT registered"
+            return 1
+        fi
         echo "$pid" > "$PROJECT_DIR/.sysmetrics.pid"
         update_registry sysmetrics "$pid" 30
         echo "   Sysmetrics daemon: PID $pid (30s interval)"
@@ -211,6 +233,14 @@ start_inverter() {
         nohup bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 \
             </dev/null >/dev/null 2>&1 9>&- &
         local pid=$!
+        # Same verify-alive as sysmetrics: push-inverter exits after a failed
+        # `flock -w 10` (predecessor's orphan pinning the lock) — waiting 11s
+        # catches exactly that window before writing a false-fresh heartbeat.
+        sleep 11
+        if ! kill -0 "$pid" 2>/dev/null; then
+            echo "   Inverter daemon: FAILED to start (PID $pid exited — likely lock held by an orphan; check: fuser .push-inverter.lock) — NOT registered"
+            return 1
+        fi
         echo "$pid" > "$PROJECT_DIR/.inverter.pid"
         update_registry inverter "$pid" 60
         echo "   Inverter daemon: PID $pid (60s interval)"

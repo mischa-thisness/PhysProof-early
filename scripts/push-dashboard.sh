@@ -942,6 +942,7 @@ fi
 # the request (same pattern as emit.sh; deploy-dashboard.sh uses a 0600
 # header file for the same reason).
 RESPONSE=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/sync" \
+    --connect-timeout 10 --max-time 180 \
     -H "Content-Type: application/json" \
     -H @- \
     -d "@${PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
@@ -1170,7 +1171,7 @@ python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
 # Verify: check that the latest session journal made it to the dashboard
 LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 | grep -oP 'session-\K\d+')
 if [ -n "$LATEST_SESSION" ]; then
-    VERIFY=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
+    VERIFY=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" --connect-timeout 10 --max-time 20 "${DASH_URL}/api/session/${LATEST_SESSION}" \
         -H @- 2>/dev/null || echo -e "\n000")
     VERIFY_CODE=$(echo "$VERIFY" | tail -1)
     if [ "$VERIFY_CODE" = "200" ]; then
@@ -1179,7 +1180,7 @@ if [ -n "$LATEST_SESSION" ]; then
         echo "  ⚠ Verification failed for session $LATEST_SESSION (HTTP $VERIFY_CODE) — retrying..."
         # Single retry
         sleep 2
-        VERIFY2=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
+        VERIFY2=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" --connect-timeout 10 --max-time 20 "${DASH_URL}/api/session/${LATEST_SESSION}" \
             -H @- 2>/dev/null || echo -e "\n000")
         VERIFY2_CODE=$(echo "$VERIFY2" | tail -1)
         if [ "$VERIFY2_CODE" = "200" ]; then

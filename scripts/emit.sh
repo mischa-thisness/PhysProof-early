@@ -115,7 +115,14 @@ push_event() {
     local HTTP_CODE
     HTTP_CODE=$(echo "$CURL_OUT" | tail -1)
 
-    if [ $CURL_EXIT -ne 0 ] || [ "${HTTP_CODE:-0}" -ge 400 ]; then
+    # HTTP_CODE is tail -1 of curl's combined output; on some curl errors it
+    # is a non-numeric error line, and `[ "foo" -ge 400 ]` errors out and
+    # evaluates FALSE — dropping a failed push as a success (2026-08-06
+    # audit). Treat any non-numeric code as failure so the event is queued.
+    case "$HTTP_CODE" in
+        ''|*[!0-9]*) return 1 ;;
+    esac
+    if [ $CURL_EXIT -ne 0 ] || [ "$HTTP_CODE" -ge 400 ]; then
         return 1
     fi
     return 0

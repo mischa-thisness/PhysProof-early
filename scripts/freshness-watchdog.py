@@ -231,8 +231,11 @@ def run_repair(check_name, repair_action):
 
     elif repair_action == 'restart':
         print(f"  Repairing: restarting daemons...")
+        # timeout must exceed start-daemons.sh's own `flock -w 30` — at 30 the
+        # subprocess timeout could SIGKILL it between killing the old daemon
+        # and starting the new one, leaving ZERO daemons (2026-08-06 audit).
         return _run_fixer(
-            ['bash', 'scripts/start-daemons.sh'], timeout=30)
+            ['bash', 'scripts/start-daemons.sh'], timeout=75)
 
     elif repair_action == 'archive':
         print(f"  Repairing: archiving activity log...")

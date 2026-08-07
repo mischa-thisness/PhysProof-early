@@ -135,11 +135,22 @@ E_SPECIES="${HA_SPECIES:-sensor.species_today}"
 E_LAST_BIRD="${HA_LAST_BIRD:-sensor.last_detection}"
 ENERGY_BASELINE=1489
 
-ha_get() {
-    curl -sf -H "Authorization: Bearer $HA_TOKEN" \
+ha_get() (
+    # Subshell body `( )` + exec 201>&- : the command-substitution subshells
+    # that call this function inherit the daemon's flock on fd 201; if the
+    # parent is killed mid-poll, an orphaned child holding that fd pins
+    # .push-inverter.lock and the restart's `flock -w 10` fails forever
+    # (2026-08-06 audit, live incident). Closing the fd here means no curl /
+    # python child can ever hold the lock. Closing a not-open fd is a no-op.
+    exec 201>&- 2>/dev/null || true
+    # --max-time/--connect-timeout: a sleeping/slow HA box must never wedge
+    # the 60s loop — the audit found this exact curl blocking forever
+    # (heartbeat 514s stale on a 60s interval).
+    curl -sf --connect-timeout 3 --max-time 8 \
+        -H "Authorization: Bearer $HA_TOKEN" \
         -H "Content-Type: application/json" \
         "$HA_URL/api/states/$1" 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('state',''))" 2>/dev/null
-}
+)
 
 push_once() {
     local battery_v load_w output_v temp_f solar_w solar_v bat_temp light_clear light_nir forecast_now forecast_today

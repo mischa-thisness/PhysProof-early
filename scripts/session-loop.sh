@@ -228,7 +228,7 @@ loop_publish() {
             bash scripts/emit.sh stuck "loop_push_divergence" \
                 "$ahead commit(s) unpushed for $div_count consecutive iterations — remote may be down; proofs live only on local disk" 2>/dev/null || true
             echo "   -> forcing FULL off-site repo bundle (remote unreachable; --auto 7-day timer too slow here)"
-            timeout 600 bash scripts/backup-offsite.sh --full 2>&1 | tail -3 | sed 's/^/   /' || \
+            timeout 600 bash scripts/backup-offsite.sh --full 8>&- 2>&1 | tail -3 | sed 's/^/   /' || \
                 echo "   !! full off-site bundle also failed — local disk is the only copy"
         fi
     else
@@ -257,7 +257,7 @@ loop_publish() {
     # Offsite light backup (memory + plans, audit 2026-06-10 H-4) after each
     # publish. Fail-soft by design: a failed backup never halts the loop, but
     # must be visible on the feed — not only in this console log.
-    if bash scripts/backup-offsite.sh --light 2>&1 | sed 's/^/   /'; then
+    if bash scripts/backup-offsite.sh --light 8>&- 2>&1 | sed 's/^/   /'; then
         echo "   ✓ offsite light backup (memory + plans)"
     else
         echo "   !! offsite light backup FAILED — will retry next iteration"
@@ -363,17 +363,20 @@ case "$ACTION" in
         echo "╚══════════════════════════════════════════════════════════════╝"
 
         # Emit immediately — dashboard shows loop is alive before anything else runs
-        bash scripts/emit.sh pipeline_step "loop" "autonomous proof loop starting (cold start, iteration 1)" 1 2>/dev/null &
+        # (8>&- on every backgrounded/long-lived spawn: a child that outlives
+        # the iteration must never inherit the .session-loop.lock fd — the
+        # s786 op-daemon wedge class.)
+        bash scripts/emit.sh pipeline_step "loop" "autonomous proof loop starting (cold start, iteration 1)" 1 8>&- 2>/dev/null &
 
         # AXLE readiness pulse — advisory 2nd oracle availability on the live feed
         if python3 -c "import sys; sys.path.insert(0,'scripts'); import axle; sys.exit(0 if axle.is_enabled() else 1)" 2>/dev/null; then
-            bash scripts/emit.sh pipeline_step "axle:loop" "AXLE advisory oracle active for this loop — disprove pre-flight + sorry2lemma available" 1 2>/dev/null &
+            bash scripts/emit.sh pipeline_step "axle:loop" "AXLE advisory oracle active for this loop — disprove pre-flight + sorry2lemma available" 1 8>&- 2>/dev/null &
         fi
 
         # Snapshot sorry-db for auto-journal diffing
         snapshot_sorry_db
 
-        bash scripts/start-session.sh
+        bash scripts/start-session.sh 8>&-   # 8>&-: ~40 backgrounded subshells must not inherit the loop lock
         bash scripts/start-daemons.sh 8>&- 2>/dev/null || true  # 8>&-: don't leak the loop lock into the daemons
 
         # Write loop state.
@@ -674,7 +677,7 @@ PROTOCOL
         # log_stop_reason, exit 1, loop state preserved so a fixed `resume`
         # re-enters cleanly (regime_error-style teardown would orphan the
         # still-open session).
-        if ! bash scripts/end-session.sh --warm "$MSG"; then
+        if ! bash scripts/end-session.sh --warm "$MSG" 8>&-; then  # 8>&-: Phase E backgrounds network jobs
             echo ""
             echo "  !! LOOP STOPPED — end-session.sh --warm exited non-zero (fail-closed)."
             echo "     The session did NOT close cleanly; nothing was published."
@@ -855,7 +858,7 @@ PROTOCOL
         # Fail-closed (audit 2026-06-10): same exit-code capture as the
         # resume branch — a failed final end must not publish or tear down
         # loop state as if the session had closed cleanly.
-        if ! bash scripts/end-session.sh "$MSG"; then
+        if ! bash scripts/end-session.sh "$MSG" 8>&-; then  # 8>&-: Phase E backgrounds network jobs
             echo ""
             echo "  !! FINAL END ABORTED — end-session.sh exited non-zero (fail-closed)."
             echo "     Loop state preserved; investigate, then re-run:"

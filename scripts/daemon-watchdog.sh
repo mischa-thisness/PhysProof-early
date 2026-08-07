@@ -55,8 +55,29 @@ if [ -f .session-loop-state.json ] && [ -f .session-loop-yield ]; then
     fi
 fi
 
-if [ "$age" -lt "$STALE_S" ] && pgrep -u "$USER" -f "emit-sysmetrics\.py" >/dev/null 2>&1; then
-    exit 0   # healthy — emit.sh --stats is running and recent
+# Inverter health (2026-08-06 audit): the healthy-exit used to test ONLY
+# sysmetrics, so a wedged inverter was invisible to the watchdog by
+# construction — exactly the live incident (heartbeat 514s stale on a 60s
+# loop, wedged on a timeout-less curl). Healthy now requires the inverter,
+# WHEN registered, to have a fresh registry heartbeat (< 3x its interval).
+# An inverter absent from the registry (no .env / HA_URL) stays a no-op.
+inverter_ok=0
+python3 - <<'PY' 2>/dev/null || inverter_ok=1
+import json, sys, time
+try:
+    d = json.load(open('.daemon-registry.json'))["daemons"]
+except Exception:
+    sys.exit(0)          # no registry -> nothing registered -> OK
+inv = d.get("inverter")
+if not inv:
+    sys.exit(0)          # never registered -> OK
+stale = (time.time() - inv.get("heartbeat", 0)) > inv.get("interval", 60) * 3
+sys.exit(1 if stale else 0)
+PY
+
+if [ "$age" -lt "$STALE_S" ] && [ "$inverter_ok" = "0" ] \
+   && pgrep -u "$USER" -f "emit-sysmetrics\.py" >/dev/null 2>&1; then
+    exit 0   # healthy — emit.sh --stats recent AND registered daemons' heartbeats fresh
 fi
 
 # Stale or absent — (re)start the daemons. start-daemons.sh is the canonical,
