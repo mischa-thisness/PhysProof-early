@@ -568,13 +568,77 @@ def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
     **Mathlib gap.** Mathlib v4.30 has `IsHermitian.eigenvalues` and
     `Matrix.posDef`/`posSemidef`, but no `Matrix.inertia` and no
     Sylvester's law bridging leading minors to eigenvalue counts.
-    See Gap 5 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
+    See Gap 5 in `docs/MATHLIB-BLOCKERS-REPORT.md`.
+
+    **Statement repair (2026-08-06 full-tree audit).** The s236 statement
+    carried no hypothesis and was refuted at `H = diag(0, 1)`, `t = 0`:
+    the minor sequence of `H - 0•1` is `(1, 0, 0)` with zero sign changes,
+    so the left side is `0`, while `0` is an eigenvalue and the right side
+    counts it (`= 1`) — a boundary/strictness defect (minor sign changes
+    count eigenvalues `< t`; the right side counts `≤ t`; they disagree
+    exactly when `t` is an eigenvalue, and vanishing intermediate minors
+    additionally break the naive count). The classical statement (Jacobi's
+    theorem; Parlett, The Symmetric Eigenvalue Problem (1998), Ch. 3)
+    requires all leading principal minors of `H - t•1` to be nonzero;
+    `hminors` adds exactly that. It subsumes "`t` is not an eigenvalue"
+    (the `k = n` minor is `det(H - t•1)`), so under it `< t` and `≤ t`
+    agree and the stated equality is the true Sylvester/Jacobi count.
+    Positive-control `example`s below kernel-check the countermodel. -/
 private axiom countEigsBelow_eq_spectrum_count
     {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
-    (H : RatHermitian n) (t : ℚ) :
+    (H : RatHermitian n) (t : ℚ)
+    (hminors : ∀ k : Fin (n + 1), k.val ≠ 0 →
+      leadingMinorSeq (H.entries - t • 1) k ≠ 0) :
     countEigsBelow H.entries t =
       (Finset.univ.filter
         (fun i : Fin n => H.isHermitian.eigenvalues i ≤ (t : ℝ))).card
+
+/-- Helper for the positive control below: at `H = diag(0, 1)`, `t = 0`
+    the leading-minor sequence of `H - 0•1 = diag(0, 1)` is exactly
+    `(1, 0, 0)` — computed here entry-by-entry via `det_fin_one` /
+    `det_fin_two` (`Matrix.det` does not kernel-reduce, so `decide`
+    cannot check this directly). -/
+private lemma leadingMinorSeq_diag01_eq :
+    leadingMinorSeq
+      ((Matrix.diagonal (fun i : Fin 2 => (i.val : ℚ))) - (0 : ℚ) • 1) =
+    fun k => if k.val = 0 then (1 : ℚ) else 0 := by
+  funext k
+  rcases k with ⟨kv, hkv⟩
+  interval_cases kv
+  · simp [leadingMinorSeq]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_one]
+    simp [Fin.castLE]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_two]
+    simp
+
+/-- **Positive control for the 2026-08-06 repair of
+    `countEigsBelow_eq_spectrum_count`.** At `H = diag(0, 1)`, `t = 0`
+    the leading-minor sequence of `H - 0•1 = diag(0, 1)` is `(1, 0, 0)`,
+    so `countEigsBelow` reports `0` — but `0` IS an eigenvalue of
+    `diag(0, 1)`, so the true count of eigenvalues `≤ 0` is `1`. The
+    pre-repair axiom asserted `0 = 1` on this instance. This example
+    machine-checks the left side of that refutation. -/
+example :
+    countEigsBelow (Matrix.diagonal (fun i : Fin 2 => (i.val : ℚ))) 0 = 0 := by
+  unfold countEigsBelow
+  rw [leadingMinorSeq_diag01_eq]
+  unfold signChanges
+  rw [List.countP_eq_zero]
+  intro k hk
+  fin_cases k <;> simp
+
+/-- **The repaired hypothesis trips exactly at the countermodel:** the
+    first leading principal minor of `diag(0, 1) - 0•1` vanishes, so the
+    repaired `countEigsBelow_eq_spectrum_count` cannot be instantiated at
+    `(diag(0, 1), t = 0)` — the two-sided guard that turns the s236
+    counterexample into a permanent regression check. -/
+example :
+    leadingMinorSeq
+      ((Matrix.diagonal (fun i : Fin 2 => (i.val : ℚ))) - (0 : ℚ) • 1)
+      ⟨1, by omega⟩ = 0 := by
+  simpa using congrFun leadingMinorSeq_diag01_eq ⟨1, by omega⟩
 
 /-- **Mathlib debt axiom (session 236, Gap 5):** As bisection refines, the
     limit of `bisectNth` is an eigenvalue of `H.toRealMatrix`. This follows

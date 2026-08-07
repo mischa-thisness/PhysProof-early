@@ -911,10 +911,29 @@ structure TripartiteEntropy (H_A H_B H_C : Type*)
   Note: `traceLeft` traces out the first (left) factor, so
   `ρ_AB.traceLeft : DensityOperator H_B`. -/
   ρ_B_from_AB_eq : ρ_B = ρ_AB.traceLeft
-  -- Note: ρ_BC consistency (ρ_BC = Tr_A(ρ_ABC) via reassociation) is not
-  -- expressed computably here because it requires the tensor product
-  -- associator (H_A ⊗ H_B) ⊗ H_C ≃ H_A ⊗ (H_B ⊗ H_C) to extract ρ_BC.
-  -- A future session should add this when the associator infrastructure exists.
+  /-- Consistency: ρ_BC is the partial trace of ρ_ABC over A.
+
+  **2026-08-06 audit repair.** This field was previously MISSING (only a
+  comment noted the gap), so `ρ_BC` was a free field: any density operator
+  on `H_B ⊗ H_C` was admissible, and `strongSubadditivity_axiom` — which
+  quantifies over this structure — was false as stated (see its docstring
+  for the countermodel).
+
+  The equation `ρ_BC = Tr_A(ρ_ABC)` cannot be written with
+  `DensityOperator.traceLeft` directly because the repo has no tensor
+  associator `(H_A ⊗ H_B) ⊗ H_C ≃ H_A ⊗ (H_B ⊗ H_C)`. Instead we state it
+  in the associator-free matrix-element form used by `partialTraceLeft`
+  itself: on pure tensors,
+  `⟨b ⊗ c, ρ_BC (b' ⊗ c')⟩ = Σₐ ⟨(eₐ ⊗ b) ⊗ c, ρ_ABC ((eₐ ⊗ b') ⊗ c')⟩`
+  over the standard orthonormal basis `{eₐ}` of `H_A`. Pure tensors span
+  `H_B ⊗ H_C` and both sides are sesquilinear, so this pins `ρ_BC` to the
+  A-marginal of `ρ_ABC` exactly. -/
+  ρ_BC_eq : ∀ (b b' : H_B) (c c' : H_C),
+    @inner ℂ (H_B ⊗[ℂ] H_C) _ (b ⊗ₜ[ℂ] c) (ρ_BC.op (b' ⊗ₜ[ℂ] c')) =
+    ∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ ((H_A ⊗[ℂ] H_B) ⊗[ℂ] H_C) _
+        ((stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] b) ⊗ₜ[ℂ] c)
+        (ρ_ABC.op ((stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] b') ⊗ₜ[ℂ] c'))
 
 /-- Quantum conditional entropy: S(A|B) = S(AB) - S(B).
 
@@ -1039,6 +1058,18 @@ Axiomatizing Lieb's concavity theorem would re-do work that is already
 complete in Lean-QuantumInfo — a wasted axiom. Axiomatizing the
 abstract conclusion directly is strictly weaker (more honest), since
 it commits only to the single fact we actually need.
+
+## Statement repair (2026-08-06 full-tree audit)
+
+Before 2026-08-06, `TripartiteEntropy` constrained `ρ_AB` and `ρ_B` but
+left `ρ_BC` a FREE field, so this axiom asserted SSA for arbitrary
+`ρ_BC` — false: take `ρ_ABC` maximally mixed on `(ℂ² ⊗ ℂ²) ⊗ ℂ²` with
+its true AB/B marginals (entropies `ln 8`, `ln 4`, `ln 2`) and `ρ_BC`
+any pure state (entropy `0`); the asserted inequality becomes
+`ln 8 + ln 2 ≤ ln 4 + 0`, which is false. The repair added the missing
+marginal-consistency field `ρ_BC_eq` to `TripartiteEntropy`, making
+this the true Lieb–Ruskai statement. The axiom's own statement text is
+unchanged; only the structure it quantifies over gained the constraint.
 
 Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941.
 Bridge: Lean-QuantumInfo `Sᵥₙ_strong_subadditivity` (zero sorry).

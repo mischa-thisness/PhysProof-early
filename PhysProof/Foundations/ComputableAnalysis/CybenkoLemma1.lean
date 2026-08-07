@@ -11,7 +11,7 @@ phase: 7
 difficulty: medium
 blocks:
 blockedBy: neural_verification
-desc: States Cybenko's 1989 Lemma 1 specialized to ReLU as the named axiom relu_discriminatory_axiom: a finite signed Borel measure that integrates every ramp relu(w·x + b) to zero (via its Jordan decomposition) must be zero. Proves two sanity lemmas — reluRamp is continuous and reluRamp w b 0 = relu b.
+desc: States Cybenko's 1989 Lemma 1 specialized to ReLU as the named axiom relu_discriminatory_axiom: a finite signed Borel measure supported in a compact set that integrates every ramp relu(w·x + b) to zero (via its Jordan decomposition) must be zero. The compact-support hypothesis was added by the 2026-08-06 audit repair — without it the statement is junk-value refutable by heavy-tailed measures. Proves two sanity lemmas — reluRamp is continuous and reluRamp w b 0 = relu b.
 relevance: The second of two prerequisites (after signed_riesz_nonzero_measure, closed s419) for retiring the universal-approximation axiom multivariate_continuous_to_shallow_relu_uat_axiom in MathLibDebt.lean. The composition route is documented in-module: Hahn–Banach gives a nonzero functional vanishing on the ramp span, signed Riesz turns it into a nonzero measure, the discriminatory property forces that measure to zero — contradiction, so the span is dense. Estimated retirement ~150 LOC via the half-space indicator route.
 ref: PhysProof/Analysis/Measure/SignedRiesz.lean, PhysProof/Axioms/MathLibDebt.lean, PhysProof/Targets/NeuralVerification.lean
 integrity: 100
@@ -191,9 +191,32 @@ noncomputable def reluRamp (w : Fin n → ℝ) (b : ℝ) : (Fin n → ℝ) → �
     the half-space indicator construction. The session 421 scaffold
     introduces the name and seals the cascade now that
     `signed_riesz_nonzero_measure` (closed session 419) provides
-    the non-zero-measure step. -/
+    the non-zero-measure step.
+
+    ## Statement repair (2026-08-06 full-tree audit)
+
+    The s421 statement had NO support restriction — it quantified over
+    arbitrary finite signed measures on all of ℝⁿ, although this very
+    docstring (and Cybenko 1989, whose Lemma 1 is about `μ ∈ M(Iₙ)`,
+    measures on the compact cube) states the result over a compact `K`.
+    That unrestricted version is FALSE in Lean by junk-value refutation:
+    for n = 1 take `μ⁺ = Σ_{even |k| ≥ 2} k⁻² δ_k` and
+    `μ⁻ = c · Σ_{odd |k| ≥ 3} k⁻² δ_k` with `c` chosen so the total
+    masses agree (the parts are mutually singular, and each has
+    non-integrable first moment on BOTH tails). For every `w ≠ 0` the
+    ramp `x ↦ relu(wx + b)` grows linearly toward one heavy tail, so
+    both Bochner integrals are junk `0` (integrand not integrable);
+    for `w = 0` both integrals equal `relu(b) ·` (total mass) and the
+    difference vanishes because the masses agree. The hypothesis `hμ`
+    holds, yet `μ ≠ 0`. On a compact `K` the ramps are bounded, the
+    integrals are genuine, and the hole closes. Repair: added
+    `(K, hK, hKpos, hKneg)` restricting both Jordan parts of `μ` to a
+    compact set, matching Cybenko's actual hypotheses. -/
 axiom relu_discriminatory_axiom
+    (K : Set (Fin n → ℝ)) (hK : IsCompact K)
     (μ : SignedMeasure (Fin n → ℝ))
+    (hKpos : μ.toJordanDecomposition.posPart Kᶜ = 0)
+    (hKneg : μ.toJordanDecomposition.negPart Kᶜ = 0)
     (hμ : ∀ w : Fin n → ℝ, ∀ b : ℝ,
       ∫ x, reluRamp w b x ∂(μ.toJordanDecomposition.posPart)
         - ∫ x, reluRamp w b x ∂(μ.toJordanDecomposition.negPart) = 0) :
