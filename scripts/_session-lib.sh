@@ -49,8 +49,48 @@ git_add_tracked() {
     # Stage all modified tracked files + known database files + tracked directories
     # Replaces the hardcoded file list — auto-discovers new files in tracked dirs
 
-    # 1. Stage already-tracked files with modifications
-    git diff --name-only | xargs -r git add 2>/dev/null || true
+    # 1. Stage already-tracked files with modifications — EXCEPT .lean files
+    # that belong to another session (prop-2026-08-05-003, approved
+    # 2026-08-06). A dirty .lean file recorded in .session-lean-snapshot
+    # with an UNCHANGED hash was dirty before this session started and was
+    # never touched by it: staging it silently absorbs a parallel session's
+    # in-flight work under this session's commit message (reproduced s787
+    # commit 16452da21, s788 commit 9f9462ee6). Warn with filenames, stage
+    # none of them. Every .lean file that IS staged is printed, so the
+    # sweep is visible at close-out instead of discovered in the pushed diff.
+    local snapshot="$PROJECT_DIR/.session-lean-snapshot"
+    local foreign_lean="" staged_lean="" f h
+    while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        case "$f" in
+            *.lean)
+                if [ -f "$snapshot" ] && [ -f "$f" ]; then
+                    h=$(sha256sum "$f" 2>/dev/null | cut -d' ' -f1)
+                    if grep -qF "${h}	${f}" "$snapshot" 2>/dev/null; then
+                        foreign_lean="${foreign_lean}${f}"$'\n'
+                        continue
+                    fi
+                fi
+                staged_lean="${staged_lean}${f}"$'\n'
+                git add "$f" 2>/dev/null || true
+                ;;
+            *)
+                git add "$f" 2>/dev/null || true
+                ;;
+        esac
+    done <<EOF
+$(git diff --name-only)
+EOF
+    if [ -n "$staged_lean" ]; then
+        echo "  Staging .lean files modified this session:"
+        printf '%s' "$staged_lean" | sed 's/^/    /'
+    fi
+    if [ -n "$foreign_lean" ]; then
+        echo "  ⚠ FOREIGN-LEAN GUARD: NOT staging .lean file(s) dirty since before"
+        echo "    this session started and untouched by it (another session's work):"
+        printf '%s' "$foreign_lean" | sed 's/^/    /'
+        echo "    (stage manually or let the owning session commit them)"
+    fi
 
     # 2. Stage known database files (may be untracked on first creation)
     local db_files=(.sorry-db .audit-db .contagion-db .signature-registry

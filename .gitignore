@@ -87,6 +87,12 @@ tests/node_modules/
 .literature-index.json
 # Transient loop state/lock files (2026-06-18 loop-robustness hardening)
 .session-head-sha
+# Detached-resume console logs — created ad hoc by agent shell redirection,
+# never by any script; 31 were git-tracked before the 2026-08-06 audit
+# (untracked in s797). No script reads them back.
+.loop-resume-*.log
+# Per-session foreign-lean snapshot (prop-2026-08-05-003) — transient
+.session-lean-snapshot
 .session-loop.lock
 .session-loop-state.corrupt
 .svg-gate-fail-count

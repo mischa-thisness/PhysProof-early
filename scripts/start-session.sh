@@ -47,6 +47,20 @@ fi
 TMPDIR_SESSION=$(umask 077 && mktemp -d /tmp/physproof-session-XXXXXX)
 trap 'rm -rf "$TMPDIR_SESSION"' EXIT
 
+# ── Foreign-lean snapshot (prop-2026-08-05-003, approved 2026-08-06) ──
+# Record every ALREADY-DIRTY tracked .lean file with its content hash.
+# At close-out, git_add_tracked treats a dirty .lean whose hash is
+# UNCHANGED since this snapshot as another session's in-flight work and
+# refuses to stage it — end-session's blanket staging absorbed a parallel
+# session's .lean files in two consecutive sessions (s787 16452da21,
+# s788 9f9462ee6), corrupting attribution. A file this session later
+# edits gets a new hash and stages normally.
+{
+    git diff --name-only -- '*.lean' 2>/dev/null | while IFS= read -r f; do
+        [ -f "$f" ] && printf '%s\t%s\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$f"
+    done
+} > .session-lean-snapshot 2>/dev/null || true
+
 # ── Determine session number ──────────────────────────────────────────
 # Filters to strictly-numeric session IDs only: session-247.md counts;
 # session-247-continuation.md, session-247-draft.md etc. are IGNORED.
