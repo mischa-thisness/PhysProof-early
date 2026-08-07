@@ -32,12 +32,68 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lean_decl_re import AXIOM_RE, AXIOM_LINE_RE  # noqa: E402
 
+# String-literal + comment stripper (prop-2026-08-04-001): the axiom census
+# must scan a CODE view of each file, or a multi-line string literal whose
+# continuation line begins "axiom contagion. ..." (Linter.lean:206) is
+# harvested as a phantom axiom named 'contagion.' and reported at Level 4 as
+# an unsettled physics conjecture. split_code_and_prose preserves line/col
+# shape, so line numbers computed against the code view stay correct.
+# detect-kernel-trust-extension.py owns the canonical implementation (the
+# s439 detector-hygiene rule); its module name has dashes, hence importlib.
+import importlib.util as _ilu  # noqa: E402
+_dkte_spec = _ilu.spec_from_file_location(
+    "_dkte", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "detect-kernel-trust-extension.py"))
+_dkte = _ilu.module_from_spec(_dkte_spec)
+_dkte_spec.loader.exec_module(_dkte)
+split_code_and_prose = _dkte.split_code_and_prose
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
 OUTPUT = os.path.join(PROJECT_DIR, ".axiom-stratification.json")
 MATHLIB_DEBT_LEAN = os.path.join(LEAN_DIR, "Axioms", "MathLibDebt.lean")
+
+
+# Lean identifier shape — dotted namespaces, primes, and Unicode letterlikes
+# (subscripts ₀₁₂, Greek, etc.) allowed via \w, but no whitespace, no
+# newline, no '-'/'*'/parens, and no trailing dot. This is the filter that
+# keeps quoted PROSE out of the ledger loaders (prop-2026-08-04-005: the old
+# bare-quoted-string regex harvested 10 phantom "axioms" from comments in
+# MathLibDebt.lean; its own comment claimed comments cannot contain double
+# quotes, which is false for Lean line comments). ASCII-only was wrong on
+# first run: it discarded the real debt axiom hermitian_eigenvalues₀_continuous.
+_IDENT_SHAPE_RE = re.compile(r"^[\w.']+$")
+
+
+def _extract_identifier_strings(block, source_name):
+    """Every double-quoted string in `block` that is identifier-shaped.
+
+    Discards (LOUDLY, on stderr) any match containing whitespace, newlines,
+    or a trailing dot — those are prose fragments from Lean `--` comments
+    inside the list block, not axiom names. A silent discard would recreate
+    the original defect one layer up: a malformed real entry would just
+    vanish. The warning names the source list so the next author sees the
+    trap fire instead of having to go looking (prop-2026-08-04-005)."""
+    # Strip `--` line comments first so quoted phrases in comments never
+    # even reach the shape filter (belt and braces — the filter alone
+    # already rejects multi-word prose, but a comment could in principle
+    # quote a single identifier, e.g. -- see "foo_axiom").
+    code_lines = []
+    for line in block.split('\n'):
+        idx = line.find('--')
+        code_lines.append(line[:idx] if idx >= 0 else line)
+    code_block = '\n'.join(code_lines)
+    names = set()
+    for raw in re.findall(r'"([^"\\]+)"', code_block):
+        if _IDENT_SHAPE_RE.match(raw) and not raw.endswith('.'):
+            names.add(raw)
+        else:
+            print(f"  ⚠ {source_name}: discarding non-identifier entry "
+                  f"{raw[:60]!r} (prose fragment, not an axiom name)",
+                  file=sys.stderr)
+    return names
 
 
 def load_mathlib_debt_items():
@@ -68,10 +124,7 @@ def load_mathlib_debt_items():
     if not m:
         return set()
     block = m.group(1)
-    # Extract every double-quoted string. Lean comments are stripped out by the
-    # quoted-string regex naturally — comments cannot contain unescaped `"`.
-    names = re.findall(r'"([^"\\]+)"', block)
-    return set(names)
+    return _extract_identifier_strings(block, "mathlibDebtItems")
 
 
 def load_frontier_research_items():
@@ -105,8 +158,7 @@ def load_frontier_research_items():
     if not m:
         return set()
     block = m.group(1)
-    names = re.findall(r'"([^"\\]+)"', block)
-    return set(names)
+    return _extract_identifier_strings(block, "frontierResearchItems")
 
 LEVEL_NAMES = {
     0: "Lean Kernel",
@@ -163,17 +215,25 @@ def find_all_axioms():
         with open(filepath, encoding='utf-8', errors='replace') as f:
             content = f.read()
         lines = content.split('\n')
+        # Scan the CODE view: comments and string literals blanked, shape
+        # preserved (prop-2026-08-04-001 — the phantom 'contagion.' axiom
+        # was a string-literal continuation line).
+        code_view, _prose = split_code_and_prose(content)
+        code_lines = code_view.split('\n')
 
-        for m in axiom_re.finditer(content):
+        for m in axiom_re.finditer(code_view):
             name = m.group("name")
-            line_num = content[:m.start()].count('\n') + 1
+            line_num = code_view[:m.start()].count('\n') + 1
 
-            # Skip false positives: lines that are inside comments
-            # A line starting with "axiom" inside a block comment or
-            # after "--" would not be a real declaration. Check the raw line
-            # against the same canonical line-anchored declaration regex.
-            raw_line = lines[line_num - 1] if line_num <= len(lines) else ""
+            # Line-anchored check against the code view, so prose that
+            # happens to start a raw line can never qualify.
+            raw_line = code_lines[line_num - 1] if line_num <= len(code_lines) else ""
             if not AXIOM_LINE_RE.match(raw_line):
+                continue
+
+            # Identifier-shape safety net: a real Lean axiom name never ends
+            # with '.' and never contains whitespace.
+            if not _IDENT_SHAPE_RE.match(name) or name.endswith('.'):
                 continue
 
             # Grab context: 15 lines before and 5 lines after for classification
