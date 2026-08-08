@@ -142,19 +142,25 @@ found two more axioms that need one.
 
 ## Difficulty calibration
 
-- `AxiomCarriers.lean`: rated MEDIUM, actually EASY. Compiled first try; the
-  s788 module was a complete template and the only new thinking was the
-  generated-name filter (and reporting what it discards, so the guard cannot rot
-  for reasons unrelated to the axiom).
-- The ML repair: rated MEDIUM (a structure change with three consumers),
-  actually TRIVIAL — nothing in the tree ever constructed the structure, so the
-  field cost one line and two rebuilds.
-- The Clay refutation: rated HARD, actually EASY. I expected to fight
-  `WightmanTheory`; the refutation never reaches the physics. It is four tactic
-  lines and does not mention a quantum field theory at all.
+- `#axiom_carriers`: rated MEDIUM, actually EASY — compiled first try;
+  `AxiomCooccurrence.lean` was a complete template and the only new thinking was
+  `isGeneratedName` (excluding `isInternalDetail` / `native_decide` /
+  `congr_simp` from the pin, while still *reporting* the discarded count).
+- `weighted_stepFun_L2_convergence_general_yields_false`: rated EASY, actually
+  TRIVIAL — three lines, `h ℂ E f C hC hf hf_meas N y hy`, no tactic block. The
+  work was deciding to look, not doing it.
+- `margolus_levitin_bare_positivity_yields_false` + the `arises` repair: rated
+  MEDIUM (a structure change with three consumers), actually TRIVIAL — nothing
+  in the tree ever constructed an `OrthogonalizingEvolution`, so the field cost
+  one line; the only build failure was a missing
+  `import Mathlib.Util.AssertNoSorry`.
+- `constructive_yang_mills_existence_unbounded_action_yields_false`: rated HARD,
+  actually EASY. I expected to fight `WightmanTheory`; the refutation never
+  reaches the physics — `obtain`, `obtain`, `hC (fun _ => 1 - C)`, `linarith`,
+  and it does not mention a quantum field theory at all.
 - Finding the Clay defect: rated IMPOSSIBLE-THIS-SESSION, actually **already
-  written down** — the axiom's own docstring has described the counterexample
-  since s250 under the word "vacuously".
+  written down** — the docstring of `constructive_yang_mills_existence_axiom`
+  has described the counterexample since s250 under the word "vacuously".
 
 ## Literature
 
@@ -247,6 +253,35 @@ The other 54 are on the same road from the other end: `SpectralMeasure.Represent
 `stones_theorem_forward`, `schwingerTwoPoint_decay`. The spectral bridge and the
 Clay capstone were both resting on false premises, and neither was visible until
 something swept for it.
+
+## What should happen next
+
+1. **Kernel-verify the two unverified leads** before anything else:
+   `bisectLimit_is_eigenvalue_axiom` and `bisectNth_converges_to_ith_axiom`
+   (`FiniteDimSpectral.lean:653, 678`), reported false with a 3×3 countermodel
+   and a 96/214 randomised hit rate. Same protocol as today: a probe file,
+   `#print axioms`, then act. Then measure each with `#axiom_carriers` and let
+   the count pick the response (repair vs. contain-and-propose).
+2. **Run `#axiom_carrier_census` over the whole ledger.** It is written, tested
+   and unrun. Its output is the charter's retirement-priority order —
+   `constructive_yang_mills_existence_axiom` at 6 carriers and
+   `weighted_stepFun_L2_convergence` at 54 already show how differently two
+   "single axioms" price out.
+3. **Sweep for `pexp-801-01`'s shape** — docstrings containing *only* /
+   *provided* / *for admissible* / *for physically meaningful* beside a
+   declaration with no matching hypothesis. Two of today's three had it. The
+   falsifier is stated in heartbeat 529; recheck at s804.
+4. **For Mischa:** `prop-2026-08-08-006` (the Clay axiom's quantification —
+   the highest-stakes item in the queue, since it decides what
+   `yang_mills_existence_and_mass_gap_unconditional` claims) and
+   `prop-2026-08-08-005` (the 54-carrier migration plus the honest-count
+   taxonomy call). Behind them the standing queue: `-003` (ODE-pair
+   retirement), `-001`, `-002`, and the scoped Cloudflare Workers token. The
+   dashboard, reported DOWN in s800, is back up (HTTP 200) and syncing.
+5. **The re-routing repair itself** (`prop-2026-08-08-005`, path (b)) once the
+   decision lands — with the caveat this session priced: `truncFun` is a hard
+   truncation, so the continuous-symbol escape does not reach where the
+   contagion enters.
 
 ## Open questions
 
