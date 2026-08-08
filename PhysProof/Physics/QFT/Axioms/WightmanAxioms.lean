@@ -176,8 +176,10 @@ of a QFT must produce a structure satisfying these axioms.
 
 The `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).
 The `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.
-The `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).
-The `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).
+The `schwingerDysonCondition` is a genuine Prop since s799: the smeared field
+equation W₂(D f, g) = -i ∫ f·g with the D-applied test function pinned pointwise
+(the pre-s799 form was universally true via a junk witness — 2026-08-06 audit P0 §1).
+The `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition`.
 The `isNonGaussian_implies_isNontrivial` theorem is FALSE (counterexample: 1D Hilbert space with scalar field). The correct version is `isNonGaussian_implies_field_nonzero` (proved).
 The remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,
 `smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.
@@ -741,10 +743,41 @@ def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI]
 
     In smeared form, for all test functions f, g in S(R^4):
       integral (D_x W_2(x,y)) f(x) g(y) dx dy = -i integral f(x) g(x) dx
-    where W_2 is the 2-point Wightman function.
+    where W_2 is the 2-point Wightman function. Using the formal
+    self-adjointness of the physical Euler-Lagrange operators (for the
+    Klein-Gordon operator D = □ + m² and the linearized Yang-Mills
+    operator, D† = D), the left side is W₂(D f, g): the operator moved
+    onto the first test-function slot.
 
-    This condition ensures the quantum theory genuinely corresponds to the
-    classical field equations described by D, not just any bounded-below action.
+    **Statement (s799, 2026-08-06 audit P0 §1).** For every field index
+    `i` and test functions `f, g`, there is a Schwartz representative
+    `Df` of `D f` — pinned POINTWISE to `eulerLagrangeOp` applied to
+    `f`, so the existential has exactly one possible witness — such that
+    the actual smeared 2-point function of the theory at `(Df, g)`
+    equals `-i ∫ f·g`.
+
+    **Why the s799 restatement (provenance).** The previous form
+    existentially quantified two free complex numbers `DW₂_smeared`,
+    `coincidence` subject only to `DW₂ = -i·coincidence` and
+    `(coincidence = 0 → W₂ = 0)`; the junk witness `⟨-I, 1⟩` satisfied
+    it for EVERY theory and EVERY `eulerLagrangeOp` (which the body
+    never used), so the sole conjunct of `hasClassicalLimit` tying the
+    QFT to its classical action was universally true. The audit
+    (2026-08-06, P0 §1) flagged this; the present form consumes both
+    the theory's 2-point data (left side) and the Euler-Lagrange
+    operator (the pointwise pin on `Df`), and is false for generic
+    (theory, action) pairs — e.g. `eulerLagrangeOp = fun φ _ => 0`
+    forces `∫ f·g = 0` for all `f, g`, which fails.
+
+    **Honest remainder.** (1) The statement moves `D` onto the test
+    function, which encodes the distributional equation only for
+    formally self-adjoint `D` — the physically relevant class; the
+    general form needs the formal adjoint `D†`, i.e. distributional
+    calculus on operator-valued distributions (not yet built). (2) For
+    an `eulerLagrangeOp` that maps some Schwartz function outside the
+    Schwartz class, no representative `Df` exists and the condition is
+    vacuously true at that `f`; genuine differential operators preserve
+    the Schwartz class, so the physical instances are unaffected.
 
     **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
 def schwingerDysonCondition {FI : Type*}
@@ -756,35 +789,28 @@ def schwingerDysonCondition {FI : Type*}
     Prop :=
   -- The Schwinger-Dyson equation in smeared form:
   -- For each field index i and test functions f, g in S(R^4),
-  -- the EL operator D applied to the 2-point function gives -iδ:
-  --   ∫∫ D_x W₂(x,y) f(x) g(y) dx dy = -i ∫ f(x) g(x) dx
-  --
-  -- We encode this using qft's field operators directly:
-  -- W₂^{ii}(f, g) = ⟨Ω, φ_i(f) φ_i(g) Ω⟩
-  -- The SD equation says D_x W₂(f, g) = -i ⟨f, g⟩_{L²}
-  --
-  -- Since full distributional calculus (applying eulerLagrangeOp
-  -- inside the 2-point Wightman distribution) is not yet available,
-  -- we encode the structural content: there exist a D-applied
-  -- 2-point value and a contact term satisfying the SD equation,
-  -- with the contact term connected to the actual 2-point function.
+  --   W₂(D f, g) = -i ∫ f(x) g(x) dx,
+  -- where W₂(h, g) = ⟨Ω, φ_i(h) φ_i(g) Ω⟩ is the theory's actual
+  -- smeared 2-point function and D f is pinned pointwise to
+  -- eulerLagrangeOp applied to f.
   --
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
   let vac : qft.commonDomain :=
     ⟨qft.vacuum, qft.vacuum_in_domain⟩
   ∀ (i : FI) (f g : SchwartzSpace4),
-    -- W₂: the actual 2-point function ⟨Ω, φ_i(f) φ_i(g) Ω⟩
-    let W₂ : ℂ := @inner ℂ H _
-      qft.vacuum (qft.fieldMap i f (qft.fieldMap i g vac) : H)
-    -- There exist DW₂_smeared (D applied to W₂, smeared)
-    -- and coincidence (the contact term ∫ f·g)
-    ∃ (DW₂_smeared coincidence : ℂ),
-      -- The SD equation: DW₂ = -i * contact term
-      DW₂_smeared = -Complex.I * coincidence ∧
-      -- The contact term connects to the 2-point function:
-      -- when the coincidence vanishes, so must W₂.
-      -- This prevents vacuous instantiation with both = 0.
-      (coincidence = 0 → W₂ = 0)
+    ∃ (Df : SchwartzSpace4),
+      -- Df IS the Euler-Lagrange operator applied to f, pointwise:
+      -- the witness is pinned (SchwartzMap extensionality), so this
+      -- existential cannot be discharged by a degenerate pair.
+      (∀ x : EuclideanSpace ℝ (Fin 4),
+        Df x = eulerLagrangeOp
+          (fun p => f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm p))
+          (WithLp.equiv 2 (Fin 4 → ℝ) x)) ∧
+      -- The smeared SD equation against the theory's 2-point data:
+      -- ⟨Ω, φ_i(Df) φ_i(g) Ω⟩ = -i ∫ f·g.
+      @inner ℂ H _ qft.vacuum
+          (qft.fieldMap i Df (qft.fieldMap i g vac) : H)
+        = -Complex.I * ((∫ x : EuclideanSpace ℝ (Fin 4), f x * g x : ℝ) : ℂ)
 
 /-- A Wightman theory has a given classical action S as its classical limit.
 
