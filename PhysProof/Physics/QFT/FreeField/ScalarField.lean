@@ -249,6 +249,7 @@ import PhysProof.Foundations.PhysicalConstants
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
 namespace PhysProof
 
@@ -838,33 +839,57 @@ private axiom freeScalarField_energyMomentumOp_axiom (m : ℝ) (hm : 0 < m) :
 private axiom freeScalarField_momentum_selfAdjoint_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (μ : Fin 4), (freeScalarField_energyMomentumOp_axiom m hm μ).IsSelfAdjoint
 
-/-- **Mathlib debt axiom:** spectral measure of the free Hamiltonian P_0, with
-    spectrum {0} ∪ [m, ∞) (Prop X.45 in Reed-Simon Vol II).
+/-- The scalar Fock space is nontrivial: the vacuum has norm 1, so it is
+    a nonzero vector. Feeds `spectral_theoremB`'s `[Nontrivial H]`
+    requirement in the definition below. -/
+private theorem scalarFockSpace_nontrivial (m : ℝ) (hm : 0 < m) :
+    Nontrivial (ScalarFockSpace m hm) := by
+  -- Work in `BoseFockSpace` so the norm and the `0` share one instance
+  -- chain (the `ScalarFockSpace` instances are defeq but not syntactic,
+  -- which is exactly where `rw [norm_zero]` fails).
+  have h1 : Nontrivial (BoseFockSpace (OneParticleSpace m hm)) := by
+    refine ⟨⟨BoseFockSpace.vacuum (OneParticleSpace m hm), 0, fun h => ?_⟩⟩
+    have hn := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
+    rw [h, norm_zero] at hn
+    exact zero_ne_one hn
+  exact h1
 
-    **Assertion strengthened s771** (prop-2026-07-27-001 executed):
-    `SpectralMeasure` now carries a clamp-grade `represents` field, so this
-    axiom asserts the tie D(P_0) = clamp domain + weak agreement — i.e. a
-    spectral measure genuinely OF the free Hamiltonian, which is what the
-    Reed–Simon citation always claimed. The debt grew to match the name. -/
-private axiom freeScalarField_spectralMeasureH_axiom (m : ℝ) (hm : 0 < m) :
-    SpectralMeasure (freeScalarField_energyMomentumOp_axiom m hm 0)
-      (freeScalarField_momentum_selfAdjoint_axiom m hm 0)
+/-- **AXIOM RETIRED s797** (2026-08-06 audit P0 repair). Until s797 this was
+    `private axiom freeScalarField_spectralMeasureH_axiom`, asserting an
+    all-sets spectral measure of the free Hamiltonian — an object that is
+    CH-unsatisfiable at continuous spectrum (s733, Banach–Kuratowski), so
+    the axiom asserted something unprovable-in-ZFC and CH-false. At the
+    Borel grade the spectral measure EXISTS and is UNIQUE by the in-house
+    `spectral_theoremB` (s781), so the axiom became a construction: the
+    canonical RMK-lift spectral measure of P₀. (The spectrum-shape claim
+    {0} ∪ [m, ∞) of Reed–Simon Prop X.45 was never carried by the type;
+    it remains future work, unchanged.) -/
+private noncomputable def freeScalarField_spectralMeasureH_def (m : ℝ) (hm : 0 < m) :
+    SpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm 0)
+      (freeScalarField_momentum_selfAdjoint_axiom m hm 0) :=
+  letI := scalarFockSpace_nontrivial m hm
+  canonicalSpectralMeasureB _ _
 
 /-- **Mathlib debt axiom:** joint spectral measure of the 4-momentum operators
     (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6).
 
-    **Assertion strengthened s771** (as above): `JointSpectralMeasure` now
-    demands the per-component marginal ties
-    `∀ μ, PVMRepresentsC (P μ) (pvm.marginalPVM μ)`. -/
+    **s797 (2026-08-06 audit P0): retyped to `JointSpectralMeasureB`** —
+    the all-sets grade it demanded until s797 is CH-unsatisfiable at
+    continuous spectrum (s733), so the axiom asserted an object that
+    cannot exist; at the Borel grade each per-component `RepresentsBW`
+    marginal tie is individually a theorem (`spectral_theoremB`), and only
+    the JOINT existence (commuting-family spectral theorem) remains
+    genuine debt. The debt shrank to exactly its classical content. -/
 private axiom freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) :
-    JointSpectralMeasure (freeScalarField_energyMomentumOp_axiom m hm)
+    JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm)
       (freeScalarField_momentum_selfAdjoint_axiom m hm)
 
 /-- **Mathlib debt axiom:** spectral condition — joint support of the 4-momentum
-    lies in the forward light cone V+ (Streater-Wightman Axiom W3). -/
+    lies in the forward light cone V+ (Streater-Wightman Axiom W3).
+    s797: quantified over measurable sets, matching the Borel-grade field. -/
 private axiom freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) :
-    ∀ (S : Set (Fin 4 → ℝ)), S ⊆ forwardLightConeᶜ →
-      (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S = OrthogonalProjection.zero
+    ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ →
+      (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero
 
 /-- **Mathlib debt axiom:** additive linearity of the Segal field operator on the
     (top) common domain. Blocked in-tree by the `dite(Memℓp)` branching in
@@ -947,7 +972,7 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   vacuum_unique := freeScalarField_vacuum_unique_axiom m hm
   energyMomentumOp := freeScalarField_energyMomentumOp_axiom m hm
   momentum_selfAdjoint := freeScalarField_momentum_selfAdjoint_axiom m hm
-  spectralMeasureH := freeScalarField_spectralMeasureH_axiom m hm
+  spectralMeasureH := freeScalarField_spectralMeasureH_def m hm
   jointSpectralMeasure := freeScalarField_jointSpectralMeasure_axiom m hm
   spectralCondition := freeScalarField_spectralCondition_axiom m hm
   fieldMap := fun _ f =>
@@ -1139,14 +1164,16 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
 
     The spectrum of H is σ(H) = {0} ∪ [m, ∞). -/
 theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m)
-    (h_vanish_below_gap : ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 m →
-      (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero)
+    (h_vanish_below_gap : ∀ (S : Set ℝ) (hS : MeasurableSet S), S ⊆ Set.Ioo 0 m →
+      (freeScalarField m hm).spectralMeasureH.pvm.proj S hS = OrthogonalProjection.zero)
     (h_nonzero_above_gap :
-      (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) ≠ OrthogonalProjection.zero) :
+      (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) measurableSet_Ici
+        ≠ OrthogonalProjection.zero) :
     (freeScalarField m hm).hasMassGap m := by
-  -- HasMassGap unfolds to 0 < m ∧ vanishing-below-m ∧ nonzero-above-m.
+  -- hasMassGap unfolds (s797: at the Borel grade) to
+  -- 0 < m ∧ vanishing-below-m ∧ nonzero-above-m.
   -- The first conjunct is hm; the other two are taken as hypotheses.
-  unfold WightmanTheory.hasMassGap HasMassGap
+  unfold WightmanTheory.hasMassGap HasMassGapB BorelPVM.HasGap
   exact ⟨hm, h_vanish_below_gap, h_nonzero_above_gap⟩
   -- NOTE: Conditional form (session 210 iter3). Both spectral measure
   -- properties depend on the `spectralMeasureH` field of `freeScalarField`,

@@ -131,6 +131,7 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
 set_option autoImplicit false
 
@@ -286,6 +287,85 @@ theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
         exact this
       exact spectrum_avoids_gap T hsa E Δ hgap 1 one_pos hΔ_large h_spec hE_support
   -- There exists an element ≥ Δ_fin = 2
+  · exact hexcited
+
+/-! ## Borel-grade twins (s797, 2026-08-06 audit P0)
+
+The Clay-flagship `WightmanTheory.hasMassGap` migrated in s797 from the
+all-sets `HasMassGap` (CH-unsatisfiable at continuous spectrum, s733
+Banach–Kuratowski) to the Borel-grade `HasMassGapB`. The three
+declarations below are the Borel-grade twins of `SpectralMeasureSupportsSpectrum` /
+`spectrum_avoids_gap` / `it_from_bit_bridge`, consumed by
+`yang_mills_it_from_bit` (`YangMillsMassGap.lean`). The legacy trio above
+stays for the legacy-grade construction roads (diagonal, tight-binding).
+The proofs are ports: the only sets ever sampled are open intervals, which
+are measurable — the all-sets quantification was never used. -/
+
+/-- Borel-grade twin of `SpectralMeasureSupportsSpectrum` (s797): every
+spectral point is supported by the measure — projections onto small
+intervals around spectrum points are nonzero. -/
+def SpectralMeasureSupportsSpectrumB
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint}
+    (E : SpectralMeasureB T hsa) : Prop :=
+  ∀ (l : ℝ), (↑l : ℂ) ∈ T.spectrum →
+    ∀ ε : ℝ, 0 < ε →
+      E.pvm.proj (Ioo (l - ε) (l + ε)) measurableSet_Ioo ≠ OrthogonalProjection.zero
+
+/-- Borel-grade twin of `spectrum_avoids_gap` (s797): if `T` has a
+Borel-grade mass gap `Δ > 0`, no spectral point lies in `(0, Δ)`.
+Same proof; the sampled interval carries `measurableSet_Ioo`. -/
+theorem spectrum_avoids_gapB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasureB T hsa) (Δ : ℝ) (hgap : HasMassGapB T hsa E Δ)
+    (r : ℝ) (hr_pos : 0 < r) (hr_lt : r < Δ)
+    (hr_spec : (r : ℂ) ∈ T.spectrum)
+    (hE_support : SpectralMeasureSupportsSpectrumB E) : False := by
+  have hΔr : 0 < Δ - r := by linarith
+  set ε := min r (Δ - r) / 2 with hε_def
+  have hε_pos : 0 < ε := by positivity
+  have hE_nonzero := hE_support r hr_spec ε hε_pos
+  have hε_le_r : ε ≤ r := by
+    simp only [hε_def]
+    exact le_trans (div_le_div_of_nonneg_right (min_le_left r (Δ - r)) (by positivity))
+      (div_le_self (le_of_lt hr_pos) (by norm_num))
+  have hε_le_Δr : ε ≤ Δ - r := by
+    simp only [hε_def]
+    exact le_trans (div_le_div_of_nonneg_right (min_le_right r (Δ - r)) (by positivity))
+      (div_le_self (le_of_lt hΔr) (by norm_num))
+  have h_sub : Ioo (r - ε) (r + ε) ⊆ Ioo 0 Δ := by
+    intro x ⟨hxl, hxr⟩
+    exact ⟨by linarith, by linarith⟩
+  have hE_zero := hgap.2.1 (Ioo (r - ε) (r + ε)) measurableSet_Ioo h_sub
+  exact hE_nonzero hE_zero
+
+/-- Borel-grade twin of `it_from_bit_bridge` (s797): a continuous
+Borel-grade mass gap forces a discrete gap on any embedded finite integer
+spectrum — the property the BF gap detector decides. Consumed by
+`yang_mills_it_from_bit` since the s797 flagship migration. -/
+theorem it_from_bit_bridgeB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasureB T hsa) (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec T)
+    (Δ : ℝ) (hgap : HasMassGapB T hsa E Δ)
+    (h0 : (0 : Nat) ∈ spec)
+    (hexcited : ∃ e ∈ spec, 2 ≤ e)
+    (hΔ_large : 1 < Δ)
+    (hE_support : SpectralMeasureSupportsSpectrumB E) :
+    ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
+  refine ⟨2, ?_⟩
+  refine ⟨h0, le_refl 2, ?_, ?_⟩
+  · intro e he
+    by_cases he0 : e = 0
+    · exact Or.inl he0
+    · right
+      have he_pos : 0 < e := Nat.pos_of_ne_zero he0
+      by_contra h_lt
+      push_neg at h_lt
+      interval_cases e
+      have h_spec : ((1 : ℝ) : ℂ) ∈ T.spectrum := by
+        have := hembed 1 he
+        simp only [Nat.cast_one] at this
+        exact this
+      exact spectrum_avoids_gapB T hsa E Δ hgap 1 one_pos hΔ_large h_spec hE_support
   · exact hexcited
 
 /-! ## Rational Spectrum for the Reverse Direction

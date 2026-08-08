@@ -1882,14 +1882,17 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
     (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
     (ε : ℝ) (_hε : 0 < ε)
     (v : H) (hv : v ∈ qft.commonDomain)
-    /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]) -/
-    (_hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm v = v) :
+    /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]).
+       s797: `measurableSet_Icc` witness — `spectralMeasureH` is Borel-grade. -/
+    (_hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm v = v) :
     /- Θ maps the common domain to itself (domain preservation) -/
     Θ.toFun v ∈ qft.commonDomain ∧
     /- Θ preserves the norm (already proved) -/
     ‖Θ.toFun v‖ = ‖v‖ ∧
     /- Θ maps the spectral window to itself: Θv is again fixed by E([Δ, Δ+ε]) -/
-    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm (Θ.toFun v) =
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm (Θ.toFun v) =
       Θ.toFun v := by
   refine ⟨hΘ_domain v hv, Θ.preserves_norm v, ?_⟩
   -- NOTE: needs the commutation Θ ∘ E(S) = E(S) ∘ Θ for Borel S ⊆ ℝ,
@@ -1959,27 +1962,30 @@ theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype Fie
     (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
     (Θ : CPTOperator H)
     /- Stone-bridge output: Θ commutes with every spectral projection E(S)
-       of the Hamiltonian P₀ on the common domain -/
-    (hcomm : ∀ (S : Set ℝ) (v : H), v ∈ qft.commonDomain →
-      Θ.toFun ((qft.spectralMeasureH.pvm.proj S).toClm v) =
-      (qft.spectralMeasureH.pvm.proj S).toClm (Θ.toFun v))
+       of the Hamiltonian P₀ on the common domain.
+       s797: quantified over measurable S — the Borel-grade PVM's sets. -/
+    (hcomm : ∀ (S : Set ℝ) (hS : MeasurableSet S) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun ((qft.spectralMeasureH.pvm.proj S hS).toClm v) =
+      (qft.spectralMeasureH.pvm.proj S hS).toClm (Θ.toFun v))
     /- CPT preserves the common domain (from cpt_theorem, property 2) -/
     (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
     (ε : ℝ) (_hε : 0 < ε)
     (v : H) (hv : v ∈ qft.commonDomain)
     /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]) -/
-    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm v = v) :
+    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm v = v) :
     /- Θ maps the common domain to itself (domain preservation) -/
     Θ.toFun v ∈ qft.commonDomain ∧
     /- Θ preserves the norm -/
     ‖Θ.toFun v‖ = ‖v‖ ∧
     /- Θ maps the spectral window to itself: Θv is again fixed by E([Δ, Δ+ε]) -/
-    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm (Θ.toFun v) =
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm (Θ.toFun v) =
       Θ.toFun v := by
   refine ⟨hΘ_domain v hv, Θ.preserves_norm v, ?_⟩
   -- Specialize the commutation to the window S = [Δ, Δ+ε] at v ∈ D:
   --   Θ (E([Δ,Δ+ε]) v) = E([Δ,Δ+ε]) (Θ v)
-  have h := hcomm (Set.Icc Δ (Δ + ε)) v hv
+  have h := hcomm (Set.Icc Δ (Δ + ε)) measurableSet_Icc v hv
   -- Rewrite the inner projection along hv_spec : E([Δ,Δ+ε]) v = v:
   --   Θ v = E([Δ,Δ+ε]) (Θ v)
   rw [hv_spec] at h
@@ -2025,23 +2031,35 @@ theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype Fi
     (qft : WightmanTheory FieldIndex H)
     (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
     (Θ : CPTOperator H)
-    /- the Hamiltonian's PVM is fixed by antiunitary conjugation -/
-    (hfix : ∀ S : Set ℝ,
-      Θ.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S) =
-        qft.spectralMeasureH.pvm.proj S)
+    /- the Hamiltonian's PVM is fixed by antiunitary conjugation.
+       s797: per measurable S — the Borel-grade PVM's sets. -/
+    (hfix : ∀ (S : Set ℝ) (hS : MeasurableSet S),
+      Θ.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S hS) =
+        qft.spectralMeasureH.pvm.proj S hS)
     /- CPT preserves the common domain (from cpt_theorem, property 2) -/
     (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
     (ε : ℝ) (_hε : 0 < ε)
     (v : H) (hv : v ∈ qft.commonDomain)
-    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm v = v) :
+    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm v = v) :
     Θ.toFun v ∈ qft.commonDomain ∧
     ‖Θ.toFun v‖ = ‖v‖ ∧
-    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm (Θ.toFun v) =
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm (Θ.toFun v) =
       Θ.toFun v :=
   cpt_preserves_mass_gap_of_pvm_commutes qft Δ _hgap Θ
-    (fun S w _ =>
-      (Θ.toAntiunitaryInvolution.conjPVM_fixed_iff_commutes
-        qft.spectralMeasureH.pvm).mp hfix S w)
+    (fun S hS w _ => by
+      -- s797: the `conjPVM_fixed_iff_commutes` bridge is stated over
+      -- all-sets PVMs; at the Borel grade its `.mp` direction inlines —
+      -- evaluate the fixity equation at `Θ w` and cancel the involution.
+      -- (`Θ.toAntiunitaryInvolution.toFun` is definitionally `Θ.toFun`;
+      -- the AntiunitaryInvolution spelling keeps `simp` matching.)
+      have h := congrArg
+        (fun P : OrthogonalProjection H =>
+          P.toClm (Θ.toAntiunitaryInvolution.toFun w)) (hfix S hS)
+      simp only [AntiunitaryInvolution.conjProj_apply,
+        Θ.toAntiunitaryInvolution.involution] at h
+      exact h)
     hΘ_domain ε _hε v hv hv_spec
 
 /-! ### Type checks -/

@@ -638,10 +638,13 @@ theorem yang_mills_3d_mass_gap_unconditional
     target). Conditional form (session 210 iter3): propagates the two
     spectral-measure hypotheses from `freeScalarField_massGap`. -/
 theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m)
-    (h_vanish_below_gap : ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 m →
-      (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero)
+    -- s797: Borel-grade hypotheses (measurable sets), matching the migrated
+    -- `spectralMeasureH` field.
+    (h_vanish_below_gap : ∀ (S : Set ℝ) (hS : MeasurableSet S), S ⊆ Set.Ioo 0 m →
+      (freeScalarField m hm).spectralMeasureH.pvm.proj S hS = OrthogonalProjection.zero)
     (h_nonzero_above_gap :
-      (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) ≠ OrthogonalProjection.zero) :
+      (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) measurableSet_Ici
+        ≠ OrthogonalProjection.zero) :
     (freeScalarField m hm).hasMassGap m :=
   freeScalarField_massGap m hm h_vanish_below_gap h_nonzero_above_gap
 
@@ -687,13 +690,13 @@ theorem yang_mills_it_from_bit
     (h0 : (0 : Nat) ∈ spec)
     (hexcited : ∃ e ∈ spec, 2 ≤ e)
     (hΔ_large : 1 < Δ)
-    (hE_support : SpectralMeasureSupportsSpectrum qft.spectralMeasureH) :
+    (hE_support : SpectralMeasureSupportsSpectrumB qft.spectralMeasureH) :
     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
   -- `WightmanTheory.hasMassGap` unfolds definitionally to
-  -- `HasMassGap (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
-  --  qft.spectralMeasureH Δ`, so the generic bridge applies directly —
-  -- this time to the theory's own Hamiltonian.
-  exact it_from_bit_bridge (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
+  -- `HasMassGapB (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
+  --  qft.spectralMeasureH Δ` (s797: Borel grade), so the Borel-grade
+  -- bridge applies directly — to the theory's own Hamiltonian.
+  exact it_from_bit_bridgeB (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
     qft.spectralMeasureH spec hembed Δ hgap h0 hexcited hΔ_large hE_support
 
 /-! ### Axiom audit trail

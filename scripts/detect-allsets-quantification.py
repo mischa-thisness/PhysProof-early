@@ -144,12 +144,17 @@ KNOWN_LEGACY = {
     "tendsto_product_tfc_axiom": (
         "same drawer (program non-goal, path (a) territory)"),
     "freeScalarField_spectralMeasureH_axiom": (
-        "field type is the all-sets SpectralMeasure — migration is a "
-        "design decision (program bank §2)"),
+        "s797: RETIRED (2026-08-06 audit P0) — replaced by "
+        "freeScalarField_spectralMeasureH_def, a construction via "
+        "canonicalSpectralMeasureB at the Borel grade (spectral_theoremB "
+        "supplies existence + uniqueness; no axiom remains)"),
     "freeScalarField_jointSpectralMeasure_axiom": (
-        "same file, same all-sets typing as spectralMeasureH sibling"),
+        "s797: retyped to JointSpectralMeasureB (Borel grade) — the "
+        "all-sets form asserted a CH-unsatisfiable object; remaining debt "
+        "is exactly the commuting-family joint spectral theorem"),
     "freeScalarField_spectralCondition_axiom": (
-        "same file, quantifies the all-sets spectral data"),
+        "s797: retyped over measurable sets, matching the Borel-grade "
+        "jointSpectralMeasure field"),
     "weighted_stepFun_L2_convergence": (
         "PVM-integration axiom over the all-sets structure (ST-A7 "
         "program territory; kept by design)"),
