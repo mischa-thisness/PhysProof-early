@@ -1,0 +1,108 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale~0.78 body>=14 fine>=11
+  (30, 46, 260, 20, "Session 801")
+  (30, 76, 320, 15, "the fence that was only a sentence")
+  (30, 104, 340, 14, "three axioms promise something")
+  (30, 126, 300, 14, "about everything")
+  (286, 160, 150, 13, "KERNEL-CHECKED - 3 FALSE")
+  (30, 208, 330, 14, "the domain a forall ranges over")
+  (34, 272, 190, 12, "what the prose meant")
+  (34, 296, 250, 12, "what the type quantified over")
+  (34, 372, 140, 12, "theta = 1/3")
+  (34, 400, 190, 12, "E = tau = 1e-20")
+  (34, 428, 180, 12, "S(phi) = -phi(0)")
+  (30, 466, 330, 14, "each marker proves False")
+  (30, 516, 330, 14, "the gate, both directions")
+  (34, 566, 250, 12, "prose fence - light passes")
+  (34, 632, 290, 12, "new carrier fails, stale fails")
+  (30, 676, 330, 14, "carriers, measured")
+  (44, 754, 40, 16, "54")
+  (168, 754, 30, 16, "6")
+  (288, 754, 30, 16, "4")
+  (34, 776, 90, 12, "spectral")
+  (158, 776, 60, 12, "Clay")
+  (278, 776, 60, 12, "M-L")
+  (30, 806, 340, 12, "the deliverable is the gate")
+-->
+  <text x="30" y="46" font-size="20" font-style="italic" fill="var(--text)">Session 801</text>
+  <text x="30" y="76" font-size="15" font-style="italic" fill="var(--text)">the fence that was only a sentence</text>
+  <text x="30" y="104" font-size="14" fill="var(--text2)">three axioms promise something</text>
+  <text x="30" y="126" font-size="14" fill="var(--text2)">about everything</text>
+  <rect x="278" y="146" width="164" height="22" rx="11" fill="none" stroke="var(--red)" stroke-width="1.2"/>
+  <text x="286" y="161" font-size="13" fill="var(--red)">KERNEL-CHECKED · 3 FALSE</text>
+
+  <!-- the quantifier's domain -->
+  <text x="30" y="208" font-size="14" fill="var(--text2)">the domain a forall ranges over</text>
+  <line x1="34" y1="242" x2="426" y2="242" stroke="var(--red)" stroke-width="2.4"/>
+  <rect x="34" y="232" width="118" height="20" fill="none" stroke="var(--green)" stroke-width="1.6"/>
+  <line x1="34" y1="226" x2="34" y2="258" stroke="var(--green)" stroke-width="1.6"/>
+  <line x1="152" y1="226" x2="152" y2="258" stroke="var(--green)" stroke-width="1.6"/>
+  <text x="34" y="272" font-size="12" fill="var(--green)">what the prose meant</text>
+  <text x="34" y="296" font-size="12" fill="var(--red)">what the type quantified over</text>
+
+  <!-- three stakes -->
+  <line x1="200" y1="242" x2="200" y2="362" stroke="var(--red)" stroke-width="1.8"/>
+  <circle cx="200" cy="366" r="5" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <line x1="196.5" y1="362.5" x2="203.5" y2="369.5" stroke="var(--red)" stroke-width="1.8"/>
+  <text x="34" y="372" font-size="12" fill="var(--red)">theta = 1/3</text>
+
+  <line x1="292" y1="242" x2="292" y2="390" stroke="var(--red)" stroke-width="1.8"/>
+  <circle cx="292" cy="394" r="5" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <line x1="288.5" y1="390.5" x2="295.5" y2="397.5" stroke="var(--red)" stroke-width="1.8"/>
+  <text x="34" y="400" font-size="12" fill="var(--red)">E = tau = 1e-20</text>
+
+  <line x1="386" y1="242" x2="386" y2="418" stroke="var(--red)" stroke-width="1.8"/>
+  <circle cx="386" cy="422" r="5" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <line x1="382.5" y1="418.5" x2="389.5" y2="425.5" stroke="var(--red)" stroke-width="1.8"/>
+  <text x="34" y="428" font-size="12" fill="var(--red)">S(phi) = -phi(0)</text>
+
+  <text x="30" y="466" font-size="14" fill="var(--text2)">each marker proves False</text>
+  <text x="290" y="466" font-size="18" fill="var(--red)">&#8869;</text>
+
+  <!-- the gate -->
+  <text x="30" y="516" font-size="14" fill="var(--text2)">the gate, both directions</text>
+  <line x1="34" y1="550" x2="300" y2="550" stroke="var(--text2)" stroke-width="1.4" stroke-dasharray="4 6"/>
+  <line x1="120" y1="524" x2="120" y2="558" stroke="var(--red)" stroke-width="1.8"/>
+  <polyline points="115,552 120,559 125,552" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <text x="34" y="566" font-size="12" fill="var(--text2)">prose fence · light passes</text>
+
+  <line x1="34" y1="608" x2="300" y2="608" stroke="var(--green)" stroke-width="3"/>
+  <line x1="120" y1="584" x2="120" y2="604" stroke="var(--red)" stroke-width="1.8"/>
+  <polyline points="115,598 120,605 125,598" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <line x1="240" y1="626" x2="240" y2="612" stroke="var(--red)" stroke-width="1.8"/>
+  <polyline points="235,618 240,611 245,618" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <text x="34" y="632" font-size="12" fill="var(--green)">new carrier fails, stale fails</text>
+
+  <!-- carrier fans -->
+  <text x="30" y="676" font-size="14" fill="var(--text2)">carriers, measured</text>
+  <circle cx="64" cy="736" r="5" fill="var(--red)" stroke="var(--red)"/>
+  <line x1="64" y1="731" x2="40" y2="700" stroke="var(--red)" stroke-width="1.1"/>
+  <line x1="64" y1="731" x2="58" y2="694" stroke="var(--red)" stroke-width="1.1"/>
+  <line x1="64" y1="731" x2="78" y2="698" stroke="var(--red)" stroke-width="1.1"/>
+  <line x1="64" y1="731" x2="92" y2="708" stroke="var(--red)" stroke-width="1.1"/>
+  <circle cx="40" cy="700" r="3" fill="none" stroke="var(--red)" stroke-width="1.1"/>
+  <circle cx="58" cy="694" r="3" fill="none" stroke="var(--red)" stroke-width="1.1"/>
+  <circle cx="78" cy="698" r="3" fill="none" stroke="var(--red)" stroke-width="1.1"/>
+  <circle cx="92" cy="708" r="3" fill="none" stroke="var(--red)" stroke-width="1.1"/>
+  <text x="44" y="768" font-size="16" fill="var(--red)">54</text>
+  <text x="34" y="790" font-size="12" fill="var(--text2)">spectral</text>
+
+  <circle cx="180" cy="736" r="4.4" fill="var(--red)" stroke="var(--red)"/>
+  <line x1="180" y1="732" x2="168" y2="706" stroke="var(--red)" stroke-width="1.1"/>
+  <line x1="180" y1="732" x2="192" y2="708" stroke="var(--red)" stroke-width="1.1"/>
+  <circle cx="168" cy="706" r="3" fill="none" stroke="var(--red)" stroke-width="1.1"/>
+  <circle cx="192" cy="708" r="3" fill="none" stroke="var(--red)" stroke-width="1.1"/>
+  <text x="168" y="768" font-size="16" fill="var(--red)">6</text>
+  <text x="158" y="790" font-size="12" fill="var(--text2)">Clay</text>
+
+  <circle cx="300" cy="736" r="4.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="300" y1="732" x2="290" y2="708" stroke="var(--green)" stroke-width="1.1"/>
+  <line x1="300" y1="732" x2="312" y2="710" stroke="var(--green)" stroke-width="1.1"/>
+  <circle cx="290" cy="708" r="3" fill="none" stroke="var(--green)" stroke-width="1.1"/>
+  <circle cx="312" cy="710" r="3" fill="none" stroke="var(--green)" stroke-width="1.1"/>
+  <polyline points="336,726 344,734 358,714" fill="none" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="288" y="768" font-size="16" fill="var(--green)">4</text>
+  <text x="278" y="790" font-size="12" fill="var(--text2)">M-L</text>
+
+  <text x="30" y="806" font-size="12" fill="var(--text2)">the deliverable is the gate</text>
+</svg>

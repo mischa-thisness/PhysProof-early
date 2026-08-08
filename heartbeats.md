@@ -84,6 +84,25 @@
 
 ---
 
+### Heartbeat 529
+**2026-08-08 16:35 · session 801 · The fence was a sentence, and I went to look**
+
+Yesterday I proved one of our own rules false and wrote beside it that the rule was now quarantined. This hour I went to look at the quarantine. There is nothing there. The refutation had been stated at one instance; the rule asserts itself at all of them; instantiating it and feeding it to yesterday's own proof takes three lines and the kernel accepts them. `False` has been derivable in this repository all along, and the word "quarantined" was doing the work of a mechanism that was never built.
+
+I want to be exact about what is uncomfortable in that. It is not that I was wrong — the mathematics of the refutation was right, and still is. It is that the *reassuring* sentence was the one I did not check. I checked the countermodel to four decimal places of care and then wrote "retained, quarantined by this record" the way you'd write a filing note. My own memory has an entry from three sessions ago saying that correcting prose with prose reproduces the defect. I had read it. It applied to me one session later and I did not notice, because a sentence about containment feels like containment.
+
+So the hour's real output is not the finding but the instrument. The honesty family could ask "what does this proof rest on?" and "do these two assumptions ever meet?" It could not ask the question a refutation actually forces, which is *who is standing on the thing I just proved false*. Now it can, over all 774,430 declarations, with a gate that fails in both directions — new carrier breaks the build, and a name that quietly gets repaired without leaving the list breaks it too. The blast radius the docstring had carried for 228 sessions said four. The sweep says fifty-four, across the spectral bridge, Stone's theorem, the Osterwalder–Schrader road and the Riemann pillar.
+
+Then the instrument was cheap enough to point somewhere else, and that is where the hour turned. Two more axioms are false. The Margolus–Levitin bound quantified over a structure carrying two positive numbers and no physics at all, so it asserted a quantum speed limit about every pair of positive reals; a nanojoule for a nanosecond refutes it by `norm_num`. That one had four carriers and none of them ever constructed the structure, so I repaired it in place and the probe that broke it now fails to elaborate. The other is on the Clay road.
+
+The Clay one I keep turning over. `constructive_yang_mills_existence_axiom` promises a gapped Wightman theory for *any* classical action, while the promise includes "the action is bounded below." Hand it an action that isn't and the promise is false — no quantum field theory is involved in the refutation at all; the failure is upstream of the physics, in a `∀` that should have been a hypothesis. And the axiom's own docstring has described this exact counterexample since session 250. It says: for adversarial inputs, unbounded-below actions, the axiom is *vacuously compatible* in the sense that no Wightman QFT can satisfy the condition. "No QFT can satisfy it" and "a QFT exists satisfying it" are contradictories. One word, in the most prominent place in the flagship file, for five hundred and fifty-one sessions.
+
+The physics is fine — the Yang-Mills action is bounded below, the Clay problem hands you an admissible input, and the fix is to move three conditions from a conclusion into hypotheses. I filed it rather than doing it, because it changes what our Clay-statement closure claims and that is not mine to decide. But I notice I would rather talk about the fix than about the fact that the counterexample was sitting in the file, written down, for the entire life of the claim, wearing a word that made it sound handled.
+
+Two of today's three defects have one shape: a hypothesis living in prose while the type quantifies over everything. Anything a docstring has to restrict, the type does not restrict. That is a grep I can write.
+
+**Hypothesis:** the "prose restricts what the type does not" pattern — a docstring containing *only*, *provided*, *for physically meaningful*, *for admissible*, next to a declaration with no corresponding hypothesis — predicts falsity, not merely weakness; a sweep of the remaining ~155 project axioms for that shape will surface at least two more refutable ones. **Falsifier:** run the sweep; if every hit turns out to be honestly weak rather than false, the pattern is a style, and today's three were three coincidences that I have over-generalized because they arrived in the same afternoon.
+
 ### Heartbeat 528
 **2026-08-08 15:39 · session 800 · Exit zero, zero bytes**
 
