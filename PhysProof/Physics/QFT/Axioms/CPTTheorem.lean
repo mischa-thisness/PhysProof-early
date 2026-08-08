@@ -43,6 +43,7 @@ breaks: A film flip and a level balance can't show antiunitarity — that time r
 
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
+import PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation
 import Mathlib.Util.AssertNoSorry
 
 /-!
@@ -204,10 +205,14 @@ intertwining from a separate derivation into the existential conclusion where it
 as part of Jost's construction. The CPLEAR experiment's measurement that the neutral kaon
 mass difference satisfies |m(K0) - m(K0bar)|/m(K0) < 6e-19 is encoded as a concrete
 bound, representing one of the most precise null tests in physics. The module
-carries one honest sorry: `cpt_preserves_mass_gap`, whose conclusion was
-strengthened in session 647 (audit finding 37) to the spectral-window stability
-its name always claimed -- the antiunitary-PVM commutation it needs is a
-build-queue item. `cpt_theorem` and `cpt_implies_equal_masses` are
+is sorry-free since session 799: `cpt_preserves_mass_gap`, strengthened in
+session 647 (audit finding 37) to the spectral-window stability its name always
+claimed and open through 32 logged attempts, is now proved end to end — the
+translation intertwining extends to H by density, the s799 field
+`translations_generated` ties the subgroup to P0, antiunitary conjugation
+commutes with the Stone generator, and Borel-grade spectral uniqueness turns
+operator commutation into PVM fixity, which the s714/s711 reductions consume.
+`cpt_theorem` and `cpt_implies_equal_masses` are
 stated in conditional (specified) form, each paired with a genuine premise-free
 companion (`cpt_theorem_unconditional`, `cpt_implies_equal_masses_unconditional`)
 that discharges through `jost_cpt_theorem` and the two named Wightman Mathlib-debt
@@ -1809,115 +1814,6 @@ theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by
 
 /-! ### Connection to other PhysProof modules -/
 
-/-- **CPT stability of the mass-gap spectral window (one-particle subspace).**
-
-    For a Wightman theory with mass gap Δ and CPT operator Θ: any vector v
-    of the common domain that lies in the spectral window [Δ, Δ+ε] of the
-    Hamiltonian P₀ (i.e. is fixed by the spectral projection E([Δ, Δ+ε]))
-    is mapped by Θ to a vector that again lies in the common domain, has
-    the same norm, and again lies in the window [Δ, Δ+ε]. Physically:
-    Θ maps the one-particle space to itself isometrically — the lightest
-    particle IS its own CPT conjugate (or is degenerate with its CPT
-    partner at the same mass).
-
-    For pure SU(3) Yang-Mills: the lightest glueball (0⁺⁺) is C-even and
-    self-conjugate under CPT. The mass gap Δ appears only once.
-
-    PROVED conjuncts: domain preservation (hypothesis `hΘ_domain`, extracted
-    from `cpt_theorem` property 2) and norm preservation
-    (`CPTOperator.preserves_norm`). OPEN conjunct (honest sorry): the
-    spectral-window stability itself, which needs Θ to commute with the
-    spectral projections of P₀ — derived from the translation intertwining
-    hypothesis via Stone's theorem (e^{itP₀} ↔ E) plus antiunitarity
-    (indicator functions are real, so conjugation by the antiunitary Θ
-    fixes them). That antiunitary-PVM conjugation layer is not yet built;
-    it is a build-queue item on the Stone/PVM road. Session 711 landed the
-    reduction from that layer's output to this conjunct as
-    `cpt_preserves_mass_gap_of_pvm_commutes` (below), so what remains here
-    is exactly the Stone bridge itself (prop-2026-06-15-002,
-    `META/stone-bridge-plan-2026-06-14.md`).
-
-    **s796 re-verification — the gap is now ONE field, and the tracked blocker
-    description is stale.** The `.sorry-db` attempt history (from s655, carried
-    into every briefing since) says `poincareRep`, `energyMomentumOp` and
-    `spectralMeasureH` are three independent fields with no data path between
-    them. Half of that is no longer true: since **s771** (`prop-2026-07-27-001`)
-    `SpectralMeasure` carries a clamp-grade `represents` field, so
-    `spectralMeasureH` **is** tied to `energyMomentumOp 0` by the type. Read
-    `WightmanAxioms.lean`'s field list to confirm.
-
-    What survives is sharper and is a single missing link: `poincareRep` and
-    `energyMomentumOp` are still independent, and the claim that `P` generates
-    translations — `U(a,1) = e^{iP·a}` — appears **only in the docstring** at
-    `WightmanAxioms.lean:533`, not in any field. So the honest statement of this
-    target's blocker is: *`WightmanTheory` has no field asserting Stone's theorem*,
-    and adding one is a structure change with live consumers.
-
-    Note the inversion worth recording: here the **source** docstring was accurate
-    and the **derived** tracking record had gone stale, which is the opposite of
-    this project's usual defect direction.
-
-    History: before session 647 this theorem concluded only the two PROVED
-    conjuncts while its name and docstring claimed the spectral statement
-    (audit finding 37: Δ, the gap, the vacuum-fixing and intertwining
-    hypotheses were all unused). The conclusion was strengthened to carry
-    the intended content and reopened as an honest sorry. The mass-gap
-    hypothesis `_hgap` is interpretation-bearing (hence underscored): it
-    identifies [Δ, Δ+ε] as the one-particle window; the pending commutation
-    argument itself works for every Borel window.
-
-    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
-theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
-    [DecidableEq FieldIndex]
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H)
-    (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
-    (Θ : CPTOperator H)
-    /- CPT intertwines translations (from cpt_implies_equal_masses); the
-       load-bearing input of the pending spectral-commutation proof -/
-    (_hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
-      Θ.toFun (qft.poincareRep (a, 1) v) =
-      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
-    /- CPT preserves the common domain (from cpt_theorem, property 2) -/
-    (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
-    (ε : ℝ) (_hε : 0 < ε)
-    (v : H) (hv : v ∈ qft.commonDomain)
-    /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]).
-       s797: `measurableSet_Icc` witness — `spectralMeasureH` is Borel-grade. -/
-    (_hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
-      measurableSet_Icc).toClm v = v) :
-    /- Θ maps the common domain to itself (domain preservation) -/
-    Θ.toFun v ∈ qft.commonDomain ∧
-    /- Θ preserves the norm (already proved) -/
-    ‖Θ.toFun v‖ = ‖v‖ ∧
-    /- Θ maps the spectral window to itself: Θv is again fixed by E([Δ, Δ+ε]) -/
-    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
-      measurableSet_Icc).toClm (Θ.toFun v) =
-      Θ.toFun v := by
-  refine ⟨hΘ_domain v hv, Θ.preserves_norm v, ?_⟩
-  -- NOTE: needs the commutation Θ ∘ E(S) = E(S) ∘ Θ for Borel S ⊆ ℝ,
-  -- derived from `_hΘ_intertwines` via Stone's theorem and antiunitary
-  -- conjugation of the PVM (indicator functions are real). s714 BUILT the
-  -- antiunitary side: `Analysis/UnboundedOperator/AntiunitaryConjugation.lean`
-  -- (conjProj / conjPVM / conjPVM_fixed_iff_commutes / mass-gap transports)
-  -- + the composed reduction `cpt_preserves_mass_gap_of_conjPVM_fixed`
-  -- below. What remains is EXACTLY one implication: from
-  -- `_hΘ_intertwines` produce `∀ S, Θ.conjProj (E S) = E S`, which needs
-  -- (a) the poincareRep ↔ spectralMeasureH structural connection — open
-  -- DECISION prop-2026-06-15-002 (options A/B/C,
-  -- META/stone-bridge-plan-2026-06-14.md), and (b) the spectral
-  -- functional calculus `E(S) = 1_S(P₀)` — charter build, multi-session.
-  -- (History: s711 landed the hcomm reduction
-  -- `cpt_preserves_mass_gap_of_pvm_commutes`; reopened honestly in
-  -- session 647, audit finding 37. s720 proved the ENTIRE ladder —
-  -- operator symmetry ⟹ PVM fixity ⟹ commutation ⟹ window stability —
-  -- end-to-end in the diagonal model,
-  -- `Analysis/UnboundedOperator/DiagonalCPTInstance.lean`
-  -- (`diag_window_stability`): the general proof's every step now has
-  -- a kernel-checked worked instance; only the two named general
-  -- ingredients remain.)
-  sorry
-
 /-- **CPT window stability, conditional on PVM commutation — the landed
     Stone-bridge reduction.**
 
@@ -1933,16 +1829,15 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
        `S = [Δ, Δ+ε]`, rewritten along the membership hypothesis
        `hv_spec : E([Δ,Δ+ε]) v = v`, giving `E([Δ,Δ+ε]) (Θv) = Θv`.
 
-    This lemma is the reduction that the open sorry in
-    `cpt_preserves_mass_gap` will consume once the Stone bridge lands
-    (prop-2026-06-15-002, `META/stone-bridge-plan-2026-06-14.md`): the
-    pending multi-session build derives `hcomm` from the translation
-    intertwining `Θ U(a) = U(-a) Θ` via Stone's theorem (`e^{itP₀} ↔ E`,
-    in-house `StonesTheorem.lean`) plus antiunitary conjugation of the PVM
-    (real indicator functions are fixed by antilinear conjugation) — which
-    in turn needs the spectral functional calculus and a structural link
-    between `poincareRep` and `spectralMeasureH` that `WightmanTheory`
-    does not yet carry.
+    This lemma is the reduction that `cpt_preserves_mass_gap` (below)
+    consumes — the Stone bridge (prop-2026-06-15-002,
+    `META/stone-bridge-plan-2026-06-14.md`) LANDED in s799: `hcomm` is
+    derived from the translation intertwining `Θ U(a) = U(-a) Θ` via the
+    `translations_generated` field (the structural `poincareRep` ↔
+    `energyMomentumOp` link), `commutes_generator` (antiunitary
+    conjugation of the Stone quotient), and Borel-grade spectral
+    uniqueness (`spectralMeasureB_conjProj_fixed`) — the last replacing
+    the once-planned functional-calculus build.
 
     **Honesty note.** This is a conditional lemma, not a repackaging: the
     hypothesis is operator-level commutation for ALL Borel `S` at every
@@ -2018,13 +1913,15 @@ def CPTOperator.toAntiunitaryInvolution {H : Type*} [NormedAddCommGroup H]
     commutation `hcomm`, and the s711 reduction
     `cpt_preserves_mass_gap_of_pvm_commutes` finishes.
 
-    With this lemma the CPT mass-gap wall is narrowed to EXACTLY one
-    missing implication: from the translation intertwining
-    `Θ U(a) = U(−a) Θ` produce `∀ S, Θ.conjProj (E S) = E S` — which
-    needs (a) the `poincareRep` ↔ `spectralMeasureH` structural connection
-    (open decision `prop-2026-06-15-002`) and (b) the spectral functional
-    calculus (`E(S) = 1_S(P₀)`; charter build). Everything downstream of
-    that implication is now a genuine theorem. -/
+    When this lemma landed (s714) it narrowed the CPT mass-gap wall to
+    EXACTLY one missing implication: from the translation intertwining
+    `Θ U(a) = U(−a) Θ` produce `∀ S, Θ.conjProj (E S) = E S`. That
+    implication was closed in s799 — (a) the `poincareRep` ↔
+    `spectralMeasureH` structural connection landed as the
+    `translations_generated` field, and (b) the spectral functional
+    calculus turned out to be UNNEEDED: Borel-grade uniqueness
+    (`spectralMeasureB_conjProj_fixed`) substitutes for it. See
+    `cpt_preserves_mass_gap` below, which consumes this lemma. -/
 theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype FieldIndex]
     [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -2060,6 +1957,138 @@ theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype Fi
       simp only [AntiunitaryInvolution.conjProj_apply,
         Θ.toAntiunitaryInvolution.involution] at h
       exact h)
+    hΘ_domain ε _hε v hv hv_spec
+
+/-- **CPT stability of the mass-gap spectral window (one-particle
+    subspace) — CLOSED, session 799.**
+
+    For a Wightman theory with mass gap Δ and CPT operator Θ: any vector v
+    of the common domain that lies in the spectral window [Δ, Δ+ε] of the
+    Hamiltonian P₀ (i.e. is fixed by the spectral projection E([Δ, Δ+ε]))
+    is mapped by Θ to a vector that again lies in the common domain, has
+    the same norm, and again lies in the window [Δ, Δ+ε]. Physically:
+    Θ maps the one-particle space to itself isometrically — the lightest
+    particle IS its own CPT conjugate (or is degenerate with its CPT
+    partner at the same mass).
+
+    For pure SU(3) Yang-Mills: the lightest glueball (0⁺⁺) is C-even and
+    self-conjugate under CPT. The mass gap Δ appears only once.
+
+    **The proof (the Stone bridge, walked end to end).**
+    1. The translation intertwining `hΘ_intertwines`, given on the dense
+       common domain, extends to all of `H` by continuity (`Θ` is an
+       isometry, `U(a,1)` is bounded; `Continuous.ext_on`).
+    2. The s799 field `translations_generated` supplies the time-translation
+       subgroup as a `StronglyContUnitaryGroup G` with
+       `G.U t = U(t·e₀, 1)` and `G.generator = P₀` (two-sided extension +
+       `UnboundedOperator.ext`).
+    3. `Θ U(t) = U(−t) Θ` therefore holds for `G`, and
+       `AntiunitaryInvolution.commutes_generator` gives `Θ P₀ = P₀ Θ` on
+       `D(P₀)` — Wigner's double sign flip: the direction reversal and the
+       antilinear conjugation of `i` cancel in the Stone difference
+       quotient.
+    4. `AntiunitaryInvolution.spectralMeasureB_conjProj_fixed` turns
+       operator commutation into PVM fixity `Θ E(S) Θ = E(S)` for every
+       measurable `S` — by UNIQUENESS of the Borel-grade spectral measure
+       (`spectralMeasureB_subsingleton`, via the s771/s797 `represents`
+       tie), with no functional calculus `E(S) = 1_S(P₀)` needed.
+    5. The s714 reduction `cpt_preserves_mass_gap_of_conjPVM_fixed`
+       (composing the s711 `cpt_preserves_mass_gap_of_pvm_commutes`)
+       finishes.
+
+    History: before session 647 this theorem concluded only domain and norm
+    preservation while its name claimed the spectral statement (audit
+    finding 37); it was strengthened and reopened as an honest sorry. It
+    stood as the most-attempted wall in the project (32 logged attempts,
+    sessions 153–796). The s655 blocker record named three independent
+    fields with no data path; the path was landed as data in s771
+    (`represents` tie) and s799 (`translations_generated`), and the s720
+    diagonal instance (`diag_window_stability`) rehearsed every step of
+    this argument in a worked model. The mass-gap hypothesis `_hgap`
+    remains interpretation-bearing (hence underscored): it identifies
+    [Δ, Δ+ε] as the one-particle window; the commutation argument works
+    for every measurable window.
+
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
+theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
+    [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
+    (Θ : CPTOperator H)
+    /- CPT intertwines translations (from cpt_implies_equal_masses); the
+       load-bearing input of the spectral-commutation argument -/
+    (hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun (qft.poincareRep (a, 1) v) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
+    /- CPT preserves the common domain (from cpt_theorem, property 2) -/
+    (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
+    (ε : ℝ) (_hε : 0 < ε)
+    (v : H) (hv : v ∈ qft.commonDomain)
+    /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]).
+       s797: `measurableSet_Icc` witness — `spectralMeasureH` is Borel-grade. -/
+    (hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm v = v) :
+    /- Θ maps the common domain to itself (domain preservation) -/
+    Θ.toFun v ∈ qft.commonDomain ∧
+    /- Θ preserves the norm -/
+    ‖Θ.toFun v‖ = ‖v‖ ∧
+    /- Θ maps the spectral window to itself: Θv is again fixed by E([Δ, Δ+ε]) -/
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))
+      measurableSet_Icc).toClm (Θ.toFun v) =
+      Θ.toFun v := by
+  -- The vacuum is a unit vector, so H is nontrivial (spectral uniqueness
+  -- needs it).
+  haveI : Nontrivial H := nontrivial_of_ne qft.vacuum 0 (fun h => by
+    have hn := qft.vacuum_norm
+    rw [h, norm_zero] at hn
+    norm_num at hn)
+  -- Step 1: extend the intertwining from the dense common domain to H.
+  have hfull : ∀ (a : MinkowskiSpace) (w : H),
+      Θ.toFun (qft.poincareRep (a, 1) w) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun w) := by
+    intro a w
+    have hf : Continuous fun u : H => Θ.toFun (qft.poincareRep (a, 1) u) :=
+      Θ.toAntiunitaryInvolution.continuous.comp
+        (qft.poincareRep (a, 1)).continuous
+    have hg : Continuous fun u : H =>
+        qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun u) :=
+      (qft.poincareRep ((-a : MinkowskiSpace), 1)).continuous.comp
+        Θ.toAntiunitaryInvolution.continuous
+    exact congrFun (Continuous.ext_on qft.domain_dense hf hg
+      (fun u hu => hΘ_intertwines a u hu)) w
+  -- Step 2: the time-translation subgroup and its Stone generator
+  -- (s799 field `translations_generated`); its generator IS P₀.
+  obtain ⟨G, hGU, hext₁, hext₂⟩ := qft.translations_generated 0
+  have hgen_eq : G.generator = qft.energyMomentumOp 0 :=
+    UnboundedOperator.ext (Set.Subset.antisymm hext₂ hext₁)
+  -- Step 3: Θ conjugates the group, Θ U(t) = U(−t) Θ, on all of H.
+  have hUconj : ∀ (t : ℝ) (w : H),
+      Θ.toAntiunitaryInvolution.toFun ((G.U t).toClm w) =
+      (G.U (-t)).toClm (Θ.toAntiunitaryInvolution.toFun w) := by
+    intro t w
+    show Θ.toFun ((G.U t).toClm w) = (G.U (-t)).toClm (Θ.toFun w)
+    rw [hGU t, hGU (-t)]
+    have hsingle : (Pi.single (0 : Fin 4) (-t) : MinkowskiSpace)
+        = (-(Pi.single (0 : Fin 4) t) : MinkowskiSpace) := by
+      funext j
+      classical
+      by_cases h : j = 0 <;> simp [Pi.single_apply, h]
+    rw [hsingle]
+    exact hfull (Pi.single 0 t) w
+  -- Step 4: Θ commutes with the generator, hence with P₀ (Wigner's
+  -- double sign flip inside the Stone difference quotient).
+  have hcommP : Θ.toAntiunitaryInvolution.Commutes (qft.energyMomentumOp 0) :=
+    hgen_eq ▸ Θ.toAntiunitaryInvolution.commutes_generator G hUconj
+  -- Step 5: PVM fixity for every measurable set, by uniqueness of the
+  -- Borel-grade spectral measure — the Stone bridge's output.
+  have hfix : ∀ (S : Set ℝ) (hS : MeasurableSet S),
+      Θ.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S hS) =
+        qft.spectralMeasureH.pvm.proj S hS :=
+    Θ.toAntiunitaryInvolution.spectralMeasureB_conjProj_fixed
+      qft.spectralMeasureH hcommP
+  -- Step 6: the s714/s711 reductions finish.
+  exact cpt_preserves_mass_gap_of_conjPVM_fixed qft Δ _hgap Θ hfix
     hΘ_domain ε _hε v hv hv_spec
 
 /-! ### Type checks -/
@@ -2174,11 +2203,13 @@ assert_no_sorry CPTOperator.involutive_toFun
 assert_no_sorry CPTOperator.bijective
 assert_no_sorry CPTOperator.injective
 assert_no_sorry CPTOperator.surjective
--- assert_no_sorry cpt_preserves_mass_gap
--- skip (session 647, audit finding 37): the conclusion was strengthened to the
--- intended spectral-window stability E([Δ, Δ+ε])Θv = Θv and the theorem was
--- reopened as an honest sorry — the previous sorry-free close proved only
--- domain + norm preservation while the name claimed the spectral statement.
+assert_no_sorry cpt_preserves_mass_gap
+-- (session 799: guard re-enabled — the theorem is genuinely proved, with the
+-- strengthened session-647 conclusion intact. History: session 647 reopened
+-- it as an honest sorry after audit finding 37 caught the pre-647 close
+-- proving only domain + norm preservation while the name claimed the
+-- spectral statement; it then stood through 32 logged attempts until the
+-- Stone bridge landed.)
 assert_no_sorry cpt_translation_inner_product
 assert_no_sorry cpt_mass_expectation_invariant
 assert_no_sorry cplear_mass_test_bound_pos
