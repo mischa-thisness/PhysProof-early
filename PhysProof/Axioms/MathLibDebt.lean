@@ -884,9 +884,14 @@ def mathlibDebtItems : List String :=
     "freeScalarField_covariance_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
       -- Full Poincare covariance of the free scalar field
-      -- (Streater-Wightman Axiom W6, spin-0): U(g) φ(f) x = φ(g·f) x'
+      -- (Streater-Wightman Axiom W6, spin-0): U(g) φ(f) x = φ(g·f) (U(g) x)
       -- with trivial spinRep. `private axiom` in
       -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~line 882).
+      -- s799 (2026-08-06 audit P0 §2): assertion STRENGTHENED — the
+      -- transformed vector is now PINNED to U(g)x, matching the repaired
+      -- WightmanTheory.covariance field (pre-s799 the axiom's ∃ x' was
+      -- never related to x). Debt grew by exactly the pin the W6
+      -- citation always claimed.
       -- Charter (in-house) retirement plan:
       --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
       --     (same NEW file, +~200 LOC, charter Layer 9): Γ(U) a(f) Γ(U)⁻¹
@@ -894,6 +899,27 @@ def mathlibDebtItems : List String :=
       --     field covariance by (anti)linearity; needs the one-particle
       --     rep acting on smeared solutions f̃ = restriction of f̂ to H_m
       --     (WignerRep.lean above supplies the one-particle action).
+    "freeScalarField_translations_generated_axiom",
+      -- s799 (2026-08-06 audit P0 §3). Stone tie for the free scalar
+      -- field: the translation subgroup t ↦ U(t·e_μ, 1) of the Fock
+      -- Poincare rep is a strongly continuous unitary group generated
+      -- by the second-quantized P_μ — supplies the repaired
+      -- WightmanTheory.translations_generated field (the s796 one-link
+      -- gap: "U(a) = e^{iaP}" previously lived in a docstring only).
+      -- `private axiom` in
+      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean.
+      -- Charter (in-house) retirement plan — names the DISCHARGED
+      -- Stone layer:
+      --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
+      --     (same NEW file, +~250 LOC, charter Layer 8): realize the
+      --     translation subgroup as the spectral unitary group of a
+      --     represented spectral measure of dΓ(P_μ); then the tie
+      --     discharges from the s797/s798 unconditional Stone layer
+      --     (stones_theorem_forward_unconditional,
+      --     spectralGenerator_extends_unconditional /
+      --     spectralGenerator_restriction_unconditional,
+      --     spectralUnitaryGroup_strong_continuity — StonesTheorem.lean)
+      --     with no remaining hypothesis.
     "freeScalarField_locality_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
       -- Locality / microcausality of the free scalar field: bosonic

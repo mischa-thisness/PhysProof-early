@@ -914,17 +914,65 @@ private axiom freeScalarField_fieldMap_map_smul_axiom (m : ℝ) (hm : 0 < m)
 
 /-- **Mathlib debt axiom:** full Poincare covariance of the free scalar field
     (Streater-Wightman Axiom W6 for spin-0 fields). The `spinRep` is trivial (1)
-    for scalar fields, so the covariance reduces to `U(g) φ(f) x = φ(g·f) x'`. -/
+    for scalar fields, so the covariance reduces to
+    `U(g) φ(f) x = φ(g·f) (U(g) x)`.
+
+    **s799 (2026-08-06 audit P0 §2):** restated with the transformed
+    vector PINNED to `U(g) x`, matching the repaired `WightmanTheory`
+    `covariance` field — the pre-s799 form existentially quantified an
+    `x'` never related to `x`. The axiom's debt grew by exactly the pin
+    its Streater-Wightman citation always claimed. -/
 private axiom freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4)
       (x : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
-    ∃ (x' : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
       freeScalarField_poincareRep_axiom m hm g
           ((⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ :
             (⊤ : Submodule ℂ (ScalarFockSpace m hm))).val) =
       ∑ _β : Unit, (1 : ℂ) •
-        (⟨segalFieldFn m hm (poincareActTestFn g f) x'.val, Submodule.mem_top⟩ :
+        (⟨segalFieldFn m hm (poincareActTestFn g f)
+            (freeScalarField_poincareRep_axiom m hm g x.val),
+          Submodule.mem_top⟩ :
           (⊤ : Submodule ℂ (ScalarFockSpace m hm))).val
+
+/-- **Mathlib debt axiom (s799, 2026-08-06 audit P0 §3):** Stone tie for
+    the free scalar field — the translation subgroup t ↦ U(t·e_μ, 1) of
+    the (axiomatized) Fock Poincare representation is a strongly
+    continuous unitary group whose generator is exactly the
+    (axiomatized) second-quantized energy-momentum operator P_μ.
+    This supplies the repaired `WightmanTheory.translations_generated`
+    field at the only construction site.
+
+    **Why an axiom and not a proof:** `poincareRep` and
+    `energyMomentumOp` are themselves Mathlib-debt axioms here (no
+    second-quantization machinery in-tree), so there is genuinely no
+    data path from which to PROVE the tie — asserting it is the honest
+    minimum, and is strictly required for the constructor to satisfy
+    the repaired structure (an optional-with-default field would re-hide
+    the s796 one-link gap).
+
+    **Retirement plan (names the discharged Stone layer):** build the
+    second-quantized dΓ generators (SecondQuantization.lean, charter
+    Layer 8) so that the translation subgroup is BY CONSTRUCTION the
+    spectral unitary group of a represented spectral measure of P_μ;
+    then this axiom discharges from the s797/s798 unconditional Stone
+    layer — `stones_theorem_forward_unconditional` /
+    `spectralGenerator_extends_unconditional` /
+    `spectralGenerator_restriction_unconditional` +
+    `spectralUnitaryGroup_strong_continuity` (StonesTheorem.lean) —
+    with no remaining hypothesis (the Stone-quotient hypothesis was
+    discharged at the spectral group, s797/s798).
+
+    Reed-Simon Vol. I Thm VIII.8 (Stone); Vol. II §X.7 (dΓ). -/
+private axiom freeScalarField_translations_generated_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (μ : Fin 4),
+      ∃ (G : StronglyContUnitaryGroup (ScalarFockSpace m hm)),
+        (∀ t : ℝ, (G.U t).toClm =
+          freeScalarField_poincareRep_axiom m hm
+            ((Pi.single μ t : MinkowskiSpace), 1)) ∧
+        G.generator.IsExtensionOf
+          (freeScalarField_energyMomentumOp_axiom m hm μ) ∧
+        (freeScalarField_energyMomentumOp_axiom m hm μ).IsExtensionOf
+          G.generator
 
 /-- **Mathlib debt axiom:** locality / microcausality of the free scalar field.
     Bosonic commutation for spacelike-separated test functions; follows from
@@ -972,6 +1020,7 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   vacuum_unique := freeScalarField_vacuum_unique_axiom m hm
   energyMomentumOp := freeScalarField_energyMomentumOp_axiom m hm
   momentum_selfAdjoint := freeScalarField_momentum_selfAdjoint_axiom m hm
+  translations_generated := freeScalarField_translations_generated_axiom m hm
   spectralMeasureH := freeScalarField_spectralMeasureH_def m hm
   jointSpectralMeasure := freeScalarField_jointSpectralMeasure_axiom m hm
   spectralCondition := freeScalarField_spectralCondition_axiom m hm
@@ -982,6 +1031,8 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   spinRep := fun _ _ _ => 1
     -- Scalar field: trivial spin representation S(A) = 1 for all A in SL(2,C).
     -- FieldIndex = Unit, so the "matrix" is 1x1 with entry 1.
+  poincareRep_domain := fun _ _ => Submodule.mem_top
+    -- commonDomain = ⊤, so invariance under U(g) is immediate (s799).
   covariance := freeScalarField_covariance_axiom m hm
   locality := freeScalarField_locality_axiom m hm
   -- Session 239: all sorry'd sub-fields lifted into named `private axiom`
