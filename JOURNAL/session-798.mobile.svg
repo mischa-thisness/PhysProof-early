@@ -1,0 +1,63 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale~0.78 body>=14 fine>=11
+  (30, 44, 340, 20, "Session 798")
+  (30, 72, 380, 15, "Stone's quotient comes home")
+  (310, 44, 118, 11, "GENUINE")
+  (30, 110, 400, 14, "the s209 hypothesis, discharged:")
+  (30, 132, 400, 14, "(e^{ilt}-1)/(it) -> l in L2(mu_x)")
+  (30, 460, 200, 14, "q_t(l), t -> 0 greener")
+  (350, 250, 70, 12, "y = l")
+  (300, 420, 110, 12, "|q_t| <= |l|")
+  (30, 530, 220, 18, "U(t) = e^{itA}")
+  (60, 574, 350, 13, "d/dt at t = 0 - now a theorem")
+  (30, 616, 260, 17, "generator(U) = A")
+  (30, 644, 390, 13, "both inclusions proved, no hypotheses")
+  (30, 700, 400, 14, "finite energy makes the cone integrable:")
+  (30, 722, 400, 14, "pointwise becomes L2 - the derivative")
+  (30, 744, 400, 14, "of the group at zero is exactly A")
+  (30, 786, 400, 11, "stones_theorem_forward_unconditional - 0 new axioms")
+  (30, 806, 400, 11, "s798 - rebuilt from transcripts, committed on arrival")
+-->
+  <text x="30" y="44" font-size="20" font-style="italic" fill="var(--text)">Session 798</text>
+  <rect x="304" y="28" width="126" height="24" rx="12" fill="none" stroke="var(--green)" stroke-width="1"/>
+  <text x="316" y="45" font-size="11" fill="var(--green)">GENUINE</text>
+  <text x="30" y="72" font-size="15" font-style="italic" fill="var(--text2)">Stone&#8217;s quotient comes home</text>
+  <text x="30" y="110" font-size="14" fill="var(--text2)">the s209 hypothesis, discharged:</text>
+  <text x="30" y="132" font-size="14" fill="var(--text)">(e^{i&#955;t}&#8722;1)/(it) &#8594; &#955; in L&#178;(&#956;_x)</text>
+
+  <!-- bowtie plot, full width, centered (230, 290), slope 0.5 -->
+  <g>
+    <line x1="40" y1="290" x2="420" y2="290" stroke="var(--text3)" stroke-width="1"/>
+    <line x1="230" y1="170" x2="230" y2="410" stroke="var(--text3)" stroke-width="1"/>
+    <path d="M230 290 L420 195 L420 385 Z" fill="var(--accent)" opacity="0.07"/>
+    <path d="M230 290 L40 195 L40 385 Z" fill="var(--accent)" opacity="0.07"/>
+    <line x1="40" y1="385" x2="420" y2="195" stroke="var(--text3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="40" y1="195" x2="420" y2="385" stroke="var(--text3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="40" y1="385" x2="420" y2="195" stroke="var(--accent)" stroke-width="2.5"/>
+    <text x="350" y="250" font-size="12" fill="var(--accent)">y = &#955;</text>
+    <path d="M40 355 C 130 322, 180 305, 230 290 C 280 275, 330 262, 420 230" stroke="var(--text3)" stroke-width="2" fill="none"/>
+    <path d="M40 368 C 140 330, 185 302, 230 290 C 275 278, 325 250, 420 212" stroke="var(--green)" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M40 378 C 150 334, 190 300, 230 290 C 270 280, 320 240, 420 200" stroke="var(--green)" stroke-width="2.5" fill="none"/>
+    <text x="300" y="420" font-size="12" fill="var(--text3)">|q_t| &#8804; |&#955;|</text>
+    <text x="30" y="460" font-size="14" fill="var(--green)">q_t(&#955;), t &#8594; 0 greener</text>
+  </g>
+
+  <!-- consequence chain, stacked -->
+  <g>
+    <text x="30" y="530" font-size="18" fill="var(--text)">U(t) = e^{itA}</text>
+    <path d="M44 544 L44 590" stroke="var(--accent)" stroke-width="2" fill="none"/>
+    <path d="M39 583 L44 592 L49 583" stroke="var(--accent)" stroke-width="2" fill="none"/>
+    <text x="60" y="574" font-size="13" fill="var(--text2)">d/dt at t = 0 &#8212; now a theorem</text>
+    <text x="30" y="616" font-size="17" fill="var(--text)">generator(U) = A</text>
+    <text x="30" y="644" font-size="13" fill="var(--text2)">both inclusions proved, no hypotheses</text>
+  </g>
+
+  <!-- principle, wrapped -->
+  <text x="30" y="700" font-size="14" font-style="italic" fill="var(--text2)">finite energy makes the cone integrable:</text>
+  <text x="30" y="722" font-size="14" font-style="italic" fill="var(--text2)">pointwise becomes L&#178; &#8212; the derivative</text>
+  <text x="30" y="744" font-size="14" font-style="italic" fill="var(--text2)">of the group at zero is exactly A</text>
+
+  <!-- footer -->
+  <text x="30" y="786" font-size="11" fill="var(--text3)">stones_theorem_forward_unconditional · 0 new axioms</text>
+  <text x="30" y="806" font-size="11" font-style="italic" fill="var(--text3)">s798 · rebuilt from transcripts, committed on arrival</text>
+</svg>

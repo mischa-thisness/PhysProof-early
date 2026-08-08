@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T18:55:58.324794",
+  "generated": "2026-08-07T19:12:34.034786",
   "stats": {
     "total": 10,
     "total_sorry_tokens": 10,
@@ -9007,7 +9007,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772135",
       "last_attempt_notes": "",
-      "line": 272,
+      "line": 273,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -9055,7 +9055,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(t) preserves inner products",
-      "line": 781,
+      "line": 782,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_inner_preserving",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9103,7 +9103,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(-t) is right inverse",
-      "line": 820,
+      "line": 821,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9151,7 +9151,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] group law U(s+t) = U(s)U(t)",
-      "line": 861,
+      "line": 862,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_add",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9198,7 +9198,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(0) = I",
-      "line": 885,
+      "line": 886,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_zero",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9246,7 +9246,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-01T00:00:00",
       "last_attempt_notes": "[session 121] [success] weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
-      "line": 947,
+      "line": 948,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9293,7 +9293,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T15:54:17.866058",
       "last_attempt_notes": "[session 75] [success] (from journal)",
-      "line": 1206,
+      "line": 1207,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -9309,7 +9309,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1381,
+      "line": 2020,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -9367,7 +9367,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T13:31:01.879983",
       "last_attempt_notes": "",
-      "line": 1481,
+      "line": 2120,
       "missing_typeclasses": [],
       "name": "theorem spectralGenerator_restriction",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9404,7 +9404,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772141",
       "last_attempt_notes": "",
-      "line": 1587,
+      "line": 2226,
       "missing_typeclasses": [],
       "name": "theorem stones_theorem_forward",
       "reference": "[Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)",
@@ -9441,7 +9441,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 1624,
+      "line": 2334,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9489,7 +9489,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 1842,
+      "line": 2552,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9505,7 +9505,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2069,
+      "line": 2779,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9542,7 +9542,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2638,
+      "line": 3348,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -10013,7 +10013,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -10049,7 +10050,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -10085,7 +10087,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
@@ -10127,7 +10130,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
@@ -10169,7 +10173,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
@@ -10211,7 +10216,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -11775,7 +11781,8 @@
           "reason": "s707 statement verification BEFORE attack (the briefing made this the #1 objective): the target is NOT attackable \u2014 it is a s706 V4 paper-revision PERMANENT admission. In-file evidence: section header 'Permanent honest gaps (V4 \u2014 paper-revision admissions)', docstring 'DO NOT DISCHARGE \u2014 this sorry marks the fidelity boundary, not a TODO', trailing HONEST_OPEN_GAP comment, and an explicit CANDOR note that the literal Prop closes with the degenerate witness \u27e8\"x\",0,0\u27e9 (so proving it as stated = the forbidden hollow close; the sorry is symbolic). Root cause of the misroute: s706 never applied the .sorry-db tags. Repaired this session (tags + status=permanent). Same treatment for the sibling a1_selfmodel_regress_unpriced_open. No proof effort applied \u2014 attacking a do-not-discharge admission would falsify the framework per CLAUDE.md invariant 2.",
           "timestamp": "2026-07-05T13:46:03.507892"
         }
-      ]
+      ],
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
@@ -11812,7 +11819,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -14439,7 +14447,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -14475,7 +14484,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14515,7 +14525,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14555,7 +14566,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -14595,7 +14607,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
@@ -14632,7 +14645,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
@@ -14669,7 +14683,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14707,7 +14722,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14745,7 +14761,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -14783,7 +14800,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
@@ -14821,7 +14839,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
@@ -14859,7 +14878,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
@@ -14897,7 +14917,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -15321,7 +15342,8 @@
           "reason": "s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
           "timestamp": "2026-07-05T11:08:48.073956"
         }
-      ]
+      ],
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -15387,7 +15409,8 @@
           "reason": "Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
           "timestamp": "2026-06-21T07:26:39.344502"
         }
-      ]
+      ],
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -15724,7 +15747,8 @@
           "reason": "s711: wave-2 agent completed full investigation + design (fuel-bounded inferType/typeCheck for a finite VExpr fragment + accepted/rejected witnesses (diagnosis also corrected this session: real poison = the constant .outOfFuel typeCheck stub, not verdictByte)) but its worktree was garbage-collected mid-task during a 3-day suspension before any write. Design banked verbatim in META/s711-banked-bricks.md \u2014 ready to execute in a fresh worktree next session; commit EARLY to survive suspensions.",
           "timestamp": "2026-07-12T16:35:18.109869"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
@@ -15767,7 +15791,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
@@ -15810,7 +15835,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
@@ -15853,7 +15879,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -19663,7 +19690,8 @@
           "reason": "Layer-7 Stage 2 COMPLETE: LocalTriviality.lean (+856 LOC, pure kernel, 30 guards) \u2014 LocalTrivialization (total-function shape + equivariance) with coord/sect API, LocallyTrivialPrincipalBundle (indexed cover + per-patch trivializations), local sections that EXIST with continuity, transitions + cocycle, the global-Trivialization bridge, and exists_subdivision_along_path as a THEOREM running Stage-4 subdivision end-to-end. The consumer-decides rule (tenth application) produced four decisions: indexed cover (Mathlibs unit-interval partition engine is indexed), total functions not subtypes (Stage 4 composes sect with a path), the transition multiplies RIGHT and is the INVERSE of the repos section-based one (pinned not identified), and D5 \u2014 the s784 seam hypothesis is NOT dischargeable by chart-restart across base patches (gauge law), so Stage 4 must TRANSPORT then splice; coord_eq_coord_mul_transition is the transport. Mathlib-independence decided (steal layout, extend nothing). Pricing 2.3x over on prose, proof bodies ~90 lines. Next: Stage 3 (chart-local [0,1] existence by subdivision, consuming Stage 1s glue).",
           "timestamp": "2026-08-02T10:08:34.998910"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -20815,7 +20843,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
@@ -20846,7 +20875,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -24800,7 +24830,8 @@
           "reason": "FALSIFIER RUN 2 OF 3 (heartbeat 521). Attacked the most-attempted wall in the project directly. Target NOT closed, sorry stands. THE TRACKED BLOCKER DESCRIPTION IS STALE BY 116 SESSIONS and this entry supersedes it. The s655 record \u2014 carried into every briefing since \u2014 says poincareRep, energyMomentumOp and spectralMeasureH are three independent fields with NO data path connecting the intertwining hypothesis to the goal. HALF OF THAT IS NOW FALSE: since s771 (prop-2026-07-27-001, approved) SpectralMeasure carries a clamp-grade represents field, so spectralMeasureH IS tied to energyMomentumOp 0 BY THE TYPE. Verified by reading WightmanAxioms.lean field list at source, not inferred. WHAT SURVIVES IS SHARPER AND IS ONE MISSING LINK: poincareRep and energyMomentumOp remain independent fields, and the claim that P generates translations (U(a,1) = e^{iP.a}) appears ONLY in the docstring at WightmanAxioms.lean:533 \u2014 there is no field asserting it. So the honest blocker is: WightmanTheory has no Stone-theorem field, and adding one is a structure change with live consumers (level 2). Combined with s711 already having landed cpt_preserves_mass_gap_of_pvm_commutes (the reduction from the antiunitary-PVM-conjugation output to this conjunct), the remaining distance is exactly that one field plus the conjugation layer. INVERSION WORTH RECORDING: here the SOURCE docstring was accurate and the DERIVED tracking record had gone stale \u2014 the opposite of this run four other findings, where prose was wrong and code was right. A stale blocker is as costly as a false one: it told 116 sessions of readers the gap was three links wide when it is one. Source docstring updated in place with the correction and the confirmation route. Build clean 8279 jobs.",
           "timestamp": "2026-08-05T17:12:46.030403"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -25554,7 +25585,8 @@
           "reason": "Target still NOT closed, sorry stands, still unstateable at GlobHypSpacetime. But the trio s791 found missing is now complete at the interface level: isotony (s792 SpacelikeSeparatedRegions + monotonicity), locality (s792 localityIsTypeable), covariance (s794, this session). Landed in MinkowskiCausal.lean, all assert_pure_kernel: IsLorentzMap (additive on differences + preserves the Lorentz form \u2014 stated over DIFFERENCES rather than full linearity because that is exactly what MinkowskiPrecedes sees, so demanding linearity would assume more than the theorem uses), IsOrthochronous, minkowskiPrecedes_lorentz_invariant, minkowskiPrecedes_translation_invariant. THE SHARP ONE: timeReversal_preserves_form_but_reverses_order \u2014 negation preserves the Lorentz form EXACTLY and reverses every nontrivial causal relation, so covariance of an ORDER needs strictly more than invariance of the FORM. That makes IsOrthochronous load-bearing and it is now a theorem rather than a remark. Deliberately did NOT route through PoincareCover (R^4 semidirect SL(2,C)) from WightmanAxioms.lean: covariance of the causal order is about preserving a quadratic form and a time direction, and the spin cover would have required the SL(2,C) -> SO+(1,3) covering map for no gain. PATTERN WORTH NOTING ABOUT THIS TARGET SPECIFICALLY: four consecutive sessions have advanced its road and NONE attacked it. Twenty-eight prior attempts did attack it and moved nothing. Logged as heartbeat-521 hypothesis with falsifier. Remaining, unchanged: prop-2026-08-05-005 (attach HasCausalOrder to GlobHypSpacetime, level 2, live consumers) is the only thing between here and a typeable honest statement. Full build clean 8675 jobs / 10188 declarations.",
           "timestamp": "2026-08-05T16:45:32.754977"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -26235,7 +26267,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 71] [success] symmetry proved!",
-      "line": 245,
+      "line": 259,
       "missing_typeclasses": [],
       "name": "def OSTheory.toReflectionPositive",
       "reference": "Glimm & Jaffe, Ch. 6",
@@ -26282,7 +26314,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] defined as PUnit (honest for current placeholder axioms)",
-      "line": 511,
+      "line": 525,
       "missing_typeclasses": [],
       "name": "def OS_HilbertSpace",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -26337,7 +26369,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 106] [success] **PROVED** (50 lines). Induction squaring hypothesis at each step via OS_contraction_sq_le at time 2^n\u00b7\u03c4. Key: pow_mul/pow_succ chaining + nat arithmetic (2^n-1)\u00b72+1=2^{n+1}-1.",
-      "line": 1060,
+      "line": 1074,
       "missing_typeclasses": [],
       "name": "theorem OS_contraction_iteration",
       "reference": "Glimm & Jaffe, Quantum Physics, Ch. 6",
@@ -26400,7 +26432,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 118] [success] OS contraction \u2016T_\u03c4 f\u2016\u00b2 \u2264 \u2016f\u2016\u00b2. Added OS0' temperedness axiom to OSTheory structure.",
-      "line": 1240,
+      "line": 1254,
       "missing_typeclasses": [],
       "name": "theorem OS_contraction_property",
       "reference": "Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1",
@@ -26448,7 +26480,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 154] [success] UniformSpace diamond resolved",
-      "line": 1379,
+      "line": 1393,
       "missing_typeclasses": [],
       "name": "def OS_timeSemigroup",
       "reference": "[Glimm & Jaffe, Ch. 6 Thm 6.2.1](https://link.springer.com/book/10.1007/978-1-4612-4728-9)",
@@ -26464,7 +26496,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1419,
+      "line": 1433,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -26533,7 +26565,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] trivial on PUnit",
-      "line": 1466,
+      "line": 1480,
       "missing_typeclasses": [],
       "name": "def OS_Hamiltonian",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -26549,7 +26581,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1499,
+      "line": 1513,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -26586,7 +26618,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1538,
+      "line": 1552,
       "name": "theorem OS_reconstruction_unconditional",
       "kind": "theorem",
       "decl_name": "OS_reconstruction_unconditional",
@@ -26652,7 +26684,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1569,
+      "line": 1583,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -26689,7 +26721,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1868,
+      "line": 1882,
       "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap_unconditional",
@@ -26730,7 +26762,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1916,
+      "line": 1930,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -26931,11 +26963,12 @@
           "reason": "GENUINE attempt, target NOT closed and deliberately so. Re-read the live statement: conclusion is the bare existential \u2203 os : OSTheory, os.hasMassGap Delta, and trivialOSTheory (zero kernel) satisfies hasMassGap at every Delta > 0, so the conclusion is a theorem of 0 < Delta alone and both _qft and _hqft are dead (the underscore prefixes already say so). Closing it = the vacuous close the 2026-06-11 audit reverted = fraud per the Physical Realism Principle. WHAT I DID INSTEAD, and it is new: the gameability had been PROSE in a comment since that audit, re-derived by reading in s655/s674/s709/s790. Landed OS_massGap_existential_is_hypothesis_free \u2014 the conclusion proved from 0 < Delta alone, kernel-checked, explicitly forbidden from discharging the named implication. Its second role is the valuable one: it is a TRIPWIRE. The gameability is a property of the current OSTheory/hasMassGap definitions, not a law; if either is strengthened so the zero-kernel theory no longer has a gap, this theorem STOPS COMPILING and that failure is the signal the target has become honestly attackable. Tested the file NOTE claim \"no honest statement refactor short of that construction removes the gameability\" \u2014 it holds for the target itself, but it does not follow that the gameability cannot be MECHANIZED, which is what was missing. Named referent unchanged: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. Build clean 8292 jobs.",
           "timestamp": "2026-08-05T15:14:29.752012"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1986,
+      "line": 2000,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -28322,7 +28355,8 @@
           "reason": "FALSIFIER RUN 3 OF 3 (heartbeat 521) \u2014 COMPLETE. Target NOT closed, sorry stands and is still correct; the RECORDED REASON was not. LatticeLimit.lean says the honest restatement (tie latticeGap to LatticeMassGap over DEFINED transfer-matrix eigenvalues rather than to some function) is \"blocked on TransferMatrix.lean exporting defined non-existential eigenvalue functions transferEv0/transferEv1\", and that \"until that export lands, the current existential + preserved sorry is the honest holding pattern\". IT LANDED. TransferMatrix.lean carries transferEv0, transferEv1, transferEv_ordered, latticeMassGap_transferEv_eq and latticeGapSurvives_2D_SUN_export \u2014 defined, proved, no axiom, no sorry \u2014 for the 2-D SU(N) exactly-solvable window, gapBound = g^2*N/2 with equality at every a>0. So the blocker is HALF TRUE and the true half is a different sentence: the export exists for 2-D, what remains open is 4-D, which needs the Mathlib-debt axiom transferMatrix_spectral_square_root_exists plus Balaban RG plus cluster expansion. SHARPEST PART: TransferMatrix.lean own section docstring says \"this brick does NOT touch the LatticeLimit.lean sorry\" \u2014 the file that is RIGHT knew the other file was stale and nothing propagated it. Source docstring corrected in place. FALSIFIER RESOLVES, and the answer is neither of the two I predicted. Three attacks on three FATIGUED walls produced ZERO movement on any target \u2014 supporting the hypothesis that the target is not where mathematics happens \u2014 but all three found the recorded blocker STALE or MIS-SCOPED (uv_stability: missing the rate clause, already expressible in-file; cpt_preserves_mass_gap: half-repaired by prop-2026-07-27-001 in s771 and never updated; this one: the named export already landed). So attacking a fatigued wall does not move the target \u2014 IT AUDITS THE RECORD, and the record was wrong three times out of three. That is a better reason to do it occasionally than the one I was testing for.",
           "timestamp": "2026-08-05T17:25:06.556210"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -28573,7 +28607,8 @@
           "reason": "RAN MY OWN FALSIFIER from heartbeat 521 \u2014 after four sessions of working the layer BELOW a wall and never attacking, the falsifier was to attack a FATIGUED target directly. uv_stability was RED with only 2 strategy families, most under-invested by the Effort Protocol measure. RESULT ON THE TARGET: the documented verdict is CONFIRMED by construction, not inherited. Checked RGStep (blocking, coupling_in, coupling_out, flow) and BlockSpinTransformation (blockFactor + positivity, effectiveCoupling : R -> R an ARBITRARY function, effectiveCoupling_pos). effectiveCoupling := fun h => h/2 satisfies every law, so the halving witness IS constructible and the existential IS gameable. Closing it = fraud. Sorry stands. NEW FINDING the docstring does not state: the statement demands only coupling_out < coupling_in \u2014 DECREASE \u2014 and says nothing about the RATE, while the physics fixes the rate and this same file already formalizes it. CouplingRecursion: g_(k+1)^-2 = g_k^-2 + b0 + r_k with |r_k| <= C_sf g_k^2 + C_lf exp(-p0(g_k)). So g_k^-2 grows at most LINEARLY and g_k decays like 1/sqrt(k); the gaming witness g/2^k has g_k^-2 = 4^k/g^2, EXPONENTIAL. The defect is therefore ONE MISSING CLAUSE (a rate bound), not a diffuse gameability. LANDED, both assert_pure_kernel and neither resting on the Balaban package: couplingRecursion_invSq_growth_linear (g_k^-2 <= g_0^-2 + k*M by induction \u2014 the speed limit on asymptotic freedom, the half uv_stability omits) and couplingRecursion_increment_uniform_bound (once the coupling stays below gamma0 the increment is bounded by the CONSTANT b0 + C_sf gamma0^2 + C_lf, using exp(-p0 g) <= 1). Together with the existing coupling_control lower bound g_k^-2 >= g_0^-2 + k*b0/2, the flow is pinned between two LINEAR envelopes \u2014 which no geometric sequence lies in. VERDICT ON MY OWN HYPOTHESIS: this is ONE data point and it cuts both ways. Attacking the target reproduced the known diagnosis (supporting the hypothesis that the target is not where movement is), but the attack ALSO produced a new finding and two theorems the four road-sessions never would have \u2014 so the honest read is that attacking is not worthless, it is differently productive. Two more walls needed before the falsifier resolves.",
           "timestamp": "2026-08-05T16:59:56.178125"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -29760,7 +29795,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1057,
+      "line": 1077,
       "name": "def bosonSymInner",
       "kind": "def",
       "decl_name": "bosonSymInner",
@@ -29814,7 +29849,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T22:19:35.055541",
       "last_attempt_notes": "",
-      "line": 1068,
+      "line": 1088,
       "missing_typeclasses": [],
       "name": "def bosonSectorInner",
       "reference": "",
@@ -29864,7 +29899,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1293,
+      "line": 1313,
       "name": "lemma bosonSym_re_inner_nonneg",
       "kind": "lemma",
       "decl_name": "bosonSym_re_inner_nonneg",
@@ -29900,7 +29935,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1370,
+      "line": 1390,
       "name": "def bosonSectorCore",
       "kind": "def",
       "decl_name": "bosonSectorCore",
@@ -29996,7 +30031,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T18:28:27.151435",
       "last_attempt_notes": "",
-      "line": 1539,
+      "line": 1562,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30030,7 +30065,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062710",
       "last_attempt_notes": "",
-      "line": 1544,
+      "line": 1567,
       "missing_typeclasses": [],
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30046,7 +30081,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2206,
+      "line": 2229,
       "name": "def fermionSectorCore",
       "kind": "def",
       "decl_name": "fermionSectorCore",
@@ -30142,7 +30177,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062722",
       "last_attempt_notes": "",
-      "line": 2319,
+      "line": 2343,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30176,7 +30211,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.062732",
       "last_attempt_notes": "",
-      "line": 2324,
+      "line": 2348,
       "missing_typeclasses": [],
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30192,7 +30227,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2329,
+      "line": 2353,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -30248,7 +30283,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681734",
       "last_attempt_notes": "",
-      "line": 2361,
+      "line": 2385,
       "missing_typeclasses": [],
       "name": "opaque BoseFockSpace",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30282,7 +30317,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177008",
       "last_attempt_notes": "",
-      "line": 2377,
+      "line": 2401,
       "missing_typeclasses": [],
       "name": "instance instNormedAddCommGroup",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30316,7 +30351,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177035",
       "last_attempt_notes": "",
-      "line": 2394,
+      "line": 2418,
       "missing_typeclasses": [],
       "name": "instance instCompleteSpace",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30350,7 +30385,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342145",
       "last_attempt_notes": "",
-      "line": 2418,
+      "line": 2442,
       "missing_typeclasses": [],
       "name": "def vacuum",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30394,7 +30429,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 95] [success] Nat.rec sector infrastructure",
-      "line": 2448,
+      "line": 2472,
       "missing_typeclasses": [],
       "name": "theorem vacuum_norm",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30428,7 +30463,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T18:37:19.177065",
       "last_attempt_notes": "",
-      "line": 2563,
+      "line": 2587,
       "missing_typeclasses": [],
       "name": "def creationComponent",
       "reference": "",
@@ -30472,7 +30507,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 2679,
+      "line": 2703,
       "missing_typeclasses": [],
       "name": "lemma annihilationOnPiTensor_respects",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30506,7 +30541,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T13:04:13.497068",
       "last_attempt_notes": "",
-      "line": 2756,
+      "line": 2780,
       "missing_typeclasses": [],
       "name": "def annihilationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30522,7 +30557,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2990,
+      "line": 3014,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -30621,7 +30656,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423922",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs creationComponent (sorry-d) to be defined first",
-      "line": 4433,
+      "line": 4457,
       "missing_typeclasses": [],
       "name": "def creation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30655,7 +30690,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T18:25:50.423934",
       "last_attempt_notes": "Recalibrated: trivial \u2192 medium. Needs annihilationComponent (sorry-d) to be defined first",
-      "line": 4463,
+      "line": 4487,
       "missing_typeclasses": [],
       "name": "def annihilation",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -30671,7 +30706,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4689,
+      "line": 4713,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -30709,7 +30744,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5165,
+      "line": 5189,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -30782,7 +30817,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 5293,
+      "line": 5317,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -30826,7 +30861,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 5315,
+      "line": 5339,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -30870,7 +30905,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 5339,
+      "line": 5363,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -30886,7 +30921,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 7028,
+      "line": 7052,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -30960,7 +30995,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 7107,
+      "line": 7131,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -32001,7 +32036,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T17:32:20.649649",
       "last_attempt_notes": "",
-      "line": 269,
+      "line": 274,
       "missing_typeclasses": [],
       "name": "theorem ccr",
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -32036,7 +32071,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906756",
       "last_attempt_notes": "",
-      "line": 340,
+      "line": 345,
       "missing_typeclasses": [],
       "name": "def hermiteFunction",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -32081,7 +32116,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 64] [success] (from journal)",
-      "line": 522,
+      "line": 527,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_eigenstate",
       "reference": "[Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -32127,7 +32162,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] inductive Gaussian bound",
-      "line": 816,
+      "line": 821,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_gaussian_envelope",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Prop. 1.5.1",
@@ -32173,7 +32208,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] products \u03c6_m\u00b7\u03c6_n are integrable. Gaussian envelope bound + integrable_rpow_mul_exp_neg_mul_sq.",
-      "line": 1021,
+      "line": 1026,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_product_integrable",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -32219,7 +32254,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] \u03c6_m\u00b7\u03c6_n' integrable. Same framework via derivative relation.",
-      "line": 1043,
+      "line": 1048,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_product_integrable",
       "reference": "",
@@ -32265,7 +32300,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] \u03c6_m'\u00b7\u03c6_n integrable. Symmetric case.",
-      "line": 1066,
+      "line": 1071,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_product_integrable'",
       "reference": "",
@@ -32311,7 +32346,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] x\u00b7\u03c6_m\u00b7\u03c6_n integrable. Extra polynomial power absorbed by Gaussian.",
-      "line": 1089,
+      "line": 1094,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_x_product_integrable",
       "reference": "",
@@ -32357,7 +32392,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9. Drop conjugation via hermiteFunction_conj (real-valued), simplify I\u00b7(-I\u00b7z)=z, cancel x-weighted product terms, reduce to IBP: \u222b\u03c6_m\u00b7\u03c6_n' = -\u222b\u03c6_m'\u00b7\u03c6_n via Mathlib's integral_mul_deriv_eq_deriv_mul_of_integrable. Introduced 4 leaf sorrys for Hermite function integrability (polynomial \u00d7 Gaussian, all straightforward).",
-      "line": 1142,
+      "line": 1147,
       "missing_typeclasses": [],
       "name": "theorem creation_annihilation_L2_adjoint",
       "reference": "Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper",
@@ -32403,7 +32438,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 79] [success] (from journal)",
-      "line": 1279,
+      "line": 1284,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_orthonormal",
       "reference": "[Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -32438,7 +32473,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906769",
       "last_attempt_notes": "",
-      "line": 1342,
+      "line": 1347,
       "missing_typeclasses": [],
       "name": "theorem HO_ground_state_energy",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -32473,7 +32508,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906776",
       "last_attempt_notes": "",
-      "line": 1465,
+      "line": 1470,
       "missing_typeclasses": [],
       "name": "def coherentState",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -32518,7 +32553,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul_exp_neg_rpow` + `Gamma(3/2) = \u221a\u03c0/2`. Key bridge: `rpow_ofNat`.",
-      "line": 1658,
+      "line": 1663,
       "missing_typeclasses": [],
       "name": "theorem integral_sq_exp_neg_sq",
       "reference": "Standard Gaussian integral identity",
@@ -32579,7 +32614,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] (from journal)",
-      "line": 1712,
+      "line": 1717,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_L2_sq",
       "reference": "",
@@ -32614,7 +32649,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T17:03:20.044853",
       "last_attempt_notes": "",
-      "line": 2428,
+      "line": 2433,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_agmon_squared",
       "reference": "",
@@ -32649,7 +32684,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:08:37.681595",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_agmon_squared. Pure algebra: sq_le_sq monotonicity + arithmetic that 2\u00b7\u221a((2n+1)/2) \u2264 2\u00b7(n+1) since 2n+1 \u2264 2(n+1)\u00b2. C = \u221a2.",
-      "line": 2471,
+      "line": 2476,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_pointwise_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2",
@@ -32694,7 +32729,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 106] [success] **PROVED** (18 lines). Comparison test: \u221a(n+1)\u22642^n, bound by (2r)^n/\u221a(n!).",
-      "line": 2582,
+      "line": 2587,
       "missing_typeclasses": [],
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "reference": "",
@@ -32729,7 +32764,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T14:26:56.200554",
       "last_attempt_notes": "",
-      "line": 2658,
+      "line": 2664,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_pointwise_bound",
       "reference": "",
@@ -32764,7 +32799,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:34:25.776797",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_deriv_pointwise_bound. Summability via n+1 \u2264 2^n reduction to summable_rpow_div_sqrt_factorial(2\u2016\u03b1\u2016). Pointwise via deriv_const_mul_field + helper.",
-      "line": 2787,
+      "line": 2793,
       "missing_typeclasses": [],
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -32799,7 +32834,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T21:32:48.826619",
       "last_attempt_notes": "",
-      "line": 2986,
+      "line": 2992,
       "missing_typeclasses": [],
       "name": "theorem coherentState_eigenstate",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -41633,7 +41668,7 @@
       "milestone": true,
       "desc": "Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}",
       "relevance": "Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.",
-      "diffRationale": "Forward direction uses the spectral theorem to define e^{itA} = \u222b e^{it\u03bb} dE(\u03bb). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A\u00b1i)=H (Bochner integral). 0 sorry tokens (stale \"3 sorrys\" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem are CONDITIONAL FORM since s209 (Stone-quotient dominated convergence resp. the bijection witness taken as explicit hypotheses, not sorrys); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak\u2192strong lifting via \u2016U(h)x-x\u2016\u00b2=2\u2016x\u2016\u00b2-2Re\u27e8x,U(h)x\u27e9).",
+      "diffRationale": "Forward direction uses the spectral theorem to define e^{itA} = \u222b e^{it\u03bb} dE(\u03bb). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A\u00b1i)=H (Bochner integral). 0 sorry tokens (stale \"3 sorrys\" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem keep their s209 CONDITIONAL-FORM hypotheses as reduction lemmas, but since s797 the Stone-quotient dominated-convergence hypothesis is DISCHARGED at the spectral group (stone_quotient_L2_convergence + stone_quotient_tendsto, via the clamp calculus and the Borel scalar spectral measure; unconditional corollaries spectralGenerator_extends_unconditional / spectralGenerator_restriction_unconditional / stones_theorem_forward_unconditional, zero new axioms); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak\u2192strong lifting via \u2016U(h)x-x\u2016\u00b2=2\u2016x\u2016\u00b2-2Re\u27e8x,U(h)x\u27e9).",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -42510,7 +42545,7 @@
       "witness_level": "intended",
       "desc": "The assembly \u2014 RichAwareSystem bundles a base system with its thermodynamic dossier and interval benchmark (coupled by construction); IsAwareRich conjoins the four RICH conditions; physproof_isAwareRich proves it for the BF-witnessed system (real gap detector, real Landauer inequality, surjective classifier, real nine-entry benchmark); the grade bridge lands Core-shaped IsAware at \u03b5=1 over REAL data; and the thermostat pair (thermostat_isAware + thermostat_not_isAwareRich) proves the two witness grades are STRICTLY ordered \u2014 the stub grade's vacuity is now a theorem, not a docstring.",
       "relevance": "This is the answer to the witness-depth concession (\"the type system cannot distinguish these two levels\", docs/WITNESS-DEPTH.md): IsAwareRich and IsAware are different propositions, a thermostat provably satisfies the declared grade and provably cannot be extended to the rich grade, and PhysProof's rich system provably satisfies both. The \u00a74 negative propositions SURVIVE the strengthening (isAwareRich_underdetermines) \u2014 the rich grade does not smuggle consciousness in.",
-      "diffRationale": "One bundling structure with a coupling equation, the grade predicates + downward bridge, the assembled instance (all four legs land on already-proved per-module theorems), the strict-ordering pair, and the rich-grade marker underdetermination. physproof_isAwareRich inherits the native_decide posture of its A1/A3 legs (disclosed); the thermostat pair and the generic bridge are pure-kernel.",
+      "diffRationale": "One bundling structure with a coupling equation, the grade predicates + downward bridge, the assembled instance (all four legs land on already-proved per-module theorems), the strict-ordering pair, and the rich-grade marker underdetermination. physproof_isAwareRich is PURE-KERNEL since s787 -- its A1/A3 legs were retired from native_decide to kernel decide and the capstone carries assert_pure_kernel -- as are the thermostat pair and the generic bridge. (Prose corrected s797 -- 2026-08-06 audit: this line previously claimed a native_decide posture the file's own guards disprove.)",
       "ref": "docs/WITNESS-DEPTH.md; RichWitness/Thermo/RichClassifier/RichBenchmark.lean (the four legs); Papers/awareness/ \u00a75 (Theorem 5.A / Program 5.B restructure, V4)",
       "url": "https://physproof.thisness.us/awareness",
       "links": [
@@ -49948,7 +49983,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "body": "# Osterwalder-Schrader Reconstruction Theorem\n\nThe OS reconstruction theorem is the central bridge between Euclidean and\nMinkowski quantum field theory. It states that a collection of Schwinger\nfunctions satisfying the OS axioms (OS0-OS4) uniquely determines a Wightman\ntheory (satisfying W0-W7), and vice versa.\n\nThis is the linchpin of the constructive QFT programme: one constructs the\nEuclidean theory (via lattice approximations, functional integrals, or cluster\nexpansions) and then invokes OS reconstruction to obtain the physical\nMinkowski-space theory. The reconstruction is the reason why Euclidean methods\n-- which are analytically much more tractable -- can yield results about the\nphysical (Lorentzian) theory.\n\n## The reconstruction pipeline\n\nGiven OS Schwinger functions {S_n}:\n\n1. **Hilbert space H** is obtained from Euclidean \"states\" (test functions\n   supported in the positive-time region {tau > 0}) via the reflection\n   positivity inner product: <F, G>_RP = integral (theta*F) G d mu.\n\n2. **Vacuum Omega** is the equivalence class of the constant function 1.\n\n3. **Time-translation semigroup** e^{-tau H} comes from the Euclidean time\n   shift; the Hamiltonian H is its infinitesimal generator (via Hille-Yosida).\n\n4. **Field operators** are obtained by analytic continuation of the Schwinger\n   functions from Euclidean to Minkowski signature (Wick rotation tau -> it).\n\n## Mass gap transfer\n\nThe Euclidean mass gap (exponential decay of S_2 at rate Delta) corresponds\nexactly to the spectral gap Delta of the Hamiltonian H. This is why the OS\nstrategy for Yang-Mills is natural: prove exponential decay of the Yang-Mills\nSchwinger functions on the lattice, take the continuum limit preserving the\ndecay rate, and OS reconstruction gives a Wightman theory with mass gap Delta.\n\n## Sorry status\n\nAll proofs are `sorry`-filled. The theorem statements are the contribution.\nThe key improvement over the prior version: `OS_HilbertSpace` is now the\nreal type from `ReflectionPositivity.lean` (completion of separation quotient\nof positive-time test functions), not `PUnit`. All dependent definitions\ncarry honest types with `sorry` proofs.",
+      "body": "# Osterwalder-Schrader Reconstruction Theorem\n\nThe OS reconstruction theorem is the central bridge between Euclidean and\nMinkowski quantum field theory. It states that a collection of Schwinger\nfunctions satisfying the OS axioms (OS0-OS4) uniquely determines a Wightman\ntheory (satisfying W0-W7), and vice versa.\n\nThis is the linchpin of the constructive QFT programme: one constructs the\nEuclidean theory (via lattice approximations, functional integrals, or cluster\nexpansions) and then invokes OS reconstruction to obtain the physical\nMinkowski-space theory. The reconstruction is the reason why Euclidean methods\n-- which are analytically much more tractable -- can yield results about the\nphysical (Lorentzian) theory.\n\n## The reconstruction pipeline\n\nGiven OS Schwinger functions {S_n}:\n\n1. **Hilbert space H** is obtained from Euclidean \"states\" (test functions\n   supported in the positive-time region {tau > 0}) via the reflection\n   positivity inner product: <F, G>_RP = integral (theta*F) G d mu.\n\n2. **Vacuum Omega** is the equivalence class of the constant function 1.\n\n3. **Time-translation semigroup** e^{-tau H} comes from the Euclidean time\n   shift; the Hamiltonian H is its infinitesimal generator (via Hille-Yosida).\n\n4. **Field operators** are obtained by analytic continuation of the Schwinger\n   functions from Euclidean to Minkowski signature (Wick rotation tau -> it).\n\n## Mass gap transfer\n\nThe Euclidean mass gap (exponential decay of S_2 at rate Delta) corresponds\nexactly to the spectral gap Delta of the Hamiltonian H. This is why the OS\nstrategy for Yang-Mills is natural: prove exponential decay of the Yang-Mills\nSchwinger functions on the lattice, take the continuum limit preserving the\ndecay rate, and OS reconstruction gives a Wightman theory with mass gap Delta.\n\n## Sorry status\n\n(Prose corrected s797 \u2014 2026-08-06 audit: code had outrun the documentation.\nThis section previously said \"all proofs are sorry-filled\"; that has not been\ntrue for hundreds of sessions.)\n\nThe file carries exactly ONE `sorry`: `Wightman_massGap_implies_OS_massGap`,\ndeliberately reopened by the 2026-06-11 audit because its bare existential\nconclusion is gameable by the `_qft`-independent `trivialOSTheory` witness \u2014\nthe s790 tripwire `OS_massGap_existential_is_hypothesis_free` mechanizes that\nfact, and the guard for it stays disabled by design. Everything else is\nsorry-free: the contraction pipeline and OS Cauchy\u2013Schwarz are genuine\nproofs; `OS_reconstruction*` and `OS_massGap_implies_Wightman_massGap*` are\naxiom-backed (see `#print axioms` and the CLASSIFICATION notes in-body);\n`OS_timeSemigroup_c0` and `Wightman_to_OS` are disclosed trivial-witness stub\ncloses. `OS_HilbertSpace` is the real type from `ReflectionPositivity.lean`\n(completion of separation quotient of positive-time test functions), not\n`PUnit`.",
       "id": "os_recon",
       "label": "OS Reconstruction",
       "phase": 3,
@@ -51058,7 +51093,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "body": "# Fock Space\n\nThe Fock space is the fundamental Hilbert space of quantum field theory,\ndescribing quantum states with variable particle number. Named after Vladimir\nFock (1932), it replaces the fixed-particle-number Hilbert space of ordinary\nquantum mechanics with an infinite direct sum accommodating 0, 1, 2, ...\nparticles simultaneously.\n\nGiven a one-particle Hilbert space h (e.g., L^2 on the mass shell for a\nrelativistic particle):\n\n- **Bosonic Fock space:** F_+(h) = C + h + S^2(h) + S^3(h) + ...\n  (symmetric tensor powers, completed). Describes particles obeying Bose-Einstein\n  statistics -- photons, gluons, W/Z bosons, Higgs.\n\n- **Fermionic Fock space:** F_-(h) = C + h + \u039b^2(h) + \u039b^3(h) + ...\n  (exterior/antisymmetric powers, completed). Describes particles obeying\n  Fermi-Dirac statistics -- electrons, quarks, neutrinos.\n\nThe construction uses Mathlib's `lp G 2` (Hilbert direct sum) applied to the\nfamily of n-particle sectors:\n- Bosonic: `BosonNParticleSpaceAlg h n = Sym[\u2102]^n h` (symmetric tensor power)\n- Fermionic: `FermionNParticleSpaceAlg h n = \u22c0[\u2102]^n h` (exterior power)\n\nThe analytic structure (inner product, norm, completeness) on each n-particle\nsector is sorry'd, as Mathlib does not yet have normed/inner product structure\non symmetric tensor powers or exterior powers. However, the Fock space TYPE\nis now a concrete `lp` space, not `sorry`, which unblocks all of Phase 4.\n\n## Mathlib status (v4.29.0-rc6)\n\nThe key Mathlib gap blocking sorry-free n-particle sector instances:\n\n1. **Binary tensor product** `E \u2297[\ud835\udd5c] F` of inner product spaces HAS:\n   - `NormedAddCommGroup` (via `TensorProduct.instNormedAddCommGroup`)\n   - `InnerProductSpace \ud835\udd5c` (via `TensorProduct.instInnerProductSpace`)\n   - Does NOT have `CompleteSpace` (see TODO in Mathlib source)\n\n2. **Pi tensor product** `\u2a02[\ud835\udd5c] i, E i` HAS:\n   - `SeminormedAddCommGroup` (via injective seminorm)\n   - Does NOT have `NormedAddCommGroup` (the seminorm is not proven to be a norm)\n   - Does NOT have `InnerProductSpace`\n\n3. **SymmetricPower** `Sym[R]^n M` HAS:\n   - `AddCommGroup`, `Module R`\n   - Does NOT have any normed or inner product structure\n\n4. **ExteriorAlgebra** / **exteriorPower** `\u22c0[R]^n M` HAS:\n   - Algebraic structure as a submodule of `ExteriorAlgebra R M`\n   - Does NOT have any normed or inner product structure\n\nWe provide `TensorPowerHilbert` (iterated binary tensor product) as an\nauxiliary construction with proven `NormedAddCommGroup` and `InnerProductSpace`.\nThis establishes the analytic backbone; connecting it to `SymmetricPower` /\n`exteriorPower` via symmetrization/antisymmetrization projectors is future work.\n\n## Main definitions\n\n- `BosonNParticleSpaceAlg h n`    : S^n(h), the n-particle bosonic Hilbert space\n- `FermionNParticleSpaceAlg h n`  : \u039b^n(h), the n-particle fermionic Hilbert space\n- `TensorPowerHilbert h n`    : h^\u2297n with NormedAddCommGroup and InnerProductSpace\n- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpace h) 2  (s329 Commit 2: completion-typed)\n- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpace h) 2  (s329 Commit 3: completion-typed)\n- `BoseFockSpace.creation`     : creation operator a^dagger(f)\n- `BoseFockSpace.annihilation` : annihilation operator a(f)\n- `BoseFockSpace.vacuum`       : the Fock vacuum |0>\n- `BoseFockSpace.ccr`          : [a(f), a^dagger(g)] = <f,g>\n- `FermiFockSpace.car`         : {c(f), c^dagger(g)} = <f,g>\n- `FermiFockSpace.pauli_exclusion` : c^dagger(f)^2 = 0\n\n## Sorry status\n\nThe Fock space types are now REAL (backed by `lp` over symmetric/exterior powers),\nnot `sorry`. The n-particle sector analytic instances (NormedAddCommGroup,\nInnerProductSpace, CompleteSpace) are sorry'd because Mathlib lacks these for\nsymmetric tensor powers and exterior powers. The Fock space instances\n(NormedAddCommGroup, InnerProductSpace, CompleteSpace) are PROVED, derived from\n`lp`'s instances. Creation and annihilation definitions are sorry-free (using\nClassical.dec on Mem\u2113p for totality). Vacuum, CCR, CAR theorems remain sorry'd.",
+      "body": "# Fock Space\n\nThe Fock space is the fundamental Hilbert space of quantum field theory,\ndescribing quantum states with variable particle number. Named after Vladimir\nFock (1932), it replaces the fixed-particle-number Hilbert space of ordinary\nquantum mechanics with an infinite direct sum accommodating 0, 1, 2, ...\nparticles simultaneously.\n\nGiven a one-particle Hilbert space h (e.g., L^2 on the mass shell for a\nrelativistic particle):\n\n- **Bosonic Fock space:** F_+(h) = C + h + S^2(h) + S^3(h) + ...\n  (symmetric tensor powers, completed). Describes particles obeying Bose-Einstein\n  statistics -- photons, gluons, W/Z bosons, Higgs.\n\n- **Fermionic Fock space:** F_-(h) = C + h + \u039b^2(h) + \u039b^3(h) + ...\n  (exterior/antisymmetric powers, completed). Describes particles obeying\n  Fermi-Dirac statistics -- electrons, quarks, neutrinos.\n\nThe construction uses Mathlib's `lp G 2` (Hilbert direct sum) applied to the\nfamily of n-particle sectors:\n- Bosonic: `BosonNParticleSpaceAlg h n = Sym[\u2102]^n h` (symmetric tensor power)\n- Fermionic: `FermionNParticleSpaceAlg h n = \u22c0[\u2102]^n h` (exterior power)\n\nThe analytic structure (inner product, norm) on each n-particle sector is\nBUILT IN-HOUSE (prose corrected s797 \u2014 2026-08-06 audit: code had outrun the\ndocumentation; this paragraph previously said the sector structure was\nsorry'd): the algebraic sectors carry fully proved `InnerProductSpace.Core`s\n(Gram permanent for bosons, Gram determinant for fermions), completeness lives\non the completion-typed public sectors, and the Fock space TYPE is a concrete\n`lp` space. The file contains zero `sorry` tokens; the remaining non-kernel\ntrust is the named private axioms (`bosonGramPerm_cons_laplace`, the\n`fermionDualMapExt` extension family) plus imported build-queue axioms, all\nvisible via `#print axioms`.\n\n## Mathlib status (v4.29.0-rc6 \u2014 historical)\n\nThe Mathlib gaps below motivated the in-house construction; the sector\ninstances no longer wait on them (prose corrected s797):\n\n1. **Binary tensor product** `E \u2297[\ud835\udd5c] F` of inner product spaces HAS:\n   - `NormedAddCommGroup` (via `TensorProduct.instNormedAddCommGroup`)\n   - `InnerProductSpace \ud835\udd5c` (via `TensorProduct.instInnerProductSpace`)\n   - Does NOT have `CompleteSpace` (see TODO in Mathlib source)\n\n2. **Pi tensor product** `\u2a02[\ud835\udd5c] i, E i` HAS:\n   - `SeminormedAddCommGroup` (via injective seminorm)\n   - Does NOT have `NormedAddCommGroup` (the seminorm is not proven to be a norm)\n   - Does NOT have `InnerProductSpace`\n\n3. **SymmetricPower** `Sym[R]^n M` HAS:\n   - `AddCommGroup`, `Module R`\n   - Does NOT have any normed or inner product structure\n\n4. **ExteriorAlgebra** / **exteriorPower** `\u22c0[R]^n M` HAS:\n   - Algebraic structure as a submodule of `ExteriorAlgebra R M`\n   - Does NOT have any normed or inner product structure\n\nWe provide `TensorPowerHilbert` (iterated binary tensor product) as an\nauxiliary construction with proven `NormedAddCommGroup` and `InnerProductSpace`.\nThis establishes the analytic backbone; connecting it to `SymmetricPower` /\n`exteriorPower` via symmetrization/antisymmetrization projectors is future work.\n\n## Main definitions\n\n- `BosonNParticleSpaceAlg h n`    : S^n(h), the n-particle bosonic Hilbert space\n- `FermionNParticleSpaceAlg h n`  : \u039b^n(h), the n-particle fermionic Hilbert space\n- `TensorPowerHilbert h n`    : h^\u2297n with NormedAddCommGroup and InnerProductSpace\n- `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpace h) 2  (s329 Commit 2: completion-typed)\n- `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpace h) 2  (s329 Commit 3: completion-typed)\n- `BoseFockSpace.creation`     : creation operator a^dagger(f)\n- `BoseFockSpace.annihilation` : annihilation operator a(f)\n- `BoseFockSpace.vacuum`       : the Fock vacuum |0>\n- `BoseFockSpace.ccr`          : [a(f), a^dagger(g)] = <f,g>\n- `FermiFockSpace.car`         : {c(f), c^dagger(g)} = <f,g>\n- `FermiFockSpace.pauli_exclusion` : c^dagger(f)^2 = 0\n\n## Sorry status\n\n(Prose corrected s797 \u2014 2026-08-06 audit: code had outrun the documentation.\nThis section previously said the sector instances were sorry'd and that the\nvacuum/CCR/CAR theorems \"remain sorry'd\"; none of that has been true since\nthe s328-329 completion refactor and the s653/s654 discharges.)\n\nThe file contains ZERO `sorry` tokens. The Fock space types are REAL (backed\nby `lp` over the completed sector spaces). The n-particle sector analytic\ninstances (NormedAddCommGroup, InnerProductSpace) are PROVED on the algebraic\nsectors via in-house `InnerProductSpace.Core`s; `CompleteSpace` lives on the\ncompletion-typed public sectors (`UniformSpace.Completion`). The Fock space\ninstances are PROVED, derived from `lp`'s instances. Creation and annihilation\ndefinitions are sorry-free (using Classical.dec on Mem\u2113p for totality).\n`BoseFockSpace.ccr` is a genuine theorem since s653 (finite-particle domain \u2014\nthe unrestricted form is refutable, see its docstring), and\n`FermiFockSpace.car` is a genuine theorem since s654 (all of `lp\u00b2`, no domain\nrestriction). Remaining non-kernel trust: the named private axioms\n(`bosonGramPerm_cons_laplace`, the `fermionDualMapExt` extension family) and\nimported build-queue axioms, visible via `#print axioms`.",
       "id": "fock",
       "label": "Fock Space",
       "phase": 3,
@@ -51570,7 +51605,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n- `hermiteFunction_three_term_succ`: \u221a(n+1)\u03c6_n + \u221a(n+2)\u03c6_{n+2} = \u221a2 x \u03c6_{n+1} (three-term recurrence)\n- `hermiteFunction_conj`      : conj(\u03c6_n(x)) = \u03c6_n(x) (real-valuedness via chain rule)\n- `hermiteFunction_inner_comm`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u27e8\u03c6_n, \u03c6_m\u27e9 (symmetry from real-valuedness)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (induction on n using adjointness)\n- `annihilationOp_hermiteFunction_conj`: conj(a(\u03c6_n)(x)) = a(\u03c6_n)(x) (annihilation preserves real-valuedness)\n- `hermiteFunction_succ_deriv`: \u03c6_{n+1}'(x) = \u221a(2(n+1))\u00b7\u03c6_n(x) - x\u00b7\u03c6_{n+1}(x) (annihilation derivative formula)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `creation_annihilation_L2_adjoint` : \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9 (integration by parts)\n- `hermiteFunction_pointwise_bound` : |\u03c6_n(x)| \u2264 M for fixed x\n    STRATEGY: 1D Agmon inequality |f(x)|\u00b2\u22642\u2016f\u2016\u2082\u2016f'\u2016\u2082 gives O(n^{1/4}) bound.\n    NOT discrete Levinson (perturbation is NOT l\u00b2-summable: \u2211\u03b1_n\u00b2=\u22112x\u00b2/(n+2)=\u221e).\n    NOT Gaussian envelope (C_n~2^{n/2}\u221a(n!) grows too fast).\n    See detailed analysis in the sorry comment at the theorem.\n- `csInnerSeries_deriv_summable_bound` : uniform \u2016(c_n \u03c6_n)'\u2016 bound\n    Requires polynomial-in-n L\u221e bound on \u03c6_n (Agmon: O(n^{1/4})).\n    Gaussian envelope provably insufficient: product |c_n|\u00b7C_n\u00b7sup grows superexponentially.\n    With Agmon bound, u(n) = C\u00b7|\u03b1|^n\u00b7n^{3/4}/\u221a(n!) is summable by ratio test.\nNote: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.\n  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound`.\n  `coherentState_eigenstate` is FULLY PROVED modulo the two sorry'd lemmas above.",
+      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n- `hermiteFunction_three_term_succ`: \u221a(n+1)\u03c6_n + \u221a(n+2)\u03c6_{n+2} = \u221a2 x \u03c6_{n+1} (three-term recurrence)\n- `hermiteFunction_conj`      : conj(\u03c6_n(x)) = \u03c6_n(x) (real-valuedness via chain rule)\n- `hermiteFunction_inner_comm`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u27e8\u03c6_n, \u03c6_m\u27e9 (symmetry from real-valuedness)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (induction on n using adjointness)\n- `annihilationOp_hermiteFunction_conj`: conj(a(\u03c6_n)(x)) = a(\u03c6_n)(x) (annihilation preserves real-valuedness)\n- `hermiteFunction_succ_deriv`: \u03c6_{n+1}'(x) = \u221a(2(n+1))\u00b7\u03c6_n(x) - x\u00b7\u03c6_{n+1}(x) (annihilation derivative formula)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry: NONE.\n(Prose corrected s797 \u2014 2026-08-06 audit: code had outrun the documentation.\nThis section previously listed three \"remaining sorry\" targets; all three are\nfully proved, the file contains zero `sorry` tokens, and it declares no local\naxioms \u2014 the `_axiom`-suffixed names are historical, fully proved theorems.)\n- `creation_annihilation_L2_adjoint` : \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9 \u2014 PROVED\n  (integration by parts)\n- `hermiteFunction_pointwise_bound` : pointwise L\u221e bound on \u03c6_n \u2014 PROVED\n  (via the 1D Agmon route once sketched here)\n- `csInnerSeries_deriv_summable_bound` : uniform \u2016(c_n \u03c6_n)'\u2016 bound \u2014 PROVED\nConsequently `hermiteFunction_orthonormal`, `csInnerSeries_summable`, and\n`coherentState_eigenstate` are fully proved with no conditional caveats; all\ncarry `assert_no_sorry` guards at the end of the file (re-enabled s797).\n\nImport status (recorded s797, not changed): this module is imported only by the\nroot aggregator `PhysProof.lean`; no downstream module currently consumes it.\nWiring a consumer is an architecture decision deliberately left out of the\nprose sweep that recorded this fact.",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
       "phase": 3,
@@ -51790,7 +51825,7 @@
       "blockedBy": [],
       "blocks": [],
       "desc": "Closed-form derivation of the dimensionless quantum-speed-limit saturation coefficients -- the Mandelstam-Tamm / Margolus-Levitin minimum tau*DeltaE/hbar = pi/2 and the Lloyd computation ceiling 2/pi -- each enclosed in a kernel-checked rational band from Mathlib's pi bounds, replacing the hand-typed 1.5708 / 0.6366 literals in QuantumSpeedLimitTest.",
-      "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE: this derives the constant, NOT the physical inequality tau*DeltaE >= pi*hbar/2 -- that needs the survival-probability cos-lower-bound plus its arcsin integration. The two earlier-named substrate pieces are now built in HilbertSpaceQM.lean (s696 ehrenfest_general, the general evolution bridge; s697 the survival amplitude A(t)=<psi,U(t)psi> + the constant-speed identity); the remaining cos^2 bound is multi-session new mathematics left open.",
+      "relevance": "The QSL prefactor pi/2 (Mandelstam-Tamm 1945, Margolus-Levitin 1998) and its inverse 2/pi (Lloyd's ultimate-laptop ceiling, 2000) are universal constants of unitary quantum dynamics. Previously the validation node asserted 1.5708 and 0.6366 as hand-entered decimals; this module DEFINES the closed forms pi/2 and 2/pi and proves each lies in a rational band derived from Mathlib's pi_gt_d4 / pi_lt_d4. A witness-depth upgrade (docs/WITNESS-DEPTH.md): the saturation CONSTANT is now a theorem. HONEST SCOPE (prose corrected s797 -- 2026-08-06 audit: code had outrun the documentation): this module derives the constant only; the physical inequality tau*DeltaE >= pi*hbar/2 is not proved HERE, but it is no longer open -- since s700 HilbertSpaceQM.lean proves the cos^2 survival bound (survivalProbability_ge_cosSq) and the orthogonalization speed limit pi/2 <= DeltaE*tau (orthogonalization_time_bound), both sorry-free via the arccos geodesic bound arccos_survivalProbability_le. The energy-MEAN Margolus-Levitin form remains the asserted axiom margolus_levitin_action_lower_bound_axiom.",
       "ref": "Mandelstam & Tamm, J. Phys. USSR 9, 249 (1945); Margolus & Levitin, Physica D 120, 188 (1998); Lloyd, Nature 406, 1047 (2000)",
       "url": "https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem",
       "integrity": "100",
@@ -56526,5 +56561,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

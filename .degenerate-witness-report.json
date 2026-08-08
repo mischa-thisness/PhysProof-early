@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T21:22:29.718827+00:00",
+  "generated": "2026-08-06T15:12:42.874153+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -16,7 +16,7 @@
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 407,
+      "line": 447,
       "realism_risk": "high",
       "reasons": [
         "Nonempty of a Sigma type \u2014 degenerately inhabitable (PEmpty-style witness)",
@@ -48,7 +48,7 @@
     {
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 402,
+      "line": 403,
       "realism_risk": "medium",
       "reasons": [
         "existential over a function type \u2014 constant-witness gameable unless the constraints pin the function (verify before attempting)"
@@ -141,8 +141,8 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 362,
-    "done_theorems_scanned": 5859,
+    "files_scanned": 364,
+    "done_theorems_scanned": 5876,
     "open_sorries_checked": 7,
     "registry_entries": 4,
     "registry_missing": false,

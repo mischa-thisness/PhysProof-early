@@ -1,7 +1,44 @@
 {
-  "generated": "2026-08-05T15:22:24.860040",
-  "previous_snapshot": "2026-08-05T15:16:05.271254",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-08-07T19:12:31.542070",
+  "previous_snapshot": "2026-08-07T15:13:51.011900",
+  "total_findings": 3,
+  "by_severity": {
+    "medium": 2,
+    "low": 1
+  },
+  "findings": [
+    {
+      "type": "signature_drift",
+      "pattern": "condition_removed",
+      "severity": "medium",
+      "description": "Signature got significantly shorter (conditions likely removed)",
+      "name": "free_scalar_has_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 640,
+      "old_sig": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m) (h_vanish_below_gap : \u2200 (S : Set \u211d), S \u2286 Set.Ioo 0 m \u2192 (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero) (h_nonzero_",
+      "new_sig": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m)"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "forall_removed",
+      "severity": "medium",
+      "description": "Universal quantifier removed",
+      "name": "free_scalar_has_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 640,
+      "old_sig": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m) (h_vanish_below_gap : \u2200 (S : Set \u211d), S \u2286 Set.Ioo 0 m \u2192 (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero) (h_nonzero_",
+      "new_sig": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m)"
+    },
+    {
+      "type": "signature_drift",
+      "pattern": "hypothesis_removed",
+      "severity": "low",
+      "description": "Hypothesis count decreased",
+      "name": "free_scalar_has_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 640,
+      "old_sig": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m) (h_vanish_below_gap : \u2200 (S : Set \u211d), S \u2286 Set.Ioo 0 m \u2192 (freeScalarField m hm).spectralMeasureH.pvm.proj S = OrthogonalProjection.zero) (h_nonzero_",
+      "new_sig": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m)"
+    }
+  ]
 }

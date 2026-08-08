@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-05T23:16:53.763459+00:00",
+  "generated": "2026-08-08T01:13:16.881603+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 159,
+      "line": 154,
       "unused": [
         "hd",
         "family",
@@ -18,7 +18,7 @@
     {
       "name": "thermodynamic_limit_preserves_OS",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 187,
+      "line": 182,
       "unused": [
         "hd",
         "family",
@@ -32,7 +32,7 @@
     {
       "name": "thermodynamic_limit_preserves_gap",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 209,
+      "line": 204,
       "unused": [
         "hd",
         "h\u0394\u2080",
@@ -70,6 +70,19 @@
       "proof_preview": "by   exact hn"
     },
     {
+      "name": "horizontalLift_deriv_existence",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 430,
+      "unused": [
+        "h\u03b3",
+        "hp\u2080"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   sorry"
+    },
+    {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "line": 331,
@@ -96,7 +109,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1720,
+      "line": 1728,
       "unused": [
         "hv"
       ],
@@ -120,7 +133,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1242,
+      "line": 1254,
       "unused": [
         "h\u03b4"
       ],
@@ -144,7 +157,7 @@
     {
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1381,
+      "line": 2020,
       "unused": [
         "hG"
       ],
@@ -344,7 +357,7 @@
     {
       "name": "dynkinType_rank_dim_classifies",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 724,
+      "line": 718,
       "unused": [
         "hr",
         "hd"
@@ -777,7 +790,7 @@
     {
       "name": "cosSq_le_of_arccos_le",
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 776,
+      "line": 782,
       "unused": [
         "h\u03b80"
       ],
@@ -873,7 +886,7 @@
     {
       "name": "dynkinType_dimCollision_sound",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 744,
+      "line": 738,
       "unused": [
         "h"
       ],
@@ -897,7 +910,7 @@
     {
       "name": "energy_ratio",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 256,
+      "line": 264,
       "unused": [
         "hR"
       ],
@@ -981,7 +994,7 @@
     {
       "name": "geometric_cauchy_bound",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 283,
+      "line": 278,
       "unused": [
         "hm"
       ],
@@ -993,7 +1006,7 @@
     {
       "name": "gramResolvent_pow_maps_to_domain",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1001,
+      "line": 1028,
       "unused": [
         "hn"
       ],
@@ -1029,7 +1042,7 @@
     {
       "name": "hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1389,
+      "line": 1398,
       "unused": [
         "h\u03b1"
       ],
@@ -1125,7 +1138,7 @@
     {
       "name": "latticeMassGap_pos",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 497,
+      "line": 494,
       "unused": [
         "hev\u2081"
       ],
@@ -1149,7 +1162,7 @@
     {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 428,
+      "line": 508,
       "unused": [
         "h\u0394_pos"
       ],
@@ -1293,7 +1306,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1176,
+      "line": 1185,
       "unused": [
         "hm"
       ],
@@ -1401,7 +1414,7 @@
     {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 301,
+      "line": 304,
       "unused": [
         "h\u0394"
       ],
@@ -1413,7 +1426,7 @@
     {
       "name": "spectrum_avoids_gap",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 199,
+      "line": 200,
       "unused": [
         "hr_lt"
       ],
@@ -1421,6 +1434,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by      have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity      have hE_nonzero := hE_support r"
+    },
+    {
+      "name": "spectrum_avoids_gapB",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 318,
+      "unused": [
+        "hr_lt"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity   have hE_nonzero := hE_support r hr_sp"
     },
     {
       "name": "sqrt_mul_truncGram_le_one",
@@ -1437,7 +1462,7 @@
     {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 960,
+      "line": 979,
       "unused": [
         "hSSA"
       ],
@@ -1461,7 +1486,7 @@
     {
       "name": "survivalAngle_hasDerivAt_lobe",
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 954,
+      "line": 960,
       "unused": [
         "hlt"
       ],
@@ -1473,7 +1498,7 @@
     {
       "name": "timeTranslateTestFn_preserves_positiveTime",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 537,
+      "line": 551,
       "unused": [
         "h\u03c4"
       ],
@@ -1581,7 +1606,7 @@
     {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 462,
+      "line": 459,
       "unused": [
         "hdim"
       ],
@@ -1604,10 +1629,10 @@
     }
   ],
   "stats": {
-    "total_findings": 130,
+    "total_findings": 132,
     "findings_with_3plus": 8,
-    "high_confidence": 13,
-    "low_confidence": 117,
+    "high_confidence": 14,
+    "low_confidence": 118,
     "high_confidence_3plus": 3
   }
 }

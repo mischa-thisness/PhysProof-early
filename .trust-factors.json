@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T21:22:29.972932+00:00",
+  "generated": "2026-08-06T15:12:43.108593+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -1988,7 +1988,12 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
-      "bonus": [],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
       "score": 100.0,
       "dominant_factor": "none",
       "cross_reports": []
@@ -15925,7 +15930,7 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-08-05T20:56:29.292463+00:00",
+    "prev_generated": "2026-08-05T21:22:29.972932+00:00",
     "prev_mean": 54.79,
     "mean_delta": 0.0,
     "changed": 0,

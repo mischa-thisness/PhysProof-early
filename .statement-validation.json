@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-05T17:17:00.211545",
+  "generated": "2026-08-07T19:13:28.302761",
   "stats": {
-    "total": 7,
+    "total": 9,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 7,
+    "valid": 9,
     "duplicate_sets": 0
   },
   "results": [
@@ -29,9 +29,29 @@
       "goal_state": null
     },
     {
+      "name": "horizontalLift_deriv_existence",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 430,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem horizontalLift_deriv_existence [CompleteSpace E] (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (hcont : \u2200 (i : \u03b9) (x : E), Continuous (fun t => -(A i t x))) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) : HorizontalLiftDerivExistenceProperty LTB A \u03b3 p\u2080 := by",
+      "goal_state": null
+    },
+    {
+      "name": "horizontalLift_deriv_uniqueness",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 454,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem horizontalLift_deriv_uniqueness (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (\u03b3 : \u211d \u2192 M) : HorizontalLiftDerivUniquenessProperty LTB A \u03b3 := by",
+      "goal_state": null
+    },
+    {
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1862,
+      "line": 1870,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -51,7 +71,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "line": 1930,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -61,7 +81,7 @@
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 177,
+      "line": 198,
       "status": "open",
       "verdict": "VALID",
       "findings": [],

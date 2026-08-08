@@ -1,21 +1,21 @@
 {
-  "generated": "2026-08-05T23:16:55.190517+00:00",
+  "generated": "2026-08-08T01:13:22.880561+00:00",
   "counts": {
-    "genuine": 591,
+    "genuine": 577,
     "specified": 21,
-    "axiom_discharged": 72,
-    "vacuous": 1,
-    "stale": 134,
+    "axiom_discharged": 80,
+    "vacuous": 5,
+    "stale": 136,
     "stuck": 0,
     "ready": 0,
     "blocked": 0,
-    "open": 7,
+    "open": 9,
     "other": 26
   },
-  "total_declarations": 852,
-  "honest_genuine_count": 591,
-  "headline_done": 684,
-  "stale_excluded": 134,
+  "total_declarations": 854,
+  "honest_genuine_count": 577,
+  "headline_done": 678,
+  "stale_excluded": 136,
   "duplicate_entries_skipped": 0,
   "vacuous_detail": [
     {
@@ -27,12 +27,41 @@
         "tautological",
         "tracked-tautology"
       ]
+    },
+    {
+      "name": "quantumDiscord_nonneg",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
+    },
+    {
+      "name": "parallelTransport_const_loop",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
+    },
+    {
+      "name": "holonomyGroup_one_mem",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
+    },
+    {
+      "name": "wilsonAction_continuum_limit",
+      "source": "tagged",
+      "disclosed": false,
+      "disclosure_tags": []
     }
   ],
-  "vacuous_undisclosed": [],
+  "vacuous_undisclosed": [
+    "quantumDiscord_nonneg",
+    "parallelTransport_const_loop",
+    "holonomyGroup_one_mem",
+    "wilsonAction_continuum_limit"
+  ],
   "silent_findings": {
     "specified": 0,
-    "axiom_discharged": 0,
+    "axiom_discharged": 1,
     "vacuous": 0,
     "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts"
   },

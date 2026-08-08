@@ -1,9 +1,9 @@
 {
-  "generated": "2026-08-05T13:26:46.477656",
+  "generated": "2026-08-07T15:13:51.298036",
   "stats": {
     "active_gaps": 5,
     "total_file_mentions": 14,
-    "total_blocked_sorrys": 3
+    "total_blocked_sorrys": 4
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -13,7 +13,7 @@
       "file_mentions": [
         {
           "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-          "line": 2019,
+          "line": 2050,
           "comment": "-- Mathlib gap. Stale guard introduced by auto session-update, re-added by"
         },
         {
@@ -61,7 +61,7 @@
         {
           "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
           "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-          "line": 407
+          "line": 447
         }
       ],
       "pr_references": [],
@@ -104,7 +104,7 @@
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1126,
+          "line": 1130,
           "comment": "-- LCQFT framework not yet in Mathlib)"
         },
         {
@@ -137,7 +137,12 @@
         {
           "name": "cpt_preserves_mass_gap",
           "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-          "line": 1842
+          "line": 1870
+        },
+        {
+          "name": "latticeGapSurvivesContinuumLimit_unconditional",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+          "line": 198
         }
       ],
       "pr_references": [],

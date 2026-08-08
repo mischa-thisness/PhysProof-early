@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T14:56:34.026153",
+  "generated": "2026-08-07T15:13:53.947088",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 362,
+    "files_audited": 365,
     "files_with_findings": 8,
-    "files_clean": 354,
+    "files_clean": 357,
     "integrity_avg": 96
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 3008,
+      "line": 2978,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -94,42 +94,42 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1522,
+      "line": 1526,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 700,
+      "line": 701,
       "declaration": "ym_wightman_from_os"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 704,
-      "declaration": "yang_mills_it_from_bit"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 706,
-      "declaration": "yang_mills_it_from_bit"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 708,
-      "declaration": "yang_mills_it_from_bit"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "line": 710,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 712,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 714,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 716,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -1775,6 +1775,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "id": "bundle_horizontal_lift",
+      "label": "Bundle-Level Horizontal Lift",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-05"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "id": "connection",
       "label": "Connections",
@@ -1792,6 +1802,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+      "id": "cross_chart_lift",
+      "label": "Cross-Chart Equivariant Patching",
+      "phase": 2,
+      "integrity": 90,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-05"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -1840,6 +1860,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-06-18"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "id": "horizontal_velocity",
+      "label": "Horizontal velocity (derivative interface)",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
@@ -2203,6 +2231,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
+      "id": "causal_structure",
+      "label": "Causal structure \u2014 the missing bracket",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "id": "haag_kastler",
       "label": "Haag-Kastler AQFT",
@@ -2219,6 +2256,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "id": "minkowski_causal",
+      "label": "Minkowski is a causal order",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
@@ -2634,7 +2680,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-05"
+      "auditDate": "2026-08-07"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2747,7 +2793,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-05"
+      "auditDate": "2026-08-07"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

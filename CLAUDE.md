@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-05T17:17:01-06:00 -->
+<!-- Last updated: 2026-08-07T19:13:29-06:00 -->
 
 ## Current Project State
 
@@ -334,13 +334,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 7 (+1 orphaned DB record(s) with no live declaration)
+- Open: 9 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 33 (= open + permanent)
-- Done: 680 — 578 genuine · 81 axiom-discharged · 21 specified (conditional-form) — s797 honest-count correction (2026-08-06 audit Bundle B)
-- Done (historical): 818 — 134 excluded as stale: 106 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
-- Vacuous: 5 (2 contradictory-axioms carriers + 2 s797 retags + 1 tagged tautology — not real proofs)
-- Ready: 7
+- Sorry tokens in source: 35 (= open + permanent)
+- Done: 680 — 577 genuine · 80 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 816 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Vacuous: 3 (trivial/True — not real proofs)
+- Ready: 9
 - Blocked: 0
 - Stuck: 0
 
@@ -359,14 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       796 sessions
+       798 sessions
 
 ### Next Priority
-1. **`prop-2026-06-15-002` (the Stone bridge) is smaller than its record implied.** It is one
-   field on `WightmanTheory` plus the antiunitary-PVM conjugation layer; the reduction from
-   that layer to this target already exists.
-2. **Third falsifier run** — one more FATIGUED wall attacked directly, then heartbeat 521's
-   hypothesis resolves. Two runs in, both produced findings but no target movement.
-3. **Consider an invalidation trigger for blockers naming a strengthened structure.** This
-   session's finding was only findable by accident; `prop-2026-07-27-001` silently repaired
+1. **Bundle D continuation** — WightmanTheory field repairs (schwingerDyson
+   strengthening, W6 x′ pinning via poincareRep_domain,
+   `translations_generated` Stone field), OS-recon input tie, HasCausalOrder
+   mixin, then `cpt_preserves_mass_gap` via the s711 reduction, now with the
+   Stone-quotient layer beneath it.
+2. **The weighted_stepFun kernel refutation** (~200–400 LOC) — the
+   sanctioned first repair step for that FALSE-AS-STATED record.
+3. **Decide `prop-2026-08-08-001` (case-splits) and `prop-2026-08-08-002`
 - …(truncated — see latest journal)

@@ -1,37 +1,57 @@
 {
-  "generated": "2026-08-05T17:16:16.486594",
-  "total_scored": 7,
+  "generated": "2026-08-07T19:12:35.395840",
+  "total_scored": 9,
   "frontier_count": 0,
   "targets": [
+    {
+      "name": "horizontalLift_deriv_existence",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 430,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 85,
+      "components": {
+        "base": 70,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "LIKELY_TRUE"
+    },
+    {
+      "name": "horizontalLift_deriv_uniqueness",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 454,
+      "kind": "theorem",
+      "difficulty": "trivial",
+      "score": 67,
+      "components": {
+        "base": 67,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1592,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 57,
+      "score": 60,
       "components": {
-        "base": 67,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 177,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 40,
-      "components": {
-        "base": 50,
+        "base": 70,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -46,12 +66,12 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "line": 1930,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 36,
+      "score": 39,
       "components": {
-        "base": 46,
+        "base": 49,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -69,9 +89,9 @@
       "line": 447,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 20,
+      "score": 23,
       "components": {
-        "base": 30,
+        "base": 33,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +129,9 @@
       "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 7,
+      "score": 10,
       "components": {
-        "base": 17,
+        "base": 20,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -126,12 +146,32 @@
     {
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1862,
+      "line": 1870,
       "kind": "theorem",
       "difficulty": "medium",
-      "score": 3,
+      "score": 6,
       "components": {
-        "base": 13,
+        "base": 16,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 198,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 4,
+      "components": {
+        "base": 14,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

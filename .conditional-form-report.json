@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-05T23:16:32.724776+00:00",
+  "generated": "2026-08-08T01:12:54.531405+00:00",
   "conditional_form": [
     {
       "name": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2069,
+      "line": 2779,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 3/3 elements from hypotheses: \u03a6, h_reverse_sa, h_forward_gen",
       "self_annotated": true,
@@ -49,7 +49,7 @@
     {
       "name": "cpt_implies_equal_masses",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1648,
+      "line": 1653,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
       "self_annotated": true,
@@ -67,7 +67,7 @@
     {
       "name": "OS_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1499,
+      "line": 1513,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt",
       "self_annotated": true,
@@ -76,7 +76,7 @@
     {
       "name": "OS_massGap_implies_Wightman_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1569,
+      "line": 1583,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap",
       "self_annotated": true,
@@ -85,7 +85,7 @@
     {
       "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1828,
+      "line": 1842,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/3 elements from hypotheses: \u0394, h\u0394, h.qft_hasMassGap",
       "self_annotated": true,
@@ -121,7 +121,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1403,
+      "line": 1401,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -148,7 +148,7 @@
     {
       "name": "berryKeatingConjecture",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 288,
+      "line": 290,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, \u27e8bk\u27e9",
       "self_annotated": true,
@@ -193,7 +193,7 @@
     {
       "name": "yang_mills_3d_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 537,
+      "line": 541,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -212,7 +212,7 @@
     }
   ],
   "stats": {
-    "total_theorems": 5916,
+    "total_theorems": 5949,
     "conditional_count": 22,
     "tautological_count": 1
   },

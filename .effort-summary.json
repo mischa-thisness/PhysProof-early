@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-05T23:16:31Z",
+  "generated_at": "2026-08-08T01:12:50Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,14 +8,14 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 8,
-    "total_attackable": 8,
+    "total_open": 10,
+    "total_attackable": 10,
     "total_fatigued_blocker": 0,
     "total_permanent": 26,
-    "red": 1,
+    "red": 3,
     "yellow": 7,
     "green": 0,
-    "zero_attempts": 0,
+    "zero_attempts": 2,
     "with_postmortem": 4
   },
   "strategy_families": [
@@ -39,6 +39,64 @@
     "verification"
   ],
   "targets": [
+    {
+      "name": "theorem horizontalLift_deriv_existence",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 430,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem horizontalLift_deriv_uniqueness",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 454,
+      "status": "open",
+      "difficulty": "trivial",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 0,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {},
+      "sessions_touched": [],
+      "unmet": [
+        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
+        "attempts 0/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
     {
       "name": "spectral_general_case_stage0",
       "file": "",
@@ -75,7 +133,7 @@
     {
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "line": 1930,
       "status": "open",
       "difficulty": "very-hard",
       "tags": [],
@@ -178,7 +236,7 @@
     {
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 177,
+      "line": 198,
       "status": "open",
       "difficulty": "unknown",
       "tags": [
@@ -187,9 +245,9 @@
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 24,
-      "real_attempts": 21,
-      "distinct_families": 3,
+      "attempts": 25,
+      "real_attempts": 22,
+      "distinct_families": 4,
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 3,
@@ -199,14 +257,16 @@
         "legacy": 2,
         "verification": 1,
         "brute": 20,
-        "decomposition": 1
+        "decomposition": 1,
+        "direct": 1
       },
       "sessions_touched": [
         468,
         469,
         676,
         708,
-        711
+        711,
+        797
       ],
       "unmet": [
         "probes 0/3",
@@ -302,7 +362,7 @@
     {
       "name": "theorem cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1862,
+      "line": 1870,
       "status": "open",
       "difficulty": "medium",
       "tags": [],

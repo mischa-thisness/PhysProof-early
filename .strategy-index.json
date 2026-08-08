@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T17:16:16.010941",
+  "generated": "2026-08-07T19:12:34.897163",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -30941,6 +30941,140 @@
       "session": 796,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Durable-by-default recovery discipline.** The handoff my predecessor wrote (recovery",
+      "session": 797,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verification fleets before edits.** The 10-agent vacuity fleet cost ~670k subagent",
+      "session": 797,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The detector's false positive as teacher.** `lattice_to_wightman_unconditional_strong`",
+      "session": 797,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lattice_to_wightman_unconditional_strong"
+      ]
+    },
+    {
+      "description": "**Fixing the incident that was live during the fix.** The inverter wedge reproduced",
+      "session": 797,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Stated reasons audited as targets** (the s787 rule, at scale): 15 in-file \"X because Y\"",
+      "session": 797,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Input-construction does not earn the conclusion.** A proof may genuinely build an",
+      "session": 797,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Countermodel-as-positive-control** (s788 two-sided idiom, third instance): the",
+      "session": 797,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Honest errors can unresolve claims, and that is the feature.** Restoring dropped",
+      "session": 797,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A classifier evasion documented in source is a confession, not a defense.** Seven",
+      "session": 797,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Warrant-emptiness is invisible to body-reading detectors by construction.** The",
+      "session": 797,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The associator gap shapes statements.** `\u03c1_BC = Tr_A(\u03c1_ABC)` is unstateable in this",
+      "session": 797,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u03c1_BC = Tr_A(\u03c1_ABC)"
+      ]
+    },
+    {
+      "description": "**Commit-first triage under data loss.** The first action after detecting",
+      "session": 798,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The transcript-replay pattern.** A ~100-line script (`replay_agent.py`)",
+      "session": 798,
+      "heading": "What worked",
+      "sorry_refs": [
+        "replay_agent.py"
+      ]
+    },
+    {
+      "description": "**Reading the diffs before integrating them.** The full-diff reads done",
+      "session": 798,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The per-commit build gate.** The DCT layer \u2014 never green for its author",
+      "session": 798,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `show`-before-`rw` beta gate.** Three of the DCT layer's dominated-",
+      "session": 798,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "show",
+        "rw"
+      ]
+    },
+    {
+      "description": "**Instance-chain locality for `def`-wrapped types.** `ScalarFockSpace` is",
+      "session": 798,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "def",
+        "ScalarFockSpace"
+      ]
+    },
+    {
+      "description": "**Doc-comment placement is load-bearing:** `set_option ... in` must",
+      "session": 798,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "set_option ... in"
+      ]
+    },
+    {
+      "description": "**A conditional hypothesis can be discharged \"at its only witness\" without",
+      "session": 798,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Transcripts are the project's third durability tier.** Git objects >",
+      "session": 798,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34920,6 +35054,41 @@
       "type": "strategy",
       "context": "cpt_preserves_mass_gap",
       "description": "falsifier run 2 of 3. Attacking the most-attempted wall in the project - 31 logged attempts. Its documented blocker is a STRUCTURAL claim: 'WightmanTheory carries poincareRep, energyMomentumOp, spectralMeasureH as independent fields with NO Stone-theorem bridge, so no data path connects the intertwi"
+    },
+    {
+      "type": "strategy",
+      "context": "session_797",
+      "description": "session 797: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "latticeGapSurvivesContinuumLimit_unconditional",
+      "description": "falsifier run 3 of 3. Its recorded blocker says the existential admits gapBound := 1, latticeGap := fun _ => 1 trivially, and the in-file NOTE explicitly REFUSES that escape. Two prior runs found the recorded blocker half-stale (cpt) or missing its sharpest half (uv_stability). Reading the types at "
+    },
+    {
+      "type": "strategy",
+      "context": "audit-execution",
+      "description": "RECOVERY COMPLETE + RESUMED: the 2026-08-06 freeze killed the audit-execution run 6 min into Bundle A. Verified ground truth (HEAD 34c9fc057, 4 pristine worktrees), functionally tested both recovered scripts \u2014 sorry-db-guard diagnosis-only rewrite (WARN on known-bad probe, byte-identical DB, 26 perm"
+    },
+    {
+      "type": "discovery",
+      "context": "conclusion_defeq_detector",
+      "description": "The new semantic detector's live run caught all the audited millennium-closure evasions AND three the audit never named (horizontalLift_exists, cpt_implies_equal_masses_unconditional, berryKeatingConjecture_unconditional \u2014 the last via a TRANSITIVE pass: it repackages a theorem whose own body is a n"
+    },
+    {
+      "type": "strategy",
+      "context": "session_798",
+      "description": "session 798: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "integration",
+      "description": "s798 mandate: land s797's three orphaned worktree agents (Borel migration, Stone DCT layer, prose sweep) + dangling close-out, per the 2026-08-07 handoff"
+    },
+    {
+      "type": "discovery",
+      "context": "transcript-replay-recovery",
+      "description": "all three agent work-products recovered: subagent JSONLs at ~/.claude/projects/<parent>/subagents/ hold every Write/Edit; replay onto base commits + file-history + in-context diff reads = byte-exact for 2 of 3, reconciled for the third. The dying session had itself committed+pushed the Borel migrati"
     }
   ],
   "effectiveness": [
@@ -40178,10 +40347,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4239,
+    "journal_insights": 4259,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 33,
+    "activity_events": 40,
     "effectiveness_scored": 343
   },
   "by_module": {

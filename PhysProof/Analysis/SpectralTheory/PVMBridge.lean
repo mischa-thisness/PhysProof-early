@@ -2484,5 +2484,6 @@ assert_no_sorry one_or_neg_one_mem_spectrum_of_domain_ne_top
 -- removed with the declaration (tombstone above); the surviving choose
 -- chain stays guarded below.
 assert_no_sorry spectralPVM_exists
+assert_no_sorry bounded_spectral_theorem
 end PhysProof
 -- ============================================================

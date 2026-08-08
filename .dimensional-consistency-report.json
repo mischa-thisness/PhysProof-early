@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T01:56:28.390053+00:00",
+  "generated": "2026-08-07T19:07:52.770207+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -369,7 +369,7 @@
     {
       "decl": "weak_mixing_angle_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "line": 166,
+      "line": 167,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1; a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
@@ -380,7 +380,7 @@
     {
       "decl": "delta_m21_squared",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
-      "line": 162,
+      "line": 163,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (explicitly relative / in units of another quantity) \u2014 the tag may be right, but nothing in-source says which",
@@ -391,7 +391,7 @@
     {
       "decl": "strong_coupling_mz",
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "line": 162,
+      "line": 163,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
@@ -525,7 +525,7 @@
     {
       "decl": "triangle_numeric_hierarchy",
       "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
-      "line": 295,
+      "line": 296,
       "check": "inhomogeneous-comparison",
       "severity": "high",
       "detail": "statement relates measurements carrying different Dimension tags: landauer_erasure_berut [energy], mandelstam_tamm_saturation_coefficient [dimensionless]",
@@ -722,7 +722,7 @@
     {
       "decl": "landauer_erasure_jun",
       "file": "PhysProof/Validation/LandauerTest.lean",
-      "line": 286,
+      "line": 287,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -732,7 +732,7 @@
     {
       "decl": "landauer_erasure_jun",
       "file": "PhysProof/Validation/LandauerTest.lean",
-      "line": 291,
+      "line": 292,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -742,7 +742,7 @@
     {
       "decl": "proton_lifetime_limit",
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "line": 200,
+      "line": 201,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -822,7 +822,7 @@
     {
       "decl": "neutrino_mass_katrin",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
-      "line": 339,
+      "line": 340,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -832,7 +832,7 @@
     {
       "decl": "proton_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
-      "line": 208,
+      "line": 209,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -912,7 +912,7 @@
     {
       "decl": "w_boson_mass_cms",
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 229,
+      "line": 230,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -922,7 +922,7 @@
     {
       "decl": "z_boson_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 289,
+      "line": 290,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1181,35 +1181,35 @@
     }
   ],
   "coverage": {
-    "measurements_parsed": 264,
+    "measurements_parsed": 278,
     "by_dimension": {
-      "dimensionless": 186,
-      "energy": 50,
+      "dimensionless": 196,
+      "energy": 51,
       "mass_": 7,
-      "time_": 5,
+      "time_": 7,
       "frequency": 4,
       "length_": 4,
       "temperature_": 4,
-      "area": 2,
-      "power": 2
+      "power": 3,
+      "area": 2
     },
-    "dimensionless_count": 186,
-    "dimensionless_fraction": 0.7045,
+    "dimensionless_count": 196,
+    "dimensionless_fraction": 0.705,
     "dimensionless_breakdown": {
-      "allowlisted": 106,
+      "allowlisted": 110,
       "flagged": 47,
-      "unclassified": 33,
+      "unclassified": 39,
       "suppressed": 0
     },
     "suppressed": 0
   },
   "stats": {
-    "files_scanned": 348,
+    "files_scanned": 364,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
-    "measurements_parsed": 264,
-    "statements_scanned": 5959,
-    "testable_prediction_instances": 202,
+    "measurements_parsed": 278,
+    "statements_scanned": 6354,
+    "testable_prediction_instances": 203,
     "ambiguous_measurement_names": [],
     "findings_total": 111,
     "by_severity": {

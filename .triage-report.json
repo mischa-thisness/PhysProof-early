@@ -1,9 +1,11 @@
 {
-  "generated": "2026-08-05T17:16:16.078460",
-  "total_triaged": 7,
+  "generated": "2026-08-07T19:12:34.967500",
+  "total_triaged": 9,
   "verdicts": {
     "POISONED": 1,
-    "FATIGUED": 6
+    "FATIGUED": 6,
+    "UNKNOWN": 1,
+    "LIKELY_TRUE": 1
   },
   "results": [
     {
@@ -68,7 +70,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "line": 1930,
       "status": "open",
       "difficulty": "very-hard",
       "attempts": 24,
@@ -88,7 +90,7 @@
     {
       "name": "cpt_preserves_mass_gap",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1862,
+      "line": 1870,
       "status": "open",
       "difficulty": "medium",
       "attempts": 32,
@@ -101,7 +103,7 @@
         }
       ],
       "good_patterns": [
-        "has boundedness condition",
+        "has measurability condition",
         "has completeness condition"
       ],
       "blocks_count": 1
@@ -109,10 +111,10 @@
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 177,
+      "line": 198,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 24,
+      "attempts": 25,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -141,6 +143,35 @@
       ],
       "good_patterns": [],
       "blocks_count": 1
+    },
+    {
+      "name": "horizontalLift_deriv_uniqueness",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 454,
+      "status": "open",
+      "difficulty": "trivial",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 0
+    },
+    {
+      "name": "horizontalLift_deriv_existence",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "line": 430,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "LIKELY_TRUE",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 0
     }
   ]
 }

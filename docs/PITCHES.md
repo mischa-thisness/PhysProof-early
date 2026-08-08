@@ -24,14 +24,14 @@ would have written.
 > physics-formalising projects like ours can in-principle have.
 >
 > The interesting technical contribution is the *honest-count
-> framework*: <!-- AUTO-STATE:counts:total -->852<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
+> framework*: <!-- AUTO-STATE:counts:total -->854<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
 > genuine proofs, conditional-form specifications,
 > axiom-discharged capstones, vacuous closures, and stuck sorrys.
 > A classifier runs at every build and publishes a JSON file the
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> <!-- AUTO-STATE:axioms -->162 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
+> <!-- AUTO-STATE:axioms -->160 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
 > retired its four instance-specific axioms to stub-witness
@@ -120,14 +120,14 @@ about it" framings.
 > What makes this different from "AI mathematics" projects you
 > have probably seen:
 >
-> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->852<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->680 = 578 genuine + 21 specified + 81 axiom-discharged + 5 vacuous<!-- /AUTO-STATE:counts:headline -->,
+> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->854<!-- /AUTO-STATE:counts:total --> typechecking declarations,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->678 = 577 genuine + 21 specified + 80 axiom-discharged + 5 vacuous<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. <!-- AUTO-STATE:axioms -->162 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->160 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.

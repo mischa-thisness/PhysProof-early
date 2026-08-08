@@ -1,0 +1,65 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 345, 15, "Session 798 - Stone's quotient comes home")
+  (40, 46, 419, 10, "the s209 dominated-convergence hypothesis, discharged at the spectral group")
+  (728, 20, 122, 10, "GENUINE - 0 NEW AXIOMS")
+  (60, 76, 132, 10, "q_t(l) = (e^{ilt}-1)/(it)")
+  (388, 92, 42, 9, "y = l")
+  (330, 190, 66, 9, "|q_t| <= |l|")
+  (255, 76, 88, 9, "t -> 0 (greener)")
+  (515, 96, 106, 14, "U(t) = e^{itA}")
+  (600, 133, 190, 10, "d/dt at t = 0 - now a theorem")
+  (515, 170, 128, 13, "generator(U) = A")
+  (515, 192, 205, 10, "both inclusions proved, no hypotheses")
+  (40, 216, 665, 11, "finite energy makes the cone integrable: pointwise becomes L2, and the group's derivative at zero is exactly A")
+  (40, 253, 218, 10, "stones_theorem_forward_unconditional")
+  (262, 253, 380, 10, "- h_stone_quot_conv discharged - +715 LOC - guarded at birth")
+  (40, 294, 615, 9, "session 798 - Bundle D landing - the work was lost with its reaped worktrees, rebuilt from transcripts, committed on arrival")
+-->
+  <text x="40" y="30" font-size="15" font-style="italic" fill="var(--text)">Session 798 · Stone&#8217;s quotient comes home</text>
+  <text x="40" y="46" font-size="10" fill="var(--text2)">the s209 dominated-convergence hypothesis, discharged at the spectral group</text>
+  <rect x="722" y="8" width="140" height="18" rx="9" fill="none" stroke="var(--green)" stroke-width="1"/>
+  <text x="728" y="20" font-size="10" fill="var(--green)">GENUINE · 0 NEW AXIOMS</text>
+
+  <!-- art body: left panel, the domination bowtie -->
+  <g>
+    <text x="60" y="76" font-size="10" fill="var(--text2)">q_t(&#955;) = (e^{i&#955;t}&#8722;1)/(it)</text>
+    <!-- axes centered at (245,145) -->
+    <line x1="85" y1="145" x2="405" y2="145" stroke="var(--text3)" stroke-width="1"/>
+    <line x1="245" y1="85" x2="245" y2="205" stroke="var(--text3)" stroke-width="1"/>
+    <!-- bowtie region |y| <= |lambda|, slope 0.42 -->
+    <path d="M245 145 L405 78 L405 212 Z" fill="var(--accent)" opacity="0.07"/>
+    <path d="M245 145 L85 78 L85 212 Z" fill="var(--accent)" opacity="0.07"/>
+    <line x1="85" y1="212" x2="405" y2="78" stroke="var(--text3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="85" y1="78" x2="405" y2="212" stroke="var(--text3)" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- identity symbol y = lambda (the limit) -->
+    <line x1="85" y1="212" x2="405" y2="78" stroke="var(--accent)" stroke-width="2"/>
+    <text x="388" y="92" font-size="9" fill="var(--accent)">y = &#955;</text>
+    <!-- quotient curves sagging inside the cone, greener = smaller t -->
+    <path d="M85 190 C 160 168, 200 160, 245 145 C 290 130, 330 122, 405 100" stroke="var(--text3)" stroke-width="1.5" fill="none"/>
+    <path d="M85 200 C 165 172, 205 158, 245 145 C 285 132, 325 118, 405 90" stroke="var(--green)" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <path d="M85 208 C 170 176, 210 156, 245 145 C 280 134, 320 112, 405 82" stroke="var(--green)" stroke-width="2" fill="none"/>
+    <text x="255" y="76" font-size="9" fill="var(--green)">t &#8594; 0 (greener)</text>
+    <text x="330" y="190" font-size="9" fill="var(--text3)">|q_t| &#8804; |&#955;|</text>
+  </g>
+
+  <!-- art body: right panel, the consequence -->
+  <g>
+    <text x="515" y="96" font-size="14" fill="var(--text)">U(t) = e^{itA}</text>
+    <path d="M560 108 L560 150" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="none"/>
+    <path d="M556 144 L560 152 L564 144" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+    <text x="600" y="133" font-size="10" fill="var(--text2)">d/dt at t = 0 &#8212; now a theorem</text>
+    <text x="515" y="170" font-size="13" fill="var(--text)">generator(U) = A</text>
+    <text x="515" y="192" font-size="10" fill="var(--text2)">both inclusions proved, no hypotheses</text>
+  </g>
+
+  <!-- principle caption -->
+  <text x="40" y="216" font-size="11" font-style="italic" fill="var(--text2)">finite energy makes the cone integrable: pointwise becomes L&#178;, and the group&#8217;s derivative at zero is exactly A</text>
+
+  <!-- metrics: one physics-result line -->
+  <text x="40" y="253" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean" data-lean-line="2299">stones_theorem_forward_unconditional &#8599;</text>
+  <text x="262" y="253" font-size="10" fill="var(--text2)">&#8212; h_stone_quot_conv discharged · +715 LOC · guarded at birth</text>
+
+  <!-- attribution -->
+  <text x="40" y="294" font-size="9" font-style="italic" fill="var(--text3)">session 798 · Bundle D landing · the work was lost with its reaped worktrees, rebuilt from transcripts, committed on arrival</text>
+</svg>
