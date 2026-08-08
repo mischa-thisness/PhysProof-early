@@ -156,8 +156,10 @@ import Mathlib.LinearAlgebra.TensorPower.Symmetric
 import Mathlib.LinearAlgebra.ExteriorPower.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.SymMapDescent
+import PhysProof.Util.AssertNotAxiom
 
 noncomputable section
 
@@ -1647,19 +1649,61 @@ theorem stepFun_tendsto_continuous_of_finite_borel_measure
 
 /-! ## Margolus-Levitin orthogonalization-time bound (session 391) -/
 
+/-- **The physical premise, as a type rather than a sentence** (s801 repair).
+
+    `ArisesFromOrthogonalizingEvolution E τ` holds when `E` and `τ` really are
+    the mean energy above ground state and the orthogonalization time of *some*
+    unitary evolution on *some* Hilbert space carrying a normalized state to an
+    orthogonal one.
+
+    **Why this is an uninterpreted predicate.** Stating it properly needs the
+    unbounded spectral calculus (charter Layer 1) — a Hilbert space, a
+    self-adjoint `H`, a normalized `ψ`, `⟨ψ, H ψ⟩ = E` and `⟨ψ, e^{-iHτ/ℏ} ψ⟩ = 0`.
+    None of that is available at this layer. Declaring the predicate
+    uninterpreted is the project's standard move for a premise that is real but
+    not yet formalizable (`DIRECTIVES.md`: replace a `True` placeholder with an
+    opaque Prop plus a named axiom, so `#print axioms` surfaces the debt).
+
+    **It is conservative.** An uninterpreted `ℝ → ℝ → Prop` adds no strength:
+    any model can read it as `fun _ _ => True` or `fun _ _ => False`. It cannot
+    introduce an inconsistency, which is precisely what the field it guards
+    did. -/
+axiom ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop
+
 /-- **Orthogonalizing-evolution witness.** A pair `(E, τ)` capturing
     the mean energy above ground state (in joules) and the
     orthogonalization time (in seconds) of a unitary quantum
     evolution that takes some normalized state to an orthogonal
     state. This structure is the abstraction layer for the
     Margolus-Levitin bound: the axiom `margolus_levitin_action_lower_bound_axiom`
-    asserts that *any* such witness satisfies `E·τ ≥ π·ℏ/2`,
-    irrespective of the particular Hilbert space, Hamiltonian, or
-    initial state. The structure existence is the physical premise
-    (some unitary evolution exists with these parameters);
-    the axiom is the dimensional inequality that follows from
-    Margolus-Levitin §2 (Stone's theorem + Cauchy-Schwarz on the
-    autocorrelation derivative). -/
+    asserts that *any* such witness satisfies `E·τ ≥ π·ℏ/2`.
+
+    **⚠ REPAIRED s801 — the premise used to live in this docstring only.**
+    Until session 801 the structure carried exactly two reals and two
+    positivity proofs, and the sentence "the structure existence is the
+    physical premise (some unitary evolution exists with these parameters)"
+    was the whole of the physics. Nothing in the type said it. So *every*
+    pair of positive reals inhabited the structure, and
+    `margolus_levitin_action_lower_bound_axiom` — which quantifies over
+    inhabitants — asserted `E·τ ≥ π·ℏ/2` for all of them. Taking
+    `E = τ = 10⁻²⁰` gives `10⁻⁴⁰ ≥ 1.6566 × 10⁻³⁴`, refuted by `norm_num`:
+    the axiom was FALSE, and `False` was derivable in the live environment.
+    Kernel-checked at the time of repair; the record is
+    `margolus_levitin_bare_positivity_yields_false` below, which is stated in
+    hypothesis form so it never invokes the axiom.
+
+    The citation was never the problem. Margolus–Levitin 1998 §2 is exactly
+    right; what went missing in transcription was every hypothesis that makes
+    it true. This is the *citation true, transcription false* pattern found in
+    `weighted_stepFun_L2_convergence` (s800/s801) and in the s751 junk-set
+    reading — third instance, and the first where the missing content was a
+    structure field rather than a clause.
+
+    The `arises` field below is the repair: an inhabitant now requires the
+    physical premise, so the axiom quantifies over evolutions again instead of
+    over arbitrary number pairs. It returns the axiom to honest recorded debt —
+    neither provable nor refutable at this layer, which is the correct state
+    for a Mathlib-gap axiom. -/
 structure OrthogonalizingEvolution where
   /-- Mean energy above ground state, in joules. -/
   meanEnergyJoules : ℝ
@@ -1671,6 +1715,11 @@ structure OrthogonalizingEvolution where
   /-- Duration is strictly positive (instantaneous orthogonalization
       is forbidden by ML). -/
   durationSeconds_pos : 0 < durationSeconds
+  /-- **The physical premise (s801).** These two numbers are the mean energy
+      and orthogonalization time of an actual unitary evolution between
+      orthogonal states — not merely two positive reals. Without this field
+      the ML axiom is false; see the structure docstring. -/
+  arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds
 
 /-- **π·ℏ/2 in joule-seconds (rational truncation).** The
     Margolus-Levitin minimum-action constant: `π · ℏ / 2 ≈
@@ -1703,5 +1752,43 @@ noncomputable def piHbarHalfJouleSeconds : ℝ := (16566 / 10000) * (10 : ℝ) ^
     Estimated 50–80 lines once the Mathlib infrastructure lands. -/
 axiom margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
     e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+
+/-- **The tripwire for the s801 repair: bare positivity is not enough.**
+
+Until session 801, `OrthogonalizingEvolution` carried only two reals and their
+positivity, so `margolus_levitin_action_lower_bound_axiom` said exactly what
+this theorem's hypothesis says — and this theorem shows that sentence entails
+`False`. The witness is not delicate: `E = τ = 10⁻²⁰` J·s gives
+`10⁻⁴⁰ ≥ 1.6566 × 10⁻³⁴`, which `norm_num` refutes. Any pair whose product
+falls below the constant does the same, which is every pair small enough — a
+nanojoule for a nanosecond is already 15 orders of magnitude under.
+
+**Why this theorem exists rather than a comment.** The repair is one structure
+field (`arises`), and a field is easy to delete: it looks like an unused
+hypothesis, `#lint` will not miss it, and no test covers a premise nobody
+constructs. Correcting prose with prose is the failure this project keeps
+rediscovering, so the correction ships as something that *fails*. Delete
+`arises`, or weaken it back to positivity, and this theorem stops being a
+statement about a discarded past design and starts being a derivation of
+`False` — from an axiom the build still carries.
+
+**Hypothesis form, per the s800 idiom.** It consumes the *statement* of the
+bare-positivity claim and never the axiom, so the countermodel is kernel-checked
+without a closed proof of `False` entering the environment. `assert_not_axiom`
+below pins that property.
+
+Related: the same "citation true, transcription false" mechanism refuted
+`weighted_stepFun_L2_convergence` (s800 at `H = ℂ`, s801 in general). There the
+missing content was a hypothesis clause; here it was a structure field. -/
+theorem margolus_levitin_bare_positivity_yields_false
+    (h : ∀ E τ : ℝ, 0 < E → 0 < τ → E * τ ≥ piHbarHalfJouleSeconds) : False := by
+  have hE : (0:ℝ) < (10:ℝ) ^ (-20 : ℤ) := by positivity
+  have hb := h ((10:ℝ) ^ (-20 : ℤ)) ((10:ℝ) ^ (-20 : ℤ)) hE hE
+  rw [piHbarHalfJouleSeconds] at hb
+  norm_num at hb
+
+assert_no_sorry margolus_levitin_bare_positivity_yields_false
+assert_not_axiom margolus_levitin_bare_positivity_yields_false uses
+  margolus_levitin_action_lower_bound_axiom
 
 end PhysProof.Axioms

@@ -384,9 +384,44 @@ theorem yang_mills_existence_and_mass_gap
       function against the classical Euler-Lagrange operator;
     * Classical-limit compatibility: the bounded-below / minimizer / non-
       triviality conditions on `classicalAction` must hold for the input
-      to be physically meaningful (for adversarial inputs — e.g. unbounded-
-      below actions — the axiom is vacuously compatible in the mathematical
-      sense that no Wightman QFT can satisfy the classical-limit condition).
+      to be physically meaningful.
+
+    **⚠ FALSE AS STATED — KERNEL-CHECKED (s801).** The sentence that used to
+    close the bullet above read: "for adversarial inputs — e.g. unbounded-below
+    actions — the axiom is vacuously compatible in the mathematical sense that
+    no Wightman QFT can satisfy the classical-limit condition." That sentence
+    *is* the counterexample, mislabelled. "No Wightman QFT can satisfy the
+    condition" and "there exists a Wightman QFT satisfying the condition" — the
+    axiom's conclusion — are contradictories, not a vacuity. `hasClassicalLimit`
+    conjoins `∃ C, ∀ φ, classicalAction φ ≥ C` with three other clauses, and
+    `classicalAction` here is universally quantified over *all* functions
+    `(MinkowskiSpace → ℝ) → ℝ`, with no admissibility hypothesis. Instantiate at
+    `classicalAction := fun φ => -(φ 0)`: the constant field `fun _ => 1 − C`
+    beats any candidate `C`, so the first conjunct fails for every `qft`, the
+    existential is false, and the axiom entails `False`. Verified by
+    elaboration; `#print axioms` on the derivation names this axiom and nothing
+    else load-bearing. The record is
+    `constructive_yang_mills_existence_unbounded_action_yields_false` below,
+    stated in hypothesis form so it never invokes the axiom.
+
+    **What is and is not damaged.** The Clay problem supplies the Yang-Mills
+    action, which *is* bounded below, so the physics the axiom was written to
+    encode is untouched. What is wrong is the *quantification*: the three
+    admissibility conditions belong in the axiom's hypotheses and were placed in
+    its conclusion, so the axiom promises a QFT for actions no QFT can have. The
+    repair is a signature change (`prop-2026-08-08-006`, level 3) — it alters
+    what the project's Clay-statement closure claims, which is not a call to
+    make unilaterally.
+
+    Carriers, measured with `#axiom_carriers` (s801): six —
+    `yang_mills_existence_and_mass_gap_unconditional`,
+    `mass_gap_universality_unconditional`, and the three
+    `grand_unified_*_unconditional` capstones, plus the axiom itself. Pinned
+    two-sided in `PhysProof.lean`.
+
+    Same class as `weighted_stepFun_L2_convergence` (s800/s801) and
+    `margolus_levitin_action_lower_bound_axiom` (s801): the citation is exact
+    and the transcription drops the hypotheses that make it true.
 
     **Retirement path.** When Lean formalizations of:
 
@@ -482,6 +517,55 @@ theorem yang_mills_existence_and_mass_gap_unconditional
   --   is not a classification (Core Principle 5). Detected mechanically by
   --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild) and folded
   --   into the axiom_discharged bucket by classify-proof-kind.py.
+
+/-- **The Clay axiom's quantification is wrong, and this is the proof** (s801).
+
+The hypothesis is exactly what `constructive_yang_mills_existence_axiom` asserts,
+at a fixed but arbitrary compact simple `G`: for *every* `classicalAction` there
+is a nontrivial gapped Wightman theory whose classical limit is that action. It
+entails `False`.
+
+The witness is the one the axiom's own docstring named and called "vacuously
+compatible": an action unbounded below. `hasClassicalLimit`'s first conjunct
+asks for `C` with `classicalAction φ ≥ C` for all `φ`; against
+`fun φ => -(φ 0)` the constant field `fun _ => 1 − C` refutes any candidate.
+No quantum field theory is involved in the refutation at all — the failure is
+upstream of the physics, in a `∀` that should have been a hypothesis.
+
+**Hypothesis form, per the s800 idiom.** It consumes the axiom's *statement*
+and never the axiom, so the countermodel is kernel-checked without a closed
+proof of `False` entering the environment; `assert_not_axiom` below pins that.
+The group is a parameter rather than a concrete `SU(3)`, so the record does not
+drag in the classification axioms either — the defect is independent of which
+gauge group you pick, and this states it that way.
+
+**Why this theorem and not a comment.** The mislabel survived from session 250
+to session 801 *in the docstring of the axiom it describes*, which is the most
+prominent place it could possibly have been. Prose in the right place was not
+enough; something has to fail. If the axiom is ever repaired by moving the
+admissibility conditions into its hypotheses, this theorem keeps standing as
+the record of why — and if anyone moves them back, it stops being history. -/
+theorem constructive_yang_mills_existence_unbounded_action_yields_false
+    {G : Type} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (h : ∀ (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+           (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+      ∃ (H_space : Type)
+        (_ : NormedAddCommGroup H_space)
+        (_ : InnerProductSpace ℂ H_space)
+        (_ : CompleteSpace H_space)
+        (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+        qft.isNontrivial ∧
+        (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+        qft.hasClassicalLimit classicalAction eulerLagrangeOp) : False := by
+  obtain ⟨_, _, _, _, _, _, _, hcl⟩ := h (fun φ => -(φ 0)) (fun _ x => x 0)
+  obtain ⟨⟨C, hC⟩, _, _, _⟩ := hcl
+  have hlt := hC (fun _ => 1 - C)
+  simp only at hlt
+  linarith
+
+assert_no_sorry constructive_yang_mills_existence_unbounded_action_yields_false
+assert_not_axiom constructive_yang_mills_existence_unbounded_action_yields_false uses
+  constructive_yang_mills_existence_axiom
 
 -- The Yang-Mills mass gap theorem statement
 #check @yang_mills_existence_and_mass_gap
