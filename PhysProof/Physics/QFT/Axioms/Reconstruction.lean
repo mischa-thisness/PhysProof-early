@@ -66,11 +66,22 @@ decay rate, and OS reconstruction gives a Wightman theory with mass gap Delta.
 
 ## Sorry status
 
-All proofs are `sorry`-filled. The theorem statements are the contribution.
-The key improvement over the prior version: `OS_HilbertSpace` is now the
-real type from `ReflectionPositivity.lean` (completion of separation quotient
-of positive-time test functions), not `PUnit`. All dependent definitions
-carry honest types with `sorry` proofs.
+(Prose corrected s797 — 2026-08-06 audit: code had outrun the documentation.
+This section previously said "all proofs are sorry-filled"; that has not been
+true for hundreds of sessions.)
+
+The file carries exactly ONE `sorry`: `Wightman_massGap_implies_OS_massGap`,
+deliberately reopened by the 2026-06-11 audit because its bare existential
+conclusion is gameable by the `_qft`-independent `trivialOSTheory` witness —
+the s790 tripwire `OS_massGap_existential_is_hypothesis_free` mechanizes that
+fact, and the guard for it stays disabled by design. Everything else is
+sorry-free: the contraction pipeline and OS Cauchy–Schwarz are genuine
+proofs; `OS_reconstruction*` and `OS_massGap_implies_Wightman_massGap*` are
+axiom-backed (see `#print axioms` and the CLASSIFICATION notes in-body);
+`OS_timeSemigroup_c0` and `Wightman_to_OS` are disclosed trivial-witness stub
+closes. `OS_HilbertSpace` is the real type from `ReflectionPositivity.lean`
+(completion of separation quotient of positive-time test functions), not
+`PUnit`.
 -/
 
 /- PLAIN
@@ -174,11 +185,14 @@ directly mirrors how lattice QCD practitioners approach confinement: they comput
 Schwinger function correlators on a Euclidean lattice, observe exponential decay at a
 rate Delta, and infer a physical mass gap -- the formalized mass gap transfer theorems
 (OS_massGap_implies_Wightman_massGap and its converse) are the rigorous justification for
-that inference. Of the 11 declarations carrying sorries, 6 are fully proved, including
-the entire contraction pipeline; the 5 remaining sorries guard the top-level
-reconstruction theorem, the C_0-semigroup property (blocked by a real-to-complex Hilbert
-space complexification gap), and the bidirectional mass gap equivalence, each of which
-depends on analytic continuation infrastructure not yet formalized.
+that inference. A single honest sorry remains — Wightman_massGap_implies_OS_massGap,
+deliberately reopened by the 2026-06-11 audit because its bare existential is gameable
+by a witness independent of the given Wightman theory; its genuine content (the Wick
+rotation) is open. The contraction pipeline is fully proved; the top-level
+reconstruction and forward mass-gap transfer are axiom-backed; the C_0-semigroup and
+Wightman-to-OS statements are disclosed trivial-witness closes. (Prose corrected s797
+-- 2026-08-06 audit: this paragraph previously reported 11 declarations carrying
+sorries with 5 remaining.)
 -/
 
 import Mathlib

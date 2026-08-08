@@ -52,14 +52,21 @@ family of n-particle sectors:
 - Bosonic: `BosonNParticleSpaceAlg h n = Sym[ℂ]^n h` (symmetric tensor power)
 - Fermionic: `FermionNParticleSpaceAlg h n = ⋀[ℂ]^n h` (exterior power)
 
-The analytic structure (inner product, norm, completeness) on each n-particle
-sector is sorry'd, as Mathlib does not yet have normed/inner product structure
-on symmetric tensor powers or exterior powers. However, the Fock space TYPE
-is now a concrete `lp` space, not `sorry`, which unblocks all of Phase 4.
+The analytic structure (inner product, norm) on each n-particle sector is
+BUILT IN-HOUSE (prose corrected s797 — 2026-08-06 audit: code had outrun the
+documentation; this paragraph previously said the sector structure was
+sorry'd): the algebraic sectors carry fully proved `InnerProductSpace.Core`s
+(Gram permanent for bosons, Gram determinant for fermions), completeness lives
+on the completion-typed public sectors, and the Fock space TYPE is a concrete
+`lp` space. The file contains zero `sorry` tokens; the remaining non-kernel
+trust is the named private axioms (`bosonGramPerm_cons_laplace`, the
+`fermionDualMapExt` extension family) plus imported build-queue axioms, all
+visible via `#print axioms`.
 
-## Mathlib status (v4.29.0-rc6)
+## Mathlib status (v4.29.0-rc6 — historical)
 
-The key Mathlib gap blocking sorry-free n-particle sector instances:
+The Mathlib gaps below motivated the in-house construction; the sector
+instances no longer wait on them (prose corrected s797):
 
 1. **Binary tensor product** `E ⊗[𝕜] F` of inner product spaces HAS:
    - `NormedAddCommGroup` (via `TensorProduct.instNormedAddCommGroup`)
@@ -100,13 +107,24 @@ This establishes the analytic backbone; connecting it to `SymmetricPower` /
 
 ## Sorry status
 
-The Fock space types are now REAL (backed by `lp` over symmetric/exterior powers),
-not `sorry`. The n-particle sector analytic instances (NormedAddCommGroup,
-InnerProductSpace, CompleteSpace) are sorry'd because Mathlib lacks these for
-symmetric tensor powers and exterior powers. The Fock space instances
-(NormedAddCommGroup, InnerProductSpace, CompleteSpace) are PROVED, derived from
-`lp`'s instances. Creation and annihilation definitions are sorry-free (using
-Classical.dec on Memℓp for totality). Vacuum, CCR, CAR theorems remain sorry'd.
+(Prose corrected s797 — 2026-08-06 audit: code had outrun the documentation.
+This section previously said the sector instances were sorry'd and that the
+vacuum/CCR/CAR theorems "remain sorry'd"; none of that has been true since
+the s328-329 completion refactor and the s653/s654 discharges.)
+
+The file contains ZERO `sorry` tokens. The Fock space types are REAL (backed
+by `lp` over the completed sector spaces). The n-particle sector analytic
+instances (NormedAddCommGroup, InnerProductSpace) are PROVED on the algebraic
+sectors via in-house `InnerProductSpace.Core`s; `CompleteSpace` lives on the
+completion-typed public sectors (`UniformSpace.Completion`). The Fock space
+instances are PROVED, derived from `lp`'s instances. Creation and annihilation
+definitions are sorry-free (using Classical.dec on Memℓp for totality).
+`BoseFockSpace.ccr` is a genuine theorem since s653 (finite-particle domain —
+the unrestricted form is refutable, see its docstring), and
+`FermiFockSpace.car` is a genuine theorem since s654 (all of `lp²`, no domain
+restriction). Remaining non-kernel trust: the named private axioms
+(`bosonGramPerm_cons_laplace`, the `fermionDualMapExt` extension family) and
+imported build-queue axioms, visible via `#print axioms`.
 -/
 
 /- NARRATIVE
@@ -118,9 +136,11 @@ a particle in state f, annihilation operators a(f) remove one, and their commuta
 relations -- [a(f), a^dagger(g)] = <f,g> for bosons, {c(f), c^dagger(g)} = <f,g>
 for fermions -- encode the quantum statistics. The free Yang-Mills field (before
 interactions) lives on a bosonic Fock space built from the one-particle space of
-transverse gluon modes. Mathlib currently lacks inner product structure on symmetric
-tensor powers, so the n-particle sector instances are sorry'd, but the Fock space
-type itself is concrete (backed by Mathlib's lp spaces).
+transverse gluon modes. Mathlib still lacks inner product structure on symmetric
+tensor powers, so the sector inner products are built in-house (Gram permanent and
+Gram determinant Cores, completed to Hilbert sectors); the file is sorry-free and
+the Fock space type is concrete, backed by Mathlib's lp spaces. (Prose corrected
+s797 -- 2026-08-06 audit: code had outrun the documentation.)
 -/
 
 /- PLAIN
@@ -1411,8 +1431,10 @@ private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
     ⟨f₁⊗ₛ...⊗ₛfₙ, g₁⊗ₛ...⊗ₛgₙ⟩ = (1/n!) ∑_{σ∈Sₙ} ∏ᵢ ⟨fᵢ,g_{σ(i)}⟩.
 
     For n = 0: ALL Core fields are proved (via `bosonZeroCore`).
-    For n ≥ 1: the inner product definition is sorry-free (via `bosonSymInner`),
-    but Core properties (conj_symm, positivity, etc.) are sorry'd (Mathlib blocker). -/
+    For n ≥ 1: ALL Core fields are proved as well (`bosonSectorCore` —
+    conj-symmetry, positivity via `bosonSym_re_inner_nonneg`, definiteness via
+    `bosonSym_definite`). (Prose corrected s797 — 2026-08-06 audit: this line
+    previously called the Core properties sorry'd.) -/
 noncomputable instance BosonNParticleSpaceAlg.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
     NormedAddCommGroup (BosonNParticleSpaceAlg h n) :=
@@ -1420,7 +1442,8 @@ noncomputable instance BosonNParticleSpaceAlg.instNormedAddCommGroup
   -- and Module are definitionally equal to SymmetricPower's concrete algebraic instances.
   -- This resolves the instance diamond that previously blocked creationComponent.map_add'
   -- and map_smul'. For n = 0 the inner product is concrete (via bosonZeroInner);
-  -- for n ≥ 1 the inner product def is sorry-free, but Core properties are sorry'd.
+  -- for n ≥ 1 the inner product def AND all Core properties are proved
+  -- (bosonSectorCore; prose corrected s797 — this line said "sorry'd").
   let _acg : AddCommGroup (BosonNParticleSpaceAlg h n) :=
     AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
   let _mod : @Module ℂ (BosonNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
@@ -1440,9 +1463,9 @@ noncomputable instance BosonNParticleSpaceAlg.instInnerProductSpace
   -- InnerProductSpace.ofCore internally uses Core.toNormedAddCommGroup (which is
   -- definitionally our instNormedAddCommGroup), so all fields are consistent.
   -- For n = 0: all Core fields are sorry-free (bosonZeroCore).
-  -- For n ≥ 1: Core fields are sorry'd (bosonSymInner is concrete, but properties unproved).
-  -- Either way, this eliminates the 6 sorrys in the old manual construction,
-  -- replacing them with the single sorry in bosonSectorCore.
+  -- For n ≥ 1: all Core fields are proved (bosonSectorCore — prose corrected
+  -- s797; this comment previously said the properties were unproved and that
+  -- bosonSectorCore carried a sorry. It carries none).
   let _acg : AddCommGroup (BosonNParticleSpaceAlg h n) :=
     AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
   let _mod : @Module ℂ (BosonNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
@@ -2255,7 +2278,8 @@ noncomputable instance FermionNParticleSpaceAlg.instNormedAddCommGroup
   -- Use InnerProductSpace.Core.toNormedAddCommGroup so that the underlying AddCommGroup
   -- and Module are definitionally equal to the Submodule's concrete algebraic instances.
   -- This resolves the instance diamond that previously blocked fermionicCreationComponent
-  -- map_add' and map_smul'. The inner product is sorry'd (Mathlib blocker).
+  -- map_add' and map_smul'. The inner product Core is fully proved
+  -- (fermionSectorCore; prose corrected s797 — this line said "sorry'd").
   let _acg : AddCommGroup (FermionNParticleSpaceAlg h n) :=
     show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
   let _mod : @Module ℂ (FermionNParticleSpaceAlg h n) Complex.instSemiring _acg.toAddCommMonoid :=
@@ -7293,27 +7317,19 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- BoseFockSpace.vacuum transitively depends on sorry'd BosonNParticleSpaceAlg.instNormedAddCommGroup
 assert_no_sorry FermiFockSpace.ι_mul_mem_exteriorPower
--- pauli_exclusion: creation defs are now sorry-free, but creation still
--- transitively depends on sorry'd BosonNParticleSpaceAlg/FermionNParticleSpaceAlg instances
--- assert_no_sorry FermiFockSpace.pauli_exclusion
+-- Guards below re-enabled s797 (2026-08-06 audit: the "transitively depends on
+-- sorry'd instances" notes had gone stale — the sector instances have been
+-- fully proved since the bosonSectorCore/fermionSectorCore constructions and
+-- the file carries zero sorry tokens).
+assert_no_sorry FermiFockSpace.pauli_exclusion
 assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
--- annihilationOnPiTensor_respects proved (session 084+): sorry-free but private,
--- and annihilationComponent transitively depends on sorry'd BosonNParticleSpaceAlg instances
+-- annihilationOnPiTensor_respects proved (session 084+)
 assert_no_sorry BoseFockSpace.annihilationOnPiTensor_respects
 -- Sector-level CAR identity: purely algebraic, no sorry in proof term
 assert_no_sorry FermiFockSpace.car_sector_level
--- car_sector_graded: references fermionicCreation/AnnihilationComponent which are →ₗ[ℂ] maps;
--- these transitively reference the sorry'd NormedAddCommGroup (via type of FermionNParticleSpaceAlg).
--- assert_no_sorry FermiFockSpace.car_sector_graded
--- Fermionic vacuum annihilation: c(f)|0⟩ = 0
--- Note: vacuum depends on sorry'd FermionNParticleSpaceAlg.instNormedAddCommGroup
--- but vacuum_annihilation only needs linearity of annihilationComponent (sorry-free)
--- vacuum_norm: The n=0 Core fields are fully proved (session 100, bosonZeroCore).
--- However, BoseFockSpace TYPE (= lp over BosonNParticleSpaceAlg) requires
--- instNormedAddCommGroup for ALL n, and n≥1 cases still use sorry.
--- assert_no_sorry BoseFockSpace.vacuum_norm
+assert_no_sorry FermiFockSpace.car_sector_graded
+assert_no_sorry BoseFockSpace.vacuum_norm
 assert_no_sorry bosonSym_re_inner_nonneg
 assert_no_sorry BoseFockSpace.annihilationComponent_adjoint
 assert_no_sorry BoseFockSpace.creation_adjoint

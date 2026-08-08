@@ -63,20 +63,24 @@ Definitions provided:
 - `hermiteFunction`           : recursive definition via creation operator
 - `coherentState`             : series expansion over Hermite functions
 
-Remaining sorry:
-- `creation_annihilation_L2_adjoint` : ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩ (integration by parts)
-- `hermiteFunction_pointwise_bound` : |φ_n(x)| ≤ M for fixed x
-    STRATEGY: 1D Agmon inequality |f(x)|²≤2‖f‖₂‖f'‖₂ gives O(n^{1/4}) bound.
-    NOT discrete Levinson (perturbation is NOT l²-summable: ∑α_n²=∑2x²/(n+2)=∞).
-    NOT Gaussian envelope (C_n~2^{n/2}√(n!) grows too fast).
-    See detailed analysis in the sorry comment at the theorem.
-- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound
-    Requires polynomial-in-n L∞ bound on φ_n (Agmon: O(n^{1/4})).
-    Gaussian envelope provably insufficient: product |c_n|·C_n·sup grows superexponentially.
-    With Agmon bound, u(n) = C·|α|^n·n^{3/4}/√(n!) is summable by ratio test.
-Note: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.
-  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound`.
-  `coherentState_eigenstate` is FULLY PROVED modulo the two sorry'd lemmas above.
+Remaining sorry: NONE.
+(Prose corrected s797 — 2026-08-06 audit: code had outrun the documentation.
+This section previously listed three "remaining sorry" targets; all three are
+fully proved, the file contains zero `sorry` tokens, and it declares no local
+axioms — the `_axiom`-suffixed names are historical, fully proved theorems.)
+- `creation_annihilation_L2_adjoint` : ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩ — PROVED
+  (integration by parts)
+- `hermiteFunction_pointwise_bound` : pointwise L∞ bound on φ_n — PROVED
+  (via the 1D Agmon route once sketched here)
+- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound — PROVED
+Consequently `hermiteFunction_orthonormal`, `csInnerSeries_summable`, and
+`coherentState_eigenstate` are fully proved with no conditional caveats; all
+carry `assert_no_sorry` guards at the end of the file (re-enabled s797).
+
+Import status (recorded s797, not changed): this module is imported only by the
+root aggregator `PhysProof.lean`; no downstream module currently consumes it.
+Wiring a consumer is an architecture decision deliberately left out of the
+prose sweep that recorded this fact.
 -/
 
 /- PLAIN
@@ -191,12 +195,13 @@ adjointness of creation and annihilation -- the same strategy used in Reed and S
 spectral theory treatment. The file also proves the ground state energy H|0⟩ = (ω/2)|0⟩,
 formalizing the zero-point energy that is experimentally confirmed in the Casimir effect
 and molecular spectroscopy, and establishes that coherent states are eigenstates of the
-annihilation operator (a|α⟩ = α|α⟩), the mathematical foundation for quantum optics. Of
-18 declarations requiring proof, 16 are complete; the two remaining sorrys both concern
-an Agmon-type pointwise bound |φ_n(x)| ≤ C√(n+1), an analytical inequality requiring a
-one-dimensional Sobolev embedding that Mathlib does not yet provide. These sorrys
-propagate to the orthonormality and coherent state theorems only through integrability
-hypotheses -- the algebraic proof structures above them are fully verified.
+annihilation operator (a|α⟩ = α|α⟩), the mathematical foundation for quantum optics.
+Every declaration in the file is fully proved: the Agmon-type pointwise bound
+|φ_n(x)| ≤ C√(n+1) that once carried the file's two remaining sorrys was built
+in-house (the `hermiteFunction_agmon_squared` cluster), so the orthonormality and
+coherent-state theorems hold with no remaining hypotheses. The file contains zero
+sorry tokens and declares no axioms. (Prose corrected s797 -- 2026-08-06 audit:
+code had outrun the documentation.)
 -/
 
 import Mathlib
@@ -2640,7 +2645,8 @@ private theorem csInnerSeries_summable (α : ℂ) (x : ℝ) :
 /-- **Uniform-in-y pointwise bound on Hermite function derivatives.**
     `‖φ_n'(y)‖ ≤ 4·(n+1)` for every `y` and `n`.
 
-    Strategy (per-n, documented but sorry'd as the analytical core):
+    Strategy (per-n; formerly sorry'd as the analytical core, now fully proved
+    below — prose corrected s797, 2026-08-06 audit):
     For `n = m+1 ≥ 1`, use `hermiteFunction_deriv_neighbors`
     (`2·φ_{m+1}' = √2·√(m+1)·φ_m − √2·√(m+2)·φ_{m+2}`) with the
     already-proved `hermiteFunction_pointwise_bound` to derive
@@ -3013,13 +3019,15 @@ assert_no_sorry hermiteFunction_eigenstate
 assert_no_sorry hermiteFunction_smooth
 assert_no_sorry hermiteFunction_contDiff
 -- csInnerSeries_summable is private, cannot be referenced by assert_no_sorry
--- assert_no_sorry coherentState_eigenstate  -- still has sorry
--- assert_no_sorry coherentState_eigenstate  -- transitive sorry
--- assert_no_sorry hermiteFunction_orthonormal  -- skip: transitive sorry
--- assert_no_sorry creation_annihilation_L2_adjoint  -- skip: transitive sorry (integrability leaf sorrys)
--- assert_no_sorry hermiteFunction_deriv_product_integrable  -- skip: transitive sorry (gaussian_envelope)
--- assert_no_sorry hermiteFunction_product_integrable  -- skip: transitive sorry (gaussian_envelope)
--- assert_no_sorry hermiteFunction_x_product_integrable  -- skip: transitive sorry (gaussian_envelope)
+-- Guards below re-enabled s797 (2026-08-06 audit: the "still has sorry" /
+-- "transitive sorry" notes had gone stale — the file carries zero sorry
+-- tokens; every leaf lemma they named is proved).
+assert_no_sorry coherentState_eigenstate
+assert_no_sorry hermiteFunction_orthonormal
+assert_no_sorry creation_annihilation_L2_adjoint
+assert_no_sorry hermiteFunction_deriv_product_integrable
+assert_no_sorry hermiteFunction_product_integrable
+assert_no_sorry hermiteFunction_x_product_integrable
 assert_no_sorry hermiteFunction_gaussian_envelope
 assert_no_sorry hermiteFunction_succ_deriv
 assert_no_sorry summable_sqrt_rpow_div_sqrt_factorial

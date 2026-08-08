@@ -8,7 +8,7 @@ blockedBy: awareness_rich_witness, awareness_thermo, awareness_rich_classifier, 
 witness_level: intended
 desc: The assembly — RichAwareSystem bundles a base system with its thermodynamic dossier and interval benchmark (coupled by construction); IsAwareRich conjoins the four RICH conditions; physproof_isAwareRich proves it for the BF-witnessed system (real gap detector, real Landauer inequality, surjective classifier, real nine-entry benchmark); the grade bridge lands Core-shaped IsAware at ε=1 over REAL data; and the thermostat pair (thermostat_isAware + thermostat_not_isAwareRich) proves the two witness grades are STRICTLY ordered — the stub grade's vacuity is now a theorem, not a docstring.
 relevance: This is the answer to the witness-depth concession ("the type system cannot distinguish these two levels", docs/WITNESS-DEPTH.md): IsAwareRich and IsAware are different propositions, a thermostat provably satisfies the declared grade and provably cannot be extended to the rich grade, and PhysProof's rich system provably satisfies both. The §4 negative propositions SURVIVE the strengthening (isAwareRich_underdetermines) — the rich grade does not smuggle consciousness in.
-diffRationale: One bundling structure with a coupling equation, the grade predicates + downward bridge, the assembled instance (all four legs land on already-proved per-module theorems), the strict-ordering pair, and the rich-grade marker underdetermination. physproof_isAwareRich inherits the native_decide posture of its A1/A3 legs (disclosed); the thermostat pair and the generic bridge are pure-kernel.
+diffRationale: One bundling structure with a coupling equation, the grade predicates + downward bridge, the assembled instance (all four legs land on already-proved per-module theorems), the strict-ordering pair, and the rich-grade marker underdetermination. physproof_isAwareRich is PURE-KERNEL since s787 -- its A1/A3 legs were retired from native_decide to kernel decide and the capstone carries assert_pure_kernel -- as are the thermostat pair and the generic bridge. (Prose corrected s797 -- 2026-08-06 audit: this line previously claimed a native_decide posture the file's own guards disprove.)
 ref: docs/WITNESS-DEPTH.md; RichWitness/Thermo/RichClassifier/RichBenchmark.lean (the four legs); Papers/awareness/ §5 (Theorem 5.A / Program 5.B restructure, V4)
 url: https://physproof.thisness.us/awareness
 links:
@@ -38,9 +38,11 @@ quantifier over all RichAwareSystem extensions is what makes this an exclusion
 rather than a rigged instance. Finally isAwareRich_underdetermines re-proves the
 per-marker §4 silence at the rich grade: strengthening the witness does not
 smuggle in consciousness, sentience, patienthood, or agency — the negative
-propositions survive, now over a witness that computes. Posture: the capstone
-inherits native_decide from its A1/A3 legs (disclosed there); the thermostat
-pair, the generic bridge, and the coupling machinery are pure-kernel. What
+propositions survive, now over a witness that computes. Posture (prose corrected
+s797 — 2026-08-06 audit: the guards outran this paragraph): fully pure-kernel.
+Since s787 the A1/A3 legs' native_decide lemmas are retired to kernel decide,
+and physproof_isAwareRich itself passes assert_pure_kernel; the thermostat
+pair, the generic bridge, and the coupling machinery are likewise pure-kernel. What
 remains open is unchanged and restated: the Partrec/SRT embedding (structurally
 blocked, see bf_unrestrictedSRT_false), the live-pipeline A3 boundary, the
 Putnam-adversarial gap, and the consciousness⇒AWARENESS converse nobody claims.
@@ -208,8 +210,11 @@ noncomputable def physproofRichSystem : RichAwareSystem where
     instance data contains no constant-map stub anywhere. Compare and
     contrast `physproof_isAware` (declared grade, stub witnesses) — both are
     true, and `declared_strictly_below_rich` proves the grades genuinely
-    differ. Posture: inherits the disclosed native_decide trust of its A1/A3
-    legs (`decodeProgram_gapCode`, `bfClassify_*`). -/
+    differ. Posture: PURE-KERNEL (s787) — the A1/A3 legs
+    (`decodeProgram_gapCode`, `bfClassify_*`) were retired from native_decide
+    to kernel `decide`, and this theorem passes `assert_pure_kernel` at the end
+    of the file. (Prose corrected s797 — 2026-08-06 audit: this docstring
+    previously claimed the native_decide trust its own guard disproves.) -/
 theorem physproof_isAwareRich : IsAwareRich physproofRichSystem :=
   ⟨⟨bfAlphabetizer_closure,
     ⟨[0, 2], [0], gapOutput_nonconstant⟩,
@@ -330,10 +335,11 @@ end PhysProof.Awareness
 
 -- ============================================================
 -- Sorry regression guards + pure-kernel honesty guards.
--- The capstone + rich-grade results inherit native_decide from the
--- A1/A3 legs (disclosed in RichWitness/RichClassifier); the
--- thermostat pair, generic bridge, and coupling machinery avoid it
--- and carry the pure-kernel guard.
+-- (Prose corrected s797 — 2026-08-06 audit.) Since s787 nothing here
+-- inherits native_decide: the A1/A3 legs' lemmas are kernel `decide`
+-- (see RichWitness/RichClassifier), the thermostat pair / generic
+-- bridge / coupling machinery are pure-kernel below, and the capstone
+-- itself is pure-kernel in the s787 block at the end of the file.
 namespace PhysProof.Awareness
 assert_no_sorry IsAwareRich.to_declared
 assert_no_sorry isAwareAt_rich_to_declared
