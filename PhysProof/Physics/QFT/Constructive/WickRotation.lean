@@ -67,7 +67,10 @@ Euclidean formulation is how lattice QCD computations extract masses.
 * `ProjectionValuedMeasure.spectralLaplace` and `schwingerTwoPoint` — brick 1 of
   the honest Wick-rotation construction (session 711): the Euclidean two-point
   function as the Laplace transform ⟨v, e^{-τP₀}v⟩ of the Hamiltonian's spectral
-  measure, built on the in-house bounded functional calculus
+  measure, built on the in-house bounded functional calculus. (s797: the
+  Wightman-level statements take an explicit all-sets extension `Eall` of the
+  theory's Borel-grade spectral measure — see the compatibility note at the
+  "specialized to Wightman theories" section.)
 * `ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped` and
   `schwingerTwoPoint_decay` — decay rate = spectral gap at the two-point level:
   a vector supported above the gap Δ has |⟨v, e^{-τP₀}v⟩| ≤ e^{-Δτ}‖v‖²
@@ -820,46 +823,64 @@ theorem _root_.PhysProof.OrthogonalProjection.ext_toClm
 
 end ProjectionValuedMeasure
 
-/-! #### The brick, specialized to Wightman theories -/
+/-! #### The brick, specialized to Wightman theories
 
-/-- **Two-point Schwinger function of a Wightman theory** at Euclidean time
-separation `τ`, along the state `v` (physically `v = φ(f)Ω`, a one-field
-state):
+**s797 COMPATIBILITY PATH (2026-08-06 audit P0).** `qft.spectralMeasureH`
+is Borel-grade since s797, but the spectral-Laplace machinery above
+(`spectralLaplace`, `norm_spectralLaplace_le_of_gapped`) is built over
+ALL-SETS PVMs (its `integralBounded`/stepApprox chain, s711). Porting that
+chain to the Borel grade is genuine new mathematics (the Borel bounded
+calculus of `BoundedBorelIntegration.lean` covers the continuous class;
+the Laplace kernel's indicator cutoff is discontinuous) — a build-queue
+item, not a retype. Until that port lands, the Wightman-level statements
+below take an EXPLICIT all-sets extension `Eall` of the theory's Borel
+spectral measure, tied by `hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm`.
+This preserves the s711 proofs verbatim and makes the set-theoretic cost
+VISIBLE: under CH at continuous spectrum no such `Eall` need exist (s733,
+Banach–Kuratowski) — exactly the vacuity that was previously hidden inside
+the all-sets field of `WightmanTheory` itself. -/
 
-  `schwingerTwoPoint qft v τ = ⟨v, e^{-τP₀} v⟩`,
+/-- **Two-point Schwinger function** at Euclidean time separation `τ`,
+along the state `v` (physically `v = φ(f)Ω`), through an all-sets
+extension `Eall` of the theory's spectral measure:
 
-the spectral Laplace transform of the Hamiltonian's spectral measure
-`qft.spectralMeasureH`. This is the Euclidean object whose exponential
-decay rate is the mass gap — the quantity lattice QCD fits to extract
-hadron masses, here obtained for the first time on this road *from the
-Minkowski side* by genuine construction rather than delegation to a
-sorry'd existential. See the section header for what remains on the road
-to `Wightman_massGap_implies_OS_massGap`. -/
+  `⟨v, e^{-τP₀} v⟩` = the spectral Laplace transform of `Eall` at `v`.
+
+s797: the def is stated over the extension (see the section note); the tie
+to the theory is carried by the `hres` hypotheses of the theorems below,
+never silently by this definition. -/
 noncomputable def schwingerTwoPoint
-    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) (v : H) (τ : ℝ) : ℂ :=
-  ProjectionValuedMeasure.spectralLaplace qft.spectralMeasureH.pvm v τ
+    (Eall : ProjectionValuedMeasure H) (v : H) (τ : ℝ) : ℂ :=
+  ProjectionValuedMeasure.spectralLaplace Eall v τ
 
 #check @schwingerTwoPoint
 
 /-- **Decay of the two-point Schwinger function at the spectral-gap rate.**
-If the spectral projection `E([Δ,∞))` of the Hamiltonian fixes `v`, then
+If `Eall` extends the theory's (Borel-grade) spectral measure and the
+spectral projection `E([Δ,∞))` of the Hamiltonian fixes `v`, then
 
-  ‖schwingerTwoPoint qft v τ‖ ≤ e^{-Δτ}·‖v‖²   for τ ≥ 0.
+  ‖schwingerTwoPoint Eall v τ‖ ≤ e^{-Δτ}·‖v‖²   for τ ≥ 0.
 
 This is the decay-rate-equals-gap content of OS reconstruction at the
 two-point level, proved with no forward-tube distribution theory: the
 Wick rotation of the two-point function is literally the Laplace
-transform of the spectral measure, and the gap bounds the integrand. -/
+transform of the spectral measure, and the gap bounds the integrand.
+s797: conditional on the all-sets extension `Eall` existing — see the
+section note for why that hypothesis is now explicit. -/
 theorem schwingerTwoPoint_decay
     {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
-    (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm v = v) :
-    ‖schwingerTwoPoint qft v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) :=
-  ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
-    qft.spectralMeasureH.pvm hτ hv
+    (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H)
+    (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v) :
+    ‖schwingerTwoPoint Eall v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+  have hproj : Eall.proj (Set.Ici Δ)
+      = qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici := by
+    rw [← hres]; rfl
+  exact ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
+    Eall hτ (by rw [hproj]; exact hv)
 
 #check @schwingerTwoPoint_decay
 
@@ -869,17 +890,23 @@ above `Δ` (`E([Δ,∞)) ≠ 0`), so some nonzero vector is fixed by `E([Δ,∞)
 and `schwingerTwoPoint_decay` applies to it with nontrivial content.
 This discharges the vacuity check of the Statement Verification Protocol
 for the decay theorem: its hypotheses are simultaneously instantiable in
-every theory with a mass gap. -/
+every theory with a mass gap — GIVEN an all-sets extension `Eall` (s797:
+see the section note; the extension's existence is the explicit residue
+of the retired all-sets grade). -/
 theorem exists_gapped_vector_schwingerTwoPoint_decay
     {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) {Δ : ℝ} (hgap : qft.hasMassGap Δ) :
-    ∃ v : H, v ≠ 0 ∧ (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm v = v ∧
+    (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H)
+    (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm)
+    {Δ : ℝ} (hgap : qft.hasMassGap Δ) :
+    ∃ v : H, v ≠ 0 ∧
+      (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v ∧
       ∀ τ : ℝ, 0 ≤ τ →
-        ‖schwingerTwoPoint qft v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+        ‖schwingerTwoPoint Eall v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
   obtain ⟨hΔ, hvanish, hne⟩ := hgap
   -- extract a vector the above-gap projection does not annihilate
-  have hex : ∃ w : H, (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm w ≠ 0 := by
+  have hex : ∃ w : H,
+      (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm w ≠ 0 := by
     by_contra hall
     push_neg at hall
     apply hne
@@ -887,10 +914,11 @@ theorem exists_gapped_vector_schwingerTwoPoint_decay
     ext u
     simpa [OrthogonalProjection.zero] using hall u
   obtain ⟨w, hw⟩ := hex
-  refine ⟨(qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).toClm w, hw,
-    (qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).apply_apply w, fun τ hτ => ?_⟩
-  exact schwingerTwoPoint_decay qft hτ
-    ((qft.spectralMeasureH.pvm.proj (Set.Ici Δ)).apply_apply w)
+  refine ⟨(qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm w, hw,
+    (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).apply_apply w,
+    fun τ hτ => ?_⟩
+  exact schwingerTwoPoint_decay qft Eall hres hτ
+    ((qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).apply_apply w)
 
 #check @exists_gapped_vector_schwingerTwoPoint_decay
 

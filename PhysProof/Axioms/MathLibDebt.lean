@@ -821,6 +821,14 @@ def mathlibDebtItems : List String :=
     "freeScalarField_energyMomentumOp_axiom",
     "freeScalarField_momentum_selfAdjoint_axiom",
     "freeScalarField_spectralMeasureH_axiom",
+      -- s797: freeScalarField_spectralMeasureH_axiom RETIRED (2026-08-06
+      -- audit P0; registry name preserved per house convention). At the
+      -- Borel grade the spectral measure of P₀ exists and is unique by
+      -- the in-house spectral_theoremB (s781), so the axiom became
+      -- `freeScalarField_spectralMeasureH_def`, a construction
+      -- (canonicalSpectralMeasureB). The two spectral axioms below were
+      -- retyped to the Borel grade in the same session — their all-sets
+      -- forms asserted CH-unsatisfiable objects (s733, Banach–Kuratowski).
     "freeScalarField_jointSpectralMeasure_axiom",
     "freeScalarField_spectralCondition_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).

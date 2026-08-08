@@ -275,6 +275,7 @@ import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
 namespace PhysProof
 
@@ -548,24 +549,38 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
       spectral theorem for self-adjoint operators.
 
       Since s771 (approved prop-2026-07-27-001) this claim is ENFORCED by
-      the type: `SpectralMeasure` carries a clamp-grade `represents` field
-      tying its PVM to `energyMomentumOp 0`, so any construction or axiom
-      supplying this field asserts the tie — the s739 audit's finding that
-      "obtained from the spectral theorem" was a claim the type did not
-      make is repaired. -/
-  spectralMeasureH : SpectralMeasure (energyMomentumOp 0) (momentum_selfAdjoint 0)
+      the type: the structure carries a `represents` field tying its PVM
+      to `energyMomentumOp 0`, so any construction or axiom supplying this
+      field asserts the tie — the s739 audit's finding that "obtained from
+      the spectral theorem" was a claim the type did not make is repaired.
+
+      **s797 (2026-08-06 audit P0): migrated from the all-sets grade to
+      `SpectralMeasureB` (Borel grade).** The all-sets `SpectralMeasure`
+      demanded a PVM that is CH-unsatisfiable at continuous spectrum
+      (s733, Banach–Kuratowski 1929) — the field made `WightmanTheory`
+      itself uninstantiable-under-CH at the physical Yang–Mills
+      Hamiltonian. At this grade the demanded object provably EXISTS and
+      is unique for every self-adjoint operator (`spectral_theoremB`,
+      s781), and "obtained from the spectral theorem" is finally a
+      sentence the type system can cash. -/
+  spectralMeasureH : SpectralMeasureB (energyMomentumOp 0) (momentum_selfAdjoint 0)
   /-- The joint spectral measure of the 4-momentum operators, obtained
       from the multi-dimensional spectral theorem for commuting
       self-adjoint operators.
 
-      Since s771, `JointSpectralMeasure` carries a per-component
-      clamp-grade tie (`∀ μ, PVMRepresentsC (energyMomentumOp μ)
-      (pvm.marginalPVM μ)`), so the spectral condition below genuinely
+      Since s771 the structure carries a per-component `represents` tie
+      through the marginals, so the spectral condition below genuinely
       constrains the joint spectrum of the 4-momentum, not merely a
       carried PVM.
 
+      **s797 (2026-08-06 audit P0): migrated to `JointSpectralMeasureB`
+      (Borel grade)** — same repair as `spectralMeasureH`: the all-sets
+      4-component grade is CH-unsatisfiable at continuous spectrum (s733,
+      Banach–Kuratowski), and the per-component tie is now `RepresentsBW`,
+      the grade `spectral_theoremB` proves for single operators.
+
       **Reference:** Reed & Simon Vol. I, Thm VIII.6 -/
-  jointSpectralMeasure : JointSpectralMeasure energyMomentumOp momentum_selfAdjoint
+  jointSpectralMeasure : JointSpectralMeasureB energyMomentumOp momentum_selfAdjoint
   /-- **W3 (Spectral condition):** The joint spectral measure of the
       4-momentum operators vanishes outside the closed forward light cone
       V+ = {p in R^4 : p_0 >= 0, p_0^2 - |p|^2 >= 0}.
@@ -574,10 +589,14 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
       (P_0, P_1, P_2, P_3) lies in V+. This ensures both positive
       energy (p_0 >= 0) and the absence of tachyons (p^2 >= 0).
 
+      **s797:** quantified over MEASURABLE subsets of the cone complement
+      — the only sets a Borel-grade PVM answers for, and all the classical
+      axiom (loc. cit.) ever asserted.
+
       **Reference:** Streater & Wightman, PCT, Ch. 3, Axiom W3 -/
   spectralCondition :
-    ∀ (S : Set (Fin 4 → ℝ)), S ⊆ forwardLightConeᶜ →
-      jointSpectralMeasure.pvm.proj S = OrthogonalProjection.zero
+    ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ →
+      jointSpectralMeasure.pvm.proj S hS = OrthogonalProjection.zero
   /-- **W4 (Field operators):** The quantum fields as operator-valued tempered
       distributions. For each field component alpha and test function f in S(R^4),
       phi_alpha(f) is a linear operator on the common domain D.
@@ -662,11 +681,22 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
     Hamiltonian P₀ has the form σ(P₀) = {0} ∪ [Δ, ∞) with Δ > 0.
 
     This uses the spectral measure (not eigenvalue exclusion), so it correctly
-    accounts for continuous spectrum. The definition delegates to `HasMassGap`
-    from `SpectralMeasure.lean`, which requires:
+    accounts for continuous spectrum. The definition delegates to `HasMassGapB`
+    (`BorelSpectralMeasure.lean`), which requires:
     1. Δ > 0
-    2. The spectral measure vanishes on (0, Δ) — no states with mass in this range
+    2. The spectral measure vanishes on every measurable subset of (0, Δ)
+       — no states with mass in this range
     3. The spectral measure is nonzero on [Δ, ∞) — excited states exist
+
+    **s797 (2026-08-06 audit P0):** delegation retargeted from the legacy
+    all-sets `HasMassGap` to the Borel-grade `HasMassGapB`. The legacy
+    grade demanded an all-sets representing PVM, which cannot exist under
+    CH at continuous spectrum (s733, Banach–Kuratowski 1929) — making the
+    flagship Clay predicate CH-unsatisfiable at exactly the physical
+    Yang–Mills Hamiltonian. At the Borel grade the spectral measure
+    provably exists and is unique (`spectral_theoremB`, s781), and the gap
+    is a property of the Hamiltonian alone
+    (`hasMassGapB_witness_independent`).
 
     **Physical meaning:** The mass gap Δ is the energy of the lightest
     particle in the theory. For QCD (SU(3) Yang-Mills), this is the mass
@@ -677,7 +707,7 @@ def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (Delta : ℝ) : Prop :=
-  HasMassGap (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
+  HasMassGapB (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
     qft.spectralMeasureH Delta
 
 -- Mass gap definition check

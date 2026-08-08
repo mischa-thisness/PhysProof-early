@@ -74,7 +74,7 @@ phase: 1
 difficulty: hard
 blocks:
 blockedBy:
-desc: Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route — clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded — plus the RepresentsC predicate. Since s771 (approved prop-2026-07-27-001) also the home of the repaired two-field SpectralMeasure and JointSpectralMeasure (represents : PVMRepresentsC ties pvm to the operator; per-component marginalPVM ties for the joint) plus HasMassGap, moved here from PVMIntegration because the tie needs clampedIntegralUnbounded in scope.
+desc: Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route — clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded — plus the RepresentsC predicate. Since s771 (approved prop-2026-07-27-001) also the home of the repaired two-field SpectralMeasure and JointSpectralMeasure (represents : PVMRepresentsC ties pvm to the operator; per-component marginalPVM ties for the joint) plus HasMassGap, moved here from PVMIntegration because the tie needs clampedIntegralUnbounded in scope. s797 (2026-08-06 audit P0): SpectralMeasure/JointSpectralMeasure/HasMassGap are now the LEGACY all-sets grade — CH-unsatisfiable at continuous spectrum (s733 Banach-Kuratowski) — retained for the clamp-road witnesses; the flagship Clay predicate and WightmanTheory ride the Borel-grade successors SpectralMeasureB/JointSpectralMeasureB/HasMassGapB (BorelSpectralMeasure.lean).
 relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM Mathlib-debt axioms — weighted_stepFun_L2_convergence and the indicator σ-additivity axiom, whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).
 ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, META/st-a7-path-b-program-2026-07-23.md
 integrity: 100
@@ -762,7 +762,19 @@ the measurable-grade `Represents` (`SpectralTheorem.lean`), whose statement
 names `integralUnbounded` and would therefore bake both PVM Mathlib-debt
 axioms into every construction site. The clamp route is axiom-free; the
 diagonal witness discharges it via `diagPVM_representsC_diagOpMax`
-(`DiagonalRepresents.lean`), closure = kernel set + Nelson only. -/
+(`DiagonalRepresents.lean`), closure = kernel set + Nelson only.
+
+**s797 (2026-08-06 audit P0): LEGACY GRADE — no longer the flagship.**
+The `pvm` field is an ALL-SETS `ProjectionValuedMeasure`; by the s733
+finding (Banach–Kuratowski 1929) a representing all-sets PVM cannot exist
+under CH at continuous-spectrum operators, so at the physical Yang–Mills
+Hamiltonian this structure is CH-uninstantiable. The successor is
+`SpectralMeasureB` (`BorelSpectralMeasure.lean`): Borel-grade pvm +
+`RepresentsBW` tie, existence and uniqueness THEOREMS via
+`spectral_theoremB`. `WightmanTheory` and the Clay predicate ride the
+successor since s797; this structure remains for the clamp-road
+construction witnesses (diagonal, Stone, condensed matter), which are
+genuine at bounded/diagonal instances where all-sets PVMs do exist. -/
 structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
   /-- The projection-valued measure. -/
   pvm : ProjectionValuedMeasure H
@@ -784,7 +796,16 @@ Since s771 the structure's `represents` field ties `E.pvm` to `T`, so this
 predicate now speaks about `T`'s spectrum, not merely about whichever PVM
 the value happens to carry — the repair the s739 audit note called for.
 
-This is the target predicate of the Yang-Mills mass-gap road (Clay Millennium Prize). -/
+**s797 (2026-08-06 audit P0): LEGACY GRADE.** This predicate rides the
+all-sets `SpectralMeasure`, which is CH-unsatisfiable at continuous
+spectrum (s733, Banach–Kuratowski) — at the physical Yang–Mills
+Hamiltonian no value of type `SpectralMeasure T hsa` can exist under CH,
+so this predicate cannot be the Clay statement. The flagship target is
+now `HasMassGapB` (`BorelSpectralMeasure.lean`), the same three conjuncts
+over the Borel grade, where the spectral measure provably exists and is
+unique; `WightmanTheory.hasMassGap` delegates there since s797. This
+legacy form remains for the constructed bounded/diagonal witnesses
+(`DiagonalMassGap.lean`, `BandGap.lean`), where all-sets PVMs do exist. -/
 def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
   0 < Δ ∧
@@ -809,7 +830,12 @@ content of the joint spectral theorem (Reed & Simon Vol. I, Thm VIII.6:
 `P μ = ∫ p_μ dE(p)`), stated at the clamp grade so the field adds no
 axiom debt to construction sites. What the field does NOT state (honest
 scope): joint-support properties tying the components to each OTHER
-(commutation is a hypothesis elsewhere, not a field here). -/
+(commutation is a hypothesis elsewhere, not a field here).
+
+**s797 (2026-08-06 audit P0): LEGACY GRADE** — same CH-unsatisfiability
+as `SpectralMeasure` above, at the 4-component level. Successor:
+`JointSpectralMeasureB` (`BorelSpectralMeasure.lean`); `WightmanTheory`
+rides the successor since s797. -/
 structure JointSpectralMeasure (P : Fin 4 → UnboundedOperator H)
     (hsa : ∀ μ, (P μ).IsSelfAdjoint) where
   /-- The joint (4-component) projection-valued measure. -/
