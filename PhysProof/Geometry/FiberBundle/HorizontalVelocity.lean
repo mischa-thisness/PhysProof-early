@@ -457,13 +457,67 @@ theorem horizontalLift_deriv_uniqueness
     (hA : ∀ i t, ‖A i t‖ ≤ ((Mb i : ℝ)))
     (γ : ℝ → M) :
     HorizontalLiftDerivUniquenessProperty LTB A γ := by
-  sorry
-  -- NOTE: charter Layer 7 (docs/YANG-MILLS-CONSTRUCTION.md), option-(2) restatement
-  -- brick 3 (prop-2026-08-04-007). Window induction over solOde_unique_on_window /
-  -- coord_unique_on_window (both PROVED in this module) + seam transport
-  -- (coord_eq_coord_mul_transition, LocalTriviality.lean) + chartPoint_coord to lift
-  -- coordinate equality to P. Needs a small subdivision-coverage lemma (every
-  -- s ∈ [0,1] lies in some window — from t 0 = 0, Monotone t, eventual value 1).
+  -- PROVED s799 (charter Layer 7, option-(2) restatement brick 3,
+  -- prop-2026-08-04-007): window induction over coord_unique_on_window
+  -- (Grönwall, proved above) + eq_of_coord_eq (the chart separates points
+  -- of a fibre) + a Nat.find subdivision-coverage argument. Exactly the
+  -- route the s797 NOTE predicted; no new analysis.
+  intro t idx σ₁ σ₂ ht0 hmono hfin hstart hcov₁ hcov₂ hpatch hhor₁ hhor₂
+  obtain ⟨N, hN⟩ := hfin
+  -- Every subdivision point lies in [0, 1].
+  have htmem : ∀ n, t n ∈ Set.Icc (0 : ℝ) 1 := by
+    intro n
+    constructor
+    · simpa [ht0] using hmono (Nat.zero_le n)
+    · rcases le_total n N with h | h
+      · calc t n ≤ t N := hmono h
+          _ = 1 := hN N le_rfl
+      · exact le_of_eq (hN n h)
+  -- Every window is contained in [0, 1].
+  have hwin_sub : ∀ n, Set.Icc (t n) (t (n + 1)) ⊆ Set.Icc (0 : ℝ) 1 := by
+    intro n s hs
+    exact ⟨le_trans (htmem n).1 hs.1, le_trans hs.2 (htmem (n + 1)).2⟩
+  -- Window step: seam agreement at t n propagates through window n, in P.
+  have hwindow : ∀ n, σ₁ (t n) = σ₂ (t n) →
+      ∀ s ∈ Set.Icc (t n) (t (n + 1)), σ₁ s = σ₂ s := by
+    intro n hseam s hs
+    have hcoord :=
+      coord_unique_on_window LTB A Mb hA (idx n) (t n) (t (n + 1))
+        (hhor₁ n) (hhor₂ n)
+        (congrArg (LTB.triv (idx n)).coord hseam) s hs
+    have hs01 := hwin_sub n hs
+    have hproj₁ : LTB.proj (σ₁ s) = γ s := hcov₁ s hs01
+    have hproj₂ : LTB.proj (σ₂ s) = γ s := hcov₂ s hs01
+    exact (LTB.triv (idx n)).eq_of_coord_eq
+      (by rw [hproj₁]; exact hpatch n s hs)
+      (hproj₁.trans hproj₂.symm) hcoord
+  -- Seam invariant, by induction along the subdivision.
+  have hseam : ∀ n, σ₁ (t n) = σ₂ (t n) := by
+    intro n
+    induction n with
+    | zero => simpa [ht0] using hstart
+    | succ m ih =>
+        exact hwindow m ih (t (m + 1))
+          ⟨hmono (Nat.le_succ m), le_rfl⟩
+  -- Coverage: every s ∈ [0, 1] lies in some window [t n, t (n+1)].
+  intro s hs
+  classical
+  have hex : ∃ k, s ≤ t k := ⟨N, by rw [hN N le_rfl]; exact hs.2⟩
+  obtain ⟨n, hlo, hhi⟩ : ∃ n, t n ≤ s ∧ s ≤ t (n + 1) := by
+    rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos
+    · -- s ≤ t 0 = 0 and 0 ≤ s force s = 0 = t 0.
+      have hs0 : s ≤ t 0 := h0 ▸ Nat.find_spec hex
+      have hst0 : s = t 0 := le_antisymm hs0 (by simpa [ht0] using hs.1)
+      refine ⟨0, le_of_eq hst0.symm, ?_⟩
+      calc s = t 0 := hst0
+        _ ≤ t 1 := hmono (Nat.zero_le 1)
+    · obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.pos_iff_ne_zero.mp hpos)
+      have hupper : s ≤ t (m + 1) := by
+        have := Nat.find_spec hex
+        rwa [hm] at this
+      have hlower : ¬ s ≤ t m := Nat.find_min hex (by omega)
+      exact ⟨m, (not_le.mp hlower).le, hupper⟩
+  exact hwindow n (hseam n) s ⟨hlo, hhi⟩
 
 end ReplacementStatements
 
@@ -507,6 +561,13 @@ assert_pure_kernel velocity_mem_horizontalVelocitySlice
 assert_pure_kernel solOde_unique_on_window
 assert_pure_kernel coord_unique_on_window
 assert_pure_kernel derivative_horizontality_certifies_motion
+-- s799: bundle-grade uniqueness PROVED (window induction over the Grönwall
+-- window lemma + eq_of_coord_eq + Nat.find coverage) — the second of the
+-- option-(2) restatement's replacement statements, closed one session after
+-- it was stated. Existence (horizontalLift_deriv_existence) remains the
+-- open brick.
+assert_no_sorry horizontalLift_deriv_uniqueness
+assert_pure_kernel horizontalLift_deriv_uniqueness
 
 assert_not_axiom_matching solOde_unique_on_window uses
   "PhysProof.horizontalLift_ode_uniqueness"

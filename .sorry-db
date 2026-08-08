@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T19:12:34.034786",
+  "generated": "2026-08-07T19:18:09.662864",
   "stats": {
     "total": 10,
     "total_sorry_tokens": 10,
@@ -19471,9 +19471,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 29,
-      "last_attempt": "2026-08-02T10:08:34.998910",
-      "last_attempt_notes": "[partial] parallel:layer7-stage2-local-triviality-landed: Layer-7 Stage 2 COMPLETE: LocalTriviality.lean (+856 LOC, pure kernel, 30 guards) \u2014 LocalTrivialization (total-function shape + equivariance) with coord/sect API, LocallyTrivialPrincipalBundle (indexed cover + per-patch trivializations), local sections that EXIST with continuity, transitions + cocycle, the global-Trivialization bridge, and exists_subdivision_along_path as a THEOREM running Stage-4 subdivision end-to-end. The consumer-decides rule (tenth application) produced four decisions: indexed cover (Mathlibs unit-interval partition engine is indexed), total functions not subtypes (Stage 4 composes sect with a path), the transition multiplies RIGHT and is the INVERSE of the repos section-based one (pinned not identified), and D5 \u2014 the s784 seam hypothesis is NOT dischargeable by chart-restart across base patches (gauge law), so Stage 4 must TRANSPORT then splice; coord_eq_coord_mul_transition is the transport. Mathlib-independence decided (steal layout, extend nothing). Pricing 2.3x over on prose, proof bodies ~90 lines. Next: Stage 3 (chart-local [0,1] existence by subdivision, consuming Stage 1s glue).",
+      "attempts": 30,
+      "last_attempt": "2026-08-07T19:27:56.260958",
+      "last_attempt_notes": "[partial] decomposition:brick3-uniqueness-proved: horizontalLift_deriv_uniqueness PROVED pure-kernel (window induction + Gr\u00f6nwall + eq_of_coord_eq + Nat.find coverage). Brick 3 of the option-(2) road closed; brick 2 (deriv existence, needs \u00a7S5b statement strengthening) is the remaining gap before consumer migration.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19689,9 +19689,18 @@
           "result": "partial",
           "reason": "Layer-7 Stage 2 COMPLETE: LocalTriviality.lean (+856 LOC, pure kernel, 30 guards) \u2014 LocalTrivialization (total-function shape + equivariance) with coord/sect API, LocallyTrivialPrincipalBundle (indexed cover + per-patch trivializations), local sections that EXIST with continuity, transitions + cocycle, the global-Trivialization bridge, and exists_subdivision_along_path as a THEOREM running Stage-4 subdivision end-to-end. The consumer-decides rule (tenth application) produced four decisions: indexed cover (Mathlibs unit-interval partition engine is indexed), total functions not subtypes (Stage 4 composes sect with a path), the transition multiplies RIGHT and is the INVERSE of the repos section-based one (pinned not identified), and D5 \u2014 the s784 seam hypothesis is NOT dischargeable by chart-restart across base patches (gauge law), so Stage 4 must TRANSPORT then splice; coord_eq_coord_mul_transition is the transport. Mathlib-independence decided (steal layout, extend nothing). Pricing 2.3x over on prose, proof bodies ~90 lines. Next: Stage 3 (chart-local [0,1] existence by subdivision, consuming Stage 1s glue).",
           "timestamp": "2026-08-02T10:08:34.998910"
+        },
+        {
+          "session": 799,
+          "strategy": "decomposition:brick3-uniqueness-proved",
+          "result": "partial",
+          "reason": "horizontalLift_deriv_uniqueness PROVED pure-kernel (window induction + Gr\u00f6nwall + eq_of_coord_eq + Nat.find coverage). Brick 3 of the option-(2) road closed; brick 2 (deriv existence, needs \u00a7S5b statement strengthening) is the remaining gap before consumer migration.",
+          "timestamp": "2026-08-07T19:27:56.260958"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 799,
+      "last_real_attempt_session": 799
     },
     {
       "attempt_history": [
@@ -56561,8 +56570,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T19:12:34.897163",
+  "generated": "2026-08-07T19:27:56.694308",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34891,181 +34891,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "stage4",
-      "description": "Stage 4's seam law verified FOUR independent ways before a line landed: my own probe, then three adversarial lenses that each re-proved it by elaboration rather than agreeing with me. Transport = RIGHT-multiplication by transition i j (gamma t*), reached once via sect_eq_transition_smul + freeness a"
-    },
-    {
-      "type": "strategy",
-      "context": "s787_concurrent_claim",
-      "description": "Two s787 sessions are live in this repo. This one owns the trust-base sweep: PhysProof/Foundations/ItFromBit/*.lean (native_decide to kernel decide), Validation/EmpiricalDischarge.lean, Validation/LandauerTest.lean, docs/AXIOM-LEDGER.md, JOURNAL/session-787.*. The other owns Layer-7 Stage 4 (Geometr"
-    },
-    {
-      "type": "discovery",
-      "context": "stage5",
-      "description": "Stage 5 set out to retire two axioms and instead proved they CANNOT be retired \u2014 and the reason I first wrote down was wrong. I said reproduces_fundamental keeps the connection form from being degenerate. The truth is stronger and points the other way: it FORCES omega.form.apply p <p,c> = <c>, so ev"
-    },
-    {
-      "type": "strategy",
-      "context": "session_788",
-      "description": "session 788: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "788",
-      "description": "Objective REDIRECTED off the ranked list. Briefing says '7 build errors \u2014 FIX FIRST'; exit code is 0. Those are docString-linter WARNINGS whose message text contains the substring 'error:'. The real #1 is in HEAD: s787 left two JOINTLY INCONSISTENT axioms with a FAILED containment."
-    },
-    {
-      "type": "strategy",
-      "context": "ode_axiom_pair",
-      "description": "approach: do not touch the axioms (prop-2026-08-04-007 is Mischa's). Instead make the accident an ENFORCED INVARIANT \u2014 a collectAxioms co-occurrence guard. Per s787's own lesson, verify the 'blast radius zero' claim by measurement, never by inheriting its prose."
-    },
-    {
-      "type": "strategy",
-      "context": "788",
-      "description": "Objective REDIRECTED off the ranked list: briefing says '7 build errors - FIX FIRST' but exit code is 0; those are docString-linter WARNINGS whose text contains the substring 'error:'. The real #1 sits in HEAD - s787 left two JOINTLY INCONSISTENT axioms with a FAILED containment. || A smoke alarm wa"
-    },
-    {
-      "type": "discovery",
-      "context": "ode_axiom_pair",
-      "description": "SOUNDNESS: the guard's FIRST RUN refutes s787's own blast-radius claim. HEAD says 'no live declaration's closure contains both axioms'. Two do: PhysProof.holonomyGroup_one_mem and PhysProof.parallelTransport_const_loop. Verified independently with #print axioms - both list horizontalLift_ode_existen"
-    },
-    {
-      "type": "discovery",
-      "context": "ode_axiom_pair",
-      "description": "the false claim's worst home is not the commit message - it is the OPEN proposal prop-2026-08-04-007, the document Mischa reads to decide. Its rationale says containment holds '(checked: ...)'. The parenthetical asserts a verification that did not happen. Correcting that is this session's highest-st"
-    },
-    {
-      "type": "discovery",
-      "context": "honest_count",
-      "description": "the two vacuous theorems are tagged proof_kind:genuine in .sorry-db - they are inside the published headline 'genuine: 591'. The four honest-count detectors scan PROOF BODIES; neither they nor assert_no_sorry can see a contradictory AXIOM SET, so a fully sorry-free, non-conditional, non-exfalso proo"
-    },
-    {
-      "type": "pattern",
-      "context": "axiom_cooccurrence_guard",
-      "description": "REUSABLE: a guard for a defect you cannot yet fix must be TWO-SIDED. One-sided ('nothing new may join') decays into a permanent suppression list the moment the defect is repaired - the names stay, meaning nothing, and nobody notices. Make the listed names FAIL when they stop being true, and every su"
-    },
-    {
-      "type": "discovery",
-      "context": "concurrent_committer",
-      "description": "SECOND reproduction in two sessions: end-session.sh blanket-stages the tree, so the s788 close-out commit 9f9462ee6 absorbed CrossChartLift.lean - another session's Layer-7 Stage-4 work (local instance -> scoped instance, with a corrected diamond docstring). Content safe, attribution wrong. I avoide"
-    },
-    {
-      "type": "strategy",
-      "context": "789",
-      "description": "iteration 2 target: the axiom-pair CENSUS. Today's finding leaves an unbounded worry (163 axioms = 13,203 pairs, is any other pair inconsistent?). But a pair that never meets in any declaration's closure cannot hurt us even if inconsistent. So the bounded, answerable question is: WHICH pairs actuall"
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_pair_census",
-      "description": "second detector-audit catch in one session, my own tool this time: the census's first number (204 project axioms / 510 pairs) CONFLATED hand-written axioms with generated native_decide ones. gapDetectorBitmap_correct's '23 project axioms' are 23 compiler-trust axioms minted per native_decide site - "
-    },
-    {
-      "type": "pattern",
-      "context": "axiom_pair_census",
-      "description": "REUSABLE: a CLOSURE-based census cannot hallucinate an axiom, because it only ever sees what a proof actually used. The project's source-parsing censuses can and do - prop-2026-08-04-001 and -005 both report PHANTOM axioms harvested from quoted strings in a registry. When two instruments disagree ab"
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_pair_census",
-      "description": "SHARPER, and it falls straight out of the arithmetic: any declaration whose closure holds 17 declared axioms forces ALL C(17,2)=136 pairs to co-occur. So the free-scalar-field cluster alone accounts for 136 of the 244 - FIFTY-SIX PERCENT of the entire joint-inconsistency surface comes from one closu"
-    },
-    {
-      "type": "strategy",
-      "context": "compact_simple_classification",
-      "description": "approach: land the CORRECTED separation as an in-house theorem pair - dynkinType_rank_dim_classifies (rank+dim equal implies equal OR a named collision) and its converse (the named collisions are real). Verified exhaustively in Python to rank 40 first: the ONLY collisions are B_n/C_n for every n, pl"
-    },
-    {
-      "type": "discovery",
-      "context": "lean_nat_truncated_sub",
-      "description": "the last 4 of 81 cases resisted every tactic: exceptional-vs-D_n, with hr : 6 = n and hd : 78 = n * (2 * n - 1). omega refused because TRUNCATED NAT SUBTRACTION makes the term nonlinear and it will not substitute into it. subst_vars FIRST, then omega on all-literal arithmetic, closes them instantly."
-    },
-    {
-      "type": "discovery",
-      "context": "concurrent_committer",
-      "description": "PREDICTION VERIFIED 9-FOR-9. Before cycling I snapshotted the foreign dirty .lean files and announced the sweep would happen. My close-out commit b38e77a2a absorbed exactly those nine files, no more and no fewer. This is the THIRD occurrence in four sessions and the first that was foreseen, snapshot"
-    },
-    {
-      "type": "strategy",
-      "context": "session_791",
-      "description": "session 791: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "method_transfer",
-      "description": "REUSABLE, and it is a NEGATIVE result about my own best move: the s790 degeneracy-certificate trick did NOT transfer here, and the difference is one I had to check rather than feel. For Wightman the certificate was strictly WEAKER than the target (stated with no WightmanTheory in scope), so it could"
-    },
-    {
-      "type": "strategy",
-      "context": "session_792",
-      "description": "session 792: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "causal_structure_reprice",
-      "description": "RE-PRICING the s791 referent, and it shrinks. s791 found HK locality UNSTATEABLE because GlobHypSpacetime has no causal relation \u2014 still true. What is new: the causal structure is NOT missing from the project. HaagKastler.lean has MinkowskiSpace, lorentzInner, a real causalComplement and an HKTheory"
-    },
-    {
-      "type": "strategy",
-      "context": "causal_structure_layer",
-      "description": "approach: land the bracket as a NEW module so nothing existing is modified (Level 1). Abstract HasCausalOrder class + SpacelikeSeparated + SpacelikeSeparatedRegions with genuinely proved laws, whose payoff is that HK locality becomes TYPEABLE. Attaching it to GlobHypSpacetime is the Level-2 step and"
-    },
-    {
-      "type": "strategy",
-      "context": "session_793",
-      "description": "session 793: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "minkowski_causal_order",
-      "description": "s792's named next brick, and it is tractable after all. lorentzInner is CONCRETE on Fin 4 -> R with signature (-,+,+,+), so transitivity of the causal order reduces to: the Lorentz product of two future-pointing causal vectors is <= 0. That is 3-variable Cauchy-Schwarz in SQUARED form, which is the "
-    },
-    {
-      "type": "strategy",
-      "context": "session_794",
-      "description": "session 794: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "poincare_covariance",
-      "description": "third of the three properties s791 found missing. Poincare covariance at the interface level does NOT need the spin cover: an orthochronous Lorentz map preserves the causal order because it preserves the Lorentz form (so the causal clause transfers) and the future direction on causal vectors (so the"
-    },
-    {
-      "type": "strategy",
-      "context": "session_795",
-      "description": "session 795: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "uv_stability",
-      "description": "running my OWN falsifier from heartbeat 521. I claimed that on a many-attempt target, work on the layer BELOW beats work on the target - after four sessions of doing exactly that and never attacking. The falsifier was: take a FATIGUED wall and spend a session on the target ITSELF. uv_stability is RE"
-    },
-    {
-      "type": "discovery",
-      "context": "uv_stability",
-      "description": "the direct attack found what the docstring did NOT say. The statement demands only coupling_out < coupling_in \u2014 DECREASE, with no RATE. But the physics fixes the rate: CouplingRecursion says g_k^-2 = g_(k-1)^-2 + b0 + r_k with |r_k| bounded, so g_k^-2 grows at most LINEARLY and g_k decays like 1/sqr"
-    },
-    {
-      "type": "strategy",
-      "context": "session_796",
-      "description": "session 796: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "cpt_preserves_mass_gap",
-      "description": "falsifier run 2 of 3. Attacking the most-attempted wall in the project - 31 logged attempts. Its documented blocker is a STRUCTURAL claim: 'WightmanTheory carries poincareRep, energyMomentumOp, spectralMeasureH as independent fields with NO Stone-theorem bridge, so no data path connects the intertwi"
-    },
-    {
-      "type": "strategy",
-      "context": "session_797",
-      "description": "session 797: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "latticeGapSurvivesContinuumLimit_unconditional",
-      "description": "falsifier run 3 of 3. Its recorded blocker says the existential admits gapBound := 1, latticeGap := fun _ => 1 trivially, and the in-file NOTE explicitly REFUSES that escape. Two prior runs found the recorded blocker half-stale (cpt) or missing its sharpest half (uv_stability). Reading the types at "
-    },
-    {
       "type": "strategy",
       "context": "audit-execution",
       "description": "RECOVERY COMPLETE + RESUMED: the 2026-08-06 freeze killed the audit-execution run 6 min into Bundle A. Verified ground truth (HEAD 34c9fc057, 4 pristine worktrees), functionally tested both recovered scripts \u2014 sorry-db-guard diagnosis-only rewrite (WARN on known-bad probe, byte-identical DB, 26 perm"
@@ -35089,6 +34914,11 @@
       "type": "discovery",
       "context": "transcript-replay-recovery",
       "description": "all three agent work-products recovered: subagent JSONLs at ~/.claude/projects/<parent>/subagents/ hold every Write/Edit; replay onto base commits + file-history + in-context diff reads = byte-exact for 2 of 3, reconciled for the third. The dying session had itself committed+pushed the Borel migrati"
+    },
+    {
+      "type": "strategy",
+      "context": "session_799",
+      "description": "session 799: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -40350,7 +40180,7 @@
     "journal_insights": 4259,
     "successful_attempts": 323,
     "failed_attempts": 221,
-    "activity_events": 40,
+    "activity_events": 6,
     "effectiveness_scored": 343
   },
   "by_module": {
