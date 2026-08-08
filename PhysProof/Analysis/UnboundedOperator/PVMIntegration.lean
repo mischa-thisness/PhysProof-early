@@ -78,6 +78,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertNotAxiom
 import PhysProof.Linter
 
 noncomputable section
@@ -1887,22 +1888,23 @@ only ever feed *continuous* symbols to route through the now-axiom-free
 spectral calculus could discharge this axiom for the Stone/mass-gap road
 without the averaged-form machinery. Recorded as the ST-A7 starting point.
 
-**⚠ FALSE-AS-STATED record (2026-08-06 full-tree audit; NOT yet
-kernel-checked).** The audit argued a countermodel: take `E` the Dirac PVM
-at a Liouville number `θ` and `f` an indicator function alternating along
-`θ`'s dyadic approach path. The axiom's left-endpoint dyadic sampling then
-oscillates while the Borel calculus (which the Reed–Simon citation
-actually describes) converges — left-endpoint Riemann sampling ≠ Borel
-integration at exactly the measurable-`f` grade this axiom exists to
-serve. The counterexample germ has been in-tree since s718
-(`DiagonalFunctionalCalculus.lean:28-39`, the dyadic-sampling trap).
-Formalizing the refutation (~200–400 LOC) is the sanctioned FIRST step of
-any repair, not a formality — until then this record is an
-auditor-derived argument verified against source, and the axiom stays
-with this warning. Blast radius: the measurable-grade chain only
-(consumers listed above); the clamp/Borel chain is unaffected, so the
-fix is re-routing, not loss. Closure paths (a)/(b) above both bypass the
-false form.
+**⚠ FALSE-AS-STATED — KERNEL-CHECKED (2026-08-06 audit record →
+`weighted_stepFun_L2_convergence_refuted`, s800, below).** The audit
+argued a Dirac-at-Liouville countermodel; the kernel-checked refutation
+sharpened it — no Liouville number is needed. The Dirac PVM at `θ = 1/3`
+with `f` the indicator of every other dyadic truncation change-point of
+`1/3` already defeats every `K`: the weighted sum's single surviving term
+oscillates between `0` and `1` forever. Left-endpoint Riemann sampling ≠
+Borel integration at exactly the measurable-`f` grade this axiom exists
+to serve (the counterexample germ has been in-tree since s718,
+`DiagonalFunctionalCalculus.lean:28-39`). The refutation is stated in
+hypothesis form (statement → `False`), so it never consumes this axiom;
+the axiom is retained, quarantined by this record, pending the
+re-routing repair. Blast radius: the measurable-grade chain only
+(consumers listed above) — each now provably rests on a false premise;
+the clamp/Borel chain is unaffected, so the fix is re-routing, not loss.
+Closure paths (a)/(b) above both bypass the false form; the audit
+sanctioned this refutation as the mandatory first step of either.
 
 **Reference.**
 * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
@@ -1927,6 +1929,411 @@ axiom weighted_stepFun_L2_convergence
        (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
         ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
       < ε
+
+-- ============================================================
+-- ⚠ Kernel-checked refutation of the statement above (s800)
+-- ============================================================
+
+section WeightedStepFunRefutation
+
+/-! ### The countermodel, kernel-checked (2026-08-06 audit record → s800)
+
+The audit's FALSE-AS-STATED record argued a Dirac-at-Liouville
+countermodel. Kernel-checking it sharpened it: **no Liouville number is
+needed** — the Dirac PVM at `θ = 1/3` already refutes the statement,
+because the mechanism is not approximation quality but pure oscillation.
+Take `f` the indicator of every *other* dyadic truncation of `1/3` (the
+change-points `θ_{2k} = (4^k − 1)/(3·4^k)`, kept for odd `k`). The
+weighted sum has exactly one surviving term — the level-`m` cell whose
+left endpoint is `θ_m` — and that term is `‖f(θ_m) − f(θ_n)‖² · ‖y‖²`,
+which equals `1` whenever `n ≡ 0` and `m ≡ 2 (mod 4)`: for every `K`
+there are admissible `n ≥ K`, `m ≥ n` where the sum is `1`, so no `K`
+works for `ε = 1/2`. Left-endpoint dyadic sampling of a bounded
+measurable symbol does not converge in the weighted `L²(μ_y)` sense the
+axiom asserts; the Borel calculus (which the Reed–Simon citation
+actually describes) does. The refutation is stated in HYPOTHESIS form —
+it consumes the statement, never the axiom — so the kernel checks the
+countermodel without manufacturing a derivation of `False` from the
+axiom itself; the environment-level tension is tracked exactly like the
+ODE pair (`assert_axiom_cooccurrence_confined` idiom, s788). -/
+
+/-- `dSeq k = (4^k − 1)/3`, recursively — the numerators of the even-level
+dyadic truncations of `1/3`: `θ_{2k} = dSeq k / 2^(2k)`. The recursion
+`dSeq (k+1) = 4·dSeq k + 1` makes every divisibility fact a `ring` step. -/
+private def dSeq : ℕ → ℤ
+  | 0 => 0
+  | k + 1 => 4 * dSeq k + 1
+
+private lemma three_mul_dSeq (k : ℕ) : 3 * dSeq k = 4 ^ k - 1 := by
+  induction k with
+  | zero => simp [dSeq]
+  | succ k ih =>
+      calc 3 * dSeq (k + 1) = 4 * (3 * dSeq k) + 3 := by rw [dSeq]; ring
+        _ = 4 * (4 ^ k - 1) + 3 := by rw [ih]
+        _ = 4 ^ (k + 1) - 1 := by ring
+
+private lemma dSeq_nonneg (k : ℕ) : 0 ≤ dSeq k := by
+  induction k with
+  | zero => simp [dSeq]
+  | succ k ih => rw [dSeq]; linarith
+
+/-- `⌊2^(2k)/3⌋ = dSeq k` — the even-level dyadic truncation numerator. -/
+private lemma floor_two_pow_third (k : ℕ) : ⌊(2 : ℝ) ^ (2 * k) / 3⌋ = dSeq k := by
+  have h4 : ((2 : ℝ) ^ (2 * k)) = ((4 : ℝ) ^ k) := by
+    rw [pow_mul]; norm_num
+  have h3 : (3 : ℝ) * (dSeq k : ℝ) = (4 : ℝ) ^ k - 1 := by
+    have := three_mul_dSeq k
+    have hcast : ((3 * dSeq k : ℤ) : ℝ) = ((4 ^ k - 1 : ℤ) : ℝ) := by
+      exact_mod_cast congrArg (fun z : ℤ => (z : ℝ)) this
+    push_cast at hcast
+    linarith
+  rw [Int.floor_eq_iff]
+  constructor
+  · rw [h4]
+    rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 3)]
+    linarith
+  · rw [h4]
+    rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 3)]
+    linarith
+
+/-- The even-level truncation of `1/3`: `tv k = θ_{2k} = dSeq k / 2^(2k)`. -/
+private noncomputable def tv (k : ℕ) : ℝ := (dSeq k : ℝ) / (2 : ℝ) ^ (2 * k)
+
+private lemma two_pow_pos (n : ℕ) : (0 : ℝ) < (2 : ℝ) ^ n := pow_pos two_pos n
+
+private lemma tv_le_third (k : ℕ) : tv k ≤ 1 / 3 := by
+  have hfl := floor_two_pow_third k
+  have h := Int.floor_le ((2 : ℝ) ^ (2 * k) / 3)
+  rw [hfl] at h
+  -- h : (dSeq k : ℝ) ≤ 2^(2k)/3
+  unfold tv
+  rw [div_le_iff₀ (two_pow_pos (2 * k))]
+  -- ⊢ (dSeq k : ℝ) ≤ 1/3 * 2^(2k)
+  calc (dSeq k : ℝ) ≤ (2 : ℝ) ^ (2 * k) / 3 := h
+    _ = 1 / 3 * (2 : ℝ) ^ (2 * k) := by ring
+
+private lemma third_lt_tv_add (k : ℕ) : 1 / 3 < tv k + 1 / (2 : ℝ) ^ (2 * k) := by
+  have hfl := floor_two_pow_third k
+  have h := Int.lt_floor_add_one ((2 : ℝ) ^ (2 * k) / 3)
+  rw [hfl] at h
+  -- h : 2^(2k)/3 < dSeq k + 1
+  have h2k := two_pow_pos (2 * k)
+  unfold tv
+  have hsum : (dSeq k : ℝ) / (2 : ℝ) ^ (2 * k) + 1 / (2 : ℝ) ^ (2 * k)
+      = ((dSeq k : ℝ) + 1) / (2 : ℝ) ^ (2 * k) := by
+    field_simp
+  rw [hsum, lt_div_iff₀ h2k]
+  -- ⊢ 1/3 * 2^(2k) < dSeq k + 1
+  calc 1 / 3 * (2 : ℝ) ^ (2 * k) = (2 : ℝ) ^ (2 * k) / 3 := by ring
+    _ < (dSeq k : ℝ) + 1 := h
+
+private lemma tv_succ (k : ℕ) : tv (k + 1) = tv k + 1 / (2 : ℝ) ^ (2 * (k + 1)) := by
+  unfold tv
+  rw [show dSeq (k + 1) = 4 * dSeq k + 1 from rfl]
+  have h1 : (2 : ℝ) ^ (2 * (k + 1)) = 4 * (2 : ℝ) ^ (2 * k) := by
+    rw [show 2 * (k + 1) = 2 * k + 2 by ring, pow_add]; ring
+  rw [h1]
+  push_cast
+  field_simp
+
+private lemma tv_strictMono : StrictMono tv := by
+  apply strictMono_nat_of_lt_succ
+  intro k
+  rw [tv_succ]
+  have := two_pow_pos (2 * (k + 1))
+  have : (0 : ℝ) < 1 / (2 : ℝ) ^ (2 * (k + 1)) := by positivity
+  linarith
+
+/-- `1/3` lies in the level-`2k` dyadic cell with left endpoint `tv k`. -/
+private lemma third_mem_cell (k : ℕ) :
+    (1 : ℝ) / 3 ∈ Ico (tv k) (tv k + 1 / (2 : ℝ) ^ (2 * k)) :=
+  ⟨tv_le_third k, third_lt_tv_add k⟩
+
+/-- The truncation at a coarser even level: `⌊tv b · 2^(2a)⌋ = dSeq a` for `a ≤ b`. -/
+private lemma floor_tv_mul (a b : ℕ) (hab : a ≤ b) :
+    ⌊tv b * (2 : ℝ) ^ (2 * a)⌋ = dSeq a := by
+  have h2a := two_pow_pos (2 * a)
+  rw [Int.floor_eq_iff]
+  constructor
+  · -- dSeq a ≤ tv b · 2^(2a)  ⟸  tv a ≤ tv b
+    have hmono : tv a ≤ tv b := tv_strictMono.monotone hab
+    have h1 : tv a * (2 : ℝ) ^ (2 * a) ≤ tv b * (2 : ℝ) ^ (2 * a) :=
+      mul_le_mul_of_nonneg_right hmono h2a.le
+    have h2 : tv a * (2 : ℝ) ^ (2 * a) = (dSeq a : ℝ) := by
+      unfold tv
+      field_simp
+    linarith
+  · -- tv b · 2^(2a) < dSeq a + 1  ⟸  tv b ≤ 1/3 < tv a + 2^{-2a}
+    have hub : tv b ≤ 1 / 3 := tv_le_third b
+    have hlb := third_lt_tv_add a
+    have hchain : tv b < tv a + 1 / (2 : ℝ) ^ (2 * a) := lt_of_le_of_lt hub hlb
+    have h1 : tv b * (2 : ℝ) ^ (2 * a)
+        < (tv a + 1 / (2 : ℝ) ^ (2 * a)) * (2 : ℝ) ^ (2 * a) :=
+      mul_lt_mul_of_pos_right hchain h2a
+    have h2 : (tv a + 1 / (2 : ℝ) ^ (2 * a)) * (2 : ℝ) ^ (2 * a)
+        = (dSeq a : ℝ) + 1 := by
+      unfold tv
+      field_simp
+    linarith
+
+/-- Change-points kept: the indicator's support is `{θ_{2(2i+1)} : i ∈ ℕ}`. -/
+private def refutationSet : Set ℝ := Set.range (fun i : ℕ => tv (2 * i + 1))
+
+/-- The countermodel symbol: indicator of every other truncation change-point. -/
+private noncomputable def refutationSymbol : ℝ → ℂ :=
+  refutationSet.indicator (fun _ => (1 : ℂ))
+
+private lemma refutationSymbol_odd (i : ℕ) :
+    refutationSymbol (tv (2 * i + 1)) = 1 :=
+  Set.indicator_of_mem (Set.mem_range_self i) _
+
+private lemma refutationSymbol_even (k : ℕ) :
+    refutationSymbol (tv (2 * k)) = 0 := by
+  apply Set.indicator_of_notMem
+  rintro ⟨i, hi⟩
+  have := tv_strictMono.injective hi
+  omega
+
+private lemma refutationSymbol_norm_le (t : ℝ) : ‖refutationSymbol t‖ ≤ 1 := by
+  unfold refutationSymbol
+  by_cases ht : t ∈ refutationSet
+  · rw [Set.indicator_of_mem ht]; simp
+  · rw [Set.indicator_of_notMem ht]; simp
+
+private lemma refutationSymbol_measurable : Measurable refutationSymbol :=
+  measurable_const.indicator
+    ((Set.countable_range _).measurableSet)
+
+open Classical in
+/-- The Dirac projection-valued measure at `θ`: full projection on sets
+containing `θ`, zero elsewhere. The minimal PVM the axiom quantifies over. -/
+private noncomputable def diracPVM (θ : ℝ) : ProjectionValuedMeasure ℂ where
+  proj S := if θ ∈ S then OrthogonalProjection.id else OrthogonalProjection.zero
+  proj_empty := if_neg (Set.notMem_empty θ)
+  proj_univ := if_pos (Set.mem_univ θ)
+  proj_inter S T := by
+    by_cases hS : θ ∈ S <;> by_cases hT : θ ∈ T <;>
+      simp [Set.mem_inter_iff, hS, hT, OrthogonalProjection.id,
+        OrthogonalProjection.zero, ContinuousLinearMap.comp_zero,
+        ContinuousLinearMap.zero_comp]
+  proj_iUnion_disjoint f hdisj x := by
+    by_cases hU : θ ∈ ⋃ i, f i
+    · obtain ⟨i₀, hi₀⟩ := Set.mem_iUnion.mp hU
+      rw [if_pos hU]
+      have hterm : ∀ i : ℕ,
+          ((if θ ∈ f i then OrthogonalProjection.id
+            else OrthogonalProjection.zero (H := ℂ)).toClm x)
+            = if i = i₀ then x else 0 := by
+        intro i
+        by_cases hii : i = i₀
+        · subst hii
+          rw [if_pos hi₀, if_pos rfl]
+          rfl
+        · have hnot : θ ∉ f i := by
+            intro hmem
+            exact Set.disjoint_left.mp (hdisj hii) hmem hi₀
+          rw [if_neg hnot, if_neg hii]
+          rfl
+      apply tendsto_atTop_of_eventually_const (i₀ := i₀ + 1)
+      intro n hn
+      calc (Finset.range n).sum (fun i =>
+              (if θ ∈ f i then OrthogonalProjection.id
+               else OrthogonalProjection.zero (H := ℂ)).toClm x)
+          = (Finset.range n).sum (fun i => if i = i₀ then x else 0) :=
+            Finset.sum_congr rfl (fun i _ => hterm i)
+        _ = x := by
+            rw [Finset.sum_ite_eq' (Finset.range n) i₀ (fun _ => x)]
+            rw [if_pos (Finset.mem_range.mpr (by omega))]
+      -- simp closed the id application
+    · rw [if_neg hU]
+      have hall : ∀ i : ℕ, θ ∉ f i := fun i hmem =>
+        hU (Set.mem_iUnion.mpr ⟨i, hmem⟩)
+      have : ∀ n, (Finset.range n).sum (fun i =>
+          (if θ ∈ f i then OrthogonalProjection.id
+           else OrthogonalProjection.zero (H := ℂ)).toClm x) = 0 := by
+        intro n
+        apply Finset.sum_eq_zero
+        intro i _
+        rw [if_neg (hall i)]
+        rfl
+      simp only [this]
+      have hz : (OrthogonalProjection.zero (H := ℂ)).toClm x = 0 := rfl
+      rw [hz]
+      exact tendsto_const_nhds
+
+private lemma diracPVM_proj_mem {θ : ℝ} {S : Set ℝ} (h : θ ∈ S) (x : ℂ) :
+    ((diracPVM θ).proj S).toClm x = x := by
+  unfold diracPVM
+  simp only [if_pos h]
+  rfl
+
+private lemma diracPVM_proj_not_mem {θ : ℝ} {S : Set ℝ} (h : θ ∉ S) (x : ℂ) :
+    ((diracPVM θ).proj S).toClm x = 0 := by
+  unfold diracPVM
+  simp only [if_neg h]
+  rfl
+
+/-- **The refutation** (s800, kernel-checking the 2026-08-06 audit's
+FALSE-AS-STATED record). The statement of `weighted_stepFun_L2_convergence`
+at `H = ℂ`, taken as a hypothesis, is false: the Dirac PVM at `1/3` with
+the oscillating-indicator symbol defeats every choice of `K`.
+
+Stated in hypothesis form on purpose — this theorem never invokes the
+axiom, so the kernel checks the countermodel without a `False`-typed
+declaration entering the environment through the axiom. Consumers of the
+axiom (the measurable-grade chain: `cauchySeq_stepApprox_measurable`,
+`norm_integralBounded_le`, `borelFunctionalCalculus`) are hereby proved
+to rest on a false premise; re-routing them is the repair the audit
+sanctioned, with this refutation as its mandatory first step. -/
+theorem weighted_stepFun_L2_convergence_refuted
+    (h : ∀ (E : ProjectionValuedMeasure ℂ)
+      (f : ℝ → ℂ) (C : ℝ), 0 ≤ C →
+      (∀ t, ‖f t‖ ≤ C) → Measurable f →
+      ∀ (N : ℕ) (y : ℂ), y = (E.proj (Ico (-(N : ℝ)) N)).toClm y →
+      ∀ ε > 0, ∃ K : ℕ, ∀ n ≥ K, ∀ m ≥ n, N ≤ n →
+      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        ‖f val - stepFun f n val‖^2 *
+         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
+        < ε) : False := by
+  have hmem13 : (1 : ℝ) / 3 ∈ Ico (-((1 : ℕ) : ℝ)) ((1 : ℕ) : ℝ) := by
+    constructor <;> norm_num
+  have hy : (1 : ℂ)
+      = ((diracPVM (1/3)).proj (Ico (-((1 : ℕ) : ℝ)) ((1 : ℕ) : ℝ))).toClm 1 :=
+    (diracPVM_proj_mem hmem13 1).symm
+  obtain ⟨K, hK⟩ := h (diracPVM (1/3)) refutationSymbol 1 zero_le_one
+    refutationSymbol_norm_le refutationSymbol_measurable 1 1 hy
+    (1/2) (by norm_num)
+  -- indices: n = 4i samples the even change-point θ_{2(2i)} (symbol value 0),
+  -- m = 4i+2 = 2(2i+1) lands on the odd change-point θ_{2(2i+1)} (value 1)
+  set i : ℕ := K + 1 with hi_def
+  set n : ℕ := 4 * i with hn_def
+  set m : ℕ := 4 * i + 2 with hm_def
+  have hj : m = 2 * (2 * i + 1) := by omega
+  have hna : n = 2 * (2 * i) := by omega
+  have hsum := hK n (by omega) m (by omega) (by omega)
+  -- the surviving index of the level-m grid
+  set k₀ : ℕ := m * 2 ^ m + (dSeq (2 * i + 1)).toNat with hk₀_def
+  have hd_nonneg := dSeq_nonneg (2 * i + 1)
+  have hd_cast : ((dSeq (2 * i + 1)).toNat : ℤ) = dSeq (2 * i + 1) :=
+    Int.toNat_of_nonneg hd_nonneg
+  have hd_lt : dSeq (2 * i + 1) < 2 ^ m := by
+    have h3 := three_mul_dSeq (2 * i + 1)
+    have h4 : (4 : ℤ) ^ (2 * i + 1) = 2 ^ m := by
+      rw [hj, pow_mul]; norm_num
+    nlinarith [pow_pos (by norm_num : (0 : ℤ) < 4) (2 * i + 1)]
+  have htn : (dSeq (2 * i + 1)).toNat < 2 ^ m := by
+    have h1 : ((dSeq (2 * i + 1)).toNat : ℤ) < (2 : ℤ) ^ m := by
+      rw [hd_cast]; exact hd_lt
+    exact_mod_cast h1
+  have hk₀_range : k₀ ∈ Finset.range (2 * m * 2 ^ m) := by
+    rw [Finset.mem_range, hk₀_def]
+    have h2 : (2 : ℕ) ^ m ≤ m * 2 ^ m :=
+      Nat.le_mul_of_pos_left _ (by omega : 0 < m)
+    calc m * 2 ^ m + (dSeq (2 * i + 1)).toNat
+        < m * 2 ^ m + 2 ^ m := Nat.add_lt_add_left htn _
+      _ ≤ m * 2 ^ m + m * 2 ^ m := Nat.add_le_add_left h2 _
+      _ = 2 * m * 2 ^ m := by ring
+  -- name the grid point and the summand (zeta-reduces the statement's lets)
+  set gp : ℕ → ℝ :=
+    fun k => (((-(m : ℤ) * (2 : ℤ) ^ m + k : ℤ)) : ℝ) / (2 : ℝ) ^ m with hgp_def
+  set term : ℕ → ℝ := fun k =>
+    ‖refutationSymbol (gp k) - stepFun refutationSymbol n (gp k)‖ ^ 2 *
+     (‖((diracPVM (1/3)).proj (Ico (gp k) (gp k + 1 / (2 : ℝ) ^ m))).toClm 1‖ *
+      ‖((diracPVM (1/3)).proj (Ico (gp k) (gp k + 1 / (2 : ℝ) ^ m))).toClm 1‖)
+    with hterm_def
+  have hsum' : (Finset.range (2 * m * 2 ^ m)).sum term < 1 / 2 := hsum
+  -- the surviving grid point is the odd change-point θ_{2(2i+1)}
+  have hgp_k₀ : gp k₀ = tv (2 * i + 1) := by
+    rw [hgp_def]
+    have hik : (-(m : ℤ) * (2 : ℤ) ^ m + (k₀ : ℤ) : ℤ) = dSeq (2 * i + 1) := by
+      rw [hk₀_def]
+      push_cast [hd_cast]
+      ring
+    simp only
+    rw [hik]
+    unfold tv
+    rw [hj]
+  -- every other index carries no E-mass
+  have hterm_ne : ∀ k ∈ Finset.range (2 * m * 2 ^ m), k ≠ k₀ → term k = 0 := by
+    intro k _ hkne
+    rw [hterm_def]
+    simp only
+    have h2m := two_pow_pos m
+    have hnot : (1 : ℝ) / 3 ∉ Ico (gp k) (gp k + 1 / (2 : ℝ) ^ m) := by
+      intro hmem
+      rw [hgp_def] at hmem
+      simp only at hmem
+      set ik : ℤ := (-(m : ℤ) * (2 : ℤ) ^ m + k : ℤ) with hik_def
+      have hfloor : ⌊(2 : ℝ) ^ m / 3⌋ = ik := by
+        have hup : (ik : ℝ) ≤ 1 / 3 * (2 : ℝ) ^ m := by
+          have h1 := hmem.1
+          rw [div_le_iff₀ h2m] at h1
+          linarith
+        have hdown : 1 / 3 * (2 : ℝ) ^ m < (ik : ℝ) + 1 := by
+          have h2 := hmem.2
+          have hsum2 : (ik : ℝ) / (2 : ℝ) ^ m + 1 / (2 : ℝ) ^ m
+              = ((ik : ℝ) + 1) / (2 : ℝ) ^ m := by
+            field_simp
+          rw [hsum2, lt_div_iff₀ h2m] at h2
+          linarith
+        rw [Int.floor_eq_iff]
+        constructor
+        · calc (ik : ℝ) ≤ 1 / 3 * (2 : ℝ) ^ m := hup
+            _ = (2 : ℝ) ^ m / 3 := by ring
+        · push_cast
+          calc (2 : ℝ) ^ m / 3 = 1 / 3 * (2 : ℝ) ^ m := by ring
+            _ < (ik : ℝ) + 1 := hdown
+      have hfl2 : ⌊(2 : ℝ) ^ m / 3⌋ = dSeq (2 * i + 1) := by
+        rw [hj]
+        exact floor_two_pow_third (2 * i + 1)
+      have hik_eq : ik = dSeq (2 * i + 1) := by rw [← hfloor, hfl2]
+      apply hkne
+      have hkz : (k : ℤ) = (k₀ : ℤ) := by
+        have : (-(m : ℤ) * (2 : ℤ) ^ m + (k : ℤ) : ℤ) = dSeq (2 * i + 1) := by
+          rw [← hik_def]; exact hik_eq
+        rw [hk₀_def]
+        push_cast [hd_cast]
+        linarith [this]
+      exact_mod_cast hkz
+    rw [diracPVM_proj_not_mem hnot 1]
+    simp
+  -- the surviving term equals 1
+  have hterm_k₀ : term k₀ = 1 := by
+    rw [hterm_def]
+    simp only
+    rw [hgp_k₀]
+    have hcell : (1 : ℝ) / 3 ∈ Ico (tv (2 * i + 1))
+        (tv (2 * i + 1) + 1 / (2 : ℝ) ^ m) := by
+      rw [hj]
+      exact third_mem_cell (2 * i + 1)
+    rw [diracPVM_proj_mem hcell 1]
+    have hstep : stepFun refutationSymbol n (tv (2 * i + 1))
+        = refutationSymbol (tv (2 * i)) := by
+      unfold stepFun
+      congr 1
+      have hfl : ⌊tv (2 * i + 1) * (2 : ℝ) ^ n⌋ = dSeq (2 * i) := by
+        rw [hna]
+        exact floor_tv_mul (2 * i) (2 * i + 1) (by omega)
+      rw [hfl]
+      unfold tv
+      rw [hna]
+    rw [hstep, refutationSymbol_odd, refutationSymbol_even]
+    simp
+  have hone : (Finset.range (2 * m * 2 ^ m)).sum term = 1 :=
+    (Finset.sum_eq_single k₀ hterm_ne
+      (fun habs => absurd hk₀_range habs)).trans hterm_k₀
+  rw [hone] at hsum'
+  norm_num at hsum'
+
+-- Guards: the refutation is sorry-free and — the load-bearing property of
+-- its hypothesis form — does NOT consume the axiom it refutes.
+assert_no_sorry weighted_stepFun_L2_convergence_refuted
+assert_not_axiom weighted_stepFun_L2_convergence_refuted uses weighted_stepFun_L2_convergence
+
+end WeightedStepFunRefutation
 
 /-- **Continuous-f variant of `weighted_stepFun_L2_convergence` (session 343).**
 

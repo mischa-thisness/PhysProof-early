@@ -984,6 +984,30 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-08-003",
+      "created_at": "2026-08-08T19:47:23Z",
+      "expires_at": "2026-09-07T19:47:23Z",
+      "session": 800,
+      "level": 3,
+      "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed",
+      "rationale": "READY: s799 proved both bundle-grade successors pure-kernel (horizontalLift_deriv_existence via the point-anchored _from variants; horizontalLift_deriv_uniqueness via Gronwall window induction), so the inconsistent pair (False derivable, s787/s788, twice verified) can finally be retired by MIGRATION rather than deletion-into-a-hole. WHAT RETIREMENT MEANS: (1) delete axiom horizontalLift_ode_existence + horizontalLift_ode_uniqueness (Connection.lean) and the Classical.choose plumbing that exists only to serve them (pathVelocity_coords + PathVelocityCoordsProperty \u2014 the bundle-blindness ROOT CAUSE per horizontality_bundle_independent); (2) re-found the consumer chain: horizontalLift_exists re-proved from horizontalLift_deriv_existence (needs LocallyTrivialPrincipalBundle structure where bare PrincipalBundle was assumed \u2014 an honest STRENGTHENING of hypotheses that s783 already showed is the only honest reading, since bare PrincipalBundle carries no local triviality at all); parallelTransport/holonomy re-founded on the anchored lift. THE HONEST WRINKLE, priced: the deriv-existence lift is subdivision-dependent and uniqueness holds only over a COMMON subdivision (cross-subdivision independence = the gauge law = the standing smooth-grade non-deliverable), so parallelTransport either (a) gains an explicit subdivision parameter (honest, ugly), (b) becomes parallelTransportAlong (subdivision-indexed family, recommended), or (c) waits for the smooth grade (indefinite). RECOMMEND (b). CONSEQUENCES: the two contradictory-axioms-vacuous carriers (parallelTransport_const_loop, holonomyGroup_one_mem) become PROVABLE genuinely at the new API \u2014 the vacuous bucket shrinks 5 to 3 and the two-sided cooccurrence guard retires WITH the pair (its designed end-state); horizontalLift_exists_unconditional (29 attempts) gets re-scoped or closed outright at the LTB grade. COST: ~900 LOC refactor across Connection/Curvature/YM pipeline per the standing estimate; multi-session; worktree-agent-sized per stage. Level 3 because it deletes public axioms with 9 consumers and changes parallelTransport's public shape.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-08-004",
+      "created_at": "2026-08-08T20:06:13Z",
+      "expires_at": "2026-09-07T20:06:13Z",
+      "session": 800,
+      "level": 2,
+      "title": "Retire the inconsistent ODE axiom pair; migrate consumers to the proved option-(2) statements",
+      "rationale": "horizontalLift_ode_existence + horizontalLift_ode_uniqueness (Connection.lean) are jointly inconsistent (s787-790 finding; two-sided assert_axiom_cooccurrence_confined guard pins exactly two carriers: parallelTransport_const_loop, holonomyGroup_one_mem). Both bundle-grade successors are now PROVED pure-kernel (s799: horizontalLift_deriv_existence + horizontalLift_deriv_uniqueness, HorizontalVelocity.lean \u2014 the complete option-(2) replacement surface). Proposed execution: (1) migrate the two carriers and any remaining consumers onto the proved statements; (2) delete the axiom pair with tombstones per the quartet precedent (prop-2026-08-02-004 idiom: fresh consumer-grep precondition before each deletion); (3) the contradictory-axioms vacuous bucket then empties MECHANICALLY (the classifier reads the carrier list from the cooccurrence guard \u2014 the approved option-(a) transition recorded in s797 Bundle B); (4) genuine count rises by up to 2 as the carriers reclassify. Per s799 journal: needs its own session; this proposal is the gate.",
+      "status": "rejected",
+      "resolved_at": "2026-08-08T20:07:00Z",
+      "resolution_note": "withdrawn by s800: duplicate of prop-2026-08-08-003 (s799's costed L3 version, filed hours earlier in the interleaved session; AUTONOMY duplicate rule)"
     }
   ]
 }
