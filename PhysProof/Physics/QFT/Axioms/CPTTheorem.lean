@@ -2098,6 +2098,11 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
 #check @cpt_preserves_mass_gap
 #check @cpt_preserves_mass_gap_of_pvm_commutes
 #check @cpt_preserves_mass_gap_of_conjPVM_fixed
+/- s799: the closed mass-gap window theorem must carry ONLY the pure kernel
+   axioms (propext, Classical.choice, Quot.sound) — no project axiom, no
+   Mathlib-debt axiom, enters through the Stone bridge. Verified at close:
+   the uniqueness route (spectralMeasureB_subsingleton) is axiom-clean. -/
+#print axioms cpt_preserves_mass_gap
 #check @CPTOperator.toAntiunitaryInvolution
 #check @cpt_translation_inner_product
 #check @cpt_mass_expectation_invariant

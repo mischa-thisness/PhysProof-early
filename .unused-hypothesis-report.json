@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T01:13:16.881603+00:00",
+  "generated": "2026-08-08T02:25:55.901206+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -70,19 +70,6 @@
       "proof_preview": "by   exact hn"
     },
     {
-      "name": "horizontalLift_deriv_existence",
-      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 430,
-      "unused": [
-        "h\u03b3",
-        "hp\u2080"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "high",
-      "self_annotated": false,
-      "proof_preview": "by   sorry"
-    },
-    {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "line": 331,
@@ -109,7 +96,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1728,
+      "line": 1733,
       "unused": [
         "hv"
       ],
@@ -1629,9 +1616,9 @@
     }
   ],
   "stats": {
-    "total_findings": 132,
+    "total_findings": 131,
     "findings_with_3plus": 8,
-    "high_confidence": 14,
+    "high_confidence": 13,
     "low_confidence": 118,
     "high_confidence_3plus": 3
   }

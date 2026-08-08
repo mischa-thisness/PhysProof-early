@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T01:13:24.533179+00:00",
+  "generated": "2026-08-08T02:25:59.207749+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
@@ -205,7 +205,7 @@
       "unconditional": {
         "name": "OS_massGap_implies_Wightman_massGap_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-        "line": 1882,
+        "line": 2005,
         "status": "done",
         "tags": [
           "capstone",
@@ -690,7 +690,7 @@
       "conditional": {
         "name": "cpt_implies_equal_masses",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 1653,
+        "line": 1658,
         "kind": "specified",
         "hypotheses": [
           "-a",
@@ -705,7 +705,7 @@
       "unconditional": {
         "name": "cpt_implies_equal_masses_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 1690,
+        "line": 1695,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -741,7 +741,7 @@
       "conditional": {
         "name": "cpt_theorem",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 359,
+        "line": 364,
         "kind": "specified",
         "hypotheses": [
           "a",
@@ -758,7 +758,7 @@
       "unconditional": {
         "name": "cpt_theorem_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 1571,
+        "line": 1576,
         "status": "done",
         "tags": [
           "capstone",
@@ -1159,7 +1159,7 @@
       "unconditional": {
         "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 447,
+        "line": 460,
         "status": "open",
         "tags": [],
         "hypotheses": [
@@ -1589,7 +1589,7 @@
       "conditional": {
         "name": "minkowski_recovers_poincare",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 550,
+        "line": 569,
         "kind": "genuine",
         "hypotheses": [
           "A",
@@ -1603,7 +1603,7 @@
       "unconditional": {
         "name": "minkowski_recovers_poincare_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 575,
+        "line": 594,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1855,7 +1855,7 @@
       "conditional": {
         "name": "relative_cauchy_evolution",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 497,
+        "line": 516,
         "kind": "genuine",
         "hypotheses": [
           "A",
@@ -1868,7 +1868,7 @@
       "unconditional": {
         "name": "relative_cauchy_evolution_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 521,
+        "line": 540,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -2914,7 +2914,7 @@
       "conditional": {
         "name": "yang_mills_3d_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 541,
+        "line": 556,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2930,7 +2930,7 @@
       "unconditional": {
         "name": "yang_mills_3d_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 571,
+        "line": 586,
         "status": "done",
         "tags": [
           "capstone",
@@ -3024,7 +3024,7 @@
       "unconditional": {
         "name": "yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 426,
+        "line": 441,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -3076,7 +3076,7 @@
     {
       "conditional_name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1842,
+      "line": 1965,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "OSReconstructionWithMassGapProperty.exists_pos_gap_unconditional"
     },

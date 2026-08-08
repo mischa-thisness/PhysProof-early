@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T15:13:53.947088",
+  "generated": "2026-08-07T19:18:14.198485",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 365,
+    "files_audited": 366,
     "files_with_findings": 8,
-    "files_clean": 357,
+    "files_clean": 358,
     "integrity_avg": 96
   },
   "findings": [
@@ -39,21 +39,21 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1306,
+      "line": 1333,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1308,
+      "line": 1335,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1310,
+      "line": 1337,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -108,28 +108,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 710,
+      "line": 713,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 712,
+      "line": 715,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 714,
+      "line": 717,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 716,
+      "line": 719,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -299,6 +299,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+      "id": "borel_spectral_measure",
+      "label": "Borel-grade SpectralMeasureB / HasMassGapB",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",

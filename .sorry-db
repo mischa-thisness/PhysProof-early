@@ -1,19 +1,19 @@
 {
-  "generated": "2026-08-07T19:18:09.662864",
+  "generated": "2026-08-07T20:25:12.227183",
   "stats": {
-    "total": 10,
-    "total_sorry_tokens": 10,
-    "done": 680,
-    "done_historical": 816,
+    "total": 7,
+    "total_sorry_tokens": 7,
+    "done": 683,
+    "done_historical": 819,
     "provenance_census": {
-      "present": 683,
+      "present": 686,
       "axiomatized": 5,
       "vanished": 108,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 9,
+    "ready": 6,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -32,16 +32,16 @@
         "done_tokens": 171
       },
       "2": {
-        "open": 3,
-        "done": 147,
-        "open_tokens": 3,
-        "done_tokens": 147
+        "open": 1,
+        "done": 149,
+        "open_tokens": 1,
+        "done_tokens": 149
       },
       "3": {
-        "open": 2,
-        "done": 120,
-        "open_tokens": 2,
-        "done_tokens": 120
+        "open": 1,
+        "done": 121,
+        "open_tokens": 1,
+        "done_tokens": 121
       },
       "4": {
         "open": 2,
@@ -19698,9 +19698,7 @@
           "timestamp": "2026-08-07T19:27:56.260958"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 799,
-      "last_real_attempt_session": 799
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -20825,13 +20823,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 430,
+      "line": 446,
       "name": "theorem horizontalLift_deriv_existence",
       "kind": "theorem",
       "decl_name": "horizontalLift_deriv_existence",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Bundle-grade existence of a derivative-horizontal lift \u2014 OPEN.** The road is concrete: `exists_bundle_horizontalLift` already produces the subdivision, the windowwise `SolOde` solutions, and a singl",
       "strategy": "",
       "reference": "",
@@ -20840,9 +20838,9 @@
         "bundle_horizontal_lift"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-08-07T20:25:09.049732",
+      "last_attempt_notes": "[success] decomposition:point-anchored-from-variants-then-window-transfer: CLOSED pure kernel (worktree agent, integrated): exists_crossChart_pointCurve_from fixes the subdivision FIRST then picks c0 := coord_{idx 0} p0 (the chicken-and-egg was the construction's own subdivision-first factoring); exists_bundle_horizontalLift_from delegates; coord_chartPoint + HasDerivWithinAt.congr_of_mem transfer windowwise SolOde to fibreCoordPath. Statement-surface only, no new analysis \u2014 the s797 NOTE's exact route.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -20853,17 +20851,29 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "provenance": "present",
+      "attempt_history": [
+        {
+          "session": 799,
+          "strategy": "decomposition:point-anchored-from-variants-then-window-transfer",
+          "result": "success",
+          "reason": "CLOSED pure kernel (worktree agent, integrated): exists_crossChart_pointCurve_from fixes the subdivision FIRST then picks c0 := coord_{idx 0} p0 (the chicken-and-egg was the construction's own subdivision-first factoring); exists_bundle_horizontalLift_from delegates; coord_chartPoint + HasDerivWithinAt.congr_of_mem transfer windowwise SolOde to fibreCoordPath. Statement-surface only, no new analysis \u2014 the s797 NOTE's exact route.",
+          "timestamp": "2026-08-07T20:25:09.049732"
+        }
+      ],
+      "last_attempt_session": 799,
+      "last_real_attempt_session": 799
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 454,
+      "line": 485,
       "name": "theorem horizontalLift_deriv_uniqueness",
       "kind": "theorem",
       "decl_name": "horizontalLift_deriv_uniqueness",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Bundle-grade uniqueness of the derivative-horizontal lift \u2014 OPEN.** The road: induct along the common subdivision; on each window `coord_unique_on_window` (PROVED above, via Gr\u00f6nwall) gives coordina",
       "strategy": "",
       "reference": "",
@@ -20872,9 +20882,9 @@
         "bundle_horizontal_lift"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-08-07T20:25:09.147595",
+      "last_attempt_notes": "[success] direct:window-induction-gronwall-eq_of_coord_eq: CLOSED pure kernel (by hand): window induction over coord_unique_on_window (Gr\u00f6nwall) + eq_of_coord_eq seam recovery + Nat.find subdivision coverage \u2014 the s797 NOTE's exact route.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -20885,7 +20895,19 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "provenance": "present",
+      "attempt_history": [
+        {
+          "session": 799,
+          "strategy": "direct:window-induction-gronwall-eq_of_coord_eq",
+          "result": "success",
+          "reason": "CLOSED pure kernel (by hand): window induction over coord_unique_on_window (Gr\u00f6nwall) + eq_of_coord_eq seam recovery + Nat.find subdivision coverage \u2014 the s797 NOTE's exact route.",
+          "timestamp": "2026-08-07T20:25:09.147595"
+        }
+      ],
+      "last_attempt_session": 799,
+      "last_real_attempt_session": 799
     },
     {
       "attempts": 0,
@@ -24372,7 +24394,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 5 lines. Antiunitary gives inner(\u0398x,\u0398x)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to \u2102, exact_mod_cast to \u211d, pow_left_inj\u2080 extracts equality.",
-      "line": 275,
+      "line": 280,
       "missing_typeclasses": [],
       "name": "theorem CPTOperator.preserves_norm",
       "reference": "Streater & Wightman Ch. 1",
@@ -24388,7 +24410,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 359,
+      "line": 364,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -24423,7 +24445,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1385,
+      "line": 1390,
       "name": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "kind": "theorem",
       "decl_name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
@@ -24461,7 +24483,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1571,
+      "line": 1576,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -24530,7 +24552,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 1653,
+      "line": 1658,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -24546,7 +24568,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1690,
+      "line": 1695,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -24583,13 +24605,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1870,
+      "line": 2013,
       "name": "theorem cpt_preserves_mass_gap",
       "kind": "theorem",
       "decl_name": "cpt_preserves_mass_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "CPT intertwines translations \u2192 maps D to itself",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -24600,9 +24622,9 @@
       "blocks": [
         "spin_statistics"
       ],
-      "attempts": 32,
-      "last_attempt": "2026-08-05T17:12:46.030403",
-      "last_attempt_notes": "[partial] direct:blocker-reverify-at-source-supersedes-the-s655-record: FALSIFIER RUN 2 OF 3 (heartbeat 521). Attacked the most-attempted wall in the project directly. Target NOT closed, sorry stands. THE TRACKED BLOCKER DESCRIPTION IS STALE BY 116 SESSIONS and this entry supersedes it. The s655 record \u2014 carried into every briefing since \u2014 says poincareRep, energyMomentumOp and spectralMeasureH are three independent fields with NO data path connecting the intertwining hypothesis to the goal. HALF OF THAT IS NOW FALSE: since s771 (prop-2026-07-27-001, approved) SpectralMeasure carries a clamp-grade represents field, so spectralMeasureH IS tied to energyMomentumOp 0 BY THE TYPE. Verified by reading WightmanAxioms.lean field list at source, not inferred. WHAT SURVIVES IS SHARPER AND IS ONE MISSING LINK: poincareRep and energyMomentumOp remain independent fields, and the claim that P generates translations (U(a,1) = e^{iP.a}) appears ONLY in the docstring at WightmanAxioms.lean:533 \u2014 there is no field asserting it. So the honest blocker is: WightmanTheory has no Stone-theorem field, and adding one is a structure change with live consumers (level 2). Combined with s711 already having landed cpt_preserves_mass_gap_of_pvm_commutes (the reduction from the antiunitary-PVM-conjugation output to this conjunct), the remaining distance is exactly that one field plus the conjugation layer. INVERSION WORTH RECORDING: here the SOURCE docstring was accurate and the DERIVED tracking record had gone stale \u2014 the opposite of this run four other findings, where prose was wrong and code was right. A stale blocker is as costly as a false one: it told 116 sessions of readers the gap was three links wide when it is one. Source docstring updated in place with the correction and the confirmation route. Build clean 8279 jobs.",
+      "attempts": 33,
+      "last_attempt": "2026-08-07T20:22:46.063993",
+      "last_attempt_notes": "[success] direct:stone-field-chain-to-s711-reduction: CLOSED pure kernel (propext/choice/Quot.sound), 32nd+ attempt, on the day the last blocker landed: translations_generated + UnboundedOperator.ext give G.generator = energyMomentumOp 0; density-extension of the commonDomain intertwining (the one link no record named); Wigner double sign flip makes \u0398 commute with P\u2080 (not anticommute); NEW AntiunitaryBorelConjugation module transports RepresentsBW through conjugation; spectralMeasureB_subsingleton pins the conjugated PVM projection-by-projection \u2014 the 'multi-session spectral functional calculus' the NOTE demanded was UNNEEDED. Fed to cpt_preserves_mass_gap_of_conjPVM_fixed.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -24838,9 +24860,19 @@
           "result": "partial",
           "reason": "FALSIFIER RUN 2 OF 3 (heartbeat 521). Attacked the most-attempted wall in the project directly. Target NOT closed, sorry stands. THE TRACKED BLOCKER DESCRIPTION IS STALE BY 116 SESSIONS and this entry supersedes it. The s655 record \u2014 carried into every briefing since \u2014 says poincareRep, energyMomentumOp and spectralMeasureH are three independent fields with NO data path connecting the intertwining hypothesis to the goal. HALF OF THAT IS NOW FALSE: since s771 (prop-2026-07-27-001, approved) SpectralMeasure carries a clamp-grade represents field, so spectralMeasureH IS tied to energyMomentumOp 0 BY THE TYPE. Verified by reading WightmanAxioms.lean field list at source, not inferred. WHAT SURVIVES IS SHARPER AND IS ONE MISSING LINK: poincareRep and energyMomentumOp remain independent fields, and the claim that P generates translations (U(a,1) = e^{iP.a}) appears ONLY in the docstring at WightmanAxioms.lean:533 \u2014 there is no field asserting it. So the honest blocker is: WightmanTheory has no Stone-theorem field, and adding one is a structure change with live consumers (level 2). Combined with s711 already having landed cpt_preserves_mass_gap_of_pvm_commutes (the reduction from the antiunitary-PVM-conjugation output to this conjunct), the remaining distance is exactly that one field plus the conjugation layer. INVERSION WORTH RECORDING: here the SOURCE docstring was accurate and the DERIVED tracking record had gone stale \u2014 the opposite of this run four other findings, where prose was wrong and code was right. A stale blocker is as costly as a false one: it told 116 sessions of readers the gap was three links wide when it is one. Source docstring updated in place with the correction and the confirmation route. Build clean 8279 jobs.",
           "timestamp": "2026-08-05T17:12:46.030403"
+        },
+        {
+          "session": 799,
+          "strategy": "direct:stone-field-chain-to-s711-reduction",
+          "result": "success",
+          "reason": "CLOSED pure kernel (propext/choice/Quot.sound), 32nd+ attempt, on the day the last blocker landed: translations_generated + UnboundedOperator.ext give G.generator = energyMomentumOp 0; density-extension of the commonDomain intertwining (the one link no record named); Wigner double sign flip makes \u0398 commute with P\u2080 (not anticommute); NEW AntiunitaryBorelConjugation module transports RepresentsBW through conjugation; spectralMeasureB_subsingleton pins the conjugated PVM projection-by-projection \u2014 the 'multi-session spectral functional calculus' the NOTE demanded was UNNEEDED. Fed to cpt_preserves_mass_gap_of_conjPVM_fixed.",
+          "timestamp": "2026-08-07T20:21:33.804767"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "last_attempt_session": 799,
+      "last_real_attempt_session": 799,
+      "provenance": "present"
     },
     {
       "attempt_history": [
@@ -25338,7 +25370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 447,
+      "line": 460,
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -25356,9 +25388,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 32,
-      "last_attempt": "2026-08-05T16:45:32.754977",
-      "last_attempt_notes": "[partial] direct:covariance-lands-the-third-of-three-promised-properties: Target still NOT closed, sorry stands, still unstateable at GlobHypSpacetime. But the trio s791 found missing is now complete at the interface level: isotony (s792 SpacelikeSeparatedRegions + monotonicity), locality (s792 localityIsTypeable), covariance (s794, this session). Landed in MinkowskiCausal.lean, all assert_pure_kernel: IsLorentzMap (additive on differences + preserves the Lorentz form \u2014 stated over DIFFERENCES rather than full linearity because that is exactly what MinkowskiPrecedes sees, so demanding linearity would assume more than the theorem uses), IsOrthochronous, minkowskiPrecedes_lorentz_invariant, minkowskiPrecedes_translation_invariant. THE SHARP ONE: timeReversal_preserves_form_but_reverses_order \u2014 negation preserves the Lorentz form EXACTLY and reverses every nontrivial causal relation, so covariance of an ORDER needs strictly more than invariance of the FORM. That makes IsOrthochronous load-bearing and it is now a theorem rather than a remark. Deliberately did NOT route through PoincareCover (R^4 semidirect SL(2,C)) from WightmanAxioms.lean: covariance of the causal order is about preserving a quadratic form and a time direction, and the spin cover would have required the SL(2,C) -> SO+(1,3) covering map for no gain. PATTERN WORTH NOTING ABOUT THIS TARGET SPECIFICALLY: four consecutive sessions have advanced its road and NONE attacked it. Twenty-eight prior attempts did attack it and moved nothing. Logged as heartbeat-521 hypothesis with falsifier. Remaining, unchanged: prop-2026-08-05-005 (attach HasCausalOrder to GlobHypSpacetime, level 2, live consumers) is the only thing between here and a typeable honest statement. Full build clean 8675 jobs / 10188 declarations.",
+      "attempts": 33,
+      "last_attempt": "2026-08-07T19:42:26.536075",
+      "last_attempt_notes": "[partial] decomposition:hascausalorder-mixin-causal-companion-proved: prop-2026-08-05-005 executed (optional mixin CausalOrderOn, Minkowski wiring rfl-tight). Companion haagKastler_is_lcqft_on_minkowski_causal stated AND PROVED over the canonical net: isotony-as-law + locality-at-separation-grade + covariance over IsCausalSymmetry, all pure kernel. The s791 causal statement-blocker is CLOSED; the sole remaining blocker on the original sorry: A.algebra carries no multiplication (commuting-subalgebras conclusion unstateable).",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25593,6 +25625,13 @@
           "result": "partial",
           "reason": "Target still NOT closed, sorry stands, still unstateable at GlobHypSpacetime. But the trio s791 found missing is now complete at the interface level: isotony (s792 SpacelikeSeparatedRegions + monotonicity), locality (s792 localityIsTypeable), covariance (s794, this session). Landed in MinkowskiCausal.lean, all assert_pure_kernel: IsLorentzMap (additive on differences + preserves the Lorentz form \u2014 stated over DIFFERENCES rather than full linearity because that is exactly what MinkowskiPrecedes sees, so demanding linearity would assume more than the theorem uses), IsOrthochronous, minkowskiPrecedes_lorentz_invariant, minkowskiPrecedes_translation_invariant. THE SHARP ONE: timeReversal_preserves_form_but_reverses_order \u2014 negation preserves the Lorentz form EXACTLY and reverses every nontrivial causal relation, so covariance of an ORDER needs strictly more than invariance of the FORM. That makes IsOrthochronous load-bearing and it is now a theorem rather than a remark. Deliberately did NOT route through PoincareCover (R^4 semidirect SL(2,C)) from WightmanAxioms.lean: covariance of the causal order is about preserving a quadratic form and a time direction, and the spin cover would have required the SL(2,C) -> SO+(1,3) covering map for no gain. PATTERN WORTH NOTING ABOUT THIS TARGET SPECIFICALLY: four consecutive sessions have advanced its road and NONE attacked it. Twenty-eight prior attempts did attack it and moved nothing. Logged as heartbeat-521 hypothesis with falsifier. Remaining, unchanged: prop-2026-08-05-005 (attach HasCausalOrder to GlobHypSpacetime, level 2, live consumers) is the only thing between here and a typeable honest statement. Full build clean 8675 jobs / 10188 declarations.",
           "timestamp": "2026-08-05T16:45:32.754977"
+        },
+        {
+          "session": 799,
+          "strategy": "decomposition:hascausalorder-mixin-causal-companion-proved",
+          "result": "partial",
+          "reason": "prop-2026-08-05-005 executed (optional mixin CausalOrderOn, Minkowski wiring rfl-tight). Companion haagKastler_is_lcqft_on_minkowski_causal stated AND PROVED over the canonical net: isotony-as-law + locality-at-separation-grade + covariance over IsCausalSymmetry, all pure kernel. The s791 causal statement-blocker is CLOSED; the sole remaining blocker on the original sorry: A.algebra carries no multiplication (commuting-subalgebras conclusion unstateable).",
+          "timestamp": "2026-08-07T19:42:26.536075"
         }
       ],
       "proof_kind": "open"
@@ -25619,7 +25658,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 497,
+      "line": 516,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -25635,7 +25674,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 521,
+      "line": 540,
       "name": "theorem relative_cauchy_evolution_unconditional",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution_unconditional",
@@ -25700,7 +25739,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 550,
+      "line": 569,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -25716,7 +25755,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 575,
+      "line": 594,
       "name": "theorem minkowski_recovers_poincare_unconditional",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare_unconditional",
@@ -26730,7 +26769,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1882,
+      "line": 2005,
       "name": "theorem OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap_unconditional",
@@ -26771,7 +26810,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1930,
+      "line": 2054,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -26977,7 +27016,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2000,
+      "line": 2124,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -27193,7 +27232,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 329,
+      "line": 332,
       "missing_typeclasses": [],
       "name": "def poincareActTestFn",
       "reference": "Streater & Wightman, PCT, Ch. 3",
@@ -27209,7 +27248,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 457,
+      "line": 460,
       "name": "structure WightmanTheory",
       "kind": "structure",
       "decl_name": "WightmanTheory",
@@ -27250,6 +27289,50 @@
       "statement_typechecks": true,
       "proof_kind": "genuine",
       "provenance": "present"
+    },
+    {
+      "attempts": 0,
+      "blocked_by": [
+        "leandojo_audit",
+        "ovd",
+        "poincare",
+        "spectral_thm",
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics",
+        "free_field",
+        "mass_gap_def",
+        "mass_gap_impossible",
+        "os_recon",
+        "ym_mass_gap"
+      ],
+      "decl_name": "wightmanFunction",
+      "description": "",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "is_axiom_candidate": false,
+      "kind": "def",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-14T10:47:02.322100",
+      "last_attempt_notes": "",
+      "line": 820,
+      "missing_typeclasses": [],
+      "name": "def wightmanFunction",
+      "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempt_history": [
@@ -27300,7 +27383,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
-      "line": 750,
+      "line": 846,
       "missing_typeclasses": [],
       "name": "def schwingerDysonCondition",
       "reference": "",
@@ -27354,7 +27437,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T00:00:00",
       "last_attempt_notes": "[session 27] [success] definition-sorry \u2192 real Prop",
-      "line": 808,
+      "line": 897,
       "missing_typeclasses": [],
       "name": "def WightmanTheory.hasClassicalLimit",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -27367,50 +27450,6 @@
       "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [
-        "leandojo_audit",
-        "ovd",
-        "poincare",
-        "spectral_thm",
-        "wightman"
-      ],
-      "blocks": [
-        "digital_physics",
-        "free_field",
-        "mass_gap_def",
-        "mass_gap_impossible",
-        "os_recon",
-        "ym_mass_gap"
-      ],
-      "decl_name": "wightmanFunction",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "is_axiom_candidate": false,
-      "kind": "def",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-14T10:47:02.322100",
-      "last_attempt_notes": "",
-      "line": 820,
-      "missing_typeclasses": [],
-      "name": "def wightmanFunction",
-      "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "stale",
-      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -31353,7 +31392,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 959,
+      "line": 1007,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -31419,7 +31458,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 96 lines. Bump function at (m,0,0,0) via `exists_contDiff_tsupport_subset` + Fourier CLE on Schwartz space. New infrastructure: `massShellMeasure_isOpenPosMeasure`, `exists_schwartz_ne_zero_at`. Unblocks free field nontriviality.",
-      "line": 1031,
+      "line": 1082,
       "missing_typeclasses": [],
       "name": "theorem massShellRestriction_nonzero",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Folland QFT \u00a74.3",
@@ -31455,7 +31494,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.138172",
       "last_attempt_notes": "Recalibrated: trivial \u2192 very-hard. Must verify all 7 Wightman axioms",
-      "line": 1098,
+      "line": 1149,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_isWightman",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Glimm & Jaffe Ch. 3",
@@ -31471,7 +31510,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1166,
+      "line": 1217,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -31539,7 +31578,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had star bug (a(f\u0303)+a\u2020(\u22c6f\u0303) \u2192 a(f\u0303)+a\u2020(f\u0303)). Reed & Simon Vol II X.7 confirms.",
-      "line": 1221,
+      "line": 1272,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_twoPoint",
       "reference": "[Folland, QFT, \u00a74.3](https://bookstore.ams.org/surv-149)",
@@ -38358,7 +38397,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 426,
+      "line": 441,
       "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap_unconditional",
@@ -38403,7 +38442,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 503,
+      "line": 518,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -38445,7 +38484,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 541,
+      "line": 556,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -38487,7 +38526,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 571,
+      "line": 586,
       "name": "theorem yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap_unconditional",
@@ -38554,7 +38593,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.271025",
       "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
-      "line": 681,
+      "line": 696,
       "missing_typeclasses": [],
       "name": "theorem yang_mills_it_from_bit",
       "reference": "",
@@ -40146,6 +40185,46 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "body": "# Antiunitary conjugation at the Borel grade \u2014 closing the Stone bridge\n\n`conjBorelPVM` / `representsBW_conjBorelPVM` / `spectralMeasureB_conjProj_fixed` /\n`commutes_generator`: from operator commutation to PVM fixity by uniqueness,\nand from group intertwining to generator commutation by the double sign flip.",
+      "id": "antiunitary_borel_conjugation",
+      "label": "Antiunitary conjugation at Borel grade (the Stone bridge)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "cpt_theorem"
+      ],
+      "blockedBy": [
+        "borel_spectral_measure"
+      ],
+      "desc": "The s799 closure of the Stone bridge (prop-2026-06-15-002). Ports the s714 antiunitary conjugation layer to the Borel grade (conjBorelPVM), proves the conjugated scalar measures are the original's at the conjugated state (scalarPVMMeasureB_conjBorelPVM), proves the off-diagonal first-moment integral conjugates with a star (offDiagIntegralB_conjBorelPVM_ofReal, the antilinearity swapping the two imaginary polarization states), and derives the two payoff theorems. (1) representsBW_conjBorelPVM - if an antiunitary involution commutes with a self-adjoint operator on its graph, conjugation preserves the RepresentsBW certificate; combined with spectralMeasureB_subsingleton this yields spectralMeasureB_conjProj_fixed - EVERY spectral projection of the operator is fixed by conjugation, with no functional calculus needed. (2) commutes_generator - an antiunitary Theta with Theta U(t) = U(-t) Theta commutes with the Stone generator of the group (the two sign flips - group direction and antilinear conjugation of i - cancel in the difference quotient). Together these turn the WightmanTheory field translations_generated (s799) plus the CPT translation intertwining into PVM fixity for the Hamiltonian's spectral measure, which is exactly what cpt_preserves_mass_gap_of_conjPVM_fixed consumes.",
+      "relevance": "The named blocker of cpt_preserves_mass_gap (32 logged attempts, s655 record) was the missing data path poincareRep to energyMomentumOp to spectralMeasureH plus the antiunitary conjugation layer over it. The path landed as fields (s771 represents tie, s799 translations_generated); this module is the mathematics that walks it - replacing the multi-session functional-calculus plan E(S) = 1_S(P0) with the uniqueness route through spectral_theoremB.",
+      "ref": "META/stone-bridge-plan-2026-06-14.md, AntiunitaryConjugation.lean, BorelSpectralMeasure.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Streater & Wightman, PCT Spin and Statistics, Thm 4-4",
+          "url": "https://doi.org/10.1515/9781400884230",
+          "type": "source"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VIII.8 (Stone)",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Wigner, Group Theory and its Application to Quantum Mechanics (antiunitary symmetry)",
+          "url": "https://doi.org/10.1016/B978-0-12-750550-3.X5001-0",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
       "body": "# Antiunitary conjugation of projections and PVMs\n\nThe antiunitary sibling of `UnitaryConjugation.lean` (s714): a Wigner-form CPT operator\n`\u0398` conjugates bounded operators, orthogonal projections, and PVMs into the same kind of\nobject, and the conjugated PVM is fixed iff `\u0398` commutes with every spectral projection \u2014\nverbatim the hypothesis the s711 CPT mass-gap reduction consumes. Both mass-gap conjuncts\n(empty window, mass present) transport. Sorry-free, zero axioms.",
       "id": "antiunitary_conjugation",
@@ -40191,7 +40270,7 @@
       "blocks": [],
       "blockedBy": [],
       "desc": "Proves \u0398 (\u222b f dE) \u0398 = \u222b f\u0304 d(\u0398E\u0398) for the in-house bounded functional calculus (conjCLM_integralBounded), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step \u2014 on a conjugation-fixed PVM, \u0398 commutes with \u222b f dE for every real-valued bounded measurable f.",
-      "relevance": "The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable \u2014 every window indicator and bounded transform is \u0398-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What still separates this from closing cpt_preserves_mass_gap is producing PVM fixity from translation intertwining \u2014 the poincareRep to spectralMeasureH wiring decision and the E(S) = 1_S(P\u2080) spectral-theorem tie, both named, not smuggled.",
+      "relevance": "The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable \u2014 every window indicator and bounded transform is \u0398-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What separated this from closing cpt_preserves_mass_gap \u2014 producing PVM fixity from translation intertwining \u2014 landed in s799: the translations_generated wiring plus Borel-grade spectral uniqueness (AntiunitaryBorelConjugation.lean) in place of the E(S) = 1_S(P\u2080) tie; the closure consumed this ladder's conjProj layer.",
       "ref": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean, META/stone-bridge-plan-2026-06-14.md",
       "integrity": "100",
       "findings": "0",
@@ -40521,7 +40600,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean",
-      "body": "# The CPT ladder, worked end-to-end in the diagonal model\n\nFor a diagonalizable Hamiltonian, any commuting antiunitary symmetry \u2014 CPT,\ntime-reversal \u2014 preserves every spectral projection and every spectral window:\n`diagProj_comm_of_operator_comm` proves the ladder's missing rung, and\n`diag_window_stability` delivers the `cpt_preserves_mass_gap` conjuncts in the\nmodel (Streater\u2013Wightman Thm 4-4 shape, every step kernel-checked). Sorry-free,\nno axioms \u2014 but explicitly a worked *instance*: the general\n`cpt_preserves_mass_gap` remains an honest sorry until the general-case\nspectral theorem supplies the tie `E(S) = 1_S(T)` that `diagPVM` has by\nconstruction.",
+      "body": "# The CPT ladder, worked end-to-end in the diagonal model\n\nFor a diagonalizable Hamiltonian, any commuting antiunitary symmetry \u2014 CPT,\ntime-reversal \u2014 preserves every spectral projection and every spectral window:\n`diagProj_comm_of_operator_comm` proves the ladder's missing rung, and\n`diag_window_stability` delivers the `cpt_preserves_mass_gap` conjuncts in the\nmodel (Streater\u2013Wightman Thm 4-4 shape, every step kernel-checked). Sorry-free,\nno axioms \u2014 built as a worked *instance* while the general theorem was open.\n(s799: the general `cpt_preserves_mass_gap` is now PROVED \u2014 not via a\nfunctional-calculus tie `E(S) = 1_S(T)`, but via Borel-grade uniqueness of\nthe spectral measure, `AntiunitaryBorelConjugation.lean`. This model remains\nthe pedagogical rehearsal of the ladder.)",
       "id": "diagonal_cpt_instance",
       "label": "CPT Ladder Worked in the Diagonal Model (DiagonalCPTInstance)",
       "phase": 1,
@@ -40529,7 +40608,7 @@
       "blocks": [],
       "blockedBy": [],
       "desc": "Proves, in the diagonal model, the missing rung of the CPT mass-gap ladder: an antiunitary involution \u0398 commuting with the diagonal operator commutes with every spectral projection E(S) (diagProj_comm_of_operator_comm), fixes the diagonal PVM under conjugation, and preserves every spectral window [\u0394, \u0394+\u03b5] with norm \u2014 diag_window_stability, the \"lightest state is its own CPT conjugate\" statement.",
-      "relevance": "The s711\u2192s716 ladder reduced cpt_preserves_mass_gap to one rung \u2014 operator-level symmetry implies spectral-window symmetry \u2014 which in the general Wightman setting still needs the poincareRep-spectralMeasureH wiring decision plus the spectral theorem. Here the s717 diagPVM makes every projection explicit, so the rung and the whole ladder become theorems: eigen-block-diagonality of the commuting antiunitary (repr_theta_matrix_eigen), block invariance (suppIn_theta), projection commutation, window stability. Honesty scope is explicit: this is the WORKED INSTANCE, not the discharge \u2014 cpt_preserves_mass_gap stays an honest sorry until the general rung lands.",
+      "relevance": "The s711\u2192s716 ladder reduced cpt_preserves_mass_gap to one rung \u2014 operator-level symmetry implies spectral-window symmetry \u2014 which in the general Wightman setting still needs the poincareRep-spectralMeasureH wiring decision plus the spectral theorem. Here the s717 diagPVM makes every projection explicit, so the rung and the whole ladder become theorems: eigen-block-diagonality of the commuting antiunitary (repr_theta_matrix_eigen), block invariance (suppIn_theta), projection commutation, window stability. Honesty scope is explicit: this is the WORKED INSTANCE, not the discharge \u2014 and s799 landed the general rung (translations_generated + Borel-grade spectral uniqueness), so cpt_preserves_mass_gap is now proved; this file remains its kernel-checked rehearsal.",
       "ref": "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean, PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "integrity": "100",
       "findings": "0",
@@ -47621,7 +47700,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "body": "# Horizontal velocity: the derivative-based horizontality interface\n\n**First brick of the option-(2) restatement** (`prop-2026-08-04-007`, approved\n2026-08-06). The two `Connection.lean` ODE axioms `horizontalLift_ode_existence` /\n`horizontalLift_ode_uniqueness` are **jointly inconsistent** (s787, re-verified s788;\n`BundleHorizontalLift.lean` \u00a7 S5e), and the cause is structural: their horizontality\nconjunct speaks about `pathVelocity` \u2014 a `Classical.choose` from a `Prop`-valued\nexistential \u2014 so horizontality is provably **bundle-blind**\n(`horizontality_bundle_independent`) and no bundle-side hypothesis can repair the pair.\nThe s787 `[Nontrivial G]` containment failed for exactly that reason and was reverted\nin s797.\n\nThis module states what the repaired statements must quantify over instead: **a\nvelocity that is a real derivative.** The current `P` is only a `TopologicalSpace`,\nso the derivative lives in a chart \u2014 the fibre coordinate of a lift, read through a\n`LocallyTrivialPrincipalBundle` chart into the Banach space `E`, and required to\nsatisfy `HasDerivWithinAt` with the gauge-prescribed value `-(A t) g`. That is the\nsame executed-ODE shape as `SolOde` (`BundleHorizontalLift.lean`, Stage 5) and the\nchart-local Picard\u2013Lindel\u00f6f layer (`HorizontalLiftPicard.lean`), whose idioms this\ninterface deliberately reuses. When `P` gains a smooth atlas (charter Layer 7, full\ngrade), `HasHorizontalVelocityAt` becomes the coordinate expression of an\n`mfderivWithin` statement; until then the chart-local form IS the honest statement.\n\n## What is proved here (genuine, no axioms)\n\n* `horizontalVelocity_forall_iff_solOde` \u2014 the interface is definitionally the\n  executed chart ODE: windowwise derivative-horizontality of a bundle path is\n  `SolOde` for its chart coordinate.\n* `velocity_mem_horizontalVelocitySlice` \u2014 *any* certified within-derivative of the\n  fibre coordinate lies in the horizontal-velocity slice (derivative uniqueness on a\n  nondegenerate window). This is the property the `Classical.choose` interface could\n  not state, let alone prove.\n* `solOde_unique_on_window` \u2014 **the uniqueness replacement at window grade, PROVED**:\n  two chart-local solutions of the linear lift ODE with the same start agree on the\n  window (Mathlib `ODE_solution_unique_of_mem_Icc_right`; the bounded linear field is\n  Lipschitz). The uniqueness AXIOM's honest successor needs no axiom at all here.\n* `coord_unique_on_window` \u2014 the same statement read at the bundle-path level through\n  a chart.\n* `derivative_horizontality_certifies_motion` \u2014 **positive control**: a genuinely\n  moving path (`exp(-t)` against the field `A = 1`) is certified horizontal by this\n  interface. Under the old interface the only certifiably-horizontal paths are the\n  constant ones (`horizontality_iff_velocity_zero` + `horizontal_of_const_path`), so\n  this exhibits exactly the content the restatement recovers.\n\n## What is honestly open (typed sorrys, roads named)\n\n* `horizontalLift_deriv_existence` \u2014 bundle-grade existence\n  (`HorizontalLiftDerivExistenceProperty`). `exists_bundle_horizontalLift` already\n  delivers the subdivision, the windowwise `SolOde`, and the covering path; what it\n  does not expose is windows-in-patch and a prescribed initial *point* (it takes an\n  initial chart coordinate). Strengthening it is the next brick.\n* `horizontalLift_deriv_uniqueness` \u2014 bundle-grade uniqueness over a **common**\n  subdivision (`HorizontalLiftDerivUniquenessProperty`): window induction over\n  `solOde_unique_on_window` + seam transport (`coord_eq_coord_mul_transition`) +\n  `chartPoint_coord`. Bookkeeping, not new mathematics \u2014 but not done, so not claimed.\n\n## Honest scope\n\n* The connection enters through its chart-local gauge potentials\n  `A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)`, NOT through `ConnectionForm` \u2014 deliberately.\n  `connectionForm_apply_coords` proves every `ConnectionForm` is the coordinate\n  identity on `TangentData`, and `horizontality_bundle_independent` proves\n  horizontality stated through it sees no bundle data at all. Tying this interface to\n  that type would inherit the defect it exists to remove. A `ConnectionForm`-carrying\n  bridge belongs to the smooth-grade migration, a later brick.\n* Nothing here relates `A i` to `A j` on chart overlaps (the gauge law\n  `A_j = g\u207b\u00b9A_i g + g\u207b\u00b9dg` needs differentiable transitions \u2014 the standing\n  smooth-grade non-deliverable, `LocalTriviality.lean` D5). That is why the\n  bundle-grade uniqueness property is stated over a common subdivision and patch\n  assignment; cross-subdivision uniqueness is out of honest reach at this grade.\n* The two `Connection.lean` axioms are untouched. Consumers migrate to the\n  replacement statements in a later session; until then\n  `assert_axiom_cooccurrence_confined` (`PhysProof.lean`) keeps pinning the two\n  vacuous carriers of the inconsistent pair.\n\nCharter Layer 7 (Differential geometry / principal bundles),\n`docs/YANG-MILLS-CONSTRUCTION.md`.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1, Proposition II.3.2;\nNakahara \u00a710.3.",
+      "body": "# Horizontal velocity: the derivative-based horizontality interface\n\n**First brick of the option-(2) restatement** (`prop-2026-08-04-007`, approved\n2026-08-06). The two `Connection.lean` ODE axioms `horizontalLift_ode_existence` /\n`horizontalLift_ode_uniqueness` are **jointly inconsistent** (s787, re-verified s788;\n`BundleHorizontalLift.lean` \u00a7 S5e), and the cause is structural: their horizontality\nconjunct speaks about `pathVelocity` \u2014 a `Classical.choose` from a `Prop`-valued\nexistential \u2014 so horizontality is provably **bundle-blind**\n(`horizontality_bundle_independent`) and no bundle-side hypothesis can repair the pair.\nThe s787 `[Nontrivial G]` containment failed for exactly that reason and was reverted\nin s797.\n\nThis module states what the repaired statements must quantify over instead: **a\nvelocity that is a real derivative.** The current `P` is only a `TopologicalSpace`,\nso the derivative lives in a chart \u2014 the fibre coordinate of a lift, read through a\n`LocallyTrivialPrincipalBundle` chart into the Banach space `E`, and required to\nsatisfy `HasDerivWithinAt` with the gauge-prescribed value `-(A t) g`. That is the\nsame executed-ODE shape as `SolOde` (`BundleHorizontalLift.lean`, Stage 5) and the\nchart-local Picard\u2013Lindel\u00f6f layer (`HorizontalLiftPicard.lean`), whose idioms this\ninterface deliberately reuses. When `P` gains a smooth atlas (charter Layer 7, full\ngrade), `HasHorizontalVelocityAt` becomes the coordinate expression of an\n`mfderivWithin` statement; until then the chart-local form IS the honest statement.\n\n## What is proved here (genuine, no axioms)\n\n* `horizontalVelocity_forall_iff_solOde` \u2014 the interface is definitionally the\n  executed chart ODE: windowwise derivative-horizontality of a bundle path is\n  `SolOde` for its chart coordinate.\n* `velocity_mem_horizontalVelocitySlice` \u2014 *any* certified within-derivative of the\n  fibre coordinate lies in the horizontal-velocity slice (derivative uniqueness on a\n  nondegenerate window). This is the property the `Classical.choose` interface could\n  not state, let alone prove.\n* `solOde_unique_on_window` \u2014 **the uniqueness replacement at window grade, PROVED**:\n  two chart-local solutions of the linear lift ODE with the same start agree on the\n  window (Mathlib `ODE_solution_unique_of_mem_Icc_right`; the bounded linear field is\n  Lipschitz). The uniqueness AXIOM's honest successor needs no axiom at all here.\n* `coord_unique_on_window` \u2014 the same statement read at the bundle-path level through\n  a chart.\n* `derivative_horizontality_certifies_motion` \u2014 **positive control**: a genuinely\n  moving path (`exp(-t)` against the field `A = 1`) is certified horizontal by this\n  interface. Under the old interface the only certifiably-horizontal paths are the\n  constant ones (`horizontality_iff_velocity_zero` + `horizontal_of_const_path`), so\n  this exhibits exactly the content the restatement recovers.\n* `horizontalLift_deriv_uniqueness` \u2014 **bundle-grade uniqueness, PROVED (s799)**,\n  over a common subdivision (`HorizontalLiftDerivUniquenessProperty`): window\n  induction over `solOde_unique_on_window`, path agreement in `P` through\n  `eq_of_coord_eq`, and a `Nat.find` coverage argument.\n* `horizontalLift_deriv_existence` \u2014 **bundle-grade existence, PROVED (s799)**\n  (`HorizontalLiftDerivExistenceProperty`): the point-anchored\n  `exists_bundle_horizontalLift_from` (\u00a7 S5b, s799) exposes windows-in-patch and a\n  prescribed initial *point*, and on each window `coord_chartPoint` +\n  `HasDerivWithinAt.congr_of_mem` transfer the windowwise `SolOde` derivative to\n  `fibreCoordPath`.\n\n## What is honestly open\n\nBoth replacement statements are now theorems; the open surface has moved, not\nvanished:\n\n* **Consumer migration.** The two inconsistent `Connection.lean` ODE axioms still\n  stand, with their live consumers; migrating those consumers onto the replacement\n  statements \u2014 and the level-2 retirement decision \u2014 is later-session work.\n* **Cross-subdivision uniqueness and chart-independent horizontality** remain out\n  of honest reach at this grade (see Honest scope below \u2014 the gauge law needs\n  differentiable transitions, the standing smooth-grade non-deliverable).\n\n## Honest scope\n\n* The connection enters through its chart-local gauge potentials\n  `A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)`, NOT through `ConnectionForm` \u2014 deliberately.\n  `connectionForm_apply_coords` proves every `ConnectionForm` is the coordinate\n  identity on `TangentData`, and `horizontality_bundle_independent` proves\n  horizontality stated through it sees no bundle data at all. Tying this interface to\n  that type would inherit the defect it exists to remove. A `ConnectionForm`-carrying\n  bridge belongs to the smooth-grade migration, a later brick.\n* Nothing here relates `A i` to `A j` on chart overlaps (the gauge law\n  `A_j = g\u207b\u00b9A_i g + g\u207b\u00b9dg` needs differentiable transitions \u2014 the standing\n  smooth-grade non-deliverable, `LocalTriviality.lean` D5). That is why the\n  bundle-grade uniqueness property is stated over a common subdivision and patch\n  assignment; cross-subdivision uniqueness is out of honest reach at this grade.\n* The two `Connection.lean` axioms are untouched. Consumers migrate to the\n  replacement statements in a later session; until then\n  `assert_axiom_cooccurrence_confined` (`PhysProof.lean`) keeps pinning the two\n  vacuous carriers of the inconsistent pair.\n\nCharter Layer 7 (Differential geometry / principal bundles),\n`docs/YANG-MILLS-CONSTRUCTION.md`.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1, Proposition II.3.2;\nNakahara \u00a710.3.",
       "id": "horizontal_velocity",
       "label": "Horizontal velocity (derivative interface)",
       "phase": 2,
@@ -47631,8 +47710,8 @@
         "bundle_horizontal_lift"
       ],
       "desc": "The derivative-based horizontality interface for the option-(2) restatement of the two inconsistent ODE axioms \u2014 a lift is horizontal when its chart-local fibre coordinate has the gauge-prescribed HasDerivWithinAt velocity, replacing the Classical.choose pathVelocity that made horizontality bundle-blind",
-      "relevance": "prop-2026-08-04-007 (approved 2026-08-06) reverted the failed [Nontrivial G] containment and chartered the mfderivWithin restatement; this module is its first brick \u2014 the interface the replacement statements will be proved against, with window-grade uniqueness already a theorem (Gronwall via Mathlib) and a moving-path positive control the old interface provably cannot certify",
-      "diffRationale": "Hard rather than very-hard because window uniqueness reduces to Mathlib ODE_solution_unique_of_mem_Icc_right over the linear field and the interface defs are small; the genuinely open bundle-grade statements are typed sorrys with named roads, not closed here",
+      "relevance": "prop-2026-08-04-007 (approved 2026-08-06) reverted the failed [Nontrivial G] containment and chartered the mfderivWithin restatement; this module carries the interface AND, since s799, BOTH bundle-grade replacement statements as proved theorems \u2014 existence via the point-anchored exists_bundle_horizontalLift_from plus the coord_chartPoint window transfer, uniqueness via Gronwall window induction \u2014 with a moving-path positive control the old interface provably cannot certify",
+      "diffRationale": "Hard rather than very-hard because window uniqueness reduces to Mathlib ODE_solution_unique_of_mem_Icc_right over the linear field and the interface defs are small; both bundle-grade replacement statements closed in s799 over the strengthened Stage-4/5 payloads (no new analysis), and what stays open is consumer migration off the two inconsistent axioms plus the smooth-grade gauge law",
       "ref": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and Proposition II.3.2; Nakahara \u00a710.3",
       "url": "https://en.wikipedia.org/wiki/Parallel_transport",
       "links": [
@@ -47658,8 +47737,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
@@ -49657,8 +49736,44 @@
         }
       ],
       "axiom_count": 2,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "body": "# Causal mixin\n\nThe optional causal-order attachment on `GlobHypSpacetime`, and the\nHaag-Kastler recovery clauses it makes stateable.",
+      "id": "causal_mixin",
+      "label": "Causal order attached \u2014 the optional mixin",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "lcqft"
+      ],
+      "blockedBy": [
+        "causal_structure",
+        "minkowski_causal"
+      ],
+      "desc": "The attachment decision of prop-2026-08-05-005, executed in the optional-mixin shape. A GlobHypSpacetime MAY carry a causal order (CausalOrderOn); no existing consumer sees it unless it opts in. Minkowski space is wired through so its causal order IS MinkowskiPrecedes by rfl, and the honest Haag-Kastler recovery clauses \u2014 isotony as law, locality at separation grade, covariance over causal symmetries \u2014 become stated AND proved over the canonical region net.",
+      "relevance": "Sessions 791-794 built the whole road \u2014 the s791 finding that Haag-Kastler locality was unstateable at the LCQFT layer, the HasCausalOrder interface (s792), the Minkowski instance (s793), Poincare covariance of the causal order (s794) \u2014 and stopped at the one level-2 decision: attaching the interface to GlobHypSpacetime, a structure with live consumers. This module is that attachment, in the one shape that cannot break a consumer. The payoff is haagKastler_is_lcqft_on_minkowski_causal, the restated companion of a sorry that had survived 28 attempts because its honest form could not previously be written.",
+      "ref": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean, PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean, PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Brunetti, Fredenhagen & Verch, The generally covariant locality principle, CMP 237 (2003)",
+          "url": "https://doi.org/10.1007/s00220-003-0815-7",
+          "type": "paper"
+        },
+        {
+          "title": "Haag, Local Quantum Physics, Ch. III",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
@@ -50229,7 +50344,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `isNonGaussian`           : the theory is not a free field (W_4^c /= 0)\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n- `fourthHaarMoment_SUN`    : C_4(N) = <|tr U|^4>_Haar for SU(N), group-theoretic witness\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).\nThe `isNonGaussian_implies_isNontrivial` theorem is FALSE (counterexample: 1D Hilbert space with scalar field). The correct version is `isNonGaussian_implies_field_nonzero` (proved).\nThe remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,\n`smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.",
+      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `isNonGaussian`           : the theory is not a free field (W_4^c /= 0)\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n- `fourthHaarMoment_SUN`    : C_4(N) = <|tr U|^4>_Haar for SU(N), group-theoretic witness\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is a genuine Prop since s799: the smeared field\nequation W\u2082(D f, g) = -i \u222b f\u00b7g with the D-applied test function pinned pointwise\n(the pre-s799 form was universally true via a junk witness \u2014 2026-08-06 audit P0 \u00a71).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition`.\nThe `isNonGaussian_implies_isNontrivial` theorem is FALSE (counterexample: 1D Hilbert space with scalar field). The correct version is `isNonGaussian_implies_field_nonzero` (proved).\nThe remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,\n`smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
@@ -56570,5 +56685,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

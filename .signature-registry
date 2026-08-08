@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T19:12:31.542427",
+  "generated": "2026-08-07T20:25:09.697681",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9425,6 +9425,70 @@
       "signature": "theorem boundedSelfAdjoint_exists_global_isometry {f : H \u2192L[\u2102] H} (hf : _root_.IsSelfAdjoint f) (s : \u211d) : \u2203 \u03a6 : H \u2192\u2097\u1d62[\u2102] H, \u2200 v : (candidateU_global (ofContinuousLinearMap f) (Complex.I * (s : \u2102))).domain, \u03a6 (v : H) = candidateU_global (ofContinuousLinearMap f) (Complex.I * (s : \u2102)) v",
       "hash": "8572369fc27de42b"
     },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::Commutes": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 105,
+      "name": "Commutes",
+      "kind": "def",
+      "signature": "def Commutes (T : UnboundedOperator H) : Prop := \u2200 (x : H) (hx : x \u2208 T.domain), \u2203 (hx' : \u0398.toFun x \u2208 T.domain), T.toFun \u27e8\u0398.toFun x, hx'\u27e9 = \u0398.toFun (T.toFun \u27e8x, hx\u27e9) /-! ## Conjugation of a Borel-grade PVM -/ /",
+      "hash": "8ccc72279222a45d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::conjBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 116,
+      "name": "conjBorelPVM",
+      "kind": "def",
+      "signature": "def conjBorelPVM (E : BorelPVM H) : BorelPVM H where proj",
+      "hash": "e53e0f930169d1d9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::conjBorelPVM_proj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 136,
+      "name": "conjBorelPVM_proj",
+      "kind": "theorem",
+      "signature": "@[simp] theorem conjBorelPVM_proj (E : BorelPVM H) (S : Set \u211d) (hS : MeasurableSet S) : (\u0398.conjBorelPVM E).proj S hS = \u0398.conjProj (E.proj S hS)",
+      "hash": "25d921388a9b2eb4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::scalarPVMMeasureB_conjBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 143,
+      "name": "scalarPVMMeasureB_conjBorelPVM",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_conjBorelPVM (E : BorelPVM H) (x : H) : BorelPVM.scalarPVMMeasureB (\u0398.conjBorelPVM E) x = BorelPVM.scalarPVMMeasureB E (\u0398.toFun x)",
+      "hash": "b53f84ca4cae66d9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::offDiagIntegralB_conjBorelPVM_ofReal": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 156,
+      "name": "offDiagIntegralB_conjBorelPVM_ofReal",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_conjBorelPVM_ofReal (E : BorelPVM H) (x y : H) : BorelPVM.offDiagIntegralB (\u0398.conjBorelPVM E) (fun lam => (lam : \u2102)) x y = starRingEnd \u2102 (BorelPVM.offDiagIntegralB E (fun lam => (lam : \u2102)) (\u0398.toFun x) (\u0398.toFun y))",
+      "hash": "3bc4e41b4d1487fc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::representsBW_conjBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 189,
+      "name": "representsBW_conjBorelPVM",
+      "kind": "theorem",
+      "signature": "theorem representsBW_conjBorelPVM {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : BorelPVM H} (hbw : BoundedTransformLift.RepresentsBW T hsa E) (hcomm : \u0398.Commutes T) : BoundedTransformLift.RepresentsBW T hsa (\u0398.conjBorelPVM E)",
+      "hash": "810eeb5823808131"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::spectralMeasureB_conjProj_fixed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 235,
+      "name": "spectralMeasureB_conjProj_fixed",
+      "kind": "theorem",
+      "signature": "theorem spectralMeasureB_conjProj_fixed [Nontrivial H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasureB T hsa) (hcomm : \u0398.Commutes T) (S : Set \u211d) (hS : MeasurableSet S) : \u0398.conjProj (E.pvm.proj S hS) = E.pvm.proj S hS",
+      "hash": "04fd8f278981a518"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean::commutes_generator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "line": 254,
+      "name": "commutes_generator",
+      "kind": "theorem",
+      "signature": "theorem commutes_generator (G : StronglyContUnitaryGroup H) (hconj : \u2200 (t : \u211d) (v : H), \u0398.toFun ((G.U t).toClm v) = (G.U (-t)).toClm (\u0398.toFun v)) : \u0398.Commutes G.generator",
+      "hash": "a67c3a69ec5069d8"
+    },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean::AntiunitaryInvolution": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
       "line": 120,
@@ -9667,7 +9731,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::stepApprox_congr_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 126,
+      "line": 127,
       "name": "stepApprox_congr_proj",
       "kind": "theorem",
       "signature": "theorem stepApprox_congr_proj {E\u2081 E\u2082 : ProjectionValuedMeasure H} (h : \u2200 S : Set \u211d, E\u2081.proj S = E\u2082.proj S) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E\u2081 f n = stepApprox E\u2082 f n",
@@ -9675,7 +9739,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::stepApprox_congr_fun": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 133,
+      "line": 134,
       "name": "stepApprox_congr_fun",
       "kind": "theorem",
       "signature": "theorem stepApprox_congr_fun (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (h : \u2200 t, f t = g t) (n : \u2115) : stepApprox E f n = stepApprox E g n",
@@ -9683,7 +9747,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::integralBounded_congr_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 141,
+      "line": 142,
       "name": "integralBounded_congr_proj",
       "kind": "theorem",
       "signature": "theorem integralBounded_congr_proj {E\u2081 E\u2082 : ProjectionValuedMeasure H} (h : \u2200 S : Set \u211d, E\u2081.proj S = E\u2082.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) : integralBounded E\u2081 f hb hm = integralBounded E\u2082 f hb hm",
@@ -9691,7 +9755,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::integralBounded_congr_fun": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 154,
+      "line": 155,
       "name": "integralBounded_congr_fun",
       "kind": "theorem",
       "signature": "theorem integralBounded_congr_fun (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (h : \u2200 t, f t = g t) (hbf : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hmf : Measurable f) (hbg : \u2203 C : \u211d, \u2200 t : \u211d, \u2016g t\u2016 \u2264 C) (hmg : Measurable g) : integralBounded E f hbf hmf = integralBounded E g hbg hmg",
@@ -9699,7 +9763,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::stepApprox_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 180,
+      "line": 181,
       "name": "stepApprox_conj",
       "kind": "theorem",
       "signature": "theorem stepApprox_conj (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : \u0398.toFun ((stepApprox E f n) (\u0398.toFun x)) = (stepApprox (\u0398.conjPVM E) (fun t => starRingEnd \u2102 (f t)) n) x",
@@ -9707,7 +9771,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::conjCLM_integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 194,
+      "line": 195,
       "name": "conjCLM_integralBounded",
       "kind": "theorem",
       "signature": "theorem conjCLM_integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) : \u0398.conjCLM (integralBounded E f hb hm) = integralBounded (\u0398.conjPVM E) (fun t => starRingEnd \u2102 (f t)) (conj_bdd hb) (continuous_star.measurable.comp hm)",
@@ -9715,7 +9779,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::conjCLM_integralBounded_of_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 216,
+      "line": 217,
       "name": "conjCLM_integralBounded_of_fixed",
       "kind": "theorem",
       "signature": "theorem conjCLM_integralBounded_of_fixed (E : ProjectionValuedMeasure H) (hfix : \u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) : \u0398.conjCLM (integralBounded E f hb hm) = integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hb) (continuous_star.measurable.comp hm)",
@@ -9723,7 +9787,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::commutes_integralBounded_of_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 232,
+      "line": 233,
       "name": "commutes_integralBounded_of_fixed",
       "kind": "theorem",
       "signature": "theorem commutes_integralBounded_of_fixed (E : ProjectionValuedMeasure H) (hfix : \u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) (hreal : \u2200 t, starRingEnd \u2102 (f t) = f t) (x : H) : \u0398.toFun ((integralBounded E f hb hm) x) = (integralBounded E f hb hm) (\u0398.toFun x)",
@@ -16819,7 +16883,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::mathlibDebtCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1060,
+      "line": 1086,
       "name": "mathlibDebtCount",
       "kind": "def",
       "signature": "def mathlibDebtCount : \u2115 := mathlibDebtItems.length /-! ## Frontier-Research Axiom Classification (session 341) Distinct from `mathlibDebtItems` (which retire when upstream Mathlib gains the corresponding lemma), the `frontierResearchItems` list captures axioms that encode *deliberately deferred research-frontier physics statements* \u2014 claims that are not blocked on a Mathlib upstream lemma but on the underlying physics not yet having a unique formal-mathematical encoding. These axioms are honest",
@@ -16827,7 +16891,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1089,
+      "line": 1115,
       "name": "frontierResearchItems",
       "kind": "def",
       "signature": "def frontierResearchItems : List String := [",
@@ -16835,7 +16899,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1331,
+      "line": 1357,
       "name": "frontierResearchCount",
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115 := frontierResearchItems.length /-! ## Principled Mathlib Debt Axioms Standard algebraic facts in characteristic 0 that Mathlib has not yet formalized. Each axiom below should be replaced with a proof (or a Mathlib import) when the corresponding upstream infrastructure arrives. -/ universe u /",
@@ -16843,7 +16907,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1360,
+      "line": 1386,
       "name": "symMap_descent_injective",
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
@@ -16851,7 +16915,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::elemMap_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1420,
+      "line": 1446,
       "name": "elemMap_injective",
       "kind": "theorem",
       "signature": "theorem elemMap_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.elemMap \u2102 h n a = 0 \u2192 a = 0",
@@ -16859,7 +16923,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1449,
+      "line": 1475,
       "name": "antiExtLift_injective",
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
@@ -16867,7 +16931,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1484,
+      "line": 1510,
       "name": "exterior_gramDet_quadForm_definite",
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
@@ -16875,7 +16939,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1574,
+      "line": 1600,
       "name": "stepFun_tendsto_continuous_of_finite_borel_measure",
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
@@ -16883,7 +16947,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1637,
+      "line": 1663,
       "name": "OrthogonalizingEvolution",
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where /",
@@ -16891,7 +16955,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1655,
+      "line": 1681,
       "name": "piHbarHalfJouleSeconds",
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d := (16566 / 10000) * (10 : \u211d) ^ (-34 : \u2124) /",
@@ -34841,9 +34905,17 @@
       "signature": "theorem exists_bundle_horizontalLift (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (hcont : \u2200 (i : \u03b9) (x : E), Continuous (fun t => -(A i t x))) (c\u2080 : Multiplicative E) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 Multiplicative E) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 c 0 (t 0) = c\u2080 \u2227 (\u2200 n, SolOde A (idx n) (t n) (t (n + 1)) (c n)) \u2227 (\u2200 n, \u2200",
       "hash": "d3cb7d5f50cf6bb7"
     },
+    "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::exists_bundle_horizontalLift_from": {
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "line": 214,
+      "name": "exists_bundle_horizontalLift_from",
+      "kind": "theorem",
+      "signature": "theorem exists_bundle_horizontalLift_from (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (hcont : \u2200 (i : \u03b9) (x : E), Continuous (fun t => -(A i t x))) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 Multiplicative E) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 p 0 = p\u2080 \u2227 (\u2200 n, \u2200 s \u2208 Set.Icc (t n) (t (n + 1)), \u03b3 s \u2208 LT",
+      "hash": "56df50f24547fcfe"
+    },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::exists_bundle_horizontalLift_twoPatch": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 231,
+      "line": 266,
       "name": "exists_bundle_horizontalLift_twoPatch",
       "kind": "theorem",
       "signature": "theorem exists_bundle_horizontalLift_twoPatch (c\u2080 : Multiplicative \u211d) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 Bool) (c : \u2115 \u2192 \u211d \u2192 Multiplicative \u211d) (p : \u211d \u2192 \u211d \u00d7 Gc), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 c 0 (t 0) = c\u2080 \u2227 (\u2200 n, SolOde (fun _ (_ : \u211d) => (1 : \u211d \u2192L[\u211d] \u211d)) (idx n) (t n) (t (n + 1)) (c n)) \u2227 (\u2200 s \u2208 Set.Icc (0 : \u211d) 1, (twoPatch hc).proj (p s) = id s)",
@@ -34851,7 +34923,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::connectionForm_apply_coords": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 331,
+      "line": 366,
       "name": "connectionForm_apply_coords",
       "kind": "theorem",
       "signature": "theorem connectionForm_apply_coords (\u03c9 : ConnectionForm G P M PB) (p : P) (c : \u2115 \u2192 \u211d) : \u03c9.form.apply p \u27e8p, c\u27e9 = \u27e8c\u27e9",
@@ -34859,7 +34931,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::horizontality_iff_velocity_zero": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 349,
+      "line": 384,
       "name": "horizontality_iff_velocity_zero",
       "kind": "theorem",
       "signature": "theorem horizontality_iff_velocity_zero (\u03c9 : ConnectionForm G P M PB) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1) : \u03c9.form.apply (\u03c3 t) (pathVelocity \u03c3 t) = LieAlgebraOf.zero G \u2194 pathVelocity_coords \u03c3 t = fun _ => 0",
@@ -34867,7 +34939,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::horizontal_of_const_path": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 367,
+      "line": 402,
       "name": "horizontal_of_const_path",
       "kind": "theorem",
       "signature": "theorem horizontal_of_const_path (\u03c9 : ConnectionForm G P M PB) (p : P) (t : Set.Icc (0 : \u211d) 1) : \u03c9.form.apply ((fun _ => p) t) (pathVelocity (fun _ => p) t) = LieAlgebraOf.zero G",
@@ -34875,7 +34947,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::uniqueness_property_refutes_zero_witness": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 399,
+      "line": 434,
       "name": "uniqueness_property_refutes_zero_witness",
       "kind": "theorem",
       "signature": "theorem uniqueness_property_refutes_zero_witness (\u03c9 : ConnectionForm G P M PB) {x : M} {p\u2080 : P} (hp\u2080 : PB.proj p\u2080 = x) {g : G} (hfree : g \u2022 p\u2080 \u2260 p\u2080) (hprop : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)) : \u2203 (s : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1), pathVelocity_coords s t \u2260 fun _ => 0",
@@ -34883,7 +34955,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::uniqueness_axiom_refutes_zero_witness": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 428,
+      "line": 463,
       "name": "uniqueness_axiom_refutes_zero_witness",
       "kind": "theorem",
       "signature": "theorem uniqueness_axiom_refutes_zero_witness (\u03c9 : ConnectionForm G P M PB) {x : M} {p\u2080 : P} (hp\u2080 : PB.proj p\u2080 = x) {g : G} (hfree : g \u2022 p\u2080 \u2260 p\u2080) : \u2203 (s : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1), pathVelocity_coords s t \u2260 fun _ => 0",
@@ -34891,7 +34963,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::subsingleton_group_of_proj_injective": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 557,
+      "line": 592,
       "name": "subsingleton_group_of_proj_injective",
       "kind": "theorem",
       "signature": "theorem subsingleton_group_of_proj_injective {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (hinj : Function.Injective PB.proj) (p : P) : Subsingleton G",
@@ -34899,7 +34971,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::proj_not_injective_of_nontrivial": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 570,
+      "line": 605,
       "name": "proj_not_injective_of_nontrivial",
       "kind": "theorem",
       "signature": "theorem proj_not_injective_of_nontrivial {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (p : P) : \u00ac Function.Injective PB.proj",
@@ -34907,7 +34979,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::existence_property_forces_zero": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 582,
+      "line": 617,
       "name": "existence_property_forces_zero",
       "kind": "theorem",
       "signature": "theorem existence_property_forces_zero {P : Type} [TopologicalSpace P] [MulAction PUnit.{1} P] {PB : PrincipalBundle PUnit.{1} P P} (hproj : \u2200 p, PB.proj p = p) (\u03c9 : ConnectionForm PUnit.{1} P P PB) (\u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P) (t : Set.Icc (0:\u211d) 1) (hex : HorizontalLiftOdeExistenceProperty \u03c9 \u03c3\u2080 (\u03c3\u2080 \u27e80, by norm_num\u27e9) (hproj _)) : pathVelocity_coords \u03c3\u2080 t = fun _ => 0",
@@ -34915,7 +34987,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::horizontality_bundle_independent": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 608,
+      "line": 643,
       "name": "horizontality_bundle_independent",
       "kind": "theorem",
       "signature": "theorem horizontality_bundle_independent {G\u2081 : Type*} [Group G\u2081] [TopologicalSpace G\u2081] [IsTopologicalGroup G\u2081] {G\u2082 : Type*} [Group G\u2082] [TopologicalSpace G\u2082] [IsTopologicalGroup G\u2082] {P : Type*} [TopologicalSpace P] [MulAction G\u2081 P] [MulAction G\u2082 P] {M\u2081 M\u2082 : Type*} [TopologicalSpace M\u2081] [TopologicalSpace M\u2082] {PB\u2081 : PrincipalBundle G\u2081 P M\u2081} {PB\u2082 : PrincipalBundle G\u2082 P M\u2082} (\u03c9\u2081 : ConnectionForm G\u2081 P M\u2081 PB\u2081) (\u03c9\u2082 : ConnectionForm G\u2082 P M\u2082 PB\u2082) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1) : \u03c9\u2081.for",
@@ -34923,7 +34995,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::horizontal_collapses_to_const_of_subsingleton_base": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 626,
+      "line": 661,
       "name": "horizontal_collapses_to_const_of_subsingleton_base",
       "kind": "theorem",
       "signature": "theorem horizontal_collapses_to_const_of_subsingleton_base {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] [Subsingleton M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) {x : M} (huniq : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (hhor : \u2200 t, \u03c9.form.apply (\u03c3 t) (pathVelocity \u03c3 t) = LieAlgebraOf.zero G) (t : Set.Icc (0 : \u211d) 1) : \u03c3 t = \u03c3 \u27e80, by norm_num\u27e9",
@@ -34931,7 +35003,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::ode_axiom_pair_unsatisfiable": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 649,
+      "line": 684,
       "name": "ode_axiom_pair_unsatisfiable",
       "kind": "theorem",
       "signature": "theorem ode_axiom_pair_unsatisfiable {P : Type} [TopologicalSpace P] [MulAction PUnit.{1} P] {PB : PrincipalBundle PUnit.{1} P P} (hproj : \u2200 p, PB.proj p = p) (\u03c9 : ConnectionForm PUnit.{1} P P PB) (hex : \u2200 \u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P, HorizontalLiftOdeExistenceProperty \u03c9 \u03c3\u2080 (\u03c3\u2080 \u27e80, by norm_num\u27e9) (hproj _)) {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {M : Type*} [TopologicalSpace M] [MulAction G P] {PB' : PrincipalBundle G P M} (\u03c9' : ConnectionForm G P M PB') {x : M} {p\u2080 : P} (",
@@ -35649,9 +35721,17 @@
       "signature": "theorem exists_crossChart_pointCurve {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (Sol : \u03b9 \u2192 \u211d \u2192 \u211d \u2192 (\u211d \u2192 G) \u2192 Prop) (c\u2080 : G) (hsolve : \u2200 (i : \u03b9) (lo hi : \u211d) (a : G), \u2203 c : \u211d \u2192 G, c lo = a \u2227 Sol i lo hi c) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 G) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 c 0 (t 0) = c\u2080 \u2227 (\u2200 n, Sol (idx n) (t n) (t (n + 1)) (c n)) \u2227 (\u2200 n, \u2200 s \u2208 Set.Icc (t n) (t (n + 1)), p s = PrincipalBundle.LocalTrivialization.chartPoint (LTB.triv (idx n)) (c n s) (\u03b3 s)) \u2227 (\u2200 s ",
       "hash": "0cd1be35c8987bf3"
     },
+    "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::exists_crossChart_pointCurve_from": {
+      "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+      "line": 498,
+      "name": "exists_crossChart_pointCurve_from",
+      "kind": "theorem",
+      "signature": "theorem exists_crossChart_pointCurve_from {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (Sol : \u03b9 \u2192 \u211d \u2192 \u211d \u2192 (\u211d \u2192 G) \u2192 Prop) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) (hsolve : \u2200 (i : \u03b9) (lo hi : \u211d) (a : G), \u2203 c : \u211d \u2192 G, c lo = a \u2227 Sol i lo hi c) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 G) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 p 0 = p\u2080 \u2227 (\u2200 n, \u2200 s \u2208 Set.Icc (t n) (t (n + 1)), \u03b3 s \u2208 LTB.baseSet (idx n)) \u2227 (\u2200 n, Sol (idx n) (t n) (t (n + 1)) (c n)) \u2227 (\u2200 n, \u2200 s \u2208 Set.Icc (t n) (t (n + 1)), p",
+      "hash": "6ead445f7ab2a4ea"
+    },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::trivial_Sol_still_satisfies": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 494,
+      "line": 559,
       "name": "trivial_Sol_still_satisfies",
       "kind": "theorem",
       "signature": "theorem trivial_Sol_still_satisfies {\u03b9 : Type*} (LTB : LocallyTrivialPrincipalBundle G P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (c\u2080 : G) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 G) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 c 0 (t 0) = c\u2080 \u2227 (\u2200 _n : \u2115, True) \u2227 (\u2200 n, \u2200 s \u2208 Set.Icc (t n) (t (n + 1)), p s = PrincipalBundle.LocalTrivialization.chartPoint (LTB.triv (idx n)) (c n s) (\u03b3 s)) \u2227 (\u2200 s \u2208 Set.Icc (0 : \u211d) 1, LTB.proj (p s) = \u03b3 s)",
@@ -35659,7 +35739,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::trivBundle": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 579,
+      "line": 645,
       "name": "trivBundle",
       "kind": "def",
       "signature": "def trivBundle : PrincipalBundle G (\u211d \u00d7 G) \u211d where proj",
@@ -35667,7 +35747,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::twistChart": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 598,
+      "line": 664,
       "name": "twistChart",
       "kind": "def",
       "signature": "def twistChart (h : G) (U : Set \u211d) (hU : IsOpen U) : (trivBundle (G",
@@ -35675,7 +35755,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::bs": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 616,
+      "line": 682,
       "name": "bs",
       "kind": "def",
       "signature": "def bs : Bool \u2192 Set \u211d | false => Set.Iio 1 | true => Set.Ioi 0",
@@ -35683,7 +35763,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::bs_open": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 620,
+      "line": 686,
       "name": "bs_open",
       "kind": "theorem",
       "signature": "theorem bs_open : \u2200 b, IsOpen (bs b) | false => isOpen_Iio | true => isOpen_Ioi /",
@@ -35691,7 +35771,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::charts": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 625,
+      "line": 691,
       "name": "charts",
       "kind": "def",
       "signature": "def charts (h : G) : \u2200 b, (trivBundle (G := G)).LocalTrivialization (bs b) | false => twistChart 1 (bs false) (bs_open false) | true => twistChart h (bs true) (bs_open true) /",
@@ -35699,7 +35779,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::twoPatch": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 630,
+      "line": 696,
       "name": "twoPatch",
       "kind": "def",
       "signature": "def twoPatch (h : G) : LocallyTrivialPrincipalBundle G (\u211d \u00d7 G) \u211d Bool where toPrincipalBundle",
@@ -35707,7 +35787,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::patches_differ": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 642,
+      "line": 708,
       "name": "patches_differ",
       "kind": "theorem",
       "signature": "theorem patches_differ (h : G) : (twoPatch h).baseSet false \u2260 (twoPatch h).baseSet true",
@@ -35715,7 +35795,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::half_mem_overlap": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 653,
+      "line": 719,
       "name": "half_mem_overlap",
       "kind": "theorem",
       "signature": "theorem half_mem_overlap (h : G) : (1 / 2 : \u211d) \u2208 (twoPatch h).baseSet false \u2229 (twoPatch h).baseSet true",
@@ -35723,7 +35803,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::transition_twoPatch": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 660,
+      "line": 726,
       "name": "transition_twoPatch",
       "kind": "theorem",
       "signature": "theorem transition_twoPatch (h : G) (x : \u211d) : (twoPatch h).transition false true x = h\u207b\u00b9",
@@ -35731,7 +35811,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::Gc": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 668,
+      "line": 734,
       "name": "Gc",
       "kind": "abbrev",
       "signature": "abbrev Gc := Multiplicative \u211d /",
@@ -35739,7 +35819,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::hc": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 671,
+      "line": 737,
       "name": "hc",
       "kind": "def",
       "signature": "def hc : Gc := Multiplicative.ofAdd (1 : \u211d) theorem hc_ne_one : hc \u2260 1",
@@ -35747,7 +35827,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::hc_ne_one": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 673,
+      "line": 739,
       "name": "hc_ne_one",
       "kind": "theorem",
       "signature": "theorem hc_ne_one : hc \u2260 1 := by intro hcon have h1 : (1 : \u211d) = 0",
@@ -35755,7 +35835,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::transition_nontrivial": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 679,
+      "line": 745,
       "name": "transition_nontrivial",
       "kind": "theorem",
       "signature": "theorem transition_nontrivial : (twoPatch hc).transition false true (1 / 2 : \u211d) \u2260 1",
@@ -35763,7 +35843,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::chartPoint_twoPatch_ne": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 687,
+      "line": 753,
       "name": "chartPoint_twoPatch_ne",
       "kind": "theorem",
       "signature": "theorem chartPoint_twoPatch_ne (c : Gc) : chartPoint ((twoPatch hc).triv false) c (1 / 2 : \u211d) \u2260 chartPoint ((twoPatch hc).triv true) c (1 / 2 : \u211d)",
@@ -35771,7 +35851,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::chartPoint_twoPatch_transport": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 697,
+      "line": 763,
       "name": "chartPoint_twoPatch_transport",
       "kind": "theorem",
       "signature": "theorem chartPoint_twoPatch_transport (c : Gc) : chartPoint ((twoPatch hc).triv false) c (1 / 2 : \u211d) = chartPoint ((twoPatch hc).triv true) (c * hc\u207b\u00b9) (1 / 2 : \u211d)",
@@ -35779,7 +35859,7 @@
     },
     "PhysProof/Geometry/FiberBundle/CrossChartLift.lean::subdivision_crosses_seam": {
       "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
-      "line": 711,
+      "line": 777,
       "name": "subdivision_crosses_seam",
       "kind": "theorem",
       "signature": "theorem subdivision_crosses_seam : \u2200 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 Bool) (N : \u2115), t 0 = 0 \u2192 (\u2200 m \u2265 N, t m = 1) \u2192 Monotone t \u2192 (\u2200 n, \u2200 s \u2208 Set.Icc (t n) (t (n + 1)), (id s : \u211d) \u2208 (twoPatch hc).baseSet (idx n)) \u2192 idx 0 = false \u2227 idx N = true",
@@ -37403,7 +37483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::horizontalVelocitySlice": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 152,
+      "line": 164,
       "name": "horizontalVelocitySlice",
       "kind": "def",
       "signature": "def horizontalVelocitySlice {\u03b9 : Type*} (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (i : \u03b9) (t : \u211d) (g : E) : Set E",
@@ -37411,7 +37491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::mem_horizontalVelocitySlice_iff": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 158,
+      "line": 170,
       "name": "mem_horizontalVelocitySlice_iff",
       "kind": "theorem",
       "signature": "theorem mem_horizontalVelocitySlice_iff {\u03b9 : Type*} (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (i : \u03b9) (t : \u211d) (g v : E) : v \u2208 horizontalVelocitySlice A i t g \u2194 v = -(A i t g)",
@@ -37419,7 +37499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::fibreCoordPath": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 173,
+      "line": 185,
       "name": "fibreCoordPath",
       "kind": "def",
       "signature": "def fibreCoordPath (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (i : \u03b9) (\u03c3 : \u211d \u2192 P) : \u211d \u2192 E",
@@ -37427,7 +37507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::HasHorizontalVelocityAt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 194,
+      "line": 206,
       "name": "HasHorizontalVelocityAt",
       "kind": "def",
       "signature": "def HasHorizontalVelocityAt (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (i : \u03b9) (\u03c3 : \u211d \u2192 P) (lo hi t : \u211d) : Prop",
@@ -37435,7 +37515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::horizontalVelocity_forall_iff_solOde": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 204,
+      "line": 216,
       "name": "horizontalVelocity_forall_iff_solOde",
       "kind": "theorem",
       "signature": "theorem horizontalVelocity_forall_iff_solOde (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (i : \u03b9) (\u03c3 : \u211d \u2192 P) (lo hi : \u211d) : (\u2200 t \u2208 Set.Icc lo hi, HasHorizontalVelocityAt LTB A i \u03c3 lo hi t) \u2194 SolOde A i lo hi (fun s => (LTB.triv i).coord (\u03c3 s))",
@@ -37443,7 +37523,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::velocity_mem_horizontalVelocitySlice": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 217,
+      "line": 229,
       "name": "velocity_mem_horizontalVelocitySlice",
       "kind": "theorem",
       "signature": "theorem velocity_mem_horizontalVelocitySlice (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (i : \u03b9) (\u03c3 : \u211d \u2192 P) {lo hi t : \u211d} (hlt : lo < hi) (ht : t \u2208 Set.Icc lo hi) (h : HasHorizontalVelocityAt LTB A i \u03c3 lo hi t) : \u2200 v : E, HasDerivWithinAt (fibreCoordPath LTB i \u03c3) v (Set.Icc lo hi) t \u2192 v \u2208 horizontalVelocitySlice A i t (fibreCoordPath LTB i \u03c3 t)",
@@ -37451,7 +37531,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::solOde_unique_on_window": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 255,
+      "line": 267,
       "name": "solOde_unique_on_window",
       "kind": "theorem",
       "signature": "theorem solOde_unique_on_window {\u03b9 : Type*} (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (i : \u03b9) (lo hi : \u211d) {c\u2081 c\u2082 : \u211d \u2192 Multiplicative E} (h\u2081 : SolOde A i lo hi c\u2081) (h\u2082 : SolOde A i lo hi c\u2082) (hstart : c\u2081 lo = c\u2082 lo) : \u2200 t \u2208 Set.Icc lo hi, c\u2081 t = c\u2082 t",
@@ -37459,7 +37539,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::coord_unique_on_window": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 303,
+      "line": 315,
       "name": "coord_unique_on_window",
       "kind": "theorem",
       "signature": "theorem coord_unique_on_window (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (i : \u03b9) (lo hi : \u211d) {\u03c3\u2081 \u03c3\u2082 : \u211d \u2192 P} (h\u2081 : \u2200 t \u2208 Set.Icc lo hi, HasHorizontalVelocityAt LTB A i \u03c3\u2081 lo hi t) (h\u2082 : \u2200 t \u2208 Set.Icc lo hi, HasHorizontalVelocityAt LTB A i \u03c3\u2082 lo hi t) (hstart : (LTB.triv i).coord (\u03c3\u2081 lo) = (LTB.triv i).coord (\u03c3\u2082 lo)) : \u2200 t \u2208 Set.Icc lo hi, (LTB.triv i).coord (\u03c3\u2081 t) = (LTB.triv i).coord (\u03c3\u2082 t)",
@@ -37467,7 +37547,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::derivative_horizontality_certifies_motion": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 338,
+      "line": 350,
       "name": "derivative_horizontality_certifies_motion",
       "kind": "theorem",
       "signature": "theorem derivative_horizontality_certifies_motion : \u2203 c : \u211d \u2192 Multiplicative \u211d, SolOde (fun (_ : Unit) (_ : \u211d) => (1 : \u211d \u2192L[\u211d] \u211d)) () 0 1 c \u2227 c 0 \u2260 c 1",
@@ -37475,7 +37555,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::HorizontalLiftDerivExistenceProperty": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 383,
+      "line": 396,
       "name": "HorizontalLiftDerivExistenceProperty",
       "kind": "def",
       "signature": "def HorizontalLiftDerivExistenceProperty (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (\u03b3 : \u211d \u2192 M) (p\u2080 : P) : Prop",
@@ -37483,7 +37563,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::HorizontalLiftDerivUniquenessProperty": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 407,
+      "line": 420,
       "name": "HorizontalLiftDerivUniquenessProperty",
       "kind": "def",
       "signature": "def HorizontalLiftDerivUniquenessProperty (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (\u03b3 : \u211d \u2192 M) : Prop",
@@ -37491,7 +37571,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::horizontalLift_deriv_existence": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 430,
+      "line": 446,
       "name": "horizontalLift_deriv_existence",
       "kind": "theorem",
       "signature": "theorem horizontalLift_deriv_existence [CompleteSpace E] (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (hcont : \u2200 (i : \u03b9) (x : E), Continuous (fun t => -(A i t x))) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) : HorizontalLiftDerivExistenceProperty LTB A \u03b3 p\u2080",
@@ -37499,7 +37579,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::horizontalLift_deriv_uniqueness": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 454,
+      "line": 485,
       "name": "horizontalLift_deriv_uniqueness",
       "kind": "theorem",
       "signature": "theorem horizontalLift_deriv_uniqueness (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (\u03b3 : \u211d \u2192 M) : HorizontalLiftDerivUniquenessProperty LTB A \u03b3",
@@ -41715,7 +41795,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 260,
+      "line": 265,
       "name": "CPTOperator",
       "kind": "structure",
       "signature": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
@@ -41723,7 +41803,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 275,
+      "line": 280,
       "name": "CPTOperator.preserves_norm",
       "kind": "theorem",
       "signature": "theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016",
@@ -41731,7 +41811,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.involutive_toFun": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 288,
+      "line": 293,
       "name": "CPTOperator.involutive_toFun",
       "kind": "theorem",
       "signature": "theorem CPTOperator.involutive_toFun {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Involutive \u0398.toFun",
@@ -41739,7 +41819,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.bijective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 294,
+      "line": 299,
       "name": "CPTOperator.bijective",
       "kind": "theorem",
       "signature": "theorem CPTOperator.bijective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Bijective \u0398.toFun",
@@ -41747,7 +41827,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.injective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 300,
+      "line": 305,
       "name": "CPTOperator.injective",
       "kind": "theorem",
       "signature": "theorem CPTOperator.injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Injective \u0398.toFun",
@@ -41755,7 +41835,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.surjective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 306,
+      "line": 311,
       "name": "CPTOperator.surjective",
       "kind": "theorem",
       "signature": "theorem CPTOperator.surjective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Surjective \u0398.toFun",
@@ -41763,7 +41843,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 359,
+      "line": 364,
       "name": "cpt_theorem",
       "kind": "theorem",
       "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form (session 209): axiomatize Jost's construction as an explicit CPT operator \u0398 satisfying the three properties. The substantive ~months-of-work analytic continuation (Bargmann-Hall-Wightman",
@@ -41771,7 +41851,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 510,
+      "line": 515,
       "name": "WightmanForwardTubeProperty",
       "kind": "def",
       "signature": "def WightmanForwardTubeProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -41779,7 +41859,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 616,
+      "line": 621,
       "name": "BargmannHallWightmanProperty",
       "kind": "def",
       "signature": "def BargmannHallWightmanProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -41787,7 +41867,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::JostPointReflectionProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 686,
+      "line": 691,
       "name": "JostPointReflectionProperty",
       "kind": "def",
       "signature": "def JostPointReflectionProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -41795,7 +41875,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.tubeBasePoint": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 777,
+      "line": 782,
       "name": "WightmanForwardTubeProperty.tubeBasePoint",
       "kind": "def",
       "signature": "noncomputable def WightmanForwardTubeProperty.tubeBasePoint {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : Fin 4 \u2192 \u2102",
@@ -41803,7 +41883,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.tubeBasePoint_im_time_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 787,
+      "line": 792,
       "name": "WightmanForwardTubeProperty.tubeBasePoint_im_time_pos",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.tubeBasePoint_im_time_pos {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : 0 < (h.tubeBasePoint 0).im",
@@ -41811,7 +41891,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 797,
+      "line": 802,
       "name": "WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : lorentzInner (fun \u03bc => (h.tubeBasePoint \u03bc).im) (fun \u03bc => (h.tubeBasePoint \u03bc).im) < 0",
@@ -41819,7 +41899,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 811,
+      "line": 816,
       "name": "WightmanForwardTubeProperty.extension",
       "kind": "def",
       "signature": "noncomputable def WightmanForwardTubeProperty.extension {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : (Fin 4 \u2192 \u2102) \u2192 \u2102",
@@ -41827,7 +41907,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension_analytic_on_tube": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 822,
+      "line": 827,
       "name": "WightmanForwardTubeProperty.extension_analytic_on_tube",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_analytic_on_tube {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : AnalyticOn \u2102 h.extension { \u03b6 : Fin 4 \u2192 \u2102 | 0 < (\u03b6 0).im \u2227 lorentzInner (fun \u03bc => (\u03b6 \u03bc).im) (fun \u03bc => (\u03b6 \u03bc).im) < 0 }",
@@ -41835,7 +41915,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension_origin_value": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 836,
+      "line": 841,
       "name": "WightmanForwardTubeProperty.extension_origin_value",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_origin_value {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : h.extension (fun _ => 0) = (\u2016qft.vacuum\u2016 : \u2102) ^ 2",
@@ -41843,7 +41923,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanForwardTubeProperty.extension_origin_eq_one": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 847,
+      "line": 852,
       "name": "WightmanForwardTubeProperty.extension_origin_eq_one",
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_origin_eq_one {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : h.extension (fun _ => 0) = (1 : \u2102)",
@@ -41851,7 +41931,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::bargmann_hall_wightman_extension_axiom": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 924,
+      "line": 929,
       "name": "bargmann_hall_wightman_extension_axiom",
       "kind": "theorem",
       "signature": "theorem bargmann_hall_wightman_extension_axiom {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (_hForwardTube : WightmanForwardTubeProperty qft) : BargmannHallWightmanProperty qft",
@@ -41859,7 +41939,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.forwardTube": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 953,
+      "line": 958,
       "name": "BargmannHallWightmanProperty.forwardTube",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.forwardTube {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : WightmanForwardTubeProperty qft",
@@ -41867,7 +41947,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 965,
+      "line": 970,
       "name": "BargmannHallWightmanProperty.extensionElement",
       "kind": "def",
       "signature": "noncomputable def BargmannHallWightmanProperty.extensionElement {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : LorentzGroupC",
@@ -41875,7 +41955,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement_eq_negOne": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 977,
+      "line": 982,
       "name": "BargmannHallWightmanProperty.extensionElement_eq_negOne",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_eq_negOne {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement = LorentzGroupC.negOne",
@@ -41883,7 +41963,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement_val": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 991,
+      "line": 996,
       "name": "BargmannHallWightmanProperty.extensionElement_val",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_val {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement.val = (-1 : Matrix (Fin 4) (Fin 4) \u2102)",
@@ -41891,7 +41971,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.extensionElement_ne_one": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1006,
+      "line": 1011,
       "name": "BargmannHallWightmanProperty.extensionElement_ne_one",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_ne_one {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement.val \u2260 (1 : Matrix (Fin 4) (Fin 4) \u2102)",
@@ -41899,7 +41979,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::jost_point_total_reflection_axiom": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1097,
+      "line": 1102,
       "name": "jost_point_total_reflection_axiom",
       "kind": "theorem",
       "signature": "theorem jost_point_total_reflection_axiom {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (_hExtendedTube : BargmannHallWightmanProperty qft) : JostPointReflectionProperty qft",
@@ -41907,7 +41987,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1166,
+      "line": 1171,
       "name": "WightmanReconstructionAntiunitaryProperty",
       "kind": "def",
       "signature": "def WightmanReconstructionAntiunitaryProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
@@ -41915,7 +41995,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1261,
+      "line": 1266,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator",
       "kind": "def",
       "signature": "noncomputable def WightmanReconstructionAntiunitaryProperty.cptOperator {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : CPTOperator H",
@@ -41923,7 +42003,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1270,
+      "line": 1275,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : h.cptOperator.toFun qft.vacuum = qft.vacuum",
@@ -41931,7 +42011,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_domain": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1279,
+      "line": 1284,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_domain",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_domain {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : \u2200 (v : H), v \u2208 qft.commonDomain \u2192 h.cptOperator.toFun v \u2208 qft.commonDomain",
@@ -41939,7 +42019,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1289,
+      "line": 1294,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 h.cptOperator.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (h.cptOperator.toFun v)",
@@ -41947,7 +42027,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1303,
+      "line": 1308,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) : \u2016h.cptOperator.toFun x\u2016 = \u2016x\u2016",
@@ -41955,7 +42035,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_bijective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1313,
+      "line": 1318,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_bijective",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_bijective {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : Function.Bijective h.cptOperator.toFun",
@@ -41963,7 +42043,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1323,
+      "line": 1328,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) : h.cptOperator.toFun (h.cptOperator.toFun x) = x",
@@ -41971,7 +42051,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1339,
+      "line": 1344,
       "name": "WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap",
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x y : H) : @inner \u2102 H _ (h.cptOperator.toFun x) y = @inner \u2102 H _ (h.cptOperator.toFun y) x",
@@ -41979,7 +42059,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.feeds_jost_point": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1365,
+      "line": 1370,
       "name": "BargmannHallWightmanProperty.feeds_jost_point",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.feeds_jost_point {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (hForwardTube : WightmanForwardTubeProperty qft) : JostPointReflectionProperty qft",
@@ -41987,7 +42067,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::BargmannHallWightmanProperty.feeds_wightman_reconstruction": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1385,
+      "line": 1390,
       "name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (hForwardTube : WightmanForwardTubeProperty qft) : WightmanReconstructionAntiunitaryProperty qft",
@@ -41995,7 +42075,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::jost_cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1481,
+      "line": 1486,
       "name": "jost_cpt_theorem",
       "kind": "theorem",
       "signature": "theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
@@ -42003,7 +42083,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_theorem_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1571,
+      "line": 1576,
       "name": "cpt_theorem_unconditional",
       "kind": "theorem",
       "signature": "theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
@@ -42011,7 +42091,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1653,
+      "line": 1658,
       "name": "cpt_implies_equal_masses",
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form: takes the CPT operator + intertwining directly. -/ (\u0398 : CPTOperator H) (h_intertwine : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) : \u2203 (\u0398 : CPTOperator H), /- \u0398 i",
@@ -42019,7 +42099,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_implies_equal_masses_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1690,
+      "line": 1695,
       "name": "cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)",
@@ -42027,7 +42107,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_translation_inner_product": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1728,
+      "line": 1733,
       "name": "cpt_translation_inner_product",
       "kind": "theorem",
       "signature": "theorem cpt_translation_inner_product {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v w : H) (hv : v \u2208 qft.commonDomain) (hw : w \u2208 qft.commonDomain) : @inner ",
@@ -42035,7 +42115,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_mass_expectation_invariant": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1759,
+      "line": 1764,
       "name": "cpt_mass_expectation_invariant",
       "kind": "theorem",
       "signature": "theorem cpt_mass_expectation_invariant {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v : H) (hv : v \u2208 qft.commonDomain) : @inner \u2102 H _ (\u0398.toFun v) (qft.poinca",
@@ -42043,7 +42123,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1804,
+      "line": 1809,
       "name": "cplear_mass_test_bound",
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
@@ -42051,23 +42131,15 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1807,
+      "line": 1812,
       "name": "cplear_mass_test_bound_pos",
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
       "hash": "f8d42d2f5a38df11"
     },
-    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap": {
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1870,
-      "name": "cpt_preserves_mass_gap",
-      "kind": "theorem",
-      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the pending spectral-commutation proof -/ (_h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a",
-      "hash": "df64778b5fab0002"
-    },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_pvm_commutes": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1958,
+      "line": 1853,
       "name": "cpt_preserves_mass_gap_of_pvm_commutes",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- Stone-bridge output: \u0398 commutes with every spectral projection E(S) of the Hamiltonian P\u2080 on the common domain. s797: quantified over measurable S \u2014 the Borel-grade PVM's sets. -/ (hcomm : \u2200 (S : Set \u211d) (hS : Measur",
@@ -42075,7 +42147,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.toAntiunitaryInvolution": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 2002,
+      "line": 1897,
       "name": "CPTOperator.toAntiunitaryInvolution",
       "kind": "def",
       "signature": "def CPTOperator.toAntiunitaryInvolution {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : AntiunitaryInvolution H where toFun",
@@ -42083,11 +42155,299 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_conjPVM_fixed": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 2028,
+      "line": 1925,
       "name": "cpt_preserves_mass_gap_of_conjPVM_fixed",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- the Hamiltonian's PVM is fixed by antiunitary conjugation. s797: per measurable S \u2014 the Borel-grade PVM's sets. -/ (hfix : \u2200 (S : Set \u211d) (hS : MeasurableSet S), \u0398.toAntiunitaryInvolution.conjProj (qft.spectralMeasu",
       "hash": "f4f00296d94ba4ac"
+    },
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 2013,
+      "name": "cpt_preserves_mass_gap",
+      "kind": "theorem",
+      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the spectral-commutation argument -/ (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v",
+      "hash": "4a84745dca6f2a73"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::HasCausalOrder.instSubtype": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 127,
+      "name": "HasCausalOrder.instSubtype",
+      "kind": "instance",
+      "signature": "instance HasCausalOrder.instSubtype {\u03b1 : Type*} [HasCausalOrder \u03b1] (p : \u03b1 \u2192 Prop) : HasCausalOrder (Subtype p) where causallyPrecedes x y",
+      "hash": "ad6e20650f682a58"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::causallyPrecedes_subtype_iff": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 135,
+      "name": "causallyPrecedes_subtype_iff",
+      "kind": "theorem",
+      "signature": "@[simp] theorem causallyPrecedes_subtype_iff {\u03b1 : Type*} [HasCausalOrder \u03b1] {p : \u03b1 \u2192 Prop} (x y : Subtype p) : causallyPrecedes x y \u2194 causallyPrecedes x.val y.val",
+      "hash": "8b77c50015910b56"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::IsCausalSymmetry": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 152,
+      "name": "IsCausalSymmetry",
+      "kind": "structure",
+      "signature": "structure IsCausalSymmetry (g : MinkowskiSpace \u2192 MinkowskiSpace) : Prop where /",
+      "hash": "002f1453feadc8a0"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::IsCausalSymmetry.injective": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 162,
+      "name": "IsCausalSymmetry.injective",
+      "kind": "theorem",
+      "signature": "theorem IsCausalSymmetry.injective {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) : Function.Injective g",
+      "hash": "a28f6a66b43635ca"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::IsCausalSymmetry.reflect": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 170,
+      "name": "IsCausalSymmetry.reflect",
+      "kind": "theorem",
+      "signature": "theorem IsCausalSymmetry.reflect {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) {x y : MinkowskiSpace} (h : MinkowskiPrecedes (g x) (g y)) : MinkowskiPrecedes x y",
+      "hash": "5f01247c39ffbcec"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::isCausalSymmetry_id": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 178,
+      "name": "isCausalSymmetry_id",
+      "kind": "theorem",
+      "signature": "theorem isCausalSymmetry_id : IsCausalSymmetry (id : MinkowskiSpace \u2192 MinkowskiSpace) := \u27e8fun _ _ h => h, \u27e8id, fun _ _ h => h, fun _ => rfl, fun _ => rfl\u27e9\u27e9 /",
+      "hash": "f6821a334f2b2fb3"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::IsLorentzMap.isCausalSymmetry": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 184,
+      "name": "IsLorentzMap.isCausalSymmetry",
+      "kind": "theorem",
+      "signature": "theorem IsLorentzMap.isCausalSymmetry {L L' : MinkowskiSpace \u2192 MinkowskiSpace} (hL : IsLorentzMap L) (hO : IsOrthochronous L) (hL' : IsLorentzMap L') (hO' : IsOrthochronous L') (hli : Function.LeftInverse L' L) (hri : Function.RightInverse L' L) : IsCausalSymmetry L",
+      "hash": "a4dfb9922d3ab379"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::isCausalSymmetry_translation": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 194,
+      "name": "isCausalSymmetry_translation",
+      "kind": "theorem",
+      "signature": "theorem isCausalSymmetry_translation (a : MinkowskiSpace) : IsCausalSymmetry (fun x => x + a)",
+      "hash": "24e61df9f980cbb7"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::SpacelikeSeparated.image": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 206,
+      "name": "SpacelikeSeparated.image",
+      "kind": "theorem",
+      "signature": "theorem SpacelikeSeparated.image {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) {x y : MinkowskiSpace} (h : SpacelikeSeparated x y) : SpacelikeSeparated (g x) (g y)",
+      "hash": "a51de7da1c86ba8a"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::SpacelikeSeparatedRegions.image": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 213,
+      "name": "SpacelikeSeparatedRegions.image",
+      "kind": "theorem",
+      "signature": "theorem SpacelikeSeparatedRegions.image {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) {O\u2081 O\u2082 : Set MinkowskiSpace} (h : SpacelikeSeparatedRegions O\u2081 O\u2082) : SpacelikeSeparatedRegions (g '' O\u2081) (g '' O\u2082)",
+      "hash": "01352c27c1baa1c7"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::spacelikeSeparatedRegions_nonvacuous": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 223,
+      "name": "spacelikeSeparatedRegions_nonvacuous",
+      "kind": "theorem",
+      "signature": "theorem spacelikeSeparatedRegions_nonvacuous : \u2203 O\u2081 O\u2082 : Set MinkowskiSpace, O\u2081.Nonempty \u2227 O\u2082.Nonempty \u2227 SpacelikeSeparatedRegions O\u2081 O\u2082",
+      "hash": "e520a85d8a9cff6f"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::CausalOrderOn": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 246,
+      "name": "CausalOrderOn",
+      "kind": "class",
+      "signature": "class CausalOrderOn (M : GlobHypSpacetime) where /",
+      "hash": "c93978e651b76d76"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::CausalOrderOn.toHasCausalOrder": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 253,
+      "name": "CausalOrderOn.toHasCausalOrder",
+      "kind": "instance",
+      "signature": "instance CausalOrderOn.toHasCausalOrder (M : GlobHypSpacetime) [c : CausalOrderOn M] : HasCausalOrder M.carrier",
+      "hash": "b2490f2ec70ce583"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::einsteinCausalityOn": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 262,
+      "name": "einsteinCausalityOn",
+      "kind": "def",
+      "signature": "def einsteinCausalityOn (M : GlobHypSpacetime) [CausalOrderOn M] {A : Type*} (alg : Set M.carrier \u2192 A) (commutes : A \u2192 A \u2192 Prop) : Prop",
+      "hash": "37cb8edc114c1fb8"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiGlobHyp": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 272,
+      "name": "minkowskiGlobHyp",
+      "kind": "def",
+      "signature": "@[reducible] def minkowskiGlobHyp : GlobHypSpacetime where carrier",
+      "hash": "a9b29e81ce490076"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiGlobHyp_causal_order_is_minkowskiPrecedes": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 283,
+      "name": "minkowskiGlobHyp_causal_order_is_minkowskiPrecedes",
+      "kind": "theorem",
+      "signature": "theorem minkowskiGlobHyp_causal_order_is_minkowskiPrecedes : (causallyPrecedes (\u03b1",
+      "hash": "eb82427125646148"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiGlobHyp_causallyPrecedes_iff": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 288,
+      "name": "minkowskiGlobHyp_causallyPrecedes_iff",
+      "kind": "theorem",
+      "signature": "theorem minkowskiGlobHyp_causallyPrecedes_iff (x y : minkowskiGlobHyp.carrier) : causallyPrecedes x y \u2194 MinkowskiPrecedes x y",
+      "hash": "419220c438294da1"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiRegion": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 299,
+      "name": "minkowskiRegion",
+      "kind": "def",
+      "signature": "@[reducible] def minkowskiRegion (O : Set MinkowskiSpace) : GlobHypSpacetime where carrier",
+      "hash": "3c67af4ddaaaee6d"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiRegionEmbed": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 308,
+      "name": "minkowskiRegionEmbed",
+      "kind": "def",
+      "signature": "def minkowskiRegionEmbed (O : Set MinkowskiSpace) : LocMorphism (minkowskiRegion O) minkowskiGlobHyp where map",
+      "hash": "0894cccaae360279"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiRegionIncl": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 314,
+      "name": "minkowskiRegionIncl",
+      "kind": "def",
+      "signature": "def minkowskiRegionIncl {O\u2081 O\u2082 : Set MinkowskiSpace} (h : O\u2081 \u2286 O\u2082) : LocMorphism (minkowskiRegion O\u2081) (minkowskiRegion O\u2082) where map",
+      "hash": "3b44a7d03156406e"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiRegionIncl_refl": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 320,
+      "name": "minkowskiRegionIncl_refl",
+      "kind": "theorem",
+      "signature": "theorem minkowskiRegionIncl_refl (O : Set MinkowskiSpace) : minkowskiRegionIncl (Set.Subset.refl O) = LocMorphism.id (minkowskiRegion O)",
+      "hash": "99f35c098be59266"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiRegionIncl_trans": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 325,
+      "name": "minkowskiRegionIncl_trans",
+      "kind": "theorem",
+      "signature": "theorem minkowskiRegionIncl_trans {O\u2081 O\u2082 O\u2083 : Set MinkowskiSpace} (h\u2081 : O\u2081 \u2286 O\u2082) (h\u2082 : O\u2082 \u2286 O\u2083) : minkowskiRegionIncl (h\u2081.trans h\u2082) = LocMorphism.comp (minkowskiRegionIncl h\u2082) (minkowskiRegionIncl h\u2081)",
+      "hash": "4746541ca4c52277"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::minkowskiRegionEmbed_incl": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 332,
+      "name": "minkowskiRegionEmbed_incl",
+      "kind": "theorem",
+      "signature": "theorem minkowskiRegionEmbed_incl {O\u2081 O\u2082 : Set MinkowskiSpace} (h : O\u2081 \u2286 O\u2082) : LocMorphism.comp (minkowskiRegionEmbed O\u2082) (minkowskiRegionIncl h) = minkowskiRegionEmbed O\u2081",
+      "hash": "c1a308f319e73029"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonicalNet": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 346,
+      "name": "canonicalNet",
+      "kind": "def",
+      "signature": "def canonicalNet (A : LocCovQFTTheory) (O : Set MinkowskiSpace) : Type _ := A.algebra (minkowskiRegion O) /",
+      "hash": "5bb2e715a82ffd36"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonicalIncl": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 350,
+      "name": "canonicalIncl",
+      "kind": "def",
+      "signature": "def canonicalIncl (A : LocCovQFTTheory) {O\u2081 O\u2082 : Set MinkowskiSpace} (h : O\u2081 \u2286 O\u2082) : canonicalNet A O\u2081 \u2192 canonicalNet A O\u2082",
+      "hash": "c6a6574c82dcde1e"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonicalEmbed": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 356,
+      "name": "canonicalEmbed",
+      "kind": "def",
+      "signature": "def canonicalEmbed (A : LocCovQFTTheory) (O : Set MinkowskiSpace) : canonicalNet A O \u2192 A.algebra minkowskiGlobHyp",
+      "hash": "a68c45913b1fc238"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonicalIncl_refl": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 363,
+      "name": "canonicalIncl_refl",
+      "kind": "theorem",
+      "signature": "theorem canonicalIncl_refl (A : LocCovQFTTheory) (O : Set MinkowskiSpace) (x : canonicalNet A O) : canonicalIncl A (Set.Subset.refl O) x = x",
+      "hash": "505e63d0d6c9aecf"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonicalIncl_trans": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 370,
+      "name": "canonicalIncl_trans",
+      "kind": "theorem",
+      "signature": "theorem canonicalIncl_trans (A : LocCovQFTTheory) {O\u2081 O\u2082 O\u2083 : Set MinkowskiSpace} (h\u2081 : O\u2081 \u2286 O\u2082) (h\u2082 : O\u2082 \u2286 O\u2083) (x : canonicalNet A O\u2081) : canonicalIncl A (h\u2081.trans h\u2082) x = canonicalIncl A h\u2082 (canonicalIncl A h\u2081 x)",
+      "hash": "1336d5a4d6a057de"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonicalEmbed_incl": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 380,
+      "name": "canonicalEmbed_incl",
+      "kind": "theorem",
+      "signature": "theorem canonicalEmbed_incl (A : LocCovQFTTheory) {O\u2081 O\u2082 : Set MinkowskiSpace} (h : O\u2081 \u2286 O\u2082) (x : canonicalNet A O\u2081) : canonicalEmbed A O\u2082 (canonicalIncl A h x) = canonicalEmbed A O\u2081 x",
+      "hash": "d011272d736400cb"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::spacelikeSeparatedRegions_locMorphism_separated": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 397,
+      "name": "spacelikeSeparatedRegions_locMorphism_separated",
+      "kind": "theorem",
+      "signature": "theorem spacelikeSeparatedRegions_locMorphism_separated {O\u2081 O\u2082 : Set MinkowskiSpace} (h : SpacelikeSeparatedRegions O\u2081 O\u2082) : SpacelikeSeparated (minkowskiRegion O\u2081) (minkowskiRegion O\u2082) minkowskiGlobHyp (minkowskiRegionEmbed O\u2081) (minkowskiRegionEmbed O\u2082)",
+      "hash": "2f73f72609d275c7"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::causalSymmetryMorphism": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 411,
+      "name": "causalSymmetryMorphism",
+      "kind": "def",
+      "signature": "def causalSymmetryMorphism {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) : LocMorphism minkowskiGlobHyp minkowskiGlobHyp where map",
+      "hash": "1e40586dbb57da28"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::causalSymmetryOnRegion": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 417,
+      "name": "causalSymmetryOnRegion",
+      "kind": "def",
+      "signature": "def causalSymmetryOnRegion {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) (O : Set MinkowskiSpace) : LocMorphism (minkowskiRegion O) (minkowskiRegion (g '' O)) where map",
+      "hash": "87079b3fef37b97d"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::causalSymmetry_embed_comm": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 425,
+      "name": "causalSymmetry_embed_comm",
+      "kind": "theorem",
+      "signature": "theorem causalSymmetry_embed_comm {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) (O : Set MinkowskiSpace) : LocMorphism.comp (minkowskiRegionEmbed (g '' O)) (causalSymmetryOnRegion hg O) = LocMorphism.comp (causalSymmetryMorphism hg) (minkowskiRegionEmbed O)",
+      "hash": "6246c347213f3c84"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::canonical_covariance": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 437,
+      "name": "canonical_covariance",
+      "kind": "theorem",
+      "signature": "theorem canonical_covariance (A : LocCovQFTTheory) {g : MinkowskiSpace \u2192 MinkowskiSpace} (hg : IsCausalSymmetry g) (O : Set MinkowskiSpace) (x : canonicalNet A O) : canonicalEmbed A (g '' O) (A.push (causalSymmetryOnRegion hg O) x) = A.push (causalSymmetryMorphism hg) (canonicalEmbed A O x)",
+      "hash": "c88148cda1ae917f"
+    },
+    "PhysProof/Physics/QFT/Axioms/CausalMixin.lean::haagKastler_is_lcqft_on_minkowski_causal": {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "line": 470,
+      "name": "haagKastler_is_lcqft_on_minkowski_causal",
+      "kind": "theorem",
+      "signature": "theorem haagKastler_is_lcqft_on_minkowski_causal (A : LocCovQFTTheory) :",
+      "hash": "b3ed3b665becf0d4"
     },
     "PhysProof/Physics/QFT/Axioms/CausalStructure.lean::HasCausalOrder": {
       "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
@@ -42563,7 +42923,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::haagKastler_is_lcqft_on_minkowski_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 447,
+      "line": 460,
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "kind": "theorem",
       "signature": "theorem haagKastler_is_lcqft_on_minkowski_unconditional (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :",
@@ -42571,7 +42931,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::relative_cauchy_evolution": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 497,
+      "line": 516,
       "name": "relative_cauchy_evolution",
       "kind": "theorem",
       "signature": "theorem relative_cauchy_evolution (A : LocCovQFTTheory) (M : GlobHypSpacetime) :",
@@ -42579,7 +42939,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::relative_cauchy_evolution_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 521,
+      "line": 540,
       "name": "relative_cauchy_evolution_unconditional",
       "kind": "theorem",
       "signature": "theorem relative_cauchy_evolution_unconditional (A : LocCovQFTTheory) (M N : GlobHypSpacetime) (f : LocMorphism M N) (hf : IsCauchyMorphism M N f) :",
@@ -42587,7 +42947,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::minkowski_recovers_poincare": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 550,
+      "line": 569,
       "name": "minkowski_recovers_poincare",
       "kind": "theorem",
       "signature": "theorem minkowski_recovers_poincare (A : LocCovQFTTheory) (M : GlobHypSpacetime) (f : LocMorphism M M) :",
@@ -42595,7 +42955,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::minkowski_recovers_poincare_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 575,
+      "line": 594,
       "name": "minkowski_recovers_poincare_unconditional",
       "kind": "theorem",
       "signature": "theorem minkowski_recovers_poincare_unconditional (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :",
@@ -43697,9 +44057,17 @@
       "signature": "theorem OS_massGap_implies_Wightman_massGap (_os : OSTheory) (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) (_hos : _os.hasMassGap \u0394) /- Conditional form (session 209): axiomatize the mass-gap transfer output \u2014 the reconstructed Wightman theory with the same spectral gap. The substantive Glimm-Jaffe Ch. 7 argument (decay rate \u2192 spectral gap via Perron-Frobenius for Euclidean time evolution) is deferred. -/ (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace \u2102 H_space] [hcs : CompleteSpace H_sp",
       "hash": "df7fa77eeba44565"
     },
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionTwoPointTie": {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1682,
+      "name": "OSReconstructionTwoPointTie",
+      "kind": "def",
+      "signature": "def OSReconstructionTwoPointTie {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (os : OSTheory) (qft : WightmanTheory FI H) : Prop",
+      "hash": "01fd3aa1110346af"
+    },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1661,
+      "line": 1757,
       "name": "OSReconstructionWithMassGapProperty",
       "kind": "def",
       "signature": "def OSReconstructionWithMassGapProperty (FI : Type) [Fintype FI] [DecidableEq FI] [Nonempty FI] (os : OSTheory) (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) (_hos : os.hasMassGap \u0394) : Prop",
@@ -43707,7 +44075,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.hilbertSpace": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1754,
+      "line": 1866,
       "name": "OSReconstructionWithMassGapProperty.hilbertSpace",
       "kind": "def",
       "signature": "noncomputable def OSReconstructionWithMassGapProperty.hilbertSpace {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : Type",
@@ -43715,7 +44083,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.hilbertSpace_normedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1762,
+      "line": 1874,
       "name": "OSReconstructionWithMassGapProperty.hilbertSpace_normedAddCommGroup",
       "kind": "instance",
       "signature": "noncomputable instance OSReconstructionWithMassGapProperty.hilbertSpace_normedAddCommGroup {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : NormedAddCommGroup h.hilbertSpace",
@@ -43723,7 +44091,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.hilbertSpace_innerProductSpace": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1771,
+      "line": 1883,
       "name": "OSReconstructionWithMassGapProperty.hilbertSpace_innerProductSpace",
       "kind": "instance",
       "signature": "noncomputable instance OSReconstructionWithMassGapProperty.hilbertSpace_innerProductSpace {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : InnerProductSpace \u2102 h.hilbertSpace",
@@ -43731,7 +44099,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.hilbertSpace_completeSpace": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1781,
+      "line": 1893,
       "name": "OSReconstructionWithMassGapProperty.hilbertSpace_completeSpace",
       "kind": "instance",
       "signature": "noncomputable instance OSReconstructionWithMassGapProperty.hilbertSpace_completeSpace {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : CompleteSpace h.hilbertSpace",
@@ -43739,7 +44107,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.qft": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1790,
+      "line": 1902,
       "name": "OSReconstructionWithMassGapProperty.qft",
       "kind": "def",
       "signature": "noncomputable def OSReconstructionWithMassGapProperty.qft {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : WightmanTheory FI h.hilbertSpace",
@@ -43747,15 +44115,23 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.qft_isNontrivial": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1799,
+      "line": 1911,
       "name": "OSReconstructionWithMassGapProperty.qft_isNontrivial",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.qft_isNontrivial {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : h.qft.isNontrivial",
       "hash": "1005afc4ef5dc414"
     },
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.qft_osTwoPointTie": {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1922,
+      "name": "OSReconstructionWithMassGapProperty.qft_osTwoPointTie",
+      "kind": "theorem",
+      "signature": "theorem OSReconstructionWithMassGapProperty.qft_osTwoPointTie {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : OSReconstructionTwoPointTie os h.qft",
+      "hash": "d14e9c1175aac886"
+    },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.qft_hasMassGap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1812,
+      "line": 1935,
       "name": "OSReconstructionWithMassGapProperty.qft_hasMassGap",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.qft_hasMassGap {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : h.qft.hasMassGap \u0394",
@@ -43763,7 +44139,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.gap_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1822,
+      "line": 1945,
       "name": "OSReconstructionWithMassGapProperty.gap_pos",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.gap_pos {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (_h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : 0 < \u0394",
@@ -43771,7 +44147,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.exists_pos_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1842,
+      "line": 1965,
       "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.exists_pos_gap {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : \u2203 \u0394' : \u211d, 0 < \u0394' \u2227 h.qft.hasMassGap \u0394'",
@@ -43779,7 +44155,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1853,
+      "line": 1976,
       "name": "OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap",
       "kind": "theorem",
       "signature": "theorem OSReconstructionWithMassGapProperty.qft_isNontrivial_and_exists_pos_gap {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI] {os : OSTheory} {\u0394 : \u211d} {h\u0394 : 0 < \u0394} {hos : os.hasMassGap \u0394} (h : OSReconstructionWithMassGapProperty FI os \u0394 h\u0394 hos) : h.qft.isNontrivial \u2227 \u2203 \u0394' : \u211d, 0 < \u0394' \u2227 h.qft.hasMassGap \u0394'",
@@ -43787,7 +44163,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OS_massGap_implies_Wightman_massGap_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1882,
+      "line": 2005,
       "name": "OS_massGap_implies_Wightman_massGap_unconditional",
       "kind": "theorem",
       "signature": "theorem OS_massGap_implies_Wightman_massGap_unconditional (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hos : os.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space), qft.hasMassGap \u0394",
@@ -43795,7 +44171,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::Wightman_massGap_implies_OS_massGap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1930,
+      "line": 2054,
       "name": "Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "signature": "theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) (_hqft : _qft.hasMassGap \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394",
@@ -43803,7 +44179,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OS_massGap_existential_is_hypothesis_free": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1978,
+      "line": 2102,
       "name": "OS_massGap_existential_is_hypothesis_free",
       "kind": "theorem",
       "signature": "theorem OS_massGap_existential_is_hypothesis_free {\u0394 : \u211d} (h\u0394 : 0 < \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394",
@@ -43811,7 +44187,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::Wightman_to_OS": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2000,
+      "line": 2124,
       "name": "Wightman_to_OS",
       "kind": "theorem",
       "signature": "theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) : \u2203 os : OSTheory, \u2200 (n : \u2115) (R : Matrix (Fin 4) (Fin 4) \u211d), R * R.transpose = 1 \u2192 \u2200 (a : EuclideanSpace4) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), os.schwingerFn n (euclideanTransformTestFn n R a f) = os.schwingerFn n f",
@@ -43819,7 +44195,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::SchwartzSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 289,
+      "line": 292,
       "name": "SchwartzSpace4",
       "kind": "abbrev",
       "signature": "abbrev SchwartzSpace4 : Type := SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u211d /-! ### Forward light cone and Poincare action on test functions -/ /",
@@ -43827,7 +44203,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::forwardLightCone": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 309,
+      "line": 312,
       "name": "forwardLightCone",
       "kind": "def",
       "signature": "def forwardLightCone : Set (Fin 4 \u2192 \u211d) := { p | 0 \u2264 p 0 \u2227 lorentzInner p p \u2264 0 }",
@@ -43835,7 +44211,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::poincareActTestFn": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 329,
+      "line": 332,
       "name": "poincareActTestFn",
       "kind": "def",
       "signature": "noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) : SchwartzSpace4",
@@ -43843,7 +44219,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 457,
+      "line": 460,
       "name": "WightmanTheory",
       "kind": "structure",
       "signature": "structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq FieldIndex] (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
@@ -43851,7 +44227,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.hasMassGap": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 704,
+      "line": 769,
       "name": "WightmanTheory.hasMassGap",
       "kind": "def",
       "signature": "def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (Delta : \u211d) : Prop",
@@ -43859,7 +44235,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.isNontrivial": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 727,
+      "line": 792,
       "name": "WightmanTheory.isNontrivial",
       "kind": "def",
       "signature": "def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
@@ -43867,7 +44243,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::schwingerDysonCondition": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 750,
+      "line": 846,
       "name": "schwingerDysonCondition",
       "kind": "def",
       "signature": "def schwingerDysonCondition {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
@@ -43875,7 +44251,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.hasClassicalLimit": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 808,
+      "line": 897,
       "name": "WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "signature": "def WightmanTheory.hasClassicalLimit {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
@@ -43883,7 +44259,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.applyFieldOps": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 833,
+      "line": 922,
       "name": "WightmanTheory.applyFieldOps",
       "kind": "def",
       "signature": "def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : qft.commonDomain \u2192 qft.commonDomain | \u03c8 => ops.foldr (fun \u27e8\u03b1, f\u27e9 acc => qft.fieldMap \u03b1 f acc) \u03c8 /",
@@ -43891,7 +44267,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::smearedWightmanFunction": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 851,
+      "line": 940,
       "name": "smearedWightmanFunction",
       "kind": "def",
       "signature": "noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : \u2102",
@@ -43899,7 +44275,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::smearedWightmanFunction_nil": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 873,
+      "line": 962,
       "name": "smearedWightmanFunction_nil",
       "kind": "theorem",
       "signature": "theorem smearedWightmanFunction_nil {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : smearedWightmanFunction qft [] = 1",
@@ -43907,7 +44283,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.applyFieldOps_nil": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 884,
+      "line": 973,
       "name": "WightmanTheory.applyFieldOps_nil",
       "kind": "theorem",
       "signature": "theorem WightmanTheory.applyFieldOps_nil {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u03c8 : qft.commonDomain) : qft.applyFieldOps [] \u03c8 = \u03c8",
@@ -43915,7 +44291,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.applyFieldOps_cons": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 893,
+      "line": 982,
       "name": "WightmanTheory.applyFieldOps_cons",
       "kind": "theorem",
       "signature": "theorem WightmanTheory.applyFieldOps_cons {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u03b1 : FI) (f : SchwartzSpace4) (ops : List (FI \u00d7 SchwartzSpace4)) (\u03c8 : qft.commonDomain) : qft.applyFieldOps ((\u03b1, f) :: ops) \u03c8 = qft.fieldMap \u03b1 f (qft.applyFieldOps ops \u03c8)",
@@ -43923,7 +44299,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.isNonGaussian": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 938,
+      "line": 1027,
       "name": "WightmanTheory.isNonGaussian",
       "kind": "def",
       "signature": "noncomputable def WightmanTheory.isNonGaussian {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
@@ -43931,7 +44307,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::applyFieldOps_vacuum_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 967,
+      "line": 1056,
       "name": "applyFieldOps_vacuum_zero",
       "kind": "theorem",
       "signature": "private theorem applyFieldOps_vacuum_zero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : (qft.applyFieldOps ops \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0",
@@ -43939,7 +44315,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::smearedWightman_vanishes_of_fields_annihilate": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1006,
+      "line": 1095,
       "name": "smearedWightman_vanishes_of_fields_annihilate",
       "kind": "theorem",
       "signature": "private theorem smearedWightman_vanishes_of_fields_annihilate {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : smearedWightmanFunction qft ops = 0",
@@ -43947,7 +44323,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.isNonGaussian_implies_field_nonzero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1034,
+      "line": 1123,
       "name": "WightmanTheory.isNonGaussian_implies_field_nonzero",
       "kind": "theorem",
       "signature": "theorem WightmanTheory.isNonGaussian_implies_field_nonzero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : \u2203 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) \u2260 0",
@@ -43955,7 +44331,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::fourthHaarMoment_SUN": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1092,
+      "line": 1181,
       "name": "fourthHaarMoment_SUN",
       "kind": "def",
       "signature": "def fourthHaarMoment_SUN (_N : \u2115) : \u211d := 2",
@@ -43963,7 +44339,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::fourthHaarMoment_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1095,
+      "line": 1184,
       "name": "fourthHaarMoment_pos",
       "kind": "theorem",
       "signature": "theorem fourthHaarMoment_pos (N : \u2115) (_hN : 2 \u2264 N) : 0 < fourthHaarMoment_SUN N",
@@ -43971,7 +44347,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::fourthHaarMoment_ne_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1100,
+      "line": 1189,
       "name": "fourthHaarMoment_ne_zero",
       "kind": "theorem",
       "signature": "theorem fourthHaarMoment_ne_zero (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N \u2260 0",
@@ -43979,7 +44355,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::haarKurtosis_ne_gaussian": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1125,
+      "line": 1214,
       "name": "haarKurtosis_ne_gaussian",
       "kind": "theorem",
       "signature": "theorem haarKurtosis_ne_gaussian (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N / (1 : \u211d) ^ 2 \u2260 3",
@@ -47235,7 +47611,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 959,
+      "line": 1007,
       "name": "freeScalarField",
       "kind": "def",
       "signature": "noncomputable def freeScalarField (m : \u211d) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm) where separable",
@@ -47243,7 +47619,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::exists_schwartz_ne_zero_at": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 994,
+      "line": 1045,
       "name": "exists_schwartz_ne_zero_at",
       "kind": "lemma",
       "signature": "private lemma exists_schwartz_ne_zero_at (x\u2080 : EuclideanSpace \u211d (Fin 4)) : \u2203 h : SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u2102, h x\u2080 \u2260 0",
@@ -47251,7 +47627,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_ne_zero_of_fn_ne_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1006,
+      "line": 1057,
       "name": "massShellRestriction_ne_zero_of_fn_ne_zero",
       "kind": "lemma",
       "signature": "private lemma massShellRestriction_ne_zero_of_fn_ne_zero (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (p\u2080 : EuclideanSpace \u211d (Fin 3)) (hp\u2080 : massShellRestrictionFn m hm f p\u2080 \u2260 0) : massShellRestriction m hm f \u2260 0",
@@ -47259,7 +47635,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::massShellRestriction_nonzero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1031,
+      "line": 1082,
       "name": "massShellRestriction_nonzero",
       "kind": "theorem",
       "signature": "theorem massShellRestriction_nonzero (m : \u211d) (hm : 0 < m) : \u2203 f : SchwartzSpace4, massShellRestriction m hm f \u2260 0",
@@ -47267,7 +47643,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::segalFieldFn_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1073,
+      "line": 1124,
       "name": "segalFieldFn_vacuum",
       "kind": "theorem",
       "signature": "theorem segalFieldFn_vacuum (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f) (BoseFockSpace.vacuum (OneParticleSpace m hm))",
@@ -47275,7 +47651,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_isWightman": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1098,
+      "line": 1149,
       "name": "freeScalarField_isWightman",
       "kind": "theorem",
       "signature": "theorem freeScalarField_isWightman (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).isNontrivial",
@@ -47283,7 +47659,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_massGap": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1166,
+      "line": 1217,
       "name": "freeScalarField_massGap",
       "kind": "theorem",
       "signature": "theorem freeScalarField_massGap (m : \u211d) (hm : 0 < m) (h_vanish_below_gap : \u2200 (S : Set \u211d) (hS : MeasurableSet S), S \u2286 Set.Ioo 0 m \u2192 (freeScalarField m hm).spectralMeasureH.pvm.proj S hS = OrthogonalProjection.zero) (h_nonzero_above_gap : (freeScalarField m hm).spectralMeasureH.pvm.proj (Set.Ici m) measurableSet_Ici \u2260 OrthogonalProjection.zero) : (freeScalarField m hm).hasMassGap m",
@@ -47291,7 +47667,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean::freeScalarField_twoPoint": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1221,
+      "line": 1272,
       "name": "freeScalarField_twoPoint",
       "kind": "theorem",
       "signature": "theorem freeScalarField_twoPoint (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : smearedWightmanFunction (freeScalarField m hm) [((), f), ((), g)] = @inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)",
@@ -53307,7 +53683,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_existence_and_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 426,
+      "line": 441,
       "name": "yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_existence_and_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassicalLimit classicalAction",
@@ -53315,7 +53691,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_lattice_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 503,
+      "line": 518,
       "name": "yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u0394 \u2264 1 / ((L : \u211d) + 1) \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394 \u2227 gap = \u03b2 + \u0394",
@@ -53323,7 +53699,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 541,
+      "line": 556,
       "name": "yang_mills_3d_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace \u2102 H_space] [hcs : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (hnt : qft.isNontrivial) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : qft.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFie",
@@ -53331,7 +53707,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 571,
+      "line": 586,
       "name": "yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
@@ -53339,7 +53715,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::free_scalar_has_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 640,
+      "line": 655,
       "name": "free_scalar_has_mass_gap",
       "kind": "theorem",
       "signature": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m)",
@@ -53347,7 +53723,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_it_from_bit": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 681,
+      "line": 696,
       "name": "yang_mills_it_from_bit",
       "kind": "theorem",
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsS",

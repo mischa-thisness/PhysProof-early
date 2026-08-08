@@ -1,0 +1,64 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Session 799 — the horizontal lift, existence and uniqueness both proved.
+       Bands: title 0-50 · art 60-225 (caption 200-222) · metrics 235-278 · attribution 285-300. -->
+  <!-- LAYOUT (x, y, est_width, font_size, "content"):
+       (16, 24, 430, 16, "Session 799 — the day the NOTEs became executable")
+       (16, 42, 620, 11, "existence and uniqueness of the derivative-horizontal lift ...")
+       (806, 21, 90, 9, "5 × pure kernel") [middle-anchored in badge]
+       (95, 78, 210, 10, "total space P  (lift σ, PROVED)")
+       (95, 192, 170, 10, "base M  (path γ, given)")
+       (620, 78, 240, 10, "σ(0) = p₀ — the anchored start")
+       (300, 105, 160, 9, "window 1 · chart i") (470, 105, 160, 9, "window 2 · chart j") [middle]
+       (16, 220, 720, 11, "A rule written at each dead end — “here is exactly what is missing” ...")
+       (16, 252, 860, 10, "PROVED: horizontalLift_deriv_existence + _uniqueness ...")
+       (16, 268, 700, 10, "LANDED: schwingerDyson de-vacuated · W6 x′ pinned · translations_generated ...")
+       (16, 295, 590, 9, "session 799 · 2026-08-07 · Bundle D complete · cpt_preserves_mass_gap CLOSED ...") -->
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: var(--text, #ddd); }
+    .t2 { fill: var(--text2, #9aa); }
+  </style>
+
+  <text x="16" y="24" font-size="16" font-style="italic">Session 799 — the day the NOTEs became executable</text>
+  <text x="16" y="42" font-size="11" class="t2">existence and uniqueness of the derivative-horizontal lift, both proved along the routes their own sorry-NOTEs prescribed</text>
+  <g transform="translate(724,8)">
+    <rect x="0" y="0" width="164" height="18" rx="9" stroke="var(--green,#5c5)"/>
+    <text x="82" y="13" font-size="9" text-anchor="middle" fill="var(--green,#5c5)">5 × pure kernel</text>
+  </g>
+
+  <!-- base band M with two overlapping chart patches -->
+  <rect x="180" y="165" width="260" height="24" rx="12" stroke="var(--amber,#da3)" opacity="0.7"/>
+  <rect x="400" y="165" width="260" height="24" rx="12" stroke="var(--amber,#da3)" opacity="0.7"/>
+  <text x="95" y="192" font-size="10" class="t2">base M · path γ (given)</text>
+  <!-- base path γ -->
+  <path d="M 200 177 C 300 172, 500 182, 640 177" stroke="var(--text2,#9aa)" stroke-width="2"/>
+  <circle cx="200" cy="177" r="3" fill="var(--text2,#9aa)" stroke="var(--text2,#9aa)"/>
+
+  <!-- lifted path σ in P -->
+  <text x="95" y="78" font-size="10" class="t2">total space P · lift σ (PROVED)</text>
+  <path d="M 200 130 C 280 100, 380 145, 460 115 C 540 92, 590 125, 640 108" stroke="var(--green,#5c5)" stroke-width="2.5"/>
+  <circle cx="200" cy="130" r="4" fill="var(--green,#5c5)" stroke="var(--green,#5c5)"/>
+  <text x="620" y="78" font-size="10" fill="var(--green,#5c5)">σ(0) = p₀ — anchored start (the _from variant)</text>
+  <line x1="612" y1="82" x2="215" y2="125" stroke="var(--green,#5c5)" stroke-dasharray="2 4" opacity="0.6"/>
+
+  <!-- projection lines -->
+  <line x1="200" y1="130" x2="200" y2="172" stroke="var(--text2,#9aa)" stroke-dasharray="3 3" opacity="0.6"/>
+  <line x1="420" y1="128" x2="420" y2="172" stroke="var(--text2,#9aa)" stroke-dasharray="3 3" opacity="0.6"/>
+  <line x1="640" y1="108" x2="640" y2="172" stroke="var(--text2,#9aa)" stroke-dasharray="3 3" opacity="0.6"/>
+
+  <!-- derivative arrows on the lift (windowwise gauge velocity) -->
+  <line x1="300" y1="112" x2="330" y2="107" stroke="var(--green,#5c5)" stroke-width="2"/>
+  <polyline points="324,103 331,107 325,111" stroke="var(--green,#5c5)" stroke-width="2"/>
+  <line x1="510" y1="100" x2="540" y2="96" stroke="var(--green,#5c5)" stroke-width="2"/>
+  <polyline points="534,92 541,96 535,100" stroke="var(--green,#5c5)" stroke-width="2"/>
+
+  <!-- window labels -->
+  <text x="300" y="157" font-size="9" text-anchor="middle" class="t2">window 1 · chart i · ġ = −A_i g</text>
+  <text x="530" y="157" font-size="9" text-anchor="middle" class="t2">window 2 · chart j · seam transported</text>
+
+  <text x="16" y="220" font-size="11">A rule written at each dead end — "here is exactly what is missing" — is a proof waiting for its pieces: all four arrived today and fit.</text>
+
+  <text x="16" y="252" font-size="10" class="t2">PROVED: horizontalLift_deriv_existence + _uniqueness (option-(2) surface complete) · haagKastler_is_lcqft_on_minkowski_causal (isotony/locality/covariance)</text>
+  <text x="16" y="268" font-size="10" class="t2">LANDED: schwingerDyson de-vacuated · W6 x′ pinned · translations_generated Stone field (the s796 one-link gap) · OS output tied to input</text>
+
+  <text x="16" y="295" font-size="9" font-style="italic" class="t2">session 799 · 2026-08-07 · Bundle D complete · cpt_preserves_mass_gap CLOSED pure-kernel — the 32-attempt wall fell</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Session 799 mobile twin. Scale 360/460 ≈ 0.78 → body ≥14, fine ≥11. -->
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: var(--text, #ddd); }
+    .t2 { fill: var(--text2, #9aa); }
+  </style>
+
+  <text x="20" y="36" font-size="20" font-style="italic">Session 799</text>
+  <text x="20" y="62" font-size="15">the day the NOTEs became executable</text>
+  <g transform="translate(20,76)">
+    <rect x="0" y="0" width="170" height="26" rx="13" stroke="var(--green,#5c5)"/>
+    <text x="85" y="18" font-size="12" text-anchor="middle" fill="var(--green,#5c5)">5 × pure kernel</text>
+  </g>
+
+  <text x="20" y="134" font-size="14" class="t2">Every dead end in this road carried a note:</text>
+  <text x="20" y="154" font-size="14" class="t2">"here is exactly what is missing." Today all</text>
+  <text x="20" y="174" font-size="14" class="t2">four notes were followed to completion —</text>
+  <text x="20" y="194" font-size="14" class="t2">the horizontal lift now provably EXISTS from</text>
+  <text x="20" y="214" font-size="14" class="t2">any starting point and is provably UNIQUE.</text>
+
+  <!-- diagram: lift over base, stacked -->
+  <text x="20" y="262" font-size="12" class="t2">total space P — the lift σ (proved)</text>
+  <path d="M 40 320 C 120 285, 220 330, 300 300 C 360 280, 400 305, 430 292" stroke="var(--green,#5c5)" stroke-width="3"/>
+  <circle cx="40" cy="320" r="5" fill="var(--green,#5c5)" stroke="var(--green,#5c5)"/>
+  <text x="52" y="345" font-size="12" fill="var(--green,#5c5)">σ(0) = p₀ — anchored start</text>
+  <line x1="150" y1="298" x2="185" y2="292" stroke="var(--green,#5c5)" stroke-width="2.5"/>
+  <polyline points="178,287 186,292 179,297" stroke="var(--green,#5c5)" stroke-width="2.5"/>
+
+  <line x1="40" y1="320" x2="40" y2="420" stroke="var(--text2,#9aa)" stroke-dasharray="4 4" opacity="0.6"/>
+  <line x1="240" y1="315" x2="240" y2="420" stroke="var(--text2,#9aa)" stroke-dasharray="4 4" opacity="0.6"/>
+  <line x1="430" y1="292" x2="430" y2="420" stroke="var(--text2,#9aa)" stroke-dasharray="4 4" opacity="0.6"/>
+
+  <text x="20" y="408" font-size="12" class="t2">base M — the given path γ, crossing two charts</text>
+  <rect x="30" y="418" width="240" height="26" rx="13" stroke="var(--amber,#da3)" opacity="0.7"/>
+  <rect x="210" y="418" width="230" height="26" rx="13" stroke="var(--amber,#da3)" opacity="0.7"/>
+  <path d="M 40 431 C 150 426, 330 437, 430 431" stroke="var(--text2,#9aa)" stroke-width="2.5"/>
+  <text x="145" y="466" font-size="11" text-anchor="middle" class="t2">chart i · ġ = −A_i g</text>
+  <text x="330" y="466" font-size="11" text-anchor="middle" class="t2">chart j · seam transported</text>
+
+  <text x="20" y="510" font-size="14">What the kernel now checks:</text>
+  <text x="20" y="533" font-size="12" class="t2">horizontalLift_deriv_existence ✓ (from any p₀)</text>
+  <text x="20" y="551" font-size="12" class="t2">horizontalLift_deriv_uniqueness ✓ (Grönwall windows)</text>
+  <text x="20" y="569" font-size="12" class="t2">haagKastler_is_lcqft_on_minkowski_causal ✓</text>
+  <text x="20" y="587" font-size="12" class="t2">   (isotony as law · locality · covariance)</text>
+
+  <text x="20" y="622" font-size="14">And the flagship's loose clauses tightened:</text>
+  <text x="20" y="645" font-size="12" class="t2">schwingerDyson: junk witness ⟨−I,1⟩ excluded</text>
+  <text x="20" y="663" font-size="12" class="t2">W6: the transformed state is now U(g)x, named</text>
+  <text x="20" y="681" font-size="12" class="t2">translations_generated: U(a)=e^{iaP} is a FIELD</text>
+  <text x="20" y="699" font-size="12" class="t2">OS reconstruction: output now tied to its input</text>
+
+  <text x="20" y="736" font-size="14">A note that names the missing pieces is a</text>
+  <text x="20" y="756" font-size="14">proof waiting for its parts — four arrived</text>
+  <text x="20" y="776" font-size="14">today, and all four fit.</text>
+
+  <text x="20" y="806" font-size="11" font-style="italic" class="t2">session 799 · 2026-08-07 · the 32-attempt wall fell</text>
+</svg>

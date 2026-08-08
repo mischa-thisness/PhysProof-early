@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T01:13:13.924825+00:00",
+  "generated": "2026-08-08T02:25:52.988325+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -506,7 +506,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1678,
+      "line": 1704,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -1327,7 +1327,7 @@
     {
       "name": "PhysProof.wightman_forward_tube_analyticity_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 753,
+      "line": 758,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1335,7 +1335,7 @@
     {
       "name": "PhysProof.wightman_reconstruction_antiunitary_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1242,
+      "line": 1247,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1403,7 +1403,7 @@
     {
       "name": "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1733,
+      "line": 1845,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1812,7 +1812,21 @@
     {
       "name": "PhysProof.freeScalarField_covariance_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 918,
+      "line": 925,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_translations_generated_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 966,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1826,7 +1840,7 @@
     {
       "name": "PhysProof.freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 933,
+      "line": 981,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2097,7 +2111,7 @@
     {
       "name": "PhysProof.constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 392,
+      "line": 407,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2198,6 +2212,7 @@
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
         "PhysProof.freeScalarField_separable_axiom",
         "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
         "PhysProof.freeScalarField_vacuum_invariant_axiom",
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
@@ -2259,6 +2274,7 @@
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
         "PhysProof.freeScalarField_separable_axiom",
         "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
         "PhysProof.freeScalarField_vacuum_invariant_axiom",
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
@@ -2320,6 +2336,7 @@
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
         "PhysProof.freeScalarField_separable_axiom",
         "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
         "PhysProof.freeScalarField_vacuum_invariant_axiom",
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
@@ -2498,6 +2515,7 @@
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
         "PhysProof.freeScalarField_separable_axiom",
         "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
         "PhysProof.freeScalarField_vacuum_invariant_axiom",
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
@@ -2557,6 +2575,7 @@
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
         "PhysProof.freeScalarField_separable_axiom",
         "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
         "PhysProof.freeScalarField_vacuum_invariant_axiom",
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
@@ -4228,6 +4247,13 @@
       "landauer_erasure_jun",
       "planck_length_codata"
     ],
+    "PhysProof.freeScalarField_translations_generated_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
     "PhysProof.freeScalarField_locality_axiom": [
       "hogan_holographic_noise_prediction",
       "holometer_null_result",
@@ -4347,12 +4373,12 @@
     ]
   },
   "stats": {
-    "total_axioms": 161,
+    "total_axioms": 162,
     "total_experiments": 63,
-    "axioms_with_experiment_coverage": 68,
-    "coverage_pct": 42.2,
-    "axioms_with_any_usage": 99,
-    "reachable_coverage_pct": 61.5,
+    "axioms_with_experiment_coverage": 69,
+    "coverage_pct": 42.6,
+    "axioms_with_any_usage": 100,
+    "reachable_coverage_pct": 61.7,
     "dead_axioms": 62,
     "reserved_axioms": 31,
     "by_level": {
@@ -4365,8 +4391,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 159,
-        "covered": 68
+        "count": 160,
+        "covered": 69
       },
       "placeholder": {
         "count": 1,

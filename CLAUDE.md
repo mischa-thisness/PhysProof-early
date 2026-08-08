@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-07T19:13:29-06:00 -->
+<!-- Last updated: 2026-08-07T20:26:04-06:00 -->
 
 ## Current Project State
 
@@ -334,13 +334,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 9 (+1 orphaned DB record(s) with no live declaration)
+- Open: 6 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 35 (= open + permanent)
-- Done: 680 — 577 genuine · 80 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 816 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Sorry tokens in source: 32 (= open + permanent)
+- Done: 683 — 580 genuine · 80 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 819 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 9
+- Ready: 6
 - Blocked: 0
 - Stuck: 0
 
@@ -359,15 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       798 sessions
+       799 sessions
 
 ### Next Priority
-1. **Bundle D continuation** — WightmanTheory field repairs (schwingerDyson
-   strengthening, W6 x′ pinning via poincareRep_domain,
-   `translations_generated` Stone field), OS-recon input tie, HasCausalOrder
-   mixin, then `cpt_preserves_mass_gap` via the s711 reduction, now with the
-   Stone-quotient layer beneath it.
-2. **The weighted_stepFun kernel refutation** (~200–400 LOC) — the
-   sanctioned first repair step for that FALSE-AS-STATED record.
-3. **Decide `prop-2026-08-08-001` (case-splits) and `prop-2026-08-08-002`
+1. Integrate the cpt attack's outcome (close, or a one-lemma residual with today's
+   NOTE quality).
+2. Consumer migration onto the proved option-(2) statements + the level-2
+   retirement decision for the inconsistent ODE pair (needs a proposal).
+3. The two open decisions for Mischa: prop-2026-08-08-001 (case-split
+   classifications) and -002 (field-indirection detector mode); plus the scoped
+   Cloudflare Workers token, and the rigor-gate's 16 dimensional highs.
+4. The `weighted_stepFun` kernel refutation (~200-400 LOC) — the sanctioned first
 - …(truncated — see latest journal)

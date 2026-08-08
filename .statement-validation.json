@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-07T19:13:28.302761",
+  "generated": "2026-08-07T20:26:02.777925",
   "stats": {
-    "total": 9,
+    "total": 6,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 9,
+    "valid": 6,
     "duplicate_sets": 0
   },
   "results": [
@@ -29,39 +29,9 @@
       "goal_state": null
     },
     {
-      "name": "horizontalLift_deriv_existence",
-      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 430,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem horizontalLift_deriv_existence [CompleteSpace E] (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (hcont : \u2200 (i : \u03b9) (x : E), Continuous (fun t => -(A i t x))) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) : HorizontalLiftDerivExistenceProperty LTB A \u03b3 p\u2080 := by",
-      "goal_state": null
-    },
-    {
-      "name": "horizontalLift_deriv_uniqueness",
-      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "line": 454,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem horizontalLift_deriv_uniqueness (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9) (A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)) (Mb : \u03b9 \u2192 NNReal) (hA : \u2200 i t, \u2016A i t\u2016 \u2264 ((Mb i : \u211d))) (\u03b3 : \u211d \u2192 M) : HorizontalLiftDerivUniquenessProperty LTB A \u03b3 := by",
-      "goal_state": null
-    },
-    {
-      "name": "cpt_preserves_mass_gap",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1870,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the pending spectral-commutation proof -/ (_h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a",
-      "goal_state": null
-    },
-    {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 447,
+      "line": 460,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -71,7 +41,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1930,
+      "line": 2054,
       "status": "open",
       "verdict": "VALID",
       "findings": [],

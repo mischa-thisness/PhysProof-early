@@ -960,6 +960,30 @@
       "status": "approved",
       "resolved_at": "2026-08-07T02:54:17Z",
       "resolution_note": "Approved by Mischa \u2014 in-conversation decision session 2026-08-06 (full-audit follow-up); execute per Bundle A"
+    },
+    {
+      "id": "prop-2026-08-08-001",
+      "created_at": "2026-08-08T01:01:33Z",
+      "expires_at": "2026-09-07T01:01:33Z",
+      "session": 798,
+      "level": 2,
+      "title": "Classify the stones_theorem_unconditional + TransferMatrix case-split shapes",
+      "rationale": "s797's conclusion-defeq detector reported (not reclassified) two case-split shapes: stones_theorem_unconditional (trivial branch honest, substantive branch a naked axiom dispatch via stones_theorem_bijection_nontrivial_axiom) and the TransferMatrix case-split (deliberately unflagged \u2014 its trivial branch does real work). Neither was in the 2026-08-06 approved list. Decision requested: (a) reclassify stones_theorem_unconditional genuine->axiom_discharged and leave TransferMatrix genuine with an in-file note, (b) reclassify both, or (c) leave both with in-file CLASSIFICATION notes only. s798 note: the new stones_theorem_forward_unconditional (DCT layer) does NOT subsume this \u2014 the bijection-side axiom is untouched.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-08-002",
+      "created_at": "2026-08-08T01:01:37Z",
+      "expires_at": "2026-09-07T01:01:37Z",
+      "session": 798,
+      "level": 2,
+      "title": "Field-indirection mode for detect-conditional-form (solomonoff_dominance shape)",
+      "rationale": "s797's vacuity verifier flagged solomonoff_dominance for a possible genuine->specified move: its conclusion is dominated_by_prior applied to its own hypothesis via a structure FIELD (conditional-form via field indirection), which detect-conditional-form cannot see (it matches binder names projected into existentials, not field projections). Proposed: add a field_indirection mode that flags theorems whose conclusion is definitionally a field of a hypothesis structure divided/scaled by constants; run report-only for one session (new_detector_first_run memory), then decide the solomonoff_dominance record and any siblings it surfaces before wiring a gate.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
