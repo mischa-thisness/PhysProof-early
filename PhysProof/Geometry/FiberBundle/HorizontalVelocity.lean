@@ -11,8 +11,8 @@ difficulty: hard
 blocks:
 blockedBy: bundle_horizontal_lift
 desc: The derivative-based horizontality interface for the option-(2) restatement of the two inconsistent ODE axioms — a lift is horizontal when its chart-local fibre coordinate has the gauge-prescribed HasDerivWithinAt velocity, replacing the Classical.choose pathVelocity that made horizontality bundle-blind
-relevance: prop-2026-08-04-007 (approved 2026-08-06) reverted the failed [Nontrivial G] containment and chartered the mfderivWithin restatement; this module is its first brick — the interface the replacement statements will be proved against, with window-grade uniqueness already a theorem (Gronwall via Mathlib) and a moving-path positive control the old interface provably cannot certify
-diffRationale: Hard rather than very-hard because window uniqueness reduces to Mathlib ODE_solution_unique_of_mem_Icc_right over the linear field and the interface defs are small; the genuinely open bundle-grade statements are typed sorrys with named roads, not closed here
+relevance: prop-2026-08-04-007 (approved 2026-08-06) reverted the failed [Nontrivial G] containment and chartered the mfderivWithin restatement; this module carries the interface AND, since s799, BOTH bundle-grade replacement statements as proved theorems — existence via the point-anchored exists_bundle_horizontalLift_from plus the coord_chartPoint window transfer, uniqueness via Gronwall window induction — with a moving-path positive control the old interface provably cannot certify
+diffRationale: Hard rather than very-hard because window uniqueness reduces to Mathlib ODE_solution_unique_of_mem_Icc_right over the linear field and the interface defs are small; both bundle-grade replacement statements closed in s799 over the strengthened Stage-4/5 payloads (no new analysis), and what stays open is consumer migration off the two inconsistent axioms plus the smooth-grade gauge law
 ref: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and Proposition II.3.2; Nakahara §10.3
 url: https://en.wikipedia.org/wiki/Parallel_transport
 links:
@@ -64,18 +64,28 @@ grade), `HasHorizontalVelocityAt` becomes the coordinate expression of an
   interface. Under the old interface the only certifiably-horizontal paths are the
   constant ones (`horizontality_iff_velocity_zero` + `horizontal_of_const_path`), so
   this exhibits exactly the content the restatement recovers.
+* `horizontalLift_deriv_uniqueness` — **bundle-grade uniqueness, PROVED (s799)**,
+  over a common subdivision (`HorizontalLiftDerivUniquenessProperty`): window
+  induction over `solOde_unique_on_window`, path agreement in `P` through
+  `eq_of_coord_eq`, and a `Nat.find` coverage argument.
+* `horizontalLift_deriv_existence` — **bundle-grade existence, PROVED (s799)**
+  (`HorizontalLiftDerivExistenceProperty`): the point-anchored
+  `exists_bundle_horizontalLift_from` (§ S5b, s799) exposes windows-in-patch and a
+  prescribed initial *point*, and on each window `coord_chartPoint` +
+  `HasDerivWithinAt.congr_of_mem` transfer the windowwise `SolOde` derivative to
+  `fibreCoordPath`.
 
-## What is honestly open (typed sorrys, roads named)
+## What is honestly open
 
-* `horizontalLift_deriv_existence` — bundle-grade existence
-  (`HorizontalLiftDerivExistenceProperty`). `exists_bundle_horizontalLift` already
-  delivers the subdivision, the windowwise `SolOde`, and the covering path; what it
-  does not expose is windows-in-patch and a prescribed initial *point* (it takes an
-  initial chart coordinate). Strengthening it is the next brick.
-* `horizontalLift_deriv_uniqueness` — bundle-grade uniqueness over a **common**
-  subdivision (`HorizontalLiftDerivUniquenessProperty`): window induction over
-  `solOde_unique_on_window` + seam transport (`coord_eq_coord_mul_transition`) +
-  `chartPoint_coord`. Bookkeeping, not new mathematics — but not done, so not claimed.
+Both replacement statements are now theorems; the open surface has moved, not
+vanished:
+
+* **Consumer migration.** The two inconsistent `Connection.lean` ODE axioms still
+  stand, with their live consumers; migrating those consumers onto the replacement
+  statements — and the level-2 retirement decision — is later-session work.
+* **Cross-subdivision uniqueness and chart-independent horizontality** remain out
+  of honest reach at this grade (see Honest scope below — the gauge law needs
+  differentiable transitions, the standing smooth-grade non-deliverable).
 
 ## Honest scope
 
@@ -111,12 +121,14 @@ speed of the moving frame. This file is the first brick of the repair: it writes
 in a coordinate window (green chart), what "no twisting" must mean — the frame's
 coordinate must change at exactly the rate the gauge field dictates, as a genuine
 calculus derivative (green tangent arrows), not a black-box value (dashed amber box).
-With the real derivative in hand, one half of the repair is already a theorem: two
-frames that start together and both follow the rule stay together. And a frame that
-genuinely moves can now be certified as twist-free — something the black-box version
-provably could never do for any moving frame.
+With the real derivative in hand, both halves of the repair are now theorems: a
+frame CAN always be carried along any path by the rule, starting from any given
+position (existence, s799), and two frames that start together and both follow the
+rule stay together (uniqueness, s799). And a frame that genuinely moves can now be
+certified as twist-free — something the black-box version provably could never do
+for any moving frame.
 confidence: 78
-breaks: The 'sealed black box' is Classical.choose over a Prop existential, and 'the rate the gauge field dictates' is HasDerivWithinAt equal to -(A t)g in a trivialization chart — the picture hides that the interface is chart-local (P has no smooth structure yet) and that the two old rulebook entries remain in place until consumers migrate.
+breaks: The 'sealed black box' is Classical.choose over a Prop existential, and 'the rate the gauge field dictates' is HasDerivWithinAt equal to -(A t)g in a trivialization chart — the picture hides that the interface is chart-local (P has no smooth structure yet), that 'no twisting' is per-chart-window rather than chart-independent, and that the two old rulebook entries remain in place until consumers migrate.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="8" y="14" width="46" height="52" rx="4" stroke="var(--green)" stroke-width="1.2"/>
   <path d="M 14 58 C 24 48 30 52 40 38 C 46 30 48 28 50 22" stroke="var(--green)" stroke-width="2.2"/>
@@ -355,14 +367,15 @@ theorem derivative_horizontality_certifies_motion :
 
 end PositiveControl
 
-/-! ## H4. The two replacement statements — intended forms
+/-! ## H4. The two replacement statements — both PROVED (s799)
 
 The shapes the repaired `Connection.lean` surface will carry. Both are stated over
 the derivative interface; neither is an axiom, and that is the point of option (2):
-with the velocity a real derivative, both are *provable* — existence via the landed
-`exists_bundle_horizontalLift` (once strengthened to expose windows-in-patch and a
-prescribed initial point), uniqueness via `solOde_unique_on_window` + seam induction.
-The typed sorrys below are the honest record of the distance. -/
+with the velocity a real derivative, both are **theorems** — existence via the
+point-anchored `exists_bundle_horizontalLift_from` (s799) plus the
+`coord_chartPoint`/`congr_of_mem` window transfer, uniqueness via
+`solOde_unique_on_window` + seam induction (s799). What had to be *assumed* about
+`Classical.choose` velocities is *proved* about real ones, at bundle grade. -/
 
 section ReplacementStatements
 
@@ -419,14 +432,17 @@ def HorizontalLiftDerivUniquenessProperty
       HasHorizontalVelocityAt LTB A (idx n) σ₂ (t n) (t (n + 1)) s) →
     ∀ s ∈ Set.Icc (0 : ℝ) 1, σ₁ s = σ₂ s
 
-/-- **Bundle-grade existence of a derivative-horizontal lift — OPEN.** The road is
-    concrete: `exists_bundle_horizontalLift` already produces the subdivision, the
-    windowwise `SolOde` solutions, and a single covering path; what it does not
-    expose is (a) that each window's base image lies in its patch (its proof has
-    this — the Lebesgue-number subdivision is built from the pulled-back cover — but
-    the statement drops it) and (b) a prescribed initial POINT `p₀ : P` rather than
-    an initial chart coordinate. With (a) exposed, `coord_chartPoint` converts the
-    windowwise solutions into `fibreCoordPath` derivatives; with (b), `σ 0 = p₀`. -/
+/-- **Bundle-grade existence of a derivative-horizontal lift — PROVED (s799).** The
+    road the s797 NOTE named is exactly the one walked: the point-anchored
+    `exists_bundle_horizontalLift_from` (§ S5b, s799) supplies the subdivision,
+    windows-in-patch, the windowwise `SolOde` solutions, the covering path, and
+    `σ 0 = p₀`; on each window `coord_chartPoint` (which needs precisely
+    windows-in-patch) folds the chart read-out of `σ` back to the windowwise
+    solution, so `fibreCoordPath` agrees with it ON THE WINDOW and
+    `HasDerivWithinAt.congr_of_mem` transfers the `SolOde` derivative across the
+    agreement. No new analysis — the ODE content was landed (`exists_solOde`); what
+    closed the gap was statement surface on the Stage-4/5 stack
+    (`exists_crossChart_pointCurve_from`). -/
 theorem horizontalLift_deriv_existence [CompleteSpace E]
     (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M ι)
     {γ : ℝ → M} (hγ : Continuous γ)
@@ -435,22 +451,37 @@ theorem horizontalLift_deriv_existence [CompleteSpace E]
     (hcont : ∀ (i : ι) (x : E), Continuous (fun t => -(A i t x)))
     (p₀ : P) (hp₀ : LTB.proj p₀ = γ 0) :
     HorizontalLiftDerivExistenceProperty LTB A γ p₀ := by
-  sorry
-  -- NOTE: charter Layer 7 (docs/YANG-MILLS-CONSTRUCTION.md), option-(2) restatement
-  -- brick 2 (prop-2026-08-04-007). Strengthen exists_bundle_horizontalLift
-  -- (BundleHorizontalLift.lean § S5b) to expose windows-in-patch + prescribed initial
-  -- point, then transfer windowwise SolOde to fibreCoordPath via coord_chartPoint and
-  -- HasDerivWithinAt.congr. No new analysis is needed — the ODE content is landed
-  -- (exists_solOde); this is statement-surface work on the Stage-4/5 stack.
+  -- PROVED s799 (charter Layer 7, option-(2) restatement brick 2,
+  -- prop-2026-08-04-007): exists_bundle_horizontalLift_from + the
+  -- coord_chartPoint/congr_of_mem window transfer. Exactly the route the
+  -- s797 NOTE predicted; no new analysis.
+  obtain ⟨t, idx, c, σ, ht0, hmono, hfin, hσ0, hwin, hsol, hchart, hcov⟩ :=
+    exists_bundle_horizontalLift_from LTB hγ A Mb hA hcont p₀ hp₀
+  refine ⟨t, idx, σ, ht0, hmono, hfin, hσ0, hcov, hwin, ?_⟩
+  intro n s hs
+  -- On window n the assembled path's chart-(idx n) read-out IS the windowwise
+  -- solution: σ u = chartPoint (c n u) (γ u) with γ u in the patch, and
+  -- coord_chartPoint folds the coordinate back to c n u.
+  have hagree : ∀ u ∈ Set.Icc (t n) (t (n + 1)),
+      fibreCoordPath LTB (idx n) σ u = Multiplicative.toAdd (c n u) := by
+    intro u hu
+    show Multiplicative.toAdd ((LTB.triv (idx n)).coord (σ u))
+      = Multiplicative.toAdd (c n u)
+    rw [hchart n u hu,
+      PrincipalBundle.LocalTrivialization.coord_chartPoint _ _ (hwin n u hu)]
+  -- The SolOde derivative transfers across the window agreement.
+  show HasDerivWithinAt (fibreCoordPath LTB (idx n) σ)
+      (-(A (idx n) s (fibreCoordPath LTB (idx n) σ s))) (Set.Icc (t n) (t (n + 1))) s
+  rw [hagree s hs]
+  exact (hsol n s hs).congr_of_mem hagree hs
 
-/-- **Bundle-grade uniqueness of the derivative-horizontal lift — OPEN.** The road:
-    induct along the common subdivision; on each window `coord_unique_on_window`
-    (PROVED above, via Grönwall) gives coordinate agreement from seam agreement; the
-    seam value transports between consecutive charts by
-    `coord_eq_coord_mul_transition` (transition depends only on the base point, equal
-    for both lifts); and coordinate agreement plus the covering property recovers
-    path agreement in `P` through `chartPoint_coord`. Bookkeeping over proved pieces
-    — but not yet done, so recorded as open rather than claimed. -/
+/-- **Bundle-grade uniqueness of the derivative-horizontal lift — PROVED (s799).**
+    The route: induct along the common subdivision; on each window
+    `coord_unique_on_window` (Grönwall, above) gives coordinate agreement from seam
+    agreement; coordinate agreement plus the covering property and windows-in-patch
+    recovers path agreement in `P` through `eq_of_coord_eq` (the chart separates
+    points of a fibre); a `Nat.find` argument covers `[0, 1]` by the windows.
+    Bookkeeping over proved pieces, exactly as the s797 road predicted. -/
 theorem horizontalLift_deriv_uniqueness
     (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M ι)
     (A : ι → ℝ → (E →L[ℝ] E)) (Mb : ι → NNReal)
@@ -561,13 +592,22 @@ assert_pure_kernel velocity_mem_horizontalVelocitySlice
 assert_pure_kernel solOde_unique_on_window
 assert_pure_kernel coord_unique_on_window
 assert_pure_kernel derivative_horizontality_certifies_motion
--- s799: bundle-grade uniqueness PROVED (window induction over the Grönwall
--- window lemma + eq_of_coord_eq + Nat.find coverage) — the second of the
--- option-(2) restatement's replacement statements, closed one session after
--- it was stated. Existence (horizontalLift_deriv_existence) remains the
--- open brick.
+-- s799: BOTH bundle-grade replacement statements PROVED, one session after
+-- they were stated. Uniqueness: window induction over the Grönwall window
+-- lemma + eq_of_coord_eq + Nat.find coverage. Existence: the point-anchored
+-- exists_bundle_horizontalLift_from (S5b/S4 _from variants, s799) + the
+-- coord_chartPoint/congr_of_mem window transfer. The option-(2) restatement
+-- now has its full replacement surface as theorems; what remains is consumer
+-- migration off the two inconsistent Connection.lean axioms.
 assert_no_sorry horizontalLift_deriv_uniqueness
 assert_pure_kernel horizontalLift_deriv_uniqueness
+assert_no_sorry horizontalLift_deriv_existence
+assert_pure_kernel horizontalLift_deriv_existence
+
+assert_not_axiom_matching horizontalLift_deriv_existence uses
+  "PhysProof.horizontalLift_ode_existence"
+assert_not_axiom_matching horizontalLift_deriv_existence uses
+  "PhysProof.horizontalLift_ode_uniqueness"
 
 assert_not_axiom_matching solOde_unique_on_window uses
   "PhysProof.horizontalLift_ode_uniqueness"
