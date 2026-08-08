@@ -157,15 +157,29 @@ stable it looks.
 
 ## Difficulty calibration
 
-- The audit priced the Stone-bridge analysis side "one DCT lemma, ~300–500
-  LOC"; the agent's layer is ~750 LOC and needed a 6.4M-heartbeat budget for
-  the final assembly theorem plus five build repairs after recovery. Rating:
-  priced-right in shape, 1.5× in size, and the elaboration cost was the
-  unpriced dimension.
-- The recovery itself: ~90 minutes from deletion-detected to all-three-
-  recovered-and-committed. The transcript-replay route is now a known
-  ~constant-cost fallback, which changes the risk calculus of integrating
-  foreign worktrees (still: commit first).
+- `stone_quotient_tendsto`: rated MEDIUM, actually HARD — the audit priced
+  it "mechanical, ~300–500 LOC" (`prop-2026-06-15-002`); the layer is ~750
+  LOC with a 6.4M-`maxHeartbeats` budget for the assembly theorem (`whnf`
+  stalls unifying `BorelPVM.scalarPVMMeasureB` terms) plus five
+  post-recovery build repairs. Priced right in shape, 1.5× in size;
+  elaboration cost was the unpriced dimension.
+- `scalarFockSpace_nontrivial`: rated TRIVIAL, actually EASY — the vacuum
+  has norm 1, but `rw [norm_zero]` fails across the
+  `ScalarFockSpace`/`BoseFockSpace` instance-chain seam; the proof had to
+  move inside `BoseFockSpace` and convert by defeq.
+- `spectral_stone_quot_conv`: rated MEDIUM, actually TRIVIAL — expected to
+  need a `Represents` hypothesis; the s771 `SpectralMeasure.represents`
+  field already carries the tie, so once `stone_quotient_tendsto` landed
+  the consumers' existential shape is a two-line `refine`.
+- `tendsto_pvmSumB_self_integral_of_continuous`: rated EASY, actually EASY
+  — but a genuine generalization rather than a restatement: the s781
+  proof's uniform modulus was only ever used at a fixed point, so plain
+  `Continuous` suffices and `UniformContinuous` delegates via
+  `huc.continuous`.
+- The recovery itself: ~90 minutes from deletion-detected to
+  all-three-recovered-and-committed via `scripts/replay-agent-transcript.py`.
+  A known ~constant-cost fallback now — which changes the risk calculus of
+  integrating foreign worktrees (still: commit first).
 
 ## Literature
 
@@ -207,11 +221,8 @@ moment it touched the far side. The bridge folding was nobody's malice:
 bridges here fold when their crew goes home. Now it's written on the wall
 at both ends.
 
-confidence: 87
-breaks: the "logbook" (transcript) is not a perfect record — it gets
-abridged (compacted) under pressure, which the metaphor understates; and
-the "customs manifest" checks were diff *stats* plus previously-read diffs,
-not an independent authority.
+Analogy confidence: 87/100
+Breaks down where: the "logbook" (transcript) is not a perfect record — it gets abridged (compacted) under pressure, which the metaphor understates; and the "customs manifest" checks were diff stats plus previously-read diffs, not an independent authority.
 
 ## How this connects to the mass gap
 
@@ -272,7 +283,21 @@ conjugation layer over the now-Borel-grade `spectralMeasureH`.
   module build green, then full build green before commit (see close-out).
 - Prose sweep: docstring-only by diff inspection; full build green.
 - Proposals: 2 filed. Papers erratum: 1 published in-repo.
-- `make end` integrity suite runs at close-out; results in the commit.
+- `make end`: exit 0; one warning (this journal's first score, since
+  repaired).
+- **Post-close-out addendum (s799 concurrency).** The close-out commit
+  `a77ce72a4` swept in a resurrected `assert_no_sorry
+  bounded_spectral_theorem` (a quartet-deleted name) — s799, already live
+  in the shared directory, caught it at its start-probe and removed it,
+  attributing it to the transcript replay. The replay never touched
+  `PVMBridge.lean`; the true mechanism is `generate-guards.py` keying on
+  `status: done` without checking `provenance: vanished`, so every
+  `make end` would have re-resurrected it. Fixed at source this session
+  (provenance filter in `get_done_entries` + `get_done_decl_names`),
+  verified by `--check` (the name no longer appears in the guard plan);
+  the working tree was re-aligned to HEAD. A stated-reason correction in
+  the s787 sense: the in-file tombstone's "because transcript-replay" is
+  refuted by the mechanism.
 
 ## Files modified
 

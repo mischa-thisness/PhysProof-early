@@ -389,10 +389,18 @@ def check_contagion_freshness():
 
 
 def get_done_decl_names():
-    """Return set of all decl_names with status:done in sorry-db."""
+    """Return set of all decl_names with status:done in sorry-db.
+
+    s798: excludes vanished/missing-file/axiomatized provenance — a done
+    entry with no live declaration must neither receive a guard
+    (get_done_entries) nor protect an existing stale guard from cleanup
+    (guard_cleanup's in_done check); assert_no_sorry on a deleted name is
+    a build error."""
     db = load_sorry_db()
     return {e.get("decl_name", "") for e in db.get("sorrys", [])
-            if e.get("status") == "done"} - {""}
+            if e.get("status") == "done"
+            and e.get("provenance") not in ("vanished", "missing-file",
+                                            "axiomatized")} - {""}
 
 
 def get_open_decl_names():
@@ -419,6 +427,16 @@ def get_done_entries():
     by_file = {}
     for e in db.get("sorrys", []):
         if e.get("status") != "done":
+            continue
+        # s798: a done entry whose declaration no longer exists in the tree
+        # (provenance vanished/missing-file/axiomatized, i.e. proof_kind
+        # stale) must not get a guard — assert_no_sorry on a deleted name
+        # is a build error. This is the mechanism that resurrected
+        # `assert_no_sorry bounded_spectral_theorem` in a77ce72a4 (s799's
+        # in-file tombstone blamed the transcript replay; the replay never
+        # touched PVMBridge — guard regeneration from the stale-done DB
+        # record did, and would have again on every `make end`).
+        if e.get("provenance") in ("vanished", "missing-file", "axiomatized"):
             continue
         kind = e.get("kind", "unknown")
         if kind not in GUARD_KINDS:
