@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-07T20:26:04-06:00 -->
+<!-- Last updated: 2026-08-08T14:15:48-06:00 -->
 
 ## Current Project State
 
@@ -359,15 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       799 sessions
+       800 sessions
 
 ### Next Priority
-1. Integrate the cpt attack's outcome (close, or a one-lemma residual with today's
-   NOTE quality).
-2. Consumer migration onto the proved option-(2) statements + the level-2
-   retirement decision for the inconsistent ODE pair (needs a proposal).
-3. The two open decisions for Mischa: prop-2026-08-08-001 (case-split
-   classifications) and -002 (field-indirection detector mode); plus the scoped
-   Cloudflare Workers token, and the rigor-gate's 16 dimensional highs.
-4. The `weighted_stepFun` kernel refutation (~200-400 LOC) — the sanctioned first
+1. **The re-routing repair** for the measurable-grade consumers —
+   closure path (b) (resolvent-first reconstruction through the
+   axiom-free continuous calculus) is the audit's recorded lever; the
+   consumers' reclassification decision should ride the same session.
+2. **Mischa's queue:** `prop-2026-08-08-003` (ODE-pair retirement, L3 —
+   unblocks the contradictory-axioms bucket emptying), `-001`
+   (case-splits), `-002` (field-indirection detector); the Cloudflare
+   Workers token; and — new, urgent — **the dashboard is DOWN**
 - …(truncated — see latest journal)

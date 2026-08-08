@@ -1,0 +1,61 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale~0.78 body>=14 fine>=11
+  (30, 44, 220, 20, "Session 800")
+  (250, 44, 180, 11, "GENUINE - REFUTATION")
+  (30, 74, 400, 15, "the countermodel that got simpler")
+  (30, 112, 400, 14, "weighted_stepFun_L2_convergence:")
+  (30, 134, 400, 14, "FALSE-AS-STATED, kernel-checked")
+  (30, 196, 340, 14, "the truncation ladder of 1/3")
+  (352, 292, 60, 14, "1/3")
+  (46, 372, 60, 12, "theta2")
+  (196, 372, 60, 12, "theta4")
+  (286, 372, 60, 12, "theta6")
+  (30, 432, 400, 14, "sampled reading at level m:")
+  (30, 462, 380, 16, "1  0  1  0  1  0  - never settles")
+  (30, 512, 400, 14, "true Dirac reading: constant")
+  (30, 580, 400, 14, "the tick-mark reading flips at every")
+  (30, 602, 400, 14, "other zoom level; the true reading")
+  (30, 624, 400, 14, "never moves - sampling is not")
+  (30, 646, 160, 14, "integration")
+  (30, 706, 400, 11, "weighted_stepFun_L2_convergence_refuted - 0 sorrys")
+  (30, 726, 400, 11, "assert_not_axiom: never consumes what it refutes")
+  (30, 766, 400, 11, "s800 - the audit sketched a Liouville number;")
+  (30, 786, 300, 11, "the kernel needed only one third")
+-->
+  <text x="30" y="44" font-size="20" font-style="italic" fill="var(--text)">Session 800</text>
+  <rect x="244" y="28" width="186" height="24" rx="12" fill="none" stroke="var(--green)" stroke-width="1"/>
+  <text x="252" y="45" font-size="11" fill="var(--green)">GENUINE · REFUTATION</text>
+  <text x="30" y="74" font-size="15" font-style="italic" fill="var(--text2)">the countermodel that got simpler</text>
+  <text x="30" y="112" font-size="14" fill="var(--text)">weighted_stepFun_L2_convergence:</text>
+  <text x="30" y="134" font-size="14" fill="var(--red)">FALSE-AS-STATED, kernel-checked</text>
+
+  <!-- ladder, full width -->
+  <text x="30" y="196" font-size="14" fill="var(--text2)">the truncation ladder of 1/3</text>
+  <line x1="30" y1="320" x2="420" y2="320" stroke="var(--text3)" stroke-width="2"/>
+  <line x1="380" y1="296" x2="380" y2="344" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="352" y="292" font-size="14" fill="var(--accent)">1/3</text>
+  <circle cx="60" cy="320" r="9" fill="var(--green)"/>
+  <circle cx="210" cy="320" r="8" fill="none" stroke="var(--text3)" stroke-width="2"/>
+  <circle cx="300" cy="320" r="7" fill="var(--green)"/>
+  <circle cx="345" cy="320" r="6" fill="none" stroke="var(--text3)" stroke-width="2"/>
+  <circle cx="364" cy="320" r="5" fill="var(--green)"/>
+  <circle cx="373" cy="320" r="4" fill="none" stroke="var(--text3)" stroke-width="1.5"/>
+  <text x="46" y="372" font-size="12" fill="var(--text3)">&#952;&#8322;</text>
+  <text x="196" y="372" font-size="12" fill="var(--text3)">&#952;&#8324;</text>
+  <text x="286" y="372" font-size="12" fill="var(--text3)">&#952;&#8326;</text>
+
+  <text x="30" y="432" font-size="14" fill="var(--text2)">sampled reading at level m:</text>
+  <text x="30" y="462" font-size="16" fill="var(--red)">1&#160;&#160;0&#160;&#160;1&#160;&#160;0&#160;&#160;1&#160;&#160;0&#160;&#160;&#8212; never settles</text>
+  <text x="30" y="512" font-size="14" fill="var(--accent)">true Dirac reading: constant</text>
+  <line x1="30" y1="530" x2="420" y2="530" stroke="var(--accent)" stroke-width="2"/>
+
+  <text x="30" y="580" font-size="14" font-style="italic" fill="var(--text2)">the tick-mark reading flips at every</text>
+  <text x="30" y="602" font-size="14" font-style="italic" fill="var(--text2)">other zoom level; the true reading</text>
+  <text x="30" y="624" font-size="14" font-style="italic" fill="var(--text2)">never moves &#8212; sampling is not</text>
+  <text x="30" y="646" font-size="14" font-style="italic" fill="var(--text2)">integration</text>
+
+  <text x="30" y="706" font-size="11" fill="var(--text3)">weighted_stepFun_L2_convergence_refuted · 0 sorrys</text>
+  <text x="30" y="726" font-size="11" fill="var(--text3)">assert_not_axiom: never consumes what it refutes</text>
+  <text x="30" y="766" font-size="11" font-style="italic" fill="var(--text3)">s800 · the audit sketched a Liouville number;</text>
+  <text x="30" y="786" font-size="11" font-style="italic" fill="var(--text3)">the kernel needed only one third</text>
+</svg>

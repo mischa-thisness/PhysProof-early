@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T20:25:12.943619",
+  "generated": "2026-08-08T14:14:52.701400",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31113,6 +31113,58 @@
       "sorry_refs": [
         "translations_generated"
       ]
+    },
+    {
+      "description": "**Statement-first design.** Working out the entire countermodel on paper",
+      "session": 800,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The recursion trick.** Defining the truncation numerators by",
+      "session": 800,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Naming the summand.** Zeta-reducing the axiom's `let`-bound summand",
+      "session": 800,
+      "heading": "What worked",
+      "sorry_refs": [
+        "let"
+      ]
+    },
+    {
+      "description": "**Refute in hypothesis form.** A false axiom's kernel-checked refutation",
+      "session": 800,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Recursions beat closed forms in countermodel arithmetic.** Any",
+      "session": 800,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Doc-comment attachment is strict**: nothing \u2014 `set_option \u2026 in`,",
+      "session": 800,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "set_option \u2026 in"
+      ]
+    },
+    {
+      "description": "**A false statement's refutation can be cheaper than its intended",
+      "session": 800,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The kernel simplifies countermodels.** The audit's sketch reached",
+      "session": 800,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34978,6 +35030,16 @@
       "type": "strategy",
       "context": "session_799",
       "description": "session 799: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_800",
+      "description": "session 800: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "s800-refutation",
+      "description": "s800 mandate: kernel-check the weighted_stepFun FALSE-AS-STATED record (the audit's sanctioned first repair step, carried since s797) || like a building inspector who condemned a floor on paper finally jacking a test-load onto it before anyone rebuilds"
     }
   ],
   "effectiveness": [
@@ -40281,10 +40343,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4265,
+    "journal_insights": 4273,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 6,
+    "activity_events": 8,
     "effectiveness_scored": 346
   },
   "by_module": {

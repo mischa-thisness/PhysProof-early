@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T19:18:14.198485",
+  "generated": "2026-08-08T13:39:21.688761",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 366,
+    "files_audited": 368,
     "files_with_findings": 8,
-    "files_clean": 358,
+    "files_clean": 360,
     "integrity_avg": 96
   },
   "findings": [
@@ -39,21 +39,21 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1333,
+      "line": 1384,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1335,
+      "line": 1386,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1337,
+      "line": 1388,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -108,28 +108,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 713,
+      "line": 728,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 715,
+      "line": 730,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 717,
+      "line": 732,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 719,
+      "line": 734,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -374,6 +374,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-05-07"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "id": "antiunitary_borel_conjugation",
+      "label": "Antiunitary conjugation at Borel grade (the Stone bridge)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
@@ -2240,6 +2249,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "id": "causal_mixin",
+      "label": "Causal order attached \u2014 the optional mixin",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
       "id": "causal_structure",
       "label": "Causal structure \u2014 the missing bracket",
@@ -2689,7 +2707,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-07"
+      "auditDate": "2026-08-08"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2802,7 +2820,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-07"
+      "auditDate": "2026-08-08"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
