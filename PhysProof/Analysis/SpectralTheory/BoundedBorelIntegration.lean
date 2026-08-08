@@ -1794,18 +1794,19 @@ private theorem integral_indicator_const_complex (μ : MeasureTheory.Measure ℝ
   -- +- the two coercions ℝ → ℂ differ only in the instance path
   with_unfolding_all rfl
 
-/-- **The diagonal sampled sums converge to the genuine integral**
-(R5-support, s781): for a bounded uniformly continuous symbol,
-`pvmSumB E f n x x → ∫ f dμ_x`. The sampled sum is the integral of the
-piecewise-sampled step function `f(gridpoint of the cell containing t)`
-(zero outside the window `[−n, n)`); the step functions converge to `f`
-pointwise (uniform continuity + shrinking cells + eventual window
-membership) under the constant dominator `C` against the finite measure
-`μ_x`, and dominated convergence closes. Physically: refining the energy
-resolution of the Born-rule Riemann sum recovers the exact spectral
-expectation of the symbol. -/
-theorem tendsto_pvmSumB_self_integral (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
-    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+/-- **The diagonal sampled sums converge to the genuine integral, at
+plain-continuity grade** (s797, the Stone-quotient bridge): for a bounded
+CONTINUOUS symbol, `pvmSumB E f n x x → ∫ f dμ_x`. Generalizes the s781
+uniformly-continuous statement below (which now delegates here): the only
+place the modulus entered was the pointwise convergence of the sampled
+step functions, and for a FIXED evaluation point `t` continuity AT `t` is
+all the shrinking dyadic cell needs — the sample gridpoint of the cell
+containing `t` is within `2⁻ⁿ` of `t`. The Stone-quotient layer
+(`StonesTheorem.lean`) consumes this grade for product symbols
+`conj f · f`, whose uniform continuity is not free even when `f`'s is. -/
+theorem tendsto_pvmSumB_self_integral_of_continuous (E : BorelPVM H)
+    (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (x : H) :
     Filter.Tendsto (fun n => pvmSumB E f n x x) Filter.atTop
       (nhds (∫ t, f t ∂(scalarPVMMeasureB E x))) := by
   set μ := scalarPVMMeasureB E x with hμ_def
@@ -1888,7 +1889,9 @@ theorem tendsto_pvmSumB_self_integral (E : BorelPVM H) (f : ℝ → ℂ) (C : �
     intro t
     rw [Metric.tendsto_atTop]
     intro ε hε
-    obtain ⟨δ, hδ0, hδ⟩ := Metric.uniformContinuous_iff.mp huc ε hε
+    -- +- continuity AT the fixed point `t` supplies the modulus the s781
+    -- +- proof drew from uniform continuity
+    obtain ⟨δ, hδ0, hδ⟩ := Metric.continuousAt_iff.mp (hfc.continuousAt) ε hε
     obtain ⟨N₁, hN₁⟩ : ∃ N₁ : ℕ, (1 : ℝ) / 2^N₁ < δ := by
       obtain ⟨N₁, hN₁⟩ := exists_pow_lt_of_lt_one hδ0
         (by norm_num : (1 : ℝ) / 2 < 1)
@@ -1935,6 +1938,23 @@ theorem tendsto_pvmSumB_self_integral (E : BorelPVM H) (f : ℝ → ℂ) (C : �
     (fun n => Filter.Eventually.of_forall (hbound n))
     (Filter.Eventually.of_forall hlim)
   exact hdct.congr (fun n => (hsum_eq n).symm)
+
+/-- **The diagonal sampled sums converge to the genuine integral**
+(R5-support, s781): for a bounded uniformly continuous symbol,
+`pvmSumB E f n x x → ∫ f dμ_x`. The sampled sum is the integral of the
+piecewise-sampled step function `f(gridpoint of the cell containing t)`
+(zero outside the window `[−n, n)`); the step functions converge to `f`
+pointwise (shrinking cells + eventual window membership) under the
+constant dominator `C` against the finite measure `μ_x`, and dominated
+convergence closes. Physically: refining the energy resolution of the
+Born-rule Riemann sum recovers the exact spectral expectation of the
+symbol. Since s797 this delegates to the plain-continuity grade above —
+the uniform modulus was never load-bearing. -/
+theorem tendsto_pvmSumB_self_integral (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    Filter.Tendsto (fun n => pvmSumB E f n x x) Filter.atTop
+      (nhds (∫ t, f t ∂(scalarPVMMeasureB E x))) :=
+  tendsto_pvmSumB_self_integral_of_continuous E f C hC hf huc.continuous x
 
 end BorelPVM
 
