@@ -618,7 +618,7 @@ theorem os_reconstruction_with_mass_gap_unconditional {G : Type*}
     exact ⟨(⟨0, by omega⟩, ⟨0, lieDim_pos G⟩)⟩
   -- Invoke the principled Mathlib-debt axiom for the `yangMillsFieldContent`
   -- field index, then rebuild the existential in the form required here.
-  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap'⟩ :=
+  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap', _htie⟩ :=
     os_reconstruction_with_mass_gap_and_nontriviality_axiom
       (FI := yangMillsFieldContent G) os Δ hΔ hgap
   exact ⟨H, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap'⟩

@@ -1630,6 +1630,94 @@ each invoke this axiom through an honest projection / composition step
 (case split or existential weakening).
 -/
 
+/-- **The output-determined-by-input tie for OS reconstruction**
+    (s799, 2026-08-06 audit P0 §4): the reconstructed Wightman theory's
+    two-point data agrees with the OS input's Schwinger data.
+
+    There is a reconstruction map `R` sending each Euclidean test
+    function supported at positive time to a vector of the reconstructed
+    Hilbert space, such that:
+
+    * **(i) Gram / reflection-positivity tie.** For positive-time test
+      functions `f, g`, the Hilbert-space inner product of the
+      reconstructed vectors is the input's two-point Schwinger function
+      on the time-reflected pair: `⟨R f, R g⟩ = S₂(θf ⊗ g)`. This is
+      the defining identity of the OS physical-Hilbert-space
+      construction (Glimm & Jaffe Thm 6.1.5: the RP form IS the inner
+      product).
+    * **(ii) Heat-semigroup tie (Borel/weak grade).** For `s ≥ 0`, the
+      matrix element of `e^{-sH}` between reconstructed vectors —
+      expressed against the Hamiltonian's Borel spectral measure via
+      `offDiagIntegralB` — equals the input's `S₂` with the second
+      argument translated forward by Euclidean time `s`:
+      `⟨R f, e^{-sH} R g⟩ = S₂(θf ⊗ T_s g)`. This is the semigroup
+      identity through which the Euclidean decay rate becomes the
+      spectral gap (mass-gap transfer, Glimm & Jaffe Ch. 7) — the same
+      `spectralMeasureH` that `hasMassGap` constrains is the one that
+      must reproduce the input's Schwinger data.
+
+    **Why this def exists (provenance).** Two auditors independently
+    found that `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
+    bound its OS input and never tied output to input: its conclusion
+    factored through `∀ Δ > 0, ∃ qft, nontrivial ∧ gap Δ` (any OS theory
+    with gap Δ exists — e.g. `trivialOSTheory` — so the input was
+    decorative, and the trivial-vacuum inputs in three downstream
+    closures were decorative with it). This def is the strongest tie the
+    current vocabulary expresses without analytic-continuation machinery
+    (the full Wightman-function agreement needs the tube-domain
+    continuation, not yet built — that remainder stays in the axiom's
+    retirement plan).
+
+    The `R`-existential is not junk-instantiable against a nontrivial
+    input: (i) forces the Gram matrix of the `R`-vectors to BE the
+    input's `S₂`-data, and (ii) forces the carried spectral measure of
+    the Hamiltonian to reproduce the input's Euclidean time decay. For
+    the trivial input (`S_n ≡ 0`, n ≥ 1) the tie is satisfied by
+    `R = 0` — which is the honest statement that trivial Euclidean data
+    reconstructs trivial one-field vectors, now visible in the type
+    rather than hidden by an unused binder.
+
+    **Reference:** Osterwalder & Schrader (1973/1975); Glimm & Jaffe,
+    *Quantum Physics*, Thm 6.1.5 + Ch. 7. -/
+def OSReconstructionTwoPointTie {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (os : OSTheory) (qft : WightmanTheory FI H) : Prop :=
+  ∃ R : (EuclideanSpace4 → ℝ) → H,
+    -- (i) Gram / reflection-positivity tie: ⟨R f, R g⟩ = S₂(θf ⊗ g).
+    (∀ f g : EuclideanSpace4 → ℝ,
+      (∀ x, f x ≠ 0 → x ∈ positiveHalfSpace) →
+      (∀ x, g x ≠ 0 → x ∈ positiveHalfSpace) →
+      @inner ℂ H _ (R f) (R g) =
+        ((os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f (timeReflection x) * g y) : ℝ) : ℂ)) ∧
+    -- (ii) Heat-semigroup tie: ⟨R f, e^{-sH} R g⟩ = S₂(θf ⊗ T_s g),
+    -- with e^{-sH} taken against the carried Borel spectral measure of
+    -- the Hamiltonian (weak/matrix-element grade, `offDiagIntegralB`).
+    (∀ (s : ℝ), 0 ≤ s →
+      ∀ f g : EuclideanSpace4 → ℝ,
+      (∀ x, f x ≠ 0 → x ∈ positiveHalfSpace) →
+      (∀ x, g x ≠ 0 → x ∈ positiveHalfSpace) →
+      BorelPVM.offDiagIntegralB qft.spectralMeasureH.pvm
+          (fun lam => ((Real.exp (-(s * lam)) : ℝ) : ℂ)) (R f) (R g) =
+        ((os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          let y' : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+              (fun k => if k = (0 : Fin 4) then
+                  WithLp.equiv 2 (Fin 4 → ℝ) y k - s
+                else WithLp.equiv 2 (Fin 4 → ℝ) y k)
+          f (timeReflection x) * g y') : ℝ) : ℂ))
+
 /-- **Structural property: OS reconstruction with mass-gap transfer and
     nontriviality** (session 346 iter 11, mirroring CPTTheorem.lean's
     iter-6 treatment of `WightmanReconstructionAntiunitaryProperty`).
@@ -1638,8 +1726,9 @@ each invoke this axiom through an honest projection / composition step
     such that `os` exhibits exponential decay at rate `Δ` (i.e.
     `os.hasMassGap Δ`), the property asserts the existence of a complete
     complex Hilbert space `H`, a Wightman theory `qft : WightmanTheory
-    FI H`, and that this `qft` is **both** nontrivial **and** has spectral
-    mass gap `Δ`.
+    FI H`, and that this `qft` is nontrivial, has spectral mass gap `Δ`,
+    **and** (s799) realizes the input's two-point Schwinger data
+    (`OSReconstructionTwoPointTie os qft`).
 
     **Why a named def.** Pre-iter-11 the axiom's conclusion was a bare
     five-binder existential (`∃ H, ..., qft.isNontrivial ∧
@@ -1647,9 +1736,16 @@ each invoke this axiom through an honest projection / composition step
     `OSReconstructionWithMassGapProperty`, mirroring the iter-6 pattern
     in `CPTTheorem.lean` for `WightmanReconstructionAntiunitaryProperty`.
 
-    Logically equivalent to the previous existential — but structurally
-    typed via the named def. Path β projection theorems (extract `H`,
-    extract `qft`, extract `isNontrivial`, extract `hasMassGap`) become
+    **s799 (2026-08-06 audit P0 §4): third conjunct added.** The
+    pre-s799 conclusion never mentioned `os`, so the property (and the
+    axiom asserting it) factored through
+    `∀ Δ > 0, ∃ qft, nontrivial ∧ gap Δ` — the OS input was decorative
+    (two auditors, independently). The `OSReconstructionTwoPointTie`
+    conjunct makes the output determined by the input at the two-point
+    level; see its docstring for exactly what is and is not tied.
+
+    Path β projection theorems (extract `H`, extract `qft`, extract
+    `isNontrivial`, extract `hasMassGap`, extract the tie) remain the
     stable surface for downstream consumers.
 
     **References.** Osterwalder & Schrader, Commun. Math. Phys. 31
@@ -1663,7 +1759,7 @@ def OSReconstructionWithMassGapProperty
     (os : OSTheory) (Δ : ℝ) (_hΔ : 0 < Δ) (_hos : os.hasMassGap Δ) : Prop :=
   ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
     (_ : CompleteSpace H) (qft : WightmanTheory FI H),
-    qft.isNontrivial ∧ qft.hasMassGap Δ
+    qft.isNontrivial ∧ qft.hasMassGap Δ ∧ OSReconstructionTwoPointTie os qft
 
 /-- **Mathlib-debt axiom (session 250; iter-11 restated 2026-04-28):**
     Osterwalder-Schrader reconstruction with mass-gap transfer and
@@ -1699,6 +1795,22 @@ def OSReconstructionWithMassGapProperty
     reconstruction infrastructure not currently in Mathlib. The axiom is
     an explicit, parameterized Mathlib-debt statement — it encodes a
     known mathematical result, not a fabricated premise.
+
+    **Assertion STRENGTHENED s799 (2026-08-06 audit P0 §4).** Until s799
+    the axiom's conclusion never mentioned its OS input `_os` — it bound
+    the input and asserted only `∃ qft, nontrivial ∧ gap Δ`, so the
+    axiom factored through `∀ Δ > 0, ∃ qft, ...` (the input `os` was
+    decorative: `trivialOSTheory` supplies an OS theory with gap `Δ` for
+    every `Δ > 0`). Two auditors found this independently; because of
+    it, the trivial-vacuum OS inputs constructed in the three downstream
+    closures did no work. The conclusion now carries the
+    `OSReconstructionTwoPointTie` conjunct — the reconstructed theory's
+    two-point data (Gram matrix of reconstructed vectors AND the
+    heat-semigroup matrix elements of its Hamiltonian's spectral
+    measure) must agree with the input's `S₂`. Strengthening the
+    statement of a debt axiom strengthens what we owe, which is honest;
+    both added clauses are true of the classical construction
+    (Glimm-Jaffe Thm 6.1.5, Ch. 7).
 
     **Retirement path.** When Mathlib or PhysProof acquires:
 
@@ -1803,6 +1915,17 @@ theorem OSReconstructionWithMassGapProperty.qft_isNontrivial
     h.qft.isNontrivial :=
   h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.1
 
+/-- **Path β: the reconstructed theory realizes the input's two-point
+    Schwinger data** (s799, 2026-08-06 audit P0 §4). Pure structural
+    projection of the property's third conjunct — the clause that makes
+    the OS input non-decorative. -/
+theorem OSReconstructionWithMassGapProperty.qft_osTwoPointTie
+    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]
+    {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
+    (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
+    OSReconstructionTwoPointTie os h.qft :=
+  h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2.2
+
 /-- **Path β: the reconstructed Wightman theory has spectral mass gap
     `Δ`** — the same gap value `Δ` exhibited by the input OS theory. Pure
     structural projection of the property's second conjunct. This is the
@@ -1814,7 +1937,7 @@ theorem OSReconstructionWithMassGapProperty.qft_hasMassGap
     {os : OSTheory} {Δ : ℝ} {hΔ : 0 < Δ} {hos : os.hasMassGap Δ}
     (h : OSReconstructionWithMassGapProperty FI os Δ hΔ hos) :
     h.qft.hasMassGap Δ :=
-  h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2
+  h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2.1
 
 /-- **Path β: the gap value is positive.** Trivially extracted from the
     input `hΔ`, but stated against the property witness for uniformity
@@ -1886,8 +2009,9 @@ theorem OS_massGap_implies_Wightman_massGap_unconditional
       qft.hasMassGap Δ := by
   -- Unpack the full OS → Wightman reconstruction data over the `Unit`
   -- field index: Hilbert space, inner-product / completeness structure,
-  -- Wightman theory, and the two conjuncts (nontriviality + mass gap).
-  obtain ⟨H, hnag, hips, hcs, qft, _hnt, hgap⟩ :=
+  -- Wightman theory, and the three conjuncts (nontriviality + mass gap
+  -- + s799 input two-point tie).
+  obtain ⟨H, hnag, hips, hcs, qft, _hnt, hgap, _htie⟩ :=
     os_reconstruction_with_mass_gap_and_nontriviality_axiom (FI := Unit) os Δ hΔ hos
   -- Reconstruct the weaker existential using only the mass-gap conjunct.
   exact ⟨H, hnag, hips, hcs, qft, hgap⟩

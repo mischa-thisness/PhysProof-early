@@ -360,6 +360,21 @@ theorem yang_mills_existence_and_mass_gap
     axiom's debt grew by exactly the tie its name always claimed; the
     retirement path below is unchanged.
 
+    **Assertion STRENGTHENED again s799 (2026-08-06 audit P0 §1).**
+    Until s799 the `schwingerDysonCondition` conjunct inside
+    `hasClassicalLimit` was universally true (junk witness `⟨-I, 1⟩`;
+    the Euler-Lagrange operator was not even read), so this axiom's
+    classical-limit clause asserted nothing beyond the three
+    action-only conditions. Since s799 the SD conjunct is the genuine
+    smeared field equation `W₂(D f, g) = -i ∫ f·g`, so the axiom now
+    asserts a real quantum-classical tie. Note the pre-existing caveat
+    below about adversarial inputs applies more widely now: just as an
+    unbounded-below `classicalAction` already made the classical-limit
+    clause unsatisfiable, an `eulerLagrangeOp` unrelated to any genuine
+    field equation (e.g. `fun _ _ => 0`) now does too. The axiom is to
+    be read, as its docstring always intended, at the physical
+    Yang-Mills input.
+
     **Mathematical content / infrastructure required to discharge:**
 
     * `os_reconstruction_with_mass_gap_and_nontriviality_axiom`
@@ -602,7 +617,7 @@ theorem yang_mills_3d_mass_gap_unconditional
   --   field-index type. This encapsulates the ~1000 pages of Magnen-
   --   Rivasseau-Seneor / Glimm-Jaffe Euclidean reconstruction +
   --   mass-gap-transfer infrastructure.
-  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w⟩ :=
+  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w, _htie⟩ :=
     os_reconstruction_with_mass_gap_and_nontriviality_axiom
       (FI := yangMillsFieldContent G) os 1 hΔ hgap_os
   -- Step 5: Repackage into the target existential with the explicit

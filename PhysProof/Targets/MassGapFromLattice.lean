@@ -1492,7 +1492,7 @@ theorem lattice_to_wightman_unconditional {G : Type*}
     exact ⟨(⟨0, by omega⟩, ⟨0, lieDim_pos G⟩)⟩
   -- Step 4: Invoke the Mathlib-debt axiom for the `yangMillsFieldContent`
   -- field index.
-  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w⟩ :=
+  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w, _htie⟩ :=
     os_reconstruction_with_mass_gap_and_nontriviality_axiom
       (FI := yangMillsFieldContent G) os 1 hΔ hgap_os
   -- Step 5: Repackage the output existential.
@@ -1579,7 +1579,7 @@ theorem lattice_to_wightman_unconditional_strong {G : Type*}
   have hne : Nonempty (yangMillsFieldContent G) := by
     unfold yangMillsFieldContent
     exact ⟨(⟨0, by omega⟩, ⟨0, lieDim_pos G⟩)⟩
-  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w⟩ :=
+  obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w, _htie⟩ :=
     os_reconstruction_with_mass_gap_and_nontriviality_axiom
       (FI := yangMillsFieldContent G) os 1 hΔ hgap_os
   refine ⟨H, hnag, hips, hcs, qft, hnt, ⟨1, hΔ, hgap_w⟩, ?_⟩
