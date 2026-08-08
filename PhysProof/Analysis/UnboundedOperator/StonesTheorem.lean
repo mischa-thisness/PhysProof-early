@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 0 sorry tokens (stale "3 sorrys" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem are CONDITIONAL FORM since s209 (Stone-quotient dominated convergence resp. the bijection witness taken as explicit hypotheses, not sorrys); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩).
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 0 sorry tokens (stale "3 sorrys" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem keep their s209 CONDITIONAL-FORM hypotheses as reduction lemmas, but since s797 the Stone-quotient dominated-convergence hypothesis is DISCHARGED at the spectral group (stone_quotient_L2_convergence + stone_quotient_tendsto, via the clamp calculus and the Borel scalar spectral measure; unconditional corollaries spectralGenerator_extends_unconditional / spectralGenerator_restriction_unconditional / stones_theorem_forward_unconditional, zero new axioms); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩).
 integrity: 100
 findings: 0
 contagion: 0
@@ -171,6 +171,7 @@ import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 
 noncomputable section
 
@@ -1360,6 +1361,643 @@ private theorem exp_diff_quot_norm_le (α : ℝ) (t : ℝ) (ht : t ≠ 0) :
     _ = |t * α| := Real.norm_eq_abs _
     _ = |α| * |t| := by rw [abs_mul]; ring
 
+-- ============================================================
+-- The Stone-quotient dominated-convergence layer (s797)
+-- ============================================================
+
+/-! ### Discharging the Stone-quotient hypothesis
+
+The s209 conditional forms `spectralGenerator_extends` /
+`spectralGenerator_restriction` / `stones_theorem_forward` below defer ONE
+piece of analysis: for `x ∈ D(A)` the difference quotient
+`(it)⁻¹·(U(t)x − x)` of the spectral group converges in `H` to `A x`.
+The 2026-08-06 audit priced this at exactly one dominated-convergence
+lemma: `(e^{iλt} − 1)/(it) → λ` in `L²(μ_x)` as `t → 0`, where
+`μ_x = ⟪x, E(·)x⟫` is the scalar spectral measure, dominated by `|λ|`
+via `|e^{iθ} − 1| ≤ |θ|`, with `λ² ∈ L¹(μ_x)` exactly because
+`x ∈ D(A)`. This section builds that lemma and the bridge from `L²(μ_x)`
+to `H`-norm, entirely in the consumers' own vocabulary and with zero new
+axioms:
+
+* `stoneQuotFun` — the quotient symbol `q_t(s) = (it)⁻¹·(e^{ist} − 1)`,
+  with its pointwise limit (`stoneQuotFun_tendsto`) and `t`-uniform
+  domination `‖q_t(s)‖ ≤ |s|` (`stoneQuotFun_norm_le_abs`);
+* `inner_integralBoundedContinuous_self_eq_integral` — diagonal matrix
+  elements of the axiom-free continuous calculus are integrals against
+  the Borel-grade scalar spectral measure;
+* `norm_sq_integralBoundedContinuous_eq_integral` — the isometry
+  `‖(∫ f dE) v‖² = ∫ ‖f‖² dμ_v` for bounded continuous symbols;
+* `integrable_sq_of_bddAbove_clampIntegrals` — finite second moment on
+  the clamp domain (which, through the s771 `SpectralMeasure.represents`
+  field, IS `D(A)`);
+* `stone_quotient_L2_convergence` — the audit's headline lemma;
+* `stone_quotient_tendsto` — the strong (`H`-norm) convergence, via the
+  clamp decomposition `D_t x − Ax = (D_t x − C_N x) + (C_N x − Ax)`;
+* (after the reduction lemmas below) `spectral_stone_quot_conv` and the
+  three `*_unconditional` consumers with the hypothesis removed. -/
+
+section StoneQuotientConvergence
+
+open ProjectionValuedMeasure
+
+/-- The Stone difference-quotient symbol `q_t(s) = (it)⁻¹·(e^{ist} − 1)`,
+in the multiplicative normal form the difference quotient of the unitary
+group produces. Pointwise it converges to the identity symbol
+(`stoneQuotFun_tendsto`) and is dominated by `|s|` uniformly in `t`
+(`stoneQuotFun_norm_le_abs`) — the two legs of the dominated-convergence
+discharge. -/
+def stoneQuotFun (t : ℝ) : ℝ → ℂ :=
+  fun s => ((t : ℂ) * Complex.I)⁻¹ * (expFun t s - 1)
+
+theorem stoneQuotFun_continuous (t : ℝ) : Continuous (stoneQuotFun t) :=
+  continuous_const.mul ((expFun_continuous t).sub continuous_const)
+
+/-- Boundedness of the quotient symbol at FIXED `t` (the constant depends
+on `t`; the `t`-uniform bound is `stoneQuotFun_norm_le_abs`, whose bound
+`|s|` is not a constant). -/
+theorem stoneQuotFun_bdd (t : ℝ) :
+    ∃ (C : ℝ), ∀ (s : ℝ), ‖stoneQuotFun t s‖ ≤ C := by
+  refine ⟨‖((t : ℂ) * Complex.I)⁻¹‖ * 2, fun s => ?_⟩
+  unfold stoneQuotFun
+  rw [norm_mul]
+  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+  have h1 : ‖expFun t s‖ ≤ 1 := by
+    simp only [expFun, Complex.norm_exp]
+    rw [Complex.mul_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_re,
+      Complex.ofReal_im]
+    simp
+  calc ‖expFun t s - 1‖ ≤ ‖expFun t s‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
+    _ ≤ 1 + 1 := by rw [norm_one]; linarith
+    _ = 2 := by norm_num
+
+/-- The quotient symbol in division form: `q_t(s) = (e^{ist} − 1)/(it)`.
+Aligns the smul normal form with the shape of `exp_diff_quot_tendsto` /
+`exp_diff_quot_norm_le`. -/
+private theorem stoneQuotFun_eq_div (t s : ℝ) :
+    stoneQuotFun t s
+      = (Complex.exp (Complex.I * (t : ℂ) * (s : ℂ)) - 1) /
+          (Complex.I * (t : ℂ)) := by
+  unfold stoneQuotFun expFun
+  rw [div_eq_mul_inv, mul_comm Complex.I ((t : ℂ))]
+  exact mul_comm _ _
+
+/-- **The domination bound, uniformly in `t`**: `‖q_t(s)‖ ≤ |s|`. At
+`t = 0` the symbol vanishes identically; otherwise this is
+`exp_diff_quot_norm_le`, i.e. `|e^{iθ} − 1| ≤ |θ|`. -/
+theorem stoneQuotFun_norm_le_abs (t s : ℝ) : ‖stoneQuotFun t s‖ ≤ |s| := by
+  rcases eq_or_ne t 0 with rfl | ht
+  · simp [stoneQuotFun, expFun, abs_nonneg]
+  · rw [stoneQuotFun_eq_div]
+    exact exp_diff_quot_norm_le s t ht
+
+/-- **The pointwise limit**: for each `s`, `q_t(s) → s` as `t → 0` through
+nonzero times. Wraps `exp_diff_quot_tendsto` in the smul normal form. -/
+theorem stoneQuotFun_tendsto (s : ℝ) :
+    Filter.Tendsto (fun t : ℝ => stoneQuotFun t s)
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (s : ℂ)) :=
+  (exp_diff_quot_tendsto s).congr fun t => (stoneQuotFun_eq_div t s).symm
+
+/-- Proof-irrelevant symbol congruence for the continuous calculus: equal
+symbols give equal integrals, regardless of which boundedness/continuity
+witnesses the two sides carry. -/
+private theorem integralBoundedContinuous_congr_symbol
+    (E : ProjectionValuedMeasure H) {f g : ℝ → ℂ} (hfg : f = g)
+    (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
+    (hfc : Continuous f) (hgc : Continuous g) :
+    E.integralBoundedContinuous f hf hfc
+      = E.integralBoundedContinuous g hg hgc := by
+  subst hfg
+  rfl
+
+/-- **Diagonal matrix elements of the continuous calculus are integrals
+against the Borel-grade scalar spectral measure**:
+`⟪v, (∫ f dE) v⟫ = ∫ f dμ_v` with `μ_v = ⟪v, E(·)v⟫`
+(`BorelPVM.scalarPVMMeasureB` of the Borel restriction `toBorelPVM`).
+Chain: the calculus is the strong limit of its dyadic step approximations
+(`integralBoundedContinuous_tendsto_stepApprox`, axiom-free); the step
+matrix elements ARE the sampled Riemann sums
+(`BorelPVM.inner_stepApprox_eq_pvmSumB`; the all-sets and Borel-grade
+step approximations agree definitionally); and the sampled sums converge
+to the genuine integral
+(`BorelPVM.tendsto_pvmSumB_self_integral_of_continuous`, s797). -/
+theorem inner_integralBoundedContinuous_self_eq_integral
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
+    (v : H) :
+    @inner ℂ H _ v (E.integralBoundedContinuous f hf_bdd hfc v)
+      = ∫ s, f s ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM v) := by
+  obtain ⟨C, hfC⟩ := id hf_bdd
+  have hC' : (0 : ℝ) ≤ max C 0 := le_max_right _ _
+  have hfC' : ∀ s, ‖f s‖ ≤ max C 0 := fun s =>
+    le_trans (hfC s) (le_max_left _ _)
+  have h1 : Filter.Tendsto
+      (fun n => @inner ℂ H _ v ((E.stepApprox f n) v)) Filter.atTop
+      (nhds (@inner ℂ H _ v (E.integralBoundedContinuous f hf_bdd hfc v))) :=
+    Filter.Tendsto.inner tendsto_const_nhds
+      (integralBoundedContinuous_tendsto_stepApprox E f hf_bdd hfc v)
+  have h2 : ∀ n, @inner ℂ H _ v ((E.stepApprox f n) v)
+      = BorelPVM.pvmSumB E.toBorelPVM f n v v := fun n =>
+    BorelPVM.inner_stepApprox_eq_pvmSumB E.toBorelPVM f n v v
+  have h3 := BorelPVM.tendsto_pvmSumB_self_integral_of_continuous
+    E.toBorelPVM f (max C 0) hC' hfC' hfc v
+  exact tendsto_nhds_unique (h1.congr h2) h3
+
+/-- **The isometry of the continuous calculus**: for a bounded continuous
+symbol, `‖(∫ f dE) v‖² = ∫ ‖f‖² dμ_v`. The adjoint law moves one factor
+across the inner product, the composition law fuses `conj f · f`, and the
+diagonal identity evaluates the product symbol against the scalar
+spectral measure. This is the bridge from `L²(μ_v)` statements to
+`H`-norm statements that the Stone-quotient discharge walks. -/
+theorem norm_sq_integralBoundedContinuous_eq_integral
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
+    (v : H) :
+    ‖E.integralBoundedContinuous f hf_bdd hfc v‖ ^ 2
+      = ∫ s, ‖f s‖ ^ 2 ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM v) := by
+  have hconj_bdd := conj_bdd hf_bdd
+  have hconj_c : Continuous (fun s => starRingEnd ℂ (f s)) :=
+    continuous_star.comp hfc
+  have hcomp := integralBoundedContinuous_comp E
+    (fun s => starRingEnd ℂ (f s)) f hconj_bdd hf_bdd hconj_c hfc
+  have happly : (E.integralBoundedContinuous (fun s => starRingEnd ℂ (f s))
+        hconj_bdd hconj_c) ((E.integralBoundedContinuous f hf_bdd hfc) v)
+      = (E.integralBoundedContinuous ((fun s => starRingEnd ℂ (f s)) * f)
+          (mul_bdd hconj_bdd hf_bdd) (hconj_c.mul hfc)) v := by
+    have h := congrArg (fun (T : H →L[ℂ] H) => T v) hcomp
+    simpa using h
+  have hdiag := inner_integralBoundedContinuous_self_eq_integral E
+    ((fun s => starRingEnd ℂ (f s)) * f)
+    (mul_bdd hconj_bdd hf_bdd) (hconj_c.mul hfc) v
+  have key : ((‖E.integralBoundedContinuous f hf_bdd hfc v‖ ^ 2 : ℝ) : ℂ)
+      = ((∫ s, ‖f s‖ ^ 2
+          ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM v) : ℝ) : ℂ) := by
+    calc ((‖E.integralBoundedContinuous f hf_bdd hfc v‖ ^ 2 : ℝ) : ℂ)
+        = @inner ℂ H _ (E.integralBoundedContinuous f hf_bdd hfc v)
+            (E.integralBoundedContinuous f hf_bdd hfc v) := by
+          rw [inner_self_eq_norm_sq_to_K]
+          norm_cast
+      _ = @inner ℂ H _ v
+            ((E.integralBoundedContinuous (fun s => starRingEnd ℂ (f s))
+              hconj_bdd hconj_c)
+              ((E.integralBoundedContinuous f hf_bdd hfc) v)) :=
+          integralBoundedContinuous_adjoint E f hf_bdd hfc v _
+      _ = @inner ℂ H _ v
+            ((E.integralBoundedContinuous ((fun s => starRingEnd ℂ (f s)) * f)
+              (mul_bdd hconj_bdd hf_bdd) (hconj_c.mul hfc)) v) := by
+          rw [happly]
+      _ = ∫ s, ((fun s => starRingEnd ℂ (f s)) * f) s
+            ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM v) := hdiag
+      _ = ∫ s, ((‖f s‖ ^ 2 : ℝ) : ℂ)
+            ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM v) := by
+          refine integral_congr_ae (Filter.Eventually.of_forall fun s => ?_)
+          simp only [Pi.mul_apply]
+          rw [RCLike.conj_mul]
+          norm_cast
+      _ = ((∫ s, ‖f s‖ ^ 2
+            ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM v) : ℝ) : ℂ) :=
+          integral_complex_ofReal
+  exact_mod_cast key
+
+/-- **Second-moment integrability on the clamp domain**: if the clamped
+integrals stay norm-bounded at `x` — i.e. `x` lies in the domain of the
+clamp calculus, which through the s771 `SpectralMeasure.represents` field
+IS `D(A)` — then `s ↦ s²` is integrable against the scalar spectral
+measure `μ_x`. The clamped energies
+`∫ ‖clampId N‖² dμ_x = ‖(∫ clampId N dE) x‖²` are uniformly bounded
+(isometry + hypothesis) and `‖clampId N s‖² → s²` pointwise, so Fatou
+bounds the second moment. -/
+theorem integrable_sq_of_bddAbove_clampIntegrals
+    (E : ProjectionValuedMeasure H) (x : H)
+    (hx : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖))) :
+    Integrable (fun s : ℝ => s ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.toBorelPVM x) := by
+  obtain ⟨B, hB⟩ := hx
+  have henergy : ∀ N : ℕ,
+      ∫ s, ‖clampId N s‖ ^ 2 ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
+        ≤ B ^ 2 := by
+    intro N
+    rw [← norm_sq_integralBoundedContinuous_eq_integral E (clampId N)
+      (clampId_bdd N) (clampId_continuous N) x]
+    exact pow_le_pow_left₀ (norm_nonneg _) (hB ⟨N, rfl⟩) 2
+  have hclamp_int : ∀ N : ℕ,
+      Integrable (fun s : ℝ => ‖clampId N s‖ ^ 2)
+        (BorelPVM.scalarPVMMeasureB E.toBorelPVM x) := by
+    intro N
+    refine (integrable_const ((N : ℝ) ^ 2)).mono'
+      (((clampId_continuous N).norm.pow 2).aestronglyMeasurable) ?_
+    refine Filter.Eventually.of_forall fun s => ?_
+    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+    exact pow_le_pow_left₀ (norm_nonneg _) (norm_clampId_le N s) 2
+  have hlin : ∀ N : ℕ,
+      ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
+          ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
+        ≤ ENNReal.ofReal (B ^ 2) := by
+    intro N
+    rw [← ofReal_integral_eq_lintegral_ofReal (hclamp_int N)
+      (Filter.Eventually.of_forall fun s => by positivity)]
+    exact ENNReal.ofReal_le_ofReal (henergy N)
+  have hpt : ∀ s : ℝ, Filter.Tendsto
+      (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) Filter.atTop
+      (nhds (ENNReal.ofReal (s ^ 2))) := by
+    intro s
+    apply tendsto_atTop_of_eventually_const (i₀ := ⌈|s|⌉₊)
+    intro N hN
+    have habs : |s| ≤ (N : ℝ) :=
+      le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hN)
+    rw [clampId_of_abs_le N habs, Complex.norm_real, Real.norm_eq_abs,
+      sq_abs]
+  have hmeas : ∀ N : ℕ, Measurable
+      (fun s : ℝ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) := fun N =>
+    (((clampId_continuous N).norm.pow 2).measurable).ennreal_ofReal
+  have hfatou := MeasureTheory.lintegral_liminf_le
+    (μ := BorelPVM.scalarPVMMeasureB E.toBorelPVM x) hmeas
+  have hliminf_pt : (fun s : ℝ => Filter.liminf
+      (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) Filter.atTop)
+      = fun s : ℝ => ENNReal.ofReal (s ^ 2) := by
+    funext s
+    exact (hpt s).liminf_eq
+  have hbnd : Filter.liminf (fun N : ℕ =>
+      ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
+        ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) Filter.atTop
+      ≤ ENNReal.ofReal (B ^ 2) := by
+    calc Filter.liminf (fun N : ℕ =>
+        ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
+          ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) Filter.atTop
+        ≤ Filter.liminf (fun _ : ℕ => ENNReal.ofReal (B ^ 2))
+            Filter.atTop :=
+          Filter.liminf_le_liminf (Filter.Eventually.of_forall hlin)
+      _ = ENNReal.ofReal (B ^ 2) := Filter.liminf_const _
+  have hfin : ∫⁻ s, ENNReal.ofReal (s ^ 2)
+      ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x) < ⊤ := by
+    calc ∫⁻ s, ENNReal.ofReal (s ^ 2)
+        ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
+        = ∫⁻ s, Filter.liminf
+            (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2))
+            Filter.atTop
+            ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x) := by
+          rw [hliminf_pt]
+      _ ≤ Filter.liminf (fun N : ℕ =>
+            ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
+              ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x))
+            Filter.atTop := hfatou
+      _ ≤ ENNReal.ofReal (B ^ 2) := hbnd
+      _ < ⊤ := ENNReal.ofReal_lt_top
+  refine ⟨(continuous_pow 2).aestronglyMeasurable, ?_⟩
+  rw [MeasureTheory.hasFiniteIntegral_iff_ofReal
+    (Filter.Eventually.of_forall fun s => by positivity)]
+  exact hfin
+
+/-- **The clamp-tail second moments vanish**:
+`∫ ‖s − clampId N s‖² dμ_x → 0` as `N → ∞`, for any state with finite
+second moment. Dominated convergence: the clamp deficit is `≤ |s|`
+(`norm_sub_clampId_le_abs`), vanishes once `|s| ≤ N`, and `s²`
+dominates. -/
+theorem tendsto_integral_sq_sub_clampId
+    (E : ProjectionValuedMeasure H) (x : H)
+    (hint : Integrable (fun s : ℝ => s ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) :
+    Filter.Tendsto (fun N : ℕ =>
+      ∫ s, ‖(s : ℂ) - clampId N s‖ ^ 2
+        ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x))
+      Filter.atTop (nhds 0) := by
+  have h := MeasureTheory.tendsto_integral_of_dominated_convergence
+    (μ := BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
+    (F := fun (N : ℕ) (s : ℝ) => ‖(s : ℂ) - clampId N s‖ ^ 2)
+    (f := fun _ : ℝ => (0 : ℝ))
+    (bound := fun s : ℝ => s ^ 2)
+    (fun N => (((Complex.continuous_ofReal.sub
+      (clampId_continuous N)).norm.pow 2).aestronglyMeasurable))
+    hint
+    (fun N => Filter.Eventually.of_forall fun s => by
+      show ‖‖(s : ℂ) - clampId N s‖ ^ 2‖ ≤ s ^ 2
+      rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), ← sq_abs s]
+      exact pow_le_pow_left₀ (norm_nonneg _)
+        (norm_sub_clampId_le_abs N s) 2)
+    (Filter.Eventually.of_forall fun s => by
+      apply tendsto_atTop_of_eventually_const (i₀ := ⌈|s|⌉₊)
+      intro N hN
+      have habs : |s| ≤ (N : ℝ) :=
+        le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hN)
+      rw [clampId_of_abs_le N habs, sub_self, norm_zero]
+      norm_num)
+  simpa using h
+
+/-- **The Stone-quotient `L²(μ_x)` dominated convergence** — the lemma the
+2026-08-06 audit priced the analysis side of the Stone bridge at
+(`prop-2026-06-15-002`): for a state `x` with finite second moment
+against its scalar spectral measure `μ_x = ⟪x, E(·)x⟫`, the
+difference-quotient symbols `q_t(λ) = (e^{iλt} − 1)/(it)` converge to
+the identity symbol `λ ↦ λ` in `L²(μ_x)` as `t → 0`. Dominated
+convergence over the countably-generated punctured filter: pointwise
+`q_t(λ) → λ` (`exp_diff_quot_tendsto`), dominated by `(2|λ|)²` via
+`‖q_t(λ)‖ ≤ |λ|` (`exp_diff_quot_norm_le`, i.e. `|e^{iθ} − 1| ≤ |θ|`),
+and `λ² ∈ L¹(μ_x)` is exactly the second-moment hypothesis — supplied on
+`D(A)` by `integrable_sq_of_bddAbove_clampIntegrals`. -/
+theorem stone_quotient_L2_convergence
+    (E : ProjectionValuedMeasure H) (x : H)
+    (hint : Integrable (fun s : ℝ => s ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) :
+    Filter.Tendsto (fun t : ℝ =>
+      ∫ s, ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+        ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds 0) := by
+  have hb : ∀ (t s : ℝ), ‖stoneQuotFun t s - (s : ℂ)‖ ≤ 2 * |s| := by
+    intro t s
+    calc ‖stoneQuotFun t s - (s : ℂ)‖
+        ≤ ‖stoneQuotFun t s‖ + ‖(s : ℂ)‖ := norm_sub_le _ _
+      _ ≤ |s| + |s| := by
+          refine add_le_add (stoneQuotFun_norm_le_abs t s) ?_
+          rw [Complex.norm_real, Real.norm_eq_abs]
+      _ = 2 * |s| := by ring
+  have h := MeasureTheory.tendsto_integral_filter_of_dominated_convergence
+    (μ := BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
+    (l := nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+    (F := fun (t : ℝ) (s : ℝ) => ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2)
+    (f := fun _ : ℝ => (0 : ℝ))
+    (bound := fun s : ℝ => (2 * |s|) ^ 2)
+    (Filter.Eventually.of_forall fun t =>
+      ((((stoneQuotFun_continuous t).sub
+        Complex.continuous_ofReal).norm.pow 2).aestronglyMeasurable))
+    (Filter.Eventually.of_forall fun t =>
+      Filter.Eventually.of_forall fun s => by
+        show ‖‖stoneQuotFun t s - (s : ℂ)‖ ^ 2‖ ≤ (2 * |s|) ^ 2
+        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+        exact pow_le_pow_left₀ (norm_nonneg _) (hb t s) 2)
+    (by
+      have heq : (fun s : ℝ => (2 * |s|) ^ 2) = fun s : ℝ => 4 * s ^ 2 := by
+        funext s
+        rw [mul_pow, sq_abs]
+        norm_num
+      rw [heq]
+      exact hint.const_mul 4)
+    (Filter.Eventually.of_forall fun s => by
+      have hg : Continuous (fun z : ℂ => ‖z - (s : ℂ)‖ ^ 2) :=
+        ((continuous_id.sub continuous_const).norm.pow 2)
+      have h3 := (hg.tendsto ((s : ℂ))).comp (stoneQuotFun_tendsto s)
+      simpa using h3)
+  simpa using h
+
+/-- **The difference quotient of the spectral group is the calculus of the
+quotient symbol**: `(it)⁻¹·(U(t)x − x) = (∫ q_t dE) x`. Pure algebra of
+the axiom-free continuous calculus: `U(t) = ∫ e^{i·t} dE`, `1 = ∫ 1 dE`,
+subtraction and scalar multiplication pass through the integral. -/
+theorem stone_quotient_eq_integral (E : SpectralMeasure A hsa) (t : ℝ)
+    (x : H) :
+    ((t : ℂ) * Complex.I)⁻¹ • ((spectralUnitaryGroup E t).toClm x - x)
+      = E.pvm.integralBoundedContinuous (stoneQuotFun t)
+          (stoneQuotFun_bdd t) (stoneQuotFun_continuous t) x := by
+  have hone := integralBoundedContinuous_one E.pvm
+  have hsub := integralBoundedContinuous_sub E.pvm (expFun t)
+    (fun _ => (1 : ℂ)) (expFun_bdd t) const_one_bdd (expFun_continuous t)
+    continuous_const
+  have hsmul := integralBoundedContinuous_smul E.pvm
+    (((t : ℂ) * Complex.I)⁻¹) (expFun t - fun _ => (1 : ℂ))
+    (sub_bdd (expFun_bdd t) const_one_bdd)
+    ((expFun_continuous t).sub continuous_const)
+  have hfun : ((((t : ℂ) * Complex.I)⁻¹) • (expFun t - fun _ => (1 : ℂ)))
+      = stoneQuotFun t := by
+    funext s
+    simp [stoneQuotFun, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  -- the smul'd calculus IS the calculus of the quotient symbol
+  have hCLM : (((t : ℂ) * Complex.I)⁻¹) •
+        (E.pvm.integralBoundedContinuous (expFun t - fun _ => (1 : ℂ))
+          (sub_bdd (expFun_bdd t) const_one_bdd)
+          ((expFun_continuous t).sub continuous_const))
+      = E.pvm.integralBoundedContinuous (stoneQuotFun t)
+          (stoneQuotFun_bdd t) (stoneQuotFun_continuous t) := by
+    rw [← hsmul]
+    exact integralBoundedContinuous_congr_symbol E.pvm hfun _ _ _ _
+  calc ((t : ℂ) * Complex.I)⁻¹ • ((spectralUnitaryGroup E t).toClm x - x)
+      = ((t : ℂ) * Complex.I)⁻¹ •
+          ((E.pvm.integralBoundedContinuous (expFun t) (expFun_bdd t)
+              (expFun_continuous t)) x
+            - (E.pvm.integralBoundedContinuous (fun _ => (1 : ℂ))
+                const_one_bdd continuous_const) x) := by
+        rw [hone]
+        rfl
+    _ = ((t : ℂ) * Complex.I)⁻¹ •
+          ((E.pvm.integralBoundedContinuous (expFun t - fun _ => (1 : ℂ))
+              (sub_bdd (expFun_bdd t) const_one_bdd)
+              ((expFun_continuous t).sub continuous_const)) x) := by
+        rw [hsub]
+        simp [ContinuousLinearMap.sub_apply]
+    _ = ((((t : ℂ) * Complex.I)⁻¹) •
+          (E.pvm.integralBoundedContinuous (expFun t - fun _ => (1 : ℂ))
+            (sub_bdd (expFun_bdd t) const_one_bdd)
+            ((expFun_continuous t).sub continuous_const))) x := rfl
+    _ = E.pvm.integralBoundedContinuous (stoneQuotFun t)
+          (stoneQuotFun_bdd t) (stoneQuotFun_continuous t) x := by
+        rw [hCLM]
+
+/-- **Strong convergence of the Stone difference quotient** — the theorem
+the s209 conditional forms deferred: for the spectral unitary group of a
+`SpectralMeasure` and any `x ∈ D(A)`, the difference quotient
+`(it)⁻¹·(U(t)x − x)` converges in `H` to `A x` as `t → 0`.
+
+Route: `x ∈ D(A)` IS the clamp domain (the s771
+`SpectralMeasure.represents` field), so the clamped integrals `C_N x`
+converge to `A x` (Cauchy leg + weak agreement + `ext_inner_right`); the
+quotient minus a clamp is the calculus of `q_t − clampId N`, whose
+`H`-norm the isometry evaluates in `L²(μ_x)`; and the `L²` distance
+splits into the `t`-piece (`stone_quotient_L2_convergence` → 0) and the
+clamp-tail piece (`tendsto_integral_sq_sub_clampId` → 0). Zero new
+axioms; no sorry. -/
+set_option maxHeartbeats 1600000 in
+theorem stone_quotient_tendsto (E : SpectralMeasure A hsa) (x : H)
+    (hx : x ∈ A.domain) :
+    Filter.Tendsto (fun t : ℝ =>
+      ((t : ℂ) * Complex.I)⁻¹ • ((spectralUnitaryGroup E t).toClm x - x))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+      (nhds (A.toFun ⟨x, hx⟩)) := by
+  -- D(A) is the clamp domain, by the structure's own tie
+  have hdom : x ∈ (clampedIntegralUnbounded E.pvm).domain := by
+    have h := E.represents.1
+    have hx' : x ∈ (A.domain : Set H) := hx
+    rw [h] at hx'
+    exact hx'
+  have hBdd : BddAbove
+      (Set.range (fun N : ℕ => ‖clampIntegral E.pvm N x‖)) :=
+    (mem_clampDomain_iff E.pvm x).mp hdom
+  -- the clamped integrals converge to A x
+  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_clampIntegrals E.pvm x hBdd)
+  have hAeq : A.toFun ⟨x, hx⟩ = l := by
+    rw [← clampedIntegralUnbounded_apply_eq_of_tendsto E.pvm x hdom hl]
+    exact ext_inner_right ℂ fun y => E.represents.2 x hx hdom y
+  have hclamp : Filter.Tendsto (fun N : ℕ => clampIntegral E.pvm N x)
+      Filter.atTop (nhds (A.toFun ⟨x, hx⟩)) := by
+    rw [hAeq]
+    exact hl
+  -- the second moment is finite, so both scalar limits apply
+  have hint : Integrable (fun s : ℝ => s ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) :=
+    integrable_sq_of_bddAbove_clampIntegrals E.pvm x hBdd
+  have hQ := stone_quotient_L2_convergence E.pvm x hint
+  have hT := tendsto_integral_sq_sub_clampId E.pvm x hint
+  -- integrability of dominated square-integrands (shared helper)
+  have hdom_int : ∀ (g : ℝ → ℂ), Continuous g →
+      (∀ s, ‖g s‖ ≤ 2 * |s|) →
+      Integrable (fun s : ℝ => ‖g s‖ ^ 2)
+        (BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) := by
+    intro g hgc hgb
+    refine (hint.const_mul 4).mono'
+      ((hgc.norm.pow 2).aestronglyMeasurable) ?_
+    refine Filter.Eventually.of_forall fun s => ?_
+    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+    calc ‖g s‖ ^ 2 ≤ (2 * |s|) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) (hgb s) 2
+      _ = 4 * s ^ 2 := by rw [mul_pow, sq_abs]; norm_num
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  have hε32 : (0 : ℝ) < ε ^ 2 / 32 := by positivity
+  -- choose the clamp level N
+  obtain ⟨N₁, hN₁⟩ := (Metric.tendsto_atTop.mp hclamp) (ε / 2)
+    (by positivity)
+  obtain ⟨N₂, hN₂⟩ := (Metric.tendsto_atTop.mp hT) (ε ^ 2 / 32) hε32
+  set N := max N₁ N₂ with hN_def
+  have hclose : ‖clampIntegral E.pvm N x - A.toFun ⟨x, hx⟩‖ < ε / 2 := by
+    have h := hN₁ N (le_max_left _ _)
+    rwa [dist_eq_norm] at h
+  have htail : ∫ s, ‖(s : ℂ) - clampId N s‖ ^ 2
+      ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) < ε ^ 2 / 32 := by
+    have h := hN₂ N (le_max_right _ _)
+    rw [Real.dist_eq, sub_zero] at h
+    exact lt_of_le_of_lt (le_abs_self _) h
+  -- eventually in t, the quotient-vs-identity L² distance is small
+  have hQ_ev : ∀ᶠ t in nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ,
+      ∫ s, ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+        ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)
+        < ε ^ 2 / 32 := by
+    have h := (Metric.tendsto_nhds.mp hQ) (ε ^ 2 / 32) hε32
+    refine h.mono fun t ht => ?_
+    rw [Real.dist_eq, sub_zero] at ht
+    exact lt_of_le_of_lt (le_abs_self _) ht
+  filter_upwards [hQ_ev] with t hQt
+  rw [dist_eq_norm]
+  -- the quotient-minus-clamp vector is the calculus of q_t − clampId N
+  have hvec : ((t : ℂ) * Complex.I)⁻¹ •
+        ((spectralUnitaryGroup E t).toClm x - x)
+        - clampIntegral E.pvm N x
+      = (E.pvm.integralBoundedContinuous (stoneQuotFun t - clampId N)
+          (sub_bdd (stoneQuotFun_bdd t) (clampId_bdd N))
+          ((stoneQuotFun_continuous t).sub (clampId_continuous N))) x := by
+    rw [stone_quotient_eq_integral E t x,
+      integralBoundedContinuous_sub E.pvm (stoneQuotFun t) (clampId N)
+        (stoneQuotFun_bdd t) (clampId_bdd N) (stoneQuotFun_continuous t)
+        (clampId_continuous N)]
+    simp [clampIntegral, ContinuousLinearMap.sub_apply]
+  -- its H-norm, in L²(μ_x)
+  have hnorm : ‖((t : ℂ) * Complex.I)⁻¹ •
+        ((spectralUnitaryGroup E t).toClm x - x)
+        - clampIntegral E.pvm N x‖ ^ 2
+      = ∫ s, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+          ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) := by
+    rw [hvec, norm_sq_integralBoundedContinuous_eq_integral]
+    simp only [Pi.sub_apply]
+  -- split the L² distance through the identity symbol
+  have hI1 : Integrable (fun s : ℝ => ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) :=
+    hdom_int (fun s => stoneQuotFun t s - (s : ℂ))
+      ((stoneQuotFun_continuous t).sub Complex.continuous_ofReal)
+      (fun s => by
+        calc ‖stoneQuotFun t s - (s : ℂ)‖
+            ≤ ‖stoneQuotFun t s‖ + ‖(s : ℂ)‖ := norm_sub_le _ _
+          _ ≤ |s| + |s| := by
+              refine add_le_add (stoneQuotFun_norm_le_abs t s) ?_
+              rw [Complex.norm_real, Real.norm_eq_abs]
+          _ = 2 * |s| := by ring)
+  have hI2 : Integrable (fun s : ℝ => ‖(s : ℂ) - clampId N s‖ ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) :=
+    hdom_int (fun s => (s : ℂ) - clampId N s)
+      (Complex.continuous_ofReal.sub (clampId_continuous N))
+      (fun s => by
+        calc ‖(s : ℂ) - clampId N s‖ ≤ |s| := norm_sub_clampId_le_abs N s
+          _ ≤ 2 * |s| := by linarith [abs_nonneg s])
+  have hIL : Integrable (fun s : ℝ => ‖stoneQuotFun t s - clampId N s‖ ^ 2)
+      (BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) :=
+    hdom_int (fun s => stoneQuotFun t s - clampId N s)
+      ((stoneQuotFun_continuous t).sub (clampId_continuous N))
+      (fun s => by
+        calc ‖stoneQuotFun t s - clampId N s‖
+            ≤ ‖stoneQuotFun t s‖ + ‖clampId N s‖ := norm_sub_le _ _
+          _ ≤ |s| + |s| := add_le_add (stoneQuotFun_norm_le_abs t s)
+              (norm_clampId_le_abs N s)
+          _ = 2 * |s| := by ring)
+  have hsplit : ∫ s, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+        ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)
+      ≤ 2 * (∫ s, ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+          ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x))
+        + 2 * (∫ s, ‖(s : ℂ) - clampId N s‖ ^ 2
+          ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)) := by
+    have hpt : ∀ s : ℝ, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+        ≤ 2 * ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+          + 2 * ‖(s : ℂ) - clampId N s‖ ^ 2 := by
+      intro s
+      have h3 : ‖stoneQuotFun t s - clampId N s‖
+          ≤ ‖stoneQuotFun t s - (s : ℂ)‖ + ‖(s : ℂ) - clampId N s‖ := by
+        have h4 := dist_triangle (stoneQuotFun t s) ((s : ℂ))
+          (clampId N s)
+        simpa [dist_eq_norm] using h4
+      nlinarith [norm_nonneg (stoneQuotFun t s - clampId N s),
+        norm_nonneg (stoneQuotFun t s - (s : ℂ)),
+        norm_nonneg ((s : ℂ) - clampId N s),
+        sq_nonneg (‖stoneQuotFun t s - (s : ℂ)‖
+          - ‖(s : ℂ) - clampId N s‖)]
+    calc ∫ s, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+          ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)
+        ≤ ∫ s, (2 * ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+            + 2 * ‖(s : ℂ) - clampId N s‖ ^ 2)
+            ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) :=
+          integral_mono hIL ((hI1.const_mul 2).add (hI2.const_mul 2)) hpt
+      _ = 2 * (∫ s, ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+            ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x))
+          + 2 * (∫ s, ‖(s : ℂ) - clampId N s‖ ^ 2
+            ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)) := by
+          rw [integral_add (hI1.const_mul 2) (hI2.const_mul 2),
+            integral_const_mul, integral_const_mul]
+  -- numeric assembly
+  have hL2 : ∫ s, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+      ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x) < ε ^ 2 / 8 := by
+    calc ∫ s, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+        ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)
+        ≤ 2 * (∫ s, ‖stoneQuotFun t s - (s : ℂ)‖ ^ 2
+            ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x))
+          + 2 * (∫ s, ‖(s : ℂ) - clampId N s‖ ^ 2
+            ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)) := hsplit
+      _ < 2 * (ε ^ 2 / 32) + 2 * (ε ^ 2 / 32) := by
+          have h5 : (0 : ℝ) < 2 := two_pos
+          exact add_lt_add (by linarith [hQt]) (by linarith [htail])
+      _ = ε ^ 2 / 8 := by ring
+  have hnormlt : ‖((t : ℂ) * Complex.I)⁻¹ •
+      ((spectralUnitaryGroup E t).toClm x - x)
+      - clampIntegral E.pvm N x‖ < ε / 2 := by
+    have h1 : ‖((t : ℂ) * Complex.I)⁻¹ •
+        ((spectralUnitaryGroup E t).toClm x - x)
+        - clampIntegral E.pvm N x‖ ^ 2 < (ε / 2) ^ 2 := by
+      rw [hnorm]
+      calc ∫ s, ‖stoneQuotFun t s - clampId N s‖ ^ 2
+          ∂(BorelPVM.scalarPVMMeasureB E.pvm.toBorelPVM x)
+          < ε ^ 2 / 8 := hL2
+        _ < (ε / 2) ^ 2 := by nlinarith
+    exact lt_of_pow_lt_pow_left₀ 2 (by positivity) h1
+  calc ‖((t : ℂ) * Complex.I)⁻¹ •
+      ((spectralUnitaryGroup E t).toClm x - x) - A.toFun ⟨x, hx⟩‖
+      ≤ ‖((t : ℂ) * Complex.I)⁻¹ •
+          ((spectralUnitaryGroup E t).toClm x - x)
+          - clampIntegral E.pvm N x‖
+        + ‖clampIntegral E.pvm N x - A.toFun ⟨x, hx⟩‖ := by
+        have h6 := dist_triangle
+          (((t : ℂ) * Complex.I)⁻¹ •
+            ((spectralUnitaryGroup E t).toClm x - x))
+          (clampIntegral E.pvm N x) (A.toFun ⟨x, hx⟩)
+        simpa [dist_eq_norm] using h6
+    _ < ε / 2 + ε / 2 := add_lt_add hnormlt hclose
+    _ = ε := by ring
+
+end StoneQuotientConvergence
+
 /-- The generator of U(t) = ∫ e^{iλt} dE(λ) extends A.
 
 For x ∈ D(A), the difference quotient (U(t)x - x)/(it) converges to Ax:
@@ -1607,6 +2245,77 @@ theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
   exact ⟨G,
     spectralGenerator_extends E hE G hG (h_stone_quot_conv G hG),
     spectralGenerator_restriction E hE G hG (h_stone_quot_conv G hG)⟩
+
+-- ============================================================
+-- The s209 conditional hypotheses, discharged (s797)
+-- ============================================================
+
+/-- **The Stone-quotient hypothesis of `spectralGenerator_extends` /
+`spectralGenerator_restriction`, DISCHARGED** for any group equal to the
+spectral unitary group: the exact existential-with-value shape those
+consumers take as `h_stone_quot_conv`, now a theorem. The convergence is
+`stone_quotient_tendsto`; the tie to `A` runs through the s771
+`SpectralMeasure.represents` field, so no `Represents` hypothesis is
+needed here. -/
+theorem spectral_stone_quot_conv (E : SpectralMeasure A hsa)
+    (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+          ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+        y = A.toFun ⟨x, hx⟩ := by
+  intro x hx
+  refine ⟨A.toFun ⟨x, hx⟩, ?_, rfl⟩
+  refine (stone_quotient_tendsto E x hx).congr fun t => ?_
+  rw [hG t]
+
+/-- `spectralGenerator_extends` with its s209 conditional hypothesis
+removed (s797): the generator of the spectral unitary group extends `A`,
+outright. The conditional form above survives as the reduction lemma;
+this is its discharge at the only witness it is used with. -/
+theorem spectralGenerator_extends_unconditional (E : SpectralMeasure A hsa)
+    (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    G.generator.IsExtensionOf A :=
+  spectralGenerator_extends E hE G hG (spectral_stone_quot_conv E G hG)
+
+/-- `spectralGenerator_restriction` with its s209 conditional hypothesis
+removed (s797). Together with `spectralGenerator_extends_unconditional`
+this gives `A = generator(U)` for the spectral group — `U(a) = e^{iaP}`
+with both inclusions genuine. -/
+theorem spectralGenerator_restriction_unconditional
+    (E : SpectralMeasure A hsa) (hE : E.Represents A hsa)
+    (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    A.IsExtensionOf G.generator :=
+  spectralGenerator_restriction E hE G hG (spectral_stone_quot_conv E G hG)
+
+/-- **Stone's theorem, forward direction, with the quotient-convergence
+hypothesis removed** (s797): every self-adjoint operator with a
+(measurable-grade-represented) spectral measure generates a strongly
+continuous unitary group whose generator is exactly `A`. -/
+theorem stones_theorem_forward_unconditional (A : UnboundedOperator H)
+    (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa)
+    (hE : E.Represents A hsa) :
+    ∃ (G : StronglyContUnitaryGroup H),
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator :=
+  stones_theorem_forward A hsa E hE fun G hG =>
+    spectral_stone_quot_conv E G hG
+
+#check @stone_quotient_L2_convergence
+#check @stone_quotient_tendsto
+#check @spectral_stone_quot_conv
+#check @stones_theorem_forward_unconditional
+
+-- Guards: the s797 discharge layer is sorry-free at birth.
+assert_no_sorry stone_quotient_L2_convergence
+assert_no_sorry stone_quotient_tendsto
+assert_no_sorry spectral_stone_quot_conv
+assert_no_sorry spectralGenerator_extends_unconditional
+assert_no_sorry spectralGenerator_restriction_unconditional
+assert_no_sorry stones_theorem_forward_unconditional
 
 /-- **Range(A + iI) = H for the generator of a unitary group.**
 
