@@ -31,9 +31,9 @@ the stress-energy tensor from the response of observables to metric perturbation
 -/
 
 /- PLAIN
-Picture a universal rulebook that, handed any **plot of land** of any shape, hands back exactly which moves are allowed there — and promises that when a small plot is embedded inside a larger one, the small plot's moves **carry over** consistently into the larger one's rulebook. This file builds that rulebook (a functor from spacetimes to observable-algebras) and proves the carry-over behaves for doing-nothing and for stacking two embeddings — the four corners of the diagram commute. What stays open is the full proof that the **flat plot** rebuilds the familiar fixed-stage theory in detail; it cannot even be stated honestly until the rulebook learns a notion of distance and of who can causally reach whom.
+Picture a universal rulebook that, handed any **plot of land** of any shape, hands back exactly which moves are allowed there — and promises that when a small plot is embedded inside a larger one, the small plot's moves **carry over** consistently into the larger one's rulebook. This file builds that rulebook (a functor from spacetimes to observable-algebras) and proves the carry-over behaves for doing-nothing and for stacking two embeddings — the four corners of the diagram commute. What stays open is the full proof that the **flat plot** rebuilds the familiar fixed-stage theory in detail; since s799 the rulebook can *optionally* learn who can causally reach whom (the causal mixin, a sibling module), which let the honest recovery clauses be stated and proved at their reachable grade — what it still lacks is a way to **multiply** the allowed moves, so "independent moves commute" remains unwritable.
 confidence: 72
-breaks: The plot-of-land image keeps the functorial carry-over but drops the Lorentzian causal structure (spacelike separation, Cauchy surfaces) the file only stubs with placeholder predicates, and the rulebooks carry no algebra multiplication yet, so Einstein-causality is a placeholder rather than real commutativity.
+breaks: The plot-of-land image keeps the functorial carry-over but drops the Lorentzian causal structure (spacelike separation, Cauchy surfaces) the file only stubs with placeholder predicates — the causal half now lives opt-in in CausalMixin.lean, not here — and the rulebooks carry no algebra multiplication yet, so Einstein-causality is a placeholder rather than real commutativity.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <polygon points="9,11 23,9 25,22 11,24" stroke="var(--text2)"/>
   <polygon points="7,42 31,40 33,61 9,64" stroke="var(--text2)"/>
@@ -443,7 +443,20 @@ theorem haagKastler_is_lcqft_on_minkowski :
     `GlobHypSpacetime` — but the ordering is now explicit: **the metric layer
     comes first, because until it lands the honest theorem cannot be typed, let
     alone proved.** Strengthening this statement in place is therefore not
-    available as a cheaper alternative. -/
+    available as a cheaper alternative.
+
+    **s799 update — the CAUSAL half of the statement-blocker is closed.**
+    prop-2026-08-05-005 (approved) attached `HasCausalOrder` to
+    `GlobHypSpacetime` as an optional mixin (`CausalOrderOn`,
+    `CausalMixin.lean`), wired so that on the Minkowski-typed spacetime the
+    causal order IS `MinkowskiPrecedes` by `rfl`. The restated companion
+    `haagKastler_is_lcqft_on_minkowski_causal` (same file) states AND proves
+    the three s791 clauses over the canonical region net at their now-typeable
+    grade: isotony as LAW, locality at separation grade, covariance over
+    causal symmetries. What keeps THIS sorry open is now exactly ONE
+    statement-blocker: `A.algebra` carries no multiplication, so the
+    commuting-subalgebras conclusion of HK locality remains unstateable.
+    Restate against a multiplicative algebra layer before proving. -/
 theorem haagKastler_is_lcqft_on_minkowski_unconditional
     (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime) :
     -- Honest recovery: there is a sub-algebra assignment witnessing the
@@ -480,6 +493,12 @@ theorem haagKastler_is_lcqft_on_minkowski_unconditional
   -- is to leave this sorry open until the named referents above land,
   -- then RESTATE it against `HKTheory` before proving. Statement-level
   -- blocker, not a proof-effort target — keep off the RED ladder.
+  --
+  -- s799 (prop-2026-08-05-005 EXECUTED): the causal-structure half of the
+  -- statement-blocker above is CLOSED — see CausalMixin.lean for the
+  -- optional mixin, the Minkowski wiring, and the proved restated companion
+  -- haagKastler_is_lcqft_on_minkowski_causal. The remaining statement-blocker
+  -- is the algebra-multiplication layer alone.
 
 /-- **Relative Cauchy evolution** (Brunetti-Fredenhagen-Verch 2003):
 The identity embedding M → M maps observables to themselves by functoriality.

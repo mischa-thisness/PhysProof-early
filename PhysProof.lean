@@ -346,6 +346,7 @@ import PhysProof.Physics.Quantum.WheelerDeWitt
 import PhysProof.Physics.QFT.Axioms.LCQFT
 import PhysProof.Physics.QFT.Axioms.CausalStructure
 import PhysProof.Physics.QFT.Axioms.MinkowskiCausal
+import PhysProof.Physics.QFT.Axioms.CausalMixin
 
 -- Foundations: Pregeometry (Phase 6F-6K — spacetime from information)
 import PhysProof.Foundations.Pregeometry.CausalSet
