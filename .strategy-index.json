@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T14:14:52.701400",
+  "generated": "2026-08-08T16:38:09.629767",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31165,6 +31165,74 @@
       "session": 800,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Checking the sentence instead of believing it.** The session's first action",
+      "session": 801,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Building the instrument before using it.** The 4-vs-54 gap was not",
+      "session": 801,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Carrier count as a triage signal.** 54 carriers \u2192 propose. 4 carriers \u2192",
+      "session": 801,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The fleet found what I would not have.** Two citation-audit agents over 32",
+      "session": 801,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A refutation without a gate is a rumour.** s800 proved the axiom false and",
+      "session": 801,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A phantom structure is a false axiom waiting for a quantifier.** Both the ML",
+      "session": 801,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Cite the theorem, transcribe the hypotheses.** Third and fourth instances of",
+      "session": 801,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**State the entailment at the weakest quantifier you can.** The general-`H`",
+      "session": 801,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "H"
+      ]
+    },
+    {
+      "description": "**An inconsistency is global; a carrier set is a migration surface.** These",
+      "session": 801,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The most prominent place is not a safe place.** The Clay mislabel sat in the",
+      "session": 801,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An uninterpreted predicate is a genuine repair, not a dodge.** Adding",
+      "session": 801,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -35003,36 +35071,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "audit-execution",
-      "description": "RECOVERY COMPLETE + RESUMED: the 2026-08-06 freeze killed the audit-execution run 6 min into Bundle A. Verified ground truth (HEAD 34c9fc057, 4 pristine worktrees), functionally tested both recovered scripts \u2014 sorry-db-guard diagnosis-only rewrite (WARN on known-bad probe, byte-identical DB, 26 perm"
-    },
-    {
-      "type": "discovery",
-      "context": "conclusion_defeq_detector",
-      "description": "The new semantic detector's live run caught all the audited millennium-closure evasions AND three the audit never named (horizontalLift_exists, cpt_implies_equal_masses_unconditional, berryKeatingConjecture_unconditional \u2014 the last via a TRANSITIVE pass: it repackages a theorem whose own body is a n"
-    },
-    {
-      "type": "strategy",
-      "context": "session_798",
-      "description": "session 798: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "integration",
-      "description": "s798 mandate: land s797's three orphaned worktree agents (Borel migration, Stone DCT layer, prose sweep) + dangling close-out, per the 2026-08-07 handoff"
-    },
-    {
-      "type": "discovery",
-      "context": "transcript-replay-recovery",
-      "description": "all three agent work-products recovered: subagent JSONLs at ~/.claude/projects/<parent>/subagents/ hold every Write/Edit; replay onto base commits + file-history + in-context diff reads = byte-exact for 2 of 3, reconciled for the third. The dying session had itself committed+pushed the Borel migrati"
-    },
-    {
-      "type": "strategy",
-      "context": "session_799",
-      "description": "session 799: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
       "context": "session_800",
       "description": "session 800: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -35040,6 +35078,26 @@
       "type": "strategy",
       "context": "s800-refutation",
       "description": "s800 mandate: kernel-check the weighted_stepFun FALSE-AS-STATED record (the audit's sanctioned first repair step, carried since s797) || like a building inspector who condemned a floor on paper finally jacking a test-load onto it before anyone rebuilds"
+    },
+    {
+      "type": "strategy",
+      "context": "session_801",
+      "description": "session 801: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_801",
+      "description": "Objective: regime PROOF, all 6 ranked targets FATIGUED charter walls. Three-track plan: (1) measure the twice-overdue pexp-797-01 disclosure-tripwire experiment, (2) land a kernel-checked brick on s800's named road (re-routing repair, resolvent-first path b), (3) run the never-run citation-vs-statem"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_carriers",
+      "description": "The blast-radius prose was 228 sessions stale. The axiom docstring names FOUR consumers from an s573 #print axioms sweep. A whole-environment collectAxioms sweep over 774,420 declarations finds 56 reportable project carriers (+35 internal), including SpectralMeasure.Represents (a DEFINITION, so the "
+    },
+    {
+      "type": "pattern",
+      "context": "axiom_hypothesis_in_prose",
+      "description": "Two of the session's three false axioms share one shape: a hypothesis that lives in the docstring while the type quantifies over everything. The tell is a docstring that has to explain which inhabitants are MEANT. Anything a docstring has to restrict, the type does not restrict \u2014 and that is a grep."
     }
   ],
   "effectiveness": [
@@ -40343,10 +40401,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4273,
+    "journal_insights": 4284,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 8,
+    "activity_events": 6,
     "effectiveness_scored": 346
   },
   "by_module": {

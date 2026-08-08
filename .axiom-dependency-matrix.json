@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T20:15:32.638218+00:00",
+  "generated": "2026-08-08T22:38:49.355869+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -350,7 +350,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1918,
+      "line": 1958,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -358,7 +358,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4808,
+      "line": 4918,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -504,9 +504,17 @@
       ]
     },
     {
+      "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 1671,
+      "level": 1,
+      "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1704,
+      "line": 1753,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -2111,7 +2119,7 @@
     {
       "name": "PhysProof.constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 407,
+      "line": 442,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -3669,6 +3677,7 @@
       "z_boson_mass",
       "z_boson_width"
     ],
+    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution": [],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
     "PhysProof.countEigsBelow_eq_spectrum_count": [],
@@ -4373,21 +4382,21 @@
     ]
   },
   "stats": {
-    "total_axioms": 162,
+    "total_axioms": 163,
     "total_experiments": 63,
     "axioms_with_experiment_coverage": 69,
-    "coverage_pct": 42.6,
-    "axioms_with_any_usage": 100,
-    "reachable_coverage_pct": 61.7,
+    "coverage_pct": 42.3,
+    "axioms_with_any_usage": 101,
+    "reachable_coverage_pct": 62.0,
     "dead_axioms": 62,
-    "reserved_axioms": 31,
+    "reserved_axioms": 32,
     "by_level": {
       "kernel": {
         "count": 0,
         "covered": 0
       },
       "mathlib-debt": {
-        "count": 1,
+        "count": 2,
         "covered": 0
       },
       "physics": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T14:14:49.068381",
+  "generated": "2026-08-08T16:38:06.359618",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -15692,6 +15692,31 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"11\" r=\"3.2\" stroke=\"var(--text2)\"/>\n  <line x1=\"38\" y1=\"12.5\" x2=\"27.5\" y2=\"29\" stroke=\"var(--text2)\"/>\n  <line x1=\"42\" y1=\"12.5\" x2=\"52.5\" y2=\"29\" stroke=\"var(--text2)\"/>\n  <circle cx=\"26\" cy=\"31\" r=\"2.6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"54\" cy=\"31\" r=\"2.6\" stroke=\"var(--text2)\"/>\n  <line x1=\"24.5\" y1=\"33\" x2=\"16\" y2=\"54.5\" stroke=\"var(--green)\"/>\n  <line x1=\"27\" y1=\"33.5\" x2=\"33\" y2=\"54.5\" stroke=\"var(--green)\"/>\n  <line x1=\"54\" y1=\"33.5\" x2=\"51\" y2=\"54.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"15\" cy=\"58\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"33\" cy=\"58\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"51\" cy=\"58\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"32.5\" x2=\"66\" y2=\"47\" stroke=\"var(--red)\"/>\n  <circle cx=\"68\" cy=\"50\" r=\"3.6\" stroke=\"var(--red)\"/>\n  <line x1=\"65.4\" y1=\"47.4\" x2=\"70.6\" y2=\"52.6\" stroke=\"var(--red)\"/>\n  <line x1=\"70.6\" y1=\"47.4\" x2=\"65.4\" y2=\"52.6\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
+    "PhysProof/Util/AxiomCarriers.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "de Moura & Ullrich, \"The Lean 4 Theorem Prover and Programming Language\", CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "doi": "10.1007/978-3-030-79876-5_37",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "CommandElabM + environment access used to sweep every constant",
+          "urls": [
+            "https://doi.org/10.1007/978-3-030-79876-5_37"
+          ]
+        }
+      ],
+      "narrative": "The mechanical-honesty family grew one question at a time, and each command\nanswers a question about a *declaration*. `assert_no_sorry foo` and\n`assert_pure_kernel foo` and `assert_not_axiom foo uses bar` all start from a\nnamed result and look downward at what it rests on. `assert_axioms_never_cooccur\nA B` (s788) was the first to invert the direction, but it asks about a *pair*:\nis there anywhere these two assumptions meet?\n\nSession 800 produced a question none of them can answer. It refuted\n`weighted_stepFun_L2_convergence` \u2014 proved, in hypothesis form, that the\nstatement the axiom asserts is false \u2014 and left the axiom in place pending a\nre-routing repair. The obvious next question is *who is standing on it*, and the\nonly recorded answer was a sentence in the axiom's own docstring naming four\nconsumers from a `#print axioms` sweep run in session 573. Two hundred and\ntwenty-eight sessions later that sentence was still the project's blast-radius\nestimate.\n\nThe sweep in this module measured it at **56** reportable project declarations,\nacross three of the project's pillars rather than the one chain the docstring\nnames. That gap is not a bookkeeping error; it is the same defect the project\nhas now found in four separate places \u2014 a claim about the code maintained as\nprose, in a repository whose entire discipline is that claims about the code\nshould be checked by the compiler.\n\nSo the reporting form (`#axiom_carriers`) exists to measure, and the assertion\nform (`assert_axiom_carriers_confined A to d\u2081 \u2026 d\u2099`) exists so the measurement\ncannot rot. The gate is two-sided, following the s788 rule: a **new** carrier\nfails the build, so a known-bad axiom's reach cannot grow silently; and a\n**listed** name that stops carrying the axiom also fails, so the list can never\ndecay into a suppression roster that excuses names which have long since been\nrepaired. Every name in a confinement list is a live, checked claim that a\nspecific declaration currently rests on a specific axiom \u2014 not a permission slip.\n\nThe census form (`#axiom_carrier_census`) ranks every declared project axiom by\nhow many declarations rest on it. That ordering is the retirement-priority order\nthe construction charter has always wanted and has never had: an axiom carrying\ntwo declarations is a local debt, and an axiom carrying two hundred is\nload-bearing structure.",
+      "plain": {
+        "text": "Suppose a building inspector proves one batch of concrete was mixed wrong. The\nuseful question is not \"is the concrete bad\" \u2014 that is settled \u2014 but **which\nparts of the building are standing on it**. The old tools could take one room\nand trace downward to its foundations; none could start at the bad batch and\nsweep upward through the whole structure. This one does: it walks every room in\nthe building, traces each one all the way down, and lists every room that ends\nup on that batch. Then it lets you post the list at the door with an alarm wired\nboth ways \u2014 the alarm rings if a new room gets built on the bad batch, and it\nalso rings if a room on the list gets moved off it and nobody updated the list.\nThe second direction matters more than it sounds: a posted list that is allowed\nto go out of date stops being a warning and becomes a piece of paper that makes\neveryone feel checked.\n\n\u2014 it has no physical extent, and a proof resting on one keeps compiling and\nkeeps looking correct, which is the whole reason the sweep has to be mechanical.\nThe building also cannot collapse: an unsound library fails silently, by proving\nthings that are not true, not by falling down.",
+        "confidence": 90,
+        "breaks": "The metaphor's \"bad batch\" is visible and local; a false axiom is neither",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"30\" y=\"62\" width=\"20\" height=\"10\" stroke=\"var(--red)\" stroke-width=\"2.4\"/>\n  <text x=\"40\" y=\"69.5\" font-size=\"6\" text-anchor=\"middle\" fill=\"var(--red)\" stroke=\"none\">X</text>\n  <line x1=\"34\" y1=\"62\" x2=\"18\" y2=\"46\" stroke=\"var(--red)\" stroke-width=\"2.2\"/>\n  <line x1=\"40\" y1=\"62\" x2=\"40\" y2=\"46\" stroke=\"var(--red)\" stroke-width=\"2.2\"/>\n  <line x1=\"46\" y1=\"62\" x2=\"62\" y2=\"46\" stroke=\"var(--red)\" stroke-width=\"2.2\"/>\n  <rect x=\"11\" y=\"36\" width=\"14\" height=\"10\" stroke=\"var(--red)\"/>\n  <rect x=\"33\" y=\"36\" width=\"14\" height=\"10\" stroke=\"var(--red)\"/>\n  <rect x=\"55\" y=\"36\" width=\"14\" height=\"10\" stroke=\"var(--red)\"/>\n  <line x1=\"18\" y1=\"36\" x2=\"18\" y2=\"26\" stroke=\"var(--red)\"/>\n  <line x1=\"62\" y1=\"36\" x2=\"62\" y2=\"26\" stroke=\"var(--red)\"/>\n  <rect x=\"11\" y=\"16\" width=\"14\" height=\"10\" stroke=\"var(--red)\"/>\n  <rect x=\"55\" y=\"16\" width=\"14\" height=\"10\" stroke=\"var(--red)\"/>\n  <circle cx=\"40\" cy=\"21\" r=\"7\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <polyline points=\"36.5,21 39,23.5 43.5,18\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n</svg>"
+      }
+    },
     "PhysProof/Util/AxiomCooccurrence.lean": {
       "references": [
         {
@@ -20238,12 +20263,12 @@
     }
   },
   "stats": {
-    "files_with_references": 255,
-    "files_with_narratives": 321,
-    "files_with_plain": 364,
-    "total_entries": 1186,
+    "files_with_references": 256,
+    "files_with_narratives": 322,
+    "files_with_plain": 365,
+    "total_entries": 1187,
     "by_type": {
-      "PAPER": 985,
+      "PAPER": 986,
       "TEXTBOOK": 191,
       "EXPERIMENT": 3,
       "OPEN": 7

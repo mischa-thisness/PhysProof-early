@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-08T14:15:48-06:00 -->
+<!-- Last updated: 2026-08-08T16:39:05-06:00 -->
 
 ## Current Project State
 
@@ -359,15 +359,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       800 sessions
+       801 sessions
 
 ### Next Priority
-1. **The re-routing repair** for the measurable-grade consumers —
-   closure path (b) (resolvent-first reconstruction through the
-   axiom-free continuous calculus) is the audit's recorded lever; the
-   consumers' reclassification decision should ride the same session.
-2. **Mischa's queue:** `prop-2026-08-08-003` (ODE-pair retirement, L3 —
-   unblocks the contradictory-axioms bucket emptying), `-001`
-   (case-splits), `-002` (field-indirection detector); the Cloudflare
-   Workers token; and — new, urgent — **the dashboard is DOWN**
+1. **Kernel-verify the two unverified leads** before anything else:
+   `bisectLimit_is_eigenvalue_axiom` and `bisectNth_converges_to_ith_axiom`
+   (`FiniteDimSpectral.lean:653, 678`), reported false with a 3×3 countermodel
+   and a 96/214 randomised hit rate. Same protocol as today: a probe file,
+   `#print axioms`, then act. Then measure each with `#axiom_carriers` and let
+   the count pick the response (repair vs. contain-and-propose).
+2. **Run `#axiom_carrier_census` over the whole ledger.** It is written, tested
+   and unrun. Its output is the charter's retirement-priority order —
 - …(truncated — see latest journal)

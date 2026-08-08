@@ -1,6 +1,6 @@
 {
-  "generated": "2026-08-08T20:15:36.920904+00:00",
-  "total_axioms": 162,
+  "generated": "2026-08-08T22:38:53.720294+00:00",
+  "total_axioms": 163,
   "total_findings": 71,
   "findings": [
     {
@@ -70,9 +70,9 @@
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4823,
+      "line": 4933,
       "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4808",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4918",
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x"
     },
     {
@@ -112,7 +112,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 194,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1704",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1753",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
