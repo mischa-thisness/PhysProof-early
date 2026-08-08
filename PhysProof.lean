@@ -9,6 +9,7 @@ import PhysProof.Util.AssertNotAxiom
 import PhysProof.Util.AssertNotVacuous
 import PhysProof.Util.AssertPureKernel
 import PhysProof.Util.AxiomCooccurrence
+import PhysProof.Util.AxiomCarriers
 
 -- Foundations
 import PhysProof.Foundations.Units
@@ -487,6 +488,88 @@ import PhysProof.Interactive.Explore
 assert_axiom_cooccurrence_confined
   PhysProof.horizontalLift_ode_existence PhysProof.horizontalLift_ode_uniqueness to
   PhysProof.holonomyGroup_one_mem PhysProof.parallelTransport_const_loop
+
+-- ============================================================
+-- Carrier confinement for a REFUTED axiom (session 801)
+-- ============================================================
+-- `weighted_stepFun_L2_convergence` (PVMIntegration.lean) asserts that
+-- left-endpoint dyadic Riemann sampling of a bounded MEASURABLE symbol
+-- converges in the weighted L²(μ_y) sense. Session 800 refuted it at H = ℂ
+-- (`weighted_stepFun_L2_convergence_refuted`); session 801 closed the gap to the
+-- general form (`weighted_stepFun_L2_convergence_general_yields_false`), so the
+-- axiom as retained entails `False`.
+--
+-- Unlike the ODE pair above, no co-occurrence is needed: this ONE axiom is
+-- enough, so every declaration reaching it is derivable from `False` and
+-- establishes nothing. The axiom's own docstring recorded the blast radius as
+-- four consumers, measured in session 573. The sweep below measured 54.
+--
+-- Two-sided, per the s788 rule: a NEW carrier fails the build, so the reach of
+-- a known-false premise cannot grow silently; and a LISTED carrier that stops
+-- reaching the axiom also fails, so the migration cannot be absorbed in silence
+-- and this cannot rot into a suppression roster. Each name is a live, checked
+-- claim that the declaration currently rests on a false premise.
+--
+-- This is containment, not repair. The repair is prop-2026-08-08-005 (route the
+-- measurable-grade calculus off the axiom, path (b): resolvent-first through the
+-- axiom-free continuous calculus). When it lands, this line fails and the list
+-- shrinks with it — that failure is the intended notification.
+assert_axiom_carriers_confined
+  PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
+  PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+  PhysProof.PVMRepresents
+  PhysProof.borelFunctionalCalculus
+  PhysProof.cauchySeq_tfc
+  PhysProof.exists_gapped_vector_schwingerTwoPoint_decay
+  PhysProof.functionalCalculus_polynomial
+  PhysProof.ib_indep
+  PhysProof.integralUnbounded_eq_limUnder
+  PhysProof.norm_integralBounded_le
+  PhysProof.schwingerTwoPoint
+  PhysProof.schwingerTwoPoint_decay
+  PhysProof.spectralGenerator_extends
+  PhysProof.spectralGenerator_extends_unconditional
+  PhysProof.spectralGenerator_restriction
+  PhysProof.spectralGenerator_restriction_unconditional
+  PhysProof.stones_theorem_forward
+  PhysProof.stones_theorem_forward_unconditional
+  PhysProof.tendsto_tfc
+  PhysProof.AntiunitaryInvolution.commutes_integralBounded_of_fixed
+  PhysProof.AntiunitaryInvolution.conjCLM_integralBounded
+  PhysProof.AntiunitaryInvolution.conjCLM_integralBounded_of_fixed
+  PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
+  PhysProof.ProjectionValuedMeasure.integralBounded
+  PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
+  PhysProof.ProjectionValuedMeasure.integralBounded_add
+  PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
+  PhysProof.ProjectionValuedMeasure.integralBounded_adjoint_continuous
+  PhysProof.ProjectionValuedMeasure.integralBounded_comp
+  PhysProof.ProjectionValuedMeasure.integralBounded_comp_continuous
+  PhysProof.ProjectionValuedMeasure.integralBounded_congr_fun
+  PhysProof.ProjectionValuedMeasure.integralBounded_congr_proj
+  PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
+  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
+  PhysProof.ProjectionValuedMeasure.integralBounded_one
+  PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
+  PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas
+  PhysProof.ProjectionValuedMeasure.integralUnbounded
+  PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto
+  PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff
+  PhysProof.ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
+  PhysProof.ProjectionValuedMeasure.spectralLaplace
+  PhysProof.ProjectionValuedMeasure.spectralLaplace_of_neg
+  PhysProof.ProjectionValuedMeasure.spectralLaplace_zero_vector
+  PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents
+  PhysProof.SpectralMeasure.Represents
+  PhysProof.UnboundedOperator.diagGapOperator_represents
+  PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain
+  PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax
+  PhysProof.UnboundedOperator.integralBounded_diagPVM_of_continuous
+  PhysProof.UnboundedOperator.integralBounded_diagPVM_of_continuousAt
+  PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise
+  PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM
+  PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'
+  PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

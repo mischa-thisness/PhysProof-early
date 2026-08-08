@@ -1,0 +1,303 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/- @dashboard
+id: axiom_carriers
+label: axiom carrier sweep
+phase: 0
+difficulty: easy
+blocks:
+blockedBy:
+desc: A whole-environment sweep answering "which declarations rest on axiom X?", with a two-sided build gate that fails if the carrier set of a named axiom grows or if a listed carrier stops carrying it. Written for the s801 finding that a refuted axiom's blast radius had been recorded by hand as 4 declarations and was measured at 56.
+relevance: The mechanical-honesty family could ask "what does THIS declaration rest on?" (assert_not_axiom, assert_pure_kernel) and "do these two axioms ever meet?" (assert_axioms_never_cooccur). It could not ask the question a refutation forces - "who is standing on the thing we just proved false?" Session 801 measured weighted_stepFun_L2_convergence at 56 carriers against a docstring naming 4, and found the axiom alone yields False. A hand-maintained blast-radius list is exactly the prose-correcting-prose failure the project keeps rediscovering; this makes the list a measurement with a tripwire.
+ref: PhysProof/Util/AxiomCooccurrence.lean, PhysProof/Util/AssertNotAxiom.lean, Lean.collectAxioms
+links:
+  - de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021) | https://doi.org/10.1007/978-3-030-79876-5_37 | paper
+integrity: 100
+findings: 0
+contagion: 0
+---
+# axiom carrier sweep
+
+Whole-environment answer to "which declarations rest on axiom X?", plus a
+two-sided build gate on that set.
+-/
+
+/- NARRATIVE
+The mechanical-honesty family grew one question at a time, and each command
+answers a question about a *declaration*. `assert_no_sorry foo` and
+`assert_pure_kernel foo` and `assert_not_axiom foo uses bar` all start from a
+named result and look downward at what it rests on. `assert_axioms_never_cooccur
+A B` (s788) was the first to invert the direction, but it asks about a *pair*:
+is there anywhere these two assumptions meet?
+
+Session 800 produced a question none of them can answer. It refuted
+`weighted_stepFun_L2_convergence` — proved, in hypothesis form, that the
+statement the axiom asserts is false — and left the axiom in place pending a
+re-routing repair. The obvious next question is *who is standing on it*, and the
+only recorded answer was a sentence in the axiom's own docstring naming four
+consumers from a `#print axioms` sweep run in session 573. Two hundred and
+twenty-eight sessions later that sentence was still the project's blast-radius
+estimate.
+
+The sweep in this module measured it at **56** reportable project declarations,
+across three of the project's pillars rather than the one chain the docstring
+names. That gap is not a bookkeeping error; it is the same defect the project
+has now found in four separate places — a claim about the code maintained as
+prose, in a repository whose entire discipline is that claims about the code
+should be checked by the compiler.
+
+So the reporting form (`#axiom_carriers`) exists to measure, and the assertion
+form (`assert_axiom_carriers_confined A to d₁ … dₙ`) exists so the measurement
+cannot rot. The gate is two-sided, following the s788 rule: a **new** carrier
+fails the build, so a known-bad axiom's reach cannot grow silently; and a
+**listed** name that stops carrying the axiom also fails, so the list can never
+decay into a suppression roster that excuses names which have long since been
+repaired. Every name in a confinement list is a live, checked claim that a
+specific declaration currently rests on a specific axiom — not a permission slip.
+
+The census form (`#axiom_carrier_census`) ranks every declared project axiom by
+how many declarations rest on it. That ordering is the retirement-priority order
+the construction charter has always wanted and has never had: an axiom carrying
+two declarations is a local debt, and an axiom carrying two hundred is
+load-bearing structure.
+-/
+
+/- PLAIN
+Suppose a building inspector proves one batch of concrete was mixed wrong. The
+useful question is not "is the concrete bad" — that is settled — but **which
+parts of the building are standing on it**. The old tools could take one room
+and trace downward to its foundations; none could start at the bad batch and
+sweep upward through the whole structure. This one does: it walks every room in
+the building, traces each one all the way down, and lists every room that ends
+up on that batch. Then it lets you post the list at the door with an alarm wired
+both ways — the alarm rings if a new room gets built on the bad batch, and it
+also rings if a room on the list gets moved off it and nobody updated the list.
+The second direction matters more than it sounds: a posted list that is allowed
+to go out of date stops being a warning and becomes a piece of paper that makes
+everyone feel checked.
+confidence: 90
+breaks: The metaphor's "bad batch" is visible and local; a false axiom is neither
+— it has no physical extent, and a proof resting on one keeps compiling and
+keeps looking correct, which is the whole reason the sweep has to be mechanical.
+The building also cannot collapse: an unsound library fails silently, by proving
+things that are not true, not by falling down.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="30" y="62" width="20" height="10" stroke="var(--red)" stroke-width="2.4"/>
+  <text x="40" y="69.5" font-size="6" text-anchor="middle" fill="var(--red)" stroke="none">X</text>
+  <line x1="34" y1="62" x2="18" y2="46" stroke="var(--red)" stroke-width="2.2"/>
+  <line x1="40" y1="62" x2="40" y2="46" stroke="var(--red)" stroke-width="2.2"/>
+  <line x1="46" y1="62" x2="62" y2="46" stroke="var(--red)" stroke-width="2.2"/>
+  <rect x="11" y="36" width="14" height="10" stroke="var(--red)"/>
+  <rect x="33" y="36" width="14" height="10" stroke="var(--red)"/>
+  <rect x="55" y="36" width="14" height="10" stroke="var(--red)"/>
+  <line x1="18" y1="36" x2="18" y2="26" stroke="var(--red)"/>
+  <line x1="62" y1="36" x2="62" y2="26" stroke="var(--red)"/>
+  <rect x="11" y="16" width="14" height="10" stroke="var(--red)"/>
+  <rect x="55" y="16" width="14" height="10" stroke="var(--red)"/>
+  <circle cx="40" cy="21" r="7" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="36.5,21 39,23.5 43.5,18" stroke="var(--green)" stroke-width="2"/>
+</svg>
+-/
+
+/- REFERENCES
+PAPER: de Moura & Ullrich, "The Lean 4 Theorem Prover and Programming Language", CADE 28 (2021)
+  url: https://doi.org/10.1007/978-3-030-79876-5_37
+  doi: 10.1007/978-3-030-79876-5_37
+  "CommandElabM + environment access used to sweep every constant"
+
+REFERENCE: PhysProof/Util/AxiomCooccurrence.lean (session 788)
+  "The pairwise sibling, and the source of the two-sided-gate rule this module follows"
+
+REFERENCE: PhysProof/Util/AssertNotAxiom.lean (session 573)
+  "The per-declaration sibling; this module is its whole-environment inverse"
+
+REFERENCE: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean § weighted_stepFun_L2_convergence
+  "The axiom whose hand-maintained 4-name blast radius measured 56, motivating this module"
+-/
+
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+open Lean Elab Command
+
+namespace PhysProof.Util
+
+/-- Every constant name in the environment, imported and local alike. -/
+private def allCarrierCandidates (env : Environment) : Array Name :=
+  env.constants.fold (fun acc n _ => acc.push n) #[]
+
+/-- Is `n` a name declared inside this project rather than in Mathlib or core?
+
+Criterion, stated plainly because it is a heuristic and not a lookup: the
+fully-qualified name has `PhysProof` as one of its components. It cannot
+produce a false positive against Mathlib or core, since no name there
+contains `PhysProof`. -/
+private def isProjectName (n : Name) : Bool :=
+  n.components.any (· == `PhysProof)
+
+/-- Is `n` a compiler-generated artefact rather than something a person wrote?
+
+Three families are excluded from the reported carrier set: Lean's own internal
+details (`_proof_1`, `.eq_1`, `.match_1`, …), the per-use axioms `native_decide`
+mints, and the `congr_simp` lemmas auto-derived from a definition. All three
+appear and disappear as a side effect of unrelated edits, so including them in
+a *pinned* list would make the pin rot for reasons that have nothing to do with
+the axiom it is guarding.
+
+They are still counted — `#axiom_carriers` reports the excluded total — because
+a filter that silently discards is the failure mode this whole module exists to
+prevent. -/
+private def isGeneratedName (n : Name) : Bool :=
+  n.isInternalDetail
+    || n.components.any (· == `native_decide)
+    || n.components.any (· == `congr_simp)
+
+/-- A carrier worth naming: a project declaration a person wrote. -/
+private def isReportableCarrier (n : Name) : Bool :=
+  isProjectName n && !isGeneratedName n
+
+/-- Sweep the whole environment for declarations whose transitive axiom closure
+contains `na`.
+
+Returns `(scanned, reportable, generated)`. `scanned` and `generated` are
+returned alongside the answer on purpose: a carrier list is only meaningful next
+to the size of the set it was drawn from and the size of what the filter threw
+away. A sweep that silently scanned nothing, or silently discarded everything,
+would look exactly like a clean result. -/
+private def sweepCarriers (na : Name) : CommandElabM (Nat × Array Name × Nat) := do
+  let env ← getEnv
+  let names := allCarrierCandidates env
+  let mut reportable : Array Name := #[]
+  let mut generated : Nat := 0
+  for n in names do
+    let axs ← collectAxioms n
+    if axs.contains na then
+      if isReportableCarrier n then reportable := reportable.push n
+      else generated := generated + 1
+  return (names.size, reportable.qsort Name.lt, generated)
+
+/-- Every declared project axiom, with the number of declarations resting on it.
+
+Sorted heaviest-first: this is the retirement-priority order. One sweep answers
+it for all axioms at once, which is why the census is a separate command rather
+than a loop over `#axiom_carriers`. -/
+private def carrierCensus : CommandElabM (Nat × Array (Name × Nat)) := do
+  let env ← getEnv
+  let names := allCarrierCandidates env
+  let mut counts : Std.HashMap Name Nat := {}
+  for n in names do
+    if isReportableCarrier n then
+      let axs ← collectAxioms n
+      for a in axs do
+        if isProjectName a && !(a.components.any (· == `native_decide)) then
+          counts := counts.insert a ((counts.getD a 0) + 1)
+  let arr := counts.toList.toArray
+  return (names.size, arr.qsort (fun a b => a.2 > b.2))
+
+/-- Render at most `cap` names for a diagnostic. -/
+private def renderNames (ns : Array Name) (cap : Nat := 20) : String :=
+  let shown := ns.toList.take cap
+  let body := String.intercalate "\n  - " (shown.map toString)
+  if ns.size > cap then
+    s!"\n  - {body}\n  … and {ns.size - cap} more"
+  else
+    s!"\n  - {body}"
+
+end PhysProof.Util
+
+open PhysProof.Util in
+/-- `#axiom_carriers A` — which declarations rest on axiom `A`?
+
+The whole-environment inverse of `assert_not_axiom`. Where that command starts
+from one declaration and asks what it rests on, this starts from one axiom and
+sweeps every constant in the environment for the ones whose transitive closure
+reaches it.
+
+Reports declarations scanned · reportable carriers (project declarations a
+person wrote) · compiler-generated carriers, counted apart because pinning them
+would make a guard rot on unrelated edits.
+
+The motivating use is a refuted or suspect axiom: once an axiom is known to be
+false or doubtful, "who is standing on it?" is the question that decides what
+the repair costs, and a hand-maintained answer in a docstring is exactly the
+kind of claim this project has repeatedly found to have gone stale. -/
+elab "#axiom_carriers " a:ident : command => do
+  let na ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo a
+  let (scanned, reportable, generated) ← sweepCarriers na
+  logInfo m!"#axiom_carriers {na}: scanned {scanned} declaration(s); \
+             {reportable.size} reportable carrier(s) \
+             (+{generated} compiler-generated, excluded from pinning):\
+             {renderNames reportable 200}"
+
+open PhysProof.Util in
+/-- `assert_axiom_carriers_confined A to d₁ d₂ … dₙ` — the build gate on a
+known-bad axiom's reach.
+
+Fails the build in **both** directions:
+
+* if any declaration **outside** the listed set rests on `A` — so a refuted or
+  suspect axiom's blast radius cannot grow without someone noticing; and
+* if any **listed** declaration no longer rests on `A` — so the list cannot rot
+  into a stale roster that quietly excuses names already repaired, and a genuine
+  migration is forced to update the list rather than being absorbed in silence.
+
+The second direction is the s788 rule (`assert_axiom_cooccurrence_confined`) and
+is what separates this from an ordinary suppression list: every name here is a
+live, checked claim that a specific declaration currently rests on a specific
+axiom.
+
+**What it does not claim.** Passing says nothing about whether `A` is true, and
+nothing about whether the listed declarations are sound. It says the reach of a
+recorded problem is exactly this set, today, mechanically. Containment is not
+repair.
+
+**Rot guard.** `A` is resolved as a global constant, so retiring or renaming the
+axiom breaks the build here rather than turning the assertion silently vacuous.
+When the axiom is finally repaired, this line fails and must be deleted — that
+failure is the intended notification, not a bug. -/
+elab "assert_axiom_carriers_confined " a:ident " to " ds:ident* : command => do
+  let na ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo a
+  let mut acknowledged : Array Name := #[]
+  for d in ds do
+    acknowledged := acknowledged.push (← liftCoreM <| realizeGlobalConstNoOverloadWithInfo d)
+  let (scanned, reportable, generated) ← sweepCarriers na
+  let unexpected := reportable.filter (fun o => !acknowledged.contains o)
+  if !unexpected.isEmpty then
+    throwError
+      "assert_axiom_carriers_confined failed (NEW carrier): {unexpected.size} \
+       declaration(s) of {scanned} scanned rest on '{na}' without being listed \
+       as acknowledged (+{generated} compiler-generated carriers, not pinned).\n\
+       That axiom is recorded as false or suspect, so each of these rests on a \
+       premise the project does not stand behind. Either route the declaration \
+       off the axiom, or add it to the list and accept the record.\
+       {renderNames unexpected}"
+  let stale := acknowledged.filter (fun d => !reportable.contains d)
+  if !stale.isEmpty then
+    throwError
+      "assert_axiom_carriers_confined failed (STALE acknowledgement): \
+       {stale.size} listed declaration(s) no longer rest on '{na}'.\n\
+       If that is a genuine repair, remove them from the list so the remaining \
+       names keep meaning what they say.{renderNames stale}"
+
+open PhysProof.Util in
+/-- `#axiom_carrier_census` — every declared project axiom, ranked by how many
+declarations rest on it.
+
+The retirement-priority order the construction charter has always implied and
+never had. An axiom two declarations rest on is a local debt that can be paid
+whenever its mathematics is ready; an axiom two hundred rest on is load-bearing
+structure, and retiring it is a migration rather than a proof.
+
+Counts only reportable project declarations (compiler-generated artefacts are
+excluded on both sides), and makes no claim about whether any listed axiom is
+true — only about how much of the library would move if it changed. -/
+elab "#axiom_carrier_census" : command => do
+  let (scanned, ranked) ← carrierCensus
+  let rows := String.intercalate "\n  "
+    (ranked.toList.take 40 |>.map (fun (n, k) => s!"{k}  {n}"))
+  logInfo m!"#axiom_carrier_census: scanned {scanned} declaration(s); \
+             {ranked.size} declared project axiom(s) carried by at least one \
+             declaration.\n  Heaviest first (top 40):\n  {rows}"

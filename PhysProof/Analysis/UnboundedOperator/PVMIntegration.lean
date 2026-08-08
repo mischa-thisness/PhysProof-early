@@ -1876,6 +1876,19 @@ still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_
 `borelFunctionalCalculus`, and `spectral_theorem` (the last deleted s797,
 prop-2026-08-02-004): the *measurable* functional
 calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
+
+**MEASURED s801 — the four names above are a floor, not the blast radius.**
+The list in the previous paragraph was assembled by hand in s573 and carried
+unchanged for 228 sessions. `#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`)
+sweeps all 774k declarations and reports **54** reportable project carriers
+(+37 compiler-generated). The four named above are in it; so are
+`SpectralMeasure.Represents` — a *definition*, which is why the axiom sits in
+statements and not only in proofs — `stones_theorem_forward` and its
+`_unconditional` companion, `schwingerTwoPoint_decay` and
+`exists_gapped_vector_schwingerTwoPoint_decay` on the OS road, and
+`RiemannHypothesis.diagonalBKSpectralMeasure_represents`. Three pillars, not
+one chain. The set is pinned two-sided in `PhysProof.lean`, so it can neither
+grow nor rot unnoticed.
 Two honest closure paths remain, both multi-session: (a) build the averaged
 dyadic form (conditional expectation against the dyadic filtration + Mathlib
 martingale L² convergence, `MeasureTheory.Submartingale.ae_tendsto_limitProcess`),
@@ -1898,13 +1911,40 @@ oscillates between `0` and `1` forever. Left-endpoint Riemann sampling ≠
 Borel integration at exactly the measurable-`f` grade this axiom exists
 to serve (the counterexample germ has been in-tree since s718,
 `DiagonalFunctionalCalculus.lean:28-39`). The refutation is stated in
-hypothesis form (statement → `False`), so it never consumes this axiom;
-the axiom is retained, quarantined by this record, pending the
-re-routing repair. Blast radius: the measurable-grade chain only
-(consumers listed above) — each now provably rests on a false premise;
-the clamp/Borel chain is unaffected, so the fix is re-routing, not loss.
-Closure paths (a)/(b) above both bypass the false form; the audit
-sanctioned this refutation as the mandatory first step of either.
+hypothesis form (statement → `False`), so it never consumes this axiom.
+
+**⚠⚠ CORRECTION (s801): "quarantined" was the wrong word, and the blast
+radius was wrong by an order of magnitude.** Two claims written here in
+s800 do not survive execution:
+
+* *"the axiom is retained, quarantined by this record."* A record is not a
+  quarantine. Nothing in the build stopped a new declaration from resting on
+  the axiom, and — sharper — the refutation consumes the statement only at
+  `H = ℂ`, while the axiom asserts it for general `H`. Instantiating the
+  axiom at `ℂ` and feeding it to the refutation typechecks:
+  `#print axioms` on the result reports exactly `propext`,
+  `Classical.choice`, `Quot.sound` and this axiom. `False` is derivable in
+  the live environment. That entailment is now kernel-checked in hypothesis
+  form as `weighted_stepFun_L2_convergence_general_yields_false` below, and
+  the reach is pinned two-sided in `PhysProof.lean` — containment where s800
+  wrote quarantine.
+* *"Blast radius: the measurable-grade chain only."* Measured at 54 project
+  declarations across three pillars (see the s801 paragraph above). The
+  clamp/Borel chain is indeed unaffected — that part holds — but
+  `SpectralMeasure.Represents`, Stone's theorem forward direction, the
+  Schwinger two-point decay on the OS road and the Riemann pillar's spectral
+  measure are all carriers.
+
+The s800 journal's companion claim — that the environment-level tension is
+"tracked exactly like the ODE pair (`assert_axiom_cooccurrence_confined`
+idiom, s788)" — was likewise untrue when written: no such guard existed for
+this axiom, and the ODE analogy is in any case too kind. That pair needs
+*two* axioms to meet before `False` appears, and no live declaration reached
+both; this is one axiom, and 54 declarations already reach it.
+
+The fix is still re-routing, not loss: closure paths (a)/(b) above both
+bypass the false form, and the audit sanctioned the s800 refutation as the
+mandatory first step of either. The migration is `prop-2026-08-08-005`.
 
 **Reference.**
 * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
@@ -1954,8 +1994,20 @@ axiom asserts; the Borel calculus (which the Reed–Simon citation
 actually describes) does. The refutation is stated in HYPOTHESIS form —
 it consumes the statement, never the axiom — so the kernel checks the
 countermodel without manufacturing a derivation of `False` from the
-axiom itself; the environment-level tension is tracked exactly like the
-ODE pair (`assert_axiom_cooccurrence_confined` idiom, s788). -/
+axiom itself.
+
+**s801 correction to the sentence that used to end this paragraph.** It
+read: "the environment-level tension is tracked exactly like the ODE pair
+(`assert_axiom_cooccurrence_confined` idiom, s788)". Neither half held. No
+guard of that kind existed for this axiom until s801 (`PhysProof.lean`,
+`assert_axiom_carriers_confined`), and the ODE analogy understates the
+problem: that pair needs **two** axioms to meet before `False` appears and
+no live declaration reached both, whereas here **one** axiom suffices and 54
+declarations already reach it. The hypothesis form protects the *refutation*
+from circularity — which is real and worth keeping — but it never protected
+the environment, because the axiom it declines to invoke is still sitting in
+the environment for anyone else to invoke. See
+`weighted_stepFun_L2_convergence_general_yields_false` below. -/
 
 /-- `dSeq k = (4^k − 1)/3`, recursively — the numerators of the even-level
 dyadic truncations of `1/3`: `θ_{2k} = dSeq k / 2^(2k)`. The recursion
@@ -2332,6 +2384,64 @@ theorem weighted_stepFun_L2_convergence_refuted
 -- its hypothesis form — does NOT consume the axiom it refutes.
 assert_no_sorry weighted_stepFun_L2_convergence_refuted
 assert_not_axiom weighted_stepFun_L2_convergence_refuted uses weighted_stepFun_L2_convergence
+
+/-- **The general form is inconsistent, not merely false at one instance**
+(s801, closing the gap s800 left open).
+
+`weighted_stepFun_L2_convergence_refuted` consumes the statement at the single
+instance `H = ℂ`. The *axiom* above asserts the statement for a **general** `H`.
+Nothing in s800 connected the two, and the axiom's record described it as
+"retained, quarantined" — which reads as though the falsity were contained. It
+is not: the general statement instantiates at `H = ℂ`, so it entails `False`,
+and this theorem is that entailment, kernel-checked.
+
+The hypothesis here is quantified over `H' : Type` (universe 0) only, which is
+strictly *weaker* than the axiom's `Type u`; the conclusion is therefore
+strictly stronger than "the axiom entails `False`", and the instantiation
+`H' := ℂ` is all it uses.
+
+**Stated in hypothesis form, on purpose and for the same reason as s800.**
+Discharging the hypothesis with the axiom is a three-line exercise that
+typechecks today — `#print axioms` on the result reports exactly `propext`,
+`Classical.choice`, `Quot.sound` and `weighted_stepFun_L2_convergence`. Writing
+that discharge into the library would put a closed proof of `False` in the
+environment, so it stays out; what stays in is this theorem, which makes the
+same fact checkable without making it exploitable.
+
+**What this means for the axiom's carriers.** Every declaration whose axiom
+closure reaches `weighted_stepFun_L2_convergence` is derivable from `False` and
+therefore establishes nothing, whatever its statement says and however clean its
+proof looks. That set is measured — not estimated — by
+`#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`, s801) and pinned
+two-sided in `PhysProof.lean`. It is 54 declarations, spanning the spectral
+bridge (`SpectralMeasure.Represents`, a *definition*, so the axiom sits in
+statements and not only in proofs), Stone's theorem
+(`stones_theorem_forward`), the Osterwalder–Schrader road
+(`schwingerTwoPoint_decay`) and the Riemann pillar
+(`RiemannHypothesis.diagonalBKSpectralMeasure_represents`).
+
+This is containment, not repair. The repair is the re-routing migration
+(`prop-2026-08-08-005`). -/
+theorem weighted_stepFun_L2_convergence_general_yields_false
+    (h : ∀ (H' : Type) [NormedAddCommGroup H'] [InnerProductSpace ℂ H']
+      [CompleteSpace H'] (E : ProjectionValuedMeasure H')
+      (f : ℝ → ℂ) (C : ℝ), 0 ≤ C →
+      (∀ t, ‖f t‖ ≤ C) → Measurable f →
+      ∀ (N : ℕ) (y : H'), y = (E.proj (Ico (-(N : ℝ)) N)).toClm y →
+      ∀ ε > 0, ∃ K : ℕ, ∀ n ≥ K, ∀ m ≥ n, N ≤ n →
+      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        ‖f val - stepFun f n val‖^2 *
+         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
+        < ε) : False :=
+  weighted_stepFun_L2_convergence_refuted
+    (fun E f C hC hf hf_meas N y hy => h ℂ E f C hC hf hf_meas N y hy)
+
+assert_no_sorry weighted_stepFun_L2_convergence_general_yields_false
+assert_not_axiom weighted_stepFun_L2_convergence_general_yields_false uses
+  weighted_stepFun_L2_convergence
 
 end WeightedStepFunRefutation
 
