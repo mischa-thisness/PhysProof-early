@@ -1,0 +1,83 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Session 797 — the glueball spectrum under honest errors.
+       Mass axis x(m) = 80 + (m − 1.55)·650  [GeV → px].
+       Bands: title 0–50 · art 60–225 (caption 200–222) · metrics 235–278 · attribution 285–300. -->
+  <!-- LAYOUT (x, y, est_width, font_size, "content"):
+       (16, 24, 466, 16, "Session 797 — the audit that survived its own machine")
+       (16, 42, 641, 11, "restore the dropped ±120 MeV systematics ... survives")
+       (806, 21, 81, 9, "kernel-checked · norm_num")  [center-anchored in badge at 724+82]
+       (80, 74, 594, 9, "solid bar = Chen 2006 stat⊕syst ... the overlap the old errors hid")
+       (681, 121, 143, 10, "overlap — witness 2.450 GeV")  [middle-anchored]
+       (116, 107, 20, 11, "0⁺⁺")  [end-anchored] · (395, 98, 264, 10, "0.462 GeV clearance ...") [middle]
+       (116, 142, 20, 11, "2⁺⁺") [end] · (116, 177, 20, 11, "0⁻⁺") [end]
+       (112.5, 203, 15, 9, "1.6") (242.5, 203, 15, 9, "1.8") (372.5, 203, 15, 9, "2.0")
+       (502.5, 203, 15, 9, "2.2") (632.5, 203, 15, 9, "2.4") (762.5, 203, 15, 9, "2.6")
+       [tick labels middle-anchored, ≥122 px apart] · (845, 203, 18, 9, "GeV")
+       (80, 220, 699, 11, "A measurement's honesty lives in its error bar ...")
+       (16, 252, 869, 10, "0⁺⁺ 1.710±0.094 · 2⁺⁺ 2.390±0.124 · 0⁻⁺ 2.560±0.125 GeV — glueball_...")
+       (16, 268, 583, 10, "headline correction: genuine 591 → 578 · axiom-discharged 72 → 81 ...")
+       (16, 295, 587, 9, "session 797 · 2026-08-07 · full-audit execution, resumed across a machine freeze ...") -->
+
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: var(--text, #ddd); }
+    .t2 { fill: var(--text2, #9aa); }
+  </style>
+
+  <!-- Title band -->
+  <text x="16" y="24" font-size="16" font-style="italic">Session 797 — the audit that survived its own machine</text>
+  <text x="16" y="42" font-size="11" class="t2">restore the dropped ±120 MeV systematics and one disjointness theorem dies — the mass gap's resolution survives</text>
+
+  <!-- Honesty badge (x≥720): the three interval theorems are genuine norm_num proofs -->
+  <g transform="translate(724,8)">
+    <rect x="0" y="0" width="164" height="18" rx="9" stroke="var(--green,#5c5)"/>
+    <text x="82" y="13" font-size="9" text-anchor="middle" fill="var(--green,#5c5)">kernel-checked · norm_num</text>
+  </g>
+
+  <!-- Art body 60–225 -->
+  <text x="80" y="74" font-size="9" class="t2">solid bar = Chen 2006 stat ⊕ syst (s797)  ·  inner dash = the pre-s797 understated intervals  ·  red = the overlap the old errors hid</text>
+
+  <!-- overlap region [2.435, 2.514] behind the 2++ and 0−+ bars -->
+  <rect x="655.3" y="126" width="51.3" height="60" fill="var(--red,#d66)" opacity="0.18" stroke="var(--red,#d66)" stroke-dasharray="3 3"/>
+  <text x="681" y="121" font-size="10" text-anchor="middle" fill="var(--red,#d66)">overlap — witness 2.450 GeV</text>
+
+  <!-- 0++ ground state [1.616, 1.804] -->
+  <text x="116" y="107" font-size="11" text-anchor="end">0⁺⁺</text>
+  <rect x="122.9" y="95" width="122.2" height="18" rx="3" stroke="var(--green,#5c5)" stroke-width="2"/>
+  <line x1="151.5" y1="104" x2="216.5" y2="104" stroke="var(--text2,#9aa)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+  <!-- resolved-gap annotation between 0++ and 2++ -->
+  <line x1="250" y1="104" x2="540" y2="104" stroke="var(--green,#5c5)" stroke-dasharray="2 4"/>
+  <text x="395" y="98" font-size="10" text-anchor="middle" fill="var(--green,#5c5)">0.462 GeV clearance — THE MASS GAP stays resolved</text>
+
+  <!-- 2++ [2.266, 2.514] -->
+  <text x="116" y="142" font-size="11" text-anchor="end">2⁺⁺</text>
+  <rect x="545.4" y="130" width="161.2" height="18" rx="3" stroke="var(--amber,#da3)" stroke-width="2"/>
+  <line x1="606.5" y1="139" x2="645.5" y2="139" stroke="var(--text2,#9aa)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+  <!-- 0−+ [2.435, 2.685] -->
+  <text x="116" y="177" font-size="11" text-anchor="end">0⁻⁺</text>
+  <rect x="655.3" y="165" width="162.5" height="18" rx="3" stroke="var(--amber,#da3)" stroke-width="2"/>
+  <line x1="713.8" y1="174" x2="759.3" y2="174" stroke="var(--text2,#9aa)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+  <!-- mass axis -->
+  <line x1="80" y1="190" x2="860" y2="190" stroke="var(--text2,#9aa)"/>
+  <g font-size="9" text-anchor="middle">
+    <line x1="112.5" y1="187" x2="112.5" y2="193" stroke="var(--text2,#9aa)"/><text x="112.5" y="203" class="t2">1.6</text>
+    <line x1="242.5" y1="187" x2="242.5" y2="193" stroke="var(--text2,#9aa)"/><text x="242.5" y="203" class="t2">1.8</text>
+    <line x1="372.5" y1="187" x2="372.5" y2="193" stroke="var(--text2,#9aa)"/><text x="372.5" y="203" class="t2">2.0</text>
+    <line x1="502.5" y1="187" x2="502.5" y2="193" stroke="var(--text2,#9aa)"/><text x="502.5" y="203" class="t2">2.2</text>
+    <line x1="632.5" y1="187" x2="632.5" y2="193" stroke="var(--text2,#9aa)"/><text x="632.5" y="203" class="t2">2.4</text>
+    <line x1="762.5" y1="187" x2="762.5" y2="193" stroke="var(--text2,#9aa)"/><text x="762.5" y="203" class="t2">2.6</text>
+    <text x="845" y="203" class="t2">GeV</text>
+  </g>
+
+  <!-- Principle caption -->
+  <text x="80" y="220" font-size="11">A measurement's honesty lives in its error bar: widen it to the truth and a decorative theorem dies while the physical one survives.</text>
+
+  <!-- Metrics footer: one physics line -->
+  <text x="16" y="252" font-size="10" class="t2">0⁺⁺ 1.710±0.094 · 2⁺⁺ 2.390±0.124 · 0⁻⁺ 2.560±0.125 GeV — glueball_0pp_2pp_disjoint ✓ · glueball_0pp_0mp_disjoint ✓ · glueball_2pp_0mp_overlap ✓ (was "disjoint")</text>
+  <text x="16" y="268" font-size="10" class="t2">headline correction: genuine 591 → 578 · axiom-discharged 72 → 81 · vacuous 1 → 5 · axioms 163 → 162 · integrity checks 37 → 43</text>
+
+  <!-- Attribution -->
+  <text x="16" y="295" font-size="9" font-style="italic" class="t2">session 797 · 2026-08-07 · full-audit execution, resumed across a machine freeze · GlueballTest.lean + CrossValidation.lean restated</text>
+</svg>
