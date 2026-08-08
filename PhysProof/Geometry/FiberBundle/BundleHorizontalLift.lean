@@ -195,6 +195,41 @@ theorem exists_bundle_horizontalLift
   LTB.exists_crossChart_pointCurve hγ (SolOde A) c₀
     (exists_solOde A Mb hA hcont)
 
+/-- **The point-anchored Stage-5 payload** (s799, option-(2) restatement brick 2): the
+    same lift as `exists_bundle_horizontalLift`, but started at a prescribed **point**
+    `p₀ : P` over `γ 0` rather than at a chart coordinate, and with **windows-in-patch**
+    (`γ s ∈ baseSet (idx n)` on each window) exposed in the statement.
+
+    Both strengthenings come from `exists_crossChart_pointCurve_from` (Stage 4), where
+    they cost nothing: the subdivision always carried windows-in-patch, and once the
+    subdivision is fixed the right starting coordinate is `(LTB.triv (idx 0)).coord p₀`
+    — a choice only the construction itself can make, since `idx 0` is not known to the
+    caller. This is the form `HorizontalVelocity.lean`'s derivative-interface existence
+    statement consumes: windows-in-patch is exactly what `coord_chartPoint` needs to
+    read the windowwise solutions back off the assembled path.
+
+    The honest-scope caveats of `exists_bundle_horizontalLift` apply verbatim: the
+    per-chart fields `A i` are an arbitrary family, horizontality is per-chart, and no
+    continuity of `p` is claimed. -/
+theorem exists_bundle_horizontalLift_from
+    (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M ι)
+    {γ : ℝ → M} (hγ : Continuous γ)
+    (A : ι → ℝ → (E →L[ℝ] E)) (Mb : ι → NNReal)
+    (hA : ∀ i t, ‖A i t‖ ≤ ((Mb i : ℝ)))
+    (hcont : ∀ (i : ι) (x : E), Continuous (fun t => -(A i t x)))
+    (p₀ : P) (hp₀ : LTB.proj p₀ = γ 0) :
+    ∃ (t : ℕ → ℝ) (idx : ℕ → ι) (c : ℕ → ℝ → Multiplicative E) (p : ℝ → P),
+      t 0 = 0 ∧ Monotone t ∧ (∃ N : ℕ, ∀ m ≥ N, t m = 1) ∧
+      p 0 = p₀ ∧
+      (∀ n, ∀ s ∈ Set.Icc (t n) (t (n + 1)), γ s ∈ LTB.baseSet (idx n)) ∧
+      (∀ n, SolOde A (idx n) (t n) (t (n + 1)) (c n)) ∧
+      (∀ n, ∀ s ∈ Set.Icc (t n) (t (n + 1)),
+        p s = PrincipalBundle.LocalTrivialization.chartPoint
+          (LTB.triv (idx n)) (c n s) (γ s)) ∧
+      (∀ s ∈ Set.Icc (0 : ℝ) 1, LTB.proj (p s) = γ s) :=
+  LTB.exists_crossChart_pointCurve_from hγ (SolOde A) p₀ hp₀
+    (exists_solOde A Mb hA hcont)
+
 end Bundle
 
 /-! ## S5c. Non-vacuity: the payload on the genuine two-patch bundle
@@ -664,6 +699,7 @@ end Boundary
 
 assert_no_sorry exists_solOde
 assert_no_sorry exists_bundle_horizontalLift
+assert_no_sorry exists_bundle_horizontalLift_from
 assert_no_sorry CrossChartWitness.exists_bundle_horizontalLift_twoPatch
 assert_no_sorry connectionForm_apply_coords
 assert_no_sorry horizontality_iff_velocity_zero
@@ -698,6 +734,7 @@ routed the lift through one of them should fail loudly at exactly that name. -/
 
 assert_pure_kernel exists_solOde
 assert_pure_kernel exists_bundle_horizontalLift
+assert_pure_kernel exists_bundle_horizontalLift_from
 assert_pure_kernel connectionForm_apply_coords
 assert_pure_kernel horizontality_iff_velocity_zero
 assert_pure_kernel horizontal_of_const_path
@@ -717,6 +754,10 @@ assert_not_axiom_matching exists_bundle_horizontalLift uses
   "PhysProof.horizontalLift_ode_existence"
 assert_not_axiom_matching exists_bundle_horizontalLift uses
   "PhysProof.horizontalLift_ode_uniqueness"
+assert_not_axiom_matching exists_bundle_horizontalLift_from uses
+  "PhysProof.horizontalLift_ode_existence"
+assert_not_axiom_matching exists_bundle_horizontalLift_from uses
+  "PhysProof.horizontalLift_ode_uniqueness"
 assert_not_axiom_matching horizontal_of_const_path uses
   "PhysProof.horizontalLift_ode_existence"
 
@@ -731,6 +772,7 @@ assert_uses_axiom_matching uniqueness_axiom_refutes_zero_witness uses
 
 #check @exists_solOde
 #check @exists_bundle_horizontalLift
+#check @exists_bundle_horizontalLift_from
 #check @CrossChartWitness.exists_bundle_horizontalLift_twoPatch
 #check @connectionForm_apply_coords
 #check @horizontality_iff_velocity_zero

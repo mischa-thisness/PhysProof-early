@@ -475,6 +475,71 @@ theorem exists_crossChart_pointCurve {γ : ℝ → M} (hγ : Continuous γ)
   rw [hp n s hn]
   exact PrincipalBundle.LocalTrivialization.proj_chartPoint _ _ (hwin n s hn)
 
+/-- **The point-anchored form of the payload** (s799, option-(2) restatement brick 2).
+    Same construction as `exists_crossChart_pointCurve`, with two changes of *statement*,
+    both already present in the proof and merely not exposed there:
+
+    1. **The initial condition is a POINT `p₀ : P` over `γ 0`, not a chart coordinate.**
+       The coordinate form has a chicken-and-egg defect for consumers that hold a point:
+       the right starting coordinate is `(LTB.triv (idx 0)).coord p₀`, but `idx 0` is
+       chosen *by this theorem*, so the caller cannot supply it. The repair is to pick
+       the subdivision FIRST and only then read `p₀` through window 0's chart —
+       `chartPoint_coord` then closes the round trip and gives `p 0 = p₀` outright.
+    2. **Windows-in-patch is exposed:** `γ s ∈ baseSet (idx n)` on each window. The
+       subdivision (`exists_subdivision_along_path`) always delivered this — it is how
+       the seams are known to lie in overlaps — but `exists_crossChart_pointCurve`'s
+       statement dropped it, and it is exactly the hypothesis a consumer needs to
+       convert the windowwise `G`-curves to and from chart read-outs of `p`
+       (`coord_chartPoint` demands the base point in the patch).
+
+    The original stays: its coordinate-anchored shape is what Stage-5's
+    `exists_bundle_horizontalLift` consumes. Everything else — transport, assembly,
+    covering — is verbatim the same construction. -/
+theorem exists_crossChart_pointCurve_from {γ : ℝ → M} (hγ : Continuous γ)
+    (Sol : ι → ℝ → ℝ → (ℝ → G) → Prop) (p₀ : P) (hp₀ : LTB.proj p₀ = γ 0)
+    (hsolve : ∀ (i : ι) (lo hi : ℝ) (a : G), ∃ c : ℝ → G, c lo = a ∧ Sol i lo hi c) :
+    ∃ (t : ℕ → ℝ) (idx : ℕ → ι) (c : ℕ → ℝ → G) (p : ℝ → P),
+      t 0 = 0 ∧ Monotone t ∧ (∃ N : ℕ, ∀ m ≥ N, t m = 1) ∧
+      p 0 = p₀ ∧
+      (∀ n, ∀ s ∈ Set.Icc (t n) (t (n + 1)), γ s ∈ LTB.baseSet (idx n)) ∧
+      (∀ n, Sol (idx n) (t n) (t (n + 1)) (c n)) ∧
+      (∀ n, ∀ s ∈ Set.Icc (t n) (t (n + 1)),
+        p s = PrincipalBundle.LocalTrivialization.chartPoint
+          (LTB.triv (idx n)) (c n s) (γ s)) ∧
+      (∀ s ∈ Set.Icc (0 : ℝ) 1, LTB.proj (p s) = γ s) := by
+  classical
+  obtain ⟨t, idx, ht0, htmono, ⟨N, hN⟩, -, hwin⟩ := LTB.exists_subdivision_along_path γ hγ
+  -- The subdivision is now FIXED, so the starting coordinate can be read off p₀
+  -- through window 0's chart — this is the whole difference from the coordinate form.
+  obtain ⟨c, hc0, hcsol, hctrans⟩ :=
+    LTB.exists_transported_family (γ := γ) (t := t) (idx := idx) Sol
+      ((LTB.triv (idx 0)).coord p₀) hsolve
+  set F : ℕ → ℝ → P := fun n s =>
+    PrincipalBundle.LocalTrivialization.chartPoint (LTB.triv (idx n)) (c n s) (γ s) with hF
+  have hseam : ∀ k, F k (t (k + 1)) = F (k + 1) (t (k + 1)) :=
+    fun k => LTB.chartPoint_seam_agree htmono hwin hctrans k
+  obtain ⟨p, hp⟩ := CrossChart.exists_assembled htmono F hseam
+  have h0win : (0 : ℝ) ∈ Set.Icc (t 0) (t 1) := by
+    constructor
+    · exact le_of_eq ht0
+    · rw [← ht0]; exact htmono (Nat.zero_le 1)
+  -- The round trip: p at 0 is window 0's chart point at the read-off coordinate,
+  -- which chartPoint_coord folds back to p₀ itself.
+  have hp0 : p 0 = p₀ := by
+    have hmem : γ 0 ∈ LTB.baseSet (idx 0) := hwin 0 0 h0win
+    have h1 : p 0 = PrincipalBundle.LocalTrivialization.chartPoint
+        (LTB.triv (idx 0)) (c 0 0) (γ 0) := hp 0 0 h0win
+    have hc00 : c 0 0 = (LTB.triv (idx 0)).coord p₀ := by rw [← ht0]; exact hc0
+    rw [h1, hc00, ← hp₀]
+    exact PrincipalBundle.LocalTrivialization.chartPoint_coord _ (by rw [hp₀]; exact hmem)
+  refine ⟨t, idx, c, p, ht0, htmono, ⟨N, hN⟩, hp0, hwin, hcsol, hp, ?_⟩
+  intro s hs
+  have hle : t 0 ≤ s := by rw [ht0]; exact hs.1
+  have hge : s ≤ t N := by rw [hN N le_rfl]; exact hs.2
+  obtain ⟨n, hn⟩ := CrossChart.exists_window_index htmono N hle hge
+  rw [hp n s hn]
+  exact PrincipalBundle.LocalTrivialization.proj_chartPoint _ _ (hwin n s hn)
+
 end LocallyTrivialPrincipalBundle
 
 /-- **The scope boundary, exhibited rather than described.**
@@ -518,6 +583,7 @@ assert_no_sorry CrossChart.exists_window_index
 assert_no_sorry CrossChart.window_agree
 assert_no_sorry CrossChart.exists_assembled
 assert_no_sorry LocallyTrivialPrincipalBundle.exists_crossChart_pointCurve
+assert_no_sorry LocallyTrivialPrincipalBundle.exists_crossChart_pointCurve_from
 assert_no_sorry trivial_Sol_still_satisfies
 
 /-! ## S4e. A genuine TWO-PATCH witness — the transport is not merely applicable, it is forced
