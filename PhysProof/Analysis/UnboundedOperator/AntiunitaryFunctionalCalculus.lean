@@ -39,14 +39,15 @@ Honesty notes.
   `integralBoundedContinuous` is axiom-free and agrees by
   `integralBoundedContinuous_eq_integralBounded`). Nothing in THIS file
   adds an axiom: the new content is limit transport.
-* What still separates this from closing `cpt_preserves_mass_gap`: the
-  hypothesis here is PVM conjugation-fixity, and producing THAT from the
-  translation intertwining `Θ U(a) = U(−a) Θ` needs (a) the
-  `poincareRep` ↔ `spectralMeasureH` structural connection — the open
-  decision `prop-2026-06-15-002` — and (b) `E(S) = 1_S(P₀)` tying the
-  PVM to its operator (the spectral-theorem construction, charter
-  build). The ladder below the missing rung keeps growing; the rung is
-  unchanged and named.
+* What separated this from closing `cpt_preserves_mass_gap` (both
+  ingredients landed in s799): producing PVM conjugation-fixity from the
+  translation intertwining `Θ U(a) = U(−a) Θ` needed (a) the
+  `poincareRep` ↔ `spectralMeasureH` structural connection — landed as
+  the `translations_generated` field (prop-2026-06-15-002 resolved) —
+  and (b) a tie of the PVM to its operator, where Borel-grade
+  uniqueness (`AntiunitaryBorelConjugation.lean`) substituted for the
+  once-planned functional-calculus build. The rung is discharged;
+  `cpt_preserves_mass_gap` is proved.
 
 Physics: for a CPT (or any time-reversal-type) symmetry Θ and a
 spectrally-resolved observable, this is the statement that the entire
@@ -70,7 +71,7 @@ difficulty: medium
 blocks:
 blockedBy:
 desc: Proves Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ) for the in-house bounded functional calculus (conjCLM_integralBounded), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step — on a conjugation-fixed PVM, Θ commutes with ∫ f dE for every real-valued bounded measurable f.
-relevance: The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable — every window indicator and bounded transform is Θ-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What still separates this from closing cpt_preserves_mass_gap is producing PVM fixity from translation intertwining — the poincareRep to spectralMeasureH wiring decision and the E(S) = 1_S(P₀) spectral-theorem tie, both named, not smuggled.
+relevance: The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable — every window indicator and bounded transform is Θ-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What separated this from closing cpt_preserves_mass_gap — producing PVM fixity from translation intertwining — landed in s799: the translations_generated wiring plus Borel-grade spectral uniqueness (AntiunitaryBorelConjugation.lean) in place of the E(S) = 1_S(P₀) tie; the closure consumed this ladder's conjProj layer.
 ref: PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean, META/stone-bridge-plan-2026-06-14.md
 integrity: 100
 findings: 0

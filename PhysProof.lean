@@ -440,6 +440,7 @@ import PhysProof.Analysis.UnboundedOperator.MassGapToyModel
 import PhysProof.Analysis.UnboundedOperator.UnitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus
+import PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation
 import PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap

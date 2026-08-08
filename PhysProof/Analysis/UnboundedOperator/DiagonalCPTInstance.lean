@@ -42,13 +42,12 @@ proved, no axiom, no sorry:
   every real bounded Borel function of `T` continuous on the spectrum.
 
 Honesty scope: this is the WORKED INSTANCE of the general ladder, not
-its discharge — `cpt_preserves_mass_gap` (CPTTheorem.lean) stays an
-honest sorry until the general rung lands (the wiring decision + the
-spectral theorem beyond the diagonal model). What the instance
-establishes: every step of the intended general proof is sound, with
-kernel-checked witnesses at each rung, and the model shows exactly
-which ingredient the general case still lacks (the tie `E(S) = 1_S(T)`
-that `diagPVM` has by construction).
+its discharge. (Update s799: the general `cpt_preserves_mass_gap`
+(CPTTheorem.lean) is now PROVED — the wiring landed as the
+`translations_generated` field, and Borel-grade spectral uniqueness
+substituted for the once-missing tie `E(S) = 1_S(T)`. This file keeps
+its original role: every step of the general argument was rehearsed
+here first with kernel-checked witnesses.)
 
 Physics: for a diagonalizable Hamiltonian, ANY antiunitary symmetry
 commuting with it — CPT, time-reversal — preserves every spectral
@@ -72,7 +71,7 @@ difficulty: hard
 blocks:
 blockedBy:
 desc: Proves, in the diagonal model, the missing rung of the CPT mass-gap ladder: an antiunitary involution Θ commuting with the diagonal operator commutes with every spectral projection E(S) (diagProj_comm_of_operator_comm), fixes the diagonal PVM under conjugation, and preserves every spectral window [Δ, Δ+ε] with norm — diag_window_stability, the "lightest state is its own CPT conjugate" statement.
-relevance: The s711→s716 ladder reduced cpt_preserves_mass_gap to one rung — operator-level symmetry implies spectral-window symmetry — which in the general Wightman setting still needs the poincareRep-spectralMeasureH wiring decision plus the spectral theorem. Here the s717 diagPVM makes every projection explicit, so the rung and the whole ladder become theorems: eigen-block-diagonality of the commuting antiunitary (repr_theta_matrix_eigen), block invariance (suppIn_theta), projection commutation, window stability. Honesty scope is explicit: this is the WORKED INSTANCE, not the discharge — cpt_preserves_mass_gap stays an honest sorry until the general rung lands.
+relevance: The s711→s716 ladder reduced cpt_preserves_mass_gap to one rung — operator-level symmetry implies spectral-window symmetry — which in the general Wightman setting still needs the poincareRep-spectralMeasureH wiring decision plus the spectral theorem. Here the s717 diagPVM makes every projection explicit, so the rung and the whole ladder become theorems: eigen-block-diagonality of the commuting antiunitary (repr_theta_matrix_eigen), block invariance (suppIn_theta), projection commutation, window stability. Honesty scope is explicit: this is the WORKED INSTANCE, not the discharge — and s799 landed the general rung (translations_generated + Borel-grade spectral uniqueness), so cpt_preserves_mass_gap is now proved; this file remains its kernel-checked rehearsal.
 ref: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean, PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean
 integrity: 100
 findings: 0
@@ -89,10 +88,11 @@ time-reversal — preserves every spectral projection and every spectral window:
 `diagProj_comm_of_operator_comm` proves the ladder's missing rung, and
 `diag_window_stability` delivers the `cpt_preserves_mass_gap` conjuncts in the
 model (Streater–Wightman Thm 4-4 shape, every step kernel-checked). Sorry-free,
-no axioms — but explicitly a worked *instance*: the general
-`cpt_preserves_mass_gap` remains an honest sorry until the general-case
-spectral theorem supplies the tie `E(S) = 1_S(T)` that `diagPVM` has by
-construction.
+no axioms — built as a worked *instance* while the general theorem was open.
+(s799: the general `cpt_preserves_mass_gap` is now PROVED — not via a
+functional-calculus tie `E(S) = 1_S(T)`, but via Borel-grade uniqueness of
+the spectral measure, `AntiunitaryBorelConjugation.lean`. This model remains
+the pedagogical rehearsal of the ladder.)
 -/
 /- PLAIN
 Think of a machine that sorts coins into bins by weight, and a mirror move that flips each coin over. This file proves that when flipping and sorting can be done in either order with the same outcome, a flipped coin always lands in the very bin it came from — so the empty stretch between the zero bin and the lightest occupied bin, the **mass gap**, survives the flip. The proof covers the fully explicit model machine, while honestly recording that the general machine still awaits one missing part.
