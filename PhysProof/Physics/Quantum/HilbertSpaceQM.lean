@@ -585,14 +585,20 @@ evolution law `A'(t) = -i⟪ψ, H U(t)ψ⟫` (the `ehrenfest_general` companion 
 `‖d/dt(U(t)ψ)‖ = ‖Hψ‖` — the evolved state traverses Hilbert space at a constant
 rate fixed by the energy spread.  Units: `ℏ = 1`.
 
-HONEST SCOPE: these are the *substrate bricks* for the survival-probability
-cos-lower-bound, **not** the Mandelstam–Tamm inequality itself and **not** the
-validation node.  The quantum-speed-limit node's bound stays the asserted axiom
-`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`).  The remaining
-work toward `τ·ΔE ≥ π/2` is the cos² bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2`
-and the `arcsin` integration.  (The companion node `MandelstamTammConstant` derives
-the saturation *constant* `π/2`; the general Ehrenfest bridge its docstring once
-named as the missing first piece is now `ehrenfest_general`, s696.) -/
+SCOPE (prose corrected s797 — 2026-08-06 audit: code had outrun the
+documentation; this block previously called the cos² bound "the remaining
+work"): the results in this section are the *substrate bricks*, and the
+Mandelstam–Tamm inequality itself is ALSO proved, further down in this file
+(s700): the cos² bound `|A(t)|² ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2` is
+`survivalProbability_ge_cosSq`, and the speed limit `π/2 ≤ ΔE·τ` at
+orthogonalization is `orthogonalization_time_bound` — both closed via the
+geodesic (arccos) bound `arccos_survivalProbability_le`, not the `arcsin`
+integration this comment once named.  The energy-*mean* Margolus–Levitin bound
+is a distinct inequality and stays the asserted axiom
+`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`).  (The
+companion node `MandelstamTammConstant` derives the saturation *constant*
+`π/2`; the general Ehrenfest bridge its docstring once named as the missing
+first piece is now `ehrenfest_general`, s696.) -/
 
 /-- The **survival amplitude** `A(t) = ⟪ψ, U(t)ψ⟫`: the overlap of the time-evolved
 state with the initial state.  Its modulus-squared `|A(t)|²` is the survival
