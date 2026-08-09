@@ -99,6 +99,7 @@ import PhysProof.Linter
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 namespace PhysProof
 
@@ -640,16 +641,166 @@ example :
       ⟨1, by omega⟩ = 0 := by
   simpa using congrFun leadingMinorSeq_diag01_eq ⟨1, by omega⟩
 
-/-- **Mathlib debt axiom (session 236, Gap 5):** As bisection refines, the
-    limit of `bisectNth` is an eigenvalue of `H.toRealMatrix`. This follows
-    from `countEigsBelow_eq_spectrum_count` (Sylvester) together with the
-    observation that each bisection interval contains an eigenvalue (when
-    `i < n`), so the common limit lies in the spectrum (spectrum of a
-    finite-dim matrix is closed / finite).
+/-! ### ⚠ `countEigsBelow` is not an eigenvalue counter (session 802)
 
-    The formal derivation from `countEigsBelow_eq_spectrum_count` requires
-    ~80-120 lines of bisection convergence analysis. Pending that proof,
-    this axiom captures the intended corollary. -/
+The 2026-08-06 repair added `hminors` to `countEigsBelow_eq_spectrum_count`,
+with `diag(0, 1)` at `t = 0` as its countermodel. **The two axioms below did not
+inherit that hypothesis**, while both docstrings say they "follow from
+`countEigsBelow_eq_spectrum_count`". This section is the mechanical check on
+that stated reason, and it comes out worse than "the derivation needs a
+hypothesis you did not carry".
+
+The witness is
+`A = !![-1, 0, -2; 0, -2, 0; -2, 0, 1]`, whose middle row and column decouple,
+so its real spectrum is `{-2, -√5, +√5}`. Its leading-minor sequence at `t` is
+`(1, -1-t, (1+t)(2+t), (-2-t)(t²-5))`. At `t = -1` that is `(1, 0, 0, 4)` — two
+consecutive zeros, which `signChanges` steps over, counting **1**. A thousandth
+below, at `t = -1001/1000`, the signs are `(+, +, -, +)` and it counts **2**.
+
+A smaller threshold with a larger count. Whatever `countEigsBelow` computes, it
+is **not** the number of eigenvalues `≤ t` — for any assignment of eigenvalues
+whatsoever, because that quantity is monotone in `t` by construction. That is
+`no_eigenvalue_labelling_matches_countEigsBelow`, and it needs no spectral
+theory, no real algebra, and not even the eigenvalues of this particular matrix:
+monotonicity alone refutes it. Everything here is pure kernel — no
+`native_decide`.
+
+**What this does and does not settle.** It settles the *stated reason* of both
+axioms below: the derivation they claim cannot run, because the parent is now
+hypothesis-guarded and the guard fails exactly where a bisection with vanishing
+minors lands. It does **not** settle whether the axioms are themselves false —
+that needs `computableEigenvalues` evaluated to its limit at this matrix, which
+is left open and named. Cf. the s801 rule that an agent-reported lead is a lead
+until the kernel says otherwise.
+-/
+
+/-- The countermodel matrix: middle row/column decoupled, spectrum
+`{-2, -√5, +√5}`. Chosen because its leading minors *both* vanish at `t = -1`,
+which is the configuration `signChanges` mishandles. -/
+private def sturmCounterexampleMatrix : Matrix (Fin 3) (Fin 3) ℚ :=
+  !![-1, 0, -2; 0, -2, 0; -2, 0, 1]
+
+/-- Leading minors at `t = -1`: `(1, 0, 0, 4)` — the two consecutive zeros. -/
+private lemma leadingMinorSeq_sturm_neg_one :
+    leadingMinorSeq (sturmCounterexampleMatrix - (-1 : ℚ) • 1) = ![1, 0, 0, 4] := by
+  funext k
+  rcases k with ⟨kv, hkv⟩
+  interval_cases kv
+  · simp [leadingMinorSeq]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_one]; simp [sturmCounterexampleMatrix]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_two]; simp [sturmCounterexampleMatrix]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_three]; simp [sturmCounterexampleMatrix]; norm_num
+
+/-- Leading minors a thousandth lower: signs `(+, +, -, +)`, no zeros. -/
+private lemma leadingMinorSeq_sturm_below :
+    leadingMinorSeq (sturmCounterexampleMatrix - (-1001/1000 : ℚ) • 1)
+      = ![1, 1/1000, -999/1000000, 3994001001/1000000000] := by
+  funext k
+  rcases k with ⟨kv, hkv⟩
+  interval_cases kv
+  · simp [leadingMinorSeq]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_one]; simp [sturmCounterexampleMatrix]; norm_num
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_two]; simp [sturmCounterexampleMatrix]; norm_num
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_three]; simp [sturmCounterexampleMatrix]; norm_num
+
+/-- `countEigsBelow` reports **1** at `t = -1`, stepping over the double zero. -/
+theorem countEigsBelow_sturm_neg_one :
+    countEigsBelow sturmCounterexampleMatrix (-1) = 1 := by
+  unfold countEigsBelow
+  rw [leadingMinorSeq_sturm_neg_one]
+  unfold signChanges
+  rw [show (List.finRange 3) = [0, 1, 2] from rfl]
+  simp
+
+/-- `countEigsBelow` reports **2** a thousandth *below* `t = -1`. -/
+theorem countEigsBelow_sturm_below :
+    countEigsBelow sturmCounterexampleMatrix (-1001/1000) = 2 := by
+  unfold countEigsBelow
+  rw [leadingMinorSeq_sturm_below]
+  unfold signChanges
+  rw [show (List.finRange 3) = [0, 1, 2] from rfl]
+  simp [List.countP_cons]; norm_num
+
+/-- **`countEigsBelow` is not monotone in the threshold.** A counter of
+"eigenvalues `≤ t`" cannot decrease as `t` rises; this one does. -/
+theorem countEigsBelow_not_monotone :
+    ∃ (A : Matrix (Fin 3) (Fin 3) ℚ) (s t : ℚ),
+      s < t ∧ countEigsBelow A t < countEigsBelow A s :=
+  ⟨sturmCounterexampleMatrix, -1001/1000, -1, by norm_num,
+    by rw [countEigsBelow_sturm_neg_one, countEigsBelow_sturm_below]; norm_num⟩
+
+/-- **No assignment of eigenvalues reproduces `countEigsBelow`.**
+
+The strongest honest form of the finding, and the one that bites the two axioms
+below: there is no function `e : Fin 3 → ℝ` — the true spectrum, a mislabelled
+spectrum, any list of three reals at all — whose counting function agrees with
+`countEigsBelow` on this matrix at every rational threshold. The proof uses only
+that `{i | e i ≤ t}` grows with `t`, so it does not depend on which reals `e`
+names, nor on any spectral theory.
+
+Consequently the sentence "this follows from `countEigsBelow_eq_spectrum_count`"
+in the docstrings of `bisectLimit_is_eigenvalue_axiom` and
+`bisectNth_converges_to_ith_axiom` is not available as written: since the
+2026-08-06 repair that parent holds only under `hminors`, and at the threshold
+this matrix's bisection can reach, `hminors` fails. -/
+theorem no_eigenvalue_labelling_matches_countEigsBelow :
+    ¬ ∃ e : Fin 3 → ℝ, ∀ t : ℚ,
+      countEigsBelow sturmCounterexampleMatrix t
+        = (Finset.univ.filter (fun i => e i ≤ (t : ℝ))).card := by
+  rintro ⟨e, he⟩
+  have hle : ((-1001/1000 : ℚ) : ℝ) ≤ ((-1 : ℚ) : ℝ) := by norm_num
+  have hsub : (Finset.univ.filter (fun i => e i ≤ ((-1001/1000 : ℚ) : ℝ)))
+      ⊆ (Finset.univ.filter (fun i => e i ≤ ((-1 : ℚ) : ℝ))) := by
+    intro i hi
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+    exact le_trans hi hle
+  have hcard := Finset.card_le_card hsub
+  rw [← he, ← he, countEigsBelow_sturm_neg_one, countEigsBelow_sturm_below] at hcard
+  omega
+
+assert_no_sorry no_eigenvalue_labelling_matches_countEigsBelow
+assert_no_sorry countEigsBelow_not_monotone
+-- Pure kernel: the refutation must not itself rest on project debt, and in
+-- particular must not use `native_decide` — a compiler-trusted countermodel
+-- against a Sturm-sequence claim would be exactly the wrong instrument.
+assert_pure_kernel no_eigenvalue_labelling_matches_countEigsBelow
+assert_pure_kernel countEigsBelow_not_monotone
+assert_pure_kernel countEigsBelow_sturm_neg_one
+assert_pure_kernel countEigsBelow_sturm_below
+
+/-- **Mathlib debt axiom (session 236, Gap 5):** As bisection refines, the
+    limit of `bisectNth` is an eigenvalue of `H.toRealMatrix`.
+
+    **⚠ THE STATED REASON IS NO LONGER AVAILABLE (s802).** This docstring used
+    to continue: "This follows from `countEigsBelow_eq_spectrum_count`
+    (Sylvester) together with the observation that each bisection interval
+    contains an eigenvalue (when `i < n`) … The formal derivation requires
+    ~80-120 lines of bisection convergence analysis." Two things have changed
+    under that sentence:
+
+    * `countEigsBelow_eq_spectrum_count` was repaired on 2026-08-06 and now
+      holds only under `hminors` (no leading principal minor of `H - t•1`
+      vanishes). This axiom carries no such hypothesis, so it cannot be a
+      corollary of the repaired parent as stated.
+    * `no_eigenvalue_labelling_matches_countEigsBelow` (above, pure kernel)
+      shows `countEigsBelow` is not a count of eigenvalues `≤ t` under *any*
+      labelling — and the failure is at `t = -1` for a matrix with two
+      vanishing minors there, which is precisely a threshold a bisection can
+      land on. The lost `hminors` is not a technicality; it is the whole
+      correctness argument.
+
+    What this axiom asserts may still be true — a bisection could reach an
+    eigenvalue despite miscounting on the way — but nothing in the repository
+    currently argues for it, and the argument it names has been refuted at the
+    relevant configuration. Treated as an open lead, not a result:
+    kernel-refuting or repairing it needs `computableEigenvalues` evaluated to
+    its limit at `sturmCounterexampleMatrix`. -/
 private axiom bisectLimit_is_eigenvalue_axiom
     {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n) :
     (H.computableEigenvalues hn i).toReal ∈
@@ -671,10 +822,22 @@ theorem bisectLimit_is_eigenvalue {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
     for the i-th eigenvalue converges to the i-th-smallest eigenvalue,
     given a monotone labelling of the spectrum.
 
-    Follows from `countEigsBelow_eq_spectrum_count` + bisection narrowing:
-    at step s, `bisectNth` keeps i + 1 eigenvalues ≤ midpoint and others
-    above, so the interval bracketing the i-th labelled eigenvalue shrinks
-    to zero width. Formal derivation is ~100 lines. -/
+    **⚠ THE STATED REASON IS NO LONGER AVAILABLE (s802)**, and here the gap is
+    sharper than for its sibling above. The removed sentence read: "Follows from
+    `countEigsBelow_eq_spectrum_count` + bisection narrowing: at step s,
+    `bisectNth` keeps i + 1 eigenvalues ≤ midpoint and others above, so the
+    interval bracketing the i-th labelled eigenvalue shrinks to zero width."
+
+    "`bisectNth` keeps `i + 1` eigenvalues ≤ midpoint" is a claim about
+    `countEigsBelow`, which is the only thing `bisectNth` consults — and
+    `no_eigenvalue_labelling_matches_countEigsBelow` (above, pure kernel) shows
+    that claim is false for some matrices and thresholds, for every possible
+    labelling. The hypotheses this axiom *does* carry (`hsorted`, `hspec`,
+    `hcount`) constrain `eigenvalues_sorted`; none of them constrains the
+    minors, which is what the narrowing argument needs.
+
+    Open lead, not a result — see the note on `bisectLimit_is_eigenvalue_axiom`
+    above for what a refutation would require. -/
 private axiom bisectNth_converges_to_ith_axiom
     {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n)
     (eigenvalues_sorted : Fin n → ℝ)
