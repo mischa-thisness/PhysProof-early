@@ -326,7 +326,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-08T16:39:05-06:00 -->
+<!-- Last updated: 2026-08-09T17:05:10-06:00 -->
 
 ## Current Project State
 
@@ -359,15 +359,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       801 sessions
+       802 sessions
 
 ### Next Priority
-1. **Kernel-verify the two unverified leads** before anything else:
-   `bisectLimit_is_eigenvalue_axiom` and `bisectNth_converges_to_ith_axiom`
-   (`FiniteDimSpectral.lean:653, 678`), reported false with a 3×3 countermodel
-   and a 96/214 randomised hit rate. Same protocol as today: a probe file,
-   `#print axioms`, then act. Then measure each with `#axiom_carriers` and let
-   the count pick the response (repair vs. contain-and-propose).
-2. **Run `#axiom_carrier_census` over the whole ledger.** It is written, tested
-   and unrun. Its output is the charter's retirement-priority order —
+1. **The seven remaining `GRADE-MISMATCH` verdicts** in
+   `META/citation-audit-s801-{A,B}.md` — still unverified, still leads. Same
+   protocol: probe file, `#print axioms`, then act.
+2. **Whether the two bisect axioms are themselves false** — needs
+   `computableEigenvalues` evaluated to its limit at
+   `sturmCounterexampleMatrix`. Named in both docstrings; genuinely open.
+3. **`pexp-801-01`'s sweep** (recheck ~s804): docstrings saying *only* /
+   *provided* / *for admissible* beside a declaration with no matching
+   hypothesis. Two of s801's three false axioms had that shape.
 - …(truncated — see latest journal)

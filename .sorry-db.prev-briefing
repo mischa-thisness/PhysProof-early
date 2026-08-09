@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T15:44:27.418329",
+  "generated": "2026-08-08T16:55:17.082461",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -5638,7 +5638,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2865,
+      "line": 2975,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5654,7 +5654,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2973,
+      "line": 3083,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5708,7 +5708,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 3126,
+      "line": 3236,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5743,7 +5743,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 3859,
+      "line": 3969,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5778,7 +5778,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 4375,
+      "line": 4485,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5813,7 +5813,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 4661,
+      "line": 4771,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5829,7 +5829,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4823,
+      "line": 4933,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -38397,7 +38397,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 441,
+      "line": 476,
       "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap_unconditional",
@@ -38442,7 +38442,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 518,
+      "line": 602,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -38484,7 +38484,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 556,
+      "line": 640,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -38526,7 +38526,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 586,
+      "line": 670,
       "name": "theorem yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap_unconditional",
@@ -38593,7 +38593,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.271025",
       "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
-      "line": 696,
+      "line": 780,
       "missing_typeclasses": [],
       "name": "theorem yang_mills_it_from_bit",
       "reference": "",
@@ -42029,7 +42029,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -53378,6 +53378,32 @@
       "desc": "A build-gated command that fails compilation unless a declaration rests on nothing but Lean's three standard axioms (propext, Classical.choice, Quot.sound) \u2014 no project axiom, no sorry. The strongest mechanical-honesty assertion.",
       "relevance": "\"Axiom-free at the kernel level\" is the strongest honest claim a PhysProof declaration can make: it rests on classical logic alone, no project-specific debt and no sorry. assert_not_axiom checks against ONE named axiom; this checks against ALL of them at once, so a pure-kernel property surface (e.g. the Yang-Mills transfer-matrix path-\u03b2 lemmas) is locked against any future contamination.",
       "ref": "PhysProof/Util/AssertNotAxiom.lean, Lean.collectAxioms",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "body": "# axiom carrier sweep\n\nWhole-environment answer to \"which declarations rest on axiom X?\", plus a\ntwo-sided build gate on that set.",
+      "id": "axiom_carriers",
+      "label": "axiom carrier sweep",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A whole-environment sweep answering \"which declarations rest on axiom X?\", with a two-sided build gate that fails if the carrier set of a named axiom grows or if a listed carrier stops carrying it. Written for the s801 finding that a refuted axiom's blast radius had been recorded by hand as 4 declarations and was measured at 56.",
+      "relevance": "The mechanical-honesty family could ask \"what does THIS declaration rest on?\" (assert_not_axiom, assert_pure_kernel) and \"do these two axioms ever meet?\" (assert_axioms_never_cooccur). It could not ask the question a refutation forces - \"who is standing on the thing we just proved false?\" Session 801 measured weighted_stepFun_L2_convergence at 56 carriers against a docstring naming 4, and found the axiom alone yields False. A hand-maintained blast-radius list is exactly the prose-correcting-prose failure the project keeps rediscovering; this makes the list a measurement with a tripwire.",
+      "ref": "PhysProof/Util/AxiomCooccurrence.lean, PhysProof/Util/AssertNotAxiom.lean, Lean.collectAxioms",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

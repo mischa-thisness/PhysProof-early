@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T22:38:53.720294+00:00",
+  "generated": "2026-08-09T23:04:58.549785+00:00",
   "total_axioms": 163,
   "total_findings": 71,
   "findings": [
@@ -94,17 +94,17 @@
     {
       "theorem": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 663,
+      "line": 814,
       "axiom": "bisectLimit_is_eigenvalue_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:653",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:804",
       "proof_preview": "bisectLimit_is_eigenvalue_axiom H hn i"
     },
     {
       "theorem": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 692,
+      "line": 855,
       "axiom": "bisectNth_converges_to_ith_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:678",
+      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:841",
       "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
     },
     {

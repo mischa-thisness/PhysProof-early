@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-08T16:38:09.629767",
+  "generated": "2026-08-09T17:04:14.596062",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31233,6 +31233,78 @@
       "session": 801,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Attacking the mechanism instead of the target.** The leads named two axioms",
+      "session": 802,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Choosing monotonicity as the contradiction.** The audit's route needed the",
+      "session": 802,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pointing the new instrument at my own previous edit.** That is what found",
+      "session": 802,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Checking the census's first output against source before reporting it.**",
+      "session": 802,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Running the falsifier in the session that stated the hypothesis.** It came",
+      "session": 802,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When a lead names a hard target, look for the shared mechanism underneath",
+      "session": 802,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Prefer the invariant the object must satisfy over the value it must",
+      "session": 802,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The pallet problem: a whole-environment sweep must say what counts as a",
+      "session": 802,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Fix the number that is wrong; leave the one that is right.** The pair",
+      "session": 802,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A refutation of a stated reason is not a refutation of the claim, and",
+      "session": 802,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An instrument's blind spot is invisible from inside its normal use.** The",
+      "session": 802,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Comparability is a property of a filter, not of a count.** A per-axiom pin",
+      "session": 802,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -35098,6 +35170,26 @@
       "type": "pattern",
       "context": "axiom_hypothesis_in_prose",
       "description": "Two of the session's three false axioms share one shape: a hypothesis that lives in the docstring while the type quantifies over everything. The tell is a docstring that has to explain which inhabitants are MEANT. Anything a docstring has to restrict, the type does not restrict \u2014 and that is a grep."
+    },
+    {
+      "type": "strategy",
+      "context": "session_802",
+      "description": "session 802: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "bisect_axioms_stated_reason",
+      "description": "Both bisect axioms' docstrings said 'this follows from countEigsBelow_eq_spectrum_count'. That parent was repaired 2026-08-06 to require hminors (no vanishing leading minor); neither corollary inherited it. So the stated derivation was already unavailable \u2014 and the new theorem shows the lost hypothe"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_carrier_census",
+      "description": "THE CENSUS'S FIRST RUN MEASURED THE CENSUS. Top two were LCQFT.CausallyConvexM.placeholder and PreservesOrientationM.placeholder at 59 each, ABOVE the refuted weighted_stepFun_L2_convergence at 54. Checked against source: both are default values of structure FIELDS, so each collected a dozen casesOn"
+    },
+    {
+      "type": "pattern",
+      "context": "whole_environment_sweep_pallet_problem",
+      "description": "Falsifier run the same session it was stated, and it came out PARTIAL \u2014 which is the useful outcome. Of three whole-environment sweeps: #axiom_carriers inflated (fixed), #axiom_pair_census's heaviest list inflated but its headline pair count provably clean (an auxiliary contributes no pair its paren"
     }
   ],
   "effectiveness": [
@@ -40401,10 +40493,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4284,
+    "journal_insights": 4296,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 6,
+    "activity_events": 10,
     "effectiveness_scored": 346
   },
   "by_module": {
