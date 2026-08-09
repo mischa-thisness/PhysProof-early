@@ -10,8 +10,8 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy:
-desc: A whole-environment sweep answering "which declarations rest on axiom X?", with a two-sided build gate that fails if the carrier set of a named axiom grows or if a listed carrier stops carrying it. Written for the s801 finding that a refuted axiom's blast radius had been recorded by hand as 4 declarations and was measured at 56.
-relevance: The mechanical-honesty family could ask "what does THIS declaration rest on?" (assert_not_axiom, assert_pure_kernel) and "do these two axioms ever meet?" (assert_axioms_never_cooccur). It could not ask the question a refutation forces - "who is standing on the thing we just proved false?" Session 801 measured weighted_stepFun_L2_convergence at 56 carriers against a docstring naming 4, and found the axiom alone yields False. A hand-maintained blast-radius list is exactly the prose-correcting-prose failure the project keeps rediscovering; this makes the list a measurement with a tripwire.
+desc: A whole-environment sweep answering "which declarations rest on axiom X?", with a two-sided build gate that fails if the carrier set of a named axiom grows or if a listed carrier stops carrying it. Written for the s801 finding that a refuted axiom's blast radius had been recorded by hand as 4 declarations and was measured at 54 (the raw probe that motivated the module said 56; the module's own filter, corrected in s802, says 54).
+relevance: The mechanical-honesty family could ask "what does THIS declaration rest on?" (assert_not_axiom, assert_pure_kernel) and "do these two axioms ever meet?" (assert_axioms_never_cooccur). It could not ask the question a refutation forces - "who is standing on the thing we just proved false?" Session 801 measured weighted_stepFun_L2_convergence at 54 carriers against a docstring naming 4, and found the axiom alone yields False. A hand-maintained blast-radius list is exactly the prose-correcting-prose failure the project keeps rediscovering; this makes the list a measurement with a tripwire.
 ref: PhysProof/Util/AxiomCooccurrence.lean, PhysProof/Util/AssertNotAxiom.lean, Lean.collectAxioms
 links:
   - de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021) | https://doi.org/10.1007/978-3-030-79876-5_37 | paper
@@ -42,7 +42,7 @@ consumers from a `#print axioms` sweep run in session 573. Two hundred and
 twenty-eight sessions later that sentence was still the project's blast-radius
 estimate.
 
-The sweep in this module measured it at **56** reportable project declarations,
+The sweep in this module measured it at **54** reportable project declarations,
 across three of the project's pillars rather than the one chain the docstring
 names. That gap is not a bookkeeping error; it is the same defect the project
 has now found in four separate places — a claim about the code maintained as
@@ -63,6 +63,22 @@ how many declarations rest on it. That ordering is the retirement-priority order
 the construction charter has always wanted and has never had: an axiom carrying
 two declarations is a local debt, and an axiom carrying two hundred is
 load-bearing structure.
+
+**s802 — the census's first run measured the census.** Its top two entries were
+`LCQFT.CausallyConvexM.placeholder` and `LCQFT.PreservesOrientationM.placeholder`
+at 59 carriers each, *above* the refuted `weighted_stepFun_L2_convergence` at 54.
+Checked against source, that ordering was an artefact: both placeholders are
+default values of `structure` fields, so each picked up a dozen-odd
+`casesOn` / `rec` / `mk` / `injEq` / projection names that Lean mints and nobody
+writes. `generatedLeafNames` and the projection check now exclude them, and the
+two drop to 30 — below the axiom they had displaced. The pinned sets did not
+move (54 and 6 before and after), because those axioms do not sit in a
+structure's type; the *ranking* moved, which is the one thing a census is for.
+
+The general lesson is the project's own: a new detector's first run measures the
+detector. Audit its hits against source before recording any of them as
+findings. Had this run been reported as-is it would have redirected the
+retirement-priority order onto two axioms that are honest debt by design.
 -/
 
 /- PLAIN
@@ -115,7 +131,7 @@ REFERENCE: PhysProof/Util/AssertNotAxiom.lean (session 573)
   "The per-declaration sibling; this module is its whole-environment inverse"
 
 REFERENCE: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean § weighted_stepFun_L2_convergence
-  "The axiom whose hand-maintained 4-name blast radius measured 56, motivating this module"
+  "The axiom whose hand-maintained 4-name blast radius measured 54, motivating this module"
 -/
 
 import Lean.Elab.Command
@@ -138,26 +154,53 @@ contains `PhysProof`. -/
 private def isProjectName (n : Name) : Bool :=
   n.components.any (· == `PhysProof)
 
+/-- Names Lean derives automatically from an `inductive` or `structure`
+declaration: eliminators, constructors, injectivity and no-confusion lemmas.
+
+**Why this list exists (s802 correction).** The first version of this module
+excluded only `isInternalDetail`, `native_decide` and `congr_simp` names, and
+the omission was found by *using* the instrument. Measuring the s802 repair of
+`margolus_levitin_action_lower_bound_axiom` reported 24 carriers for the
+uninterpreted predicate that repair introduced. Sixteen of the twenty-four were
+`OrthogonalizingEvolution.casesOn`, `.rec`, `.mk`, `.noConfusion`,
+`.mk.injEq`, the field projections, and their kin — every one of them minted by
+Lean the moment a `structure` gains a field, none of them written by anyone.
+
+The inflation is not uniform, which is what makes it dangerous: an axiom that
+sits in a *structure's type* picks up a dozen phantom carriers, while an axiom
+used only inside proofs picks up none. So the unfiltered numbers are not
+comparable across axioms, and the census's ranking — whose entire purpose is
+comparison — would have been ordered partly by how structure-shaped each axiom's
+consumers happened to be. -/
+private def generatedLeafNames : List Name :=
+  [`rec, `recOn, `casesOn, `brecOn, `below, `ibelow, `binductionOn,
+   `noConfusion, `noConfusionType, `ctorIdx, `toCtorIdx, `mk, `inj, `injEq,
+   `sizeOf_spec, `eq_def, `congr_simp, `ofNat]
+
 /-- Is `n` a compiler-generated artefact rather than something a person wrote?
 
-Three families are excluded from the reported carrier set: Lean's own internal
+Four families are excluded from the reported carrier set: Lean's own internal
 details (`_proof_1`, `.eq_1`, `.match_1`, …), the per-use axioms `native_decide`
-mints, and the `congr_simp` lemmas auto-derived from a definition. All three
-appear and disappear as a side effect of unrelated edits, so including them in
-a *pinned* list would make the pin rot for reasons that have nothing to do with
-the axiom it is guarding.
+mints, the structure/inductive boilerplate listed in `generatedLeafNames`, and
+field projections. All appear and disappear as a side effect of unrelated edits,
+so including them in a *pinned* list would make the pin rot for reasons that
+have nothing to do with the axiom it is guarding — and, per the note above,
+would make counts incomparable between axioms.
 
 They are still counted — `#axiom_carriers` reports the excluded total — because
 a filter that silently discards is the failure mode this whole module exists to
 prevent. -/
-private def isGeneratedName (n : Name) : Bool :=
+private def isGeneratedName (env : Environment) (n : Name) : Bool :=
   n.isInternalDetail
     || n.components.any (· == `native_decide)
-    || n.components.any (· == `congr_simp)
+    || (match n.components.reverse with
+        | leaf :: _ => generatedLeafNames.contains leaf
+        | [] => false)
+    || (env.getProjectionFnInfo? n).isSome
 
 /-- A carrier worth naming: a project declaration a person wrote. -/
-private def isReportableCarrier (n : Name) : Bool :=
-  isProjectName n && !isGeneratedName n
+private def isReportableCarrier (env : Environment) (n : Name) : Bool :=
+  isProjectName n && !isGeneratedName env n
 
 /-- Sweep the whole environment for declarations whose transitive axiom closure
 contains `na`.
@@ -175,7 +218,7 @@ private def sweepCarriers (na : Name) : CommandElabM (Nat × Array Name × Nat) 
   for n in names do
     let axs ← collectAxioms n
     if axs.contains na then
-      if isReportableCarrier n then reportable := reportable.push n
+      if isReportableCarrier env n then reportable := reportable.push n
       else generated := generated + 1
   return (names.size, reportable.qsort Name.lt, generated)
 
@@ -189,7 +232,7 @@ private def carrierCensus : CommandElabM (Nat × Array (Name × Nat)) := do
   let names := allCarrierCandidates env
   let mut counts : Std.HashMap Name Nat := {}
   for n in names do
-    if isReportableCarrier n then
+    if isReportableCarrier env n then
       let axs ← collectAxioms n
       for a in axs do
         if isProjectName a && !(a.components.any (· == `native_decide)) then
