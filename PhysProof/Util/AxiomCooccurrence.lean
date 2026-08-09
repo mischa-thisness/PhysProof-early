@@ -199,7 +199,21 @@ private def censusPairs :
       for i in [:proj.size] do
         for j in [i+1:proj.size] do
           pairs := pairs.insert (proj[i]!, proj[j]!)
-      if proj.size ≥ 6 then
+      -- s802: report only declarations a person wrote. The heaviest list is a
+      -- *ranking*, and before this filter it carried
+      -- `freeScalarField_isWightman.match_1_1` — a compiler-minted match
+      -- auxiliary — alongside the seven genuine free-scalar-field declarations
+      -- at 17 axioms each. An auxiliary inherits its parent's whole closure, so
+      -- it always ties the parent and pads the top of the list with duplicates
+      -- of what is already there.
+      --
+      -- Deliberately NOT applied to `pairs` above: an auxiliary contributes no
+      -- pair its parent does not already contribute, so the co-occurrence count
+      -- is provably unaffected and the published 244 (s789) / 248 (s802) lineage
+      -- stays comparable. Fix the number that is wrong; leave the one that is
+      -- right. Found by the s802 audit of the sibling carrier sweep, whose own
+      -- first run had the same defect.
+      if proj.size ≥ 6 && !n.isInternalDetail then
         heaviest := heaviest.push (n, proj.size)
   let top := (heaviest.qsort (fun a b => a.2 > b.2)).extract 0 10
   return (names.size, seenDeclared.toList.length, seenNative.toList.length, pairs.size, top)

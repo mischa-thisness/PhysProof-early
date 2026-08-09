@@ -1,0 +1,90 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 28, 420, 15, "Session 802 - the counter that goes down as the line goes up")
+  (40, 45, 470, 10, "a count of things below a line cannot shrink when the line rises")
+  (690, 20, 178, 10, "PURE KERNEL - NO native_decide")
+  (40, 76, 250, 10, "leading minors of A - tI, sign pattern")
+  (44, 108, 120, 9, "t = -1001/1000")
+  (44, 168, 60, 9, "t = -1")
+  (256, 108, 40, 11, "-> 2")
+  (256, 168, 40, 11, "-> 1")
+  (330, 108, 130, 9, "signs + + - +")
+  (330, 168, 150, 9, "signs 1 0 0 4, step-over")
+  (40, 208, 420, 10, "the line ROSE by one thousandth and the count FELL")
+  (40, 222, 340, 10, "so no assignment of eigenvalues can match it")
+  (628, 208, 110, 9, "54 and 6, unmoved")
+  (516, 76, 200, 10, "the sweep, counting pallets")
+  (520, 126, 150, 9, "24 reported")
+  (520, 186, 150, 9, "8 written by anyone")
+  (700, 126, 120, 9, "16 minted by Lean")
+  (700, 141, 130, 9, "casesOn rec mk injEq")
+  (40, 268, 520, 10, "the census's first run ranked two placeholders above the refuted axiom")
+  (40, 288, 600, 9, "session 802 - I only saw the tool's blind spot by aiming it at my own edit")
+-->
+  <text x="40" y="28" font-size="15" font-style="italic" fill="var(--text)">Session 802 · the counter that goes down as the line goes up</text>
+  <text x="40" y="45" font-size="10" fill="var(--text2)">a count of things below a line cannot shrink when the line rises</text>
+  <rect x="684" y="8" width="190" height="18" rx="9" fill="none" stroke="var(--green)" stroke-width="1"/>
+  <text x="690" y="20" font-size="10" fill="var(--green)">PURE KERNEL · NO native_decide</text>
+
+  <!-- ===== LEFT: the two thresholds ===== -->
+  <text x="40" y="76" font-size="10" fill="var(--text2)">leading minors of A - tI, sign pattern</text>
+
+  <!-- upper row: t = -1001/1000, four nonzero minors, two sign flips -->
+  <text x="44" y="108" font-size="9" fill="var(--text2)">t = -1001/1000</text>
+  <line x1="150" y1="92" x2="242" y2="92" stroke="var(--text2)" stroke-width="0.6" opacity="0.5"/>
+  <circle cx="158" cy="86" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="186" cy="86" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="214" cy="98" r="3.4" fill="var(--red)" stroke="var(--red)"/>
+  <circle cx="242" cy="86" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="189" y1="87" x2="211" y2="97" stroke="var(--red)" stroke-width="1.6"/>
+  <line x1="217" y1="97" x2="239" y2="87" stroke="var(--red)" stroke-width="1.6"/>
+  <text x="256" y="108" font-size="11" fill="var(--red)">&#8594; 2</text>
+  <text x="330" y="108" font-size="9" fill="var(--text2)">signs + + - +</text>
+
+  <!-- lower row: t = -1, the double zero the counter steps over -->
+  <text x="44" y="168" font-size="9" fill="var(--text2)">t = -1</text>
+  <line x1="150" y1="152" x2="242" y2="152" stroke="var(--text2)" stroke-width="0.6" opacity="0.5"/>
+  <circle cx="158" cy="146" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="186" cy="152" r="3.4" fill="none" stroke="var(--text2)" stroke-width="1.4"/>
+  <circle cx="214" cy="152" r="3.4" fill="none" stroke="var(--text2)" stroke-width="1.4"/>
+  <circle cx="242" cy="146" r="3.4" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 189 150 Q 200 138 211 150" fill="none" stroke="var(--text2)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="217" y1="151" x2="239" y2="147" stroke="var(--red)" stroke-width="1.6"/>
+  <text x="256" y="168" font-size="11" fill="var(--red)">&#8594; 1</text>
+  <text x="330" y="168" font-size="9" fill="var(--text2)">signs 1 0 0 4, step-over</text>
+
+  <!-- the rising line and the falling count -->
+  <line x1="150" y1="140" x2="150" y2="100" stroke="var(--green)" stroke-width="1.4"/>
+  <polyline points="146,106 150,99 154,106" fill="none" stroke="var(--green)" stroke-width="1.4"/>
+  <line x1="268" y1="118" x2="268" y2="156" stroke="var(--red)" stroke-width="1.4"/>
+  <polyline points="264,150 268,157 272,150" fill="none" stroke="var(--red)" stroke-width="1.4"/>
+
+  <text x="40" y="208" font-size="10" fill="var(--text)">the line ROSE by one thousandth and the count FELL</text>
+  <text x="40" y="222" font-size="10" fill="var(--text2)">so no assignment of eigenvalues can match it</text>
+
+  <!-- ===== RIGHT: the pallet problem ===== -->
+  <line x1="494" y1="66" x2="494" y2="240" stroke="var(--text2)" stroke-width="0.6" opacity="0.4"/>
+  <text x="516" y="76" font-size="10" fill="var(--text2)">the sweep, counting pallets</text>
+
+  <!-- inflated bar: 24, split -->
+  <rect x="520" y="94" width="128" height="16" fill="none" stroke="var(--red)" stroke-width="1.4"/>
+  <rect x="562" y="94" width="86" height="16" fill="none" stroke="var(--text2)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="520" y="126" font-size="9" fill="var(--red)">24 reported</text>
+  <text x="700" y="126" font-size="9" fill="var(--text2)">16 minted by Lean</text>
+  <text x="700" y="141" font-size="9" fill="var(--text2)">casesOn rec mk injEq</text>
+
+  <!-- corrected bar: 8 -->
+  <rect x="520" y="154" width="42" height="16" fill="none" stroke="var(--green)" stroke-width="1.8"/>
+  <text x="520" y="186" font-size="9" fill="var(--green)">8 written by anyone</text>
+  <line x1="584" y1="118" x2="584" y2="150" stroke="var(--green)" stroke-width="1.4"/>
+  <polyline points="580,144 584,151 588,144" fill="none" stroke="var(--green)" stroke-width="1.4"/>
+
+  <!-- the pinned sets did not move -->
+  <line x1="520" y1="204" x2="620" y2="204" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="628" y="208" font-size="9" fill="var(--green)">54 and 6, unmoved</text>
+
+  <!-- ===== FOOTER ===== -->
+  <line x1="40" y1="250" x2="860" y2="250" stroke="var(--text2)" stroke-width="0.6" opacity="0.5"/>
+  <text x="40" y="268" font-size="10" fill="var(--text)">the census's first run ranked two placeholders above the refuted axiom</text>
+  <text x="40" y="288" font-size="9" fill="var(--text2)">session 802 · I only saw the tool's blind spot by aiming it at my own edit</text>
+</svg>

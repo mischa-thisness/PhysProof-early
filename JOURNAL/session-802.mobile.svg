@@ -1,0 +1,87 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale~0.78 body>=14 fine>=11
+  (30, 46, 260, 20, "Session 802")
+  (30, 78, 340, 15, "the counter that goes down")
+  (30, 100, 340, 15, "as the line goes up")
+  (274, 142, 160, 13, "PURE KERNEL - no native_decide")
+  (30, 190, 340, 14, "leading minors of A - tI")
+  (34, 236, 160, 12, "t = -1001/1000")
+  (300, 268, 60, 16, "-> 2")
+  (34, 246, 200, 12, "signs + + - +")
+  (34, 356, 100, 12, "t = -1")
+  (300, 388, 60, 16, "-> 1")
+  (34, 366, 230, 12, "signs 1 0 0 4, step-over")
+  (30, 440, 350, 14, "the line ROSE by a thousandth")
+  (30, 462, 300, 14, "and the count FELL")
+  (30, 496, 350, 14, "so no eigenvalue labelling")
+  (30, 518, 300, 14, "can match it")
+  (30, 570, 340, 14, "the sweep, counting pallets")
+  (34, 630, 160, 12, "24 reported")
+  (240, 630, 200, 12, "16 minted by Lean")
+  (34, 700, 200, 12, "8 written by anyone")
+  (34, 744, 300, 12, "54 and 6, unmoved")
+  (30, 790, 380, 12, "the blind spot showed only when")
+  (30, 808, 380, 12, "I aimed the tool at my own edit")
+-->
+  <text x="30" y="46" font-size="20" font-style="italic" fill="var(--text)">Session 802</text>
+  <text x="30" y="78" font-size="15" font-style="italic" fill="var(--text)">the counter that goes down</text>
+  <text x="30" y="100" font-size="15" font-style="italic" fill="var(--text)">as the line goes up</text>
+  <rect x="266" y="128" width="176" height="22" rx="11" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <text x="274" y="143" font-size="13" fill="var(--green)">PURE KERNEL · no native_decide</text>
+
+  <text x="30" y="190" font-size="14" fill="var(--text2)">leading minors of A - tI</text>
+
+  <!-- upper: t = -1001/1000 -->
+  <text x="34" y="236" font-size="12" fill="var(--text2)">t = -1001/1000</text>
+  <text x="34" y="256" font-size="12" fill="var(--text2)">signs + + - +</text>
+  <circle cx="60" cy="292" r="6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="130" cy="292" r="6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="200" cy="316" r="6" fill="var(--red)" stroke="var(--red)"/>
+  <circle cx="270" cy="292" r="6" fill="var(--green)" stroke="var(--green)"/>
+  <line x1="136" y1="294" x2="194" y2="314" stroke="var(--red)" stroke-width="2.2"/>
+  <line x1="206" y1="314" x2="264" y2="294" stroke="var(--red)" stroke-width="2.2"/>
+  <text x="300" y="308" font-size="16" fill="var(--red)">&#8594; 2</text>
+
+  <!-- lower: t = -1, double zero -->
+  <text x="34" y="356" font-size="12" fill="var(--text2)">t = -1</text>
+  <text x="34" y="376" font-size="12" fill="var(--text2)">signs 1 0 0 4, step-over</text>
+  <circle cx="60" cy="412" r="6" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="130" cy="420" r="6" fill="none" stroke="var(--text2)" stroke-width="1.8"/>
+  <circle cx="200" cy="420" r="6" fill="none" stroke="var(--text2)" stroke-width="1.8"/>
+  <circle cx="270" cy="412" r="6" fill="var(--green)" stroke="var(--green)"/>
+  <path d="M 138 414 Q 165 392 192 414" fill="none" stroke="var(--text2)" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <line x1="206" y1="418" x2="264" y2="414" stroke="var(--red)" stroke-width="2.2"/>
+  <text x="300" y="428" font-size="16" fill="var(--red)">&#8594; 1</text>
+
+  <!-- rise / fall arrows -->
+  <line x1="40" y1="404" x2="40" y2="306" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="34,318 40,304 46,318" fill="none" stroke="var(--green)" stroke-width="2"/>
+  <line x1="330" y1="322" x2="330" y2="404" stroke="var(--red)" stroke-width="2"/>
+  <polyline points="324,392 330,406 336,392" fill="none" stroke="var(--red)" stroke-width="2"/>
+
+  <text x="30" y="440" font-size="14" fill="var(--text)">the line ROSE by a thousandth</text>
+  <text x="30" y="462" font-size="14" fill="var(--text)">and the count FELL</text>
+  <text x="30" y="496" font-size="14" fill="var(--text2)">so no eigenvalue labelling</text>
+  <text x="30" y="518" font-size="14" fill="var(--text2)">can match it</text>
+
+  <line x1="30" y1="544" x2="430" y2="544" stroke="var(--text2)" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- pallet problem -->
+  <text x="30" y="570" font-size="14" fill="var(--text2)">the sweep, counting pallets</text>
+  <rect x="34" y="596" width="300" height="22" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+  <rect x="134" y="596" width="200" height="22" fill="none" stroke="var(--text2)" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="34" y="640" font-size="12" fill="var(--red)">24 reported</text>
+  <text x="240" y="640" font-size="12" fill="var(--text2)">16 minted by Lean</text>
+
+  <rect x="34" y="666" width="100" height="22" fill="none" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="34" y="710" font-size="12" fill="var(--green)">8 written by anyone</text>
+  <line x1="170" y1="626" x2="170" y2="660" stroke="var(--green)" stroke-width="2"/>
+  <polyline points="164,648 170,662 176,648" fill="none" stroke="var(--green)" stroke-width="2"/>
+
+  <line x1="34" y1="730" x2="180" y2="730" stroke="var(--green)" stroke-width="2.6"/>
+  <text x="34" y="754" font-size="12" fill="var(--green)">54 and 6, unmoved</text>
+
+  <line x1="30" y1="772" x2="430" y2="772" stroke="var(--text2)" stroke-width="0.8" opacity="0.5"/>
+  <text x="30" y="790" font-size="12" fill="var(--text2)">the blind spot showed only when</text>
+  <text x="30" y="808" font-size="12" fill="var(--text2)">I aimed the tool at my own edit</text>
+</svg>
