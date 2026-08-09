@@ -600,6 +600,33 @@ assert_axiom_carriers_confined
   PhysProof.grand_unified_proof_spin10_unconditional
   PhysProof.grand_unified_proof_su5_unconditional
 
+-- ============================================================
+-- Carrier confinement: the two bisection axioms (session 803)
+-- ============================================================
+-- Neither is known false. What IS established (s802,
+-- `no_eigenvalue_labelling_matches_countEigsBelow`) is that the reason both
+-- docstrings gave — "follows from `countEigsBelow_eq_spectrum_count`" — is not
+-- available: that parent was hypothesis-guarded on 2026-08-06 with `hminors`,
+-- neither corollary carries it, and `countEigsBelow` is provably not a count of
+-- eigenvalues `<= t` under ANY labelling. So each is an assertion the repository
+-- currently has no argument for.
+--
+-- Both are `private`, so they need the string-addressed form. Measured s803:
+-- exactly ONE carrier each, their own wrapper theorem. That is the good news —
+-- if either turns out false, the repair is one declaration wide. The gate keeps
+-- it that way while the truth question stays open.
+--
+-- The pattern form fails on a pattern matching NO axiom, so retiring or
+-- renaming either target breaks the build here rather than turning these lines
+-- silently vacuous.
+assert_axiom_carriers_confined_matching
+  "PhysProof.bisectLimit_is_eigenvalue_axiom" to
+  PhysProof.bisectLimit_is_eigenvalue
+
+assert_axiom_carriers_confined_matching
+  "PhysProof.bisectNth_converges_to_ith_axiom" to
+  PhysProof.bisectNth_converges_to_ith
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields

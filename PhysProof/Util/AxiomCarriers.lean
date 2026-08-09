@@ -240,6 +240,54 @@ private def carrierCensus : CommandElabM (Nat × Array (Name × Nat)) := do
   let arr := counts.toList.toArray
   return (names.size, arr.qsort (fun a b => a.2 > b.2))
 
+/-- Does the axiom name `a` match the fully-qualified logical name `pat`?
+
+Either exactly, or as a strict dot-suffix — Lean's private-name mangling
+prepends `_private.<module>.<idx>` and keeps the full logical name as a suffix,
+so `_private.PhysProof.Foo.0.PhysProof.bar_axiom` matches `PhysProof.bar_axiom`.
+
+Shared convention with `axiomNameMatches` in `AssertNotAxiom.lean`. -/
+private def carrierAxiomMatches (pat : String) (a : Name) : Bool :=
+  a.toString == pat || a.toString.endsWith ("." ++ pat)
+
+/-- Sweep for carriers of every axiom matching the *string* `pat`.
+
+Returns `(scanned, reportable, generated, matchedAxioms)`.
+
+**Why a string form exists.** `#axiom_carriers` resolves its argument as a
+global constant, which means it cannot address a `private` axiom from outside
+its module — and in this project that is most of the interesting ones: both
+bisection axioms in `FiniteDimSpectral.lean`, the whole `fermionDualMapExt`
+cluster in `FockSpace.lean`, every `freeScalarField_*` axiom, and
+`integralBounded_indicatorBdd_tendsto_axiom`. Half the corrected census was
+unmeasurable without this.
+
+**Why `matchedAxioms` is returned rather than discarded.** `AssertNotAxiom.lean`
+documents the hazard this form carries: "a rename of the target axiom makes
+these pins silently vacuous (no resolution error fires, unlike the `ident`
+form)", and its remedy is to pair every negative pin with a hand-written
+positive control. A carrier sweep can do better, because it already knows which
+axioms it matched: a pattern matching **no axiom at all** is reported as an
+error by the callers below rather than as "zero carriers". The positive control
+is built in, so it cannot be forgotten. -/
+private def sweepCarriersMatching (pat : String) :
+    CommandElabM (Nat × Array Name × Nat × Array Name) := do
+  let env ← getEnv
+  let names := allCarrierCandidates env
+  let mut reportable : Array Name := #[]
+  let mut generated : Nat := 0
+  let mut matched : NameSet := {}
+  for n in names do
+    let axs ← collectAxioms n
+    let hit := axs.any (carrierAxiomMatches pat)
+    if hit then
+      for a in axs do
+        if carrierAxiomMatches pat a then matched := matched.insert a
+      if isReportableCarrier env n then reportable := reportable.push n
+      else generated := generated + 1
+  return (names.size, reportable.qsort Name.lt, generated,
+          matched.toList.toArray.qsort Name.lt)
+
 /-- Render at most `cap` names for a diagnostic. -/
 private def renderNames (ns : Array Name) (cap : Nat := 20) : String :=
   let shown := ns.toList.take cap
@@ -344,3 +392,80 @@ elab "#axiom_carrier_census" : command => do
   logInfo m!"#axiom_carrier_census: scanned {scanned} declaration(s); \
              {ranked.size} declared project axiom(s) carried by at least one \
              declaration.\n  Heaviest first (top 40):\n  {rows}"
+
+open PhysProof.Util in
+/-- `#axiom_carriers_matching "Full.Logical.Name"` — the string-addressed sibling
+of `#axiom_carriers`, for `private` axioms.
+
+`#axiom_carriers` resolves a global constant, so it cannot name a `private`
+axiom from outside its module. That excludes most of this project's interesting
+debt: both bisection axioms in `FiniteDimSpectral.lean`, the `fermionDualMapExt`
+cluster, every `freeScalarField_*` axiom, and
+`integralBounded_indicatorBdd_tendsto_axiom`. This form matches by fully
+qualified name or by private-mangled dot-suffix, exactly as
+`assert_not_axiom_matching` does.
+
+**Fails on a pattern that matches nothing.** `AssertNotAxiom.lean` records that
+the string form's hazard is silent vacuity after a rename, and asks callers to
+hand-write a positive control beside every pin. A sweep does not need to be
+asked: it already knows which axioms it matched, so a pattern that matched none
+is an error here rather than a report of zero carriers. That distinction —
+"nothing rests on it" versus "nothing answers to that name" — is the same one
+`#axiom_carriers` makes by reporting its scanned total.
+
+Reports the matched axiom names alongside the carriers, because a *string*
+pattern can match more than one axiom and the caller should see which. -/
+elab "#axiom_carriers_matching " ax:str : command => do
+  let pat := ax.getString
+  let (scanned, reportable, generated, matched) ← sweepCarriersMatching pat
+  if matched.isEmpty then
+    throwError
+      "#axiom_carriers_matching: no axiom in the environment matches '{pat}' \
+       ({scanned} declaration(s) scanned).\n\
+       This is reported as an error, not as 'zero carriers': an unmatched \
+       pattern is a stale name, and reading it as a clean result is the silent \
+       vacuity the string form is prone to. Check spelling, or whether the \
+       axiom was renamed or retired."
+  logInfo m!"#axiom_carriers_matching {pat}: scanned {scanned} declaration(s); \
+             matched {matched.size} axiom(s):{renderNames matched 8}\n\
+             {reportable.size} reportable carrier(s) \
+             (+{generated} compiler-generated, excluded from pinning):\
+             {renderNames reportable 200}"
+
+open PhysProof.Util in
+/-- `assert_axiom_carriers_confined_matching "Full.Logical.Name" to d₁ … dₙ` —
+the two-sided gate for a `private` axiom.
+
+Same contract as `assert_axiom_carriers_confined`: a NEW carrier fails the
+build, a LISTED name that stops carrying fails the build, and passing is
+containment rather than repair. The one addition is the rot guard the `ident`
+form gets for free — a pattern matching no axiom fails here too, so retiring or
+renaming the target breaks the build instead of turning this assertion silently
+vacuous. -/
+elab "assert_axiom_carriers_confined_matching " ax:str " to " ds:ident* : command => do
+  let pat := ax.getString
+  let mut acknowledged : Array Name := #[]
+  for d in ds do
+    acknowledged := acknowledged.push (← liftCoreM <| realizeGlobalConstNoOverloadWithInfo d)
+  let (scanned, reportable, generated, matched) ← sweepCarriersMatching pat
+  if matched.isEmpty then
+    throwError
+      "assert_axiom_carriers_confined_matching failed (STALE PATTERN): no axiom \
+       matches '{pat}' among {scanned} declaration(s) scanned. If the axiom was \
+       renamed or retired, update or delete this assertion — leaving it would \
+       make it silently vacuous."
+  let unexpected := reportable.filter (fun o => !acknowledged.contains o)
+  if !unexpected.isEmpty then
+    throwError
+      "assert_axiom_carriers_confined_matching failed (NEW carrier): \
+       {unexpected.size} declaration(s) of {scanned} scanned rest on an axiom \
+       matching '{pat}' without being listed \
+       (+{generated} compiler-generated, not pinned).{renderNames unexpected}"
+  let stale := acknowledged.filter (fun d => !reportable.contains d)
+  if !stale.isEmpty then
+    throwError
+      "assert_axiom_carriers_confined_matching failed (STALE acknowledgement): \
+       {stale.size} listed declaration(s) no longer rest on an axiom matching \
+       '{pat}'.\n\
+       If that is a genuine repair, remove them so the remaining names keep \
+       meaning what they say.{renderNames stale}"

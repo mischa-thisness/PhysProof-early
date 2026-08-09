@@ -1703,7 +1703,27 @@ private lemma fermionGramDet_conj (h : Type u) [NormedAddCommGroup h]
 
     Reference: Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II,
     §X.7 (Fock spaces), Prop. X.26 (inner product on antisymmetric tensor power).
--/
+
+    **Audited s803 — clean, and recorded because a clean result is a result.**
+    `#axiom_carriers_matching` (session 803) measures this family at **33**
+    reportable carriers: essentially all of `FermiFockSpace` — the space and its
+    instances, `creation`, `annihilation`, `car`, `vacuum`, `pauli_exclusion`.
+    That made it the heaviest cluster in the corrected retirement-priority
+    census after `weighted_stepFun_L2_convergence`, so the sessions 801–802
+    false-axiom sweep looked here next.
+
+    It is not of that class. The three characterizing axioms are jointly
+    satisfiable, and the clause that decides it is right: `_smul` conjugates
+    (`(starRingEnd ℂ c) • …`), which is what the mathematics requires — for
+    conjugate-linear `φ`, `ιMulti (φ ∘ (c • g)) = conj c • ιMulti (φ ∘ g)`, so a
+    plain-linear `_smul` would have contradicted `_ιMulti` at once. Generators
+    plus additivity plus conjugate-homogeneity determine the map, and the
+    exterior-power relations are respected, so a witness exists. Honest Mathlib
+    debt with an accurate citation, weighing 33 declarations.
+
+    Worth stating explicitly: the two false axioms found in s801 and the one in
+    s802 all failed at exactly this kind of clause, and finding them made
+    "audit the heaviest, expect falsity" tempting. This one is fine. -/
 
 /-- The conjugate-linear exterior-power dual lift. Axiomatized because Mathlib v4.30
     has no semilinear universal property for `AlternatingMap` / `exteriorPower`.
