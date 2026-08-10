@@ -1,0 +1,157 @@
+{
+  "experiment": "pexp-803-01",
+  "pool_sizes": {
+    "treatment": 11,
+    "control": 964
+  },
+  "treatment": [
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 254,
+      "claims": [
+        "**Session 253 update:** Re-verified upstream toolchain state \u2014 Lean4Lean master remains on `leanprover/lean4:v4.29.0` while PhysProof uses `v4.30.0-rc1`."
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 304,
+      "claims": [
+        "The proof is compositional: each function in the typechecker (`inferType`, `whnf`, `isDefEqCore`) is verified against its specification independently, then composed."
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 164,
+      "claims": [
+        "The formula (from arXiv:2412.14036, confirmed against Dowker-Glaser Table 1) is: For even d: C_i^{(d)} = \u03a3_{j=0}^{i-1} C(i-1,j) \u00b7 (-1)^j \u00b7 \u0393(d(j+1)/2 + 2) / (\u0393(d/2 + 2) \u00b7 \u0393(dj/2 + 1)) For odd d: C_i^{(d)} = \u03a3_{j=0}^{i-1} C(i-1,j) \u00b7 (-1)^j \u00b7 \u0393(d(j+1)/2 + 3/2) / (\u0393((d+3)/2) \u00b7 \u0393(dj/2 + 1)) For i = 0, returns 0 (no layer 0 in the d'Alembertian)."
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+      "line": 134,
+      "claims": [
+        "The type now states exactly what is proved: the Bell obstruction itself (this theorem is a corollary alias of `bells_theorem`, kept under this name for the Wheeler reading and for cross-reference stability)."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 388,
+      "claims": [
+        "What keeps THIS sorry open is now exactly ONE statement-blocker: `A.algebra` carries no multiplication, so the commuting-subalgebras conclusion of HK locality remains unstateable."
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "line": 183,
+      "claims": [
+        "9.4.1, verified against the primary PDF) found 2022 already superseded: \"This corresponds to \u03b1s(m_\u03c4\u00b2) = 0.314 \u00b1 0.014.\" The refresh lands on the NEWEST edition \u2014 matching this file's `alpha_s_mz` citation and `@dashboard` URL \u2014 with the banked-spec deviation (0.312/2022 \u2192 0.314/2024) recorded here per the value-picks-the-edition polarity rule."
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+      "line": 152,
+      "claims": [
+        "**Edition provenance (pass-28 correction).** The literals 0.23121 \u00b1 0.00004 are the PDG **2020** global-fit \u015d_Z\u00b2 \u2014 verified against the primary rpp2020-rev-standard-model.pdf (\"the value 0.23121 \u00b1 0.00004 from the global fit to all data\")."
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 359,
+      "claims": [
+        "**Edition provenance (s726 deliberate value refresh; every digit verified against the primary tables by pdftotext).** PDG table digit history: 2020 \u2192 \u202687 \u00b7 2022/2024 \u2192 \u202688 \u00b7 2025-revision/2026 \u2192 \u202685.",
+        "The digit move is physically negligible downstream: it moves the derived `v = (\u221a2 G_F)^(-1/2)` by ~2\u00d710\u207b\u2075 GeV, far inside the [246, 247] band of `higgsVev_derived_mem_band` (worst-case margins re-verified in exact rationals pre-build: \u2265 1.7\u00d710\u207b\u00b3)."
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "line": 147,
+      "claims": [
+        "**Edition provenance (pass-28 correction).** The literals 0.1180 \u00b1 0.0009 are the PDG **2024** world average \u2014 edition-checked against both candidates: PDG 2022 (Workman et al., PTEP 2022, 083C01) reports 0.1179 \u00b1 0.0009; PDG 2024 (Navas et al., Phys."
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+      "line": 183,
+      "claims": [
+        "**Edition provenance (pass-28 correction).** The literals 172.57 \u00b1 0.29 are the PDG **2024** average of published direct measurements (Navas et al., Top Quark Listings, rpp2024) \u2014 verified against both editions: PDG 2022 (Workman et al., PTEP 2022, 083C01) gives 172.69 \u00b1 0.30, which matches NEITHER literal."
+      ]
+    }
+  ],
+  "control": [
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1125,
+      "claims": [
+        "Reference: Golub & Van Loan, Matrix Computations, \u00a75.1."
+      ]
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 173,
+      "claims": [
+        "This is the standard \"analytic vector\" data of Nelson 1959 / Reed-Simon X.39, decomposed into orbit + radius + summability so that no recursive iterated-domain bookkeeping is needed at the type level."
+      ]
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5410,
+      "claims": [
+        "**Exponential-orbit anti-diagonal coefficient sum (Kronecker form)** (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain \u2014 binomial collapse, complete).",
+        "Charter Layer 1, Nelson Step 5 (isometry chain \u2014 binomial collapse Kronecker form)."
+      ]
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 645,
+      "claims": [
+        "Reference: Reed & Simon Vol.",
+        "I, Theorem VIII.7(a)."
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+      "line": 210,
+      "claims": [
+        "**\u00a74 Disagreement 4 \u2014 State \u2192 Measurement (partial)** (conditional-form reduction).",
+        "Reduction lemma; content is the \u00a74 Disagreement 4 paragraph's identification of (i)+(ii) with A2+A3."
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "line": 491,
+      "claims": [
+        "**Strong QD + strong independence \u2248 SBS (Le & Olaya-Castro 2019).** If for each of m disjoint fragments F\u2081, ..., F\u2098: 1.",
+        "Reference: Le & Olaya-Castro (2019), Theorem 1."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1962,
+      "claims": [
+        "**CPT stability of the mass-gap spectral window (one-particle subspace) \u2014 CLOSED, session 799.** For a Wightman theory with mass gap \u0394 and CPT operator \u0398: any vector v of the common domain that lies in the spectral window [\u0394, \u0394+\u03b5] of the Hamiltonian P\u2080 (i.e.",
+        "**Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4"
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 199,
+      "claims": [
+        "Reference: Jaffe & Witten, Clay Millennium Problem Statement (2000); Balaban, Commun."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1134,
+      "claims": [
+        "The x*phi_m*phi_n terms cancel between LHS and RHS 4."
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 177,
+      "claims": [
+        "V4 Bekenstein regime note: this uses the original 2\u03c0RE/(\u210fc) form; the modern rigorous statement is Casini 2008's relative-entropy positivity (arXiv:0804.2182), valid for weakly self-gravitating systems \u2014 the regime the Sun occupies for this bound."
+      ]
+    }
+  ]
+}
