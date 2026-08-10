@@ -1044,6 +1044,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-10-001",
+      "created_at": "2026-08-10T02:37:42Z",
+      "expires_at": "2026-09-09T02:37:42Z",
+      "session": 803,
+      "level": 2,
+      "title": "Restate the thermodynamic-limit decay hypothesis with a test-function-dependent constant C_n(f) \u2014 the uniform form collapses the limit",
+      "rationale": "PROVED s803, pure kernel. mathlib_debt_limit_kernel_weak_star (declared s257 as the weighted-L-infinity Banach-Alaoglu gap) is PROVABLE FROM ITS OWN HYPOTHESES and has been retired: the census drops 157 -> 156 declared project axioms, and thermodynamic_limit_exists_unconditional no longer carries it. But the retirement is a defect report, not a win. WHY IT WAS PROVABLE. hdec bounds |S_L(n,f) - S_{L+1}(n,f)| by C * exp(-m*L), a constant INDEPENDENT of f, while hgap_uniform exhibits every S_L (L >= 1) as an OSTheory's schwingerFn, hence linear in f. A linear functional bounded by a constant uniform over the whole function space is identically zero: scale f by t = (|B|+1)/|D| and the bound is violated. So S_L = S_{L+1} for every L >= 1 \u2014 the finite-volume family is CONSTANT, the thermodynamic limit is the L=1 theory, the limiting kernel is L=1's own kernel with L=1's own bound, and nothing is ever extracted. Landed as schwingerAtVolume_const_of_uniform_bound (pure kernel, assert_pure_kernel pinned) plus schwinger_limit_eq_volume_one and limit_kernel_weak_star. THE PHYSICS THIS MISSTATES. Glimm & Jaffe Ch. 18.2's estimate carries a constant C_n(f) depending on the test function; only that dependence makes the bound a decay statement rather than a collapse. Hoisting C outside the forall-f is the same quantifier defect found this week in the Clay axiom (admissibility conditions in the conclusion instead of the hypotheses, prop-2026-08-08-006) and in OSTheory.hasMassGap (a junk-totalised integral quantified over all functions, s803). Third instance of one shape: A CONSTANT QUANTIFIED OUTSIDE THE ARGUMENT IT MUST DEPEND ON. THE ASK: restate hdec as a family of bounds C_n(f) \u2014 e.g. exists C : (n : Nat) -> (test function) -> Real, positive, with |S_L - S_{L+1}| <= C n f * exp(-m*L). That makes the axiom honest again AND INVALIDATES THE PROOF JUST LANDED, which is the correct outcome: the theorem is true about the current statement, not about the intended mathematics. Touches hdec's shape in LimitKernelWeakStarProperty, schwinger_limit, schwinger_limit_tendsto, schwinger_cauchy and the five carriers, so it is a hypothesis-signature change across one file plus consumers \u2014 level 2. NOTE ON WHAT WAS TAKEN UNILATERALLY: discharging an axiom to a proved theorem is AUTONOMY Level 1 and was done. Restating the hypothesis is not, and was not.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

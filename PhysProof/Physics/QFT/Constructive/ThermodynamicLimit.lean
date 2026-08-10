@@ -117,6 +117,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 import PhysProof.Linter
 
 noncomputable section
@@ -824,7 +825,14 @@ def LimitKernelWeakStarProperty
     ∀ (x y : EuclideanSpace4),
       |Kinf (combinePoints x y)| ≤ Cinf * Real.exp (-Δ₀ * |x 0 - y 0|)
 
-/-- **Mathlib-debt axiom (session 257; iter-15 restated session 346):**
+/-! #### Historical record of the retired axiom (declared s257, RETIRED s803)
+
+Kept verbatim as the record of what the project believed for 546 sessions.
+Every claim below about the Mathlib gap was written in good faith and is
+beside the point: no Banach-Alaoglu was ever needed, because `hdec` as
+stated collapses the family. Text as it stood at retirement:
+
+**Mathlib-debt axiom (session 257; iter-15 restated session 346):**
     Weak-* compactness / Banach-Alaoglu for a uniformly-bounded
     exponentially-decaying family of kernels.
 
@@ -858,7 +866,131 @@ def LimitKernelWeakStarProperty
     `theorem mathlib_debt_limit_kernel_weak_star … :
       LimitKernelWeakStarProperty …` — Path β projections continue to
     work without modification. -/
-axiom mathlib_debt_limit_kernel_weak_star
+/-! ### ⚠ RETIRED s803 — and the retirement is a defect report, not a win
+
+`mathlib_debt_limit_kernel_weak_star` was declared in s257 as the
+weighted-`L^∞` Banach–Alaoglu gap: extract a limiting kernel `K∞` from a
+uniformly-bounded exponentially-decaying family. It is **provable from its own
+hypotheses**, and the three lemmas below do it in pure kernel — no Banach–Alaoglu,
+no weak-* compactness, no measure theory at all.
+
+**Why it was provable, which is the actual finding.** `hdec` bounds
+`|S_L(n,f) − S_{L+1}(n,f)|` by `C · exp(−m·L)` — a constant **independent of
+`f`** — while `hgap_uniform` exhibits every `S_L` (`L ≥ 1`) as an `OSTheory`'s
+`schwingerFn`, hence linear in `f`. A linear functional bounded by a constant
+uniform over the whole function space is identically zero: scale `f` by
+`t = (|B| + 1)/|D|` and the bound is violated. So `S_L = S_{L+1}` for every
+`L ≥ 1` — **the finite-volume family is constant, and the "thermodynamic limit"
+is the `L = 1` theory.** The limiting kernel is then `L = 1`'s own kernel, with
+`L = 1`'s own bound, and nothing has been extracted.
+
+**The physics this misstates.** Glimm & Jaffe's estimate (Ch. 18.2) carries a
+constant `C_n(f)` depending on the test function; only that dependence makes the
+bound a decay statement rather than a collapse. Hoisting `C` outside the `∀ f`
+is the same quantifier defect this repository found in the Clay axiom (s801, an
+admissibility condition in the conclusion instead of the hypotheses) and in
+`OSTheory.hasMassGap` (s803, a junk-totalised integral quantified over all
+functions). Third instance of one shape: **a constant quantified outside the
+argument it must depend on.**
+
+Restating `hdec` in the `C_n(f)` form would make this an honest axiom again and
+would invalidate the proof below — that is `prop-2026-08-09-002`, and it is a
+signature change on a hypothesis five declarations consume, so it is proposed
+rather than taken. Until it lands, the theorem is the truth about the current
+statement and the axiom is redundant, so the axiom is gone: keeping an
+axiomatised claim that the kernel can prove would be exactly the debt inflation
+the honest-count framework exists to prevent.
+
+Discharging an axiom to a proved theorem is AUTONOMY Level 1; restating the
+hypothesis it quantified wrongly is not, and is not done here. -/
+
+/-- Every finite-volume Schwinger functional (`L ≥ 1`) is homogeneous, because
+`hgap_uniform` exhibits it as an `OSTheory`'s `schwingerFn` and `OSTheory`
+carries `schwinger_linear`. -/
+theorem schwingerAtVolume_smul (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+    (Δ₀ Cinf : ℝ)
+    (hgap : ∀ (L : ℕ), 0 < L → ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f)
+    (L : ℕ) (hL : 0 < L) (n : ℕ) (t : ℝ)
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    family.schwingerAtVolume L n (t • f) = t * family.schwingerAtVolume L n f := by
+  obtain ⟨os, _, heq⟩ := hgap L hL
+  rw [← heq, ← heq]
+  simpa using os.schwinger_linear n t 0 f 0
+
+/-- **The collapse.** A uniform-in-`f` bound on a homogeneous difference forces
+that difference to vanish, so the finite-volume family is CONSTANT in `L` for
+`L ≥ 1`. This is what makes the weak-* axiom provable, and what shows `hdec` is
+too strong to describe a thermodynamic limit. -/
+theorem schwingerAtVolume_const_of_uniform_bound
+    (d : ℕ) (family : FiniteVolumeSchwingerFamily d) (m C Δ₀ Cinf : ℝ)
+    (hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ), 0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (hgap : ∀ (L : ℕ), 0 < L → ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f)
+    (L : ℕ) (hL : 0 < L) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    family.schwingerAtVolume L n f = family.schwingerAtVolume (L + 1) n f := by
+  by_contra hne
+  set D := family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f with hD
+  have hD0 : D ≠ 0 := sub_ne_zero.mpr hne
+  set B := C * Real.exp (-m * (L : ℝ)) with hB
+  set t : ℝ := (|B| + 1) / |D| with ht
+  have hDpos : 0 < |D| := abs_pos.mpr hD0
+  have htpos : 0 < t := by apply div_pos _ hDpos; positivity
+  have hscaled := hdec L n (t • f) hL
+  rw [schwingerAtVolume_smul d family Δ₀ Cinf hgap L hL n t f,
+      schwingerAtVolume_smul d family Δ₀ Cinf hgap (L+1) (by omega) n t f] at hscaled
+  have hfactor : t * family.schwingerAtVolume L n f
+      - t * family.schwingerAtVolume (L + 1) n f = t * D := by rw [hD]; ring
+  rw [hfactor, abs_mul, abs_of_pos htpos, ht] at hscaled
+  have hval : |D| * ((|B| + 1) / |D|) = |B| + 1 := by field_simp
+  have hval' : (|B| + 1) / |D| * |D| = |B| + 1 := by rw [mul_comm]; exact hval
+  rw [hval'] at hscaled
+  have := le_abs_self B
+  linarith
+
+/-- The limit is the `L = 1` value, the sequence being constant from `1` on. -/
+theorem schwinger_limit_eq_volume_one
+    (d : ℕ) (family : FiniteVolumeSchwingerFamily d) (m C : ℝ)
+    (hm : 0 < m) (hC : 0 < C) (Δ₀ Cinf : ℝ)
+    (hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ), 0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (hgap : ∀ (L : ℕ), 0 < L → ∃ (os_L : OSTheory),
+        os_L.hasMassGapWithConstant Δ₀ Cinf ∧
+        ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+          os_L.schwingerFn n f = family.schwingerAtVolume L n f)
+    (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    schwinger_limit d family m C hm hC hdec n f
+      = family.schwingerAtVolume 1 n f := by
+  have hconst : ∀ L : ℕ, 1 ≤ L →
+      family.schwingerAtVolume L n f = family.schwingerAtVolume 1 n f := by
+    intro L hL
+    induction L with
+    | zero => omega
+    | succ k ih =>
+        rcases Nat.eq_or_lt_of_le hL with h | h
+        · rw [← h]
+        · have hk : 1 ≤ k := by omega
+          rw [← schwingerAtVolume_const_of_uniform_bound d family m C Δ₀ Cinf
+                hdec hgap k (by omega) n f]
+          exact ih hk
+  have htend := schwinger_limit_tendsto d family m C hm hC hdec n f
+  have heq : (fun L => family.schwingerAtVolume L n f)
+      =ᶠ[Filter.atTop] (fun _ => family.schwingerAtVolume 1 n f) := by
+    filter_upwards [Filter.eventually_ge_atTop 1] with L hL using hconst L hL
+  exact tendsto_nhds_unique htend (Filter.Tendsto.congr' heq.symm tendsto_const_nhds)
+
+/-- **The former axiom, now a theorem** (s803). Successor to
+`mathlib_debt_limit_kernel_weak_star`, which is deleted. Same signature, so
+consumers change only the name. See the section note above for why this being
+provable is a defect report about `hdec` rather than a Banach–Alaoglu success. -/
+theorem limit_kernel_weak_star
     (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
     (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
     (hdec : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
@@ -872,7 +1004,17 @@ axiom mathlib_debt_limit_kernel_weak_star
         ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
           os_L.schwingerFn n f = family.schwingerAtVolume L n f) :
     LimitKernelWeakStarProperty d family m C hm hC hdec Δ₀ Cinf
-      hΔ₀ hCinf hgap_uniform
+      hΔ₀ hCinf hgap_uniform := by
+  obtain ⟨os1, hmg, heq1⟩ := hgap_uniform 1 (by norm_num)
+  obtain ⟨-, -, K, hrep, hbound⟩ := hmg
+  refine ⟨K, ?_, hbound⟩
+  intro f
+  rw [schwinger_limit_eq_volume_one d family m C hm hC Δ₀ Cinf hdec hgap_uniform 2 f,
+      ← heq1, hrep]
+
+assert_no_sorry limit_kernel_weak_star
+assert_pure_kernel limit_kernel_weak_star
+assert_pure_kernel schwingerAtVolume_const_of_uniform_bound
 
 /-! ### Path β — sub-statements provable from any
 `LimitKernelWeakStarProperty` witness
@@ -1211,14 +1353,14 @@ theorem constructInfiniteVolumeLimit
   -- body is the existential `∃ Kinf, … ∧ …`, so destructuring via
   -- `obtain` works definitionally. Equivalently — and more
   -- structurally — one could write:
-  --   `let h := mathlib_debt_limit_kernel_weak_star … hgap_rep`
+  --   `let h := limit_kernel_weak_star … hgap_rep`  (s803: was the axiom)
   --   `let Kinf := h.kernel`
   --   `let hK_rep := h.representation`
   --   `let hK_dec := h.decay_bound`
   -- The destructure-form below is preserved for definitional clarity
   -- of the existing 2-line consumer pattern.
   obtain ⟨Kinf, hK_rep, hK_dec⟩ :=
-    mathlib_debt_limit_kernel_weak_star d family m C hm hC hdec
+    limit_kernel_weak_star d family m C hm hC hdec
       Δ₀ Cinf hΔ₀ hCinf hgap_rep
   -- The limit OS theory assembled from transfer lemmas + axioms
   exact ⟨

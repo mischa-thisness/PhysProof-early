@@ -830,6 +830,79 @@ theorem trivialOSTheory_hasMassGapWithConstant {Δ : ℝ} (hΔ : 0 < Δ) :
     simp only [abs_zero, one_mul]
     exact le_of_lt (Real.exp_pos _)
 
+/-! ### ⚠ An unstated side-condition inside `hasMassGap` (session 803)
+
+`OSTheory.schwinger_linear` makes `schwingerFn n` a genuine ℝ-linear functional
+on **every** function `ℝ^{4n} → ℝ`, not on a space of test functions.
+`OSTheory.hasMassGap` then demands a representing kernel with
+`∀ f, schwingerFn 2 f = ∫ p, K p * f p` — again over every `f`.
+
+Those two clauses do not sit together as quietly as they read. Lean totalises a
+divergent Bochner integral to `0`, so `f ↦ ∫ K·f` is **not** linear on the full
+function space: it is linear where the pairing is integrable and collapses to
+zero where it is not. A field asserting linearity everywhere and a clause
+asserting agreement with a junk-totalised integral everywhere therefore impose a
+hidden integrability side-condition on `K`, which the axiomatisation never
+states and no consumer discharges.
+
+`linear_functional_ne_junk_totalised_integral` below is that tension, exhibited
+in the smallest form that carries it. Read as a constraint on any `OSTheory`
+with a mass gap: its kernel cannot both pair non-trivially with one function and
+non-integrably with another whose sum also pairs non-integrably. Whether the
+constraint bites for the *intended* Yang–Mills Schwinger functions is a separate
+question and is open.
+
+**Provenance and scope, stated precisely.** The s801 citation-audit fleet
+reported this axiom `OVERSTRONG` with the stronger claim that `hasMassGap`
+together with `schwinger_linear` force `S₂ ≡ 0` outright, so the OS tie would
+discharge at `R = 0` on every admissible input. That stronger claim is **not**
+established here and is not obviously true: it needs the support of `K` to have
+infinite measure, which nothing in `hasMassGap` supplies — the decay bound
+controls only the Euclidean *time* separation `|x⁰ − y⁰|`, leaving the other six
+directions unconstrained, and `K ≡ 0` satisfies the bound. What is established
+is the tension below, which is weaker, kernel-checked and sufficient to show the
+side-condition exists.
+
+Third sighting of the junk-totalisation trap in this repository, after the s718
+dyadic variant and the s774 `RepresentsBW` polarization clause: **any clause of
+the form `∀ y, ⟨…⟩ = ∫ …` whose integrand's integrability depends on `y` is
+silently two statements.** -/
+
+/-- **A linear functional cannot agree with a junk-totalised integral across an
+integrability boundary** (s803).
+
+If `S` is additive-and-homogeneous on the whole function space and agrees
+pointwise with `f ↦ ∫ K·f`, then `K` cannot simultaneously pair with some `f`
+to a nonzero value, with some `g` non-integrably, and with `f + g`
+non-integrably. The proof is four lines and uses only
+`MeasureTheory.integral_undef`: both `S g` and `S (f + g)` are forced to `0` by
+totalisation, while linearity forces `S (f + g) = S f + S g = S f ≠ 0`.
+
+Stated parametrically in `S` and `K` rather than over `OSTheory`, so it needs no
+`OSTheory` witness and applies verbatim to any other structure carrying the same
+pair of clauses. -/
+theorem linear_functional_ne_junk_totalised_integral
+    (S : (EuclideanSpace ℝ (Fin 8) → ℝ) → ℝ)
+    (K : EuclideanSpace ℝ (Fin 8) → ℝ)
+    (hlin : ∀ (a b : ℝ) (f g : EuclideanSpace ℝ (Fin 8) → ℝ),
+      S (a • f + b • g) = a * S f + b * S g)
+    (hrep : ∀ f, S f = ∫ p, K p * f p)
+    (f g : EuclideanSpace ℝ (Fin 8) → ℝ)
+    (hf : (∫ p, K p * f p) ≠ 0)
+    (hg : ¬ MeasureTheory.Integrable (fun p => K p * g p))
+    (hfg : ¬ MeasureTheory.Integrable (fun p => K p * (f + g) p)) :
+    False := by
+  have h1 : S g = 0 := by rw [hrep]; exact MeasureTheory.integral_undef hg
+  have h2 : S (f + g) = 0 := by rw [hrep]; exact MeasureTheory.integral_undef hfg
+  have h3 : S ((1:ℝ) • f + (1:ℝ) • g) = 1 * S f + 1 * S g := hlin 1 1 f g
+  simp only [one_smul, one_mul] at h3
+  rw [h2, h1] at h3
+  rw [hrep] at h3
+  rw [add_zero] at h3
+  exact hf h3.symm
+
+assert_no_sorry linear_functional_ne_junk_totalised_integral
+
 end PhysProof
 
 -- ============================================================
