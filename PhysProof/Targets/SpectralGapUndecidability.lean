@@ -770,16 +770,49 @@ axiom cubitt_perez_wolf_encoding_computable :
 
       `(eval c 0).Dom ↔ ¬ (cubitt_perez_wolf_encoding c).hasSpectralGap`
 
-    (Equivalently: non-halting ↔ gapped. The sign convention is a
-    matter of construction choice; we follow the paper's "halting ⇒
-    gapless" direction.)
+    **⚠ THE DIRECTION IS INVERTED RELATIVE TO THE CITED THEOREM (s803).**
+    This block used to continue: "(Equivalently: non-halting ↔ gapped. The
+    sign convention is a matter of construction choice; we follow the paper's
+    'halting ⇒ gapless' direction.)" and to close with "The axiom now states
+    exactly the paper's Theorem 1 reduction." Read against arXiv:1502.04573 —
+    the document this file cites — Theorem 1 says the opposite, verbatim:
 
-    **s648 note.** `hasSpectralGap` was corrected at s648 to CPW
-    Def. 1's eventually-quantified form (∃ Δ > 0, ∃ L₀, ∀ L ≥ L₀,
-    gap ≥ Δ); the pre-s648 all-`L ≥ 1` form was strictly stronger,
-    which silently changed what this axiom claimed the 146-page CPW
-    construction delivers. The axiom now states exactly the paper's
-    Theorem 1 reduction.
+      (ii). If UTM **halts** on input n, then the associated family of
+            Hamiltonians {H^Λ(L)(n)} is **gapped** in the strong sense of
+            Definition 1 and, moreover, the gap γ ≥ 1.
+      (iii). If UTM **does not halt** on input n, then the associated family
+            of Hamiltonians {H^Λ(L)(n)} is **gapless** in the strong sense of
+            Definition 2.
+
+    (Identical clauses appear in the Nature short version, arXiv:1502.04135.)
+    So the paper's direction is *halting ⇒ gapped*, and this axiom asserts
+    *halting ⇒ not gapped* about the very construction it names. `hasSpectralGap`
+    below is CPW Definition 1's gapped notion, so the mismatch is not a
+    definitional artefact.
+
+    **What is and is not damaged.** The downstream conclusion is untouched:
+    `spectral_gap_undecidable` reduces from the halting problem and runs on
+    *either* orientation — flipping one Boolean negation in the reduction — so
+    `¬ ComputablePred hasSpectralGap` stands regardless. What is wrong is the
+    claim about what CPW proved, and an axiom asserting the mirror image of its
+    own cited theorem.
+
+    **Not repaired here.** The flip touches this axiom,
+    `cubittPerezWolfEncodingProperty`,
+    `spectral_gap_halting_reduction_unconditional`, the `h_halting` hypothesis
+    shape at ten sites in this file, and two neighbouring files — over the
+    single-file bound, so it is `prop-2026-08-09-001` rather than a unilateral
+    edit. Carriers measured at 3 (`#axiom_carriers`, s803); the `ItFromBit`
+    capstone is **not** among them.
+
+    **s648 note, which is why this is worth stating carefully.** s648 corrected
+    `hasSpectralGap` to CPW Def. 1's eventually-quantified form (the pre-s648
+    all-`L ≥ 1` form was strictly stronger) and recorded that the axiom
+    "now states exactly the paper's Theorem 1 reduction". That correction was
+    right about the *definition* and wrong about the *direction*, and the
+    sentence asserting correctness is what carried the error forward for 155
+    sessions. Fourth instance in the s800–s803 arc of a citation that checks out
+    attached to a transcription that does not.
 
     **Why this is principled, not a proof surrogate.** This is the
     heart of the Cubitt-Perez-Garcia-Wolf theorem: the biconditional

@@ -1032,6 +1032,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-09-001",
+      "created_at": "2026-08-09T23:29:20Z",
+      "expires_at": "2026-09-08T23:29:20Z",
+      "session": 803,
+      "level": 2,
+      "title": "Flip the CPW halting axiom to match Theorem 1: the direction is inverted relative to the cited paper",
+      "rationale": "VERIFIED AGAINST THE CITED DOCUMENT, verbatim. cubitt_perez_wolf_encoding_halting (Targets/SpectralGapUndecidability.lean:807) asserts '(eval c 0).Dom <-> NOT (cubitt_perez_wolf_encoding c).hasSpectralGap' \u2014 halting iff NOT gapped. arXiv:1502.04573 (the document the file cites) Theorem 1 says the opposite: '(ii). If UTM halts on input n, then the associated family of Hamiltonians is GAPPED in the strong sense of Definition 1 and, moreover, the gap gamma >= 1. (iii). If UTM does not halt on input n, then the associated family is GAPLESS in the strong sense of Definition 2.' The same clauses appear in the Nature short version (arXiv:1502.04135). Both quoted from pdftotext of the actual PDFs, not from recollection \u2014 my own first recollection was that halting gives gapless, and it was wrong. hasSpectralGap is CPW Definition 1's gapped notion (exists Delta > 0, exists L0, forall L >= L0, gap >= Delta), corrected to that form in s648, so the mismatch is NOT a definitional artefact. THE PROSE ASSERTED THE ERROR. The docstring said 'we follow the paper's halting => gapless direction' and the s648 note closed with 'The axiom now states exactly the paper's Theorem 1 reduction'. s648 was right about the definition and wrong about the direction, and the sentence claiming correctness is what carried it forward 155 sessions. Fourth instance in the s800-s803 arc of citation-true / transcription-false. WHAT IS NOT DAMAGED: spectral_gap_undecidable reduces from the halting problem and runs on either orientation \u2014 it flips one Boolean negation \u2014 so the headline conclusion (no computable decision procedure for hasSpectralGap) stands either way. Carriers measured at 3 via #axiom_carriers: the axiom itself, cubittPerezWolfEncodingProperty, spectral_gap_halting_reduction_unconditional. The ItFromBit capstone is NOT among them. THE ASK: flip the biconditional to '(eval c 0).Dom <-> (cubitt_perez_wolf_encoding c).hasSpectralGap' and propagate. Touches the axiom, the named property, the unconditional reduction theorem, the h_halting hypothesis shape at ten sites in SpectralGapUndecidability.lean, and mentions in SpectralGapHierarchy.lean and Axioms/MathLibDebt.lean \u2014 three files, over the single-file bound, hence proposed rather than taken. WHY LEVEL 2 AND NOT 1: it is a mechanical, claim-preserving correction, but it rewrites the statement of a named axiom on the It-from-Bit anchor across three files. AUTONOMY says ambiguous cases default to the higher level. The false prose is corrected at level 1 today; only the statement flip waits. RELATED: prop-2026-08-08-006 (Clay axiom quantification) and -005 (the 54-carrier migration) \u2014 same defect class, all three found by reading citations hypothesis-by-hypothesis rather than checking that the citation exists.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
