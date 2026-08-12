@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T07:09:06-06:00 -->
+<!-- Last updated: 2026-08-12T08:03:19-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,17 +310,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       819 sessions
+       820 sessions
 
 ### Next Priority
-============================================================
-  Top 5 proof targets
-  Total: 7 open | 684 done | 0 stuck
-============================================================
-
- → 1. theorem Wightman_massGap_implies_OS_massGap
-      PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2054
-      Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 24
-      Strategy: Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS cons...
-      Ref: [OS (1975)](https://link.springer.com/article/10.1007/BF01645738)
+1. **The Borel-grade port**, and it is now the highest-value item in this file:
+   restate `gapCell` / the per-level estimate / the Bessel bound over `BorelPVM`
+   and rebuild `spectralLaplaceB` on `integralBoundedB`. Landing it retires the
+   explicit `Eall` all-sets hypothesis and with it the CH-vacuity hazard s797 made
+   visible. **Start by reading `BoundedBorelIntegration`'s `stepApprox` and asking
+   whether the `gapCell` argument transfers or needs restating** — that is the
+   question the size of the job turns on.
 - …(truncated — see latest journal)

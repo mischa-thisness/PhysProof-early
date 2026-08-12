@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T07:08:12.569779",
+  "generated": "2026-08-12T08:02:26.271108",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32316,6 +32316,133 @@
       "session": 818,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 measuring the road before building on it.** The whole session turns on one `#print axioms` run over `spectralLaplace` and `norm_spectralLaplace_le_of_gapped`, costing about ninety seconds. ",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "#print axioms",
+        "spectralLaplace",
+        "norm_spectralLaplace_le_of_gapped",
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 reading a stated reason as a specification rather than an excuse.** The `spectralLaplace` docstring's clause \"the indicator cutoff makes the kernel discontinuous at `0`\" is simultaneously t",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "spectralLaplace",
+        "0",
+        "laplaceKernelC"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 probes before the arc, seven of them.** Four `example`s against the real imports before touching the module, all passing first try, including the load-bearing negative-cell branch I had pri",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "example",
+        "laplaceKernelC_uniformContinuous",
+        "le_of_not_le",
+        "le_of_not_ge",
+        "Complex.abs_ofReal",
+        "Complex.norm_real",
+        "mul_lt_mul_left",
+        "MulRightStrictMono",
+        "mul_lt_mul_of_pos_left"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 the positive control on the new guards.** A guard that cannot fail is decoration, so I pointed `assert_pure_kernel` at the OLD `norm_spectralLaplace_le_of_gapped`: the build failed with `de",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_pure_kernel",
+        "norm_spectralLaplace_le_of_gapped",
+        "depends on non-standard axiom(s) [weighted_stepFun_L2_convergence]"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 copying the kernel-agnostic scaffolding verbatim.** `norm_inner_stepApprox_laplaceKernelC_le` reuses `hIA` (projection multiplicativity), `hdisj` (cell disjointness via `ico_dyadic_disjoint",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_inner_stepApprox_laplaceKernelC_le",
+        "hIA",
+        "hdisj",
+        "ico_dyadic_disjoint",
+        "sum_norm_sq_proj_disjoint_le",
+        "laplaceKernelC_le_on_gapCell"
+      ]
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 my first instinct on the negative branch.** I assumed the clamp would break the per-level bound and that I would have to restrict to `\u0394 \u2265 0` or carry an extra hypothesis, both of which",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u0394 \u2265 0",
+        "gapCell",
+        "\u0394"
+      ]
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 trusting `vacuous_undisclosed` as a members list.** It named four entries and two of them were mislabelled, because `vacuous_detail` never read the `contradictory_axioms` arm of the ve",
+      "session": 820,
+      "heading": "What worked",
+      "sorry_refs": [
+        "vacuous_undisclosed",
+        "vacuous_detail",
+        "contradictory_axioms"
+      ]
+    },
+    {
+      "description": "**When a docstring explains why a proof had to take the expensive route, that",
+      "session": 820,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Falsifier, stated so this does not become folklore:* sweep in-file",
+      "session": 820,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** In the textbook the cutoff and the clamp are",
+      "session": 820,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** The `vacuous` bucket in `classify-proof-kind.py` computes",
+      "session": 820,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "vacuous",
+        "classify-proof-kind.py"
+      ]
+    },
+    {
+      "description": "**The done-count contradiction, resolved to its members.** Every briefing prints",
+      "session": 820,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**legacy boolean field**, written only by `detect-vacuous.py --update-db` for",
+      "session": 820,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "detect-vacuous.py --update-db"
+      ]
+    },
+    {
+      "description": "**682 is honest; 684 is not.** The briefing's own narrative asserted \"I believe",
+      "session": 820,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36376,6 +36503,31 @@
       "type": "strategy",
       "context": "session_818",
       "description": "session 818: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_820",
+      "description": "session 820: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "s820",
+      "description": "Briefing ingested. Nine sessions with zero proofs; the narrative's own closing question is whether more measurement is fidelity or the most sophisticated form of not proving. Plan: (1) rescue 93 uncommitted lines of s819 deploy-credential work before they evaporate, (2) settle the done-count contrad"
+    },
+    {
+      "type": "discovery",
+      "context": "laplaceKernelC_uniformContinuous",
+      "description": "THE STATED BLOCKER NO LONGER STANDS. The s797 audit note in WickRotation.lean says the Borel-grade port of this brick is blocked because 'the Laplace kernel's indicator cutoff is discontinuous' -- and that port is what would retire the explicit all-sets Eall hypothesis, whose cost is a genuine set-t"
+    },
+    {
+      "type": "pattern",
+      "context": "docstring_named_its_own_repair",
+      "description": "REUSABLE, and it is a way of reading rather than a technique: WHEN A DOCSTRING EXPLAINS WHY A PROOF HAD TO TAKE THE EXPENSIVE ROUTE, THAT SENTENCE IS A SPECIFICATION OF THE REPAIR. The spectralLaplace docstring said the kernel routes through the measurable calculus 'because the indicator cutoff make"
+    },
+    {
+      "type": "discovery",
+      "context": "refuted_axiom_on_the_clay_road",
+      "description": "MEASURED THE #1 TARGET'S REFERENT ROAD AND IT WAS RESTING ON A REFUTATION. The briefing names the in-house WickRotation module as the named referent for Wightman_massGap_implies_OS_massGap (24 attempts, FATIGUED, ranked #1). #print axioms on what is already built there: spectralLaplace, norm_spectra"
     }
   ],
   "effectiveness": [
@@ -41679,10 +41831,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4436,
+    "journal_insights": 4450,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 45,
+    "activity_events": 50,
     "effectiveness_scored": 346
   },
   "by_module": {
