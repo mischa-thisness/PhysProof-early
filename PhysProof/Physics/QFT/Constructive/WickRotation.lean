@@ -163,6 +163,7 @@ import PhysProof.Physics.QFT.Axioms.Reconstruction
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Util.AssertPureKernel
 
 namespace PhysProof
 
@@ -810,6 +811,296 @@ theorem norm_spectralLaplace_le_of_gapped (E : ProjectionValuedMeasure H)
 
 #check @norm_spectralLaplace_le_of_gapped
 
+/-! ### The axiom-free twin (session 820)
+
+Everything above this point carries `weighted_stepFun_L2_convergence` in its
+axiom closure — measured, not inferred (`#print axioms
+norm_spectralLaplace_le_of_gapped`). That axiom was **refuted** in sessions
+800-801: `weighted_stepFun_L2_convergence_general_yields_false` derives `False`
+from it. So the Wightman-to-Euclidean decay estimate, which is the named
+referent road for `Wightman_massGap_implies_OS_massGap`, was warrant-empty —
+derivable, but from an inconsistent premise. (`laplaceKernel`'s own docstring
+above still calls the dependency "Mathlib-debt"; that sentence was true when
+written and s800 made it false. Nothing in the build checks a docstring.)
+
+The repair is named by that same docstring: the kernel routes through the
+measurable-`f` calculus **only because the indicator cutoff makes it
+discontinuous at 0**. The cutoff is not physics — it exists to make
+`e^{-τλ}` bounded below the spectrum, where the spectral condition says
+there is no weight anyway. Clamping instead of cutting achieves the same
+boundedness continuously:
+
+  `laplaceKernelC τ λ = e^{-τ·max(λ,0)}`
+
+agrees with `e^{-τλ}` on the whole physical spectrum `[0,∞)`, is bounded by
+`1` for `τ ≥ 0`, and is continuous — so it routes through the **axiom-free**
+`integralBoundedContinuous` (ST-A6, s573) instead. The decay theorem then
+holds with `[propext, Classical.choice, Quot.sound]` and nothing else.
+
+The one place the two kernels genuinely differ is below `0`, where the clamp
+returns `1` and the cutoff returns `0`, and that is exactly where the per-level
+gap estimate had to be re-proved rather than copied. It survives for a reason
+worth stating: a dyadic cell whose left endpoint is negative can only meet
+`[Δ,∞)` when `Δ` is itself below the cell width `2⁻ⁿ` — and in that regime the
+grid-resolution slack `τ/2ⁿ` already dominates `Δτ`, so the bound
+`1 ≤ exp(-Δτ + τ/2ⁿ)` holds outright. The clamp is free precisely where it
+differs.
+
+**Honest scope.** This does not close `Wightman_massGap_implies_OS_massGap`;
+that target needs the forward-tube analytic continuation, and this is the
+two-point Laplace fragment of it. What it does is take the fragment that
+exists off a refuted axiom. The all-sets/CH residue (the `Eall` hypothesis,
+s797) is untouched and still explicit — but see the note there: the s797
+audit records that the Borel-grade port is blocked by *this same
+discontinuity*, so the clamp is also the precondition for retiring that
+hypothesis. -/
+
+/-- **Clamped Euclidean heat kernel** `λ ↦ e^{-τ·max(λ,0)}` — the continuous
+twin of `laplaceKernel`.
+
+Identical to `laplaceKernel τ` on the physical spectrum `[0,∞)` (where the
+spectral condition W3 puts all the weight), bounded by `1` for `τ ≥ 0`, and
+continuous everywhere — so the spectral integral against it is built by the
+axiom-free `integralBoundedContinuous` rather than the axiom-backed
+`integralBounded`. Below `0` it flattens to `1` instead of dropping to `0`;
+`laplaceKernelC_le_on_gapCell` shows the gap estimate does not care. -/
+noncomputable def laplaceKernelC (τ : ℝ) : ℝ → ℂ :=
+  fun lam => (Real.exp (-τ * max lam 0) : ℂ)
+
+#check @laplaceKernelC
+
+/-- On the physical support `[0,∞)` the clamped kernel is exactly `e^{-τλ}`. -/
+theorem laplaceKernelC_of_nonneg (τ : ℝ) {lam : ℝ} (h : 0 ≤ lam) :
+    laplaceKernelC τ lam = (Real.exp (-τ * lam) : ℂ) := by
+  simp only [laplaceKernelC, max_eq_left h]
+
+/-- **The two kernels agree on the whole physical spectrum.** This is the
+statement that the clamp changes no physics: `E` is supported in `[0,∞)` by
+the spectral condition, and there the sharp cutoff and the clamp are the
+same function. -/
+theorem laplaceKernelC_eq_laplaceKernel_of_nonneg (τ : ℝ) {lam : ℝ}
+    (h : 0 ≤ lam) : laplaceKernelC τ lam = laplaceKernel τ lam := by
+  rw [laplaceKernelC_of_nonneg τ h, laplaceKernel_of_nonneg τ h]
+
+/-- Below the spectrum the clamp flattens to `1` (where the sharp kernel is `0`).
+Recorded explicitly so the one genuine difference between the two kernels is
+visible rather than buried in a `max`. -/
+theorem laplaceKernelC_of_neg (τ : ℝ) {lam : ℝ} (h : lam < 0) :
+    laplaceKernelC τ lam = 1 := by
+  simp only [laplaceKernelC, max_eq_right h.le, mul_zero, Real.exp_zero]
+  norm_num
+
+/-- The clamped kernel is continuous — the property the whole axiom-free route
+turns on. -/
+theorem laplaceKernelC_continuous (τ : ℝ) : Continuous (laplaceKernelC τ) := by
+  unfold laplaceKernelC
+  exact Complex.continuous_ofReal.comp
+    (Real.continuous_exp.comp (continuous_const.mul (continuous_id.max continuous_const)))
+
+/-- The clamped kernel is bounded by `1` for `τ ≥ 0`: `max λ 0 ≥ 0`, so the
+exponent is nonpositive everywhere. No case split needed — that is the point
+of clamping rather than cutting. -/
+theorem laplaceKernelC_bdd (τ : ℝ) (hτ : 0 ≤ τ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖laplaceKernelC τ t‖ ≤ C := by
+  refine ⟨1, fun t => ?_⟩
+  simp only [laplaceKernelC, Complex.norm_real, Real.norm_eq_abs, Real.abs_exp]
+  refine Real.exp_le_one_iff.mpr ?_
+  rw [neg_mul]
+  exact neg_nonpos.mpr (mul_nonneg hτ (le_max_right t 0))
+
+#check @laplaceKernelC_continuous
+#check @laplaceKernelC_bdd
+
+-- Smoke-test: on the support the clamp reproduces the kernel value at τ = 0.
+example : laplaceKernelC 0 1 = 1 := by
+  rw [laplaceKernelC_of_nonneg 0 (by norm_num : (0:ℝ) ≤ 1)]
+  norm_num
+
+-- Smoke-test: below the spectrum the clamp is 1, not 0 — the one real
+-- difference from `laplaceKernel`, pinned so a future edit cannot silently
+-- reintroduce the cutoff.
+example : laplaceKernelC 1 (-1) = 1 := laplaceKernelC_of_neg 1 (by norm_num)
+
+/-- **Axiom-free spectral Laplace transform.** Same object as
+`spectralLaplace` on any spectral measure supported in `[0,∞)`, but built
+through `integralBoundedContinuous`, so its axiom closure is exactly
+`[propext, Classical.choice, Quot.sound]`.
+
+The `τ < 0` junk value follows `spectralLaplace`'s convention. -/
+noncomputable def spectralLaplaceC (E : ProjectionValuedMeasure H) (v : H) (τ : ℝ) : ℂ :=
+  if hτ : 0 ≤ τ then
+    @inner ℂ H _ v ((integralBoundedContinuous E (laplaceKernelC τ)
+      (laplaceKernelC_bdd τ hτ) (laplaceKernelC_continuous τ)) v)
+  else 0
+
+#check @spectralLaplaceC
+
+/-- For `τ < 0` the axiom-free transform is the junk value `0`, matching
+`spectralLaplace_of_neg`. -/
+theorem spectralLaplaceC_of_neg (E : ProjectionValuedMeasure H) (v : H) {τ : ℝ}
+    (hτ : τ < 0) : spectralLaplaceC E v τ = 0 := by
+  simp only [spectralLaplaceC, dif_neg (not_le.mpr hτ)]
+
+/-- **Per-cell kernel bound for the clamped kernel.**
+
+The nonneg branch is the original argument: nonemptiness forces the cell's
+left endpoint above `Δ - 2⁻ⁿ`, and `e^{-τ·}` is decreasing.
+
+The negative branch is where the clamp differs from the cutoff, and it is the
+mathematical content of this section. The clamped kernel is `1` there, not `0`,
+so the bound is no longer free — but a cell with a negative left endpoint can
+only meet `[Δ,∞)` when `Δ < 2⁻ⁿ`, and then `-Δτ + τ/2ⁿ = τ(2⁻ⁿ - Δ) ≥ 0`, so
+`exp(-Δτ + τ/2ⁿ) ≥ 1` and the bound holds outright. -/
+private theorem laplaceKernelC_le_on_gapCell {τ Δ : ℝ} (hτ : 0 ≤ τ) (n k : ℕ)
+    (hne : (gapCell Δ n k).Nonempty) :
+    ‖laplaceKernelC τ (dyadicVal n k)‖ ≤ Real.exp (-Δ * τ + τ / 2 ^ n) := by
+  obtain ⟨x, hx⟩ := hne
+  simp only [gapCell] at hx
+  obtain ⟨hxI, hxΔ⟩ := hx
+  rw [Set.mem_Ico] at hxI
+  rw [Set.mem_Ici] at hxΔ
+  -- the cell meets [Δ,∞), so its left endpoint exceeds Δ - 2⁻ⁿ
+  have hmeet : Δ < dyadicVal n k + 1 / (2 : ℝ) ^ n := lt_of_le_of_lt hxΔ hxI.2
+  simp only [laplaceKernelC, Complex.norm_real, Real.norm_eq_abs, Real.abs_exp]
+  rcases le_or_gt 0 (dyadicVal n k) with h0 | h0
+  · -- on the support: the original monotonicity argument, unchanged
+    rw [max_eq_left h0]
+    apply Real.exp_le_exp.mpr
+    have hlb : Δ - 1 / (2 : ℝ) ^ n ≤ dyadicVal n k := by linarith
+    have hmul : τ * (Δ - 1 / 2 ^ n) ≤ τ * dyadicVal n k :=
+      mul_le_mul_of_nonneg_left hlb hτ
+    have hexpand : τ * (Δ - 1 / 2 ^ n) = Δ * τ - τ / 2 ^ n := by ring
+    rw [hexpand] at hmul
+    linarith
+  · -- below the support the clamp gives exp 0 = 1; nonemptiness forces Δ < 2⁻ⁿ,
+    -- which is exactly when the grid slack τ/2ⁿ already covers Δτ.
+    rw [max_eq_right h0.le, mul_zero, Real.exp_zero]
+    have hΔ : Δ < 1 / (2 : ℝ) ^ n := by linarith
+    have hbound : (0 : ℝ) ≤ -Δ * τ + τ / 2 ^ n :=
+      calc (0 : ℝ) ≤ τ * (1 / (2 : ℝ) ^ n - Δ) := mul_nonneg hτ (by linarith)
+        _ = -Δ * τ + τ / 2 ^ n := by ring
+    simpa using Real.one_le_exp hbound
+
+/-- **Per-level gap estimate for the clamped kernel.** Mirrors
+`norm_inner_stepApprox_laplaceKernel_le`; every step except the per-cell kernel
+bound is kernel-agnostic (projection multiplicativity, disjointness of the
+gap-restricted cells, the Bessel bound), so only
+`laplaceKernelC_le_on_gapCell` changes. -/
+theorem norm_inner_stepApprox_laplaceKernelC_le (E : ProjectionValuedMeasure H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (E.proj (Set.Ici Δ)).toClm v = v) (n : ℕ) :
+    ‖@inner ℂ H _ v ((stepApprox E (laplaceKernelC τ) n) v)‖ ≤
+      Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖) := by
+  classical
+  have hIA : ∀ k : ℕ,
+      (E.proj (Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : ℝ) ^ n))).toClm v
+        = (E.proj (gapCell Δ n k)).toClm v := by
+    intro k
+    simp only [gapCell]
+    conv_lhs => rw [← hv]
+    rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter]
+  have happly : @inner ℂ H _ v ((stepApprox E (laplaceKernelC τ) n) v) =
+      Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+        laplaceKernelC τ (dyadicVal n k) *
+          @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)) := by
+    have hstep : (stepApprox E (laplaceKernelC τ) n) v =
+        Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          laplaceKernelC τ (dyadicVal n k) •
+            (E.proj (Set.Ico (dyadicVal n k)
+              (dyadicVal n k + 1 / (2 : ℝ) ^ n))).toClm v) := by
+      simp only [stepApprox, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply, dyadicVal]
+      congr 1; ext k; push_cast; ring_nf
+    rw [hstep, inner_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [inner_smul_right, hIA k]
+  have hdisj : ∀ i ∈ Finset.range (2 * n * 2 ^ n), ∀ j ∈ Finset.range (2 * n * 2 ^ n),
+      i ≠ j → Disjoint (gapCell Δ n i) (gapCell Δ n j) := by
+    intro i _ j _ hij
+    simp only [gapCell]
+    refine Disjoint.mono Set.inter_subset_left Set.inter_subset_left ?_
+    simp only [dyadicVal]
+    rw [ico_interval_eq, ico_interval_eq]
+    apply ico_dyadic_disjoint n
+    omega
+  rw [happly]
+  have hB : (0 : ℝ) ≤ Real.exp (-Δ * τ + τ / 2 ^ n) := (Real.exp_pos _).le
+  calc ‖Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          laplaceKernelC τ (dyadicVal n k) *
+            @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v))‖
+      ≤ Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          ‖laplaceKernelC τ (dyadicVal n k) *
+            @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)‖) :=
+        norm_sum_le _ _
+    _ ≤ Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          Real.exp (-Δ * τ + τ / 2 ^ n) *
+            (‖(E.proj (gapCell Δ n k)).toClm v‖ * ‖(E.proj (gapCell Δ n k)).toClm v‖)) := by
+        refine Finset.sum_le_sum fun k _ => ?_
+        rw [norm_mul]
+        have hinner_norm : ‖@inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)‖
+            = ‖(E.proj (gapCell Δ n k)).toClm v‖ * ‖(E.proj (gapCell Δ n k)).toClm v‖ := by
+          have h1 : @inner ℂ H _ v ((E.proj (gapCell Δ n k)).toClm v)
+              = @inner ℂ H _ ((E.proj (gapCell Δ n k)).toClm v)
+                  ((E.proj (gapCell Δ n k)).toClm v) := by
+            conv_lhs => rw [← (E.proj (gapCell Δ n k)).apply_apply v]
+            exact ((E.proj (gapCell Δ n k)).self_adjoint _ _).symm
+          rw [h1, @inner_self_eq_norm_sq_to_K ℂ, norm_pow, RCLike.norm_ofReal, abs_norm]
+          ring
+        rw [hinner_norm]
+        rcases Set.eq_empty_or_nonempty (gapCell Δ n k) with hemp | hne
+        · rw [hemp, E.proj_empty]
+          simp [OrthogonalProjection.zero]
+        · exact mul_le_mul_of_nonneg_right
+            (laplaceKernelC_le_on_gapCell hτ n k hne) (mul_self_nonneg _)
+    _ = Real.exp (-Δ * τ + τ / 2 ^ n) *
+          Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+            ‖(E.proj (gapCell Δ n k)).toClm v‖ * ‖(E.proj (gapCell Δ n k)).toClm v‖) := by
+        rw [Finset.mul_sum]
+    _ ≤ Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖) := by
+        refine mul_le_mul_of_nonneg_left ?_ hB
+        exact E.sum_norm_sq_proj_disjoint_le _ _ hdisj v
+
+#check @norm_inner_stepApprox_laplaceKernelC_le
+
+/-- **Decay rate equals spectral gap — axiom-free.** The twin of
+`norm_spectralLaplace_le_of_gapped`, proved through the continuous kernel and
+`integralBoundedContinuous`, so its closure is exactly the kernel three.
+
+If `E([Δ,∞))` fixes `v` then `‖⟨v, e^{-τP₀} v⟩‖ ≤ e^{-Δτ}·‖v‖²` for `τ ≥ 0`.
+
+This is the statement the Wightman→OS mass-gap transfer actually needs, and
+until now the only proof of it in the tree rested on a refuted axiom. -/
+theorem norm_spectralLaplaceC_le_of_gapped (E : ProjectionValuedMeasure H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (E.proj (Set.Ici Δ)).toClm v = v) :
+    ‖spectralLaplaceC E v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+  unfold spectralLaplaceC
+  rw [dif_pos hτ]
+  -- axiom-free convergence: integralBoundedContinuous, not integralBounded
+  have htend_vec := integralBoundedContinuous_tendsto_stepApprox E (laplaceKernelC τ)
+    (laplaceKernelC_bdd τ hτ) (laplaceKernelC_continuous τ) v
+  have htend_inner : Filter.Tendsto
+      (fun n => @inner ℂ H _ v ((stepApprox E (laplaceKernelC τ) n) v)) Filter.atTop
+      (nhds (@inner ℂ H _ v ((integralBoundedContinuous E (laplaceKernelC τ)
+        (laplaceKernelC_bdd τ hτ) (laplaceKernelC_continuous τ)) v))) :=
+    Filter.Tendsto.inner tendsto_const_nhds htend_vec
+  have htend_bound : Filter.Tendsto
+      (fun n : ℕ => Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖)) Filter.atTop
+      (nhds (Real.exp (-Δ * τ) * (‖v‖ * ‖v‖))) := by
+    have h2 : Filter.Tendsto (fun n : ℕ => ((1 : ℝ) / 2) ^ n) Filter.atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    have h1 : Filter.Tendsto (fun n : ℕ => τ / 2 ^ n) Filter.atTop (nhds 0) := by
+      have h3 := h2.const_mul τ
+      simpa [div_eq_mul_inv, one_div, inv_pow] using h3
+    have h4 : Filter.Tendsto (fun n : ℕ => -Δ * τ + τ / 2 ^ n) Filter.atTop
+        (nhds (-Δ * τ)) := by
+      simpa using tendsto_const_nhds.add h1
+    exact ((Real.continuous_exp.tendsto _).comp h4).mul_const _
+  exact le_of_tendsto_of_tendsto' htend_inner.norm htend_bound
+    (fun n => norm_inner_stepApprox_laplaceKernelC_le E hτ hv n)
+
+#check @norm_spectralLaplaceC_le_of_gapped
+
 /-- Two `OrthogonalProjection`s with the same underlying continuous linear
 map are equal — the proof fields are propositional. Companion to
 `OrthogonalProjection.ext_of_diag_inner` (SpectralTheorem.lean, not in this
@@ -924,18 +1215,39 @@ theorem exists_gapped_vector_schwingerTwoPoint_decay
 
 -- Sorry regression guards for the s711 spectral-Laplace brick (hand-placed;
 -- the auto-generated block below covers only .sorry-db entries).
--- NOTE: `assert_no_sorry` checks for `sorryAx` only. The limit theorems carry
--- the documented Mathlib-debt axiom `weighted_stepFun_L2_convergence`
--- (inherited from `integralBounded` on measurable integrands — see the
--- `spectralLaplace` docstring); the per-level estimate and both Bessel
--- lemmas are axiom-clean (standard propext/Classical.choice/Quot.sound only),
--- verified via #print axioms at landing time.
+-- NOTE: `assert_no_sorry` checks for `sorryAx` only. The `laplaceKernel` limit
+-- theorems carry `weighted_stepFun_L2_convergence`, inherited from
+-- `integralBounded` on measurable integrands.
+--
+-- CORRECTION (s820): this comment called that a "documented Mathlib-debt
+-- axiom". It is not — sessions 800-801 REFUTED it
+-- (`weighted_stepFun_L2_convergence_general_yields_false` derives `False`), so
+-- every theorem below carrying it is warrant-empty rather than merely
+-- unproved. The sentence was true when written and went false underneath it;
+-- nothing in the build checks a comment. The s820 clamped-kernel twins
+-- (`*_laplaceKernelC*`, `spectralLaplaceC`) are the axiom-free replacements
+-- and are pinned by `assert_pure_kernel` below, which — unlike this comment —
+-- fails the build if it ever stops being true.
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_le_of_orthogonal_of_inner_eq
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_disjoint_le
 assert_no_sorry ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernel_le
 assert_no_sorry ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
 assert_no_sorry schwingerTwoPoint_decay
 assert_no_sorry exists_gapped_vector_schwingerTwoPoint_decay
+
+-- s820 clamped-kernel chain: sorry-free AND axiom-free. `assert_pure_kernel`
+-- rules out every axiom at once, so these fail the build the moment anything
+-- reintroduces `weighted_stepFun_L2_convergence` (or any other project axiom)
+-- into the Wightman→Euclidean decay road.
+assert_no_sorry ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernelC_le
+assert_no_sorry ProjectionValuedMeasure.norm_spectralLaplaceC_le_of_gapped
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_continuous
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_bdd
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_eq_laplaceKernel_of_nonneg
+assert_pure_kernel ProjectionValuedMeasure.spectralLaplaceC
+assert_pure_kernel ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernelC_le
+assert_pure_kernel ProjectionValuedMeasure.norm_spectralLaplaceC_le_of_gapped
 
 end SpectralLaplaceBrick
 
