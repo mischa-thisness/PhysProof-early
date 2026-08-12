@@ -70,6 +70,7 @@ breaks: total energy stands in for the squared ℓ² norm, and settling down com
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Closure
 import Mathlib.Topology.Sequences
+import Mathlib.Analysis.PSeries
 
 open scoped ENNReal
 
@@ -222,6 +223,85 @@ theorem closure_diagOp_le_diagOpMax (lam : ℕ → ℝ) :
     (diagOpMax lam).IsExtensionOf (closure (diagOp lam)) :=
   closure_isMinimal (diagOpMax_isClosed lam) (diagOpMax_isExtension lam)
 
+/-! ### The maximal domain is proper for an unbounded symbol (session 807)
+
+`diagOpMax lam` is self-adjoint for *every* `lam` (`diagOpMax_isSelfAdjoint`).
+What was missing, and is supplied here, is a `lam` for which its domain is a
+proper subspace — i.e. a concrete self-adjoint unbounded operator that does not
+act on all of `ℓ²`.
+
+Take `lam k = k` and the vector `w k = 1/(k+1)`. Then `w ∈ ℓ²` because
+`∑ 1/(k+1)² < ∞`, while `k · w k = k/(k+1) → 1`, so the image sequence does not
+even tend to zero and cannot be square-summable. -/
+
+/-- The witness vector `w k = 1/(k+1)`. -/
+noncomputable def domWitness : ℕ → ℂ := fun k => (((k + 1 : ℕ) : ℂ))⁻¹
+
+lemma norm_domWitness (k : ℕ) : ‖domWitness k‖ = (((k : ℝ) + 1))⁻¹ := by
+  unfold domWitness
+  rw [norm_inv, Complex.norm_natCast]
+  push_cast; ring_nf
+
+/-- `w` is square-summable, so it is a genuine element of `ℓ²`. -/
+lemma domWitness_memℓp : Memℓp domWitness 2 := by
+  rw [Memℓp]
+  norm_num
+  simp only [norm_domWitness]
+  have h : Summable (fun n : ℕ => (1:ℝ) / (n:ℝ) ^ 2) :=
+    Real.summable_one_div_nat_pow.mpr one_lt_two
+  have hs := (summable_nat_add_iff 1).mpr h
+  refine hs.congr (fun k => ?_)
+  push_cast
+  field_simp
+
+lemma norm_natMul_domWitness (k : ℕ) :
+    ‖((k : ℝ) : ℂ) * domWitness k‖ = (k : ℝ) / ((k : ℝ) + 1) := by
+  unfold domWitness
+  rw [norm_mul, norm_inv, Complex.norm_natCast, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (Nat.cast_nonneg k)]
+  push_cast
+  field_simp
+
+/-- …but `k · w k = k/(k+1)` tends to `1`, so the image is not square-summable. -/
+lemma natMul_domWitness_not_memℓp :
+    ¬ Memℓp (fun k : ℕ => ((k : ℝ) : ℂ) * domWitness k) 2 := by
+  rw [Memℓp]
+  norm_num
+  intro hsum
+  have hz : Filter.Tendsto
+      (fun k : ℕ => ‖((k : ℝ) : ℂ) * domWitness k‖ ^ 2) Filter.atTop (nhds 0) := by
+    simpa using hsum.tendsto_atTop_zero
+  have hone : Filter.Tendsto
+      (fun k : ℕ => ‖((k : ℝ) : ℂ) * domWitness k‖ ^ 2) Filter.atTop (nhds 1) := by
+    simp only [norm_natMul_domWitness]
+    have h1 := tendsto_natCast_div_add_atTop (1 : ℝ)
+    simpa using h1.pow 2
+  have := tendsto_nhds_unique hz hone
+  norm_num at this
+
+/-- **The maximal multiplication operator by `lam k = k` has a PROPER domain.**
+
+    Together with `diagOpMax_isSelfAdjoint` this exhibits a concrete
+    self-adjoint unbounded operator that does not act on all of `ℓ²` — the
+    ingredient a refutation of
+    `constructSpectralPVM_domain_scalarMeasure_axiom` needs, since that axiom
+    (whose right-hand side collapses to `Set.univ`, see `SpectralTheorem.lean`
+    § `SecondMomentCollapse`) asserts every self-adjoint operator has domain
+    everything. -/
+theorem maxDomain_natCast_ne_top : maxDomain (fun k : ℕ => (k : ℝ)) ≠ ⊤ := by
+  intro h
+  have hmem : (⟨domWitness, domWitness_memℓp⟩ : DiagH)
+      ∈ maxDomain (fun k : ℕ => (k : ℝ)) := by
+    rw [h]; trivial
+  rw [mem_maxDomain] at hmem
+  exact natMul_domWitness_not_memℓp hmem
+
+/-- The same fact stated on the operator: `diagOpMax` at `lam k = k` is a
+    self-adjoint operator whose domain is a *proper* subspace of `ℓ²`. -/
+theorem diagOpMax_natCast_domain_ne_top :
+    (diagOpMax (fun k : ℕ => (k : ℝ))).domain ≠ ⊤ :=
+  maxDomain_natCast_ne_top
+
 end UnboundedOperator
 
 end PhysProof
@@ -238,5 +318,9 @@ assert_no_sorry UnboundedOperator.diagOpMax_isSymmetric
 assert_no_sorry UnboundedOperator.diagOpMax_isExtension
 assert_no_sorry UnboundedOperator.diagOpMax_isClosed
 assert_no_sorry UnboundedOperator.closure_diagOp_le_diagOpMax
+assert_no_sorry UnboundedOperator.domWitness_memℓp
+assert_no_sorry UnboundedOperator.natMul_domWitness_not_memℓp
+assert_no_sorry UnboundedOperator.maxDomain_natCast_ne_top
+assert_no_sorry UnboundedOperator.diagOpMax_natCast_domain_ne_top
 end PhysProof
 -- ============================================================

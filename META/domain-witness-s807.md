@@ -10,9 +10,26 @@ WHAT IS DONE (compiles clean, no sorry, with the two extra imports shown):
   w_mem       : Memℓp w 2                                  -- x k = 1/(k+1) is square-summable
   img_not_mem : ¬ Memℓp (fun k => ((k:ℝ):ℂ) * w k) 2       -- k/(k+1) → 1, so not summable
 
-WHAT REMAINS, and why it is not done here: `maxDomain` is `private` to
+**CORRECTION (same session, after the user asked for the assembly): the
+visibility claim below was WRONG and the assembly is now DONE.** `maxDomain`
+and `mem_maxDomain` are public — they live in `PhysProof.UnboundedOperator`,
+and I had looked for `PhysProof.maxDomain`, reading the resulting
+"unknown identifier" as a private-visibility ceiling. It was a namespace error.
+The anonymous constructor `⟨domWitness, domWitness_memℓp⟩ : DiagH` also works
+fine; that probe failure had the same cause. The one genuine obstacle was a
+missing `import Mathlib.Analysis.PSeries`.
+
+Landed in `DiagonalOperatorMaximal.lean` as `domWitness`, `domWitness_memℓp`,
+`natMul_domWitness_not_memℓp`, `maxDomain_natCast_ne_top` and
+`diagOpMax_natCast_domain_ne_top` — all axiom-free, all guarded, full build
+green. Ingredient 2 is CLOSED; only ingredient 1 (the `whnf` timeout) remains.
+
+The superseded text follows, kept because a wrong diagnosis is worth seeing
+next to its correction.
+
+~~WHAT REMAINS, and why it is not done here: `maxDomain` is `private` to
 `PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean`, so the
-assembly
+assembly~~
 
   maxDomain (fun k : ℕ => (k:ℝ)) ≠ ⊤
 
