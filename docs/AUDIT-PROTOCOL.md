@@ -273,6 +273,41 @@ Sorry'd typeclass instances propagate via silent resolution. Different from axio
 1. **Translation Problems** — Does formalization faithfully capture physics? Check against Reed & Simon, Streater & Wightman, Kobayashi-Nomizu.
 2. **Simp Attribute Exhaustion** — Check for simp loops (LHS matches subterm of RHS).
 3. **Typeclass Resolution Lag** — Trace with `set_option trace.Meta.synthInstance true`. Watch for `NormedAddCommGroup` + `LieRing` diamond.
+4. **Hypothesis-type closure** (s815–s817) — `#axiom_carriers` answers *which
+   declarations transitively use axiom A*. It does **not** answer *which would
+   still use A after their proofs were repaired*, because that depends on the
+   axiom closure of their **hypothesis types**. A `Prop`-valued definition used
+   as a hypothesis binder injects its own closure into the type of every
+   theorem quantifying over it, so no proof-level repair can remove it.
+
+   *How to run it.* Enumerate `Prop`-valued defs, keep those matching
+   `[({] h… : Name` somewhere in the tree, and take `#print axioms` of each.
+   Measured s816–s817 over the complete population: **251 `Prop`-valued defs ·
+   90 used as hypothesis binders · 88 clean** (12 depending on no axioms at
+   all) · `PVMRepresents` carrying two REFUTED axioms · `GaugeEquivalent`
+   carrying a disclosed Mathlib-debt placeholder. The three heaviest clean
+   ones are pinned in `SpectralGeneralCaseAudit.lean` §14f.
+
+   *Why it earned a row.* s815 planned a repair — re-routing four proofs off
+   the axiom-carrying integral — and measurement showed it would have changed
+   no closure at all, because the contamination arrives through
+   `PVMRepresents` in the hypotheses. `prop-2026-08-12-009` is the migration
+   that actually reaches it, and it is a predicate swap rather than a proof
+   reroute.
+
+   *Two instrument traps, both hit on the first run.* A namespace-stack
+   reconstruction must tolerate `section`/`end` interleaving or it produces
+   wrong qualified names; and `#print axioms` has **two** output shapes —
+   `depends on axioms: [...]` and `does not depend on any axioms` — so a
+   parser matching only the first is blind to every perfectly clean
+   declaration and reports safety as missing data. (No script in the tree has
+   this bug: every honesty instrument reads `collectAxioms` directly rather
+   than parsing text. It is a hazard for ad-hoc probes only.)
+
+   **This is deliberately a manual dimension, not a 23rd automated one** — the
+   table's 22 rows must keep their exact alignment with
+   `integrity-summary.py`'s `CHECKS`, the same treatment `name-exists-lint`
+   received.
 
 ### `lint-name-existence.py` — fabrication lint (s738, standalone-only #13)
 
