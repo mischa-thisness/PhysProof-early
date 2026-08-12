@@ -11,7 +11,24 @@ if [ -f "$PROJECT_DIR/.env" ]; then
   source "$PROJECT_DIR/.env"
 fi
 
-SYNC_KEY="${PHYSPROOF_SYNC_KEY:-$(op read 'op://Dev/PhysProof Dashboard/SYNC_KEY' 2>/dev/null || echo '')}"
+# SYNC_KEY resolution, in order: env / .env, then the unattended credentials
+# file, then 1Password. The credentials-file layer (s820) matters because this
+# script also runs inside agent worktrees, which carry no .env — it is
+# gitignored — and from detached loops with no desktop session.
+#
+# The `op read` is timeout-bounded for the same reason every `op` call in
+# deploy-dashboard.sh is: on a locked vault, with nobody present to answer the
+# unlock prompt, it blocks INDEFINITELY rather than failing. This call used to
+# be unbounded and was only ever harmless because `.env` short-circuited the
+# expansion before `op` could run.
+CRED_FILE="${PHYSPROOF_CRED_FILE:-$HOME/.config/physproof/deploy.env}"
+SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
+if [ -z "$SYNC_KEY" ] && [ -f "$CRED_FILE" ]; then
+  SYNC_KEY=$(grep -m1 -E '^PHYSPROOF_SYNC_KEY=' "$CRED_FILE" 2>/dev/null | cut -d= -f2- || true)
+fi
+if [ -z "$SYNC_KEY" ] && command -v op >/dev/null 2>&1; then
+  SYNC_KEY=$(timeout -s KILL 20 op read 'op://Dev/PhysProof Dashboard/SYNC_KEY' 2>/dev/null || echo '')
+fi
 DASHBOARD_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}"
 
 if [ ! -d "$DIAGRAM_DIR" ]; then
