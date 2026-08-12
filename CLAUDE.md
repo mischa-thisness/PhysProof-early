@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T01:21:34-06:00 -->
+<!-- Last updated: 2026-08-12T01:32:57-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,10 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       815 sessions
+       816 sessions
 
 ### Next Priority
-1. **`prop-2026-08-12-009`** — the predicate swap. Level 3, waiting.
-2. **`prop-2026-08-12-008`** — wire `detect-docstring-kind-mismatch.py`.
-3. **`prop-2026-08-12-007`** — delete the two zero-consumer carriers.
-4. **For Mischa:** queue of 16.
+1. **Close the 14-name residue** — reconstruct namespaces in the probe.
+2. **`prop-2026-08-12-009`, `-008`, `-007`** — all waiting on Mischa.
+3. **`docs/AUDIT-PROTOCOL.md`** — hypothesis-type closure is a new audit
+   dimension and is undocumented.
