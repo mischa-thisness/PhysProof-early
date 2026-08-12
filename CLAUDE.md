@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T09:15:21-06:00 -->
+<!-- Last updated: 2026-08-12T09:28:07-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,16 +310,17 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       824 sessions
+       825 sessions
 
 ### Next Priority
-1. **Assemble operator agreement and retire the old chain.** With this theorem,
-   `spectralLaplace = spectralLaplaceC` on any Wightman theory's measure should
-   follow, and `spectralLaplace` / `schwingerTwoPoint` / their decay theorems can
-   go. That removes the last carrier of `weighted_stepFun_L2_convergence` from
-   the OS road.
-2. **`prop-2026-08-12-012`** — the refuted-vs-debt prose detector (s822 measured
-   its ground truth).
-3. **Ask the s797-shaped question of other migrations:** what became *sayable*?
-   Today's pattern says the answer is filed nowhere.
+============================================================
+  Top 5 proof targets
+  Total: 7 open | 684 done | 0 stuck
+============================================================
+
+ → 1. theorem Wightman_massGap_implies_OS_massGap
+      PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2054
+      Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 24
+      Strategy: Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS cons...
+      Ref: [OS (1975)](https://link.springer.com/article/10.1007/BF01645738)
 - …(truncated — see latest journal)

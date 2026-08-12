@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T07:28:26.762097",
+  "generated": "2026-08-12T09:27:10.905072",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4187,15 +4187,15 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::sum_norm_sq_proj_le_of_disjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 796,
+      "line": 803,
       "name": "sum_norm_sq_proj_le_of_disjoint",
       "kind": "theorem",
-      "signature": "private theorem sum_norm_sq_proj_le_of_disjoint (E : BorelPVM H) {\u03b9 : Type*} (S : Finset \u03b9) (g : \u03b9 \u2192 Set \u211d) (hg : \u2200 i, MeasurableSet (g i)) (hdisj : \u2200 i \u2208 S, \u2200 j \u2208 S, i \u2260 j \u2192 Disjoint (g i) (g j)) (x : H) : Finset.sum S (fun i => \u2016(E.proj (g i) (hg i)).toClm x\u2016 * \u2016(E.proj (g i) (hg i)).toClm x\u2016) \u2264 \u2016x\u2016 * \u2016x\u2016",
-      "hash": "e8012f617d09cb84"
+      "signature": "theorem sum_norm_sq_proj_le_of_disjoint (E : BorelPVM H) {\u03b9 : Type*} (S : Finset \u03b9) (g : \u03b9 \u2192 Set \u211d) (hg : \u2200 i, MeasurableSet (g i)) (hdisj : \u2200 i \u2208 S, \u2200 j \u2208 S, i \u2260 j \u2192 Disjoint (g i) (g j)) (x : H) : Finset.sum S (fun i => \u2016(E.proj (g i) (hg i)).toClm x\u2016 * \u2016(E.proj (g i) (hg i)).toClm x\u2016) \u2264 \u2016x\u2016 * \u2016x\u2016",
+      "hash": "a04d8eaf6f32f525"
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::norm_sum_smul_proj_le": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 841,
+      "line": 848,
       "name": "norm_sum_smul_proj_le",
       "kind": "theorem",
       "signature": "private theorem norm_sum_smul_proj_le (E : BorelPVM H) {\u03b9 : Type*} (S : Finset \u03b9) (c : \u03b9 \u2192 \u2102) (g : \u03b9 \u2192 Set \u211d) (hg : \u2200 i, MeasurableSet (g i)) (hdisj : \u2200 i \u2208 S, \u2200 j \u2208 S, i \u2260 j \u2192 Disjoint (g i) (g j)) {B : \u211d} (hB : 0 \u2264 B) (hc : \u2200 i \u2208 S, \u2016c i\u2016 \u2264 B) (x : H) : \u2016Finset.sum S (fun i => c i \u2022 (E.proj (g i) (hg i)).toClm x)\u2016 \u2264 B * \u2016x\u2016",
@@ -4203,7 +4203,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::proj_apply_proj_eq_zero_of_inter_empty": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 898,
+      "line": 905,
       "name": "proj_apply_proj_eq_zero_of_inter_empty",
       "kind": "theorem",
       "signature": "private theorem proj_apply_proj_eq_zero_of_inter_empty (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (h : S \u2229 T = \u2205) (x : H) : (E.proj S hS).toClm ((E.proj T hT).toClm x) = 0",
@@ -4211,7 +4211,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::stepApprox_window_apply_eq": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 916,
+      "line": 923,
       "name": "stepApprox_window_apply_eq",
       "kind": "theorem",
       "signature": "private theorem stepApprox_window_apply_eq (E : BorelPVM H) (f : \u211d \u2192 \u2102) {n m : \u2115} (hnm : n \u2264 m) (x : H) : (stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n) measurableSet_Ico).toClm x) = Finset.sum (Finset.range (2 * n * 2^n) \u00d7\u02e2 Finset.range (2^(m-n))) (fun p => f ((((-(n : \u2124) * (2 : \u2124)^n + (p.1 : \u2124)) * (2 : \u2124)^(m-n) + (p.2 : \u2124) : \u2124) : \u211d) / (2 : \u211d)^m) \u2022 (E.proj (Ico ((((-(n : \u2124) * (2 : \u2124)^n + (p.1 : \u2124)) * (2 : \u2124)^(m-n) + (p.2 : \u2124) : \u2124) : \u211d) / (2 : \u211d)^m) (((((-(n : \u2124) * (2 : \u2124)^n + (p.1 : \u2124)) * (2 : ",
@@ -4219,7 +4219,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::norm_stepApprox_window_diff_le": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1096,
+      "line": 1103,
       "name": "norm_stepApprox_window_diff_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_window_diff_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {n m : \u2115} (hnm : n \u2264 m) (x : H) {\u03b5 : \u211d} (hosc : \u2200 s t : \u211d, |s - t| \u2264 1 / 2^n \u2192 \u2016f s - f t\u2016 \u2264 \u03b5) : \u2016(stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n) measurableSet_Ico).toClm x) - (stepApprox E f n) ((E.proj (Ico (-(n : \u211d)) n) measurableSet_Ico).toClm x)\u2016 \u2264 \u03b5 * \u2016x\u2016",
@@ -4227,7 +4227,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::cauchySeq_stepApprox": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1207,
+      "line": 1214,
       "name": "cauchySeq_stepApprox",
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
@@ -4235,7 +4235,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::exists_stepApprox_limit": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1284,
+      "line": 1291,
       "name": "exists_stepApprox_limit",
       "kind": "theorem",
       "signature": "private theorem exists_stepApprox_limit (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : \u2203 y : H, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds y)",
@@ -4243,7 +4243,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::integralBoundedB": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1300,
+      "line": 1307,
       "name": "integralBoundedB",
       "kind": "def",
       "signature": "noncomputable def integralBoundedB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) : H \u2192L[\u2102] H",
@@ -4251,7 +4251,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::integralBoundedB_tendsto": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1330,
+      "line": 1337,
       "name": "integralBoundedB_tendsto",
       "kind": "theorem",
       "signature": "theorem integralBoundedB_tendsto (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds (integralBoundedB E f C hC hf huc x))",
@@ -4259,7 +4259,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::norm_integralBoundedB_le": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1340,
+      "line": 1347,
       "name": "norm_integralBoundedB_le",
       "kind": "theorem",
       "signature": "theorem norm_integralBoundedB_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : \u2016integralBoundedB E f C hC hf huc x\u2016 \u2264 C * \u2016x\u2016",
@@ -4267,7 +4267,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::pvmSumB": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1366,
+      "line": 1373,
       "name": "pvmSumB",
       "kind": "def",
       "signature": "noncomputable def pvmSumB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : \u2102",
@@ -4275,7 +4275,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::inner_stepApprox_eq_pvmSumB": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1379,
+      "line": 1386,
       "name": "inner_stepApprox_eq_pvmSumB",
       "kind": "theorem",
       "signature": "theorem inner_stepApprox_eq_pvmSumB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ x ((stepApprox E f n) y) = pvmSumB E f n x y",
@@ -4283,7 +4283,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::inner_integralBoundedB_eq_lim": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1394,
+      "line": 1401,
       "name": "inner_integralBoundedB_eq_lim",
       "kind": "theorem",
       "signature": "theorem inner_integralBoundedB_eq_lim (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x y : H) : Filter.Tendsto (fun n => pvmSumB E f n x y) Filter.atTop (nhds (@inner \u2102 H _ x (integralBoundedB E f C hC hf huc y)))",
@@ -4291,7 +4291,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::offDiagComplexMeasureB_proj_right": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1411,
+      "line": 1418,
       "name": "offDiagComplexMeasureB_proj_right",
       "kind": "theorem",
       "signature": "theorem offDiagComplexMeasureB_proj_right (E : BorelPVM H) (x y : H) {S U : Set \u211d} (hS : MeasurableSet S) (hU : MeasurableSet U) : offDiagComplexMeasureB E x ((E.proj S hS).toClm y) U = offDiagComplexMeasureB E x y (U \u2229 S)",
@@ -4299,7 +4299,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::scalarPVMMeasureB_proj": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1426,
+      "line": 1433,
       "name": "scalarPVMMeasureB_proj",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_proj (E : BorelPVM H) (w : H) {S : Set \u211d} (hS : MeasurableSet S) : scalarPVMMeasureB E ((E.proj S hS).toClm w) = (scalarPVMMeasureB E w).restrict S",
@@ -4307,7 +4307,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::dyadic_cell_subset_Icc": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1451,
+      "line": 1458,
       "name": "dyadic_cell_subset_Icc",
       "kind": "theorem",
       "signature": "theorem dyadic_cell_subset_Icc (n : \u2115) {k : \u2115} (hk : k < 2 * n * 2^n) : Ico (((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d)^n) ((((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) + 1) / (2 : \u211d)^n) \u2286 Set.Icc (-(n : \u211d)) n",
@@ -4315,7 +4315,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::dyadic_biUnion_eq_Ico": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1485,
+      "line": 1492,
       "name": "dyadic_biUnion_eq_Ico",
       "kind": "theorem",
       "signature": "theorem dyadic_biUnion_eq_Ico (n : \u2115) : (\u22c3 k \u2208 Finset.range (2 * n * 2^n), Ico (((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d)^n) ((((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) + 1) / (2 : \u211d)^n)) = Ico (-(n : \u211d)) n",
@@ -4323,7 +4323,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::proj_window_apply_eq_sum": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1512,
+      "line": 1519,
       "name": "proj_window_apply_eq_sum",
       "kind": "theorem",
       "signature": "theorem proj_window_apply_eq_sum (E : BorelPVM H) (n : \u2115) (v : H) : (E.proj (Ico (-(n : \u211d)) n) measurableSet_Ico).toClm v = Finset.sum (Finset.range (2 * n * 2^n)) (fun k => (E.proj (Ico (((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d)^n) ((((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) + 1) / (2 : \u211d)^n)) measurableSet_Ico).toClm v)",
@@ -4331,7 +4331,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::stepApprox_apply_dyadic": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1573,
+      "line": 1580,
       "name": "stepApprox_apply_dyadic",
       "kind": "theorem",
       "signature": "theorem stepApprox_apply_dyadic (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (stepApprox E f n) x = Finset.sum (Finset.range (2 * n * 2^n)) (fun k => f (((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d)^n) \u2022 (E.proj (Ico (((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d)^n) ((((-(n : \u2124) * (2 : \u2124)^n + (k : \u2124) : \u2124) : \u211d) + 1) / (2 : \u211d)^n)) measurableSet_Ico).toClm x)",
@@ -4339,7 +4339,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::stepApprox_one_apply": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1586,
+      "line": 1593,
       "name": "stepApprox_one_apply",
       "kind": "theorem",
       "signature": "theorem stepApprox_one_apply (E : BorelPVM H) (n : \u2115) (v : H) : (stepApprox E (fun _ => (1 : \u2102)) n) v = (E.proj (Ico (-(n : \u211d)) n) measurableSet_Ico).toClm v",
@@ -4347,7 +4347,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::stepApprox_mul_apply": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1597,
+      "line": 1604,
       "name": "stepApprox_mul_apply",
       "kind": "theorem",
       "signature": "theorem stepApprox_mul_apply (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) (v : H) : (stepApprox E f n) ((stepApprox E g n) v) = (stepApprox E (fun t => f t * g t) n) v",
@@ -4355,7 +4355,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::scalarPVMMeasureB_smul_proj_add_proj_compl": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1625,
+      "line": 1632,
       "name": "scalarPVMMeasureB_smul_proj_add_proj_compl",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_smul_proj_add_proj_compl (E : BorelPVM H) (\u03b2 : \u2102) (w : H) {S : Set \u211d} (hS : MeasurableSet S) : scalarPVMMeasureB E (\u03b2 \u2022 (E.proj S hS).toClm w + (E.proj S\u1d9c hS.compl).toClm w) = ENNReal.ofReal (\u2016\u03b2\u2016 * \u2016\u03b2\u2016) \u2022 (scalarPVMMeasureB E w).restrict S + (scalarPVMMeasureB E w).restrict S\u1d9c",
@@ -4363,7 +4363,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::offDiagIntegralB_id_proj_self": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1676,
+      "line": 1683,
       "name": "offDiagIntegralB_id_proj_self",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_id_proj_self (E : BorelPVM H) (w : H) {S : Set \u211d} (hS : MeasurableSet S) (hint : Integrable (fun t : \u211d => t) (scalarPVMMeasureB E w)) : offDiagIntegralB E (fun t => (t : \u2102)) w ((E.proj S hS).toClm w) = ((\u222b t in S, t \u2202(scalarPVMMeasureB E w) : \u211d) : \u2102)",
@@ -4371,7 +4371,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::offDiagComplexMeasureB_self": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1756,
+      "line": 1763,
       "name": "offDiagComplexMeasureB_self",
       "kind": "theorem",
       "signature": "theorem offDiagComplexMeasureB_self (E : BorelPVM H) (x : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagComplexMeasureB E x x S = ((scalarPVMMeasureB E x S).toReal : \u2102)",
@@ -4379,7 +4379,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::ext": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1774,
+      "line": 1781,
       "name": "ext",
       "kind": "theorem",
       "signature": "theorem ext {E\u2081 E\u2082 : BorelPVM H} (h : \u2200 (S : Set \u211d) (hS : MeasurableSet S), E\u2081.proj S hS = E\u2082.proj S hS) : E\u2081 = E\u2082",
@@ -4387,7 +4387,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::integral_indicator_const_complex": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1788,
+      "line": 1795,
       "name": "integral_indicator_const_complex",
       "kind": "theorem",
       "signature": "private theorem integral_indicator_const_complex (\u03bc : MeasureTheory.Measure \u211d) (c : \u2102) {S : Set \u211d} (hS : MeasurableSet S) : \u222b t, S.indicator (fun _ => c) t \u2202\u03bc = ((\u03bc S).toReal : \u2102) * c",
@@ -4395,7 +4395,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::tendsto_pvmSumB_self_integral_of_continuous": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1807,
+      "line": 1814,
       "name": "tendsto_pvmSumB_self_integral_of_continuous",
       "kind": "theorem",
       "signature": "theorem tendsto_pvmSumB_self_integral_of_continuous (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => pvmSumB E f n x x) Filter.atTop (nhds (\u222b t, f t \u2202(scalarPVMMeasureB E x)))",
@@ -4403,7 +4403,7 @@
     },
     "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean::tendsto_pvmSumB_self_integral": {
       "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
-      "line": 1953,
+      "line": 1960,
       "name": "tendsto_pvmSumB_self_integral",
       "kind": "theorem",
       "signature": "theorem tendsto_pvmSumB_self_integral (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : Filter.Tendsto (fun n => pvmSumB E f n x x) Filter.atTop (nhds (\u222b t, f t \u2202(scalarPVMMeasureB E x)))",
@@ -45067,7 +45067,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::SchwartzSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 292,
+      "line": 293,
       "name": "SchwartzSpace4",
       "kind": "abbrev",
       "signature": "abbrev SchwartzSpace4 : Type := SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u211d /-! ### Forward light cone and Poincare action on test functions -/ /",
@@ -45075,7 +45075,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::forwardLightCone": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 312,
+      "line": 313,
       "name": "forwardLightCone",
       "kind": "def",
       "signature": "def forwardLightCone : Set (Fin 4 \u2192 \u211d) := { p | 0 \u2264 p 0 \u2227 lorentzInner p p \u2264 0 }",
@@ -45083,7 +45083,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::poincareActTestFn": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 332,
+      "line": 333,
       "name": "poincareActTestFn",
       "kind": "def",
       "signature": "noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) : SchwartzSpace4",
@@ -45091,7 +45091,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 460,
+      "line": 461,
       "name": "WightmanTheory",
       "kind": "structure",
       "signature": "structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq FieldIndex] (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
@@ -45099,7 +45099,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.hasMassGap": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 769,
+      "line": 770,
       "name": "WightmanTheory.hasMassGap",
       "kind": "def",
       "signature": "def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (Delta : \u211d) : Prop",
@@ -45107,7 +45107,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.isNontrivial": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 792,
+      "line": 793,
       "name": "WightmanTheory.isNontrivial",
       "kind": "def",
       "signature": "def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
@@ -45115,7 +45115,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::schwingerDysonCondition": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 846,
+      "line": 847,
       "name": "schwingerDysonCondition",
       "kind": "def",
       "signature": "def schwingerDysonCondition {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
@@ -45123,7 +45123,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.hasClassicalLimit": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 897,
+      "line": 898,
       "name": "WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "signature": "def WightmanTheory.hasClassicalLimit {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
@@ -45131,7 +45131,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.applyFieldOps": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 922,
+      "line": 923,
       "name": "WightmanTheory.applyFieldOps",
       "kind": "def",
       "signature": "def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : qft.commonDomain \u2192 qft.commonDomain | \u03c8 => ops.foldr (fun \u27e8\u03b1, f\u27e9 acc => qft.fieldMap \u03b1 f acc) \u03c8 /",
@@ -45139,7 +45139,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::smearedWightmanFunction": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 940,
+      "line": 941,
       "name": "smearedWightmanFunction",
       "kind": "def",
       "signature": "noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : \u2102",
@@ -45147,7 +45147,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::smearedWightmanFunction_nil": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 962,
+      "line": 963,
       "name": "smearedWightmanFunction_nil",
       "kind": "theorem",
       "signature": "theorem smearedWightmanFunction_nil {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : smearedWightmanFunction qft [] = 1",
@@ -45155,7 +45155,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.applyFieldOps_nil": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 973,
+      "line": 974,
       "name": "WightmanTheory.applyFieldOps_nil",
       "kind": "theorem",
       "signature": "theorem WightmanTheory.applyFieldOps_nil {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u03c8 : qft.commonDomain) : qft.applyFieldOps [] \u03c8 = \u03c8",
@@ -45163,7 +45163,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.applyFieldOps_cons": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 982,
+      "line": 983,
       "name": "WightmanTheory.applyFieldOps_cons",
       "kind": "theorem",
       "signature": "theorem WightmanTheory.applyFieldOps_cons {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u03b1 : FI) (f : SchwartzSpace4) (ops : List (FI \u00d7 SchwartzSpace4)) (\u03c8 : qft.commonDomain) : qft.applyFieldOps ((\u03b1, f) :: ops) \u03c8 = qft.fieldMap \u03b1 f (qft.applyFieldOps ops \u03c8)",
@@ -45171,7 +45171,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.isNonGaussian": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1027,
+      "line": 1028,
       "name": "WightmanTheory.isNonGaussian",
       "kind": "def",
       "signature": "noncomputable def WightmanTheory.isNonGaussian {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
@@ -45179,7 +45179,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::applyFieldOps_vacuum_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1056,
+      "line": 1057,
       "name": "applyFieldOps_vacuum_zero",
       "kind": "theorem",
       "signature": "private theorem applyFieldOps_vacuum_zero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : (qft.applyFieldOps ops \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0",
@@ -45187,7 +45187,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::smearedWightman_vanishes_of_fields_annihilate": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1095,
+      "line": 1096,
       "name": "smearedWightman_vanishes_of_fields_annihilate",
       "kind": "theorem",
       "signature": "private theorem smearedWightman_vanishes_of_fields_annihilate {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : smearedWightmanFunction qft ops = 0",
@@ -45195,7 +45195,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.isNonGaussian_implies_field_nonzero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1123,
+      "line": 1124,
       "name": "WightmanTheory.isNonGaussian_implies_field_nonzero",
       "kind": "theorem",
       "signature": "theorem WightmanTheory.isNonGaussian_implies_field_nonzero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : \u2203 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) \u2260 0",
@@ -45203,7 +45203,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::fourthHaarMoment_SUN": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1181,
+      "line": 1182,
       "name": "fourthHaarMoment_SUN",
       "kind": "def",
       "signature": "def fourthHaarMoment_SUN (_N : \u2115) : \u211d := 2",
@@ -45211,7 +45211,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::fourthHaarMoment_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1184,
+      "line": 1185,
       "name": "fourthHaarMoment_pos",
       "kind": "theorem",
       "signature": "theorem fourthHaarMoment_pos (N : \u2115) (_hN : 2 \u2264 N) : 0 < fourthHaarMoment_SUN N",
@@ -45219,7 +45219,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::fourthHaarMoment_ne_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1189,
+      "line": 1190,
       "name": "fourthHaarMoment_ne_zero",
       "kind": "theorem",
       "signature": "theorem fourthHaarMoment_ne_zero (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N \u2260 0",
@@ -45227,11 +45227,19 @@
     },
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::haarKurtosis_ne_gaussian": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 1214,
+      "line": 1215,
       "name": "haarKurtosis_ne_gaussian",
       "kind": "theorem",
       "signature": "theorem haarKurtosis_ne_gaussian (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N / (1 : \u211d) ^ 2 \u2260 3",
       "hash": "a0d571278d6157fd"
+    },
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean::WightmanTheory.spectralMeasureH_vanishes_below_zero": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 1257,
+      "name": "WightmanTheory.spectralMeasureH_vanishes_below_zero",
+      "kind": "theorem",
+      "signature": "theorem WightmanTheory.spectralMeasureH_vanishes_below_zero {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [Nontrivial H] (qft : WightmanTheory FieldIndex H) : qft.spectralMeasureH.pvm.proj (Set.Iio (0:\u211d)) measurableSet_Iio = OrthogonalProjection.zero",
+      "hash": "2c8fa4c44352a3d5"
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::PolymerType": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
@@ -46507,7 +46515,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::WickRotation": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 207,
+      "line": 209,
       "name": "WickRotation",
       "kind": "structure",
       "signature": "structure WickRotation {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) where /",
@@ -46515,7 +46523,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::wick_rotation_wightman_to_schwinger": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 258,
+      "line": 260,
       "name": "wick_rotation_wightman_to_schwinger",
       "kind": "theorem",
       "signature": "theorem wick_rotation_wightman_to_schwinger {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (hgap : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 wightman.hasMassGap \u0394) : \u2203 (os : OSTheory), \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 os.hasMassGap \u0394",
@@ -46523,7 +46531,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwinger_two_point_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 304,
+      "line": 306,
       "name": "schwinger_two_point_decay",
       "kind": "theorem",
       "signature": "theorem schwinger_two_point_decay (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : os.hasMassGap \u0394) : \u2203 (C : \u211d), 0 < C \u2227 \u2200 (\u03c4 : \u211d), 1 \u2264 \u03c4 \u2192 \u2203 (S\u2082_value : \u211d), |S\u2082_value| \u2264 C * Real.exp (-\u0394 * \u03c4)",
@@ -46531,7 +46539,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::massGap_equivalence": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 388,
+      "line": 390,
       "name": "massGap_equivalence",
       "kind": "theorem",
       "signature": "theorem massGap_equivalence {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) /- Conditional form (session 209): reverse direction takes the reconstructed Wightman theory as a hypothesis tuple. -/ (H' : Type) [hN' : NormedAddCommGroup H'] [hI' : InnerProductSpace \u2102 H'] [hC' : CompleteSpace H'] (qft' : WightmanTheory Unit H') (",
@@ -46539,7 +46547,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernel": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 484,
+      "line": 486,
       "name": "laplaceKernel",
       "kind": "def",
       "signature": "noncomputable def laplaceKernel (\u03c4 : \u211d) : \u211d \u2192 \u2102 := Set.indicator (Set.Ici (0 : \u211d)) (fun lam => (Real.exp (-\u03c4 * lam) : \u2102))",
@@ -46547,7 +46555,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernel_of_nonneg": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 490,
+      "line": 492,
       "name": "laplaceKernel_of_nonneg",
       "kind": "theorem",
       "signature": "theorem laplaceKernel_of_nonneg (\u03c4 : \u211d) {lam : \u211d} (h : 0 \u2264 lam) : laplaceKernel \u03c4 lam = (Real.exp (-\u03c4 * lam) : \u2102)",
@@ -46555,7 +46563,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernel_of_neg": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 495,
+      "line": 497,
       "name": "laplaceKernel_of_neg",
       "kind": "theorem",
       "signature": "theorem laplaceKernel_of_neg (\u03c4 : \u211d) {lam : \u211d} (h : lam < 0) : laplaceKernel \u03c4 lam = 0",
@@ -46563,7 +46571,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernel_bdd": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 511,
+      "line": 513,
       "name": "laplaceKernel_bdd",
       "kind": "theorem",
       "signature": "theorem laplaceKernel_bdd (\u03c4 : \u211d) (h\u03c4 : 0 \u2264 \u03c4) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016laplaceKernel \u03c4 t\u2016 \u2264 C",
@@ -46571,7 +46579,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernel_measurable": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 524,
+      "line": 526,
       "name": "laplaceKernel_measurable",
       "kind": "theorem",
       "signature": "theorem laplaceKernel_measurable (\u03c4 : \u211d) : Measurable (laplaceKernel \u03c4) := by unfold laplaceKernel exact Measurable.indicator (Complex.continuous_ofReal.comp (Real.continuous_exp.comp (continuous_const.mul continuous_id))).measurable measurableSet_Ici",
@@ -46579,7 +46587,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplace": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 553,
+      "line": 555,
       "name": "spectralLaplace",
       "kind": "def",
       "signature": "noncomputable def spectralLaplace (E : ProjectionValuedMeasure H) (v : H) (\u03c4 : \u211d) : \u2102 := if h\u03c4 : 0 \u2264 \u03c4 then @inner \u2102 H _ v ((integralBounded E (laplaceKernel \u03c4) (laplaceKernel_bdd \u03c4 h\u03c4) (laplaceKernel_measurable \u03c4)) v) else 0",
@@ -46587,7 +46595,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplace_of_neg": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 563,
+      "line": 565,
       "name": "spectralLaplace_of_neg",
       "kind": "theorem",
       "signature": "theorem spectralLaplace_of_neg (E : ProjectionValuedMeasure H) (v : H) {\u03c4 : \u211d} (h\u03c4 : \u03c4 < 0) : spectralLaplace E v \u03c4 = 0",
@@ -46595,7 +46603,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplace_zero_vector": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 569,
+      "line": 571,
       "name": "spectralLaplace_zero_vector",
       "kind": "theorem",
       "signature": "theorem spectralLaplace_zero_vector (E : ProjectionValuedMeasure H) (\u03c4 : \u211d) : spectralLaplace E 0 \u03c4 = 0",
@@ -46603,7 +46611,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::sum_norm_sq_le_of_orthogonal_of_inner_eq": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 587,
+      "line": 589,
       "name": "sum_norm_sq_le_of_orthogonal_of_inner_eq",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_le_of_orthogonal_of_inner_eq {\u03b9 : Type*} (s : Finset \u03b9) (v : \u03b9 \u2192 H) (x : H) (hortho : \u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 @inner \u2102 H _ (v i) (v j) = 0) (hinner : \u2200 k \u2208 s, @inner \u2102 H _ (v k) (v k) = @inner \u2102 H _ x (v k)) : (Finset.sum s fun k => \u2016v k\u2016 * \u2016v k\u2016) \u2264 \u2016x\u2016 * \u2016x\u2016",
@@ -46611,7 +46619,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::sum_norm_sq_proj_disjoint_le": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 620,
+      "line": 622,
       "name": "sum_norm_sq_proj_disjoint_le",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_disjoint_le (E : ProjectionValuedMeasure H) {\u03b9 : Type*} (s : Finset \u03b9) (A : \u03b9 \u2192 Set \u211d) (hdisj : \u2200 i \u2208 s, \u2200 j \u2208 s, i \u2260 j \u2192 Disjoint (A i) (A j)) (x : H) : (Finset.sum s fun k => \u2016(E.proj (A k)).toClm x\u2016 * \u2016(E.proj (A k)).toClm x\u2016) \u2264 \u2016x\u2016 * \u2016x\u2016",
@@ -46619,7 +46627,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::gapCell": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 647,
+      "line": 649,
       "name": "gapCell",
       "kind": "def",
       "signature": "private def gapCell (\u0394 : \u211d) (n k : \u2115) : Set \u211d := Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : \u211d) ^ n) \u2229 Set.Ici \u0394 /",
@@ -46627,7 +46635,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_inner_stepApprox_laplaceKernel_le": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 688,
+      "line": 690,
       "name": "norm_inner_stepApprox_laplaceKernel_le",
       "kind": "theorem",
       "signature": "theorem norm_inner_stepApprox_laplaceKernel_le (E : ProjectionValuedMeasure H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394)).toClm v = v) (n : \u2115) : \u2016@inner \u2102 H _ v ((stepApprox E (laplaceKernel \u03c4) n) v)\u2016 \u2264 Real.exp (-\u0394 * \u03c4 + \u03c4 / 2 ^ n) * (\u2016v\u2016 * \u2016v\u2016)",
@@ -46635,23 +46643,167 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_spectralLaplace_le_of_gapped": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 781,
+      "line": 783,
       "name": "norm_spectralLaplace_le_of_gapped",
       "kind": "theorem",
       "signature": "theorem norm_spectralLaplace_le_of_gapped (E : ProjectionValuedMeasure H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394)).toClm v = v) : \u2016spectralLaplace E v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
       "hash": "ef4a92a6c4c00f13"
     },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 868,
+      "name": "laplaceKernelC",
+      "kind": "def",
+      "signature": "noncomputable def laplaceKernelC (\u03c4 : \u211d) : \u211d \u2192 \u2102 := fun lam => (Real.exp (-\u03c4 * max lam 0) : \u2102)",
+      "hash": "acc3dc179507456c"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_of_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 874,
+      "name": "laplaceKernelC_of_nonneg",
+      "kind": "theorem",
+      "signature": "theorem laplaceKernelC_of_nonneg (\u03c4 : \u211d) {lam : \u211d} (h : 0 \u2264 lam) : laplaceKernelC \u03c4 lam = (Real.exp (-\u03c4 * lam) : \u2102)",
+      "hash": "83cef4e08ac33d76"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_eq_laplaceKernel_of_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 882,
+      "name": "laplaceKernelC_eq_laplaceKernel_of_nonneg",
+      "kind": "theorem",
+      "signature": "theorem laplaceKernelC_eq_laplaceKernel_of_nonneg (\u03c4 : \u211d) {lam : \u211d} (h : 0 \u2264 lam) : laplaceKernelC \u03c4 lam = laplaceKernel \u03c4 lam",
+      "hash": "ffb6b77e3f9b8fec"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_of_neg": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 889,
+      "name": "laplaceKernelC_of_neg",
+      "kind": "theorem",
+      "signature": "theorem laplaceKernelC_of_neg (\u03c4 : \u211d) {lam : \u211d} (h : lam < 0) : laplaceKernelC \u03c4 lam = 1",
+      "hash": "4d87a340c04f8a0c"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_continuous": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 896,
+      "name": "laplaceKernelC_continuous",
+      "kind": "theorem",
+      "signature": "theorem laplaceKernelC_continuous (\u03c4 : \u211d) : Continuous (laplaceKernelC \u03c4) := by unfold laplaceKernelC exact Complex.continuous_ofReal.comp (Real.continuous_exp.comp (continuous_const.mul (continuous_id.max continuous_const))) /",
+      "hash": "80798c61accfc298"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_bdd": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 904,
+      "name": "laplaceKernelC_bdd",
+      "kind": "theorem",
+      "signature": "theorem laplaceKernelC_bdd (\u03c4 : \u211d) (h\u03c4 : 0 \u2264 \u03c4) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016laplaceKernelC \u03c4 t\u2016 \u2264 C",
+      "hash": "47f158434c455e99"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::exp_neg_lipschitz_on_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 916,
+      "name": "exp_neg_lipschitz_on_nonneg",
+      "kind": "theorem",
+      "signature": "private theorem exp_neg_lipschitz_on_nonneg {a b : \u211d} (ha : 0 \u2264 a) (hb : 0 \u2264 b) : |Real.exp (-a) - Real.exp (-b)| \u2264 |a - b|",
+      "hash": "ed989dfde4bd4d64"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_uniformContinuous": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 956,
+      "name": "laplaceKernelC_uniformContinuous",
+      "kind": "theorem",
+      "signature": "theorem laplaceKernelC_uniformContinuous (\u03c4 : \u211d) (h\u03c4 : 0 \u2264 \u03c4) : UniformContinuous (laplaceKernelC \u03c4)",
+      "hash": "4236744feea84f3b"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplaceC": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1003,
+      "name": "spectralLaplaceC",
+      "kind": "def",
+      "signature": "noncomputable def spectralLaplaceC (E : ProjectionValuedMeasure H) (v : H) (\u03c4 : \u211d) : \u2102 := if h\u03c4 : 0 \u2264 \u03c4 then @inner \u2102 H _ v ((integralBoundedContinuous E (laplaceKernelC \u03c4) (laplaceKernelC_bdd \u03c4 h\u03c4) (laplaceKernelC_continuous \u03c4)) v) else 0",
+      "hash": "2458cb42d5cd0a04"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplaceC_of_neg": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1013,
+      "name": "spectralLaplaceC_of_neg",
+      "kind": "theorem",
+      "signature": "theorem spectralLaplaceC_of_neg (E : ProjectionValuedMeasure H) (v : H) {\u03c4 : \u211d} (h\u03c4 : \u03c4 < 0) : spectralLaplaceC E v \u03c4 = 0",
+      "hash": "c2af515bfc54e208"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_le_on_gapCell": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1027,
+      "name": "laplaceKernelC_le_on_gapCell",
+      "kind": "theorem",
+      "signature": "private theorem laplaceKernelC_le_on_gapCell {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (n k : \u2115) (hne : (gapCell \u0394 n k).Nonempty) : \u2016laplaceKernelC \u03c4 (dyadicVal n k)\u2016 \u2264 Real.exp (-\u0394 * \u03c4 + \u03c4 / 2 ^ n)",
+      "hash": "5f7263f889725c5a"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_inner_stepApprox_laplaceKernelC_le": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1280,
+      "name": "norm_inner_stepApprox_laplaceKernelC_le",
+      "kind": "theorem",
+      "signature": "theorem norm_inner_stepApprox_laplaceKernelC_le (E : BorelPVM H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) (n : \u2115) : \u2016@inner \u2102 H _ v ((stepApprox E (laplaceKernelC \u03c4) n) v)\u2016 \u2264 Real.exp (-\u0394 * \u03c4 + \u03c4 / 2 ^ n) * (\u2016v\u2016 * \u2016v\u2016)",
+      "hash": "c650abdd10927df0"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_spectralLaplaceC_le_of_gapped": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1146,
+      "name": "norm_spectralLaplaceC_le_of_gapped",
+      "kind": "theorem",
+      "signature": "theorem norm_spectralLaplaceC_le_of_gapped (E : ProjectionValuedMeasure H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394)).toClm v = v) : \u2016spectralLaplaceC E v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
+      "hash": "28063e1bf111431b"
+    },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::_root_.PhysProof.OrthogonalProjection.ext_toClm": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 818,
+      "line": 1182,
       "name": "_root_.PhysProof.OrthogonalProjection.ext_toClm",
       "kind": "theorem",
       "signature": "theorem _root_.PhysProof.OrthogonalProjection.ext_toClm {P Q : OrthogonalProjection H} (h : P.toClm = Q.toClm) : P = Q",
       "hash": "eb0cfa455ad72239"
     },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_laplaceKernelC_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1223,
+      "name": "norm_laplaceKernelC_le_one",
+      "kind": "theorem",
+      "signature": "theorem norm_laplaceKernelC_le_one {\u03c4 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (t : \u211d) : \u2016laplaceKernelC \u03c4 t\u2016 \u2264 1",
+      "hash": "056c6316b1b64428"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::gapCellB": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1239,
+      "name": "gapCellB",
+      "kind": "def",
+      "signature": "private def gapCellB (\u0394 : \u211d) (n k : \u2115) : Set \u211d := Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : \u211d) ^ n) \u2229 Set.Ici \u0394 private theorem gapCellB_measurable (\u0394 : \u211d) (n k : \u2115) : MeasurableSet (gapCellB \u0394 n k)",
+      "hash": "cc0788be5bbcb85a"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_le_on_gapCellB": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1251,
+      "name": "laplaceKernelC_le_on_gapCellB",
+      "kind": "theorem",
+      "signature": "private theorem laplaceKernelC_le_on_gapCellB {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (n k : \u2115) (hne : (gapCellB \u0394 n k).Nonempty) : \u2016laplaceKernelC \u03c4 (dyadicValB n k)\u2016 \u2264 Real.exp (-\u0394 * \u03c4 + \u03c4 / 2 ^ n)",
+      "hash": "6698333ba5171ec0"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplaceB": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1364,
+      "name": "spectralLaplaceB",
+      "kind": "def",
+      "signature": "noncomputable def spectralLaplaceB (E : BorelPVM H) (v : H) (\u03c4 : \u211d) : \u2102 := if h\u03c4 : 0 \u2264 \u03c4 then @inner \u2102 H _ v ((integralBoundedB E (laplaceKernelC \u03c4) 1 zero_le_one (norm_laplaceKernelC_le_one h\u03c4) (laplaceKernelC_uniformContinuous \u03c4 h\u03c4)) v) else 0 /",
+      "hash": "10d2677295750294"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_spectralLaplaceB_le_of_gapped": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1375,
+      "name": "norm_spectralLaplaceB_le_of_gapped",
+      "kind": "theorem",
+      "signature": "theorem norm_spectralLaplaceB_le_of_gapped (E : BorelPVM H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) : \u2016spectralLaplaceB E v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
+      "hash": "3c17d855b170684d"
+    },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPoint": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 852,
+      "line": 1434,
       "name": "schwingerTwoPoint",
       "kind": "def",
       "signature": "noncomputable def schwingerTwoPoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Eall : ProjectionValuedMeasure H) (v : H) (\u03c4 : \u211d) : \u2102",
@@ -46659,7 +46811,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPoint_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 871,
+      "line": 1453,
       "name": "schwingerTwoPoint_decay",
       "kind": "theorem",
       "signature": "theorem schwingerTwoPoint_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H) (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) : \u2016schwingerTwoPoint Eall v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
@@ -46667,11 +46819,35 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::exists_gapped_vector_schwingerTwoPoint_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 896,
+      "line": 1478,
       "name": "exists_gapped_vector_schwingerTwoPoint_decay",
       "kind": "theorem",
       "signature": "theorem exists_gapped_vector_schwingerTwoPoint_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H) (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm) {\u0394 : \u211d} (hgap : qft.hasMassGap \u0394) : \u2203 v : H, v \u2260 0 \u2227 (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v \u2227 \u2200 \u03c4 : \u211d, 0 \u2264 \u03c4 \u2192 \u2016schwingerTwoPoint Eall v \u03c4\u2016 \u2264 Rea",
       "hash": "2584c3d601a38f8e"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPointB": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1520,
+      "name": "schwingerTwoPointB",
+      "kind": "def",
+      "signature": "noncomputable def schwingerTwoPointB {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (v : H) (\u03c4 : \u211d) : \u2102",
+      "hash": "2bd2aade23e90887"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPointB_decay": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1530,
+      "name": "schwingerTwoPointB_decay",
+      "kind": "theorem",
+      "signature": "theorem schwingerTwoPointB_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) : \u2016schwingerTwoPointB qft v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
+      "hash": "e2238179ed955718"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::exists_gapped_vector_schwingerTwoPointB_decay": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1543,
+      "name": "exists_gapped_vector_schwingerTwoPointB_decay",
+      "kind": "theorem",
+      "signature": "theorem exists_gapped_vector_schwingerTwoPointB_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) {\u0394 : \u211d} (hgap : qft.hasMassGap \u0394) : \u2203 v : H, v \u2260 0 \u2227 (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v \u2227 \u2200 \u03c4 : \u211d, 0 \u2264 \u03c4 \u2192 \u2016schwingerTwoPointB qft v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
+      "hash": "99ef6b8ddf18b3f3"
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::HilbertBundle": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
