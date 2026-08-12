@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T08:39:50.706712",
+  "generated": "2026-08-12T08:53:47.639711",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32586,6 +32586,73 @@
       "session": 822,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 running my own falsifier against my own claim, and recording FLAT.** The s821 heartbeat proposed the hypothesis and named the test; the honest thing is that the test says no. `pexp-821-01` ",
+      "session": 823,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-821-01",
+        "1.0 \u2192 1.0 [flat]"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 reading the 15 candidates rather than reporting \"7%\".** The number alone reads as mild support for the hypothesis. The members read as refutation, because grade twins are correct design and",
+      "session": 823,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-813-01"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 running the positive control before trusting the negative result.** A null result from a blind instrument is worthless; confirming the proxy scores the s821 case at Jaccard 1.0 is what make",
+      "session": 823,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 the generalisation itself, and I should have seen its shape.** One instance, a vivid one, in which an obstacle dissolved on inspection \u2014 and I turned it into a claim about a population",
+      "session": 823,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 name similarity as a stand-in for functional need.** It is the cheap thing that was available, not the thing the hypothesis was about, and I reached for it because it could be run in o",
+      "session": 823,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A falsifier that can only see the wrong side of the claim returns a null result",
+      "session": 823,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*How to apply:* before running a falsifier, state which entity the claim",
+      "session": 823,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*that* entity. A cheap proxy over a different population can refute or support by",
+      "session": 823,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on \u2014 again by not forcing it.** `private` is a",
+      "session": 823,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "private"
+      ]
+    },
+    {
+      "description": "**What was surprising.** That the population is dominated by a pattern I should",
+      "session": 823,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36701,6 +36768,11 @@
       "type": "discovery",
       "context": "refuted_axiom_prose_drift",
       "description": "S820's DEFECT IS A CLASS, MEASURED: 21 line-level hits across 8 files describe weighted_stepFun_L2_convergence as a 'Mathlib-debt axiom'. It is REFUTED (s800/s801 derive False from it), and debt and refuted are entirely different epistemic states -- a theorem carrying debt is unproved, one carrying "
+    },
+    {
+      "type": "strategy",
+      "context": "session_823",
+      "description": "session 823: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -42004,10 +42076,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4469,
+    "journal_insights": 4479,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 56,
+    "activity_events": 57,
     "effectiveness_scored": 346
   },
   "by_module": {

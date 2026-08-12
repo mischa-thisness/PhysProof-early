@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T08:40:44-06:00 -->
+<!-- Last updated: 2026-08-12T08:54:41-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       822 sessions
+       823 sessions
 
 ### Next Priority
-1. **`prop-2026-08-12-012`** — the detector. Ground truth is already measured and
-   listed above, which is the expensive half of building one.
-2. **Run `pexp-821-01`'s falsifier** — for each `private theorem` under
-   `Analysis/`, does a public sibling of the same shape exist at another grade?
-   Scoped into this iteration, not run; recheck still stands at s824.
-3. **Tie `spectralMeasureH` to the spectrum condition** — unchanged from s821 and
-   still the highest-value Lean brick in `WickRotation.lean`: it gates retiring
-   the old all-sets chain.
+1. **Tie `spectralMeasureH` to the spectrum condition** (`E` supported in
+   `[0,∞)`). Unchanged for three sessions as the highest-value Lean brick: it
+   gates retiring the old all-sets `spectralLaplace` / `schwingerTwoPoint` chain,
+   and the `laplaceKernel` docstring already names it as missing.
+2. **`prop-2026-08-12-012`** — the refuted-vs-debt prose detector, whose ground
+   truth s822 already measured.
+3. **Let `pexp-822-01` run its course** (recheck ~s825): are status facts
+   genuinely less protected than numeric ones, or is that the same
 - …(truncated — see latest journal)
