@@ -4567,3 +4567,61 @@
 [01:42:41] pipeline_step | honesty | counts: 580g / 21s / 81a / 5v (+0 silent-axd, 0 stuck)
 [01:42:44] pipeline_step | phase_a | end: scan complete — 7 open, 684 done (+0), 6 ready
 [01:42:46] stuck | journal_quality | JOURNAL BELOW FLOOR (66/100, target ≥95) in JOURNAL/session-817.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication).
+[01:42:54] pipeline_step | phase_d | end: pushed 63d5c344f to Forgejo
+[01:42:54] session_end | 817 | Close s816's named residue: 14 of the 90 `Prop`-valued defs used as hypothesis. 7 open, 684 done
+[01:42:54] context |  | 821175/1000000
+[01:42:55] limits |  | 5h:10/100/7624,7d:66/100/51424,ts:1786520575
+[01:42:56] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 88,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 212,   "ts": "2026-08-12T01:42:56" }
+[01:43:39] context |  | 821175/1000000
+[01:43:41] limits |  | 5h:10/100/7578,7d:66/100/51378,ts:1786520621
+[01:43:41] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 133,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 213,   "ts": "2026-08-12T01:43:41" }
+[01:44:39] pipeline_step | complete | session 817 complete: +0 proofs, 684 done, 170s
+[01:45:26] pipeline_step | loop_deploy_fail | make deploy failed after the iteration
+[01:45:33] calibration | loop_iter_10 | [auto] iteration 9 closed (4 manual cognitive events, floor 10): s817: residue closed, 90 of 90. The 14 unmeasured were two stacked instrument bugs — a namespace stack that broke on section/end interleaving, and a parser that recognised only 'depends on axioms: [...]' and silently dropped every 'does not depend on any axioms' line, i.e. was blind to the cleanest possible result. All 14 clean, 12 using no axioms at all. Also answered same-session: no script in the tree shares that bug, because every honesty instrument reads collectAxioms rather than text.
+[01:45:34] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann
+[01:45:35] session_start | session_818 | session 818 starting
+[01:45:36] pipeline_step | axle:session/818 | AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)
+[01:45:38] context |  | 821175/1000000
+[01:45:40] limits |  | 5h:10/100/7458,7d:66/100/51258,ts:1786520740
+[01:45:40] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 253,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 215,   "ts": "2026-08-12T01:45:40" }
+[01:45:53] pipeline_step | build | session 818: build clean
+[01:45:56] pipeline_step | integrity | session 818: warm start — integrity skipped
+[01:46:15] pipeline_step | honesty | counts: 580g / 21s / 81a / 5v (+0 silent-axd, 0 stuck)
+[01:46:15] pipeline_step | integrity | session 818: all checks complete (0 failures)
+[01:46:16] briefing | session_818 | warming helpers in parallel (QW-12)
+[01:46:16] briefing | session_818 | compose start
+[01:46:17] briefing | session_818 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[01:46:43] context |  | 821175/1000000
+[01:46:44] limits |  | 5h:10/100/7394,7d:66/100/51194,ts:1786520804
+[01:46:44] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 317,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 216,   "ts": "2026-08-12T01:46:44" }
+[01:47:22] briefing | session_818 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[01:47:22] briefing | session_818 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[01:47:22] briefing | session_818 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[01:47:26] briefing | session_818 | tier: SELF-AUDIT (blind spots · instructions)
+[01:47:26] briefing | session_818 | REFERENCE tier → .session-briefing.reference.md (68KB, lazy)
+[01:47:26] briefing | session_818 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[01:47:26] briefing | session_818 | compose complete · 110KB · 41 sections
+[01:47:26] pipeline_step | briefing | session 818: briefing written (110KB)
+[01:47:29] context |  | 0/1000000
+[01:47:30] context |  | 821175/1000000
+[01:47:30] limits |  | 5h:10/100/7348,7d:66/100/51148,ts:1786520850
+[01:47:31] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 363,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 216,   "ts": "2026-08-12T01:47:31" }
+[01:47:31] build | 818 | session start: build clean (35275 lines, 0 sorry)
+[01:47:43] strategy | session_818 | session 818: briefing ingested; specific strategy events to follow as work begins
+[01:47:44] session_start | session_818 | briefing ingested — session 818 active
+[01:47:44] insight | session_818_briefing | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="NEXT GAP: Wightman_massGap_implies_OS_massGap. the spectrum has a strictly positive mass gap — no massless excitations"><defs><linearGradient id="pn5eeaea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16203f"/><stop offset="1" stop-color="#0a0f1f"/></linearGradient><linearGradient id="br5eeaea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eeade"/><stop offset="1" stop-color="#ea5ebe"/></linearGradient><radialGradient id="gl5eeaea" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ea5ebe" stop-opacity="0.32"/><stop offset="1" stop-color="#ea5ebe" stop-opacity="0"/></radialGradient></defs><rect width="900" height="122" rx="4" fill="url(#pn5eeaea)"/><ellipse cx="745" cy="58" rx="154" ry="54" fill="url(#gl5eeaea)"/><rect width="900" height="4" rx="2" fill="url(#br5eeaea)"/><g opacity="0.95"><line x1="622" y1="106" x2="622" y2="16" stroke="#5eeade" stroke-width="1.2" opacity="0.6"/><polyline points="625,20 622,16 619,20" fill="none" stroke="#5eeade" stroke-width="1.2" opacity="0.6"/><text x="602" y="24" fill="#5eeade" font-size="8" opacity="0.7">E</text><line x1="654" y1="31" x2="743" y2="31" stroke="#5eeade" stroke-width="1" opacity="0.7"></line><line x1="618" y1="31" x2="622" y2="31" stroke="#5eeade" stroke-width="0.8" opacity="0.4"/><line x1="654" y1="51" x2="743" y2="51" stroke="#5eeade" stroke-width="1" opacity="0.7"></line><line x1="618" y1="51" x2="622" y2="51" stroke="#5eeade" stroke-width="0.8" opacity="0.4"/><line x1="654" y1="71" x2="743" y2="71" stroke="#5eeade" stroke-width="1" opacity="0.7"></line><line x1="618" y1="71" x2="622" y2="71" stroke="#5eeade" stroke-width="0.8" opacity="0.4"/><line x1="654" y1="91" x2="743" y2="91" stroke="#ea5ebe" stroke-width="1.6" opacity="0.95"></line><line x1="618" y1="91" x2="622" y2="91" stroke="#5eeade" stroke-width="0.8" opacity="0.4"/><line x1="769" y1="71" x2="769" y2="91" stroke="#ea5ebe" stroke-width="1.2" opacity="0.9"><animate attributeName="opacity" values="0.4;1;0.4" dur="5.3s" repeatCount="indefinite"/></line><line x1="765" y1="71" x2="773" y2="71" stroke="#ea5ebe" stroke-width="1.1" opacity="0.85"/><line x1="765" y1="91" x2="773" y2="91" stroke="#ea5ebe" stroke-width="1.1" opacity="0.85"/><text x="781" y="86" fill="#ea5ebe" font-size="9" opacity="0.95">Δ</text></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">NEXT GAP</text></g><text x="80" y="19" fill="#5b6aa0" font-size="8.5">session 818 · build CLEAN · 99% proved</text><text x="14" y="40" fill="#e8edff" font-size="14" font-weight="600">Wightman_massGap_implies_OS_massGap</text><text x="14" y="79" fill="#c9faf5" font-size="10" font-style="italic" opacity="0.95">the spectrum has a strictly positive mass gap — no massless excitations</text><text x="14" y="101" font-size="9" data-lean-file="PhysProof/Physics/QFT/Axioms/Reconstruction.lean" data-lean-line="2054" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">Reconstruction.lean:2054 ↗</text></svg>
+[01:47:47] context |  | 822761/1000000
+[01:47:48] limits |  | 5h:10/100/7330,7d:66/100/51130,ts:1786520868
+[01:47:48] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 381,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 217,   "ts": "2026-08-12T01:47:48" }
+[01:48:51] context |  | 826026/1000000
+[01:48:52] limits |  | 5h:10/100/7266,7d:66/100/51066,ts:1786520932
+[01:48:52] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 445,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     33,     810,     811   ],   "session_elapsed_min": 218,   "ts": "2026-08-12T01:48:52" }
+[01:49:55] context |  | 828026/1000000
+[01:49:56] limits |  | 5h:10/100/7202,7d:66/100/51002,ts:1786520996
+[01:49:57] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 509,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     810,     811   ],   "session_elapsed_min": 219,   "ts": "2026-08-12T01:49:57" }
+[01:50:59] context |  | 838458/1000000
+[01:51:00] limits |  | 5h:10/100/7138,7d:66/100/50938,ts:1786521060
+[01:51:01] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 684,   "build_status": "clean",   "build_age_s": 573,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     810,     811   ],   "session_elapsed_min": 220,   "ts": "2026-08-12T01:51:01" }
+[01:51:20] pipeline_step | honesty | counts: 580g / 21s / 81a / 5v (+0 silent-axd, 0 stuck)
+[01:51:23] pipeline_step | phase_a | end: scan complete — 7 open, 684 done (+0), 6 ready
+[01:51:29] stuck | journal_quality | JOURNAL BELOW FLOOR (62/100, target ≥95) in JOURNAL/session-818.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication).

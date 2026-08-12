@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T01:42:45-06:00 -->
+<!-- Last updated: 2026-08-12T01:51:25-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,11 +310,10 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       817 sessions
+       818 sessions
 
 ### Next Priority
-1. **`prop-2026-08-12-009`, `-008`, `-007`** — all waiting on Mischa.
-2. **`docs/AUDIT-PROTOCOL.md`** — hypothesis-type closure as a documented
-   dimension; now supported by a complete measurement rather than a sample.
-3. **`#print axioms` polarity** — worth checking whether other consumers of
-   that output in `scripts/` share the parser bug.
+1. **`prop-2026-08-12-009`, `-008`, `-007`** — all waiting on Mischa; `-009`
+   is the one that unblocks the spectral repair.
+2. **Automating the dimension** — a Lean command for hypothesis-type closure
+   would make it a real gate. Level 2.

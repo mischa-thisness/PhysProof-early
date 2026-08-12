@@ -2271,5 +2271,6 @@ assert_no_sorry WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus
 assert_no_sorry WightmanForwardTubeProperty.extension_analytic_on_tube
 assert_no_sorry WightmanForwardTubeProperty.extension_origin_value
 assert_no_sorry WightmanForwardTubeProperty.extension_origin_eq_one
+assert_no_sorry jost_cpt_theorem
 end PhysProof
 -- ============================================================
