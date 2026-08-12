@@ -825,6 +825,142 @@ theorem pvmRepresentsC_not_unique_of_dyadic_twin {T : UnboundedOperator H}
     ∃ G : ProjectionValuedMeasure H, PVMRepresentsC T G ∧ G ≠ E :=
   ⟨F, pvmRepresentsC_congr_pvm h hrep, hne⟩
 
+
+/-! ### §14b — from cells to singletons (s810)
+
+§14 leaves one question: must two PVMs agreeing on the dyadic grid agree
+everywhere? The first half of the answer is here, and it is unconditional —
+**dyadic twins agree on every singleton**, for any pair of PVMs whatsoever.
+
+`{t}` is the intersection of the decreasing chain of cells around `t`
+(`iInter_dyadicChain`); the twins agree at every finite stage of that chain by
+`proj_inter` alone (`proj_dyadicChain_apply_congr`); and
+`tendsto_proj_iInter_of_antitone` (`SpectralMeasure.lean`, s810) passes the
+agreement to the limit.
+
+**What remains.** For an ATOMIC PVM — `diagPVM` and its Berry–Keating and
+band-gap descendants, i.e. every live consumer of `PVMRepresentsC` — the atoms
+are singletons and `Σ E({t_k}) = id`, so singleton agreement should force
+agreement on every set and hence pinning. That last assembly is **not landed**;
+until it is, nothing in this repository says the diagonal witnesses' PVMs are
+unique. For a non-atomic PVM singleton agreement says nothing at all — the
+Lebesgue-like case has every singleton mapped to `0` on both sides — which is
+exactly why the residue is set-theoretic and not analytic. -/
+
+/-- The level-`n` dyadic cell that contains `t`. -/
+def dyadicCellAt (n : ℕ) (t : ℝ) : Set ℝ := dyadicCell n ⌊t * (2 ^ n : ℕ)⌋
+
+theorem mem_dyadicCellAt (n : ℕ) (t : ℝ) : t ∈ dyadicCellAt n t := by
+  have hN : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) := by positivity
+  constructor
+  · rw [div_le_iff₀ hN]
+    exact Int.floor_le _
+  · have h := Int.lt_floor_add_one (t * ((2 ^ n : ℕ) : ℝ))
+    have hlt : t < ((⌊t * ((2 ^ n : ℕ) : ℝ)⌋ : ℝ) + 1) / ((2 ^ n : ℕ) : ℝ) := by
+      rw [lt_div_iff₀ hN]; linarith
+    have heq : ((⌊t * ((2 ^ n : ℕ) : ℝ)⌋ : ℝ) + 1) / ((2 ^ n : ℕ) : ℝ)
+        = (⌊t * ((2 ^ n : ℕ) : ℝ)⌋ : ℝ) / ((2 ^ n : ℕ) : ℝ)
+          + 1 / ((2 ^ n : ℕ) : ℝ) := by ring
+    rw [heq] at hlt
+    exact hlt
+
+theorem iInter_dyadicCellAt (t : ℝ) : (⋂ n, dyadicCellAt n t) = {t} := by
+  ext s
+  simp only [Set.mem_iInter, Set.mem_singleton_iff]
+  constructor
+  · intro hs
+    by_contra hne
+    have hpos : 0 < |s - t| := abs_pos.mpr (sub_ne_zero.mpr hne)
+    obtain ⟨n, hn⟩ : ∃ n : ℕ, (1 / 2 : ℝ) ^ n < |s - t| :=
+      exists_pow_lt_of_lt_one hpos (by norm_num)
+    have hmem := hs n
+    have htmem := mem_dyadicCellAt n t
+    -- both s and t lie in an interval of length 1/2^n
+    have hN : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) := by positivity
+    have hwidth : |s - t| < 1 / ((2 ^ n : ℕ) : ℝ) := by
+      simp only [dyadicCellAt, dyadicCell, Set.mem_Ico] at hmem htmem
+      rw [abs_lt]
+      constructor <;> [linarith [hmem.1, hmem.2, htmem.1, htmem.2];
+                       linarith [hmem.1, hmem.2, htmem.1, htmem.2]]
+    have : ((2 : ℝ) ^ n)⁻¹ = (1 / 2 : ℝ) ^ n := by
+      rw [one_div, inv_pow]
+    have hcast : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+    rw [hcast, one_div] at hwidth
+    rw [this] at hwidth
+    linarith
+  · rintro rfl
+    intro n
+    exact mem_dyadicCellAt n _
+
+/-- The decreasing chain of finite intersections of the cells containing `t`. -/
+def dyadicChain (t : ℝ) : ℕ → Set ℝ
+  | 0 => dyadicCellAt 0 t
+  | (n + 1) => dyadicChain t n ∩ dyadicCellAt (n + 1) t
+
+theorem dyadicChain_antitone (t : ℝ) : Antitone (dyadicChain t) :=
+  antitone_nat_of_succ_le (fun _ => Set.inter_subset_left)
+
+theorem mem_dyadicChain (t : ℝ) (n : ℕ) : t ∈ dyadicChain t n := by
+  induction n with
+  | zero => exact mem_dyadicCellAt 0 t
+  | succ n ih => exact ⟨ih, mem_dyadicCellAt (n + 1) t⟩
+
+theorem iInter_dyadicChain (t : ℝ) : (⋂ n, dyadicChain t n) = {t} := by
+  rw [← iInter_dyadicCellAt t]
+  apply Set.Subset.antisymm
+  · refine Set.subset_iInter (fun n => ?_)
+    refine Set.iInter_subset_of_subset n ?_
+    cases n with
+    | zero => exact subset_rfl
+    | succ n => exact Set.inter_subset_right
+  · refine Set.subset_iInter (fun n => ?_)
+    intro s hs
+    simp only [Set.mem_iInter] at hs
+    induction n with
+    | zero => exact hs 0
+    | succ n ih => exact ⟨ih, hs (n + 1)⟩
+
+/-- Dyadic twins agree on every finite intersection of the cells around `t`.
+Each step is `proj_inter` plus the hypothesis at one cell. -/
+theorem proj_dyadicChain_apply_congr {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) (t : ℝ) :
+    ∀ (n : ℕ) (x : H),
+      (E.proj (dyadicChain t n)).toClm x = (F.proj (dyadicChain t n)).toClm x := by
+  intro n
+  induction n with
+  | zero =>
+    intro x
+    simp only [dyadicChain, dyadicCellAt]
+    rw [h 0 _]
+  | succ n ih =>
+    intro x
+    simp only [dyadicChain]
+    rw [E.proj_inter, F.proj_inter]
+    simp only [ContinuousLinearMap.comp_apply]
+    have hcell : E.proj (dyadicCellAt (n + 1) t) = F.proj (dyadicCellAt (n + 1) t) := by
+      simp only [dyadicCellAt]; exact h (n + 1) _
+    rw [hcell]
+    exact ih _
+
+/-- **Dyadic twins agree on every singleton** (s810). The decisive step from
+"agree on the countable grid" toward "agree everywhere": `{t}` is the
+intersection of the decreasing chain of cells around `t`, the twins agree on
+every finite stage by `proj_inter`, and continuity from above passes to the
+limit. -/
+theorem proj_singleton_congr {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) (t : ℝ) (x : H) :
+    (E.proj {t}).toClm x = (F.proj {t}).toClm x := by
+  have hE := ProjectionValuedMeasure.tendsto_proj_iInter_of_antitone E
+    (dyadicChain_antitone t) x
+  have hF := ProjectionValuedMeasure.tendsto_proj_iInter_of_antitone F
+    (dyadicChain_antitone t) x
+  rw [iInter_dyadicChain] at hE hF
+  have hfun : (fun n => (E.proj (dyadicChain t n)).toClm x)
+      = (fun n => (F.proj (dyadicChain t n)).toClm x) := by
+    funext n; exact proj_dyadicChain_apply_congr h t n x
+  rw [hfun] at hE
+  exact tendsto_nhds_unique hE hF
+
 end ClampGradeVisibility
 
 end PhysProof
@@ -838,6 +974,17 @@ assert_no_sorry PhysProof.clampedIntegralUnbounded_apply_congr_pvm
 assert_no_sorry PhysProof.pvmRepresentsC_congr_pvm
 assert_no_sorry PhysProof.pvmRepresentsC_blind_off_dyadicCells
 assert_no_sorry PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
+
+assert_no_sorry PhysProof.mem_dyadicCellAt
+assert_no_sorry PhysProof.iInter_dyadicCellAt
+assert_no_sorry PhysProof.dyadicChain_antitone
+assert_no_sorry PhysProof.mem_dyadicChain
+assert_no_sorry PhysProof.iInter_dyadicChain
+assert_no_sorry PhysProof.proj_dyadicChain_apply_congr
+assert_no_sorry PhysProof.proj_singleton_congr
+
+assert_pure_kernel PhysProof.iInter_dyadicChain
+assert_pure_kernel PhysProof.proj_singleton_congr
 
 assert_pure_kernel PhysProof.pvmRepresentsC_blind_off_dyadicCells
 assert_pure_kernel PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
