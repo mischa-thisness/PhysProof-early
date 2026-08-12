@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T21:10:14.647331",
+  "generated": "2026-08-11T21:37:07.590678",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31639,6 +31639,90 @@
         "private",
         "#axiom_carriers"
       ]
+    },
+    {
+      "description": "**Reading the definition instead of trusting yesterday's diagnosis.** `pushforwardPVM` sets `proj := fun S => E_B.proj (\u03c8 \u207b\u00b9' S)`, so the reduction s806 called an open question is `rfl` *pointwise*; t",
+      "session": 807,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pushforwardPVM",
+        "proj := fun S => E_B.proj (\u03c8 \u207b\u00b9' S)",
+        "rfl",
+        "whnf"
+      ]
+    },
+    {
+      "description": "**Filing the proposal is what made me keep looking.** Writing \"here are the only two ways out\" was uncomfortable enough to re-examine, and the third route \u2014 discharge the private axiom inside its own ",
+      "session": 807,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prop-2026-08-12-003"
+      ]
+    },
+    {
+      "description": "**Letting `#print axioms` overrule the narrative.** I was ready to write \"fourth false axiom\". The closure named three, so the claim became \"these three are jointly inconsistent\", which is weaker, mor",
+      "session": 807,
+      "heading": "What worked",
+      "sorry_refs": [
+        "#print axioms"
+      ]
+    },
+    {
+      "description": "**What did not work: my earlier visibility diagnosis.** I reported `maxDomain` and `mem_maxDomain` as `private` and generalised that into a third instance of a \"private is the ceiling\" pattern. They a",
+      "session": 807,
+      "heading": "What worked",
+      "sorry_refs": [
+        "maxDomain",
+        "mem_maxDomain",
+        "private",
+        "PhysProof.UnboundedOperator",
+        "PhysProof.maxDomain"
+      ]
+    },
+    {
+      "description": "**What did not work at first: the `Mem\u2113p` route.** `exact?` timed out with the whole project imported and the p-series lemma was not in the module's closure; `import Mathlib.Analysis.PSeries` plus nam",
+      "session": 807,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Mem\u2113p",
+        "exact?",
+        "import Mathlib.Analysis.PSeries",
+        "Real.summable_one_div_nat_pow"
+      ]
+    },
+    {
+      "description": "**A defeq claim has a cost as well as a truth value, and only one reads off the page.** \"Definitionally equal\" and \"closes by `exact`\" are different claims; forcing an identity at structure level drag",
+      "session": 807,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exact",
+        "whnf",
+        "rfl"
+      ]
+    },
+    {
+      "description": "**Discharge a private axiom inside its own module and export the consequence.** This is the general escape from \"the refutation needs the axiom, the axiom is private, the witness is downstream\": no im",
+      "session": 807,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A joint inconsistency is a property of a set, not of a member.** `#print axioms` on a derived `False` names everything the derivation used, and the temptation is to attribute the fault to the one yo",
+      "session": 807,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "#print axioms",
+        "False"
+      ]
+    },
+    {
+      "description": "**Refutations ship in hypothesis form; live instantiations ship in probes.** A bare `theorem : False` makes every honesty guard downstream gameable by one `.elim`. The environment being already incons",
+      "session": 807,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "theorem : False",
+        ".elim"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40862,7 +40946,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4334,
+    "journal_insights": 4343,
     "successful_attempts": 326,
     "failed_attempts": 221,
     "activity_events": 17,

@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-11T21:11:08-06:00 -->
+<!-- Last updated: 2026-08-11T21:38:01-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,10 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       806 sessions
+       807 sessions
 
 ### Next Priority
-1. **Resolve ingredient 1** — is `constructSpectralPVM T hsa` reducible to the ψ-pushforward? Try `set_option maxRecDepth`, then a `simp`-lemma bridge, then accept it may not hold cheaply. The answer changes whether the fourth `False` is close or not.
-2. **Close ingredient 2** — `maxDomain (fun k => (k:ℝ)) ≠ ⊤` with witness `x k = 1/(k+1)`. The obstacle is finding the right `Memℓp`/summability lemma, not the mathematics.
-3. **`pexp-803-02` recheck** (was due ~s806, not run — say so rather than let it slide silently) and **`pexp-804-01`** (~s807).
+1. **Narrow the closure.** A Nelson-free proof that `diagOpMax lam` is self-adjoint would drop the derivation to two axioms and sharpen the attribution.
+2. **Decide the fault.** With two axioms it becomes worth asking which to keep; today's evidence favours retiring the domain characterisation, since its right-hand side is provably contentless.
+3. **`pexp-807-01` recheck (~s811)** — do closures that exceed their narrative usually carry droppable surplus, or load-bearing surplus?
 - …(truncated — see latest journal)
