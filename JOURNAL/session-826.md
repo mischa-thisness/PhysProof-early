@@ -133,65 +133,33 @@ the script's own output pipeline inheriting fd 8 exactly as every child does —
 
 ## What worked / what didn't
 
-**Worked — probe before pricing, five for five.** The whole session opened with
-a scratch file testing one claim (no cell straddles zero). It compiled on the
-second attempt, and every theorem after it compiled first try. Three sessions
-of "this needs a density argument" dissolved into a `Finset.sum_congr` with two
-cases.
-
-**Worked — measure the closure, don't describe it.** Every purity claim in
-every new docstring was checked with `#print axioms` before the docstring was
-final. That is what caught the overclaim. Nothing in the build checks a
-docstring (s763); `#print axioms` does.
-
-**Didn't work — a sweep scoped to the intuitive file.** Looking for a
-Borel-grade `proj_subset_zero`, I grepped `BorelPVM.lean` (where the structure
-lives), found nothing, and wrote one. The build rejected it: the lemma already
-existed at `BoundedBorelIntegration.lean:86`. The structure's home is the
-obvious place to look and is the wrong one. Cost: one build cycle. Recorded
-in-file as a `NOTE` at the site where I looked, so the next reader looking in
-the same wrong place is redirected.
-
-**Accidental positive control.** A typo shipped `assert_pure_kernel
-tendsto_stepApprox_laplaceKernel_schwingerTwoPureCheck` into the guard block.
-It failed with `Unknown constant` rather than passing vacuously — so a guard
-here cannot go green by naming nothing. Recorded in-file; this is the
-`guards_green_because_blind` class, tested by accident and found sound.
+- **Probe before pricing — five for five.** The session opened with a scratch file testing exactly one claim (that no dyadic cell straddles zero); it compiled on the second attempt, and every theorem after it compiled first try. Three sessions of "this needs a density argument" dissolved into a `Finset.sum_congr` with two cases.
+- **Measure the closure, do not describe it.** Every purity claim in every new docstring was checked with `#print axioms` before the docstring was final, and that is what caught the overclaim on `schwingerTwoPoint_eq_schwingerTwoPointB`. Nothing in the build checks a docstring (s763); `#print axioms` does, and it took ninety seconds.
+- **Answer a red gate with the work, not the override.** The effort audit blocked the close-out because zero attackable RED targets had a genuine attempt; `EFFORT_AUDIT_SKIP=1` was one keystroke away. Doing the decomposition instead produced the session's second real finding — that `OSTheory.hasMassGap` demands a pointwise kernel bound while `schwingerTwoPointB_decay` supplies a form bound.
+- **Did NOT work — a sweep scoped to the intuitive file.** Hunting a Borel-grade `proj_subset_zero` I grepped `BorelPVM.lean`, where the structure lives, found nothing and wrote one; the build rejected the duplicate because it has sat at `BoundedBorelIntegration.lean:86` since s778. Helper lemmas accrete in the file that first needed them, not beside their structure, so the tree-wide grep is the only honest check.
+- **Accidental positive control on the guards.** A typo shipped `assert_pure_kernel tendsto_stepApprox_laplaceKernel_schwingerTwoPureCheck` into the guard block and it failed with `Unknown constant` rather than passing vacuously, so a guard here cannot go green by naming nothing — the `guards_green_because_blind` class, tested by accident and found sound.
 
 ## Proof patterns discovered
 
-**`grid_alignment_makes_a_dichotomy_exhaustive`** — REUSABLE, and it is a
-question to ask rather than a tactic. When two symbols agree on a set `S` and
-you need their spectral integrals to agree, the usual move is a density or
-a.e.-congruence argument. Check first whether **the sampling grid is aligned
-with `∂S`**. If every cell lies wholly inside or wholly outside `S`, the two
-step approximations are *equal*, not merely close, and the entire analytic
-apparatus is unnecessary. Here `0 ∈ grid` did all the work. The general form:
-*before proving two approximations converge to the same limit, check whether
-they are the same sequence.*
-
-**`equality_inherited_from_a_refutation_is_not_evidence`** — REUSABLE and
-uncomfortable. The project has strong reflexes for "is this proved?" and for
-"what does its closure contain?", but the composite question — *what does a
-theorem establish when its closure contains a refuted axiom?* — has no
-detector and reads as fine to every existing one. `assert_no_sorry` passes.
-`detect-axiom-discharge` passes. The proof-kind classifier calls it `genuine`.
-Only reading the closure against the *list of known-refuted axioms* catches it,
-and nothing does that automatically. See Open questions.
+- **`grid_alignment_makes_a_dichotomy_exhaustive`** — REUSABLE, and it is a question to ask rather than a tactic. When two symbols agree on a set `S` and you need their spectral integrals to agree, the reflex is a density or a.e.-congruence argument; check first whether the sampling grid is aligned with `∂S`. If every cell lies wholly inside or wholly outside `S`, the two `stepApprox` sequences are *equal* rather than merely close, and the entire analytic apparatus is unnecessary. Here `0 ∈ grid` did all the work.
+- **The general form of that pattern is one sentence.** Before proving two approximations converge to the same limit, check whether they are the same sequence — `tendsto_nhds_unique` on a `funext`-equal pair is cheaper than any convergence argument, and it is stronger, because it holds at every finite level rather than in the limit.
+- **`equality_inherited_from_a_refutation_is_not_evidence`** — REUSABLE and uncomfortable. The project has strong reflexes for "is this proved?" and for "what does its closure contain?", but the composite question — what does a theorem establish when its closure contains a *refuted* axiom? — has no detector and reads as clean to every existing one: `assert_no_sorry` passes, `detect-axiom-discharge` passes, and `classify-proof-kind` returns `genuine`.
+- **`printed_remedies_are_unchecked_claims`** — REUSABLE, and it generalises `stated_reasons_are_the_target` from justifications to instructions. Three lifecycle guards were broken this session and every one was found by executing its own printed remedy and watching the verdict fail to flip: `closeout-build-guard.sh` naming a `lake-build.sh` that never touched `.build-clean-stamp`, `envcheck.sh` carrying a comment about fd 8 above a line that never closed it, and `loop_cycle_is_meaningful` reading `HEAD` movement as a proxy for work.
 
 ## Difficulty calibration
 
-| Target | Expected | Actual |
-|---|---|---|
-| `spectralLaplace = spectralLaplaceC` (carried 3 sessions) | "directly or via density argument — answer that with a probe before pricing it" (s824) | ~40 lines, first try, and then **deleted as not worth shipping** |
-| `tendsto_stepApprox_laplaceKernel_schwingerTwoPointB` | not anticipated by any prior session | 15 lines, first try, pure kernel — the session's actual result |
-| Borel-grade `proj_subset_zero` | "small twin to write" | **already existed**; writing it was the session's only wasted cycle |
+- `stepApprox_laplaceKernel_eq_laplaceKernelC`: rated multi-step, actually a two-case `Finset.sum_congr`, first try — reason: the grid is aligned with the boundary, so `0` is a sample point of `dyadicVal` and no cell straddles it; the dichotomy is exhaustive and no limit enters.
+- `tendsto_stepApprox_laplaceKernel_schwingerTwoPointB`: rated unanticipated, actually 15 lines and pure kernel — reason: with the dichotomy in hand it is `integralBoundedB_tendsto` plus a `funext`, and the cross-grade step is `rfl` because `BorelPVM.stepApprox E.toBorelPVM` is definitionally `ProjectionValuedMeasure.stepApprox E`.
+- `spectralLaplace_eq_spectralLaplaceC`: rated the session objective, actually ~40 lines then deleted — reason: `spectralLaplace` is defined through `integralBounded`, so the statement inherits the refuted `weighted_stepFun_L2_convergence`; the mispricing was of *worth*, not of difficulty.
+- `BorelPVM.proj_subset_zero`: rated a small twin to write, actually already present since s778 — reason: I grepped `BorelPVM.lean` where the structure lives, but it sits at `BoundedBorelIntegration.lean:86` beside `proj_subset` and `proj_commute`.
+- `Wightman_massGap_implies_OS_massGap`: rated FATIGUED and off-limits, actually yielded a statement finding in one read — reason: `OSTheory.hasMassGap` demands a pointwise kernel `K` with `|K| ≤ C·exp(-Δ|x⁰-y⁰|)`, and `φ(f)Ω` carries an undecaying vacuum component, so the full `S₂` cannot decay at all.
 
 The calibration error is now four-for-four in the same direction (s821, s823,
-s824, s826): the estimate was the blocker, not the mathematics. But s826 adds
-a new axis — the thing I mispriced was not difficulty, it was **worth**. The
-objective was cheap *and* not worth having, and no amount of difficulty
-calibration would have surfaced that.
+s824, s826): the estimate was the blocker, not the mathematics. s826 adds a new
+axis — the thing I mispriced was not difficulty but **worth**. The objective was
+cheap *and* not worth having, and no amount of difficulty calibration surfaces
+that, because `make calibrate`, `.priority-ranking.json` and the carry-forward
+extractor all score reachability rather than what a target would establish.
 
 ## Literature
 
@@ -263,7 +231,7 @@ on, and which had already been proved false. A proof that leans on a false
 assumption can "prove" any two things equal. So the agreement was not evidence
 of anything, and I removed it.
 
-Analogy confidence: 89/100.
+Analogy confidence: 89/100
 Breaks down where: the "rectangles" gloss hides that the objects being summed
 are orthogonal *projections* on a Hilbert space, not numbers, and that the
 convergence at stake is strong operator convergence, not convergence of areas.
