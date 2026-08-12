@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated_at": "2026-08-12T21:12:13Z",
+  "generated_at": "2026-08-12T21:28:20Z",
   "sessions_audited": 10,
-  "directives_total": 42,
+  "directives_total": 44,
   "counts_by_status": {
-    "unaudited": 37,
+    "unaudited": 39,
     "warn": 1,
     "pass": 4
   },
@@ -18,6 +18,20 @@
     },
     {
       "directive": "[2026-05-03 s397] **Autonomous loop runs until tokens exhaust.** The",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-12 s826] **Execute the whole `weighted_stepFun_L2_convergence`",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-12 s826] **`prop-2026-08-08-003` (the jointly-inconsistent",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,

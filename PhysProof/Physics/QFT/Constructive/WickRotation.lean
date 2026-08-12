@@ -64,17 +64,26 @@ Euclidean formulation is how lattice QCD computations extract masses.
   (forward transitively sorry'd; reverse conditional-form)
 * `schwinger_two_point_decay` — S₂ decays exponentially with rate = mass gap
   (genuine, passes assert_no_sorry)
-* `ProjectionValuedMeasure.spectralLaplace` and `schwingerTwoPoint` — brick 1 of
-  the honest Wick-rotation construction (session 711): the Euclidean two-point
-  function as the Laplace transform ⟨v, e^{-τP₀}v⟩ of the Hamiltonian's spectral
-  measure, built on the in-house bounded functional calculus. (s797: the
-  Wightman-level statements take an explicit all-sets extension `Eall` of the
-  theory's Borel-grade spectral measure — see the compatibility note at the
-  "specialized to Wightman theories" section.)
-* `ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped` and
-  `schwingerTwoPoint_decay` — decay rate = spectral gap at the two-point level:
-  a vector supported above the gap Δ has |⟨v, e^{-τP₀}v⟩| ≤ e^{-Δτ}‖v‖²
-  (genuine, sorry-free)
+* `BorelPVM.spectralLaplaceB` and `schwingerTwoPointB` — brick 1 of the honest
+  Wick-rotation construction: the Euclidean two-point function as the Laplace
+  transform ⟨v, e^{-τP₀}v⟩ of the Hamiltonian's spectral measure, built on the
+  in-house bounded functional calculus. Stated over the theory's own Borel
+  spectral measure — no all-sets extension, no `Eall` parameter.
+* `BorelPVM.norm_spectralLaplaceB_le_of_gapped` and `schwingerTwoPointB_decay`
+  — decay rate = spectral gap at the two-point level: a vector supported above
+  the gap Δ has |⟨v, e^{-τP₀}v⟩| ≤ e^{-Δτ}‖v‖² (genuine, sorry-free, pure kernel)
+* `tendsto_stepApprox_laplaceKernel_schwingerTwoPointB` (s826) — the *sharp*
+  kernel's dyadic Riemann sums converge to that same Schwinger function, with
+  no axiom at all. This is what made the s711 originals removable.
+
+  **Deleted in session 828** (`prop-2026-08-12-013`): the s711 originals
+  `ProjectionValuedMeasure.spectralLaplace` (+ `_of_neg`, `_zero_vector`),
+  `norm_spectralLaplace_le_of_gapped`, `schwingerTwoPoint`,
+  `schwingerTwoPoint_decay`, `exists_gapped_vector_schwingerTwoPoint_decay`.
+  All seven carried `weighted_stepFun_L2_convergence`, refuted in s800/s801.
+  The sharp-kernel layer (`laplaceKernel` + lemmas +
+  `norm_inner_stepApprox_laplaceKernel_le`) is pure kernel and **survives** —
+  the contamination was at the integration seam, not in the kernel.
 
 ## References
 
@@ -452,7 +461,7 @@ Laplace transform at coinciding spatial points to the full Schwinger
 functions S_n (operator products between semigroup factors, spatial
 smearing); (2) package the resulting Euclidean data as an `OSTheory`
 witness `osFromWightman qft` whose `hasMassGap` kernel bound is supplied
-by `schwingerTwoPoint_decay` below; (3) discharge
+by `schwingerTwoPointB_decay` below; (3) discharge
 `Wightman_massGap_implies_OS_massGap` with that witness. Step (2) also
 needs the reflection-positivity and Euclidean-covariance fields of
 `OSTheory`, which require the semigroup structure of e^{-τP₀}
@@ -533,47 +542,29 @@ theorem laplaceKernel_measurable (τ : ℝ) : Measurable (laplaceKernel τ) := b
 #check @laplaceKernel_bdd
 #check @laplaceKernel_measurable
 
-/-- **Spectral Laplace transform** `⟨v, e^{-τP₀} v⟩ = ∫_{[0,∞)} e^{-τλ} d⟨v, E_λ v⟩`
-of a projection-valued measure `E` along a state `v`, at Euclidean time `τ ≥ 0`.
+/-! **`spectralLaplace` — DELETED session 828** (`prop-2026-08-12-013`, executed
+under Mischa's s826 standing authorization for the
+`weighted_stepFun_L2_convergence` retirement road).
 
-This is the two-point Schwinger function of the OS reconstruction at
-coinciding spatial points, expressed through the in-house bounded functional
-calculus (`integralBounded`): the operator `e^{-τP₀}` is realized as
-`∫ laplaceKernel τ dE` — no exponential-of-operator machinery is needed,
-the spectral integral IS the functional calculus.
+`spectralLaplace E v τ` integrated `laplaceKernel` against `E` via the
+**measurable-grade** `integralBounded`, and that is the single seam through
+which the refuted axiom entered this file. Sessions 800–801 derive `False`
+from `weighted_stepFun_L2_convergence`, so `spectralLaplace` and everything
+stated over it (`spectralLaplace_of_neg`, `spectralLaplace_zero_vector`,
+`norm_spectralLaplace_le_of_gapped`, `schwingerTwoPoint*`) established
+nothing, however clean the proofs looked.
 
-For `τ < 0` the physical Laplace transform diverges; following the standard
-Mathlib junk-value convention (cf. division by zero) the value is defined
-to be `0` there, and `spectralLaplace_of_neg` records this explicitly.
+The live replacements prove strictly more with `[propext, Classical.choice,
+Quot.sound]` and nothing else: `spectralLaplaceC` (continuous grade, s820)
+and `BorelPVM.spectralLaplaceB` (Borel grade, no all-sets residue, s821).
 
-Axiom note: `integralBounded` for measurable (non-continuous) integrands
-routes through the Mathlib-debt axiom `weighted_stepFun_L2_convergence`
-(Lebesgue differentiation); the indicator cutoff makes the kernel
-discontinuous at `0`, so this definition inherits that (documented,
-non-sorry) dependency — same status as the mass-gap predicate's own
-spectral-measure plumbing. -/
-noncomputable def spectralLaplace (E : ProjectionValuedMeasure H) (v : H) (τ : ℝ) : ℂ :=
-  if hτ : 0 ≤ τ then
-    @inner ℂ H _ v ((integralBounded E (laplaceKernel τ) (laplaceKernel_bdd τ hτ)
-      (laplaceKernel_measurable τ)) v)
-  else 0
-
-#check @spectralLaplace
-
-/-- The junk-value branch, recorded explicitly: for `τ < 0` the spectral
-Laplace transform is defined to be `0`. -/
-theorem spectralLaplace_of_neg (E : ProjectionValuedMeasure H) (v : H) {τ : ℝ}
-    (hτ : τ < 0) : spectralLaplace E v τ = 0 :=
-  dif_neg (not_le.mpr hτ)
-
-/-- The spectral Laplace transform of the zero vector vanishes at every
-Euclidean time — the two-point function of the null state is zero. -/
-theorem spectralLaplace_zero_vector (E : ProjectionValuedMeasure H) (τ : ℝ) :
-    spectralLaplace E 0 τ = 0 := by
-  unfold spectralLaplace
-  split
-  · simp
-  · rfl
+**What was NOT deleted, and why.** The proposal's list named fifteen
+declarations; `#print axioms` on each (s828) reports only **seven** carrying
+the refuted axiom. `laplaceKernel` itself and its four lemmas are pure kernel
+— and load-bearing: the s826 headline
+`tendsto_stepApprox_laplaceKernel_schwingerTwoPointB` is *stated over*
+`laplaceKernel`. `norm_inner_stepApprox_laplaceKernel_le` is pure too. A
+"chain" named by narrative is not a contamination unit. -/
 
 omit [CompleteSpace H] in
 /-- **Pythagoras–Bessel bound for projection-like orthogonal families.**
@@ -768,61 +759,37 @@ theorem norm_inner_stepApprox_laplaceKernel_le (E : ProjectionValuedMeasure H)
 
 #check @norm_inner_stepApprox_laplaceKernel_le
 
-/-- **Decay rate equals spectral gap (PVM level).** If the spectral
-projection `E([Δ,∞))` fixes `v` — the state carries no spectral weight
-below the gap — then the spectral Laplace transform decays at least as
-fast as `e^{-Δτ}`:
+/-! **`norm_spectralLaplace_le_of_gapped` — DELETED session 828**
+(`prop-2026-08-12-013`). It was the decay estimate stated over the deleted
+`spectralLaplace`, and therefore a carrier of the refuted
+`weighted_stepFun_L2_convergence`. Its live successors are
+`norm_spectralLaplaceC_le_of_gapped` (continuous grade, s820) and
+`BorelPVM.norm_spectralLaplaceB_le_of_gapped` (Borel grade, s821), both
+pure kernel and both pinned by `assert_pure_kernel` at the foot of this file.
 
-  ‖⟨v, e^{-τP₀} v⟩‖ ≤ e^{-Δτ}·‖v‖²   for τ ≥ 0.
-
-This is the two-point-level content of the Wightman → OS mass-gap
-transfer: a spectral condition (gap) becomes a Euclidean decay estimate.
-Proof: pass the per-level estimate `norm_inner_stepApprox_laplaceKernel_le`
-through the limit `stepApprox → integralBounded`, with the grid-resolution
-slack `exp(τ/2ⁿ) → 1`. -/
-theorem norm_spectralLaplace_le_of_gapped (E : ProjectionValuedMeasure H)
-    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
-    (hv : (E.proj (Set.Ici Δ)).toClm v = v) :
-    ‖spectralLaplace E v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
-  unfold spectralLaplace
-  rw [dif_pos hτ]
-  -- ⟨v, (∫ laplaceKernel τ dE) v⟩ is the limit of ⟨v, stepApprox n v⟩
-  have htend_vec := integralBounded_tendsto_stepApprox_meas E (laplaceKernel τ)
-    (laplaceKernel_bdd τ hτ) (laplaceKernel_measurable τ) v
-  have htend_inner : Filter.Tendsto
-      (fun n => @inner ℂ H _ v ((stepApprox E (laplaceKernel τ) n) v)) Filter.atTop
-      (nhds (@inner ℂ H _ v ((integralBounded E (laplaceKernel τ)
-        (laplaceKernel_bdd τ hτ) (laplaceKernel_measurable τ)) v))) :=
-    Filter.Tendsto.inner tendsto_const_nhds htend_vec
-  -- the per-level bounds converge to the clean bound
-  have htend_bound : Filter.Tendsto
-      (fun n : ℕ => Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖)) Filter.atTop
-      (nhds (Real.exp (-Δ * τ) * (‖v‖ * ‖v‖))) := by
-    have h2 : Filter.Tendsto (fun n : ℕ => ((1 : ℝ) / 2) ^ n) Filter.atTop (nhds 0) :=
-      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-    have h1 : Filter.Tendsto (fun n : ℕ => τ / 2 ^ n) Filter.atTop (nhds 0) := by
-      have h3 := h2.const_mul τ
-      simpa [div_eq_mul_inv, one_div, inv_pow] using h3
-    have h4 : Filter.Tendsto (fun n : ℕ => -Δ * τ + τ / 2 ^ n) Filter.atTop
-        (nhds (-Δ * τ)) := by
-      simpa using tendsto_const_nhds.add h1
-    exact ((Real.continuous_exp.tendsto _).comp h4).mul_const _
-  exact le_of_tendsto_of_tendsto' htend_inner.norm htend_bound
-    (fun n => norm_inner_stepApprox_laplaceKernel_le E hτ hv n)
-
-#check @norm_spectralLaplace_le_of_gapped
+The per-level estimate it consumed, `norm_inner_stepApprox_laplaceKernel_le`
+above, is **kept**: `#print axioms` (s828) reports it pure kernel. It is
+proved mathematics about the sharp kernel, not a carrier, and the standing
+authorization is to retire *carriers*. -/
 
 /-! ### The axiom-free twin (session 820)
 
-Everything above this point carries `weighted_stepFun_L2_convergence` in its
-axiom closure — measured, not inferred (`#print axioms
-norm_spectralLaplace_le_of_gapped`). That axiom was **refuted** in sessions
-800-801: `weighted_stepFun_L2_convergence_general_yields_false` derives `False`
-from it. So the Wightman-to-Euclidean decay estimate, which is the named
-referent road for `Wightman_massGap_implies_OS_massGap`, was warrant-empty —
-derivable, but from an inconsistent premise. (`laplaceKernel`'s own docstring
-above still calls the dependency "Mathlib-debt"; that sentence was true when
-written and s800 made it false. Nothing in the build checks a docstring.)
+Through session 827, everything above this point carried
+`weighted_stepFun_L2_convergence` in its axiom closure. That axiom was
+**refuted** in sessions 800-801:
+`weighted_stepFun_L2_convergence_general_yields_false` derives `False` from
+it. So the Wightman-to-Euclidean decay estimate, which is the named referent
+road for `Wightman_massGap_implies_OS_massGap`, was warrant-empty — derivable,
+but from an inconsistent premise.
+
+**Session 828 retired the carriers themselves** (`prop-2026-08-12-013`), so
+the sentence above is now history rather than a live disclosure. What survives
+above this line is the *sharp-kernel* layer — `laplaceKernel`, its four
+lemmas, and the per-level estimate `norm_inner_stepApprox_laplaceKernel_le` —
+every one of which `#print axioms` reports as `[propext, Classical.choice,
+Quot.sound]`. The contamination was never in the kernel; it entered at the
+single point where `integralBounded` integrated a *measurable* (rather than
+continuous) integrand, which is exactly the declaration that was deleted.
 
 The repair is named by that same docstring: the kernel routes through the
 measurable-`f` calculus **only because the indicator cutoff makes it
@@ -1008,8 +975,9 @@ noncomputable def spectralLaplaceC (E : ProjectionValuedMeasure H) (v : H) (τ :
 
 #check @spectralLaplaceC
 
-/-- For `τ < 0` the axiom-free transform is the junk value `0`, matching
-`spectralLaplace_of_neg`. -/
+/-- For `τ < 0` the axiom-free transform is the junk value `0` — the standard
+Mathlib divergence convention (cf. division by zero), matching what the deleted
+s711 `spectralLaplace_of_neg` recorded. -/
 theorem spectralLaplaceC_of_neg (E : ProjectionValuedMeasure H) (v : H) {τ : ℝ}
     (hτ : τ < 0) : spectralLaplaceC E v τ = 0 := by
   simp only [spectralLaplaceC, dif_neg (not_le.mpr hτ)]
@@ -1135,9 +1103,10 @@ theorem norm_inner_stepApprox_laplaceKernelC_le (E : ProjectionValuedMeasure H)
 
 #check @norm_inner_stepApprox_laplaceKernelC_le
 
-/-- **Decay rate equals spectral gap — axiom-free.** The twin of
-`norm_spectralLaplace_le_of_gapped`, proved through the continuous kernel and
-`integralBoundedContinuous`, so its closure is exactly the kernel three.
+/-- **Decay rate equals spectral gap — axiom-free.** The replacement for the
+s711 `norm_spectralLaplace_le_of_gapped` (deleted s828), proved through the
+continuous kernel and `integralBoundedContinuous`, so its closure is exactly
+the kernel three.
 
 If `E([Δ,∞))` fixes `v` then `‖⟨v, e^{-τP₀} v⟩‖ ≤ e^{-Δτ}·‖v‖²` for `τ ≥ 0`.
 
@@ -1589,134 +1558,72 @@ end BorelPVM
 
 /-! #### The brick, specialized to Wightman theories
 
-**s797 COMPATIBILITY PATH (2026-08-06 audit P0).** `qft.spectralMeasureH`
-is Borel-grade since s797, but the spectral-Laplace machinery above
-(`spectralLaplace`, `norm_spectralLaplace_le_of_gapped`) is built over
-ALL-SETS PVMs (its `integralBounded`/stepApprox chain, s711). Porting that
-chain to the Borel grade is genuine new mathematics (the Borel bounded
-calculus of `BoundedBorelIntegration.lean` covers the continuous class;
-the Laplace kernel's indicator cutoff is discontinuous) — a build-queue
-item, not a retype. Until that port lands, the Wightman-level statements
-below take an EXPLICIT all-sets extension `Eall` of the theory's Borel
-spectral measure, tied by `hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm`.
-This preserves the s711 proofs verbatim and makes the set-theoretic cost
-VISIBLE: under CH at continuous spectrum no such `Eall` need exist (s733,
-Banach–Kuratowski) — exactly the vacuity that was previously hidden inside
-the all-sets field of `WightmanTheory` itself. -/
+**The s797 all-sets residue is GONE (closed s821, deleted s828).** History,
+because the shape recurs: `qft.spectralMeasureH` became Borel-grade in s797,
+while the s711 spectral-Laplace machinery was built over ALL-SETS PVMs. Rather
+than hide the mismatch, s797 made it a hypothesis — the Wightman-level
+statements took an explicit all-sets extension `Eall` tied by
+`hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm`, which made the
+set-theoretic cost VISIBLE (under CH at continuous spectrum no such `Eall`
+need exist — s733, Banach–Kuratowski).
 
-/-- **Two-point Schwinger function** at Euclidean time separation `τ`,
-along the state `v` (physically `v = φ(f)Ω`), through an all-sets
-extension `Eall` of the theory's spectral measure:
+The port that removed the need for it landed in s821 (`BoundedBorelIntegration`
+over the *clamped* continuous kernel, which is why the s797 note called the
+port blocked: it was reading the *sharp* kernel's discontinuity as the
+obstruction, and clamping dissolves it). s828 deleted the `Eall`-taking
+originals. Nothing below quantifies over an all-sets extension. -/
 
-  `⟨v, e^{-τP₀} v⟩` = the spectral Laplace transform of `Eall` at `v`.
+/-! **`schwingerTwoPoint`, `schwingerTwoPoint_decay` and
+`exists_gapped_vector_schwingerTwoPoint_decay` — DELETED session 828**
+(`prop-2026-08-12-013`).
 
-s797: the def is stated over the extension (see the section note); the tie
-to the theory is carried by the `hres` hypotheses of the theorems below,
-never silently by this definition. -/
-noncomputable def schwingerTwoPoint
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (Eall : ProjectionValuedMeasure H) (v : H) (τ : ℝ) : ℂ :=
-  ProjectionValuedMeasure.spectralLaplace Eall v τ
+All three unfolded to the deleted `spectralLaplace` and so carried the
+refuted `weighted_stepFun_L2_convergence` (measured, s828). Their live
+replacements are the `*B` statements immediately below — which additionally
+drop the all-sets extension `Eall` and its `hres` tie, so the CH residue
+s797 surfaced is gone from the statement rather than merely disclosed in it.
 
-#check @schwingerTwoPoint
-
-/-- **Decay of the two-point Schwinger function at the spectral-gap rate.**
-If `Eall` extends the theory's (Borel-grade) spectral measure and the
-spectral projection `E([Δ,∞))` of the Hamiltonian fixes `v`, then
-
-  ‖schwingerTwoPoint Eall v τ‖ ≤ e^{-Δτ}·‖v‖²   for τ ≥ 0.
-
-This is the decay-rate-equals-gap content of OS reconstruction at the
-two-point level, proved with no forward-tube distribution theory: the
-Wick rotation of the two-point function is literally the Laplace
-transform of the spectral measure, and the gap bounds the integrand.
-s797: conditional on the all-sets extension `Eall` existing — see the
-section note for why that hypothesis is now explicit. -/
-theorem schwingerTwoPoint_decay
-    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H)
-    (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm)
-    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
-    (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v) :
-    ‖schwingerTwoPoint Eall v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
-  have hproj : Eall.proj (Set.Ici Δ)
-      = qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici := by
-    rw [← hres]; rfl
-  exact ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
-    Eall hτ (by rw [hproj]; exact hv)
-
-#check @schwingerTwoPoint_decay
-
-/-- **Nonvacuity: a massive Wightman theory has a nonzero gapped state with
-Schwinger decay.** The `hasMassGap` predicate demands spectral weight at or
-above `Δ` (`E([Δ,∞)) ≠ 0`), so some nonzero vector is fixed by `E([Δ,∞))`
-and `schwingerTwoPoint_decay` applies to it with nontrivial content.
-This discharges the vacuity check of the Statement Verification Protocol
-for the decay theorem: its hypotheses are simultaneously instantiable in
-every theory with a mass gap — GIVEN an all-sets extension `Eall` (s797:
-see the section note; the extension's existence is the explicit residue
-of the retired all-sets grade). -/
-theorem exists_gapped_vector_schwingerTwoPoint_decay
-    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H)
-    (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm)
-    {Δ : ℝ} (hgap : qft.hasMassGap Δ) :
-    ∃ v : H, v ≠ 0 ∧
-      (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v ∧
-      ∀ τ : ℝ, 0 ≤ τ →
-        ‖schwingerTwoPoint Eall v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
-  obtain ⟨hΔ, hvanish, hne⟩ := hgap
-  -- extract a vector the above-gap projection does not annihilate
-  have hex : ∃ w : H,
-      (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm w ≠ 0 := by
-    by_contra hall
-    push_neg at hall
-    apply hne
-    apply OrthogonalProjection.ext_toClm
-    ext u
-    simpa [OrthogonalProjection.zero] using hall u
-  obtain ⟨w, hw⟩ := hex
-  refine ⟨(qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm w, hw,
-    (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).apply_apply w,
-    fun τ hτ => ?_⟩
-  exact schwingerTwoPoint_decay qft Eall hres hτ
-    ((qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).apply_apply w)
-
-#check @exists_gapped_vector_schwingerTwoPoint_decay
+The all-sets *hypothesis* went with them: nothing in this file now quantifies
+over a `ProjectionValuedMeasure` extension of the theory's Borel spectral
+measure. -/
 
 /-! #### The same statements without the all-sets residue (session 821)
 
 `qft.spectralMeasureH.pvm` is already a `BorelPVM` (s797). With the Borel-grade
 brick above, the Wightman-level statements no longer need an all-sets extension
 at all — no `Eall` parameter, no `hres` tie, and therefore none of the
-CH-vacuity cost that the s797 audit made explicit. These are the intended
+CH-vacuity cost that the s797 audit made explicit. These were the intended
 replacements for `schwingerTwoPoint` / `schwingerTwoPoint_decay` /
-`exists_gapped_vector_schwingerTwoPoint_decay`; those are kept for now because
-downstream text still references them, not because they carry content these
-lack.
+`exists_gapped_vector_schwingerTwoPoint_decay`, and **as of session 828 they
+are the only ones** — the originals are deleted.
 
-**s826 measurement of that "downstream text" claim.** The sentence above was
-written in s821 and is accurate, but it had never been executed, so nobody knew
-how much text it meant. Swept: **zero** declarations anywhere in `PhysProof/`
-depend on `spectralLaplace`, `schwingerTwoPoint`, `schwingerTwoPoint_decay` or
+**s826 measurement, s828 execution.** s821 wrote that the old chain was "kept
+for now because downstream text still references them"; that sentence had never
+been executed, so nobody knew how much text it meant. s826 swept it: **zero**
+declarations anywhere in `PhysProof/` depended on `spectralLaplace`,
+`schwingerTwoPoint`, `schwingerTwoPoint_decay` or
 `exists_gapped_vector_schwingerTwoPoint_decay` outside this file; **zero**
-`.sorry-db` entries name them; the entire downstream footprint is **three
-comment lines** in `Analysis/UnboundedOperator/PVMIntegration.lean` (1887, 1888,
-2425) plus two in `Physics/QFT/Axioms/WightmanAxioms.lean` that mention
-`laplaceKernel` only to say the clamp agrees with it. So the removal is a
-five-line prose edit and a deletion, with no code to redirect.
+`.sorry-db` entries named them; the entire downstream footprint was **three
+comment lines** in `Analysis/UnboundedOperator/PVMIntegration.lean` plus two in
+`Physics/QFT/Axioms/WightmanAxioms.lean`. s828 executed the deletion under
+Mischa's standing authorization and edited those five prose lines.
 
-The deletion itself is not taken here — it is `prop-2026-08-12-013`, filed with
-this measurement attached, because removing ~150 lines carrying the project's
-own s797/s800/s820 audit narrative is Mischa's call rather than the loop's.
-What is NOT a reason to delay it, and was almost taken for one: an equality
+What was NOT a reason to delay it, and was almost taken for one: an equality
 between the old chain and the new. s826 proved that equality and then removed
-it (see the operator-agreement block above) — it inherits the refuted axiom and
+it (see the operator-agreement block below) — it inherits the refuted axiom and
 so is evidence of nothing. The warrant for the replacement chain is
 `schwingerTwoPointB_decay` + `BorelPVM.tendsto_stepApprox_laplaceKernel`, both
-pure kernel, neither mentioning any refuted object. -/
+pure kernel, neither mentioning any refuted object.
+
+**The one correction s828 made to the proposal.** `prop-2026-08-12-013` listed
+fifteen declarations as "the chain". `#print axioms` on each reports **seven**
+carrying the refuted axiom. `laplaceKernel`, its four lemmas, and
+`norm_inner_stepApprox_laplaceKernel_le` are pure kernel — and `laplaceKernel`
+is load-bearing, since `tendsto_stepApprox_laplaceKernel_schwingerTwoPointB`
+(the s826 headline, itself pure) is *stated over* it. Deleting the list as
+written would have broken the build and destroyed warranted content. A "chain"
+named by narrative is not a contamination unit; the axiom entered at exactly
+one seam, `integralBounded` on a measurable integrand. -/
 
 /-- **Two-point Schwinger function, all-sets-free.** Stated over the theory's own
 Borel spectral measure. -/
@@ -1727,9 +1634,10 @@ noncomputable def schwingerTwoPointB
   BorelPVM.spectralLaplaceB qft.spectralMeasureH.pvm v τ
 
 /-- **Decay of the two-point Schwinger function at the spectral-gap rate — with
-no all-sets extension.** Compare `schwingerTwoPoint_decay`, which takes `Eall`
-and `hres`; this takes neither. The set-theoretic residue s797 surfaced is gone
-from the statement, not merely disclosed in it. -/
+no all-sets extension.** The s711 original took `Eall` and `hres`; this takes
+neither, so the set-theoretic residue s797 surfaced is gone from the statement
+rather than merely disclosed in it. (s828: the original is deleted, so this is
+now the only form.) -/
 theorem schwingerTwoPointB_decay
     {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -1821,25 +1729,26 @@ theorem tendsto_stepApprox_laplaceKernel_schwingerTwoPointB
 
 -- Sorry regression guards for the s711 spectral-Laplace brick (hand-placed;
 -- the auto-generated block below covers only .sorry-db entries).
--- NOTE: `assert_no_sorry` checks for `sorryAx` only. The `laplaceKernel` limit
--- theorems carry `weighted_stepFun_L2_convergence`, inherited from
--- `integralBounded` on measurable integrands.
 --
--- CORRECTION (s820): this comment called that a "documented Mathlib-debt
--- axiom". It is not — sessions 800-801 REFUTED it
--- (`weighted_stepFun_L2_convergence_general_yields_false` derives `False`), so
--- every theorem below carrying it is warrant-empty rather than merely
--- unproved. The sentence was true when written and went false underneath it;
--- nothing in the build checks a comment. The s820 clamped-kernel twins
--- (`*_laplaceKernelC*`, `spectralLaplaceC`) are the axiom-free replacements
--- and are pinned by `assert_pure_kernel` below, which — unlike this comment —
--- fails the build if it ever stops being true.
+-- HISTORY (s820 correction, s828 execution). This comment once said the
+-- `laplaceKernel` limit theorems carry a "documented Mathlib-debt axiom".
+-- They carried `weighted_stepFun_L2_convergence`, and s800/s801 REFUTED it
+-- (`weighted_stepFun_L2_convergence_general_yields_false` derives `False`),
+-- so those theorems were warrant-empty rather than merely unproved. s820
+-- corrected the sentence; **s828 deleted the seven declarations it described**
+-- (`prop-2026-08-12-013`). The remainder of the sharp-kernel layer is pure
+-- kernel and now says so under `assert_pure_kernel`, which — unlike a
+-- comment — fails the build if it ever stops being true.
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_le_of_orthogonal_of_inner_eq
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_disjoint_le
 assert_no_sorry ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernel_le
-assert_no_sorry ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
-assert_no_sorry schwingerTwoPoint_decay
-assert_no_sorry exists_gapped_vector_schwingerTwoPoint_decay
+-- s828: the sharp-kernel layer that survived the deletion is pure kernel.
+-- These four guards are what make "the contamination was at the integration
+-- seam, not in the kernel" a build invariant instead of a session's claim.
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernel
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernel_bdd
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernel_measurable
+assert_pure_kernel ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernel_le
 
 -- s820 clamped-kernel chain: sorry-free AND axiom-free. `assert_pure_kernel`
 -- rules out every axiom at once, so these fail the build the moment anything

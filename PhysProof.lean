@@ -565,11 +565,7 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralUnbounded
   PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto
   PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff
-  PhysProof.ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
   PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
-  PhysProof.ProjectionValuedMeasure.spectralLaplace
-  PhysProof.ProjectionValuedMeasure.spectralLaplace_of_neg
-  PhysProof.ProjectionValuedMeasure.spectralLaplace_zero_vector
   PhysProof.ProjectionValuedMeasure.stepApprox_convergence
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
   PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents
@@ -586,7 +582,6 @@ assert_axiom_carriers_confined
   PhysProof.borelFunctionalCalculus
   PhysProof.bounded_integrals_agree_of_represents
   PhysProof.cauchySeq_tfc
-  PhysProof.exists_gapped_vector_schwingerTwoPoint_decay
   PhysProof.functionalCalculus_polynomial
   PhysProof.ib_fun_indep
   PhysProof.ib_indep
@@ -604,8 +599,6 @@ assert_axiom_carriers_confined
   PhysProof.scalarMeasure_agree_Ico_of_represents
   PhysProof.scalarMeasure_diag_eq_of_represents
   PhysProof.scalarMeasure_eq_of_bounded_integrals_agree
-  PhysProof.schwingerTwoPoint
-  PhysProof.schwingerTwoPoint_decay
   PhysProof.spectralGenerator_extends
   PhysProof.spectralGenerator_extends_unconditional
   PhysProof.spectralGenerator_restriction

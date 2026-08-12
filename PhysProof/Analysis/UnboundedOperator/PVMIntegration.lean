@@ -1881,14 +1881,21 @@ calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
 The list in the previous paragraph was assembled by hand in s573 and carried
 unchanged for 228 sessions. `#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`)
 sweeps all 774k declarations and reports **54** reportable project carriers
-(+37 compiler-generated). The four named above are in it; so are
-`SpectralMeasure.Represents` — a *definition*, which is why the axiom sits in
-statements and not only in proofs — `stones_theorem_forward` and its
-`_unconditional` companion, `schwingerTwoPoint_decay` and
-`exists_gapped_vector_schwingerTwoPoint_decay` on the OS road, and
-`RiemannHypothesis.diagonalBKSpectralMeasure_represents`. Three pillars, not
-one chain. The set is pinned two-sided in `PhysProof.lean`, so it can neither
-grow nor rot unnoticed.
+(+37 compiler-generated) at the time of that sweep. The four named above are in
+it; so are `SpectralMeasure.Represents` — a *definition*, which is why the axiom
+sits in statements and not only in proofs — `stones_theorem_forward` and its
+`_unconditional` companion, and
+`RiemannHypothesis.diagonalBKSpectralMeasure_represents`. Three pillars, not one
+chain. The set is pinned two-sided in `PhysProof.lean`, so it can neither grow
+nor rot unnoticed.
+
+**s828 — the OS-road carriers are gone.** The s801 census also listed
+`schwingerTwoPoint_decay` and `exists_gapped_vector_schwingerTwoPoint_decay`
+here. Session 828 executed `prop-2026-08-12-013` and deleted them along with
+five siblings (`spectralLaplace` + `_of_neg` + `_zero_vector`,
+`norm_spectralLaplace_le_of_gapped`, `schwingerTwoPoint`); their pure-kernel
+replacements were already built in s820/s821/s826. The Osterwalder–Schrader
+road no longer carries this axiom anywhere.
 Two honest closure paths remain, both multi-session: (a) build the averaged
 dyadic form (conditional expectation against the dyadic filtration + Mathlib
 martingale L² convergence, `MeasureTheory.Submartingale.ae_tendsto_limitProcess`),
@@ -2418,12 +2425,13 @@ closure reaches `weighted_stepFun_L2_convergence` is derivable from `False` and
 therefore establishes nothing, whatever its statement says and however clean its
 proof looks. That set is measured — not estimated — by
 `#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`, s801) and pinned
-two-sided in `PhysProof.lean`. It is 54 declarations, spanning the spectral
+two-sided in `PhysProof.lean`. It was 54 declarations, spanning the spectral
 bridge (`SpectralMeasure.Represents`, a *definition*, so the axiom sits in
 statements and not only in proofs), Stone's theorem
-(`stones_theorem_forward`), the Osterwalder–Schrader road
-(`schwingerTwoPoint_decay`) and the Riemann pillar
-(`RiemannHypothesis.diagonalBKSpectralMeasure_represents`).
+(`stones_theorem_forward`), the Osterwalder–Schrader road and the Riemann
+pillar (`RiemannHypothesis.diagonalBKSpectralMeasure_represents`). **The OS
+seven were deleted in s828** (`prop-2026-08-12-013`) once their pure-kernel
+replacements existed; the rest still await the migration below.
 
 This is containment, not repair. The repair is the re-routing migration
 (`prop-2026-08-08-005`). -/
