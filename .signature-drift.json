@@ -1,7 +1,109 @@
 {
-  "generated": "2026-08-12T15:27:48.751300",
-  "previous_snapshot": "2026-08-12T10:29:06.243774",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-08-12T16:45:57.064694",
+  "previous_snapshot": "2026-08-12T15:27:48.751636",
+  "total_findings": 9,
+  "by_severity": {
+    "medium": 9
+  },
+  "findings": [
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration integralBounded_comp_continuous was removed",
+      "name": "integralBounded_comp_continuous",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 4083,
+      "old_sig": "theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuo",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration integralBounded_adjoint_continuous was removed",
+      "name": "integralBounded_adjoint_continuous",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 4559,
+      "old_sig": "theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBounded E f hf hfc.",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration spectralLaplace was removed",
+      "name": "spectralLaplace",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 555,
+      "old_sig": "noncomputable def spectralLaplace (E : ProjectionValuedMeasure H) (v : H) (\u03c4 : \u211d) : \u2102 := if h\u03c4 : 0 \u2264 \u03c4 then @inner \u2102 H _ v ((integralBounded E (laplaceKernel \u03c4) (laplaceKernel_bdd \u03c4 h\u03c4) (laplaceKernel",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration spectralLaplace_of_neg was removed",
+      "name": "spectralLaplace_of_neg",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 565,
+      "old_sig": "theorem spectralLaplace_of_neg (E : ProjectionValuedMeasure H) (v : H) {\u03c4 : \u211d} (h\u03c4 : \u03c4 < 0) : spectralLaplace E v \u03c4 = 0",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration spectralLaplace_zero_vector was removed",
+      "name": "spectralLaplace_zero_vector",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 571,
+      "old_sig": "theorem spectralLaplace_zero_vector (E : ProjectionValuedMeasure H) (\u03c4 : \u211d) : spectralLaplace E 0 \u03c4 = 0",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration norm_spectralLaplace_le_of_gapped was removed",
+      "name": "norm_spectralLaplace_le_of_gapped",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 783,
+      "old_sig": "theorem norm_spectralLaplace_le_of_gapped (E : ProjectionValuedMeasure H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394)).toClm v = v) : \u2016spectralLaplace E v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * ",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration schwingerTwoPoint was removed",
+      "name": "schwingerTwoPoint",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1616,
+      "old_sig": "noncomputable def schwingerTwoPoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Eall : ProjectionValuedMeasure H) (v : H) (\u03c4 : \u211d) : \u2102",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration schwingerTwoPoint_decay was removed",
+      "name": "schwingerTwoPoint_decay",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1635,
+      "old_sig": "theorem schwingerTwoPoint_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory Fi",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration exists_gapped_vector_schwingerTwoPoint_decay was removed",
+      "name": "exists_gapped_vector_schwingerTwoPoint_decay",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1660,
+      "old_sig": "theorem exists_gapped_vector_schwingerTwoPoint_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qf",
+      "new_sig": "(removed)"
+    }
+  ]
 }

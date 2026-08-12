@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T16:10:48-06:00 -->
+<!-- Last updated: 2026-08-12T16:39:59-06:00 -->
 
 ## Current Project State
 
@@ -310,14 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       828 sessions
+       829 sessions
 
 ### Next Priority
-1. **`bounded_integrals_agree_of_represents` at the clamp grade**
-   (`Analysis/UnboundedOperator/SpectralTheorem.lean:2013` → new clamp-grade home). WHY: it is
-   the next link of `prop-2026-08-12-009` and the one that gates the other five — the
-   projection-agreement step everything downstream reduces to. STRATEGY: the hard dependency is
-   `scalarMeasure_agree_Ico_of_represents`, which derives Ico-agreement of the scalar measures
-   from the resolvent identity; restate *that* over `PVMRepresentsC` first, since
-   `resolventFun` is continuous and therefore already lives on the axiom-free
+1. **`scalarMeasure_agree_Ico_of_represents` at clamp grade**
+   (`SpectralTheorem.lean`). WHY: unchanged from s828 — it gates the other five
+   links of `prop-2026-08-12-009`, and today's table says `SpectralTheorem` is
+   the single heaviest contaminated module on the charter's Layer 1. STRATEGY:
+   restate over `PVMRepresentsC`; `resolventFun` is continuous so the resolvent
+   step should live on `integralBoundedContinuous` already. MEDIUM, ~120 lines.
+
+2. **`prop-2026-08-12-015` step 1** — delete `integralBounded_congr_proj` and
 - …(truncated — see latest journal)

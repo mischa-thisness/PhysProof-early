@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T16:09:54.205453",
+  "generated": "2026-08-12T16:39:04.731705",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32958,6 +32958,96 @@
       "session": 828,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: running the falsifier one session early, against the thing I was",
+      "session": 829,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: my choice of unit.** The proxy was \"does a file's declaration set",
+      "session": 829,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*what can I enumerate cheaply*. `env.getModuleIdxFor?` hands you files.",
+      "session": 829,
+      "heading": "What worked",
+      "sorry_refs": [
+        "env.getModuleIdxFor?"
+      ]
+    },
+    {
+      "description": "**Worked: the positive control, unplanned.** My first registry named",
+      "session": 829,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Considered and rejected: landing the `AntiunitaryFunctionalCalculus`",
+      "session": 829,
+      "heading": "What worked",
+      "sorry_refs": [
+        "AntiunitaryFunctionalCalculus"
+      ]
+    },
+    {
+      "description": "**Rank contamination by fraction, not by presence.** A refuted axiom's",
+      "session": 829,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A registry of project axioms cannot be a list of identifiers.** Two of the",
+      "session": 829,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Before choosing a measurement, write down two units: the one the prose",
+      "session": 829,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 829,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Visibility is reachability, and no integrity dimension watches it.**",
+      "session": 829,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A \"registry of axioms\" is not a list of names.** Lean mangles `private`",
+      "session": 829,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "private"
+      ]
+    },
+    {
+      "description": "**A binary falsifier has no slot for \"confirmed and refuted\".**",
+      "session": 829,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 829,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*sortable* is the part that changed what I did next: the fraction ranking is",
+      "session": 829,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37153,6 +37243,26 @@
       "type": "discovery",
       "context": "prop-2026-08-12-009",
       "description": "learned, and it re-prices the whole migration: the foundational uniqueness step's proof does not use a SINGLE property of integralUnbounded. It uses only the predicate's second component \u2014 'T and the integral agree on the domain in weak form' \u2014 twice, then closes by ext_inner_right. The integral app"
+    },
+    {
+      "type": "strategy",
+      "context": "session_829",
+      "description": "session 829: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "829",
+      "description": "Iteration 2. Running the falsifier I logged an hour ago (pexp-828-01) BEFORE building on the claim it protects. The claim: a narrative unit ('the X chain') routinely hides an axiom-closure split. The test: group every file's declarations by closure and flag files whose members split. If only WickRot"
+    },
+    {
+      "type": "discovery",
+      "context": "AntiunitaryFunctionalCalculus",
+      "description": "learned, from the tail rather than the headline: the useful signal in the closure sweep is the FRACTION, not the split. AntiunitaryFunctionalCalculus is 5 of 8 declarations carrying the refuted weighted_stepFun_L2_convergence \u2014 63%, nearly whole-file, and by a wide margin the most contaminated modul"
+    },
+    {
+      "type": "discovery",
+      "context": "private_lemma_illusion_third_sighting",
+      "description": "learned, and it is the s821 shape for the third time: two of the five replacements AntiunitaryFunctionalCalculus needs already exist and are simply not reachable. integralBoundedContinuous_congr_pvm is public in SpectralGeneralCaseAudit.lean:720; integralBoundedContinuous_congr_symbol is PRIVATE in "
     }
   ],
   "effectiveness": [
@@ -42456,10 +42566,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4518,
+    "journal_insights": 4532,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 72,
+    "activity_events": 76,
     "effectiveness_scored": 346
   },
   "by_module": {
