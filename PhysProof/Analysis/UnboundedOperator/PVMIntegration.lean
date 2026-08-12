@@ -1929,7 +1929,12 @@ s800 do not survive execution:
   the reach is pinned two-sided in `PhysProof.lean` — containment where s800
   wrote quarantine.
 * *"Blast radius: the measurable-grade chain only."* Measured at 54 project
-  declarations across three pillars (see the s801 paragraph above). The
+  declarations across three pillars (see the s801 paragraph above);
+  **re-measured at 82 in s803** after a filter defect in
+  `PhysProof/Util/AxiomCarriers.lean` was found to bucket every `private`
+  declaration as compiler-generated (`Name.isInternalDetail` answers `true`
+  for `_private.…`). The 54 was understated by 28 private carriers; the
+  s801 conclusion is unchanged and the reach is larger than recorded. The
   clamp/Borel chain is indeed unaffected — that part holds — but
   `SpectralMeasure.Represents`, Stone's theorem forward direction, the
   Schwinger two-point decay on the OS road and the Riemann pillar's spectral
@@ -4890,7 +4895,29 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     v4.30 does not provide at the PVM level. (Mathlib has DCT for
     scalar measures but no PVM-specialized version, and the PhysProof
     `weighted_stepFun_L2_convergence` axiom covers the scalar reduction
-    only for continuous `f`.) See `cauchySeq_stepApprox_measurable`
+    for bounded *measurable* `f` — **corrected s803**: this sentence read
+    "only for continuous `f`" from s239 until s803, and that was false about
+    the axiom it describes. `weighted_stepFun_L2_convergence`
+    (PVMIntegration.lean:1963) binds `(hf : ∀ t, ‖f t‖ ≤ C)` and
+    `(hf_meas : Measurable f)` and no continuity hypothesis at all. The
+    correction is not cosmetic: the missing continuity restriction is
+    precisely why s800 could refute that axiom, so the sentence was
+    describing a safety property the type never had, on the page where a
+    reader would go looking for one.
+
+    Found by the s803 prose-restriction scanner
+    (`scripts/detect-prose-restriction.py`) on the phrase "only for" — the
+    hypothesis being that a docstring which has to restrict what the type
+    does not restrict is a falsity predictor (heartbeat 529, `pexp-801-01`).
+    This hit is a true positive.
+
+    *Guard deliberately not added, and why:* the two-sided pin for this
+    sentence would be an eta-expansion of the axiom at a measurable-but-not-
+    continuous `f`, which fails to elaborate the day a continuity hypothesis
+    appears. It is not added here because it would make a 22nd carrier for an
+    axiom already kernel-refuted (s800/s801) whose re-routing repair is
+    blocked on `prop-2026-08-08-005`. Add it with the repair, not before.)
+    See `cauchySeq_stepApprox_measurable`
     (proved up to the inner Cauchy gap, session 157).
 
     **Why axiom.** The mathematical claim is a routine consequence of

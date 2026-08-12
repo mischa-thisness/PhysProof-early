@@ -502,7 +502,12 @@ assert_axiom_cooccurrence_confined
 -- Unlike the ODE pair above, no co-occurrence is needed: this ONE axiom is
 -- enough, so every declaration reaching it is derivable from `False` and
 -- establishes nothing. The axiom's own docstring recorded the blast radius as
--- four consumers, measured in session 573. The sweep below measured 54.
+-- four consumers, measured in session 573. The sweep below measured 54 — and
+-- then 82 in s803, once `isGeneratedName` stopped treating Lean's `_private.`
+-- mangling as compiler-generated boilerplate. All 28 added names are private,
+-- every one of the original 54 is still a carrier, and the list below is the
+-- corrected superset: a blind filter had been under-reporting the reach of a
+-- kernel-refuted axiom by a third.
 --
 -- Two-sided, per the s788 rule: a NEW carrier fails the build, so the reach of
 -- a known-false premise cannot grow silently; and a LISTED carrier that stops
@@ -516,28 +521,14 @@ assert_axiom_cooccurrence_confined
 -- shrinks with it — that failure is the intended notification.
 assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
-  PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-  PhysProof.PVMRepresents
-  PhysProof.borelFunctionalCalculus
-  PhysProof.cauchySeq_tfc
-  PhysProof.exists_gapped_vector_schwingerTwoPoint_decay
-  PhysProof.functionalCalculus_polynomial
-  PhysProof.ib_indep
-  PhysProof.integralUnbounded_eq_limUnder
-  PhysProof.norm_integralBounded_le
-  PhysProof.schwingerTwoPoint
-  PhysProof.schwingerTwoPoint_decay
-  PhysProof.spectralGenerator_extends
-  PhysProof.spectralGenerator_extends_unconditional
-  PhysProof.spectralGenerator_restriction
-  PhysProof.spectralGenerator_restriction_unconditional
-  PhysProof.stones_theorem_forward
-  PhysProof.stones_theorem_forward_unconditional
-  PhysProof.tendsto_tfc
   PhysProof.AntiunitaryInvolution.commutes_integralBounded_of_fixed
   PhysProof.AntiunitaryInvolution.conjCLM_integralBounded
   PhysProof.AntiunitaryInvolution.conjCLM_integralBounded_of_fixed
+  PhysProof.PVMRepresents
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
+  PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed
+  PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals
+  PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq
   PhysProof.ProjectionValuedMeasure.integralBounded
   PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
   PhysProof.ProjectionValuedMeasure.integralBounded_add
@@ -548,17 +539,26 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_congr_fun
   PhysProof.ProjectionValuedMeasure.integralBounded_congr_proj
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
+  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
+  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
   PhysProof.ProjectionValuedMeasure.integralBounded_one
+  PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas
+  PhysProof.ProjectionValuedMeasure.integralDomain
+  PhysProof.ProjectionValuedMeasure.integralDomain_dense
+  PhysProof.ProjectionValuedMeasure.integralLinearMap
   PhysProof.ProjectionValuedMeasure.integralUnbounded
   PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto
   PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff
   PhysProof.ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped
+  PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
   PhysProof.ProjectionValuedMeasure.spectralLaplace
   PhysProof.ProjectionValuedMeasure.spectralLaplace_of_neg
   PhysProof.ProjectionValuedMeasure.spectralLaplace_zero_vector
+  PhysProof.ProjectionValuedMeasure.stepApprox_convergence
+  PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
   PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents
   PhysProof.SpectralMeasure.Represents
   PhysProof.UnboundedOperator.diagGapOperator_represents
@@ -570,6 +570,39 @@ assert_axiom_carriers_confined
   PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM
   PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'
   PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax
+  PhysProof.borelFunctionalCalculus
+  PhysProof.bounded_integrals_agree_of_represents
+  PhysProof.cauchySeq_tfc
+  PhysProof.exists_gapped_vector_schwingerTwoPoint_decay
+  PhysProof.functionalCalculus_polynomial
+  PhysProof.ib_fun_indep
+  PhysProof.ib_indep
+  PhysProof.ib_resolvent_left_inverse
+  PhysProof.inner_tfc_eq
+  PhysProof.integralBounded_inner_diag_eq_integral
+  PhysProof.integralBounded_inner_eq_of_stepApprox_eq
+  PhysProof.integralBounded_one_plus_z_resolvent
+  PhysProof.integralUnbounded_eq_limUnder
+  PhysProof.integralUnbounded_idℂ_eq_of_represents
+  PhysProof.norm_integralBounded_le
+  PhysProof.norm_tfc_idℂ_eq_of_represents
+  PhysProof.proj_eq_of_represents
+  PhysProof.resolvent_integralBounded_agree
+  PhysProof.scalarMeasure_agree_Ico_of_represents
+  PhysProof.scalarMeasure_diag_eq_of_represents
+  PhysProof.scalarMeasure_eq_of_bounded_integrals_agree
+  PhysProof.schwingerTwoPoint
+  PhysProof.schwingerTwoPoint_decay
+  PhysProof.spectralGenerator_extends
+  PhysProof.spectralGenerator_extends_unconditional
+  PhysProof.spectralGenerator_restriction
+  PhysProof.spectralGenerator_restriction_unconditional
+  PhysProof.spectralMeasure_unique
+  PhysProof.stones_theorem_forward
+  PhysProof.stones_theorem_forward_unconditional
+  PhysProof.tendsto_product_tfc
+  PhysProof.tendsto_product_tfc_axiom
+  PhysProof.tendsto_tfc
 
 -- ============================================================
 -- Carrier confinement: the Clay-road axiom (session 801)
@@ -616,16 +649,27 @@ assert_axiom_carriers_confined
 -- if either turns out false, the repair is one declaration wide. The gate keeps
 -- it that way while the truth question stays open.
 --
+-- CORRECTED later in s803: that measurement was taken with a filter that
+-- bucketed every `private` declaration as compiler-generated, so it could not
+-- see these two axioms at all — including as carriers of themselves.
+-- Re-measured after the repair in PhysProof/Util/AxiomCarriers.lean: TWO
+-- carriers each, the second being the axiom itself. The substantive claim
+-- survives unchanged (one wrapper apiece, so a repair is still one declaration
+-- wide); what was wrong was a number read off a blind instrument, hours after
+-- that instrument was cited as the reason to trust the number.
+--
 -- The pattern form fails on a pattern matching NO axiom, so retiring or
 -- renaming either target breaks the build here rather than turning these lines
 -- silently vacuous.
 assert_axiom_carriers_confined_matching
   "PhysProof.bisectLimit_is_eigenvalue_axiom" to
   PhysProof.bisectLimit_is_eigenvalue
+  PhysProof.bisectLimit_is_eigenvalue_axiom
 
 assert_axiom_carriers_confined_matching
   "PhysProof.bisectNth_converges_to_ith_axiom" to
   PhysProof.bisectNth_converges_to_ith
+  PhysProof.bisectNth_converges_to_ith_axiom
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

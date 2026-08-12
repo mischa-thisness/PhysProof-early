@@ -66,7 +66,9 @@ load-bearing structure.
 
 **s802 — the census's first run measured the census.** Its top two entries were
 `LCQFT.CausallyConvexM.placeholder` and `LCQFT.PreservesOrientationM.placeholder`
-at 59 carriers each, *above* the refuted `weighted_stepFun_L2_convergence` at 54.
+at 59 carriers each, *above* the refuted `weighted_stepFun_L2_convergence` at 54
+(that 54 is itself an s802-era figure; the s803 `private` repair below raises it
+to 82 — the ordering conclusion drawn here is unaffected, the magnitude is not).
 Checked against source, that ordering was an artefact: both placeholders are
 default values of `structure` fields, so each picked up a dozen-odd
 `casesOn` / `rec` / `mk` / `injEq` / projection names that Lean mints and nobody
@@ -189,11 +191,37 @@ would make counts incomparable between axioms.
 
 They are still counted — `#axiom_carriers` reports the excluded total — because
 a filter that silently discards is the failure mode this whole module exists to
-prevent. -/
+prevent.
+
+**s803 correction — `private` is not "compiler-generated".** The first line of
+this test used to be `n.isInternalDetail` on the raw name, and
+`Name.isInternalDetail` answers `true` for every `_private.…` name. Lean mangles
+*every* `private` declaration into that form, so this filter was silently
+bucketing all **1078** `private` declarations in `PhysProof/` as Lean-minted
+boilerplate — precisely the "filter that silently discards" the paragraph above
+says the module exists to prevent. Measured consequence at the site that
+surfaced it: `spectralPVM_exists_axiom` reported **1** reportable carrier where
+**5** hand-written declarations carry it, four of them private wrappers on the
+spectral bridge.
+
+The blast radius was every consumer of this predicate: `#axiom_carriers`,
+`#axiom_carriers_matching`, `#axiom_carrier_census` (whose ranking is the
+project's stated axiom-retirement priority order), and both
+`assert_axiom_carriers_confined` gates — which could not pin a private carrier
+at all, so a private declaration could begin carrying a quarantined axiom and
+the two-sided gate would stay green. That is the same shape as the s801 finding
+that motivated the gate: a containment mechanism that was a sentence.
+
+The repair maps the name back through `privateToUserName` before asking the
+internal-detail and component questions; genuinely internal names
+(`_proof_1`, `.eq_1`, `.match_1`) are unaffected because the mapping is the
+identity on them. The projection lookup stays on the raw `n`, which is the name
+the environment knows. -/
 private def isGeneratedName (env : Environment) (n : Name) : Bool :=
-  n.isInternalDetail
-    || n.components.any (· == `native_decide)
-    || (match n.components.reverse with
+  let u := privateToUserName n
+  u.isInternalDetail
+    || u.components.any (· == `native_decide)
+    || (match u.components.reverse with
         | leaf :: _ => generatedLeafNames.contains leaf
         | [] => false)
     || (env.getProjectionFnInfo? n).isSome
@@ -323,6 +351,26 @@ elab "#axiom_carriers " a:ident : command => do
              (+{generated} compiler-generated, excluded from pinning):\
              {renderNames reportable 200}"
 
+/-- Resolve a carrier name written in a confinement list.
+
+**s803.** A carrier list has to be able to name `private` declarations: the
+s803 repair of `isGeneratedName` made 1078 of them visible, and 28 of the 82
+carriers of `weighted_stepFun_L2_convergence` are private. Lean mangles those
+into `_private.<Module>.0.<UserName>`, which cannot be written as an ident at
+all, and their user-facing name does not resolve outside the declaring module —
+so `realizeGlobalConst` cannot reach them from `PhysProof.lean`, which is the
+only file that sees the whole environment.
+
+So a listed ident is matched against the swept carrier set by **user-facing
+name** (`privateToUserName`), falling back to ordinary global resolution.
+
+Lenient matching is safe here *only because the gate is two-sided*: a name that
+matches nothing is reported by the STALE branch and fails the build, so a typo
+cannot become a silent no-op — which is exactly what a one-sided suppression
+list would have turned it into. -/
+private def matchesCarrier (listed : Name) (carrier : Name) : Bool :=
+  carrier == listed || privateToUserName carrier == listed
+
 open PhysProof.Util in
 /-- `assert_axiom_carriers_confined A to d₁ d₂ … dₙ` — the build gate on a
 known-bad axiom's reach.
@@ -351,11 +399,10 @@ When the axiom is finally repaired, this line fails and must be deleted — that
 failure is the intended notification, not a bug. -/
 elab "assert_axiom_carriers_confined " a:ident " to " ds:ident* : command => do
   let na ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo a
-  let mut acknowledged : Array Name := #[]
-  for d in ds do
-    acknowledged := acknowledged.push (← liftCoreM <| realizeGlobalConstNoOverloadWithInfo d)
+  let acknowledged : Array Name := ds.map (fun d => d.getId)
   let (scanned, reportable, generated) ← sweepCarriers na
-  let unexpected := reportable.filter (fun o => !acknowledged.contains o)
+  let unexpected := reportable.filter (fun o =>
+    !acknowledged.any (fun d => matchesCarrier d o))
   if !unexpected.isEmpty then
     throwError
       "assert_axiom_carriers_confined failed (NEW carrier): {unexpected.size} \
@@ -365,7 +412,8 @@ elab "assert_axiom_carriers_confined " a:ident " to " ds:ident* : command => do
        premise the project does not stand behind. Either route the declaration \
        off the axiom, or add it to the list and accept the record.\
        {renderNames unexpected}"
-  let stale := acknowledged.filter (fun d => !reportable.contains d)
+  let stale := acknowledged.filter (fun d =>
+    !reportable.any (fun o => matchesCarrier d o))
   if !stale.isEmpty then
     throwError
       "assert_axiom_carriers_confined failed (STALE acknowledgement): \
@@ -444,9 +492,7 @@ renaming the target breaks the build instead of turning this assertion silently
 vacuous. -/
 elab "assert_axiom_carriers_confined_matching " ax:str " to " ds:ident* : command => do
   let pat := ax.getString
-  let mut acknowledged : Array Name := #[]
-  for d in ds do
-    acknowledged := acknowledged.push (← liftCoreM <| realizeGlobalConstNoOverloadWithInfo d)
+  let acknowledged : Array Name := ds.map (fun d => d.getId)
   let (scanned, reportable, generated, matched) ← sweepCarriersMatching pat
   if matched.isEmpty then
     throwError
@@ -454,14 +500,16 @@ elab "assert_axiom_carriers_confined_matching " ax:str " to " ds:ident* : comman
        matches '{pat}' among {scanned} declaration(s) scanned. If the axiom was \
        renamed or retired, update or delete this assertion — leaving it would \
        make it silently vacuous."
-  let unexpected := reportable.filter (fun o => !acknowledged.contains o)
+  let unexpected := reportable.filter (fun o =>
+    !acknowledged.any (fun d => matchesCarrier d o))
   if !unexpected.isEmpty then
     throwError
       "assert_axiom_carriers_confined_matching failed (NEW carrier): \
        {unexpected.size} declaration(s) of {scanned} scanned rest on an axiom \
        matching '{pat}' without being listed \
        (+{generated} compiler-generated, not pinned).{renderNames unexpected}"
-  let stale := acknowledged.filter (fun d => !reportable.contains d)
+  let stale := acknowledged.filter (fun d =>
+    !reportable.any (fun o => matchesCarrier d o))
   if !stale.isEmpty then
     throwError
       "assert_axiom_carriers_confined_matching failed (STALE acknowledgement): \

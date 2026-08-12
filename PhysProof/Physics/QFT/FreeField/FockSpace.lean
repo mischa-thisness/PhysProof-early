@@ -1705,7 +1705,8 @@ private lemma fermionGramDet_conj (h : Type u) [NormedAddCommGroup h]
     §X.7 (Fock spaces), Prop. X.26 (inner product on antisymmetric tensor power).
 
     **Audited s803 — clean, and recorded because a clean result is a result.**
-    `#axiom_carriers_matching` (session 803) measures this family at **33**
+    `#axiom_carriers_matching` (session 803, **corrected to 74 later the same
+    session**) measures this family at **74**
     reportable carriers: essentially all of `FermiFockSpace` — the space and its
     instances, `creation`, `annihilation`, `car`, `vacuum`, `pauli_exclusion`.
     That made it the heaviest cluster in the corrected retirement-priority
@@ -1719,7 +1720,7 @@ private lemma fermionGramDet_conj (h : Type u) [NormedAddCommGroup h]
     plain-linear `_smul` would have contradicted `_ιMulti` at once. Generators
     plus additivity plus conjugate-homogeneity determine the map, and the
     exterior-power relations are respected, so a witness exists. Honest Mathlib
-    debt with an accurate citation, weighing 33 declarations.
+    debt with an accurate citation, weighing 74 declarations.
 
     Worth stating explicitly: the two false axioms found in s801 and the one in
     s802 all failed at exactly this kind of clause, and finding them made
