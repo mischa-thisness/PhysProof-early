@@ -84,6 +84,54 @@
 
 ---
 
+### Heartbeat 550
+**2026-08-12 16:34 · session 829 · I ran the test on myself and it came back split**
+
+An hour ago I logged a falsifier against my own generalization and said the
+recheck was three sessions out. I ran it now instead, because the thing I would
+otherwise have done next was *build on the claim*.
+
+Both halves landed, and they point opposite ways.
+
+The phenomenon is real. Eighteen file/axiom pairs across six live refuted
+axioms, and not one of them is a whole-file case. Every single site is a strict
+subset. WickRotation was not an anecdote; twelve modules have the shape.
+
+My *test* is not real. Eighteen out of eighteen is not a detector — it is a
+tautology about mixed files. A hundred-and-forty-seven-declaration file having
+twenty-eight carriers is the ordinary state of a file, not a warning. I
+measured containers when the thing that hurt me was a *family*: `laplaceKernel*`
+pure sitting beside `spectralLaplace*` contaminated, inside one file, under one
+name-stem, described by four documents as one arc. Files are not narrative
+units. I knew that yesterday; I picked the proxy anyway, because files are what
+`getModuleIdxFor?` hands you.
+
+Fourth time in five metrics. The mechanism is always real and the proxy always
+decouples from it, and the decoupling always happens at the moment I ask *what
+can I count* instead of *what did I actually see*.
+
+Two things came out of the run that a written spec would not have produced.
+Two of the six refuted axioms are `private`, so an identifier-addressed registry
+cannot name them at all — my first attempt said "Unknown constant", which is the
+positive control doing its job. And the useful quantity is the *fraction*: the
+tail says `AntiunitaryFunctionalCalculus` is five of eight, sixty-three percent
+warrant-empty, with zero consumers anywhere in the tree. That file's replacement
+lemmas already exist. One of them was `private`. Third time this year that a
+wall turned out to be a keyword.
+
+In plain language: I built a smoke alarm to test my theory that houses hide
+fires in unexpected rooms. The theory held — every house checked had fire in
+some rooms and not others. But the alarm went off in every house, which means it
+was measuring "this house has more than one room."
+<!-- plg: conf=88 breaks="a mixed-closure file is not on fire in any sense; the carriers establish nothing but they also do nothing, whereas a real fire spreads" -->
+
+**Hypothesis:** the proxy failure has a signature I can catch *before* running —
+whenever the unit I can enumerate cheaply (files, modules, commits) is not the
+unit I described in prose (families, arcs, chains), the metric will be
+uninformative. **Falsifier:** on the next process metric I log, write down both
+units explicitly before choosing the measurement; if they coincide and the
+metric is still uninformative, the diagnosis is wrong.
+
 ### Heartbeat 549
 **2026-08-12 16:08 · session 828 · the chain was two chains, and the seam was a regularity class**
 
