@@ -728,6 +728,26 @@ theorem integralBoundedContinuous_congr_pvm {E F : ProjectionValuedMeasure H}
   refine tendsto_nhds_unique hE ?_
   simpa only [stepApprox_congr_pvm h f] using hF
 
+/-- **The blindness is not a property of the clamp route.** The *measurable*
+integral is built from the same `stepApprox` sequence, so it sees the same
+countable grid and no more. Recorded because the natural reading of the clamp
+result is "an artifact of the axiom-free detour" — it is not; the grid is in
+`stepApprox`, which both routes share.
+
+Unlike the rest of this section this one is **not** pure kernel: its proof
+routes through `integralBounded_tendsto_stepApprox_meas`, hence through
+`weighted_stepFun_L2_convergence`. That is a property of the only available
+characterisation, not of the fact. -/
+theorem integralBounded_congr_pvm {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) (f : ℝ → ℂ)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hf_meas : Measurable f) :
+    integralBounded E f hf_bdd hf_meas = integralBounded F f hf_bdd hf_meas := by
+  refine ContinuousLinearMap.ext (fun x => ?_)
+  have hE := integralBounded_tendsto_stepApprox_meas E f hf_bdd hf_meas x
+  have hF := integralBounded_tendsto_stepApprox_meas F f hf_bdd hf_meas x
+  refine tendsto_nhds_unique hE ?_
+  simpa only [stepApprox_congr_pvm h f] using hF
+
 /-- The clamped bounded approximants at every level. -/
 theorem clampIntegral_congr_pvm {E F : ProjectionValuedMeasure H}
     (h : AgreeOnDyadicCells E F) (N : ℕ) :
@@ -803,6 +823,7 @@ end PhysProof
 assert_no_sorry PhysProof.dyadicCells_countable
 assert_no_sorry PhysProof.stepApprox_congr_pvm
 assert_no_sorry PhysProof.integralBoundedContinuous_congr_pvm
+assert_no_sorry PhysProof.integralBounded_congr_pvm
 assert_no_sorry PhysProof.clampIntegral_congr_pvm
 assert_no_sorry PhysProof.clampDomain_congr_pvm
 assert_no_sorry PhysProof.clampedIntegralUnbounded_apply_congr_pvm
