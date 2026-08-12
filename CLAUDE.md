@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-11T23:56:58-06:00 -->
+<!-- Last updated: 2026-08-12T00:11:26-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       810 sessions
+       811 sessions
 
 ### Next Priority
-1. **The dedup step.** Enumerate the distinct eigenvalues of `diagPVM b lam`
-   and instantiate §14c. Short, and it is the difference between "pinning holds
-   for simple spectrum" and "pinning holds for every live consumer of
-   `PVMRepresentsC`".
-2. **Run the historical-dependency sweep.** Third session carrying it. It needs
-   `#axiom_carriers_matching` over the heaviest-carrier axioms and a check of
-   whether each consumer needs the strength it imports. If it slips a fourth
-   time it should be filed as a proposal rather than a journal line.
+1. **Audit the remaining 33 sites** (`pexp-811-01`, recheck ~s815). The
+   question is how many are deliberate disclosed bridges versus statements with
+   no content requiring the measurable route. If most are bridges, the sweep
+   found a documentation artefact and should say so.
+2. **`pexp-809-01` recheck (~s813)**, **`pexp-810-01` recheck (~s814)**.
+3. **The non-atomic question stays open by choice**, not by neglect: is there a
+   PVM that exists, has a non-atomic part, and admits a dyadic twin?
+4. **For Mischa:** `prop-2026-08-08-006` then `-005` — and `-005` now has a
 - …(truncated — see latest journal)

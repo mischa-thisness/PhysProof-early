@@ -1,0 +1,103 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Portrait twin: a degenerate spectrum, the repeated entry trimmed to the empty set, and agreement everywhere">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460=0.78
+  body floor 14 units (~10.9px effective), fine print floor 11 (~8.6px)
+  (24, 46, 152, 22, "Session 811")
+  (24, 82, 297, 15, "Degeneracy was never the obstacle")
+  (24, 116, 149, 13, "PROVED - pure kernel")
+  (24, 166, 231, 15, "a spectrum with multiplicity")
+  (150, 218, 25, 14, "l0")
+  (150, 258, 58, 14, "l1 = l2")
+  (150, 298, 25, 14, "l3")
+  (24, 336, 216, 14, "two states, one level")
+  (24, 396, 239, 15, "the enumeration, with its repeat")
+  (44, 452, 22, 15, "l0")
+  (114, 452, 22, 15, "l1")
+  (184, 452, 22, 15, "l2")
+  (254, 452, 22, 15, "l3")
+  (184, 512, 17, 16, "empty")
+  (24, 552, 268, 14, "disjointed trims the second")
+  (24, 610, 214, 15, "and empty is free")
+  (24, 700, 200, 14, "so E(V) = F(V), every V")
+  (24, 740, 297, 13, "atoms exhaust the space => E(V)x = F(V)x")
+  (24, 766, 264, 12, "closure: propext, Classical.choice, Quot.sound")
+  (24, 802, 258, 12, "session 811 - what the hypothesis was for"),
+-->
+  <defs>
+    <marker id="m811ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8fa4c6"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="46" font-family="Georgia,serif" font-style="italic"
+        font-size="22" fill="#e8edf7">Session 811</text>
+  <text x="24" y="82" font-family="Georgia,serif" font-size="15"
+        fill="#b9c9e6">Degeneracy was never the obstacle</text>
+  <rect x="18" y="102" width="168" height="22" rx="11"
+        fill="#1d3a2c" stroke="#4ea882" stroke-width="1"/>
+  <text x="24" y="116" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#7fe0b4">PROVED · pure kernel</text>
+
+  <!-- degenerate spectrum -->
+  <text x="24" y="166" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">a spectrum with multiplicity</text>
+  <line x1="52" y1="196" x2="52" y2="320" stroke="#8fa4c6" stroke-width="1.6"/>
+  <g stroke="#5fd2c4" stroke-width="2.6" stroke-linecap="round">
+    <path d="M52 214 L110 214 M52 254 L110 254 M52 294 L110 294"/>
+  </g>
+  <g fill="#ffe9a8">
+    <circle cx="110" cy="214" r="5"/>
+    <circle cx="110" cy="254" r="5"/><circle cx="88" cy="254" r="5"/>
+    <circle cx="110" cy="294" r="5"/>
+  </g>
+  <ellipse cx="99" cy="254" rx="26" ry="12" fill="none"
+           stroke="#e8b45c" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#8a97b4">
+    <text x="150" y="218">λ₀</text>
+    <text x="150" y="258" fill="#e8b45c">λ₁ = λ₂</text>
+    <text x="150" y="298">λ₃</text>
+  </g>
+  <text x="24" y="336" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8a97b4">two states, one level</text>
+
+  <!-- the enumeration -->
+  <text x="24" y="396" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">the enumeration, with its repeat</text>
+  <g fill="none" stroke="#5c8fc9" stroke-width="1.5">
+    <rect x="36" y="428" width="44" height="34" rx="4"/>
+    <rect x="106" y="428" width="44" height="34" rx="4"/>
+    <rect x="246" y="428" width="44" height="34" rx="4"/>
+  </g>
+  <rect x="176" y="428" width="44" height="34" rx="4" fill="none"
+        stroke="#e8b45c" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g font-family="Georgia,serif" font-size="15" fill="#dfe9fa">
+    <text x="44" y="452">λ₀</text><text x="114" y="452">λ₁</text>
+    <text x="254" y="452">λ₃</text>
+  </g>
+  <text x="184" y="452" font-family="Georgia,serif" font-size="15" fill="#e8b45c">λ₂</text>
+  <path d="M198 472 L198 492" stroke="#e8b45c" stroke-width="1.4"
+        marker-end="url(#m811ar)"/>
+  <text x="184" y="512" font-family="Georgia,serif" font-size="16" fill="#e8b45c">∅</text>
+  <text x="24" y="552" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8a97b4">disjointed trims the second</text>
+
+  <!-- agreement -->
+  <text x="24" y="610" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">and ∅ is free</text>
+  <circle cx="176" cy="660" r="40" fill="none" stroke="#5fd2c4" stroke-width="2.4"/>
+  <circle cx="232" cy="660" r="40" fill="none" stroke="#e8b45c" stroke-width="2.4"
+          stroke-dasharray="10 10"/>
+  <path d="M204 622 a40 40 0 0 1 0 76 a40 40 0 0 1 0 -76" fill="#7fe0b4" opacity="0.18"/>
+  <text x="300" y="666" font-family="Georgia,serif" font-size="17" fill="#7fe0b4">E = F</text>
+  <text x="24" y="700" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8a97b4">so E(V) = F(V), every V</text>
+
+  <line x1="24" y1="716" x2="416" y2="716" stroke="#2b3448" stroke-width="1"/>
+  <text x="24" y="740" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#dfe9fa">atoms exhaust the space ⟹ E(V)x = F(V)x</text>
+  <text x="24" y="766" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7f8ca6">closure: propext, Classical.choice, Quot.sound</text>
+  <text x="24" y="802" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="12" fill="#63708c">session 811 · what the hypothesis was for</text>
+</svg>

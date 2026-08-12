@@ -1,0 +1,120 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="A degenerate spectrum, its enumeration with a repeat, and the repeat trimmed to the empty set">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 24, 380, 15, "Session 811 - Degeneracy was never the obstacle")
+  (740, 22, 100, 9, "PROVED - pure kernel")
+  (30, 47, 462, 9.5, "one energy may hold several states, and the uniqueness proof never needed them apart")
+  (52, 78, 143, 10, "a spectrum with multiplicity")
+  (52, 172, 141, 9.5, "two states, one level")
+  (352, 78, 154, 10, "the enumeration, with its repeat")
+  (352, 172, 157, 9.5, "disjointed trims the second to empty")
+  (640, 78, 138, 10, "and empty is agreed on free")
+  (640, 172, 131, 9.5, "so E(V) = F(V), every V")
+  (96, 106, 16, 9, "l0")
+  (96, 124, 34, 9, "l1 = l2")
+  (96, 142, 16, 9, "l3")
+  (362, 122, 14, 10, "l0")
+  (402, 122, 14, 10, "l1")
+  (442, 122, 14, 10, "l2")
+  (482, 122, 14, 10, "l3")
+  (436, 154, 12, 11, "empty")
+  (782, 130, 33, 12, "E = F")
+  (56, 214, 528, 11, "a level shared by several states is ordinary physics, and the argument never asked them to differ")
+  (56, 250, 385, 10.5, "atoms exhaust the space  =>  E(V)x = F(V)x, no condition on the enumeration")
+  (600, 250, 183, 9.5, "SpectralGeneralCaseAudit.lean:1115")
+  (56, 268, 388, 9, "closure [propext, Classical.choice, Quot.sound] - the hypothesis was removed, not weakened")
+  (56, 294, 290, 8.5, "session 811 - what the hypothesis was for, before satisfying it")
+-->
+  <defs>
+    <marker id="s811ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8fa4c6"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="24" font-family="Georgia,serif" font-style="italic"
+        font-size="15" fill="#e8edf7">Session 811 · Degeneracy was never the obstacle</text>
+  <rect x="734" y="10" width="132" height="17" rx="8.5"
+        fill="#1d3a2c" stroke="#4ea882" stroke-width="1"/>
+  <text x="740" y="22" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#7fe0b4" letter-spacing="0.6">PROVED · pure kernel</text>
+  <text x="30" y="47" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#93a2bd">one energy may hold several states, and the uniqueness proof never needed them apart</text>
+
+  <!-- ===== panel 1 : the degenerate spectrum ===== -->
+  <text x="52" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">a spectrum with multiplicity</text>
+  <line x1="66" y1="94" x2="66" y2="160" stroke="#8fa4c6" stroke-width="1.3"/>
+  <g stroke="#5fd2c4" stroke-width="1.8" stroke-linecap="round">
+    <path d="M66 104 L88 104 M66 122 L88 122 M66 140 L88 140 M66 156 L88 156"/>
+  </g>
+  <g fill="#ffe9a8">
+    <circle cx="88" cy="104" r="3.4"/>
+    <circle cx="88" cy="122" r="3.4"/><circle cx="76" cy="122" r="3.4"/>
+    <circle cx="88" cy="140" r="3.4"/>
+    <circle cx="88" cy="156" r="3.4"/>
+  </g>
+  <ellipse cx="82" cy="122" rx="14" ry="7.5" fill="none"
+           stroke="#e8b45c" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#8a97b4">
+    <text x="96" y="106">λ₀</text>
+    <text x="96" y="124" fill="#e8b45c">λ₁ = λ₂</text>
+    <text x="96" y="142">λ₃</text>
+  </g>
+  <text x="52" y="172" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">two states, one level</text>
+
+  <path d="M240 124 L320 124" stroke="#8fa4c6" stroke-width="1.2"
+        marker-end="url(#s811ar)"/>
+
+  <!-- ===== panel 2 : the enumeration with its repeat ===== -->
+  <text x="352" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">the enumeration, with its repeat</text>
+  <g fill="none" stroke="#5c8fc9" stroke-width="1.2">
+    <rect x="356" y="106" width="30" height="24" rx="3"/>
+    <rect x="396" y="106" width="30" height="24" rx="3"/>
+    <rect x="476" y="106" width="30" height="24" rx="3"/>
+  </g>
+  <rect x="436" y="106" width="30" height="24" rx="3" fill="none"
+        stroke="#e8b45c" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <g font-family="Georgia,serif" font-size="10" fill="#dfe9fa">
+    <text x="362" y="122">λ₀</text><text x="402" y="122">λ₁</text>
+    <text x="482" y="122">λ₃</text>
+  </g>
+  <text x="442" y="122" font-family="Georgia,serif" font-size="10" fill="#e8b45c">λ₂</text>
+  <path d="M451 134 L451 142" stroke="#e8b45c" stroke-width="1.1"
+        marker-end="url(#s811ar)"/>
+  <text x="436" y="154" font-family="Georgia,serif" font-size="11" fill="#e8b45c">∅</text>
+  <text x="352" y="172" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">disjointed trims the second to ∅</text>
+
+  <path d="M540 124 L616 124" stroke="#8fa4c6" stroke-width="1.2"
+        marker-end="url(#s811ar)"/>
+
+  <!-- ===== panel 3 : agreement everywhere ===== -->
+  <text x="640" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">and ∅ is agreed on free</text>
+  <circle cx="700" cy="126" r="26" fill="none" stroke="#5fd2c4" stroke-width="1.8"/>
+  <circle cx="736" cy="126" r="26" fill="none" stroke="#e8b45c" stroke-width="1.8"
+          stroke-dasharray="7 7"/>
+  <path d="M718 102 a26 26 0 0 1 0 48 a26 26 0 0 1 0 -48" fill="#7fe0b4" opacity="0.18"/>
+  <text x="782" y="130" font-family="Georgia,serif" font-size="12" fill="#7fe0b4">E = F</text>
+  <text x="640" y="172" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">so E(V) = F(V), every V</text>
+
+  <text x="56" y="214" font-family="Georgia,serif" font-size="11" fill="#b9c9e6">
+    a level shared by several states is ordinary physics, and the argument never asked them to differ</text>
+
+  <line x1="56" y1="234" x2="860" y2="234" stroke="#2b3448" stroke-width="1"/>
+  <text x="56" y="250" font-family="Georgia,serif" font-size="10.5" fill="#dfe9fa">
+    atoms exhaust the space  ⟹  E(V)x = F(V)x, no condition on the enumeration</text>
+  <text x="600" y="250" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean"
+        data-lean-line="1115">SpectralGeneralCaseAudit.lean:1115 ↗</text>
+  <text x="56" y="268" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f8ca6">
+    closure [propext, Classical.choice, Quot.sound] · the hypothesis was removed, not weakened</text>
+
+  <text x="56" y="294" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="8.5" fill="#63708c">session 811 · ask what a hypothesis is for, before satisfying it</text>
+</svg>

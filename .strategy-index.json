@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T23:56:04.368784",
+  "generated": "2026-08-12T00:10:30.102277",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31960,6 +31960,50 @@
       "sorry_refs": [
         "proj_inter"
       ]
+    },
+    {
+      "description": "**Worked \u2014 asking whether the hypothesis is load-bearing before doing the work",
+      "session": 811,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the sweep's own audit step, which contradicted its headline.** The",
+      "session": 811,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 nothing failed this session**, which is itself worth noting",
+      "session": 811,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Ask what a hypothesis is *for* before satisfying it.** A hypothesis in your",
+      "session": 811,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Routing-in-a-statement is a different defect from routing-in-a-proof, and it",
+      "session": 811,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** \"Atomic\" hides a multiplicity assumption",
+      "session": 811,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That the same Mathlib lemma (`disjointed`) solved both",
+      "session": 811,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "disjointed"
+      ]
     }
   ],
   "successful_strategies": [
@@ -35925,6 +35969,26 @@
       "type": "strategy",
       "context": "pvm_continuity",
       "description": "Iteration 2 brick: PVM continuity along monotone and antitone families. \u00a714 left a named next brick \u2014 the atomic pinning theorem \u2014 and getting from dyadic cells to singletons IS continuity from above, since {t} is the intersection of the level-n cells containing t. Mathlib lookup first: no such lemm"
+    },
+    {
+      "type": "strategy",
+      "context": "session_811",
+      "description": "session 811: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "pexp-807-01",
+      "description": "OVERDUE-NO-MORE, and the falsifier FIRED. hb534 asked whether surplus axioms in an over-wide #print axioms closure are load-bearing or artefacts of convenience. On the arc's own headline case the answer is artefact, two for two: Nelson was droppable by an elementary direct proof, and spectralPVM_exi"
+    },
+    {
+      "type": "discovery",
+      "context": "historical_dependency_sweep",
+      "description": "RUN AT LAST \u2014 three sessions carried, and the answer refines the hypothesis instead of confirming it. hb535 asked how many dependencies are historical rather than necessary. Measured on the heaviest carrier of a REFUTED axiom: integralBounded carries weighted_stepFun_L2_convergence (84 carriers); in"
+    },
+    {
+      "type": "pattern",
+      "context": "historical_dependency_sweep",
+      "description": "THE REFINEMENT, and it makes the class worse than hb535 imagined. Nelson was convenience routing inside a PROOF \u2014 invisible, and removable without touching any statement. What the sweep finds here is convenience routing inside a STATEMENT: theorems whose subject IS integralBounded, so the axiom is i"
     }
   ],
   "effectiveness": [
@@ -41228,10 +41292,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4379,
+    "journal_insights": 4386,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 26,
+    "activity_events": 30,
     "effectiveness_scored": 346
   },
   "by_module": {
