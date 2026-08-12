@@ -1,0 +1,101 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine-print >= 11 units (~8.6px)
+  (26, 44, 246, 20, "Session 826")
+  (26, 72, 300, 14, "zero is on the grid")
+  (26, 96, 330, 14, "no dyadic cell straddles zero, so the")
+  (26, 116, 330, 14, "two step approximations are equal")
+  (300, 44, 92, 13, "PROVED . PURE")
+  (26, 180, 60, 13, "1")
+  (26, 396, 60, 13, "0")
+  (44, 214, 200, 14, "clamp  e^(-tau.max(lam,0))")
+  (44, 372, 200, 14, "cutoff  e^(-tau.lam).1[lam>=0]")
+  (60, 296, 190, 14, "the only disagreement")
+  (44, 452, 170, 14, "E = 0 here (W3)")
+  (250, 452, 190, 14, "weight lives here")
+  (196, 486, 30, 14, "0")
+  (394, 486, 30, 14, "lam")
+  (26, 540, 330, 15, "cell in (-inf,0)  ->  E(cell) = 0")
+  (44, 566, 330, 13, "both summands vanish")
+  (26, 606, 330, 15, "cell in [0,inf)  ->  kernels agree")
+  (44, 632, 330, 13, "same value at the sample point")
+  (26, 674, 330, 15, "=> stepApprox equal at every n")
+  (26, 720, 350, 14, "the kernels disagree only below zero,")
+  (26, 740, 350, 14, "and the grid never samples there")
+  (26, 776, 350, 13, "sharp-kernel sums -> axiom-free")
+  (26, 794, 350, 13, "Schwinger 2-pt . pure kernel")
+-->
+<defs>
+  <linearGradient id="m826dis" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ff8a5b" stop-opacity="0.20"/>
+    <stop offset="100%" stop-color="#ff8a5b" stop-opacity="0.04"/>
+  </linearGradient>
+  <linearGradient id="m826wt" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#4fd6a0" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#4fd6a0" stop-opacity="0.06"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="460" height="820" fill="#0d1117"/>
+
+<text x="26" y="44" font-size="20" font-style="italic" fill="#e6edf3">Session 826</text>
+<rect x="292" y="28" width="142" height="22" rx="11" fill="none" stroke="#4fd6a0" stroke-width="1.2"/>
+<text x="300" y="44" font-size="13" fill="#4fd6a0" letter-spacing="1.2">PROVED · PURE</text>
+<text x="26" y="72" font-size="14" fill="#8fb4ff">zero is on the grid</text>
+<text x="26" y="96" font-size="14" fill="#8b98a8">no dyadic cell straddles zero, so the</text>
+<text x="26" y="116" font-size="14" fill="#8b98a8">two step approximations are equal</text>
+
+<!-- stacked diagram: kernel value 1 at y=176, 0 at y=392 -->
+<rect x="40" y="176" width="170" height="216" fill="url(#m826dis)"/>
+<line x1="40" y1="176" x2="420" y2="176" stroke="#30363d" stroke-width="0.8" stroke-dasharray="3 5"/>
+<text x="26" y="180" font-size="13" fill="#6e7681" text-anchor="end">1</text>
+<text x="26" y="396" font-size="13" fill="#6e7681" text-anchor="end">0</text>
+
+<path d="M40,176 L210,176 L240,220 L270,256 L300,285 L330,308 L360,327 L390,342 L420,354"
+      fill="none" stroke="#8fb4ff" stroke-width="2.6"/>
+<path d="M40,392 L209,392" fill="none" stroke="#ff8a5b" stroke-width="2.6" stroke-dasharray="6 4"/>
+<path d="M210,176 L240,220 L270,256 L300,285 L330,308 L360,327 L390,342 L420,354"
+      fill="none" stroke="#ff8a5b" stroke-width="2.6" stroke-dasharray="6 4"/>
+
+<text x="44" y="214" font-size="14" fill="#8fb4ff">clamp  e^(−τ·max(λ,0))</text>
+<text x="44" y="372" font-size="14" fill="#ff8a5b">cutoff  e^(−τλ)·1[λ≥0]</text>
+<text x="60" y="296" font-size="14" font-style="italic" fill="#c08a6a">the only disagreement</text>
+
+<line x1="40" y1="392" x2="430" y2="392" stroke="#8b98a8" stroke-width="1.2"/>
+<g stroke="#6e7681" stroke-width="1">
+  <line x1="70" y1="386" x2="70" y2="398"/><line x1="110" y1="386" x2="110" y2="398"/>
+  <line x1="150" y1="386" x2="150" y2="398"/><line x1="180" y1="386" x2="180" y2="398"/>
+  <line x1="240" y1="386" x2="240" y2="398"/><line x1="280" y1="386" x2="280" y2="398"/>
+  <line x1="320" y1="386" x2="320" y2="398"/><line x1="360" y1="386" x2="360" y2="398"/>
+  <line x1="400" y1="386" x2="400" y2="398"/>
+</g>
+<line x1="210" y1="378" x2="210" y2="474" stroke="#e6edf3" stroke-width="2"/>
+
+<rect x="40" y="404" width="170" height="26" fill="none" stroke="#ff8a5b" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+<rect x="210" y="404" width="210" height="26" fill="url(#m826wt)"/>
+<text x="44" y="452" font-size="14" fill="#c08a6a">E ≡ 0 here (W3)</text>
+<text x="250" y="452" font-size="14" fill="#4fd6a0">weight lives here</text>
+<text x="196" y="486" font-size="14" fill="#e6edf3">0</text>
+<text x="394" y="486" font-size="14" font-style="italic" fill="#8b98a8">λ</text>
+
+<g>
+  <circle cx="240" cy="220" r="4" fill="#4fd6a0"/><circle cx="270" cy="256" r="4" fill="#4fd6a0"/>
+  <circle cx="300" cy="285" r="4" fill="#4fd6a0"/><circle cx="330" cy="308" r="4" fill="#4fd6a0"/>
+  <circle cx="360" cy="327" r="4" fill="#4fd6a0"/><circle cx="390" cy="342" r="4" fill="#4fd6a0"/>
+  <animate attributeName="opacity" values="0.35;1;0.35" dur="4.2s" repeatCount="indefinite"/>
+</g>
+
+<line x1="26" y1="512" x2="434" y2="512" stroke="#21262d" stroke-width="1"/>
+<circle cx="32" cy="536" r="3.4" fill="#ff8a5b"/>
+<text x="26" y="540" font-size="15" fill="#e6edf3" dx="14">cell ⊂ (−∞,0)  →  E(cell) = 0</text>
+<text x="44" y="566" font-size="13" fill="#8b98a8">both summands vanish</text>
+<circle cx="32" cy="602" r="3.4" fill="#4fd6a0"/>
+<text x="26" y="606" font-size="15" fill="#e6edf3" dx="14">cell ⊂ [0,∞)  →  kernels agree</text>
+<text x="44" y="632" font-size="13" fill="#8b98a8">same value at the sample point</text>
+<text x="26" y="674" font-size="15" fill="#4fd6a0">⇒ stepApprox equal at every n</text>
+
+<line x1="26" y1="698" x2="434" y2="698" stroke="#21262d" stroke-width="1"/>
+<text x="26" y="720" font-size="14" font-style="italic" fill="#c9d1d9">the kernels disagree only below zero,</text>
+<text x="26" y="740" font-size="14" font-style="italic" fill="#c9d1d9">and the grid never samples there</text>
+<text x="26" y="776" font-size="13" fill="#8b98a8">sharp-kernel sums → axiom-free</text>
+<text x="26" y="794" font-size="13" fill="#8b98a8">Schwinger 2-pt · pure kernel</text>
+</svg>

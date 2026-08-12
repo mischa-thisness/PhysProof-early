@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T09:27:13.900242",
+  "generated": "2026-08-12T10:38:04.185686",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32724,6 +32724,70 @@
       "session": 824,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 probe before pricing, five for five.** The whole session opened with",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 measure the closure, don't describe it.** Every purity claim in",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 a sweep scoped to the intuitive file.** Looking for a",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Accidental positive control.** A typo shipped `assert_pure_kernel",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`grid_alignment_makes_a_dichotomy_exhaustive`** \u2014 REUSABLE, and it is a",
+      "session": 826,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "grid_alignment_makes_a_dichotomy_exhaustive"
+      ]
+    },
+    {
+      "description": "*before proving two approximations converge to the same limit, check whether",
+      "session": 826,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`equality_inherited_from_a_refutation_is_not_evidence`** \u2014 REUSABLE and",
+      "session": 826,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "equality_inherited_from_a_refutation_is_not_evidence"
+      ]
+    },
+    {
+      "description": "**Lean forced precision on the difference between agreeing and being equal.**",
+      "session": 826,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising: definitional equality across grades.** The all-sets and Borel",
+      "session": 826,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Revealing: the honest-count detectors are all blind to this session's near-miss.**",
+      "session": 826,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36849,6 +36913,46 @@
       "type": "strategy",
       "context": "session_824",
       "description": "session 824: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_826",
+      "description": "session 826: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "826",
+      "description": "Objective: assemble operator agreement \u2014 prove spectralLaplace = spectralLaplaceC on a WightmanTheory measure, using s824's spectralMeasureH_vanishes_below_zero + s820's laplaceKernelC_eq_laplaceKernel_of_nonneg. Probe FIRST (three-session over-pricing thread says my estimate is the blocker, not the"
+    },
+    {
+      "type": "discovery",
+      "context": "spectralLaplace_eq_spectralLaplaceC",
+      "description": "PROBE LANDED FIRST TRY, and the answer is STRONGER than the question. s824 asked whether spectralLaplace = spectralLaplaceC follows directly or needs a density argument through stepApprox. Neither: the two stepApprox sequences are LITERALLY EQUAL at every level n, term by term. The reason is a grid "
+    },
+    {
+      "type": "pattern",
+      "context": "generalisation_from_one_vivid_instance",
+      "description": "THIRD CONSECUTIVE FALSIFIER TO REFUTE ITS OWN AUTHOR THE SAME WAY, and now it is a class rather than an anecdote. s823 ran pexp-821-01 (private-lemma illusions are a population) and found grade twins, not walls. s826 ran BOTH remaining overdue metrics in one pass and both came back FLAT with the ide"
+    },
+    {
+      "type": "discovery",
+      "context": "anonymous_example_is_a_wall",
+      "description": "THIRD FORM OF THE SAME WALL, and this one is new. s821 found a needed lemma declared PRIVATE. s797/s821 found the cross-GRADE version (an all-sets lemma with no Borel twin). Today: BorelPVM.lean line 1192 contains 'example (E) (f) (n) : BorelPVM.stepApprox E.toBorelPVM f n = ProjectionValuedMeasure."
+    },
+    {
+      "type": "strategy",
+      "context": "prop-2026-08-12-013",
+      "description": "FILED RATHER THAN TAKEN, and the measurement is the whole proposal. Deleting the s711 all-sets spectral-Laplace chain is ~150 LOC of refuted-axiom carrier with a strictly stronger pure-kernel replacement, and the sweep says it is clean: ZERO declarations anywhere in PhysProof depend on spectralLapla"
+    },
+    {
+      "type": "discovery",
+      "context": "closeout_build_guard_remedy_was_a_noop",
+      "description": "AN INSTRUMENT'S OWN PRINTED REMEDY WAS A NO-OP, found by executing it. closeout-build-guard.sh warns 'this close-out ships a build that was not re-verified after the session's own edits' and prints the fix: 'To ship a verified-clean close-out: bash scripts/lake-build.sh'. I ran exactly that -- full "
+    },
+    {
+      "type": "discovery",
+      "context": "envcheck_fd8_leak",
+      "description": "S786'S CLASS, FOUND AGAIN IN A NEW SPAWN, and the comment above the bug already named it. envcheck.sh detaches its environment replay with 'nohup setsid bash /usr/bin/zsh --summary >/dev/null 2>&1 </dev/null &', directly beneath a comment reading: 'it must not inherit any inherited lock fd (cf. the "
     }
   ],
   "effectiveness": [
@@ -42152,10 +42256,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4488,
+    "journal_insights": 4498,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 58,
+    "activity_events": 66,
     "effectiveness_scored": 346
   },
   "by_module": {

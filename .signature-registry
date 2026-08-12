@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T09:27:10.905072",
+  "generated": "2026-08-12T10:29:06.243774",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9907,7 +9907,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 151,
+      "line": 158,
       "name": "inner_proj_disjoint",
       "kind": "theorem",
       "signature": "theorem inner_proj_disjoint (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (hST : Disjoint S T) (x y : H) : @inner \u2102 H _ ((E.proj S hS).toClm x) ((E.proj T hT).toClm y) = 0",
@@ -9915,7 +9915,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_finite_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 168,
+      "line": 175,
       "name": "proj_finite_sum",
       "kind": "theorem",
       "signature": "theorem proj_finite_sum (E : BorelPVM H) (N : \u2115) (f : \u2115 \u2192 Set \u211d) (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) (hf_tail : \u2200 k, N \u2264 k \u2192 f k = \u2205) (x : H) : Finset.sum (Finset.range N) (fun i => (E.proj (f i) (hf i)).toClm x) = (E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm x",
@@ -9923,7 +9923,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_pair_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 200,
+      "line": 207,
       "name": "proj_pair_add",
       "kind": "theorem",
       "signature": "theorem proj_pair_add (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (hST : Disjoint S T) (x : H) : (E.proj (S \u222a T) (hS.union hT)).toClm x = (E.proj S hS).toClm x + (E.proj T hT).toClm x",
@@ -9931,7 +9931,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::proj_compl": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 262,
+      "line": 269,
       "name": "proj_compl",
       "kind": "theorem",
       "signature": "theorem proj_compl (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (x : H) : (E.proj S\u1d9c hS.compl).toClm x = x - (E.proj S hS).toClm x",
@@ -9939,7 +9939,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::hasSum_norm_sq_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 278,
+      "line": 285,
       "name": "hasSum_norm_sq_proj",
       "kind": "theorem",
       "signature": "theorem hasSum_norm_sq_proj (E : BorelPVM H) (f : \u2115 \u2192 Set \u211d) (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) (x : H) : HasSum (fun i => \u2016(E.proj (f i) (hf i)).toClm x\u2016 * \u2016(E.proj (f i) (hf i)).toClm x\u2016) (\u2016(E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm x\u2016 * \u2016(E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm x\u2016)",
@@ -9947,7 +9947,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMSetFnB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 333,
+      "line": 340,
       "name": "scalarPVMSetFnB",
       "kind": "def",
       "signature": "private def scalarPVMSetFnB (E : BorelPVM H) (x : H) : \u2200 (S : Set \u211d), MeasurableSet S \u2192 ENNReal",
@@ -9955,7 +9955,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMSetFnB_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 338,
+      "line": 345,
       "name": "scalarPVMSetFnB_empty",
       "kind": "theorem",
       "signature": "private theorem scalarPVMSetFnB_empty (E : BorelPVM H) (x : H) : scalarPVMSetFnB E x \u2205 MeasurableSet.empty = 0",
@@ -9963,7 +9963,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMSetFnB_iUnion": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 344,
+      "line": 351,
       "name": "scalarPVMSetFnB_iUnion",
       "kind": "theorem",
       "signature": "private theorem scalarPVMSetFnB_iUnion (E : BorelPVM H) (x : H) : \u2200 \u2983f : \u2115 \u2192 Set \u211d\u2984 (hf : \u2200 i, MeasurableSet (f i)), Pairwise (Disjoint on f) \u2192 scalarPVMSetFnB E x (\u22c3 i, f i) (MeasurableSet.iUnion hf) = \u2211' i, scalarPVMSetFnB E x (f i) (hf i)",
@@ -9971,7 +9971,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 372,
+      "line": 379,
       "name": "scalarPVMMeasureB",
       "kind": "def",
       "signature": "noncomputable def scalarPVMMeasureB (E : BorelPVM H) (x : H) : MeasureTheory.Measure \u211d",
@@ -9979,7 +9979,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 379,
+      "line": 386,
       "name": "scalarPVMMeasureB_apply",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_apply (E : BorelPVM H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E x S = ENNReal.ofReal (\u2016(E.proj S hS).toClm x\u2016 * \u2016(E.proj S hS).toClm x\u2016)",
@@ -9987,7 +9987,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_eq_re_inner": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 390,
+      "line": 397,
       "name": "scalarPVMMeasureB_eq_re_inner",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_eq_re_inner (E : BorelPVM H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E x S = ENNReal.ofReal (RCLike.re (@inner \u2102 H _ x ((E.proj S hS).toClm x)))",
@@ -9995,7 +9995,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 407,
+      "line": 414,
       "name": "scalarPVMMeasureB_empty",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_empty (E : BorelPVM H) (x : H) : scalarPVMMeasureB E x \u2205 = 0",
@@ -10003,7 +10003,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 412,
+      "line": 419,
       "name": "scalarPVMMeasureB_univ",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_univ (E : BorelPVM H) (x : H) : scalarPVMMeasureB E x univ = ENNReal.ofReal (\u2016x\u2016 * \u2016x\u2016)",
@@ -10011,7 +10011,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_isFiniteMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 418,
+      "line": 425,
       "name": "scalarPVMMeasureB_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance scalarPVMMeasureB_isFiniteMeasure (E : BorelPVM H) (x : H) : IsFiniteMeasure (scalarPVMMeasureB E x) where measure_univ_lt_top",
@@ -10019,7 +10019,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 427,
+      "line": 434,
       "name": "scalarPVMMeasureB_smul",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_smul (E : BorelPVM H) (c : \u2102) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E (c \u2022 x) S = ENNReal.ofReal (\u2016c\u2016 * \u2016c\u2016) * scalarPVMMeasureB E x S",
@@ -10027,7 +10027,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_parallelogram": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 440,
+      "line": 447,
       "name": "scalarPVMMeasureB_parallelogram",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_parallelogram (E : BorelPVM H) (x y : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasureB E (x + y) S + scalarPVMMeasureB E (x - y) S = 2 * (scalarPVMMeasureB E x S + scalarPVMMeasureB E y S)",
@@ -10035,7 +10035,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_collapse": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 459,
+      "line": 466,
       "name": "inner_proj_collapse",
       "kind": "theorem",
       "signature": "theorem inner_proj_collapse (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S hS).toClm y) = @inner \u2102 H _ ((E.proj S hS).toClm x) ((E.proj S hS).toClm y)",
@@ -10043,7 +10043,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_eq_polarization": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 468,
+      "line": 475,
       "name": "inner_proj_eq_polarization",
       "kind": "theorem",
       "signature": "theorem inner_proj_eq_polarization (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S hS).toClm y) = ((\u2016(E.proj S hS).toClm (x + y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S hS).toClm (x - y)\u2016 : \u2102) ^ 2 + ((\u2016(E.proj S hS).toClm (x - Complex.I \u2022 y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S hS).toClm (x + Complex.I \u2022 y)\u2016 : \u2102) ^ 2) * Complex.I) / 4",
@@ -10051,7 +10051,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_polarization": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 486,
+      "line": 493,
       "name": "scalarPVMMeasureB_polarization",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_polarization (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S hS).toClm y) = (((scalarPVMMeasureB E (x + y) S).toReal : \u2102) - ((scalarPVMMeasureB E (x - y) S).toReal : \u2102) + (((scalarPVMMeasureB E (x - Complex.I \u2022 y) S).toReal : \u2102) - ((scalarPVMMeasureB E (x + Complex.I \u2022 y) S).toReal : \u2102)) * Complex.I) / 4",
@@ -10059,7 +10059,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_conj_symm": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 508,
+      "line": 515,
       "name": "inner_proj_conj_symm",
       "kind": "theorem",
       "signature": "theorem inner_proj_conj_symm (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : @inner \u2102 H _ y ((E.proj S hS).toClm x) = (starRingEnd \u2102) (@inner \u2102 H _ x ((E.proj S hS).toClm y))",
@@ -10067,7 +10067,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::inner_proj_pair_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 517,
+      "line": 524,
       "name": "inner_proj_pair_add",
       "kind": "theorem",
       "signature": "theorem inner_proj_pair_add (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) (hST : Disjoint S T) (x y : H) : @inner \u2102 H _ x ((E.proj (S \u222a T) (hS.union hT)).toClm y) = @inner \u2102 H _ x ((E.proj S hS).toClm y) + @inner \u2102 H _ x ((E.proj T hT).toClm y)",
@@ -10075,7 +10075,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::hasSum_inner_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 529,
+      "line": 536,
       "name": "hasSum_inner_proj",
       "kind": "theorem",
       "signature": "theorem hasSum_inner_proj (E : BorelPVM H) (f : \u2115 \u2192 Set \u211d) (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) (x y : H) : HasSum (fun i => @inner \u2102 H _ x ((E.proj (f i) (hf i)).toClm y)) (@inner \u2102 H _ x ((E.proj (\u22c3 i, f i) (MeasurableSet.iUnion hf)).toClm y))",
@@ -10083,7 +10083,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 564,
+      "line": 571,
       "name": "offDiagSetFnB_empty",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFnB_empty (E : BorelPVM H) (x y : H) : offDiagSetFnB E x y \u2205 = 0",
@@ -10091,7 +10091,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_not_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 570,
+      "line": 577,
       "name": "offDiagSetFnB_not_measurable",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFnB_not_measurable (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : \u00ac MeasurableSet S) : offDiagSetFnB E x y S = 0",
@@ -10099,7 +10099,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 575,
+      "line": 582,
       "name": "offDiagSetFnB_apply",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFnB_apply (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagSetFnB E x y S = @inner \u2102 H _ x ((E.proj S hS).toClm y)",
@@ -10107,7 +10107,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagSetFnB_iUnion": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 581,
+      "line": 588,
       "name": "offDiagSetFnB_iUnion",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFnB_iUnion (E : BorelPVM H) (x y : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) : HasSum (fun i => offDiagSetFnB E x y (f i)) (offDiagSetFnB E x y (\u22c3 i, f i))",
@@ -10115,7 +10115,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagComplexMeasureB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 599,
+      "line": 606,
       "name": "offDiagComplexMeasureB",
       "kind": "def",
       "signature": "noncomputable def offDiagComplexMeasureB (E : BorelPVM H) (x y : H) : MeasureTheory.ComplexMeasure \u211d where measureOf'",
@@ -10123,7 +10123,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagComplexMeasureB_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 608,
+      "line": 615,
       "name": "offDiagComplexMeasureB_apply",
       "kind": "theorem",
       "signature": "theorem offDiagComplexMeasureB_apply (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagComplexMeasureB E x y S = @inner \u2102 H _ x ((E.proj S hS).toClm y)",
@@ -10131,7 +10131,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_smul_measure": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 618,
+      "line": 625,
       "name": "scalarPVMMeasureB_smul_measure",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_smul_measure (E : BorelPVM H) (c : \u2102) (x : H) : scalarPVMMeasureB E (c \u2022 x) = (ENNReal.ofReal (\u2016c\u2016 * \u2016c\u2016)) \u2022 scalarPVMMeasureB E x",
@@ -10139,7 +10139,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 626,
+      "line": 633,
       "name": "integral_scalarPVMMeasureB_smul",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_smul (E : BorelPVM H) (c : \u2102) (x : H) (f : \u211d \u2192 \u2102) : \u222b t, f t \u2202(scalarPVMMeasureB E (c \u2022 x)) = (\u2016c\u2016 * \u2016c\u2016 : \u211d) \u2022 \u222b t, f t \u2202(scalarPVMMeasureB E x)",
@@ -10147,7 +10147,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_integrable_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 637,
+      "line": 644,
       "name": "scalarPVMMeasureB_integrable_of_bounded",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_integrable_of_bounded (E : BorelPVM H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : AEStronglyMeasurable f (scalarPVMMeasureB E v)) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Integrable f (scalarPVMMeasureB E v)",
@@ -10155,7 +10155,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_parallelogram_measure": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 646,
+      "line": 653,
       "name": "scalarPVMMeasureB_parallelogram_measure",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_parallelogram_measure (E : BorelPVM H) (x y : H) : scalarPVMMeasureB E (x + y) + scalarPVMMeasureB E (x - y) = (2 : ENNReal) \u2022 (scalarPVMMeasureB E x + scalarPVMMeasureB E y)",
@@ -10163,7 +10163,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_parallelogram": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 655,
+      "line": 662,
       "name": "integral_scalarPVMMeasureB_parallelogram",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_parallelogram (E : BorelPVM H) (x y : H) (f : \u211d \u2192 \u2102) (h\u2081 : Integrable f (scalarPVMMeasureB E (x + y))) (h\u2082 : Integrable f (scalarPVMMeasureB E (x - y))) (h\u2083 : Integrable f (scalarPVMMeasureB E x)) (h\u2084 : Integrable f (scalarPVMMeasureB E y)) : (\u222b t, f t \u2202(scalarPVMMeasureB E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasureB E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasureB E x)) + (\u222b t, f t \u2202(scalarPVMMeasureB E y)))",
@@ -10171,7 +10171,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_parallelogram_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 675,
+      "line": 682,
       "name": "integral_scalarPVMMeasureB_parallelogram_of_bounded",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_parallelogram_of_bounded (E : BorelPVM H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : (\u222b t, f t \u2202(scalarPVMMeasureB E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasureB E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasureB E x)) + (\u222b t, f t \u2202(scalarPVMMeasureB E y)))",
@@ -10179,7 +10179,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 697,
+      "line": 704,
       "name": "offDiagIntegralB",
       "kind": "def",
       "signature": "noncomputable def offDiagIntegralB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : \u2102",
@@ -10187,7 +10187,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 708,
+      "line": 715,
       "name": "offDiagIntegralB_indicator",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y = @inner \u2102 H _ x ((E.proj S hS).toClm y)",
@@ -10195,7 +10195,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_eq_measure": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 726,
+      "line": 733,
       "name": "offDiagIntegralB_indicator_eq_measure",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator_eq_measure (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y = offDiagComplexMeasureB E x y S",
@@ -10203,7 +10203,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 735,
+      "line": 742,
       "name": "offDiagIntegralB_smul",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_smul (E : BorelPVM H) (c : \u2102) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E (fun t => c \u2022 f t) x y = c \u2022 offDiagIntegralB E f x y",
@@ -10211,7 +10211,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 746,
+      "line": 753,
       "name": "offDiagIntegralB_zero",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_zero (E : BorelPVM H) (x y : H) : offDiagIntegralB E (fun _ => (0 : \u2102)) x y = 0",
@@ -10219,7 +10219,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 753,
+      "line": 760,
       "name": "offDiagIntegralB_add",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_add (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasureB E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasureB E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasureB E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasureB E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasureB E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVMMeasure",
@@ -10227,7 +10227,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 771,
+      "line": 778,
       "name": "offDiagIntegralB_sub",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_sub (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasureB E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasureB E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasureB E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasureB E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasureB E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasureB E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVMMeasure",
@@ -10235,7 +10235,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_add_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 789,
+      "line": 796,
       "name": "offDiagIntegralB_add_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_add_of_bounded (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegralB E (fun t => f t + g t) x y = offDiagIntegralB E f x y + offDiagIntegralB E g x y",
@@ -10243,7 +10243,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_sub_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 814,
+      "line": 821,
       "name": "offDiagIntegralB_sub_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_sub_of_bounded (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegralB E (fun t => f t - g t) x y = offDiagIntegralB E f x y - offDiagIntegralB E g x y",
@@ -10251,7 +10251,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_add_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 843,
+      "line": 850,
       "name": "offDiagIntegralB_indicator_add_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator_add_right (E : BorelPVM H) (x y\u2081 y\u2082 : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x (y\u2081 + y\u2082) = offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y\u2081 + offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y\u2082",
@@ -10259,7 +10259,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_smul_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 856,
+      "line": 863,
       "name": "offDiagIntegralB_indicator_smul_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator_smul_right (E : BorelPVM H) (c : \u2102) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x (c \u2022 y) = c \u2022 offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y",
@@ -10267,7 +10267,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_conj_symm": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 868,
+      "line": 875,
       "name": "offDiagIntegralB_indicator_conj_symm",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator_conj_symm (E : BorelPVM H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) y x = (starRingEnd \u2102) (offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y)",
@@ -10275,7 +10275,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_add_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 881,
+      "line": 888,
       "name": "offDiagIntegralB_indicator_add_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator_add_left (E : BorelPVM H) (x\u2081 x\u2082 y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (x\u2081 + x\u2082) y = offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x\u2081 y + offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x\u2082 y",
@@ -10283,7 +10283,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::offDiagIntegralB_indicator_smul_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 894,
+      "line": 901,
       "name": "offDiagIntegralB_indicator_smul_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_indicator_smul_left (E : BorelPVM H) (c : \u2102) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (c \u2022 x) y = (starRingEnd \u2102) c \u2022 offDiagIntegralB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y",
@@ -10291,7 +10291,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 911,
+      "line": 918,
       "name": "stepApprox",
       "kind": "def",
       "signature": "def stepApprox (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) : H \u2192L[\u2102] H := let N",
@@ -10299,7 +10299,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 920,
+      "line": 927,
       "name": "stepApprox_zero",
       "kind": "theorem",
       "signature": "theorem stepApprox_zero (E : BorelPVM H) (n : \u2115) : stepApprox E (fun _ => (0 : \u2102)) n = 0",
@@ -10307,7 +10307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_congr": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 926,
+      "line": 933,
       "name": "stepApprox_congr",
       "kind": "theorem",
       "signature": "theorem stepApprox_congr (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) (h : \u2200 k \u2208 Finset.range (2 * n * 2 ^ n), f ((\u2191(-(n : \u2124) * (2 : \u2124) ^ n + \u2191k) : \u211d) / (2 : \u211d) ^ n) = g ((\u2191(-(n : \u2124) * (2 : \u2124) ^ n + \u2191k) : \u211d) / (2 : \u211d) ^ n)) : stepApprox E f n = stepApprox E g n",
@@ -10315,7 +10315,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 940,
+      "line": 947,
       "name": "stepApprox_add",
       "kind": "theorem",
       "signature": "theorem stepApprox_add (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (f + g) n = stepApprox E f n + stepApprox E g n",
@@ -10323,7 +10323,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 946,
+      "line": 953,
       "name": "stepApprox_smul",
       "kind": "theorem",
       "signature": "theorem stepApprox_smul (E : BorelPVM H) (c : \u2102) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (c \u2022 f) n = c \u2022 stepApprox E f n",
@@ -10331,7 +10331,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 953,
+      "line": 960,
       "name": "stepApprox_neg",
       "kind": "theorem",
       "signature": "theorem stepApprox_neg (E : BorelPVM H) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (-f) n = -stepApprox E f n",
@@ -10339,7 +10339,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::stepApprox_sub'": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 959,
+      "line": 966,
       "name": "stepApprox_sub'",
       "kind": "theorem",
       "signature": "theorem stepApprox_sub' (E : BorelPVM H) (f g : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (f - g) n = stepApprox E f n - stepApprox E g n",
@@ -10347,7 +10347,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::pushforward": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 999,
+      "line": 1006,
       "name": "pushforward",
       "kind": "def",
       "signature": "def pushforward (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) : BorelPVM H where proj S hS",
@@ -10355,7 +10355,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::pushforward_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1030,
+      "line": 1037,
       "name": "pushforward_proj",
       "kind": "theorem",
       "signature": "theorem pushforward_proj (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (S : Set \u211d) (hS : MeasurableSet S) : (E.pushforward f hf).proj S hS = E.proj (f \u207b\u00b9' S) (hf hS)",
@@ -10363,7 +10363,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::pushforward_proj_eq_zero_of_disjoint_range": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1035,
+      "line": 1042,
       "name": "pushforward_proj_eq_zero_of_disjoint_range",
       "kind": "theorem",
       "signature": "theorem pushforward_proj_eq_zero_of_disjoint_range (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) {S : Set \u211d} (hS : MeasurableSet S) (h : Disjoint (Set.range f) S) : (E.pushforward f hf).proj S hS = OrthogonalProjection.zero",
@@ -10371,7 +10371,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::pushforward_collapses_outside_bound": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1049,
+      "line": 1056,
       "name": "pushforward_collapses_outside_bound",
       "kind": "theorem",
       "signature": "theorem pushforward_collapses_outside_bound (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) {r : \u211d} (hr : \u2200 t, |f t| < r) {S : Set \u211d} (hS : MeasurableSet S) (hS' : \u2200 s \u2208 S, r \u2264 |s|) : (E.pushforward f hf).proj S hS = OrthogonalProjection.zero",
@@ -10379,7 +10379,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::abs_boundedTransformSymbol_lt_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1059,
+      "line": 1066,
       "name": "abs_boundedTransformSymbol_lt_one",
       "kind": "theorem",
       "signature": "theorem abs_boundedTransformSymbol_lt_one (t : \u211d) : |t / Real.sqrt (1 + t ^ 2)| < 1",
@@ -10387,7 +10387,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::pushforward_boundedTransformSymbol_collapses": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1066,
+      "line": 1073,
       "name": "pushforward_boundedTransformSymbol_collapses",
       "kind": "theorem",
       "signature": "theorem pushforward_boundedTransformSymbol_collapses (E : BorelPVM H) (hm : Measurable (fun t : \u211d => t / Real.sqrt (1 + t ^ 2))) {S : Set \u211d} (hS : MeasurableSet S) (hS' : \u2200 s \u2208 S, 1 \u2264 |s|) : (E.pushforward (fun t : \u211d => t / Real.sqrt (1 + t ^ 2)) hm).proj S hS = OrthogonalProjection.zero",
@@ -10395,7 +10395,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_pushforward": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1091,
+      "line": 1098,
       "name": "scalarPVMMeasureB_pushforward",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_pushforward (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) : scalarPVMMeasureB (E.pushforward f hf) x = MeasureTheory.Measure.map f (scalarPVMMeasureB E x)",
@@ -10403,7 +10403,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_pushforward": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1106,
+      "line": 1113,
       "name": "integral_scalarPVMMeasureB_pushforward",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_pushforward (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) {g : \u211d \u2192 \u211d} (hg : MeasureTheory.AEStronglyMeasurable g (MeasureTheory.Measure.map f (scalarPVMMeasureB E x))) : \u222b t, g t \u2202(scalarPVMMeasureB (E.pushforward f hf) x) = \u222b t, g (f t) \u2202(scalarPVMMeasureB E x)",
@@ -10411,7 +10411,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::integral_scalarPVMMeasureB_pushforward_of_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1117,
+      "line": 1124,
       "name": "integral_scalarPVMMeasureB_pushforward_of_measurable",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_pushforward_of_measurable (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) {g : \u211d \u2192 \u211d} (hg : Measurable g) : \u222b t, g t \u2202(scalarPVMMeasureB (E.pushforward f hf) x) = \u222b t, g (f t) \u2202(scalarPVMMeasureB E x)",
@@ -10419,7 +10419,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::scalarPVMMeasureB_pushforward_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1126,
+      "line": 1133,
       "name": "scalarPVMMeasureB_pushforward_univ",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_pushforward_univ (E : BorelPVM H) (f : \u211d \u2192 \u211d) (hf : Measurable f) (x : H) : scalarPVMMeasureB (E.pushforward f hf) x Set.univ = scalarPVMMeasureB E x Set.univ",
@@ -10427,7 +10427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::ProjectionValuedMeasure.toBorelPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1149,
+      "line": 1156,
       "name": "ProjectionValuedMeasure.toBorelPVM",
       "kind": "def",
       "signature": "def ProjectionValuedMeasure.toBorelPVM (E : ProjectionValuedMeasure H) : BorelPVM H where proj S _",
@@ -10435,7 +10435,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::ProjectionValuedMeasure.toBorelPVM_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
-      "line": 1158,
+      "line": 1165,
       "name": "ProjectionValuedMeasure.toBorelPVM_proj",
       "kind": "theorem",
       "signature": "theorem ProjectionValuedMeasure.toBorelPVM_proj (E : ProjectionValuedMeasure H) (S : Set \u211d) (hS : MeasurableSet S) : E.toBorelPVM.proj S hS = E.proj S",
@@ -46739,7 +46739,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_inner_stepApprox_laplaceKernelC_le": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1280,
+      "line": 1394,
       "name": "norm_inner_stepApprox_laplaceKernelC_le",
       "kind": "theorem",
       "signature": "theorem norm_inner_stepApprox_laplaceKernelC_le (E : BorelPVM H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) (n : \u2115) : \u2016@inner \u2102 H _ v ((stepApprox E (laplaceKernelC \u03c4) n) v)\u2016 \u2264 Real.exp (-\u0394 * \u03c4 + \u03c4 / 2 ^ n) * (\u2016v\u2016 * \u2016v\u2016)",
@@ -46753,9 +46753,25 @@
       "signature": "theorem norm_spectralLaplaceC_le_of_gapped (E : ProjectionValuedMeasure H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394)).toClm v = v) : \u2016spectralLaplaceC E v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
       "hash": "28063e1bf111431b"
     },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::stepApprox_laplaceKernel_eq_laplaceKernelC": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1522,
+      "name": "stepApprox_laplaceKernel_eq_laplaceKernelC",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_laplaceKernel_eq_laplaceKernelC (E : BorelPVM H) (hE : E.proj (Set.Iio (0 : \u211d)) measurableSet_Iio = OrthogonalProjection.zero) (\u03c4 : \u211d) (n : \u2115) : stepApprox E (ProjectionValuedMeasure.laplaceKernel \u03c4) n = stepApprox E (laplaceKernelC \u03c4) n",
+      "hash": "872497854495fe89"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::tendsto_stepApprox_laplaceKernel": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1567,
+      "name": "tendsto_stepApprox_laplaceKernel",
+      "kind": "theorem",
+      "signature": "theorem tendsto_stepApprox_laplaceKernel (E : BorelPVM H) (hE : E.proj (Set.Iio (0 : \u211d)) measurableSet_Iio = OrthogonalProjection.zero) {\u03c4 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (v : H) : Filter.Tendsto (fun n => (stepApprox E (ProjectionValuedMeasure.laplaceKernel \u03c4) n) v) Filter.atTop (nhds ((integralBoundedB E (laplaceKernelC \u03c4) 1 zero_le_one (norm_laplaceKernelC_le_one h\u03c4) (laplaceKernelC_uniformContinuous \u03c4 h\u03c4)) v))",
+      "hash": "8946661df5af3075"
+    },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::_root_.PhysProof.OrthogonalProjection.ext_toClm": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1182,
+      "line": 1296,
       "name": "_root_.PhysProof.OrthogonalProjection.ext_toClm",
       "kind": "theorem",
       "signature": "theorem _root_.PhysProof.OrthogonalProjection.ext_toClm {P Q : OrthogonalProjection H} (h : P.toClm = Q.toClm) : P = Q",
@@ -46763,7 +46779,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_laplaceKernelC_le_one": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1223,
+      "line": 1337,
       "name": "norm_laplaceKernelC_le_one",
       "kind": "theorem",
       "signature": "theorem norm_laplaceKernelC_le_one {\u03c4 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (t : \u211d) : \u2016laplaceKernelC \u03c4 t\u2016 \u2264 1",
@@ -46771,7 +46787,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::gapCellB": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1239,
+      "line": 1353,
       "name": "gapCellB",
       "kind": "def",
       "signature": "private def gapCellB (\u0394 : \u211d) (n k : \u2115) : Set \u211d := Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : \u211d) ^ n) \u2229 Set.Ici \u0394 private theorem gapCellB_measurable (\u0394 : \u211d) (n k : \u2115) : MeasurableSet (gapCellB \u0394 n k)",
@@ -46779,7 +46795,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::laplaceKernelC_le_on_gapCellB": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1251,
+      "line": 1365,
       "name": "laplaceKernelC_le_on_gapCellB",
       "kind": "theorem",
       "signature": "private theorem laplaceKernelC_le_on_gapCellB {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (n k : \u2115) (hne : (gapCellB \u0394 n k).Nonempty) : \u2016laplaceKernelC \u03c4 (dyadicValB n k)\u2016 \u2264 Real.exp (-\u0394 * \u03c4 + \u03c4 / 2 ^ n)",
@@ -46787,7 +46803,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::spectralLaplaceB": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1364,
+      "line": 1478,
       "name": "spectralLaplaceB",
       "kind": "def",
       "signature": "noncomputable def spectralLaplaceB (E : BorelPVM H) (v : H) (\u03c4 : \u211d) : \u2102 := if h\u03c4 : 0 \u2264 \u03c4 then @inner \u2102 H _ v ((integralBoundedB E (laplaceKernelC \u03c4) 1 zero_le_one (norm_laplaceKernelC_le_one h\u03c4) (laplaceKernelC_uniformContinuous \u03c4 h\u03c4)) v) else 0 /",
@@ -46795,7 +46811,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::norm_spectralLaplaceB_le_of_gapped": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1375,
+      "line": 1489,
       "name": "norm_spectralLaplaceB_le_of_gapped",
       "kind": "theorem",
       "signature": "theorem norm_spectralLaplaceB_le_of_gapped (E : BorelPVM H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (E.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) : \u2016spectralLaplaceB E v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
@@ -46803,7 +46819,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPoint": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1434,
+      "line": 1616,
       "name": "schwingerTwoPoint",
       "kind": "def",
       "signature": "noncomputable def schwingerTwoPoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Eall : ProjectionValuedMeasure H) (v : H) (\u03c4 : \u211d) : \u2102",
@@ -46811,7 +46827,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPoint_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1453,
+      "line": 1635,
       "name": "schwingerTwoPoint_decay",
       "kind": "theorem",
       "signature": "theorem schwingerTwoPoint_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H) (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) : \u2016schwingerTwoPoint Eall v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
@@ -46819,7 +46835,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::exists_gapped_vector_schwingerTwoPoint_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1478,
+      "line": 1660,
       "name": "exists_gapped_vector_schwingerTwoPoint_decay",
       "kind": "theorem",
       "signature": "theorem exists_gapped_vector_schwingerTwoPoint_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (Eall : ProjectionValuedMeasure H) (hres : Eall.toBorelPVM = qft.spectralMeasureH.pvm) {\u0394 : \u211d} (hgap : qft.hasMassGap \u0394) : \u2203 v : H, v \u2260 0 \u2227 (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v \u2227 \u2200 \u03c4 : \u211d, 0 \u2264 \u03c4 \u2192 \u2016schwingerTwoPoint Eall v \u03c4\u2016 \u2264 Rea",
@@ -46827,7 +46843,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPointB": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1520,
+      "line": 1723,
       "name": "schwingerTwoPointB",
       "kind": "def",
       "signature": "noncomputable def schwingerTwoPointB {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (v : H) (\u03c4 : \u211d) : \u2102",
@@ -46835,7 +46851,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::schwingerTwoPointB_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1530,
+      "line": 1733,
       "name": "schwingerTwoPointB_decay",
       "kind": "theorem",
       "signature": "theorem schwingerTwoPointB_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) {\u03c4 \u0394 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) {v : H} (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v) : \u2016schwingerTwoPointB qft v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
@@ -46843,11 +46859,19 @@
     },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean::exists_gapped_vector_schwingerTwoPointB_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 1543,
+      "line": 1746,
       "name": "exists_gapped_vector_schwingerTwoPointB_decay",
       "kind": "theorem",
       "signature": "theorem exists_gapped_vector_schwingerTwoPointB_decay {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) {\u0394 : \u211d} (hgap : qft.hasMassGap \u0394) : \u2203 v : H, v \u2260 0 \u2227 (qft.spectralMeasureH.pvm.proj (Set.Ici \u0394) measurableSet_Ici).toClm v = v \u2227 \u2200 \u03c4 : \u211d, 0 \u2264 \u03c4 \u2192 \u2016schwingerTwoPointB qft v \u03c4\u2016 \u2264 Real.exp (-\u0394 * \u03c4) * (\u2016v\u2016 * \u2016v\u2016)",
       "hash": "99ef6b8ddf18b3f3"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::tendsto_stepApprox_laplaceKernel_schwingerTwoPointB": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 1798,
+      "name": "tendsto_stepApprox_laplaceKernel_schwingerTwoPointB",
+      "kind": "theorem",
+      "signature": "theorem tendsto_stepApprox_laplaceKernel_schwingerTwoPointB {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] [Nontrivial H] (qft : WightmanTheory FieldIndex H) {\u03c4 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (v : H) : Filter.Tendsto (fun n => @inner \u2102 H _ v ((BorelPVM.stepApprox qft.spectralMeasureH.pvm (ProjectionValuedMeasure.laplaceKernel \u03c4) n) v)) Filter.atTop (nhds (schwingerTwoPointB qft v \u03c4))",
+      "hash": "f6dddffa8a2a1fd4"
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::HilbertBundle": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",

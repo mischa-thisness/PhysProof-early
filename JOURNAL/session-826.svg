@@ -1,0 +1,132 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 272, 15, "Session 826 . zero is on the grid")
+  (40, 46, 390, 10, "no dyadic cell straddles zero - so the two step app")
+  (748, 21, 42, 9.5, "PROVED")
+  (58, 89, 8, 9, "1")
+  (58, 159, 8, 9, "0")
+  (95, 100, 109, 9, "clamp  e^(-tau.max(lam,0))")
+  (95, 148, 109, 9, "cutoff  e^(-tau.lam).1[lam>=0]")
+  (150, 124, 104, 9, "the only disagreement")
+  (100, 170, 74, 9, "E = 0 here  (W3)")
+  (330, 170, 129, 9, "spectral weight lives here")
+  (276, 188, 8, 9, "0")
+  (548, 188, 8, 9, "lam")
+  (600, 88, 167, 9.5, "cell in (-inf, 0)   ->   E(cell) = 0")
+  (614, 104, 193, 9, "both summands vanish; kernels irrelevant")
+  (600, 130, 172, 9.5, "cell in [0, inf)   ->   kernels agree")
+  (614, 146, 188, 9, "e^(-tau.max(lam,0)) = e^(-tau.lam) at the sample")
+  (600, 176, 193, 10, "=> stepApprox equal at every level n")
+  (40, 214, 460, 11, "the kernels disagree only below zero, and the grid")
+  (40, 252, 572, 10, "sharp-kernel Riemann sums -> axiom-free Schwinger")
+  (40, 268, 386, 9, "tendsto_stepApprox_laplaceKernel_schwingerTwoPointB")
+  (40, 294, 416, 8.5, "session 826 . 5 pure theorems landed . 3 written an")
+-->
+<defs>
+  <linearGradient id="s826disagree" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ff8a5b" stop-opacity="0.20"/>
+    <stop offset="100%" stop-color="#ff8a5b" stop-opacity="0.04"/>
+  </linearGradient>
+  <linearGradient id="s826weight" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#4fd6a0" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="#4fd6a0" stop-opacity="0.06"/>
+  </linearGradient>
+  <marker id="s826arw" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#8fb4ff"/>
+  </marker>
+</defs>
+
+<rect x="0" y="0" width="900" height="300" fill="#0d1117"/>
+
+<!-- ===== TITLE BAND (y 0-50) ===== -->
+<text x="40" y="30" font-size="15" font-style="italic" fill="#e6edf3">Session 826 · zero is on the grid</text>
+<text x="40" y="46" font-size="10" fill="#8b98a8">no dyadic cell straddles zero — so the two step approximations are equal, not merely close</text>
+<rect x="740" y="10" width="120" height="18" rx="9" fill="none" stroke="#4fd6a0" stroke-width="1"/>
+<text x="748" y="21" font-size="9.5" fill="#4fd6a0" letter-spacing="1.6">PROVED · PURE</text>
+
+<!-- ===== ART BAND (y 60-195) ===== -->
+
+<!-- the region where the two kernels disagree: left of zero only -->
+<rect x="70" y="85" width="210" height="70" fill="url(#s826disagree)"/>
+
+<!-- kernel value guides -->
+<line x1="70" y1="85" x2="560" y2="85" stroke="#30363d" stroke-width="0.6" stroke-dasharray="2 4"/>
+<text x="58" y="89" font-size="9" fill="#6e7681" text-anchor="end">1</text>
+<text x="58" y="159" font-size="9" fill="#6e7681" text-anchor="end">0</text>
+
+<!-- the clamped kernel: flat at 1 below zero, then decays -->
+<path d="M70,85 L280,85 L315,99.8 L350,111.5 L385,120.7 L420,127.9 L455,133.7 L490,138.2 L525,141.7 L560,144.5"
+      fill="none" stroke="#8fb4ff" stroke-width="2"/>
+<!-- the sharp cutoff: zero below zero (lies on the axis), then identical decay -->
+<path d="M70,155 L279,155" fill="none" stroke="#ff8a5b" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M280,85 L315,99.8 L350,111.5 L385,120.7 L420,127.9 L455,133.7 L490,138.2 L525,141.7 L560,144.5"
+      fill="none" stroke="#ff8a5b" stroke-width="2" stroke-dasharray="5 3"/>
+
+<text x="95" y="100" font-size="9" fill="#8fb4ff">clamp  e^(−τ·max(λ,0))</text>
+<text x="95" y="148" font-size="9" fill="#ff8a5b">cutoff  e^(−τλ)·1[λ≥0]</text>
+<text x="150" y="124" font-size="9" font-style="italic" fill="#c08a6a">the only disagreement</text>
+
+<!-- the spectral axis -->
+<line x1="70" y1="155" x2="575" y2="155" stroke="#8b98a8" stroke-width="1"/>
+
+<!-- dyadic grid ticks; 0 is ON the grid and is drawn heavier -->
+<g stroke="#6e7681" stroke-width="0.8">
+  <line x1="70"  y1="151" x2="70"  y2="159"/><line x1="105" y1="151" x2="105" y2="159"/>
+  <line x1="140" y1="151" x2="140" y2="159"/><line x1="175" y1="151" x2="175" y2="159"/>
+  <line x1="210" y1="151" x2="210" y2="159"/><line x1="245" y1="151" x2="245" y2="159"/>
+  <line x1="315" y1="151" x2="315" y2="159"/><line x1="350" y1="151" x2="350" y2="159"/>
+  <line x1="385" y1="151" x2="385" y2="159"/><line x1="420" y1="151" x2="420" y2="159"/>
+  <line x1="455" y1="151" x2="455" y2="159"/><line x1="490" y1="151" x2="490" y2="159"/>
+  <line x1="525" y1="151" x2="525" y2="159"/><line x1="560" y1="151" x2="560" y2="159"/>
+</g>
+<line x1="280" y1="145" x2="280" y2="180" stroke="#e6edf3" stroke-width="1.6"/>
+
+<!-- where the measure lives, and where it does not -->
+<rect x="70" y="161" width="210" height="16" fill="none" stroke="#ff8a5b" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.7"/>
+<rect x="280" y="161" width="280" height="16" fill="url(#s826weight)"/>
+<text x="100" y="172" font-size="9" fill="#c08a6a">E ≡ 0 here  (W3)</text>
+<text x="330" y="172" font-size="9" fill="#4fd6a0">spectral weight lives here</text>
+<text x="276" y="190" font-size="9" fill="#e6edf3">0</text>
+<text x="548" y="190" font-size="9" font-style="italic" fill="#8b98a8">λ</text>
+
+<!-- sample dots: to the right of 0 the two curves are sampled at the SAME height -->
+<g>
+  <circle cx="315" cy="99.8"  r="2.6" fill="#4fd6a0"/><circle cx="350" cy="111.5" r="2.6" fill="#4fd6a0"/>
+  <circle cx="385" cy="120.7" r="2.6" fill="#4fd6a0"/><circle cx="420" cy="127.9" r="2.6" fill="#4fd6a0"/>
+  <circle cx="455" cy="133.7" r="2.6" fill="#4fd6a0"/><circle cx="490" cy="138.2" r="2.6" fill="#4fd6a0"/>
+  <circle cx="525" cy="141.7" r="2.6" fill="#4fd6a0"/>
+  <animate attributeName="opacity" values="0.35;1;0.35" dur="4.2s" repeatCount="indefinite"/>
+</g>
+<!-- to the left of 0 the samples differ, and every one of them is multiplied by a zero projection -->
+<g opacity="0.55">
+  <circle cx="105" cy="85" r="2.2" fill="#8fb4ff"/><circle cx="140" cy="85" r="2.2" fill="#8fb4ff"/>
+  <circle cx="175" cy="85" r="2.2" fill="#8fb4ff"/><circle cx="210" cy="85" r="2.2" fill="#8fb4ff"/>
+  <circle cx="245" cy="85" r="2.2" fill="#8fb4ff"/>
+  <circle cx="105" cy="155" r="2.2" fill="#ff8a5b"/><circle cx="140" cy="155" r="2.2" fill="#ff8a5b"/>
+  <circle cx="175" cy="155" r="2.2" fill="#ff8a5b"/><circle cx="210" cy="155" r="2.2" fill="#ff8a5b"/>
+  <circle cx="245" cy="155" r="2.2" fill="#ff8a5b"/>
+</g>
+
+<!-- ===== the dichotomy, stated ===== -->
+<line x1="588" y1="78" x2="588" y2="184" stroke="#30363d" stroke-width="1"/>
+<circle cx="596" cy="85" r="2.4" fill="#ff8a5b"/>
+<text x="600" y="88" font-size="9.5" fill="#e6edf3">cell ⊂ (−∞, 0)   →   E(cell) = 0</text>
+<text x="614" y="104" font-size="9" fill="#8b98a8">both summands vanish; kernels irrelevant</text>
+<circle cx="596" cy="127" r="2.4" fill="#4fd6a0"/>
+<text x="600" y="130" font-size="9.5" fill="#e6edf3">cell ⊂ [0, ∞)   →   kernels agree</text>
+<text x="614" y="146" font-size="9" fill="#8b98a8">e^(−τ·max(λ,0)) = e^(−τλ) at the sample</text>
+<line x1="600" y1="160" x2="790" y2="160" stroke="#4fd6a0" stroke-width="0.8" marker-end="url(#s826arw)" opacity="0.6"/>
+<text x="600" y="176" font-size="10" fill="#4fd6a0">⇒ stepApprox equal at every level n</text>
+
+<!-- ===== PRINCIPLE CAPTION (y 200-222) ===== -->
+<text x="40" y="214" font-size="11" font-style="italic" fill="#c9d1d9">the kernels disagree only below zero, and the grid never puts a sample there</text>
+
+<!-- ===== METRICS FOOTER (y 235-278) ===== -->
+<line x1="40" y1="232" x2="860" y2="232" stroke="#21262d" stroke-width="1"/>
+<text x="40" y="252" font-size="10" fill="#e6edf3">sharp-kernel Riemann sums → axiom-free Schwinger two-point function · closure [propext, Classical.choice, Quot.sound]</text>
+<text x="40" y="268" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+      data-lean-file="PhysProof/Physics/QFT/Constructive/WickRotation.lean" data-lean-line="1789">tendsto_stepApprox_laplaceKernel_schwingerTwoPointB · WickRotation.lean ↗</text>
+
+<!-- ===== ATTRIBUTION (y 285-300) ===== -->
+<text x="40" y="294" font-size="8.5" font-style="italic" fill="#6e7681">session 826 · 5 pure theorems landed · 3 written and deleted (they inherited a refuted axiom) · full build clean, 8680 jobs</text>
+</svg>

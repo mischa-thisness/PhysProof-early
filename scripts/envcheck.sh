@@ -158,10 +158,18 @@ if $ASYNC_MODE; then
     # not inherit any inherited lock fd (cf. the s786 op-daemon wedge).
     # --force propagates, or the child would just re-read the cache we are
     # explicitly bypassing and report a verdict no kernel produced.
+    # s826: `8>&-` added. The comment above has named this requirement since the
+    # s786 op-daemon wedge and the code had never implemented it — the detached
+    # replay inherited fd 8 (`session-loop.sh`'s `exec 8>.session-loop.lock`)
+    # and held the loop lock for the whole ~6-minute replay. Measured in s826:
+    # `lsof .session-loop.lock` named `lean4checker` and its three parents,
+    # PPID-reparented and detached, while a concurrent `session-loop.sh resume`
+    # printed "Another loop iteration is in progress" and exited 0 — the silent
+    # skip the s786 memory describes, from a different spawn.
     if $FORCE; then
-        nohup setsid bash "$0" --summary --force >/dev/null 2>&1 </dev/null &
+        nohup setsid bash "$0" --summary --force >/dev/null 2>&1 </dev/null 8>&- &
     else
-        nohup setsid bash "$0" --summary >/dev/null 2>&1 </dev/null &
+        nohup setsid bash "$0" --summary >/dev/null 2>&1 </dev/null 8>&- &
     fi
     PREV=$(cached_verdict)
     if [ -n "$PREV" ]; then

@@ -145,6 +145,13 @@ theorem proj_congr (E : BorelPVM H) {S T : Set ℝ} (h : S = T)
     E.proj S hS = E.proj T hT := by
   subst h; rfl
 
+-- NOTE (s826): Borel-grade `proj_subset_zero` (measurable `S ⊆ T`, `E(T) = 0`
+-- ⟹ `E(S) = 0`) is NOT declared here. It already lives downstream at
+-- `Analysis/SpectralTheory/BoundedBorelIntegration.lean:86`, alongside
+-- `proj_subset` / `proj_commute`. Recorded because s826 wrote a duplicate of it
+-- after grepping only this file — the structure's home is the intuitive place
+-- to look and is the wrong one. The right check is a tree-wide grep.
+
 /-- Borel-grade port of `ProjectionValuedMeasure.inner_proj_disjoint`
 (s736, Stage 0): projections onto disjoint measurable sets have orthogonal
 ranges — `⟨E(S)x, E(T)y⟩ = 0` for `S ∩ T = ∅`. -/

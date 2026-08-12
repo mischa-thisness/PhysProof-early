@@ -142,6 +142,20 @@ if [ "${SKIP_BUILD:-}" != "true" ]; then
     [ "${LAKE_NO_LOCK:-}" != "1" ] && exec 9>&- || true
 fi
 
+# --- Refresh the verified-clean stamp (s826) ---
+# `.build-clean-stamp` is the marker `closeout-build-guard.sh` reads to decide
+# whether a close-out ships a build that was re-verified after the session's own
+# edits. Until s826 the ONLY writer was start-session.sh:325 — so the guard's own
+# printed remedy, "To ship a verified-clean close-out: bash scripts/lake-build.sh",
+# was a no-op: running it changed nothing and the close-out still reported
+# "build not verified". Found by executing the remedy and watching the warning
+# survive. A clean FULL build (no module argument) is exactly the condition the
+# stamp asserts, so it refreshes it here; a targeted build must NOT, since it
+# verifies one module rather than the tree.
+if [ "$BUILD_EXIT" = "0" ] && [ -z "${1:-}" ]; then
+    touch "$PROJECT_ROOT/.build-clean-stamp" 2>/dev/null || true
+fi
+
 # --- Emit to live dashboard ---
 if [ "${LAKE_NO_EMIT:-}" = "1" ]; then
     exit $BUILD_EXIT

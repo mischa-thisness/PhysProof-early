@@ -316,6 +316,26 @@ except Exception:
     if [ "${cur_done:-0}" -gt "${LOOP_TICK_DONE_COUNT:-0}" ] 2>/dev/null; then
         return 0
     fi
+    # s826: UNCOMMITTED work product also counts.
+    #
+    # The two signals above both read COMMITTED state — HEAD moved, or the
+    # sorry-db done count rose. Neither can move when a close-out's commit is
+    # BLOCKED by one of the pre-commit gates, so a session whose work was
+    # gated reads as a session that did nothing, and the loop then declines to
+    # retry the very commit that needs retrying. Measured in s826: the
+    # close-out was blocked by two stale .olean artifacts, and the next resume
+    # skipped as an "empty cycle" while the tree held 289 lines of new Lean, a
+    # hand-written journal, two SVGs and three script fixes.
+    #
+    # Deliberately NARROW — tracked .lean files and session journals only.
+    # A blanket `git status --porcelain` check would fire on every tick, since
+    # the regenerated state files (.sorry-db, .audit-db, reports) are dirty
+    # almost always; that would disable the guard rather than fix it, which is
+    # the padding this guard exists to prevent.
+    if git diff --name-only HEAD -- '*.lean' 'JOURNAL/session-*.md' 2>/dev/null \
+        | grep -q .; then
+        return 0
+    fi
     if [ "${now_age:-0}" -ge 1800 ] 2>/dev/null; then
         return 0
     fi

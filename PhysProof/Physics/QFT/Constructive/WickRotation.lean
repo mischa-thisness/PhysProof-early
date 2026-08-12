@@ -1174,6 +1174,120 @@ theorem norm_spectralLaplaceC_le_of_gapped (E : ProjectionValuedMeasure H)
 
 #check @norm_spectralLaplaceC_le_of_gapped
 
+/-! #### Operator agreement — the clamp changes nothing on a physical measure
+(session 826)
+
+s820 built the clamped twin and s824 supplied the missing premise
+(`WightmanTheory.spectralMeasureH_vanishes_below_zero`: the energy measure
+really does vanish on `Iio 0`). What was still missing is the sentence that
+joins them: **kernel agreement on `[0,∞)` is not operator agreement** unless
+the measure is known to live there. This block is that step.
+
+The s824 journal left one question open — whether the identification follows
+directly or needs a density argument through `stepApprox`. It is neither. The
+two step approximations are **literally equal at every level `n`**, term by
+term, and the reason is a fact about the grid rather than about analysis:
+
+  `0` is itself a dyadic grid point (`val_k = (-n·2ⁿ + k)/2ⁿ` is `0` at
+  `k = n·2ⁿ`), so **no cell straddles zero**.
+
+Every cell is therefore either entirely inside `Iio 0` — where the hypothesis
+kills the projection, so the summand vanishes on both sides regardless of the
+kernels — or has a nonnegative left endpoint, where the two kernels agree by
+`laplaceKernelC_eq_laplaceKernel_of_nonneg`. No limit interchange, no
+approximation, no density. The limits then coincide because the sequences do. -/
+
+/-- **The two step approximations coincide on a measure supported in `[0,∞)`.**
+
+Term by term, at every level: cells below zero are `E`-null (`proj_subset_zero`
+against the hypothesis), and cells at or above zero sample both kernels at a
+nonnegative point, where they are equal. The half-open cell convention
+`[val, val + 2⁻ⁿ)` together with `0` being on the grid is what makes the
+dichotomy exhaustive — a straddling cell would break it. -/
+theorem stepApprox_laplaceKernel_eq_laplaceKernelC (E : ProjectionValuedMeasure H)
+    (hE : E.proj (Set.Iio (0 : ℝ)) = OrthogonalProjection.zero) (τ : ℝ) (n : ℕ) :
+    stepApprox E (laplaceKernel τ) n = stepApprox E (laplaceKernelC τ) n := by
+  have h2n : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
+  have hrw : ∀ f : ℝ → ℂ, stepApprox E f n =
+      Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+        f (dyadicVal n k) •
+          (E.proj (Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : ℝ) ^ n))).toClm) := by
+    intro f
+    simp only [stepApprox, dyadicVal]
+    congr 1
+    ext k
+    push_cast
+    ring_nf
+  rw [hrw (laplaceKernel τ), hrw (laplaceKernelC τ)]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rcases le_or_gt 0 (dyadicVal n k) with h0 | h0
+  · -- sample point in the physical spectrum: the kernels are the same function there
+    rw [laplaceKernelC_eq_laplaceKernel_of_nonneg τ h0]
+  · -- sample point below zero: the whole cell is, so `E` annihilates it
+    have hik : (-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ)) < 0 := by
+      by_contra hc
+      push_neg at hc
+      exact absurd (div_nonneg (by exact_mod_cast hc) h2n.le) (not_le.mpr h0)
+    have hik1 : ((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) + 1 ≤ 0 := by
+      have : (-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ)) + 1 ≤ 0 := by omega
+      exact_mod_cast this
+    have hnull : E.proj (Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : ℝ) ^ n))
+        = OrthogonalProjection.zero := by
+      refine E.proj_subset_zero _ _ ?_ hE
+      intro x hx
+      rw [Set.mem_Ico] at hx
+      rw [Set.mem_Iio]
+      calc x < dyadicVal n k + 1 / (2 : ℝ) ^ n := hx.2
+        _ = (((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ) ^ n := by
+            unfold dyadicVal; field_simp
+        _ ≤ 0 := div_nonpos_of_nonpos_of_nonneg hik1 h2n.le
+    rw [hnull]
+    simp [OrthogonalProjection.zero]
+
+/-- **The sharp-cutoff Riemann sums converge — with no axiom at all.**
+
+**The road not taken, recorded because it was the carried objective.** s821,
+s822 and s824 all carried "assemble `spectralLaplace = spectralLaplaceC`" as the
+next step. s826 assembled it — it is four lines from the dichotomy above plus
+`tendsto_nhds_unique` — and then deleted it. `spectralLaplace` is *defined*
+through `integralBounded`, so any statement mentioning it inherits
+`weighted_stepFun_L2_convergence`, and s800/s801 **refuted** that axiom: `False`
+is derivable from it. An equality inherited from a refutation establishes
+nothing, because the same premise yields its negation. Shipping it would have
+meant adding three warrant-empty declarations to the acknowledged-carrier list
+on the Clay road — the s788 failure mode where a guard decays into a suppression
+list. The carried objective was reachable and was the wrong artifact.
+
+What replaces it is this theorem, which names no axiom-carrying object at all.
+It says: on a measure supported in
+`[0,∞)`, the dyadic step approximations **of the sharp cutoff kernel** converge
+strongly, and their limit is the axiom-free clamped integral. Its closure is
+`[propext, Classical.choice, Quot.sound]`, pinned by `assert_pure_kernel`.
+
+**What that means for the debt axiom.** `weighted_stepFun_L2_convergence` was
+hired to assert exactly this — that the step approximations of a *bounded
+measurable* symbol converge — for symbols the Heine-Cantor route cannot reach.
+For the one measurable symbol the OS road actually integrates, the assertion is
+now a theorem, and the route is: clamp (s820) → the grid dichotomy above →
+Heine-Cantor. The axiom is not weakened or retired in general; it is simply not
+needed here. -/
+theorem tendsto_stepApprox_laplaceKernel (E : ProjectionValuedMeasure H)
+    (hE : E.proj (Set.Iio (0 : ℝ)) = OrthogonalProjection.zero) {τ : ℝ} (hτ : 0 ≤ τ)
+    (v : H) :
+    Filter.Tendsto (fun n => (stepApprox E (laplaceKernel τ) n) v) Filter.atTop
+      (nhds ((integralBoundedContinuous E (laplaceKernelC τ)
+        (laplaceKernelC_bdd τ hτ) (laplaceKernelC_continuous τ)) v)) := by
+  have h := integralBoundedContinuous_tendsto_stepApprox E (laplaceKernelC τ)
+    (laplaceKernelC_bdd τ hτ) (laplaceKernelC_continuous τ) v
+  have hseq : (fun n => (stepApprox E (laplaceKernelC τ) n) v)
+      = (fun n => (stepApprox E (laplaceKernel τ) n) v) := by
+    funext n
+    rw [stepApprox_laplaceKernel_eq_laplaceKernelC E hE τ n]
+  rwa [hseq] at h
+
+#check @stepApprox_laplaceKernel_eq_laplaceKernelC
+#check @tendsto_stepApprox_laplaceKernel
+
 /-- Two `OrthogonalProjection`s with the same underlying continuous linear
 map are equal — the proof fields are propositional. Companion to
 `OrthogonalProjection.ext_of_diag_inner` (SpectralTheorem.lean, not in this
@@ -1400,8 +1514,76 @@ theorem norm_spectralLaplaceB_le_of_gapped (E : BorelPVM H)
   exact le_of_tendsto_of_tendsto' htend_inner.norm htend_bound
     (fun n => norm_inner_stepApprox_laplaceKernelC_le E hτ hv n)
 
+/-- **The grid dichotomy at Borel grade** (s826). Word-for-word the all-sets
+`ProjectionValuedMeasure.stepApprox_laplaceKernel_eq_laplaceKernelC`, over
+`BorelPVM` — the same grid, the same two cases, `BorelPVM.proj_subset_zero`
+(s826) in place of its all-sets twin. Cells below zero are `E`-null; cells at
+or above zero sample both kernels at a nonnegative point. -/
+theorem stepApprox_laplaceKernel_eq_laplaceKernelC (E : BorelPVM H)
+    (hE : E.proj (Set.Iio (0 : ℝ)) measurableSet_Iio = OrthogonalProjection.zero)
+    (τ : ℝ) (n : ℕ) :
+    stepApprox E (ProjectionValuedMeasure.laplaceKernel τ) n
+      = stepApprox E (laplaceKernelC τ) n := by
+  have h2n : (0 : ℝ) < (2 : ℝ) ^ n := by positivity
+  have hrw : ∀ f : ℝ → ℂ, stepApprox E f n =
+      Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+        f (dyadicValB n k) •
+          (E.proj (Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : ℝ) ^ n))
+            measurableSet_Ico).toClm) := by
+    intro f
+    simp only [stepApprox, dyadicValB]
+    congr 1
+    ext k
+    push_cast
+    ring_nf
+  rw [hrw (ProjectionValuedMeasure.laplaceKernel τ), hrw (laplaceKernelC τ)]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rcases le_or_gt 0 (dyadicValB n k) with h0 | h0
+  · rw [ProjectionValuedMeasure.laplaceKernelC_eq_laplaceKernel_of_nonneg τ h0]
+  · have hik : (-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ)) < 0 := by
+      by_contra hc
+      push_neg at hc
+      exact absurd (div_nonneg (by exact_mod_cast hc) h2n.le) (not_le.mpr h0)
+    have hik1 : ((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) + 1 ≤ 0 := by
+      have : (-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ)) + 1 ≤ 0 := by omega
+      exact_mod_cast this
+    have hnull : E.proj (Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : ℝ) ^ n))
+        measurableSet_Ico = OrthogonalProjection.zero := by
+      refine E.proj_subset_zero _ measurableSet_Iio ?_ hE
+      intro x hx
+      rw [Set.mem_Ico] at hx
+      rw [Set.mem_Iio]
+      calc x < dyadicValB n k + 1 / (2 : ℝ) ^ n := hx.2
+        _ = (((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ) ^ n := by
+            unfold dyadicValB; field_simp
+        _ ≤ 0 := div_nonpos_of_nonpos_of_nonneg hik1 h2n.le
+    rw [hnull]
+    simp [OrthogonalProjection.zero]
+
+/-- **Sharp-cutoff Riemann sums converge at Borel grade, axiom-free** (s826).
+The Borel twin of `ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel`;
+this is the form the Wightman-level statement consumes, since a theory's
+`spectralMeasureH.pvm` is a `BorelPVM`. -/
+theorem tendsto_stepApprox_laplaceKernel (E : BorelPVM H)
+    (hE : E.proj (Set.Iio (0 : ℝ)) measurableSet_Iio = OrthogonalProjection.zero)
+    {τ : ℝ} (hτ : 0 ≤ τ) (v : H) :
+    Filter.Tendsto
+      (fun n => (stepApprox E (ProjectionValuedMeasure.laplaceKernel τ) n) v)
+      Filter.atTop
+      (nhds ((integralBoundedB E (laplaceKernelC τ) 1 zero_le_one
+        (norm_laplaceKernelC_le_one hτ) (laplaceKernelC_uniformContinuous τ hτ)) v)) := by
+  have h := integralBoundedB_tendsto E (laplaceKernelC τ) 1 zero_le_one
+    (norm_laplaceKernelC_le_one hτ) (laplaceKernelC_uniformContinuous τ hτ) v
+  have hseq : (fun n => (stepApprox E (laplaceKernelC τ) n) v)
+      = (fun n => (stepApprox E (ProjectionValuedMeasure.laplaceKernel τ) n) v) := by
+    funext n
+    rw [stepApprox_laplaceKernel_eq_laplaceKernelC E hE τ n]
+  rwa [hseq] at h
+
 #check @spectralLaplaceB
 #check @norm_spectralLaplaceB_le_of_gapped
+#check @stepApprox_laplaceKernel_eq_laplaceKernelC
+#check @tendsto_stepApprox_laplaceKernel
 
 end BorelPVM
 
@@ -1513,7 +1695,28 @@ CH-vacuity cost that the s797 audit made explicit. These are the intended
 replacements for `schwingerTwoPoint` / `schwingerTwoPoint_decay` /
 `exists_gapped_vector_schwingerTwoPoint_decay`; those are kept for now because
 downstream text still references them, not because they carry content these
-lack. -/
+lack.
+
+**s826 measurement of that "downstream text" claim.** The sentence above was
+written in s821 and is accurate, but it had never been executed, so nobody knew
+how much text it meant. Swept: **zero** declarations anywhere in `PhysProof/`
+depend on `spectralLaplace`, `schwingerTwoPoint`, `schwingerTwoPoint_decay` or
+`exists_gapped_vector_schwingerTwoPoint_decay` outside this file; **zero**
+`.sorry-db` entries name them; the entire downstream footprint is **three
+comment lines** in `Analysis/UnboundedOperator/PVMIntegration.lean` (1887, 1888,
+2425) plus two in `Physics/QFT/Axioms/WightmanAxioms.lean` that mention
+`laplaceKernel` only to say the clamp agrees with it. So the removal is a
+five-line prose edit and a deletion, with no code to redirect.
+
+The deletion itself is not taken here — it is `prop-2026-08-12-013`, filed with
+this measurement attached, because removing ~150 lines carrying the project's
+own s797/s800/s820 audit narrative is Mischa's call rather than the loop's.
+What is NOT a reason to delay it, and was almost taken for one: an equality
+between the old chain and the new. s826 proved that equality and then removed
+it (see the operator-agreement block above) — it inherits the refuted axiom and
+so is evidence of nothing. The warrant for the replacement chain is
+`schwingerTwoPointB_decay` + `BorelPVM.tendsto_stepApprox_laplaceKernel`, both
+pure kernel, neither mentioning any refuted object. -/
 
 /-- **Two-point Schwinger function, all-sets-free.** Stated over the theory's own
 Borel spectral measure. -/
@@ -1568,6 +1771,54 @@ theorem exists_gapped_vector_schwingerTwoPointB_decay
 #check @schwingerTwoPointB_decay
 #check @exists_gapped_vector_schwingerTwoPointB_decay
 
+
+/-- **What the old chain was FOR, proved without it** (session 826).
+
+The sharp-cutoff dyadic Riemann sums of a Wightman theory's own energy
+spectral measure converge, strongly, to the axiom-free two-point Schwinger
+function. Every object named here is pure kernel; `spectralLaplace`,
+`integralBounded`, `schwingerTwoPoint` and the refuted
+`weighted_stepFun_L2_convergence` appear nowhere in the statement or its
+closure (`assert_pure_kernel`, below).
+
+**Why this is the theorem that matters.** The s711 chain built
+`⟨v, e^{-τP₀} v⟩` by asserting — via the debt axiom — that the step
+approximations of the *sharp* kernel `λ ↦ e^{-τλ}·1_{λ≥0}` converge. That
+assertion was the axiom's entire job here, and the axiom turned out to be
+false. This theorem does the job honestly for the same integrand: the sums
+converge, and to the object the s821 Borel chain already bounds by
+`e^{-Δτ}‖v‖²`. Combined with `schwingerTwoPointB_decay`, the Wightman →
+Euclidean two-point decay estimate now rests on nothing but the kernel.
+
+The route is a composition of four sessions: s820 replaced the discontinuous
+cutoff with the continuous clamp; s821 ported the estimate to Borel grade;
+s824 proved W3 constrains the Hamiltonian's own measure; s826 observed that
+`0` is a grid point, so the clamp and the cutoff sample identically on every
+cell that carries weight. -/
+theorem tendsto_stepApprox_laplaceKernel_schwingerTwoPointB
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [Nontrivial H]
+    (qft : WightmanTheory FieldIndex H) {τ : ℝ} (hτ : 0 ≤ τ) (v : H) :
+    Filter.Tendsto
+      (fun n => @inner ℂ H _ v
+        ((BorelPVM.stepApprox qft.spectralMeasureH.pvm
+          (ProjectionValuedMeasure.laplaceKernel τ) n) v))
+      Filter.atTop (nhds (schwingerTwoPointB qft v τ)) := by
+  have hvec := BorelPVM.tendsto_stepApprox_laplaceKernel qft.spectralMeasureH.pvm
+    qft.spectralMeasureH_vanishes_below_zero hτ v
+  have hval : schwingerTwoPointB qft v τ
+      = @inner ℂ H _ v ((BorelPVM.integralBoundedB qft.spectralMeasureH.pvm
+          (ProjectionValuedMeasure.laplaceKernelC τ) 1 zero_le_one
+          (BorelPVM.norm_laplaceKernelC_le_one hτ)
+          (ProjectionValuedMeasure.laplaceKernelC_uniformContinuous τ hτ)) v) := by
+    unfold schwingerTwoPointB BorelPVM.spectralLaplaceB
+    rw [dif_pos hτ]
+  rw [hval]
+  exact Filter.Tendsto.inner tendsto_const_nhds hvec
+
+#check @tendsto_stepApprox_laplaceKernel_schwingerTwoPointB
+
 -- Sorry regression guards for the s711 spectral-Laplace brick (hand-placed;
 -- the auto-generated block below covers only .sorry-db entries).
 -- NOTE: `assert_no_sorry` checks for `sorryAx` only. The `laplaceKernel` limit
@@ -1616,6 +1867,36 @@ assert_pure_kernel BorelPVM.norm_laplaceKernelC_le_one
 assert_pure_kernel BorelPVM.norm_inner_stepApprox_laplaceKernelC_le
 assert_pure_kernel BorelPVM.spectralLaplaceB
 assert_pure_kernel BorelPVM.norm_spectralLaplaceB_le_of_gapped
+
+-- s826 operator-agreement block. The split here is the point and is measured,
+-- not asserted (`#print axioms` on all eight, session 826):
+--
+--   PURE — the grid dichotomy and everything downstream of it that avoids the
+--   old objects. These are the session's warranted content.
+assert_no_sorry ProjectionValuedMeasure.stepApprox_laplaceKernel_eq_laplaceKernelC
+assert_no_sorry ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel
+assert_no_sorry BorelPVM.stepApprox_laplaceKernel_eq_laplaceKernelC
+assert_no_sorry BorelPVM.tendsto_stepApprox_laplaceKernel
+assert_no_sorry tendsto_stepApprox_laplaceKernel_schwingerTwoPointB
+assert_pure_kernel ProjectionValuedMeasure.stepApprox_laplaceKernel_eq_laplaceKernelC
+assert_pure_kernel ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel
+assert_pure_kernel BorelPVM.stepApprox_laplaceKernel_eq_laplaceKernelC
+assert_pure_kernel BorelPVM.tendsto_stepApprox_laplaceKernel
+assert_pure_kernel tendsto_stepApprox_laplaceKernel_schwingerTwoPointB
+--
+--   (Name resolution in these guards is itself live: s826 shipped a typo'd
+--   name into this block and `assert_pure_kernel` rejected it with
+--   "Unknown constant" rather than passing vacuously — so a guard here cannot
+--   go green by naming nothing.)
+--
+--   There is deliberately NO impure sibling here. s826 wrote three
+--   (`integralBounded_laplaceKernel_eq_C`, `spectralLaplace_eq_spectralLaplaceC`,
+--   `schwingerTwoPoint_eq_schwingerTwoPointB` — the literal s821/s822/s824
+--   carried objective) and removed them: each necessarily inherits the REFUTED
+--   `weighted_stepFun_L2_convergence`, `assert_axiom_carriers_confined` flagged
+--   all three as NEW carriers, and the honest answer to that gate was deletion
+--   rather than acknowledgement. An equality inherited from a refutation is
+--   evidence of nothing.
 
 end SpectralLaplaceBrick
 
