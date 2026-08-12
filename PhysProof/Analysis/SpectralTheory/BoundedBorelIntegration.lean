@@ -792,8 +792,15 @@ private theorem stepApprox_coarse_apply_eq (E : BorelPVM H) (f : ℝ → ℂ)
 family, the projected components of a state are pairwise orthogonal and
 their total energy is at most `‖x‖²`. Index-type-general upgrade of the R1
 dyadic Bessel bound `sum_norm_sq_proj_le`, consumed by the R2 oscillation
-estimate over the pair-indexed fine grid. -/
-private theorem sum_norm_sq_proj_le_of_disjoint (E : BorelPVM H) {ι : Type*}
+estimate over the pair-indexed fine grid.
+
+s821: made public. It is the Borel twin of the all-sets
+`ProjectionValuedMeasure.sum_norm_sq_proj_disjoint_le`, and the Borel-grade
+port of the Wick-rotation spectral-Laplace brick
+(`Physics/QFT/Constructive/WickRotation.lean`) consumes it over the
+gap-restricted dyadic cells. Per PROTOCOLS.md § Private Lemma Convention —
+default to public for lemmas that may serve other files. -/
+theorem sum_norm_sq_proj_le_of_disjoint (E : BorelPVM H) {ι : Type*}
     (S : Finset ι) (g : ι → Set ℝ) (hg : ∀ i, MeasurableSet (g i))
     (hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → Disjoint (g i) (g j)) (x : H) :
     Finset.sum S (fun i => ‖(E.proj (g i) (hg i)).toClm x‖ *

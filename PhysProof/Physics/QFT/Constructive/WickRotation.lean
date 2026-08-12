@@ -164,6 +164,7 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Util.AssertPureKernel
+import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 
 namespace PhysProof
 
@@ -1186,6 +1187,224 @@ theorem _root_.PhysProof.OrthogonalProjection.ext_toClm
 
 end ProjectionValuedMeasure
 
+/-! ### The Borel grade (session 821)
+
+The s820 clamp took this brick off the refuted `weighted_stepFun_L2_convergence`.
+It did **not** touch the second cost the s797 audit made explicit below: the
+Wightman-level statements take an all-sets PVM `Eall` extending the theory's
+Borel spectral measure, and under CH at continuous spectrum no such extension
+need exist (s733, Banach–Kuratowski). That hypothesis is honest but it is a
+hypothesis, and the audit note says the port that removes it is blocked because
+"the Laplace kernel's indicator cutoff is discontinuous".
+
+`laplaceKernelC_uniformContinuous` (s820) removed that blocker;
+this section is the port. Everything here is stated over `BorelPVM` directly —
+no all-sets extension, no `Eall`, no CH residue — and rides
+`BoundedBorelIntegration.integralBoundedB`, whose Cauchy leg
+(`cauchySeq_stepApprox`, uniform continuity + window exhaustion) is the honest
+in-house replacement for the debt axiom rather than an assertion of it.
+
+What transferred and what did not, measured rather than assumed: the dyadic grid
+is *identical* at both grades (`(-n·2ⁿ + k)/2ⁿ`, cells `[val, val + 2⁻ⁿ)`), so
+the cell arithmetic, `ico_dyadic_disjoint` and the gap argument carry over
+verbatim; the only real differences are that `BorelPVM.proj` carries a
+`MeasurableSet` argument (dischargeable — `Ico` and `Ici` are both measurable)
+and that the Bessel bound needed its Borel twin, which already existed as
+`sum_norm_sq_proj_le_of_disjoint` and was `private`. -/
+
+namespace BorelPVM
+
+open ProjectionValuedMeasure (laplaceKernelC laplaceKernelC_of_nonneg
+  laplaceKernelC_of_neg laplaceKernelC_continuous laplaceKernelC_uniformContinuous)
+
+/-- The clamped kernel is bounded by `1` for `τ ≥ 0`, in the flat
+`∀ t, ‖f t‖ ≤ C` shape `integralBoundedB` consumes (as opposed to the
+existential shape `integralBounded` takes). -/
+theorem norm_laplaceKernelC_le_one {τ : ℝ} (hτ : 0 ≤ τ) (t : ℝ) :
+    ‖laplaceKernelC τ t‖ ≤ 1 := by
+  simp only [ProjectionValuedMeasure.laplaceKernelC, Complex.norm_real,
+    Real.norm_eq_abs, Real.abs_exp]
+  refine Real.exp_le_one_iff.mpr ?_
+  rw [neg_mul]
+  exact neg_nonpos.mpr (mul_nonneg hτ (le_max_right t 0))
+
+/-- Left endpoint of the `k`-th dyadic cell at level `n` — the same grid
+`BorelPVM.stepApprox` uses internally, and the same one the all-sets
+`ProjectionValuedMeasure.dyadicVal` names. Local helper. -/
+private noncomputable def dyadicValB (n k : ℕ) : ℝ :=
+  ((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n
+
+/-- The `k`-th dyadic cell at level `n`, restricted above the gap `Δ`. Local
+helper; the Borel twin of the all-sets `gapCell`. -/
+private def gapCellB (Δ : ℝ) (n k : ℕ) : Set ℝ :=
+  Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : ℝ) ^ n) ∩ Set.Ici Δ
+
+private theorem gapCellB_measurable (Δ : ℝ) (n k : ℕ) :
+    MeasurableSet (gapCellB Δ n k) :=
+  measurableSet_Ico.inter measurableSet_Ici
+
+/-- **Per-cell kernel bound at Borel grade.** Identical statement and identical
+argument to the all-sets `laplaceKernelC_le_on_gapCell` — the grid is the same,
+so nothing about the gap reasoning is grade-dependent. The negative-endpoint
+branch is again the interesting one: such a cell can only meet `[Δ,∞)` when
+`Δ < 2⁻ⁿ`, and then `τ/2ⁿ ≥ Δτ` makes `1 ≤ exp(-Δτ + τ/2ⁿ)` outright. -/
+private theorem laplaceKernelC_le_on_gapCellB {τ Δ : ℝ} (hτ : 0 ≤ τ) (n k : ℕ)
+    (hne : (gapCellB Δ n k).Nonempty) :
+    ‖laplaceKernelC τ (dyadicValB n k)‖ ≤ Real.exp (-Δ * τ + τ / 2 ^ n) := by
+  obtain ⟨x, hx⟩ := hne
+  simp only [gapCellB] at hx
+  obtain ⟨hxI, hxΔ⟩ := hx
+  rw [Set.mem_Ico] at hxI
+  rw [Set.mem_Ici] at hxΔ
+  have hmeet : Δ < dyadicValB n k + 1 / (2 : ℝ) ^ n := lt_of_le_of_lt hxΔ hxI.2
+  simp only [ProjectionValuedMeasure.laplaceKernelC, Complex.norm_real,
+    Real.norm_eq_abs, Real.abs_exp]
+  rcases le_or_gt 0 (dyadicValB n k) with h0 | h0
+  · rw [max_eq_left h0]
+    apply Real.exp_le_exp.mpr
+    have hlb : Δ - 1 / (2 : ℝ) ^ n ≤ dyadicValB n k := by linarith
+    have hmul : τ * (Δ - 1 / 2 ^ n) ≤ τ * dyadicValB n k :=
+      mul_le_mul_of_nonneg_left hlb hτ
+    have hexpand : τ * (Δ - 1 / 2 ^ n) = Δ * τ - τ / 2 ^ n := by ring
+    rw [hexpand] at hmul
+    linarith
+  · rw [max_eq_right h0.le, mul_zero, Real.exp_zero]
+    have hΔ : Δ < 1 / (2 : ℝ) ^ n := by linarith
+    have hbound : (0 : ℝ) ≤ -Δ * τ + τ / 2 ^ n :=
+      calc (0 : ℝ) ≤ τ * (1 / (2 : ℝ) ^ n - Δ) := mul_nonneg hτ (by linarith)
+        _ = -Δ * τ + τ / 2 ^ n := by ring
+    simpa using Real.one_le_exp hbound
+
+/-- **Per-level gap estimate at Borel grade.** No all-sets extension anywhere in
+the statement or the proof. -/
+theorem norm_inner_stepApprox_laplaceKernelC_le (E : BorelPVM H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (E.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v) (n : ℕ) :
+    ‖@inner ℂ H _ v ((stepApprox E (laplaceKernelC τ) n) v)‖ ≤
+      Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖) := by
+  classical
+  -- every dyadic cell acts on v through its gap-restricted part
+  have hIA : ∀ k : ℕ,
+      (E.proj (Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : ℝ) ^ n))
+          measurableSet_Ico).toClm v
+        = (E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v := by
+    intro k
+    simp only [gapCellB]
+    conv_lhs => rw [← hv]
+    rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter]
+  have happly : @inner ℂ H _ v ((stepApprox E (laplaceKernelC τ) n) v) =
+      Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+        laplaceKernelC τ (dyadicValB n k) *
+          @inner ℂ H _ v ((E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v)) := by
+    have hstep : (stepApprox E (laplaceKernelC τ) n) v =
+        Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          laplaceKernelC τ (dyadicValB n k) •
+            (E.proj (Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : ℝ) ^ n))
+              measurableSet_Ico).toClm v) := by
+      simp only [stepApprox, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply, dyadicValB]
+      congr 1; ext k; push_cast; ring_nf
+    rw [hstep, inner_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [inner_smul_right, hIA k]
+  have hdisj : ∀ i ∈ Finset.range (2 * n * 2 ^ n), ∀ j ∈ Finset.range (2 * n * 2 ^ n),
+      i ≠ j → Disjoint (gapCellB Δ n i) (gapCellB Δ n j) := by
+    intro i _ j _ hij
+    simp only [gapCellB]
+    refine Disjoint.mono Set.inter_subset_left Set.inter_subset_left ?_
+    simp only [dyadicValB]
+    rw [ProjectionValuedMeasure.ico_interval_eq, ProjectionValuedMeasure.ico_interval_eq]
+    apply ProjectionValuedMeasure.ico_dyadic_disjoint n
+    omega
+  rw [happly]
+  have hB : (0 : ℝ) ≤ Real.exp (-Δ * τ + τ / 2 ^ n) := (Real.exp_pos _).le
+  calc ‖Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          laplaceKernelC τ (dyadicValB n k) *
+            @inner ℂ H _ v ((E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v))‖
+      ≤ Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          ‖laplaceKernelC τ (dyadicValB n k) *
+            @inner ℂ H _ v ((E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v)‖) :=
+        norm_sum_le _ _
+    _ ≤ Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+          Real.exp (-Δ * τ + τ / 2 ^ n) *
+            (‖(E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v‖ *
+             ‖(E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v‖)) := by
+        refine Finset.sum_le_sum fun k _ => ?_
+        rw [norm_mul]
+        have hinner_norm :
+            ‖@inner ℂ H _ v ((E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v)‖
+            = ‖(E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v‖ *
+              ‖(E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v‖ := by
+          set P := E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k) with hP
+          have h1 : @inner ℂ H _ v (P.toClm v)
+              = @inner ℂ H _ (P.toClm v) (P.toClm v) := by
+            conv_lhs => rw [← P.apply_apply v]
+            exact (P.self_adjoint _ _).symm
+          rw [h1, @inner_self_eq_norm_sq_to_K ℂ, norm_pow, RCLike.norm_ofReal, abs_norm]
+          ring
+        rw [hinner_norm]
+        rcases Set.eq_empty_or_nonempty (gapCellB Δ n k) with hemp | hne
+        · rw [show (E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v = 0 by
+                simp [hemp, E.proj_empty, OrthogonalProjection.zero]]
+          simp
+        · exact mul_le_mul_of_nonneg_right
+            (laplaceKernelC_le_on_gapCellB hτ n k hne) (mul_self_nonneg _)
+    _ = Real.exp (-Δ * τ + τ / 2 ^ n) *
+          Finset.sum (Finset.range (2 * n * 2 ^ n)) (fun k =>
+            ‖(E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v‖ *
+            ‖(E.proj (gapCellB Δ n k) (gapCellB_measurable Δ n k)).toClm v‖) := by
+        rw [Finset.mul_sum]
+    _ ≤ Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖) := by
+        refine mul_le_mul_of_nonneg_left ?_ hB
+        exact sum_norm_sq_proj_le_of_disjoint E _ (gapCellB Δ n)
+          (gapCellB_measurable Δ n) hdisj v
+
+/-- **Spectral Laplace transform at Borel grade.** `⟨v, e^{-τP₀} v⟩` built over
+a `BorelPVM` directly, through `integralBoundedB` — no all-sets extension. -/
+noncomputable def spectralLaplaceB (E : BorelPVM H) (v : H) (τ : ℝ) : ℂ :=
+  if hτ : 0 ≤ τ then
+    @inner ℂ H _ v ((integralBoundedB E (laplaceKernelC τ) 1 zero_le_one
+      (norm_laplaceKernelC_le_one hτ) (laplaceKernelC_uniformContinuous τ hτ)) v)
+  else 0
+
+/-- **Decay rate equals spectral gap, at Borel grade and axiom-free.**
+
+`‖⟨v, e^{-τP₀} v⟩‖ ≤ e^{-Δτ}·‖v‖²` for `τ ≥ 0`, stated over a `BorelPVM` with
+**no all-sets extension hypothesis** — which is the whole point of the port. The
+s797 `Eall` residue and its CH-vacuity cost do not appear in this statement. -/
+theorem norm_spectralLaplaceB_le_of_gapped (E : BorelPVM H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (E.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v) :
+    ‖spectralLaplaceB E v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+  unfold spectralLaplaceB
+  rw [dif_pos hτ]
+  have htend_vec := integralBoundedB_tendsto E (laplaceKernelC τ) 1 zero_le_one
+    (norm_laplaceKernelC_le_one hτ) (laplaceKernelC_uniformContinuous τ hτ) v
+  have htend_inner : Filter.Tendsto
+      (fun n => @inner ℂ H _ v ((stepApprox E (laplaceKernelC τ) n) v)) Filter.atTop
+      (nhds (@inner ℂ H _ v ((integralBoundedB E (laplaceKernelC τ) 1 zero_le_one
+        (norm_laplaceKernelC_le_one hτ) (laplaceKernelC_uniformContinuous τ hτ)) v))) :=
+    Filter.Tendsto.inner tendsto_const_nhds htend_vec
+  have htend_bound : Filter.Tendsto
+      (fun n : ℕ => Real.exp (-Δ * τ + τ / 2 ^ n) * (‖v‖ * ‖v‖)) Filter.atTop
+      (nhds (Real.exp (-Δ * τ) * (‖v‖ * ‖v‖))) := by
+    have h2 : Filter.Tendsto (fun n : ℕ => ((1 : ℝ) / 2) ^ n) Filter.atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    have h1 : Filter.Tendsto (fun n : ℕ => τ / 2 ^ n) Filter.atTop (nhds 0) := by
+      have h3 := h2.const_mul τ
+      simpa [div_eq_mul_inv, one_div, inv_pow] using h3
+    have h4 : Filter.Tendsto (fun n : ℕ => -Δ * τ + τ / 2 ^ n) Filter.atTop
+        (nhds (-Δ * τ)) := by
+      simpa using tendsto_const_nhds.add h1
+    exact ((Real.continuous_exp.tendsto _).comp h4).mul_const _
+  exact le_of_tendsto_of_tendsto' htend_inner.norm htend_bound
+    (fun n => norm_inner_stepApprox_laplaceKernelC_le E hτ hv n)
+
+#check @spectralLaplaceB
+#check @norm_spectralLaplaceB_le_of_gapped
+
+end BorelPVM
+
 /-! #### The brick, specialized to Wightman theories
 
 **s797 COMPATIBILITY PATH (2026-08-06 audit P0).** `qft.spectralMeasureH`
@@ -1285,6 +1504,70 @@ theorem exists_gapped_vector_schwingerTwoPoint_decay
 
 #check @exists_gapped_vector_schwingerTwoPoint_decay
 
+/-! #### The same statements without the all-sets residue (session 821)
+
+`qft.spectralMeasureH.pvm` is already a `BorelPVM` (s797). With the Borel-grade
+brick above, the Wightman-level statements no longer need an all-sets extension
+at all — no `Eall` parameter, no `hres` tie, and therefore none of the
+CH-vacuity cost that the s797 audit made explicit. These are the intended
+replacements for `schwingerTwoPoint` / `schwingerTwoPoint_decay` /
+`exists_gapped_vector_schwingerTwoPoint_decay`; those are kept for now because
+downstream text still references them, not because they carry content these
+lack. -/
+
+/-- **Two-point Schwinger function, all-sets-free.** Stated over the theory's own
+Borel spectral measure. -/
+noncomputable def schwingerTwoPointB
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) (v : H) (τ : ℝ) : ℂ :=
+  BorelPVM.spectralLaplaceB qft.spectralMeasureH.pvm v τ
+
+/-- **Decay of the two-point Schwinger function at the spectral-gap rate — with
+no all-sets extension.** Compare `schwingerTwoPoint_decay`, which takes `Eall`
+and `hres`; this takes neither. The set-theoretic residue s797 surfaced is gone
+from the statement, not merely disclosed in it. -/
+theorem schwingerTwoPointB_decay
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    {τ Δ : ℝ} (hτ : 0 ≤ τ) {v : H}
+    (hv : (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v) :
+    ‖schwingerTwoPointB qft v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) :=
+  BorelPVM.norm_spectralLaplaceB_le_of_gapped qft.spectralMeasureH.pvm hτ hv
+
+/-- **Nonvacuity, all-sets-free.** Every theory with a mass gap has a nonzero
+state to which `schwingerTwoPointB_decay` applies with nontrivial content —
+and unlike its s797 predecessor this discharge is unconditional, because there
+is no extension whose existence has to be assumed. -/
+theorem exists_gapped_vector_schwingerTwoPointB_decay
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    {Δ : ℝ} (hgap : qft.hasMassGap Δ) :
+    ∃ v : H, v ≠ 0 ∧
+      (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm v = v ∧
+      ∀ τ : ℝ, 0 ≤ τ →
+        ‖schwingerTwoPointB qft v τ‖ ≤ Real.exp (-Δ * τ) * (‖v‖ * ‖v‖) := by
+  obtain ⟨hΔ, hvanish, hne⟩ := hgap
+  have hex : ∃ w : H,
+      (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm w ≠ 0 := by
+    by_contra hall
+    push_neg at hall
+    apply hne
+    apply OrthogonalProjection.ext_toClm
+    ext u
+    simpa [OrthogonalProjection.zero] using hall u
+  obtain ⟨w, hw⟩ := hex
+  refine ⟨(qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).toClm w, hw,
+    (qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).apply_apply w,
+    fun τ hτ => ?_⟩
+  exact schwingerTwoPointB_decay qft hτ
+    ((qft.spectralMeasureH.pvm.proj (Set.Ici Δ) measurableSet_Ici).apply_apply w)
+
+#check @schwingerTwoPointB_decay
+#check @exists_gapped_vector_schwingerTwoPointB_decay
+
 -- Sorry regression guards for the s711 spectral-Laplace brick (hand-placed;
 -- the auto-generated block below covers only .sorry-db entries).
 -- NOTE: `assert_no_sorry` checks for `sorryAx` only. The `laplaceKernel` limit
@@ -1321,6 +1604,18 @@ assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_eq_laplaceKernel_of_no
 assert_pure_kernel ProjectionValuedMeasure.spectralLaplaceC
 assert_pure_kernel ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernelC_le
 assert_pure_kernel ProjectionValuedMeasure.norm_spectralLaplaceC_le_of_gapped
+
+-- s821 Borel-grade port: the same estimate with NO all-sets extension in the
+-- statement. These guards are what make "the CH residue is gone" a build
+-- invariant rather than a claim in a docstring.
+assert_no_sorry BorelPVM.norm_inner_stepApprox_laplaceKernelC_le
+assert_no_sorry BorelPVM.norm_spectralLaplaceB_le_of_gapped
+assert_no_sorry schwingerTwoPointB_decay
+assert_no_sorry exists_gapped_vector_schwingerTwoPointB_decay
+assert_pure_kernel BorelPVM.norm_laplaceKernelC_le_one
+assert_pure_kernel BorelPVM.norm_inner_stepApprox_laplaceKernelC_le
+assert_pure_kernel BorelPVM.spectralLaplaceB
+assert_pure_kernel BorelPVM.norm_spectralLaplaceB_le_of_gapped
 
 end SpectralLaplaceBrick
 
