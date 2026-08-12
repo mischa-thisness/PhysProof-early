@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-11T21:38:01-06:00 -->
+<!-- Last updated: 2026-08-11T23:20:14-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       807 sessions
+       809 sessions
 
 ### Next Priority
-1. **Narrow the closure.** A Nelson-free proof that `diagOpMax lam` is self-adjoint would drop the derivation to two axioms and sharpen the attribution.
-2. **Decide the fault.** With two axioms it becomes worth asking which to keep; today's evidence favours retiring the domain characterisation, since its right-hand side is provably contentless.
-3. **`pexp-807-01` recheck (~s811)** — do closures that exceed their narrative usually carry droppable surplus, or load-bearing surplus?
+1. **The atomic pinning theorem** — the named next brick. For an atomic PVM,
+   singleton values are reachable from the dyadic cells by continuity from
+   above, and `proj_inter` then forces agreement on every set. That closes the
+   residual question for every live consumer of `PVMRepresentsC` and is the
+   difference between "we know what the predicate cannot see" and "we know the
+   diagonal witnesses are unique". Estimated 150–250 LOC.
+2. **Test the peer's synthesis, do not cite it.** A peer session proposed that
 - …(truncated — see latest journal)

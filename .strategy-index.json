@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T21:37:07.590678",
+  "generated": "2026-08-11T23:19:18.450650",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31723,6 +31723,172 @@
         "theorem : False",
         ".elim"
       ]
+    },
+    {
+      "description": "**Worked \u2014 attack the mechanism, not the target.** The s807 problem was stated",
+      "session": 808,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*quantifying over what it supplied*. Both are the s802 `countEigsBelow` move.",
+      "session": 808,
+      "heading": "What worked",
+      "sorry_refs": [
+        "countEigsBelow"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 a positive control that carried its own successor instructions.**",
+      "session": 808,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the `isDefEq` timeout, second sighting.** Same shape as s807",
+      "session": 808,
+      "heading": "What worked",
+      "sorry_refs": [
+        "isDefEq"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 the session lifecycle.** Doing the work with no session active",
+      "session": 808,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A guard can carry instructions for the world in which it fails.** The",
+      "session": 808,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Historical rather than necessary\" as a defect class.** `diagOpMax_isSelfAdjoint`",
+      "session": 808,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "diagOpMax_isSelfAdjoint"
+      ]
+    },
+    {
+      "description": "**When a closure names more than the argument does, try dropping the surplus",
+      "session": 808,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A corrected memory rots at its index, not at its body.** The body of a",
+      "session": 808,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An ambiguous ref pattern reproduces its own bug inside the check meant to",
+      "session": 808,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** \"Which of these three axioms is false?\" has",
+      "session": 808,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That `diagOpMax_isSelfAdjoint`'s dependency on Nelson",
+      "session": 808,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "diagOpMax_isSelfAdjoint"
+      ]
+    },
+    {
+      "description": "**Reach, measured not counted.** `#axiom_carriers_matching` over 774,550",
+      "session": 808,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "#axiom_carriers_matching"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 coordinate before editing, in one call.** `ListAgents` showed a live",
+      "session": 809,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ListAgents"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 read down to the definition instead of testing the predicate.** The",
+      "session": 809,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the tendsto characterisation as the join.** Both integrals are",
+      "session": 809,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the first sweep for the process metric.** It missed its own",
+      "session": 809,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 one dead end worth recording.** The first idea for a cheap",
+      "session": 809,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Counting degeneracy vocabulary is not counting degeneracy routes.** Three of",
+      "session": 809,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A new detector's first run measures the detector \u2014 and the cheapest way to",
+      "session": 809,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two predicates over the same object can fail for structurally different",
+      "session": 809,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** \"Does the predicate pin its PVM?\" is not one",
+      "session": 809,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That the countable grid is in `stepApprox`, i.e. in the",
+      "session": 809,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "stepApprox"
+      ]
+    },
+    {
+      "description": "*measure-theoretic engine*, not in any of the four predicates layered above it.",
+      "session": 809,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A shape worth naming.** `ProjectionValuedMeasure` has 2^\ud835\udd20 degrees of freedom",
+      "session": 809,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ProjectionValuedMeasure"
+      ]
     }
   ],
   "successful_strategies": [
@@ -35643,6 +35809,41 @@
       "type": "strategy",
       "context": "session_806",
       "description": "session 806: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_809",
+      "description": "session 809: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "s808_reconciliation",
+      "description": "RECONCILED s808 AGAINST THE TREE, and the heartbeat wins over the journal. Independent #print axioms in the shipped environment: domain_secondMoment_characterisation_yields_false = [propext, Classical.choice, Quot.sound]; diagOpMax_isSelfAdjoint_direct = same; diagOpMax_isSelfAdjoint = same. All thr"
+    },
+    {
+      "type": "strategy",
+      "context": "809",
+      "description": "Objective: the narrative's call #1 is DONE (s808 reconciled, three closures verified). Moving to call #4 \u2014 PVMRepresentsC's pinning question, deferred four consecutive sessions (s804-s807) with an It-from-Bit headline as its sole consumer. s774 found a sibling predicate RepresentsB that did NOT pin "
+    },
+    {
+      "type": "discovery",
+      "context": "PVMRepresentsC",
+      "description": "The s774 sibling and this one fail DIFFERENTLY, which is the reusable part. RepresentsB was blind to a SYMMETRY \u2014 both its clauses factor through lambda-squared, so the mirror PVM at -1 represented the identity too, and the repair was to add a clause (RepresentsBW) that sees the sign. PVMRepresentsC"
+    },
+    {
+      "type": "discovery",
+      "context": "pexp-803-02",
+      "description": "OVERDUE METRIC RUN, three sessions late, and its first pass measured the instrument again. v1 of the sweep scored 11,503 docstrings and MISSED ITS OWN MOTIVATING INSTANCE \u2014 self_verification_chain was not among the 2 hits, because the vocabulary was written from the abstract hypothesis ('constant-wi"
+    },
+    {
+      "type": "pattern",
+      "context": "pexp-803-02",
+      "description": "REUSABLE, and it is about the counter not the count: COUNTING DEGENERACY VOCABULARY IS NOT COUNTING DEGENERACY ROUTES. Three of five candidates named ONE route in several words \u2014 'gameable', 'constant witness' and 'statement-level vacuity' are the same escape in LatticeLimit; one matched on the theo"
+    },
+    {
+      "type": "discovery",
+      "context": "PVMRepresentsC",
+      "description": "STRENGTHENED, and it kills the obvious objection. integralBounded_congr_pvm: the MEASURABLE integral is grid-blind too. Both routes are built from the same stepApprox, so the countable dyadic grid is not an artifact of the axiom-free clamp detour \u2014 it is where the whole PVM integration layer reads i"
     }
   ],
   "effectiveness": [
@@ -40946,10 +41147,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4343,
+    "journal_insights": 4368,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 17,
+    "activity_events": 24,
     "effectiveness_scored": 346
   },
   "by_module": {

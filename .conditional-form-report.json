@@ -1,6 +1,15 @@
 {
-  "generated": "2026-08-12T03:37:27.034466+00:00",
+  "generated": "2026-08-12T05:19:39.063409+00:00",
   "conditional_form": [
+    {
+      "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 813,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: F, pvmRepresentsC_congr_pvm h hrep, hne",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
     {
       "name": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
@@ -212,8 +221,8 @@
     }
   ],
   "stats": {
-    "total_theorems": 6047,
-    "conditional_count": 22,
+    "total_theorems": 6064,
+    "conditional_count": 23,
     "tautological_count": 1
   },
   "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form"

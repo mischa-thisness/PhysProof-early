@@ -1,0 +1,180 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Two spectral measures agree on a countable dyadic ruler, diverge on the non-Borel dark, and yield the same operator">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 24, 378, 15, "Session 809 - What the spectral test can see")
+  (740, 22, 100, 9, "PROVED - pure kernel")
+  (30, 47, 430, 9.5, "PVMRepresentsC reads its measure on countably many dyadic cells - and nowhere else")
+  (56, 78, 148, 10, "levels of the dyadic ruler")
+  (548, 90, 22, 8, "n=3")
+  (548, 104, 22, 8, "n=2")
+  (548, 118, 22, 8, "n=1")
+  (548, 132, 22, 8, "n=0")
+  (56, 162, 46, 8.5, "lambda in R")
+  (56, 182, 282, 9.5, "everything else: non-Borel sets the ruler never touches")
+  (362, 176, 42, 8.5, "E here")
+  (362, 190, 42, 8.5, "F here")
+  (628, 78, 149, 10, "both give the same operator")
+  (664, 124, 132, 12, "T = int lambda dE = int lambda dF")
+  (628, 182, 168, 9.5, "so the test cannot tell E from F")
+  (56, 214, 538, 11, "two spectral measures that agree at every notch of a countable ruler are the same operator")
+  (56, 250, 381, 10.5, "PVMRepresentsC T E <-> PVMRepresentsC T F  on AgreeOnDyadicCells E F")
+  (600, 250, 183, 9.5, "SpectralGeneralCaseAudit.lean:803")
+  (56, 268, 406, 9, "closure [propext, Classical.choice, Quot.sound] - 9 of 10 declarations pure kernel")
+  (56, 294, 304, 8.5, "session 809 - the four-times-deferred question, answered")
+-->
+  <defs>
+    <linearGradient id="s809dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1424" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#0d1424" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0d1424" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="s809glow">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="s809ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7fd4c1"/>
+    </marker>
+  </defs>
+
+  <!-- ===== title band 0-50 ===== -->
+  <text x="30" y="24" font-family="Georgia,serif" font-style="italic"
+        font-size="15" fill="#e8edf7">Session 809 · What the spectral test can see</text>
+  <g>
+    <rect x="734" y="10" width="132" height="17" rx="8.5"
+          fill="#1d3a2c" stroke="#4ea882" stroke-width="1"/>
+    <text x="740" y="22" font-family="Helvetica,Arial,sans-serif" font-size="9"
+          fill="#7fe0b4" letter-spacing="0.6">PROVED · pure kernel</text>
+  </g>
+  <text x="30" y="47" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#93a2bd">PVMRepresentsC reads its measure on countably many dyadic cells — and nowhere else</text>
+
+  <!-- ===== art body 60-195 ===== -->
+  <text x="56" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">levels of the dyadic ruler</text>
+
+  <!-- nested dyadic brackets: each level halves. n=0 two cells, n=3 sixteen. -->
+  <g stroke-linecap="round" fill="none">
+    <!-- n=0 : 2 cells over [56,536] -->
+    <g stroke="#3f5c86" stroke-width="1.4">
+      <path d="M58 136 L58 128 M58 132 L296 132 M296 136 L296 128"/>
+      <path d="M300 136 L300 128 M300 132 L534 132 M534 136 L534 128"/>
+    </g>
+    <!-- n=1 : 4 cells -->
+    <g stroke="#4a72a8" stroke-width="1.3">
+      <path d="M58 122 L58 115 M58 118.5 L176 118.5 M176 122 L176 115"/>
+      <path d="M180 122 L180 115 M180 118.5 L296 118.5 M296 122 L296 115"/>
+      <path d="M300 122 L300 115 M300 118.5 L416 118.5 M416 122 L416 115"/>
+      <path d="M420 122 L420 115 M420 118.5 L534 118.5 M534 122 L534 115"/>
+    </g>
+    <!-- n=2 : 8 cells -->
+    <g stroke="#5c8fc9" stroke-width="1.15">
+      <path d="M58 108 L58 102 M58 105 L116 105 M116 108 L116 102"/>
+      <path d="M120 108 L120 102 M120 105 L176 105 M176 108 L176 102"/>
+      <path d="M180 108 L180 102 M180 105 L236 105 M236 108 L236 102"/>
+      <path d="M240 108 L240 102 M240 105 L296 105 M296 108 L296 102"/>
+      <path d="M300 108 L300 102 M300 105 L356 105 M356 108 L356 102"/>
+      <path d="M360 108 L360 102 M360 105 L416 105 M416 108 L416 102"/>
+      <path d="M420 108 L420 102 M420 105 L476 105 M476 108 L476 102"/>
+      <path d="M480 108 L480 102 M480 105 L534 105 M534 108 L534 102"/>
+    </g>
+    <!-- n=3 : 16 cells, drawn as tick pairs (the refinement continues) -->
+    <g stroke="#71a9de" stroke-width="1" opacity="0.9">
+      <path d="M58 94 L58 89 M58 91.5 L86 91.5 M86 94 L86 89
+               M90 94 L90 89 M90 91.5 L116 91.5 M116 94 L116 89
+               M120 94 L120 89 M120 91.5 L146 91.5 M146 94 L146 89
+               M150 94 L150 89 M150 91.5 L176 91.5 M176 94 L176 89
+               M180 94 L180 89 M180 91.5 L206 91.5 M206 94 L206 89
+               M210 94 L210 89 M210 91.5 L236 91.5 M236 94 L236 89
+               M240 94 L240 89 M240 91.5 L266 91.5 M266 94 L266 89
+               M270 94 L270 89 M270 91.5 L296 91.5 M296 94 L296 89
+               M300 94 L300 89 M300 91.5 L326 91.5 M326 94 L326 89
+               M330 94 L330 89 M330 91.5 L356 91.5 M356 94 L356 89
+               M360 94 L360 89 M360 91.5 L386 91.5 M386 94 L386 89
+               M390 94 L390 89 M390 91.5 L416 91.5 M416 94 L416 89
+               M420 94 L420 89 M420 91.5 L446 91.5 M446 94 L446 89
+               M450 94 L450 89 M450 91.5 L476 91.5 M476 94 L476 89
+               M480 94 L480 89 M480 91.5 L506 91.5 M506 94 L506 89
+               M510 94 L510 89 M510 91.5 L534 91.5 M534 94 L534 89"/>
+    </g>
+  </g>
+  <text x="548" y="90" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#71a9de">n=3</text>
+  <text x="548" y="104" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#5c8fc9">n=2</text>
+  <text x="548" y="118" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#87a2c8">n=1</text>
+  <text x="548" y="132" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#7a95bd">n=0</text>
+
+  <!-- the real line -->
+  <line x1="56" y1="147" x2="592" y2="147" stroke="#8fa4c6" stroke-width="1.4"/>
+  <g stroke="#8fa4c6" stroke-width="1">
+    <path d="M58 147 L58 152 M296 147 L296 152 M534 147 L534 152"/>
+  </g>
+  <text x="56" y="162" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#8fa4c6">λ ∈ ℝ</text>
+
+  <!-- E and F: one path above the line (they coincide at every notch), two below -->
+  <!-- coincident stretch: drawn as a cyan line overprinted with amber dashes -->
+  <path d="M58 141 L534 141" stroke="#5fd2c4" stroke-width="2.4" fill="none" opacity="0.95"/>
+  <path d="M58 141 L534 141" stroke="#e8b45c" stroke-width="2.4" fill="none"
+        stroke-dasharray="7 7" opacity="0.95"/>
+
+  <!-- the dark: everything the ruler never touches -->
+  <rect x="56" y="168" width="536" height="28" rx="4" fill="url(#s809dark)"/>
+  <rect x="56" y="168" width="536" height="28" rx="4" fill="none"
+        stroke="#3a4560" stroke-width="0.9" stroke-dasharray="4 4"/>
+  <text x="56" y="182" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">everything else: non-Borel sets the ruler never touches</text>
+
+  <!-- E and F diverge inside the dark, then rejoin -->
+  <path d="M406 177 C446 170, 470 172, 500 174 C520 175.5, 540 177, 560 178"
+        stroke="#5fd2c4" stroke-width="1.9" fill="none"/>
+  <path d="M406 190 C446 196, 470 192, 500 187 C520 184, 540 180, 560 178"
+        stroke="#e8b45c" stroke-width="1.9" fill="none" stroke-dasharray="7 7"/>
+  <text x="362" y="176" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#5fd2c4">E here</text>
+  <text x="362" y="190" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#e8b45c">F here</text>
+
+  <!-- a firefly: the light reaches only the notches -->
+  <g>
+    <circle cx="176" cy="182" r="9" fill="url(#s809glow)">
+      <animate attributeName="r" values="7;11;7" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="176" cy="182" rx="2.6" ry="1.8" fill="#ffe9a8"/>
+    <path d="M174 180.4 q-3.4 -3 -1 -4.4 q2 -1 3 3.2" fill="#ffe9a8" opacity="0.5"/>
+    <path d="M178 180.4 q3.4 -3 1 -4.4 q-2 -1 -3 3.2" fill="#ffe9a8" opacity="0.5"/>
+  </g>
+  <g stroke="#ffd76a" stroke-width="0.9" opacity="0.5">
+    <path d="M176 172 L176 152 M120 172 L120 152 M240 172 L240 152"
+          stroke-dasharray="2 4"/>
+  </g>
+
+  <!-- ===== right panel: one operator ===== -->
+  <text x="628" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">both give the same operator</text>
+  <path d="M596 141 C616 141, 620 120, 652 120" stroke="#5fd2c4" stroke-width="1.9"
+        fill="none" marker-end="url(#s809ar)"/>
+  <path d="M596 178 C620 178, 622 128, 652 124" stroke="#e8b45c" stroke-width="1.9"
+        fill="none" stroke-dasharray="7 7" marker-end="url(#s809ar)"/>
+  <rect x="656" y="100" width="204" height="44" rx="6"
+        fill="#141c2e" stroke="#5fd2c4" stroke-width="1.3"/>
+  <text x="664" y="124" font-family="Georgia,serif" font-size="12" fill="#dfe9fa">T = ∫ λ dE = ∫ λ dF</text>
+  <text x="628" y="182" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">so the test cannot tell E from F</text>
+
+  <!-- ===== principle caption 200-222 ===== -->
+  <text x="56" y="214" font-family="Georgia,serif" font-size="11" fill="#b9c9e6">
+    two spectral measures that agree at every notch of a countable ruler are the same operator</text>
+
+  <!-- ===== metrics footer 235-278 ===== -->
+  <line x1="56" y1="234" x2="860" y2="234" stroke="#2b3448" stroke-width="1"/>
+  <text x="56" y="250" font-family="Georgia,serif" font-size="10.5" fill="#dfe9fa">
+    PVMRepresentsC T E ↔ PVMRepresentsC T F  on  AgreeOnDyadicCells E F</text>
+  <text x="600" y="250" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean"
+        data-lean-line="803">SpectralGeneralCaseAudit.lean:803 ↗</text>
+  <text x="56" y="268" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f8ca6">
+    closure [propext, Classical.choice, Quot.sound] · 9 of 10 declarations pure kernel</text>
+
+  <!-- ===== attribution 285-300 ===== -->
+  <text x="56" y="294" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="8.5" fill="#63708c">session 809 · the four-times-deferred question, answered</text>
+</svg>
