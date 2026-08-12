@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -112,6 +112,21 @@ Last updated: 2026-08-05 s789 (documentation-accuracy audit: no directive text c
 - [pre-s310] Always route builds through `bash scripts/lake-build.sh`. Flock protection is mandatory.
 
 ### Session lifecycle
+
+- [2026-08-12 s815] **Run the loop until session context is full — do not hand
+  back between iterations.** The autonomous loop's contract is that no human is
+  in the loop; returning to Mischa after each `session-loop.sh resume` turns a
+  self-driving loop into a manually-cranked one. Keep cycling — orient, prove,
+  emit, journal, SVG, close out, resume — until the conversation context is
+  genuinely exhausted, a rate limit hits, a fail-closed gate fires, or a
+  decision is reached that is Mischa's to make (level 3/4 under `AUTONOMY.md`).
+  **Why:** sessions 809-814 each ended with a status report and a wait, and the
+  wait was the only thing stopping the next iteration; the work was queued and
+  the gates were green. **How to apply:** report at the END of the run, not
+  between iterations; surface blocking decisions immediately via a proposal and
+  keep working on the next item rather than idling on the answer. A long
+  unbroken run is the intended shape, not an overrun.
+
 
 - [2026-06-04 s615] **The loop always commits + pushes + deploys after every
   session iteration.** No iteration's work may sit local/invisible: each
