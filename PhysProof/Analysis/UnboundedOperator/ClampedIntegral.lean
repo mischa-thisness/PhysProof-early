@@ -111,6 +111,7 @@ breaks: the readings that grow are norms of vector-valued approximants, and sett
 
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -896,6 +897,82 @@ theorem SpectralMeasure.representsC_of_mk {T : UnboundedOperator H}
     {hsa : T.IsSelfAdjoint} (E : SpectralMeasure T hsa) :
     SpectralMeasure.RepresentsC T hsa E :=
   E.represents
+
+/-! ### The migrated uniqueness base (session 828)
+
+`prop-2026-08-12-009` names the `weighted_stepFun_L2_convergence` migration
+for what it is: a **predicate swap**, not a proof reroute. `PVMRepresents`
+(`SpectralTheorem.lean`) is a *definition used as a hypothesis*, and its body
+names `integralUnbounded`; so every theorem quantifying over it carries both
+refuted axioms **through its type**, no matter how its proof is written.
+s815 set out to re-route those proofs onto the axiom-free bounded integral
+and measured that it would have moved nothing.
+
+`PVMRepresentsC` above is the same tie at the clamp grade, and
+`#print axioms` reports it `[propext, Classical.choice, Quot.sound]`. The
+theorem below is the foot of the migrated chain: the clamp-grade twin of
+`integralUnbounded_idℂ_eq_of_represents`.
+
+**What the probe found, and it is the reason this brick is four lines.** The
+measurable original's proof does not use a single property of
+`integralUnbounded`. It uses only the predicate's *second component* — "T and
+the integral agree on the domain in weak form" — twice, and concludes by
+`ext_inner_right`. The integral appears in the statement and nowhere in the
+argument. So the swap is a retype, and the mathematics that looked like it
+had to move was never there. -/
+
+open ProjectionValuedMeasure in
+/-- **Two PVMs representing the same operator agree at the clamp grade.**
+The foot of the axiom-free uniqueness chain: if `E₁` and `E₂` both represent
+`T` through `clampedIntegralUnbounded`, their clamped integrals send each
+domain element to the same vector.
+
+The clamp-grade twin of `SpectralTheorem.integralUnbounded_idℂ_eq_of_represents`,
+which states the same fact over `integralUnbounded` and therefore carries the
+REFUTED `weighted_stepFun_L2_convergence` in its *type*. This one is pure
+kernel (`assert_pure_kernel` below).
+
+Proof: both sides equal `T x` in weak form by the respective hypotheses, so
+they are equal by inner-product extensionality. Nothing about the integral is
+used — which is exactly why the predicate swap of `prop-2026-08-12-009` is a
+retype rather than a reconstruction. -/
+theorem clampedIntegralUnbounded_eq_of_representsC
+    (T : UnboundedOperator H) (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : PVMRepresentsC T E₁) (hE₂ : PVMRepresentsC T E₂)
+    (x : H) (hxT : x ∈ T.domain)
+    (hxE₁ : x ∈ (clampedIntegralUnbounded E₁).domain)
+    (hxE₂ : x ∈ (clampedIntegralUnbounded E₂).domain) :
+    (clampedIntegralUnbounded E₁).toFun ⟨x, hxE₁⟩
+      = (clampedIntegralUnbounded E₂).toFun ⟨x, hxE₂⟩ := by
+  apply @ext_inner_right ℂ
+  intro y
+  rw [← hE₁.2 x hxT hxE₁ y, ← hE₂.2 x hxT hxE₂ y]
+
+#check @clampedIntegralUnbounded_eq_of_representsC
+
+open ProjectionValuedMeasure in
+/-- **Domain agreement at the clamp grade.** Two PVMs representing the same
+operator have the same clamped-integral domain — immediately from the first
+component of each hypothesis, via `T`'s domain as the common value.
+
+The companion to `clampedIntegralUnbounded_eq_of_representsC`: together they
+say the two clamped integrals are the *same unbounded operator*, which is the
+uniqueness statement the migrated chain needs. -/
+theorem clampedIntegralUnbounded_domain_eq_of_representsC
+    (T : UnboundedOperator H) (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : PVMRepresentsC T E₁) (hE₂ : PVMRepresentsC T E₂) :
+    ((clampedIntegralUnbounded E₁).domain : Set H)
+      = ((clampedIntegralUnbounded E₂).domain : Set H) := by
+  rw [← hE₁.1, ← hE₂.1]
+
+#check @clampedIntegralUnbounded_domain_eq_of_representsC
+
+-- s828: the foot of the migrated chain is pure kernel. These are what make
+-- `prop-2026-08-12-009`'s claim — that the clamp grade carries the same
+-- uniqueness content with none of the refuted axiom — a build invariant
+-- rather than a proposal's assertion.
+assert_pure_kernel clampedIntegralUnbounded_eq_of_representsC
+assert_pure_kernel clampedIntegralUnbounded_domain_eq_of_representsC
 
 end PhysProof
 

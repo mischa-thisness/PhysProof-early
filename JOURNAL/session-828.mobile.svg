@@ -1,0 +1,148 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 828 mobile: the heat kernel, the gap, and the seam where a refuted axiom entered">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body floor 14 units (10.9px effective) - fine print floor 11 (8.6px)
+  (26, 52, 293, 20, "The chain was two")
+  (26, 78, 264, 20, "chains")
+  (26, 108, 240, 14, "Session 828 - refuted axiom")
+  (26, 130, 231, 14, "entered at ONE seam")
+  (300, 52, 96, 12, "PROVED")
+  (26, 186, 190, 14, "TWO KERNELS, ONE SPECTRUM")
+  (26, 232, 154, 14, "clamp - continuous")
+  (26, 256, 142, 14, "sharp - cut at 0")
+  (150, 400, 8, 14, "0")
+  (238, 400, 9, 14, "D")
+  (26, 428, 224, 14, "no states in (0, Delta)")
+  (26, 480, 198, 14, "WHERE THE AXIOM ENTERED")
+  (26, 520, 168, 14, "8 pure kernel - kept")
+  (26, 590, 200, 14, "7 warrant-empty - deleted")
+  (26, 646, 246, 12, "seam: integralBounded on a")
+  (26, 664, 238, 12, "MEASURABLE integrand")
+  (26, 686, 258, 12, "print axioms over 774,660 decls")
+  (26, 704, 176, 12, "carriers 84 to 75")
+  (26, 742, 258, 14, "Below the gap the theory has")
+  (26, 786, 244, 12, "session 828 - ClampedIntegral")
+-->
+  <defs>
+    <linearGradient id="m828gap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2a4e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#3a2a4e" stop-opacity="0.15"/>
+    </linearGradient>
+    <marker id="m828arw" markerWidth="8" markerHeight="8" refX="7" refY="3.6"
+            orient="auto"><path d="M0,0 L8,3.6 L0,7.2 z" fill="#7d8aa8"/></marker>
+  </defs>
+
+  <rect width="460" height="820" fill="#0e1117"/>
+
+  <!-- title -->
+  <text x="26" y="52" font-family="Georgia,serif" font-style="italic" font-size="20"
+        fill="#dfe6f3">The chain was two</text>
+  <text x="26" y="78" font-family="Georgia,serif" font-style="italic" font-size="20"
+        fill="#dfe6f3">chains</text>
+  <rect x="292" y="36" width="140" height="22" rx="11" fill="#123222" stroke="#3fbf72"/>
+  <text x="300" y="52" font-family="system-ui,sans-serif" font-size="12" fill="#68e39a"
+        letter-spacing="1.3">PROVED · PURE</text>
+  <text x="26" y="108" font-family="system-ui,sans-serif" font-size="14" fill="#8b97ad"
+        >Session 828 — refuted axiom</text>
+  <text x="26" y="130" font-family="system-ui,sans-serif" font-size="14" fill="#8b97ad"
+        >entered at ONE seam</text>
+
+  <!-- ===== panel 1: the two kernels (full width, stacked) ===== -->
+  <text x="26" y="186" font-family="system-ui,sans-serif" font-size="14" fill="#6f7b91"
+        letter-spacing="0.9">TWO KERNELS, ONE SPECTRUM</text>
+
+  <text x="26" y="232" font-family="system-ui,sans-serif" font-size="14" fill="#59d3a6"
+        >clamp — continuous</text>
+  <text x="26" y="256" font-family="system-ui,sans-serif" font-size="14" fill="#e07c7c"
+        >sharp — cut at 0</text>
+
+  <!-- forbidden band (0, Delta) -->
+  <rect x="152" y="286" width="86" height="100" fill="url(#m828gap)"/>
+  <line x1="152" y1="286" x2="152" y2="390" stroke="#5c4a78" stroke-width="1.2"/>
+  <line x1="238" y1="286" x2="238" y2="390" stroke="#5c4a78" stroke-width="1.2"
+        stroke-dasharray="4 4"/>
+
+  <line x1="40" y1="386" x2="424" y2="386" stroke="#55617a" stroke-width="1.4"
+        marker-end="url(#m828arw)"/>
+
+  <path d="M40,292 L152,292 C186,300 210,320 238,338 C286,362 344,376 418,382"
+        fill="none" stroke="#59d3a6" stroke-width="2.6"/>
+  <path d="M40,386 L151,386" fill="none" stroke="#e07c7c" stroke-width="2.6"/>
+  <path d="M152,292 C186,300 210,320 238,338 C286,362 344,376 418,382"
+        fill="none" stroke="#e07c7c" stroke-width="2.6" stroke-dasharray="6 4"/>
+  <circle cx="152" cy="386" r="3.4" fill="none" stroke="#e07c7c" stroke-width="1.6"/>
+  <circle cx="152" cy="292" r="3.4" fill="#e07c7c"/>
+  <line x1="152" y1="299" x2="152" y2="379" stroke="#e07c7c" stroke-width="1.2"
+        stroke-dasharray="3 4"/>
+
+  <circle cx="252" cy="386" r="4.4" fill="#8fb4ff"/>
+  <circle cx="292" cy="386" r="3.6" fill="#8fb4ff" opacity="0.85"/>
+  <circle cx="338" cy="386" r="3" fill="#8fb4ff" opacity="0.65"/>
+
+  <text x="150" y="410" font-family="system-ui,sans-serif" font-size="14" fill="#7d8aa8">0</text>
+  <text x="238" y="410" font-family="system-ui,sans-serif" font-size="14" fill="#c3a6ee">Δ</text>
+  <text x="26" y="440" font-family="system-ui,sans-serif" font-size="14" fill="#6f7b91"
+        >no states in (0, Δ)</text>
+
+  <!-- ===== panel 2: the split (stacked below, never side-by-side) ===== -->
+  <text x="26" y="490" font-family="system-ui,sans-serif" font-size="14" fill="#6f7b91"
+        letter-spacing="0.9">WHERE THE AXIOM ENTERED</text>
+
+  <text x="26" y="524" font-family="system-ui,sans-serif" font-size="14" fill="#68e39a"
+        >8 pure kernel — kept</text>
+  <g>
+    <rect x="26" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="74" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="122" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="170" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="218" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="266" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="314" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+    <rect x="362" y="534" width="42" height="26" rx="4" fill="#14301f" stroke="#3fbf72"/>
+  </g>
+
+  <!-- THE SEAM, horizontal on the narrow canvas -->
+  <line x1="26" y1="576" x2="424" y2="576" stroke="#f0c674" stroke-width="3"/>
+  <circle cx="26" cy="576" r="4" fill="#f0c674"/>
+
+  <text x="26" y="604" font-family="system-ui,sans-serif" font-size="14" fill="#e0574f"
+        >7 warrant-empty — deleted</text>
+  <g opacity="0.55">
+    <rect x="26" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+    <rect x="74" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+    <rect x="122" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+    <rect x="170" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+    <rect x="218" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+    <rect x="266" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+    <rect x="314" y="614" width="42" height="26" rx="4" fill="#33161a" stroke="#e0574f"
+          stroke-dasharray="4 3"/>
+  </g>
+  <line x1="26" y1="627" x2="356" y2="627" stroke="#e0574f" stroke-width="1.6"/>
+
+  <text x="26" y="662" font-family="system-ui,sans-serif" font-size="12" fill="#f0c674"
+        >seam: integralBounded on a</text>
+  <text x="26" y="680" font-family="system-ui,sans-serif" font-size="12" fill="#f0c674"
+        >MEASURABLE integrand</text>
+  <text x="26" y="702" font-family="system-ui,sans-serif" font-size="12" fill="#6f7b91"
+        >#print axioms over 774,660 decls</text>
+  <text x="26" y="720" font-family="system-ui,sans-serif" font-size="12" fill="#6f7b91"
+        >carriers 84 → 75</text>
+
+  <!-- principle caption -->
+  <line x1="26" y1="736" x2="424" y2="736" stroke="#232a36" stroke-width="1"/>
+  <text x="26" y="758" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#a8b4c8">Below the gap the theory has</text>
+  <text x="26" y="776" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#a8b4c8">no states — cutting there is free.</text>
+
+  <text x="26" y="806" font-family="system-ui,sans-serif" font-size="12" fill="#8fb4ff"
+        text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean"
+        data-lean-line="939">session 828 · ClampedIntegral.lean:939 ↗</text>
+</svg>
