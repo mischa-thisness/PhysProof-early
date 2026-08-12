@@ -32,13 +32,25 @@ bounded functional calculus already exists — `ProjectionValuedMeasure.integral
   happened."
 
 Honesty notes.
-* `integralBounded` for *measurable* `f` is constructed through
-  `stepApprox_convergence`, which carries the `weighted_stepFun_L2_convergence`
-  Mathlib-debt axiom; the theorems below therefore inherit that axiom
-  exactly as their subject does (the continuous-`f` route
-  `integralBoundedContinuous` is axiom-free and agrees by
-  `integralBoundedContinuous_eq_integralBounded`). Nothing in THIS file
-  adds an axiom: the new content is limit transport.
+* **CORRECTED s830 — the axiom is REFUTED, not debt.** `integralBounded` for
+  *measurable* `f` is constructed through `stepApprox_convergence`, which
+  carries `weighted_stepFun_L2_convergence`. This note called that a
+  "Mathlib-debt axiom"; sessions 800-801 REFUTED it
+  (`weighted_stepFun_L2_convergence_general_yields_false` derives `False`), so
+  the five measurable-grade theorems here are **warrant-empty** rather than
+  merely resting on an unproved lemma. The sentence was true when written and
+  went false underneath it — nothing in the build checks a docstring. Measured
+  s829: this module is the most contaminated in the tree, 5 of 8 declarations.
+* **The repair landed s830**: five continuous-grade twins, each
+  `assert_pure_kernel`-guarded at the foot of this file. They prove the same
+  statements on `integralBoundedContinuous`, whose `tendsto` is axiom-free
+  (ST-A6, s573). The proofs are the originals with one lemma swapped, because
+  the argument is limit-uniqueness and `stepApprox` is grade-independent.
+  Deletion of the five originals is `prop-2026-08-12-015` steps 2-3.
+* **Honest scope of the twins.** They do not close the CPT road. The
+  real-*indicator* instance Streater-Wightman Thm 4-4 actually consumes is not
+  continuous, so what transfers is the continuous fragment, not the whole.
+* Nothing in THIS file declares an axiom: the content is limit transport.
 * What separated this from closing `cpt_preserves_mass_gap` (both
   ingredients landed in s799): producing PVM conjugation-fixity from the
   translation intertwining `Θ U(a) = U(−a) Θ` needed (a) the
@@ -86,9 +98,10 @@ links:
 Conjugating the bounded functional calculus by an antiunitary involution conjugates the
 integrand and the PVM: `Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ)` (s716), with the corollary that on a
 conjugation-fixed PVM no real bounded Borel function of the energy can tell CPT happened.
-Sorry-free; declares no axiom. The theorems inherit the `weighted_stepFun_L2_convergence`
-Mathlib-debt axiom only through their subject — the measurable `integralBounded` — exactly
-as that definition does; the new content is limit transport.
+Sorry-free; declares no axiom. The five measurable-grade theorems inherit the REFUTED
+`weighted_stepFun_L2_convergence` through their subject — the measurable `integralBounded` —
+and are therefore warrant-empty; s830 landed five pure-kernel continuous-grade twins beside
+them (`assert_pure_kernel`-guarded), which is what makes the originals deletable.
 -/
 /- PLAIN
 If a funhouse mirror leaves every yes/no filter of an energy meter unchanged, this file proves it also leaves unchanged every **dial** you could build by combining those filters with real-number weightings - so no real-valued readout of the energy can detect that the mirror acted. Mirroring a complex-weighted dial simply flips its weights to their mirror-image values.
@@ -109,6 +122,7 @@ breaks: a dial is one number, while the theorem is about operator-valued integra
 
 import PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Util.AssertPureKernel
 
 noncomputable section
 
@@ -160,6 +174,56 @@ theorem integralBounded_congr_fun (E : ProjectionValuedMeasure H) {f g : ℝ →
   ext x
   have h₁ := integralBounded_tendsto_stepApprox_meas E f hbf hmf x
   have h₂ := integralBounded_tendsto_stepApprox_meas E g hbg hmg x
+  have hstep : (fun n => (stepApprox E f n) x) = fun n => (stepApprox E g n) x := by
+    funext n; rw [stepApprox_congr_fun E h]
+  rw [hstep] at h₁
+  exact tendsto_nhds_unique h₁ h₂
+
+/-! ### The axiom-free twins (session 830)
+
+The two congruences above route through the **measurable**-grade
+`integralBounded`, so each carries `weighted_stepFun_L2_convergence` — the
+axiom s800/s801 REFUTED. Their replacements below are the same statements on
+the **continuous**-grade `integralBoundedContinuous`, whose `tendsto` is
+axiom-free (`integralBoundedContinuous_tendsto_stepApprox`, ST-A6 s573).
+
+The proofs are the originals with one lemma swapped, because the argument
+never touched the measurable calculus: it is *limits are unique* over a step
+sequence the two sides share, and `stepApprox` is grade-independent
+(`stepApprox_congr_proj` / `_congr_fun` above are pure kernel and are reused
+verbatim). This is the same shape s828 found at the foot of the spectral
+uniqueness chain — the statement named an object the argument never used.
+
+Stated here rather than imported: the tree's existing continuous congruences
+live in `SpectralGeneralCaseAudit.lean` (`integralBoundedContinuous_congr_pvm`,
+whose hypothesis is `AgreeOnDyadicCells` rather than projection equality) and
+`StonesTheorem.lean` (`integralBoundedContinuous_congr_symbol`, unprivatised
+s829), both of which sit *downstream* of this module. -/
+
+/-- **Axiom-free twin of `integralBounded_congr_proj`.** The continuous-grade
+bounded integral depends on the PVM only through its projections. -/
+theorem integralBoundedContinuous_congr_proj {E₁ E₂ : ProjectionValuedMeasure H}
+    (h : ∀ S : Set ℝ, E₁.proj S = E₂.proj S) (f : ℝ → ℂ)
+    (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hfc : Continuous f) :
+    integralBoundedContinuous E₁ f hb hfc = integralBoundedContinuous E₂ f hb hfc := by
+  ext x
+  have h₁ := integralBoundedContinuous_tendsto_stepApprox E₁ f hb hfc x
+  have h₂ := integralBoundedContinuous_tendsto_stepApprox E₂ f hb hfc x
+  have hstep : (fun n => (stepApprox E₁ f n) x) = fun n => (stepApprox E₂ f n) x := by
+    funext n; rw [stepApprox_congr_proj h]
+  rw [hstep] at h₁
+  exact tendsto_nhds_unique h₁ h₂
+
+/-- **Axiom-free twin of `integralBounded_congr_fun`.** The continuous-grade
+bounded integral depends on the integrand only pointwise. -/
+theorem integralBoundedContinuous_congr_fun (E : ProjectionValuedMeasure H)
+    {f g : ℝ → ℂ} (h : ∀ t, f t = g t)
+    (hbf : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hfc : Continuous f)
+    (hbg : ∃ C : ℝ, ∀ t : ℝ, ‖g t‖ ≤ C) (hgc : Continuous g) :
+    integralBoundedContinuous E f hbf hfc = integralBoundedContinuous E g hbg hgc := by
+  ext x
+  have h₁ := integralBoundedContinuous_tendsto_stepApprox E f hbf hfc x
+  have h₂ := integralBoundedContinuous_tendsto_stepApprox E g hbg hgc x
   have hstep : (fun n => (stepApprox E f n) x) = fun n => (stepApprox E g n) x := by
     funext n; rw [stepApprox_congr_fun E h]
   rw [hstep] at h₁
@@ -246,6 +310,84 @@ theorem commutes_integralBounded_of_fixed (E : ProjectionValuedMeasure H)
   have hx := congrArg (fun (A : H →L[ℂ] H) => A (Θ.toFun x)) h
   simpa only [conjCLM_apply, Θ.involution] using hx
 
+/-! ### The axiom-free CPT twins (session 830)
+
+The three theorems above are the operator-level content of Jost's CPT theorem
+in this formalization — an antiunitary involution commuting with the spectral
+functional calculus (Streater & Wightman, *PCT, Spin and Statistics, and All
+That*, Thm 4-4). All three route through the **measurable**-grade
+`integralBounded` and therefore carry the REFUTED
+`weighted_stepFun_L2_convergence`, which means the CPT road's commutation claim
+currently establishes nothing.
+
+The twins below say the same three things on the **continuous** grade, whose
+`tendsto` is axiom-free. The proofs are the originals with
+`integralBounded_tendsto_stepApprox_meas` replaced by
+`integralBoundedContinuous_tendsto_stepApprox` — nothing else changes, because
+`stepApprox_conj` is grade-independent and the argument is limit-uniqueness.
+
+**Honest scope.** These do not close the CPT road; they take its
+functional-calculus step off a refutation, for the continuous symbols. The
+real-indicator instance the CPT mass-gap wall actually consumes is *not*
+continuous, so this is the fragment that transfers, not the whole. Naming that
+here rather than letting the twin's existence imply more than it does. -/
+
+/-- **Axiom-free twin of `conjCLM_integralBounded`:**
+`Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ)` for continuous bounded `f`. -/
+theorem conjCLM_integralBoundedContinuous (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hfc : Continuous f) :
+    Θ.conjCLM (integralBoundedContinuous E f hb hfc) =
+    integralBoundedContinuous (Θ.conjPVM E) (fun t => starRingEnd ℂ (f t))
+      (conj_bdd hb) (continuous_star.comp hfc) := by
+  ext x
+  have h₁ := integralBoundedContinuous_tendsto_stepApprox E f hb hfc (Θ.toFun x)
+  have h₂ := integralBoundedContinuous_tendsto_stepApprox (Θ.conjPVM E)
+    (fun t => starRingEnd ℂ (f t)) (conj_bdd hb) (continuous_star.comp hfc) x
+  have h₁' := (Θ.continuous.tendsto _).comp h₁
+  simp only [Function.comp_def] at h₁'
+  have hEq : (fun n => Θ.toFun ((stepApprox E f n) (Θ.toFun x))) =
+      fun n => (stepApprox (Θ.conjPVM E) (fun t => starRingEnd ℂ (f t)) n) x :=
+    funext fun n => Θ.stepApprox_conj E f n x
+  rw [hEq] at h₁'
+  exact tendsto_nhds_unique h₁' h₂
+
+/-- **Axiom-free twin of `conjCLM_integralBounded_of_fixed`:** on a
+conjugation-fixed PVM, conjugating the continuous calculus only conjugates the
+integrand. -/
+theorem conjCLM_integralBoundedContinuous_of_fixed (E : ProjectionValuedMeasure H)
+    (hfix : ∀ S : Set ℝ, Θ.conjProj (E.proj S) = E.proj S)
+    (f : ℝ → ℂ) (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hfc : Continuous f) :
+    Θ.conjCLM (integralBoundedContinuous E f hb hfc) =
+    integralBoundedContinuous E (fun t => starRingEnd ℂ (f t))
+      (conj_bdd hb) (continuous_star.comp hfc) := by
+  rw [Θ.conjCLM_integralBoundedContinuous E f hb hfc]
+  exact integralBoundedContinuous_congr_proj (fun S => hfix S) _ _ _
+
+/-- **Axiom-free twin of `commutes_integralBounded_of_fixed` — the
+Streater–Wightman commutation step at PVM level.** On a conjugation-fixed PVM,
+`Θ` commutes with `∫ f dE` for every REAL-valued *continuous* bounded `f`: no
+real bounded continuous function of the energy can tell that the antiunitary
+symmetry acted.
+
+Compare the measurable-grade original, which says the same for every real
+bounded *measurable* `f` and carries a refuted axiom while doing so. The
+indicator instance the CPT mass-gap wall consumes lives in the gap between the
+two grades and is not covered here. -/
+theorem commutes_integralBoundedContinuous_of_fixed (E : ProjectionValuedMeasure H)
+    (hfix : ∀ S : Set ℝ, Θ.conjProj (E.proj S) = E.proj S)
+    (f : ℝ → ℂ) (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hfc : Continuous f)
+    (hreal : ∀ t, starRingEnd ℂ (f t) = f t) (x : H) :
+    Θ.toFun ((integralBoundedContinuous E f hb hfc) x) =
+    (integralBoundedContinuous E f hb hfc) (Θ.toFun x) := by
+  have h := Θ.conjCLM_integralBoundedContinuous_of_fixed E hfix f hb hfc
+  have hfun : integralBoundedContinuous E (fun t => starRingEnd ℂ (f t))
+      (conj_bdd hb) (continuous_star.comp hfc) =
+      integralBoundedContinuous E f hb hfc :=
+    integralBoundedContinuous_congr_fun E hreal _ _ _ _
+  rw [hfun] at h
+  have hx := congrArg (fun (A : H →L[ℂ] H) => A (Θ.toFun x)) h
+  simpa only [conjCLM_apply, Θ.involution] using hx
+
 end AntiunitaryInvolution
 
 /-! ### Inline regression checks -/
@@ -254,6 +396,27 @@ end AntiunitaryInvolution
 #check @AntiunitaryInvolution.stepApprox_conj
 #check @AntiunitaryInvolution.conjCLM_integralBounded
 #check @AntiunitaryInvolution.commutes_integralBounded_of_fixed
+
+#check @ProjectionValuedMeasure.integralBoundedContinuous_congr_proj
+#check @AntiunitaryInvolution.conjCLM_integralBoundedContinuous
+#check @AntiunitaryInvolution.commutes_integralBoundedContinuous_of_fixed
+
+-- s830: the five continuous-grade twins are pure kernel. This is the whole
+-- claim of `prop-2026-08-12-015` step 1, made a build invariant rather than a
+-- proposal's assertion — the five measurable-grade originals above are now
+-- deletable without losing content, and if a twin ever stops being axiom-free
+-- the build says so before the deletion is taken.
+assert_pure_kernel ProjectionValuedMeasure.integralBoundedContinuous_congr_proj
+assert_pure_kernel ProjectionValuedMeasure.integralBoundedContinuous_congr_fun
+assert_pure_kernel AntiunitaryInvolution.conjCLM_integralBoundedContinuous
+assert_pure_kernel AntiunitaryInvolution.conjCLM_integralBoundedContinuous_of_fixed
+assert_pure_kernel AntiunitaryInvolution.commutes_integralBoundedContinuous_of_fixed
+
+-- The three pure-kernel step-approximation congruences the twins reuse
+-- verbatim: grade-independent, and the reason all five proofs are retypes.
+assert_pure_kernel ProjectionValuedMeasure.stepApprox_congr_proj
+assert_pure_kernel ProjectionValuedMeasure.stepApprox_congr_fun
+assert_pure_kernel AntiunitaryInvolution.stepApprox_conj
 
 -- The constant-1 function is real-valued in the stated sense …
 example : ∀ t : ℝ, starRingEnd ℂ ((fun _ => (1 : ℂ)) t) = (fun _ => (1 : ℂ)) t :=
