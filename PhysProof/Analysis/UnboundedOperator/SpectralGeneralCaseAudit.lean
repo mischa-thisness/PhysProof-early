@@ -1208,3 +1208,47 @@ assert_pure_kernel PhysProof.proj_congr_of_atomic_of_range
 assert_pure_kernel PhysProof.pvmRepresentsC_blind_off_dyadicCells
 assert_pure_kernel PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
 assert_pure_kernel PhysProof.clampedIntegralUnbounded_apply_congr_pvm
+
+/-! ### §14e — the migration's premise, pinned two-sided (s815)
+
+`prop-2026-08-08-005` proposes retiring `weighted_stepFun_L2_convergence` by
+migrating its carriers. s815 measured what that migration actually is, and it
+is not "re-route the proofs off the axiom":
+
+| declaration | closure |
+|---|---|
+| `integralUnbounded` | + `weighted_stepFun_L2_convergence`, + `integralBounded_indicatorBdd_tendsto_axiom` |
+| `PVMRepresents` | inherits both — it NAMES `integralUnbounded` |
+| `clampedIntegralUnbounded` | pure kernel |
+| `PVMRepresentsC` | pure kernel |
+
+`PVMRepresents` is a **definition used as a hypothesis**, so every theorem
+quantifying over it carries both refuted axioms through its TYPE, whatever its
+proof does. Restating the proofs of the `SpectralTheorem.lean` uniqueness
+helpers over the axiom-free bounded integral — the obvious repair, and the one
+s815 set out to do — would have moved nothing.
+
+The migration is: **restate the uniqueness chain over `PVMRepresentsC`.** The
+replacement predicate already exists, is already pure kernel, and is the one
+§14–§14d characterised: it cannot see off the dyadic grid (§14), its twins
+agree on singletons (§14b), and on atomic PVMs it pins (§14c/§14d). The
+uniqueness half of the replacement was built before anyone knew it was the
+replacement.
+
+**These pins are two-sided by design.** The positive control asserts the
+incumbent still carries the axiom; if `integralUnbounded` is ever repaired,
+that line fails and this whole section — and the proposal it supports —
+must be re-read. The negative pins assert the replacement is clean; if
+`PVMRepresentsC` ever acquires an axiom, the migration target has moved and
+the build says so instead of the plan silently becoming wrong. -/
+
+-- The replacement is clean.
+assert_pure_kernel PhysProof.PVMRepresentsC
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded
+
+-- The incumbent is not — positive controls, so a repair upstream fails HERE
+-- and forces a re-read rather than leaving the pins vacuously green.
+assert_uses_axiom_matching PVMRepresents uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_uses_axiom_matching PVMRepresents uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
