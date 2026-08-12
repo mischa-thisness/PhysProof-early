@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T02:51:59.160806+00:00",
+  "generated": "2026-08-12T03:10:55.663532+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1315,6 +1315,18 @@
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
     },
     {
+      "name": "preimage_band_empty",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 885,
+      "unused": [
+        "hk'"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   ext t   simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_empty_iff_false, iff_false,     not_and, not_lt]   intro hlow   have hb := psi_abs_lt_one t   rw "
+    },
+    {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 799,
@@ -1616,10 +1628,10 @@
     }
   ],
   "stats": {
-    "total_findings": 131,
+    "total_findings": 132,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 118,
+    "low_confidence": 119,
     "high_confidence_3plus": 3
   }
 }

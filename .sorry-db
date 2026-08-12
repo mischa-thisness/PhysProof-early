@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T20:51:17.264771",
+  "generated": "2026-08-11T21:10:13.907767",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -8202,7 +8202,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 885,
+      "line": 1001,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8258,7 +8258,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] rfl",
-      "line": 1094,
+      "line": 1210,
       "missing_typeclasses": [],
       "name": "theorem ib_indep",
       "reference": "",
@@ -8306,7 +8306,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1302,
+      "line": 1418,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8321,8 +8321,49 @@
       "provenance": "present"
     },
     {
+      "attempts": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "stepApprox_succ",
+      "description": "",
+      "difficulty": "hard",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1435,
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "session 129: false statement detected; session 129: false statement detected; session 129: false statement detected",
+      "last_attempt": "2026-04-13T13:13:54.295036",
+      "last_attempt_notes": "",
+      "line": 1446,
+      "missing_typeclasses": [],
+      "name": "theorem stepApprox_succ",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Three-part decomposition: (1) interior refinement exact by hf_const + PVM splitting (cf. stepApprox_refine_one_step), (2) left boundary collapse by hf_const + PVM additivity, (3) right boundary similarly.",
+      "tags": [
+        "likely-false-statement",
+        "session-177-counterexample"
+      ],
+      "universe_polymorphism": [],
+      "proof_kind": "stale",
+      "provenance": "vanished"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1551,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -8379,47 +8420,6 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "decl_name": "stepApprox_succ",
-      "description": "",
-      "difficulty": "hard",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "session 129: false statement detected; session 129: false statement detected; session 129: false statement detected",
-      "last_attempt": "2026-04-13T13:13:54.295036",
-      "last_attempt_notes": "",
-      "line": 1446,
-      "missing_typeclasses": [],
-      "name": "theorem stepApprox_succ",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Three-part decomposition: (1) interior refinement exact by hf_const + PVM splitting (cf. stepApprox_refine_one_step), (2) left boundary collapse by hf_const + PVM additivity, (3) right boundary similarly.",
-      "tags": [
-        "likely-false-statement",
-        "session-177-counterexample"
-      ],
-      "universe_polymorphism": [],
-      "proof_kind": "stale",
-      "provenance": "vanished"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "hilbert_schmidt",
-        "mass_gap_def",
-        "stones_thm"
-      ],
       "decl_name": "resolvent_integralBounded_agree",
       "description": "Both PVMs' resolvent integrals agree when both represent the same operator.  The proof: both integralBounded(1/(\u00b7-z)) are left inverses of (T-z) on D(T), both give the same Tx, and (T-z) is surjective",
       "difficulty": "hard",
@@ -8433,7 +8433,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.136340",
       "last_attempt_notes": "",
-      "line": 1615,
+      "line": 1731,
       "missing_typeclasses": [],
       "name": "theorem resolvent_integralBounded_agree",
       "reference": "",
@@ -8449,7 +8449,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1793,
+      "line": 1909,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -8526,7 +8526,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2364,
+      "line": 2480,
       "name": "theorem integralBounded_inner_diag_eq_integral",
       "kind": "theorem",
       "decl_name": "integralBounded_inner_diag_eq_integral",
@@ -8565,7 +8565,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2431,
+      "line": 2547,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -8598,54 +8598,6 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 153,
-          "source": "backfill",
-          "strategy": "structure extensionality",
-          "timestamp": "2026-04-04T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "calibration_source": "auto-calibrate (de-escalation)",
-      "decl_name": "spectralMeasure_unique",
-      "description": "Uniqueness of the spectral measure: any two PVMs representing T must agree.  If E\u2081 and E\u2082 both satisfy T = \u222b \u03bb dE\u1d62(\u03bb), then E\u2081 = E\u2082. The proof reduces `SpectralMeasure` equality to pointwise `Orthogon",
-      "difficulty": "medium",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-04T00:00:00",
-      "last_attempt_notes": "[session 153] [success] structure extensionality",
-      "line": 2635,
-      "missing_typeclasses": [],
-      "name": "theorem spectralMeasure_unique",
-      "reference": "Reed & Simon Vol I, Theorem VIII.6",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Show E\u2081.pvm = E\u2082.pvm by proving the scalar measures agree.",
-      "tags": [],
-      "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
     },
@@ -8694,6 +8646,54 @@
     {
       "attempt_history": [
         {
+          "reason": "",
+          "result": "success",
+          "session": 153,
+          "source": "backfill",
+          "strategy": "structure extensionality",
+          "timestamp": "2026-04-04T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "calibration_source": "auto-calibrate (de-escalation)",
+      "decl_name": "spectralMeasure_unique",
+      "description": "Uniqueness of the spectral measure: any two PVMs representing T must agree.  If E\u2081 and E\u2082 both satisfy T = \u222b \u03bb dE\u1d62(\u03bb), then E\u2081 = E\u2082. The proof reduces `SpectralMeasure` equality to pointwise `Orthogon",
+      "difficulty": "medium",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt_notes": "[session 153] [success] structure extensionality",
+      "line": 2751,
+      "missing_typeclasses": [],
+      "name": "theorem spectralMeasure_unique",
+      "reference": "Reed & Simon Vol I, Theorem VIII.6",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Show E\u2081.pvm = E\u2082.pvm by proving the scalar measures agree.",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
           "reason": "Existing public API already wraps the same root sorry; 4-line proof once discovered",
           "result": "success",
           "session": 194,
@@ -8724,7 +8724,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2805,
+      "line": 2921,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -8774,7 +8774,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2851,
+      "line": 2967,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -8790,7 +8790,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2938,
+      "line": 3054,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -8848,7 +8848,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341420",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2982,
+      "line": 3098,
       "missing_typeclasses": [],
       "name": "theorem functionalCalculus_polynomial",
       "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",

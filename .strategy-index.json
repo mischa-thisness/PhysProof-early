@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T20:51:17.996987",
+  "generated": "2026-08-11T21:10:14.647331",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31569,6 +31569,76 @@
         "Set \u211d",
         "MeasurableSet"
       ]
+    },
+    {
+      "description": "**Working the deferred item instead of deferring it a third time.** It had been top of the list since s804 and would have stayed there; attacking it is what surfaced that the remaining price was mis-s",
+      "session": 806,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Refusing to inherit \"definitionally\" from an audit.** The s803 synthesis said `constructSpectralPVM` is definitionally the \u03c8-pushforward. Trying it produced a heartbeat timeout \u2014 so the word was doi",
+      "session": 806,
+      "heading": "What worked",
+      "sorry_refs": [
+        "constructSpectralPVM"
+      ]
+    },
+    {
+      "description": "**Discovering `constructSpectralPVM` is `private`.** The composite statement can only be made inside `SpectralTheorem.lean`, so the agent's probe *could not* have caught ingredient 1 no matter how car",
+      "session": 806,
+      "heading": "What worked",
+      "sorry_refs": [
+        "constructSpectralPVM",
+        "private",
+        "SpectralTheorem.lean",
+        "private"
+      ]
+    },
+    {
+      "description": "**What did not work: the `Mem\u2113p` route.** `exact?` found nothing for the summability characterisation at `p = 2`, and I stopped rather than guess at an API in context I did not have. Naming the gap be",
+      "session": 806,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Mem\u2113p",
+        "exact?",
+        "p = 2"
+      ]
+    },
+    {
+      "description": "**What did not work: assuming the collapse lemma would transplant unchanged.** It did \u2014 but only because I checked its axiom closure in-tree after landing rather than trusting the probe's own `#print ",
+      "session": 806,
+      "heading": "What worked",
+      "sorry_refs": [
+        "#print axioms"
+      ]
+    },
+    {
+      "description": "**A squeezing map makes an integer grid collapse to two cells.** Any pushforward along a map into `(-1,1)` annihilates every integer band but two, and one of those two is killed by a `k\u00b2` coefficient.",
+      "session": 806,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(-1,1)",
+        "k\u00b2"
+      ]
+    },
+    {
+      "description": "**\"Definitionally\" is a claim about elaboration cost, not just about equality.** Two terms can be definitionally equal and still not close by `exact`, because `whnf` runs out of heartbeats first. An a",
+      "session": 806,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exact",
+        "whnf"
+      ]
+    },
+    {
+      "description": "**`private` bounds what an external audit can even state.** A probe in a scratch file cannot form a proposition about a private constant, so any finding of the shape \"X reduces to Y\" is unreachable fr",
+      "session": 806,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "private",
+        "#axiom_carriers"
+      ]
     }
   ],
   "successful_strategies": [
@@ -35484,6 +35554,11 @@
       "type": "strategy",
       "context": "session_805",
       "description": "Objective: turn the all-sets PVM finding into a theorem. Two axioms (spectralPVM_exists_axiom, proj_inner_diag_of_measurable_agreement) are graded by a Ulam argument that currently lives only in prose: because ProjectionValuedMeasure.proj is Set R to OrthogonalProjection with sigma-additivity over A"
+    },
+    {
+      "type": "strategy",
+      "context": "session_806",
+      "description": "session 806: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -40787,10 +40862,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4326,
+    "journal_insights": 4334,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 16,
+    "activity_events": 17,
     "effectiveness_scored": 346
   },
   "by_module": {
