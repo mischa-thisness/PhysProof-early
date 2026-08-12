@@ -1,0 +1,69 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="An instrument with two faults: it looked up wrong names, and it treated a clean reading as no reading">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 24, 366, 15, "Session 817 - A clean reading looked like silence")
+  (30, 47, 462, 9.5, "the thirteen unmeasured were never unmeasurable; the meter had two faults, and the second is the sharp one")
+  (48, 80, 148, 10, "fault 1: wrong dial")
+  (60, 106, 190, 9, "PhysProof.Bisimilar")
+  (60, 124, 226, 9, "PhysProof.Cognition.Bisimilar")
+  (60, 142, 232, 8.5, "section and end interleaving broke the stack")
+  (48, 176, 176, 10, "fault 2: zero read as no data")
+  (60, 200, 234, 9, "depends on axioms: [ ... ]      parsed")
+  (60, 218, 258, 9, "does not depend on any axioms      dropped")
+  (620, 80, 152, 10, "the complete population")
+  (632, 106, 30, 12, "88")
+  (676, 106, 60, 9, "clean")
+  (632, 130, 16, 12, "1")
+  (676, 130, 168, 9, "PVMRepresents, refuted")
+  (632, 154, 16, 12, "1")
+  (676, 154, 190, 9, "GaugeEquivalent, disclosed")
+  (620, 186, 190, 8.5, "90 of 90, not 77 of 90")
+  (48, 250, 420, 10.5, "a detector that drops the clean result under-reports safety as absence of data")
+  (600, 250, 190, 9.5, "SpectralGeneralCaseAudit.lean:1250")
+  (48, 268, 372, 9, "five first-run-measures-the-instrument this arc; latency now seconds")
+  (48, 294, 300, 8.5, "session 817 - enumerate what you could not measure, by name")
+-->
+  <text x="30" y="24" font-family="Georgia,serif" font-style="italic"
+        font-size="15" fill="#e8edf7">Session 817 · A clean reading looked like silence</text>
+  <text x="30" y="47" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#93a2bd">the thirteen unmeasured were never unmeasurable; the meter had two faults, and the second is the sharp one</text>
+
+  <text x="48" y="80" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c8d4ea">fault 1: wrong dial</text>
+  <rect x="48" y="90" width="330" height="66" rx="5" fill="none" stroke="#e8b45c" stroke-width="1.2"/>
+  <text x="60" y="106" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#e8735c">PhysProof.Bisimilar  ✗</text>
+  <text x="60" y="124" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7fe0b4">PhysProof.Cognition.Bisimilar  ✓</text>
+  <text x="60" y="142" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#8a97b4">section/end interleaving broke the stack</text>
+
+  <text x="48" y="176" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c8d4ea">fault 2: zero read as no data</text>
+  <rect x="48" y="186" width="330" height="46" rx="5" fill="#3a1e1a" fill-opacity="0.45" stroke="#e8735c" stroke-width="1.3"/>
+  <text x="60" y="200" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7fe0b4">depends on axioms: [ … ]      parsed</text>
+  <text x="60" y="218" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#e8735c">does not depend on any axioms      dropped</text>
+
+  <text x="620" y="80" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c8d4ea">the complete population</text>
+  <g>
+    <rect x="620" y="94" width="230" height="16" rx="3" fill="#5fd2c4" opacity="0.34"/>
+    <rect x="620" y="118" width="20" height="16" rx="3" fill="#e8735c" opacity="0.75"/>
+    <rect x="620" y="142" width="20" height="16" rx="3" fill="#e8b45c" opacity="0.6"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="12" fill="#dfe9fa">
+    <text x="632" y="106">88</text><text x="632" y="130" fill="#e8735c">1</text><text x="632" y="154" fill="#e8b45c">1</text>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#8a97b4">
+    <text x="676" y="106" fill="#7fe0b4">clean</text>
+    <text x="676" y="130" fill="#e8735c">PVMRepresents, refuted</text>
+    <text x="676" y="154" fill="#e8b45c">GaugeEquivalent, disclosed</text>
+  </g>
+  <text x="620" y="186" font-family="Helvetica,Arial,sans-serif" font-size="8.5" fill="#63708c">90 of 90, not 77 of 90</text>
+
+  <line x1="48" y1="234" x2="860" y2="234" stroke="#2b3448" stroke-width="1"/>
+  <text x="48" y="250" font-family="Georgia,serif" font-size="10.5" fill="#dfe9fa">
+    a detector that drops the clean result under-reports safety as absence of data</text>
+  <text x="600" y="250" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean"
+        data-lean-line="1250">SpectralGeneralCaseAudit.lean:1250 ↗</text>
+  <text x="48" y="268" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f8ca6">
+    five first-run-measures-the-instrument this arc; latency now seconds</text>
+  <text x="48" y="294" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="8.5" fill="#63708c">session 817 · enumerate what you could not measure, by name</text>
+</svg>

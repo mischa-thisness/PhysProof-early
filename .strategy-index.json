@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T01:32:04.235406",
+  "generated": "2026-08-12T01:41:52.587086",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32266,6 +32266,32 @@
       "sorry_refs": [
         "#axiom_carriers"
       ]
+    },
+    {
+      "description": "**Worked \u2014 s816 enumerating what it could not measure.** Because the 14 were",
+      "session": 817,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the parser, and it is the sharper of the two bugs.** A",
+      "session": 817,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Parse both polarities of an instrument's output.** `#print axioms` has two",
+      "session": 817,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "#print axioms"
+      ]
+    },
+    {
+      "description": "**Enumerate what you could not measure, by name.** The whole reason this",
+      "session": 817,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36306,6 +36332,21 @@
       "type": "discovery",
       "context": "hypothesis_predicate_sweep",
       "description": "THE CONTAMINATION CLASS IS ONE, measured not assumed. 251 Prop-valued defs in the tree; 90 used as a hypothesis binder; 77 of those resolved to a closure (14 did not \u2014 namespaces the probe could not reconstruct, enumerated in the journal rather than rounded away). Of the 77: 75 pure kernel; PVMRepre"
+    },
+    {
+      "type": "strategy",
+      "context": "session_817",
+      "description": "session 817: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "hypothesis_predicate_sweep",
+      "description": "RESIDUE CLOSED \u2014 90 of 90, and the 14 were never unmeasurable. Two instrument bugs stacked: a namespace-stack reconstruction that mis-qualified names, and a parser that recognised only 'depends on axioms: [...]' and silently dropped every 'does not depend on any axioms' line \u2014 which is exactly what "
+    },
+    {
+      "type": "discovery",
+      "context": "instrument_architecture",
+      "description": "CLEAN NEGATIVE, and it is a compliment to the architecture. Asked whether any other script shares the parser bug that dropped every 'does not depend on any axioms' line. Answer: no script parses that output at all. Every honesty instrument in the tree \u2014 assert_pure_kernel, assert_not_axiom, #axiom_c"
     }
   ],
   "effectiveness": [
@@ -41609,10 +41650,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4428,
+    "journal_insights": 4432,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 41,
+    "activity_events": 44,
     "effectiveness_scored": 346
   },
   "by_module": {
