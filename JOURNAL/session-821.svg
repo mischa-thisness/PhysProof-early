@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 396, 15, "Session 821 - the grade drop that removed a hypothesis")
+  (40, 46, 325, 10, "schwingerTwoPointB_decay: no Eall, no hres, no refuted axiom")
+  (757, 24, 100, 9, "PROVED - pure kernel")
+  (56, 76, 139, 11, "WHERE THE THEOREM LIVES")
+  (470, 76, 151, 11, "WHAT ACTUALLY TRANSFERRED")
+  (96, 100, 89, 9, "P(R) - every subset")
+  (188, 148, 28, 10, "Borel")
+  (188, 168, 89, 9, "theorem lives here")
+  (72, 200, 188, 9, "under CH may carry no measure (s733)")
+  (470, 104, 129, 9, "dyadic grid at both grades")
+  (760, 104, 45, 9, "IDENTICAL")
+  (470, 128, 124, 9, "MeasurableSet obligations")
+  (760, 128, 20, 9, "free")
+  (470, 152, 134, 9, "Bessel bound at Borel grade")
+  (760, 152, 60, 9, "was private")
+  (470, 176, 110, 9, "gap argument")
+  (760, 176, 40, 9, "verbatim")
+  (470, 200, 155, 9, "build failures in the port")
+  (760, 200, 6, 9, "1")
+  (40, 222, 587, 11, "The measure lives on the Borel sets; asking for all of them was a formalization habit, not physics.")
+  (40, 252, 158, 12, "schwingerTwoPointB_decay")
+  (215, 252, 325, 10, "propext . Classical.choice . Quot.sound - no Eall, no hres")
+  (620, 252, 119, 9, "WickRotation.lean:1490")
+  (40, 294, 411, 9, "session 821 . 8 declarations . 8 guards . the missing lemma existed and was private")
+-->
+  <defs>
+    <radialGradient id="s821borel" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1d3a2a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#1d3a2a" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="#12111c"/>
+
+  <!-- ── title band ───────────────────────────────────────────── -->
+  <text x="40" y="30" font-size="15" font-style="italic" fill="#e8e6f2">Session 821 — the grade drop that removed a hypothesis</text>
+  <text x="40" y="46" font-size="10" fill="#9a97b4">schwingerTwoPointB_decay: no Eall, no hres, no refuted axiom</text>
+  <rect x="748" y="10" width="118" height="18" rx="9" fill="#12331f" stroke="#50fa7b" stroke-opacity="0.6"/>
+  <text x="757" y="24" font-size="9" fill="#50fa7b" letter-spacing="0.6">PROVED · pure kernel</text>
+
+  <!-- ── left: the two σ-algebras, nested ─────────────────────── -->
+  <text x="56" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">WHERE THE THEOREM LIVES</text>
+
+  <!-- outer shell: all subsets — dashed, because it may be empty of measures -->
+  <ellipse cx="228" cy="146" rx="172" ry="62" fill="none" stroke="#ff7b9c"
+           stroke-width="1.6" stroke-dasharray="7 5" stroke-opacity="0.85"/>
+  <text x="96" y="100" font-size="9" fill="#ff7b9c">𝒫(ℝ) — every subset</text>
+
+  <!-- inner shell: Borel — solid, where the measure actually lives -->
+  <ellipse cx="228" cy="152" rx="104" ry="38" fill="url(#s821borel)" stroke="#50fa7b" stroke-width="2"/>
+  <text x="188" y="148" font-size="10" fill="#50fa7b">Borel</text>
+  <circle cx="176" cy="164" r="3.4" fill="#e8e6f2"/>
+  <text x="188" y="168" font-size="9" fill="#c8c5da">theorem lives here</text>
+
+  <!-- the hazard: the outer ring is where the old hypothesis lived -->
+  <line x1="150" y1="196" x2="196" y2="176" stroke="#ff7b9c" stroke-width="1" stroke-opacity="0.8"/>
+  <text x="72" y="200" font-size="9" fill="#ff7b9c">under CH may carry no measure (s733)</text>
+
+  <!-- ── right: the transfer ledger ───────────────────────────── -->
+  <text x="470" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">WHAT ACTUALLY TRANSFERRED</text>
+  <line x1="470" y1="86" x2="866" y2="86" stroke="#3a3752" stroke-width="1"/>
+
+  <text x="470" y="104" font-size="9" fill="#c8c5da">dyadic grid at both grades</text>
+  <text x="760" y="104" font-size="9" fill="#50fa7b">IDENTICAL</text>
+  <text x="470" y="128" font-size="9" fill="#c8c5da">MeasurableSet obligations</text>
+  <text x="760" y="128" font-size="9" fill="#50fa7b">free</text>
+  <text x="470" y="152" font-size="9" fill="#c8c5da">Bessel bound at Borel grade</text>
+  <text x="760" y="152" font-size="9" fill="#e8c06a">was private</text>
+  <text x="470" y="176" font-size="9" fill="#c8c5da">gap argument</text>
+  <text x="760" y="176" font-size="9" fill="#50fa7b">verbatim</text>
+  <text x="470" y="200" font-size="9" fill="#c8c5da">build failures in the port</text>
+  <text x="760" y="200" font-size="9" fill="#8fb4ff">1</text>
+
+  <!-- ── principle caption ────────────────────────────────────── -->
+  <text x="40" y="222" font-size="11" fill="#d8d5e8" font-style="italic">The measure lives on the Borel sets; asking for all of them was a formalization habit, not physics.</text>
+
+  <!-- ── metrics band ─────────────────────────────────────────── -->
+  <text x="40" y="252" font-size="12" fill="#e8e6f2">schwingerTwoPointB_decay</text>
+  <text x="215" y="252" font-size="10" fill="#50fa7b">propext · Classical.choice · Quot.sound — no Eall, no hres</text>
+  <text x="620" y="252" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Physics/QFT/Constructive/WickRotation.lean" data-lean-line="1490">WickRotation.lean:1490 ↗</text>
+
+  <!-- ── attribution ──────────────────────────────────────────── -->
+  <text x="40" y="294" font-size="9" font-style="italic" fill="#6f6b8a">session 821 · 8 declarations · 8 guards · the missing lemma existed and was private</text>
+</svg>
