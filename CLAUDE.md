@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-11T23:20:14-06:00 -->
+<!-- Last updated: 2026-08-11T23:56:58-06:00 -->
 
 ## Current Project State
 
@@ -310,14 +310,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       809 sessions
+       810 sessions
 
 ### Next Priority
-1. **The atomic pinning theorem** — the named next brick. For an atomic PVM,
-   singleton values are reachable from the dyadic cells by continuity from
-   above, and `proj_inter` then forces agreement on every set. That closes the
-   residual question for every live consumer of `PVMRepresentsC` and is the
-   difference between "we know what the predicate cannot see" and "we know the
-   diagonal witnesses are unique". Estimated 150–250 LOC.
-2. **Test the peer's synthesis, do not cite it.** A peer session proposed that
+1. **The dedup step.** Enumerate the distinct eigenvalues of `diagPVM b lam`
+   and instantiate §14c. Short, and it is the difference between "pinning holds
+   for simple spectrum" and "pinning holds for every live consumer of
+   `PVMRepresentsC`".
+2. **Run the historical-dependency sweep.** Third session carrying it. It needs
+   `#axiom_carriers_matching` over the heaviest-carrier axioms and a check of
+   whether each consumer needs the strength it imports. If it slips a fourth
+   time it should be filed as a proposal rather than a journal line.
 - …(truncated — see latest journal)

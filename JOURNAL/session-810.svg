@@ -1,0 +1,133 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Nested cells collapse to a point, forcing two spectral measures to agree there; on an atomic ladder that determines them everywhere">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 24, 396, 15, "Session 810 - Zooming in until the twins must agree")
+  (740, 22, 100, 9, "PROVED - pure kernel")
+  (30, 47, 418, 9.5, "cells shrink to a point; where the spectrum is a ladder, the points are all there is")
+  (44, 78, 137, 10, "cells around t, halving")
+  (172, 152, 6, 10, "t")
+  (44, 168, 118, 9.5, "their meet is exactly {t}")
+  (336, 78, 116, 10, "so E{t} = F{t}")
+  (386, 100, 6, 9, "E")
+  (456, 100, 6, 9, "F")
+  (500, 147, 58, 8, "continuum: no")
+  (336, 168, 152, 9.5, "unconditional, any two twins")
+  (596, 78, 149, 10, "atoms sum to the identity")
+  (700, 125, 36, 11, "Sigma = id")
+  (596, 168, 163, 9.5, "so E(V) = F(V) for every V")
+  (56, 214, 528, 11, "a book you can read at only countably many places is still pinned, if the story is written at points")
+  (56, 250, 370, 10.5, "AgreeOnDyadicCells E F, E atomic  =>  E(V)x = F(V)x")
+  (600, 250, 183, 9.5, "SpectralGeneralCaseAudit.lean:1030")
+  (56, 268, 424, 9, "closure [propext, Classical.choice, Quot.sound] - vacuous where the spectrum is continuous")
+  (56, 294, 297, 8.5, "session 810 - the residue closed where it can be, and named where it cannot")
+-->
+  <defs>
+    <radialGradient id="s810pt">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="s810ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8fa4c6"/>
+    </marker>
+    <linearGradient id="s810cont" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a4560" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#3a4560" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3a4560" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- title band -->
+  <text x="30" y="24" font-family="Georgia,serif" font-style="italic"
+        font-size="15" fill="#e8edf7">Session 810 · Zooming in until the twins must agree</text>
+  <rect x="734" y="10" width="132" height="17" rx="8.5"
+        fill="#1d3a2c" stroke="#4ea882" stroke-width="1"/>
+  <text x="740" y="22" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#7fe0b4" letter-spacing="0.6">PROVED · pure kernel</text>
+  <text x="30" y="47" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#93a2bd">cells shrink to a point; where the spectrum is a ladder, the points are all there is</text>
+
+  <!-- ============ panel 1 : the collapsing chain ============ -->
+  <text x="44" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">cells around t, halving</text>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#3f5c86" stroke-width="1.5">
+      <path d="M48 96 L48 88 M48 92 L286 92 M286 96 L286 88"/>
+    </g>
+    <g stroke="#4a72a8" stroke-width="1.4">
+      <path d="M108 110 L108 102 M108 106 L226 106 M226 110 L226 102"/>
+    </g>
+    <g stroke="#5c8fc9" stroke-width="1.3">
+      <path d="M138 124 L138 116 M138 120 L196 120 M196 124 L196 116"/>
+    </g>
+    <g stroke="#71a9de" stroke-width="1.2">
+      <path d="M153 138 L153 130 M153 134 L181 134 M181 138 L181 130"/>
+    </g>
+    <g stroke="#8fc4f0" stroke-width="1.1">
+      <path d="M160 150 L160 143 M160 146.5 L174 146.5 M174 150 L174 143"/>
+    </g>
+  </g>
+  <circle cx="167" cy="156" r="9" fill="url(#s810pt)">
+    <animate attributeName="r" values="7;11;7" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="167" cy="156" r="2.6" fill="#ffe9a8"/>
+  <text x="172" y="152" font-family="Georgia,serif" font-size="10" fill="#ffe9a8">t</text>
+  <text x="44" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">their meet is exactly {t}</text>
+
+  <path d="M300 120 L322 120" stroke="#8fa4c6" stroke-width="1.2"
+        marker-end="url(#s810ar)"/>
+
+  <!-- ============ panel 2 : the twins meet at the point ============ -->
+  <text x="336" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">so E{t} = F{t}</text>
+  <circle cx="404" cy="122" r="27" fill="none" stroke="#5fd2c4" stroke-width="1.8"/>
+  <circle cx="440" cy="122" r="27" fill="none" stroke="#e8b45c" stroke-width="1.8"
+          stroke-dasharray="7 7"/>
+  <circle cx="422" cy="122" r="4.6" fill="#ffe9a8"/>
+  <text x="386" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#5fd2c4">E</text>
+  <text x="456" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#e8b45c">F</text>
+  <text x="336" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">unconditional, any two twins</text>
+
+  <path d="M500 120 L560 120" stroke="#8fa4c6" stroke-width="1.2"
+        marker-end="url(#s810ar)"/>
+  <!-- the continuum caveat rides the arrow, drawn as the thing that is NOT closed -->
+  <rect x="498" y="136" width="66" height="14" rx="3" fill="url(#s810cont)"/>
+  <text x="500" y="147" font-family="Helvetica,Arial,sans-serif" font-size="8"
+        fill="#6f7d99">continuum: no</text>
+
+  <!-- ============ panel 3 : the atomic ladder ============ -->
+  <text x="596" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">atoms sum to the identity</text>
+  <line x1="606" y1="96" x2="606" y2="156" stroke="#8fa4c6" stroke-width="1.3"/>
+  <g stroke="#5fd2c4" stroke-width="2.2" stroke-linecap="round">
+    <path d="M606 100 L664 100 M606 114 L648 114 M606 128 L672 128 M606 142 L640 142"/>
+  </g>
+  <g fill="#ffe9a8">
+    <circle cx="664" cy="100" r="3"/><circle cx="648" cy="114" r="3"/>
+    <circle cx="672" cy="128" r="3"/><circle cx="640" cy="142" r="3"/>
+  </g>
+  <path d="M690 98 q10 26 0 46" stroke="#7fe0b4" stroke-width="1.3" fill="none"/>
+  <text x="700" y="125" font-family="Georgia,serif" font-size="11" fill="#7fe0b4">Σ = id</text>
+  <text x="596" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8a97b4">so E(V) = F(V) for every V</text>
+
+  <!-- principle caption -->
+  <text x="56" y="214" font-family="Georgia,serif" font-size="11" fill="#b9c9e6">
+    a book you can read at only countably many places is still pinned, if the story is written at points</text>
+
+  <!-- metrics -->
+  <line x1="56" y1="234" x2="860" y2="234" stroke="#2b3448" stroke-width="1"/>
+  <text x="56" y="250" font-family="Georgia,serif" font-size="10.5" fill="#dfe9fa">
+    AgreeOnDyadicCells E F,  E atomic   ⟹   E(V)x = F(V)x</text>
+  <text x="600" y="250" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean"
+        data-lean-line="1030">SpectralGeneralCaseAudit.lean:1030 ↗</text>
+  <text x="56" y="268" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f8ca6">
+    closure [propext, Classical.choice, Quot.sound] · vacuous where the spectrum is continuous</text>
+
+  <text x="56" y="294" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="8.5" fill="#63708c">session 810 · the residue closed where it can be, and named where it cannot</text>
+</svg>

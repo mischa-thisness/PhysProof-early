@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T23:19:18.450650",
+  "generated": "2026-08-11T23:56:04.368784",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31839,7 +31839,13 @@
       "sorry_refs": []
     },
     {
-      "description": "**Didn't work \u2014 one dead end worth recording.** The first idea for a cheap",
+      "description": "**Didn't work, and this is the session's sharpest correction \u2014 the carrier gate",
+      "session": 809,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 one more dead end worth recording.** The first idea for a cheap",
       "session": 809,
       "heading": "What worked",
       "sorry_refs": []
@@ -31888,6 +31894,71 @@
       "heading": "Formalization insights",
       "sorry_refs": [
         "ProjectionValuedMeasure"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 take finite intersections instead of proving the grid is nested.**",
+      "session": 810,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 derive the second hypothesis instead of assuming it.** \u00a714c's first",
+      "session": 810,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 Mathlib lookup before building.** `disjointed`, `disjoint_disjointed`,",
+      "session": 810,
+      "heading": "What worked",
+      "sorry_refs": [
+        "disjointed",
+        "disjoint_disjointed"
+      ]
+    },
+    {
+      "description": "**Didn't work, and it was the session's opening \u2014 my own carrier-gate",
+      "session": 810,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the leaf build is not the gate.** The violating commit passed",
+      "session": 810,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Complement to get continuity from above.** Continuity from below is a direct",
+      "session": 810,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Construct the antitone chain rather than prove a family is antitone.** When",
+      "session": 810,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Derive the symmetric hypothesis.** In a congruence argument between two",
+      "session": 810,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** \"The diagonal witnesses are atomic, so",
+      "session": 810,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That `proj_inter` alone carries the finite stages. I",
+      "session": 810,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "proj_inter"
       ]
     }
   ],
@@ -35844,6 +35915,16 @@
       "type": "discovery",
       "context": "PVMRepresentsC",
       "description": "STRENGTHENED, and it kills the obvious objection. integralBounded_congr_pvm: the MEASURABLE integral is grid-blind too. Both routes are built from the same stepApprox, so the countable dyadic grid is not an artifact of the axiom-free clamp detour \u2014 it is where the whole PVM integration layer reads i"
+    },
+    {
+      "type": "strategy",
+      "context": "session_810",
+      "description": "session 810: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "pvm_continuity",
+      "description": "Iteration 2 brick: PVM continuity along monotone and antitone families. \u00a714 left a named next brick \u2014 the atomic pinning theorem \u2014 and getting from dyadic cells to singletons IS continuity from above, since {t} is the intersection of the level-n cells containing t. Mathlib lookup first: no such lemm"
     }
   ],
   "effectiveness": [
@@ -41147,10 +41228,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4368,
+    "journal_insights": 4379,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 24,
+    "activity_events": 26,
     "effectiveness_scored": 346
   },
   "by_module": {

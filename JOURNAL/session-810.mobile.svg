@@ -1,0 +1,97 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Portrait twin: nested cells collapse to a point, the twins agree there, and an atomic ladder carries it everywhere">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460=0.78
+  body floor 14 units (~10.9px effective), fine print floor 11 (~8.6px)
+  (24, 46, 152, 22, "Session 810")
+  (24, 82, 322, 15, "Zooming in until the twins must agree")
+  (24, 116, 149, 13, "PROVED - pure kernel")
+  (24, 166, 191, 15, "cells around t, halving")
+  (24, 306, 165, 14, "their meet is exactly {t}")
+  (24, 362, 162, 15, "so E{t} = F{t}")
+  (24, 470, 231, 14, "unconditional, any two twins")
+  (24, 524, 206, 15, "atoms sum to the identity")
+  (24, 646, 224, 14, "so E(V) = F(V) for every V")
+  (24, 690, 214, 14, "continuum: says nothing")
+  (24, 736, 297, 13, "AgreeOnDyadicCells, E atomic => E(V)x = F(V)x")
+  (24, 762, 264, 12, "closure: propext, Classical.choice, Quot.sound")
+  (24, 800, 245, 12, "session 810 - closed where it can be, named where it cannot")
+-->
+  <defs>
+    <radialGradient id="m810pt">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m810cont" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a4560" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#3a4560" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3a4560" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <text x="24" y="46" font-family="Georgia,serif" font-style="italic"
+        font-size="22" fill="#e8edf7">Session 810</text>
+  <text x="24" y="82" font-family="Georgia,serif" font-size="15"
+        fill="#b9c9e6">Zooming in until the twins must agree</text>
+  <rect x="18" y="102" width="168" height="22" rx="11"
+        fill="#1d3a2c" stroke="#4ea882" stroke-width="1"/>
+  <text x="24" y="116" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#7fe0b4">PROVED · pure kernel</text>
+
+  <!-- collapsing chain -->
+  <text x="24" y="166" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">cells around t, halving</text>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#3f5c86" stroke-width="2"><path d="M28 196 L28 186 M28 191 L410 191 M410 196 L410 186"/></g>
+    <g stroke="#4a72a8" stroke-width="1.9"><path d="M124 216 L124 206 M124 211 L314 211 M314 216 L314 206"/></g>
+    <g stroke="#5c8fc9" stroke-width="1.8"><path d="M172 236 L172 226 M172 231 L266 231 M266 236 L266 226"/></g>
+    <g stroke="#71a9de" stroke-width="1.7"><path d="M196 256 L196 246 M196 251 L242 251 M242 256 L242 246"/></g>
+    <g stroke="#8fc4f0" stroke-width="1.6"><path d="M208 274 L208 265 M208 269.5 L230 269.5 M230 274 L230 265"/></g>
+  </g>
+  <circle cx="219" cy="284" r="13" fill="url(#m810pt)">
+    <animate attributeName="r" values="10;16;10" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="219" cy="284" r="3.6" fill="#ffe9a8"/>
+  <text x="228" y="280" font-family="Georgia,serif" font-size="14" fill="#ffe9a8">t</text>
+  <text x="24" y="306" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8a97b4">their meet is exactly {t}</text>
+
+  <!-- twins meet -->
+  <text x="24" y="362" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">so E{t} = F{t}</text>
+  <circle cx="188" cy="420" r="42" fill="none" stroke="#5fd2c4" stroke-width="2.4"/>
+  <circle cx="248" cy="420" r="42" fill="none" stroke="#e8b45c" stroke-width="2.4"
+          stroke-dasharray="10 10"/>
+  <circle cx="218" cy="420" r="6" fill="#ffe9a8"/>
+  <text x="150" y="386" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#5fd2c4">E</text>
+  <text x="278" y="386" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#e8b45c">F</text>
+  <text x="24" y="470" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8a97b4">unconditional, any two twins</text>
+
+  <!-- atomic ladder -->
+  <text x="24" y="524" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">atoms sum to the identity</text>
+  <line x1="40" y1="548" x2="40" y2="624" stroke="#8fa4c6" stroke-width="1.6"/>
+  <g stroke="#5fd2c4" stroke-width="2.8" stroke-linecap="round">
+    <path d="M40 556 L164 556 M40 578 L130 578 M40 600 L186 600 M40 620 L112 620"/>
+  </g>
+  <g fill="#ffe9a8">
+    <circle cx="164" cy="556" r="4"/><circle cx="130" cy="578" r="4"/>
+    <circle cx="186" cy="600" r="4"/><circle cx="112" cy="620" r="4"/>
+  </g>
+  <path d="M216 552 q14 34 0 72" stroke="#7fe0b4" stroke-width="1.6" fill="none"/>
+  <text x="234" y="594" font-family="Georgia,serif" font-size="15" fill="#7fe0b4">Σ = id</text>
+  <text x="24" y="646" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8a97b4">so E(V) = F(V) for every V</text>
+
+  <rect x="20" y="666" width="270" height="18" rx="4" fill="url(#m810cont)"/>
+  <text x="24" y="690" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6f7d99">continuum: says nothing</text>
+
+  <line x1="24" y1="712" x2="416" y2="712" stroke="#2b3448" stroke-width="1"/>
+  <text x="24" y="736" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#dfe9fa">AgreeOnDyadicCells, E atomic ⟹ E(V)x = F(V)x</text>
+  <text x="24" y="762" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7f8ca6">closure: propext, Classical.choice, Quot.sound</text>
+  <text x="24" y="800" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="12" fill="#63708c">session 810 · closed where it can be, named where it cannot</text>
+</svg>
