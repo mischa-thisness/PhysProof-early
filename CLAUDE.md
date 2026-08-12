@@ -277,19 +277,19 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T00:24:50-06:00 -->
+<!-- Last updated: 2026-08-12T00:44:05-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 32 (= open + permanent)
-- Done: 683 — 580 genuine · 80 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 819 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Done: 684 — 580 genuine · 81 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 820 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 6
 - Blocked: 0
@@ -310,15 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       812 sessions
+       813 sessions
 
 ### Next Priority
-1. **`prop-2026-08-12-007`** — the deletion. Work is done, decision pending.
-2. **The four private helpers** are the honest migration surface at this seam.
-   Restating them over `integralBoundedContinuous` is a contained change in one
-   file, and would be the first actual repair in this arc rather than a
-   diagnosis.
-3. **`pexp-809-01` (~s813)**, **`pexp-810-01` (~s814)** — both due shortly.
-4. **For Mischa:** `prop-2026-08-08-006` then `-005`, then `-003`, `-001`,
-   `-002`, `prop-2026-08-12-004`, `-005`, `-007`, and the Cloudflare Workers
-   token. The queue is 12.
+1. **The rest of `prop-2026-08-12-006`** — the emission averages and the
+   level-4 force-push marker. The second is Mischa's disposition, not mine.
+2. **Make the metric name its instance.** `silent_findings` reports counts. A
+   `silent_findings_detail` list would have turned this session's archaeology
+   into a grep. Cheap, and it is the general form of today's lesson.
+3. **`pexp-809-01` (~s813, now due)**, **`pexp-810-01` (~s814)**,
+   **`pexp-811-01`** already recorded early.
+4. **For Mischa:** `prop-2026-08-08-006`, `-005`, `-003`, `-001`, `-002`,
+- …(truncated — see latest journal)

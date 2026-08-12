@@ -1,12 +1,12 @@
 {
-  "generated": "2026-08-12T00:27:47.943137",
+  "generated": "2026-08-12T00:43:10.865503",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
     "done": 684,
     "done_historical": 820,
     "provenance_census": {
-      "present": 686,
+      "present": 687,
       "axiomatized": 5,
       "vanished": 108,
       "missing": 23,
@@ -39,9 +39,9 @@
       },
       "3": {
         "open": 1,
-        "done": 121,
+        "done": 122,
         "open_tokens": 1,
-        "done_tokens": 121
+        "done_tokens": 122
       },
       "4": {
         "open": 2,
@@ -91,8 +91,7 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    },
-    "last_register_axiom_discharged": "2026-08-12T06:37:04.213452+00:00"
+    }
   },
   "sorrys": [
     {
@@ -24491,7 +24490,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1486,
+      "line": 1502,
       "name": "theorem jost_cpt_theorem",
       "kind": "theorem",
       "decl_name": "jost_cpt_theorem",
@@ -24502,8 +24501,12 @@
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
+      "blocked_by": [
+        "wightman"
+      ],
+      "blocks": [
+        "spin_statistics"
+      ],
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
@@ -24521,11 +24524,12 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "attempt_history": [],
-      "proof_kind": "axiom_discharged"
+      "proof_kind": "axiom_discharged",
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1576,
+      "line": 1592,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -24594,7 +24598,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 1658,
+      "line": 1674,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -24610,7 +24614,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1695,
+      "line": 1711,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -24647,7 +24651,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 2013,
+      "line": 2029,
       "name": "theorem cpt_preserves_mass_gap",
       "kind": "theorem",
       "decl_name": "cpt_preserves_mass_gap",
@@ -56753,5 +56757,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

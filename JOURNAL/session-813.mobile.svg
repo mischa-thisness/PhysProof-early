@@ -1,0 +1,106 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Portrait twin: two detectors, one of them not wired to the registrar, and the finding trapped in the gap">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460=0.78
+  body floor 14 units (~10.9px effective), fine print floor 11 (~8.6px)
+  (24, 46, 152, 22, "Session 813")
+  (24, 82, 314, 15, "The clerk was never given the second form")
+  (24, 112, 289, 13, "silent = 1 for fifteen sessions")
+  (40, 168, 200, 14, "detect-axiom-discharge")
+  (40, 190, 165, 12, "syntactic - 71 findings")
+  (40, 250, 214, 14, "detect-conclusion-defeq")
+  (40, 272, 173, 12, "semantic - 10 high - s797")
+  (40, 380, 173, 14, "classify-proof-kind")
+  (40, 402, 132, 12, "union = 81  ok")
+  (40, 462, 223, 14, "register-axiom-discharged")
+  (40, 484, 139, 12, "read 71 only  X")
+  (24, 546, 297, 14, "jost_cpt_theorem")
+  (24, 570, 264, 13, "flagged, never filed")
+  (24, 632, 322, 14, "a detector wired to the scoreboard")
+  (24, 656, 322, 14, "but not the ledger makes a warning")
+  (24, 680, 231, 14, "that can never be cleared")
+  (24, 730, 289, 13, "silent 0 / 0 / 0")
+  (24, 754, 297, 12, "discharged 80 to 81, genuine unchanged 580")
+  (24, 780, 297, 12, "tripwire: per-source census, strict mode tested")
+  (24, 806, 231, 12, "session 813")
+-->
+  <defs>
+    <marker id="m813ok" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5fd2c4"/>
+    </marker>
+    <marker id="m813bad" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8735c"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="46" font-family="Georgia,serif" font-style="italic"
+        font-size="22" fill="#e8edf7">Session 813</text>
+  <text x="24" y="82" font-family="Georgia,serif" font-size="15"
+        fill="#b9c9e6">The clerk was never given the second form</text>
+  <text x="24" y="112" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#93a2bd">silent = 1 for fifteen sessions</text>
+
+  <rect x="28" y="148" width="396" height="56" rx="6" fill="none"
+        stroke="#5c8fc9" stroke-width="1.5"/>
+  <text x="40" y="168" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c8d4ea">detect-axiom-discharge</text>
+  <text x="40" y="190" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#8a97b4">syntactic · 71 findings</text>
+
+  <rect x="28" y="230" width="396" height="56" rx="6" fill="none"
+        stroke="#e8b45c" stroke-width="1.5"/>
+  <text x="40" y="250" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e8b45c">detect-conclusion-defeq</text>
+  <text x="40" y="272" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#8a97b4">semantic · 10 high · s797</text>
+
+  <path d="M120 210 L120 356" stroke="#5fd2c4" stroke-width="1.6"
+        marker-end="url(#m813ok)"/>
+  <path d="M180 292 C180 320, 200 336, 220 356" stroke="#e8b45c" stroke-width="1.6"
+        fill="none" marker-end="url(#m813ok)"/>
+  <path d="M330 210 C330 300, 330 380, 330 438" stroke="#5fd2c4" stroke-width="1.6"
+        fill="none" marker-end="url(#m813ok)"/>
+  <path d="M380 292 L380 400" stroke="#e8735c" stroke-width="1.6"
+        stroke-dasharray="6 6" fill="none"/>
+  <g stroke="#e8735c" stroke-width="2.2" stroke-linecap="round">
+    <path d="M370 406 L390 426 M390 406 L370 426"/>
+  </g>
+
+  <rect x="28" y="360" width="396" height="56" rx="6" fill="none"
+        stroke="#5fd2c4" stroke-width="1.5"/>
+  <text x="40" y="380" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c8d4ea">classify-proof-kind</text>
+  <text x="40" y="402" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7fe0b4">union = 81  ✓</text>
+
+  <rect x="28" y="442" width="396" height="56" rx="6" fill="none"
+        stroke="#e8735c" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="40" y="462" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c8d4ea">register-axiom-discharged</text>
+  <text x="40" y="484" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#e8735c">read 71 only  ✗</text>
+
+  <circle cx="60" cy="524" r="5" fill="#e8735c"/>
+  <text x="24" y="546" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e8735c">jost_cpt_theorem</text>
+  <text x="24" y="570" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#e8735c">flagged, never filed</text>
+
+  <text x="24" y="632" font-family="Georgia,serif" font-size="14"
+        fill="#b9c9e6">a detector wired to the scoreboard</text>
+  <text x="24" y="656" font-family="Georgia,serif" font-size="14"
+        fill="#b9c9e6">but not the ledger makes a warning</text>
+  <text x="24" y="680" font-family="Georgia,serif" font-size="14"
+        fill="#b9c9e6">that can never be cleared</text>
+
+  <line x1="24" y1="706" x2="416" y2="706" stroke="#2b3448" stroke-width="1"/>
+  <text x="24" y="730" font-family="Georgia,serif" font-size="13"
+        fill="#dfe9fa">silent 0 / 0 / 0</text>
+  <text x="24" y="754" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7f8ca6">discharged 80 → 81, genuine unchanged 580</text>
+  <text x="24" y="780" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7f8ca6">tripwire: per-source census, --strict tested</text>
+  <text x="24" y="806" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="12" fill="#63708c">session 813</text>
+</svg>
