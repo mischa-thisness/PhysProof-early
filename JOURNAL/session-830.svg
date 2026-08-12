@@ -1,0 +1,132 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 830: the CPT mirror commuting with the spectral calculus, and the one identifier that separated a warrant-empty proof from a pure one">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 32, 341, 16, "Session 830 - one identifier apart")
+  (40, 48, 425, 10, "the CPT proofs never touched the measurable calculus")
+  (757, 21, 44, 10, "PROVED")
+  (40, 78, 172, 10, "THE MIRROR AND THE DIAL")
+  (95, 106, 20, 10, "psi")
+  (95, 200, 33, 10, "Theta psi")
+  (196, 100, 60, 9, "int f dE")
+  (196, 206, 60, 9, "int f dE")
+  (330, 106, 24, 10, "same")
+  (330, 200, 26, 10, "same")
+  (150, 154, 128, 9, "Theta - antiunitary mirror")
+  (498, 78, 214, 10, "THE ONE IDENTIFIER THAT DIFFERS")
+  (512, 108, 300, 9, "integralBounded_tendsto_stepApprox_meas")
+  (512, 126, 210, 9, "carries a REFUTED axiom")
+  (512, 162, 306, 9, "integralBoundedContinuous_tendsto_stepApprox")
+  (512, 180, 194, 9, "propext, Choice, Quot.sound")
+  (498, 208, 342, 9, "everything else in all five proofs: character for character")
+  (40, 224, 341, 11, "No real readout of the energy can tell the")
+  (606, 145, 84, 8, "swap, and only this")
+  (40, 251, 470, 11, "5 twins proved, 5 assert_pure_kernel, 5 first try")
+  (40, 269, 512, 10, "honest scope: Thm 4-4 wants an INDICATOR, and an indicator")
+  (40, 295, 355, 9, "session 830 - prop-2026-08-12-015, order forced by the build")
+  (660, 295, 212, 9, "AntiunitaryFunctionalCalculus.lean")
+-->
+  <defs>
+    <marker id="s830a" markerWidth="8" markerHeight="8" refX="7" refY="3.4"
+            orient="auto"><path d="M0,0 L8,3.4 L0,6.8 z" fill="#7d8aa8"/></marker>
+    <marker id="s830g" markerWidth="8" markerHeight="8" refX="7" refY="3.4"
+            orient="auto"><path d="M0,0 L8,3.4 L0,6.8 z" fill="#3fbf72"/></marker>
+  </defs>
+
+  <rect width="900" height="300" fill="#0e1117"/>
+
+  <!-- title band -->
+  <text x="40" y="32" font-family="Georgia,serif" font-style="italic" font-size="16"
+        fill="#dfe6f3">Session 830 — one identifier apart</text>
+  <text x="40" y="48" font-family="system-ui,sans-serif" font-size="10" fill="#8b97ad"
+        >the CPT proofs never touched the measurable calculus; the grade was a name</text>
+  <rect x="748" y="9" width="112" height="18" rx="9" fill="#123222" stroke="#3fbf72"/>
+  <text x="757" y="21" font-family="system-ui,sans-serif" font-size="10" fill="#68e39a"
+        letter-spacing="1.4">PROVED · PURE</text>
+
+  <!-- ===== LEFT: the commuting square (mirror vs dial) ===== -->
+  <text x="40" y="78" font-family="system-ui,sans-serif" font-size="10" fill="#6f7b91"
+        letter-spacing="1.1">THE MIRROR AND THE DIAL</text>
+
+  <!-- top row: psi -> integral -> reading -->
+  <circle cx="86" cy="102" r="9" fill="#1b2130" stroke="#8fb4ff"/>
+  <text x="95" y="106" font-family="system-ui,sans-serif" font-size="10" fill="#8fb4ff">ψ</text>
+  <line x1="112" y1="102" x2="190" y2="102" stroke="#7d8aa8" stroke-width="1.2"
+        marker-end="url(#s830a)"/>
+  <rect x="192" y="88" width="120" height="28" rx="4" fill="#161d2b" stroke="#59d3a6"/>
+  <text x="196" y="100" font-family="system-ui,sans-serif" font-size="9" fill="#59d3a6"
+        >∫ f dE</text>
+  <text x="196" y="112" font-family="system-ui,sans-serif" font-size="8" fill="#6f7b91"
+        >real f, continuous</text>
+  <line x1="316" y1="102" x2="322" y2="102" stroke="#7d8aa8" stroke-width="1.2"
+        marker-end="url(#s830a)"/>
+  <text x="330" y="106" font-family="system-ui,sans-serif" font-size="10" fill="#dfe6f3">same</text>
+
+  <!-- bottom row: Theta psi -> integral -> reading -->
+  <circle cx="86" cy="196" r="9" fill="#1b2130" stroke="#c3a6ee"/>
+  <text x="95" y="200" font-family="system-ui,sans-serif" font-size="10" fill="#c3a6ee">Θψ</text>
+  <line x1="118" y1="196" x2="190" y2="196" stroke="#7d8aa8" stroke-width="1.2"
+        marker-end="url(#s830a)"/>
+  <rect x="192" y="182" width="120" height="28" rx="4" fill="#161d2b" stroke="#59d3a6"/>
+  <text x="196" y="194" font-family="system-ui,sans-serif" font-size="9" fill="#59d3a6"
+        >∫ f dE</text>
+  <text x="196" y="206" font-family="system-ui,sans-serif" font-size="8" fill="#6f7b91"
+        >the very same dial</text>
+  <line x1="316" y1="196" x2="322" y2="196" stroke="#7d8aa8" stroke-width="1.2"
+        marker-end="url(#s830a)"/>
+  <text x="330" y="200" font-family="system-ui,sans-serif" font-size="10" fill="#dfe6f3">same</text>
+
+  <!-- the mirror: vertical Theta arrows, both directions -->
+  <line x1="86" y1="114" x2="86" y2="184" stroke="#c3a6ee" stroke-width="1.6"
+        stroke-dasharray="4 3"/>
+  <line x1="380" y1="112" x2="380" y2="188" stroke="#c3a6ee" stroke-width="1.6"
+        stroke-dasharray="4 3"/>
+  <text x="150" y="154" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#c3a6ee">Θ — antiunitary mirror, fixes every E(S)</text>
+  <!-- the square closes -->
+  <circle cx="380" cy="150" r="7" fill="none" stroke="#3fbf72" stroke-width="1.4"/>
+  <path d="M377,150 l2.4,2.6 l4.6,-5.4" fill="none" stroke="#3fbf72" stroke-width="1.6"/>
+
+  <!-- ===== RIGHT: the one identifier ===== -->
+  <line x1="470" y1="70" x2="470" y2="224" stroke="#232a36" stroke-width="1"/>
+  <text x="498" y="78" font-family="system-ui,sans-serif" font-size="10" fill="#6f7b91"
+        letter-spacing="1.1">THE ONE IDENTIFIER THAT DIFFERS</text>
+
+  <rect x="498" y="94" width="4" height="40" rx="2" fill="#e0574f"/>
+  <text x="512" y="108" font-family="monospace" font-size="9" fill="#e07c7c"
+        >integralBounded_tendsto_stepApprox_meas</text>
+  <text x="512" y="126" font-family="system-ui,sans-serif" font-size="9" fill="#e0574f"
+        >↳ carries a REFUTED axiom — establishes nothing</text>
+
+  <line x1="512" y1="142" x2="600" y2="142" stroke="#3fbf72" stroke-width="1.4"
+        marker-end="url(#s830g)"/>
+  <text x="606" y="145" font-family="system-ui,sans-serif" font-size="8" fill="#3fbf72"
+        >swap, and only this</text>
+
+  <rect x="498" y="148" width="4" height="40" rx="2" fill="#3fbf72"/>
+  <text x="512" y="162" font-family="monospace" font-size="9" fill="#68e39a"
+        >integralBoundedContinuous_tendsto_stepApprox</text>
+  <text x="512" y="180" font-family="system-ui,sans-serif" font-size="9" fill="#68e39a"
+        >↳ [propext, Classical.choice, Quot.sound]</text>
+
+  <text x="498" y="208" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#f0c674">everything else in all five proofs: character for character the same</text>
+
+  <!-- principle caption (inside art band) -->
+  <text x="40" y="224" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#a8b4c8">No real readout of the energy can tell the mirror acted.</text>
+
+  <!-- metrics footer -->
+  <line x1="40" y1="234" x2="860" y2="234" stroke="#232a36" stroke-width="1"/>
+  <text x="40" y="251" font-family="system-ui,sans-serif" font-size="11" fill="#c9d4e6"
+        >5 twins proved · 5 assert_pure_kernel · 5 first try · the module was 5/8 warrant-empty</text>
+  <text x="40" y="269" font-family="system-ui,sans-serif" font-size="10" fill="#7d8aa8"
+        >honest scope: Streater–Wightman Thm 4-4 wants an INDICATOR, and an indicator is not continuous</text>
+
+  <!-- attribution -->
+  <text x="40" y="295" font-family="system-ui,sans-serif" font-style="italic" font-size="9"
+        fill="#5c6678">session 830 · prop-2026-08-12-015, deletion order forced by the build</text>
+  <text x="660" y="295" font-family="system-ui,sans-serif" font-size="9" fill="#8fb4ff"
+        text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean"
+        data-lean-line="243">AntiunitaryFunctionalCalculus.lean ↗</text>
+</svg>
