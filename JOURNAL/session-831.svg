@@ -1,0 +1,111 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 831: the refuted axiom's carrier set falling from 84 to 70 across the run, and the one narrow gap that remains">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 32, 322, 16, "Session 831 - the wing is clean")
+  (40, 48, 429, 10, "84 to 70 carriers across the run, and the corner is named")
+  (742, 21, 64, 10, "RETIRED")
+  (40, 78, 216, 10, "CARRIER SET, THIS RUN")
+  (56, 200, 24, 9, "s828")
+  (146, 200, 24, 9, "s829")
+  (236, 200, 24, 9, "s830")
+  (326, 200, 24, 9, "s831")
+  (52, 96, 16, 10, "84")
+  (142, 110, 16, 10, "77")
+  (232, 118, 16, 10, "75")
+  (322, 146, 16, 10, "70")
+  (60, 216, 232, 9, "each step is a two-sided gate edit")
+  (470, 78, 214, 10, "WHAT THE LAST DELETION LEFT")
+  (486, 106, 268, 9, "continuous f - warranted, assert_pure_kernel")
+  (486, 152, 236, 9, "INDICATOR f - not covered, named gap")
+  (486, 190, 316, 9, "Streater-Wightman Thm 4-4 wants the indicator")
+  (40, 251, 486, 11, "a smaller theorem honestly held is not the same theorem re-proved")
+  (40, 269, 494, 10, "5 declarations out, 9 prose sites repaired - two of them public")
+  (40, 295, 372, 9, "session 831 - prop-2026-08-12-015 complete, run closed")
+  (660, 295, 212, 9, "AntiunitaryFunctionalCalculus.lean")
+-->
+  <defs>
+    <linearGradient id="s831f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0574f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e0574f" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="#0e1117"/>
+
+  <!-- title band -->
+  <text x="40" y="32" font-family="Georgia,serif" font-style="italic" font-size="16"
+        fill="#dfe6f3">Session 831 — the wing is clean, the corner is named</text>
+  <text x="40" y="48" font-family="system-ui,sans-serif" font-size="10" fill="#8b97ad"
+        >84 → 70 carriers across the run, and what remains is one word wide</text>
+  <rect x="733" y="9" width="127" height="18" rx="9" fill="#123222" stroke="#3fbf72"/>
+  <text x="742" y="21" font-family="system-ui,sans-serif" font-size="10" fill="#68e39a"
+        letter-spacing="1.2">RETIRED · GATE GREEN</text>
+
+  <!-- ===== LEFT: the descending carrier staircase ===== -->
+  <text x="40" y="78" font-family="system-ui,sans-serif" font-size="10" fill="#6f7b91"
+        letter-spacing="1.1">CARRIER SET, THIS RUN</text>
+
+  <!-- baseline -->
+  <line x1="46" y1="190" x2="410" y2="190" stroke="#55617a" stroke-width="1.2"/>
+
+  <!-- bars: 84, 77, 75, 70 — height scaled so the DROP is legible, floor at 60 -->
+  <rect x="46" y="102" width="56" height="88" rx="2" fill="url(#s831f)" stroke="#e0574f"/>
+  <rect x="136" y="116" width="56" height="74" rx="2" fill="url(#s831f)" stroke="#e0574f"/>
+  <rect x="226" y="124" width="56" height="66" rx="2" fill="url(#s831f)" stroke="#e0574f"/>
+  <rect x="316" y="152" width="56" height="38" rx="2" fill="#14301f" stroke="#3fbf72"/>
+
+  <text x="52" y="96" font-family="system-ui,sans-serif" font-size="10" fill="#e0574f">84</text>
+  <text x="142" y="110" font-family="system-ui,sans-serif" font-size="10" fill="#e0574f">77</text>
+  <text x="232" y="118" font-family="system-ui,sans-serif" font-size="10" fill="#e0574f">75</text>
+  <text x="322" y="146" font-family="system-ui,sans-serif" font-size="10" fill="#68e39a">70</text>
+
+  <text x="56" y="200" font-family="system-ui,sans-serif" font-size="9" fill="#7d8aa8">s828</text>
+  <text x="146" y="200" font-family="system-ui,sans-serif" font-size="9" fill="#7d8aa8">s829</text>
+  <text x="236" y="200" font-family="system-ui,sans-serif" font-size="9" fill="#7d8aa8">s830</text>
+  <text x="326" y="200" font-family="system-ui,sans-serif" font-size="9" fill="#7d8aa8">s831</text>
+
+  <text x="60" y="216" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#6f7b91">each step is a two-sided gate edit — it fails on a stale name too</text>
+
+  <!-- ===== RIGHT: what the deletion left ===== -->
+  <line x1="440" y1="70" x2="440" y2="224" stroke="#232a36" stroke-width="1"/>
+  <text x="470" y="78" font-family="system-ui,sans-serif" font-size="10" fill="#6f7b91"
+        letter-spacing="1.1">WHAT THE LAST DELETION LEFT</text>
+
+  <!-- covered: a smooth symbol -->
+  <path d="M470,132 C500,112 528,150 556,126 C580,106 604,140 630,124"
+        fill="none" stroke="#59d3a6" stroke-width="2"/>
+  <text x="486" y="106" font-family="system-ui,sans-serif" font-size="9" fill="#68e39a"
+        >continuous f — warranted, assert_pure_kernel</text>
+
+  <!-- NOT covered: a window indicator, drawn with its jump -->
+  <path d="M470,178 L520,178" fill="none" stroke="#e0574f" stroke-width="2"/>
+  <path d="M520,164 L580,164" fill="none" stroke="#e0574f" stroke-width="2"/>
+  <path d="M580,178 L630,178" fill="none" stroke="#e0574f" stroke-width="2"/>
+  <line x1="520" y1="164" x2="520" y2="178" stroke="#e0574f" stroke-width="1"
+        stroke-dasharray="2 2"/>
+  <line x1="580" y1="164" x2="580" y2="178" stroke="#e0574f" stroke-width="1"
+        stroke-dasharray="2 2"/>
+  <circle cx="520" cy="164" r="2.4" fill="#e0574f"/>
+  <circle cx="580" cy="178" r="2.4" fill="none" stroke="#e0574f" stroke-width="1.2"/>
+  <text x="486" y="152" font-family="system-ui,sans-serif" font-size="9" fill="#e0574f"
+        >INDICATOR f — not covered, and now a NAMED gap</text>
+
+  <text x="486" y="190" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#f0c674">Streater–Wightman Thm 4-4 wants exactly the indicator</text>
+
+  <!-- metrics footer -->
+  <line x1="40" y1="234" x2="860" y2="234" stroke="#232a36" stroke-width="1"/>
+  <text x="40" y="251" font-family="system-ui,sans-serif" font-size="11" fill="#c9d4e6"
+        >a smaller theorem honestly held is not the same theorem re-proved — and the tooling cannot tell them apart</text>
+  <text x="40" y="269" font-family="system-ui,sans-serif" font-size="10" fill="#7d8aa8"
+        >5 declarations out, 9 prose sites repaired — two of them shipped to the live dashboard</text>
+
+  <!-- attribution -->
+  <text x="40" y="295" font-family="system-ui,sans-serif" font-style="italic" font-size="9"
+        fill="#5c6678">session 831 · prop-2026-08-12-015 complete · run closed</text>
+  <text x="660" y="295" font-family="system-ui,sans-serif" font-size="9" fill="#8fb4ff"
+        text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean"
+        data-lean-line="181">AntiunitaryFunctionalCalculus.lean ↗</text>
+</svg>
