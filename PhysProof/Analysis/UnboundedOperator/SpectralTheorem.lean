@@ -176,6 +176,7 @@ import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Util.AssertPureKernel
 
 noncomputable section
 
@@ -977,6 +978,47 @@ theorem constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
   exact pushforward_secondMoment_set_eq_univ (spectralPVM (boundedTransform T₀ hsa₀))
 
 assert_no_sorry constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
+
+/-- **The domain characterisation is refuted for EVERY choice of spectral PVM
+    (session 808) — which is what pins the fault on it.**
+
+    s807 derived `False` and `#print axioms` named three axioms; s808's
+    Nelson-free `diagOpMax_isSelfAdjoint` dropped that to two,
+    `constructSpectralPVM_domain_scalarMeasure_axiom` and
+    `spectralPVM_exists_axiom`. A two-axiom joint inconsistency still does not,
+    on its own, say which axiom to retire.
+
+    This theorem says it. The PVM assignment is now *universally quantified*:
+    nothing here is `spectralPVM`, nothing is `constructSpectralPVM`, and the
+    proof works for an arbitrary `E`, because the collapse
+    (`pushforward_secondMoment_set_eq_univ`) holds for every projection-valued
+    measure whatsoever. Instantiating `E := fun T hsa => spectralPVM
+    (boundedTransform T hsa)` recovers the theorem above.
+
+    So the domain characterisation is false *whatever* the spectral PVM turns
+    out to be. `spectralPVM_exists_axiom` appears in the s808 closure only
+    because it supplies the subject term the domain axiom talks about — it is a
+    bystander, not a co-defendant, and (being independent of ZFC by s805) it
+    could not have been refuted here in any case.
+
+    Pure kernel: `propext`, `Classical.choice`, `Quot.sound`. -/
+theorem domain_secondMoment_characterisation_yields_false
+    (E : ∀ (T : UnboundedOperator H), T.IsSelfAdjoint → ProjectionValuedMeasure H)
+    (h : ∀ (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint),
+      (T.domain : Set H) =
+      {x : H | BddAbove (Set.range (fun n : ℕ =>
+        Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
+          (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
+            x (((pushforwardPVM (E T hsa)).proj
+              (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm x)))))})
+    (T₀ : UnboundedOperator H) (hsa₀ : T₀.IsSelfAdjoint)
+    (hproper : (T₀.domain : Set H) ≠ Set.univ) : False := by
+  refine hproper ?_
+  rw [h T₀ hsa₀]
+  exact pushforward_secondMoment_set_eq_univ (E T₀ hsa₀)
+
+assert_no_sorry domain_secondMoment_characterisation_yields_false
+assert_pure_kernel domain_secondMoment_characterisation_yields_false
 
 /-- **Public consequence: the spectral axiom set is inconsistent as soon as one
     self-adjoint operator fails to act on everything (session 807).**

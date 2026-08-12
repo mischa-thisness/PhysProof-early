@@ -44,12 +44,14 @@ ordering or growth information is claimed). This is acceptable and
 intentional: only the *set* `range zetaOrdinateEnum ⊇ {ordinates}` matters
 for the point-spectrum inclusion.
 
-## Axiom dependencies (inherited, all registered Mathlib-debt)
+## Axiom dependencies
 
-* `diagOpMax_isSelfAdjoint` inherits
+* None. Until s808 `diagOpMax_isSelfAdjoint` inherited
   `nelson_analytic_vector_ess_self_adjoint_axiom` (AnalyticVector.lean) via
-  the closure route `D_max = D̄` — see the s596 honesty notes in
-  `DiagonalOperatorSpectrum.lean`.
+  the closure route `D_max = D̄`. It no longer does: the maximal
+  multiplication operator is self-adjoint by the direct Riesz computation
+  (`diagOpMax_isSelfAdjoint_direct`, DiagonalOperatorMaximal.lean), so this
+  module's self-adjointness results are pure kernel.
 * No new axioms are introduced by this module; the countability chain is
   pure Mathlib.
 
@@ -206,9 +208,9 @@ noncomputable def zetaDiagonalOperator : UnboundedOperator DiagH :=
   diagOpMax zetaOrdinateEnum
 
 /-- **The zeta-ordinate diagonal operator is self-adjoint** — immediate
-from `diagOpMax_isSelfAdjoint` (inherits the registered Nelson
-analytic-vector Mathlib-debt axiom via the closure route, see module
-docstring). -/
+from `diagOpMax_isSelfAdjoint`, which is pure kernel since s808 (the Nelson
+analytic-vector dependency it used to inherit through the closure route is
+gone; see the module docstring). -/
 theorem zetaDiagonalOperator_isSelfAdjoint :
     zetaDiagonalOperator.IsSelfAdjoint :=
   diagOpMax_isSelfAdjoint zetaOrdinateEnum

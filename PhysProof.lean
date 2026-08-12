@@ -684,6 +684,35 @@ assert_axiom_carriers_confined_matching
   PhysProof.bisectNth_converges_to_ith
   PhysProof.bisectNth_converges_to_ith_axiom
 
+-- ============================================================
+-- Carrier confinement: the Nelson analytic-vector axiom (session 808)
+-- ============================================================
+-- Nelson's reach used to be broad: `diagOpMax_isSelfAdjoint` was proved through
+-- the closure identity `D_max = D̄` and `diagOp_isEssSelfAdjoint`, so every
+-- consumer of self-adjointness for the maximal diagonal operator inherited the
+-- axiom — the zeta-ordinate operator, the diagonal Berry-Keating witness and
+-- its existence theorem, the `RepresentsC` endgame, and the s807 spectral
+-- inconsistency among them.
+--
+-- s808 proved `diagOpMax_isSelfAdjoint` directly instead
+-- (`diagOpMax_isSelfAdjoint_direct`: symmetry plus `D(D_max*) ⊆ D(D_max)`, the
+-- latter read off one coordinate at a time against the basis vectors), and the
+-- reach collapsed to the three declarations below — measured over 774,550
+-- declarations, not counted by eye. Both survivors are essential-self-adjointness
+-- statements about the finite-support CORE, which is where an analytic-vector
+-- theorem genuinely belongs; nothing else in the project carries it.
+--
+-- This gate is two-sided: it fails if a fourth carrier appears, and it fails if
+-- the pattern stops matching any axiom (so retiring Nelson breaks the build here
+-- rather than leaving a vacuous line). The point is that the collapse cannot
+-- silently reverse — a future proof that routes self-adjointness back through
+-- essential self-adjointness will be caught here, not in a docstring.
+assert_axiom_carriers_confined_matching
+  "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom" to
+  PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom
+  PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint
+  PhysProof.UnboundedOperator.numberOperator_isEssSelfAdjoint
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields

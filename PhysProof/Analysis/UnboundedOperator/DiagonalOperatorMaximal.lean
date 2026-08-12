@@ -279,6 +279,79 @@ lemma natMul_domWitness_not_memℓp :
   have := tendsto_nhds_unique hz hone
   norm_num at this
 
+/-! ### Self-adjointness, without Nelson (s808)
+
+`diagOpMax_isSelfAdjoint` was originally proved (s593/s596) by identifying
+`D_max` with the abstract closure `D̄` of the finite-support core and quoting
+`diagOp_closure_isSelfAdjoint`, which routes through
+`nelson_analytic_vector_ess_self_adjoint_axiom`. That dependency is avoidable:
+the maximal multiplication operator is self-adjoint by the direct Riesz
+computation below, which is why the s807 three-axiom inconsistency drops to
+two once these lemmas are in place.
+
+The whole content is `D(D_max*) ⊆ D(D_max)`, and it is visible one coordinate
+at a time: an adjoint witness `z` for `y` must satisfy `zₖ = λₖ yₖ` — test the
+Riesz identity against the basis vector `eₖ`, which is finitely supported and
+so certainly in the domain — and `z ∈ ℓ²` is exactly the statement that
+`(λₖ yₖ)ₖ ∈ ℓ²`, i.e. `y ∈ D_max`. The maximal domain is maximal precisely
+because nothing outside it admits a witness. -/
+
+/-- **`D_max eₖ = λₖ eₖ`.** Stated on a given domain element (rather than by
+building `⟨lp.single 2 k 1, _⟩` inside the statement) so that elaboration never
+has to unify `maxDomain lam` with `(diagOpMax lam).domain` under a coercion —
+that unification is what times out. -/
+lemma diagOpMax_apply_of_eq_single (lam : ℕ → ℝ) (k : ℕ) (x : (diagOpMax lam).domain)
+    (hx : (x : DiagH) = lp.single 2 k (1 : ℂ)) :
+    ((diagOpMax lam).toFun x : DiagH) = lp.single 2 k ((lam k : ℂ)) := by
+  apply lp.ext
+  funext j
+  rw [diagOpMax_toFun_apply, hx]
+  by_cases h : j = k
+  · subst h; simp
+  · simp [Pi.single_eq_of_ne h]
+
+/-- **`D(D_max*) ⊆ D(D_max)` — the maximal domain really is maximal.**
+
+If `y` admits a Riesz witness `z` (`⟪y, D_max x⟫ = ⟪z, x⟫` for all `x ∈ D_max`),
+test at `x = eₖ`: the left side is `conj(yₖ) · λₖ` and the right is `conj(zₖ)`,
+so `zₖ = λₖ yₖ` at every coordinate. Then `(λₖ yₖ)ₖ` *is* the `ℓ²` element `z`,
+which is what membership in `maxDomain` asserts. -/
+lemma diagOpMax_adjointDomain_le (lam : ℕ → ℝ) :
+    ((diagOpMax lam).adjointDomain : Set DiagH) ⊆ ((diagOpMax lam).domain : Set DiagH) := by
+  intro y hy
+  rw [SetLike.mem_coe] at hy ⊢
+  obtain ⟨z, hz⟩ := hy
+  have hpt : ∀ k, (lam k : ℂ) * y k = z k := by
+    intro k
+    have hmem : (lp.single 2 k (1 : ℂ)) ∈ maxDomain lam :=
+      finiteSupp_le_maxDomain lam (single_mem_finiteSupp k 1)
+    have h := hz ⟨lp.single 2 k (1 : ℂ), hmem⟩
+    rw [diagOpMax_apply_of_eq_single lam k ⟨lp.single 2 k (1 : ℂ), hmem⟩ rfl] at h
+    rw [lp.inner_single_right, lp.inner_single_right] at h
+    simp only [RCLike.inner_apply', mul_one] at h
+    have h3 := congrArg (starRingEnd ℂ) h
+    simpa [map_mul, Complex.conj_ofReal, mul_comm] using h3
+  show y ∈ maxDomain lam
+  rw [mem_maxDomain]
+  have hfun : (fun k => (lam k : ℂ) * y k) = ⇑z := funext hpt
+  rw [hfun]
+  exact lp.memℓp z
+
+/-- **The maximal multiplication operator is self-adjoint — Nelson-free (s808).**
+
+Symmetry (`diagOpMax_isSymmetric`) plus the hard inclusion
+(`diagOpMax_adjointDomain_le`), through the general criterion
+`isSelfAdjoint_of_isSymmetric_of_adjointDomain_le` (Adjoint.lean).
+
+Pure kernel: `propext`, `Classical.choice`, `Quot.sound`. This is the
+declaration `diagOpMax_isSelfAdjoint` (DiagonalOperatorSpectrum.lean) now
+delegates to, so every consumer of self-adjointness for `D_max` — including
+the s807 refutation chain — drops the Nelson dependency without changing a
+single call site. -/
+theorem diagOpMax_isSelfAdjoint_direct (lam : ℕ → ℝ) : (diagOpMax lam).IsSelfAdjoint :=
+  isSelfAdjoint_of_isSymmetric_of_adjointDomain_le
+    (diagOpMax_isSymmetric lam) (diagOpMax_adjointDomain_le lam)
+
 /-- **The maximal multiplication operator by `lam k = k` has a PROPER domain.**
 
     Together with `diagOpMax_isSelfAdjoint` this exhibits a concrete
@@ -322,5 +395,8 @@ assert_no_sorry UnboundedOperator.domWitness_memℓp
 assert_no_sorry UnboundedOperator.natMul_domWitness_not_memℓp
 assert_no_sorry UnboundedOperator.maxDomain_natCast_ne_top
 assert_no_sorry UnboundedOperator.diagOpMax_natCast_domain_ne_top
+assert_no_sorry UnboundedOperator.diagOpMax_apply_of_eq_single
+assert_no_sorry UnboundedOperator.diagOpMax_adjointDomain_le
+assert_no_sorry UnboundedOperator.diagOpMax_isSelfAdjoint_direct
 end PhysProof
 -- ============================================================

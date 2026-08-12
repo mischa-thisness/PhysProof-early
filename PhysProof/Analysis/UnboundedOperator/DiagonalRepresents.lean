@@ -47,8 +47,9 @@ PVM-integration Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,
 `integralBounded_indicatorBdd_tendsto_axiom`) remain in the closure — they
 ride the *statement* of `Represents` itself (the definition of
 `integralBounded` on measurable truncations, and of `integralUnbounded`'s
-dense domain), not the retired axiom — and the Nelson analytic-vector axiom
-remains through `diagOpMax_isSelfAdjoint`. The s725 carry's "drops
+dense domain), not the retired axiom. The Nelson analytic-vector axiom used
+to remain through `diagOpMax_isSelfAdjoint`; since s808 that route is pure
+kernel and Nelson is out of this closure too. The s725 carry's "drops
 `spectral_theorem_axiom` + 2 PVM axioms" over-counted; the honest count is
 exactly one axiom retired from that closure, and it is the heavyweight.
 

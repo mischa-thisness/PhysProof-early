@@ -1,5 +1,20 @@
 # s807 — a three-axiom inconsistency on the spectral road, kernel-checked
 
+> **SUPERSEDED IN PART (s808) — see `META/spectral-attribution-s808.md`.**
+> The closure recorded below is three axioms. It is now **two**: Nelson left
+> when `diagOpMax_isSelfAdjoint` was re-proved by direct Riesz computation
+> instead of through the closure route. And the open question this note ends
+> on — *which* axiom is at fault — is **answered**: the domain characterisation
+> is refuted for every choice of spectral PVM by
+> `domain_secondMoment_characterisation_yields_false`, which is pure kernel, so
+> `spectralPVM_exists_axiom` is a bystander and the fault is
+> `constructSpectralPVM_domain_scalarMeasure_axiom`.
+>
+> Everything below is left as written, including the three-axiom closure and
+> the "which strut is bent is not settled" framing. It was accurate when
+> measured, and the record of what a two-step narrowing looked like is worth
+> more than a silently-corrected file.
+
 Derived 2026-08-11. Kept in META/ rather than landed, following the s801
 precedent: refutations ship in hypothesis form, and the live instantiation is
 demonstrated in a probe so the tree never carries a bare `theorem : False`.

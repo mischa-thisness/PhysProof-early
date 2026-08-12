@@ -76,6 +76,7 @@ import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
 import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Util.AssertPureKernel
 
 open PhysProof ProjectionValuedMeasure
 
@@ -235,7 +236,8 @@ assert_not_axiom_matching clampedIntegralUnbounded_apply_eq_of_tendsto uses
 
 -- ============================================================
 -- Stage 3 of ST-A7 path-b (s732, META/st-a7-path-b-program-2026-07-23.md):
--- the Nelson-only Berry-Keating endgame. `RepresentsC` (the clamp-calculus
+-- the Berry-Keating endgame — Nelson-only at s732, PURE KERNEL since s808
+-- (see the positive-control note below). `RepresentsC` (the clamp-calculus
 -- sibling of `SpectralMeasure.Represents`), the diagonal domain-equality /
 -- value-agreement legs, the first `RepresentsC` instance, and the BK
 -- witness restatement — every link dual-pinned against BOTH PVM
@@ -283,14 +285,24 @@ assert_not_axiom RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
 assert_not_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
--- POSITIVE CONTROL (Nelson PRESENCE): the endgame closure is the kernel set
--- + the Nelson analytic-vector axiom ONLY — this line documents the "+
--- Nelson" half precisely and guards the pattern against a rename of the
--- Nelson axiom (per the rot-guard policy above). If Nelson is ever retired
--- from `diagOpMax_isSelfAdjoint`, this line fails and the endgame claim
--- upgrades to "kernel set only" — update the docstrings when it fires.
-assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
+-- THE ABOVE FIRED, AS DESIGNED (s808). The line here used to be a POSITIVE
+-- CONTROL asserting Nelson PRESENCE, with the standing note: "If Nelson is
+-- ever retired from `diagOpMax_isSelfAdjoint`, this line fails and the endgame
+-- claim upgrades to 'kernel set only' — update the docstrings when it fires."
+--
+-- It fired. s808 proved `diagOpMax_isSelfAdjoint` by the direct Riesz route
+-- (`diagOpMax_isSelfAdjoint_direct`, DiagonalOperatorMaximal.lean): symmetry
+-- plus `D(D_max*) ⊆ D(D_max)`, the latter read off one coordinate at a time
+-- against the basis vectors. No analytic vectors, no essential
+-- self-adjointness, no Nelson. So the Berry-Keating endgame closure is now the
+-- kernel set ONLY, and the assertion is inverted to match the fact: Nelson is
+-- ABSENT, and `assert_pure_kernel` states the stronger claim directly.
+--
+-- Keeping the inverted pin (rather than deleting the line) is the point: it
+-- fails again if anything re-introduces an axiom on this chain.
+assert_not_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
   "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
+assert_pure_kernel RiemannHypothesis.diagonalBKSpectralMeasure_representsC
 
 -- POSITIVE CONTROL (contrast): the measurable twin on the SAME operator and
 -- SAME constructed measure statement-carries both PVM axioms — the pair of

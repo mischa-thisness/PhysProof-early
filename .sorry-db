@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T21:37:06.806232",
+  "generated": "2026-08-11T22:42:17.342698",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -5294,7 +5294,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:56:12.899891",
       "last_attempt_notes": "",
-      "line": 512,
+      "line": 548,
       "missing_typeclasses": [],
       "name": "theorem hellinger_toeplitz",
       "reference": "[Reed & Simon Vol I, Theorem III.12](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -5330,7 +5330,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:56:12.899896",
       "last_attempt_notes": "",
-      "line": 546,
+      "line": 582,
       "missing_typeclasses": [],
       "name": "theorem le_adjoint_adjoint",
       "reference": "[Reed & Simon Vol I, Theorem VIII.1](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -8124,7 +8124,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 820,
+      "line": 821,
       "name": "theorem constructSpectralPVM_domain_scalarMeasure",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_scalarMeasure",
@@ -8202,7 +8202,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1063,
+      "line": 1105,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8258,7 +8258,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] rfl",
-      "line": 1272,
+      "line": 1314,
       "missing_typeclasses": [],
       "name": "theorem ib_indep",
       "reference": "",
@@ -8347,7 +8347,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1480,
+      "line": 1522,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8363,7 +8363,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1613,
+      "line": 1655,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -8433,7 +8433,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.136340",
       "last_attempt_notes": "",
-      "line": 1793,
+      "line": 1835,
       "missing_typeclasses": [],
       "name": "theorem resolvent_integralBounded_agree",
       "reference": "",
@@ -8449,7 +8449,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1971,
+      "line": 2013,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -8526,7 +8526,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2542,
+      "line": 2584,
       "name": "theorem integralBounded_inner_diag_eq_integral",
       "kind": "theorem",
       "decl_name": "integralBounded_inner_diag_eq_integral",
@@ -8565,7 +8565,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2609,
+      "line": 2651,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -8677,7 +8677,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] structure extensionality",
-      "line": 2813,
+      "line": 2855,
       "missing_typeclasses": [],
       "name": "theorem spectralMeasure_unique",
       "reference": "Reed & Simon Vol I, Theorem VIII.6",
@@ -8724,7 +8724,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2983,
+      "line": 3025,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -8774,7 +8774,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 3029,
+      "line": 3071,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -8790,7 +8790,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 3116,
+      "line": 3158,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -8848,7 +8848,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341420",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 3160,
+      "line": 3202,
       "missing_typeclasses": [],
       "name": "theorem functionalCalculus_polynomial",
       "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
@@ -37364,7 +37364,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 522,
+      "line": 521,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -37401,7 +37401,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 863,
+      "line": 869,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -37436,7 +37436,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 924,
+      "line": 930,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -37474,7 +37474,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 952,
+      "line": 958,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -40906,7 +40906,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
-      "body": "# The full spectrum of the diagonal operator\n\nEnd-to-end spectral computation for the diagonal model: point spectrum\n`\u03c3\u209a(D) = {\u03bb\u2096}` read directly off the diagonal, the closure identity\n`D\u0304 = D_max`, a hand-built bounded resolvent `diag(1 \u00f7 (\u03bb\u2096 \u2212 z))`, and the\nfull spectrum `\u03c3(D_max) = closure{\u03bb\u2096}`. For the number operator this yields\n`\u03c3(N_max) = \u2115` \u2014 energies exactly `{0, 1, 2, \u2026}` with spectral gap `1`,\naxiom-free. Sorry-free and declares no axiom; the self-adjointness theorems\ninherit the pre-existing Nelson axiom dependency (flagged in-file), while the\nspectrum and gap results are axiom-free.",
+      "body": "# The full spectrum of the diagonal operator\n\nEnd-to-end spectral computation for the diagonal model: point spectrum\n`\u03c3\u209a(D) = {\u03bb\u2096}` read directly off the diagonal, the closure identity\n`D\u0304 = D_max`, a hand-built bounded resolvent `diag(1 \u00f7 (\u03bb\u2096 \u2212 z))`, and the\nfull spectrum `\u03c3(D_max) = closure{\u03bb\u2096}`. For the number operator this yields\n`\u03c3(N_max) = \u2115` \u2014 energies exactly `{0, 1, 2, \u2026}` with spectral gap `1`,\naxiom-free. Sorry-free and declares no axiom. Since s808 the self-adjointness\ntheorems here are axiom-free too: they no longer inherit the Nelson dependency,\nbecause `D_max` is self-adjoint by direct Riesz computation\n(`diagOpMax_isSelfAdjoint_direct`) rather than through essential\nself-adjointness of the core.",
       "id": "diagonal_operator_spectrum",
       "label": "Diagonal Spectrum \u03c3(D_max) = closure{\u03bb\u2096} (DiagonalOperatorSpectrum)",
       "phase": 1,
@@ -56718,8 +56718,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

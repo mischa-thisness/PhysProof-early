@@ -353,6 +353,42 @@ def IsEssSelfAdjoint (T : UnboundedOperator H) : Prop :=
       S.IsExtensionOf T_bar) ∧
     T_bar.IsSelfAdjoint
 
+/-- **Self-adjointness from symmetry plus the hard inclusion `D(T*) ⊆ D(T)`.**
+
+The standard criterion, in-house. Symmetry already supplies `D(T) ⊆ D(T*)`:
+for `y ∈ D(T)` the vector `Ty` is a Riesz witness, since conjugating
+`⟪Tx, y⟫ = ⟪x, Ty⟫` yields `⟪y, Tx⟫ = ⟪Ty, x⟫`. So the domains coincide as
+soon as the reverse inclusion is supplied, and the adjoint *action* then
+agrees automatically: the `Classical.choose` witness `z` at `x ∈ D(T)`
+satisfies `⟪z, v⟫ = ⟪x, Tv⟫ = ⟪Tx, v⟫` for every `v` in the (dense) domain,
+so `z = Tx` by `Dense.eq_of_inner_left`.
+
+This isolates the only genuinely operator-specific obligation — that nothing
+outside `D(T)` admits a Riesz witness — and is the route by which a maximal
+multiplication operator is self-adjoint *without* Nelson's analytic-vector
+theorem: see `diagOpMax_isSelfAdjoint` (s808), whose Nelson-free proof
+reduced the s807 spectral inconsistency from three axioms to two. -/
+theorem isSelfAdjoint_of_isSymmetric_of_adjointDomain_le {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric)
+    (hle : (T.adjointDomain : Set H) ⊆ (T.domain : Set H)) :
+    T.IsSelfAdjoint := by
+  have hfwd : (T.domain : Set H) ⊆ (T.adjointDomain : Set H) := by
+    intro y hy
+    rw [SetLike.mem_coe] at hy ⊢
+    refine ⟨T.toFun ⟨y, hy⟩, ?_⟩
+    intro x
+    have h2 := congrArg (starRingEnd ℂ) (hsym x ⟨y, hy⟩)
+    simpa [inner_conj_symm] using h2
+  refine ⟨Set.Subset.antisymm hfwd hle, ?_⟩
+  intro x hmem
+  apply T.domain_dense.eq_of_inner_left ℂ
+  intro v hv
+  have hspec := (⟨(↑x : H), hmem⟩ : T.adjointDomain).property.choose_spec
+    (⟨v, hv⟩ : T.domain)
+  rw [← hspec]
+  have h2 := congrArg (starRingEnd ℂ) (hsym (⟨v, hv⟩ : T.domain) x)
+  simpa [inner_conj_symm] using h2
+
 /-- Every self-adjoint operator is symmetric. This is the easy direction:
 T = T* implies T ⊆ T*, so ⟨Tx, y⟩ = ⟨x, Ty⟩ for all x, y ∈ D(T). -/
 theorem IsSelfAdjoint.isSymmetric {T : UnboundedOperator H}
@@ -599,5 +635,6 @@ namespace PhysProof
 assert_no_sorry UnboundedOperator.adjoint
 assert_no_sorry UnboundedOperator.hellinger_toeplitz
 assert_no_sorry UnboundedOperator.le_adjoint_adjoint
+assert_no_sorry UnboundedOperator.isSelfAdjoint_of_isSymmetric_of_adjointDomain_le
 end PhysProof
 -- ============================================================

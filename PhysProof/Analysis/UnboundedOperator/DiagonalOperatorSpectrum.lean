@@ -85,9 +85,11 @@ End-to-end spectral computation for the diagonal model: point spectrum
 `D̄ = D_max`, a hand-built bounded resolvent `diag(1 ÷ (λₖ − z))`, and the
 full spectrum `σ(D_max) = closure{λₖ}`. For the number operator this yields
 `σ(N_max) = ℕ` — energies exactly `{0, 1, 2, …}` with spectral gap `1`,
-axiom-free. Sorry-free and declares no axiom; the self-adjointness theorems
-inherit the pre-existing Nelson axiom dependency (flagged in-file), while the
-spectrum and gap results are axiom-free.
+axiom-free. Sorry-free and declares no axiom. Since s808 the self-adjointness
+theorems here are axiom-free too: they no longer inherit the Nelson dependency,
+because `D_max` is self-adjoint by direct Riesz computation
+(`diagOpMax_isSelfAdjoint_direct`) rather than through essential
+self-adjointness of the core.
 -/
 /- PLAIN
 Imagine an infinite piano whose key number k is tuned to pitch lam k: this file proves the instrument's complete set of resonant values — its **spectrum** — is exactly those tunings plus their limit points, worked out by hand rather than quoted from a big theorem. Tuning key n to pitch n gives a quantum energy ladder whose bottom rung is 0 and next rung is 1, with machine-checked silence in between: a toy mass gap.
@@ -263,30 +265,6 @@ theorem numberOperator_spectral_gap {z : ℂ} (hz : z ∈ numberOperator.pointSp
     rw [Complex.natCast_re]
     exact_mod_cast h
 
-/-! ### The self-adjoint closure `D̄` -/
-
-/-- **The closure `D̄` of the diagonal operator is self-adjoint.** Since `D` is
-essentially self-adjoint (`diagOp_isEssSelfAdjoint`, s585), the forward direction
-`isSelfAdjoint_closure_of_isEssSelfAdjoint` (s593) identifies the abstract minimal
-closed self-adjoint extension with the concrete `closure D` (s591) and transports
-self-adjointness onto it. This is the self-adjoint operator the full spectrum
-`σ(D̄) = closure {λₖ}` lives on.
-
-HONESTY NOTE: inherits the Nelson dependency of `diagOp_isEssSelfAdjoint` (the
-general symmetric-`T` essential self-adjointness still rests on
-`nelson_analytic_vector_ess_self_adjoint_axiom`). The closure construction itself
-(`closure`, `closure_graph`, …) is axiom-free; only the *self-adjointness* here
-invokes Nelson, exactly as in s585. -/
-theorem diagOp_closure_isSelfAdjoint (lam : ℕ → ℝ) :
-    (UnboundedOperator.closure (diagOp lam)).IsSelfAdjoint :=
-  UnboundedOperator.isSelfAdjoint_closure_of_isEssSelfAdjoint (diagOp_isEssSelfAdjoint lam)
-
-/-- **The closure of the number operator `N̄` is self-adjoint** — the canonical
-unbounded self-adjoint operator, here as a genuine `IsSelfAdjoint` `UnboundedOperator`. -/
-theorem numberOperator_closure_isSelfAdjoint :
-    (UnboundedOperator.closure numberOperator).IsSelfAdjoint :=
-  diagOp_closure_isSelfAdjoint (fun n => (n : ℝ))
-
 /-! ### Closability, the elementary (axiom-free) way -/
 
 open Filter Topology in
@@ -370,13 +348,59 @@ theorem closure_diagOp_eq_diagOpMax (lam : ℕ → ℝ) :
   UnboundedOperator.ext
     (Set.Subset.antisymm (closure_diagOp_le_diagOpMax lam) (diagOpMax_le_closure lam))
 
-/-- **The maximal multiplication operator is self-adjoint.** `D_max = D̄`
-(`closure_diagOp_eq_diagOpMax`) and `D̄` is self-adjoint (`diagOp_closure_isSelfAdjoint`,
-s593). The explicit unbounded self-adjoint operator `(D_max x)ₖ = λₖ xₖ` on
-`{Σ λₖ²|xₖ|² < ∞}`. Inherits the Nelson dependency of `D̄`'s self-adjointness. -/
-theorem diagOpMax_isSelfAdjoint (lam : ℕ → ℝ) : (diagOpMax lam).IsSelfAdjoint := by
-  rw [← closure_diagOp_eq_diagOpMax]
-  exact diagOp_closure_isSelfAdjoint lam
+/-- **The maximal multiplication operator is self-adjoint.** The explicit
+unbounded self-adjoint operator `(D_max x)ₖ = λₖ xₖ` on `{Σ λₖ²|xₖ|² < ∞}`.
+
+**s808: the Nelson dependency is gone.** The original proof (s593/s596) went
+`D_max = D̄` (`closure_diagOp_eq_diagOpMax`) and then quoted
+`diagOp_closure_isSelfAdjoint`, which routes through
+`nelson_analytic_vector_ess_self_adjoint_axiom`. It now delegates to
+`diagOpMax_isSelfAdjoint_direct` (DiagonalOperatorMaximal.lean), the direct
+Riesz computation: symmetry plus `D(D_max*) ⊆ D(D_max)`, the latter read off
+one coordinate at a time against the basis vectors. Pure kernel.
+
+The statement and every call site are unchanged; what changed is the axiom
+closure. Consumers that inherited Nelson only through this lemma — including
+`exists_selfAdjoint_proper_domain_yields_false` (SpectralTheorem.lean), the
+s807 spectral inconsistency — are now Nelson-free, which narrows that
+inconsistency from three axioms to two. `closure_diagOp_eq_diagOpMax` remains
+proved and available; it is simply no longer needed here. -/
+theorem diagOpMax_isSelfAdjoint (lam : ℕ → ℝ) : (diagOpMax lam).IsSelfAdjoint :=
+  diagOpMax_isSelfAdjoint_direct lam
+
+/-! ### The self-adjoint closure `D̄`
+
+Stated *after* `closure_diagOp_eq_diagOpMax` since s808. Both theorems below
+were declared earlier in this file and proved through
+`isSelfAdjoint_closure_of_isEssSelfAdjoint (diagOp_isEssSelfAdjoint …)`, which
+rests on `nelson_analytic_vector_ess_self_adjoint_axiom`; their docstrings
+carried a standing HONESTY NOTE recording that dependency.
+
+The dependency was never necessary. `D̄ = D_max` was already proved above, and
+`D_max` is self-adjoint by the direct Riesz computation (s808), so transporting
+across the identification discharges both statements from the kernel alone. The
+declarations moved down to where that identification is in scope; the
+statements, the names and the guards are unchanged, and nothing outside this
+file consumed either one. -/
+
+/-- **The closure `D̄` of the diagonal operator is self-adjoint** — pure kernel
+since s808. `D̄ = D_max` (`closure_diagOp_eq_diagOpMax`) and `D_max` is
+self-adjoint without Nelson (`diagOpMax_isSelfAdjoint`). This is the
+self-adjoint operator the full spectrum `σ(D̄) = closure {λₖ}` lives on.
+
+The earlier route via `diagOp_isEssSelfAdjoint` remains available and remains
+Nelson-carrying; it is simply not what proves this. -/
+theorem diagOp_closure_isSelfAdjoint (lam : ℕ → ℝ) :
+    (UnboundedOperator.closure (diagOp lam)).IsSelfAdjoint := by
+  rw [closure_diagOp_eq_diagOpMax]
+  exact diagOpMax_isSelfAdjoint lam
+
+/-- **The closure of the number operator `N̄` is self-adjoint** — the canonical
+unbounded self-adjoint operator, here as a genuine `IsSelfAdjoint`
+`UnboundedOperator`. Pure kernel since s808. -/
+theorem numberOperator_closure_isSelfAdjoint :
+    (UnboundedOperator.closure numberOperator).IsSelfAdjoint :=
+  diagOp_closure_isSelfAdjoint (fun n => (n : ℝ))
 
 /-! ### The point spectrum survives passage to the closure -/
 

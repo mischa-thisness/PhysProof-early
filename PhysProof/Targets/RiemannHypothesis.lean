@@ -481,10 +481,9 @@ theorem berryKeatingOperatorExistenceProperty :
     one-directional (zeros → eigenvalues, no converse, no naturality),
     and the five-binder existential is in fact provable WITHOUT the
     Mathlib-debt axiom: see `berryKeatingOperator_exists_diagonal` below
-    (diagonal witness over the countable zeta-zero ordinate set; depends
-    only on the spectral-theorem / PVM-integration and Nelson
-    Mathlib-debt axioms, not on
-    `berry_keating_operator_existence_axiom`). This theorem is retained
+    (diagonal witness over the countable zeta-zero ordinate set; PURE
+    KERNEL since s808 — no `berry_keating_operator_existence_axiom`, no
+    spectral-theorem, PVM-integration or Nelson debt). This theorem is retained
     in its axiom-backed form for lineage with the s250/s346 honest-count
     history; the axiom's genuine content is its critical-line clause,
     which this weakened conclusion drops.
@@ -708,9 +707,10 @@ remains: the two PVM-integration axioms
 `integralBounded_indicatorBdd_tendsto_axiom`) — these ride the
 *statement* of `Represents` itself (the definitions of `integralBounded`
 on measurable truncations and of `integralUnbounded`'s dense domain),
-not the retired axiom — and
-`nelson_analytic_vector_ess_self_adjoint_axiom` (self-adjointness of
-`diagOpMax` via the closure route). NOT
+not the retired axiom. `nelson_analytic_vector_ess_self_adjoint_axiom`
+(self-adjointness of `diagOpMax` via the closure route) was also here
+until s808, when `diagOpMax_isSelfAdjoint` was re-proved by the direct
+Riesz computation; it is gone. NOT
 `berry_keating_operator_existence_axiom`, and NOT
 `spectral_theorem_axiom`. -/
 
@@ -746,15 +746,17 @@ theorem diagonalBKSpectralMeasure_represents :
     UnboundedOperator.zetaOrdinateEnum
     UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
 
-/-- **The Nelson-only Berry–Keating witness statement** (ST-A7 path-(b)
-    Stage 3, s732): the constructed spectral measure `RepresentsC` the
+/-- **The PURE-KERNEL Berry–Keating witness statement** (ST-A7 path-(b)
+    Stage 3, s732; Nelson-free since s808): the constructed spectral
+    measure `RepresentsC` the
     zeta-ordinate diagonal operator — the clamp-calculus restatement of
     `diagonalBKSpectralMeasure_represents`.
 
     This is the endgame theorem of the path-(b) program
     (`META/st-a7-path-b-program-2026-07-23.md`): its axiom closure is
-    the kernel set + `nelson_analytic_vector_ess_self_adjoint_axiom`
-    ONLY — NEITHER PVM Mathlib-debt axiom
+    the KERNEL SET ONLY (`propext`, `Classical.choice`, `Quot.sound`) —
+    it was kernel + `nelson_analytic_vector_ess_self_adjoint_axiom`
+    until s808, and carries NEITHER PVM Mathlib-debt axiom
     (`weighted_stepFun_L2_convergence`,
     `integralBounded_indicatorBdd_tendsto_axiom`). The measurable twin
     above carries both axioms *through its statement* (the `Represents`
@@ -762,8 +764,9 @@ theorem diagonalBKSpectralMeasure_represents :
     `RepresentsC` names only the clamp calculus
     (`clampedIntegralUnbounded`, s731), so this theorem's closure is
     exactly what its proof uses: the constructive diagonal bridge
-    (`diagPVM_representsC_diagOpMax`, axiom-free) instantiated at the
-    Nelson-carrying self-adjointness witness. Machine-checked by the
+    (`diagPVM_representsC_diagOpMax`, axiom-free) instantiated at a
+    self-adjointness witness that is itself now axiom-free
+    (`diagOpMax_isSelfAdjoint_direct`, s808). Machine-checked by the
     `#print axioms` in the inline-validation block and pinned against
     both PVM axioms in `PVMIntegrationAxiomAudit.lean`.
 
@@ -788,8 +791,9 @@ theorem diagonalBKSpectralMeasure_representsC :
     Field-by-field honesty:
     * `op` — `diagOpMax` over a choice-enumeration of the zeta-zero
       ordinates (countable by Mathlib's discreteness of the zero set);
-    * `isSelfAdjoint` — s596 diagonal arc (inherits the Nelson
-      Mathlib-debt axiom);
+    * `isSelfAdjoint` — s596 diagonal arc; PURE KERNEL since s808 (the
+      Nelson Mathlib-debt axiom it used to inherit is gone, replaced by
+      the direct Riesz proof `diagOpMax_isSelfAdjoint_direct`);
     * `spectralMeasure` — CONSTRUCTED since s726 (the s717 `diagPVM` + the
       `DiagonalRepresents` bridge, no `spectral_theorem_axiom`); since
       s771 it carries the clamp-grade tie INSIDE the field
@@ -821,9 +825,11 @@ noncomputable def diagonalBerryKeatingOperator :
     Significance (statement-verification, not number theory): this shows
     the conclusion of `berryKeatingConjecture_unconditional` does NOT
     capture the Berry-Keating conjecture. Axiom trail printed in the
-    inline-validation block (s726 re-founding): the two PVM-integration
-    Mathlib-debt axioms + `nelson_analytic_vector_ess_self_adjoint_axiom`
-    only — `spectral_theorem_axiom` retired via the constructive
+    inline-validation block: PURE KERNEL since s808 — the two
+    PVM-integration Mathlib-debt axioms left with the s771 retirement of
+    the standalone `represents` field, and Nelson left when
+    `diagOpMax_isSelfAdjoint` was re-proved directly;
+    `spectral_theorem_axiom` retired via the constructive
     `diagPVM` + `Represents` bridge, and
     `berry_keating_operator_existence_axiom` absent as before, so its
     genuine debt content is precisely its critical-line reconstruction
@@ -1003,13 +1009,16 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #check @berryKeatingOperator_exists_diagonal
 #check @diagonalBKSpectralMeasure_representsC
 
--- Session 732 (ST-A7 path-(b) Stage 3): the Nelson-only closure, machine-
--- checked. Expected axiom list of the RepresentsC witness statement:
--- [propext, Classical.choice, Quot.sound,
---  PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom]
+-- Session 732 (ST-A7 path-(b) Stage 3), UPGRADED s808: the closure is now
+-- the kernel set alone. Expected axiom list of the RepresentsC witness
+-- statement:
+-- [propext, Classical.choice, Quot.sound]
 -- — NEITHER weighted_stepFun_L2_convergence NOR
--- integralBounded_indicatorBdd_tendsto_axiom (dual pins + Nelson-presence
--- positive control in PVMIntegrationAxiomAudit.lean). Compare against the
+-- integralBounded_indicatorBdd_tendsto_axiom, and no longer Nelson: the
+-- s732 Nelson-presence positive control in PVMIntegrationAxiomAudit.lean
+-- FIRED when `diagOpMax_isSelfAdjoint` was re-proved without it, exactly as
+-- its standing note said it would, and is now an inverted pin plus
+-- `assert_pure_kernel`. Compare against the
 -- measurable twin directly above it in this block: same operator, same
 -- constructed measure, two extra statement-inherited axioms.
 #print axioms diagonalBKSpectralMeasure_representsC
@@ -1018,8 +1027,9 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 -- depend on berry_keating_operator_existence_axiom NOR (since the s726
 -- re-founding on the constructive diagPVM + Represents bridge) on
 -- spectral_theorem_axiom — only on the two PVM-integration Mathlib-debt
--- axioms (statement-level dependencies of Represents itself) and the
--- Nelson axiom (+ kernel set). This is the machine-checked content of the
+-- axioms (statement-level dependencies of Represents itself) nor the
+-- Nelson axiom — since s808 the closure is the kernel set alone. This is
+-- the machine-checked content of the
 -- statement-verification catch: bare BerryKeatingOperator existence
 -- carries no Berry-Keating debt, and now no spectral-theorem debt either.
 #print axioms diagonalBerryKeatingOperator
