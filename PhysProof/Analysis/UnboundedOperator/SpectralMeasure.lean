@@ -747,6 +747,139 @@ theorem proj_compl (E : ProjectionValuedMeasure H) (S : Set ℝ) (x : H) :
   rw [eq_comm, add_comm] at hpair
   exact eq_sub_of_add_eq hpair
 
+/-! ### Continuity of a PVM along monotone and antitone families (s810)
+
+The structure gives σ-additivity on *disjoint* families (`proj_iUnion_disjoint`).
+The two everyday consequences — a projection is the strong limit of its
+projections along an increasing exhaustion, and along a decreasing intersection —
+are not derivable by rewriting and are built here.
+
+Motivation (s809 §14, `SpectralGeneralCaseAudit.lean`): `PVMRepresentsC` reads
+its measure only on the countable dyadic grid, so whether it *pins* the measure
+reduces to whether two PVMs agreeing on that grid must agree everywhere. Getting
+from cells to singletons is exactly continuity from above, since
+`{t} = ⋂ₙ (the level-n cell containing t)`. These two lemmas are that brick;
+the atomic-pinning theorem that consumes them is not yet landed. -/
+
+/-- Partial unions of Mathlib's `disjointed` recover a monotone family. -/
+theorem biUnion_range_disjointed_of_monotone {A : ℕ → Set ℝ} (h : Monotone A) (n : ℕ) :
+    (⋃ k ∈ Finset.range (n + 1), disjointed A k) = A n := by
+  have h1 : partialSups (disjointed A) n = partialSups A n := by
+    rw [partialSups_disjointed]
+  rw [h.partialSups_eq] at h1
+  rw [← h1]
+  simp only [partialSups_eq_biSup]
+  ext x
+  simp [Finset.mem_range]
+
+/-- **Continuity from below.** For a monotone family of sets, the projections
+converge strongly to the projection of the union. -/
+theorem tendsto_proj_iUnion_of_monotone (E : ProjectionValuedMeasure H)
+    {A : ℕ → Set ℝ} (hmono : Monotone A) (x : H) :
+    Filter.Tendsto (fun n => (E.proj (A n)).toClm x) Filter.atTop
+      (nhds ((E.proj (⋃ n, A n)).toClm x)) := by
+  classical
+  set B : ℕ → Set ℝ := disjointed A with hB
+  have hBdisj : Pairwise (Disjoint on B) := disjoint_disjointed A
+  -- σ-additivity along B
+  have htend := E.proj_iUnion_disjoint B hBdisj x
+  rw [show (⋃ i, B i) = ⋃ i, A i from iUnion_disjointed] at htend
+  -- the (n+1)-th partial sum is E(A n) x
+  have hpart : ∀ n : ℕ, Finset.sum (Finset.range (n + 1))
+      (fun i => (E.proj (B i)).toClm x) = (E.proj (A n)).toClm x := by
+    intro n
+    set g : ℕ → Set ℝ := fun k => if k < n + 1 then B k else ∅ with hg
+    have hgdisj : Pairwise (Disjoint on g) := by
+      intro i j hij
+      simp only [Function.onFun, hg]
+      split_ifs with hi hj hj
+      · exact hBdisj hij
+      · exact disjoint_empty _
+      · exact Set.empty_disjoint _
+      · exact disjoint_empty _
+    have hgtail : ∀ k, n + 1 ≤ k → g k = ∅ := by
+      intro k hk
+      simp only [hg]
+      rw [if_neg (by omega : ¬ k < n + 1)]
+    have hgunion : (⋃ k, g k) = A n := by
+      rw [← biUnion_range_disjointed_of_monotone hmono n]
+      ext t
+      simp only [Set.mem_iUnion, hg, Finset.mem_range]
+      constructor
+      · rintro ⟨k, hk⟩
+        by_cases hlt : k < n + 1
+        · rw [if_pos hlt] at hk
+          exact ⟨k, hlt, hk⟩
+        · rw [if_neg hlt] at hk
+          exact absurd hk (Set.notMem_empty t)
+      · rintro ⟨k, hlt, hk⟩
+        exact ⟨k, by rw [if_pos hlt]; exact hk⟩
+    have hfin := proj_finite_sum E (n + 1) g hgdisj hgtail x
+    rw [hgunion] at hfin
+    rw [← hfin]
+    refine Finset.sum_congr rfl (fun k hk => ?_)
+    rw [Finset.mem_range] at hk
+    simp only [hg]
+    rw [if_pos hk]
+  -- so the shifted subsequence of partial sums is n ↦ E(A n) x
+  have hshift : (fun n : ℕ => (E.proj (A n)).toClm x)
+      = (fun n : ℕ => Finset.sum (Finset.range (n + 1))
+          (fun i => (E.proj (B i)).toClm x)) := by
+    funext n; exact (hpart n).symm
+  rw [hshift]
+  exact htend.comp (Filter.tendsto_atTop_atTop_of_monotone
+    (fun a b h => by omega) (fun b => ⟨b, by omega⟩))
+
+/-- **Continuity from above.** For an antitone family of sets, the projections
+converge strongly to the projection of the intersection. Proved by
+complementing inside `C 0` and applying continuity from below. -/
+theorem tendsto_proj_iInter_of_antitone (E : ProjectionValuedMeasure H)
+    {C : ℕ → Set ℝ} (hanti : Antitone C) (x : H) :
+    Filter.Tendsto (fun n => (E.proj (C n)).toClm x) Filter.atTop
+      (nhds ((E.proj (⋂ n, C n)).toClm x)) := by
+  classical
+  set A : ℕ → Set ℝ := fun n => C 0 \ C n with hA
+  have hAmono : Monotone A := by
+    intro i j hij
+    simp only [hA]
+    exact Set.diff_subset_diff_right (hanti hij)
+  have hAunion : (⋃ n, A n) = C 0 \ (⋂ n, C n) := by
+    simp only [hA, Set.diff_iInter]
+  -- split C 0 as C n ⊔ (C 0 \ C n)
+  have hsplit : ∀ n : ℕ, (E.proj (C 0)).toClm x
+      = (E.proj (C n)).toClm x + (E.proj (A n)).toClm x := by
+    intro n
+    have hsub : C n ⊆ C 0 := hanti (Nat.zero_le n)
+    have hdisj : Disjoint (C n) (A n) := by
+      simp only [hA]; exact Set.disjoint_sdiff_right
+    have hun : C n ∪ A n = C 0 := by
+      simp only [hA]; exact Set.union_diff_cancel' subset_rfl hsub
+    have := proj_pair_add E hdisj x
+    rw [hun] at this
+    exact this
+  -- and as (⋂ C) ⊔ (C 0 \ ⋂ C)
+  have hsplit_lim : (E.proj (C 0)).toClm x
+      = (E.proj (⋂ n, C n)).toClm x + (E.proj (⋃ n, A n)).toClm x := by
+    have hsub : (⋂ n, C n) ⊆ C 0 := Set.iInter_subset _ 0
+    have hdisj : Disjoint (⋂ n, C n) (C 0 \ (⋂ n, C n)) := Set.disjoint_sdiff_right
+    have hun : (⋂ n, C n) ∪ (C 0 \ (⋂ n, C n)) = C 0 :=
+      Set.union_diff_cancel' subset_rfl hsub
+    have := proj_pair_add E hdisj x
+    rw [hun] at this
+    rw [hAunion]
+    exact this
+  -- continuity from below on A
+  have hbelow := tendsto_proj_iUnion_of_monotone E hAmono x
+  -- E(C n) x = E(C 0) x - E(A n) x  →  E(C 0) x - E(⋃ A) x = E(⋂ C) x
+  have hrw : (fun n : ℕ => (E.proj (C n)).toClm x)
+      = fun n : ℕ => (E.proj (C 0)).toClm x - (E.proj (A n)).toClm x := by
+    funext n; rw [hsplit n]; abel
+  have hlim : (E.proj (⋂ n, C n)).toClm x
+      = (E.proj (C 0)).toClm x - (E.proj (⋃ n, A n)).toClm x := by
+    rw [hsplit_lim]; abel
+  rw [hrw, hlim]
+  exact tendsto_const_nhds.sub hbelow
+
 /-- Pythagorean theorem for PVM: for finitely many disjoint sets,
 ‖E(⋃ S_i) x‖² = ∑ ‖E(S_i) x‖². Uses ‖·‖*‖·‖ form. -/
 theorem norm_sq_proj_eq_sum (E : ProjectionValuedMeasure H) (N : ℕ) (f : ℕ → Set ℝ)
