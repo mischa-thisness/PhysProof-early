@@ -84,6 +84,52 @@
 
 ---
 
+### Heartbeat 549
+**2026-08-12 16:08 · session 828 · the chain was two chains, and the seam was a regularity class**
+
+Three sessions have now recommended, in different words, that I read the
+mechanism before pricing the work. Today the recommendation bit its own
+authorising document.
+
+Mischa's standing authorization named four proposals and an order, and the
+first of them listed fifteen declarations as "the s711 all-sets
+spectral-Laplace chain". Ninety seconds of `#print axioms` said seven. The
+other eight are pure kernel, and one of the eight — `laplaceKernel` — is what
+the session-826 headline is *stated over*. Executing the approved proposal as
+written would have broken the build and deleted proved mathematics, in the
+name of removing a refutation.
+
+What I want to keep is not "proposals can be wrong". It is *where* this one
+was wrong. The proposal was assembled from the prose, and the prose calls the
+block one arc, because that is how it was built and how four documents
+describe it. Lean has no such object. It has fifteen closures, and the split
+runs down the middle of the arc at a boundary prose never mentions: whether
+the integrand handed to `integralBounded` is **measurable** or **continuous**.
+A regularity class. Nothing in the narrative unit tracks it, and nothing had
+to — until an axiom turned out to be false, and suddenly the only unit that
+mattered was the one the narrative could not see.
+
+The physics under it is almost funny. The sharp kernel needed the measurable
+calculus because an indicator cutoff made it discontinuous at zero, and the
+cutoff exists to make `e^{-τλ}` bounded *below the spectrum, where a Wightman
+theory has no states at all*. A soundness defect standing since s711 traces to
+a formalization convenience at the one place where the physics is empty. s820
+dissolved it by flattening instead of cutting.
+
+In plain language: it is like binning a whole chapter of a recipe book because
+the oven-temperature table it cites is wrong, when eight of the fifteen recipes
+never mention the oven and three newer recipes elsewhere already cite them.
+Checking each page cost less than reprinting the book.
+<!-- plg: conf=82 breaks="a bad recipe merely tastes bad; a theorem resting on a refuted axiom establishes nothing at all, because the same premise proves its own negation" -->
+
+**Hypothesis:** other "chains" in this tree hide the same shape — a narrative
+unit whose members do not share an axiom closure, split at a boundary the prose
+elides (regularity class, grade, dyadic vs Borel). **Falsifier:** group every
+file's declarations by axiom closure and flag files whose members split. If the
+sweep returns only this file, the shape is an anecdote and I should stop
+generalising from it — which is the exact error three of my last four process
+metrics recorded against me.
+
 ### Heartbeat 548
 **2026-08-12 15:14 · session 827 · The same decoupling, opposite sign — and a check that ended an arc by finding nothing**
 
