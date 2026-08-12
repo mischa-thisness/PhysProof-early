@@ -728,25 +728,34 @@ theorem integralBoundedContinuous_congr_pvm {E F : ProjectionValuedMeasure H}
   refine tendsto_nhds_unique hE ?_
   simpa only [stepApprox_congr_pvm h f] using hF
 
-/-- **The blindness is not a property of the clamp route.** The *measurable*
-integral is built from the same `stepApprox` sequence, so it sees the same
-countable grid and no more. Recorded because the natural reading of the clamp
-result is "an artifact of the axiom-free detour" — it is not; the grid is in
-`stepApprox`, which both routes share.
+/-! **The blindness is not a property of the clamp route — and the operator-level
+form of that claim is deliberately NOT landed (s809).**
 
-Unlike the rest of this section this one is **not** pure kernel: its proof
-routes through `integralBounded_tendsto_stepApprox_meas`, hence through
-`weighted_stepFun_L2_convergence`. That is a property of the only available
-characterisation, not of the fact. -/
-theorem integralBounded_congr_pvm {E F : ProjectionValuedMeasure H}
-    (h : AgreeOnDyadicCells E F) (f : ℝ → ℂ)
-    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hf_meas : Measurable f) :
-    integralBounded E f hf_bdd hf_meas = integralBounded F f hf_bdd hf_meas := by
-  refine ContinuousLinearMap.ext (fun x => ?_)
-  have hE := integralBounded_tendsto_stepApprox_meas E f hf_bdd hf_meas x
-  have hF := integralBounded_tendsto_stepApprox_meas F f hf_bdd hf_meas x
-  refine tendsto_nhds_unique hE ?_
-  simpa only [stepApprox_congr_pvm h f] using hF
+`integralBounded` (the *measurable* route) is defined from the very same
+`stepApprox` sequence as `integralBoundedContinuous`; only the convergence proof
+differs. So the grid is not an artifact of the axiom-free detour — it sits in
+`stepApprox`, which both routes share, and `stepApprox_congr_pvm` above is
+therefore already the shared mechanism. That much is definitional and needs no
+theorem.
+
+The corollary `integralBounded E f _ _ = integralBounded F f _ _` compiles in
+about six lines via `integralBounded_tendsto_stepApprox_meas`. It was written,
+built, measured, and then **removed**, for the s804 reason:
+
+* its only available characterisation rides `weighted_stepFun_L2_convergence`,
+  which s800/s801 refuted — the axiom as retained entails `False`;
+* so the statement is derivable from `False` in this neighbourhood and
+  establishes nothing its own proof does not;
+* and landing it would have grown the declared carrier set of a known-false
+  premise, which is exactly what `assert_axiom_carriers_confined`
+  (`PhysProof.lean`) exists to prevent. The gate caught it on the full build.
+
+s804 declared two such carriers on purpose, and was right to: a *refutation*
+must speak about the object the axiom is about, so naming `integralBounded` was
+unavoidable there, and it shipped an `integralBounded`-free core alongside.
+Here it is avoidable — the headline (`pvmRepresentsC_blind_off_dyadicCells`)
+rides the clamp route and is pure kernel — so the carrier is not earned and the
+claim stays prose. -/
 
 /-- The clamped bounded approximants at every level. -/
 theorem clampIntegral_congr_pvm {E F : ProjectionValuedMeasure H}
@@ -823,7 +832,6 @@ end PhysProof
 assert_no_sorry PhysProof.dyadicCells_countable
 assert_no_sorry PhysProof.stepApprox_congr_pvm
 assert_no_sorry PhysProof.integralBoundedContinuous_congr_pvm
-assert_no_sorry PhysProof.integralBounded_congr_pvm
 assert_no_sorry PhysProof.clampIntegral_congr_pvm
 assert_no_sorry PhysProof.clampDomain_congr_pvm
 assert_no_sorry PhysProof.clampedIntegralUnbounded_apply_congr_pvm

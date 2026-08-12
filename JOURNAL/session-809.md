@@ -10,8 +10,10 @@ pinning question, deferred in four consecutive journals (s804–s807) with an
 It-from-Bit headline as its sole consumer.
 
 **Outcome:** s808 reconciled (3 closures independently re-measured, parse error
-shown stale, journal reconstructed). The pinning question **answered** — 10 new
-theorems in `SpectralGeneralCaseAudit.lean` §14, 9 of them pure kernel. The
+shown stale, journal reconstructed). The pinning question **answered** — 9 new
+declarations in `SpectralGeneralCaseAudit.lean` §14, all pure kernel. A tenth
+was written, built, measured and then removed when the carrier gate caught it
+(§ What worked / what didn't). The
 overdue process metric run, and its first pass caught its own instrument. 0
 sorrys closed; none were targeted — the ranked pool is five FATIGUED charter
 walls and the session objective explicitly directed away from re-swinging them.
@@ -37,18 +39,14 @@ of the continuum-many values of `E.proj`.
 | `dyadicCells_countable` | the quantitative form — countably many probes |
 | `stepApprox_congr_pvm` | base case; a `Finset.sum_congr` |
 | `integralBoundedContinuous_congr_pvm` | limits are unique |
-| `integralBounded_congr_pvm` | **the measurable route is blind too** |
 | `clampIntegral_congr_pvm`, `clampDomain_congr_pvm` | the chain up |
 | `clampedIntegralUnbounded_{domain,apply}_congr_pvm` | twins define the *same* operator |
 | `pvmRepresentsC_congr_pvm` | representation transfers to any twin |
 | `pvmRepresentsC_blind_off_dyadicCells` | **the headline iff** |
 | `pvmRepresentsC_not_unique_of_dyadic_twin` | the reduction |
 
-Closures measured in the shipped environment, not inferred: all
-`[propext, Classical.choice, Quot.sound]` except `integralBounded_congr_pvm`,
-which additionally carries `weighted_stepFun_L2_convergence` — because its only
-available characterisation does. The docstring says that *before* the
-measurement rather than after.
+Closures measured in the shipped environment, not inferred: all nine are
+`[propext, Classical.choice, Quot.sound]`.
 
 **s808 reconciled.** Independently re-measured:
 `domain_secondMoment_characterisation_yields_false`,
@@ -100,7 +98,32 @@ characterisation rather than the definition turned each step into three lines.
 motivating instance. Detail below; it is the session's most transferable
 mistake.
 
-**Didn't work — one dead end worth recording.** The first idea for a cheap
+**Didn't work, and this is the session's sharpest correction — the carrier gate
+caught me, and the right response was to delete the theorem rather than declare
+it.** I wrote `integralBounded_congr_pvm`: the *measurable* integral is built
+from the same `stepApprox`, so it is grid-blind too, which kills the natural
+objection that the finding is an artifact of the axiom-free clamp detour. It
+compiled, and I measured its closure honestly — it carries
+`weighted_stepFun_L2_convergence`. Then the **full** build failed:
+`assert_axiom_carriers_confined` (`PhysProof.lean:533`) reported one new
+declaration among 774,569 resting on that axiom without being listed.
+
+The axiom is *refuted* (s800/s801) — as retained it entails `False`. So the
+theorem was derivable from `False` in that neighbourhood and established
+nothing its own proof did not, while growing the declared reach of a known-false
+premise. s804 declared two such carriers deliberately and was right to: a
+refutation must speak about the object the axiom is about, and it shipped an
+axiom-free core alongside. Mine was avoidable — the headline rides the clamp
+route and is pure kernel — so **the carrier was not earned**. Removed; the
+claim now lives as prose in §14 with the reason it is prose, and the content it
+was reaching for is already carried axiom-free by `stepApprox_congr_pvm`, which
+is the mechanism both routes are literally built from. Full build green after
+removal, 8680 jobs.
+
+Third time this gate has caught its own author. The new part is that the right
+resolution was *deletion*, not declaration.
+
+**Didn't work — one more dead end worth recording.** The first idea for a cheap
 non-uniqueness witness was the all-zero PVM, on the strength of `HasMassGap`'s
 docstring saying a conjunct "rules out the trivial all-zero PVM". The structure
 carries `proj_univ : proj univ = OrthogonalProjection.id`, so the all-zero PVM
@@ -287,7 +310,7 @@ without their named referents landing first.
   jobs) after each of the two commits.
 - `#print axioms` run in the shipped environment on 6 declarations (3 to verify
   s808, 3 to certify §14). All results reported above are measurements.
-- `assert_no_sorry` on all 10 new declarations; `assert_pure_kernel` on the
+- `assert_no_sorry` on all 9 new declarations; `assert_pure_kernel` on the
   three headline ones. Both are build-gated, so the closures are pinned rather
   than merely reported.
 - §14 is self-guarding: a change making the clamp calculus sample off-grid
@@ -299,8 +322,8 @@ without their named referents landing first.
 
 ## Files modified
 
-- `PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean` (+222)
-  — commits `6a8dcf748`, `2daccd448`
+- `PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean`
+  — commits `6a8dcf748`, `2daccd448`, plus the carrier-gate removal
 - `JOURNAL/session-808.md` — reconstructed from stub
 - `JOURNAL/session-809.md`, `JOURNAL/session-809.svg` (+ mobile twin)
 - `.process-experiments.jsonl` — `pexp-803-02` measured
