@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T08:54:41-06:00 -->
+<!-- Last updated: 2026-08-12T09:15:21-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,15 +310,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       823 sessions
+       824 sessions
 
 ### Next Priority
-1. **Tie `spectralMeasureH` to the spectrum condition** (`E` supported in
-   `[0,∞)`). Unchanged for three sessions as the highest-value Lean brick: it
-   gates retiring the old all-sets `spectralLaplace` / `schwingerTwoPoint` chain,
-   and the `laplaceKernel` docstring already names it as missing.
-2. **`prop-2026-08-12-012`** — the refuted-vs-debt prose detector, whose ground
-   truth s822 already measured.
-3. **Let `pexp-822-01` run its course** (recheck ~s825): are status facts
-   genuinely less protected than numeric ones, or is that the same
+1. **Assemble operator agreement and retire the old chain.** With this theorem,
+   `spectralLaplace = spectralLaplaceC` on any Wightman theory's measure should
+   follow, and `spectralLaplace` / `schwingerTwoPoint` / their decay theorems can
+   go. That removes the last carrier of `weighted_stepFun_L2_convergence` from
+   the OS road.
+2. **`prop-2026-08-12-012`** — the refuted-vs-debt prose detector (s822 measured
+   its ground truth).
+3. **Ask the s797-shaped question of other migrations:** what became *sayable*?
+   Today's pattern says the answer is filed nowhere.
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T08:53:47.639711",
+  "generated": "2026-08-12T09:14:27.992052",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32653,6 +32653,77 @@
       "session": 823,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 attempting the item that three journals had listed and none had opened.** Carried-forward items acquire a presumption of difficulty just by surviving; this one had been re-listed twice with",
+      "session": 824,
+      "heading": "What worked",
+      "sorry_refs": [
+        "JointSpectralMeasureB"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 the s797 migration paying off somewhere it was not filed.** `spectralMeasureB_subsingleton` exists because the Borel grade makes the spectral measure unique, and that uniqueness is step 2 o",
+      "session": 824,
+      "heading": "What worked",
+      "sorry_refs": [
+        "spectralMeasureB_subsingleton"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 probing before writing, for the fifth arc running.** Two shape errors surfaced in the probe rather than in the module: `energyMomentumOp` and `momentum_selfAdjoint` are structure FIELDS (`q",
+      "session": 824,
+      "heading": "What worked",
+      "sorry_refs": [
+        "energyMomentumOp",
+        "momentum_selfAdjoint",
+        "qft.energyMomentumOp",
+        "have",
+        "rw",
+        "heq"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 letting `show` do the definitional unfolding rather than fighting it.** `BorelPVM4.marginalPVMB` is defined by `proj S hS := E4.proj ((fun p => p \u03bc) \u207b\u00b9' S) _`, so a single `show ... ((fun p",
+      "session": 824,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "BorelPVM4.marginalPVMB",
+        "proj S hS := E4.proj ((fun p => p \u03bc) \u207b\u00b9' S) _",
+        "show ... ((fun p => p 0) \u207b\u00b9' Set.Iio (0:\u211d)) _",
+        "qft.spectralCondition"
+      ]
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 my first instinct that this needed new mathematics.** I had it filed as \"small but real\". It is small and it is *entirely* composition: three existing facts, no new analysis, no new le",
+      "session": 824,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A repair filed under one motivation pays out under another, and the second",
+      "session": 824,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*How to apply:* when a structural migration lands, ask what became **sayable**",
+      "session": 824,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** In every textbook, \"the spectral condition\"",
+      "session": 824,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That the proof is composition rather than construction,",
+      "session": 824,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36773,6 +36844,11 @@
       "type": "strategy",
       "context": "session_823",
       "description": "session 823: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_824",
+      "description": "session 824: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -42076,10 +42152,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4479,
+    "journal_insights": 4488,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 57,
+    "activity_events": 58,
     "effectiveness_scored": 346
   },
   "by_module": {
