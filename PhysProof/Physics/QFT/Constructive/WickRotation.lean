@@ -908,8 +908,80 @@ theorem laplaceKernelC_bdd (τ : ℝ) (hτ : 0 ≤ τ) :
   rw [neg_mul]
   exact neg_nonpos.mpr (mul_nonneg hτ (le_max_right t 0))
 
+/-- `exp(-·)` is 1-Lipschitz on `[0,∞)`. Elementary: for `a ≤ b`,
+`exp(-a) - exp(-b) = exp(-a)·(1 - exp(-(b-a)))`, the first factor is `≤ 1`
+because `a ≥ 0`, and the second is `≤ b - a` by `1 + t ≤ exp t` at `t = -(b-a)`.
+Local helper for `laplaceKernelC_uniformContinuous`. -/
+private theorem exp_neg_lipschitz_on_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    |Real.exp (-a) - Real.exp (-b)| ≤ |a - b| := by
+  wlog hab : a ≤ b generalizing a b
+  · rw [abs_sub_comm, abs_sub_comm a b]
+    exact this hb ha (le_of_not_ge hab)
+  have hexp_le : Real.exp (-b) ≤ Real.exp (-a) := Real.exp_le_exp.mpr (by linarith)
+  rw [abs_of_nonneg (by linarith), abs_of_nonpos (by linarith)]
+  have hfac : Real.exp (-a) - Real.exp (-b)
+      = Real.exp (-a) * (1 - Real.exp (-(b - a))) := by
+    rw [mul_sub, mul_one, ← Real.exp_add]; ring_nf
+  have h1 : (1 : ℝ) - Real.exp (-(b - a)) ≤ b - a := by
+    have := Real.add_one_le_exp (-(b - a)); linarith
+  have h2 : (0 : ℝ) ≤ 1 - Real.exp (-(b - a)) := by
+    have : Real.exp (-(b - a)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+    linarith
+  have h3 : Real.exp (-a) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  rw [hfac]
+  calc Real.exp (-a) * (1 - Real.exp (-(b - a)))
+      ≤ 1 * (1 - Real.exp (-(b - a))) := mul_le_mul_of_nonneg_right h3 h2
+    _ ≤ b - a := by rw [one_mul]; exact h1
+    _ = -(a - b) := by ring
+
+/-- **The clamped kernel is uniformly continuous** — `τ`-Lipschitz, in fact,
+being the composite of the 1-Lipschitz `max · 0` (`abs_max_sub_max_le_abs`)
+with `exp(-τ·)`, which is `τ`-Lipschitz on the nonnegative reals.
+
+This is the certificate the **Borel-grade** bounded calculus requires:
+`BoundedBorelIntegration.integralBoundedB` takes `UniformContinuous f`, not
+mere measurability, and is axiom-free at that grade. The s797 audit note in
+the section below records that porting this brick off the all-sets PVM (and
+so off the CH-vacuity hazard the explicit `Eall` hypothesis makes visible)
+is blocked because "the Laplace kernel's indicator cutoff is discontinuous".
+That blocker is what this lemma removes: `laplaceKernel` is not continuous
+at `0` and can never satisfy `integralBoundedB`'s hypothesis, while
+`laplaceKernelC` satisfies it outright.
+
+The port itself is NOT done here — it needs the per-level estimate restated
+over `BorelPVM` (whose `proj` carries a `MeasurableSet` argument), and that
+is real work, not a retype. What is done is the certificate that the stated
+obstruction no longer stands. -/
+theorem laplaceKernelC_uniformContinuous (τ : ℝ) (hτ : 0 ≤ τ) :
+    UniformContinuous (laplaceKernelC τ) := by
+  rw [Metric.uniformContinuous_iff]
+  intro ε hε
+  refine ⟨ε / (τ + 1), by positivity, fun {x y} hxy => ?_⟩
+  have hkey : dist (laplaceKernelC τ x) (laplaceKernelC τ y) ≤ τ * dist x y := by
+    simp only [laplaceKernelC]
+    rw [Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
+      Real.dist_eq]
+    have e1 : -τ * max x 0 = -(τ * max x 0) := by ring
+    have e2 : -τ * max y 0 = -(τ * max y 0) := by ring
+    rw [e1, e2]
+    calc |Real.exp (-(τ * max x 0)) - Real.exp (-(τ * max y 0))|
+        ≤ |τ * max x 0 - τ * max y 0| :=
+          exp_neg_lipschitz_on_nonneg
+            (mul_nonneg hτ (le_max_right x 0)) (mul_nonneg hτ (le_max_right y 0))
+      _ = τ * |max x 0 - max y 0| := by rw [← mul_sub, abs_mul, abs_of_nonneg hτ]
+      _ ≤ τ * |x - y| := mul_le_mul_of_nonneg_left (abs_max_sub_max_le_abs x y 0) hτ
+  have hpos : (0 : ℝ) < τ + 1 := by linarith
+  have hlt : τ * dist x y < ε := by
+    have h2 : (τ + 1) * dist x y < ε := by
+      calc (τ + 1) * dist x y < (τ + 1) * (ε / (τ + 1)) :=
+            mul_lt_mul_of_pos_left hxy hpos
+        _ = ε := by field_simp
+    nlinarith [dist_nonneg (x := x) (y := y)]
+  linarith
+
 #check @laplaceKernelC_continuous
 #check @laplaceKernelC_bdd
+#check @laplaceKernelC_uniformContinuous
 
 -- Smoke-test: on the support the clamp reproduces the kernel value at τ = 0.
 example : laplaceKernelC 0 1 = 1 := by
@@ -1244,6 +1316,7 @@ assert_no_sorry ProjectionValuedMeasure.norm_spectralLaplaceC_le_of_gapped
 assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC
 assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_continuous
 assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_bdd
+assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_uniformContinuous
 assert_pure_kernel ProjectionValuedMeasure.laplaceKernelC_eq_laplaceKernel_of_nonneg
 assert_pure_kernel ProjectionValuedMeasure.spectralLaplaceC
 assert_pure_kernel ProjectionValuedMeasure.norm_inner_stepApprox_laplaceKernelC_le
