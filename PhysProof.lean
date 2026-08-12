@@ -545,9 +545,7 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
   PhysProof.ProjectionValuedMeasure.integralBounded_add
   PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
-  PhysProof.ProjectionValuedMeasure.integralBounded_adjoint_continuous
   PhysProof.ProjectionValuedMeasure.integralBounded_comp
-  PhysProof.ProjectionValuedMeasure.integralBounded_comp_continuous
   PhysProof.ProjectionValuedMeasure.integralBounded_congr_fun
   PhysProof.ProjectionValuedMeasure.integralBounded_congr_proj
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp

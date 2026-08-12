@@ -4081,98 +4081,44 @@ theorem integralBounded_comp (E : ProjectionValuedMeasure H)
     ha_tends_lf.inner tendsto_const_nhds
   exact tendsto_nhds_unique ha_inner_lf ha_tends_fg
 
-/-- PVM integral multiplicativity for continuous bounded functions.
-Proved variant of integralBounded_comp that requires continuity.
+/-! **`integralBounded_comp_continuous` — DELETED session 828**
+(`prop-2026-08-12-007`, executed under Mischa's s826 standing authorization).
 
-The proof uses the diagonal limit argument: define a_n = stepApprox(f,n)(stepApprox(g,n)(x)).
-By stepApprox_comp, a_n = stepApprox(f*g,n)(x), so a_n → integralBounded(f*g)(x).
-By norm_stepApprox_le and convergence of stepApprox(g,n)(x) → integralBounded(g)(x),
-a_n also → integralBounded(f)(integralBounded(g)(x)). By uniqueness, the two limits agree. -/
-theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
-    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
-    (hfc : Continuous f) (hgc : Continuous g) :
-    (integralBounded E f hf hfc.measurable).comp (integralBounded E g hg hgc.measurable) =
-    integralBounded E (f * g) (mul_bdd hf hg) (hfc.measurable.mul hgc.measurable) := by
-  ext x
-  -- Define: b = (∫g dE)(x), b_n = stepApprox(g,n)(x), a_n = stepApprox(f,n)(b_n)
-  set b := (integralBounded E g hg hgc.measurable) x
-  set b_n : ℕ → H := fun n => (stepApprox E g n) x
-  set a_n : ℕ → H := fun n => (stepApprox E f n) (b_n n)
-  -- a_n = stepApprox(f*g,n)(x) by stepApprox_comp
-  have ha_eq : ∀ n, a_n n = (stepApprox E (f * g) n) x := by
-    intro n; exact ContinuousLinearMap.ext_iff.mp (stepApprox_comp E f g n) x
-  -- stepApprox(f*g,n)(x) → (∫(f*g) dE)(x) = RHS
-  have ha_tends_rhs : Filter.Tendsto a_n Filter.atTop
-      (nhds ((integralBounded E (f * g) (mul_bdd hf hg) (hfc.measurable.mul hgc.measurable)) x)) := by
-    rw [show a_n = fun n => (stepApprox E (f * g) n) x from funext ha_eq]
-    exact integralBounded_tendsto_stepApprox E (f * g) (mul_bdd hf hg)
-      (hfc.mul hgc) x
-  -- Convergence of b_n → b
-  have hg_conv := integralBounded_tendsto_stepApprox E g hg hgc x
-  -- a_n → (∫f dE)(b) = LHS, via diagonal limit argument
-  -- Extract bound constant for f
-  have hf_bdd := hf
-  obtain ⟨Cf, hCf⟩ := hf_bdd
-  have hCf_nn : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hCf 0)
-  have hf_conv := integralBounded_tendsto_stepApprox E f hf hfc b
-  have ha_tends_lhs : Filter.Tendsto a_n Filter.atTop
-      (nhds ((integralBounded E f hf hfc.measurable) b)) := by
-    rw [Metric.tendsto_atTop]
-    intro ε hε
-    rw [Metric.tendsto_atTop] at hf_conv
-    obtain ⟨N₁, hN₁⟩ := hf_conv (ε / 2) (half_pos hε)
-    rw [Metric.tendsto_atTop] at hg_conv
-    obtain ⟨N₂, hN₂⟩ := hg_conv (ε / (2 * (Cf + 1)))
-      (div_pos hε (by positivity))
-    refine ⟨max N₁ N₂, fun n hn => ?_⟩
-    have h1 : ‖b_n n - b‖ < ε / (2 * (Cf + 1)) := by
-      rw [← dist_eq_norm]
-      exact hN₂ n (le_trans (le_max_right _ _) hn)
-    have h2 : ‖(stepApprox E f n) b -
-        (integralBounded E f hf hfc.measurable) b‖ < ε / 2 := by
-      rw [← dist_eq_norm]
-      exact hN₁ n (le_trans (le_max_left _ _) hn)
-    calc dist (a_n n) ((integralBounded E f hf hfc.measurable) b)
-        = ‖a_n n - (integralBounded E f hf hfc.measurable) b‖ :=
-          dist_eq_norm _ _
-      _ = ‖((stepApprox E f n) (b_n n) -
-             (stepApprox E f n) b) +
-           ((stepApprox E f n) b -
-            (integralBounded E f hf hfc.measurable) b)‖ := by
-          congr 1; abel
-      _ ≤ ‖(stepApprox E f n) (b_n n - b)‖ +
-          ‖(stepApprox E f n) b -
-            (integralBounded E f hf hfc.measurable) b‖ := by
-          rw [map_sub]; exact norm_add_le _ _
-      _ ≤ Cf * ‖b_n n - b‖ +
-          ‖(stepApprox E f n) b -
-            (integralBounded E f hf hfc.measurable) b‖ :=
-          add_le_add
-            (norm_stepApprox_le E f Cf hCf_nn hCf n _)
-            le_rfl
-      _ < ε := by
-          have hCf_bound : Cf * ‖b_n n - b‖ ≤ ε / 2 := by
-            calc Cf * ‖b_n n - b‖
-                ≤ Cf * (ε / (2 * (Cf + 1))) :=
-                  mul_le_mul_of_nonneg_left (le_of_lt h1) hCf_nn
-              _ = ε * Cf / (2 * (Cf + 1)) := by ring
-              _ ≤ ε * (Cf + 1) / (2 * (Cf + 1)) := by
-                  gcongr; linarith
-              _ = ε / 2 := by field_simp
-          linarith
-  -- Both limits agree by uniqueness of limits in Hausdorff spaces
-  exact tendsto_nhds_unique ha_tends_lhs ha_tends_rhs
+It proved multiplicativity for continuous `f`, `g` through the *measurable*
+`integralBounded`, and therefore carried
+`weighted_stepFun_L2_convergence` — the axiom s800/s801 REFUTED (`False` is
+derivable from it). Measured s812 and re-measured s828: **zero live
+consumers**. Every mention outside its own declaration was a comment in the
+successor below saying "mirror this one's proof"; those are now
+self-contained.
 
-/-- **Continuous-f variant of `integralBounded_comp_continuous`**
-    (s498, ST-A6 Artifact 5). Composition of two axiom-free
-    continuous-f integrals equals the axiom-free integral of the
-    product.
+Its axiom-free successor `integralBoundedContinuous_comp` (s573) proves the
+same identity on the continuous path and is certified in
+`PVMIntegrationAxiomAudit.lean`.
 
-    Proof (s573, direct): mirror `integralBounded_comp_continuous`'s
-    diagonal-limit argument on the axiom-free continuous tendsto, rather
-    than rewriting via the agreement theorem (which would carry
-    `weighted_stepFun_L2_convergence`). Certified axiom-free in
+**Why they existed, and the shape worth carrying forward.** s573 built the
+axiom-free route and — correctly — kept the originals as the proof template
+it mirrored. What was never done is the second step: once the successors
+landed and nothing consumed the originals, the originals became dead weight
+resting on a premise that has since been refuted. A template you have
+finished copying is not a dependency. -/
+
+/-- **PVM integral multiplicativity for continuous bounded functions**
+    (s498, ST-A6 Artifact 5). Composition of two axiom-free continuous-`f`
+    integrals equals the axiom-free integral of the product.
+
+    Proof (s573, direct — the diagonal-limit argument, stated in full here
+    since s828 deleted the measurable-grade original it used to point at).
+    Set `b = (∫g dE) x` and `a_n = stepApprox(f,n)(stepApprox(g,n)(x))`. By
+    `stepApprox_comp`, `a_n = stepApprox(f·g, n)(x)`, so `a_n → (∫f·g dE) x`.
+    Separately `stepApprox(g,n)(x) → b`, and `stepApprox(f,n)` is uniformly
+    bounded by a constant for `f`, so `a_n → (∫f dE) b` as well. Uniqueness
+    of limits in a Hausdorff space identifies the two.
+
+    The argument runs on the axiom-free continuous `tendsto` throughout
+    rather than bridging through `integralBoundedContinuous_eq_integralBounded`
+    — that bridge names the measurable `integralBounded` and would drag in
+    the REFUTED `weighted_stepFun_L2_convergence`. Certified axiom-free in
     `PVMIntegrationAxiomAudit.lean`. -/
 theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
@@ -4181,11 +4127,13 @@ theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H)
     (integralBoundedContinuous E f hf hfc).comp
         (integralBoundedContinuous E g hg hgc) =
       integralBoundedContinuous E (f * g) (mul_bdd hf hg) (hfc.mul hgc) := by
-  -- DIRECT proof (s573): mirror `integralBounded_comp_continuous`'s diagonal-
-  -- limit argument on the axiom-free continuous tendsto, rather than bridging
-  -- through `integralBoundedContinuous_eq_integralBounded` (which names the
-  -- measurable `integralBounded` and so drags in the
-  -- `weighted_stepFun_L2_convergence` axiom).
+  -- DIRECT proof (s573): the diagonal-limit argument on the axiom-free
+  -- continuous tendsto — a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges
+  -- to BOTH (∫f·g dE)x (via stepApprox_comp) and (∫f dE)((∫g dE)x) (via the
+  -- uniform bound on stepApprox f), so the two agree. NOT via
+  -- `integralBoundedContinuous_eq_integralBounded`: that bridge names the
+  -- measurable `integralBounded` and so drags in the REFUTED
+  -- `weighted_stepFun_L2_convergence` axiom.
   ext x
   set b := (integralBoundedContinuous E g hg hgc) x
   set b_n : ℕ → H := fun n => (stepApprox E g n) x
@@ -4557,70 +4505,39 @@ theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
   -- By uniqueness of limits: ⟨lf, y⟩ = ⟨x, lfbar⟩
   exact tendsto_nhds_unique hLHS hRHS'
 
-/-- PVM integral adjoint identity for continuous bounded functions.
-Proved variant of integralBounded_adjoint that requires continuity.
+/-! **`integralBounded_adjoint_continuous` — DELETED session 828**
+(`prop-2026-08-12-007`, executed under Mischa's s826 standing authorization).
 
-The proof passes to limits from inner_stepApprox_adjoint (proved):
-  ⟨stepApprox(f,n)(x), y⟩ = ⟨x, stepApprox(conj f, n)(y)⟩
-Using integralBounded_tendsto_stepApprox and continuity of inner product,
-both sides converge to the desired identity. -/
-theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hfc : Continuous f)
-    (x y : H) :
-    @inner ℂ H _ (integralBounded E f hf hfc.measurable x) y =
-    @inner ℂ H _ x
-      (integralBounded E (fun t => starRingEnd ℂ (f t))
-        (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y) := by
-  -- Step approximations converge to integralBounded
-  have hf_conv :=
-    integralBounded_tendsto_stepApprox E f hf hfc x
-  have hfc_conj : Continuous (fun t => starRingEnd ℂ (f t)) :=
-    continuous_star.comp hfc
-  have hfbar_conv :=
-    integralBounded_tendsto_stepApprox E
-      (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) hfc_conj y
-  -- LHS: ⟨stepApprox(f,n)(x), y⟩ → ⟨integralBounded(f)(x), y⟩
-  have hLHS : Filter.Tendsto
-      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
-      Filter.atTop
-      (nhds (@inner ℂ H _ (integralBounded E f hf hfc.measurable x) y)) :=
-    Filter.Tendsto.inner hf_conv tendsto_const_nhds
-  -- RHS: ⟨x, stepApprox(conj f, n)(y)⟩ → ⟨x, integralBounded(conj f)(y)⟩
-  have hRHS : Filter.Tendsto
-      (fun n => @inner ℂ H _ x
-        ((stepApprox E (fun t => starRingEnd ℂ (f t)) n) y))
-      Filter.atTop
-      (nhds (@inner ℂ H _ x
-        (integralBounded E (fun t => starRingEnd ℂ (f t))
-          (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y))) :=
-    tendsto_const_nhds.inner hfbar_conv
-  -- Both sequences are equal by inner_stepApprox_adjoint
-  have hstep_eq : ∀ n,
-      @inner ℂ H _ ((stepApprox E f n) x) y =
-      @inner ℂ H _ x
-        ((stepApprox E (fun t => starRingEnd ℂ (f t)) n) y) :=
-    fun n => inner_stepApprox_adjoint E f n x y
-  -- Both limits agree
-  have hRHS' : Filter.Tendsto
-      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
-      Filter.atTop
-      (nhds (@inner ℂ H _ x
-        (integralBounded E (fun t => starRingEnd ℂ (f t))
-          (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y))) :=
-    hRHS.congr (fun n => (hstep_eq n).symm)
-  exact tendsto_nhds_unique hLHS hRHS'
+It proved the adjoint identity for continuous `f` through the *measurable*
+`integralBounded`, and therefore carried
+`weighted_stepFun_L2_convergence` — the axiom s800/s801 REFUTED (`False` is
+derivable from it). Measured s812 and re-measured s828: **zero live
+consumers**. Its only mentions outside its own declaration were the two
+prose lines in the successor below saying "mirror this one's proof"; those
+are now self-contained, so nothing dangles.
 
-/-- **Continuous-f variant of `integralBounded_adjoint_continuous`**
-    (s498, ST-A6 Artifact 7). Adjoint identity on the axiom-free CLM
-    path: the inner product of `integralBoundedContinuous E f` with
-    its argument switched equals the inner product through the
-    conjugate function.
+Its axiom-free successor `integralBoundedContinuous_adjoint` (s573) proves
+the same identity on the continuous path and is certified in
+`PVMIntegrationAxiomAudit.lean`. -/
 
-    Proof (s573, direct): mirror `integralBounded_adjoint_continuous` on
-    the axiom-free continuous tendsto + `inner_stepApprox_adjoint`, rather
-    than rewriting via the agreement theorem (which would carry
-    `weighted_stepFun_L2_convergence`). Certified axiom-free in
+/-- **PVM integral adjoint identity for continuous bounded functions**
+    (s498, ST-A6 Artifact 7). Adjoint identity on the axiom-free CLM path:
+    the inner product of `integralBoundedContinuous E f` with its argument
+    switched equals the inner product through the conjugate function.
+
+    Proof (s573, direct — stated in full here since s828 deleted the
+    measurable-grade original it used to point at). At each level the step
+    approximations already satisfy the adjoint identity
+    (`inner_stepApprox_adjoint`): `⟨stepApprox(f,n) x, y⟩ =
+    ⟨x, stepApprox(conj f, n) y⟩`. Both sides converge — the left via
+    `integralBoundedContinuous_tendsto_stepApprox` at `f`, the right at
+    `conj f` — and the inner product is continuous in each argument, so
+    uniqueness of limits gives the identity in the limit.
+
+    The argument runs on the axiom-free continuous `tendsto` throughout
+    rather than bridging through `integralBoundedContinuous_eq_integralBounded`
+    — that bridge names the measurable `integralBounded` and would carry the
+    REFUTED `weighted_stepFun_L2_convergence`. Certified axiom-free in
     `PVMIntegrationAxiomAudit.lean`. -/
 theorem integralBoundedContinuous_adjoint
     (E : ProjectionValuedMeasure H)
@@ -4630,11 +4547,12 @@ theorem integralBoundedContinuous_adjoint
     @inner ℂ H _ x
       (integralBoundedContinuous E (fun t => starRingEnd ℂ (f t))
         (conj_bdd hf) (continuous_star.comp hfc) y) := by
-  -- DIRECT proof (s573): mirror `integralBounded_adjoint_continuous` on the
-  -- axiom-free continuous tendsto + `inner_stepApprox_adjoint`, rather than
-  -- bridging through `integralBoundedContinuous_eq_integralBounded` (which
-  -- names the measurable `integralBounded` and so carries
-  -- `weighted_stepFun_L2_convergence`).
+  -- DIRECT proof (s573): pass `inner_stepApprox_adjoint` to the limit along
+  -- the axiom-free continuous tendsto at f and at conj f, using continuity of
+  -- the inner product in each argument. NOT via
+  -- `integralBoundedContinuous_eq_integralBounded`: that bridge names the
+  -- measurable `integralBounded` and so carries the REFUTED
+  -- `weighted_stepFun_L2_convergence`.
   have hfc_conj : Continuous (fun t => starRingEnd ℂ (f t)) :=
     continuous_star.comp hfc
   have hf_conv := integralBoundedContinuous_tendsto_stepApprox E f hf hfc x
