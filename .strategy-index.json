@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T20:34:11.313126",
+  "generated": "2026-08-11T20:51:17.996987",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31489,6 +31489,86 @@
       "sorry_refs": [
         "pairs"
       ]
+    },
+    {
+      "description": "**Reading the file before writing the proof.** Both helpers the theorem needs \u2014 `inner_proj_disjoint` for pairwise orthogonality and `norm_sq_sum_orthogonal` for the partial sums \u2014 were already sittin",
+      "session": 805,
+      "heading": "What worked",
+      "sorry_refs": [
+        "inner_proj_disjoint",
+        "norm_sq_sum_orthogonal",
+        "SpectralMeasure.lean"
+      ]
+    },
+    {
+      "description": "**Stating the sequential form rather than fighting `HasSum`.** \u03c3-additivity as `Tendsto (fun n => \u2211 i in range n, \u2026)` is exactly what `proj_iUnion_disjoint` hands over, and exactly what the Ulam argum",
+      "session": 805,
+      "heading": "What worked",
+      "sorry_refs": [
+        "HasSum",
+        "Tendsto (fun n => \u2211 i in range n, \u2026)",
+        "proj_iUnion_disjoint",
+        "HasSum"
+      ]
+    },
+    {
+      "description": "**Scoping the docstring downward.** A reader who skims that section should come away with *less* confidence than one who finishes it. The claim is about the structure as defined, it refutes nothing, a",
+      "session": 805,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What did not work: `open Filter Set`.** `Set.Pairwise` shadows the root `Pairwise`, so `Pairwise (Disjoint on f)` failed to unify against the structure field's own type. Two elaboration rounds lost ",
+      "session": 805,
+      "heading": "What worked",
+      "sorry_refs": [
+        "open Filter Set",
+        "Set.Pairwise",
+        "Pairwise",
+        "Pairwise (Disjoint on f)",
+        "MeasureTheory Set Function"
+      ]
+    },
+    {
+      "description": "**What did not work at first: `Disjoint on f` outside `open Function`.** `on` is `Function.onFun` notation; the explicit `Function.onFun Disjoint f` form elaborated immediately, and the landed version",
+      "session": 805,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Disjoint on f",
+        "open Function",
+        "on",
+        "Function.onFun",
+        "Function.onFun Disjoint f",
+        "on",
+        "Function"
+      ]
+    },
+    {
+      "description": "**When a grading argument lives in prose, formalize the hypothesis it consumes, not the argument.** Ulam's theorem is not in Mathlib and building it would be a session of set theory; the object it con",
+      "session": 805,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Orthogonality plus norm-continuity converts vector convergence into measure convergence for free.** The structure field gives convergence of `\u2211 E(f\u1d62) x` in `H`; orthogonality makes the scalar partia",
+      "session": 805,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2211 E(f\u1d62) x",
+        "H",
+        "Filter.Tendsto.norm",
+        ".mul"
+      ]
+    },
+    {
+      "description": "**A `Set \u03b1 \u2192 _` field with a \u03c3-additivity law is a set-theoretic commitment, not a generality choice.** Writing `Set \u211d` where `MeasurableSet` was meant does not merely widen a theorem \u2014 it can make th",
+      "session": 805,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Set \u03b1 \u2192 _",
+        "Set \u211d",
+        "MeasurableSet"
+      ]
     }
   ],
   "successful_strategies": [
@@ -35394,6 +35474,16 @@
       "type": "pattern",
       "context": "private_blindspot_sweeps",
       "description": "FALSIFIER RUN THE SAME SESSION, verdict PARTIAL \u2014 the useful outcome. Audited all five Lean-side honesty instruments: of the TWO that actually sweep the environment, BOTH had the private blind spot (#axiom_carriers repaired s803, #axiom_pair_census's heaviest-carriers ranking repaired s804). The oth"
+    },
+    {
+      "type": "strategy",
+      "context": "session_805",
+      "description": "session 805: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_805",
+      "description": "Objective: turn the all-sets PVM finding into a theorem. Two axioms (spectralPVM_exists_axiom, proj_inner_diag_of_measurable_agreement) are graded by a Ulam argument that currently lives only in prose: because ProjectionValuedMeasure.proj is Set R to OrthogonalProjection with sigma-additivity over A"
     }
   ],
   "effectiveness": [
@@ -40697,10 +40787,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4318,
+    "journal_insights": 4326,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 14,
+    "activity_events": 16,
     "effectiveness_scored": 346
   },
   "by_module": {

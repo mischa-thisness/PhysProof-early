@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-11T20:35:04-06:00 -->
+<!-- Last updated: 2026-08-11T20:52:11-06:00 -->
 
 ## Current Project State
 
@@ -310,8 +310,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       804 sessions
+       805 sessions
 
 ### Next Priority
-1. **Build multiplication-by-n on `ℓ²(ℕ)`** with the maximal domain, and feed it `pushforward_secondMoment_set_eq_univ`. That is the single construction between `constructSpectralPVM_domain_scalarMeasure_axiom`'s proved collapse and a fourth kernel-checked `False`. Do **not** re-root that statement onto the axiom-clean s746/s749 Borel construction — that transplants a broken statement onto proved ground.
+1. **Build multiplication-by-n on `ℓ²(ℕ)`** with maximal domain and feed it `pushforward_secondMoment_set_eq_univ` — the single construction between `constructSpectralPVM_domain_scalarMeasure_axiom`'s proved collapse and a fourth kernel-checked `False`. Top of the list two sessions running, and it will stay there until someone builds it.
+2. **Add an `independent-of-ZFC` tier to the axiom ledger.** `axiom-stratification.py` has no bucket for it; both graded axioms currently read as ordinary Mathlib debt, which understates what they cost.
 - …(truncated — see latest journal)

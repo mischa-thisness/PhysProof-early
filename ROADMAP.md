@@ -14,7 +14,7 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Honest done: <!-- AUTO-STATE:counts:headline -->681 = 580 genuine + 21 specified + 80 axiom-discharged + 5 vacuous<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->854<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
-**Axioms: <!-- AUTO-STATE:axioms -->161 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 65 · L3 26 · L4 69 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.06<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->41.7%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
+**Axioms: <!-- AUTO-STATE:axioms -->161 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 65 · L3 25 · L4 70 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.11<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->41.7%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
 
 **Validation experiments: <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->227 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
@@ -102,9 +102,9 @@ The s397 charter retired the word "blocker" for anything Mathlib-shaped. What
 used to be a blocker list is a build queue: each entry is mathematics this
 repository will construct, not a ticket waiting on someone else.
 
-1. **In-house debt axioms (L2, currently <!-- AUTO-STATE:axioms:levels -->L2 65 · L3 26 · L4 69 · L5 1<!-- /AUTO-STATE:axioms:levels -->).** Tracked in `PhysProof/Axioms/MathLibDebt.lean` and inventoried in [docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md) — read that document as the build queue its charter banner says it is.
+1. **In-house debt axioms (L2, currently <!-- AUTO-STATE:axioms:levels -->L2 65 · L3 25 · L4 70 · L5 1<!-- /AUTO-STATE:axioms:levels -->).** Tracked in `PhysProof/Axioms/MathLibDebt.lean` and inventoried in [docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md) — read that document as the build queue its charter banner says it is.
 2. **The L5 placeholder.** One axiom sits at L5: `KillingFormNegativeDefinite.placeholder` (`PhysProof/Algebra/LieGroup/CompactSimple.lean`). It exists *because* s648 removed a degenerate-witness fake proof and replaced it with an honest named debt axiom — the level went 0 → 1 as the tree got more honest. It matches the `opaque P : Prop; axiom P.placeholder : P` shape that `axiom-stratification.py`'s ledgers exempt, but was never registered in `frontierResearchItems` or `mathlibDebtItems`. Whether it is L2 (Knapp Cor. IV.4.29, textbook) or L4 (blocked on our own placeholder `LieAlgebraOf` type) is an open classification call.
-3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->2.06<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
+3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->2.11<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
 
 ---
 
