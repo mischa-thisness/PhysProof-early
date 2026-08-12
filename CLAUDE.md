@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T08:26:43-06:00 -->
+<!-- Last updated: 2026-08-12T08:40:44-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,14 +310,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       821 sessions
+       822 sessions
 
 ### Next Priority
-1. **Tie `spectralMeasureH` to the spectrum condition** — i.e. prove `E` is
-   supported in `[0,∞)` for a Wightman theory. It is the gate on retiring the old
-   `spectralLaplace` / `schwingerTwoPoint` chain (kernel agreement is not operator
-   agreement without it), it is named in the `laplaceKernel` docstring as already
-   missing, and it is small. This is the highest-value next brick in the file.
-2. **Sweep for other `private` cross-file walls.** This session's mispricing came
-   from one; the same shape could be inflating other "needs building" estimates.
+1. **`prop-2026-08-12-012`** — the detector. Ground truth is already measured and
+   listed above, which is the expensive half of building one.
+2. **Run `pexp-821-01`'s falsifier** — for each `private theorem` under
+   `Analysis/`, does a public sibling of the same shape exist at another grade?
+   Scoped into this iteration, not run; recheck still stands at s824.
+3. **Tie `spectralMeasureH` to the spectrum condition** — unchanged from s821 and
+   still the highest-value Lean brick in `WickRotation.lean`: it gates retiring
+   the old all-sets chain.
 - …(truncated — see latest journal)

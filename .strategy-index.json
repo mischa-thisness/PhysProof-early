@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T08:25:50.554885",
+  "generated": "2026-08-12T08:39:50.706712",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32526,6 +32526,66 @@
       "session": 821,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 scoping the iteration to what it could finish.** Two full Lean arcs had already landed this run; a third would have been half-done. Running a promised measurement instead is a complete unit",
+      "session": 822,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 checking the source before blaming the mirrors.** My first framing was \"eight files are careless\". Reading the axiom's own declaration inverted it: that docstring is *exemplary* \u2014 it names ",
+      "session": 822,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prop-2026-08-08-005"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 searching with a window rather than a line.** Matching the axiom name and the debt-word on the *same* line would have found perhaps a third of these; most hits have the name on one line and",
+      "session": 822,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 reusing the in-tree refutation idiom as the detector's ground truth.** The refuted set is not a judgement call: `weighted_stepFun_L2_convergence_refuted` and `weighted_stepFun_L2_convergenc",
+      "session": 822,
+      "heading": "What worked",
+      "sorry_refs": [
+        "weighted_stepFun_L2_convergence_refuted",
+        "weighted_stepFun_L2_convergence_general_yields_false",
+        "assert_not_axiom ... uses weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 my initial read of what kind of failure this is.** I expected an authoring failure and filed my first draft of the proposal that way. It is a propagation failure, which recurs by const",
+      "session": 822,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A correction that lands at the source does not travel to its mirrors, and the",
+      "session": 822,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*How to apply:* when an axiom, definition or status changes, grep the tree for",
+      "session": 822,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on \u2014 by not forcing it.** This is the inverse of the",
+      "session": 822,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That the declaration site was *better* than I expected,",
+      "session": 822,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36626,6 +36686,21 @@
       "type": "pattern",
       "context": "private_is_a_cross_file_wall",
       "description": "REUSABLE, and it is the s150 lesson arriving from the other side. The Borel-grade Bessel bound that this port needed already existed, fully proved, in BoundedBorelIntegration.lean -- declared private because at the time only one caller in that file consumed it. PROTOCOLS.md's own Private Lemma Conve"
+    },
+    {
+      "type": "strategy",
+      "context": "session_822",
+      "description": "session 822: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "s822",
+      "description": "Iteration 3, scoped deliberately smaller than the last two. Rather than open a third Lean arc I cannot finish cleanly, run the two sweeps I promised and have not done: (1) s820's \u2014 any declaration whose axiom closure holds the REFUTED weighted_stepFun_L2_convergence while its docstring calls it 'Mat"
+    },
+    {
+      "type": "discovery",
+      "context": "refuted_axiom_prose_drift",
+      "description": "S820's DEFECT IS A CLASS, MEASURED: 21 line-level hits across 8 files describe weighted_stepFun_L2_convergence as a 'Mathlib-debt axiom'. It is REFUTED (s800/s801 derive False from it), and debt and refuted are entirely different epistemic states -- a theorem carrying debt is unproved, one carrying "
     }
   ],
   "effectiveness": [
@@ -41929,10 +42004,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4460,
+    "journal_insights": 4469,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 53,
+    "activity_events": 56,
     "effectiveness_scored": 346
   },
   "by_module": {
