@@ -828,6 +828,122 @@ private theorem constructSpectralPVM_domain_scalarMeasure
               x)))))} :=
   constructSpectralPVM_domain_scalarMeasure_axiom T hsa
 
+/-! ### The right-hand side collapses (session 806)
+
+The axiom above characterises `D(T)` as an integer-grid second-moment set
+against `constructSpectralPVM T hsa`. That PVM is a ψ-pushforward, with
+`ψ = invBoundedTransformFun`, and **ψ maps all of `ℝ` into `(-1, 1)`**. So of
+the integer bands `[k, k+1)` the pushforward can charge, every one with
+`k ∉ {-1, 0}` has empty preimage; `k = 0` is annihilated by its own
+coefficient `k² = 0`; and `k = -1` contributes a term that does not depend on
+`n`. The supremum over `n` is therefore bounded for *every* vector.
+
+The three theorems below prove exactly that, axiom-free: for **any** PVM
+whatsoever, the second-moment set is `Set.univ`.
+
+**What this does and does not establish.** It does *not* prove the axiom
+false, and this section deliberately stops short of claiming so. It shows the
+right-hand side carries no information, so the axiom asserts
+`(T.domain : Set H) = Set.univ` for every self-adjoint `T` — which is false as
+soon as one self-adjoint operator with a proper domain exists. Two ingredients
+are missing and both are named rather than assumed:
+
+1. **The reduction of `constructSpectralPVM T hsa` to the ψ-pushforward.** The
+   s803 audit recorded this as definitional. It is not free: stating the
+   composite and closing it by `exact` hits a `whnf` heartbeat timeout
+   (measured s806). Whether it holds by a cheap `rfl` under
+   `set_option maxRecDepth`, needs a `simp` lemma, or fails, is open.
+2. **A self-adjoint operator with a proper domain.** `diagOpMax lam` is proved
+   self-adjoint for every `lam` (`diagOpMax_isSelfAdjoint`,
+   `DiagonalOperatorSpectrum.lean`), and its domain is
+   `maxDomain lam = {x ∈ ℓ² | (lam · x) ∈ ℓ²}`. For `lam k = k` the witness is
+   `x k = 1/(k+1)`: square-summable, while `‖k/(k+1)‖² → 1 ≠ 0` so the image is
+   not. That argument is three lines on paper; the `Memℓp` API route was not
+   found in the time available (`exact?` failed on
+   `Memℓp f 2 → Summable (fun k => ‖f k‖ ^ (2:ℝ))`).
+
+Landing the collapse without the two remaining pieces is the point: it moves a
+finding that existed only in an agent's scratch file into the tree, with the
+gap named at the exact place a reader will look for it. -/
+
+section SecondMomentCollapse
+
+/-- `ψ(t) = t / √(1 + t²)` lands strictly inside `(-1, 1)`. -/
+theorem psi_abs_lt_one (t : ℝ) : |invBoundedTransformFun t| < 1 := by
+  unfold invBoundedTransformFun
+  have hs : (0 : ℝ) < Real.sqrt (1 + t ^ 2) := Real.sqrt_pos.mpr (by positivity)
+  have habs : |t| < Real.sqrt (1 + t ^ 2) := by
+    have h1 : |t| = Real.sqrt (t ^ 2) := (Real.sqrt_sq_eq_abs t).symm
+    rw [h1]
+    exact Real.sqrt_lt_sqrt (sq_nonneg t) (by linarith)
+  rw [abs_div, abs_of_pos hs]
+  exact (div_lt_one hs).mpr habs
+
+/-- For every integer `k` outside `{-1, 0}` the ψ-preimage of the unit band
+    `[k, k+1)` is EMPTY — the line is squeezed into `(-1,1)`, which meets only
+    the two bands `[-1,0)` and `[0,1)`. -/
+theorem preimage_band_empty (k : ℤ) (hk : k ≠ 0) (hk' : k ≠ -1) :
+    invBoundedTransformFun ⁻¹' Set.Ico (k : ℝ) ((k : ℝ) + 1) = ∅ := by
+  ext t
+  simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_empty_iff_false, iff_false,
+    not_and, not_lt]
+  intro hlow
+  have hb := psi_abs_lt_one t
+  rw [abs_lt] at hb
+  rcases lt_or_gt_of_ne hk with hneg | hpos
+  · have hk2 : k ≤ -2 := by omega
+    have hkr : ((k : ℝ)) ≤ -2 := by exact_mod_cast hk2
+    linarith [hb.1]
+  · have hk1 : (1 : ℤ) ≤ k := by omega
+    have hkr : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk1
+    linarith [hb.2]
+
+/-- **The collapse.** For *every* PVM, the integer-grid second-moment set that
+    the axiom above uses as its right-hand side is all of `H`. -/
+theorem pushforward_secondMoment_set_eq_univ (E : ProjectionValuedMeasure H) :
+    {x : H | BddAbove (Set.range (fun n : ℕ =>
+      Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
+        (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
+          x ((E.proj (invBoundedTransformFun ⁻¹' Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm
+              x)))))} = Set.univ := by
+  ext x
+  simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  set g : ℤ → ℝ := fun k =>
+    (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
+      x ((E.proj (invBoundedTransformFun ⁻¹' Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm x))
+    with hg
+  have hzero : ∀ k : ℤ, k ≠ -1 → g k = 0 := by
+    intro k hk
+    by_cases hk0 : k = 0
+    · subst hk0; simp [hg]
+    · have hemp := preimage_band_empty k hk0 hk
+      have hpz : (E.proj (invBoundedTransformFun ⁻¹' Set.Ico (k : ℝ) ((k : ℝ) + 1))) =
+          OrthogonalProjection.zero := by rw [hemp]; exact E.proj_empty
+      simp only [hg, hpz]
+      have hz : (OrthogonalProjection.zero (H := H)).toClm x = 0 := rfl
+      rw [hz]
+      simp
+  refine ⟨max 0 (g (-1)), ?_⟩
+  rintro y ⟨n, rfl⟩
+  show (Finset.Icc (-(n : ℤ)) (n : ℤ)).sum g ≤ max 0 (g (-1))
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · subst hn
+    simp only [Nat.cast_zero, neg_zero, Finset.Icc_self, Finset.sum_singleton]
+    rw [hzero 0 (by decide)]
+    exact le_max_left _ _
+  · have hmem : (-1 : ℤ) ∈ Finset.Icc (-(n : ℤ)) (n : ℤ) := by
+      rw [Finset.mem_Icc]
+      have h1 : (1 : ℤ) ≤ (n : ℤ) := by exact_mod_cast hn
+      omega
+    rw [Finset.sum_eq_single_of_mem (-1 : ℤ) hmem (fun b _ hb => hzero b hb)]
+    exact le_max_right _ _
+
+assert_no_sorry psi_abs_lt_one
+assert_no_sorry preimage_band_empty
+assert_no_sorry pushforward_secondMoment_set_eq_univ
+
+end SecondMomentCollapse
+
 /-- Orthogonal projection equality from diagonal inner products.
 
 If ⟨x, P₁x⟩ = ⟨x, P₂x⟩ for all x ∈ H, then P₁ = P₂.
