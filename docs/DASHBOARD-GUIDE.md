@@ -260,10 +260,20 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 
 - **Code**: `dashboard/src/` Cloudflare Worker. `index.js` is the request router (routes + redirects + SPA shell); `api/routes.js` handles `/api/*`; `html/shell.js` is the SPA client bundle (graph / live / inspect panel); per-view modules in `views/`; papers and assets in `assets/`.
 - **Security:** All HTML template variables escaped via `escapeHtml()`. Write endpoints enforce 120 req/min rate limiting (raised from 30 for parallel sessions; source of truth `dashboard/src/api/routes.js`). Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
-- **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`). API key passed via temp file (not CLI args). Pre-deploy gates:
-  - **Layer 1:** `validate-dashboard-js.js` — source-level checks (comment-eating-code, apostrophe escaping, regex escapes, brace balance)
-  - **Layer 1.5:** Inline JS syntax gate — renders HTML, extracts `<script>`, runs through V8 parser. Catches esbuild minification bugs.
-  - **Layer 2:** Worker startup test — wrangler dev serves valid HTML
+- **Deploy**: `make deploy` — calls the Cloudflare API directly (NOT `wrangler deploy`). Credentials are passed via temp file, never CLI args, so they never appear in `ps aux`.
+  - **Credential resolution is four layers, and the first three are non-interactive** (s820), so an unattended deploy never blocks on a human:
+    1. env var (`CF_API_TOKEN`, or the deprecated `CF_API_KEY`) from the shell or `.env`
+    2. **credentials file** — `$PHYSPROOF_CRED_FILE`, default `~/.config/physproof/deploy.env`, mode 0600
+    3. system keyring via `secret-tool`
+    4. 1Password `op` CLI — **interactive**, last resort only
+  - Layer 2 is the one that makes unattended deploys reliable. The keyring (layer 3) is *not* session-independent: `secret-tool` needs a live keyring daemon on `DBUS_SESSION_BUS_ADDRESS` and an unlocked wallet, so cron runs, systemd units, detached autonomous loops started before desktop login, and post-reboot deploys all fell through to layer 4 and hung on a prompt nobody was there to answer. A plain 0600 file has no daemon, bus, session or vault dependency, and works inside agent worktrees (which carry no `.env` — it is gitignored).
+  - The file holds a **scoped** token only — Workers Scripts:Edit + Workers KV Storage:Edit on this account, nothing else. The Global API Key is deliberately never written to disk: it cannot be scoped and controls DNS, tunnels and billing. It stays in the keyring / 1Password as a manual fallback.
+  - A successful layer-4 `op` fetch auto-caches into *both* the keyring and the file, so the interactive path heals itself into a permanent one. Every `op` call is `timeout`-bounded — on a locked vault `op` blocks indefinitely rather than failing.
+  - Rotating or revoking: mint a replacement at <https://dash.cloudflare.com/profile/api-tokens>, write it to `~/.config/physproof/deploy.env` as `CF_API_TOKEN=…`, and `chmod 600`. Wipe caches with `rm -f ~/.config/physproof/deploy.env` and `secret-tool clear service physproof-deploy key cf_api_token`.
+  - Pre-deploy gates:
+    - **Layer 1:** `validate-dashboard-js.js` — source-level checks (comment-eating-code, apostrophe escaping, regex escapes, brace balance)
+    - **Layer 1.5:** Inline JS syntax gate — renders HTML, extracts `<script>`, runs through V8 parser. Catches esbuild minification bugs.
+    - **Layer 2:** Worker startup test — wrangler dev serves valid HTML
 - **Data sync**: `push-dashboard.sh` syncs to Cloudflare KV:
   - `.sorry-db` (sorry registry), `.audit-db` (integrity), `.contagion-db` (poison graph)
   - `.references-db` (ephemeral — parsed from Lean source, includes narratives)

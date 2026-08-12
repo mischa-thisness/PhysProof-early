@@ -192,19 +192,35 @@ fi
 # via X-Auth-Email/X-Auth-Key, DEPRECATED per the 2026-06-10 audit (full
 # account control, non-scopable, cached in an auto-unlocked keyring).
 #
-# Three-layer lookup per credential so the happy path never prompts again:
+# Four-layer lookup per credential. Layers 1-3 are ALL non-interactive, so an
+# unattended deploy never blocks on a human; layer 4 is the last resort.
 #
 #   1. env var (set in .env or current shell)
-#   2. System keyring via `secret-tool` (libsecret / kwallet / gnome-keyring)
-#   3. 1Password `op` CLI — REQUIRES prior `op signin` (interactive)
+#   2. credentials file ($PHYSPROOF_CRED_FILE, default ~/.config/physproof/deploy.env)
+#   3. system keyring via `secret-tool` (libsecret / kwallet / gnome-keyring)
+#   4. 1Password `op` CLI — REQUIRES prior `op signin` (INTERACTIVE)
+#
+# Why layer 2 exists (s820): the keyring was the only non-interactive source,
+# and it is not in fact session-independent — `secret-tool` needs a running
+# keyring daemon reachable over DBUS_SESSION_BUS_ADDRESS *and* an unlocked
+# wallet. A deploy from cron, from a systemd unit, from a detached autonomous
+# loop started before desktop login, or immediately after a reboot therefore
+# fell through to layer 4 and blocked on a prompt nobody was present to
+# answer. A plain 0600 file has none of those dependencies: no daemon, no
+# bus, no desktop session, no vault. It also works inside agent worktrees,
+# which do not carry the repo's .env.
+#
+# The file holds the SCOPED token only. The Global API Key is deliberately
+# never written to disk — it cannot be scoped and controls DNS, tunnels and
+# billing, so it stays in the keyring / 1Password as a manual fallback.
 #
 # Each layer checks the scoped token first, then the legacy key. On a
-# successful `op` fetch we automatically cache into the keyring, so the
-# next deploy uses layer 2 (zero friction, keyring auto-unlocks with desktop
-# login). If the credential is ever rotated, the keyring copy goes stale, the
-# API call fails, and the script falls back to `op` to recache.
+# successful `op` fetch we cache into BOTH the keyring and the file, so the
+# next deploy resolves at layer 2. If a credential is ever rotated, the cached
+# copies go stale, the API call fails, and the script falls back to `op`.
 #
-# To wipe the cache manually:
+# To wipe the caches manually:
+#   rm -f ~/.config/physproof/deploy.env
 #   secret-tool clear service physproof-deploy key cf_api_token
 #   secret-tool clear service physproof-deploy key cf_api_key
 #   secret-tool clear service physproof-deploy key cf_analytics_token
@@ -212,6 +228,7 @@ CF_API_TOKEN="${CF_API_TOKEN:-}"
 CF_API_KEY="${CF_API_KEY:-}"
 CF_ANALYTICS_TOKEN="${CF_ANALYTICS_TOKEN:-}"
 CRED_SOURCE=""
+CRED_FILE="${PHYSPROOF_CRED_FILE:-$HOME/.config/physproof/deploy.env}"
 
 # Layer 1: env var (set in .env or shell)
 if [ -n "$CF_API_TOKEN" ]; then
@@ -220,7 +237,33 @@ elif [ -n "$CF_API_KEY" ]; then
     CRED_SOURCE="env (global key)"
 fi
 
-# Layer 2: system keyring (libsecret) — scoped token first.
+# Layer 2: credentials file. Values are extracted key-by-key rather than the
+# file being `source`d, so a stray line can never execute code in the deploy
+# shell. Every branch is written as an explicit if/fi: under `set -e` a bare
+# `[ -z "$X" ] && X=...` aborts the script the moment the test is false.
+cred_file_get() {
+    [ -f "$CRED_FILE" ] || return 0
+    grep -m1 -E "^$1=" "$CRED_FILE" 2>/dev/null | cut -d= -f2- || true
+}
+if [ -f "$CRED_FILE" ]; then
+    CRED_FILE_PERMS=$(stat -c '%a' "$CRED_FILE" 2>/dev/null || echo "")
+    case "$CRED_FILE_PERMS" in
+        600|400) ;;
+        *) echo "  ⚠ $CRED_FILE is mode ${CRED_FILE_PERMS:-unknown} — expected 600. Fix: chmod 600 $CRED_FILE" ;;
+    esac
+    if [ -z "$CF_API_TOKEN" ];       then CF_API_TOKEN=$(cred_file_get CF_API_TOKEN); fi
+    if [ -z "$CF_API_KEY" ];         then CF_API_KEY=$(cred_file_get CF_API_KEY); fi
+    if [ -z "$CF_ANALYTICS_TOKEN" ]; then CF_ANALYTICS_TOKEN=$(cred_file_get CF_ANALYTICS_TOKEN); fi
+    if [ -z "$CRED_SOURCE" ]; then
+        if [ -n "$CF_API_TOKEN" ]; then
+            CRED_SOURCE="cred file (scoped token)"
+        elif [ -n "$CF_API_KEY" ]; then
+            CRED_SOURCE="cred file (global key)"
+        fi
+    fi
+fi
+
+# Layer 3: system keyring (libsecret) — scoped token first.
 # `timeout -s KILL 5` is load-bearing: on a LOCKED keyring `secret-tool` blocks
 # on the libsecret unlock prompt indefinitely (2026-06-15: a deploy hung 32 min
 # here in a headless context with no GUI to answer the prompt). The 2>/dev/null
@@ -244,7 +287,7 @@ if [ -z "$CF_ANALYTICS_TOKEN" ] && command -v secret-tool >/dev/null 2>&1; then
     CF_ANALYTICS_TOKEN=$(timeout -s KILL 5 secret-tool lookup service physproof-deploy key cf_analytics_token 2>/dev/null || true)
 fi
 
-# Layer 3: 1Password (interactive — requires prior `op signin`)
+# Layer 4: 1Password (INTERACTIVE — requires prior `op signin`)
 # OP_CF_ITEM defaults to legion's item ID; satellite clones whose 1Password
 # account holds the credential under a different item set OP_CF_ITEM in .env
 # (the Mac item is poebkecmsdn4ynw7mdrzfyp5tq — same field labels).
@@ -276,13 +319,21 @@ if [ -z "$CRED_SOURCE" ]; then
         echo "  ❌ Could not read a Cloudflare credential."
         echo ""
         echo "  Your options (any one):"
-        echo "    1. Sign in to 1Password:         op signin  (then re-run: make deploy)"
-        echo "    2. Cache into system keyring:    echo 'TOKEN' | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token"
-        echo "    3. Set in .env:                  CF_API_TOKEN=<scoped token>  CF_ANALYTICS_TOKEN=<token>"
+        echo "    1. Restore the credentials file (PREFERRED — the only option that"
+        echo "       survives a locked keyring, a headless boot and a cron context):"
+        echo "         install -m 600 /dev/null $CRED_FILE"
+        echo "         printf 'CF_API_TOKEN=%s\\n' '<scoped token>' >> $CRED_FILE"
+        echo "    2. Sign in to 1Password:         op signin  (then re-run: make deploy)"
+        echo "    3. Cache into system keyring:    echo 'TOKEN' | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token"
+        echo "    4. Set in .env:                  CF_API_TOKEN=<scoped token>  CF_ANALYTICS_TOKEN=<token>"
         echo "       (legacy: CF_API_KEY=<global key>, deprecated)"
         echo ""
-        echo "  After option 1 succeeds, the credential is auto-cached to the"
-        echo "  keyring and future deploys will not prompt again."
+        echo "  Mint a fresh scoped token (Workers Scripts:Edit + Workers KV"
+        echo "  Storage:Edit on this account only) at:"
+        echo "    https://dash.cloudflare.com/profile/api-tokens"
+        echo ""
+        echo "  After option 2 succeeds, the credential is auto-cached to both the"
+        echo "  keyring and $CRED_FILE, and future deploys will not prompt again."
         exit 1
     fi
     # timeout: op blocks indefinitely on a locked vault, and it forks the
@@ -305,6 +356,33 @@ if [ -z "$CRED_SOURCE" ]; then
         fi
         if [ -n "$CF_ANALYTICS_TOKEN" ]; then
             printf '%s' "$CF_ANALYTICS_TOKEN" | secret-tool store --label='PhysProof CF Analytics Token' service physproof-deploy key cf_analytics_token 2>/dev/null || true
+        fi
+    fi
+
+    # Also persist to the credentials file (layer 2), so the NEXT deploy
+    # resolves with no keyring daemon, no D-Bus and no 1Password at all. The
+    # keyring cache above only helps inside a live, unlocked desktop session;
+    # this is the copy that survives cron, a headless boot and a detached loop.
+    # Scoped token only — the Global API Key is never written to disk.
+    if [ -n "$CF_API_TOKEN" ]; then
+        if mkdir -p "$(dirname "$CRED_FILE")" 2>/dev/null; then
+            chmod 700 "$(dirname "$CRED_FILE")" 2>/dev/null || true
+            if (
+                umask 077
+                {
+                    echo "# PhysProof unattended deploy credentials (auto-cached from 1Password)."
+                    echo "# Scoped token only; the Global API Key is never written to disk."
+                    echo "CF_API_TOKEN=$CF_API_TOKEN"
+                    if [ -n "$CF_ANALYTICS_TOKEN" ]; then
+                        echo "CF_ANALYTICS_TOKEN=$CF_ANALYTICS_TOKEN"
+                    fi
+                } > "$CRED_FILE"
+            ) 2>/dev/null; then
+                chmod 600 "$CRED_FILE" 2>/dev/null || true
+                echo "  cached scoped token to $CRED_FILE (future deploys need neither keyring nor 1Password)"
+            else
+                echo "  ⚠ could not write $CRED_FILE — next deploy may need op again"
+            fi
         fi
     fi
 fi
