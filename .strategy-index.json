@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T00:43:11.599719",
+  "generated": "2026-08-12T01:04:31.653155",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32100,6 +32100,68 @@
       "session": 813,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the procedure step, on its first real test.** `pexp-813-01` says:",
+      "session": 814,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-813-01"
+      ]
+    },
+    {
+      "description": "**zero** new defects (dominated by s797's own correction language, which quotes",
+      "session": 814,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 controlling the new detector against real pre-fix text.** Not",
+      "session": 814,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 my first control run reported jost as MISSED.** It was",
+      "session": 814,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the detector's first draft failed its own self-test**, because",
+      "session": 814,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Suppression rules need a direction.** \"Ignore this claim if retraction",
+      "session": 814,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Control a detector against the real prior text, not a fixture.** Git has the",
+      "session": 814,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Build the index from the reports, not the summary.** The summary carries",
+      "session": 814,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What the tree forced precision on.** \"Which claim does a reader meet?\" is not",
+      "session": 814,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That the ledger had been correct throughout. My",
+      "session": 814,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36105,6 +36167,16 @@
       "type": "discovery",
       "context": "jost_cpt_theorem",
       "description": "THE SILENT FINDING FOUND, and it was a one-sided wiring. s797 added detect-conclusion-defeq-axiom.py \u2014 the SEMANTIC detector for discharge that dodges the first-token syntactic pattern \u2014 and wired its HIGH findings into classify-proof-kind.py's axiom_discharged_set. It never wired them into register"
+    },
+    {
+      "type": "strategy",
+      "context": "session_814",
+      "description": "session 814: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "classifier_evasion_sweep",
+      "description": "AND THE SWEEP THAT FOUND IT IS THE FIRST TEST OF pexp-813-01, which passed. Shape A (warrant appeals to detector reach) returned 11 lines; reading them, ZERO were new defects \u2014 the pattern is dominated by the s797 audit's own correction language, which quotes the defect in order to reject it, plus t"
     }
   ],
   "effectiveness": [
@@ -41408,10 +41480,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4402,
+    "journal_insights": 4412,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 34,
+    "activity_events": 36,
     "effectiveness_scored": 346
   },
   "by_module": {

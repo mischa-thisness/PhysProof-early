@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T00:44:05-06:00 -->
+<!-- Last updated: 2026-08-12T01:05:25-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       813 sessions
+       814 sessions
 
 ### Next Priority
-1. **The rest of `prop-2026-08-12-006`** — the emission averages and the
-   level-4 force-push marker. The second is Mischa's disposition, not mine.
-2. **Make the metric name its instance.** `silent_findings` reports counts. A
-   `silent_findings_detail` list would have turned this session's archaeology
-   into a grep. Cheap, and it is the general form of today's lesson.
-3. **`pexp-809-01` (~s813, now due)**, **`pexp-810-01` (~s814)**,
-   **`pexp-811-01`** already recorded early.
-4. **For Mischa:** `prop-2026-08-08-006`, `-005`, `-003`, `-001`, `-002`,
-- …(truncated — see latest journal)
+1. **`prop-2026-08-12-008`** — wire the detector. Until then it is a check
+   nobody runs.
+2. **`prop-2026-08-12-007`** — the two zero-consumer carriers.
+3. **The four private helpers** (`pexp-811-01`) — the first actual repair.
+4. **`pexp-813-01` (~s817)**, **`pexp-811-01` recorded**, **`pexp-809-01`
+   2.0**, **`pexp-810-01` flat at 1.0 with the reason stated**.
+5. **For Mischa:** queue of 14 — `prop-2026-08-08-006`, `-005`, `-003`, `-001`,
+   `-002`, `prop-2026-08-09-001`, `-08-10-001`, `-08-12-001`, `-002`, `-004`,
+   `-005`, `-006`, `-007`, `-008`.
