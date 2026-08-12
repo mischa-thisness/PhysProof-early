@@ -1,0 +1,103 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460=0.78; body>=14 -> 10.9px, fine>=11 -> 8.6px
+  (24, 44, 103, 17, "Session 820")
+  (300, 44, 121, 11, "PROVED - pure kernel")
+  (24, 68, 216, 14, "a cutoff replaced by a clamp")
+  (24, 88, 224, 12, "decay estimate off a refuted axiom")
+  (24, 120, 179, 13, "TWO KERNELS, ONE SPECTRUM")
+  (30, 160, 139, 12, "e^(-t.max(L,0))  clamp")
+  (185, 195, 119, 12, "identical on [0,inf)")
+  (32, 220, 106, 12, "differ only here")
+  (30, 262, 139, 12, "1[0,inf).e^(-tL)  cutoff")
+  (146, 292, 14, 11, "0")
+  (410, 292, 14, 11, "L")
+  (24, 340, 186, 13, "WHY THE DIFFERENCE IS FREE")
+  (185, 368, 34, 11, "2^-n")
+  (174, 430, 14, 11, "0")
+  (224, 430, 14, 11, "D")
+  (24, 460, 231, 12, "left endpoint < 0, cell meets [D,inf)")
+  (24, 484, 165, 12, "so D < 2^-n, so t/2^n >= D.t")
+  (24, 508, 145, 12, "so 1 <= exp(-D.t + t/2^n)")
+  (24, 570, 300, 13, "The clamp is free exactly where it differs:")
+  (24, 592, 292, 13, "a cell reaching past the gap from below")
+  (24, 614, 200, 13, "must be wider than the gap.")
+  (24, 665, 231, 14, "||<v, e^(-tP0)v>|| <= e^(-D.t)||v||^2")
+  (24, 692, 231, 12, "closure: propext . Classical.choice")
+  (24, 714, 80, 12, ". Quot.sound")
+  (24, 745, 145, 11, "WickRotation.lean:1063")
+  (24, 785, 230, 11, "11 declarations . 8 pure-kernel guards")
+-->
+  <defs>
+    <linearGradient id="m820dead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a4e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3a2a4e" stop-opacity="0.10"/>
+    </linearGradient>
+    <marker id="m820arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#8fb4ff"/>
+    </marker>
+  </defs>
+
+  <rect width="460" height="820" fill="#12111c"/>
+
+  <text x="24" y="44" font-size="17" font-style="italic" fill="#e8e6f2">Session 820</text>
+  <rect x="292" y="30" width="140" height="20" rx="10" fill="#12331f" stroke="#50fa7b" stroke-opacity="0.6"/>
+  <text x="300" y="44" font-size="11" fill="#50fa7b">PROVED · pure kernel</text>
+  <text x="24" y="68" font-size="14" fill="#c8c5da">a cutoff replaced by a clamp</text>
+  <text x="24" y="88" font-size="12" fill="#9a97b4">decay estimate off a refuted axiom</text>
+
+  <!-- panel 1 — the two kernels -->
+  <text x="24" y="120" font-size="13" fill="#8fb4ff" letter-spacing="1">TWO KERNELS, ONE SPECTRUM</text>
+  <rect x="30" y="145" width="120" height="125" fill="url(#m820dead)"/>
+  <line x1="150" y1="140" x2="150" y2="278" stroke="#5a5578" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="30" y1="270" x2="440" y2="270" stroke="#5a5578" stroke-width="1"/>
+
+  <polyline points="30,270 150,270" fill="none" stroke="#ff7b9c" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <polyline points="30,150 150,150" fill="none" stroke="#50fa7b" stroke-width="2.4"/>
+  <circle cx="150" cy="150" r="3" fill="#50fa7b"/>
+  <circle cx="150" cy="270" r="3" fill="#ff7b9c"/>
+  <text x="30" y="160" font-size="12" fill="#50fa7b">e^(−τ·max(λ,0))  clamp</text>
+  <text x="30" y="262" font-size="12" fill="#ff7b9c">1[0,∞)·e^(−τλ)  cutoff</text>
+  <text x="32" y="220" font-size="12" fill="#c9a5e8">differ only here</text>
+
+  <polyline fill="none" stroke="#50fa7b" stroke-width="2.8"
+    points="150,150 180,183 210,207 240,224 270,237 300,246 340,254 380,260 430,264">
+    <animate attributeName="stroke-dasharray" from="0 400" to="400 0" dur="2.2s" fill="freeze"/>
+  </polyline>
+  <polyline fill="none" stroke="#ff7b9c" stroke-width="1.2" stroke-dasharray="4 4"
+    points="150,150 180,183 210,207 240,224 270,237 300,246 340,254 380,260 430,264"/>
+  <line x1="185" y1="188" x2="290" y2="188" stroke="#8fb4ff" stroke-width="1" marker-end="url(#m820arrow)"/>
+  <text x="185" y="195" font-size="12" fill="#8fb4ff">identical on [0,∞)</text>
+  <text x="146" y="292" font-size="11" fill="#7a7694">0</text>
+  <text x="410" y="292" font-size="11" fill="#7a7694">λ</text>
+
+  <!-- panel 2 — why the difference is free -->
+  <text x="24" y="340" font-size="13" fill="#8fb4ff" letter-spacing="1">WHY THE DIFFERENCE IS FREE</text>
+  <line x1="30" y1="410" x2="430" y2="410" stroke="#5a5578" stroke-width="1"/>
+  <rect x="120" y="386" width="150" height="24" fill="#2a3550" stroke="#8fb4ff" stroke-opacity="0.8"/>
+  <line x1="120" y1="374" x2="270" y2="374" stroke="#8fb4ff" stroke-width="1"/>
+  <line x1="120" y1="369" x2="120" y2="379" stroke="#8fb4ff" stroke-width="1"/>
+  <line x1="270" y1="369" x2="270" y2="379" stroke="#8fb4ff" stroke-width="1"/>
+  <text x="185" y="368" font-size="11" fill="#8fb4ff">2⁻ⁿ</text>
+  <line x1="180" y1="402" x2="180" y2="422" stroke="#7a7694" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="230" y1="402" x2="230" y2="422" stroke="#50fa7b" stroke-width="1.6"/>
+  <text x="174" y="430" font-size="11" fill="#7a7694">0</text>
+  <text x="224" y="430" font-size="11" fill="#50fa7b">Δ</text>
+
+  <text x="24" y="460" font-size="12" fill="#c8c5da">left endpoint &lt; 0, cell meets [Δ,∞)</text>
+  <text x="24" y="484" font-size="12" fill="#c8c5da">⟹ Δ &lt; 2⁻ⁿ ⟹ τ/2ⁿ ≥ Δτ</text>
+  <text x="24" y="508" font-size="12" fill="#50fa7b">⟹ 1 ≤ exp(−Δτ + τ/2ⁿ)</text>
+
+  <!-- principle caption -->
+  <text x="24" y="570" font-size="13" font-style="italic" fill="#d8d5e8">The clamp is free exactly where it differs:</text>
+  <text x="24" y="592" font-size="13" font-style="italic" fill="#d8d5e8">a cell reaching past the gap from below</text>
+  <text x="24" y="614" font-size="13" font-style="italic" fill="#d8d5e8">must be wider than the gap.</text>
+
+  <!-- metrics -->
+  <text x="24" y="665" font-size="14" fill="#e8e6f2">‖⟨v, e^(−τP₀)v⟩‖ ≤ e^(−Δτ)‖v‖²</text>
+  <text x="24" y="692" font-size="12" fill="#50fa7b">closure: propext · Classical.choice</text>
+  <text x="24" y="714" font-size="12" fill="#50fa7b">· Quot.sound</text>
+  <text x="24" y="745" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Physics/QFT/Constructive/WickRotation.lean" data-lean-line="1063">WickRotation.lean:1063 ↗</text>
+
+  <text x="24" y="785" font-size="11" font-style="italic" fill="#6f6b8a">11 declarations · 8 pure-kernel guards</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 346, 15, "Session 820 - a cutoff replaced by a clamp")
+  (40, 46, 319, 10, "the Wightman-to-Euclidean decay estimate, taken off a refuted axiom")
+  (757, 24, 100, 9, "PROVED - pure kernel")
+  (56, 76, 151, 11, "TWO KERNELS, ONE SPECTRUM")
+  (530, 76, 157, 11, "WHY THE DIFFERENCE IS FREE")
+  (66, 104, 74, 9, "e^(-t.max(L,0))  clamp")
+  (66, 200, 69, 9, "1[0,inf).e^(-tL)  cutoff")
+  (70, 150, 79, 9, "differ only here")
+  (252, 128, 89, 9, "identical on [0,inf)")
+  (196, 205, 12, 9, "0")
+  (462, 205, 12, 9, "L")
+  (655, 104, 34, 9, "2^-n")
+  (655, 146, 12, 9, "0")
+  (684, 146, 12, 9, "D")
+  (536, 166, 210, 9, "left endpoint < 0, cell still meets [D,inf)")
+  (536, 182, 150, 9, "so D < 2^-n, so t/2^n >= D.t")
+  (536, 198, 205, 9, "so 1 <= exp(-D.t + t/2^n): bound holds")
+  (40, 222, 472, 11, "The clamp is free exactly where it differs: a cell reaching past the gap from below must be wider than the gap.")
+  (40, 252, 211, 12, "||<v, e^(-tP0) v>|| <= e^(-D.t) ||v||^2")
+  (272, 252, 264, 10, "closure: propext . Classical.choice . Quot.sound")
+  (620, 252, 119, 9, "WickRotation.lean:1063")
+  (40, 294, 411, 9, "session 820 . 11 declarations . 8 assert_pure_kernel guards . positive control fired")
+-->
+  <defs>
+    <linearGradient id="s820deadzone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a4e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3a2a4e" stop-opacity="0.10"/>
+    </linearGradient>
+    <marker id="s820arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#8fb4ff"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="#12111c"/>
+
+  <!-- ── title band ───────────────────────────────────────────── -->
+  <text x="40" y="30" font-size="15" font-style="italic" fill="#e8e6f2">Session 820 — a cutoff replaced by a clamp</text>
+  <text x="40" y="46" font-size="10" fill="#9a97b4">the Wightman→Euclidean decay estimate, taken off a refuted axiom</text>
+  <rect x="748" y="10" width="118" height="18" rx="9" fill="#12331f" stroke="#50fa7b" stroke-opacity="0.6"/>
+  <text x="757" y="24" font-size="9" fill="#50fa7b" letter-spacing="0.6">PROVED · pure kernel</text>
+
+  <!-- ── left panel: the two kernels ──────────────────────────── -->
+  <text x="56" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">TWO KERNELS, ONE SPECTRUM</text>
+
+  <!-- region below the spectrum: no weight lives here (W3) -->
+  <rect x="60" y="88" width="140" height="102" fill="url(#s820deadzone)"/>
+  <line x1="200" y1="86" x2="200" y2="196" stroke="#5a5578" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="60" y1="190" x2="478" y2="190" stroke="#5a5578" stroke-width="1"/>
+
+  <!-- cutoff kernel: 0 below the spectrum -->
+  <polyline points="60,190 200,190" fill="none" stroke="#ff7b9c" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <circle cx="200" cy="190" r="2.6" fill="#ff7b9c"/>
+  <text x="66" y="200" font-size="9" fill="#ff7b9c">1[0,∞)·e^(−τλ)  cutoff</text>
+
+  <!-- clamp kernel: flattens to 1 below the spectrum -->
+  <polyline points="60,100 200,100" fill="none" stroke="#50fa7b" stroke-width="2.2"/>
+  <circle cx="200" cy="100" r="2.6" fill="#50fa7b"/>
+  <text x="66" y="104" font-size="9" fill="#50fa7b">e^(−τ·max(λ,0))  clamp</text>
+  <text x="70" y="150" font-size="9" fill="#c9a5e8">differ only here</text>
+
+  <!-- the shared branch on the physical spectrum: both kernels ARE this curve -->
+  <polyline fill="none" stroke="#50fa7b" stroke-width="2.6"
+    points="200,100 215,114 230,126 245,135 260,144 275,151 290,157 305,162 320,166 335,170 350,173 380,178 410,181 440,184 470,186">
+    <animate attributeName="stroke-dasharray" from="0 400" to="400 0" dur="2.2s" fill="freeze"/>
+  </polyline>
+  <polyline fill="none" stroke="#ff7b9c" stroke-width="1.1" stroke-dasharray="4 4"
+    points="200,100 215,114 230,126 245,135 260,144 275,151 290,157 305,162 320,166 335,170 350,173 380,178 410,181 440,184 470,186"/>
+  <line x1="250" y1="122" x2="330" y2="122" stroke="#8fb4ff" stroke-width="1" marker-end="url(#s820arrow)"/>
+  <text x="252" y="128" font-size="9" fill="#8fb4ff">identical on [0,∞)</text>
+  <text x="196" y="205" font-size="9" fill="#7a7694">0</text>
+  <text x="462" y="205" font-size="9" fill="#7a7694">λ</text>
+
+  <!-- ── right panel: why the difference costs nothing ────────── -->
+  <text x="530" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">WHY THE DIFFERENCE IS FREE</text>
+
+  <!-- a dyadic cell whose left endpoint is negative, yet reaches past the gap -->
+  <line x1="536" y1="130" x2="866" y2="130" stroke="#5a5578" stroke-width="1"/>
+  <rect x="620" y="112" width="90" height="18" fill="#2a3550" stroke="#8fb4ff" stroke-opacity="0.8"/>
+  <line x1="620" y1="100" x2="710" y2="100" stroke="#8fb4ff" stroke-width="1"/>
+  <line x1="620" y1="96" x2="620" y2="104" stroke="#8fb4ff" stroke-width="1"/>
+  <line x1="710" y1="96" x2="710" y2="104" stroke="#8fb4ff" stroke-width="1"/>
+  <text x="655" y="104" font-size="9" fill="#8fb4ff">2⁻ⁿ</text>
+  <line x1="660" y1="124" x2="660" y2="140" stroke="#7a7694" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="690" y1="124" x2="690" y2="140" stroke="#50fa7b" stroke-width="1.4"/>
+  <text x="655" y="146" font-size="9" fill="#7a7694">0</text>
+  <text x="684" y="146" font-size="9" fill="#50fa7b">Δ</text>
+
+  <text x="536" y="166" font-size="9" fill="#c8c5da">left endpoint &lt; 0, cell still meets [Δ,∞)</text>
+  <text x="536" y="182" font-size="9" fill="#c8c5da">⟹ Δ &lt; 2⁻ⁿ ⟹ τ/2ⁿ ≥ Δτ</text>
+  <text x="536" y="198" font-size="9" fill="#50fa7b">⟹ 1 ≤ exp(−Δτ + τ/2ⁿ) : bound holds</text>
+
+  <!-- ── principle caption ────────────────────────────────────── -->
+  <text x="40" y="222" font-size="11" fill="#d8d5e8" font-style="italic">The clamp is free exactly where it differs: a cell reaching past the gap from below must be wider than the gap.</text>
+
+  <!-- ── metrics band ─────────────────────────────────────────── -->
+  <text x="40" y="252" font-size="12" fill="#e8e6f2">‖⟨v, e^(−τP₀) v⟩‖ ≤ e^(−Δτ)·‖v‖²</text>
+  <text x="272" y="252" font-size="10" fill="#50fa7b">closure: propext · Classical.choice · Quot.sound</text>
+  <text x="620" y="252" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Physics/QFT/Constructive/WickRotation.lean" data-lean-line="1063">WickRotation.lean:1063 ↗</text>
+
+  <!-- ── attribution ──────────────────────────────────────────── -->
+  <text x="40" y="294" font-size="9" font-style="italic" fill="#6f6b8a">session 820 · 11 declarations · 8 assert_pure_kernel guards · positive control fired</text>
+</svg>
