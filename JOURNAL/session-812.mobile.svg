@@ -1,0 +1,98 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Portrait twin: a token count narrowing to nine real declarations, and two dead carriers of a refuted axiom">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460=0.78
+  body floor 14 units (~10.9px effective), fine print floor 11 (~8.6px)
+  (24, 46, 152, 22, "Session 812")
+  (24, 82, 322, 15, "A count that could not be enumerated")
+  (24, 112, 297, 13, "no new mathematics - one number corrected")
+  (24, 168, 198, 15, "what the sweep counted")
+  (40, 212, 33, 18, "35")
+  (110, 212, 180, 14, "token occurrences")
+  (40, 254, 33, 18, "31")
+  (110, 254, 62, 14, "lines")
+  (40, 296, 33, 18, "10")
+  (110, 296, 131, 14, "declarations")
+  (40, 338, 22, 18, "9")
+  (110, 338, 246, 14, "real - one was a docstring")
+  (24, 398, 239, 15, "and what it found underneath")
+  (44, 448, 231, 13, "integralBounded_comp_cts")
+  (44, 462, 108, 11, "refuted axiom")
+  (44, 546, 239, 13, "integralBoundedCts_comp")
+  (44, 560, 88, 11, "pure kernel")
+  (24, 614, 297, 14, "the only arrow between them")
+  (24, 638, 165, 14, "is a comment")
+  (24, 700, 289, 13, "zero uses in the tree")
+  (24, 726, 297, 12, "every mention is prose in the successor")
+  (24, 762, 297, 12, "filed as prop-2026-08-12-007, level 2")
+  (24, 800, 264, 12, "session 812 - the lesson did not transfer")
+-->
+  <defs>
+    <marker id="m812ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8fa4c6"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="46" font-family="Georgia,serif" font-style="italic"
+        font-size="22" fill="#e8edf7">Session 812</text>
+  <text x="24" y="82" font-family="Georgia,serif" font-size="15"
+        fill="#b9c9e6">A count that could not be enumerated</text>
+  <text x="24" y="112" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#93a2bd">no new mathematics — one number corrected</text>
+
+  <!-- narrowing tally -->
+  <text x="24" y="168" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">what the sweep counted</text>
+  <g>
+    <rect x="32" y="192" width="392" height="28" rx="4" fill="#e8b45c" opacity="0.28"/>
+    <rect x="32" y="234" width="348" height="28" rx="4" fill="#e8b45c" opacity="0.22"/>
+    <rect x="32" y="276" width="112" height="28" rx="4" fill="#5fd2c4" opacity="0.30"/>
+    <rect x="32" y="318" width="101" height="28" rx="4" fill="#5fd2c4" opacity="0.45"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="18" fill="#dfe9fa">
+    <text x="40" y="212">35</text><text x="40" y="254">31</text>
+    <text x="40" y="296">10</text><text x="40" y="338">9</text>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#8a97b4">
+    <text x="110" y="212">token occurrences</text>
+    <text x="110" y="254">lines</text>
+    <text x="110" y="296">declarations</text>
+  </g>
+  <text x="110" y="338" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#7fe0b4">real — one was a docstring</text>
+
+  <!-- the dead pair -->
+  <text x="24" y="398" font-family="Helvetica,Arial,sans-serif" font-size="15"
+        fill="#c8d4ea">and what it found underneath</text>
+  <rect x="32" y="424" width="392" height="56" rx="6" fill="none"
+        stroke="#e8b45c" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="44" y="448" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#e8b45c">integralBounded_comp_cts</text>
+  <text x="44" y="468" font-family="Helvetica,Arial,sans-serif" font-size="11"
+        fill="#e8b45c">rests on a refuted axiom</text>
+
+  <path d="M228 522 L228 490" stroke="#6f7d99" stroke-width="1.4"
+        stroke-dasharray="3 5" marker-end="url(#m812ar)"/>
+
+  <rect x="32" y="522" width="392" height="56" rx="6" fill="none"
+        stroke="#5fd2c4" stroke-width="1.6"/>
+  <text x="44" y="546" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#5fd2c4">integralBoundedCts_comp</text>
+  <text x="44" y="566" font-family="Helvetica,Arial,sans-serif" font-size="11"
+        fill="#7fe0b4">pure kernel</text>
+
+  <text x="24" y="614" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6f7d99">the only arrow between them</text>
+  <text x="24" y="638" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6f7d99">is a comment</text>
+
+  <line x1="24" y1="672" x2="416" y2="672" stroke="#2b3448" stroke-width="1"/>
+  <text x="24" y="700" font-family="Georgia,serif" font-size="13"
+        fill="#dfe9fa">zero uses in the tree</text>
+  <text x="24" y="726" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7f8ca6">every mention is prose in the successor</text>
+  <text x="24" y="762" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#7f8ca6">filed as prop-2026-08-12-007, level 2</text>
+  <text x="24" y="800" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="12" fill="#63708c">session 812 · the lesson did not transfer</text>
+</svg>

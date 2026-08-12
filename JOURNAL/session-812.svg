@@ -1,0 +1,100 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="A token count narrowing to nine real declarations, and two theorems on a refuted axiom whose only references are comments">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 24, 380, 15, "Session 812 - A count that could not be enumerated")
+  (30, 47, 470, 9.5, "no new mathematics: one number corrected, and two dead carriers of a refuted axiom found")
+  (46, 76, 132, 10, "what the sweep counted")
+  (52, 100, 22, 12, "35")
+  (86, 100, 116, 9, "token occurrences")
+  (52, 124, 22, 12, "31")
+  (86, 124, 62, 9, "lines")
+  (52, 148, 22, 12, "10")
+  (86, 148, 130, 9, "declarations")
+  (52, 172, 16, 12, "9")
+  (86, 172, 176, 9, "real - one was a docstring")
+  (620, 76, 132, 10, "what it found underneath")
+  (626, 106, 137, 9, "integralBounded_comp_cts")
+  (626, 120, 124, 9, "rests on a refuted axiom")
+  (626, 156, 143, 9, "integralBoundedCts_comp")
+  (626, 170, 68, 9, "pure kernel")
+  (620, 192, 138, 9, "the only arrow is a comment")
+  (56, 214, 512, 11, "a tally you cannot list is a tally you have not checked, and dead code is where mentions and uses part")
+  (56, 250, 366, 10.5, "zero uses in the tree - every mention is prose in the successor")
+  (600, 250, 160, 9.5, "PVMIntegration.lean:4083")
+  (56, 268, 400, 9, "filed as prop-2026-08-12-007, level 2 - not deleted autonomously")
+  (56, 294, 300, 8.5, "session 812 - the lesson was recorded, and did not transfer")
+-->
+  <defs>
+    <marker id="s812ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8fa4c6"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="24" font-family="Georgia,serif" font-style="italic"
+        font-size="15" fill="#e8edf7">Session 812 · A count that could not be enumerated</text>
+  <text x="30" y="47" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#93a2bd">no new mathematics: one number corrected, and two dead carriers of a refuted axiom found</text>
+
+  <!-- ===== left : the narrowing tally ===== -->
+  <text x="46" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">what the sweep counted</text>
+  <g>
+    <rect x="46" y="88" width="252" height="16" rx="3" fill="#e8b45c" opacity="0.30"/>
+    <rect x="46" y="112" width="224" height="16" rx="3" fill="#e8b45c" opacity="0.24"/>
+    <rect x="46" y="136" width="72" height="16" rx="3" fill="#5fd2c4" opacity="0.30"/>
+    <rect x="46" y="160" width="65" height="16" rx="3" fill="#5fd2c4" opacity="0.45"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="12" fill="#dfe9fa">
+    <text x="52" y="100">35</text><text x="52" y="124">31</text>
+    <text x="52" y="148">10</text><text x="52" y="172">9</text>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#8a97b4">
+    <text x="86" y="100">token occurrences</text>
+    <text x="86" y="124">lines</text>
+    <text x="86" y="148">declarations</text>
+    <text x="86" y="172" fill="#7fe0b4">real — one was a docstring</text>
+  </g>
+  <path d="M312 96 L312 168" stroke="#e8b45c" stroke-width="1.1"
+        marker-end="url(#s812ar)" opacity="0.7"/>
+
+  <!-- ===== right : the dead pair (shifted clear of the phase-ring zone) ===== -->
+  <text x="620" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c8d4ea">what it found underneath</text>
+
+  <rect x="618" y="92" width="230" height="34" rx="4" fill="none"
+        stroke="#e8b45c" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="626" y="106" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e8b45c">integralBounded_comp_cts</text>
+  <text x="626" y="120" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e8b45c">rests on a refuted axiom</text>
+
+  <path d="M732 140 L732 128" stroke="#6f7d99" stroke-width="1"
+        stroke-dasharray="2 4" marker-end="url(#s812ar)"/>
+
+  <rect x="618" y="142" width="230" height="34" rx="4" fill="none"
+        stroke="#5fd2c4" stroke-width="1.3"/>
+  <text x="626" y="156" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5fd2c4">integralBoundedCts_comp</text>
+  <text x="626" y="170" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#7fe0b4">pure kernel</text>
+
+  <text x="620" y="192" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6f7d99">the only arrow is a comment</text>
+
+  <text x="56" y="214" font-family="Georgia,serif" font-size="11" fill="#b9c9e6">
+    a tally you cannot list is a tally you have not checked, and dead code is where mentions and uses part</text>
+
+  <line x1="56" y1="234" x2="860" y2="234" stroke="#2b3448" stroke-width="1"/>
+  <text x="56" y="250" font-family="Georgia,serif" font-size="10.5" fill="#dfe9fa">
+    zero uses in the tree — every mention is prose in the successor</text>
+  <text x="600" y="250" font-family="Helvetica,Arial,sans-serif" font-size="9.5"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean"
+        data-lean-line="4083">PVMIntegration.lean:4083 ↗</text>
+  <text x="56" y="268" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f8ca6">
+    filed as prop-2026-08-12-007, level 2 · not deleted autonomously</text>
+
+  <text x="56" y="294" font-family="Helvetica,Arial,sans-serif" font-style="italic"
+        font-size="8.5" fill="#63708c">session 812 · the lesson was recorded, and did not transfer</text>
+</svg>

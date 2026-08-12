@@ -1128,6 +1128,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-12-007",
+      "created_at": "2026-08-12T06:20:29Z",
+      "expires_at": "2026-09-11T06:20:29Z",
+      "session": 812,
+      "level": 2,
+      "title": "Delete two zero-consumer carriers of the refuted weighted_stepFun_L2_convergence",
+      "rationale": "FINDING (s812, completing the s811 historical-dependency sweep). Two theorems in PVMIntegration.lean rest on weighted_stepFun_L2_convergence \u2014 the axiom s800/s801 REFUTED, which as retained entails False \u2014 and have ZERO live consumers:\n\n  * integralBounded_comp_continuous   (PVMIntegration.lean:4083)\n  * integralBounded_adjoint_continuous (PVMIntegration.lean:4559)\n\nEVIDENCE. Every mention of either name in PhysProof/, besides its own declaration line, is a COMMENT inside the docstring or proof of its axiom-free successor, saying 'mirror this one's proof':\n  4159, 4164, 4176  -> integralBoundedContinuous_comp    (s573)\n  4606, 4612, 4625  -> integralBoundedContinuous_adjoint (s573)\nNo `exact`, no `rw`, no `apply`, no `simp [...]` anywhere in the tree.\n\nWHY THEY EXIST. s573 built the axiom-free continuous route (integralBoundedContinuous_comp / _adjoint) and, correctly, kept the originals as the proof template it mirrored. What was never done is the second step: once the successors landed and nothing consumed the originals, the originals became dead weight resting on a premise that has since been refuted.\n\nThis is the cleanest instance of the heartbeat-535 question ('how many dependencies are historical rather than necessary \u2014 routed through a heavy theorem once and never revisited') found by the s811-s812 sweep. Of the nine declarations at that seam, two are deliberate disclosed bridges, one is load-bearing measurable API with 36 consumers, four are private helpers in the uniqueness chain, and these two are simply unconsumed.\n\nPROPOSED. Delete both, and convert the four prose references in the successors' docstrings from 'mirror integralBounded_comp_continuous's proof' to a self-contained description of the diagonal-limit argument, so the deletion does not leave dangling names (make name-exists-lint would flag them otherwise).\n\nEFFECT. The declared carrier set of a refuted axiom shrinks by two. assert_axiom_carriers_confined in PhysProof.lean is TWO-SIDED, so it will FAIL on the deletion until the two names are removed from its list \u2014 that failure is the intended notification and part of the change, not a side effect.\n\nWHY LEVEL 2 AND NOT LEVEL 1. Deleting public declarations is a cross-module API change even when nothing consumes them, and the precedent is s797's Stage-5 deletion pass, which ran under approved prop-2026-08-02-004 rather than autonomously. Same shape, same gate.\n\nRISK. Low and checkable: the deletion either builds or it does not, and the carrier gate is the check. If a consumer exists that the grep missed, the build names it.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
