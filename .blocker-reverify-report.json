@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T21:11:19Z",
+  "generated": "2026-08-12T22:09:53Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -25,6 +25,17 @@
       ],
       "proposal": "prop-2026-08-04-006",
       "title": "SOUNDNESS: horizontalLift_ode_existence and horizontalLift_ode_uniqueness are JOINTLY INCONSISTENT \u2014 False is derivable; at least one must change"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
+        "LocallyTrivialPrincipalBundle",
+        "PrincipalBundle",
+        "horizontalLift",
+        "horizontalLift_deriv_uniqueness"
+      ],
+      "proposal": "prop-2026-08-08-003",
+      "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed"
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -70,6 +81,14 @@
       "title": "Attach HasCausalOrder to GlobHypSpacetime \u2014 the s791 unstateability blocker is an INTERFACE gap, not a missing theory, and CausalStructure.lean now supplies the interface"
     },
     {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "tokens": [
+        "WightmanAxioms"
+      ],
+      "proposal": "prop-2026-08-12-013",
+      "title": "Delete the s711 all-sets spectral-Laplace chain from WickRotation.lean (refuted-axiom carrier, zero code consumers)"
+    },
+    {
       "sorry": "Wightman_massGap_implies_OS_massGap",
       "tokens": [
         "Wightman_to_OS",
@@ -104,6 +123,44 @@
       ],
       "proposal": "prop-2026-08-05-005",
       "title": "Attach HasCausalOrder to GlobHypSpacetime \u2014 the s791 unstateability blocker is an INTERFACE gap, not a missing theory, and CausalStructure.lean now supplies the interface"
+    },
+    {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "schwingerTwoPoint_decay",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "proposal": "prop-2026-08-08-005",
+      "title": "Retire weighted_stepFun_L2_convergence: the environment is inconsistent, 54 carriers must migrate"
+    },
+    {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "proposal": "prop-2026-08-12-007",
+      "title": "Delete two zero-consumer carriers of the refuted weighted_stepFun_L2_convergence"
+    },
+    {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "proposal": "prop-2026-08-12-009",
+      "title": "prop-2026-08-08-005's migration is a PREDICATE swap: restate the uniqueness chain over PVMRepresentsC"
+    },
+    {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "BorelPVM",
+        "WickRotation",
+        "schwingerTwoPoint",
+        "schwingerTwoPointB_decay",
+        "schwingerTwoPoint_decay",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "proposal": "prop-2026-08-12-013",
+      "title": "Delete the s711 all-sets spectral-Laplace chain from WickRotation.lean (refuted-axiom carrier, zero code consumers)"
     },
     {
       "sorry": "latticeGapSurvivesContinuumLimit_unconditional",

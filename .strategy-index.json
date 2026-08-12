@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T15:11:19.516939",
+  "generated": "2026-08-12T16:09:54.205453",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32845,6 +32845,119 @@
       "session": 827,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: measuring the proposal's own list before executing it.** `prop-2026-08-12-013`",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prop-2026-08-12-013"
+      ]
+    },
+    {
+      "description": "**Worked: the two-sided carrier gate catching the bookkeeping.** `assert_axiom_carriers_confined`",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_axiom_carriers_confined"
+      ]
+    },
+    {
+      "description": "**Worked: converting a \"mirror X's proof\" docstring into the argument itself.** In `prop-007`",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prop-007"
+      ]
+    },
+    {
+      "description": "**Didn't work, and shouldn't have been tried: nothing.** No proof attempt failed this session,",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Considered and rejected: deleting the pure orphan.** After the seven carriers went,",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**carriers**, and a pure orphan is not one. It stays, and now carries an `assert_pure_kernel`",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_pure_kernel"
+      ]
+    },
+    {
+      "description": "**Considered and rejected: adding a compatibility equality between old and new chains.**",
+      "session": 828,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A chain named by narrative is not a contamination unit.** The s711 spectral-Laplace block",
+      "session": 828,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A template you have finished copying is not a dependency.** s573 built axiom-free",
+      "session": 828,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When the contaminated object is a definition used as a hypothesis, no proof repair reaches",
+      "session": 828,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Probe the foundational step before pricing a migration: the statement may name what the",
+      "session": 828,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 828,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A hypothesis is a carrier.** The single most consequential thing this session's tooling",
+      "session": 828,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"The chain\" is not a type-level notion.** The docstrings, the proposal, the audit notes and",
+      "session": 828,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`assert_pure_kernel` on a survivor is a different claim from `assert_no_sorry`.** The four",
+      "session": 828,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_pure_kernel",
+        "assert_no_sorry"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 828,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*below the spectrum, where the spectral condition says there is no weight anyway*. s820",
+      "session": 828,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37010,6 +37123,36 @@
       "type": "discovery",
       "context": "envcheck_fd8_leak",
       "description": "S786'S CLASS, FOUND AGAIN IN A NEW SPAWN, and the comment above the bug already named it. envcheck.sh detaches its environment replay with 'nohup setsid bash /usr/bin/zsh --summary >/dev/null 2>&1 </dev/null &', directly beneath a comment reading: 'it must not inherit any inherited lock fd (cf. the "
+    },
+    {
+      "type": "strategy",
+      "context": "session_828",
+      "description": "session 828: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "prop-2026-08-12-013",
+      "description": "Objective: execute the refuted-axiom retirement road under Mischa's s826 standing authorization. Order 013 -> 007 -> 009 -> 005. Starting with 013: delete the s711 all-sets spectral-Laplace chain from WickRotation.lean. First step is re-MEASURING the zero-consumer claim, not trusting s826's record o"
+    },
+    {
+      "type": "discovery",
+      "context": "refuted_axiom_chain_is_not_uniform",
+      "description": "learned: a 'chain' named by narrative is not a contamination unit. The s711 spectral-Laplace block reads as one arc in every docstring and proposal that describes it, and its axiom closure splits cleanly in the middle: the KERNEL FUNCTION layer (laplaceKernel + 4 lemmas + the stepApprox estimate) is"
+    },
+    {
+      "type": "strategy",
+      "context": "prop-2026-08-12-007",
+      "description": "Landing 2 of 4. Two theorems in PVMIntegration.lean rest on the refuted axiom and were measured (s812) to have ZERO live consumers: integralBounded_comp_continuous and integralBounded_adjoint_continuous. Re-measuring before deleting \u2014 landing 1 just showed that an approved proposal's own list can be"
+    },
+    {
+      "type": "pattern",
+      "context": "template_is_not_a_dependency",
+      "description": "pattern: A TEMPLATE YOU HAVE FINISHED COPYING IS NOT A DEPENDENCY. s573 built axiom-free successors by mirroring two axiom-carrying originals, and correctly kept the originals as the proof template it was copying from. The second step was never taken: once the successors landed and nothing consumed "
+    },
+    {
+      "type": "discovery",
+      "context": "prop-2026-08-12-009",
+      "description": "learned, and it re-prices the whole migration: the foundational uniqueness step's proof does not use a SINGLE property of integralUnbounded. It uses only the predicate's second component \u2014 'T and the integral agree on the domain in weak form' \u2014 twice, then closes by ext_inner_right. The integral app"
     }
   ],
   "effectiveness": [
@@ -42313,10 +42456,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4501,
+    "journal_insights": 4518,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 66,
+    "activity_events": 72,
     "effectiveness_scored": 346
   },
   "by_module": {

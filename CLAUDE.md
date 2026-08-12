@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T15:12:14-06:00 -->
+<!-- Last updated: 2026-08-12T16:10:48-06:00 -->
 
 ## Current Project State
 
@@ -310,19 +310,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       827 sessions
+       828 sessions
 
 ### Next Priority
-============================================================
-  Top 5 proof targets
-  Total: 7 open | 684 done | 0 stuck
-============================================================
-
- → 1. theorem horizontalLift_exists_unconditional
-      PhysProof/Geometry/FiberBundle/Connection.lean:1592
-      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 30
-      Last attempt: [partial] decomposition:brick3-uniqueness-proved: horizontalLift_deriv_uniqueness PROVED p...
-
-   2. theorem haagKastler_is_lcqft_on_minkowski_unconditional
-      PhysProof/Physics/QFT/Axioms/LCQFT.lean:460
+1. **`bounded_integrals_agree_of_represents` at the clamp grade**
+   (`Analysis/UnboundedOperator/SpectralTheorem.lean:2013` → new clamp-grade home). WHY: it is
+   the next link of `prop-2026-08-12-009` and the one that gates the other five — the
+   projection-agreement step everything downstream reduces to. STRATEGY: the hard dependency is
+   `scalarMeasure_agree_Ico_of_represents`, which derives Ico-agreement of the scalar measures
+   from the resolvent identity; restate *that* over `PVMRepresentsC` first, since
+   `resolventFun` is continuous and therefore already lives on the axiom-free
 - …(truncated — see latest journal)

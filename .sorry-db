@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T15:27:48.318356",
+  "generated": "2026-08-12T16:09:53.442998",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -5646,7 +5646,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2980,
+      "line": 2988,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5662,7 +5662,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3088,
+      "line": 3096,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5716,7 +5716,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 3241,
+      "line": 3249,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5751,7 +5751,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 3974,
+      "line": 3982,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5786,7 +5786,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 4490,
+      "line": 4446,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5821,7 +5821,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 4776,
+      "line": 4702,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5837,7 +5837,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4976,
+      "line": 4902,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -29535,7 +29535,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 5 lines. Factors through Wightman_massGap_implies_OS_massGap from Reconstruction.lean. Note: transitively depends on sorry'd upstream theorem.",
-      "line": 260,
+      "line": 269,
       "missing_typeclasses": [],
       "name": "theorem wick_rotation_wightman_to_schwinger",
       "reference": "Osterwalder & Schrader (1975), Thm 3.1",
@@ -29582,7 +29582,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Extracted exponential decay bound from OSTheory.hasMassGap, evaluated at specific spacetime points",
-      "line": 306,
+      "line": 315,
       "missing_typeclasses": [],
       "name": "theorem schwinger_two_point_decay",
       "reference": "Glimm & Jaffe, Quantum Physics, Prop. 6.1.4",
@@ -29629,7 +29629,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 154] [success] statement fix + proved",
-      "line": 390,
+      "line": 399,
       "missing_typeclasses": [],
       "name": "theorem massGap_equivalence",
       "reference": "Osterwalder & Schrader (1975), Thm 3.1",
@@ -51224,7 +51224,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n  (transitively sorry'd: delegates to an honest sorry upstream)\n* `massGap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n  (forward transitively sorry'd; reverse conditional-form)\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n  (genuine, passes assert_no_sorry)\n* `ProjectionValuedMeasure.spectralLaplace` and `schwingerTwoPoint` \u2014 brick 1 of\n  the honest Wick-rotation construction (session 711): the Euclidean two-point\n  function as the Laplace transform \u27e8v, e^{-\u03c4P\u2080}v\u27e9 of the Hamiltonian's spectral\n  measure, built on the in-house bounded functional calculus. (s797: the\n  Wightman-level statements take an explicit all-sets extension `Eall` of the\n  theory's Borel-grade spectral measure \u2014 see the compatibility note at the\n  \"specialized to Wightman theories\" section.)\n* `ProjectionValuedMeasure.norm_spectralLaplace_le_of_gapped` and\n  `schwingerTwoPoint_decay` \u2014 decay rate = spectral gap at the two-point level:\n  a vector supported above the gap \u0394 has |\u27e8v, e^{-\u03c4P\u2080}v\u27e9| \u2264 e^{-\u0394\u03c4}\u2016v\u2016\u00b2\n  (genuine, sorry-free)\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
+      "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n  (transitively sorry'd: delegates to an honest sorry upstream)\n* `massGap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n  (forward transitively sorry'd; reverse conditional-form)\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n  (genuine, passes assert_no_sorry)\n* `BorelPVM.spectralLaplaceB` and `schwingerTwoPointB` \u2014 brick 1 of the honest\n  Wick-rotation construction: the Euclidean two-point function as the Laplace\n  transform \u27e8v, e^{-\u03c4P\u2080}v\u27e9 of the Hamiltonian's spectral measure, built on the\n  in-house bounded functional calculus. Stated over the theory's own Borel\n  spectral measure \u2014 no all-sets extension, no `Eall` parameter.\n* `BorelPVM.norm_spectralLaplaceB_le_of_gapped` and `schwingerTwoPointB_decay`\n  \u2014 decay rate = spectral gap at the two-point level: a vector supported above\n  the gap \u0394 has |\u27e8v, e^{-\u03c4P\u2080}v\u27e9| \u2264 e^{-\u0394\u03c4}\u2016v\u2016\u00b2 (genuine, sorry-free, pure kernel)\n* `tendsto_stepApprox_laplaceKernel_schwingerTwoPointB` (s826) \u2014 the *sharp*\n  kernel's dyadic Riemann sums converge to that same Schwinger function, with\n  no axiom at all. This is what made the s711 originals removable.\n\n  **Deleted in session 828** (`prop-2026-08-12-013`): the s711 originals\n  `ProjectionValuedMeasure.spectralLaplace` (+ `_of_neg`, `_zero_vector`),\n  `norm_spectralLaplace_le_of_gapped`, `schwingerTwoPoint`,\n  `schwingerTwoPoint_decay`, `exists_gapped_vector_schwingerTwoPoint_decay`.\n  All seven carried `weighted_stepFun_L2_convergence`, refuted in s800/s801.\n  The sharp-kernel layer (`laplaceKernel` + lemmas +\n  `norm_inner_stepApprox_laplaceKernel_le`) is pure kernel and **survives** \u2014\n  the contamination was at the integration seam, not in the kernel.\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
       "id": "wick_rotation",
       "label": "Wick Rotation",
       "phase": 3,
@@ -56772,5 +56772,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }
