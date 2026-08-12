@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T10:38:58-06:00 -->
+<!-- Last updated: 2026-08-12T15:12:14-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,19 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       826 sessions
+       827 sessions
 
 ### Next Priority
-1. **Approve or reject `prop-2026-08-12-013`** (Mischa). The deletion of the
-   old chain is measured, scoped, and one iteration of work. Everything blocking
-   it is now bookkeeping.
-2. **Build the refuted-axiom detector, and give it the right shape.** The
-   s822/s823/s824 carry-forward has been calling this `prop-2026-08-12-012` (a
-   *prose* detector for "Mathlib-debt" language describing a refuted axiom).
-   This session says that scope is too small: the same blindness lets a
-   *theorem* whose closure contains a refuted axiom be classified `genuine`. The
+============================================================
+  Top 5 proof targets
+  Total: 7 open | 684 done | 0 stuck
+============================================================
+
+ → 1. theorem horizontalLift_exists_unconditional
+      PhysProof/Geometry/FiberBundle/Connection.lean:1592
+      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 30
+      Last attempt: [partial] decomposition:brick3-uniqueness-proved: horizontalLift_deriv_uniqueness PROVED p...
+
+   2. theorem haagKastler_is_lcqft_on_minkowski_unconditional
+      PhysProof/Physics/QFT/Axioms/LCQFT.lean:460
 - …(truncated — see latest journal)

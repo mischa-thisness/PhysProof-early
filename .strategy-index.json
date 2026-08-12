@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T10:38:04.185686",
+  "generated": "2026-08-12T15:11:19.516939",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32726,49 +32726,100 @@
       "sorry_refs": []
     },
     {
-      "description": "**Worked \u2014 probe before pricing, five for five.** The whole session opened with",
+      "description": "**Probe before pricing \u2014 five for five.** The session opened with a scratch file testing exactly one claim (that no dyadic cell straddles zero); it compiled on the second attempt, and every theorem af",
       "session": 826,
       "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Worked \u2014 measure the closure, don't describe it.** Every purity claim in",
-      "session": 826,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Didn't work \u2014 a sweep scoped to the intuitive file.** Looking for a",
-      "session": 826,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**Accidental positive control.** A typo shipped `assert_pure_kernel",
-      "session": 826,
-      "heading": "What worked",
-      "sorry_refs": []
-    },
-    {
-      "description": "**`grid_alignment_makes_a_dichotomy_exhaustive`** \u2014 REUSABLE, and it is a",
-      "session": 826,
-      "heading": "Proof patterns discovered",
       "sorry_refs": [
-        "grid_alignment_makes_a_dichotomy_exhaustive"
+        "Finset.sum_congr"
       ]
     },
     {
-      "description": "*before proving two approximations converge to the same limit, check whether",
+      "description": "**Measure the closure, do not describe it.** Every purity claim in every new docstring was checked with `#print axioms` before the docstring was final, and that is what caught the overclaim on `schwin",
       "session": 826,
-      "heading": "Proof patterns discovered",
-      "sorry_refs": []
+      "heading": "What worked",
+      "sorry_refs": [
+        "#print axioms",
+        "schwingerTwoPoint_eq_schwingerTwoPointB",
+        "#print axioms"
+      ]
     },
     {
-      "description": "**`equality_inherited_from_a_refutation_is_not_evidence`** \u2014 REUSABLE and",
+      "description": "**Answer a red gate with the work, not the override.** The effort audit blocked the close-out because zero attackable RED targets had a genuine attempt; `EFFORT_AUDIT_SKIP=1` was one keystroke away. D",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": [
+        "EFFORT_AUDIT_SKIP=1",
+        "OSTheory.hasMassGap",
+        "schwingerTwoPointB_decay"
+      ]
+    },
+    {
+      "description": "**Did NOT work \u2014 a sweep scoped to the intuitive file.** Hunting a Borel-grade `proj_subset_zero` I grepped `BorelPVM.lean`, where the structure lives, found nothing and wrote one; the build rejected ",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": [
+        "proj_subset_zero",
+        "BorelPVM.lean",
+        "BoundedBorelIntegration.lean:86"
+      ]
+    },
+    {
+      "description": "**Accidental positive control on the guards.** A typo shipped `assert_pure_kernel tendsto_stepApprox_laplaceKernel_schwingerTwoPureCheck` into the guard block and it failed with `Unknown constant` rat",
+      "session": 826,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_pure_kernel tendsto_stepApprox_laplaceKernel_schwingerTwoPureCheck",
+        "Unknown constant",
+        "guards_green_because_blind"
+      ]
+    },
+    {
+      "description": "**`grid_alignment_makes_a_dichotomy_exhaustive`** \u2014 REUSABLE, and it is a question to ask rather than a tactic. When two symbols agree on a set `S` and you need their spectral integrals to agree, the ",
       "session": 826,
       "heading": "Proof patterns discovered",
       "sorry_refs": [
-        "equality_inherited_from_a_refutation_is_not_evidence"
+        "grid_alignment_makes_a_dichotomy_exhaustive",
+        "S",
+        "\u2202S",
+        "S",
+        "stepApprox",
+        "0 \u2208 grid"
+      ]
+    },
+    {
+      "description": "**The general form of that pattern is one sentence.** Before proving two approximations converge to the same limit, check whether they are the same sequence \u2014 `tendsto_nhds_unique` on a `funext`-equal",
+      "session": 826,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "tendsto_nhds_unique",
+        "funext"
+      ]
+    },
+    {
+      "description": "**`equality_inherited_from_a_refutation_is_not_evidence`** \u2014 REUSABLE and uncomfortable. The project has strong reflexes for \"is this proved?\" and for \"what does its closure contain?\", but the composi",
+      "session": 826,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "equality_inherited_from_a_refutation_is_not_evidence",
+        "assert_no_sorry",
+        "detect-axiom-discharge",
+        "classify-proof-kind",
+        "genuine"
+      ]
+    },
+    {
+      "description": "**`printed_remedies_are_unchecked_claims`** \u2014 REUSABLE, and it generalises `stated_reasons_are_the_target` from justifications to instructions. Three lifecycle guards were broken this session and ever",
+      "session": 826,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "printed_remedies_are_unchecked_claims",
+        "stated_reasons_are_the_target",
+        "closeout-build-guard.sh",
+        "lake-build.sh",
+        ".build-clean-stamp",
+        "envcheck.sh",
+        "loop_cycle_is_meaningful",
+        "HEAD"
       ]
     },
     {
@@ -32787,6 +32838,12 @@
       "description": "**Revealing: the honest-count detectors are all blind to this session's near-miss.**",
       "session": 826,
       "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "S786'S CLASS, FOUND AGAIN IN A NEW SPAWN, and the comment above the bug already named it. envcheck.sh detaches its environment replay with 'nohup sets",
+      "session": 827,
+      "heading": "Proof patterns discovered",
       "sorry_refs": []
     }
   ],
@@ -42256,7 +42313,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4498,
+    "journal_insights": 4501,
     "successful_attempts": 326,
     "failed_attempts": 221,
     "activity_events": 66,
