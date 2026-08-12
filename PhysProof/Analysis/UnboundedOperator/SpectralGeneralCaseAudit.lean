@@ -612,3 +612,204 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.not_representsBW_dirac_
   uses "spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.not_representsBW_dirac_neg_idOp
   uses "PhysProof.spectral_theorem_axiom"
+
+/-! ## §14 — What `PVMRepresentsC` can and cannot see (s809)
+
+**The question.** `PVMRepresentsC T E` (`ClampedIntegral.lean`) is the tie
+the `SpectralMeasure.represents` field carries since s771, and §11 above
+certifies the half of it that was the point of the repair: a PVM pins the
+operators it represents (`certified_pvm_domains_eq`,
+`certified_pvm_pins_operator`). The converse half — does an operator pin
+its PVM? — was recorded as an open question in the s804, s805, s806 and
+s807 journals and never checked. It matters because s774 (§13) found the
+sibling predicate `RepresentsB` did **not** pin its PVM.
+
+**The answer, and it is not the s774 answer.** `RepresentsB` failed by a
+*symmetry*: both clauses factor through `λ²`, so the negation pushforward
+produced a mirror twin. That route is closed here — `clampId` is odd, so
+the negation pushforward sends the represented operator to its negative,
+and the s774 twin does not survive. `PVMRepresentsC` fails differently, and
+more basically: it is blind by *resolution*.
+
+`stepApprox` (`SpectralMeasure.lean`) reads `E.proj` at exactly the
+half-open dyadic cells `[m/2ⁿ, (m+1)/2ⁿ)` — nowhere else. Everything the
+clamp calculus is built from is a function of that data:
+`integralBoundedContinuous` is the strong limit of `stepApprox`,
+`clampIntegral` is `integralBoundedContinuous` at the clamp symbols,
+`clampDomain` is where those stay norm-bounded, and
+`clampedIntegralUnbounded` takes their `limUnder`. So `PVMRepresentsC T E`
+depends on `E` only through a **countable** family of values
+(`dyadicCells_countable`), and any two PVMs agreeing there are
+interchangeable in it (`pvmRepresentsC_blind_off_dyadicCells`).
+
+**What this does and does not establish.** It does not exhibit two
+representing PVMs — it proves that producing one is *exactly* the problem
+of producing a dyadic twin (`pvmRepresentsC_not_unique_of_dyadic_twin`).
+That residue is a genuine open question with a known shape, and it is not
+the same question at every instance:
+
+* The dyadic cells generate the Borel σ-algebra, so a twin agrees with `E`
+  on every Borel set and can differ only on non-Borel sets. (Standard;
+  **not formalized here** — stated as the reason the residue is a
+  set-theoretic question rather than an analytic one.)
+* At the live consumers — `diagPVM` and its Berry–Keating and band-gap
+  descendants — the PVM is *atomic*, and an atomic PVM is determined by its
+  atoms, which the cells do reach in the limit. The expected verdict there
+  is that pinning **holds**. That proof is the next brick and is **not**
+  landed: it needs continuity from above for projections plus the
+  `proj_inter` argument down to singletons. Until it lands, no theorem in
+  this repository says the diagonal witnesses' PVMs are unique.
+* At continuous spectrum the question is moot for a different reason: by
+  s733 (Banach–Kuratowski) an all-sets `ProjectionValuedMeasure` cannot
+  exist there under CH at all.
+
+The declarations below are the mechanism, not a warning label: if a future
+change makes the clamp calculus sample sets outside the dyadic grid,
+`stepApprox_congr_pvm` stops typechecking and this section fails the build.
+
+Closure: the pure kernel set — the finding rides none of the four legacy
+axioms, so it is not an artifact of the layer it is about. -/
+
+namespace PhysProof
+
+section ClampGradeVisibility
+
+open ProjectionValuedMeasure
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H]
+
+/-- **The dyadic cell `stepApprox` samples** at level `n`, index `m`: the
+half-open interval `[m/2ⁿ, m/2ⁿ + 1/2ⁿ)`. Written to match the summand of
+`stepApprox` syntactically, so `stepApprox_congr_pvm` is a `Finset.sum_congr`
+away. -/
+def dyadicCell (n : ℕ) (m : ℤ) : Set ℝ :=
+  Set.Ico ((m : ℝ) / (2 ^ n : ℕ)) ((m : ℝ) / (2 ^ n : ℕ) + 1 / (2 ^ n : ℕ))
+
+/-- **The whole grid is countable.** This is the quantitative form of the
+finding: `E.proj` is a function on `Set ℝ`, and the clamp calculus consults
+it at countably many arguments. -/
+theorem dyadicCells_countable :
+    (Set.range (fun p : ℕ × ℤ => dyadicCell p.1 p.2)).Countable :=
+  Set.countable_range _
+
+/-- **Dyadic twins**: two PVMs that agree at every cell the clamp calculus
+looks at. Nothing is assumed about their values anywhere else. -/
+def AgreeOnDyadicCells (E F : ProjectionValuedMeasure H) : Prop :=
+  ∀ (n : ℕ) (m : ℤ), E.proj (dyadicCell n m) = F.proj (dyadicCell n m)
+
+theorem AgreeOnDyadicCells.symm {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) : AgreeOnDyadicCells F E :=
+  fun n m => (h n m).symm
+
+/-- **The base case**: `stepApprox` is a finite sum whose only `E`-dependence
+is one projection per dyadic cell, so dyadic twins give the same step
+approximation — at every symbol and every level. -/
+theorem stepApprox_congr_pvm {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) (f : ℝ → ℂ) (n : ℕ) :
+    stepApprox E f n = stepApprox F f n := by
+  simp only [stepApprox]
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  have hcell := h n (-(n : ℤ) * (2 ^ n : ℕ) + (k : ℤ))
+  simp only [dyadicCell] at hcell
+  rw [hcell]
+
+/-- The axiom-free bounded integral is the strong limit of `stepApprox`
+(`integralBoundedContinuous_tendsto_stepApprox`), and limits are unique, so
+it too sees only the grid. -/
+theorem integralBoundedContinuous_congr_pvm {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) (f : ℝ → ℂ)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f) :
+    integralBoundedContinuous E f hf_bdd hfc
+      = integralBoundedContinuous F f hf_bdd hfc := by
+  refine ContinuousLinearMap.ext (fun x => ?_)
+  have hE := integralBoundedContinuous_tendsto_stepApprox E f hf_bdd hfc x
+  have hF := integralBoundedContinuous_tendsto_stepApprox F f hf_bdd hfc x
+  refine tendsto_nhds_unique hE ?_
+  simpa only [stepApprox_congr_pvm h f] using hF
+
+/-- The clamped bounded approximants at every level. -/
+theorem clampIntegral_congr_pvm {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) (N : ℕ) :
+    clampIntegral E N = clampIntegral F N :=
+  integralBoundedContinuous_congr_pvm h _ _ _
+
+/-- The clamp domain is defined by norm-boundedness of those approximants,
+so it is a function of them. -/
+theorem clampDomain_congr_pvm {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) :
+    clampDomain E = clampDomain F := by
+  ext x
+  simp only [clampDomain, Submodule.mem_mk, AddSubmonoid.mem_mk,
+    AddSubsemigroup.mem_mk, Set.mem_setOf_eq]
+  simp only [clampIntegral_congr_pvm h]
+
+theorem clampedIntegralUnbounded_domain_congr_pvm
+    {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) :
+    ((clampedIntegralUnbounded E).domain : Set H)
+      = ((clampedIntegralUnbounded F).domain : Set H) := by
+  change (clampDomain E : Set H) = (clampDomain F : Set H)
+  rw [clampDomain_congr_pvm h]
+
+/-- …and the operator's value, which is the `limUnder` of the same
+sequence. Dyadic twins therefore define the *same* unbounded operator. -/
+theorem clampedIntegralUnbounded_apply_congr_pvm
+    {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (x : H)
+    (hxE : x ∈ (clampedIntegralUnbounded E).domain)
+    (hxF : x ∈ (clampedIntegralUnbounded F).domain) :
+    (clampedIntegralUnbounded E).toFun ⟨x, hxE⟩
+      = (clampedIntegralUnbounded F).toFun ⟨x, hxF⟩ := by
+  change Filter.limUnder Filter.atTop (fun N : ℕ => clampIntegral E N x)
+      = Filter.limUnder Filter.atTop (fun N : ℕ => clampIntegral F N x)
+  simp only [clampIntegral_congr_pvm h]
+
+/-- **Transfer**: representation passes to any dyadic twin. -/
+theorem pvmRepresentsC_congr_pvm {T : UnboundedOperator H}
+    {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F)
+    (hrep : PVMRepresentsC T E) : PVMRepresentsC T F := by
+  obtain ⟨hdom, hact⟩ := hrep
+  have hdomEF := clampedIntegralUnbounded_domain_congr_pvm h
+  refine ⟨hdom.trans hdomEF, ?_⟩
+  intro x hxT hxF y
+  have hxE : x ∈ (clampedIntegralUnbounded E).domain := by
+    rw [← SetLike.mem_coe, hdomEF, SetLike.mem_coe]; exact hxF
+  rw [hact x hxT hxE y, clampedIntegralUnbounded_apply_congr_pvm h x hxE hxF]
+
+/-- **The headline (s809): `PVMRepresentsC` cannot distinguish dyadic
+twins.** For every operator, the predicate holds of `E` exactly when it
+holds of any PVM agreeing with `E` on the countable dyadic grid — whatever
+the two do on the other `2^𝔠` subsets of `ℝ`. This is the answer to the
+question the s804–s807 journals carried forward. -/
+theorem pvmRepresentsC_blind_off_dyadicCells (T : UnboundedOperator H)
+    {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) :
+    PVMRepresentsC T E ↔ PVMRepresentsC T F :=
+  ⟨pvmRepresentsC_congr_pvm h, pvmRepresentsC_congr_pvm h.symm⟩
+
+/-- **The reduction, stated as the residue it leaves.** Non-uniqueness of
+the representing PVM is *equivalent* to the existence of a dyadic twin: any
+twin of a representing PVM is itself representing, hence a second witness.
+Whether a twin exists is a question about all-sets PVMs and non-Borel sets,
+not about the clamp calculus — see the section header. -/
+theorem pvmRepresentsC_not_unique_of_dyadic_twin {T : UnboundedOperator H}
+    {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F)
+    (hne : F ≠ E) (hrep : PVMRepresentsC T E) :
+    ∃ G : ProjectionValuedMeasure H, PVMRepresentsC T G ∧ G ≠ E :=
+  ⟨F, pvmRepresentsC_congr_pvm h hrep, hne⟩
+
+end ClampGradeVisibility
+
+end PhysProof
+
+assert_no_sorry PhysProof.dyadicCells_countable
+assert_no_sorry PhysProof.stepApprox_congr_pvm
+assert_no_sorry PhysProof.integralBoundedContinuous_congr_pvm
+assert_no_sorry PhysProof.clampIntegral_congr_pvm
+assert_no_sorry PhysProof.clampDomain_congr_pvm
+assert_no_sorry PhysProof.clampedIntegralUnbounded_apply_congr_pvm
+assert_no_sorry PhysProof.pvmRepresentsC_congr_pvm
+assert_no_sorry PhysProof.pvmRepresentsC_blind_off_dyadicCells
+assert_no_sorry PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
+
+assert_pure_kernel PhysProof.pvmRepresentsC_blind_off_dyadicCells
+assert_pure_kernel PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
+assert_pure_kernel PhysProof.clampedIntegralUnbounded_apply_congr_pvm
