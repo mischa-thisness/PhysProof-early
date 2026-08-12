@@ -1200,6 +1200,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-12-013",
+      "created_at": "2026-08-12T16:05:24Z",
+      "expires_at": "2026-09-11T16:05:24Z",
+      "session": 826,
+      "level": 2,
+      "title": "Delete the s711 all-sets spectral-Laplace chain from WickRotation.lean (refuted-axiom carrier, zero code consumers)",
+      "rationale": "WHAT: delete laplaceKernel/laplaceKernel_{of_nonneg,of_neg,bdd,measurable}, spectralLaplace{,_of_neg,_zero_vector}, laplaceKernel_le_on_gapCell, norm_inner_stepApprox_laplaceKernel_le, norm_spectralLaplace_le_of_gapped, schwingerTwoPoint, schwingerTwoPoint_decay, exists_gapped_vector_schwingerTwoPoint_decay (~150 LOC) and update five downstream comment lines. (The three s826 compatibility theorems that mentioned them were written and then REMOVED in s826 itself, after assert_axiom_carriers_confined flagged them as new carriers of the refuted axiom \u2014 so nothing s826 shipped depends on the old chain.) WHY: every one of them carries ProjectionValuedMeasure.weighted_stepFun_L2_convergence, which s800/s801 kernel-refuted (False is derivable from it), so the whole chain is warrant-empty; the s821 Borel replacement (schwingerTwoPointB_decay) plus s826's pure-kernel BorelPVM.tendsto_stepApprox_laplaceKernel prove strictly more with [propext, Classical.choice, Quot.sound] only. MEASURED s826, not assumed: zero declarations in PhysProof/ depend on any of them outside WickRotation.lean; zero .sorry-db entries name them; downstream footprint is exactly 3 comment lines in PVMIntegration.lean (1887,1888,2425) + 2 in WightmanAxioms.lean. NOT A REASON TO DELAY: the s826 equality theorems. They carry the refuted axiom themselves, so they license nothing -- deletion rests on the replacement's purity, not on any equality. WHY THIS IS YOURS: ~150 LOC removal carrying the s797/s800/s820 audit narrative in its docstrings; the loop can execute in one iteration once approved.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -1,0 +1,123 @@
+[
+  {
+    "axiom": "constructive_yang_mills_existence_axiom",
+    "file": "PhysProof/Targets/YangMillsMassGap.lean",
+    "line": 442,
+    "phrases": [
+      "must hold",
+      "physically meaningful"
+    ],
+    "binders": [
+      "G : Type*",
+      "TopologicalSpace G",
+      "Group G",
+      "CompactSimpleLieGroup G",
+      "classicalAction : (MinkowskiSpace \u2192 \u211d",
+      "eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d",
+      "H_space : Type",
+      "_ : NormedAddCommGroup H_space",
+      "_ : InnerProductSpace \u2102 H_space",
+      "_ : CompleteSpace H_space",
+      "qft : WightmanTheory (yangMillsFieldContent G",
+      "\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+    ],
+    "binder_count": 12
+  },
+  {
+    "axiom": "cubitt_perez_wolf_encoding_halting",
+    "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+    "line": 807,
+    "phrases": [
+      "only if"
+    ],
+    "binders": [
+      "c : Nat.Partrec.Code",
+      "Nat.Partrec.Code.eval c 0",
+      "cubitt_perez_wolf_encoding c"
+    ],
+    "binder_count": 3
+  },
+  {
+    "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4918,
+    "phrases": [
+      "only for"
+    ],
+    "binders": [
+      "E : ProjectionValuedMeasure H",
+      "f : \u211d \u2192 \u2102",
+      "hf_meas : Measurable f",
+      "x : H",
+      "fun N : \u2115 =>\n      (integralBounded E (indicatorBdd f N",
+      "indicatorBdd_bdd f N",
+      "indicatorBdd_measurable f N hf_meas",
+      "nhds x"
+    ],
+    "binder_count": 8
+  },
+  {
+    "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+    "line": 1845,
+    "phrases": [
+      "must be"
+    ],
+    "binders": [
+      "Fintype FI",
+      "DecidableEq FI",
+      "Nonempty FI",
+      "_os : OSTheory",
+      "_\u0394 : \u211d",
+      "_h\u0394 : 0 < _\u0394",
+      "_hos : _os.hasMassGap _\u0394"
+    ],
+    "binder_count": 7
+  },
+  {
+    "axiom": "proj_inner_diag_of_measurable_agreement",
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1691,
+    "phrases": [
+      "implicitly assumes"
+    ],
+    "binders": [
+      "E\u2081 E\u2082 : ProjectionValuedMeasure H",
+      "x : H",
+      "h_meas : \u2200 (S : Set \u211d",
+      "(E\u2081.proj S",
+      "(E\u2082.proj S",
+      "S : Set \u211d",
+      "(E\u2081.proj S",
+      "(E\u2082.proj S"
+    ],
+    "binder_count": 8
+  },
+  {
+    "axiom": "weighted_stepFun_L2_convergence",
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 1958,
+    "phrases": [
+      "must be"
+    ],
+    "binders": [
+      "E : ProjectionValuedMeasure H",
+      "f : \u211d \u2192 \u2102",
+      "C : \u211d",
+      "hC : 0 \u2264 C",
+      "hf : \u2200 t, \u2016f t\u2016 \u2264 C",
+      "hf_meas : Measurable f",
+      "N : \u2115",
+      "y : H",
+      "hy : y = (E.proj (Ico (-(N : \u211d",
+      "Finset.range (2 * m * 2^m",
+      "fun k =>\n      let ik := (-(m : \u2124",
+      "2 : \u2124",
+      "ik : \u211d",
+      "2 : \u211d",
+      "\u2016(E.proj (Ico val (val + 1/(2 : \u211d",
+      "E.proj (Ico val (val + 1/(2 : \u211d"
+    ],
+    "binder_count": 16
+  }
+]

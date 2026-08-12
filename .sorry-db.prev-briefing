@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T09:21:11.206965",
+  "generated": "2026-08-12T10:44:52.902647",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -5571,9 +5571,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 4,
-      "last_attempt": "2026-04-26T19:47:24.175968",
-      "last_attempt_notes": "[fail] verification:stage-0-statement-check: Stage 0: statement is non-vacuous (E exists, hy is consistent \u2014 set y=E([-N,N))y for any y in projection range); non-circular (DCT is upstream of PVM Pythagorean sum). Hypotheses: f bounded by C, measurable, y in spectral window. Conclusion: weighted sum of |f-stepFun(f,n)|^2 * |E(I_k)y|^2 converges to 0. Three uses confirmed: cauchySeq_stepApprox_measurable_fixed line 1827, line 1898 internal use within same lemma, comment refs only elsewhere. stepFun is private to PVMIntegration; PVMMeasureIntegration has the bridge lemmas (lintegral_indicator_scalarPVMMeasure, lintegral_simpleFun_scalarPVMMeasure, lintegral_stepFun_eq_sum_scalarPVM). Stage 0 verdict: statement well-formed, not vacuous, factoring path is clear in principle.",
+      "attempts": 5,
+      "last_attempt": "2026-08-12T10:23:07.022627",
+      "last_attempt_notes": "[partial] verification:carrier-surface-measured-not-attacked: NOT a proof attempt on the axiom (it is REFUTED -- s800/s801 derive False from it; there is nothing to prove). Touched via a stuck event measuring its carrier surface. What s826 established about it: for the ONE bounded-measurable symbol the OS road actually integrates (laplaceKernel tau = 1_[0,inf)*e^{-tau*lambda}), the convergence this axiom was hired to assert is now a THEOREM -- ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel and its Borel twin, both [propext, Classical.choice, Quot.sound]. Route: s820 clamp (continuous twin agreeing on [0,inf)) -> s826 grid dichotomy (0 is a dyadic grid point so no cell straddles it) -> Heine-Cantor. The axiom is NOT weakened or retired in general; it is simply not needed on this road. Its remaining carriers are elsewhere (84 via integralBounded at last count) and are a separate problem. Also re-measured the prose surface: 20 lines across 21 files still call it Mathlib-debt rather than refuted, four sessions after s822 measured 21 across 8 -- unrepaired, and now recorded as pexp-822-01.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5613,9 +5613,17 @@
           "result": "fail",
           "reason": "Stage 0: statement is non-vacuous (E exists, hy is consistent \u2014 set y=E([-N,N))y for any y in projection range); non-circular (DCT is upstream of PVM Pythagorean sum). Hypotheses: f bounded by C, measurable, y in spectral window. Conclusion: weighted sum of |f-stepFun(f,n)|^2 * |E(I_k)y|^2 converges to 0. Three uses confirmed: cauchySeq_stepApprox_measurable_fixed line 1827, line 1898 internal use within same lemma, comment refs only elsewhere. stepFun is private to PVMIntegration; PVMMeasureIntegration has the bridge lemmas (lintegral_indicator_scalarPVMMeasure, lintegral_simpleFun_scalarPVMMeasure, lintegral_stepFun_eq_sum_scalarPVM). Stage 0 verdict: statement well-formed, not vacuous, factoring path is clear in principle.",
           "timestamp": "2026-04-26T19:47:24.175968"
+        },
+        {
+          "session": 826,
+          "strategy": "verification:carrier-surface-measured-not-attacked",
+          "result": "partial",
+          "reason": "NOT a proof attempt on the axiom (it is REFUTED -- s800/s801 derive False from it; there is nothing to prove). Touched via a stuck event measuring its carrier surface. What s826 established about it: for the ONE bounded-measurable symbol the OS road actually integrates (laplaceKernel tau = 1_[0,inf)*e^{-tau*lambda}), the convergence this axiom was hired to assert is now a THEOREM -- ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel and its Borel twin, both [propext, Classical.choice, Quot.sound]. Route: s820 clamp (continuous twin agreeing on [0,inf)) -> s826 grid dichotomy (0 is a dyadic grid point so no cell straddles it) -> Heine-Cantor. The axiom is NOT weakened or retired in general; it is simply not needed on this road. Its remaining carriers are elsewhere (84 via integralBounded at last count) and are a separate problem. Also re-measured the prose surface: 20 lines across 21 files still call it Mathlib-debt rather than refuted, four sessions after s822 measured 21 across 8 -- unrepaired, and now recorded as pexp-822-01.",
+          "timestamp": "2026-08-12T10:23:07.022627"
         }
       ],
-      "provenance": "axiomatized"
+      "provenance": "axiomatized",
+      "last_attempt_session": 826
     },
     {
       "attempts": 0,
@@ -26875,9 +26883,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 24,
-      "last_attempt": "2026-08-05T15:14:29.752012",
-      "last_attempt_notes": "[partial] direct:mechanize-the-degeneracy-instead-of-closing-it: GENUINE attempt, target NOT closed and deliberately so. Re-read the live statement: conclusion is the bare existential \u2203 os : OSTheory, os.hasMassGap Delta, and trivialOSTheory (zero kernel) satisfies hasMassGap at every Delta > 0, so the conclusion is a theorem of 0 < Delta alone and both _qft and _hqft are dead (the underscore prefixes already say so). Closing it = the vacuous close the 2026-06-11 audit reverted = fraud per the Physical Realism Principle. WHAT I DID INSTEAD, and it is new: the gameability had been PROSE in a comment since that audit, re-derived by reading in s655/s674/s709/s790. Landed OS_massGap_existential_is_hypothesis_free \u2014 the conclusion proved from 0 < Delta alone, kernel-checked, explicitly forbidden from discharging the named implication. Its second role is the valuable one: it is a TRIPWIRE. The gameability is a property of the current OSTheory/hasMassGap definitions, not a law; if either is strengthened so the zero-kernel theory no longer has a gap, this theorem STOPS COMPILING and that failure is the signal the target has become honestly attackable. Tested the file NOTE claim \"no honest statement refactor short of that construction removes the gameability\" \u2014 it holds for the target itself, but it does not follow that the gameability cannot be MECHANIZED, which is what was missing. Named referent unchanged: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. Build clean 8292 jobs.",
+      "attempts": 25,
+      "last_attempt": "2026-08-12T10:23:06.924995",
+      "last_attempt_notes": "[partial] decomposition:hasMassGap-demands-a-kernel-not-a-form: GENUINE decomposition, first one since s674, and it splits the named referent into three pieces of which NONE is the tube theorem. Read OSTheory.hasMassGap against what s826 landed. hasMassGap demands (i) a POINTWISE kernel K : R^8 -> R with S2(f) = integral K*f, and (ii) |K(x,y)| <= C*exp(-Delta*|x0-y0|). s826 supplies FORM-level decay: schwingerTwoPointB_decay gives norm(<v, e^{-tau P0} v>) <= exp(-Delta*tau)*norm(v)^2, pure kernel, at exactly the gap rate, plus a warranted convergence for its Riemann sums. The three gaps, smallest first. (1) DIAGONAL -> OFF-DIAGONAL: schwingerTwoPointB is the diagonal form <v,.v>; S2(f tensor g) needs <phi(f)Omega, e^{-tau P0} phi(g)Omega>. Polarization reaches it and the machinery already exists (BorelPVM.offDiagComplexMeasureB, scalarPVMMeasureB_polarization). Small. (2) STATEMENT FINDING, previously unrecorded: the decay bound requires v fixed by E([Delta,inf)), but phi(f)Omega generically has a VACUUM component, which does not decay -- it is the constant term. So the full S2 does NOT decay for any Delta; only the CONNECTED (vacuum-subtracted) two-point function does. OSTheory.hasMassGap as written quantifies over the full S2, so 'match the continued decay rate to Delta' (the s674 postmortem's phrasing) is not achievable as stated -- the bridge must subtract the vacuum expectation. That is a defect in the target statement, not in the construction. (3) FORM -> KERNEL: hasMassGap wants a pointwise-bounded density; we have a bound on a bilinear form. That is a Schwartz-kernel / nuclear-theorem regularity step, strictly stronger, and a SEPARATE charter item from analytic continuation. Also confirmed: fieldMap : FieldIndex -> SchwartzSpace4 -> (commonDomain ->L commonDomain) exists and vacuum is in commonDomain, so phi(f)Omega is constructible today; what does not exist is any WightmanTheory -> OSTheory map (Wightman_to_OS is a disclosed trivialOSTheory stub). NEXT SESSION: (2) first -- it is a statement question answerable by reading, and if it holds the target needs restating before any construction is worth starting.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -27056,6 +27064,13 @@
           "result": "partial",
           "reason": "GENUINE attempt, target NOT closed and deliberately so. Re-read the live statement: conclusion is the bare existential \u2203 os : OSTheory, os.hasMassGap Delta, and trivialOSTheory (zero kernel) satisfies hasMassGap at every Delta > 0, so the conclusion is a theorem of 0 < Delta alone and both _qft and _hqft are dead (the underscore prefixes already say so). Closing it = the vacuous close the 2026-06-11 audit reverted = fraud per the Physical Realism Principle. WHAT I DID INSTEAD, and it is new: the gameability had been PROSE in a comment since that audit, re-derived by reading in s655/s674/s709/s790. Landed OS_massGap_existential_is_hypothesis_free \u2014 the conclusion proved from 0 < Delta alone, kernel-checked, explicitly forbidden from discharging the named implication. Its second role is the valuable one: it is a TRIPWIRE. The gameability is a property of the current OSTheory/hasMassGap definitions, not a law; if either is strengthened so the zero-kernel theory no longer has a gap, this theorem STOPS COMPILING and that failure is the signal the target has become honestly attackable. Tested the file NOTE claim \"no honest statement refactor short of that construction removes the gameability\" \u2014 it holds for the target itself, but it does not follow that the gameability cannot be MECHANIZED, which is what was missing. Named referent unchanged: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. Build clean 8292 jobs.",
           "timestamp": "2026-08-05T15:14:29.752012"
+        },
+        {
+          "session": 826,
+          "strategy": "decomposition:hasMassGap-demands-a-kernel-not-a-form",
+          "result": "partial",
+          "reason": "GENUINE decomposition, first one since s674, and it splits the named referent into three pieces of which NONE is the tube theorem. Read OSTheory.hasMassGap against what s826 landed. hasMassGap demands (i) a POINTWISE kernel K : R^8 -> R with S2(f) = integral K*f, and (ii) |K(x,y)| <= C*exp(-Delta*|x0-y0|). s826 supplies FORM-level decay: schwingerTwoPointB_decay gives norm(<v, e^{-tau P0} v>) <= exp(-Delta*tau)*norm(v)^2, pure kernel, at exactly the gap rate, plus a warranted convergence for its Riemann sums. The three gaps, smallest first. (1) DIAGONAL -> OFF-DIAGONAL: schwingerTwoPointB is the diagonal form <v,.v>; S2(f tensor g) needs <phi(f)Omega, e^{-tau P0} phi(g)Omega>. Polarization reaches it and the machinery already exists (BorelPVM.offDiagComplexMeasureB, scalarPVMMeasureB_polarization). Small. (2) STATEMENT FINDING, previously unrecorded: the decay bound requires v fixed by E([Delta,inf)), but phi(f)Omega generically has a VACUUM component, which does not decay -- it is the constant term. So the full S2 does NOT decay for any Delta; only the CONNECTED (vacuum-subtracted) two-point function does. OSTheory.hasMassGap as written quantifies over the full S2, so 'match the continued decay rate to Delta' (the s674 postmortem's phrasing) is not achievable as stated -- the bridge must subtract the vacuum expectation. That is a defect in the target statement, not in the construction. (3) FORM -> KERNEL: hasMassGap wants a pointwise-bounded density; we have a bound on a bilinear form. That is a Schwartz-kernel / nuclear-theorem regularity step, strictly stronger, and a SEPARATE charter item from analytic continuation. Also confirmed: fieldMap : FieldIndex -> SchwartzSpace4 -> (commonDomain ->L commonDomain) exists and vacuum is in commonDomain, so phi(f)Omega is constructible today; what does not exist is any WightmanTheory -> OSTheory map (Wightman_to_OS is a disclosed trivialOSTheory stub). NEXT SESSION: (2) first -- it is a statement question answerable by reading, and if it holds the target needs restating before any construction is worth starting.",
+          "timestamp": "2026-08-12T10:23:06.924995"
         }
       ],
       "proof_kind": "open"

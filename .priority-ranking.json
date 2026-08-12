@@ -1,57 +1,17 @@
 {
-  "generated": "2026-08-12T09:27:14.391851",
+  "generated": "2026-08-12T10:44:53.041956",
   "total_scored": 6,
   "frontier_count": 0,
   "targets": [
-    {
-      "name": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2054,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 54,
-      "components": {
-        "base": 64,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1592,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 36,
+      "score": 60,
       "components": {
-        "base": 46,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 28,
-      "components": {
-        "base": 38,
+        "base": 70,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -69,9 +29,9 @@
       "line": 460,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 26,
+      "score": 50,
       "components": {
-        "base": 36,
+        "base": 60,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -89,9 +49,29 @@
       "line": 198,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 22,
+      "score": 40,
       "components": {
-        "base": 32,
+        "base": 50,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 40,
+      "components": {
+        "base": 50,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +89,9 @@
       "line": 562,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": -17,
+      "score": 19,
       "components": {
-        "base": 18,
+        "base": 54,
         "contagion_frontier": 0,
         "poison_penalty": -20,
         "sketch_progress": 0,
@@ -122,6 +102,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "POISONED"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2054,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": 18,
+      "components": {
+        "base": 28,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
     }
   ]
 }

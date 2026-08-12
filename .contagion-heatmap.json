@@ -1,30 +1,10 @@
 {
   "nodes": [
     {
-      "id": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.52,
-      "score": 54,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
       "id": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.43,
-      "score": 36,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.39,
-      "score": 28,
+      "heat": 0.55,
+      "score": 60,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -33,8 +13,8 @@
     {
       "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "heat": 0.38,
-      "score": 26,
+      "heat": 0.5,
+      "score": 50,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -43,8 +23,18 @@
     {
       "id": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "heat": 0.36,
-      "score": 22,
+      "heat": 0.45,
+      "score": 40,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.45,
+      "score": 40,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -53,15 +43,25 @@
     {
       "id": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.165,
-      "score": -17,
+      "heat": 0.345,
+      "score": 19,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [
         "verdictByte"
       ],
       "poisons": []
+    },
+    {
+      "id": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.34,
+      "score": 18,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
     }
   ],
-  "generated": "2026-08-12T09:27:14.392150"
+  "generated": "2026-08-12T10:38:04.677321"
 }
