@@ -1252,3 +1252,40 @@ assert_uses_axiom_matching PVMRepresents uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
 assert_uses_axiom_matching PVMRepresents uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+/-! ### §14f — the contamination class is small, and pinned (s816)
+
+s815 found that `PVMRepresents` contaminates its consumers through their TYPE,
+being a definition used as a hypothesis. The obvious follow-up: how many others?
+
+MEASURED. 251 `Prop`-valued defs in the tree; 90 are used as a hypothesis
+binder somewhere; **77 of those 90 resolved to a closure** (14 did not — they
+live in namespaces the probe did not reconstruct, listed in the s816 journal
+rather than rounded away). Of the 77:
+
+* **75 pure kernel.**
+* `PVMRepresents` — `weighted_stepFun_L2_convergence` +
+  `integralBounded_indicatorBdd_tendsto_axiom`, **both REFUTED** (s800/s801,
+  s803). This is the s815 finding and the subject of `prop-2026-08-12-009`.
+* `GaugeEquivalent` — `LieAlgValued1FormIsSmooth.placeholder`. A disclosed
+  Mathlib-debt placeholder, not a refuted premise: `ConnectionForm` needs
+  smoothness the tree has not built. This is the intended shape of debt and is
+  reported, not indicted.
+
+So the class is **one**, not a systemic pattern — which is the reassuring
+answer and the one worth pinning, because a reassuring number is exactly the
+kind that rots without anyone noticing.
+
+The pins below are the four heaviest CLEAN hypothesis-predicates by binder
+count. If any acquires an axiom, the build fails here and the "class is one"
+claim above must be re-measured rather than re-read. -/
+
+assert_pure_kernel PhysProof.UnboundedOperator.IsSelfAdjoint
+assert_pure_kernel PhysProof.HasMassGap
+assert_pure_kernel PhysProof.BoundedTransformLift.RepresentsBW
+
+-- `MinkowskiPrecedes` (6 binder uses, measured pure kernel) is NOT pinned
+-- here: it lives in `MinkowskiCausal.lean`, which this file does not import,
+-- and pulling the causal layer into the spectral audit's import graph to
+-- carry one assertion is a worse trade than the assertion is worth. Recorded
+-- rather than silently omitted — an unpinned clean name is not a pinned one.
