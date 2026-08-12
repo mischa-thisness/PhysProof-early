@@ -1,0 +1,65 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 356, 15, "Session 823 - the falsifier was pointed at the wrong population")
+  (40, 46, 292, 10, "my own hypothesis, tested and largely refuted")
+  (740, 24, 118, 9, "pexp-821-01 - FLAT")
+  (56, 76, 172, 11, "WHAT THE CLAIM WAS ABOUT")
+  (500, 76, 145, 11, "WHAT I COUNTED")
+  (60, 106, 134, 9, "blocked consumers")
+  (60, 122, 210, 9, "a module that WANTS a private lemma")
+  (60, 138, 178, 9, "and cannot reach it: dynamic")
+  (60, 178, 89, 9, "instances known")
+  (162, 176, 12, 13, "1")
+  (500, 106, 134, 9, "similar public names")
+  (500, 122, 200, 9, "a declaration elsewhere that LOOKS")
+  (500, 138, 168, 9, "like one: static, one command")
+  (500, 178, 89, 9, "candidates found")
+  (602, 176, 24, 13, "15")
+  (642, 180, 60, 9, "of 214")
+  (500, 200, 218, 9, "almost all legitimate grade twins")
+  (40, 222, 468, 11, "The two populations meet only where a wall happens to have a same-shaped twin.")
+  (40, 252, 205, 12, "pexp-821-01: 1.0 -> 1.0 [flat]")
+  (280, 252, 259, 10, "positive control: proxy scores the s821 case 1.0")
+  (620, 252, 108, 9, "BorelPVM.lean:959")
+  (40, 294, 386, 9, "session 823 - recorded against myself; a null result from a blind instrument is worth nothing")
+-->
+  <rect width="900" height="300" fill="#12111c"/>
+
+  <text x="40" y="30" font-size="15" font-style="italic" fill="#e8e6f2">Session 823 — the falsifier was pointed at the wrong population</text>
+  <text x="40" y="46" font-size="10" fill="#9a97b4">my own hypothesis, tested and largely refuted</text>
+  <rect x="730" y="10" width="136" height="18" rx="9" fill="#3a2a2e" stroke="#ff7b9c" stroke-opacity="0.55"/>
+  <text x="740" y="24" font-size="9" fill="#ff7b9c" letter-spacing="0.5">pexp-821-01 · FLAT</text>
+
+  <!-- two disjoint populations, drawn as barely-overlapping sets -->
+  <text x="56" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">WHAT THE CLAIM WAS ABOUT</text>
+  <text x="500" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">WHAT I COUNTED</text>
+
+  <ellipse cx="240" cy="146" rx="196" ry="66" fill="#2a1f33" fill-opacity="0.6" stroke="#c9a5e8" stroke-width="1.6"/>
+  <ellipse cx="660" cy="146" rx="196" ry="66" fill="#1f2a33" fill-opacity="0.6" stroke="#8fb4ff" stroke-width="1.6"/>
+  <!-- the sliver where they meet: the s821 case, and only it -->
+  <ellipse cx="450" cy="146" rx="14" ry="30" fill="#50fa7b" fill-opacity="0.30" stroke="#50fa7b" stroke-width="1.2"/>
+  <circle cx="450" cy="146" r="3" fill="#50fa7b"/>
+
+  <text x="60" y="106" font-size="9" fill="#c9a5e8">blocked consumers</text>
+  <text x="60" y="122" font-size="9" fill="#c8c5da">a module that WANTS a private lemma</text>
+  <text x="60" y="138" font-size="9" fill="#c8c5da">and cannot reach it: dynamic</text>
+  <text x="60" y="178" font-size="9" fill="#7a7694">instances known</text>
+  <text x="162" y="176" font-size="13" fill="#c9a5e8">1</text>
+
+  <text x="500" y="106" font-size="9" fill="#8fb4ff">similar public names</text>
+  <text x="500" y="122" font-size="9" fill="#c8c5da">a declaration elsewhere that LOOKS</text>
+  <text x="500" y="138" font-size="9" fill="#c8c5da">like one: static, one command</text>
+  <text x="500" y="178" font-size="9" fill="#7a7694">candidates found</text>
+  <text x="602" y="176" font-size="13" fill="#8fb4ff">15</text>
+  <text x="642" y="180" font-size="9" fill="#7a7694">of 214</text>
+  <text x="500" y="200" font-size="9" fill="#e8c06a">almost all legitimate grade twins</text>
+
+  <text x="40" y="222" font-size="11" fill="#d8d5e8" font-style="italic">The two populations meet only where a wall happens to have a same-shaped twin.</text>
+
+  <text x="40" y="252" font-size="12" fill="#e8e6f2">pexp-821-01: 1.0 → 1.0 [flat]</text>
+  <text x="280" y="252" font-size="10" fill="#50fa7b">positive control: proxy scores the s821 case 1.0</text>
+  <text x="620" y="252" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/BorelPVM.lean" data-lean-line="959">BorelPVM.lean:959 ↗</text>
+
+  <text x="40" y="294" font-size="9" font-style="italic" fill="#6f6b8a">session 823 — recorded against myself; a null result from a blind instrument is worth nothing</text>
+</svg>
