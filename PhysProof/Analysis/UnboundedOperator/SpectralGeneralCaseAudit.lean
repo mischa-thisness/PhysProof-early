@@ -970,14 +970,13 @@ projections sum to the identity, and every set meets the atom family in a
 sub-family whose partial sums the twins share term by term. So on the atomic
 side the residue is closed, and `PVMRepresentsC` **does** pin its PVM.
 
-**Read the hypothesis carefully — it is an INJECTIVE enumeration of the
-atoms.** `diagPVM b lam` is atomic, but `lam` need not be injective: a diagonal
-operator may repeat an eigenvalue, and then `fun k => {lam k}` is not a
-disjoint family. Applying this theorem to such a witness needs an enumeration
-of the *distinct* eigenvalues first. That step is easy and is **not landed**,
-so this theorem does not yet discharge `diagPVM` in general — only the
-simple-spectrum case, which is where `zetaOrdinateEnum` and the Berry–Keating
-witnesses live.
+**The injectivity hypothesis here was REMOVED in s811 — see §14d below.**
+This statement requires the atoms to be enumerated injectively, which
+`diagPVM b lam` need not satisfy (a diagonal operator may repeat an
+eigenvalue). `proj_congr_of_atomic_of_range` in §14d drops the condition
+entirely by disjointifying the enumeration, and is the form to apply. This one
+is kept because it is the proof that made the general form visible, and
+because the s810 journal records it.
 
 **And it says nothing off the atomic side.** For a non-atomic PVM §14b is
 vacuous — in the Lebesgue-like case every singleton maps to `0` on both sides —
@@ -1080,6 +1079,101 @@ theorem proj_congr_of_atomic {E F : ProjectionValuedMeasure H}
   rw [hterm] at hEV
   exact tendsto_nhds_unique hEV hFV
 
+
+/-! ### §14d — the injectivity hypothesis removed (s811)
+
+§14c landed with a stated boundary: its atoms had to be enumerated
+*injectively*, and `diagPVM b lam` need not satisfy that, because a diagonal
+operator may repeat an eigenvalue. That boundary is now closed, and the
+hypothesis was not merely weakened — it is gone.
+
+`disjointed` turns **any** enumeration into a pairwise-disjoint family whose
+`k`-th member sits inside `{ts k}`; a subset of a singleton is `∅` or the
+singleton itself, and dyadic twins agree on both. So the whole argument runs
+with no condition on `ts` at all beyond the atoms exhausting the space.
+
+`proj_congr_of_atomic` (§14c) is kept: it is the same statement with a stronger
+hypothesis, it is what the s810 journal recorded, and its proof is the one that
+made the general form visible. -/
+
+/-- Dyadic twins agree on any set squeezed inside a single atom: such a set is
+either empty or the whole singleton, and they agree on both. -/
+private theorem proj_congr_of_subset_singleton {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) {S : Set ℝ} {t : ℝ} (hS : S ⊆ {t}) (x : H) :
+    (E.proj S).toClm x = (F.proj S).toClm x := by
+  rcases Set.subset_singleton_iff_eq.mp hS with hEmp | hSing
+  · rw [hEmp, E.proj_empty, F.proj_empty]
+  · rw [hSing]; exact proj_singleton_congr h t x
+
+/-- **Atomic pinning without an injectivity hypothesis (s811).**
+
+`proj_congr_of_atomic` (§14c) required the atoms to be enumerated injectively,
+which `diagPVM b lam` need not satisfy — a diagonal operator may repeat an
+eigenvalue. The hypothesis is removable: `disjointed` turns *any* enumeration
+into a disjoint family whose members are each contained in a single atom, and
+dyadic twins agree on every subset of an atom. -/
+theorem proj_congr_of_atomic_of_range {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) {ts : ℕ → ℝ}
+    (hE : (E.proj (Set.range ts)).toClm = ContinuousLinearMap.id ℂ H)
+    (V : Set ℝ) (x : H) :
+    (E.proj V).toClm x = (F.proj V).toClm x := by
+  classical
+  set A : ℕ → Set ℝ := disjointed (fun k => ({ts k} : Set ℝ)) with hA
+  have hAsub : ∀ k, A k ⊆ ({ts k} : Set ℝ) := fun k => disjointed_subset _ k
+  have hAdisj : Pairwise (Function.onFun Disjoint A) :=
+    disjoint_disjointed (fun k => ({ts k} : Set ℝ))
+  have hAunion : (⋃ k, A k) = Set.range ts := by
+    rw [hA, iUnion_disjointed, Set.iUnion_singleton_eq_range]
+  -- agreement on every piece, and on every piece cut by V
+  have hpiece : ∀ (W : Set ℝ) (k : ℕ) (y : H),
+      (E.proj (W ∩ A k)).toClm y = (F.proj (W ∩ A k)).toClm y := fun W k y =>
+    proj_congr_of_subset_singleton h
+      (Set.inter_subset_right.trans (hAsub k)) y
+  -- E exhausted by the pieces
+  have hEfull : ∀ y : H, (E.proj (Set.range ts)).toClm y = y := by
+    intro y; rw [hE]; rfl
+  -- F likewise, derived from piecewise agreement
+  have hFfull : ∀ y : H, (F.proj (Set.range ts)).toClm y = y := by
+    intro y
+    have hEt := E.proj_iUnion_disjoint A hAdisj y
+    have hFt := F.proj_iUnion_disjoint A hAdisj y
+    rw [hAunion] at hEt hFt
+    have hfun : (fun n => Finset.sum (Finset.range n) (fun k => (E.proj (A k)).toClm y))
+        = (fun n => Finset.sum (Finset.range n) (fun k => (F.proj (A k)).toClm y)) := by
+      funext n
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      exact proj_congr_of_subset_singleton h (hAsub k) y
+    rw [hfun] at hEt
+    rw [tendsto_nhds_unique hFt hEt]
+    exact hEfull y
+  -- both projections are the limit of the same partial sums
+  have hlim : ∀ (G : ProjectionValuedMeasure H),
+      ((G.proj (Set.range ts)).toClm x = x) →
+      Filter.Tendsto (fun n => Finset.sum (Finset.range n)
+        (fun k => (G.proj (V ∩ A k)).toClm x)) Filter.atTop
+        (nhds ((G.proj V).toClm x)) := by
+    intro G hfull
+    have hdisj' : Pairwise (Function.onFun Disjoint fun k => V ∩ A k) := by
+      intro i j hij
+      exact (hAdisj hij).mono Set.inter_subset_right Set.inter_subset_right
+    have htend := G.proj_iUnion_disjoint (fun k => V ∩ A k) hdisj' x
+    rw [← Set.inter_iUnion, hAunion] at htend
+    have hsplit : (G.proj (V ∩ Set.range ts)).toClm x = (G.proj V).toClm x := by
+      rw [G.proj_inter]
+      simp only [ContinuousLinearMap.comp_apply]
+      rw [hfull]
+    rwa [hsplit] at htend
+  have hEV := hlim E (hEfull x)
+  have hFV := hlim F (hFfull x)
+  have hterm : (fun n => Finset.sum (Finset.range n)
+        (fun k => (E.proj (V ∩ A k)).toClm x))
+      = (fun n => Finset.sum (Finset.range n)
+        (fun k => (F.proj (V ∩ A k)).toClm x)) := by
+    funext n
+    exact Finset.sum_congr rfl (fun k _ => hpiece V k x)
+  rw [hterm] at hEV
+  exact tendsto_nhds_unique hEV hFV
+
 end ClampGradeVisibility
 
 end PhysProof
@@ -1107,6 +1201,9 @@ assert_pure_kernel PhysProof.proj_singleton_congr
 
 assert_no_sorry PhysProof.proj_congr_of_atomic
 assert_pure_kernel PhysProof.proj_congr_of_atomic
+
+assert_no_sorry PhysProof.proj_congr_of_atomic_of_range
+assert_pure_kernel PhysProof.proj_congr_of_atomic_of_range
 
 assert_pure_kernel PhysProof.pvmRepresentsC_blind_off_dyadicCells
 assert_pure_kernel PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
