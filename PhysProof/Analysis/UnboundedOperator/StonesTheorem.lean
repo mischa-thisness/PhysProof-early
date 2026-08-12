@@ -1460,8 +1460,19 @@ theorem stoneQuotFun_tendsto (s : ℝ) :
 
 /-- Proof-irrelevant symbol congruence for the continuous calculus: equal
 symbols give equal integrals, regardless of which boundedness/continuity
-witnesses the two sides carry. -/
-private theorem integralBoundedContinuous_congr_symbol
+witnesses the two sides carry.
+
+**Unprivatised s829, and the reason is a recorded lesson.** This is the
+axiom-free twin of `ProjectionValuedMeasure.integralBounded_congr_fun`
+(`AntiunitaryFunctionalCalculus.lean`), which carries the REFUTED
+`weighted_stepFun_L2_convergence` and has sat in the two-sided carrier gate
+since s801. The replacement existed the whole time and was unreachable
+because of a keyword. That is the third sighting of the shape — s150 lost an
+agent to a private lemma being inaccessible cross-file, s821 lost an arc to
+a private Bessel bound, and `PROTOCOLS.md`'s own Private Lemma Convention
+already says *default to public for lemmas that may help other files*. It is
+`private` no longer. -/
+theorem integralBoundedContinuous_congr_symbol
     (E : ProjectionValuedMeasure H) {f g : ℝ → ℂ} (hfg : f = g)
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
