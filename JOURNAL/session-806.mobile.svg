@@ -1,0 +1,80 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine print >= 11 units (~8.6px)
+  (24, 44, 300, 20, "Session 806")
+  (24, 72, 400, 14, "a row of bins, only two reach")
+  (24, 100, 400, 14, "the axiom sums over integer b")
+  (24, 148, 260, 13, "THE SQUEEZE")
+  (24, 206, 380, 14, "all of R, every value")
+  (24, 258, 380, 14, "psi(t) = t / sqrt(1 + t^2)")
+  (24, 280, 390, 13, "the whole line lands in (-1,1)")
+  (24, 458, 380, 13, "every other bin is empty")
+  (24, 480, 380, 13, "k=0 dies on its own k squared")
+  (24, 540, 410, 14, "an integer grid under a squeez")
+  (24, 640, 400, 14, "pushforward_secondMoment")
+  (24, 664, 400, 13, "for EVERY PVM - three guards")
+  (24, 704, 400, 14, "NOT a refutation")
+  (24, 728, 400, 13, "1 the defeq TIMED OUT")
+  (24, 750, 400, 13, "2 the domain witness")
+  (24, 802, 410, 11, "session 806 - definitionally is")
+-->
+<rect width="460" height="820" fill="#0d1117"/>
+
+<text x="24" y="44" font-size="20" font-style="italic" fill="#e6edf3">Session 806</text>
+<rect x="292" y="28" width="148" height="22" rx="11" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="366" y="43" font-size="11" fill="#50fa7b" text-anchor="middle">PROVED · AXIOM-FREE</text>
+<text x="24" y="72" font-size="14" fill="#c9d3e0">a row of bins, only two reachable</text>
+<text x="24" y="100" font-size="14" fill="#8b98a9">the axiom sums over integer bins —</text>
+<text x="24" y="120" font-size="14" fill="#8b98a9">and the sum cannot vary</text>
+
+<text x="24" y="156" font-size="13" fill="#4a9eff" letter-spacing="0.5">THE SQUEEZE</text>
+
+<line x1="24" y1="188" x2="436" y2="188" stroke="#4d5a70" stroke-width="1.6"/>
+<g stroke="#8b98a9" stroke-width="1.2" opacity="0.8">
+  <line x1="60" y1="182" x2="60" y2="194"/><line x1="130" y1="182" x2="130" y2="194"/>
+  <line x1="200" y1="182" x2="200" y2="194"/><line x1="270" y1="182" x2="270" y2="194"/>
+  <line x1="340" y1="182" x2="340" y2="194"/><line x1="410" y1="182" x2="410" y2="194"/>
+</g>
+<text x="24" y="212" font-size="14" fill="#8b98a9">all of ℝ, every value</text>
+
+<path d="M120,232 L340,232 L268,300 L192,300 Z" fill="#1a2030" stroke="#ffd166" stroke-width="1.2"/>
+<text x="24" y="264" font-size="14" fill="#ffd166">ψ(t) = t / √(1 + t²)</text>
+<text x="24" y="286" font-size="13" fill="#8b98a9">the whole line lands in (−1, 1)</text>
+
+<!-- bins -->
+<g>
+  <rect x="30" y="330" width="52" height="72" rx="3" fill="#161b22" stroke="#3a4453" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="56" y="420" font-size="13" fill="#5c6a7d" text-anchor="middle">−2</text>
+  <rect x="90" y="330" width="52" height="72" rx="3" fill="#161b22" stroke="#3a4453" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="116" y="420" font-size="13" fill="#5c6a7d" text-anchor="middle">−2</text>
+  <rect x="150" y="330" width="52" height="72" rx="3" fill="#1a2a1e" stroke="#50fa7b" stroke-width="1.8"/>
+  <text x="176" y="420" font-size="13" fill="#50fa7b" text-anchor="middle">−1</text>
+  <rect x="210" y="330" width="52" height="72" rx="3" fill="#2a2418" stroke="#ffd166" stroke-width="1.8"/>
+  <text x="236" y="420" font-size="13" fill="#ffd166" text-anchor="middle">0</text>
+  <rect x="270" y="330" width="52" height="72" rx="3" fill="#161b22" stroke="#3a4453" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="296" y="420" font-size="13" fill="#5c6a7d" text-anchor="middle">1</text>
+  <rect x="330" y="330" width="52" height="72" rx="3" fill="#161b22" stroke="#3a4453" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="356" y="420" font-size="13" fill="#5c6a7d" text-anchor="middle">2</text>
+</g>
+<circle cx="176" cy="366" r="11" fill="#50fa7b" opacity="0.85">
+  <animate attributeName="r" values="9;13;9" dur="3s" repeatCount="indefinite"/>
+</circle>
+<text x="236" y="372" font-size="16" fill="#ffd166" text-anchor="middle">×0</text>
+
+<text x="24" y="464" font-size="13" fill="#8b98a9">every other bin has empty preimage</text>
+<text x="24" y="486" font-size="13" fill="#8b98a9">k = 0 dies on its own k² coefficient</text>
+<text x="24" y="508" font-size="13" fill="#50fa7b">k = −1 survives — and ignores n</text>
+
+<text x="24" y="548" font-size="14" font-style="italic" fill="#c9d3e0">an integer grid under a squeezing</text>
+<text x="24" y="568" font-size="14" font-style="italic" fill="#c9d3e0">map is not a description — the</text>
+<text x="24" y="588" font-size="14" font-style="italic" fill="#c9d3e0">total is the same for every vector.</text>
+
+<line x1="24" y1="612" x2="436" y2="612" stroke="#243044" stroke-width="1"/>
+<text x="24" y="640" font-size="14" fill="#50fa7b">pushforward_secondMoment…</text>
+<text x="24" y="664" font-size="13" fill="#8b98a9">for EVERY PVM · three guards</text>
+<text x="24" y="708" font-size="14" fill="#ffd166">NOT a refutation</text>
+<text x="24" y="732" font-size="13" fill="#8b98a9">1 · the defeq TIMED OUT</text>
+<text x="24" y="754" font-size="13" fill="#8b98a9">2 · the domain witness</text>
+
+<text x="24" y="802" font-size="11" font-style="italic" fill="#5c6a7d">session 806 · “definitionally” is a claim about cost too</text>
+</svg>

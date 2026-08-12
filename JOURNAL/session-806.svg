@@ -1,0 +1,90 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 32, 430, 16, "Session 806 - a row of bins")
+  (740, 20, 112, 10, "PROVED - AXIOM FREE")
+  (40, 48, 460, 11, "the axiom describes a domain by")
+  (40, 76, 220, 10, "THE SQUEEZE")
+  (44, 196, 150, 9, "all of R, every value")
+  (300, 92, 210, 9, "psi(t) = t / sqrt(1 + t^2)")
+  (300, 105, 200, 9, "the whole line lands in (-1,1)")
+  (493, 190, 22, 9, "k=-3")
+  (534, 190, 12, 9, "-2")
+  (570, 190, 12, 9, "-1")
+  (609, 190, 6, 9, "0")
+  (645, 190, 6, 9, "1")
+  (681, 190, 6, 9, "2")
+  (717, 190, 6, 9, "3")
+  (605, 154, 14, 11, "x0")
+  (756, 140, 70, 9, "only this bin")
+  (756, 152, 80, 9, "survives, and it")
+  (756, 164, 50, 9, "ignores n")
+  (556, 206, 200, 9, "every other bin has empt")
+  (40, 218, 470, 11, "an integer grid under a squeezing")
+  (40, 252, 400, 10, "pushforward_secondMoment_set_eq_univ")
+  (40, 266, 410, 9, "the right-hand side is Set.univ for EVERY")
+  (470, 252, 380, 10, "NOT a refutation - two ingredients named")
+  (470, 266, 380, 9, "1 the defeq TIMED OUT  2 the domain witness")
+  (40, 293, 530, 9, "session 806 - definitionally is a claim about")
+-->
+<rect width="900" height="300" fill="#0d1117"/>
+
+<text x="40" y="32" font-size="16" font-style="italic" fill="#e6edf3">Session 806 — a row of bins, and only two of them reachable</text>
+<rect x="736" y="9" width="122" height="18" rx="9" fill="none" stroke="#50fa7b" stroke-width="1.1"/>
+<text x="797" y="21.5" font-size="10" fill="#50fa7b" text-anchor="middle">PROVED · AXIOM-FREE</text>
+<text x="40" y="48" font-size="11" fill="#8b98a9">the axiom describes a domain by summing over integer bins — and the sum cannot vary</text>
+
+<text x="40" y="76" font-size="10" fill="#4a9eff" letter-spacing="0.6">THE SQUEEZE</text>
+
+<!-- the real line, funnelled -->
+<line x1="44" y1="150" x2="270" y2="150" stroke="#4d5a70" stroke-width="1.2"/>
+<g stroke="#8b98a9" stroke-width="0.9" opacity="0.8">
+  <line x1="60" y1="146" x2="60" y2="154"/><line x1="100" y1="146" x2="100" y2="154"/>
+  <line x1="140" y1="146" x2="140" y2="154"/><line x1="180" y1="146" x2="180" y2="154"/>
+  <line x1="220" y1="146" x2="220" y2="154"/><line x1="256" y1="146" x2="256" y2="154"/>
+</g>
+<text x="44" y="196" font-size="9" fill="#8b98a9">all of ℝ, every value</text>
+
+<!-- the funnel -->
+<path d="M274,120 L470,140 L470,160 L274,180 Z" fill="#1a2030" stroke="#ffd166" stroke-width="1"/>
+<text x="300" y="92" font-size="9" fill="#ffd166">ψ(t) = t / √(1 + t²)</text>
+<text x="300" y="105" font-size="9" fill="#8b98a9">the whole line lands inside (-1, 1)</text>
+
+<!-- the bins -->
+<g>
+  <rect x="486" y="124" width="34" height="52" rx="2" fill="#161b22" stroke="#3a4453" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="503" y="190" font-size="9" fill="#5c6a7d" text-anchor="middle">k=-3</text>
+  <rect x="522" y="124" width="34" height="52" rx="2" fill="#161b22" stroke="#3a4453" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="539" y="190" font-size="9" fill="#5c6a7d" text-anchor="middle">-2</text>
+  <rect x="558" y="124" width="34" height="52" rx="2" fill="#1a2a1e" stroke="#50fa7b" stroke-width="1.3"/>
+  <text x="575" y="190" font-size="9" fill="#50fa7b" text-anchor="middle">-1</text>
+  <rect x="594" y="124" width="34" height="52" rx="2" fill="#2a2418" stroke="#ffd166" stroke-width="1.3"/>
+  <text x="611" y="190" font-size="9" fill="#ffd166" text-anchor="middle">0</text>
+  <rect x="630" y="124" width="34" height="52" rx="2" fill="#161b22" stroke="#3a4453" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="647" y="190" font-size="9" fill="#5c6a7d" text-anchor="middle">1</text>
+  <rect x="666" y="124" width="34" height="52" rx="2" fill="#161b22" stroke="#3a4453" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="683" y="190" font-size="9" fill="#5c6a7d" text-anchor="middle">2</text>
+  <rect x="702" y="124" width="34" height="52" rx="2" fill="#161b22" stroke="#3a4453" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="719" y="190" font-size="9" fill="#5c6a7d" text-anchor="middle">3</text>
+</g>
+<!-- mass lands only in -1 and 0 -->
+<circle cx="575" cy="150" r="7" fill="#50fa7b" opacity="0.85">
+  <animate attributeName="r" values="6;8;6" dur="3s" repeatCount="indefinite"/>
+</circle>
+<text x="611" y="154" font-size="11" fill="#ffd166" text-anchor="middle">×0</text>
+<text x="756" y="140" font-size="9" fill="#50fa7b">only this bin</text>
+<text x="756" y="152" font-size="9" fill="#50fa7b">survives, and it</text>
+<text x="756" y="164" font-size="9" fill="#50fa7b">ignores n</text>
+
+<text x="556" y="206" font-size="9" fill="#8b98a9">every other bin has empty preimage</text>
+
+<!-- caption -->
+<text x="40" y="222" font-size="11" fill="#c9d3e0" font-style="italic">an integer grid under a squeezing map is not a description — the total is the same for every vector.</text>
+
+<line x1="40" y1="238" x2="860" y2="238" stroke="#243044" stroke-width="1"/>
+<text x="40" y="254" font-size="10" fill="#50fa7b">pushforward_secondMoment_set_eq_univ — for EVERY PVM</text>
+<text x="40" y="268" font-size="9" fill="#8b98a9">propext · Classical.choice · Quot.sound, three guards</text>
+<text x="470" y="254" font-size="10" fill="#ffd166">NOT a refutation — two ingredients, both named</text>
+<text x="470" y="268" font-size="9" fill="#8b98a9">1 · the defeq TIMED OUT   2 · the domain witness</text>
+
+<text x="40" y="293" font-size="9" font-style="italic" fill="#5c6a7d">session 806 · “definitionally” is a claim about cost as well as truth, and only one of those reads off the page</text>
+</svg>
