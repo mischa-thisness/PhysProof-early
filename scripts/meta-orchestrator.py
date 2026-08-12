@@ -594,6 +594,45 @@ def enrich_targets_with_context(targets, context_pack='normal'):
     return targets
 
 
+_AGENT_DOC_PURPOSES = {
+    "CLAUDE.md": "Core Principles, Honest-Count Framework, Contagion Awareness",
+    "docs/EFFORT-PROTOCOL.md": "attempt ladder, vocabulary ban, post-mortem format",
+    "docs/PARALLEL-SESSIONS.md": "worktree isolation, post-parallel checklist",
+    "docs/GOTCHAS.md": "Lean4 / Mathlib pitfalls specific to this project",
+    "docs/AUDIT-PROTOCOL.md": "truth audit, honest-count detectors",
+    "docs/AXIOM-DISCHARGE-PROTOCOL.md": "honest axiom retirement vs self-discharge",
+    "docs/SESSION-PROTOCOL.md": "close-out protocol, journal requirements",
+}
+
+
+def _agent_docs_block():
+    """Render the agent-tier mandatory-doc list from the shared manifest.
+
+    The membership list lives in `scripts/mandatory_docs.py` (AGENT_TIER) so
+    that the agent tier and the session tier cannot drift apart silently, as
+    they did until this was centralised: the session contract said 40 files,
+    this prompt said 7, and neither knew about the other. The agent tier is
+    deliberately the narrower of the two — a proof agent works one target in
+    a worktree — but that narrowing is now declared in one place instead of
+    being an accident of two hand-maintained lists.
+    """
+    sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+    try:
+        import mandatory_docs
+        rels = mandatory_docs.agent_tier()
+    except Exception:
+        # Fail loud in the prompt rather than silently shipping no doc list.
+        return ("  - MANIFEST UNAVAILABLE (scripts/mandatory_docs.py failed to\n"
+                "    load) — read CLAUDE.md, docs/EFFORT-PROTOCOL.md,\n"
+                "    docs/GOTCHAS.md and docs/AUDIT-PROTOCOL.md at minimum,\n"
+                "    and report this failure in your JSON.")
+    lines = []
+    for rel in rels:
+        why = _AGENT_DOC_PURPOSES.get(rel)
+        lines.append(f"  - `{rel}`" + (f" — {why}" if why else ""))
+    return "\n".join(lines)
+
+
 def generate_agent_prompt(agent_id, assignment, signals=None):
     """Generate the full prompt for one proof agent (session-311 protocol)."""
     if signals is None:
@@ -625,13 +664,7 @@ will reject the dispatch if a touched target lacks ≥ 3 logged attempts.
 Summaries in this prompt are lossy. Skipping these is the top cause of agent
 drift (wrong vocabulary, faked proofs, session-247-style false-statement grinding).
 
-  - `CLAUDE.md` — Core Principles, Honest-Count Framework, Contagion Awareness
-  - `docs/EFFORT-PROTOCOL.md` — attempt ladder, vocabulary ban, post-mortem format
-  - `docs/PARALLEL-SESSIONS.md` — worktree isolation, post-parallel checklist
-  - `docs/GOTCHAS.md` — Lean4 / Mathlib pitfalls specific to this project
-  - `docs/AUDIT-PROTOCOL.md` — truth audit, honest-count detectors
-  - `docs/AXIOM-DISCHARGE-PROTOCOL.md` — honest axiom retirement vs self-discharge
-  - `docs/SESSION-PROTOCOL.md` — close-out protocol, journal requirements
+{_agent_docs_block()}
 
 ## SETUP
 1. `bash scripts/setup-worktree.sh`

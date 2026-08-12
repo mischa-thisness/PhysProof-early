@@ -5,9 +5,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/prune-worktrees.sh\"",
-            "timeout": 15,
-            "statusMessage": "Pruning stale worktrees..."
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/prune-worktrees.sh\"",
+            "timeout": 5,
+            "statusMessage": "Pruning stale worktrees (async)..."
           }
         ]
       }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/auto-emit-build.sh\"",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/auto-emit-build.sh\"",
             "timeout": 8,
             "statusMessage": "Auto-emitting build status..."
           }
@@ -29,19 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.html) node -e \"require('fs').readFileSync(process.argv[1],'utf8')\" \"$f\" && echo 'HTML file readable (UTF-8) — no syntax validation performed' ;; esac; } 2>/dev/null || true",
-            "timeout": 10,
-            "statusMessage": "Checking HTML file is readable..."
-          },
-          {
-            "type": "command",
-            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.lean) lake env lean --version > /dev/null 2>&1 && echo 'Lean env OK' ;; esac; } 2>/dev/null || true",
-            "timeout": 15,
-            "statusMessage": "Checking Lean env..."
-          },
-          {
-            "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/cognitive-nudge.sh\"",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/cognitive-nudge.sh\"",
             "timeout": 10,
             "statusMessage": "Live-feed cognition check..."
           }
@@ -54,7 +42,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/sorry-db-guard.sh\"",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/sorry-db-guard.sh\"",
             "timeout": 5,
             "statusMessage": "Checking sorry-db guard..."
           }
@@ -65,7 +53,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/enforce-briefing-ingestion.js\"",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/enforce-briefing-ingestion.js\"",
             "timeout": 5,
             "statusMessage": "Checking briefing status..."
           }
@@ -76,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.hyperresearch/hook.js\""
+            "command": "node \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.hyperresearch/hook.js\""
           }
         ]
       }
@@ -86,13 +74,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/mid-session-checkpoint.sh\"",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/mid-session-checkpoint.sh\"",
             "timeout": 10,
             "statusMessage": "Session checkpoint..."
           },
           {
             "type": "command",
-            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/ensure-daemons.sh\"",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/ensure-daemons.sh\"",
             "timeout": 10,
             "statusMessage": "Ensuring metrics daemons..."
           }

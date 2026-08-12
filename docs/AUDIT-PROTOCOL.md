@@ -20,7 +20,7 @@ The session briefing (`make session`) runs the integrity checks in parallel wave
 | **#lint (all env_linters)** | `run-lint.sh` | ALL 19 Batteries+Mathlib `@[env_linter]` checks | `make lint` |
 | **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib`, heavy imports (>8), duplicates | `make imports` |
 | **Full axiom audit** | `axiom-audit.sh` | All PhysProof declarations for sorry in proof terms; false-done detection | `make axioms` |
-| **Environment replay** | `envcheck.sh` | Replays `.olean` files through `lean4checker` to detect env hacking | `make envcheck` |
+| **Environment replay** | `envcheck.sh` | Replays `.olean` files through `lean4checker` to detect env hacking | `make envcheck` / `make envcheck-force` |
 | **Proof metrics** | `proof-metrics.sh` | Proof term depth/complexity; detects bloat or suspicious shrinkage | `make proof-metrics` |
 | **Noncomputable audit** | `noncomputable-audit.py` | Classifies `noncomputable` by layer; flags Layer 1 violations | `make noncomputable` |
 | **Structure field audit** | `structure-field-audit.py` | `True` placeholder fields in structures | `make struct-fields` |
@@ -38,10 +38,45 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 
 | Check | Script | What it provides | Standalone |
 |-------|--------|-----------------|------------|
-| **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" Live coverage: <!-- AUTO-STATE:axioms:coverage-pct -->42.3%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
-| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->162 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 66 · L3 28 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->379<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
+| **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" Live coverage: <!-- AUTO-STATE:axioms:coverage-pct -->41.7%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
+| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->161 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 65 · L3 26 · L4 69 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->379<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. The s247 run found 22, all of which had been counted as "done" — the finding that split *genuine* from *specified*. Live split: <!-- AUTO-STATE:counts:headline -->681 = 580 genuine + 21 specified + 80 axiom-discharged + 5 vacuous<!-- /AUTO-STATE:counts:headline -->. | `make conditional-form` |
 | **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> formalized experiments to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> files in 7 domains. First standalone experiment dataset for proof assistants. | `make benchmark` |
+
+## Environment replay: reading the verdict (session 803)
+
+The replay is the deepest gate here — a fresh kernel re-accepting every
+declaration — and also by far the most expensive. It must load the full
+transitive environment (Mathlib's ~7.9k oleans / 5.5 GB) to verify PhysProof's
+~370: measured s803 at ~360 s wall, **48 GB RSS + 10 GB swap**, which was two
+thirds of the entire `make loop-start` runtime. Never let it overlap a
+`lake build` or a worktree agent; two concurrent replays is an OOM, not a
+slowdown (`envcheck.sh` takes an flock to make that impossible).
+
+It therefore runs `--async` at session start and synchronously at close-out.
+Six verdicts, and only two of them mean verified:
+
+| Verdict | Means | Classified |
+|---|---|---|
+| `CLEAN (N modules verified)` | fresh kernel accepted everything | PASS |
+| `CLEAN … [cached <ts>]` | the oleans are **byte-identical** to the run at `<ts>`; no kernel ran now | PASS `(cached)` |
+| `STARTED IN BACKGROUND` | oleans changed; a detached replay is running, verdict lands next session | **warning** |
+| `IN PROGRESS` | a replay is mid-flight | **warning** |
+| `TIMEOUT after Ns` | did not finish — **not** verified, and **not** broken either | **warning** |
+| `N ERRORS detected` | the kernel rejected something | **CRITICAL** |
+
+A timeout never populates the cache, so the next run starts over. Force a real
+replay with `make envcheck-force`; raise the bound with `ENVCHECK_TIMEOUT=`
+(seconds, `0` = unlimited).
+
+**The failure this replaced.** Before s803 there was no timeout at any call
+site, so a wedged replay presented as an indefinite hang rather than a failure
+— `--summary` exits 0 even when it counts errors, which left the callers'
+`|| echo "(envcheck failed)"` branch dead. Worse, `integrity-summary.py`'s
+`classify()` defaults to `pass`, and `Environment replay: N ERRORS detected`
+matched no pattern at all: **a failing deepest gate was reported as a passing
+one.** Both are fixed; the general shape (an unrecognised verdict reads as
+PASS) is still there for the other checks and is worth a sweep.
 
 ## Honest-Count Checks (Session 247)
 

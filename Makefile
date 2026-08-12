@@ -11,7 +11,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-start-bg loop-end envcheck-force compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
 # Session 247 honest-count tooling
@@ -49,6 +49,7 @@ help:
 	@echo "  make parallel          Prepare parallel session (N sub-agents)"
 	@echo "  make quick             Quick session: build + prove + commit (no full scan)"
 	@echo "  make loop-start        Start autonomous proof loop (cold start)"
+	@echo "  make loop-start-bg     Same, detached + logged (use from an agent)"
 	@echo "  make loop-end          End proof loop (final teardown)"
 	@echo "  make status            Project status at a glance (2s)"
 	@echo "  make backfill          Backfill sorry-db from journal history"
@@ -200,8 +201,38 @@ crash-log-rotate:
 loop:
 	@bash scripts/session-loop.sh $(ACTION) "$(MSG)"
 
+# Launch loop-start detached, with a log to follow.
+#
+# s803: `make loop-start 2>&1 | tail -200` under a Bash tool call is a trap in
+# two ways — `tail` buffers all eight `-> [n/10]` step markers until exit, so
+# the caller sees nothing for the whole run, and the harness's 600 s ceiling
+# cannot cover it (s803 finished in 548 s, s798 took 1,168 s). Same rule the
+# project already follows for `session-loop.sh resume` and for long builds:
+# detach, then follow the log in a SEPARATE call.
+loop-start-bg:
+	@rm -f .loop-start-ok .loop-start.log
+	@MAKEFLAGS= nohup setsid $(MAKE) loop-start > .loop-start.log 2>&1 < /dev/null &
+	@echo "loop-start launched detached."
+	@echo "  follow:   tail -f .loop-start.log"
+	@echo "  done when: test -f .loop-start-ok  (absent + process gone = it failed)"
+
 loop-start:
+	@rm -f .loop-start-ok
 	@bash scripts/session-loop.sh start
+	@if [ ! -f .loop-start-ok ]; then \
+		echo ""; \
+		echo "════════════════════════════════════════════════════════════════"; \
+		echo "LOOP NOT STARTED — session-loop.sh did not complete a cold start"; \
+		echo "════════════════════════════════════════════════════════════════"; \
+		echo ""; \
+		echo "The most likely cause is a contended .session-loop.lock: the lock is"; \
+		echo "non-blocking, so a second iteration exits 0 after one line. Check:"; \
+		echo "  fuser -v .session-loop.lock"; \
+		echo "  ps -eo args | grep '[s]ession-loop.sh'"; \
+		echo "If nothing holds it, an outlived child leaked fd 8 (the s786 wedge)."; \
+		echo ""; \
+		exit 1; \
+	fi
 	@echo ""
 	@echo "════════════════════════════════════════════════════════════════"
 	@echo "AUTONOMOUS PROOF LOOP — ACTIVE"
@@ -420,9 +451,11 @@ test: test-bound-widening honesty-self-test
 	@python3 scripts/check-glossary-coverage.py --self-test
 	@python3 scripts/check-doc-freshness.py --self-test
 	@python3 scripts/detect-phantom-params.py --self-test
+	@python3 scripts/verify-docs-read.py --self-test
+	@$(MAKE) docs-gate-selftest --no-print-directory
 	@$(MAKE) rigor-selftest --no-print-directory
 	@echo ""
-	@echo "Test umbrella green (6 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params, rigor-selftest)."
+	@echo "Test umbrella green (8 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params, docs-read-selftest, docs-gate-selftest, rigor-selftest)."
 
 vacuous:
 ifdef UPDATE
@@ -563,6 +596,12 @@ axioms:
 
 envcheck:
 	@bash scripts/envcheck.sh
+
+# Ignore the fingerprint cache and re-run the real replay. Use when you want
+# the kernel to actually re-verify, not when you merely want a verdict.
+# ENVCHECK_TIMEOUT=0 disables the 900 s bound for a deliberately long run.
+envcheck-force:
+	@bash scripts/envcheck.sh --force
 
 proof-metrics:
 	@bash scripts/proof-metrics.sh
@@ -1225,6 +1264,32 @@ rigor:
 # Every new detector ships a planted-fraud fixture with BOTH positives and
 # negative controls. An unvalidated detector is an unsupported claim, so this
 # is the gate that protects the nine claims above.
+## docs-gate-selftest — the agent-dispatch gate must BLOCK on an unmet
+## documentation contract and APPROVE on a met one. A gate only ever observed
+## approving is not known to work (refutation_needs_a_tripwire, s788-790).
+## The satisfied case is driven by pointing HOME at a synthetic transcript, so
+## the gate itself carries no test bypass.
+docs-gate-selftest:
+	@hook=.claude/hooks/enforce-briefing-ingestion.js; fail=0; \
+	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	proj="$$tmp/.claude/projects/-$$(pwd | sed 's|^/||; s|/|-|g')"; mkdir -p "$$proj"; \
+	python3 scripts/mandatory_docs.py | while read -r f; do \
+	  printf '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"%s/%s"}}]}}\n' "$$(pwd)" "$$f"; \
+	done > "$$proj/all-read.jsonl"; \
+	d=$$(printf '{"tool_name":"Task"}' | CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
+	if [ "$$d" = "block" ]; then printf "  PASS  gate blocks on unmet contract\n"; \
+	  else printf "  FAIL  gate returned '%s' on unmet contract\n" "$$d"; fail=1; fi; \
+	d=$$(printf '{"tool_name":"Task"}' | HOME="$$tmp" CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
+	if [ "$$d" = "approve" ]; then printf "  PASS  gate approves on met contract\n"; \
+	  else printf "  FAIL  gate returned '%s' on met contract\n" "$$d"; fail=1; fi; \
+	d=$$(printf '{"tool_name":"Bash"}' | CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
+	if [ "$$d" = "approve" ]; then printf "  PASS  gate ignores non-dispatch tools\n"; \
+	  else printf "  FAIL  gate returned '%s' for Bash\n" "$$d"; fail=1; fi; \
+	d=$$(printf 'not json' | CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
+	if [ "$$d" = "approve" ]; then printf "  PASS  gate fails open on malformed input\n"; \
+	  else printf "  FAIL  gate returned '%s' on malformed input\n" "$$d"; fail=1; fi; \
+	[ $$fail -eq 0 ] && echo "  Docs-contract gate verified in both directions." || exit 1
+
 rigor-selftest:
 	@fail=0; for s in detect-dimensional-inconsistency detect-measurement-hygiene \
 	    detect-empirical-slack detect-unfalsifiable-prediction \

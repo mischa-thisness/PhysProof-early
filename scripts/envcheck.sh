@@ -7,16 +7,58 @@
 #
 # lean4checker is an external tool — this script builds it from source
 # if not present, matching the project's Lean toolchain version.
+#
+# ── Cost, and the three guards added in s803 ─────────────────────────
+# The replay must load the FULL transitive environment (Mathlib's ~7.9k
+# oleans / 5.5 GB) to verify PhysProof's ~370. Measured s803: ~360 s wall,
+# 48 GB RSS + 10 GB swap on a 62 GB box, 19 min CPU across 12 threads. That
+# was two thirds of the entire `make loop-start` runtime (548 s) — and it had
+# no timeout at ANY call site, so a wedged replay presented as an indefinite
+# hang rather than a failure (--summary exits 0 even when it counts errors,
+# so the callers' `|| echo "(envcheck failed)"` branch was effectively dead).
+#
+#   1. ENVCHECK_TIMEOUT (default 900s; 0 = unlimited) bounds every run.
+#      A timeout reports TIMEOUT — never CLEAN, and never "N ERRORS" either,
+#      which would be a false alarm. Not-verified is not verified-and-broken.
+#   2. A fingerprint cache skips the replay when the verified artifacts are
+#      byte-identical to the last COMPLETED run. A cached verdict says it is
+#      cached, and carries the timestamp of the real run that produced it.
+#      The fingerprint is sampled twice, before and after the replay, and is
+#      locale-pinned; see compute_fingerprint and the mid-replay guard below
+#      for why the s803 cut of this cache could never hit even once.
+#   3. --async never blocks: on a cache hit it prints the verdict, on a miss
+#      it spawns a detached replay and reports the previous verdict's age.
+#      This is what keeps the replay off the `loop-start` critical path.
+#
+# Only a COMPLETED verdict about a STILL tree is ever cached. A TIMEOUT is not
+# a result; neither is a verdict on artifacts that changed while the kernel was
+# reading them. Both are reported, and neither populates the stamp — the next
+# run retries from scratch.
 
 set -euo pipefail
 
 SUMMARY_MODE=false
-[ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
+ASYNC_MODE=false
+FORCE=false
+for arg in "$@"; do
+    case "$arg" in
+        --summary) SUMMARY_MODE=true ;;
+        --async)   ASYNC_MODE=true ;;
+        --force)   FORCE=true ;;
+    esac
+done
 
 CHECKER_DIR=".lake/lean4checker"
 CHECKER_BIN="$CHECKER_DIR/.lake/build/bin/lean4checker"
 TOOLCHAIN=$(cat lean-toolchain 2>/dev/null || echo "unknown")
 STAMP_FILE=".lean4checker-stamp"
+
+# Cache of the last completed replay: line 1 fingerprint, line 2 ISO
+# timestamp, line 3 verdict text.
+RESULT_FILE=".envcheck-result"
+PID_FILE=".envcheck.pid"
+LOCK_FILE=".envcheck.lock"
+ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-900}"
 
 # ── Install lean4checker if needed ──────────────────────────────────
 install_checker() {
@@ -43,6 +85,95 @@ install_checker() {
     fi
 }
 
+# ── Fingerprint of everything the replay's verdict depends on ────────
+# PhysProof's oleans are hashed by CONTENT — they are the artifacts actually
+# verified, and a rebuild that reproduces identical bytes should not force a
+# six-minute re-replay. Dependency oleans (5.5 GB) are hashed by metadata
+# only; content hashing them would cost more than it saves, and they change
+# so rarely that size+mtime is a sufficient tripwire.
+#
+# LC_ALL=C on both sorts, and it is load-bearing rather than hygiene: `sort`
+# collation is locale-dependent, so the concatenation order of the 370 project
+# oleans — and therefore the hash — differs between an interactive shell
+# (en_US.UTF-8) and a detached or cron child, which inherits a bare env and
+# collates under C. Measured s804 on a byte-identical tree: e6808a29... vs
+# a92d7ffe.... The session loop and every `--async` child run detached, so the
+# writer and the reader of this cache disagreed on essentially every run.
+compute_fingerprint() {
+    {
+        echo "$TOOLCHAIN"
+        stat -c '%s %Y' "$CHECKER_BIN" 2>/dev/null || echo "no-checker"
+        find .lake/build/lib/lean -name '*.olean' -print0 2>/dev/null \
+            | LC_ALL=C sort -z | xargs -0 -r cat 2>/dev/null | sha256sum 2>/dev/null || echo "no-project-oleans"
+        find .lake/packages -name '*.olean' -printf '%s %T@ %p\n' 2>/dev/null \
+            | LC_ALL=C sort | sha256sum 2>/dev/null || echo "no-dep-oleans"
+    } 2>/dev/null | sha256sum | cut -d' ' -f1
+}
+
+cached_fingerprint() { sed -n '1p' "$RESULT_FILE" 2>/dev/null || true; }
+cached_timestamp()   { sed -n '2p' "$RESULT_FILE" 2>/dev/null || true; }
+cached_verdict()     { sed -n '3p' "$RESULT_FILE" 2>/dev/null || true; }
+
+# Is a replay alive right now?
+#
+# A replay holds an exclusive flock on LOCK_FILE for its whole run, so this is
+# a non-blocking probe of that lock rather than a pidfile check. The kernel
+# releases the lock when the holder dies, so a killed replay cannot leave a
+# stale "in progress" behind — and, unlike a pidfile, no other process can
+# clobber it. (The first cut of this script did use a pidfile; a concurrent
+# --force run overwrote and then removed it, leaving a live 48 GB replay
+# invisible to the next caller, which would happily have started a second one.
+# Two concurrent replays is an OOM on this box, not a slowdown.)
+replay_running() {
+    [ -e "$LOCK_FILE" ] || return 1
+    ! flock -n "$LOCK_FILE" -c true 2>/dev/null
+}
+
+emit_verdict() {
+    # $1 = verdict line. In summary mode that one line IS the output; in full
+    # mode it is wrapped in the report banner by the caller.
+    echo "$1"
+}
+
+# ── --async: never block the caller ──────────────────────────────────
+# The replay is a deep integrity gate, not something a briefing needs
+# synchronously. Cache hit → verdict now. Cache miss → detached replay, and
+# the verdict lands in .envcheck-result for the NEXT reader.
+if $ASYNC_MODE; then
+    FP=$(compute_fingerprint)
+    if ! $FORCE && [ "$FP" = "$(cached_fingerprint)" ] && [ -n "$(cached_verdict)" ]; then
+        emit_verdict "$(cached_verdict) [cached $(cached_timestamp) — oleans unchanged since]"
+        exit 0
+    fi
+    if replay_running; then
+        HOLDER=""
+        if [ -f "$PID_FILE" ]; then
+            HOLDER=" (pid $(cat "$PID_FILE" 2>/dev/null), started $(stat -c '%y' "$PID_FILE" 2>/dev/null | cut -d. -f1))"
+        fi
+        emit_verdict "Environment replay: IN PROGRESS${HOLDER} — NOT verified this session"
+        exit 0
+    fi
+    # Detached so it outlives this session start. `setsid` + `nohup`: the
+    # replay routinely outlives the harness's task-reaping window, and it must
+    # not inherit any inherited lock fd (cf. the s786 op-daemon wedge).
+    # --force propagates, or the child would just re-read the cache we are
+    # explicitly bypassing and report a verdict no kernel produced.
+    if $FORCE; then
+        nohup setsid bash "$0" --summary --force >/dev/null 2>&1 </dev/null &
+    else
+        nohup setsid bash "$0" --summary >/dev/null 2>&1 </dev/null &
+    fi
+    PREV=$(cached_verdict)
+    if [ -n "$PREV" ]; then
+        emit_verdict "Environment replay: STARTED IN BACKGROUND (oleans changed) — last completed verdict: $PREV [$(cached_timestamp)]"
+    else
+        emit_verdict "Environment replay: STARTED IN BACKGROUND — no previous verdict on record"
+    fi
+    exit 0
+fi
+
+# ── Synchronous path ─────────────────────────────────────────────────
+
 # Check if we need to (re)install
 NEED_INSTALL=false
 if [ ! -f "$CHECKER_BIN" ]; then
@@ -68,8 +199,63 @@ if $NEED_INSTALL; then
     fi
 fi
 
+FP=$(compute_fingerprint)
+
+# Cache hit — the artifacts are byte-identical to the last completed run.
+if ! $FORCE && [ "$FP" = "$(cached_fingerprint)" ] && [ -n "$(cached_verdict)" ]; then
+    VERDICT="$(cached_verdict) [cached $(cached_timestamp) — oleans unchanged since]"
+    if $SUMMARY_MODE; then
+        echo "$VERDICT"
+        exit 0
+    fi
+    echo "============================================================"
+    echo "  Environment Replay (lean4checker)"
+    echo "============================================================"
+    echo ""
+    echo "  $VERDICT"
+    echo ""
+    echo "  Re-run the real replay with: make envcheck-force"
+    echo ""
+    exit 0
+fi
+
+# ── Take the replay lock ─────────────────────────────────────────────
+# A detached --async replay may already be burning 48 GB. Starting a second one
+# concurrently is an OOM on this box, not a slowdown — wait for the one in
+# flight and take its verdict rather than racing it.
+WAIT_CAP="$ENVCHECK_TIMEOUT"
+[ "$WAIT_CAP" = "0" ] && WAIT_CAP=3600
+exec 9>"$LOCK_FILE"
+if ! flock -n 9; then
+    echo "Another replay is in flight; waiting up to ${WAIT_CAP}s for it..." >&2
+    if flock -w "$WAIT_CAP" 9; then
+        # It finished. If it verified the same artifacts, its verdict is ours.
+        # Re-sample first: we may have sat here for the full WAIT_CAP, and the
+        # fingerprint taken before the wait describes a tree that is no longer
+        # necessarily the one on disk. Adopting another run's verdict against a
+        # stale sample is exactly the mistake this file now guards against below.
+        FP=$(compute_fingerprint)
+        if [ "$FP" = "$(cached_fingerprint)" ] && [ -n "$(cached_verdict)" ]; then
+            VERDICT="$(cached_verdict) [from the concurrent replay that finished $(cached_timestamp)]"
+            if $SUMMARY_MODE; then
+                echo "$VERDICT"; exit 0
+            fi
+            echo "  $VERDICT"
+            exit 0
+        fi
+        # Different fingerprint, or it failed to record one — run it ourselves.
+    else
+        BUSY="Environment replay: BUSY — another replay held the lock for ${WAIT_CAP}s; NOT verified"
+        if $SUMMARY_MODE; then
+            echo "$BUSY"; exit 0
+        fi
+        echo "  !! $BUSY"
+        exit 1
+    fi
+fi
+
 # ── Run environment replay ──────────────────────────────────────────
-echo "Replaying PhysProof environment through lean4checker..." >&2
+echo "Replaying PhysProof environment through lean4checker (timeout ${ENVCHECK_TIMEOUT}s)..." >&2
 
 # lean4checker checks all .olean files in the search path
 # We point it at PhysProof modules specifically
@@ -79,7 +265,57 @@ REPLAY_EXIT=0
 # resolve module: .lake/build/lib' on every run, and the 'error'-token grep
 # saw nothing ("!! ERRORS DETECTED (0)" with exit 1). Run under `lake env`
 # so LEAN_PATH carries the real search paths (project + deps).
-REPLAY_OUT=$(lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
+#
+# s803: bounded. `-k 30` because a 48 GB checker does not always die on TERM.
+#
+# The pidfile is written under the lock and is INFORMATIONAL ONLY — it names
+# the holder for the "IN PROGRESS" message. Liveness is the lock, never this.
+echo $$ > "$PID_FILE"
+trap 'rm -f "$PID_FILE"' EXIT
+if [ "$ENVCHECK_TIMEOUT" != "0" ] && command -v timeout >/dev/null 2>&1; then
+    REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
+else
+    REPLAY_OUT=$(lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
+fi
+
+# A timeout is NOT a result. Report it as unverified, cache nothing, and let
+# the next run start over — reporting CLEAN here would be a false all-clear on
+# the project's deepest gate, and reporting "N ERRORS" would be a false alarm.
+if [ "$REPLAY_EXIT" -eq 124 ] || [ "$REPLAY_EXIT" -eq 137 ]; then
+    TIMEOUT_VERDICT="Environment replay: TIMEOUT after ${ENVCHECK_TIMEOUT}s — NOT verified (raise ENVCHECK_TIMEOUT or run 'make envcheck-force')"
+    if $SUMMARY_MODE; then
+        echo "$TIMEOUT_VERDICT"
+        exit 0
+    fi
+    echo "============================================================"
+    echo "  Environment Replay (lean4checker)"
+    echo "============================================================"
+    echo ""
+    echo "  !! $TIMEOUT_VERDICT"
+    echo ""
+    exit 1
+fi
+
+# ── Did the tree move under the replay? ─────────────────────────────
+# FP was sampled BEFORE a run that takes ~6 minutes. If anything rebuilt during
+# that window the checker read a mix of two trees, and FP describes neither.
+# Measured s804: a `lake build` rewrote PhysProof/Util/AxiomCarriers.olean four
+# minutes into a seven-minute replay.
+#
+# Two consequences, and the second is the one that matters. The cache could
+# never hit, so the replay stayed on the critical path this cache exists to
+# clear it from. Worse, the verdict was filed under the PRE-replay fingerprint
+# while the kernel had actually read something else — so a tree that later
+# returned to that state would be handed a CLEAN it never earned, a false
+# all-clear on the project's deepest gate.
+#
+# Same doctrine as TIMEOUT above: a verdict about a moving tree is not a
+# result. Report it, say why, cache nothing.
+FP_AFTER=$(compute_fingerprint)
+TREE_MOVED=false
+if [ "$FP" != "$FP_AFTER" ]; then
+    TREE_MOVED=true
+fi
 
 # Parse results (uncaught exceptions and 'found a problem' lines are errors
 # too — the old grep only matched the literal token 'error')
@@ -95,12 +331,32 @@ ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -cE "$REPLAY_ERROR_RE" 2>/dev/null || tr
 DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oP '\d+ (declarations|modules)' | head -1 || true)
 DECL_COUNT=${DECL_COUNT:-"? declarations"}
 
+if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
+    VERDICT="Environment replay: CLEAN ($DECL_COUNT verified)"
+else
+    VERDICT="Environment replay: $ERROR_COUNT ERRORS detected"
+fi
+
+# An error count stands on its own — the checker really did reject something,
+# and a concurrent build is no reason to soften that. A CLEAN, though, is a
+# claim about a whole tree, and it is precisely the claim a moving tree cannot
+# support.
+if $TREE_MOVED; then
+    VERDICT="$VERDICT — artifacts changed mid-replay; NOT a verdict on the current tree"
+fi
+
+# Cache the completed verdict against the fingerprint that produced it — only
+# when that fingerprint still describes what is on disk.
+if ! $TREE_MOVED; then
+    {
+        echo "$FP"
+        date -Is
+        echo "$VERDICT"
+    } > "$RESULT_FILE" 2>/dev/null || true
+fi
+
 if $SUMMARY_MODE; then
-    if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
-        echo "Environment replay: CLEAN ($DECL_COUNT verified)"
-    else
-        echo "Environment replay: $ERROR_COUNT ERRORS detected"
-    fi
+    echo "$VERDICT"
     exit 0
 fi
 
@@ -112,6 +368,12 @@ echo ""
 if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
     echo "  CLEAN — all declarations accepted by fresh kernel."
     echo "  $DECL_COUNT"
+    if $TREE_MOVED; then
+        echo ""
+        echo "  !! ...but the artifacts changed while the replay was running, so"
+        echo "     this is NOT a verdict on the tree currently on disk, and it"
+        echo "     was NOT cached. Re-run on a quiet tree: make envcheck-force"
+    fi
 else
     echo "  !! ERRORS DETECTED ($ERROR_COUNT):"
     echo ""

@@ -57,6 +57,22 @@ from typing import Dict, List, Optional, Tuple
 # trust class the s576 self-sufficiency directive was written against.
 PROJECT_DIR = Path(os.environ.get("PROJECT_DIR")
                    or Path(__file__).resolve().parents[1])
+
+
+def _load_mandatory_docs():
+    """Import scripts/mandatory_docs.py — the shared documentation-contract
+    manifest. Returns the module, or None if it cannot be loaded (callers
+    must fail loudly rather than silently substituting a local list; a
+    quietly-shrunk contract is the defect this module was created to end)."""
+    import importlib
+    import sys as _sys
+    _here = str(Path(__file__).resolve().parent)
+    if _here not in _sys.path:
+        _sys.path.insert(0, _here)
+    try:
+        return importlib.import_module("mandatory_docs")
+    except Exception:
+        return None
 TMPDIR_SESSION = Path(os.environ.get("TMPDIR_SESSION", "/tmp/physproof-session"))
 
 
@@ -1746,37 +1762,25 @@ def s_mandatory_docs() -> str:
 
     This section is placed in the BRIEF tier so it is the first thing the
     orchestrator sees after the meta/budget header. CLAUDE.md also carries
-    this directive under 'Reference Documents'."""
-    docs_dir = PROJECT_DIR / "docs"
-    if not docs_dir.is_dir():
-        return "_(docs/ directory missing — briefing contract cannot be established)_"
-    files = sorted(docs_dir.glob("*.md"))
-    if not files:
-        return "_(no docs/*.md files found)_"
+    this directive under 'Reference Documents'.
 
-    always_load = {
-        "ARCHITECTURE.md", "SESSION-PROTOCOL.md", "BRIEFING-SYSTEM.md",
-        "EFFORT-PROTOCOL.md", "PARALLEL-SESSIONS.md", "AUDIT-PROTOCOL.md",
-        "DASHBOARD-GUIDE.md", "GOTCHAS.md", "STRATEGY.md",
-        "AXIOM-DISCHARGE-PROTOCOL.md", "NEXT-LOOP-INSTRUCTIONS.md",
-        # Added session 274 (documentation-narrative audit): these capture
-        # conceptual categories the four honest-count detectors don't see
-        # (witness depth) and the "validation as proof" framing that recent
-        # sessions run on. Both are CLAUDE.md Always-load entries.
-        "WITNESS-DEPTH.md", "VALIDATION-AS-PROOF.md",
-        # Added session 308 (briefing audit): codifies when landing
-        # early is honest vs. under-scoping. Consumed by the loop's
-        # regime gate (check_regime in session-loop.sh).
-        "LAND-CRITERIA.md",
-        # Added session 311 (governance layer): architecture doc for the
-        # autonomous-governance stack (proposal queue, meta-review, drift
-        # detection). Pairs with AUTONOMY.md + DIRECTIVES.md at repo root
-        # (surfaced separately below since they live outside docs/).
-        "AUTONOMOUS-GOVERNANCE.md",
-    }
+    The file list comes from `scripts/mandatory_docs.py` — the single source
+    of truth shared with `meta-orchestrator.py` and the verifier. Before that
+    module existed this function carried its own 15-name `always_load` set and
+    demoted the remaining docs to "reference-only", which contradicted
+    CLAUDE.md's "Files under `docs/` are part of the session contract, not
+    'on demand'". Three definitions, no contract. Do not reintroduce a local
+    list here; edit the manifest (AUTONOMY level 3)."""
+    _md = _load_mandatory_docs()
+    if _md is None:
+        return ("_(scripts/mandatory_docs.py unavailable — briefing contract "
+                "cannot be established; this is a hard failure, not a soft one)_")
+    mandated = _md.session_tier()
+    if not mandated:
+        return "_(mandatory-docs manifest resolved to zero files — contract broken)_"
 
-    # Repo-root governance files (not under docs/) that are also always-load.
-    # Session 311 established these as part of the collaboration contract.
+    # Purposes for the four root governance manuals. Documentation only; the
+    # authoritative membership question is answered by the manifest above.
     root_always_load = [
         ("AUTONOMY.md", "collaboration contract — 5 initiative levels + 10 invariants"),
         ("DIRECTIVES.md", "Mischa's standing operational directives (precedence over CLAUDE.md defaults)"),
@@ -1784,46 +1788,34 @@ def s_mandatory_docs() -> str:
         ("OPERATIONS.md", "lifecycle / dashboard / deploy (split from CLAUDE.md in s498 EW-13): emission protocol, intelligence layer, autonomous loop, innovation tooling, papers coverage, lifecycle wiring"),
     ]
 
+    purposes = dict(root_always_load)
+    total_bytes = sum(_md.describe(rel)["bytes"] for rel in mandated)
+
     out = [
         "**This is a hard instruction, not a suggestion.** Before taking any action",
-        "this session, use the Read tool on each file listed under *Always-load* below.",
+        "this session, use the Read tool on each file listed below — all "
+        f"{len(mandated)} of them (~{total_bytes // 4:,} est tokens).",
         "Summaries elsewhere in this briefing are lossy — reading the full file at",
-        "session start is the contract. The closing self-audit asks you to confirm.",
+        "session start is the contract.",
         "",
-        "**Always-load (read every session):**",
+        "**This is now checked, not self-reported.** `scripts/verify-docs-read.py`",
+        "reads this session's transcript and reports which of these files have no",
+        "`Read` call. The `Task`/`Agent` gate blocks on that result, so agent",
+        "dispatch is unavailable until the contract is actually met. A partial",
+        "read (offset/limit) counts as unread.",
+        "",
+        f"**Mandatory — read every session ({len(mandated)} files):**",
         "",
     ]
-    listed_always: List[str] = []
-    listed_ref: List[str] = []
+    listed: List[str] = []
     # Repo-root governance files come first — they are the collaboration
     # contract, not documentation. Always read before anything else.
-    for name, purpose in root_always_load:
-        p = PROJECT_DIR / name
-        if p.exists():
-            try:
-                size = p.stat().st_size
-            except OSError:
-                size = 0
-            listed_always.append(f"- `{name}` ({size:,} bytes) — {purpose}")
-    for p in files:
-        rel = p.relative_to(PROJECT_DIR)
-        try:
-            size = p.stat().st_size
-        except OSError:
-            size = 0
-        line = f"- `{rel}` ({size:,} bytes)"
-        if p.name in always_load:
-            listed_always.append(line)
-        else:
-            listed_ref.append(line)
+    for rel in mandated:
+        info = _md.describe(rel)
+        note = f" — {purposes[rel]}" if rel in purposes else ""
+        listed.append(f"- `{rel}` ({info['bytes']:,} bytes){note}")
 
-    out.extend(listed_always if listed_always else ["_(no always-load docs found)_"])
-
-    if listed_ref:
-        out.append("")
-        out.append("**Reference-only (read when topical):**")
-        out.append("")
-        out.extend(listed_ref)
+    out.extend(listed if listed else ["_(manifest resolved to zero files — contract broken)_"])
 
     out.append("")
     out.append(

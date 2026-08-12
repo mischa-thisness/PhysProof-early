@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-09T23:04:54.261996+00:00",
+  "generated": "2026-08-12T02:07:34.565656+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -350,7 +350,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1958,
+      "line": 1963,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -358,7 +358,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4918,
+      "line": 4945,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1461,32 +1461,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
-      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 861,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
       "name": "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1099,
+      "line": 1241,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1509,7 +1486,7 @@
     {
       "name": "PhysProof.Constructive.mathlib_debt_limit_temperedness",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1141,
+      "line": 1283,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1582,7 +1559,7 @@
     {
       "name": "PhysProof.fermionDualMapExt",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1713,
+      "line": 1734,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1596,7 +1573,7 @@
     {
       "name": "PhysProof.fermionDualMapExt_\u03b9Multi",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1719,
+      "line": 1740,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1610,7 +1587,7 @@
     {
       "name": "PhysProof.fermionDualMapExt_add",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1725,
+      "line": 1746,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1624,7 +1601,7 @@
     {
       "name": "PhysProof.fermionDualMapExt_smul",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1731,
+      "line": 1752,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2091,7 +2068,7 @@
     {
       "name": "PhysProof.cubitt_perez_wolf_encoding_halting",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 807,
+      "line": 840,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2105,7 +2082,7 @@
     {
       "name": "PhysProof.finite_lattice_gap_decidable_axiom",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 1175,
+      "line": 1208,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2143,6 +2120,14 @@
         "z_boson_mass",
         "z_boson_width"
       ]
+    },
+    {
+      "name": "was",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "line": 476,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
     }
   ],
   "experiments": [
@@ -2670,7 +2655,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2714,7 +2698,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2758,7 +2741,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2802,7 +2784,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2846,7 +2827,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2890,7 +2870,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2934,7 +2913,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -2978,7 +2956,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -3022,7 +2999,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -3066,7 +3042,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -3110,7 +3085,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -3154,7 +3128,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -3198,7 +3171,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -3242,7 +3214,6 @@
       "axioms_required": [
         "PhysProof.BekensteinVerificationBoundHolds.placeholder",
         "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
-        "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star",
         "PhysProof.Constructive.mathlib_debt_limit_temperedness",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.ElitzurTheoremHolds.placeholder",
@@ -4053,22 +4024,6 @@
     "PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder": [],
     "PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder": [],
     "PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder": [],
-    "PhysProof.Constructive.mathlib_debt_limit_kernel_weak_star": [
-      "electron_mass",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
     "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": [
       "electron_mass",
       "jpsi_mass",
@@ -4379,17 +4334,18 @@
       "upsilon_mass",
       "z_boson_mass",
       "z_boson_width"
-    ]
+    ],
+    "was": []
   },
   "stats": {
     "total_axioms": 163,
     "total_experiments": 63,
-    "axioms_with_experiment_coverage": 69,
-    "coverage_pct": 42.3,
+    "axioms_with_experiment_coverage": 68,
+    "coverage_pct": 41.7,
     "axioms_with_any_usage": 101,
     "reachable_coverage_pct": 62.0,
     "dead_axioms": 62,
-    "reserved_axioms": 32,
+    "reserved_axioms": 33,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4401,7 +4357,7 @@
       },
       "physics": {
         "count": 160,
-        "covered": 69
+        "covered": 68
       },
       "placeholder": {
         "count": 1,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-06T15:12:42.874153+00:00",
+  "generated": "2026-08-12T00:46:33.640784+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -16,7 +16,7 @@
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 447,
+      "line": 460,
       "realism_risk": "high",
       "reasons": [
         "Nonempty of a Sigma type \u2014 degenerately inhabitable (PEmpty-style witness)",
@@ -27,7 +27,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1915,
+      "line": 2054,
       "realism_risk": "high",
       "reasons": [
         "registered refused escape (shape stub-structure:trivialOSTheory, refused since s648) \u2014 RESTATE before proving; do not close as typed",
@@ -38,7 +38,7 @@
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 177,
+      "line": 198,
       "realism_risk": "high",
       "reasons": [
         "registered refused escape (shape constant-lambda, refused since s579) \u2014 RESTATE before proving; do not close as typed"
@@ -78,7 +78,7 @@
     {
       "name": "OS_massGap_existential_is_hypothesis_free",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1963,
+      "line": 2102,
       "check": "stub-structure-witness",
       "severity": "high",
       "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
@@ -87,7 +87,7 @@
     {
       "name": "Wightman_to_OS",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1985,
+      "line": 2124,
       "check": "stub-structure-witness",
       "severity": "high",
       "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
@@ -141,9 +141,9 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 364,
-    "done_theorems_scanned": 5876,
-    "open_sorries_checked": 7,
+    "files_scanned": 369,
+    "done_theorems_scanned": 5971,
+    "open_sorries_checked": 6,
     "registry_entries": 4,
     "registry_missing": false,
     "sorry_db_loaded": true,

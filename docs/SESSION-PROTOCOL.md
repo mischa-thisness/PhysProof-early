@@ -44,6 +44,7 @@ make backfill              # backfill sorry-db strategy/attempts from journal hi
 
 # Autonomous proof loop
 make loop-start            # cold start autonomous loop (writes protocol + briefing)
+make loop-start-bg         # same, detached + logged to .loop-start.log (use from an agent)
 make loop-end MSG="..."    # clean teardown of loop state
 # Mid-loop (called by Claude, not by human):
 # bash scripts/session-loop.sh resume "summary"   # warm end→start, auto-stops on regime=LAND

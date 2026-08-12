@@ -1056,6 +1056,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-12-001",
+      "created_at": "2026-08-12T00:42:54Z",
+      "expires_at": "2026-09-11T00:42:54Z",
+      "session": 803,
+      "level": 3,
+      "title": "Docs contract: keep full mandate, enforce via transcript verifier (single source of truth + positive control)",
+      "rationale": "MEASUREMENT: 50 transcripts (2026-07-24..2026-08-11) show median 0 of 36 mandated docs/*.md read per session; 19 of 25 sessions read zero; best read 5. The gate (.claude/hooks/enforce-briefing-ingestion.js) checked a flag file Claude created for itself via mark-briefing-ingested.sh, so it reported compliant every time. Same defect class the project has already formalized in Lean: LanguageOfThought.single_channel_report_independence_gap and ChiangTest.first_person_voice_tension (a first-person report is not independent evidence about the process that produced it). Also three conflicting definitions of \"mandatory\": CLAUDE.md 36 docs + 4 manuals (187k est tok), compose-briefing.py always_load 15 docs + 4 manuals (97k est tok), meta-orchestrator.py agent prompt 6 docs (29k est tok).\n\nDECISION TAKEN (user, 2026-08-11, in preference to shrinking the contract): keep the full mandate, add a real tripwire.\n\nCHANGES LANDED: (1) scripts/mandatory_docs.py \u2014 single source of truth; session tier = all docs/*.md + 4 root manuals (40 files, ~187k est tok); agent tier = declared 7-file subset (~36k est tok), narrowing now stated rather than accidental. compose-briefing.py and meta-orchestrator.py both import it; the briefing no longer splits always-load vs reference-only against CLAUDE.md. (2) scripts/verify-docs-read.py \u2014 measures compliance from the session transcript, a channel Claude does not author; partial (offset/limit) reads do not count. (3) The Task/Agent gate now blocks on the verifier, not the flag, and lists the unread files. (4) mark-briefing-ingested.sh keeps writing the flag ONLY as the session-start mtime anchor that _session_active.py / scope-creep-detect.py / driverless-watchdog.sh depend on; the compliance wording is gone. (5) Positive control: make docs-gate-selftest + verify-docs-read.py --self-test, both wired into make test, asserting the gate BLOCKS on an unmet contract and APPROVES on a met one.\n\nSTATED CONSEQUENCE (1e), not discovered later: enforcement makes ~187k est tokens real at the start of every session and every agent inheriting the directive. autoCompactEnabled is false. On the 1M window that is ~19% of context before any work begins. If that proves unworkable in practice, the honest response is to revisit the size of the mandate here, in this queue \u2014 not to quietly stop reading while the gate says otherwise.\n\nRECORDED FOR AUDIT: this proposal documents which reconciliation was chosen; the direction was approved by the user in-session before implementation.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

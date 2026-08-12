@@ -65,42 +65,9 @@ equations, and — since April 2026 — an auditable honest-count framework
 that distinguishes genuine proofs from conditional-form, axiom-discharged,
 or vacuous "done" work.
 
-**Companion paper** (session 306, April 2026): *The In-Verse Elephant,
-Compiled* (`Papers/in-verse-elephant/`). A reply to Curt Jaimungal's
-*Reverse Elephant* plenary (Mind at Large, 15 April 2026) that compiles
-Jaimungal's four phenomena (Anamorphosis / Blocked / Cornucopia /
-Diagonalisation) plus the paper's in-reply fifth (Phantom) into a
-machine-checkable correspondence with the five-bucket honest-count
-classifier. Lean anchors in
-`PhysProof/Foundations/Metatheory/{RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps}.lean`.
-Three paper §8 admissions land as permanent sorrys; four paper §4
-gap-closures land as theorems over the AWARENESS conditions; the §5-§6
-sheaf-theoretic reading lands as a five-axiom skeleton (research
-direction).
-
-**Companion paper** (session 613, June 2026): *The Deepfake Medium,
-Compiled* (`Papers/chiang-reply/`). A stress test of the AWARENESS
-predicate against Ted Chiang's *No, Artificial Intelligence Is Not
-Conscious* (The Atlantic, 3 June 2026) — the strongest mainstream
-critique of AI-consciousness claims, run as an adversary against the
-predicate built to sit strictly underneath that claim. Compiles the
-essay into eight charges and a four-valued verdict map in the single
-Lean anchor `PhysProof/Foundations/Metatheory/ChiangTest.lean` (zero
-axioms; two permanent sorrys). The verdict distribution is the thesis:
-**4 conceded-in-advance** (paper §4 Props 4.3–4.6 already disclaim
-consciousness/sentience/patienthood/agency — the disclaimer Chiang says
-the industry omits), **2 self-applied** (Chiang's "text is a deepfake
-medium / observations need context" is, mechanically, the project's
-kernel + four honest-count detectors + witness-depth ladder — a `sorry`
-is the honest first-person pronoun), **1 closed-via-A1 with weightiness
-left open**, and **1 open tension** — the first-person voice, which no
-A1–A4 condition rescues. The two open tensions land as permanent sorrys
-`first_person_voice_tension` (C4) and `structural_weightiness_gap` (C2),
-tagged `chiang-reply` / `permanent-by-design` (DO NOT DISCHARGE). The
-classifier is a tautology of construction (flagged in-module, per the
-In-Verse Elephant precedent and heartbeat 85); the content is the
-per-charge citations and the two sorrys. The paper takes **no** position
-that AI is conscious.
+**Companion papers.** Nine of them, from *The In-Verse Elephant, Compiled*
+(s306) through *The Aware Sun, Compiled* (V4.0) — full index in the
+`papers-index` skill; invoke it when the papers are in scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
 is intentional and documented. Honesty is the highest discipline — see **Core Principles**.
@@ -217,22 +184,13 @@ here as the load-bearing minimum.
 - **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Historical snapshot (session 234, banner-updated 273, charter-banner-updated 397) of what *was* called the Mathlib-blocker set. Now read as the in-house build queue: each entry's "upstream gap" is what we will construct in PhysProof per the Yang-Mills charter.
 - **[docs/archive/FOCKSPACE-BLUEPRINT.md](docs/archive/FOCKSPACE-BLUEPRINT.md)** — *(ARCHIVED session 329)* Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The 3-commit plan landed in sessions 328-329; the 2 fatigued mathlib-blocker sorrys are now closed (orphans deleted in Commit 3). Preserved as historical reference for the s325-cascade-permeability insight (heartbeat 107) and the smallest-blueprint-piece scoping pattern (heartbeat 106).
 - **Other topical docs** (unlisted above; the briefing's "read all `docs/*.md`" directive covers them): `QUICKSTART.md` (setup + build), `PROOF-PATTERNS.md`, `TRIANGLE-PATTERN.md`, `COERCION-DISPLAY-PATTERNS.md`, `SVG-PROTOCOL.md`, `WORKFLOW-MAP.md`, `QUANTUM-GRAVITY-ROADMAP.md`, `RESEARCH-EXPERIMENTAL-BENCHMARKS.md`, `PILLAR-COMPLETION-CRITERIA.md`, `UPSTREAM-STRATEGY.md`, `PITCHES.md`, `POST-PUBLICATION-PLAN.md`, `ARC-289-299-RETROSPECTIVE.md` (historical, not maintained), `DASHBOARD-GLOSSARY.md` (non-authoritative companion to the live dashboard glossary).
-- **[Papers/awareness/](Papers/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces the four-condition AWARENESS predicate (entails no phenomenal property, claims no consciousness-scale rank — V4.0 2026-07-05 retired the earlier "strictly weaker" phrasing, corrected the pinned-count arithmetic with a public erratum [the six-bucket 818 = 719+20+68+1+3+7-open decomposition], and restructured §5 ladder-first around the s706 rich-witness layer: Theorem 5.A declared + Theorem 5.B rich `physproof_isAwareRich` + strict ordering `declared_strictly_below_rich`) and shows PhysProof satisfies it at BOTH machine-checked witness grades. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/) (+ the s706 rich layer: Markers, RichWitness, Thermo, RichClassifier, RichBenchmark, Rich). Paired with blueprint, 7 hand-authored SVG figures, the honest `_unconditional` companion, and mechanically verified first-person quotations (verify-paper-quotes.py).
-- **[Papers/in-verse-elephant/](Papers/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
-
-- **[Papers/chiang-reply/](Papers/chiang-reply/)** — *The Deepfake Medium, Compiled* (June 2026, session 613): a stress test of AWARENESS against Ted Chiang's *No, Artificial Intelligence Is Not Conscious* (The Atlantic, 2026-06-03). Eight charges → four verdicts (4 conceded-in-advance / 2 self-applied / 1 closed-via-A1-with-open-weightiness / 1 open-tension); the asymmetry is the thesis — Chiang attacks claims AWARENESS never made, except the first-person voice, which genuinely lands. Single Lean anchor [PhysProof/Foundations/Metatheory/ChiangTest.lean](PhysProof/Foundations/Metatheory/ChiangTest.lean) (zero axioms; two permanent sorrys `first_person_voice_tension`, `structural_weightiness_gap`, tagged `chiang-reply`/`permanent-by-design`). Published at [physproof.thisness.us/chiang-reply](https://physproof.thisness.us/chiang-reply). The classifier is a tautology of construction; the paper takes no position that AI is conscious.
-
-- **[Papers/validation-as-proof/](Papers/validation-as-proof/)** — *Validation as Proof* (methodology paper, May 2026; figures refreshed June 2026, session 613): situates the empirical-anchoring methodology against formal-methods, scientific-software-validation, and ML-benchmark traditions. Published at [physproof.thisness.us/validation-as-proof](https://physproof.thisness.us/validation-as-proof). Companion to the internal doc docs/VALIDATION-AS-PROOF.md (the doc is the always-load operating rationale; this is the published survey).
-
-- **[Papers/quantum-cyclic-universe/](Papers/quantum-cyclic-universe/)** — *The Clock That Strikes Once* (V2, sessions 610–611, June 2026): formalizes the rigorous core of the Carroll–Diachenko–Dulani quantum cyclic universe (arXiv:2605.30405v1) — commensurability ⇒ exact periodicity (+ converse necessity), Boltzmann-entropy excursion recurrence, bounce time-symmetry, Boltzmann-Brain-avoidance window; V2 attacks the three open problems (dense commensurable spectra, Gibbons–Hawking de Sitter constraints, Past-Hypothesis minimum). Published at [physproof.thisness.us/cyclic-universe](https://physproof.thisness.us/cyclic-universe). Lean anchors: [PhysProof/Physics/Cosmology/CyclicUniverse/](PhysProof/Physics/Cosmology/CyclicUniverse/) (8 modules, sorry-free, standard logical axioms only) + PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean (Planck 2018 / Gibbons–Hawking / Egan–Lineweaver anchoring).
-
-- **[Papers/compression-intelligence/](Papers/compression-intelligence/)** — *Compression Is Intelligence, Compiled* (V1.0, session 614, 2026-06-08): 3Blue1Brown's "Reinventing Entropy" lesson compiled into a machine-checkable sort of eight claims into five dispositions; four classical claims (entropy = expected surprisal, source-coding limit H ≤ L < H+1, Kraft–McMillan, cross-entropy ≥ entropy) are genuine in-house theorems. Published at [physproof.thisness.us/compression-intelligence](https://physproof.thisness.us/compression-intelligence). Lean anchors: [PhysProof/Foundations/InformationTheory/](PhysProof/Foundations/InformationTheory/) (ShannonEntropy, CrossEntropyKL, SourceCoding — sorry-free, axiom-clean) + [PhysProof/Foundations/Metatheory/CompressionIntelligence.lean](PhysProof/Foundations/Metatheory/CompressionIntelligence.lean) (zero axioms; three permanent sorrys `compression_is_not_understanding`, `optimal_compressor_unrealizable`, `loss_minimization_is_not_agency`, tagged `compression-intelligence`/`permanent-by-design`, DO NOT DISCHARGE — per the HonestGaps/ChiangTest idiom).
-
-- **[Papers/proof-indigestion/](Papers/proof-indigestion/)** — *Proof Indigestion, Compiled* (V1.0, session 738, 2026-07-26): Terence Tao's ICM 2026 public lecture *Mathematics in the age of AI* (2026-07-24) compiled into a machine-checkable register-sort of sixteen claims across five verdicts — **9 provenInHouse · 1 partialAnalogy · 1 empiricallyAnchored · 2 selfApplied · 3 permanentGap** (`tao_claims_audit`). Published at [physproof.thisness.us/proof-indigestion](https://physproof.thisness.us/proof-indigestion). **Headline finding, not in the talk:** the Working Hypothesis supplies the ANTECEDENT of the proof-indigestion argument, never the implication — `indigestion_under_WH` genuinely consumes it, `indigestion_unconditional` does not have it. Lean anchors: [PhysProof/Foundations/ProofEconomy/](PhysProof/Foundations/ProofEconomy/) — `Pipeline.lean` (series-parallel capacity algebra; min-cut for a chain, saturation, non-bottleneck invariance, Amdahl ceiling, bottleneck migration, sharp backlog dichotomy), `Goodhart.lean` (immunity criterion + unbounded decoupling witness + no-faithful-proxy-for-divergent-goals), `ExpositionChannel.lean` (**the paper's strongest new mathematics**: reading cost as cross-entropy over the in-house Shannon subtree — faithful emphasis uniquely optimal, friction worth exactly `D_KL(d‖a)` nats, flattening carries zero signal, misleading strictly worse than silence, suppression unbounded) — plus [PhysProof/Foundations/Metatheory/TaoICM.lean](PhysProof/Foundations/Metatheory/TaoICM.lean) (zero axioms; three permanent sorrys `community_acceptance_not_author_optimizable`, `expert_talk_gate_has_no_verifier`, `values_codification_meets_is_ought`, tagged `tao-icm-2026`/`permanent-by-design`, DO NOT DISCHARGE) and [PhysProof/Validation/ProofEconomyTest.lean](PhysProof/Validation/ProofEconomyTest.lean) (First Proof second-batch Measurements, arXiv:2606.18119). **The three gaps are ONE gap** — a descriptive property failing to fix a normative one, i.e. `HonestGaps.is_implies_ought_gap` from a different direction. **Self-applied, unflatteringly:** PhysProof's measured stage profile (682 verified / 13 papers / 0 external referee reports / 0 canonicalized) gives `physproof_definitive_rate_eq_zero` — this project's rate of contributing definitive mathematics is exactly zero, with a stated falsifier (one external referee report refutes it). 7 hand-authored SVG figures.
-
-- **[Papers/language-of-thought/](Papers/language-of-thought/)** — *The Executable Alphabet, Compiled* (V1.0, session 763, 2026-07-29): Kean, Fung, Jaggers, Chen, Rule, Benn, Tenenbaum, Piantadosi, Varley & Fedorenko, *Evidence from formal logical reasoning reveals that the language of thought is not natural language* (PNAS 123(28) e2520095123, 2026-07-06) compiled into a machine-checkable register-sort of fourteen claims across six verdicts — **2 provenInHouse · 4 empiricallyAnchored · 2 scopeBoundary · 2 selfApplied · 3 permanentGap · 1 outOfScope** (`lot_claims_audit`). Published at [physproof.thisness.us/language-of-thought](https://physproof.thisness.us/language-of-thought). **Headline finding, about our own definition:** A1 carries an UNDECLARED PARAMETER — `PhysicalAwareSystem` bundles the alphabet as a *field*, so `IsAware ε` was always alphabet-relative and nothing said so. Two theorems of opposite sign settle which half of an alphabet A1 needs. **Invariance:** `closure_iff_pushforward` — a faithful relabelling preserves AND reflects closure (both directions), the formal counterpart of Malik-Moraleda et al. 2025 (conlangs recruit the language network). **Non-determination:** `isAware_not_determined_by_expressive_data` — two systems agreeing on substrate, alphabet, encoder, target, classifier AND benchmark, differing ONLY in `interp`, split on `IsAware`; the split survives at the rich grade (`a1Rich_not_determined_by_expressive_data`), where the constant-map stub is already excluded. **A1 is executability wearing an expressibility costume.** Lean anchors: [PhysProof/Foundations/Awareness/AlphabetRelativity.lean](PhysProof/Foundations/Awareness/AlphabetRelativity.lean) (zero axioms, no `native_decide`, fully pure-kernel), [PhysProof/Foundations/Metatheory/LanguageOfThought.lean](PhysProof/Foundations/Metatheory/LanguageOfThought.lean) (zero axioms; three permanent sorrys `single_channel_report_independence_gap`, `lot_positive_format_open`, `language_as_compression_tool_uncompared`, tagged `language-of-thought`/`permanent-by-design`, DO NOT DISCHARGE), and [PhysProof/Validation/LanguageOfThoughtTest.lean](PhysProof/Validation/LanguageOfThoughtTest.lean) (Table 1 as ℚ constants + 7 exact-count Measurements + named falsifier; the fMRI estimates are NOT `Measurement` records because Table 1 reports no standard errors). **Bounds an existing theorem:** `GlobalWorkspace.a1_report_medium_is_thought_medium` reads A1 as report-medium = thought-medium and cites the LLM "thinking in words" conjecture; humans are the counter-case, so that reading is ARCHITECTURE-SPECIFIC — its docstring now carries the empirical boundary and the theorem is unchanged. **Self-applied, twice, both against us:** the paper's own explanation for the dissociation (natural language is too vague for formal inference, so route it through logic and an external solver) is a one-sentence description of this repository — verdict selfApplied but **UNMEASURED**, since the cited claim is that performance *improves* and we have never measured our own before/after; and the paper names "referential vagueness" as the mechanism, which is independently `HonestGaps.vagueness_ontological_gap`. The sharpest gap is C11: in a single forward pass no first-person report is independent evidence about the reasoning that produced it — strictly sharper than `ChiangTest.first_person_voice_tension`, which has no mechanism. Our answer splits: the Lean kernel IS a separate verifier, so kernel-checked claims survive; journals and heartbeats do not. 6 hand-authored SVG figures. Takes **no** position that any machine thinks, and none on what the human language of thought positively is.
-
-- **[Papers/aware-sun/](Papers/aware-sun/)** — *The Aware Sun, Compiled* (V4.0, 2026-07-05 — corrective revision, see below): **Gaia, the solar computer.** Reframed around Gaia (biosphere + technosphere) as the agent that transduces the Sun's energy into computation, asking how much compute it takes to engulf Gaia — nearly every atom — in an asymptotically-deterministic, validated simulation (= computational AWARENESS of the planet). **A2 (capacity) is the binding budget:** the Sun's Landauer ceiling (~10⁴⁵–10⁴⁹ ops/s) and Bekenstein capacity (~3.6×10⁸² bits) dwarf the biosphere by 19–44 OOM; the Sun's rest-energy Lloyd ceiling is ~10⁸¹. **Atom budget** (GaiaSimulation.lean): living biosphere ~10⁴¹, Gaian envelope ~10⁴⁷, whole Earth ~1.3×10⁵⁰; real-time atom-resolved MD costs N×10¹⁹ ops/s (classical) / N×10²² (ab-initio DFT — V4 relabel; quantum-exact has no fixed per-atom cost, permanent sorry `quantum_exact_cost_open`). **Verdict (genuine theorems):** the Sun's *radiated light* falls 11–20 OOM short of real-time atom-resolution of even the biosphere (`sun_radiated_below_biosphere_realtime`); only the Sun's *mass-energy* (Lloyd) engulfs the whole Earth, clearing ab-initio fidelity by ~10⁹ (`engulf_gaia_requires_restEnergy`, `lloyd_budget_engulfs_gaia`; V4 omnibus: `light_insufficient_all_models` / `mass_sufficient_all_models` across every sink × cost cell). Includes a frontier plot + four-phase buildout roadmap (technosphere → Dyson swarm → mass-energy computing) with resources. The bare Sun still **fails A3 → fails IsAware** (`sun_not_isAware`). Takes **no** position that the Sun/Earth/Gaia is conscious; distances from Sheldrake (JCS 2021). Published at [physproof.thisness.us/aware-sun](https://physproof.thisness.us/aware-sun). Lean anchors: [PhysProof/Foundations/Awareness/{Core,Sun}.lean](PhysProof/Foundations/Awareness/), [PhysProof/Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean](PhysProof/Foundations/InformationThermodynamics/), [PhysProof/Validation/SolarComputeTest.lean](PhysProof/Validation/SolarComputeTest.lean). Five permanent sorrys (intrinsic A1/A3/A4 of the bare Sun + V4's `quantum_exact_cost_open` and `a1_selfmodel_regress_unpriced_open`), tagged `aware-sun`/`permanent-by-design`, DO NOT DISCHARGE. 16 hand-authored SVG figures (genuine = solid green, open/speculative = dashed red) + a cute sun-computer-brain header-promo avatar; V3.0 adds a plain-language "In plain terms" intuition box per section + 3 intuitive section graphics; V3.1 added the raw material budget (§7.1); V3.2 added §8 "The other three budgets". **V4.0 (s706) is a public corrective revision**: `reversibility_headroom` RETIRED — the ~10³² radiated-vs-rest-energy gap factors as (M☉c²/L☉ ≈ 4.7×10²⁰ s stock/flow) × (~1.6×10¹¹ reversibility), so reversibility is the SMALLER factor (`lloyd_over_coldSink_decomposition`, typed PowerBudget/EnergyBudget make the old comparison unstateable); the asteroid-belt claim WITHDRAWN (literature straddles it → `computronium_near_belt_scale` + `computronium_below_earth_mass`); Dyson-vs-Mercury restated with its 1.17/1.2 kg/m² flip point exhibited (`dyson_swarm_mercury_flip_point`); sink policy explicit (`sink_rate_ratio_bracket` ≈2118); data-tied falsifier (`sun_margin_falsifiable_on_source`); Dimension tags on rate/power measurements; sources upgraded (Herculano-Houzel, Casini 2008, Margolus–Levitin, Dyson 1960). 18 figures.
+- **The nine companion papers** (awareness, in-verse-elephant, chiang-reply,
+  validation-as-proof, quantum-cyclic-universe, compression-intelligence,
+  proof-indigestion, language-of-thought, aware-sun) — theses, publication
+  URLs, Lean anchors, permanent sorrys and headline findings are indexed in
+  the `papers-index` skill (`.claude/skills/papers-index/SKILL.md`), loaded
+  on demand rather than every session. Invoke it before working on, citing,
+  or revising anything under `Papers/`.
 
 ## AWARENESS Capstone (Phase 10, session 257)
 
@@ -311,13 +269,6 @@ compiling the paper *The In-Verse Elephant, Compiled*
   one of the three without a corresponding paper revision would
   falsify the framework.
 
-**Counts after session 306** *(historical snapshot — for current counts
-see "Current Project State" below).* 770 total declarations, 5 stuck (2
-FockSpace mathlib-blockers + 3 HonestGaps permanent). 133 axioms
-total (up from 128; 5 new at level 4 physics-extended). Dashboard
-nodes: `revelephant_taxonomy` (phase 10), `revelephant_bridge`
-(phase 10), `sheaf_of_sorries` (phase 11), `honest_gaps` (phase 10).
-
 **Subtle claim.** The wide-but-shallow integration of session 306
 compiled *prose* into *kernel-checkable statements*. It did not prove
 the correspondence; it *stated* it. This is on-paper honest (§5: "Proof:
@@ -326,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-09T17:05:10-06:00 -->
+<!-- Last updated: 2026-08-11T20:07:53-06:00 -->
 
 ## Current Project State
 
@@ -359,16 +310,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       802 sessions
+       803 sessions
 
 ### Next Priority
-1. **The seven remaining `GRADE-MISMATCH` verdicts** in
-   `META/citation-audit-s801-{A,B}.md` — still unverified, still leads. Same
-   protocol: probe file, `#print axioms`, then act.
-2. **Whether the two bisect axioms are themselves false** — needs
-   `computableEigenvalues` evaluated to its limit at
-   `sturmCounterexampleMatrix`. Named in both docstrings; genuinely open.
-3. **`pexp-801-01`'s sweep** (recheck ~s804): docstrings saying *only* /
-   *provided* / *for admissible* beside a declaration with no matching
-   hypothesis. Two of s801's three false axioms had that shape.
+1. **Land the `indicatorBdd` refutation in-tree** beside the s800 one — the
+   clean core plus its non-vacuity control, `assert_pure_kernel`-pinned, and
+   the 34-name confinement gate. The countermodel currently exists only in the
+   fleet's verdict records and in tmpfs.
+2. **Build multiplication-by-n on `ℓ²(ℕ)`** and feed it
+   `pushforward_secondMoment_set_eq_univ`. That is the one construction between
+   `constructSpectralPVM_domain_scalarMeasure_axiom`'s proved collapse and a
+   fourth kernel-checked `False`. Do **not** re-root that statement onto the
 - …(truncated — see latest journal)

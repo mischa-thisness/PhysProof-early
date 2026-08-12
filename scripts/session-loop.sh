@@ -567,6 +567,14 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 - The dashboard is your audience. Make every session tell a story.
 PROTOCOL
 
+        # s803: positive completion signal for the Makefile's
+        # "AUTONOMOUS PROOF LOOP — ACTIVE" banner. The loop lock above is
+        # non-blocking by design, so a contended `start` exits 0 after a
+        # single line — without this sentinel a skipped iteration and a real
+        # cold start are indistinguishable to the caller, and the banner
+        # announced the loop was running either way.
+        : > .loop-start-ok
+
         echo ""
         echo "  Autonomous loop ready. Protocol: .session-loop-protocol.md"
         ;;

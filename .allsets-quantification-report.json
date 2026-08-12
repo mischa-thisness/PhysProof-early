@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-06T15:12:44.358038+00:00",
+  "generated": "2026-08-12T00:46:36.931851+00:00",
   "positive_controls_present": true,
   "known_structures": {
     "ProjectionValuedMeasure": {
@@ -13,7 +13,12 @@
       "note": "wrapper: field pvm : ProjectionValuedMeasure (one-hop transitive). s739 TRIAGE AMENDMENT: the all-sets inheritance is real but NOT the binding defect here \u2014 this structure's operator parameters (T, hsa) occur in NO field type, so migrating it to BorelPVM would fix the set-quantification and leave a decorative parameter untouched. Kernel-checked exhibit (s739, retired s771): spectralMeasure_param_decorative / hasMassGap_param_decorative. s771: FIX EXECUTED (approved prop-2026-07-27-001) \u2014 structure moved to ClampedIntegral.lean with a clamp-grade `represents : PVMRepresentsC T pvm` field; \u00a711 now carries the repair exhibits (spectralMeasure_transport_costs_tie, certified_pvm_pins_operator). The all-sets inheritance via pvm remains (BorelPVM migration is the remaining half)."
     }
   },
-  "new_structures": {},
+  "new_structures": {
+    "JointSpectralMeasureB": {
+      "file": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+      "reason": "wraps flagged structure SpectralMeasure"
+    }
+  },
   "known_axioms": {
     "spectralPVM_exists_axiom": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -40,25 +45,15 @@
       "reason": "statement names flagged structure ProjectionValuedMeasure",
       "note": "member of the same private axiom drawer over the all-sets type (program Stage 4 target)"
     },
-    "spectral_theorem_axiom": {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "reason": "statement names flagged structure SpectralMeasure",
-      "note": "\u2203! over the wrapper \u2014 same disease inherited (s733 \u00a70; docstring carries the finding since s736)"
-    },
     "tendsto_product_tfc_axiom": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "reason": "statement names flagged structure ProjectionValuedMeasure",
       "note": "same drawer (program non-goal, path (a) territory)"
     },
-    "freeScalarField_spectralMeasureH_axiom": {
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "reason": "statement names flagged structure SpectralMeasure",
-      "note": "field type is the all-sets SpectralMeasure \u2014 migration is a design decision (program bank \u00a72)"
-    },
     "freeScalarField_jointSpectralMeasure_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "reason": "statement names flagged structure JointSpectralMeasure",
-      "note": "same file, same all-sets typing as spectralMeasureH sibling"
+      "reason": "statement names flagged structure JointSpectralMeasureB",
+      "note": "s797: retyped to JointSpectralMeasureB (Borel grade) \u2014 the all-sets form asserted a CH-unsatisfiable object; remaining debt is exactly the commuting-family joint spectral theorem"
     }
   },
   "new_axioms": {},
@@ -68,20 +63,20 @@
       "reason": "wraps flagged structure ProjectionValuedMeasure",
       "note": "TRANSITIVE + DECORATIVE-PARAM. Wraps ProjectionValuedMeasure4 (the 4-interval sibling of the disclosed root). Its operator parameters (P, hsa) occur in no field type \u2014 see jointSpectralMeasure_param_decorative (retired s771). s771: represents-field half EXECUTED \u2014 moved to ClampedIntegral.lean with `represents : \u2200 \u03bc, PVMRepresentsC (P \u03bc) (pvm.marginalPVM \u03bc)` (marginalPVM: PVMIntegration.lean). Borel-4-dim migration remains the open half."
     },
+    "BerryKeatingOperator": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "reason": "wraps flagged structure SpectralMeasure",
+      "note": "TRANSITIVE (via SpectralMeasure) and DECISION-GATED: prop-2026-07-23-002 already proposes retargeting its `represents` field to RepresentsC. Note the contrast that makes the finding sharp \u2014 BerryKeatingOperator DOES carry a represents field, so it is the one site in this family that ties its PVM to its operator. Disposition (s771): prop-2026-07-23-002 approved and EXECUTED \u2014 the measurable-grade field is retired by deletion; the tie now lives inside the spectralMeasure field's own type (clamp grade, no PVM debt axioms in the witness shape)."
+    },
     "WightmanTheory": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "reason": "wraps flagged structure SpectralMeasure",
+      "reason": "wraps flagged structure JointSpectralMeasureB",
       "note": "TRANSITIVE (2 hops). Fields spectralMeasureH / jointSpectralMeasure carry the wrappers above. No independent over-quantification in the structure itself. Disposition: follows SpectralMeasure's fix; the spectralMeasureH docstring's 'obtained from the spectral theorem' claim is, since s771, ENFORCED by the type: both fields' structures now carry represents ties (prop-2026-07-27-001 executed), so the free-field axioms asserting them assert the ties too."
     },
     "WickRotation": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "reason": "wraps flagged structure WightmanTheory",
       "note": "TRANSITIVE (3 hops, via WightmanTheory). No independent defect. Follows WightmanTheory."
-    },
-    "BerryKeatingOperator": {
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "reason": "wraps flagged structure SpectralMeasure",
-      "note": "TRANSITIVE (via SpectralMeasure) and DECISION-GATED: prop-2026-07-23-002 already proposes retargeting its `represents` field to RepresentsC. Note the contrast that makes the finding sharp \u2014 BerryKeatingOperator DOES carry a represents field, so it is the one site in this family that ties its PVM to its operator. Disposition (s771): prop-2026-07-23-002 approved and EXECUTED \u2014 the measurable-grade field is retired by deletion; the tie now lives inside the spectralMeasure field's own type (clamp grade, no PVM debt axioms in the witness shape)."
     }
   },
   "triaged_axioms": {
@@ -122,8 +117,8 @@
     }
   },
   "summary": {
-    "known": 11,
+    "known": 9,
     "triaged": 11,
-    "new": 0
+    "new": 1
   }
 }

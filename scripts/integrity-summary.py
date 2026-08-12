@@ -60,13 +60,42 @@ CLEAN_PATTERNS = [
 CRITICAL_PATTERNS = [
     r'!!',                              # Gate markers from make end
     r'REGRESSION',
-    r'DRIFT DETECTED',
+    # s803: negative lookbehind. sig-drift.sh's CLEAN report reads "Signatures:
+    # 8297 tracked, no drift detected since ..." — which matched the bare
+    # pattern under IGNORECASE, so every briefing has carried a CRITICAL for a
+    # passing check. A critical channel that cries wolf every session is worth
+    # less than no channel at all, and this one now has real traffic on it.
+    r'(?<!no )DRIFT DETECTED',
     r'NEW CONTAGION',
     r'UNEXPECTED',
     r'\b[1-9]\d* false-done\b',         # non-zero false-done count
     r'\b[1-9]\d* critical\b',           # non-zero critical count
     r'\b[1-9]\d* high\b.*(?:finding|issue|error)',  # non-zero high findings
     r'\b[1-9]\d* errors?\b.*\blint\b',  # lint errors > 0
+    # s803: the environment replay is the deepest gate in the project, and a
+    # failing one read as PASS. "Environment replay: 2 ERRORS detected" matched
+    # no CRITICAL pattern (the errors-pattern above requires the token 'lint'
+    # AFTER the count), no CLEAN pattern, and no WARNING pattern — so it fell
+    # through to classify()'s optimistic default. A kernel that rejects a
+    # declaration is never a pass.
+    r'Environment replay: [1-9]\d* ERRORS\b',
+]
+
+# Patterns that mean the check produced NO VERDICT — never a pass.
+#
+# s803: `classify()` defaults to 'pass', so any output it does not recognise
+# is reported as a passing gate. The async envcheck landed the verdict
+# "Environment replay: STARTED IN BACKGROUND — no previous verdict on record"
+# and the briefing dutifully listed Environment replay under PASS. A gate that
+# did not run is not a gate that passed, and the deepest gate in the project is
+# the worst place to learn that the default is optimistic. These are checked
+# before the clean patterns so a "not verified" can never be read as clean.
+NOT_VERIFIED_PATTERNS = [
+    r'\bNOT verified\b',
+    r'\bTIMEOUT\b',
+    r'\bIN PROGRESS\b',
+    r'\bSTARTED IN BACKGROUND\b',
+    r'\bdeferred\b',
 ]
 
 # Patterns that indicate WARNING — worth noting but not blocking
@@ -79,6 +108,13 @@ WARNING_PATTERNS = [
     r'\b[1-9]\d* (?:bare Prop|tainted|poisoned)',
     r'\b[1-9]\d* (?:new suppression)',
     r'\b(?:heavy|nuclear)\b',
+    # s803, same default-to-pass hole: `#lint` prints "#lint: Found 363 errors
+    # in 10327 declarations", with 'lint' BEFORE the count, so the lint-scoped
+    # CRITICAL pattern above never matched and 363 findings were listed under
+    # PASS. Warning, not critical — these are style linters and the count is a
+    # chronic known state, so promoting it would only teach the reader to skim
+    # past criticals. It must still be visible.
+    r'#lint: Found [1-9]\d* errors?\b',
 ]
 
 
@@ -98,6 +134,11 @@ def classify(output):
     for pat in CRITICAL_PATTERNS:
         if re.search(pat, text, re.IGNORECASE):
             return 'critical'
+
+    # A check that produced no verdict is surfaced, never counted as passing.
+    for pat in NOT_VERIFIED_PATTERNS:
+        if re.search(pat, text, re.IGNORECASE):
+            return 'warning'
 
     # Check if all clean patterns match — strong pass signal
     has_clean = any(re.search(pat, lower) for pat in CLEAN_PATTERNS)
@@ -151,7 +192,11 @@ def main():
         elif level == 'skip':
             skipped.append(name)
         else:
-            passed.append(name)
+            # A cached verdict is a real verdict — the artifacts it covers are
+            # byte-identical to the run that produced it — but the reader is
+            # entitled to know no kernel ran this session. Annotate rather than
+            # demote (s803).
+            passed.append(f'{name} (cached)' if '[cached' in output else name)
 
     n_pass = len(passed)
     n_warn = len(warnings)

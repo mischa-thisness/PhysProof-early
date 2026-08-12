@@ -30,6 +30,18 @@ fi
 # actually ingested the briefing. Signal: did any `strategy` or `insight`
 # event fire in activity.log after the briefing's mtime? If not, emit
 # HANDSHAKE_INCOMPLETE and exit 1. Never creates/updates the flag.
+#
+# SUPERSEDED for the docs contract (2026-08-11): this is a PROXY — "an event
+# fired after the briefing" says nothing about whether the mandated docs were
+# read. scripts/verify-docs-read.py answers that directly from the transcript.
+# Kept because callers still use it as a liveness handshake.
+#
+# Known limitation, left in place deliberately: the comparison below is on
+# HH:MM:SS strings, so a session crossing midnight reads the last event as
+# earlier than the briefing and reports HANDSHAKE_INCOMPLETE. Fixing it means
+# changing activity.log's timestamp format (it records no date), which is a
+# wider change than this hook warrants — the docs verifier is date-safe and
+# is now the load-bearing check.
 if [ "${1:-}" = "--verify" ]; then
     if [ ! -f ".session-briefing.md" ]; then
         echo "HANDSHAKE_INCOMPLETE: no .session-briefing.md"
@@ -66,9 +78,31 @@ fi
 
 LINES=$(wc -l < .session-briefing.md)
 echo "Session briefing: ${LINES} lines"
-echo "Creating flag: ${FLAGFILE}"
+
+# The flag is a SESSION-START TIMESTAMP, not an attestation of compliance.
+#
+# It used to double as both: writing it printed "Briefing ingestion confirmed",
+# and .claude/hooks/enforce-briefing-ingestion.js gated agent dispatch on its
+# existence. That made Claude the sole witness to its own compliance — and the
+# measurement (50 transcripts, 2026-07-24 -> 2026-08-11) was median 0 of 36
+# mandated docs actually read, with this flag present every single time.
+#
+# The gate now calls scripts/verify-docs-read.py, which measures from the
+# session transcript instead. The flag survives ONLY as the mtime anchor that
+# scripts/_session_active.py, scripts/scope-creep-detect.py and
+# scripts/driverless-watchdog.sh use to tell whether a session is live. Do not
+# reattach a compliance meaning to it.
+echo "Writing session-start timestamp: ${FLAGFILE}"
 date -Iseconds > "${FLAGFILE}"
-echo "Briefing ingestion confirmed at $(cat ${FLAGFILE})"
+echo "Session anchored at $(cat ${FLAGFILE}) (timestamp only — not a compliance claim)"
+
+# Report the measured contract state. This does not gate anything here; it
+# tells you now what the agent-dispatch gate will say later.
+if [ -f scripts/verify-docs-read.py ]; then
+    echo ""
+    python3 scripts/verify-docs-read.py || true
+    echo ""
+fi
 
 # Seed a generic session-plan strategy event so every session begins with at
 # least one thinking-class emission. Claude should follow up with more

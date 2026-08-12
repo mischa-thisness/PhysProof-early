@@ -323,8 +323,13 @@ echo "  Wave 1 complete (11 checks)"
 PID_AXIOM_AUDIT=$!
 
 # 13. Environment replay (lean4checker)
+#
+# Stays SYNCHRONOUS here, deliberately: close-out is where the deep gate is
+# supposed to block. s803 only bounds it — ENVCHECK_TIMEOUT reports TIMEOUT
+# rather than hanging forever, and the fingerprint cache makes a re-run free
+# when the oleans have not changed since the last completed replay.
 (
-    bash scripts/envcheck.sh 2>/dev/null || echo "(envcheck skipped)"
+    ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-1800}" bash scripts/envcheck.sh 2>/dev/null || echo "(envcheck skipped)"
 ) > "$TMPDIR_END/envcheck" &
 PID_ENVCHECK=$!
 

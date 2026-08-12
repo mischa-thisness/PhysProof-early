@@ -813,8 +813,18 @@ print('\n'.join(results))
     PID_AXIOM_AUDIT=$!
 
     # 4l. Environment replay via lean4checker
+    #
+    # s803: --async. This was two thirds of the entire `make loop-start`
+    # runtime (~360 s of 548 s) and every other Wave 2 check finished in 40
+    # seconds, so the whole session start sat on this one bare `wait` — with
+    # no timeout at any call site. The replay is a deep integrity gate, not
+    # something the briefing needs synchronously: --async serves the cached
+    # verdict when the oleans are unchanged (the common case in a loop), and
+    # otherwise spawns a detached replay whose verdict lands in
+    # .envcheck-result for the next reader. It reports which of those it did,
+    # so a deferred verdict can never read as a fresh CLEAN.
     (
-        bash scripts/envcheck.sh --summary 2>/dev/null || echo "(envcheck failed or not installed)"
+        bash scripts/envcheck.sh --summary --async 2>/dev/null || echo "(envcheck failed or not installed)"
     ) > "$TMPDIR_SESSION/envcheck.out" &
     PID_ENVCHECK=$!
 

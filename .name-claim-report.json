@@ -1,14 +1,14 @@
 {
-  "generated": "2026-08-06T15:12:44.625659+00:00",
+  "generated": "2026-08-12T00:46:35.952115+00:00",
   "advisory": true,
-  "files_scanned": 364,
-  "total_findings": 15,
+  "files_scanned": 369,
+  "total_findings": 16,
   "by_check": {
-    "polarity": 7,
+    "polarity": 8,
     "doc-contradiction": 8
   },
   "by_severity": {
-    "medium": 7,
+    "medium": 8,
     "info": 8
   },
   "findings": [
@@ -56,6 +56,15 @@
       "severity": "medium",
       "detail": "'below/under' name but conclusion negates a \u2264/</\u2208 shape: `directCMC.links \u2286 mixedCMC.links \u2227 (\u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 : Modulatio`",
       "conclusion_preview": "directCMC.links \u2286 mixedCMC.links \u2227 (\u27e8.proceduralMemory, .declarativeLTM, .workingMemory\u27e9 : Modulation) \u2208 mixedCMC.modula"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 752,
+      "decl_name": "no_eigenvalue_labelling_matches_countEigsBelow",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "positive-claim name token(s) ['matches'] but the conclusion head is negative: `\u00ac \u2203 e : Fin 3 \u2192 \u211d, \u2200 t : \u211a, countEigsBelow sturmCounterexampleMatrix t = (Finset.univ.filter (fun i `",
+      "conclusion_preview": "\u00ac \u2203 e : Fin 3 \u2192 \u211d, \u2200 t : \u211a, countEigsBelow sturmCounterexampleMatrix t = (Finset.univ.filter (fun i => e i \u2264 (t : \u211d))).c"
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
@@ -131,7 +140,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 338,
+      "line": 348,
       "decl_name": "naive_pion_below_sigma_false",
       "check": "polarity",
       "severity": "medium",

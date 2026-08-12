@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-09T17:04:14.596062",
+  "generated": "2026-08-11T20:06:51.067111",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31305,6 +31305,109 @@
       "session": 802,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Attacking the conclusion instead of respecting the difficulty rating.** Three prior touches on `self_verification_chain` were `verification:`/POSTMORTEM bails that read the docstring and agreed with",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": [
+        "self_verification_chain",
+        "verification:",
+        "rfl"
+      ]
+    },
+    {
+      "description": "**The fleet's adversarial stage earned its cost twice over.** Two verdict labels were overturned by their own refuters, and one *refuted* lead produced the run's second-best finding anyway \u2014 the `cons",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom"
+      ]
+    },
+    {
+      "description": "**The refuter closed the objection I had raised independently.** \"`False` is already derivable here, so your `False` is worthless\" is the strongest attack available, and it was answered properly: the ",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": [
+        "False",
+        "False",
+        "weighted_stepFun_L2_convergence",
+        "integralBounded"
+      ]
+    },
+    {
+      "description": "**Positive controls turned a plausible countermodel into a checked one.** The refuter proved the Dirac-PVM machine is alive \u2014 the constant symbol returns the identity, and the same countermodel symbol",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Dispatching the fleet on Fable 5 did not work at all.** Eleven agents died in 68 seconds, out of usage credits; `DIRECTIVES.md` s711 names Opus as the explicit fallback, and a `sed` on the persisted",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": [
+        "DIRECTIVES.md",
+        "sed"
+      ]
+    },
+    {
+      "description": "**`pkill` on a running build did not work either.** Killing a stale `lake build` left the flock held by a leftover `tee`, and clearing it by pattern caught my own waiting build's `flock`, exiting it 7",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pkill",
+        "lake build",
+        "tee",
+        "flock",
+        "fuser -v"
+      ]
+    },
+    {
+      "description": "**Trusting a docstring's own numbers did not work.** The two bisect gates' comment, written earlier the same session, said \"Measured s803: exactly ONE carrier each\" \u2014 taken with the blind filter, hour",
+      "session": 803,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Cantor beats counting when the countability instance is missing.** To show no faithful encoder `VEnv \u2192 List UInt8` exists, the obvious route is \"`VEnv` uncountable, `List UInt8` countable\" and it di",
+      "session": 803,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "VEnv \u2192 List UInt8",
+        "VEnv",
+        "List UInt8",
+        "Function.cantor_injective"
+      ]
+    },
+    {
+      "description": "**A degeneracy certificate is a strictly better tripwire than a warning.** Proving the weak conclusion under a name that says so \u2014 rather than closing the theorem \u2014 leaves an artifact that *fails the ",
+      "session": 803,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lenient name resolution is safe exactly when the gate is two-sided.** The carrier gate could not name private declarations because their user-facing names do not resolve outside the declaring module",
+      "session": 803,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When two defects share a shape, check whether they share a repair.** The `self_verification_chain` docstring named two degeneracy routes under one planned fix, and the fix covers only one of them \u2014 ",
+      "session": 803,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "self_verification_chain",
+        "pexp-803-02"
+      ]
+    },
+    {
+      "description": "**A `Prop`-valued structure field is a cardinality decision in disguise.** `VEnv.defeqs : VDefEq \u2192 Prop` reads as a convenience and is the reason no finite word can name an environment, which is what ",
+      "session": 803,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Prop",
+        "VEnv.defeqs : VDefEq \u2192 Prop"
+      ]
     }
   ],
   "successful_strategies": [
@@ -35142,46 +35245,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_800",
-      "description": "session 800: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s800-refutation",
-      "description": "s800 mandate: kernel-check the weighted_stepFun FALSE-AS-STATED record (the audit's sanctioned first repair step, carried since s797) || like a building inspector who condemned a floor on paper finally jacking a test-load onto it before anyone rebuilds"
-    },
-    {
-      "type": "strategy",
-      "context": "session_801",
-      "description": "session 801: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_801",
-      "description": "Objective: regime PROOF, all 6 ranked targets FATIGUED charter walls. Three-track plan: (1) measure the twice-overdue pexp-797-01 disclosure-tripwire experiment, (2) land a kernel-checked brick on s800's named road (re-routing repair, resolvent-first path b), (3) run the never-run citation-vs-statem"
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_carriers",
-      "description": "The blast-radius prose was 228 sessions stale. The axiom docstring names FOUR consumers from an s573 #print axioms sweep. A whole-environment collectAxioms sweep over 774,420 declarations finds 56 reportable project carriers (+35 internal), including SpectralMeasure.Represents (a DEFINITION, so the "
-    },
-    {
-      "type": "pattern",
-      "context": "axiom_hypothesis_in_prose",
-      "description": "Two of the session's three false axioms share one shape: a hypothesis that lives in the docstring while the type quantifies over everything. The tell is a docstring that has to explain which inhabitants are MEANT. Anything a docstring has to restrict, the type does not restrict \u2014 and that is a grep."
-    },
-    {
-      "type": "strategy",
-      "context": "session_802",
-      "description": "session 802: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "bisect_axioms_stated_reason",
-      "description": "Both bisect axioms' docstrings said 'this follows from countEigsBelow_eq_spectrum_count'. That parent was repaired 2026-08-06 to require hminors (no vanishing leading minor); neither corollary inherited it. So the stated derivation was already unavailable \u2014 and the new theorem shows the lost hypothe"
-    },
-    {
       "type": "discovery",
       "context": "axiom_carrier_census",
       "description": "THE CENSUS'S FIRST RUN MEASURED THE CENSUS. Top two were LCQFT.CausallyConvexM.placeholder and PreservesOrientationM.placeholder at 59 each, ABOVE the refuted weighted_stepFun_L2_convergence at 54. Checked against source: both are default values of structure FIELDS, so each collected a dozen casesOn"
@@ -35190,6 +35253,41 @@
       "type": "pattern",
       "context": "whole_environment_sweep_pallet_problem",
       "description": "Falsifier run the same session it was stated, and it came out PARTIAL \u2014 which is the useful outcome. Of three whole-environment sweeps: #axiom_carriers inflated (fixed), #axiom_pair_census's heaviest list inflated but its headline pair count provably clean (an auxiliary contributes no pair its paren"
+    },
+    {
+      "type": "strategy",
+      "context": "session_803",
+      "description": "session 803: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "fermionDualMapExt",
+      "description": "AUDITED CLEAN, and recorded because a clean result is a result. 33 carriers \u2014 essentially all of FermiFockSpace: creation, annihilation, car, vacuum, pauli_exclusion \u2014 making it the heaviest cluster after the refuted axiom. Not of the false class: the clause that decides it is right, _smul conjugate"
+    },
+    {
+      "type": "strategy",
+      "context": "session_803",
+      "description": "session 803: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_803",
+      "description": "Objective: kernel-verify the remaining GRADE-MISMATCH citation-audit leads (the vein s801 opened and s802/s803 left unworked) via a fan-out fleet, while the main thread runs the pexp-801-01 prose-restriction recheck (due now) and a genuine attempt on the most-neglected sorry. Regime PROOF, pillar ri"
+    },
+    {
+      "type": "discovery",
+      "context": "self_verification_chain",
+      "description": "PROBE RESULT, kernel-elaborated: the conclusion is provable OUTRIGHT and by two independent routes. (1) stub route \u2014 verdictByte (typeCheck e d f) = 2 by rfl, since typeCheck is the constant .outOfFuel stub. (2) ECHO route \u2014 bfRunOnInput [input,output] [b] 10 = some [b] by rfl UNIFORMLY IN b, so the"
+    },
+    {
+      "type": "discovery",
+      "context": "self_verification_chain",
+      "description": "The blocker is now a THEOREM, not a note. no_injective_venv_byte_encoder: there is no injective VEnv to List UInt8 at all. Cantor's diagonal \u2014 VEnv.defeqs : VDefEq to Prop makes VEnv at least as big as Set VDefEq, while byte lists embed INTO VDefEq, so an encoder would give an injection Set VDefEq t"
+    },
+    {
+      "type": "discovery",
+      "context": "axiom_carriers",
+      "description": "INSTRUMENT DEFECT, verified independently and repaired. #axiom_carriers called Name.isInternalDetail on the raw name, and that answers true for every _private name Lean mangles \u2014 so all 1078 private declarations in PhysProof were silently bucketed as compiler-generated boilerplate. That is the exact"
     }
   ],
   "effectiveness": [
@@ -40493,10 +40591,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4296,
+    "journal_insights": 4308,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 10,
+    "activity_events": 9,
     "effectiveness_scored": 346
   },
   "by_module": {

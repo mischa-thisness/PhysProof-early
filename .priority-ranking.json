@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-09T17:04:15.098278",
+  "generated": "2026-08-11T20:06:51.739197",
   "total_scored": 6,
   "frontier_count": 0,
   "targets": [
@@ -9,9 +9,9 @@
       "line": 2054,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 45,
+      "score": 54,
       "components": {
-        "base": 55,
+        "base": 64,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -29,9 +29,9 @@
       "line": 1592,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 24,
+      "score": 36,
       "components": {
-        "base": 34,
+        "base": 46,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -44,34 +44,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 562,
-      "kind": "theorem",
-      "difficulty": "very-hard",
-      "score": 19,
-      "components": {
-        "base": 54,
-        "contagion_frontier": 0,
-        "poison_penalty": -20,
-        "sketch_progress": 0,
-        "triage_adjustment": -15,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "POISONED"
-    },
-    {
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 16,
+      "score": 28,
       "components": {
-        "base": 26,
+        "base": 38,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -89,9 +69,9 @@
       "line": 460,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 14,
+      "score": 26,
       "components": {
-        "base": 24,
+        "base": 36,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +89,9 @@
       "line": 198,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 10,
+      "score": 22,
       "components": {
-        "base": 20,
+        "base": 32,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -122,6 +102,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 562,
+      "kind": "theorem",
+      "difficulty": "very-hard",
+      "score": -17,
+      "components": {
+        "base": 18,
+        "contagion_frontier": 0,
+        "poison_penalty": -20,
+        "sketch_progress": 0,
+        "triage_adjustment": -15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "POISONED"
     }
   ]
 }

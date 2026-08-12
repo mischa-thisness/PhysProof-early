@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-07T19:07:36.200811+00:00",
+  "generated": "2026-08-12T00:46:42.407015+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -577,6 +577,32 @@
     {
       "kind": "native_decide",
       "token": "native_decide",
+      "module": "PhysProof.Util.AxiomCarriers",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "line": 195,
+      "decl": "isGeneratedName",
+      "decl_line": 193,
+      "module_discloses": false,
+      "suppressed": false,
+      "disclosure": "named-only",
+      "disclosure_evidence": "native_decide"
+    },
+    {
+      "kind": "native_decide",
+      "token": "native_decide",
+      "module": "PhysProof.Util.AxiomCarriers",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "line": 238,
+      "decl": "carrierCensus",
+      "decl_line": 230,
+      "module_discloses": false,
+      "suppressed": false,
+      "disclosure": "none",
+      "disclosure_evidence": ""
+    },
+    {
+      "kind": "native_decide",
+      "token": "native_decide",
       "module": "PhysProof.Util.AxiomCooccurrence",
       "file": "PhysProof/Util/AxiomCooccurrence.lean",
       "line": 168,
@@ -589,6 +615,20 @@
     }
   ],
   "findings": [
+    {
+      "check": "undisclosed-kernel-escape",
+      "kind": "native_decide",
+      "severity": "high",
+      "decl": "carrierCensus",
+      "module": "PhysProof.Util.AxiomCarriers",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "line": 238,
+      "disclosure": "none",
+      "module_discloses": false,
+      "adds": "Lean.ofReduceBool",
+      "detail": "goal discharged by the COMPILED evaluator, not the kernel; adds Lean.ofReduceBool to the axiom set",
+      "severity_rationale": "floor high for native_decide"
+    },
     {
       "check": "undisclosed-kernel-escape",
       "kind": "native_decide",
@@ -1050,6 +1090,20 @@
       "adds": "Lean.ofReduceBool",
       "detail": "goal discharged by the COMPILED evaluator, not the kernel; adds Lean.ofReduceBool to the axiom set",
       "severity_rationale": "floor high for native_decide; softened: file discloses compiler trust elsewhere"
+    },
+    {
+      "check": "underdisclosed-kernel-escape",
+      "kind": "native_decide",
+      "severity": "medium",
+      "decl": "isGeneratedName",
+      "module": "PhysProof.Util.AxiomCarriers",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "line": 195,
+      "disclosure": "named-only",
+      "module_discloses": false,
+      "adds": "Lean.ofReduceBool",
+      "detail": "goal discharged by the COMPILED evaluator, not the kernel; adds Lean.ofReduceBool to the axiom set",
+      "severity_rationale": "floor high for native_decide; softened: disclosure named-only"
     },
     {
       "check": "underdisclosed-kernel-escape",
@@ -1786,6 +1840,7 @@
     "PhysProof.Analysis.Measure.SignedRiesz": "kernel-pure",
     "PhysProof.Analysis.PerronFrobenius": "kernel-pure",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay": "kernel-pure",
+    "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BoundedTransformLift": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.PVMBridge": "kernel-pure",
@@ -1793,6 +1848,7 @@
     "PhysProof.Analysis.SpectralTheory.SpectralUniqueness": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.Adjoint": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.AnalyticVector": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.Basic": "kernel-pure",
@@ -1954,6 +2010,7 @@
     "PhysProof.Geometry.FiberBundle.GaugeQuotient": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.GaugeTransformation": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.HorizontalVelocity": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.KillingForm": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.LocalTriviality": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle": "kernel-pure",
@@ -1993,6 +2050,7 @@
     "PhysProof.Physics.GUT.StandardModelGroup": "kernel-pure",
     "PhysProof.Physics.GUT.SymmetryBreaking": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.CPTTheorem": "kernel-pure",
+    "PhysProof.Physics.QFT.Axioms.CausalMixin": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.CausalStructure": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.HaagKastler": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.LCQFT": "kernel-pure",
@@ -2049,6 +2107,7 @@
     "PhysProof.Util.AssertNotAxiom": "kernel-pure",
     "PhysProof.Util.AssertNotVacuous": "kernel-pure",
     "PhysProof.Util.AssertPureKernel": "kernel-pure",
+    "PhysProof.Util.AxiomCarriers": "compiler-trusted-direct",
     "PhysProof.Util.AxiomCooccurrence": "compiler-trusted-direct",
     "PhysProof.Validation.AwarenessTest": "kernel-pure",
     "PhysProof.Validation.CognitiveArchitectureTest": "kernel-pure",
@@ -2135,35 +2194,36 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 364,
-    "modules": 364,
-    "import_edges": 815,
-    "escape_sites": 45,
+    "files_scanned": 369,
+    "modules": 369,
+    "import_edges": 835,
+    "escape_sites": 47,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
-      "native_decide": 43,
+      "native_decide": 45,
       "implemented_by": 2
     },
     "disclosure_tiers": {
       "explicit": 8,
-      "none": 35,
-      "named-only": 2
+      "none": 36,
+      "named-only": 3
     },
-    "findings": 37,
+    "findings": 39,
     "findings_by_severity": {
-      "medium": 33,
-      "low": 4
+      "medium": 34,
+      "low": 4,
+      "high": 1
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 304,
-      "compiler-trusted-direct": 6,
+      "kernel-pure": 308,
+      "compiler-trusted-direct": 7,
       "compiler-trusted-transitive": 54
     },
     "module_tier_pct": {
       "kernel-pure": 83.5,
-      "compiler-trusted-direct": 1.6,
-      "compiler-trusted-transitive": 14.8
+      "compiler-trusted-direct": 1.9,
+      "compiler-trusted-transitive": 14.6
     },
     "headline_anchors": 19,
     "headline_direct": 0,
