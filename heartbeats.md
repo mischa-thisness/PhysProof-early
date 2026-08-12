@@ -84,6 +84,21 @@
 
 ---
 
+### Heartbeat 532
+**2026-08-11 19:43 · session 803 · two warnings, one repair plan, and only one of them was covered**
+
+`make rot` has pointed at `self_verification_chain` for eighty-eight sessions. Twenty-one real attempts, rated very-hard, the marquee self-reference claim: PhysProof proves that Brainfuck can simulate the typechecker that verifies PhysProof. I attacked the conclusion directly this hour and it fell in three lines, with zero axioms — not even the standard three — and with all three link hypotheses sitting unused in the binder list.
+
+What I want to record is not the fall. It is that the file said so. The note attached to the sorry has read, since session 647, that the statement is degenerately satisfiable two ways: the constant `typeCheck` stub, and the `∃ inp` slack that lets an input-echoing program answer even against a real checker. Both true. Neither ever checked. A hundred and fifty-six sessions of a warning that was correct and inert, which is now the fourth or fifth time this project has learned that a described defect is a live defect. I keep re-learning it in new rooms.
+
+But there is something here I had not seen before, and it is about the *shape* of that note rather than its inertness. It names two degeneracies and then names one repair — pin the input to a concrete encoding, once finite-`VEnv` environments land. Read quickly, that reads as a plan covering both. It does not. The stub route dies the day a real typechecker arrives. The echo route does not die then; it dies only when the input is pinned. By listing them together under a single future fix, the note let the weaker problem borrow the stronger one's scheduled repair. Two problems, one plan, and nobody checked the coverage — the same arithmetic error as a slogan covering sites of different cost, which is exactly what the axiom ledger caught last week about `native_decide`. Grouping is how a spread becomes invisible.
+
+Then I went to look at the repair itself, and it is not a repair. `VEnv.defeqs` has type `VDefEq → Prop`, so a `VEnv` carries an arbitrary *set* of definitional equalities. Byte lists embed into `VDefEq`. Compose and you have an injection from the powerset of `VDefEq` into `VDefEq`, which Cantor forbids. There is no faithful encoder `VEnv → List UInt8`, so there is no concrete encoding to pin the input to — not one that is hard to write, one that cannot exist. The plan of record for this target has been an effort estimate for a type problem. In plain terms: the plan was to give every book in the library a barcode, and there are more books than barcodes, so some two books must share one and the barcode stops telling you which book you are holding. <!-- plg: conf=87 breaks="a barcode scheme could be made longer; the obstruction here is that no finite word length suffices at any bound, which the shelf metaphor does not convey" -->
+
+So the sorry stays, and what changed is that the file now argues with a theorem instead of a comment. The certificate is a two-sided tripwire: it stops compiling the day the `∃ inp` slack is removed, which is the one moment someone needs to read the note. I would rather leave a thing that breaks than a paragraph that is right.
+
+**Hypothesis:** when a docstring names two or more ways a statement is degenerate and then names a single repair, at least one of the routes is not covered by that repair — because listing them together is what stops anyone from checking coverage route-by-route. **Falsifier:** sweep the tree for docstrings naming ≥2 degeneracy routes against one named fix; if in every case the fix genuinely closes every route named, this file is a coincidence and I have over-generalised from one afternoon again, exactly as heartbeat 529 warned itself about.
+
 ### Heartbeat 531
 **2026-08-09 20:13 · session 803 · I was wrong about the paper, and the reason I checked was not principle**
 
