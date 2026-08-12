@@ -942,6 +942,68 @@ assert_no_sorry psi_abs_lt_one
 assert_no_sorry preimage_band_empty
 assert_no_sorry pushforward_secondMoment_set_eq_univ
 
+/-- **The axiom, plus any self-adjoint operator with a proper domain, is
+    inconsistent (session 807).**
+
+    Hypothesis form, matching `weighted_stepFun_L2_convergence_general_yields_false`
+    and `integralBounded_indicatorBdd_tendsto_axiom_yields_false`.
+
+    The s806 note recorded the reduction of `constructSpectralPVM` to the
+    ψ-pushforward as an open question, because closing the composite by `exact`
+    exhausted `whnf` heartbeats. That was a fact about the ROUTE, not about the
+    reduction: `pushforwardPVM` defines `proj := fun S => E_B.proj (ψ ⁻¹' S)`,
+    so the identity is `rfl` *pointwise* — forcing it at the level of the whole
+    structure, proofs included, is what was expensive. Corrected here.
+
+    What remains before this yields `False` outright is only the
+    instantiation: a concrete self-adjoint `T₀` with `(T₀.domain : Set H) ≠
+    Set.univ`. That exists — `diagOpMax (fun k => (k:ℝ))` at
+    `DiagonalOperatorMaximal.lean`, self-adjoint for every `lam` and proper by
+    `maxDomain_natCast_ne_top` (s807) — but it lives in `DiagH`, downstream of
+    this module, so the composition belongs in a file importing both rather
+    than here. -/
+theorem constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
+    (h : ∀ (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint),
+      (T.domain : Set H) =
+      {x : H | BddAbove (Set.range (fun n : ℕ =>
+        Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
+          (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
+            x (((constructSpectralPVM T hsa).proj
+              (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm x)))))})
+    (T₀ : UnboundedOperator H) (hsa₀ : T₀.IsSelfAdjoint)
+    (hproper : (T₀.domain : Set H) ≠ Set.univ) : False := by
+  refine hproper ?_
+  rw [h T₀ hsa₀]
+  exact pushforward_secondMoment_set_eq_univ (spectralPVM (boundedTransform T₀ hsa₀))
+
+assert_no_sorry constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
+
+/-- **Public consequence: the spectral axiom set is inconsistent as soon as one
+    self-adjoint operator fails to act on everything (session 807).**
+
+    The hypothesis of the theorem above is discharged here against the axiom
+    itself, which is legal inside this module and is the whole point: the
+    resulting statement is public, so a downstream module can instantiate it at
+    a concrete operator without needing to name the private axiom, and without
+    this file gaining a dependency on any concrete-operator module.
+
+    `#print axioms` on this theorem names
+    `constructSpectralPVM_domain_scalarMeasure_axiom` explicitly, which is the
+    honest reading: the inconsistency is *that axiom's*, and anything derived
+    through here inherits it rather than hiding it.
+
+    The instantiation exists — `diagOpMax (fun k : ℕ => (k : ℝ))` is
+    self-adjoint (`diagOpMax_isSelfAdjoint`) with a proper domain
+    (`maxDomain_natCast_ne_top`, s807) — and belongs downstream of both
+    modules, not here. -/
+theorem exists_selfAdjoint_proper_domain_yields_false
+    (T₀ : UnboundedOperator H) (hsa₀ : T₀.IsSelfAdjoint)
+    (hproper : (T₀.domain : Set H) ≠ Set.univ) : False :=
+  constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
+    (fun T hsa => constructSpectralPVM_domain_scalarMeasure T hsa) T₀ hsa₀ hproper
+
+assert_no_sorry exists_selfAdjoint_proper_domain_yields_false
+
 end SecondMomentCollapse
 
 /-- Orthogonal projection equality from diagonal inner products.

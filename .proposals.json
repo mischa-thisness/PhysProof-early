@@ -1080,6 +1080,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-12-003",
+      "created_at": "2026-08-12T03:22:08Z",
+      "expires_at": "2026-09-11T03:22:08Z",
+      "session": 807,
+      "level": 2,
+      "title": "Route the constructSpectralPVM refutation to a live False \u2014 import, or de-privatise",
+      "rationale": "Both ingredients are now proved and in-tree. constructSpectralPVM_domain_scalarMeasure_axiom_yields_false (SpectralTheorem.lean, s807) shows the axiom plus ANY self-adjoint operator with proper domain gives False; maxDomain_natCast_ne_top and diagOpMax_isSelfAdjoint (DiagonalOperatorMaximal.lean) supply exactly such an operator. Composing them would be a fourth kernel-checked False and would establish that the axiom SET is inconsistent, not merely unproved.\n\nThe composition is blocked only by visibility, and the two ways out are architecture decisions rather than proof work:\n\n(a) ADD import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal to SpectralTheorem.lean and instantiate there, where the private axiom is visible. Verified no import cycle exists (DiagonalOperatorMaximal depends only on DiagonalOperator, Closure and Mathlib). Cost: a core spectral module gains a dependency on a concrete-example module, which is backwards \u2014 general should not depend on specific.\n\n(b) DE-PRIVATISE constructSpectralPVM_domain_scalarMeasure_axiom (or its wrapper) so a small downstream module can compose them. Cost: it changes the axiom's visibility and therefore its measured carrier surface, and the s803 carrier work has just finished making those numbers trustworthy.\n\nI prefer (b) with a new module PhysProof/Analysis/UnboundedOperator/SpectralDomainRefutation.lean, because it keeps the dependency arrow pointing the right way and puts the refutation somewhere a reader looks for refutations. But it touches a visibility boundary on the spectral road during an open migration (prop-2026-08-08-005), so it is proposed rather than taken.\n\nEither way the mathematics is done and checked; what is being decided is where it lives.",
+      "status": "withdrawn",
+      "resolved_at": "2026-08-12T03:28:33Z",
+      "resolution_note": "Obsoleted the same session by a third route neither option considered: discharge the private axiom INSIDE SpectralTheorem.lean and export the public exists_selfAdjoint_proper_domain_yields_false. No import added to the spectral core, nothing de-privatised, and the axiom's closure stays visible in the public theorem's #print axioms. The live instantiation is demonstrated in META/spectral-inconsistency-s807.md rather than landed, per the s801 precedent that refutations ship in hypothesis form."
     }
   ]
 }
