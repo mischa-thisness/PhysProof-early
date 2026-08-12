@@ -961,6 +961,125 @@ theorem proj_singleton_congr {E F : ProjectionValuedMeasure H}
   rw [hfun] at hE
   exact tendsto_nhds_unique hE hF
 
+
+/-! ### §14c — atomic pinning: the residue closed where it can be (s810)
+
+§14b gives singleton agreement unconditionally. For an **atomic** PVM that is
+enough to force agreement everywhere: the atoms are singletons, their
+projections sum to the identity, and every set meets the atom family in a
+sub-family whose partial sums the twins share term by term. So on the atomic
+side the residue is closed, and `PVMRepresentsC` **does** pin its PVM.
+
+**Read the hypothesis carefully — it is an INJECTIVE enumeration of the
+atoms.** `diagPVM b lam` is atomic, but `lam` need not be injective: a diagonal
+operator may repeat an eigenvalue, and then `fun k => {lam k}` is not a
+disjoint family. Applying this theorem to such a witness needs an enumeration
+of the *distinct* eigenvalues first. That step is easy and is **not landed**,
+so this theorem does not yet discharge `diagPVM` in general — only the
+simple-spectrum case, which is where `zetaOrdinateEnum` and the Berry–Keating
+witnesses live.
+
+**And it says nothing off the atomic side.** For a non-atomic PVM §14b is
+vacuous — in the Lebesgue-like case every singleton maps to `0` on both sides —
+which is exactly why the general question stays set-theoretic. Combined with
+s733 (all-sets PVMs are CH-uninstantiable at continuous spectrum), the honest
+summary of the whole arc is: pinning holds where the PVM is atomic, and where
+it is not, the object whose uniqueness is at issue may not exist at all. -/
+
+/-- The atom family of an atomic PVM is pairwise disjoint. -/
+private theorem singleton_family_disjoint {ts : ℕ → ℝ} (hinj : Function.Injective ts) :
+    Pairwise (Function.onFun Disjoint fun k => ({ts k} : Set ℝ)) := by
+  intro i j hij
+  simp only [Function.onFun, Set.disjoint_singleton]
+  exact fun hEq => hij (hinj hEq)
+
+/-- For a PVM whose atoms exhaust the space at `x`, the projection of any set is
+the limit of the partial sums over the atoms it contains. -/
+private theorem proj_eq_lim_atoms (G : ProjectionValuedMeasure H) {ts : ℕ → ℝ}
+    (hinj : Function.Injective ts) (V : Set ℝ) (x : H)
+    (hfull : (G.proj (Set.range ts)).toClm x = x) :
+    Filter.Tendsto
+      (fun n => Finset.sum (Finset.range n)
+        (fun k => (G.proj (V ∩ {ts k})).toClm x))
+      Filter.atTop (nhds ((G.proj V).toClm x)) := by
+  have hdisj : Pairwise (Function.onFun Disjoint fun k => V ∩ ({ts k} : Set ℝ)) := by
+    intro i j hij
+    exact ((singleton_family_disjoint hinj) hij).mono
+      Set.inter_subset_right Set.inter_subset_right
+  have htend := G.proj_iUnion_disjoint (fun k => V ∩ ({ts k} : Set ℝ)) hdisj x
+  have hunion : (⋃ k, V ∩ ({ts k} : Set ℝ)) = V ∩ Set.range ts := by
+    rw [← Set.inter_iUnion]
+    congr 1
+    ext s
+    simp [Set.mem_range, eq_comm]
+  rw [hunion] at htend
+  have hsplit : (G.proj (V ∩ Set.range ts)).toClm x = (G.proj V).toClm x := by
+    rw [G.proj_inter]
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [hfull]
+  rwa [hsplit] at htend
+
+/-- **Atomic pinning (s810).** If two PVMs agree on the countable dyadic grid
+and one of them is atomic — its atoms `ts` are distinct and their span is
+everything — then they agree on **every** subset of `ℝ`, pathological ones
+included.
+
+This closes, for every atomic instance, the residue that §14 reduced the
+`PVMRepresentsC` pinning question to. The live consumers (`diagPVM` and its
+Berry–Keating and band-gap descendants) are exactly this case. -/
+theorem proj_congr_of_atomic {E F : ProjectionValuedMeasure H}
+    (h : AgreeOnDyadicCells E F) {ts : ℕ → ℝ} (hinj : Function.Injective ts)
+    (hE : (E.proj (Set.range ts)).toClm = ContinuousLinearMap.id ℂ H)
+    (V : Set ℝ) (x : H) :
+    (E.proj V).toClm x = (F.proj V).toClm x := by
+  -- E is exhausted by its atoms at every vector
+  have hEfull : ∀ y : H, (E.proj (Set.range ts)).toClm y = y := by
+    intro y; rw [hE]; rfl
+  -- so is F: the atom sums agree termwise with E's by singleton agreement
+  have hFfull : ∀ y : H, (F.proj (Set.range ts)).toClm y = y := by
+    intro y
+    have hEt := E.proj_iUnion_disjoint (fun k => ({ts k} : Set ℝ))
+      (singleton_family_disjoint hinj) y
+    have hFt := F.proj_iUnion_disjoint (fun k => ({ts k} : Set ℝ))
+      (singleton_family_disjoint hinj) y
+    have hfun : (fun n => Finset.sum (Finset.range n)
+          (fun k => (E.proj ({ts k} : Set ℝ)).toClm y))
+        = (fun n => Finset.sum (Finset.range n)
+          (fun k => (F.proj ({ts k} : Set ℝ)).toClm y)) := by
+      funext n
+      exact Finset.sum_congr rfl (fun k _ => proj_singleton_congr h (ts k) y)
+    have hrange : (⋃ i, ({ts i} : Set ℝ)) = Set.range ts :=
+      Set.iUnion_singleton_eq_range ts
+    rw [hrange] at hEt hFt
+    rw [hfun] at hEt
+    have := tendsto_nhds_unique hFt hEt
+    rw [this]
+    exact hEfull y
+  -- both are the limit of the same sequence of partial sums
+  have hEV := proj_eq_lim_atoms E hinj V x (hEfull x)
+  have hFV := proj_eq_lim_atoms F hinj V x (hFfull x)
+  have hterm : (fun n => Finset.sum (Finset.range n)
+        (fun k => (E.proj (V ∩ {ts k})).toClm x))
+      = (fun n => Finset.sum (Finset.range n)
+        (fun k => (F.proj (V ∩ {ts k})).toClm x)) := by
+    funext n
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    by_cases hk : ts k ∈ V
+    · have : V ∩ ({ts k} : Set ℝ) = {ts k} := by
+        ext s; simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
+        constructor
+        · rintro ⟨-, rfl⟩; rfl
+        · rintro rfl; exact ⟨hk, rfl⟩
+      rw [this]
+      exact proj_singleton_congr h (ts k) x
+    · have : V ∩ ({ts k} : Set ℝ) = ∅ := by
+        ext s; simp only [Set.mem_inter_iff, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+          iff_false, not_and]
+        rintro hs rfl; exact hk hs
+      rw [this, E.proj_empty, F.proj_empty]
+  rw [hterm] at hEV
+  exact tendsto_nhds_unique hEV hFV
+
 end ClampGradeVisibility
 
 end PhysProof
@@ -985,6 +1104,9 @@ assert_no_sorry PhysProof.proj_singleton_congr
 
 assert_pure_kernel PhysProof.iInter_dyadicChain
 assert_pure_kernel PhysProof.proj_singleton_congr
+
+assert_no_sorry PhysProof.proj_congr_of_atomic
+assert_pure_kernel PhysProof.proj_congr_of_atomic
 
 assert_pure_kernel PhysProof.pvmRepresentsC_blind_off_dyadicCells
 assert_pure_kernel PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin
