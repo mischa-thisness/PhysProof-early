@@ -1446,7 +1446,14 @@ theorem lattice_to_wightman {G : Type*}
        (see `Reconstruction.lean`), which encodes the full OS →
        Wightman reconstruction with mass-gap transfer and nontriviality.
 
-    The proof does genuine composition:
+    **Proof-kind: `axiom_discharged`** (corrected s797 in the body comment;
+    corrected *here* s814 — the docstring had said "genuine composition"
+    above a comment saying otherwise, and a reader meets the docstring
+    first). The steps below construct the axiom's INPUTS; the terminal
+    `exact` repackages its output verbatim. Input-construction, however
+    real, is not the warrant for the conclusion.
+
+    The composition it performs:
 
     * instantiates `ymOSTheory` as the required OS theory;
     * instantiates `ym_os_has_mass_gap` with gap Δ = 1;

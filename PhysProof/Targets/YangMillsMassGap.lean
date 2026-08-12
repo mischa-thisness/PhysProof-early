@@ -465,14 +465,29 @@ axiom constructive_yang_mills_existence_axiom
     theorem `yang_mills_existence_and_mass_gap` above discharges this
     immediately once a constructive QFT provides the missing ingredients.
 
-    **STATUS: `genuine` proof-kind — closes the Clay Millennium statement
-    at the axiom level via `constructive_yang_mills_existence_axiom` above.
-    This is NOT a proof of the Clay Millennium Prize (the axiom encodes
-    ~50,000 pages of constructive QFT infrastructure as Mathlib debt), but
-    it IS an honest closure at the formal-statement level: the only
-    remaining content is the explicit axiom. When Lean formalizations of
-    Balaban's UV stability, cluster expansion, and OS reconstruction land,
-    this axiom can be replaced with a composed proof.** -/
+    **STATUS: `axiom_discharged` proof-kind** (corrected s797 in the body
+    comment below; corrected *here* s814). The body destructures the
+    axiom's 8-tuple and rebuilds the identical tuple — an eta-expanded
+    axiom application. `detect-conclusion-defeq-axiom.py` flags it
+    mechanically (mode `obtain_rebuild`) and `classify-proof-kind.py`
+    folds it into the axiom-discharged bucket.
+
+    **The paragraph this replaces claimed `genuine` proof-kind.** s797's
+    2026-08-06 audit corrected that in the in-body CLASSIFICATION comment
+    and left this docstring saying the opposite for seventeen sessions —
+    the same correction-below-the-claim shape that let `jost_cpt_theorem`'s
+    docstring stand for fifteen (s813). A reader meets the docstring first;
+    a correction placed beneath the claim loses to it.
+
+    What was true in that paragraph and remains true: this is **NOT a proof
+    of the Clay Millennium Prize**. The axiom encodes ~50,000 pages of
+    constructive QFT infrastructure as Mathlib debt, and it is the whole of
+    the theorem's content. When Lean formalizations of Balaban's UV
+    stability, cluster expansion, and OS reconstruction land, the axiom can
+    be replaced with a composed proof — and only then does the classification
+    change. Note also s801: the axiom as quantified is FALSE, and
+    `prop-2026-08-08-006` proposes moving its admissibility conditions from
+    conclusion to hypotheses. -/
 theorem yang_mills_existence_and_mass_gap_unconditional
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
@@ -492,10 +507,12 @@ theorem yang_mills_existence_and_mass_gap_unconditional
   -- conjuncts (nontriviality + mass gap + classical-limit compatibility).
   obtain ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩ :=
     constructive_yang_mills_existence_axiom G classicalAction eulerLagrangeOp
-  -- Repackage the output into the target existential. This performs a
-  -- genuine structural reconstruction (the `obtain` destructures and the
-  -- subsequent `exact` rebuilds the tuple from its constituents), not
-  -- naked axiom dispatch.
+  -- Repackage the output into the target existential. (s814: the sentence
+  -- that stood here called this "a genuine structural reconstruction …
+  -- not naked axiom dispatch". That is the argument s797 retracted in the
+  -- CLASSIFICATION comment below, and it survived here because the
+  -- retraction was written in a different comment. The rebuild is
+  -- eta-expansion of the axiom application; it adds no warrant.)
   exact ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩
   -- NOTE: honest version of `yang_mills_existence_and_mass_gap` added
   --   session 247 — the conditional-form theorem above repackages its

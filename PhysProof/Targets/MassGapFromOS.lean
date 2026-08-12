@@ -595,7 +595,15 @@ theorem os_reconstruction_with_mass_gap {G : Type*}
     `0 < Δ` needed by the axiom is extracted from the input
     `os.hasMassGap Δ` (whose definition begins with `0 < Δ ∧ …`).
 
-    The proof does genuine logical work beyond "first token is axiom":
+    **Proof-kind: `axiom_discharged`** (corrected s797 in the body comment;
+    corrected *here* s814). The paragraph this replaces read "The proof
+    does genuine logical work beyond \"first token is axiom\"" — which is
+    both defects at once: a genuineness claim, warranted by what a
+    detector's rule does not match. Escaping a syntactic scanner is not a
+    classification (Core Principle 5), and `detect-conclusion-defeq-axiom.py`
+    flags this mechanically (mode `obtain_rebuild`).
+
+    The work it does, all of it on the axiom's INPUT side:
 
     * it derives `0 < Δ` by projecting the first conjunct of `hgap`;
     * it constructs the required `Nonempty (yangMillsFieldContent G)`
