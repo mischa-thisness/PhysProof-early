@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T06:43:58.329250+00:00",
+  "generated": "2026-08-12T06:53:12.408285+00:00",
   "counts": {
     "genuine": 580,
     "specified": 21,
@@ -63,7 +63,12 @@
     "specified": 0,
     "axiom_discharged": 0,
     "vacuous": 0,
-    "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts"
+    "detail": {
+      "specified": [],
+      "axiom_discharged": [],
+      "vacuous": []
+    },
+    "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db \u2014 they still exist in Lean source and count toward total theorem counts; `detail` names them"
   },
   "methodology": {
     "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",

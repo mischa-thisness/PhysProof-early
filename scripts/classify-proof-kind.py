@@ -386,7 +386,17 @@ def main():
             "specified": len(silent_specified),
             "axiom_discharged": len(silent_axiom_disc),
             "vacuous": len(silent_vacuous),
-            "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db — they still exist in Lean source and count toward total theorem counts",
+            # s814: the metric NAMES ITS INSTANCES. Reporting only counts cost
+            # s813 an hour of archaeology to answer "which declaration?" for a
+            # number that had read `silent: 1 ⚠` in every briefing for fifteen
+            # sessions — a metric nobody can act on is a metric people learn to
+            # skip. Sorted for stable diffs.
+            "detail": {
+                "specified": sorted(silent_specified),
+                "axiom_discharged": sorted(silent_axiom_disc),
+                "vacuous": sorted(silent_vacuous),
+            },
+            "note": "these theorems are detected as specified/axiom_discharged/vacuous but are NOT in .sorry-db — they still exist in Lean source and count toward total theorem counts; `detail` names them",
         },
         "methodology": {
             "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
