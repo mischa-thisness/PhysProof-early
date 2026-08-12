@@ -1259,11 +1259,13 @@ s815 found that `PVMRepresents` contaminates its consumers through their TYPE,
 being a definition used as a hypothesis. The obvious follow-up: how many others?
 
 MEASURED. 251 `Prop`-valued defs in the tree; 90 are used as a hypothesis
-binder somewhere; **77 of those 90 resolved to a closure** (14 did not — they
-live in namespaces the probe did not reconstruct, listed in the s816 journal
-rather than rounded away). Of the 77:
+binder somewhere; **all 90 measured** (s816 resolved 77 and enumerated the
+14 it could not; s817 closed that residue — the 14 were a namespace-stack
+reconstruction bug plus a parser that only recognised the
+`depends on axioms: [...]` form and silently dropped the
+`does not depend on any axioms` form). Of the 90:
 
-* **75 pure kernel.**
+* **88 clean** — 12 depend on no axioms at all, the rest pure kernel.
 * `PVMRepresents` — `weighted_stepFun_L2_convergence` +
   `integralBounded_indicatorBdd_tendsto_axiom`, **both REFUTED** (s800/s801,
   s803). This is the s815 finding and the subject of `prop-2026-08-12-009`.
@@ -1272,9 +1274,10 @@ rather than rounded away). Of the 77:
   smoothness the tree has not built. This is the intended shape of debt and is
   reported, not indicted.
 
-So the class is **one**, not a systemic pattern — which is the reassuring
-answer and the one worth pinning, because a reassuring number is exactly the
-kind that rots without anyone noticing.
+So the class is **one**, not a systemic pattern — over the complete
+population, not a sample. That is the reassuring answer and the one worth
+pinning, because a reassuring number is exactly the kind that rots without
+anyone noticing.
 
 The pins below are the four heaviest CLEAN hypothesis-predicates by binder
 count. If any acquires an axiom, the build fails here and the "class is one"
