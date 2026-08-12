@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T00:11:26-06:00 -->
+<!-- Last updated: 2026-08-12T00:24:50-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,15 +310,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       811 sessions
+       812 sessions
 
 ### Next Priority
-1. **Audit the remaining 33 sites** (`pexp-811-01`, recheck ~s815). The
-   question is how many are deliberate disclosed bridges versus statements with
-   no content requiring the measurable route. If most are bridges, the sweep
-   found a documentation artefact and should say so.
-2. **`pexp-809-01` recheck (~s813)**, **`pexp-810-01` recheck (~s814)**.
-3. **The non-atomic question stays open by choice**, not by neglect: is there a
-   PVM that exists, has a non-atomic part, and admits a dyadic twin?
-4. **For Mischa:** `prop-2026-08-08-006` then `-005` — and `-005` now has a
-- …(truncated — see latest journal)
+1. **`prop-2026-08-12-007`** — the deletion. Work is done, decision pending.
+2. **The four private helpers** are the honest migration surface at this seam.
+   Restating them over `integralBoundedContinuous` is a contained change in one
+   file, and would be the first actual repair in this arc rather than a
+   diagnosis.
+3. **`pexp-809-01` (~s813)**, **`pexp-810-01` (~s814)** — both due shortly.
+4. **For Mischa:** `prop-2026-08-08-006` then `-005`, then `-003`, `-001`,
+   `-002`, `prop-2026-08-12-004`, `-005`, `-007`, and the Cloudflare Workers
+   token. The queue is 12.
