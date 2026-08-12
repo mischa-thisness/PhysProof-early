@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T16:39:59-06:00 -->
+<!-- Last updated: 2026-08-12T17:04:13-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       829 sessions
+       830 sessions
 
 ### Next Priority
-1. **`scalarMeasure_agree_Ico_of_represents` at clamp grade**
-   (`SpectralTheorem.lean`). WHY: unchanged from s828 — it gates the other five
-   links of `prop-2026-08-12-009`, and today's table says `SpectralTheorem` is
-   the single heaviest contaminated module on the charter's Layer 1. STRATEGY:
-   restate over `PVMRepresentsC`; `resolventFun` is continuous so the resolvent
-   step should live on `integralBoundedContinuous` already. MEDIUM, ~120 lines.
-
-2. **`prop-2026-08-12-015` step 1** — delete `integralBounded_congr_proj` and
+1. **`prop-2026-08-12-015` steps 2–3** — delete the five measurable-grade
+   originals, remove their names from the two-sided carrier gate, repair the
+   two downstream prose lines. Pure bookkeeping now; carrier count 75 → 70.
+   EASY, one commit.
+2. **`scalarMeasure_agree_Ico_of_represents` at clamp grade** — unchanged from
+   s828/s829 and still the gate on `prop-2026-08-12-009`. Today's finding
+   raises the prior that it too is closer to a retype than to a construction:
+   read the proof for a lemma *about* `integralUnbounded` before pricing it.
 - …(truncated — see latest journal)

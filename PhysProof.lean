@@ -532,9 +532,6 @@ assert_axiom_cooccurrence_confined
 -- derivable here.
 assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
-  PhysProof.AntiunitaryInvolution.commutes_integralBounded_of_fixed
-  PhysProof.AntiunitaryInvolution.conjCLM_integralBounded
-  PhysProof.AntiunitaryInvolution.conjCLM_integralBounded_of_fixed
   PhysProof.PVMRepresents
   PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
@@ -546,8 +543,6 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_add
   PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
   PhysProof.ProjectionValuedMeasure.integralBounded_comp
-  PhysProof.ProjectionValuedMeasure.integralBounded_congr_fun
-  PhysProof.ProjectionValuedMeasure.integralBounded_congr_proj
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto

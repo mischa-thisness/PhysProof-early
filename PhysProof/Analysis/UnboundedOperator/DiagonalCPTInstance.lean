@@ -38,7 +38,7 @@ proved, no axiom, no sorry:
   window `[Δ, Δ+ε]` maps to a vector in the same window with the same
   norm — the "lightest state is its own CPT conjugate" statement of
   `cpt_preserves_mass_gap`, discharged in the model. Composing further:
-  by s716's `commutes_integralBounded_of_fixed`, `Θ` also commutes with
+  by s830's `commutes_integralBoundedContinuous_of_fixed`, `Θ` also commutes with
   every real bounded Borel function of `T` continuous on the spectrum.
 
 Honesty scope: this is the WORKED INSTANCE of the general ladder, not

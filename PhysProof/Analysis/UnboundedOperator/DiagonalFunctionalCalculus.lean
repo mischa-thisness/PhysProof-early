@@ -14,7 +14,7 @@ operator with symbol `f ∘ lam`*. This completes the diagonal spectral theorem:
 s717 built `E(S) = 1_S(diag lam)` by construction; this module proves the
 calculus over that measure reproduces `f(diag lam)` for every admissible `f`.
 
-Proof shape (limit-uniqueness transport, the s716 `conjCLM_integralBounded`
+Proof shape (limit-uniqueness transport, the s716/s830 `conjCLM_integralBoundedContinuous`
 template): for fixed `x`, `integralBoundedContinuous_tendsto_stepApprox` gives
 `S_n(E, f) x → (∫ f dE) x`; separately, the step approximation of the diagonal
 PVM acts *coordinatewise* — `(b.repr (S_n x)) i = stepScalar f n (lam i) · x_i`

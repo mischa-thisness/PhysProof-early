@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T16:45:57.065468",
+  "generated": "2026-08-12T17:09:04.294146",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9739,7 +9739,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::stepApprox_congr_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 127,
+      "line": 141,
       "name": "stepApprox_congr_proj",
       "kind": "theorem",
       "signature": "theorem stepApprox_congr_proj {E\u2081 E\u2082 : ProjectionValuedMeasure H} (h : \u2200 S : Set \u211d, E\u2081.proj S = E\u2082.proj S) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E\u2081 f n = stepApprox E\u2082 f n",
@@ -9747,7 +9747,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::stepApprox_congr_fun": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 134,
+      "line": 148,
       "name": "stepApprox_congr_fun",
       "kind": "theorem",
       "signature": "theorem stepApprox_congr_fun (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (h : \u2200 t, f t = g t) (n : \u2115) : stepApprox E f n = stepApprox E g n",
@@ -9755,7 +9755,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::integralBounded_congr_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 142,
+      "line": 156,
       "name": "integralBounded_congr_proj",
       "kind": "theorem",
       "signature": "theorem integralBounded_congr_proj {E\u2081 E\u2082 : ProjectionValuedMeasure H} (h : \u2200 S : Set \u211d, E\u2081.proj S = E\u2082.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) : integralBounded E\u2081 f hb hm = integralBounded E\u2082 f hb hm",
@@ -9763,15 +9763,31 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::integralBounded_congr_fun": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 155,
+      "line": 169,
       "name": "integralBounded_congr_fun",
       "kind": "theorem",
       "signature": "theorem integralBounded_congr_fun (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (h : \u2200 t, f t = g t) (hbf : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hmf : Measurable f) (hbg : \u2203 C : \u211d, \u2200 t : \u211d, \u2016g t\u2016 \u2264 C) (hmg : Measurable g) : integralBounded E f hbf hmf = integralBounded E g hbg hmg",
       "hash": "ef7134c7b4162dce"
     },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::integralBoundedContinuous_congr_proj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "line": 205,
+      "name": "integralBoundedContinuous_congr_proj",
+      "kind": "theorem",
+      "signature": "theorem integralBoundedContinuous_congr_proj {E\u2081 E\u2082 : ProjectionValuedMeasure H} (h : \u2200 S : Set \u211d, E\u2081.proj S = E\u2082.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : integralBoundedContinuous E\u2081 f hb hfc = integralBoundedContinuous E\u2082 f hb hfc",
+      "hash": "a1dc07b533b103d2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::integralBoundedContinuous_congr_fun": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "line": 219,
+      "name": "integralBoundedContinuous_congr_fun",
+      "kind": "theorem",
+      "signature": "theorem integralBoundedContinuous_congr_fun (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (h : \u2200 t, f t = g t) (hbf : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (hbg : \u2203 C : \u211d, \u2200 t : \u211d, \u2016g t\u2016 \u2264 C) (hgc : Continuous g) : integralBoundedContinuous E f hbf hfc = integralBoundedContinuous E g hbg hgc",
+      "hash": "1db7d21e979dd63f"
+    },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::stepApprox_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 181,
+      "line": 245,
       "name": "stepApprox_conj",
       "kind": "theorem",
       "signature": "theorem stepApprox_conj (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : \u0398.toFun ((stepApprox E f n) (\u0398.toFun x)) = (stepApprox (\u0398.conjPVM E) (fun t => starRingEnd \u2102 (f t)) n) x",
@@ -9779,7 +9795,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::conjCLM_integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 195,
+      "line": 259,
       "name": "conjCLM_integralBounded",
       "kind": "theorem",
       "signature": "theorem conjCLM_integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) : \u0398.conjCLM (integralBounded E f hb hm) = integralBounded (\u0398.conjPVM E) (fun t => starRingEnd \u2102 (f t)) (conj_bdd hb) (continuous_star.measurable.comp hm)",
@@ -9787,7 +9803,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::conjCLM_integralBounded_of_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 217,
+      "line": 281,
       "name": "conjCLM_integralBounded_of_fixed",
       "kind": "theorem",
       "signature": "theorem conjCLM_integralBounded_of_fixed (E : ProjectionValuedMeasure H) (hfix : \u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) : \u0398.conjCLM (integralBounded E f hb hm) = integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hb) (continuous_star.measurable.comp hm)",
@@ -9795,11 +9811,35 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::commutes_integralBounded_of_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "line": 233,
+      "line": 297,
       "name": "commutes_integralBounded_of_fixed",
       "kind": "theorem",
       "signature": "theorem commutes_integralBounded_of_fixed (E : ProjectionValuedMeasure H) (hfix : \u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hm : Measurable f) (hreal : \u2200 t, starRingEnd \u2102 (f t) = f t) (x : H) : \u0398.toFun ((integralBounded E f hb hm) x) = (integralBounded E f hb hm) (\u0398.toFun x)",
       "hash": "a81a26e0f62ddfa6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::conjCLM_integralBoundedContinuous": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "line": 337,
+      "name": "conjCLM_integralBoundedContinuous",
+      "kind": "theorem",
+      "signature": "theorem conjCLM_integralBoundedContinuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : \u0398.conjCLM (integralBoundedContinuous E f hb hfc) = integralBoundedContinuous (\u0398.conjPVM E) (fun t => starRingEnd \u2102 (f t)) (conj_bdd hb) (continuous_star.comp hfc)",
+      "hash": "567ec2505682d310"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::conjCLM_integralBoundedContinuous_of_fixed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "line": 357,
+      "name": "conjCLM_integralBoundedContinuous_of_fixed",
+      "kind": "theorem",
+      "signature": "theorem conjCLM_integralBoundedContinuous_of_fixed (E : ProjectionValuedMeasure H) (hfix : \u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : \u0398.conjCLM (integralBoundedContinuous E f hb hfc) = integralBoundedContinuous E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hb) (continuous_star.comp hfc)",
+      "hash": "c7684db65d3f1780"
+    },
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean::commutes_integralBoundedContinuous_of_fixed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+      "line": 376,
+      "name": "commutes_integralBoundedContinuous_of_fixed",
+      "kind": "theorem",
+      "signature": "theorem commutes_integralBoundedContinuous_of_fixed (E : ProjectionValuedMeasure H) (hfix : \u2200 S : Set \u211d, \u0398.conjProj (E.proj S) = E.proj S) (f : \u211d \u2192 \u2102) (hb : \u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (hreal : \u2200 t, starRingEnd \u2102 (f t) = f t) (x : H) : \u0398.toFun ((integralBoundedContinuous E f hb hfc) x) = (integralBoundedContinuous E f hb hfc) (\u0398.toFun x)",
+      "hash": "88ef417d7537878b"
     },
     "PhysProof/Analysis/UnboundedOperator/Basic.lean::UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",

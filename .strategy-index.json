@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T16:39:04.731705",
+  "generated": "2026-08-12T17:03:19.556551",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33048,6 +33048,96 @@
       "session": 829,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work, and it was mine: \"zero consumers\".** I filed `prop-015` saying",
+      "session": 830,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prop-015"
+      ]
+    },
+    {
+      "description": "*cross-file* consumers. The s829 sweep ran",
+      "session": 830,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: probe before pricing, eighth consecutive time.** I priced the three",
+      "session": 830,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: correcting the prose in the module that most needed it.** The header",
+      "session": 830,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Considered and rejected: importing the existing continuous congruences.**",
+      "session": 830,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A grade migration is a retype exactly when the proof never names the",
+      "session": 830,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A scope written into a grep and dropped from the sentence.** Any `-v`,",
+      "session": 830,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "-v"
+      ]
+    },
+    {
+      "description": "**Existence is not reachability.** \"The replacement already exists\" is",
+      "session": 830,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 830,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Bounded Borel function\" is not one class.** The measurable-grade calculus",
+      "session": 830,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*warranted* at only one.",
+      "session": 830,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Consumers are relative to a question.** `grep -v <own-file>` answers",
+      "session": 830,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "grep -v <own-file>"
+      ]
+    },
+    {
+      "description": "**Reachability is a property of the import graph, not the environment.** Two",
+      "session": 830,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 830,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37263,6 +37353,26 @@
       "type": "discovery",
       "context": "private_lemma_illusion_third_sighting",
       "description": "learned, and it is the s821 shape for the third time: two of the five replacements AntiunitaryFunctionalCalculus needs already exist and are simply not reachable. integralBoundedContinuous_congr_pvm is public in SpectralGeneralCaseAudit.lean:720; integralBoundedContinuous_congr_symbol is PRIVATE in "
+    },
+    {
+      "type": "strategy",
+      "context": "session_830",
+      "description": "session 830: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "830",
+      "description": "Iteration 3. Executing prop-2026-08-12-015 step 1 \u2014 the half that is squarely inside the s826 standing authorization: delete integralBounded_congr_proj and integralBounded_congr_fun, two generic congruence carriers with zero consumers whose axiom-free twins now BOTH exist and are BOTH public (one of"
+    },
+    {
+      "type": "pattern",
+      "context": "scope_written_into_a_grep",
+      "description": "pattern: A SCOPE WRITTEN INTO A GREP AND DROPPED FROM THE SENTENCE. The s829 consumer sweep ran 'grep <name> | grep -v <own-file>' \u2014 correct for 'does anything ELSEWHERE use this' \u2014 and the finding was then written as 'zero consumers'. The qualifier lived in the pipeline, not in the claim, so it did"
+    },
+    {
+      "type": "discovery",
+      "context": "AntiunitaryFunctionalCalculus",
+      "description": "learned \u2014 EIGHTH consecutive arc where reading the mechanism re-priced the work downward, and the mechanism is the same one s828 found: the five s716 CPT proofs never touch the measurable calculus. Each is limit-uniqueness over a stepApprox sequence, and stepApprox is grade-independent \u2014 the three c"
     }
   ],
   "effectiveness": [
@@ -42566,10 +42676,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4532,
+    "journal_insights": 4546,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 76,
+    "activity_events": 80,
     "effectiveness_scored": 346
   },
   "by_module": {

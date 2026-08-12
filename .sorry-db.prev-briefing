@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T16:45:56.658121",
+  "generated": "2026-08-12T17:09:03.878515",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -40323,7 +40323,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
-      "body": "# Antiunitary conjugation of the PVM functional calculus\n\nConjugating the bounded functional calculus by an antiunitary involution conjugates the\nintegrand and the PVM: `\u0398 (\u222b f dE) \u0398 = \u222b f\u0304 d(\u0398E\u0398)` (s716), with the corollary that on a\nconjugation-fixed PVM no real bounded Borel function of the energy can tell CPT happened.\nSorry-free; declares no axiom. The theorems inherit the `weighted_stepFun_L2_convergence`\nMathlib-debt axiom only through their subject \u2014 the measurable `integralBounded` \u2014 exactly\nas that definition does; the new content is limit transport.",
+      "body": "# Antiunitary conjugation of the PVM functional calculus\n\nConjugating the bounded functional calculus by an antiunitary involution conjugates the\nintegrand and the PVM: `\u0398 (\u222b f dE) \u0398 = \u222b f\u0304 d(\u0398E\u0398)` (s716), with the corollary that on a\nconjugation-fixed PVM no real bounded Borel function of the energy can tell CPT happened.\nSorry-free; declares no axiom. The five measurable-grade theorems inherit the REFUTED\n`weighted_stepFun_L2_convergence` through their subject \u2014 the measurable `integralBounded` \u2014\nand are therefore warrant-empty; s830 landed five pure-kernel continuous-grade twins beside\nthem (`assert_pure_kernel`-guarded), which is what makes the originals deletable.",
       "id": "antiunitary_functional_calculus",
       "label": "Antiunitary conjugation of the calculus (AntiunitaryFunctionalCalculus)",
       "phase": 1,

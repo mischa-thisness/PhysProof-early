@@ -11,25 +11,34 @@ bounded functional calculus already exists — `ProjectionValuedMeasure.integral
 (`prop-2026-06-15-002`) and without touching `WightmanTheory`. All proved here:
 
 * `ProjectionValuedMeasure.stepApprox_congr_proj` / `_congr_fun` and the
-  corresponding `integralBounded_congr_proj` / `_congr_fun` — the bounded
-  integral depends on the PVM only through its projections and on the
-  integrand only pointwise (limits of Riemann-type sums, so both
-  congruences transport along `tendsto_nhds_unique`);
+  corresponding `integralBoundedContinuous_congr_proj` / `_congr_fun` — the
+  bounded integral depends on the PVM only through its projections and on the
+  integrand only pointwise (limits of Riemann-type sums, so both congruences
+  transport along `tendsto_nhds_unique`);
 * `AntiunitaryInvolution.stepApprox_conj` — conjugating a step
   approximation termwise: `Θ (S_n(E, f) Θx) = S_n(ΘEΘ, f̄) x`
   (antilinearity conjugates the coefficients, `conjProj` absorbs the
   projections);
-* `AntiunitaryInvolution.conjCLM_integralBounded` — the main theorem:
-  **`Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ)`** for bounded measurable `f`, by passing
-  the termwise identity through the limit along the isometry's continuity;
-* `AntiunitaryInvolution.conjCLM_integralBounded_of_fixed` — on a
+* `AntiunitaryInvolution.conjCLM_integralBoundedContinuous` — the main
+  theorem: **`Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ)`** for bounded *continuous* `f`, by
+  passing the termwise identity through the limit along the isometry's
+  continuity;
+* `AntiunitaryInvolution.conjCLM_integralBoundedContinuous_of_fixed` — on a
   conjugation-FIXED PVM (`Θ E(S) Θ = E(S)`, the exact hypothesis shape
   s714's bridge trades with commutation): `Θ (∫ f dE) Θ = ∫ f̄ dE`;
-* `AntiunitaryInvolution.commutes_integralBounded_of_fixed` — the
+* `AntiunitaryInvolution.commutes_integralBoundedContinuous_of_fixed` — the
   Streater-Wightman commutation step at PVM level: on a fixed PVM,
-  **`Θ` commutes with `∫ f dE` for every real-valued bounded measurable
-  `f`** — "no real bounded Borel function of the energy can tell CPT
-  happened."
+  **`Θ` commutes with `∫ f dE` for every real-valued bounded *continuous*
+  `f`** — "no real continuous function of the energy can tell CPT happened."
+
+  **Grade history (s830-s831).** All five were originally stated over the
+  *measurable* `integralBounded` (s716) and therefore carried
+  `weighted_stepFun_L2_convergence`, REFUTED in s800/s801. s830 built the
+  continuous-grade twins, s831 deleted the originals. The scope genuinely
+  narrowed: Streater-Wightman Thm 4-4 consumes the real-*indicator* instance,
+  which is not continuous, so the CPT commutation step is now a **named narrow
+  gap** rather than a warrant-empty claim. That is a smaller statement honestly
+  held, not the same statement re-proved.
 
 Honesty notes.
 * **CORRECTED s830 — the axiom is REFUTED, not debt.** `integralBounded` for
@@ -82,8 +91,8 @@ phase: 1
 difficulty: medium
 blocks:
 blockedBy:
-desc: Proves Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ) for the in-house bounded functional calculus (conjCLM_integralBounded), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step — on a conjugation-fixed PVM, Θ commutes with ∫ f dE for every real-valued bounded measurable f.
-relevance: The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable — every window indicator and bounded transform is Θ-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What separated this from closing cpt_preserves_mass_gap — producing PVM fixity from translation intertwining — landed in s799: the translations_generated wiring plus Borel-grade spectral uniqueness (AntiunitaryBorelConjugation.lean) in place of the E(S) = 1_S(P₀) tie; the closure consumed this ladder's conjProj layer.
+desc: Proves Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ) for the in-house bounded functional calculus at the CONTINUOUS grade (conjCLM_integralBoundedContinuous, s830), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step — on a conjugation-fixed PVM, Θ commutes with ∫ f dE for every real-valued bounded continuous f. The measurable-grade originals (s716) carried the REFUTED weighted_stepFun_L2_convergence and were deleted in s831; the indicator instance Thm 4-4 consumes is not continuous and is a named open gap.
+relevance: The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable — every bounded continuous transform is Θ-symmetric as soon as the raw spectral projections are (commutes_integralBoundedContinuous_of_fixed, s830); the window-indicator case is a named open gap since the s831 deletion of the refuted-axiom-carrying measurable-grade originals. What separated this from closing cpt_preserves_mass_gap — producing PVM fixity from translation intertwining — landed in s799: the translations_generated wiring plus Borel-grade spectral uniqueness (AntiunitaryBorelConjugation.lean) in place of the E(S) = 1_S(P₀) tie; the closure consumed this ladder's conjProj layer.
 ref: PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean, META/stone-bridge-plan-2026-06-14.md
 integrity: 100
 findings: 0
@@ -151,33 +160,11 @@ theorem stepApprox_congr_fun (E : ProjectionValuedMeasure H) {f g : ℝ → ℂ}
   unfold stepApprox
   exact Finset.sum_congr rfl fun k _ => by simp only [h]
 
-/-- **The bounded integral depends on the PVM only through its
-    projections.** Both integrals are limits of the same step sums. -/
-theorem integralBounded_congr_proj {E₁ E₂ : ProjectionValuedMeasure H}
-    (h : ∀ S : Set ℝ, E₁.proj S = E₂.proj S) (f : ℝ → ℂ)
-    (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hm : Measurable f) :
-    integralBounded E₁ f hb hm = integralBounded E₂ f hb hm := by
-  ext x
-  have h₁ := integralBounded_tendsto_stepApprox_meas E₁ f hb hm x
-  have h₂ := integralBounded_tendsto_stepApprox_meas E₂ f hb hm x
-  have hstep : (fun n => (stepApprox E₁ f n) x) = fun n => (stepApprox E₂ f n) x := by
-    funext n; rw [stepApprox_congr_proj h]
-  rw [hstep] at h₁
-  exact tendsto_nhds_unique h₁ h₂
-
-/-- **The bounded integral depends on the integrand only pointwise.** -/
-theorem integralBounded_congr_fun (E : ProjectionValuedMeasure H) {f g : ℝ → ℂ}
-    (h : ∀ t, f t = g t)
-    (hbf : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hmf : Measurable f)
-    (hbg : ∃ C : ℝ, ∀ t : ℝ, ‖g t‖ ≤ C) (hmg : Measurable g) :
-    integralBounded E f hbf hmf = integralBounded E g hbg hmg := by
-  ext x
-  have h₁ := integralBounded_tendsto_stepApprox_meas E f hbf hmf x
-  have h₂ := integralBounded_tendsto_stepApprox_meas E g hbg hmg x
-  have hstep : (fun n => (stepApprox E f n) x) = fun n => (stepApprox E g n) x := by
-    funext n; rw [stepApprox_congr_fun E h]
-  rw [hstep] at h₁
-  exact tendsto_nhds_unique h₁ h₂
+/-! **`integralBounded_congr_proj` and `integralBounded_congr_fun` — DELETED
+session 831** (`prop-2026-08-12-015`). Both stated a congruence for the
+**measurable**-grade `integralBounded` and so carried the REFUTED
+`weighted_stepFun_L2_convergence`. Their axiom-free twins are immediately
+below, landed s830 and `assert_pure_kernel`-guarded at the foot of this file. -/
 
 /-! ### The axiom-free twins (session 830)
 
@@ -252,63 +239,22 @@ theorem stepApprox_conj (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (n : �
   rw [Θ.map_smulc]
   rfl
 
-/-- **Antiunitary conjugation of the bounded functional calculus:**
-    `Θ (∫ f dE) Θ = ∫ f̄ d(ΘEΘ)`. The termwise identity
-    `stepApprox_conj` passes through the limit along the isometry's
-    continuity; limits are unique. -/
-theorem conjCLM_integralBounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hm : Measurable f) :
-    Θ.conjCLM (integralBounded E f hb hm) =
-    integralBounded (Θ.conjPVM E) (fun t => starRingEnd ℂ (f t))
-      (conj_bdd hb) (continuous_star.measurable.comp hm) := by
-  ext x
-  have h₁ := integralBounded_tendsto_stepApprox_meas E f hb hm (Θ.toFun x)
-  have h₂ := integralBounded_tendsto_stepApprox_meas (Θ.conjPVM E)
-    (fun t => starRingEnd ℂ (f t)) (conj_bdd hb)
-    (continuous_star.measurable.comp hm) x
-  have h₁' := (Θ.continuous.tendsto _).comp h₁
-  simp only [Function.comp_def] at h₁'
-  have hEq : (fun n => Θ.toFun ((stepApprox E f n) (Θ.toFun x))) =
-      fun n => (stepApprox (Θ.conjPVM E) (fun t => starRingEnd ℂ (f t)) n) x :=
-    funext fun n => Θ.stepApprox_conj E f n x
-  rw [hEq] at h₁'
-  exact tendsto_nhds_unique h₁' h₂
+/-! **`conjCLM_integralBounded`, `conjCLM_integralBounded_of_fixed` and
+`commutes_integralBounded_of_fixed` — DELETED session 831**
+(`prop-2026-08-12-015`, under Mischa's s826 standing authorization).
 
-/-- On a **conjugation-fixed** PVM — `Θ E(S) Θ = E(S)` for every Borel
-    `S`, the fixity side of s714's bridge `conjPVM_fixed_iff_commutes`
-    — conjugating the calculus only conjugates the integrand:
-    `Θ (∫ f dE) Θ = ∫ f̄ dE`. -/
-theorem conjCLM_integralBounded_of_fixed (E : ProjectionValuedMeasure H)
-    (hfix : ∀ S : Set ℝ, Θ.conjProj (E.proj S) = E.proj S)
-    (f : ℝ → ℂ) (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hm : Measurable f) :
-    Θ.conjCLM (integralBounded E f hb hm) =
-    integralBounded E (fun t => starRingEnd ℂ (f t))
-      (conj_bdd hb) (continuous_star.measurable.comp hm) := by
-  rw [Θ.conjCLM_integralBounded E f hb hm]
-  exact integralBounded_congr_proj (fun S => hfix S) _ _ _
+All three routed through the **measurable**-grade `integralBounded` and so
+carried the REFUTED `weighted_stepFun_L2_convergence`: sessions 800-801 derive
+`False` from it, so the CPT commutation step they stated established nothing,
+however clean the proofs looked. This module was the most contaminated in the
+tree — 5 of 8 declarations, measured s829.
 
-/-- **The Streater-Wightman commutation step, at PVM level.** On a
-    conjugation-fixed PVM, `Θ` commutes with `∫ f dE` for every
-    REAL-valued bounded measurable `f` (real-valuedness stated as
-    `f̄ = f` pointwise): no real bounded Borel function of the energy
-    can tell that the antiunitary symmetry acted. The real-indicator
-    instance is exactly the spectral-window commutation the CPT
-    mass-gap wall consumes (Streater & Wightman Thm 4-4). -/
-theorem commutes_integralBounded_of_fixed (E : ProjectionValuedMeasure H)
-    (hfix : ∀ S : Set ℝ, Θ.conjProj (E.proj S) = E.proj S)
-    (f : ℝ → ℂ) (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hm : Measurable f)
-    (hreal : ∀ t, starRingEnd ℂ (f t) = f t) (x : H) :
-    Θ.toFun ((integralBounded E f hb hm) x) =
-    (integralBounded E f hb hm) (Θ.toFun x) := by
-  have h := Θ.conjCLM_integralBounded_of_fixed E hfix f hb hm
-  have hfun : integralBounded E (fun t => starRingEnd ℂ (f t))
-      (conj_bdd hb) (continuous_star.measurable.comp hm) =
-      integralBounded E f hb hm :=
-    integralBounded_congr_fun E hreal _ _ _ _
-  rw [hfun] at h
-  -- h : Θ ∘ (∫ f dE) ∘ Θ = ∫ f dE ; evaluate at Θx and collapse ΘΘ.
-  have hx := congrArg (fun (A : H →L[ℂ] H) => A (Θ.toFun x)) h
-  simpa only [conjCLM_apply, Θ.involution] using hx
+Their continuous-grade twins are immediately below (s830), all
+`assert_pure_kernel`. **Honest scope, restated here so the deletion cannot
+imply more than it delivered:** Streater–Wightman Thm 4-4 consumes the real-
+*indicator* instance, and an indicator is not continuous, so the CPT road's
+commutation step is now a *named narrow gap* rather than a whole module of
+unclear status. It is not closed. -/
 
 /-! ### The axiom-free CPT twins (session 830)
 
@@ -392,10 +338,7 @@ end AntiunitaryInvolution
 
 /-! ### Inline regression checks -/
 
-#check @ProjectionValuedMeasure.integralBounded_congr_proj
 #check @AntiunitaryInvolution.stepApprox_conj
-#check @AntiunitaryInvolution.conjCLM_integralBounded
-#check @AntiunitaryInvolution.commutes_integralBounded_of_fixed
 
 #check @ProjectionValuedMeasure.integralBoundedContinuous_congr_proj
 #check @AntiunitaryInvolution.conjCLM_integralBoundedContinuous
@@ -428,10 +371,10 @@ example : ∀ t : ℝ, starRingEnd ℂ ((fun _ => (1 : ℂ)) t) = (fun _ => (1 :
 -- is that the GENERAL theorem specializes without friction).
 example (Θ : AntiunitaryInvolution H) (E : ProjectionValuedMeasure H)
     (hfix : ∀ S : Set ℝ, Θ.conjProj (E.proj S) = E.proj S) (x : H) :
-    Θ.toFun ((ProjectionValuedMeasure.integralBounded E (fun _ => (1 : ℂ))
-      ⟨1, fun _ => by simp⟩ measurable_const) x) =
-    (ProjectionValuedMeasure.integralBounded E (fun _ => (1 : ℂ))
-      ⟨1, fun _ => by simp⟩ measurable_const) (Θ.toFun x) :=
-  Θ.commutes_integralBounded_of_fixed E hfix _ _ _ (fun _ => by simp) x
+    Θ.toFun ((ProjectionValuedMeasure.integralBoundedContinuous E (fun _ => (1 : ℂ))
+      ⟨1, fun _ => by simp⟩ continuous_const) x) =
+    (ProjectionValuedMeasure.integralBoundedContinuous E (fun _ => (1 : ℂ))
+      ⟨1, fun _ => by simp⟩ continuous_const) (Θ.toFun x) :=
+  Θ.commutes_integralBoundedContinuous_of_fixed E hfix _ _ _ (fun _ => by simp) x
 
 end PhysProof
