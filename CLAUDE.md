@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T08:03:19-06:00 -->
+<!-- Last updated: 2026-08-12T08:26:43-06:00 -->
 
 ## Current Project State
 
@@ -310,14 +310,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       820 sessions
+       821 sessions
 
 ### Next Priority
-1. **The Borel-grade port**, and it is now the highest-value item in this file:
-   restate `gapCell` / the per-level estimate / the Bessel bound over `BorelPVM`
-   and rebuild `spectralLaplaceB` on `integralBoundedB`. Landing it retires the
-   explicit `Eall` all-sets hypothesis and with it the CH-vacuity hazard s797 made
-   visible. **Start by reading `BoundedBorelIntegration`'s `stepApprox` and asking
-   whether the `gapCell` argument transfers or needs restating** — that is the
-   question the size of the job turns on.
+1. **Tie `spectralMeasureH` to the spectrum condition** — i.e. prove `E` is
+   supported in `[0,∞)` for a Wightman theory. It is the gate on retiring the old
+   `spectralLaplace` / `schwingerTwoPoint` chain (kernel agreement is not operator
+   agreement without it), it is named in the `laplaceKernel` docstring as already
+   missing, and it is small. This is the highest-value next brick in the file.
+2. **Sweep for other `private` cross-file walls.** This session's mispricing came
+   from one; the same shape could be inflating other "needs building" estimates.
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T08:02:26.271108",
+  "generated": "2026-08-12T08:25:50.554885",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32443,6 +32443,89 @@
       "session": 820,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**WORKED \u2014 obeying my own instruction not to price the job first.** s820 refused to estimate this port and named the single question the size turns on. Reading `BoundedBorelIntegration.stepApprox` ans",
+      "session": 821,
+      "heading": "What worked",
+      "sorry_refs": [
+        "BoundedBorelIntegration.stepApprox",
+        "(-n\u00b72\u207f + k)/2\u207f",
+        "[val, val + 2\u207b\u207f)",
+        "dyadicVal",
+        "ico_dyadic_disjoint",
+        "ico_interval_eq"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 four probes before any arc, and the two riskiest first.** Probe A (a cell acting on a gapped vector through its gap-restricted part, at Borel grade with the `MeasurableSet` argument threade",
+      "session": 821,
+      "heading": "What worked",
+      "sorry_refs": [
+        "MeasurableSet",
+        "stepApprox"
+      ]
+    },
+    {
+      "description": "**WORKED \u2014 grepping the target grade for the shape I needed, including private declarations.** The Borel Bessel bound already existed, fully proved, as `sum_norm_sq_proj_le_of_disjoint`. It was `priva",
+      "session": 821,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sum_norm_sq_proj_le_of_disjoint",
+        "private"
+      ]
+    },
+    {
+      "description": "**DIDN'T WORK \u2014 assuming unqualified helper names resolve across namespaces.** `ico_interval_eq` and `ico_dyadic_disjoint` live in `ProjectionValuedMeasure`; inside `namespace BorelPVM` they need qual",
+      "session": 821,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ico_interval_eq",
+        "ico_dyadic_disjoint",
+        "ProjectionValuedMeasure",
+        "namespace BorelPVM"
+      ]
+    },
+    {
+      "description": "**DIDN'T WORK, in the sense of being unnecessary \u2014 my mental model of what makes a grade port expensive.** I expected the measurability obligations to be the friction. They are the cheapest part: `Ico",
+      "session": 821,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Ico",
+        "Ici"
+      ]
+    },
+    {
+      "description": "**`private` is a cross-file wall, and from outside it is indistinguishable from",
+      "session": 821,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "private"
+      ]
+    },
+    {
+      "description": "*How to apply:* when estimating whether a result transfers to another grade or",
+      "session": 821,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** \"The same theorem at the Borel grade\" sounds",
+      "session": 821,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*not*. Three things had to be supplied rather than copied: a measurability proof",
+      "session": 821,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** The measurability obligations \u2014 the thing I had named in",
+      "session": 821,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -36528,6 +36611,21 @@
       "type": "discovery",
       "context": "refuted_axiom_on_the_clay_road",
       "description": "MEASURED THE #1 TARGET'S REFERENT ROAD AND IT WAS RESTING ON A REFUTATION. The briefing names the in-house WickRotation module as the named referent for Wightman_massGap_implies_OS_massGap (24 attempts, FATIGUED, ranked #1). #print axioms on what is already built there: spectralLaplace, norm_spectra"
+    },
+    {
+      "type": "strategy",
+      "context": "session_821",
+      "description": "session 821: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "s821",
+      "description": "Iteration 2. My own s820 journal names the next step and forbids pricing it first: read BoundedBorelIntegration's stepApprox and ask whether the gapCell argument transfers, BEFORE estimating the port. The port matters because it retires the explicit all-sets Eall hypothesis on schwingerTwoPoint_deca"
+    },
+    {
+      "type": "pattern",
+      "context": "private_is_a_cross_file_wall",
+      "description": "REUSABLE, and it is the s150 lesson arriving from the other side. The Borel-grade Bessel bound that this port needed already existed, fully proved, in BoundedBorelIntegration.lean -- declared private because at the time only one caller in that file consumed it. PROTOCOLS.md's own Private Lemma Conve"
     }
   ],
   "effectiveness": [
@@ -41831,10 +41929,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4450,
+    "journal_insights": 4460,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 50,
+    "activity_events": 53,
     "effectiveness_scored": 346
   },
   "by_module": {
