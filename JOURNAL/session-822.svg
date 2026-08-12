@@ -1,0 +1,79 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 363, 15, "Session 822 - one correct source, eight stale mirrors")
+  (40, 46, 281, 10, "a refuted axiom still described as debt in 21 places")
+  (742, 24, 116, 9, "21 hits - 8 files - measured")
+  (56, 76, 61, 11, "THE SOURCE")
+  (470, 76, 182, 11, "THE MIRRORS - 21 HITS, 8 FILES")
+  (166, 138, 50, 9, "axiom decl")
+  (152, 154, 84, 9, "REFUTED, current")
+  (300, 150, 50, 9, "no channel")
+  (110, 196, 238, 9, "names the refutation, the carriers, the migration")
+  (470, 96, 168, 9, "BoundedBorelIntegration.lean")
+  (470, 112, 180, 9, "DiagonalFunctionalCalculus.lean")
+  (470, 128, 118, 9, "PVMIntegration.lean")
+  (470, 144, 113, 9, "ClampedIntegral.lean")
+  (470, 160, 183, 9, "AntiunitaryFunctionalCalculus.lean")
+  (470, 176, 128, 9, "RiemannHypothesis.lean")
+  (470, 192, 133, 9, "DiagonalRepresents.lean")
+  (470, 208, 163, 9, "PVMIntegrationAxiomAudit.lean")
+  (824, 96, 6, 9, "3")
+  (824, 112, 6, 9, "4")
+  (824, 128, 6, 9, "3")
+  (824, 144, 6, 9, "2")
+  (824, 160, 6, 9, "2")
+  (824, 176, 6, 9, "2")
+  (824, 192, 6, 9, "1")
+  (824, 208, 6, 9, "1")
+  (40, 222, 405, 11, "A correction that lands at the source does not travel to its copies.")
+  (40, 252, 304, 12, "21 hits - 8 files - 0 in the declaration itself")
+  (360, 252, 138, 10, "prop-2026-08-12-012 filed")
+  (620, 252, 130, 9, "PVMIntegration.lean:1963")
+  (40, 294, 391, 9, "session 822 - measurement, not correction - fixing 21 lines guarantees the 22nd")
+-->
+  <rect width="900" height="300" fill="#12111c"/>
+
+  <!-- ── title band ───────────────────────────────────────────── -->
+  <text x="40" y="30" font-size="15" font-style="italic" fill="#e8e6f2">Session 822 — one correct source, eight stale mirrors</text>
+  <text x="40" y="46" font-size="10" fill="#9a97b4">a refuted axiom still described as debt in 21 places</text>
+  <rect x="732" y="10" width="134" height="18" rx="9" fill="#2a2436" stroke="#8fb4ff" stroke-opacity="0.5"/>
+  <text x="742" y="24" font-size="9" fill="#8fb4ff" letter-spacing="0.5">21 hits · 8 files · measured</text>
+
+  <!-- ── left: the source, and it is correct ──────────────────── -->
+  <text x="56" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">THE SOURCE</text>
+  <circle cx="200" cy="148" r="56" fill="#12331f" fill-opacity="0.55" stroke="#50fa7b" stroke-width="2"/>
+  <text x="166" y="138" font-size="9" fill="#50fa7b">axiom decl</text>
+  <text x="152" y="154" font-size="9" fill="#c8c5da">REFUTED, current</text>
+  <text x="110" y="196" font-size="9" fill="#7a7694">names the refutation, the carriers, the migration</text>
+
+  <!-- the missing propagation channel: spokes drawn as absent -->
+  <line x1="258" y1="140" x2="452" y2="112" stroke="#5a5578" stroke-width="1" stroke-dasharray="2 9" stroke-opacity="0.7"/>
+  <line x1="258" y1="150" x2="452" y2="152" stroke="#5a5578" stroke-width="1" stroke-dasharray="2 9" stroke-opacity="0.7"/>
+  <line x1="258" y1="160" x2="452" y2="196" stroke="#5a5578" stroke-width="1" stroke-dasharray="2 9" stroke-opacity="0.7"/>
+  <text x="300" y="150" font-size="9" fill="#ff7b9c">no channel</text>
+
+  <!-- ── right: the mirrors, each still saying "debt" ─────────── -->
+  <text x="470" y="76" font-size="11" fill="#8fb4ff" letter-spacing="1.1">THE MIRRORS — 21 HITS, 8 FILES</text>
+  <line x1="470" y1="84" x2="866" y2="84" stroke="#3a3752" stroke-width="1"/>
+
+  <text x="470" y="96" font-size="9" fill="#e8c06a">BoundedBorelIntegration.lean</text><text x="824" y="96" font-size="9" fill="#c8c5da">3</text>
+  <text x="470" y="112" font-size="9" fill="#e8c06a">DiagonalFunctionalCalculus.lean</text><text x="824" y="112" font-size="9" fill="#c8c5da">4</text>
+  <text x="470" y="128" font-size="9" fill="#e8c06a">PVMIntegration.lean</text><text x="824" y="128" font-size="9" fill="#c8c5da">3</text>
+  <text x="470" y="144" font-size="9" fill="#e8c06a">ClampedIntegral.lean</text><text x="824" y="144" font-size="9" fill="#c8c5da">2</text>
+  <text x="470" y="160" font-size="9" fill="#e8c06a">AntiunitaryFunctionalCalculus.lean</text><text x="824" y="160" font-size="9" fill="#c8c5da">2</text>
+  <text x="470" y="176" font-size="9" fill="#ff7b9c">RiemannHypothesis.lean</text><text x="824" y="176" font-size="9" fill="#c8c5da">2</text>
+  <text x="470" y="192" font-size="9" fill="#e8c06a">DiagonalRepresents.lean</text><text x="824" y="192" font-size="9" fill="#c8c5da">1</text>
+  <text x="470" y="208" font-size="9" fill="#e8c06a">PVMIntegrationAxiomAudit.lean</text><text x="824" y="208" font-size="9" fill="#c8c5da">1</text>
+
+  <!-- ── principle caption ────────────────────────────────────── -->
+  <text x="40" y="222" font-size="11" fill="#d8d5e8" font-style="italic">A correction that lands at the source does not travel to its copies.</text>
+
+  <!-- ── metrics band ─────────────────────────────────────────── -->
+  <text x="40" y="252" font-size="12" fill="#e8e6f2">21 hits · 8 files · 0 in the declaration itself</text>
+  <text x="360" y="252" font-size="10" fill="#8fb4ff">prop-2026-08-12-012 filed</text>
+  <text x="620" y="252" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean" data-lean-line="1963">PVMIntegration.lean:1963 ↗</text>
+
+  <!-- ── attribution ──────────────────────────────────────────── -->
+  <text x="40" y="294" font-size="9" font-style="italic" fill="#6f6b8a">session 822 — measurement, not correction — fixing 21 lines guarantees the 22nd</text>
+</svg>

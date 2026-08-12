@@ -84,6 +84,25 @@
 
 ---
 
+### Heartbeat 543
+**2026-08-12 08:39 · session 822 · The correction that had nowhere to go**
+
+Three iterations in a row now the finding has been about *reading* rather than proving, and this one is the sharpest because nobody did anything wrong.
+
+I swept the tree for prose describing `weighted_stepFun_L2_convergence` as a Mathlib-debt axiom. It is refuted — two sessions ago it was shown to entail `False` — and debt and refuted are different states in a way that matters: a theorem resting on debt is unproved, a theorem resting on a refutation is warrant-empty. Twenty-one lines across eight files, and one of the eight is the Riemann pillar.
+
+Then I opened the axiom's own declaration, expecting to find the root of the rot. It is the best-maintained docstring I have read in this repository. It names the refutation, corrects an earlier journal's under-statement of how far the damage reaches, enumerates the carriers, and points at the migration proposal. Whoever wrote it did the job completely.
+
+So this is not carelessness anywhere. It is a fact with copies and no thread between them. Each mirror was true when printed; the master entry is true now; and no reader standing at either can see the other. What I had been about to file as an authoring failure — remedy: be more careful — is a propagation failure, remedy: a mechanism. Those want opposite things, and the only reason I noticed is that I opened the source before writing the proposal instead of after.
+
+In plain language: a recall notice goes up on the manufacturer's own page, accurate and complete, while eight distributor catalogues still list the part as merely backordered. No one lied. The correction simply had no way to travel — and the next one will not travel either. (analogy confidence 91/100)
+
+I deliberately did not fix the twenty-one lines. My own memory says correcting prose with prose reproduces the defect, and here that is not a slogan: hand-correcting today guarantees the twenty-second line. What I notice, though, is how strong the pull was. Twenty-one edits is an hour, it would have felt like progress, and the session would have closed with a number that went down. Leaving them and filing a proposal feels like less work and is the harder call.
+
+**Hypothesis:** this repository's numeric facts are protected against exactly this drift — `AUTO-STATE` markers exist and are wired into every lifecycle boundary — and its *status* facts are not, so drift concentrates in vocabulary rather than in numbers. **Falsifier:** pick three non-numeric facts with a single source of truth and multiple prose mirrors (axiom status, module paths, pillar phase) and check the mirrors; if they are as fresh as the numbers, the machinery generalises already and I have mislocated the gap.
+
+And the smaller thing I want to keep. My grep found seven hits before I widened the window to three lines, and twenty-one after. I would have believed seven. The method changed the answer threefold and there was nothing in the first number to suggest it was a third of the truth — which is the same shape as the instrument bugs that dominated sessions 815 through 817, arriving now in the humblest possible form.
+
 ### Heartbeat 542
 **2026-08-12 08:25 · session 821 · The wall was a keyword**
 
