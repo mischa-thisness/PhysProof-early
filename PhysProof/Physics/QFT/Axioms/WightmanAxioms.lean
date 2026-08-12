@@ -274,6 +274,7 @@ import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Linter
+import PhysProof.Util.AssertPureKernel
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
@@ -1229,6 +1230,52 @@ namespace PhysProof
 assert_no_sorry smearedWightmanFunction_nil
 assert_no_sorry WightmanTheory.applyFieldOps_nil
 assert_no_sorry WightmanTheory.isNonGaussian_implies_field_nonzero
+/-- **W3 constrains the Hamiltonian's own spectral measure (session 824).**
+
+The spectral condition is stated on the JOINT 4-momentum measure; the
+Hamiltonian's measure `spectralMeasureH` is a separate field. This theorem is
+the tie between them, and it is the sentence the spectral-Laplace brick in
+`Physics/QFT/Constructive/WickRotation.lean` has been missing: `E` vanishes
+below zero, i.e. the energy spectrum really is contained in `[0,∞)`.
+
+**Why it is provable rather than assumable.** Three facts compose. The joint
+measure's `represents` field ties each component operator to the corresponding
+marginal, so `jointSpectralMeasure.pvm.marginalPVMB 0` is *also* a
+`SpectralMeasureB` of `energyMomentumOp 0`. At Borel grade that object is
+UNIQUE (`spectralMeasureB_subsingleton`, s781/s797) — which is exactly what the
+all-sets grade could not say, and is the payoff of the s797 migration. So the
+Hamiltonian's measure and the 0-marginal are the same PVM. The marginal on
+`Iio 0` is by definition the joint measure on `{p | p 0 < 0}`, and that slab is
+disjoint from the forward light cone because membership requires `0 ≤ p 0`.
+`spectralCondition` then kills it.
+
+**What this unlocks.** `laplaceKernelC` agrees with the sharp `laplaceKernel`
+exactly on `[0,∞)` (`laplaceKernelC_eq_laplaceKernel_of_nonneg`, s820).
+Agreement of kernels on a set is not agreement of operators without knowing the
+measure is supported there — which is what this supplies, and what the
+`laplaceKernel` docstring flags as absent. -/
+theorem WightmanTheory.spectralMeasureH_vanishes_below_zero
+    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [Nontrivial H] (qft : WightmanTheory FieldIndex H) :
+    qft.spectralMeasureH.pvm.proj (Set.Iio (0:ℝ)) measurableSet_Iio
+      = OrthogonalProjection.zero := by
+  have hpvm : qft.spectralMeasureH.pvm = qft.jointSpectralMeasure.pvm.marginalPVMB 0 := by
+    have heq : qft.spectralMeasureH =
+        (⟨qft.jointSpectralMeasure.pvm.marginalPVMB 0,
+          qft.jointSpectralMeasure.represents 0⟩ :
+          SpectralMeasureB (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)) :=
+      spectralMeasureB_subsingleton _ _
+    rw [heq]
+  rw [hpvm]
+  show qft.jointSpectralMeasure.pvm.proj ((fun p => p 0) ⁻¹' Set.Iio (0:ℝ)) _
+      = OrthogonalProjection.zero
+  exact qft.spectralCondition _ _ (fun p hp hcone => absurd hcone.1 (not_le.mpr hp))
+
+#check @WightmanTheory.spectralMeasureH_vanishes_below_zero
+
 assert_no_sorry WightmanTheory.applyFieldOps_cons
+assert_no_sorry WightmanTheory.spectralMeasureH_vanishes_below_zero
+assert_pure_kernel WightmanTheory.spectralMeasureH_vanishes_below_zero
 end PhysProof
 -- ============================================================
