@@ -1687,7 +1687,27 @@ every `proj S` call, and `spectralMeasure_unique`. Adding the axiom captures
 the same mathematical content without disturbing the rest of the codebase.
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (implicitly assumes Borel PVMs);
-session 201 analysis (blocker 2). -/
+session 201 analysis (blocker 2).
+
+    **Set-theoretic grade (s803/s805).** This axiom is *not* refutable in ZFC,
+    and it is not a theorem of ZFC either — it is independent. Because
+    `ProjectionValuedMeasure.proj` ranges over arbitrary sets and
+    `proj_iUnion_disjoint` over arbitrary countable disjoint families, each PVM
+    and vector induce a total σ-additive finite measure on the full power set of
+    `ℝ`; that object is now a theorem rather than a remark, at
+    `ProjectionValuedMeasure.diagMass_tendsto_of_disjoint`
+    (`SpectralMeasure.lean`, axiom-free). Ulam 1930 then says such a measure is
+    purely atomic unless the continuum is real-valued measurable — so this
+    axiom holds under CH (atomic measures are determined by their values on
+    singletons, which are Borel) and fails given an atomlessly measurable
+    cardinal, where Lebesgue measure has non-unique total extensions agreeing
+    on the Borel sets.
+
+    Consequence for the record: theorems standing on this axiom are not
+    theorems of ZFC. That is a stronger and more specific statement than
+    "Mathlib debt", and it is the honest label. The Ulam step itself is not
+    formalized — Mathlib does not carry it — so what is checked in-tree is the
+    hypothesis that step consumes, not the step. -/
 private axiom proj_inner_diag_of_measurable_agreement
     (E₁ E₂ : ProjectionValuedMeasure H) (x : H)
     (h_meas : ∀ (S : Set ℝ), MeasurableSet S →

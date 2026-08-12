@@ -242,6 +242,95 @@ theorem norm_sq_sum_orthogonal
     exact ih (fun i hi j hj hij => hortho i (Finset.mem_cons_of_mem hi)
       j (Finset.mem_cons_of_mem hj) hij)
 
+/-! ### The mass a PVM puts on an ARBITRARY set (session 805)
+
+`ProjectionValuedMeasure.proj` has type `Set ℝ → OrthogonalProjection H`, and
+`proj_iUnion_disjoint` quantifies over **arbitrary** countable disjoint
+families. Nothing in the structure asks for measurability anywhere. The three
+results below say plainly what that commits the project to: every PVM and every
+vector induce a **total, finite, σ-additive measure on the full power set of
+`ℝ`**.
+
+**Why this is worth stating, rather than left as a remark.** That object is
+exactly the one Ulam's 1930 theorem constrains. A σ-additive measure on
+`𝒫(ℝ)` that is not purely atomic makes the continuum a real-valued measurable
+cardinal — equivalently, it extends Lebesgue measure to every subset of `ℝ`,
+which is consistent only relative to a measurable cardinal and is refuted
+outright under CH. So the all-sets grade is not a stylistic choice about how
+much generality to write down; it decides the *set-theoretic strength* of every
+statement quantified over `ProjectionValuedMeasure`.
+
+Two axioms in this project are graded by that argument, in opposite directions:
+
+* `spectralPVM_exists_axiom` (`PVMBridge.lean`) asserts such a PVM **exists**
+  for an operator with continuous spectrum, which is unprovable in ZFC.
+* `proj_inner_diag_of_measurable_agreement` (`SpectralTheorem.lean`) asserts
+  agreement on measurable sets forces agreement everywhere, which is *true*
+  under CH and fails under a real-valued measurable cardinal.
+
+Both gradings were prose until now, in the docstrings of the axioms they grade
+and in `META/citation-audit-verification-s803.md`. The point of putting the
+underlying object in the kernel is that the prose can now be checked against a
+theorem instead of against itself — the failure mode this repository has spent
+five sessions cataloguing.
+
+**Scope, stated because it is easy to overread.** These are theorems about the
+structure as defined; they are *not* a refutation of anything, and they do not
+show any particular PVM is atomic. The set-theoretic step (Ulam) is not
+formalized here and Mathlib does not carry it. What is formalized is the
+hypothesis that step consumes. -/
+
+/-- The mass `E` assigns to an arbitrary `S ⊆ ℝ` at the vector `x`, as a real.
+
+    Equal to `⟪x, E(S) x⟫` by self-adjointness and idempotence, but stated as a
+    norm-square so it is manifestly real and nonnegative. -/
+noncomputable def diagMass (E : ProjectionValuedMeasure H) (x : H) (S : Set ℝ) : ℝ :=
+  ‖(E.proj S).toClm x‖ * ‖(E.proj S).toClm x‖
+
+lemma diagMass_nonneg (E : ProjectionValuedMeasure H) (x : H) (S : Set ℝ) :
+    0 ≤ diagMass E x S := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+
+lemma diagMass_empty (E : ProjectionValuedMeasure H) (x : H) :
+    diagMass E x ∅ = 0 := by
+  unfold diagMass
+  rw [E.proj_empty]
+  simp [OrthogonalProjection.zero]
+
+/-- Total mass is `‖x‖²`, so the measure is finite — the hypothesis Ulam's
+    theorem needs, and the reason the all-sets grade is not harmless. -/
+lemma diagMass_univ (E : ProjectionValuedMeasure H) (x : H) :
+    diagMass E x Set.univ = ‖x‖ * ‖x‖ := by
+  unfold diagMass
+  rw [E.proj_univ]
+  rfl
+
+/-- **σ-additivity over the full power set of `ℝ`.**
+
+    For *any* pairwise-disjoint family of *arbitrary* subsets — no
+    measurability hypothesis anywhere — the partial sums of the masses converge
+    to the mass of the union.
+
+    The proof is orthogonality plus continuity of the norm: the vectors
+    `E(fᵢ) x` are pairwise orthogonal (`inner_proj_disjoint`), so partial sums
+    of their squared norms are the squared norm of the partial sum
+    (`norm_sq_sum_orthogonal`), and `proj_iUnion_disjoint` sends those partial
+    sums to `E(⋃ fᵢ) x`. -/
+theorem diagMass_tendsto_of_disjoint (E : ProjectionValuedMeasure H) (x : H)
+    (f : ℕ → Set ℝ) (hdisj : Pairwise (Disjoint on f)) :
+    Filter.Tendsto (fun n => (Finset.range n).sum (fun i => diagMass E x (f i)))
+      Filter.atTop (nhds (diagMass E x (⋃ i, f i))) := by
+  have hortho : ∀ n : ℕ, (Finset.range n).sum (fun i => diagMass E x (f i))
+      = ‖(Finset.range n).sum (fun i => (E.proj (f i)).toClm x)‖
+        * ‖(Finset.range n).sum (fun i => (E.proj (f i)).toClm x)‖ := by
+    intro n
+    refine (norm_sq_sum_orthogonal (Finset.range n)
+      (fun i => (E.proj (f i)).toClm x) ?_).symm
+    intro i _ j _ hij
+    exact E.inner_proj_disjoint (f i) (f j) (hdisj hij) x x
+  simp only [hortho]
+  have hvec := E.proj_iUnion_disjoint f hdisj x
+  exact (hvec.norm.mul hvec.norm)
+
 omit [CompleteSpace H] in
 theorem ico_dyadic_disjoint (n : ℕ) (j k : ℤ) (hjk : j ≠ k) :
     Disjoint (Ico ((j : ℝ) / (2^n : ℝ)) ((j + 1 : ℝ) / (2^n : ℝ)))
@@ -1793,5 +1882,9 @@ assert_no_sorry ProjectionValuedMeasure.integral_scalarPVMMeasure_parallelogram
 assert_no_sorry ProjectionValuedMeasure.integral_scalarPVMMeasure_parallelogram_of_bounded
 assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_add_of_bounded
 assert_no_sorry ProjectionValuedMeasure.offDiagIntegral_sub_of_bounded
+assert_no_sorry ProjectionValuedMeasure.diagMass_empty
+assert_no_sorry ProjectionValuedMeasure.diagMass_univ
+assert_no_sorry ProjectionValuedMeasure.diagMass_nonneg
+assert_no_sorry ProjectionValuedMeasure.diagMass_tendsto_of_disjoint
 end PhysProof
 -- ============================================================
