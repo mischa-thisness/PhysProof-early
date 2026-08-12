@@ -1,0 +1,81 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine print >= 11 units (~8.6px)
+  (24, 44, 340, 20, "Session 803")
+  (24, 72, 400, 14, "the answer arrived befo")
+  (24, 96, 300, 14, "two defects, one mispla")
+  (24, 132, 260, 13, "1 - THE RULER THAT AL")
+  (24, 300, 400, 13, "sample points k/2^n - de")
+  (24, 322, 410, 13, "every sample truncates")
+  (24, 372, 250, 13, "2 - THE BINDER THAT L")
+  (24, 410, 400, 14, "for all env decl fuel . e")
+  (24, 448, 400, 12, "the answer travels back")
+  (24, 500, 400, 14, "exists enc . for all env d")
+  (24, 538, 400, 12, "no route - VEnv is uncou")
+  (24, 592, 410, 14, "a quantifier is not decor")
+  (24, 664, 400, 14, "self_verification_chain")
+  (24, 690, 400, 12, "conclusion proved, ZERO")
+  (24, 726, 400, 14, "integralBounded_indica")
+  (24, 752, 400, 12, "34 carriers subset of 82")
+  (24, 800, 410, 11, "session 803 - the sorry s")
+-->
+<rect width="460" height="820" fill="#0d1117"/>
+
+<text x="24" y="44" font-size="20" font-style="italic" fill="#e6edf3">Session 803</text>
+<rect x="300" y="28" width="140" height="22" rx="11" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="370" y="43" font-size="12" fill="#50fa7b" text-anchor="middle">PROVED (DEGENERACY)</text>
+<text x="24" y="72" font-size="14" fill="#c9d3e0">the answer arrived before the question</text>
+<text x="24" y="96" font-size="14" fill="#8b98a9">two defects, one misplaced quantifier</text>
+
+<!-- ---- panel 1: the ruler ---- -->
+<text x="24" y="132" font-size="13" fill="#4a9eff" letter-spacing="0.5">1 — THE RULER THAT ALWAYS READS ZERO</text>
+<path d="M30,258 C110,254 168,224 186,150" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+<path d="M192,150 C210,224 300,254 430,258" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+<line x1="189" y1="146" x2="189" y2="264" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="196" y="166" font-size="13" fill="#ff6b6b">1/3</text>
+<line x1="30" y1="264" x2="430" y2="264" stroke="#4d5a70" stroke-width="1.4"/>
+<g stroke="#4a9eff" stroke-width="1.6">
+  <line x1="30" y1="264" x2="30" y2="254"/><line x1="230" y1="264" x2="230" y2="254"/><line x1="430" y1="264" x2="430" y2="254"/>
+</g>
+<g stroke="#4a9eff" stroke-width="1.3" opacity="0.75">
+  <line x1="130" y1="264" x2="130" y2="257"/><line x1="330" y1="264" x2="330" y2="257"/>
+</g>
+<g stroke="#4a9eff" stroke-width="1.1" opacity="0.55">
+  <line x1="80" y1="264" x2="80" y2="259"/><line x1="180" y1="264" x2="180" y2="259"/>
+  <line x1="280" y1="264" x2="280" y2="259"/><line x1="380" y1="264" x2="380" y2="259"/>
+</g>
+<circle cx="180" cy="264" r="4" fill="#ffd166">
+  <animate attributeName="cx" values="230;180;198;186;190" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="r" values="4;3.4;2.9;2.5;2.2" dur="6s" repeatCount="indefinite"/>
+</circle>
+<text x="24" y="300" font-size="13" fill="#8b98a9">sample points k/2ⁿ — dense, and never 1/3</text>
+<text x="24" y="322" font-size="13" fill="#8b98a9">every sample truncates ⟹ the reading is 0</text>
+
+<!-- ---- panel 2: the binder ---- -->
+<text x="24" y="372" font-size="13" fill="#4a9eff" letter-spacing="0.5">2 — THE BINDER THAT LEAKS</text>
+<rect x="20" y="386" width="420" height="76" rx="6" fill="#1a1220" stroke="#ff6b6b" stroke-width="1"/>
+<text x="24" y="412" font-size="14" fill="#e6edf3">∀ env decl fuel .</text>
+<text x="24" y="432" font-size="14" fill="#ff9f5a">   ∃ inp . out = verdict</text>
+<text x="24" y="452" font-size="12" fill="#ff9f5a">the answer travels backwards</text>
+
+<rect x="20" y="476" width="420" height="76" rx="6" fill="#101a14" stroke="#50fa7b" stroke-width="1"/>
+<text x="24" y="502" font-size="14" fill="#50fa7b">∃ enc .</text>
+<text x="24" y="522" font-size="14" fill="#e6edf3">   ∀ env decl fuel . out = verdict</text>
+<text x="24" y="542" font-size="12" fill="#8b98a9">no route — and no such enc exists</text>
+
+<!-- ---- principle caption ---- -->
+<text x="24" y="592" font-size="14" font-style="italic" fill="#c9d3e0">a quantifier is not decoration: put the</text>
+<text x="24" y="612" font-size="14" font-style="italic" fill="#c9d3e0">existential inside, and the machine is</text>
+<text x="24" y="632" font-size="14" font-style="italic" fill="#c9d3e0">allowed to read its own answer.</text>
+
+<!-- ---- results ---- -->
+<line x1="24" y1="648" x2="436" y2="648" stroke="#243044" stroke-width="1"/>
+<text x="24" y="672" font-size="14" fill="#50fa7b">self_verification_chain</text>
+<text x="24" y="694" font-size="12" fill="#8b98a9">conclusion proved, ZERO axioms,</text>
+<text x="24" y="712" font-size="12" fill="#8b98a9">all three link hypotheses unused</text>
+<text x="24" y="742" font-size="14" fill="#ff6b6b">integralBounded_indicatorBdd — FALSE</text>
+<text x="24" y="764" font-size="12" fill="#8b98a9">34 carriers ⊂ 82 — one migration, not two</text>
+
+<text x="24" y="802" font-size="11" font-style="italic" fill="#5c6a7d">session 803 · the sorry stays open — the file</text>
+<text x="24" y="816" font-size="11" font-style="italic" fill="#5c6a7d">now argues with a theorem, not a comment</text>
+</svg>
