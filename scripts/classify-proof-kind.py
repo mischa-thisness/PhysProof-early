@@ -348,16 +348,39 @@ def main():
     DISCLOSURE_TAGS = {"tautological", "definitional-rfl", "tracked-tautology"}
     _by_src = sets.get("vacuous_by_source") or {}
     _exfalso_names = set(_by_src.get("exfalso", ()))
+    # s820: `vacuous_by_source` above already splits the bucket THREE ways, but
+    # this loop only ever read the exfalso arm and collapsed the other two into
+    # "tagged" — so a carrier of a jointly-inconsistent axiom pair was reported
+    # with the same source label as `gluonRep_dim`, a disclosed definitional
+    # `rfl`, and (carrying no tag) was additionally reported as UNDISCLOSED.
+    # Both halves were wrong: the carriers are the most serious inhabitant of
+    # the bucket, and they are disclosed — by name, in the two-sided
+    # `assert_axiom_cooccurrence_confined` guard in PhysProof.lean, which is
+    # where this classifier reads them from in the first place. Changes no
+    # count and no classification; only what the detail field admits.
+    _contradictory_names = set(_by_src.get("contradictory_axioms", ()))
     vacuous_detail = []
     for entry in db.get("sorrys", []):
         if entry.get("proof_kind") != "vacuous":
             continue
         vname = entry.get("decl_name") or entry.get("name", "?")
         vtags = set(entry.get("tags") or [])
-        source = "exfalso" if vname in _exfalso_names else "tagged"
+        if vname in _exfalso_names:
+            source = "exfalso"
+        elif vname in _contradictory_names:
+            source = "contradictory_axioms"
+        else:
+            source = "tagged"
         # An exfalso finding is never excused by a tag: the tag documents a
-        # tautology, not a discharge from a contradiction.
-        disclosed = source != "exfalso" and bool(vtags & DISCLOSURE_TAGS)
+        # tautology, not a discharge from a contradiction. A contradictory-axiom
+        # carrier is disclosed by its membership in the PhysProof.lean guard —
+        # the guard is two-sided, so the disclosure cannot go stale silently.
+        if source == "exfalso":
+            disclosed = False
+        elif source == "contradictory_axioms":
+            disclosed = True
+        else:
+            disclosed = bool(vtags & DISCLOSURE_TAGS)
         vacuous_detail.append({
             "name": vname,
             "source": source,
