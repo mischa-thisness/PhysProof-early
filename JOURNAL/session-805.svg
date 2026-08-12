@@ -1,0 +1,88 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 32, 430, 16, "Session 805 - any set is not a")
+  (740, 20, 112, 10, "PROVED - AXIOM FREE")
+  (40, 48, 450, 11, "the structure says Set R and n")
+  (40, 76, 200, 10, "WHAT THE STRUCTURE")
+  (46, 100, 200, 9, "proj : Set R -> Projection")
+  (46, 113, 210, 9, "sigma-additive over ARBITRARY")
+  (46, 126, 190, 9, "no measurability anywhere")
+  (46, 152, 220, 9.5, "diagMass_tendsto_of_disjoint")
+  (46, 166, 220, 8.5, "total finite measure on P(R)")
+  (300, 92, 120, 9.5, "Ulam 1930")
+  (300, 106, 130, 8.5, "forces a dichotomy")
+  (392, 140, 200, 9, "purely atomic - all mass on")
+  (392, 153, 200, 9, "countably many points")
+  (392, 186, 200, 9, "or the continuum is")
+  (392, 199, 200, 9, "real-valued measurable")
+  (640, 120, 120, 9.5, "proj_inner_diag_")
+  (640, 136, 180, 8.5, "TRUE here - atoms are Bo")
+  (640, 152, 170, 8.5, "so Borel settles every se")
+  (640, 186, 180, 9.5, "spectralPVM_exists_axiom")
+  (640, 202, 190, 8.5, "needs this branch - unpro")
+  (40, 218, 480, 11, "a Set-alpha field with a sigma")
+  (40, 252, 400, 10, "diagMass_tendsto_of_disjoint - propext")
+  (40, 266, 420, 9, "the hypothesis Ulam consumes is now")
+  (470, 252, 380, 10, "the Ulam step itself is NOT formalized")
+  (470, 266, 380, 9, "what is checked is the hypothesis")
+  (40, 293, 540, 9, "session 805 - the gap was never diff")
+-->
+<defs>
+  <marker id="f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8b98a9"/>
+  </marker>
+</defs>
+<rect width="900" height="300" fill="#0d1117"/>
+
+<text x="40" y="32" font-size="16" font-style="italic" fill="#e6edf3">Session 805 — “any set” is not a generality choice</text>
+<rect x="736" y="9" width="122" height="18" rx="9" fill="none" stroke="#50fa7b" stroke-width="1.1"/>
+<text x="797" y="21.5" font-size="10" fill="#50fa7b" text-anchor="middle">PROVED · AXIOM-FREE</text>
+<text x="40" y="48" font-size="11" fill="#8b98a9">the structure says `Set ℝ` and nothing says measurable — so it decides a question about infinity</text>
+
+<!-- LEFT: what the structure actually says -->
+<text x="40" y="76" font-size="10" fill="#4a9eff" letter-spacing="0.6">WHAT THE STRUCTURE SAYS</text>
+<rect x="40" y="84" width="230" height="94" rx="5" fill="#101722" stroke="#4a9eff" stroke-width="0.9"/>
+<text x="46" y="100" font-size="9" fill="#c9d3e0">proj : Set ℝ → OrthogonalProjection</text>
+<text x="46" y="113" font-size="9" fill="#c9d3e0">σ-additive over ARBITRARY families</text>
+<text x="46" y="126" font-size="9" fill="#ff9f5a">no measurability hypothesis anywhere</text>
+<line x1="46" y1="138" x2="264" y2="138" stroke="#243044" stroke-width="1"/>
+<text x="46" y="152" font-size="9.5" fill="#50fa7b">diagMass_tendsto_of_disjoint</text>
+<text x="46" y="166" font-size="8.5" fill="#8b98a9">a total finite measure on all of 𝒫(ℝ)</text>
+
+<!-- the fork -->
+<text x="300" y="92" font-size="9.5" fill="#ffd166">Ulam 1930</text>
+<text x="300" y="106" font-size="8.5" fill="#8b98a9">forces a dichotomy</text>
+<path d="M290,145 L340,145 L340,120 L386,120" fill="none" stroke="#8b98a9" stroke-width="1.2" marker-end="url(#f5)"/>
+<path d="M290,145 L340,145 L340,178 L386,178" fill="none" stroke="#8b98a9" stroke-width="1.2" marker-end="url(#f5)"/>
+
+<!-- upper branch: atomic -->
+<rect x="388" y="104" width="212" height="58" rx="5" fill="#101a14" stroke="#50fa7b" stroke-width="0.9"/>
+<text x="394" y="122" font-size="9" fill="#50fa7b">purely atomic — all the mass</text>
+<text x="394" y="135" font-size="9" fill="#50fa7b">sits on countably many points</text>
+<text x="394" y="152" font-size="8.5" fill="#8b98a9">holds under CH</text>
+<circle cx="560" cy="140" r="3" fill="#50fa7b"/><circle cx="572" cy="140" r="2.2" fill="#50fa7b"/><circle cx="581" cy="140" r="1.6" fill="#50fa7b"/><circle cx="588" cy="140" r="1.1" fill="#50fa7b"/>
+
+<!-- lower branch: RVM -->
+<rect x="388" y="170" width="212" height="52" rx="5" fill="#1a1220" stroke="#ff6b6b" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="394" y="188" font-size="9" fill="#ff6b6b">or the continuum is</text>
+<text x="394" y="201" font-size="9" fill="#ff6b6b">real-valued measurable</text>
+
+<!-- RIGHT: where the two axioms land -->
+<text x="640" y="120" font-size="9.5" fill="#50fa7b">proj_inner_diag_…</text>
+<text x="640" y="136" font-size="8.5" fill="#8b98a9">TRUE here — atoms are Borel,</text>
+<text x="640" y="152" font-size="8.5" fill="#8b98a9">so Borel settles every set</text>
+<text x="640" y="186" font-size="9.5" fill="#ff6b6b">spectralPVM_exists_axiom</text>
+<text x="640" y="202" font-size="8.5" fill="#8b98a9">needs this branch — unprovable</text>
+
+<!-- principle caption -->
+<text x="40" y="218" font-size="11" fill="#c9d3e0" font-style="italic">a `Set α` field with a σ-additivity law is a set-theoretic commitment, and nothing in the type says so.</text>
+
+<!-- metrics -->
+<line x1="40" y1="238" x2="860" y2="238" stroke="#243044" stroke-width="1"/>
+<text x="40" y="252" font-size="10" fill="#50fa7b">diagMass_tendsto_of_disjoint — propext · Classical.choice · Quot.sound</text>
+<text x="40" y="266" font-size="9" fill="#8b98a9">nine lines, from two lemmas already in the file</text>
+<text x="470" y="252" font-size="10" fill="#ffd166">the Ulam step itself is NOT formalized</text>
+<text x="470" y="266" font-size="9" fill="#8b98a9">what is checked is the hypothesis it consumes, not the inference</text>
+
+<text x="40" y="293" font-size="9" font-style="italic" fill="#5c6a7d">session 805 · the gap was never difficulty — nobody had asked it in a form the kernel could answer</text>
+</svg>

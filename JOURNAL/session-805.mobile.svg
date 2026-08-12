@@ -1,0 +1,76 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine print >= 11 units (~8.6px)
+  (24, 44, 300, 20, "Session 805")
+  (24, 72, 400, 14, "any set is not a generality ch")
+  (24, 96, 400, 14, "the structure says Set R and n")
+  (24, 136, 320, 13, "WHAT THE STRUCTURE SAYS")
+  (38, 176, 380, 14, "proj : Set R to Projection")
+  (38, 200, 390, 13, "sigma-additive over ARBITRARY")
+  (38, 222, 390, 13, "no measurability anywhere")
+  (38, 258, 380, 14, "diagMass_tendsto_of_disjoint")
+  (38, 280, 390, 13, "a total finite measure on P(R)")
+  (24, 330, 300, 14, "Ulam 1930 forces a dichotomy")
+  (38, 388, 380, 14, "purely atomic - all the mass on")
+  (38, 408, 380, 14, "countably many points")
+  (38, 430, 380, 13, "holds under CH")
+  (38, 486, 380, 14, "or the continuum is real-valued")
+  (38, 506, 380, 14, "measurable")
+  (38, 528, 380, 13, "needs a measurable cardinal")
+  (24, 578, 400, 14, "proj_inner_diag - TRUE above")
+  (24, 600, 400, 13, "atoms are Borel, so Borel settles")
+  (24, 632, 400, 14, "spectralPVM_exists - needs below")
+  (24, 654, 400, 13, "so: unprovable in ZFC")
+  (24, 700, 410, 14, "a Set-alpha field with a sigma")
+  (24, 762, 400, 13, "propext . Classical.choice . Quot")
+  (24, 782, 400, 13, "the Ulam step is NOT formalized")
+  (24, 810, 410, 11, "session 805 - nobody had asked it")
+-->
+<rect width="460" height="820" fill="#0d1117"/>
+
+<text x="24" y="44" font-size="20" font-style="italic" fill="#e6edf3">Session 805</text>
+<rect x="292" y="28" width="148" height="22" rx="11" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="366" y="43" font-size="11" fill="#50fa7b" text-anchor="middle">PROVED · AXIOM-FREE</text>
+<text x="24" y="72" font-size="14" fill="#c9d3e0">“any set” is not a generality choice</text>
+<text x="24" y="96" font-size="14" fill="#8b98a9">the structure says `Set ℝ`, and</text>
+<text x="24" y="116" font-size="14" fill="#8b98a9">nothing says measurable</text>
+
+<text x="24" y="152" font-size="13" fill="#4a9eff" letter-spacing="0.5">WHAT THE STRUCTURE SAYS</text>
+<rect x="24" y="164" width="412" height="136" rx="6" fill="#101722" stroke="#4a9eff" stroke-width="1.1"/>
+<text x="38" y="190" font-size="14" fill="#c9d3e0">proj : Set ℝ → Projection</text>
+<text x="38" y="214" font-size="13" fill="#c9d3e0">σ-additive over ARBITRARY families</text>
+<text x="38" y="236" font-size="13" fill="#ff9f5a">no measurability hypothesis anywhere</text>
+<line x1="38" y1="250" x2="422" y2="250" stroke="#243044" stroke-width="1"/>
+<text x="38" y="272" font-size="14" fill="#50fa7b">diagMass_tendsto_of_disjoint</text>
+<text x="38" y="292" font-size="13" fill="#8b98a9">a total finite measure on all of 𝒫(ℝ)</text>
+
+<text x="24" y="336" font-size="14" fill="#ffd166">Ulam 1930 forces a dichotomy</text>
+<line x1="230" y1="346" x2="230" y2="368" stroke="#8b98a9" stroke-width="1.6"/>
+<path d="M222,360 L230,370 L238,360" fill="none" stroke="#8b98a9" stroke-width="1.6"/>
+
+<rect x="24" y="374" width="412" height="76" rx="6" fill="#101a14" stroke="#50fa7b" stroke-width="1.1"/>
+<text x="38" y="398" font-size="14" fill="#50fa7b">purely atomic — all the mass on</text>
+<text x="38" y="418" font-size="14" fill="#50fa7b">countably many points</text>
+<text x="38" y="440" font-size="13" fill="#8b98a9">holds under CH</text>
+<circle cx="360" cy="436" r="4" fill="#50fa7b"/><circle cx="376" cy="436" r="3" fill="#50fa7b"/><circle cx="389" cy="436" r="2.2" fill="#50fa7b"/><circle cx="399" cy="436" r="1.5" fill="#50fa7b"/>
+
+<rect x="24" y="466" width="412" height="76" rx="6" fill="#1a1220" stroke="#ff6b6b" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="38" y="492" font-size="14" fill="#ff6b6b">or the continuum is real-valued</text>
+<text x="38" y="512" font-size="14" fill="#ff6b6b">measurable</text>
+<text x="38" y="534" font-size="13" fill="#8b98a9">needs a measurable cardinal</text>
+
+<line x1="24" y1="560" x2="436" y2="560" stroke="#243044" stroke-width="1"/>
+<text x="24" y="584" font-size="14" fill="#50fa7b">proj_inner_diag — TRUE on the upper</text>
+<text x="24" y="604" font-size="13" fill="#8b98a9">atoms are Borel, so Borel settles all</text>
+<text x="24" y="638" font-size="14" fill="#ff6b6b">spectralPVM_exists — needs the lower</text>
+<text x="24" y="658" font-size="13" fill="#8b98a9">so: unprovable in ZFC</text>
+
+<text x="24" y="700" font-size="14" font-style="italic" fill="#c9d3e0">a `Set α` field with a σ-additivity</text>
+<text x="24" y="720" font-size="14" font-style="italic" fill="#c9d3e0">law is a set-theoretic commitment,</text>
+<text x="24" y="740" font-size="14" font-style="italic" fill="#c9d3e0">and nothing in the type says so.</text>
+
+<text x="24" y="768" font-size="13" fill="#8b98a9">propext · Classical.choice · Quot.sound</text>
+<text x="24" y="788" font-size="13" fill="#ffd166">the Ulam step itself is NOT formalized</text>
+
+<text x="24" y="812" font-size="11" font-style="italic" fill="#5c6a7d">session 805 · nobody had asked it in a form the kernel could answer</text>
+</svg>
