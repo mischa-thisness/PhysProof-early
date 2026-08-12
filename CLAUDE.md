@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-11T20:07:53-06:00 -->
+<!-- Last updated: 2026-08-11T20:35:04-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,8 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       803 sessions
+       804 sessions
 
 ### Next Priority
-1. **Land the `indicatorBdd` refutation in-tree** beside the s800 one — the
-   clean core plus its non-vacuity control, `assert_pure_kernel`-pinned, and
-   the 34-name confinement gate. The countermodel currently exists only in the
-   fleet's verdict records and in tmpfs.
-2. **Build multiplication-by-n on `ℓ²(ℕ)`** and feed it
-   `pushforward_secondMoment_set_eq_univ`. That is the one construction between
-   `constructSpectralPVM_domain_scalarMeasure_axiom`'s proved collapse and a
-   fourth kernel-checked `False`. Do **not** re-root that statement onto the
+1. **Build multiplication-by-n on `ℓ²(ℕ)`** with the maximal domain, and feed it `pushforward_secondMoment_set_eq_univ`. That is the single construction between `constructSpectralPVM_domain_scalarMeasure_axiom`'s proved collapse and a fourth kernel-checked `False`. Do **not** re-root that statement onto the axiom-clean s746/s749 Borel construction — that transplants a broken statement onto proved ground.
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T20:06:51.067111",
+  "generated": "2026-08-11T20:34:11.313126",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -31408,6 +31408,87 @@
         "Prop",
         "VEnv.defeqs : VDefEq \u2192 Prop"
       ]
+    },
+    {
+      "description": "**Landing the refutation where the build reads it, rather than citing it.** The proof existed, was double-checked, and lived in tmpfs \u2014 the filesystem that ate thirteen agent reports in s797. A refuta",
+      "session": 804,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Refusing to pre-add the carriers I expected the gate to find.** I predicted both new declarations would trip `assert_axiom_carriers_confined` and deliberately let it fail rather than guessing the li",
+      "session": 804,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_axiom_carriers_confined"
+      ]
+    },
+    {
+      "description": "**Running the falsifier the same session instead of at the recheck.** It cost one grep and one file read, and it found a second defective instrument that would otherwise have sat until s807",
+      "session": 804,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The adversarial pass's demands, which I would not have imposed on myself.** The axiom-clean core, the non-vacuity witness and the two positive controls all came from the refuter rather than the orig",
+      "session": 804,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What did not work: my first insertion of the refutation.** I dropped the probe's `open Classical in`, omitted the bridge lemma the final theorem needed, and improvised a closing proof out of nested ",
+      "session": 804,
+      "heading": "What worked",
+      "sorry_refs": [
+        "open Classical in",
+        "absurd"
+      ]
+    },
+    {
+      "description": "**What did not work: `make process-log` with extra flags.** It does not forward `--baseline`, so a custom metric has to go through `scripts/process-experiment.py log` directly",
+      "session": 804,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make process-log",
+        "--baseline",
+        "scripts/process-experiment.py log"
+      ]
+    },
+    {
+      "description": "**A refutation in an already-inconsistent neighbourhood needs a core that avoids the contaminated definition.** `False` is already derivable wherever `integralBounded` is named, so a `False` that name",
+      "session": 804,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "False",
+        "integralBounded",
+        "False",
+        "stepApprox",
+        "indicatorBdd"
+      ]
+    },
+    {
+      "description": "**Positive controls are not optional for a collapse argument.** \"The approximation collapses to zero\" is evidence only if the machinery is capable of returning something else; a dead PVM would produce",
+      "session": 804,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rfl"
+      ]
+    },
+    {
+      "description": "**A disposition is a claim and needs a falsifier like any other.** \"Neither provable nor refutable\" (2026-08-06) was sound reasoning to a false conclusion \u2014 at the countermodel the approximations conv",
+      "session": 804,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "limUnder"
+      ]
+    },
+    {
+      "description": "**Fix the number that is wrong; leave the one that is right.** The pair census's ranking was blind and its headline count was not, because the filter was deliberately never applied to `pairs`. Repairi",
+      "session": 804,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "pairs"
+      ]
     }
   ],
   "successful_strategies": [
@@ -35245,26 +35326,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "axiom_carrier_census",
-      "description": "THE CENSUS'S FIRST RUN MEASURED THE CENSUS. Top two were LCQFT.CausallyConvexM.placeholder and PreservesOrientationM.placeholder at 59 each, ABOVE the refuted weighted_stepFun_L2_convergence at 54. Checked against source: both are default values of structure FIELDS, so each collected a dozen casesOn"
-    },
-    {
-      "type": "pattern",
-      "context": "whole_environment_sweep_pallet_problem",
-      "description": "Falsifier run the same session it was stated, and it came out PARTIAL \u2014 which is the useful outcome. Of three whole-environment sweeps: #axiom_carriers inflated (fixed), #axiom_pair_census's heaviest list inflated but its headline pair count provably clean (an auxiliary contributes no pair its paren"
-    },
-    {
-      "type": "strategy",
-      "context": "session_803",
-      "description": "session 803: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "fermionDualMapExt",
-      "description": "AUDITED CLEAN, and recorded because a clean result is a result. 33 carriers \u2014 essentially all of FermiFockSpace: creation, annihilation, car, vacuum, pauli_exclusion \u2014 making it the heaviest cluster after the refuted axiom. Not of the false class: the clause that decides it is right, _smul conjugate"
-    },
-    {
       "type": "strategy",
       "context": "session_803",
       "description": "session 803: briefing ingested; specific strategy events to follow as work begins"
@@ -35288,6 +35349,51 @@
       "type": "discovery",
       "context": "axiom_carriers",
       "description": "INSTRUMENT DEFECT, verified independently and repaired. #axiom_carriers called Name.isInternalDetail on the raw name, and that answers true for every _private name Lean mangles \u2014 so all 1078 private declarations in PhysProof were silently bucketed as compiler-generated boilerplate. That is the exact"
+    },
+    {
+      "type": "strategy",
+      "context": "session_804",
+      "description": "session 804: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_804",
+      "description": "Objective: land the s803 indicatorBdd refutation IN-TREE. It is currently kernel-checked twice and adversarially confirmed, but it exists only in agent verdict records and in tmpfs \u2014 and tmpfs has already eaten 13 agent reports once (s797). A refutation that lives nowhere the build can see is the ex"
+    },
+    {
+      "type": "strategy",
+      "context": "session_804",
+      "description": "session 804: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "integralBounded_indicatorBdd_tendsto_axiom",
+      "description": "STALE RECORD, corrected against the tree: the s803 journal says the indicatorBdd refutation was 'not yet landed in-tree' and the briefing carried that forward as objective #1. It IS landed (PVMIntegration.lean:4967-5242) \u2014 clean core dyadic_reading_refuted, both positive controls, the Borel-side che"
+    },
+    {
+      "type": "strategy",
+      "context": "integralBounded_indicatorBdd_tendsto_axiom",
+      "description": "Objective corrected and narrowed. Measured all four clean declarations with #print axioms: dyadic_reading_refuted, control_const_one, control_bad_nonzero, IbW_spec are each exactly [propext, Classical.choice, Quot.sound] \u2014 the docstring's 'stands on the pure kernel set' is TRUE and unchecked. The yi"
+    },
+    {
+      "type": "pattern",
+      "context": "refutation_hygiene",
+      "description": "REUSABLE, and it is what let today's refutation survive a hostile reading: a refutation in an already-inconsistent neighbourhood needs a CORE THAT AVOIDS THE CONTAMINATED DEFINITION. integralBounded's definition already carries the s800-refuted axiom, so every statement naming integralBounded derive"
+    },
+    {
+      "type": "discovery",
+      "context": "junk_entanglement",
+      "description": "A DISPOSITION IS A CLAIM. The 2026-08-06 audit marked this axiom 'neither provable nor refutable' because integralBounded totalises diverging limits through limUnder. The reasoning is sound and the conclusion does not follow: at the countermodel the dyadic approximations CONVERGE, so limUnder return"
+    },
+    {
+      "type": "discovery",
+      "context": "assert_axiom_carriers_confined",
+      "description": "THE GATE CAUGHT ME, which is the first time it has caught anything. Landing the refutation added two declarations that name integralBounded \u2014 and integralBounded's DEFINITION carries the s800-refuted axiom, so both became new carriers of a pinned axiom and the two-sided gate failed the build by name"
+    },
+    {
+      "type": "pattern",
+      "context": "private_blindspot_sweeps",
+      "description": "FALSIFIER RUN THE SAME SESSION, verdict PARTIAL \u2014 the useful outcome. Audited all five Lean-side honesty instruments: of the TWO that actually sweep the environment, BOTH had the private blind spot (#axiom_carriers repaired s803, #axiom_pair_census's heaviest-carriers ranking repaired s804). The oth"
     }
   ],
   "effectiveness": [
@@ -40591,10 +40697,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4308,
+    "journal_insights": 4318,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 9,
+    "activity_events": 14,
     "effectiveness_scored": 346
   },
   "by_module": {
