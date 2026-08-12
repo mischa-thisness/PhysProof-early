@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -52,6 +52,39 @@ Last updated: 2026-08-12 s815 (run-until-context-full directive added); prior: 2
   pick the highest-priority charter target via `make build-queue --priority`
   and start the iteration. Real stops are content-agnostic (rate-limit,
   fail-closed) or user-driven (`make loop-end`).
+
+### Refuted-axiom retirement — standing authorization (session 826)
+
+- [2026-08-12 s826] **Execute the whole `weighted_stepFun_L2_convergence`
+  retirement road without re-asking.** Standing authorization, granted by
+  Mischa in s826, covering four previously-blocked proposals as one programme:
+  `prop-2026-08-12-013` (delete the s711 all-sets spectral-Laplace chain),
+  `prop-2026-08-12-007` (delete two zero-consumer carriers),
+  `prop-2026-08-12-009` (the predicate swap over `PVMRepresentsC`, which is the
+  mechanism that actually reaches the carriers), and `prop-2026-08-08-005`
+  (the 54-carrier migration). Run it across as many sessions as it takes,
+  reporting per landing rather than per session. **Why:** the axiom is
+  REFUTED — s800/s801 derive `False` from it — so every carrier is
+  warrant-empty rather than merely unproved, and an inconsistent environment is
+  a soundness problem, not a debt. s826 removed the last reason to keep it on
+  the OS road by proving `tendsto_stepApprox_laplaceKernel_schwingerTwoPointB`
+  pure-kernel: the convergence the axiom was hired to assert is now a theorem
+  for the one measurable symbol that road integrates. **How to apply:** cheapest
+  and fully-measured first — 013, then 007, then 009 as the mechanism, then 005
+  as the bulk; measure each carrier set member-level before touching it (the
+  s826 sweep found zero code consumers where prose implied several); land each
+  deletion with `assert_pure_kernel` on what remains. **Retire this directive**
+  (mark superseded, do not delete) once `#axiom_carriers
+  weighted_stepFun_L2_convergence` reads zero.
+
+- [2026-08-12 s826] **`prop-2026-08-08-003` (the jointly-inconsistent
+  `horizontalLift` ODE axiom pair) outranks `prop-2026-08-08-006` (the Clay
+  axiom restatement).** Both are approved-or-open L3 statements that a
+  load-bearing axiom is FALSE as written; Mischa's ordering is that the
+  `horizontalLift` pair goes first because it is a *migration* rather than a
+  *restatement* — both replacement theorems are already proved and the cost is
+  itemised — and because it calibrates how the Clay one would go.
+  `prop-2026-08-08-006` stays open and deprioritised, **not** rejected.
 
 ### Validation-physics derivation campaign (session 676)
 
