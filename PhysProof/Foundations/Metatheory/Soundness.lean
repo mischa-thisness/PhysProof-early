@@ -589,6 +589,105 @@ theorem self_verification_chain
   -- the `∃ inp` slack (echo program) — DO NOT close it that way; the honest
   -- closure is RM simulation-correctness + RM→BF compilation with a pinned
   -- input encoding, blocked on finite-VEnv environments. See docstring.
+  -- s803: both degeneracies named above are now KERNEL-CHECKED rather than
+  -- asserted — see `self_verification_chain_conclusion_degenerate` below.
+
+/-! ### The degeneracy of the conclusion, made machine-checked (session 803)
+
+The `self_verification_chain` docstring has warned since s647 that its
+conclusion is degenerately satisfiable, and named two routes: the constant
+`typeCheck` stub, and the `∃ inp` slack. Nothing in the build checked either
+claim, so for 156 sessions the warning was prose — and this project has
+learned three times (s788, s789, s790) that a defect described in prose is a
+defect still live. The three declarations below turn the warning into
+theorems.
+
+The sharp finding is that the two routes are **not** equally severe:
+
+* the stub route dies the day `typeCheck` becomes a real typechecker;
+* the **echo route does not**. `bf_echo_reproduces_byte` holds uniformly in
+  the output byte, so the `∃ inp` quantifier hands the answer to the program
+  no matter what `typeCheck` computes.
+
+So the statement is too weak *independently of the stub*, and closing the
+`sorry` above would prove nothing about the chain even after finite-`VEnv`
+environments land. -/
+
+/-- The two-instruction Brainfuck program `,.` — read one byte, write it back.
+
+    Reusable: this is the minimal witness that "some BF program emits byte
+    `b`" carries no information about `b` when the *input* may also depend
+    on `b`. -/
+def bfEcho : List BFInstruction := [BFInstruction.input, BFInstruction.output]
+
+/-- **The echo program reproduces any byte, uniformly.**
+
+    Note the quantifier: one fixed program and one fixed fuel bound work for
+    *every* `b`, with the input carrying the byte. Proof is `rfl` — the
+    interpreter's step count does not depend on the byte's value. -/
+theorem bf_echo_reproduces_byte (b : UInt8) :
+    bfRunOnInput bfEcho [b] 10 = some [b] := rfl
+
+/-- **Degeneracy certificate for `self_verification_chain` — DO NOT read this
+    as the chain being proved.**
+
+    This theorem proves, with **zero axioms** (not even the standard three)
+    and with all three link hypotheses absent, exactly the proposition that
+    `self_verification_chain` concludes. That is a *defect report about the
+    statement*, in the same sense as the s803 finding on
+    `mathlib_debt_limit_kernel_weak_star`: a claim provable without its
+    premises is not carrying the content its name advertises.
+
+    Why this is honest rather than the forbidden cheap close: the `sorry` in
+    `self_verification_chain` stays exactly where it is. What lands here is
+    the *reason* it should stay — a named, kernel-checked exhibit that the
+    conclusion cannot distinguish a real kernel-simulating Brainfuck program
+    from `,.`.
+
+    **This declaration is a two-sided tripwire.** It fails to compile the day
+    the `∃ inp` slack is removed from `self_verification_chain`'s conclusion,
+    which is precisely when someone must re-read this note. Deleting it
+    without strengthening the statement re-hides the defect.
+
+    Tagged `degenerate-by-design` for `detect-degenerate-witness.py`: the
+    degenerate witness is the *content*, not an escape. -/
+-- degenerate-by-design
+theorem self_verification_chain_conclusion_degenerate :
+    ∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)] :=
+  ⟨bfEcho, fun env decl fuel =>
+    ⟨[verdictByte (typeCheck env decl fuel)], 10,
+      bf_echo_reproduces_byte _⟩⟩
+
+/-- **Why pinning the input is a type change, not a proof effort (s803).**
+
+    The docstring above plans to remove the `∃ inp` slack by pinning `inp` to
+    "a concrete encoding of `(env, decl, fuel)`", described as blocked on
+    finite-`VEnv` environments. The obstruction is sharper than difficulty.
+
+    `VEnv.defeqs` has type `VDefEq → Prop`, so `VEnv` contains an injective
+    copy of the full powerset of `VDefEq` — exhibited here. Since `VExpr` is
+    infinite (`VExpr.bvar` is injective on `Nat`), so is `VDefEq`, and hence
+    `VEnv` is uncountable while `List UInt8` is countable. **No total,
+    faithful encoder `VEnv → List UInt8` exists at this type** — the pinned
+    encoding is not unwritten, it is unwritable until `VEnv` changes shape.
+
+    **Honest scope.** What is formalized below is the injection, which is the
+    load-bearing half. The two remaining steps — `Infinite VDefEq` and
+    `Countable (List UInt8)` — are not formalized here: the `Countable`
+    instance for `List UInt8` is not reachable from this module's import set
+    (checked s803, `synthInstanceFailed`). Closing them would upgrade the
+    prose conclusion above to a theorem, and is the named next brick. -/
+theorem venv_powerset_injects :
+    Function.Injective
+      (fun P : VDefEq → Prop =>
+        ({ constants := fun _ => none, defeqs := P } : VEnv)) := by
+  intro a b h
+  have := congrArg VEnv.defeqs h
+  simpa using this
 
 end PhysProof.Metatheory
 
