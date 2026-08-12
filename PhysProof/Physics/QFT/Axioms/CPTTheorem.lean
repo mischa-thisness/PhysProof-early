@@ -1468,17 +1468,33 @@ output of C, which requires B, which requires A).
        the functional identity to the operator-level CPT theorem
        (W5 + W7 input).
 
-    **Why this is a genuine theorem and not an axiom dispatch.** The proof
-    body invokes *four distinct* axioms in sequence, each contributing one
-    ingredient. The output type matches sub-axiom D's output, but D's
-    input is `JostPointReflectionProperty qft`, which is not a hypothesis
-    of this theorem — it is constructed by chaining A, B, C. So
-    `detect-axiom-discharge.py` (which matches `(exact|apply|refine)
-    <axiom_name>` at the first tactic line and checks whether the axiom's
-    conclusion matches the theorem's goal) will not flag this: the first
-    tactic is `exact wightman_reconstruction_antiunitary_axiom qft (...)`,
-    where the second argument is itself a derivation chain, not a
-    hypothesis.
+    **CLASSIFICATION: `axiom_discharged`** (corrected s797, tracked s813).
+
+    **The paragraph this replaces argued from what a detector would do, and
+    that argument is retired.** It read: "Why this is a genuine theorem and
+    not an axiom dispatch — … so `detect-axiom-discharge.py` (which matches
+    `(exact|apply|refine) <axiom_name>` at the first tactic line) will not
+    flag this." Every clause of that was true. The conclusion did not
+    follow. Reasoning about which detector fires is not a warrant for
+    `genuine`; it is a description of a detector's reach.
+
+    What is actually the case: the terminal `exact hD.2` makes this
+    theorem's conclusion *verbatim* the second conjunct of **axiom D**'s
+    assertion. Ingredients A/B/C construct axiom D's INPUT — and that
+    construction is real work, including the sorry-free
+    `negI_in_identityComponent` brick inside C — but input-construction
+    does not supply the warrant for the operator-level conclusion, which
+    axiom D asserts whole. `detect-conclusion-defeq-axiom.py` (s797, mode
+    `axiom_chain`) detects this mechanically, which is the honest
+    replacement for the retired paragraph's appeal to detector reach.
+
+    **s813:** the finding was flagged from s798 onward but never *counted* —
+    `register-axiom-discharged.py` read only the syntactic report, so a
+    semantic-only finding could never be registered and
+    `silent_findings.axiom_discharged` sat at 1 for fifteen sessions. The
+    registrar now reads both; this theorem is tracked in `.sorry-db` as
+    `axiom_discharged`, and the correction is in the ledger rather than
+    only in this comment.
 
     **References.** Jost, *Helv. Phys. Acta* 30 (1957) 409-416; Lüders
     1954; Streater & Wightman, *PCT, Spin and Statistics*, Thms 4-3, 4-4;

@@ -7,9 +7,25 @@ theorems whose proof body is a direct axiom invocation (the "placeholder"
 pattern introduced in session 244) are invisible to the tracker. Session 247's
 audit flagged 60 such silent findings.
 
-This post-processor closes that gap. It reads `.axiom-discharge-report.json`,
-diffs against `.sorry-db`, and registers any finding not already tracked as
+This post-processor closes that gap. It reads `.axiom-discharge-report.json`
+AND the high-severity findings of `.conclusion-defeq-report.json`, diffs
+against `.sorry-db`, and registers any finding not already tracked as
 a new entry following the existing convention:
+
+**s813 repair — the registrar was blind to half the classifier's input.**
+Session 797 added `detect-conclusion-defeq-axiom.py` (the semantic detector
+for discharge that dodges the first-token syntactic pattern) and wired its
+HIGH findings into `classify-proof-kind.py`'s `axiom_discharged_set` — but
+NOT into this registrar, which read only the syntactic report. A finding
+that only the semantic detector sees could therefore never be registered,
+so `silent_findings.axiom_discharged` could never return to 0 for that
+class. It sat at 1 from s798 to s813 (`jost_cpt_theorem`, whose in-source
+CLASSIFICATION comment s797 had already corrected to `axiom_discharged` —
+the comment was right and nothing consumed it). One-sided wiring: the same
+shape as the s803 `#axiom_carriers` private-name blind spot.
+
+The two sources are deduped by declaration name; semantic-only findings are
+tagged `conclusion-defeq` so their provenance stays visible in `.sorry-db`.
 
     status:          "done"
     kind:            "theorem"
@@ -39,6 +55,8 @@ from datetime import datetime, timezone
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
+CONCLUSION_DEFEQ_REPORT = os.path.join(
+    PROJECT_DIR, ".conclusion-defeq-report.json")
 
 sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
 from _sorry_stats import recount_stats  # noqa: E402
@@ -145,7 +163,8 @@ def build_entry(finding, hints):
         "attempts": 0,
         "last_attempt": None,
         "last_attempt_notes": "",
-        "tags": ["axiom-discharged"],
+        "tags": ["axiom-discharged"] + (["conclusion-defeq"]
+                 if finding.get("_source") == "conclusion-defeq" else []),
         "dummy_model_candidate": None,
         "is_axiom_candidate": False,
         "downgrade_strategy": "",
@@ -164,6 +183,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="preview without writing")
     ap.add_argument("--verbose", action="store_true", help="list each new entry")
+    ap.add_argument("--strict", action="store_true",
+                    help="exit nonzero if any known finding is still untracked "
+                         "after the merge (one-sided-wiring gate, s813)")
     args = ap.parse_args()
 
     if not os.path.exists(REPORT):
@@ -183,8 +205,43 @@ def main():
     known_names = {s.get("name") for s in sorrys if s.get("name")}
     known_file_line = {(s.get("file"), s.get("line")) for s in sorrys if s.get("file")}
 
+    # s813: the classifier's axiom_discharged_set is the UNION of the
+    # syntactic report and the HIGH findings of the semantic
+    # conclusion-defeq report. Register against the same union, or silent
+    # findings from the semantic detector can never be cleared.
+    findings = list(report.get("findings", []))
+    seen_decls = {f.get("theorem") for f in findings}
+    defeq = load_json(CONCLUSION_DEFEQ_REPORT) if os.path.exists(
+        CONCLUSION_DEFEQ_REPORT) else {}
+    defeq_added = 0
+    for f in defeq.get("findings", []):
+        if f.get("severity") != "high":
+            continue
+        if f.get("theorem") in seen_decls:
+            continue
+        g = dict(f)
+        g["_source"] = "conclusion-defeq"
+        findings.append(g)
+        seen_decls.add(f.get("theorem"))
+        defeq_added += 1
+    # s813 TRIPWIRE — always print the per-source census, not just under
+    # --verbose. The bug this repairs was a source silently missing from
+    # this registrar for fifteen sessions; a source that drops to 0 is now
+    # visible in every `make end` log rather than only in a metric nobody
+    # reads. `--strict` turns "still untracked after merging" into a
+    # nonzero exit for callers that want it as a gate.
+    n_syn = len(report.get("findings", []))
+    n_defeq_high = sum(1 for f in defeq.get("findings", [])
+                       if f.get("severity") == "high")
+    print(f"register-axiom-discharged sources: syntactic={n_syn} "
+          f"conclusion-defeq-high={n_defeq_high} "
+          f"(+{defeq_added} not already in syntactic) union={len(findings)}")
+    if n_defeq_high == 0 and os.path.exists(CONCLUSION_DEFEQ_REPORT):
+        print("  NOTE: conclusion-defeq report present but contributed 0 HIGH "
+              "findings — verify the detector ran, do not assume clean.")
+
     new_entries = []
-    for f in report.get("findings", []):
+    for f in findings:
         decl = f["theorem"]
         name_with_kind = f"theorem {decl}"
         if decl in known_decls or name_with_kind in known_names:
@@ -201,8 +258,14 @@ def main():
             print(f"  [{diff:>10}] {e['file']}:{e['line']}  {e['decl_name']}")
 
     if not new_entries:
-        print(f"Nothing to register — all {report.get('total_findings', 0)} findings already tracked.")
+        print(f"Nothing to register — all {len(findings)} findings already tracked.")
         return 0
+
+    if args.strict and args.dry_run:
+        print(f"STRICT: {len(new_entries)} finding(s) untracked — a detector is "
+              f"wired into the classifier but not into this registrar.",
+              file=sys.stderr)
+        return 1
 
     if args.dry_run:
         print(f"(dry-run) would add {len(new_entries)} entries.")

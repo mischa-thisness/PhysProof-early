@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-12T00:23:55.257523",
+  "generated": "2026-08-12T00:27:47.943137",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
-    "done": 683,
-    "done_historical": 819,
+    "done": 684,
+    "done_historical": 820,
     "provenance_census": {
       "present": 686,
       "axiomatized": 5,
@@ -91,7 +91,8 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    }
+    },
+    "last_register_axiom_discharged": "2026-08-12T06:37:04.213452+00:00"
   },
   "sorrys": [
     {
@@ -24487,6 +24488,40 @@
       "attempt_history": [],
       "proof_kind": "axiom_discharged",
       "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1486,
+      "name": "theorem jost_cpt_theorem",
+      "kind": "theorem",
+      "decl_name": "jost_cpt_theorem",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged",
+        "conclusion-defeq"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: wightman_forward_tube_analyticity_axiom+wightman_reconstruction_antiunitary_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
@@ -56718,8 +56753,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
