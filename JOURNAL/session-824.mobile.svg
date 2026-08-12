@@ -1,0 +1,68 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460=0.78; body>=14 -> 10.9px, fine>=11 -> 8.6px
+  (24, 44, 103, 17, "Session 824")
+  (300, 44, 121, 11, "PROVED - pure kernel")
+  (24, 68, 216, 14, "two apparatuses, one device")
+  (24, 88, 231, 12, "W3 now constrains the Hamiltonian")
+  (24, 124, 165, 13, "THE FORWARD CONE, W3")
+  (280, 176, 46, 12, "p0 axis")
+  (170, 258, 46, 12, "p0 >= 0")
+  (60, 292, 53, 12, "excluded")
+  (24, 326, 218, 12, "Iio 0 pulls back to this slab")
+  (24, 372, 231, 13, "THE THREE FACTS")
+  (24, 412, 218, 12, "1. represents 0: the marginal")
+  (40, 434, 218, 12, "is also a SpectralMeasureB")
+  (24, 472, 224, 12, "2. spectralMeasureB")
+  (40, 494, 158, 12, "_subsingleton")
+  (40, 516, 165, 12, "so they are ONE PVM")
+  (24, 554, 231, 12, "3. the slab misses the cone")
+  (40, 576, 178, 12, "spectralCondition kills it")
+  (24, 626, 271, 13, "The textbook never builds two")
+  (24, 648, 264, 13, "measures, so never says they")
+  (24, 670, 172, 13, "agree; Lean holds both.")
+  (24, 714, 231, 14, "E(Iio 0) = 0, any WightmanTheory")
+  (24, 742, 251, 12, "step 2 sayable only at Borel grade")
+  (24, 770, 158, 11, "WightmanAxioms.lean:1197")
+  (24, 798, 245, 11, "composition, not construction")
+-->
+  <rect width="460" height="820" fill="#12111c"/>
+
+  <text x="24" y="44" font-size="17" font-style="italic" fill="#e8e6f2">Session 824</text>
+  <rect x="292" y="30" width="140" height="20" rx="10" fill="#12331f" stroke="#50fa7b" stroke-opacity="0.6"/>
+  <text x="300" y="44" font-size="11" fill="#50fa7b">PROVED · pure kernel</text>
+  <text x="24" y="68" font-size="14" fill="#c8c5da">two apparatuses, one device</text>
+  <text x="24" y="88" font-size="12" fill="#9a97b4">W3 now constrains the Hamiltonian</text>
+
+  <!-- cone -->
+  <text x="24" y="124" font-size="13" fill="#8fb4ff" letter-spacing="1">THE FORWARD CONE, W3</text>
+  <rect x="30" y="222" width="400" height="76" fill="#3a2a2e" fill-opacity="0.55"/>
+  <path d="M230,222 L390,142 L390,222 Z" fill="#12331f" fill-opacity="0.8" stroke="#50fa7b" stroke-width="1.8"/>
+  <path d="M230,222 L70,142 L70,222 Z" fill="#12331f" fill-opacity="0.8" stroke="#50fa7b" stroke-width="1.8"/>
+  <line x1="30" y1="222" x2="430" y2="222" stroke="#5a5578" stroke-width="1"/>
+  <line x1="230" y1="138" x2="230" y2="302" stroke="#5a5578" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="280" y="176" font-size="12" fill="#7a7694">p₀ axis</text>
+  <text x="170" y="258" font-size="12" fill="#50fa7b">p₀ ≥ 0</text>
+  <text x="60" y="292" font-size="12" fill="#ff7b9c">excluded</text>
+  <text x="24" y="326" font-size="12" fill="#c8c5da">Iio 0 pulls back to this slab</text>
+
+  <!-- the composition -->
+  <text x="24" y="372" font-size="13" fill="#8fb4ff" letter-spacing="1">THE THREE FACTS</text>
+  <line x1="24" y1="384" x2="436" y2="384" stroke="#3a3752" stroke-width="1"/>
+  <text x="24" y="412" font-size="12" fill="#c8c5da">1. represents 0: the marginal</text>
+  <text x="40" y="434" font-size="12" fill="#c8c5da">is also a SpectralMeasureB</text>
+  <text x="24" y="472" font-size="12" fill="#50fa7b">2. spectralMeasureB</text>
+  <text x="40" y="494" font-size="12" fill="#50fa7b">_subsingleton</text>
+  <text x="40" y="516" font-size="12" fill="#50fa7b">so they are ONE PVM</text>
+  <text x="24" y="554" font-size="12" fill="#c8c5da">3. the slab misses the cone</text>
+  <text x="40" y="576" font-size="12" fill="#c8c5da">spectralCondition kills it</text>
+
+  <text x="24" y="626" font-size="13" font-style="italic" fill="#d8d5e8">The textbook never builds two</text>
+  <text x="24" y="648" font-size="13" font-style="italic" fill="#d8d5e8">measures, so never says they</text>
+  <text x="24" y="670" font-size="13" font-style="italic" fill="#d8d5e8">agree; Lean holds both.</text>
+
+  <text x="24" y="714" font-size="14" fill="#e8e6f2">E(Iio 0) = 0, any WightmanTheory</text>
+  <text x="24" y="742" font-size="12" fill="#50fa7b">step 2 sayable only at Borel grade</text>
+  <text x="24" y="770" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean" data-lean-line="1197">WightmanAxioms.lean:1197 ↗</text>
+  <text x="24" y="798" font-size="11" font-style="italic" fill="#6f6b8a">composition, not construction</text>
+</svg>
