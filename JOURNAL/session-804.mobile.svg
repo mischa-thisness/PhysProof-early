@@ -1,0 +1,76 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine print >= 11 units (~8.6px)
+  (24, 44, 300, 20, "Session 804")
+  (24, 72, 400, 14, "carrying the proof out of the")
+  (24, 96, 400, 14, "a refutation inside an incons")
+  (24, 136, 300, 13, "1 - THE ROOM WHERE FALSE")
+  (38, 178, 300, 14, "integralBounded")
+  (38, 202, 380, 13, "its definition carries weight")
+  (38, 226, 380, 13, "so anything naming it derive")
+  (24, 288, 200, 13, "carry it out")
+  (38, 344, 320, 14, "dyadic_reading_refuted")
+  (38, 368, 380, 13, "mentions only stepApprox an")
+  (38, 402, 400, 13, "propext . Classical.choice . Q")
+  (24, 460, 300, 13, "2 - THE ORDER OF THE DAY")
+  (56, 496, 340, 14, "morning - the filter repaired")
+  (56, 546, 340, 14, "afternoon - the gate fires")
+  (24, 600, 400, 13, "reverse these two and the gat")
+  (24, 652, 410, 14, "a proof of False is worth noth")
+  (24, 716, 400, 14, "indicatorBdd axiom - refuted")
+  (24, 742, 400, 12, "34 carriers subset of 82")
+  (24, 800, 410, 11, "session 804 - the catch was n")
+-->
+<rect width="460" height="820" fill="#0d1117"/>
+
+<text x="24" y="44" font-size="20" font-style="italic" fill="#e6edf3">Session 804</text>
+<rect x="330" y="28" width="110" height="22" rx="11" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="385" y="43" font-size="12" fill="#50fa7b" text-anchor="middle">PROVED</text>
+<text x="24" y="72" font-size="14" fill="#c9d3e0">carrying the proof out of the room</text>
+<text x="24" y="96" font-size="14" fill="#8b98a9">a refutation inside an inconsistent</text>
+<text x="24" y="116" font-size="14" fill="#8b98a9">neighbourhood proves nothing</text>
+
+<!-- panel 1 -->
+<text x="24" y="152" font-size="13" fill="#ff6b6b" letter-spacing="0.5">1 — THE ROOM WHERE FALSE IS FREE</text>
+<rect x="24" y="164" width="412" height="98" rx="6" fill="#1a1014" stroke="#ff6b6b" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="38" y="190" font-size="14" fill="#ff9f5a">integralBounded</text>
+<text x="38" y="214" font-size="13" fill="#8b98a9">its definition carries</text>
+<text x="38" y="232" font-size="13" fill="#8b98a9">weighted_stepFun — refuted s800</text>
+<text x="38" y="254" font-size="13" fill="#ff6b6b">so anything naming it gives False</text>
+
+<line x1="230" y1="272" x2="230" y2="320" stroke="#50fa7b" stroke-width="2"/>
+<path d="M222,312 L230,322 L238,312" fill="none" stroke="#50fa7b" stroke-width="2"/>
+<text x="248" y="302" font-size="13" fill="#50fa7b">carry it out</text>
+
+<rect x="24" y="328" width="412" height="98" rx="6" fill="#101a14" stroke="#50fa7b" stroke-width="1.1"/>
+<text x="38" y="354" font-size="14" fill="#50fa7b">dyadic_reading_refuted</text>
+<text x="38" y="378" font-size="13" fill="#8b98a9">mentions only stepApprox</text>
+<text x="38" y="396" font-size="13" fill="#8b98a9">and indicatorBdd — never the room</text>
+<text x="38" y="418" font-size="13" fill="#c9d3e0">propext · Classical.choice · Quot.sound</text>
+
+<!-- panel 2 -->
+<text x="24" y="464" font-size="13" fill="#4a9eff" letter-spacing="0.5">2 — THE ORDER OF THE DAY</text>
+<line x1="38" y1="482" x2="38" y2="576" stroke="#4d5a70" stroke-width="1.6"/>
+<circle cx="38" cy="496" r="6" fill="#4a9eff"/>
+<text x="56" y="500" font-size="14" fill="#c9d3e0">morning — the filter repaired</text>
+<text x="56" y="520" font-size="12" fill="#5c6a7d">private names become visible</text>
+<circle cx="38" cy="552" r="6" fill="#ffd166">
+  <animate attributeName="r" values="6;9;6" dur="2.4s" repeatCount="indefinite"/>
+</circle>
+<text x="56" y="556" font-size="14" fill="#ffd166">afternoon — the gate fires</text>
+<text x="56" y="576" font-size="12" fill="#5c6a7d">on my own two declarations</text>
+<text x="24" y="606" font-size="13" fill="#8b98a9">reverse these two and the gate stays</text>
+<text x="24" y="624" font-size="13" fill="#8b98a9">green through a real change</text>
+
+<!-- caption -->
+<text x="24" y="662" font-size="14" font-style="italic" fill="#c9d3e0">a proof of False is worth nothing</text>
+<text x="24" y="682" font-size="14" font-style="italic" fill="#c9d3e0">in a room where False was free —</text>
+<text x="24" y="702" font-size="14" font-style="italic" fill="#c9d3e0">the core has to hold outside it.</text>
+
+<line x1="24" y1="720" x2="436" y2="720" stroke="#243044" stroke-width="1"/>
+<text x="24" y="744" font-size="14" fill="#ff6b6b">indicatorBdd axiom — refuted, landed</text>
+<text x="24" y="766" font-size="12" fill="#8b98a9">34 carriers ⊂ 82 — one migration, not two</text>
+<text x="24" y="786" font-size="12" fill="#8b98a9">1078 private decls were invisible to the sweeps</text>
+
+<text x="24" y="812" font-size="11" font-style="italic" fill="#5c6a7d">session 804 · the catch was not diligence — it was sequence</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,system-ui,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 32, 420, 16, "Session 804 - carrying the proof")
+  (752, 20, 96, 10, "PROVED")
+  (40, 48, 430, 11, "a refutation inside an inconsi")
+  (40, 76, 210, 10, "THE ROOM WHERE FALSE")
+  (54, 100, 180, 9.5, "integralBounded")
+  (54, 116, 200, 9, "weighted_stepFun refuted s800")
+  (54, 140, 210, 9, "any statement naming it")
+  (54, 153, 210, 9, "derives False for free")
+  (262, 128, 66, 9, "carry it out")
+  (352, 100, 200, 10, "dyadic_reading_refuted")
+  (352, 118, 210, 9, "mentions only stepApprox")
+  (352, 131, 210, 9, "and indicatorBdd")
+  (352, 152, 230, 9, "propext . Classical.choice . Quot")
+  (600, 76, 190, 10, "THE ORDER OF THE DAY")
+  (614, 107, 180, 9, "morning - the filter repai")
+  (614, 119, 175, 8.5, "private names become visi")
+  (614, 147, 180, 9, "afternoon - the gate fires")
+  (614, 159, 170, 8.5, "on my own two declaration")
+  (356, 164, 120, 8.5, "zero project axioms")
+  (266, 122, 60, 9, "carry it out")
+  (600, 176, 250, 8.5, "reverse these two and the gate")
+  (40, 214, 480, 11, "a proof of False is worth nothing in")
+  (40, 252, 380, 10, "integralBounded_indicatorBdd_tendsto")
+  (40, 266, 400, 9, "carriers 34 subset 82 - one migration")
+  (470, 252, 360, 10, "1078 private declarations were invisible")
+  (470, 266, 370, 9, "two sweeps blind, three name-takers")
+  (40, 293, 520, 9, "session 804 - the catch was not diligence")
+-->
+<defs>
+  <marker id="s4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="s4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/>
+  </marker>
+</defs>
+<rect width="900" height="300" fill="#0d1117"/>
+
+<text x="40" y="32" font-size="16" font-style="italic" fill="#e6edf3">Session 804 — carrying the proof out of the room</text>
+<rect x="748" y="9" width="104" height="18" rx="9" fill="none" stroke="#50fa7b" stroke-width="1.1"/>
+<text x="800" y="21.5" font-size="10" fill="#50fa7b" text-anchor="middle">PROVED</text>
+<text x="40" y="48" font-size="11" fill="#8b98a9">a refutation inside an inconsistent neighbourhood proves nothing — so it has to be carried outside</text>
+
+<!-- LEFT: the contaminated room -->
+<text x="40" y="76" font-size="10" fill="#ff6b6b" letter-spacing="0.6">THE ROOM WHERE FALSE IS FREE</text>
+<rect x="44" y="84" width="212" height="88" rx="5" fill="#1a1014" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="54" y="100" font-size="9.5" fill="#ff9f5a">integralBounded</text>
+<text x="54" y="116" font-size="9" fill="#8b98a9">its definition carries</text>
+<text x="54" y="128" font-size="9" fill="#8b98a9">weighted_stepFun — refuted s800</text>
+<text x="54" y="146" font-size="9" fill="#ff6b6b">so any statement naming it</text>
+<text x="54" y="158" font-size="9" fill="#ff6b6b">derives False for free</text>
+
+<path d="M262,128 L340,128" stroke="#50fa7b" stroke-width="1.5" marker-end="url(#s4a)"/>
+<text x="266" y="122" font-size="9" fill="#50fa7b">carry it out</text>
+
+<!-- RIGHT of the arrow: the clean core -->
+<rect x="348" y="84" width="216" height="88" rx="5" fill="#101a14" stroke="#50fa7b" stroke-width="1"/>
+<text x="356" y="100" font-size="10" fill="#50fa7b">dyadic_reading_refuted</text>
+<text x="356" y="118" font-size="9" fill="#8b98a9">mentions only stepApprox</text>
+<text x="356" y="130" font-size="9" fill="#8b98a9">and indicatorBdd — never the room</text>
+<text x="356" y="152" font-size="9" fill="#c9d3e0">propext · Classical.choice · Quot.sound</text>
+<text x="356" y="164" font-size="8.5" fill="#5c6a7d">zero project axioms</text>
+
+<!-- FAR RIGHT: the order of the day -->
+<text x="600" y="76" font-size="10" fill="#4a9eff" letter-spacing="0.6">THE ORDER OF THE DAY</text>
+<line x1="604" y1="92" x2="604" y2="168" stroke="#4d5a70" stroke-width="1.2"/>
+<circle cx="604" cy="104" r="4" fill="#4a9eff"/>
+<text x="614" y="107" font-size="9" fill="#c9d3e0">morning — the filter repaired</text>
+<text x="614" y="119" font-size="8.5" fill="#5c6a7d">private names become visible</text>
+<circle cx="604" cy="144" r="4" fill="#ffd166">
+  <animate attributeName="r" values="4;6;4" dur="2.4s" repeatCount="indefinite"/>
+</circle>
+<text x="614" y="147" font-size="9" fill="#ffd166">afternoon — the gate fires</text>
+<text x="614" y="159" font-size="8.5" fill="#5c6a7d">on my own two declarations</text>
+<path d="M660,150 C700,166 660,178 620,172" fill="none" stroke="#ffd166" stroke-width="1.1" marker-end="url(#s4b)" opacity="0.85"/>
+<text x="600" y="190" font-size="8.5" fill="#8b98a9">reverse these two and the gate stays green through a real change</text>
+
+<!-- principle caption -->
+<text x="40" y="214" font-size="11" fill="#c9d3e0" font-style="italic">a proof of False is worth nothing in a room where False was already free — the core has to hold outside it.</text>
+
+<!-- metrics -->
+<line x1="40" y1="232" x2="860" y2="232" stroke="#243044" stroke-width="1"/>
+<text x="40" y="252" font-size="10" fill="#ff6b6b">integralBounded_indicatorBdd_tendsto_axiom — refuted, landed</text>
+<text x="40" y="266" font-size="9" fill="#8b98a9">34 carriers ⊂ 82 — one migration on the spectral road, not two</text>
+<text x="470" y="252" font-size="10" fill="#4a9eff">1078 private declarations were invisible to the sweeps</text>
+<text x="470" y="266" font-size="9" fill="#8b98a9">both sweeping instruments blind; three name-takers never exposed</text>
+
+<text x="40" y="293" font-size="9" font-style="italic" fill="#5c6a7d">session 804 · the catch was not diligence — it was sequence, and that is the uncomfortable part</text>
+</svg>
