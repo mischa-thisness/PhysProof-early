@@ -213,7 +213,19 @@ private def censusPairs :
       -- stays comparable. Fix the number that is wrong; leave the one that is
       -- right. Found by the s802 audit of the sibling carrier sweep, whose own
       -- first run had the same defect.
-      if proj.size ≥ 6 && !n.isInternalDetail then
+      -- s804: and this ranking had the SAME defect one layer down.
+      -- `isInternalDetail` answers `true` for every `_private.…` name — the
+      -- form Lean mangles EVERY `private` declaration into — so this list was
+      -- excluding all 1078 private declarations in `PhysProof/` along with the
+      -- match auxiliaries it was aimed at. Same one-line repair as
+      -- `AxiomCarriers.isGeneratedName`: map back through `privateToUserName`,
+      -- which is the identity on genuinely internal names.
+      --
+      -- Scope, stated because the halves differ: the headline PAIR count is
+      -- untouched (this filter was never applied to `pairs`), and
+      -- `assert_axiom_cooccurrence_confined` is unfiltered and fail-closed. Only
+      -- the ranking was ever blind.
+      if proj.size ≥ 6 && !(privateToUserName n).isInternalDetail then
         heaviest := heaviest.push (n, proj.size)
   let top := (heaviest.qsort (fun a b => a.2 > b.2)).extract 0 10
   return (names.size, seenDeclared.toList.length, seenNative.toList.length, pairs.size, top)
