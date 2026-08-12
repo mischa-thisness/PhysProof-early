@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T01:04:31.653155",
+  "generated": "2026-08-12T01:20:40.757039",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -32162,6 +32162,70 @@
       "session": 814,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 measuring before editing, out of habit rather than suspicion.** I",
+      "session": 815,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 running `pexp-815-01`'s falsifier in the session that stated it.**",
+      "session": 815,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pexp-815-01"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 the falsifier's first run measured the extractor.** Fourth",
+      "session": 815,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 my hypothesis, and its failure is the better finding.** I",
+      "session": 815,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**seven of ten journals' Open-questions sections name no declaration at all**,",
+      "session": 815,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Contamination in a hypothesis is invisible to proof-level repair.** A",
+      "session": 815,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Write open questions that name their object.** Seven of my last ten",
+      "session": 815,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Curiosity-driven survey is not the lesson; small objects are.** The",
+      "session": 815,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What the tree forced precision on.** \"Which declarations carry this axiom?\"",
+      "session": 815,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That `PVMRepresentsC` \u2014 the object of a question I",
+      "session": 815,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "PVMRepresentsC"
+      ]
     }
   ],
   "successful_strategies": [
@@ -36177,6 +36241,21 @@
       "type": "pattern",
       "context": "classifier_evasion_sweep",
       "description": "AND THE SWEEP THAT FOUND IT IS THE FIRST TEST OF pexp-813-01, which passed. Shape A (warrant appeals to detector reach) returned 11 lines; reading them, ZERO were new defects \u2014 the pattern is dominated by the s797 audit's own correction language, which quotes the defect in order to reject it, plus t"
+    },
+    {
+      "type": "strategy",
+      "context": "session_815",
+      "description": "session 815: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "PVMRepresents",
+      "description": "THE REPAIR I PLANNED DOES NOT REACH THE GOAL, and checking first turned that into the better finding. I was about to restate four private SpectralTheorem helpers over the axiom-free integralBoundedContinuous. Measured first: PVMRepresents \u2014 a DEFINITION used as a HYPOTHESIS \u2014 carries BOTH refuted ax"
+    },
+    {
+      "type": "discovery",
+      "context": "pexp-815-01",
+      "description": "AND THE FIRST RUN MEASURED THE EXTRACTOR \u2014 fourth time this arc, caught in the same hour. The identifier regex required an underscore, so it saw snake_case and was blind to every camelCase name: PVMRepresentsC, integralUnbounded, diagPVM. It reported 0 collisions, which would have read as a clean fa"
     }
   ],
   "effectiveness": [
@@ -41480,10 +41559,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4412,
+    "journal_insights": 4422,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 36,
+    "activity_events": 39,
     "effectiveness_scored": 346
   },
   "by_module": {
