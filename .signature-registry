@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-11T22:47:56.399558",
+  "generated": "2026-08-12T07:08:09.539724",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -14633,6 +14633,222 @@
       "signature": "def jointSpectralMeasure_transport_costs_tie {P Q : Fin 4 \u2192 UnboundedOperator H} (hP : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) (hQ : \u2200 \u03bc, (Q \u03bc).IsSelfAdjoint) (E : JointSpectralMeasure P hP) (htie : \u2200 \u03bc, PVMRepresentsC (Q \u03bc) (E.pvm.marginalPVM \u03bc)) : JointSpectralMeasure Q hQ",
       "hash": "13251d691b4c50c6"
     },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::dyadicCell": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 686,
+      "name": "dyadicCell",
+      "kind": "def",
+      "signature": "def dyadicCell (n : \u2115) (m : \u2124) : Set \u211d := Set.Ico ((m : \u211d) / (2 ^ n : \u2115)) ((m : \u211d) / (2 ^ n : \u2115) + 1 / (2 ^ n : \u2115)) /",
+      "hash": "b3772e442acbcc35"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::dyadicCells_countable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 692,
+      "name": "dyadicCells_countable",
+      "kind": "theorem",
+      "signature": "theorem dyadicCells_countable : (Set.range (fun p : \u2115 \u00d7 \u2124 => dyadicCell p.1 p.2)).Countable",
+      "hash": "ff3d23774f3ea622"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::AgreeOnDyadicCells": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 698,
+      "name": "AgreeOnDyadicCells",
+      "kind": "def",
+      "signature": "def AgreeOnDyadicCells (E F : ProjectionValuedMeasure H) : Prop := \u2200 (n : \u2115) (m : \u2124), E.proj (dyadicCell n m) = F.proj (dyadicCell n m)",
+      "hash": "e82005c85984af50"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::AgreeOnDyadicCells.symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 701,
+      "name": "AgreeOnDyadicCells.symm",
+      "kind": "theorem",
+      "signature": "theorem AgreeOnDyadicCells.symm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) : AgreeOnDyadicCells F E",
+      "hash": "7c1810d14a8b7e64"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::stepApprox_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 708,
+      "name": "stepApprox_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_congr_pvm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E f n = stepApprox F f n",
+      "hash": "3e658e3aa82bb561"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::integralBoundedContinuous_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 720,
+      "name": "integralBoundedContinuous_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem integralBoundedContinuous_congr_pvm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : integralBoundedContinuous E f hf_bdd hfc = integralBoundedContinuous F f hf_bdd hfc",
+      "hash": "5401d23622a6bacc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::clampIntegral_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 761,
+      "name": "clampIntegral_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem clampIntegral_congr_pvm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (N : \u2115) : clampIntegral E N = clampIntegral F N",
+      "hash": "6b1881f52d468a16"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::clampDomain_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 768,
+      "name": "clampDomain_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem clampDomain_congr_pvm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) : clampDomain E = clampDomain F",
+      "hash": "b1cf622bec6fcf7b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::clampedIntegralUnbounded_domain_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 776,
+      "name": "clampedIntegralUnbounded_domain_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem clampedIntegralUnbounded_domain_congr_pvm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) : ((clampedIntegralUnbounded E).domain : Set H) = ((clampedIntegralUnbounded F).domain : Set H)",
+      "hash": "1c04689ef9a6f5a5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::clampedIntegralUnbounded_apply_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 785,
+      "name": "clampedIntegralUnbounded_apply_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem clampedIntegralUnbounded_apply_congr_pvm {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (x : H) (hxE : x \u2208 (clampedIntegralUnbounded E).domain) (hxF : x \u2208 (clampedIntegralUnbounded F).domain) : (clampedIntegralUnbounded E).toFun \u27e8x, hxE\u27e9 = (clampedIntegralUnbounded F).toFun \u27e8x, hxF\u27e9",
+      "hash": "5d8aca481f35ccfe"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::pvmRepresentsC_congr_pvm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 796,
+      "name": "pvmRepresentsC_congr_pvm",
+      "kind": "theorem",
+      "signature": "theorem pvmRepresentsC_congr_pvm {T : UnboundedOperator H} {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (hrep : PVMRepresentsC T E) : PVMRepresentsC T F",
+      "hash": "5bc8b91a2a230e93"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::pvmRepresentsC_blind_off_dyadicCells": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 812,
+      "name": "pvmRepresentsC_blind_off_dyadicCells",
+      "kind": "theorem",
+      "signature": "theorem pvmRepresentsC_blind_off_dyadicCells (T : UnboundedOperator H) {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) : PVMRepresentsC T E \u2194 PVMRepresentsC T F",
+      "hash": "80e9fcd6da6b6d2a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::pvmRepresentsC_not_unique_of_dyadic_twin": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 822,
+      "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
+      "kind": "theorem",
+      "signature": "theorem pvmRepresentsC_not_unique_of_dyadic_twin {T : UnboundedOperator H} {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (hne : F \u2260 E) (hrep : PVMRepresentsC T E) : \u2203 G : ProjectionValuedMeasure H, PVMRepresentsC T G \u2227 G \u2260 E",
+      "hash": "5f4c7d757833fbd6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::dyadicCellAt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 851,
+      "name": "dyadicCellAt",
+      "kind": "def",
+      "signature": "def dyadicCellAt (n : \u2115) (t : \u211d) : Set \u211d := dyadicCell n \u230at * (2 ^ n : \u2115)\u230b theorem mem_dyadicCellAt (n : \u2115) (t : \u211d) : t \u2208 dyadicCellAt n t",
+      "hash": "107f54dee8c9e8ef"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::mem_dyadicCellAt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 853,
+      "name": "mem_dyadicCellAt",
+      "kind": "theorem",
+      "signature": "theorem mem_dyadicCellAt (n : \u2115) (t : \u211d) : t \u2208 dyadicCellAt n t := by have hN : (0 : \u211d) < ((2 ^ n : \u2115) : \u211d)",
+      "hash": "731ac5392105ab7a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::iInter_dyadicCellAt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 867,
+      "name": "iInter_dyadicCellAt",
+      "kind": "theorem",
+      "signature": "theorem iInter_dyadicCellAt (t : \u211d) : (\u22c2 n, dyadicCellAt n t) = {t} := by ext s simp only [Set.mem_iInter, Set.mem_singleton_iff] constructor \u00b7 intro hs by_contra hne have hpos : 0 < |s - t|",
+      "hash": "6756b2699c281dcc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::dyadicChain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 896,
+      "name": "dyadicChain",
+      "kind": "def",
+      "signature": "def dyadicChain (t : \u211d) : \u2115 \u2192 Set \u211d | 0 => dyadicCellAt 0 t | (n + 1) => dyadicChain t n \u2229 dyadicCellAt (n + 1) t theorem dyadicChain_antitone (t : \u211d) : Antitone (dyadicChain t)",
+      "hash": "c789947909f5ce65"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::dyadicChain_antitone": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 900,
+      "name": "dyadicChain_antitone",
+      "kind": "theorem",
+      "signature": "theorem dyadicChain_antitone (t : \u211d) : Antitone (dyadicChain t) := antitone_nat_of_succ_le (fun _ => Set.inter_subset_left) theorem mem_dyadicChain (t : \u211d) (n : \u2115) : t \u2208 dyadicChain t n",
+      "hash": "2d53ee5252119f0a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::mem_dyadicChain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 903,
+      "name": "mem_dyadicChain",
+      "kind": "theorem",
+      "signature": "theorem mem_dyadicChain (t : \u211d) (n : \u2115) : t \u2208 dyadicChain t n := by induction n with | zero => exact mem_dyadicCellAt 0 t | succ n ih => exact \u27e8ih, mem_dyadicCellAt (n + 1) t\u27e9 theorem iInter_dyadicChain (t : \u211d) : (\u22c2 n, dyadicChain t n) = {t}",
+      "hash": "5b0ebe0f81ece843"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::iInter_dyadicChain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 908,
+      "name": "iInter_dyadicChain",
+      "kind": "theorem",
+      "signature": "theorem iInter_dyadicChain (t : \u211d) : (\u22c2 n, dyadicChain t n) = {t} := by rw [\u2190 iInter_dyadicCellAt t] apply Set.Subset.antisymm \u00b7 refine Set.subset_iInter (fun n => ?_) refine Set.iInter_subset_of_subset n ?_ cases n with | zero => exact subset_rfl | succ n => exact Set.inter_subset_right \u00b7 refine Set.subset_iInter (fun n => ?_) intro s hs simp only [Set.mem_iInter] at hs induction n with | zero => exact hs 0 | succ n ih => exact \u27e8ih, hs (n + 1)\u27e9 /",
+      "hash": "c201b466bd904830"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::proj_dyadicChain_apply_congr": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 925,
+      "name": "proj_dyadicChain_apply_congr",
+      "kind": "theorem",
+      "signature": "theorem proj_dyadicChain_apply_congr {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (t : \u211d) : \u2200 (n : \u2115) (x : H), (E.proj (dyadicChain t n)).toClm x = (F.proj (dyadicChain t n)).toClm x",
+      "hash": "fb42f6df3796b592"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::proj_singleton_congr": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 950,
+      "name": "proj_singleton_congr",
+      "kind": "theorem",
+      "signature": "theorem proj_singleton_congr {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) (t : \u211d) (x : H) : (E.proj {t}).toClm x = (F.proj {t}).toClm x",
+      "hash": "102c4393212f383e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::singleton_family_disjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 989,
+      "name": "singleton_family_disjoint",
+      "kind": "theorem",
+      "signature": "private theorem singleton_family_disjoint {ts : \u2115 \u2192 \u211d} (hinj : Function.Injective ts) : Pairwise (Function.onFun Disjoint fun k => ({ts k} : Set \u211d))",
+      "hash": "6dd3f50017dd2cc0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::proj_eq_lim_atoms": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 997,
+      "name": "proj_eq_lim_atoms",
+      "kind": "theorem",
+      "signature": "private theorem proj_eq_lim_atoms (G : ProjectionValuedMeasure H) {ts : \u2115 \u2192 \u211d} (hinj : Function.Injective ts) (V : Set \u211d) (x : H) (hfull : (G.proj (Set.range ts)).toClm x = x) : Filter.Tendsto (fun n => Finset.sum (Finset.range n) (fun k => (G.proj (V \u2229 {ts k})).toClm x)) Filter.atTop (nhds ((G.proj V).toClm x))",
+      "hash": "9374f6dbbdc0c735"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::proj_congr_of_atomic": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 1029,
+      "name": "proj_congr_of_atomic",
+      "kind": "theorem",
+      "signature": "theorem proj_congr_of_atomic {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) {ts : \u2115 \u2192 \u211d} (hinj : Function.Injective ts) (hE : (E.proj (Set.range ts)).toClm = ContinuousLinearMap.id \u2102 H) (V : Set \u211d) (x : H) : (E.proj V).toClm x = (F.proj V).toClm x",
+      "hash": "8c571357ef9a558a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::proj_congr_of_subset_singleton": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 1101,
+      "name": "proj_congr_of_subset_singleton",
+      "kind": "theorem",
+      "signature": "private theorem proj_congr_of_subset_singleton {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) {S : Set \u211d} {t : \u211d} (hS : S \u2286 {t}) (x : H) : (E.proj S).toClm x = (F.proj S).toClm x",
+      "hash": "9c1e995682308e9b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean::proj_congr_of_atomic_of_range": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 1115,
+      "name": "proj_congr_of_atomic_of_range",
+      "kind": "theorem",
+      "signature": "theorem proj_congr_of_atomic_of_range {E F : ProjectionValuedMeasure H} (h : AgreeOnDyadicCells E F) {ts : \u2115 \u2192 \u211d} (hE : (E.proj (Set.range ts)).toClm = ContinuousLinearMap.id \u2102 H) (V : Set \u211d) (x : H) : (E.proj V).toClm x = (F.proj V).toClm x",
+      "hash": "e3faaf59946fa48f"
+    },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::OrthogonalProjection": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
       "line": 142,
@@ -14921,9 +15137,33 @@
       "signature": "theorem proj_compl (E : ProjectionValuedMeasure H) (S : Set \u211d) (x : H) : (E.proj S\u1d9c).toClm x = x - (E.proj S).toClm x",
       "hash": "70c38317342ce642"
     },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::biUnion_range_disjointed_of_monotone": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 765,
+      "name": "biUnion_range_disjointed_of_monotone",
+      "kind": "theorem",
+      "signature": "theorem biUnion_range_disjointed_of_monotone {A : \u2115 \u2192 Set \u211d} (h : Monotone A) (n : \u2115) : (\u22c3 k \u2208 Finset.range (n + 1), disjointed A k) = A n",
+      "hash": "6291d22dee44cb77"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::tendsto_proj_iUnion_of_monotone": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 777,
+      "name": "tendsto_proj_iUnion_of_monotone",
+      "kind": "theorem",
+      "signature": "theorem tendsto_proj_iUnion_of_monotone (E : ProjectionValuedMeasure H) {A : \u2115 \u2192 Set \u211d} (hmono : Monotone A) (x : H) : Filter.Tendsto (fun n => (E.proj (A n)).toClm x) Filter.atTop (nhds ((E.proj (\u22c3 n, A n)).toClm x))",
+      "hash": "79ea19e133bc79f8"
+    },
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::tendsto_proj_iInter_of_antitone": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 836,
+      "name": "tendsto_proj_iInter_of_antitone",
+      "kind": "theorem",
+      "signature": "theorem tendsto_proj_iInter_of_antitone (E : ProjectionValuedMeasure H) {C : \u2115 \u2192 Set \u211d} (hanti : Antitone C) (x : H) : Filter.Tendsto (fun n => (E.proj (C n)).toClm x) Filter.atTop (nhds ((E.proj (\u22c2 n, C n)).toClm x))",
+      "hash": "c529b2f2a84018c6"
+    },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_sq_proj_eq_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 752,
+      "line": 885,
       "name": "norm_sq_proj_eq_sum",
       "kind": "theorem",
       "signature": "theorem norm_sq_proj_eq_sum (E : ProjectionValuedMeasure H) (N : \u2115) (f : \u2115 \u2192 Set \u211d) (hf_disj : Pairwise (Disjoint on f)) (hf_tail : \u2200 k, N \u2264 k \u2192 f k = \u2205) (x : H) : \u2016(E.proj (\u22c3 i, f i)).toClm x\u2016 * \u2016(E.proj (\u22c3 i, f i)).toClm x\u2016 = Finset.sum (Finset.range N) (fun i => \u2016(E.proj (f i)).toClm x\u2016 * \u2016(E.proj (f i)).toClm x\u2016)",
@@ -14931,7 +15171,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadic_family_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 768,
+      "line": 901,
       "name": "dyadic_family_disjoint",
       "kind": "theorem",
       "signature": "theorem dyadic_family_disjoint (n : \u2115) : Pairwise (Disjoint on (fun k : \u2115 => let ik",
@@ -14939,7 +15179,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadic_interval_subset": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 778,
+      "line": 911,
       "name": "dyadic_interval_subset",
       "kind": "theorem",
       "signature": "theorem dyadic_interval_subset (n : \u2115) (k : \u2115) (hk : k < 2 * n * 2^n) : Ico ((-(n : \u2124) * 2^n + k : \u2124) / (2^n : \u211d)) (((-(n : \u2124) * 2^n + k : \u2124) + 1) / (2^n : \u211d)) \u2286 Ico (-(n : \u211d)) (n : \u211d)",
@@ -14947,7 +15187,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 800,
+      "line": 933,
       "name": "dyadicFamily",
       "kind": "def",
       "signature": "def dyadicFamily (n : \u2115) (k : \u2115) : Set \u211d := if k < 2 * n * 2^n then let ik",
@@ -14955,7 +15195,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_tail": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 806,
+      "line": 939,
       "name": "dyadicFamily_tail",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_tail (n : \u2115) (k : \u2115) (hk : 2 * n * 2^n \u2264 k) : dyadicFamily n k = \u2205",
@@ -14963,7 +15203,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 810,
+      "line": 943,
       "name": "dyadicFamily_eq",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_eq (n : \u2115) (k : \u2115) (hk : k < 2 * n * 2^n) : dyadicFamily n k = let ik",
@@ -14971,7 +15211,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 816,
+      "line": 949,
       "name": "dyadicFamily_disjoint",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_disjoint (n : \u2115) : Pairwise (Disjoint on dyadicFamily n)",
@@ -14979,7 +15219,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::dyadicFamily_iUnion_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 826,
+      "line": 959,
       "name": "dyadicFamily_iUnion_eq",
       "kind": "theorem",
       "signature": "theorem dyadicFamily_iUnion_eq (n : \u2115) : \u22c3 k, dyadicFamily n k = Ico (-(n : \u211d)) (n : \u211d)",
@@ -14987,7 +15227,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_eq_proj_norm_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 882,
+      "line": 1015,
       "name": "sum_norm_sq_eq_proj_norm_sq",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_eq_proj_norm_sq (E : ProjectionValuedMeasure H) (n : \u2115) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik",
@@ -14995,7 +15235,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::hasSum_norm_sq_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 923,
+      "line": 1056,
       "name": "hasSum_norm_sq_proj",
       "kind": "theorem",
       "signature": "theorem hasSum_norm_sq_proj (E : ProjectionValuedMeasure H) (f : \u2115 \u2192 Set \u211d) (hf_disj : Pairwise (Disjoint on f)) (x : H) : HasSum (fun i => \u2016(E.proj (f i)).toClm x\u2016 * \u2016(E.proj (f i)).toClm x\u2016) (\u2016(E.proj (\u22c3 i, f i)).toClm x\u2016 * \u2016(E.proj (\u22c3 i, f i)).toClm x\u2016)",
@@ -15003,7 +15243,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMSetFn": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 966,
+      "line": 1099,
       "name": "scalarPVMSetFn",
       "kind": "def",
       "signature": "private def scalarPVMSetFn (E : ProjectionValuedMeasure H) (x : H) : \u2200 (S : Set \u211d), MeasurableSet S \u2192 ENNReal",
@@ -15011,7 +15251,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMSetFn_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 970,
+      "line": 1103,
       "name": "scalarPVMSetFn_empty",
       "kind": "theorem",
       "signature": "private theorem scalarPVMSetFn_empty (E : ProjectionValuedMeasure H) (x : H) : scalarPVMSetFn E x \u2205 MeasurableSet.empty = 0",
@@ -15019,7 +15259,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMSetFn_iUnion": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 976,
+      "line": 1109,
       "name": "scalarPVMSetFn_iUnion",
       "kind": "theorem",
       "signature": "private theorem scalarPVMSetFn_iUnion (E : ProjectionValuedMeasure H) (x : H) : \u2200 \u2983f : \u2115 \u2192 Set \u211d\u2984 (hf : \u2200 i, MeasurableSet (f i)), Pairwise (Disjoint on f) \u2192 scalarPVMSetFn E x (\u22c3 i, f i) (MeasurableSet.iUnion hf) = \u2211' i, scalarPVMSetFn E x (f i) (hf i)",
@@ -15027,7 +15267,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1017,
+      "line": 1150,
       "name": "scalarPVMMeasure",
       "kind": "def",
       "signature": "noncomputable def scalarPVMMeasure (E : ProjectionValuedMeasure H) (x : H) : MeasureTheory.Measure \u211d",
@@ -15035,7 +15275,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1023,
+      "line": 1156,
       "name": "scalarPVMMeasure_apply",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_apply (E : ProjectionValuedMeasure H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasure E x S = ENNReal.ofReal (\u2016(E.proj S).toClm x\u2016 * \u2016(E.proj S).toClm x\u2016)",
@@ -15043,7 +15283,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_eq_re_inner": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1051,
+      "line": 1184,
       "name": "scalarPVMMeasure_eq_re_inner",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_eq_re_inner (E : ProjectionValuedMeasure H) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasure E x S = ENNReal.ofReal (RCLike.re (@inner \u2102 H _ x ((E.proj S).toClm x)))",
@@ -15051,7 +15291,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1086,
+      "line": 1219,
       "name": "scalarPVMMeasure_smul",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : \u2102) (x : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasure E (c \u2022 x) S = ENNReal.ofReal (\u2016c\u2016 * \u2016c\u2016) * scalarPVMMeasure E x S",
@@ -15059,7 +15299,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_parallelogram": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1108,
+      "line": 1241,
       "name": "scalarPVMMeasure_parallelogram",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) (hS : MeasurableSet S) : scalarPVMMeasure E (x + y) S + scalarPVMMeasure E (x - y) S = 2 * (scalarPVMMeasure E x S + scalarPVMMeasure E y S)",
@@ -15067,7 +15307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_collapse": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1133,
+      "line": 1266,
       "name": "inner_proj_collapse",
       "kind": "theorem",
       "signature": "theorem inner_proj_collapse (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) : @inner \u2102 H _ x ((E.proj S).toClm y) = @inner \u2102 H _ ((E.proj S).toClm x) ((E.proj S).toClm y)",
@@ -15075,7 +15315,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_eq_polarization": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1155,
+      "line": 1288,
       "name": "inner_proj_eq_polarization",
       "kind": "theorem",
       "signature": "theorem inner_proj_eq_polarization (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) : @inner \u2102 H _ x ((E.proj S).toClm y) = ((\u2016(E.proj S).toClm (x + y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S).toClm (x - y)\u2016 : \u2102) ^ 2 + ((\u2016(E.proj S).toClm (x - Complex.I \u2022 y)\u2016 : \u2102) ^ 2 - (\u2016(E.proj S).toClm (x + Complex.I \u2022 y)\u2016 : \u2102) ^ 2) * Complex.I) / 4",
@@ -15083,7 +15323,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_polarization": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1183,
+      "line": 1316,
       "name": "scalarPVMMeasure_polarization",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_polarization (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) (hS : MeasurableSet S) : @inner \u2102 H _ x ((E.proj S).toClm y) = (((scalarPVMMeasure E (x + y) S).toReal : \u2102) - ((scalarPVMMeasure E (x - y) S).toReal : \u2102) + (((scalarPVMMeasure E (x - Complex.I \u2022 y) S).toReal : \u2102) - ((scalarPVMMeasure E (x + Complex.I \u2022 y) S).toReal : \u2102)) * Complex.I) / 4",
@@ -15091,7 +15331,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_conj_symm": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1208,
+      "line": 1341,
       "name": "inner_proj_conj_symm",
       "kind": "theorem",
       "signature": "theorem inner_proj_conj_symm (E : ProjectionValuedMeasure H) (x y : H) (S : Set \u211d) : @inner \u2102 H _ y ((E.proj S).toClm x) = (starRingEnd \u2102) (@inner \u2102 H _ x ((E.proj S).toClm y))",
@@ -15099,7 +15339,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_proj_pair_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1225,
+      "line": 1358,
       "name": "inner_proj_pair_add",
       "kind": "theorem",
       "signature": "theorem inner_proj_pair_add (E : ProjectionValuedMeasure H) {S T : Set \u211d} (hST : Disjoint S T) (x y : H) : @inner \u2102 H _ x ((E.proj (S \u222a T)).toClm y) = @inner \u2102 H _ x ((E.proj S).toClm y) + @inner \u2102 H _ x ((E.proj T).toClm y)",
@@ -15107,7 +15347,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::hasSum_inner_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1252,
+      "line": 1385,
       "name": "hasSum_inner_proj",
       "kind": "theorem",
       "signature": "theorem hasSum_inner_proj (E : ProjectionValuedMeasure H) (f : \u2115 \u2192 Set \u211d) (hf_disj : Pairwise (Disjoint on f)) (x y : H) : HasSum (fun i => @inner \u2102 H _ x ((E.proj (f i)).toClm y)) (@inner \u2102 H _ x ((E.proj (\u22c3 i, f i)).toClm y))",
@@ -15115,7 +15355,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagSetFn_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1283,
+      "line": 1416,
       "name": "offDiagSetFn_empty",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFn_empty (E : ProjectionValuedMeasure H) (x y : H) : offDiagSetFn E x y \u2205 = 0",
@@ -15123,7 +15363,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagSetFn_not_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1289,
+      "line": 1422,
       "name": "offDiagSetFn_not_measurable",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFn_not_measurable (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : \u00ac MeasurableSet S) : offDiagSetFn E x y S = 0",
@@ -15131,7 +15371,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagSetFn_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1294,
+      "line": 1427,
       "name": "offDiagSetFn_apply",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFn_apply (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagSetFn E x y S = @inner \u2102 H _ x ((E.proj S).toClm y)",
@@ -15139,7 +15379,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagSetFn_iUnion": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1300,
+      "line": 1433,
       "name": "offDiagSetFn_iUnion",
       "kind": "theorem",
       "signature": "private theorem offDiagSetFn_iUnion (E : ProjectionValuedMeasure H) (x y : H) {f : \u2115 \u2192 Set \u211d} (hf : \u2200 i, MeasurableSet (f i)) (hf_disj : Pairwise (Disjoint on f)) : HasSum (fun i => offDiagSetFn E x y (f i)) (offDiagSetFn E x y (\u22c3 i, f i))",
@@ -15147,7 +15387,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagComplexMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1332,
+      "line": 1465,
       "name": "offDiagComplexMeasure",
       "kind": "def",
       "signature": "noncomputable def offDiagComplexMeasure (E : ProjectionValuedMeasure H) (x y : H) : MeasureTheory.ComplexMeasure \u211d where measureOf'",
@@ -15155,7 +15395,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagComplexMeasure_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1346,
+      "line": 1479,
       "name": "offDiagComplexMeasure_apply",
       "kind": "theorem",
       "signature": "theorem offDiagComplexMeasure_apply (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagComplexMeasure E x y S = @inner \u2102 H _ x ((E.proj S).toClm y)",
@@ -15163,7 +15403,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagComplexMeasure_apply_eq_scalarMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1355,
+      "line": 1488,
       "name": "offDiagComplexMeasure_apply_eq_scalarMeasure",
       "kind": "theorem",
       "signature": "theorem offDiagComplexMeasure_apply_eq_scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagComplexMeasure E x y S = scalarMeasure E x y S",
@@ -15171,7 +15411,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1361,
+      "line": 1494,
       "name": "scalarPVMMeasure_empty",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x \u2205 = 0",
@@ -15179,7 +15419,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1366,
+      "line": 1499,
       "name": "scalarPVMMeasure_univ",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_univ (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x univ = ENNReal.ofReal (\u2016x\u2016 * \u2016x\u2016)",
@@ -15187,7 +15427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_isFiniteMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1375,
+      "line": 1508,
       "name": "scalarPVMMeasure_isFiniteMeasure",
       "kind": "instance",
       "signature": "instance scalarPVMMeasure_isFiniteMeasure (E : ProjectionValuedMeasure H) (x : H) : IsFiniteMeasure (scalarPVMMeasure E x) where measure_univ_lt_top",
@@ -15195,7 +15435,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1415,
+      "line": 1548,
       "name": "offDiagIntegral",
       "kind": "def",
       "signature": "noncomputable def offDiagIntegral (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x y : H) : \u2102",
@@ -15203,7 +15443,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1432,
+      "line": 1565,
       "name": "offDiagIntegral_indicator",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y = @inner \u2102 H _ x ((E.proj S).toClm y)",
@@ -15211,7 +15451,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator_eq_measure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1449,
+      "line": 1582,
       "name": "offDiagIntegral_indicator_eq_measure",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator_eq_measure (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y = offDiagComplexMeasure E x y S",
@@ -15219,7 +15459,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1458,
+      "line": 1591,
       "name": "offDiagIntegral_smul",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_smul (E : ProjectionValuedMeasure H) (c : \u2102) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegral E (fun t => c \u2022 f t) x y = c \u2022 offDiagIntegral E f x y",
@@ -15227,7 +15467,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1467,
+      "line": 1600,
       "name": "offDiagIntegral_zero",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_zero (E : ProjectionValuedMeasure H) (x y : H) : offDiagIntegral E (fun _ => (0 : \u2102)) x y = 0",
@@ -15235,7 +15475,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator_add_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1475,
+      "line": 1608,
       "name": "offDiagIntegral_indicator_add_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator_add_right (E : ProjectionValuedMeasure H) (x y\u2081 y\u2082 : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x (y\u2081 + y\u2082) = offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y\u2081 + offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y\u2082",
@@ -15243,7 +15483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator_smul_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1485,
+      "line": 1618,
       "name": "offDiagIntegral_indicator_smul_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator_smul_right (E : ProjectionValuedMeasure H) (c : \u2102) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x (c \u2022 y) = c \u2022 offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y",
@@ -15251,7 +15491,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator_conj_symm": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1495,
+      "line": 1628,
       "name": "offDiagIntegral_indicator_conj_symm",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator_conj_symm (E : ProjectionValuedMeasure H) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) y x = (starRingEnd \u2102) (offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y)",
@@ -15259,7 +15499,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator_add_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1504,
+      "line": 1637,
       "name": "offDiagIntegral_indicator_add_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator_add_left (E : ProjectionValuedMeasure H) (x\u2081 x\u2082 y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (x\u2081 + x\u2082) y = offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x\u2081 y + offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x\u2082 y",
@@ -15267,7 +15507,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_indicator_smul_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1516,
+      "line": 1649,
       "name": "offDiagIntegral_indicator_smul_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_indicator_smul_left (E : ProjectionValuedMeasure H) (c : \u2102) (x y : H) {S : Set \u211d} (hS : MeasurableSet S) : offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (c \u2022 x) y = (starRingEnd \u2102) c \u2022 offDiagIntegral E (fun t => S.indicator (fun _ => (1 : \u2102)) t) x y",
@@ -15275,7 +15515,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_smul_measure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1527,
+      "line": 1660,
       "name": "scalarPVMMeasure_smul_measure",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_smul_measure (E : ProjectionValuedMeasure H) (c : \u2102) (x : H) : scalarPVMMeasure E (c \u2022 x) = (ENNReal.ofReal (\u2016c\u2016 * \u2016c\u2016)) \u2022 scalarPVMMeasure E x",
@@ -15283,7 +15523,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::integral_scalarPVMMeasure_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1536,
+      "line": 1669,
       "name": "integral_scalarPVMMeasure_smul",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasure_smul (E : ProjectionValuedMeasure H) (c : \u2102) (x : H) (f : \u211d \u2192 \u2102) : \u222b t, f t \u2202(scalarPVMMeasure E (c \u2022 x)) = (\u2016c\u2016 * \u2016c\u2016 : \u211d) \u2022 \u222b t, f t \u2202(scalarPVMMeasure E x)",
@@ -15291,7 +15531,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_integrable_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1552,
+      "line": 1685,
       "name": "scalarPVMMeasure_integrable_of_bounded",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_integrable_of_bounded (E : ProjectionValuedMeasure H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : AEStronglyMeasurable f (scalarPVMMeasure E v)) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Integrable f (scalarPVMMeasure E v)",
@@ -15299,7 +15539,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_parallelogram_measure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1568,
+      "line": 1701,
       "name": "scalarPVMMeasure_parallelogram_measure",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_parallelogram_measure (E : ProjectionValuedMeasure H) (x y : H) : scalarPVMMeasure E (x + y) + scalarPVMMeasure E (x - y) = (2 : ENNReal) \u2022 (scalarPVMMeasure E x + scalarPVMMeasure E y)",
@@ -15307,7 +15547,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::integral_scalarPVMMeasure_parallelogram": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1586,
+      "line": 1719,
       "name": "integral_scalarPVMMeasure_parallelogram",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasure_parallelogram (E : ProjectionValuedMeasure H) (x y : H) (f : \u211d \u2192 \u2102) (h\u2081 : Integrable f (scalarPVMMeasure E (x + y))) (h\u2082 : Integrable f (scalarPVMMeasure E (x - y))) (h\u2083 : Integrable f (scalarPVMMeasure E x)) (h\u2084 : Integrable f (scalarPVMMeasure E y)) : (\u222b t, f t \u2202(scalarPVMMeasure E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasure E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasure E x)) + (\u222b t, f t \u2202(scalarPVMMeasure E y)))",
@@ -15315,7 +15555,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::integral_scalarPVMMeasure_parallelogram_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1607,
+      "line": 1740,
       "name": "integral_scalarPVMMeasure_parallelogram_of_bounded",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasure_parallelogram_of_bounded (E : ProjectionValuedMeasure H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : (\u222b t, f t \u2202(scalarPVMMeasure E (x + y))) + (\u222b t, f t \u2202(scalarPVMMeasure E (x - y))) = 2 * ((\u222b t, f t \u2202(scalarPVMMeasure E x)) + (\u222b t, f t \u2202(scalarPVMMeasure E y)))",
@@ -15323,7 +15563,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1623,
+      "line": 1756,
       "name": "offDiagIntegral_add",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasure E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasure E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasure E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasure E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasure E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVM",
@@ -15331,7 +15571,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1642,
+      "line": 1775,
       "name": "offDiagIntegral_sub",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_sub (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) (hf\u2081 : Integrable f (scalarPVMMeasure E (x + y))) (hg\u2081 : Integrable g (scalarPVMMeasure E (x + y))) (hf\u2082 : Integrable f (scalarPVMMeasure E (x - y))) (hg\u2082 : Integrable g (scalarPVMMeasure E (x - y))) (hf\u2083 : Integrable f (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hg\u2083 : Integrable g (scalarPVMMeasure E (x - Complex.I \u2022 y))) (hf\u2084 : Integrable f (scalarPVMMeasure E (x + Complex.I \u2022 y))) (hg\u2084 : Integrable g (scalarPVM",
@@ -15339,7 +15579,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_add_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1667,
+      "line": 1800,
       "name": "offDiagIntegral_add_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_add_of_bounded (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegral E (fun t => f t + g t) x y = offDiagIntegral E f x y + offDiagIntegral E g x y",
@@ -15347,7 +15587,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::offDiagIntegral_sub_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1688,
+      "line": 1821,
       "name": "offDiagIntegral_sub_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegral_sub_of_bounded (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x y : H) {Cf Cg : \u211d} (hf_meas : Measurable f) (hg_meas : Measurable g) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hg_bdd : \u2200 t, \u2016g t\u2016 \u2264 Cg) : offDiagIntegral E (fun t => f t - g t) x y = offDiagIntegral E f x y - offDiagIntegral E g x y",
@@ -15355,7 +15595,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_proj_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1703,
+      "line": 1836,
       "name": "sum_norm_sq_proj_mono",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik",
@@ -15363,7 +15603,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepApprox_factored": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1725,
+      "line": 1858,
       "name": "stepApprox_factored",
       "kind": "theorem",
       "signature": "theorem stepApprox_factored (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (stepApprox E f n) x = (stepApprox E f n) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)",
@@ -15371,7 +15611,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_outer_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1771,
+      "line": 1904,
       "name": "norm_stepApprox_outer_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016",
@@ -15379,7 +15619,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_diff_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1795,
+      "line": 1928,
       "name": "norm_stepApprox_diff_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_diff_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f n) x\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016 + \u2016(stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x) - (stepApprox E f n) x\u2016",
@@ -42699,7 +42939,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::jost_cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1486,
+      "line": 1502,
       "name": "jost_cpt_theorem",
       "kind": "theorem",
       "signature": "theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
@@ -42707,7 +42947,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_theorem_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1576,
+      "line": 1592,
       "name": "cpt_theorem_unconditional",
       "kind": "theorem",
       "signature": "theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
@@ -42715,7 +42955,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1658,
+      "line": 1674,
       "name": "cpt_implies_equal_masses",
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form: takes the CPT operator + intertwining directly. -/ (\u0398 : CPTOperator H) (h_intertwine : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) : \u2203 (\u0398 : CPTOperator H), /- \u0398 i",
@@ -42723,7 +42963,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_implies_equal_masses_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1695,
+      "line": 1711,
       "name": "cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)",
@@ -42731,7 +42971,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_translation_inner_product": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1733,
+      "line": 1749,
       "name": "cpt_translation_inner_product",
       "kind": "theorem",
       "signature": "theorem cpt_translation_inner_product {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v w : H) (hv : v \u2208 qft.commonDomain) (hw : w \u2208 qft.commonDomain) : @inner ",
@@ -42739,7 +42979,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_mass_expectation_invariant": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1764,
+      "line": 1780,
       "name": "cpt_mass_expectation_invariant",
       "kind": "theorem",
       "signature": "theorem cpt_mass_expectation_invariant {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v : H) (hv : v \u2208 qft.commonDomain) : @inner \u2102 H _ (\u0398.toFun v) (qft.poinca",
@@ -42747,7 +42987,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1809,
+      "line": 1825,
       "name": "cplear_mass_test_bound",
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
@@ -42755,7 +42995,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1812,
+      "line": 1828,
       "name": "cplear_mass_test_bound_pos",
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
@@ -42763,7 +43003,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_pvm_commutes": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1853,
+      "line": 1869,
       "name": "cpt_preserves_mass_gap_of_pvm_commutes",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_pvm_commutes {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- Stone-bridge output: \u0398 commutes with every spectral projection E(S) of the Hamiltonian P\u2080 on the common domain. s797: quantified over measurable S \u2014 the Borel-grade PVM's sets. -/ (hcomm : \u2200 (S : Set \u211d) (hS : Measur",
@@ -42771,7 +43011,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::CPTOperator.toAntiunitaryInvolution": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1897,
+      "line": 1913,
       "name": "CPTOperator.toAntiunitaryInvolution",
       "kind": "def",
       "signature": "def CPTOperator.toAntiunitaryInvolution {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : AntiunitaryInvolution H where toFun",
@@ -42779,7 +43019,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap_of_conjPVM_fixed": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1925,
+      "line": 1941,
       "name": "cpt_preserves_mass_gap_of_conjPVM_fixed",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap_of_conjPVM_fixed {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- the Hamiltonian's PVM is fixed by antiunitary conjugation. s797: per measurable S \u2014 the Borel-grade PVM's sets. -/ (hfix : \u2200 (S : Set \u211d) (hS : MeasurableSet S), \u0398.toAntiunitaryInvolution.conjProj (qft.spectralMeasu",
@@ -42787,7 +43027,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean::cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 2013,
+      "line": 2029,
       "name": "cpt_preserves_mass_gap",
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the spectral-commutation argument -/ (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v",
@@ -53267,7 +53507,7 @@
     },
     "PhysProof/Targets/MassGapFromLattice.lean::lattice_to_wightman_unconditional": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1469,
+      "line": 1476,
       "name": "lattice_to_wightman_unconditional",
       "kind": "theorem",
       "signature": "theorem lattice_to_wightman_unconditional {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
@@ -53275,7 +53515,7 @@
     },
     "PhysProof/Targets/MassGapFromLattice.lean::lattice_to_wightman_unconditional_strong": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1557,
+      "line": 1564,
       "name": "lattice_to_wightman_unconditional_strong",
       "kind": "theorem",
       "signature": "theorem lattice_to_wightman_unconditional_strong {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227",
@@ -53387,7 +53627,7 @@
     },
     "PhysProof/Targets/MassGapFromOS.lean::os_reconstruction_with_mass_gap_unconditional": {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 605,
+      "line": 613,
       "name": "os_reconstruction_with_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem os_reconstruction_with_mass_gap_unconditional {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (os : OSTheory) (\u0394 : \u211d) (hgap : os.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394' : \u211d, 0 < \u0394' \u2227 qft.hasMassGap \u0394'",
@@ -53395,7 +53635,7 @@
     },
     "PhysProof/Targets/MassGapFromOS.lean::ym_wightman_from_os": {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 660,
+      "line": 668,
       "name": "ym_wightman_from_os",
       "kind": "theorem",
       "signature": "theorem ym_wightman_from_os {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] /- Conditional form: takes the Wightman-from-OS output as a hypothesis tuple, delegating to the session-209 conditional `os_reconstruction_with_mass_gap`. -/ (H_space : Type) [hN : NormedAddCommGroup H_space] [hI : InnerProductSpace \u2102 H_space] [hC : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (h_nt : qft.isNontrivial) (\u0394' : \u211d) (h\u0394' : 0 < \u0394') (hgap : qft.hasMassGap ",
@@ -54347,7 +54587,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_existence_and_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 476,
+      "line": 491,
       "name": "yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_existence_and_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassicalLimit classicalAction",
@@ -54355,7 +54595,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_unbounded_action_yields_false": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 548,
+      "line": 565,
       "name": "constructive_yang_mills_existence_unbounded_action_yields_false",
       "kind": "theorem",
       "signature": "theorem constructive_yang_mills_existence_unbounded_action_yields_false {G : Type} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (h : \u2200 (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d), \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassical",
@@ -54363,7 +54603,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_lattice_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 602,
+      "line": 619,
       "name": "yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u0394 \u2264 1 / ((L : \u211d) + 1) \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394 \u2227 gap = \u03b2 + \u0394",
@@ -54371,7 +54611,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 640,
+      "line": 657,
       "name": "yang_mills_3d_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace \u2102 H_space] [hcs : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (hnt : qft.isNontrivial) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : qft.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFie",
@@ -54379,7 +54619,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 670,
+      "line": 687,
       "name": "yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
@@ -54387,7 +54627,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::free_scalar_has_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 739,
+      "line": 756,
       "name": "free_scalar_has_mass_gap",
       "kind": "theorem",
       "signature": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m)",
@@ -54395,7 +54635,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_it_from_bit": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 780,
+      "line": 797,
       "name": "yang_mills_it_from_bit",
       "kind": "theorem",
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsS",

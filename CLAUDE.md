@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T01:51:25-06:00 -->
+<!-- Last updated: 2026-08-12T07:09:06-06:00 -->
 
 ## Current Project State
 
@@ -310,10 +310,17 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       818 sessions
+       819 sessions
 
 ### Next Priority
-1. **`prop-2026-08-12-009`, `-008`, `-007`** — all waiting on Mischa; `-009`
-   is the one that unblocks the spectral repair.
-2. **Automating the dimension** — a Lean command for hypothesis-type closure
-   would make it a real gate. Level 2.
+============================================================
+  Top 5 proof targets
+  Total: 7 open | 684 done | 0 stuck
+============================================================
+
+ → 1. theorem Wightman_massGap_implies_OS_massGap
+      PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2054
+      Difficulty: very-hard  |  Unblocks: 2  |  Attempts: 24
+      Strategy: Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS cons...
+      Ref: [OS (1975)](https://link.springer.com/article/10.1007/BF01645738)
+- …(truncated — see latest journal)
