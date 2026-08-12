@@ -202,3 +202,13 @@ docs/papers/*.pdf
 # path whose parent directory is itself excluded.
 /.work/*
 !/.work/papers-link-agents/
+
+# Per-session build/loop transcripts (s801+ accumulation, gitignored s820).
+# These are scratch: the verdict that matters is recorded in the journal and in
+# .last-build-output. Left untracked they pile up in `git status`, which is the
+# ONE list that surfaces genuinely orphaned work — s820 found 93 uncommitted
+# lines of s819 deploy work in it, under 26 log files.
+.s[0-9][0-9][0-9]-fullbuild*.log
+.s[0-9][0-9][0-9]-loopstart.log
+.s[0-9][0-9][0-9]-resume.log
+.envcheck-cache-test.*
