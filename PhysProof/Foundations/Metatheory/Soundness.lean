@@ -675,12 +675,12 @@ theorem self_verification_chain_conclusion_degenerate :
     faithful encoder `VEnv → List UInt8` exists at this type** — the pinned
     encoding is not unwritten, it is unwritable until `VEnv` changes shape.
 
-    **Honest scope.** What is formalized below is the injection, which is the
-    load-bearing half. The two remaining steps — `Infinite VDefEq` and
-    `Countable (List UInt8)` — are not formalized here: the `Countable`
-    instance for `List UInt8` is not reachable from this module's import set
-    (checked s803, `synthInstanceFailed`). Closing them would upgrade the
-    prose conclusion above to a theorem, and is the named next brick. -/
+    The conclusion is `no_injective_venv_byte_encoder` below, which is a
+    theorem rather than a remark. Its proof is Cantor's diagonal, routed
+    through `Function.cantor_injective`; it needs no `Countable` instance
+    for `List UInt8` (that instance is in fact not reachable from this
+    module's import set — checked s803, `synthInstanceFailed`) because the
+    byte lists are embedded *into* `VDefEq` rather than counted. -/
 theorem venv_powerset_injects :
     Function.Injective
       (fun P : VDefEq → Prop =>
@@ -688,6 +688,75 @@ theorem venv_powerset_injects :
   intro a b h
   have := congrArg VEnv.defeqs h
   simpa using this
+
+/-- Byte lists embed into `VExpr` as right-nested application spines, one
+    application per byte, with the byte carried in a de Bruijn index shifted
+    by one so the empty list stays distinguishable. -/
+def byteListToVExpr : List UInt8 → VExpr
+  | []     => .bvar 0
+  | b :: t => .app (.bvar (b.toNat + 1)) (byteListToVExpr t)
+
+theorem byteListToVExpr_inj : Function.Injective byteListToVExpr := by
+  intro a
+  induction a with
+  | nil =>
+      intro b h
+      cases b with
+      | nil => rfl
+      | cons y ys => simp [byteListToVExpr] at h
+  | cons x xs ih =>
+      intro b h
+      cases b with
+      | nil => simp [byteListToVExpr] at h
+      | cons y ys =>
+          simp only [byteListToVExpr, VExpr.app.injEq, VExpr.bvar.injEq,
+            Nat.add_right_cancel_iff] at h
+          exact congrArg₂ List.cons (UInt8.toNat_inj.mp h.1) (ih h.2)
+
+/-- …and hence into `VDefEq`, whose `lhs` field is a `VExpr`. -/
+def byteListToVDefEq (l : List UInt8) : VDefEq :=
+  { uvars := 0, lhs := byteListToVExpr l, rhs := .bvar 0, type := .bvar 0 }
+
+theorem byteListToVDefEq_inj : Function.Injective byteListToVDefEq :=
+  fun _ _ h => byteListToVExpr_inj (congrArg VDefEq.lhs h)
+
+/-- Every set of definitional equalities is the `defeqs` field of some `VEnv`.
+    This is the step that makes `VEnv` at least as large as `Set VDefEq`. -/
+def venvOfDefeqSet (S : Set VDefEq) : VEnv :=
+  { constants := fun _ => none, defeqs := fun d => d ∈ S }
+
+theorem venvOfDefeqSet_inj : Function.Injective venvOfDefeqSet := by
+  intro S T h
+  have h3 := congrArg VEnv.defeqs h
+  ext d
+  exact iff_of_eq (congrFun h3 d)
+
+/-- **No faithful input encoder for `VEnv` exists (session 803).**
+
+    `self_verification_chain`'s docstring plans to remove the `∃ inp` slack
+    by pinning the Brainfuck program's input to "a concrete encoding of
+    `(env, decl, fuel)`", and records the obstruction as "blocked on
+    finite-`VEnv` environments". This theorem says the obstruction is not
+    difficulty and not effort: at the current type there is **no** injective
+    `VEnv → List UInt8` at all, so no faithful encoding exists to pin to.
+
+    The proof is Cantor's diagonal. `VEnv.defeqs : VDefEq → Prop` makes
+    `VEnv` at least as large as `Set VDefEq` (`venvOfDefeqSet_inj`), while
+    byte lists embed *into* `VDefEq` (`byteListToVDefEq_inj`). An injective
+    encoder would compose these into an injection `Set VDefEq → VDefEq`,
+    which `Function.cantor_injective` forbids.
+
+    **What this does and does not license.** It does not say the chain is
+    unprovable — it says the *pinning strategy named in the docstring* cannot
+    be executed until `VEnv` changes shape (a finite or otherwise countable
+    environment type). That is a design decision about `VExpr.lean`, not a
+    proof obligation, and it is the honest referent for this target. -/
+theorem no_injective_venv_byte_encoder (enc : VEnv → List UInt8) :
+    ¬ Function.Injective enc :=
+  fun hinj =>
+    Function.cantor_injective
+      (fun S : Set VDefEq => byteListToVDefEq (enc (venvOfDefeqSet S)))
+      (fun _ _ h => venvOfDefeqSet_inj (hinj (byteListToVDefEq_inj h)))
 
 end PhysProof.Metatheory
 
