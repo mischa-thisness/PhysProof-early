@@ -519,12 +519,24 @@ assert_axiom_cooccurrence_confined
 -- measurable-grade calculus off the axiom, path (b): resolvent-first through the
 -- axiom-free continuous calculus). When it lands, this line fails and the list
 -- shrinks with it — that failure is the intended notification.
+-- s804: two of the names below are carriers ON PURPOSE, and the gate was right
+-- to demand they be declared. `IndicatorBddRefutation.integralBounded_bad_eq_zero`
+-- and `integralBounded_indicatorBdd_tendsto_axiom_yields_false` are the landed
+-- refutation of the SECOND false axiom on this definition, and a refutation has
+-- to speak about the object the axiom is about — so they name `integralBounded`,
+-- whose definition carries this axiom. That is unavoidable and it is why the
+-- refutation also ships an `integralBounded`-free core
+-- (`IndicatorBddRefutation.dyadic_reading_refuted`, pinned pure by three
+-- `assert_not_axiom` guards in PVMIntegration.lean): without that core, a proof
+-- of `False` in this neighbourhood would be worthless, since `False` is already
+-- derivable here.
 assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
   PhysProof.AntiunitaryInvolution.commutes_integralBounded_of_fixed
   PhysProof.AntiunitaryInvolution.conjCLM_integralBounded
   PhysProof.AntiunitaryInvolution.conjCLM_integralBounded_of_fixed
   PhysProof.PVMRepresents
+  PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed
   PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals
@@ -542,6 +554,7 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
+  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
   PhysProof.ProjectionValuedMeasure.integralBounded_one
   PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox

@@ -4920,18 +4920,34 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     See `cauchySeq_stepApprox_measurable`
     (proved up to the inner Cauchy gap, session 157).
 
-    **Why axiom.** The mathematical claim is a routine consequence of
-    PVM σ-additivity — standard measure theory. Taking it as
-    Mathlib-debt unblocks several downstream uses
-    (`integralDomain_dense`, `ib_resolvent_left_inverse`) without
-    propagating a `sorry` token.
+    **⛔ REFUTED (session 803).** See
+    `integralBounded_indicatorBdd_tendsto_axiom_yields_false` and the
+    `IndicatorBddRefutation` section below. Kernel-checked twice from two
+    independently-constructed countermodels; the clean core stands on
+    `[propext, Classical.choice, Quot.sound]` alone. Retained and contained
+    rather than deleted, because the repair is one migration with
+    `weighted_stepFun_L2_convergence` (`prop-2026-08-08-005`) and deleting it
+    unilaterally would break its carriers before the destination exists.
 
-    **⚠ JUNK-ENTANGLED (2026-08-06 audit).** As stated, this axiom is
-    neither provable nor refutable: `integralBounded` is defined via
-    `limUnder`, which totalizes a diverging limit to a junk value, so for
-    measurable `f` where the underlying dyadic approximation diverges the
-    statement constrains the JUNK VALUE of `limUnder`, not the intended
-    integral. The honest repair states the convergence over a
+    **Why axiom — the sentence this replaces, and why it was wrong.** It read:
+    "the mathematical claim is a routine consequence of PVM σ-additivity —
+    standard measure theory." The claim σ-additivity supports is the BOREL
+    one, and this axiom states the dyadic-Riemann one. `borel_reading_gives_id`
+    proves the two disagree at the countermodel: the Borel reading gives `id`,
+    the stated reading gives `0`. Taking it as Mathlib debt did unblock
+    `integralDomain_dense` and `ib_resolvent_left_inverse` without propagating
+    a `sorry` token — and what it propagated instead was a false premise.
+
+    **⚠ JUNK-ENTANGLED (2026-08-06 audit) — MEASURED WRONG, s803.** That
+    audit concluded "as stated, this axiom is neither provable nor
+    refutable", on the ground that `integralBounded` is defined via
+    `limUnder`, which totalises a diverging limit to a junk value. The
+    reasoning is sound and the conclusion does not follow: at the s803
+    countermodel the dyadic approximations *converge* (`step_tendsto`,
+    axiom-clean), so `limUnder` returns a genuine limit and the refutation
+    lands at a non-junk instance. The verdict was too weak, not too strong —
+    a disposition of "unfalsifiable" is itself a claim, and this one went
+    five days without anyone trying to falsify it. The honest repair states the convergence over a
     representation that pins the limit (the clamp/Borel-grade chain), or
     adds the convergence certificate as a hypothesis. Until then: keep,
     consume nothing new from it, and treat its truth-value as
@@ -4963,6 +4979,303 @@ theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
       (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)
       Filter.atTop (nhds x) :=
   integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x
+
+/-! ### Refutation of `integralBounded_indicatorBdd_tendsto_axiom` (session 803)
+
+Companion to `WeightedStepFunRefutation` above, and the second false axiom
+rooted in the same left-endpoint dyadic-Riemann reading of `integralBounded`.
+
+**The countermodel.** Take `H = ℂ`, the point-mass PVM at `1/3`, and the
+symbol `f t = |t - 1/3|⁻¹`. `stepApprox` samples only at dyadic points
+`k/2ⁿ`, and `1/3` is not dyadic — so at every level `n` with `N ≤ 2ⁿ` the one
+cell carrying any mass has its sample point strictly within `2⁻ⁿ` of `1/3`
+without ever being `1/3`, hence `‖f‖ > N` there, hence `indicatorBdd f N`
+truncates it to `0`. Every other cell has projection `0`. So
+`integralBounded E (indicatorBdd f N) 1 = 0` for **every** `N`, and the axiom
+asserts that constant-zero sequence tends to `1`.
+
+**Riemann is not Borel, and both sides are checked here.** In Lean
+`f (1/3) = |0|⁻¹ = 0`, so `1/3 ∈ {t | ‖f t‖ ≤ N}` for every `N` and the
+σ-additivity statement the axiom's docstring *describes* really does give
+`id` (`borel_reading_gives_id`). The statement it *makes* gives `0`. The gap
+between the two is the defect.
+
+**The junk defence does not apply.** The axiom's 2026-08-06 note calls it
+"neither provable nor refutable" because `integralBounded` totalises a
+diverging limit through `limUnder`. Here the approximations *converge*
+(`step_tendsto`, axiom-clean), so `limUnder` returns a genuine limit and the
+refutation lands at a non-junk instance. That verdict was too weak, not too
+strong.
+
+**Positive controls, because a collapse proves nothing if the machine is
+dead.** `control_const_one` shows the same `stepApprox` returns the identity
+on the constant symbol; `control_bad_nonzero` shows the *same* countermodel
+symbol returns `1` at `(N, n) = (12, 2)`, where the sample point `1/4`
+satisfies `|1/4 - 1/3|⁻¹ = 12 ≤ 12`. The sequence genuinely moves `1 → 0`;
+the limit is earned.
+
+**Scope.** This is containment, not repair — the same posture as the s800
+refutation above. The axiom's carriers are a strict subset of
+`weighted_stepFun_L2_convergence`'s, so the two are one migration with one
+destination (the clamp/Borel-grade chain), blocked on `prop-2026-08-08-005`.
+
+Found by an adversarial two-agent pass in session 803: derived once, then
+re-derived independently from scratch by a second auditor who added the
+positive controls and the Borel-side check. -/
+
+namespace IndicatorBddRefutation
+
+open Filter Set
+
+open Classical in
+/-- Point-mass PVM at `θ` on `ℂ`. (The in-file `diracPVM` is `private` to an
+    earlier section; this is a local re-derivation.) -/
+noncomputable def dpvm (θ : ℝ) : ProjectionValuedMeasure ℂ where
+  proj S := if θ ∈ S then OrthogonalProjection.id else OrthogonalProjection.zero
+  proj_empty := if_neg (Set.notMem_empty θ)
+  proj_univ := if_pos (Set.mem_univ θ)
+  proj_inter S T := by
+    by_cases hS : θ ∈ S <;> by_cases hT : θ ∈ T <;>
+      simp [Set.mem_inter_iff, hS, hT, OrthogonalProjection.id,
+        OrthogonalProjection.zero, ContinuousLinearMap.comp_zero,
+        ContinuousLinearMap.zero_comp]
+  proj_iUnion_disjoint g hdisj x := by
+    by_cases hU : θ ∈ ⋃ i, g i
+    · obtain ⟨i₀, hi₀⟩ := Set.mem_iUnion.mp hU
+      rw [if_pos hU]
+      have hterm : ∀ i : ℕ,
+          ((if θ ∈ g i then OrthogonalProjection.id
+            else OrthogonalProjection.zero (H := ℂ)).toClm x)
+            = if i = i₀ then x else 0 := by
+        intro i
+        by_cases hii : i = i₀
+        · subst hii; rw [if_pos hi₀, if_pos rfl]; rfl
+        · have hnot : θ ∉ g i := fun hmem =>
+            Set.disjoint_left.mp (hdisj hii) hmem hi₀
+          rw [if_neg hnot, if_neg hii]; rfl
+      apply tendsto_atTop_of_eventually_const (i₀ := i₀ + 1)
+      intro m hm
+      calc (Finset.range m).sum (fun i =>
+              (if θ ∈ g i then OrthogonalProjection.id
+               else OrthogonalProjection.zero (H := ℂ)).toClm x)
+          = (Finset.range m).sum (fun i => if i = i₀ then x else 0) :=
+            Finset.sum_congr rfl (fun i _ => hterm i)
+        _ = x := by
+            rw [Finset.sum_ite_eq' (Finset.range m) i₀ (fun _ => x)]
+            rw [if_pos (Finset.mem_range.mpr (by omega))]
+    · rw [if_neg hU]
+      have hall : ∀ i : ℕ, θ ∉ g i := fun i hmem =>
+        hU (Set.mem_iUnion.mpr ⟨i, hmem⟩)
+      have hz : ∀ m, (Finset.range m).sum (fun i =>
+          (if θ ∈ g i then OrthogonalProjection.id
+           else OrthogonalProjection.zero (H := ℂ)).toClm x) = 0 := by
+        intro m
+        refine Finset.sum_eq_zero (fun i _ => ?_)
+        rw [if_neg (hall i)]; rfl
+      simp only [hz]
+      have hzz : (OrthogonalProjection.zero (H := ℂ)).toClm x = 0 := rfl
+      rw [hzz]
+      exact tendsto_const_nhds
+
+lemma dpvm_id_of_mem {θ : ℝ} {S : Set ℝ} (h : θ ∈ S) (x : ℂ) :
+    ((dpvm θ).proj S).toClm x = x := by
+  unfold dpvm; simp only [if_pos h]; rfl
+
+lemma dpvm_zero_of_notMem {θ : ℝ} {S : Set ℝ} (h : θ ∉ S) (x : ℂ) :
+    ((dpvm θ).proj S).toClm x = 0 := by
+  unfold dpvm; simp only [if_neg h]; rfl
+
+/-- The countermodel symbol `f t = |t - 1/3|⁻¹`. Measurable, and `f (1/3) = 0`
+    in Lean because `(0 : ℝ)⁻¹ = 0`. -/
+def bad : ℝ → ℂ := fun t => (((|t - 1 / 3|)⁻¹ : ℝ) : ℂ)
+
+lemma bad_meas : Measurable bad := by unfold bad; fun_prop
+
+lemma bad_at_third : bad (1 / 3) = 0 := by unfold bad; norm_num
+
+lemma norm_bad (t : ℝ) : ‖bad t‖ = (|t - 1 / 3|)⁻¹ := by
+  unfold bad
+  rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+
+/-- **Borel side.** `1/3` lies in `{t | ‖f t‖ ≤ N}` for every `N`, so the
+    σ-additivity reading the axiom's docstring describes gives the identity. -/
+lemma borel_reading_gives_id (N : ℕ) (x : ℂ) :
+    ((dpvm (1 / 3)).proj {t : ℝ | ‖bad t‖ ≤ (N : ℝ)}).toClm x = x := by
+  refine dpvm_id_of_mem ?_ x
+  show ‖bad (1 / 3)‖ ≤ (N : ℝ)
+  rw [bad_at_third]
+  simpa using (Nat.cast_nonneg N : (0:ℝ) ≤ (N:ℝ))
+
+/-- `1/3` is not dyadic, so it is never a `stepApprox` sample point. -/
+lemma not_dyadic (n : ℕ) (m : ℤ) : ((m : ℝ) / ((2 ^ n : ℕ) : ℝ)) ≠ 1 / 3 := by
+  intro h
+  have hpos : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) := by positivity
+  have h3 : (m : ℝ) * 3 = ((2 ^ n : ℕ) : ℝ) := by field_simp at h; linarith
+  have h4 : (m * 3 : ℤ) = ((2 ^ n : ℕ) : ℤ) := by exact_mod_cast h3
+  have hdvd : ((3 : ℕ) : ℤ) ∣ ((2 ^ n : ℕ) : ℤ) := ⟨m, by push_cast at h4 ⊢; linarith⟩
+  have hn3 : (3 : ℕ) ∣ 2 ^ n := by exact_mod_cast hdvd
+  have h32 : (3 : ℕ) ∣ 2 := Nat.Prime.dvd_of_dvd_pow Nat.prime_three hn3
+  norm_num at h32
+
+/-- **The mechanism.** For every level `n` with `N ≤ 2ⁿ` the whole dyadic step
+    operator collapses to zero. -/
+lemma step_collapses (N n : ℕ) (hn : (N : ℝ) ≤ 2 ^ n) :
+    stepApprox (dpvm (1 / 3)) (indicatorBdd bad N) n = 0 := by
+  rw [stepApprox]
+  refine Finset.sum_eq_zero (fun k _ => ?_)
+  set v : ℝ := (((-(n : ℤ) * (2 ^ n : ℕ) + (k : ℤ)) : ℤ) : ℝ) / ((2 ^ n : ℕ) : ℝ) with hv
+  by_cases hmem : (1 / 3 : ℝ) ∈ Ico v (v + 1 / ((2 ^ n : ℕ) : ℝ))
+  · obtain ⟨h1, h2⟩ := hmem
+    have h2n : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) := by positivity
+    have h2n' : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+    have hne : v ≠ 1 / 3 := not_dyadic n _
+    have hlt : v < 1 / 3 := lt_of_le_of_ne h1 hne
+    have hdpos : (0 : ℝ) < |v - 1 / 3| := by
+      rw [abs_pos]; intro hz; exact hne (by linarith)
+    have hdlt : |v - 1 / 3| < 1 / ((2 ^ n : ℕ) : ℝ) := by
+      rw [abs_of_neg (by linarith : v - 1 / 3 < 0)]; linarith
+    have hprod : (N : ℝ) * |v - 1 / 3| < 1 := by
+      have hs1 : (N : ℝ) * |v - 1 / 3| ≤ ((2 ^ n : ℕ) : ℝ) * |v - 1 / 3| := by
+        refine mul_le_mul_of_nonneg_right ?_ (le_of_lt hdpos)
+        rw [h2n']; exact hn
+      have hs2 : ((2 ^ n : ℕ) : ℝ) * |v - 1 / 3|
+          < ((2 ^ n : ℕ) : ℝ) * (1 / ((2 ^ n : ℕ) : ℝ)) :=
+        mul_lt_mul_of_pos_left hdlt h2n
+      have hone : ((2 ^ n : ℕ) : ℝ) * (1 / ((2 ^ n : ℕ) : ℝ)) = 1 := by field_simp
+      linarith
+    have hinv : (N : ℝ) < (|v - 1 / 3|)⁻¹ :=
+      lt_of_mul_lt_mul_right
+        (by rw [inv_mul_cancel₀ (ne_of_gt hdpos)]; exact hprod) (le_of_lt hdpos)
+    have hcoef : indicatorBdd bad N v = 0 := by
+      unfold indicatorBdd
+      rw [if_neg]
+      rw [norm_bad]
+      exact not_le.mpr hinv
+    show indicatorBdd bad N v • _ = 0
+    rw [hcoef, zero_smul]
+  · show indicatorBdd bad N v • ((dpvm (1/3)).proj _).toClm = 0
+    have hz : ((dpvm (1/3)).proj (Ico v (v + 1 / ((2 ^ n : ℕ) : ℝ)))).toClm
+        = (0 : ℂ →L[ℂ] ℂ) :=
+      ContinuousLinearMap.ext (fun y => dpvm_zero_of_notMem hmem y)
+    rw [hz, smul_zero]
+
+/-- The approximations **converge** — so `limUnder` returns a genuine limit and
+    the junk-value disposition does not shield the axiom here. -/
+lemma step_tendsto (N : ℕ) (y : ℂ) :
+    Tendsto (fun n => (stepApprox (dpvm (1 / 3)) (indicatorBdd bad N) n) y)
+      atTop (nhds 0) := by
+  have hbig : ∀ n : ℕ, N ≤ n → (N : ℝ) ≤ 2 ^ n := by
+    intro n hnn
+    calc (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hnn
+      _ ≤ 2 ^ n := by exact_mod_cast Nat.le_of_lt Nat.lt_two_pow_self
+  refine tendsto_atTop_of_eventually_const (i₀ := N) (fun n hnn => ?_)
+  rw [step_collapses N n (hbig n hnn)]
+  rfl
+
+/-- **Positive control 1.** The same machinery returns the identity on the
+    constant symbol, so the collapse above is not a dead-PVM artefact. -/
+lemma control_const_one :
+    (stepApprox (dpvm (1 / 3)) (fun _ => (1 : ℂ)) 1) (1 : ℂ) = (1 : ℂ) := by
+  rw [stepApprox]
+  norm_num [Finset.sum_range_succ, dpvm, Set.mem_Ico,
+    OrthogonalProjection.zero, OrthogonalProjection.id]
+
+/-- **Positive control 2.** The *same* countermodel symbol returns `1` at
+    `(N, n) = (12, 2)` — sample point `1/4`, and `|1/4 - 1/3|⁻¹ = 12 ≤ 12`. So
+    the sequence in `n` genuinely moves `1 → 0`. -/
+lemma control_bad_nonzero :
+    (stepApprox (dpvm (1 / 3)) (indicatorBdd bad 12) 2) (1 : ℂ) = (1 : ℂ) := by
+  rw [stepApprox]
+  norm_num [Finset.sum_range_succ, dpvm, Set.mem_Ico, indicatorBdd, norm_bad,
+    OrthogonalProjection.zero, OrthogonalProjection.id]
+
+/-- **The axiom-clean core.** Any operator assignment agreeing with the limit
+    of its own dyadic step approximations refutes the indicator-tendsto
+    statement. Mentions only `stepApprox` and `indicatorBdd`, never
+    `integralBounded`, so it stands on the pure kernel set and is therefore
+    *not* an artefact of the already-refuted `weighted_stepFun_L2_convergence`
+    that sits inside `integralBounded`'s definition. -/
+theorem dyadic_reading_refuted
+    (Ib : ProjectionValuedMeasure ℂ → (ℝ → ℂ) → (ℂ →L[ℂ] ℂ))
+    (hIb : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ) (l : ℂ),
+      Tendsto (fun n => (stepApprox E f n) (1 : ℂ)) atTop (nhds l) → (Ib E f) 1 = l)
+    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ), Measurable f →
+      Tendsto (fun N : ℕ => (Ib E (indicatorBdd f N)) 1) atTop (nhds 1)) : False := by
+  have key : ∀ N : ℕ, (Ib (dpvm (1 / 3)) (indicatorBdd bad N)) 1 = 0 :=
+    fun N => hIb _ _ 0 (step_tendsto N 1)
+  have hax := h (dpvm (1 / 3)) bad bad_meas
+  simp only [key] at hax
+  exact one_ne_zero (tendsto_nhds_unique hax tendsto_const_nhds)
+
+/-- Non-vacuity of the clean core: the `hIb` hypothesis is satisfiable, so
+    `dyadic_reading_refuted` is not refuting an empty premise. -/
+noncomputable def IbW (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ) : ℂ →L[ℂ] ℂ :=
+  (limUnder atTop (fun n => (stepApprox E f n) (1 : ℂ))) • ContinuousLinearMap.id ℂ ℂ
+
+lemma IbW_spec (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ) (l : ℂ)
+    (hl : Tendsto (fun n => (stepApprox E f n) (1 : ℂ)) atTop (nhds l)) :
+    (IbW E f) 1 = l := by
+  unfold IbW; simp [hl.limUnder_eq]
+
+/-- `integralBounded` at the countermodel is the zero operator for every `N`.
+    This is where the ambient `weighted_stepFun_L2_convergence` enters — through
+    `integralBounded`'s DEFINITION, not as a premise of the argument. -/
+lemma integralBounded_bad_eq_zero (N : ℕ) :
+    (integralBounded (dpvm (1 / 3)) (indicatorBdd bad N)
+      (indicatorBdd_bdd bad N) (indicatorBdd_measurable bad N bad_meas))
+      (1 : ℂ) = 0 := by
+  have hconv : ∀ y : ℂ, ∃ l,
+      Tendsto (fun n => (stepApprox (dpvm (1 / 3)) (indicatorBdd bad N) n) y)
+        atTop (nhds l) := fun y => ⟨0, step_tendsto N y⟩
+  rw [integralBounded_eq_pvmIntegralOp (dpvm (1 / 3)) (indicatorBdd bad N)
+    (indicatorBdd_bdd bad N) hconv]
+  unfold pvmIntegralOp
+  simp only [LinearMap.mkContinuous_apply]
+  exact (step_tendsto N 1).limUnder_eq
+
+end IndicatorBddRefutation
+
+/-- **`integralBounded_indicatorBdd_tendsto_axiom` is FALSE (session 803).**
+
+    Hypothesis form, matching `weighted_stepFun_L2_convergence_general_yields_false`
+    above: the axiom's own statement, taken as a premise at `H = ℂ`, yields
+    `False`. The axiom is retained and contained rather than deleted, because
+    its repair is one migration with `weighted_stepFun_L2_convergence`
+    (`prop-2026-08-08-005`), and deleting it unilaterally would break the
+    twenty-one carriers before the destination exists.
+
+    See `IndicatorBddRefutation.dyadic_reading_refuted` for the same fact free
+    of `integralBounded`, hence free of the ambient refuted axiom. -/
+theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false
+    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ) (hf_meas : Measurable f)
+      (x : ℂ), Filter.Tendsto (fun N : ℕ =>
+        (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)
+          (indicatorBdd_measurable f N hf_meas)) x)
+        Filter.atTop (nhds x)) : False := by
+  have hax := h (IndicatorBddRefutation.dpvm (1 / 3)) IndicatorBddRefutation.bad
+    IndicatorBddRefutation.bad_meas 1
+  simp only [IndicatorBddRefutation.integralBounded_bad_eq_zero] at hax
+  exact one_ne_zero (tendsto_nhds_unique hax tendsto_const_nhds)
+
+assert_no_sorry IndicatorBddRefutation.dyadic_reading_refuted
+assert_no_sorry IndicatorBddRefutation.IbW_spec
+assert_no_sorry IndicatorBddRefutation.control_const_one
+assert_no_sorry IndicatorBddRefutation.control_bad_nonzero
+assert_no_sorry IndicatorBddRefutation.borel_reading_gives_id
+assert_no_sorry integralBounded_indicatorBdd_tendsto_axiom_yields_false
+
+-- The tripwire that makes the refutation load-bearing rather than narrated:
+-- the clean core must not rest on the axiom whose own falsity it is being used
+-- to establish, nor on the s800-refuted axiom that lives inside
+-- `integralBounded`'s definition. If a future edit routes it through either,
+-- this line fails the build and the refutation stops silently meaning less
+-- than it says.
+assert_not_axiom IndicatorBddRefutation.dyadic_reading_refuted uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom IndicatorBddRefutation.IbW_spec uses
+  weighted_stepFun_L2_convergence
+assert_not_axiom IndicatorBddRefutation.step_tendsto uses
+  weighted_stepFun_L2_convergence
 
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule ℂ H) : Set H) := by
