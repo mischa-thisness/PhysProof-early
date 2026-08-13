@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated_at": "2026-08-13T03:06:13Z",
+  "generated_at": "2026-08-13T20:41:50Z",
   "sessions_audited": 10,
-  "directives_total": 44,
+  "directives_total": 48,
   "counts_by_status": {
-    "unaudited": 39,
+    "unaudited": 43,
     "warn": 1,
     "pass": 4
   },
@@ -18,6 +18,34 @@
     },
     {
       "directive": "[2026-05-03 s397] **Autonomous loop runs until tokens exhaust.** The",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-13 s837] **The s826 standing authorization covers the ROAD, not the",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-13 s837] **`prop-2026-08-08-003` (the horizontalLift ODE axiom",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-13 s837] **Correct the published done count now**",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-13 s837] **Blanket level-2 authorization for infrastructure and",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,
@@ -54,8 +82,8 @@
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "11 session_end events \u2014 verify not manual",
-      "count": 11,
+      "evidence": "12 session_end events \u2014 verify not manual",
+      "count": 12,
       "rule": "audit_no_manual_session_end"
     },
     {

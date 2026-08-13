@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-13T14:36:33-06:00 -->
+<!-- Last updated: 2026-08-13T14:41:50-06:00 -->
 
 ## Current Project State
 
@@ -310,16 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       836 sessions
+       837 sessions
 
 ### Next Priority
-1. **`prop-2026-08-13-001`** (17 carriers) and **`prop-2026-08-13-002`**
-   (2 carriers) — the entire deletable surface of the 70, both fully measured,
-   both awaiting level-2 approval.
-2. **The 35 replaceable carriers** need no consumer work (s835): the migration
-   is internal to `Analysis/`.
-3. **Extend the spine pin as the spine grows.** A new headline declaration
-   that is not in this block is unchecked by default; the block should be part
-   of what "adding a capstone" means.
-4. **For Mischa, unchanged:** `prop-2026-08-08-003` ahead of
-- …(truncated — see latest journal)
+1. **`prop-2026-08-08-003`** — the ODE pair. Premises pre-flighted this
+   session. Stage 1 is the design decision (`parallelTransportAlong`
+   recommended by the proposal); the migration is worktree-agent-sized per
+   stage.
+2. **`prop-2026-08-13-001` and `-002`** — 19 carriers, now authorized under
+   the widened reading; execute alongside or after the ODE pair.
+3. **The L2 backlog** — under the blanket authorization, the infra and tooling
+   items execute without filing. Several may be stale like `prop-013` was;
+   re-measure each before acting.
