@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T21:06:13-06:00 -->
+<!-- Last updated: 2026-08-13T14:36:33-06:00 -->
 
 ## Current Project State
 
@@ -288,7 +288,7 @@ Build completed successfully.
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 32 (= open + permanent)
-- Done: 684 — 580 genuine · 81 axiom-discharged · 21 specified (conditional-form)
+- Done: 682 — 580 genuine · 81 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 820 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 6

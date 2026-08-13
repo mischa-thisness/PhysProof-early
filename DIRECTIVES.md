@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -52,6 +52,55 @@ Last updated: 2026-08-12 s826 (refuted-axiom retirement standing authorization +
   pick the highest-priority charter target via `make build-queue --priority`
   and start the iteration. Real stops are content-agnostic (rate-limit,
   fail-closed) or user-driven (`make loop-end`).
+
+### Autonomy widened on four axes (session 837)
+
+Four decisions from Mischa in s837, answering a "what is actually waiting on
+you?" audit that found the queue much less blocked than it looked — 17 open
+proposals, only 2 of them level 3, and the single item Mischa had personally
+prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
+
+- [2026-08-13 s837] **The s826 standing authorization covers the ROAD, not the
+  list.** It extends to carrier sets discovered *after* it was granted, not
+  only the four proposals it named. **Why:** the authorization's own words are
+  "execute the whole `weighted_stepFun_L2_convergence` retirement road"; s832
+  and s833 each found a new chain on that road and filed rather than executed,
+  which is the over-gating the authorization exists to prevent. **How to
+  apply:** a carrier set on this axiom's road that is (a) measured
+  member-level, (b) zero-consumer or has a built replacement, and (c) scoped
+  in the claim rather than in the pipeline — execute it, reporting per landing.
+  `prop-2026-08-13-001` (17 private carriers) and `-002` (2 zero-consumer
+  wrappers) are authorized as of this entry. Future same-shape finds execute
+  without filing first. Statement changes and public-count changes stay gated.
+
+- [2026-08-13 s837] **`prop-2026-08-08-003` (the horizontalLift ODE axiom
+  pair) is the next proof-work target**, ahead of the spectral deletions.
+  Mischa's s826 ordering stands and is reaffirmed: it goes before
+  `prop-2026-08-08-006` (the Clay restatement), because it is a *migration*
+  with both replacement theorems already proved rather than a restatement.
+  **How to apply:** retire `horizontalLift_ode_existence` and
+  `horizontalLift_ode_uniqueness` (`Connection.lean:1156`, `:1419`) against
+  `horizontalLift_deriv_uniqueness` / `uniqueness_axiom_refutes_zero_witness`,
+  with a two-sided gate on what remains.
+
+- [2026-08-13 s837] **Correct the published done count now**
+  (`prop-2026-08-12-011`). The 684 printed in CLAUDE.md, README and the
+  dashboard is 2 too high — the vacuous census cannot see carriers of a
+  contradictory axiom set. Fix the number and name the two excluded
+  declarations in the same commit; do not wait for the taxonomy change
+  (`prop-2026-08-05-002`). **Why:** it is a public honesty claim, it is cheap,
+  and it has been named the cheapest item on the queue for many sessions.
+
+- [2026-08-13 s837] **Blanket level-2 authorization for infrastructure and
+  tooling proposals.** Deploy plumbing, mirror verification, detector wiring,
+  meta-review drift items, session-lifecycle scripts: execute without filing
+  and waiting. **Still gated (file and wait):** anything that changes a Lean
+  *statement*, a public *count*, or the honest-count taxonomy. **Why:** 15
+  open L2s were within 24–29 days of auto-expiry, most of them measured
+  infrastructure fixes, and under AUTONOMY silence is rejection — the queue
+  was converting diligence into attrition. **How to apply:** still record the
+  work in the journal and the live feed; the proposal step is what is dropped,
+  not the audit trail.
 
 ### Refuted-axiom retirement — standing authorization (session 826)
 

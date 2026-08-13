@@ -445,12 +445,40 @@ def main():
     # expected; divergence means a stale stats block, an undeduped duplicate, or
     # a detector-report drift. Advisory only — never abort (cross-file
     # same-base-name proofs are legitimate and must not redden the gate).
+    #
+    # s837 (prop-2026-08-12-011, option (b), decided by Mischa): the classifier
+    # is now the SINGLE WRITER of the headline. `sorry-scan.sh` computes
+    # `stats.done` from a LEGACY BOOLEAN `vacuous` field written only by
+    # `detect-vacuous.py` for True-conclusion signatures; it has never known
+    # about the third vacuity source, contradictory-axiom carriers parsed from
+    # `assert_axiom_cooccurrence_confined` in `PhysProof.lean`. So the scanner
+    # counted `holonomyGroup_one_mem` and `parallelTransport_const_loop` — the
+    # two carriers of the jointly-inconsistent `horizontalLift_ode_*` pair — as
+    # proved, and CLAUDE.md, README, the briefing capsule, the dashboard pill
+    # and docs/PITCHES.md all published the inflated figure.
+    #
+    # At this point in the pipeline this process holds the authoritative
+    # vacuous set, so it repairs `stats.done` rather than warning about it. The
+    # scanner's raw value is preserved as `done_scanner_raw` (nothing is lost,
+    # and the repair is auditable); `done_source` records who wrote it. The
+    # divergence is SELF-HEALING — once `prop-2026-08-08-003` retires the
+    # inconsistent ODE pair, the contradictory set empties by construction (the
+    # guard is two-sided) and the two figures converge legitimately — but the
+    # blind spot is not: without this the NEXT contradictory-axiom carrier
+    # diverges silently again.
     stats_done = db.get("stats", {}).get("done")
     if stats_done is not None and stats_done != summary["headline_done"]:
-        print(f"WARNING: .sorry-db stats.done ({stats_done}) != classified "
-              f"headline_done ({summary['headline_done']}) — stats block stale, "
-              f"duplicate entry, or detector drift; re-run sorry-scan.sh "
-              f"(duplicates skipped this run: {duplicate_entries})", file=sys.stderr)
+        print(f"REPAIRED: .sorry-db stats.done {stats_done} -> "
+              f"{summary['headline_done']} (classifier is the single writer of "
+              f"the headline since s837; the scanner's census is blind to "
+              f"contradictory-axiom carriers). Scanner raw value preserved as "
+              f"stats.done_scanner_raw. Duplicates skipped this run: "
+              f"{duplicate_entries}", file=sys.stderr)
+        if not args.no_write:
+            db.setdefault("stats", {})["done_scanner_raw"] = stats_done
+    if not args.no_write and isinstance(db.get("stats"), dict):
+        db["stats"]["done"] = summary["headline_done"]
+        db["stats"]["done_source"] = "classify-proof-kind.py (s837, prop-2026-08-12-011)"
 
     with open(SUMMARY_PATH, "w") as fh:
         json.dump(summary, fh, indent=2)
