@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-13T14:41:50-06:00 -->
+<!-- Last updated: 2026-08-13T15:19:58-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       837 sessions
+       838 sessions
 
 ### Next Priority
-1. **`prop-2026-08-08-003`** — the ODE pair. Premises pre-flighted this
-   session. Stage 1 is the design decision (`parallelTransportAlong`
-   recommended by the proposal); the migration is worktree-agent-sized per
-   stage.
-2. **`prop-2026-08-13-001` and `-002`** — 19 carriers, now authorized under
-   the widened reading; execute alongside or after the ODE pair.
-3. **The L2 backlog** — under the blanket authorization, the infra and tooling
-   items execute without filing. Several may be stale like `prop-013` was;
-   re-measure each before acting.
+1. **`prop-2026-08-08-003`, item (A) — the grade decision. LEVEL 3, for Mischa.**
+   Accept the abelian grade as the home for the transport API and let the
+   general-`G` markers stay open, or require the non-abelian (Lie-group-valued)
+   extension before any consumer work. This decides whether the Yang-Mills road
+   gets parallel transport from this arc or a later one. It is the only thing
+   blocking further progress on the item, and it is recorded in the proposal's
+   corrected resolution note. Everything below is downstream of it.
+
+- …(truncated — see latest journal)

@@ -112,6 +112,7 @@ import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.BundleHorizontalLift
 import PhysProof.Geometry.FiberBundle.HorizontalVelocity
+import PhysProof.Geometry.FiberBundle.ParallelTransportAlong
 import PhysProof.Geometry.FiberBundle.ConnectionKernelAudit
 import PhysProof.Geometry.FiberBundle.Curvature
 import PhysProof.Geometry.FiberBundle.KillingForm
@@ -474,6 +475,17 @@ import PhysProof.Interactive.Explore
 -- prop-2026-08-04-007 was approved 2026-08-06: the containment was REVERTED
 -- (s797) and the mfderivWithin restatement is chartered — first brick in
 -- Geometry/FiberBundle/HorizontalVelocity.lean; consumers migrate later.
+--
+-- s838: "consumers migrate later" is now priced, and it is not a migration of
+-- the same theorem. The landed replacement surface (horizontalLift_deriv_*,
+-- s799) is stated only at G = Multiplicative E for E a normed real vector
+-- space, and CommGroup (Multiplicative E) is found by inferInstance — so it is
+-- an ABELIAN-gauge-group result, while the two axioms above quantify over an
+-- arbitrary topological group. The two carriers below therefore CANNOT be
+-- re-founded on it; they would have to be restated at the narrower grade.
+-- Geometry/FiberBundle/ParallelTransportAlong.lean builds the transport API
+-- where it IS provable (and proves the constant-transport theorem genuinely,
+-- against the vacuous parallelTransport_const_loop) without touching this pin.
 --
 -- Until it lands, `False` is derivable from the pair, so any declaration whose
 -- axiom closure reaches BOTH proves nothing. Exactly two do. Session 787's own

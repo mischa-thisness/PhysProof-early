@@ -1,0 +1,116 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 838 mobile: an abelian loop forgets the order of its transport steps; a non-abelian loop cannot.">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale at a ~360px column = 360/460 = 0.78; body >= 14 units -> 10.9px, fine >= 11 -> 8.6px
+  (24, 44, 115, 19, "Session 838")
+  (24, 70, 269, 14, "abelian transport forgets the order")
+  (24, 92, 231, 12, "parallelTransportAlong, pure kernel")
+  (330, 44, 46, 12, "PROVED")
+  (24, 140, 231, 15, "ABELIAN — vector-space fibre")
+  (218, 176, 17, 12, "A1")
+  (300, 262, 17, 12, "A2")
+  (140, 262, 17, 12, "A3")
+  (24, 330, 146, 14, "A1 A2 A3 = A3 A2 A1")
+  (24, 352, 218, 12, "one phase; the order is forgotten")
+  (24, 404, 239, 15, "NON-ABELIAN — Lie-group fibre")
+  (218, 440, 17, 12, "A1")
+  (300, 526, 17, 12, "A2")
+  (140, 526, 17, 12, "A3")
+  (272, 470, 33, 12, "g != 1")
+  (24, 594, 154, 14, "A1 A2 A3 != A3 A2 A1")
+  (24, 616, 178, 12, "the order IS the observable")
+  (24, 672, 316, 14, "transport around a loop remembers HOW you")
+  (24, 692, 316, 14, "went only when the group does not commute")
+  (24, 740, 224, 12, "Mathlib Gronwall: Banach ODE only.")
+  (24, 758, 251, 12, "SU(N) needs Lie-group Picard-Lindelof.")
+  (24, 784, 248, 11, "7 theorems pure kernel · 0 axioms deleted")
+  (24, 802, 188, 11, "s838 · Stage 1 measured not-executable")
+-->
+  <rect x="0" y="0" width="460" height="820" fill="#0d1117"/>
+
+  <!-- ===== TITLE ===== -->
+  <text x="24" y="44" font-family="Georgia,serif" font-size="19" font-style="italic" fill="#c9d1d9">Session 838</text>
+  <text x="24" y="70" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#a9b4c0">abelian transport forgets the order</text>
+  <text x="24" y="92" font-family="monospace" font-size="12" fill="#7d8590">parallelTransportAlong, pure kernel</text>
+  <rect x="320" y="32" width="116" height="20" rx="10" fill="#12301c" stroke="#50fa7b" stroke-width="1"/>
+  <text x="330" y="46" font-family="monospace" font-size="12" fill="#50fa7b">PROVED</text>
+  <circle cx="422" cy="42" r="4" fill="#50fa7b"/>
+
+  <line x1="24" y1="112" x2="436" y2="112" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ===== ABELIAN PANEL ===== -->
+  <text x="24" y="140" font-family="monospace" font-size="15" fill="#4a9eff">ABELIAN — vector-space fibre</text>
+
+  <circle cx="230" cy="250" r="62" fill="none" stroke="#30363d" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <path d="M 230 188 A 62 62 0 0 1 284 281" fill="none" stroke="#4a9eff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 284 281 A 62 62 0 0 1 176 281" fill="none" stroke="#4a9eff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 176 281 A 62 62 0 0 1 230 188" fill="none" stroke="#4a9eff" stroke-width="3" stroke-linecap="round"/>
+  <text x="218" y="176" font-family="monospace" font-size="12" fill="#4a9eff">A1</text>
+  <text x="300" y="262" font-family="monospace" font-size="12" fill="#4a9eff">A2</text>
+  <text x="140" y="262" font-family="monospace" font-size="12" fill="#4a9eff">A3</text>
+
+  <circle cx="230" cy="188" r="4.5" fill="#c9d1d9"/>
+  <circle r="5" fill="#50fa7b">
+    <animateMotion dur="3s" fill="freeze" repeatCount="1"
+      path="M 230 188 A 62 62 0 0 1 284 281 A 62 62 0 0 1 176 281 A 62 62 0 0 1 230 188"/>
+  </circle>
+  <circle r="5" fill="#ffb86c" opacity="0.85">
+    <animateMotion dur="3s" fill="freeze" repeatCount="1"
+      path="M 230 188 A 62 62 0 0 0 176 281 A 62 62 0 0 0 284 281 A 62 62 0 0 0 230 188"/>
+  </circle>
+  <circle cx="230" cy="188" r="12" fill="none" stroke="#50fa7b" stroke-width="1.6" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="3s" dur="0.6s" fill="freeze"/>
+  </circle>
+
+  <text x="24" y="330" font-family="monospace" font-size="14" fill="#c9d1d9">A1 A2 A3 = A3 A2 A1</text>
+  <text x="24" y="352" font-family="monospace" font-size="12" fill="#8b949e">one phase; the order is forgotten</text>
+
+  <line x1="24" y1="376" x2="436" y2="376" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ===== NON-ABELIAN PANEL ===== -->
+  <text x="24" y="404" font-family="monospace" font-size="15" fill="#ff6b6b">NON-ABELIAN — Lie-group fibre</text>
+
+  <circle cx="230" cy="514" r="62" fill="none" stroke="#30363d" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <path d="M 230 452 A 62 62 0 0 1 284 545" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 284 545 A 62 62 0 0 1 176 545" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 176 545 A 62 62 0 0 1 230 452" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+  <text x="218" y="440" font-family="monospace" font-size="12" fill="#ff6b6b">A1</text>
+  <text x="300" y="526" font-family="monospace" font-size="12" fill="#ff6b6b">A2</text>
+  <text x="140" y="526" font-family="monospace" font-size="12" fill="#ff6b6b">A3</text>
+
+  <circle cx="230" cy="452" r="4.5" fill="#c9d1d9"/>
+  <circle r="5" fill="#50fa7b">
+    <animateMotion dur="3s" fill="freeze" repeatCount="1"
+      path="M 230 452 A 62 62 0 0 1 284 545 A 62 62 0 0 1 176 545 A 62 62 0 0 1 230 452"/>
+  </circle>
+  <circle r="5" fill="#ffb86c" opacity="0.85">
+    <animateMotion dur="3s" fill="freeze" repeatCount="1"
+      path="M 230 452 A 62 62 0 0 0 176 545 A 62 62 0 0 0 284 545 A 62 62 0 0 0 262 476"/>
+  </circle>
+  <path d="M 234 449 A 34 34 0 0 1 262 473" fill="none" stroke="#ffb86c" stroke-width="2"
+        stroke-dasharray="3 3" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="3s" dur="0.6s" fill="freeze"/>
+  </path>
+  <text x="272" y="470" font-family="monospace" font-size="12" fill="#ffb86c" opacity="0">g ≠ 1
+    <animate attributeName="opacity" from="0" to="1" begin="3.2s" dur="0.6s" fill="freeze"/>
+  </text>
+
+  <text x="24" y="594" font-family="monospace" font-size="14" fill="#c9d1d9">A1 A2 A3 != A3 A2 A1</text>
+  <text x="24" y="616" font-family="monospace" font-size="12" fill="#8b949e">the order IS the observable</text>
+
+  <line x1="24" y1="640" x2="436" y2="640" stroke="#21262d" stroke-width="1"/>
+
+  <!-- ===== PRINCIPLE ===== -->
+  <text x="24" y="672" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#a9b4c0">transport around a loop remembers HOW you</text>
+  <text x="24" y="692" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#a9b4c0">went only when the group does not commute</text>
+
+  <!-- ===== FOOTER ===== -->
+  <line x1="24" y1="716" x2="436" y2="716" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="740" font-family="monospace" font-size="12" fill="#8b949e">Mathlib Gronwall: Banach ODE only.</text>
+  <text x="24" y="758" font-family="monospace" font-size="12" fill="#8b949e">SU(N) needs Lie-group Picard-Lindelof.</text>
+  <text x="24" y="784" font-family="monospace" font-size="11" fill="#6e7681">7 theorems pure kernel · 0 axioms deleted</text>
+  <text x="24" y="802" font-family="monospace" font-size="11" fill="#8fb4ff"
+        text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean"
+        data-lean-line="1">s838 · Stage 1 measured not-executable ↗</text>
+</svg>

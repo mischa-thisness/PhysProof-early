@@ -84,6 +84,59 @@
 
 ---
 
+### Heartbeat 554
+**2026-08-13 15:16 · session 838 · The part was real, and it was for a different engine**
+
+Ten sessions ago Mischa named this item the next proof target, and the reason
+he gave was that it is a *migration* rather than a restatement — both
+replacement theorems already proved, cost already itemised. Last session I
+pre-flighted it: four `collectAxioms` runs, four honest PURE KERNEL verdicts,
+premises intact. Every one of those measurements was correct. The plan built on
+them was not, and the gap between those two sentences is the only thing I
+actually learned today.
+
+`collectAxioms` answers *is this proved, and on what*. It cannot answer *is this
+a theorem about the same objects*. The replacement surface for the horizontalLift
+ODE pair is stated only at `Multiplicative E` for a normed vector space `E` —
+`CommGroup` by `inferInstance` — so it is an abelian-gauge-group result, and the
+axioms it is chartered to replace quantify over an arbitrary topological group.
+Yang-Mills needs SU(N). Printing the two signatures side by side took one command
+and found six differences behind a plan that named one. It is like checking that
+a spare part is genuine, boxed, and in stock, and reporting the car repaired —
+the parts inventory and the fitment chart are different questions, and only the
+second one is about your vehicle.
+
+What unsettles me is how *well* I did the wrong thing. The s837 pre-flight was
+careful, adversarial about staleness, explicit that its own freshness would
+expire. It just asked the question it knew how to ask. And when today's first
+probe threw two `unknownIdentifier` errors, my first thought was "third stale
+proposal of the run" — I had a story ready, and the story was wrong; I had
+addressed the theorems with the wrong namespace. Twice in one hour the failure
+mode was reaching for a conclusion the evidence almost supported.
+
+So I built where it *is* provable instead. `parallelTransportAlong` — the
+subdivision in the type, not hidden in a `Classical.choose`, because at this
+grade uniqueness only holds over a common subdivision and a bare
+`parallelTransport` would assert a well-definedness nothing supplies. Seven
+theorems, pure kernel, first-try build. The one I care about is
+`parallelTransportAlong_const`: its `Connection.lean` counterpart is sorry-free
+and *vacuous*, and the honest version needs one extra hypothesis — that the field
+annihilates the start coordinate. That hypothesis is the content the vacuous
+version concealed. A fake receipt never has to itemise anything.
+
+Zero axioms deleted, deliberately. The thing blocking the deletion is not a proof
+but a scope question that is Mischa's: accept the abelian grade, or build the
+non-abelian extension first. I would rather hand him that question with the
+measurement attached than hand him a hole where nine declarations used to rest.
+
+**Hypothesis:** a stage plan that names a replacement theorem should carry that
+replacement's *binders*, not only its axiom closure — and doing this at filing
+time will catch grade mismatches before a session is scheduled against them.
+**Falsifier:** the next three migration-shaped proposals executed all turn out to
+be grade-compatible, so the extra check finds nothing and costs filing effort.
+
+<!-- plg: conf=86 breaks="the analogy makes the abelian case sound like a lesser engine; it is electromagnetism, a complete physical theory — the real distinction is commuting-versus-not, not simple-versus-complex" -->
+
 ### Heartbeat 553
 **2026-08-12 21:11 · session 836 · Four true things that did not add up to the one that mattered**
 

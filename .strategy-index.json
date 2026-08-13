@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T14:40:55.863854",
+  "generated": "2026-08-13T15:19:05.140352",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33459,6 +33459,98 @@
       "session": 837,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked: comparing signatures instead of trusting a purity measurement.**",
+      "session": 838,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What worked: probing the abelian claim rather than asserting it.** I could have",
+      "session": 838,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't work: my first `collectAxioms` probe guessed the wrong namespace**",
+      "session": 838,
+      "heading": "What worked",
+      "sorry_refs": [
+        "collectAxioms"
+      ]
+    },
+    {
+      "description": "**Rejected: closing `horizontalLift_exists_unconditional` at the LTB grade.** The",
+      "session": 838,
+      "heading": "What worked",
+      "sorry_refs": [
+        "horizontalLift_exists_unconditional"
+      ]
+    },
+    {
+      "description": "**Rejected: deleting the axioms anyway and letting the consumers break.** Stage 3",
+      "session": 838,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A purity measurement is not a compatibility measurement, and a stage plan that",
+      "session": 838,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When a replacement narrows a type class, the tell is an `inferInstance` that",
+      "session": 838,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "inferInstance"
+      ]
+    },
+    {
+      "description": "**Promote the quantifier you are going to have to expose anyway.** The s799",
+      "session": 838,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A vacuous theorem's honest replacement usually carries an extra hypothesis, and",
+      "session": 838,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced precision about.**",
+      "session": 838,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Migration\" is not a type-level relation, and the queue had been using it as",
+      "session": 838,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A free parameter that the prose treats as derived.** In the replacement surface",
+      "session": 838,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Hidden hypotheses arriving in a bundle of four.** `Continuous \u03b3`, the uniform",
+      "session": 838,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Continuous \u03b3"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 838,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37297,288 +37389,33 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_820",
-      "description": "session 820: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_838",
+      "description": "session 838: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "s820",
-      "description": "Briefing ingested. Nine sessions with zero proofs; the narrative's own closing question is whether more measurement is fidelity or the most sophisticated form of not proving. Plan: (1) rescue 93 uncommitted lines of s819 deploy-credential work before they evaporate, (2) settle the done-count contrad"
+      "context": "prop-2026-08-08-003",
+      "description": "Executing the approved horizontalLift ODE-pair retirement. Stage 0 first: re-measure the consumer set (10 carriers on existence, 5 on uniqueness, 2 on both) rather than inherit the s837 pre-flight, then make the parallelTransport design decision out loud before any edit."
     },
     {
       "type": "discovery",
-      "context": "laplaceKernelC_uniformContinuous",
-      "description": "THE STATED BLOCKER NO LONGER STANDS. The s797 audit note in WickRotation.lean says the Borel-grade port of this brick is blocked because 'the Laplace kernel's indicator cutoff is discontinuous' -- and that port is what would retire the explicit all-sets Eall hypothesis, whose cost is a genuine set-t"
+      "context": "prop-2026-08-08-003",
+      "description": "STAGE-1 IS NOT EXECUTABLE AS PLANNED, measured by printing both signatures. The plan said horizontalLift_exists could be re-founded on horizontalLift_deriv_existence with one hypothesis strengthened (PrincipalBundle to LocallyTrivialPrincipalBundle). The gap is SIX changes, and the load-bearing one "
     },
     {
       "type": "pattern",
-      "context": "docstring_named_its_own_repair",
-      "description": "REUSABLE, and it is a way of reading rather than a technique: WHEN A DOCSTRING EXPLAINS WHY A PROOF HAD TO TAKE THE EXPENSIVE ROUTE, THAT SENTENCE IS A SPECIFICATION OF THE REPAIR. The spectralLaplace docstring said the kernel routes through the measurable calculus 'because the indicator cutoff make"
-    },
-    {
-      "type": "discovery",
-      "context": "refuted_axiom_on_the_clay_road",
-      "description": "MEASURED THE #1 TARGET'S REFERENT ROAD AND IT WAS RESTING ON A REFUTATION. The briefing names the in-house WickRotation module as the named referent for Wightman_massGap_implies_OS_massGap (24 attempts, FATIGUED, ranked #1). #print axioms on what is already built there: spectralLaplace, norm_spectra"
-    },
-    {
-      "type": "strategy",
-      "context": "session_821",
-      "description": "session 821: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s821",
-      "description": "Iteration 2. My own s820 journal names the next step and forbids pricing it first: read BoundedBorelIntegration's stepApprox and ask whether the gapCell argument transfers, BEFORE estimating the port. The port matters because it retires the explicit all-sets Eall hypothesis on schwingerTwoPoint_deca"
+      "context": "stage_plan_grade_check",
+      "description": "A STAGE PLAN THAT NAMES A REPLACEMENT MUST NAME ITS GRADE. The s837 pre-flight measured four premises with collectAxioms and all four held \u2014 the theorems exist and are pure kernel \u2014 so the plan read as executable. What collectAxioms cannot see is whether the replacement is a theorem about the SAME O"
     },
     {
       "type": "pattern",
-      "context": "private_is_a_cross_file_wall",
-      "description": "REUSABLE, and it is the s150 lesson arriving from the other side. The Borel-grade Bessel bound that this port needed already existed, fully proved, in BoundedBorelIntegration.lean -- declared private because at the time only one caller in that file consumed it. PROTOCOLS.md's own Private Lemma Conve"
-    },
-    {
-      "type": "strategy",
-      "context": "session_822",
-      "description": "session 822: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s822",
-      "description": "Iteration 3, scoped deliberately smaller than the last two. Rather than open a third Lean arc I cannot finish cleanly, run the two sweeps I promised and have not done: (1) s820's \u2014 any declaration whose axiom closure holds the REFUTED weighted_stepFun_L2_convergence while its docstring calls it 'Mat"
+      "context": "promote_the_exposed_quantifier",
+      "description": "The s799 existence property hides its subdivision inside an exists; the uniqueness property quantifies over it universally and demands both lifts share it. Any transport API over that pair must therefore NAME the subdivision. Factoring it into a predicate up front made the well-definedness theorem a"
     },
     {
       "type": "discovery",
-      "context": "refuted_axiom_prose_drift",
-      "description": "S820's DEFECT IS A CLASS, MEASURED: 21 line-level hits across 8 files describe weighted_stepFun_L2_convergence as a 'Mathlib-debt axiom'. It is REFUTED (s800/s801 derive False from it), and debt and refuted are entirely different epistemic states -- a theorem carrying debt is unproved, one carrying "
-    },
-    {
-      "type": "strategy",
-      "context": "session_823",
-      "description": "session 823: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_824",
-      "description": "session 824: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_826",
-      "description": "session 826: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "826",
-      "description": "Objective: assemble operator agreement \u2014 prove spectralLaplace = spectralLaplaceC on a WightmanTheory measure, using s824's spectralMeasureH_vanishes_below_zero + s820's laplaceKernelC_eq_laplaceKernel_of_nonneg. Probe FIRST (three-session over-pricing thread says my estimate is the blocker, not the"
-    },
-    {
-      "type": "discovery",
-      "context": "spectralLaplace_eq_spectralLaplaceC",
-      "description": "PROBE LANDED FIRST TRY, and the answer is STRONGER than the question. s824 asked whether spectralLaplace = spectralLaplaceC follows directly or needs a density argument through stepApprox. Neither: the two stepApprox sequences are LITERALLY EQUAL at every level n, term by term. The reason is a grid "
-    },
-    {
-      "type": "pattern",
-      "context": "generalisation_from_one_vivid_instance",
-      "description": "THIRD CONSECUTIVE FALSIFIER TO REFUTE ITS OWN AUTHOR THE SAME WAY, and now it is a class rather than an anecdote. s823 ran pexp-821-01 (private-lemma illusions are a population) and found grade twins, not walls. s826 ran BOTH remaining overdue metrics in one pass and both came back FLAT with the ide"
-    },
-    {
-      "type": "discovery",
-      "context": "anonymous_example_is_a_wall",
-      "description": "THIRD FORM OF THE SAME WALL, and this one is new. s821 found a needed lemma declared PRIVATE. s797/s821 found the cross-GRADE version (an all-sets lemma with no Borel twin). Today: BorelPVM.lean line 1192 contains 'example (E) (f) (n) : BorelPVM.stepApprox E.toBorelPVM f n = ProjectionValuedMeasure."
-    },
-    {
-      "type": "strategy",
-      "context": "prop-2026-08-12-013",
-      "description": "FILED RATHER THAN TAKEN, and the measurement is the whole proposal. Deleting the s711 all-sets spectral-Laplace chain is ~150 LOC of refuted-axiom carrier with a strictly stronger pure-kernel replacement, and the sweep says it is clean: ZERO declarations anywhere in PhysProof depend on spectralLapla"
-    },
-    {
-      "type": "discovery",
-      "context": "closeout_build_guard_remedy_was_a_noop",
-      "description": "AN INSTRUMENT'S OWN PRINTED REMEDY WAS A NO-OP, found by executing it. closeout-build-guard.sh warns 'this close-out ships a build that was not re-verified after the session's own edits' and prints the fix: 'To ship a verified-clean close-out: bash scripts/lake-build.sh'. I ran exactly that -- full "
-    },
-    {
-      "type": "discovery",
-      "context": "envcheck_fd8_leak",
-      "description": "S786'S CLASS, FOUND AGAIN IN A NEW SPAWN, and the comment above the bug already named it. envcheck.sh detaches its environment replay with 'nohup setsid bash /usr/bin/zsh --summary >/dev/null 2>&1 </dev/null &', directly beneath a comment reading: 'it must not inherit any inherited lock fd (cf. the "
-    },
-    {
-      "type": "strategy",
-      "context": "session_828",
-      "description": "session 828: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "prop-2026-08-12-013",
-      "description": "Objective: execute the refuted-axiom retirement road under Mischa's s826 standing authorization. Order 013 -> 007 -> 009 -> 005. Starting with 013: delete the s711 all-sets spectral-Laplace chain from WickRotation.lean. First step is re-MEASURING the zero-consumer claim, not trusting s826's record o"
-    },
-    {
-      "type": "discovery",
-      "context": "refuted_axiom_chain_is_not_uniform",
-      "description": "learned: a 'chain' named by narrative is not a contamination unit. The s711 spectral-Laplace block reads as one arc in every docstring and proposal that describes it, and its axiom closure splits cleanly in the middle: the KERNEL FUNCTION layer (laplaceKernel + 4 lemmas + the stepApprox estimate) is"
-    },
-    {
-      "type": "strategy",
-      "context": "prop-2026-08-12-007",
-      "description": "Landing 2 of 4. Two theorems in PVMIntegration.lean rest on the refuted axiom and were measured (s812) to have ZERO live consumers: integralBounded_comp_continuous and integralBounded_adjoint_continuous. Re-measuring before deleting \u2014 landing 1 just showed that an approved proposal's own list can be"
-    },
-    {
-      "type": "pattern",
-      "context": "template_is_not_a_dependency",
-      "description": "pattern: A TEMPLATE YOU HAVE FINISHED COPYING IS NOT A DEPENDENCY. s573 built axiom-free successors by mirroring two axiom-carrying originals, and correctly kept the originals as the proof template it was copying from. The second step was never taken: once the successors landed and nothing consumed "
-    },
-    {
-      "type": "discovery",
-      "context": "prop-2026-08-12-009",
-      "description": "learned, and it re-prices the whole migration: the foundational uniqueness step's proof does not use a SINGLE property of integralUnbounded. It uses only the predicate's second component \u2014 'T and the integral agree on the domain in weak form' \u2014 twice, then closes by ext_inner_right. The integral app"
-    },
-    {
-      "type": "strategy",
-      "context": "session_829",
-      "description": "session 829: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "829",
-      "description": "Iteration 2. Running the falsifier I logged an hour ago (pexp-828-01) BEFORE building on the claim it protects. The claim: a narrative unit ('the X chain') routinely hides an axiom-closure split. The test: group every file's declarations by closure and flag files whose members split. If only WickRot"
-    },
-    {
-      "type": "discovery",
-      "context": "AntiunitaryFunctionalCalculus",
-      "description": "learned, from the tail rather than the headline: the useful signal in the closure sweep is the FRACTION, not the split. AntiunitaryFunctionalCalculus is 5 of 8 declarations carrying the refuted weighted_stepFun_L2_convergence \u2014 63%, nearly whole-file, and by a wide margin the most contaminated modul"
-    },
-    {
-      "type": "discovery",
-      "context": "private_lemma_illusion_third_sighting",
-      "description": "learned, and it is the s821 shape for the third time: two of the five replacements AntiunitaryFunctionalCalculus needs already exist and are simply not reachable. integralBoundedContinuous_congr_pvm is public in SpectralGeneralCaseAudit.lean:720; integralBoundedContinuous_congr_symbol is PRIVATE in "
-    },
-    {
-      "type": "strategy",
-      "context": "session_830",
-      "description": "session 830: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "830",
-      "description": "Iteration 3. Executing prop-2026-08-12-015 step 1 \u2014 the half that is squarely inside the s826 standing authorization: delete integralBounded_congr_proj and integralBounded_congr_fun, two generic congruence carriers with zero consumers whose axiom-free twins now BOTH exist and are BOTH public (one of"
-    },
-    {
-      "type": "pattern",
-      "context": "scope_written_into_a_grep",
-      "description": "pattern: A SCOPE WRITTEN INTO A GREP AND DROPPED FROM THE SENTENCE. The s829 consumer sweep ran 'grep <name> | grep -v <own-file>' \u2014 correct for 'does anything ELSEWHERE use this' \u2014 and the finding was then written as 'zero consumers'. The qualifier lived in the pipeline, not in the claim, so it did"
-    },
-    {
-      "type": "discovery",
-      "context": "AntiunitaryFunctionalCalculus",
-      "description": "learned \u2014 EIGHTH consecutive arc where reading the mechanism re-priced the work downward, and the mechanism is the same one s828 found: the five s716 CPT proofs never touch the measurable calculus. Each is limit-uniqueness over a stepApprox sequence, and stepApprox is grade-independent \u2014 the three c"
-    },
-    {
-      "type": "strategy",
-      "context": "session_831",
-      "description": "session 831: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "831",
-      "description": "Iteration 4, and the last of this run. Executing prop-2026-08-12-015 steps 2-3 now that the twins have had a full clean build of separation: delete the five measurable-grade originals, remove their five names from the two-sided carrier gate, repair the two downstream prose lines. Carrier set 75 -> 7"
-    },
-    {
-      "type": "strategy",
-      "context": "session_832",
-      "description": "session 832: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "scalarMeasure_agree_Ico_of_represents",
-      "description": "Objective: open the four-session-carried #1. First finding on opening: it is NOT a sorry \u2014 it is a private AXIOM (SpectralTheorem.lean:1972) whose stated blocker is the Stieltjes inversion / Herglotz-Nevanlinna gap. The clamp-grade migration therefore is not 'prove it', it is 'restate its hypotheses"
-    },
-    {
-      "type": "discovery",
-      "context": "scalarMeasure_agree_Ico_of_represents",
-      "description": "THE CHAIN SPLITS BY STATEMENT GRADE, and nobody had made this measurement in four sessions of carrying it. Nine declarations in SpectralTheorem.lean bind PVMRepresents. Reading each CONCLUSION: three are grade-neutral (the axiom itself + scalarMeasure_diag_eq_of_represents + proj_eq_of_represents sp"
-    },
-    {
-      "type": "discovery",
-      "context": "scalarMeasure_agree_Ico_of_represents",
-      "description": "THE AXIOM'S NAMED BLOCKER IS ALREADY BUILT, and the docstring is ~50 sessions stale. scalarMeasure_agree_Ico_of_represents says its warrant is missing because 'the Stieltjes inversion formula and Herglotz-Nevanlinna representation are not in Mathlib v4.30; building them requires ~500-800 lines'. Ses"
-    },
-    {
-      "type": "strategy",
-      "context": "scalarPVMMeasureB_agree_of_representsBW",
-      "description": "FOURTH FORM OF THE UNREACHABLE-PROVED-FACT WALL, and this one is the cheapest yet. The axiom's exact content \u2014 two representing PVMs give the SAME diagonal spectral measure \u2014 is already proved, pure kernel, at Borel grade. It is the anonymous 'have hmu' on line 1710 INSIDE spectral_uniqueBW's proof "
-    },
-    {
-      "type": "discovery",
-      "context": "scalarPVMMeasureB_agree_of_representsBW",
-      "description": "LANDED, kernel-checked, pure kernel: the legacy private axiom's content is now a NAMED theorem at the successor grade. scalarPVMMeasureB_agree_of_representsBW (all Borel sets, strictly stronger than the axiom) + scalarPVMMeasureB_Ico_agree_of_representsBW (the axiom's literal conclusion, and without"
-    },
-    {
-      "type": "pattern",
-      "context": "unnamed_proof_step_is_a_wall",
-      "description": "pattern: AN UNNAMED PROOF STEP IS THE FOURTH FORM OF THE UNREACHABLE-PROVED-FACT WALL, and it is the cheapest to fix and the hardest to see. The family so far: s821 a needed lemma declared PRIVATE; s797/s821 the CROSS-GRADE version (an all-sets lemma with no Borel twin); s826 an ANONYMOUS 'example' "
-    },
-    {
-      "type": "strategy",
-      "context": "session_833",
-      "description": "session 833: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s833",
-      "description": "Iteration 2. prop-2026-08-12-013 is APPROVED, standing-authorized, and still unexecuted \u2014 laplaceKernel is live at WickRotation.lean:495 (007 was executed in s828, 013 was not). Its ordered road position is FIRST. But s828 measured that the proposal's own 15-name list is not a contamination unit: on"
-    },
-    {
-      "type": "discovery",
-      "context": "prop-2026-08-12-013",
-      "description": "THE PROPOSAL WAS ALREADY EXECUTED AND THE LEDGER SAID OTHERWISE. Commit 92936be67 in s828 deleted its 7 measured carriers; the queue entry was never updated, so the road's ordered first item read as outstanding to every later session \u2014 including this one, an hour ago. Re-measured member-level before"
-    },
-    {
-      "type": "discovery",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "THE ROAD HAS A SIZE FOR THE FIRST TIME SINCE s803. Whole-environment sweep of 774,662 declarations: weighted_stepFun_L2_convergence has 70 reportable carriers; integralBounded_indicatorBdd_tendsto_axiom has 34, and every one of the 34 is INSIDE the 70 \u2014 the two contaminations are NESTED, not overlap"
-    },
-    {
-      "type": "pattern",
-      "context": "an_approved_proposal_can_be_stale_in_both_directions",
-      "description": "pattern: AN APPROVED PROPOSAL CAN GO STALE IN BOTH DIRECTIONS, and the queue records neither. prop-2026-08-12-013 was EXECUTED in s828 and still reads approved-and-outstanding, so the road's ordered first item looked undone to three later sessions. And its remaining named members no longer satisfy i"
-    },
-    {
-      "type": "strategy",
-      "context": "session_834",
-      "description": "session 834: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s834",
-      "description": "Iteration 3: answering the question s833 refused to guess at. Of the 70 carriers of the refuted axiom, 6 are the Stone's-theorem block and s833 called it 'the real work \u2014 no zero-consumer shortcut'. That last clause was an inference, not a measurement. Measuring it now: who consumes stones_theorem_f"
-    },
-    {
-      "type": "discovery",
-      "context": "stones_theorem_forward",
-      "description": "MEASURED, and it corrects my own journal from an hour ago. s833 called the six Stone's-theorem carriers 'the real work \u2014 the only group with no zero-consumer shortcut'. That clause was an inference from 'it is a headline road', not a measurement. Measured now: the six have ZERO cross-file code consu"
-    },
-    {
-      "type": "strategy",
-      "context": "session_835",
-      "description": "session 835: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s835",
-      "description": "Iteration 4: sizing the one group of the 70 that is a migration rather than a deletion. The integral core is 26 declarations and s834's journal asserted 'the work is re-routing consumers, not building mathematics' \u2014 an inference, again, made one line after correcting an inference. Measuring it: who "
-    },
-    {
-      "type": "discovery",
-      "context": "integralBounded",
-      "description": "THE PHYSICS LAYER HAS ALREADY MIGRATED, and that is the third pessimistic carried estimate to collapse on measurement this run. Scope stated in the claim: all of PhysProof/Physics/, /Bridge/ and /Targets/, every occurrence of the tokens integralBounded or integralUnbounded excluding integralBoundedC"
-    },
-    {
-      "type": "strategy",
-      "context": "session_836",
-      "description": "session 836: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s836",
-      "description": "Iteration 5, and it is the sentence this whole arc has been circling without ever stating as a build invariant. Four sessions established: the refuted axiom has 70 carriers; they all live in Analysis/; the physics layer above calls only the Borel successor; and the one contaminated hypothesis-predic"
+      "context": "axiom_carrier_remeasure",
+      "description": "Re-measured rather than inherited, per the stage plan's own instruction. horizontalLift_ode_existence: 10 reportable carriers (holonomy, holonomyGroup, holonomyGroup_one_mem, holonomy_spec, horizontalLift_exists, parallelTransport, parallelTransport_const_loop, parallelTransport_fiber, parallelTrans"
     }
   ],
   "effectiveness": [
@@ -42882,10 +42719,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4596,
+    "journal_insights": 4610,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 57,
+    "activity_events": 6,
     "effectiveness_scored": 346
   },
   "by_module": {
