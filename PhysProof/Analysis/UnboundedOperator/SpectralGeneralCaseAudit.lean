@@ -1445,6 +1445,33 @@ set, nothing pinned the partition):
   purpose: s804's rule that a refutation must speak about the object the axiom
   is about. They are not migration targets and must not be counted as debt.
 
+**Two follow-up measurements, s834–s835, both correcting an inference this
+section made when it was written.**
+
+*The Stone block is deferrable, not urgent.* §14h's first draft called the six
+`stones_theorem_forward` / `spectralGenerator_*` carriers "the one whose
+migration actually costs something", inferring live dependence from "this is a
+headline road". Measured s834 over all of `PhysProof/`: **zero cross-file code
+uses**. Every mention outside `StonesTheorem.lean` — `WightmanAxioms.lean:572`,
+`ScalarField.lean:958`, `MathLibDebt.lean:922` — is docstring prose, and the
+Wightman one is correctly hedged (it says a construction site *of that shape*
+would discharge the W2 field, not that the file uses it). The group is not
+deletable — it is the honest content of Stone's theorem — but nothing in code
+is waiting on it.
+
+*The integral core's migration is confined to `Analysis/`.* Measured s835 over
+`PhysProof/Physics/`, `/Bridge/` and `/Targets/`: 31 occurrences of the tokens
+`integralBounded` / `integralUnbounded` (excluding `integralBoundedContinuous`).
+**Six are code, and every one of the six names `integralBoundedB`** — the
+Borel-grade successor. The other 25 are docstring prose. The layer above the
+spectral stack has already moved; the 26 + 9 replaceable declarations have no
+consumers outside their own layer to re-route.
+
+Taken together with the 19 deletable (17 + 2, both filed), the honest shape of
+the remaining road is: nothing on it is blocked on new mathematics, nothing
+above `Analysis/` is waiting on it, and its actionable half is two level-2
+approvals.
+
 **The pin below is the nesting claim, two-sided.** `integralBounded_one`
 carries the first axiom and NOT the second, so it witnesses that the two sets
 are genuinely different (34 ⊊ 70) rather than equal; §14e already pins that
