@@ -1,0 +1,131 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 832: two Borel PVMs with different band partitions represent the same operator; the resolvent transform and its Poisson-kernel imaginary part force a single diagonal spectral measure. The connecting step was proved in session 781 and had no name until session 832.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (28, 24, 485, 14, "Session 832 - one spectral measure, and the name it was missing")
+  (28, 46, 511, 10, "two representing PVMs, one diagonal measure - proved s781, unreachable until declared")
+  (748, 20, 110, 10, "PROVED - pure kernel")
+  (36, 76, 61, 10, "E1 bands")
+  (150, 76, 61, 10, "E2 bands")
+  (272, 76, 143, 10, "probe: resolvent transform")
+  (272, 92, 124, 9, "F(z) = int (t - z)^-1 dmu_x(t)")
+  (408, 112, 10, 9, "z")
+  (272, 130, 114, 9, "Im F = Poisson kernel")
+  (272, 145, 104, 9, "y down 0  =>  mu_x(Icc a b)")
+  (466, 168, 50, 9, "named s832")
+  (556, 76, 77, 10, "one measure mu_x")
+  (644, 100, 35, 9, "Ico a b")
+  (36, 196, 139, 9, "different partitions, same T")
+  (556, 196, 183, 9, "...and on every Borel band, not just Ico")
+  (28, 216, 629, 11, "the same operator forces the same energy bookkeeping - the only question was whether anyone could name it")
+  (28, 252, 424, 11, "2 theorems - pure kernel - 0 new mathematics - unnamed for 51 sessions")
+  (28, 270, 149, 9, "SpectralUniqueness.lean")
+  (28, 294, 322, 9, "PhysProof - s832 - scalarPVMMeasureB_agree_of_representsBW")
+-->
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#50fa7b"/>
+    </marker>
+    <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7f93ad"/>
+    </marker>
+    <linearGradient id="mu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#50fa7b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#50fa7b" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="300" fill="#0f1420"/>
+
+  <!-- title band -->
+  <text x="28" y="24" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#d8e2f0">Session 832 · one spectral measure, and the name it was missing</text>
+  <text x="28" y="46" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7f93ad">two representing PVMs, one diagonal measure — proved s781, unreachable until declared</text>
+  <rect x="740" y="9" width="126" height="16" rx="8" fill="none" stroke="#50fa7b" stroke-width="1"/>
+  <text x="748" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#50fa7b">PROVED · pure kernel</text>
+
+  <!-- ============ left: two band stacks, different partitions ============ -->
+  <text x="36" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#4a9eff">E₁ bands</text>
+  <text x="150" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffb86c">E₂ bands</text>
+
+  <g stroke="#4a9eff" fill="#4a9eff">
+    <rect x="36" y="92" width="82" height="20" fill-opacity="0.10" stroke-width="0.9"/>
+    <rect x="36" y="112" width="82" height="18" fill-opacity="0.18" stroke-width="0.9"/>
+    <rect x="36" y="130" width="82" height="22" fill-opacity="0.30" stroke-width="0.9"/>
+    <rect x="36" y="152" width="82" height="18" fill-opacity="0.18" stroke-width="0.9"/>
+    <rect x="36" y="170" width="82" height="18" fill-opacity="0.08" stroke-width="0.9"/>
+  </g>
+  <g stroke="#ffb86c" fill="#ffb86c">
+    <rect x="150" y="92" width="82" height="13" fill-opacity="0.08" stroke-width="0.9"/>
+    <rect x="150" y="105" width="82" height="13" fill-opacity="0.14" stroke-width="0.9"/>
+    <rect x="150" y="118" width="82" height="15" fill-opacity="0.22" stroke-width="0.9"/>
+    <rect x="150" y="133" width="82" height="15" fill-opacity="0.30" stroke-width="0.9"/>
+    <rect x="150" y="148" width="82" height="14" fill-opacity="0.20" stroke-width="0.9"/>
+    <rect x="150" y="162" width="82" height="13" fill-opacity="0.12" stroke-width="0.9"/>
+    <rect x="150" y="175" width="82" height="13" fill-opacity="0.06" stroke-width="0.9"/>
+  </g>
+  <text x="36" y="196" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f93ad">different partitions, same T</text>
+
+  <!-- ============ middle: resolvent probe and Poisson kernel ============ -->
+  <text x="272" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#d8e2f0">probe: resolvent transform</text>
+  <text x="272" y="92" font-family="Georgia,serif" font-size="9" fill="#a9bdd4">F(z) = ∫ (t − z)⁻¹ dμₓ(t)</text>
+
+  <line x1="268" y1="188" x2="534" y2="188" stroke="#3a4a60" stroke-width="1"/>
+  <circle cx="400" cy="112" r="3.5" fill="#50fa7b"/>
+  <line x1="400" y1="116" x2="400" y2="186" stroke="#50fa7b" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+  <text x="408" y="112" font-family="Georgia,serif" font-size="9" fill="#50fa7b">z</text>
+
+  <!-- Poisson bump: ambient sharpening as y goes to 0 -->
+  <path d="M 300 188 C 350 188 372 152 400 152 C 428 152 450 188 500 188" fill="none" stroke="#50fa7b" stroke-width="1.4" stroke-opacity="0.85">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M 300 188 C 350 188 372 152 400 152 C 428 152 450 188 500 188;
+              M 340 188 C 372 188 386 132 400 132 C 414 132 428 188 460 188;
+              M 300 188 C 350 188 372 152 400 152 C 428 152 450 188 500 188"/>
+  </path>
+  <path d="M 372 188 C 388 188 394 140 400 140 C 406 140 412 188 428 188" fill="none" stroke="#50fa7b" stroke-width="0.8" stroke-dasharray="2 3" stroke-opacity="0.45"/>
+  <text x="272" y="130" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#a9bdd4">Im F  =  Poisson kernel</text>
+  <text x="272" y="145" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#a9bdd4">y ↓ 0  ⇒  μₓ(Icc a b)</text>
+
+  <!-- converging arrows: both PVMs land on the same measure -->
+  <path d="M 120 130 C 200 128 230 112 268 108" fill="none" stroke="#7f93ad" stroke-width="1" marker-end="url(#ahm)"/>
+  <path d="M 234 150 C 250 152 258 152 268 150" fill="none" stroke="#7f93ad" stroke-width="1" marker-end="url(#ahm)"/>
+  <path d="M 536 160 C 552 164 548 172 556 172" fill="none" stroke="#50fa7b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <g opacity="0.95">
+    <rect x="460" y="158" width="62" height="14" rx="7" fill="#0f1420" stroke="#50fa7b" stroke-width="0.9">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="466" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#50fa7b">named s832</text>
+  </g>
+
+  <!-- ============ right: the single diagonal measure ============ -->
+  <text x="556" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#50fa7b">one measure μₓ</text>
+  <line x1="556" y1="188" x2="864" y2="188" stroke="#3a4a60" stroke-width="1"/>
+  <g fill="url(#mu)" stroke="#50fa7b" stroke-width="0.7">
+    <rect x="560" y="176" width="18" height="12"/>
+    <rect x="580" y="166" width="18" height="22"/>
+    <rect x="600" y="150" width="18" height="38"/>
+    <rect x="620" y="134" width="18" height="54"/>
+    <rect x="640" y="126" width="18" height="62"/>
+    <rect x="660" y="132" width="18" height="56"/>
+    <rect x="680" y="146" width="18" height="42"/>
+    <rect x="700" y="158" width="18" height="30"/>
+    <rect x="720" y="150" width="18" height="38"/>
+    <rect x="740" y="162" width="18" height="26"/>
+    <rect x="760" y="172" width="18" height="16"/>
+    <rect x="780" y="178" width="18" height="10"/>
+    <rect x="800" y="182" width="18" height="6"/>
+    <rect x="820" y="184" width="18" height="4"/>
+    <rect x="840" y="186" width="18" height="2"/>
+  </g>
+  <path d="M 640 110 L 640 104 L 738 104 L 738 110" fill="none" stroke="#d8e2f0" stroke-width="0.9"/>
+  <text x="644" y="100" font-family="Georgia,serif" font-size="9" fill="#d8e2f0">Ico a b</text>
+  <text x="556" y="196" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f93ad">…and on every Borel band, not just Ico</text>
+
+  <!-- principle caption -->
+  <text x="28" y="216" font-family="Georgia,serif" font-size="11" fill="#c8d6e8">the same operator forces the same energy bookkeeping — the only question was whether anyone could name it</text>
+
+  <!-- metrics footer -->
+  <line x1="28" y1="234" x2="872" y2="234" stroke="#25324a" stroke-width="1"/>
+  <text x="28" y="252" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#a9bdd4">2 theorems · pure kernel · 0 new mathematics · unnamed for 51 sessions</text>
+  <text x="28" y="270" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean" data-lean-line="1679">SpectralUniqueness.lean ↗</text>
+
+  <!-- attribution -->
+  <text x="28" y="294" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#5f7186">PhysProof · s832 · scalarPVMMeasureB_agree_of_representsBW</text>
+</svg>

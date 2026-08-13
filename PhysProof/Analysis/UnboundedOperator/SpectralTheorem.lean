@@ -1956,15 +1956,36 @@ proceeds via the **Herglotz–Nevanlinna representation theorem** plus the
    recovers `μ` uniquely from `F_x`. Hence `μ₁_x = μ₂_x`, and on intervals
    `μᵢ_x(Ico a b) = ENNReal.ofReal(‖Eᵢ(Ico a b) x‖²)`.
 
-**Mathlib gap:** The Stieltjes inversion formula and Herglotz–Nevanlinna
+**The stated blocker no longer stands (measured s832).** Through s831 this
+docstring read: "The Stieltjes inversion formula and Herglotz–Nevanlinna
 representation are not in Mathlib v4.30. Building them requires ~500–800
 lines of complex-analytic infrastructure (Poisson kernel approximation,
-Cauchy's integral formula in upper half-plane). Pending that, we axiomatize
-this single statement as a "principled axiom" (in the same vein as
-`proj_inner_diag_of_measurable_agreement` and the Mathlib-debt axioms in
-`PhysProof/Axioms/MathLibDebt.lean`). The mathematical content is textbook
-classical (Reed & Simon, Schmüdgen, Birman–Solomjak); only the Lean
-formalization labour is missing.
+Cauchy's integral formula in upper half-plane)." Sessions 775–781 built
+that infrastructure **in-house**, per the construction charter, one file
+over in `Analysis/SpectralTheory/SpectralUniqueness.lean`:
+`im_resolventSymbol` → `integral_poisson_eq_im_integral` →
+`integral_poissonKernel_eq_arctan` → `tendsto_integral_arctan_diff` →
+`measure_ext_of_integral_resolvent_eq`. All pure kernel. The sentence above
+was inherited untested for roughly fifty sessions — the
+`stated_reasons_are_the_target` class (s787, s820, s832).
+
+**The replacement, named and reachable (s832).** This axiom's exact
+conclusion is the theorem
+`BoundedTransformLift.scalarPVMMeasureB_Ico_agree_of_representsBW`, with the
+full-measure form `scalarPVMMeasureB_agree_of_representsBW` above it — both
+pure kernel, both `assert_pure_kernel`-pinned. They sit one grade up, over
+Borel PVMs and `RepresentsBW`, which is where s797 already put the
+flagship; they are **not** a derivation of this axiom (different PVM type,
+different predicate) but they are the built form of its content, and by
+s733 the all-sets object this axiom quantifies over cannot exist at
+continuous spectrum under CH anyway.
+
+**Status of the axiom itself: warrant-empty, retained pending deletion.**
+Its own type carries `PVMRepresents`, hence both REFUTED axioms
+(`weighted_stepFun_L2_convergence`, s800/s801;
+`integralBounded_indicatorBdd_tendsto_axiom`, s803), so nothing standing on
+it is warranted. The full chain measurement, consumer scope, and the
+deletion argument are in `SpectralGeneralCaseAudit.lean` §14g.
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness via moments);
 Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8;
@@ -3230,24 +3251,35 @@ namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
 -- assert_no_sorry tendsto_product_tfc  -- skip: sorry from PVM discretization fix (session 117)
 -- functionalCalculus_comp removed session 194 (RHS was type-level sorry)
--- assert_no_sorry integralUnbounded_idℂ_eq_of_represents  -- skip: transitive sorry
--- assert_no_sorry norm_tfc_idℂ_eq_of_represents  -- skip: transitive sorry
+-- s832: the eight "skip: transitive sorry" reasons on the PVMRepresents
+-- uniqueness chain were measured with `Lean.collectAxioms` and are FALSE —
+-- `sorryAx` appears in none of the eight closures. What they actually carry is
+-- axioms (both REFUTED ones through `PVMRepresents`'s type, plus this file's
+-- two private axioms), which `assert_no_sorry` does not and should not object
+-- to. The guards below therefore pass, and eight declarations that had no
+-- sorry-regression guard now have one. `assert_pure_kernel` would still fail
+-- on every one of them, correctly; the axiom story is §14g in
+-- `SpectralGeneralCaseAudit.lean`.
+assert_no_sorry integralUnbounded_idℂ_eq_of_represents
+assert_no_sorry norm_tfc_idℂ_eq_of_represents
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry through the TYPE
 -- (SpectralMeasure.Represents → integralUnbounded → stepApprox_convergence), not
 -- via PVMBridge — bounded_spectral_theorem is axiom-backed, and its statement
 -- was corrected in s647 (the pre-647 form was inconsistent; see PVMBridge.lean)
--- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
+assert_no_sorry spectralMeasure_unique
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
--- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry
--- assert_no_sorry scalarMeasure_diag_eq_of_represents
--- skip: transitive sorry (bounded_integrals_agree_of_represents)
--- assert_no_sorry resolvent_integralBounded_agree  -- skip: still contains sorry (session 107)
--- ib_resolvent_left_inverse: session 219 — restructured to use norm-difference
--- via integralBounded_indicatorBdd_tendsto. Direct sorry in this theorem is ZERO
--- (the proof body has no sorry tokens); however the transitive sorry through
--- integralBounded_indicatorBdd_tendsto (mathlib blocker, same trust level as
--- integralBounded_one) triggers assert_no_sorry. Keep commented for now:
--- assert_no_sorry ib_resolvent_left_inverse  -- skip: transitive sorry via integralBounded_indicatorBdd_tendsto
+assert_no_sorry proj_eq_of_represents
+assert_no_sorry scalarMeasure_diag_eq_of_represents
+assert_no_sorry bounded_integrals_agree_of_represents
+assert_no_sorry resolvent_integralBounded_agree
+-- ib_resolvent_left_inverse: session 219 restructured it to the norm-difference
+-- route through `integralBounded_indicatorBdd_tendsto`, and the note here said
+-- that route "triggers assert_no_sorry" via a transitive sorry. Measured s832:
+-- it does not — `integralBounded_indicatorBdd_tendsto` became an AXIOM
+-- (`integralBounded_indicatorBdd_tendsto_axiom`), and s803 REFUTED that axiom.
+-- So the guard passes and the honest label is not "unproved" but
+-- "warrant-empty": this theorem rests on a premise from which False follows.
+assert_no_sorry ib_resolvent_left_inverse
 -- assert_no_sorry ib_indep  -- skip: transitive sorry (pvmIntegralMap)
 -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)
 assert_no_sorry stepApprox_prodInd_eventually_eq

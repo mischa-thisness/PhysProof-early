@@ -1292,3 +1292,99 @@ assert_pure_kernel PhysProof.BoundedTransformLift.RepresentsBW
 -- and pulling the causal layer into the spectral audit's import graph to
 -- carry one assertion is a worse trade than the assertion is worth. Recorded
 -- rather than silently omitted — an unpinned clean name is not a pinned one.
+
+/-! ### §14g — the legacy uniqueness chain, measured end to end (s832)
+
+`prop-2026-08-12-009` says the migration is a predicate swap and §14e pins
+why. Four sessions carried "restate the chain over `PVMRepresentsC`" as the
+#1 item without opening it. Opening it changes the plan, because the chain
+does not migrate as a unit and its replacement is not the clamp grade.
+
+**What the chain is.** Eleven declarations in `SpectralTheorem.lean` bind
+`PVMRepresents`, and **every one of them is `private`**. Measured with
+`Lean.collectAxioms` string-addressed (an `ident` cannot name a private
+constant from outside its module):
+
+| declaration | conclusion is about | non-kernel closure |
+|---|---|---|
+| `integralUnbounded_idℂ_eq_of_represents` | `integralUnbounded` | both refuted |
+| `ib_resolvent_left_inverse` | `integralBounded (resolventFun z)` | both refuted |
+| `resolvent_integralBounded_agree` | `integralBounded (resolventFun z)` | both refuted |
+| `norm_tfc_idℂ_eq_of_represents` | `integralBounded` + `integralUnbounded` | both refuted |
+| `proj_inner_diag_of_measurable_agreement` | *(private axiom)* | — |
+| `scalarMeasure_agree_Ico_of_represents` | `scalarPVMMeasure` | *(private axiom)* |
+| `bounded_integrals_agree_of_represents` | `integralBounded f`, `f` continuous | +2 private axioms |
+| `scalarMeasure_diag_eq_of_represents` | `E.proj S` inner products | +2 private axioms |
+| `proj_eq_of_represents` | `E₁.proj S = E₂.proj S` | +2 private axioms |
+| `spectralMeasure_unique` | `E₁ = E₂` | +2 private axioms |
+
+"both refuted" = `weighted_stepFun_L2_convergence` (s800/s801) +
+`integralBounded_indicatorBdd_tendsto_axiom` (s803). Every member carries
+both, because `PVMRepresents` carries both in its *type* (§14e).
+
+**Finding 1 — the chain splits by statement grade, so it is not one
+migration.** Four members are *about* the measurable integral: the object
+their conclusion names IS `integralUnbounded` / `integralBounded`. Those
+cannot be retyped over `PVMRepresentsC` at all; a clamp-grade statement
+about them is a different theorem. Four are grade-neutral — they speak only
+of `scalarPVMMeasure` and `E.proj` — and only those are retype candidates.
+The s828 foot of the migrated chain
+(`clampedIntegralUnbounded_eq_of_representsC`) is on the first side of that
+split, which is why it is a twin rather than a replacement.
+
+**Finding 2 — the axiom's stated blocker no longer stands, and has not for
+about fifty sessions.** `scalarMeasure_agree_Ico_of_represents`'s docstring
+says the Stieltjes-inversion / Herglotz–Nevanlinna warrant is missing
+because it "is not in Mathlib v4.30" and would cost "~500–800 lines of
+complex-analytic infrastructure". Sessions 775–781 built exactly that
+in-house, in `SpectralUniqueness.lean`: `im_resolventSymbol` →
+`integral_poisson_eq_im_integral` → `integral_poissonKernel_eq_arctan` →
+`tendsto_integral_arctan_diff` → `measure_ext_of_integral_resolvent_eq`,
+all pure kernel. This is the `stated_reasons_are_the_target` class again:
+a justification written once at the moment of difficulty, inherited
+untested by every later reader including its own author.
+
+**Finding 3 — the replacement was proved and unreachable.** The composition
+that gives the axiom's content — *two representing PVMs induce the same
+diagonal spectral measure* — existed only as an anonymous `have` inside
+`spectral_uniqueBW`'s proof body. s832 named it
+(`scalarPVMMeasureB_agree_of_representsBW`) and added the interval form the
+legacy chain consumes (`scalarPVMMeasureB_Ico_agree_of_representsBW`). Both
+are pure kernel; neither adds mathematics. This is the fourth form of the
+same wall: s821 private, s797/s821 cross-grade, s826 anonymous `example`,
+and now an unnamed proof step.
+
+**Finding 4 — the successor is Borel, not clamp.** The right replacement for
+the uniqueness chain is `spectral_uniqueBW` / `spectral_theoremB`
+(`RepresentsBW`, Borel PVMs), which is where the project already put the
+flagship (s797). The clamp grade replaces the chain's *foot*; the Borel
+grade replaces its *head*. Neither the legacy all-sets statement nor its
+converse is derivable from the Borel one — different PVM type, different
+predicate — and per s733 the all-sets object the legacy chain quantifies
+over cannot exist at continuous spectrum under CH. So deleting the legacy
+chain removes a warrant-empty claim, not a warranted one; it does not
+inherit the Borel theorem's warrant either, and this section says so rather
+than letting a reader assume it.
+
+**Consumer scope, stated in the claim rather than left in the pipeline**
+(the s830 correction): every member is `private`, so cross-file *code* use
+is impossible; the four cross-file mentions
+(`PVMIntegration.lean`, `MathLibDebt.lean`, `ClampedIntegral.lean`,
+`SpectralMeasure.lean`) are all docstring prose. Inside
+`SpectralTheorem.lean`, `spectralMeasure_unique` is consumed by nothing at
+all, and `proj_eq_of_represents` only by `spectralMeasure_unique`. The
+chain is a closed private subtree with zero code consumers anywhere.
+
+The pins below are the replacement half. The incumbent half is already
+pinned in §14e (`assert_uses_axiom_matching PVMRepresents uses …`), and the
+private members cannot be pinned by name from here — an `ident` does not
+resolve a private constant across modules. Recorded rather than silently
+omitted; re-measure with a `collectAxioms` probe, not by re-reading this. -/
+
+assert_pure_kernel PhysProof.BoundedTransformLift.measure_ext_of_integral_resolvent_eq
+assert_pure_kernel PhysProof.BoundedTransformLift.resolvent_agree
+assert_pure_kernel PhysProof.BoundedTransformLift.integral_resolvent_eq_of_representsBW
+assert_pure_kernel PhysProof.BoundedTransformLift.scalarPVMMeasureB_agree_of_representsBW
+assert_pure_kernel PhysProof.BoundedTransformLift.scalarPVMMeasureB_Ico_agree_of_representsBW
+assert_pure_kernel PhysProof.BoundedTransformLift.spectral_uniqueBW
+assert_pure_kernel PhysProof.BoundedTransformLift.spectral_theoremB

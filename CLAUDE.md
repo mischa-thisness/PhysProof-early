@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T17:04:13-06:00 -->
+<!-- Last updated: 2026-08-12T19:36:51-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       830 sessions
+       832 sessions
 
 ### Next Priority
-1. **`prop-2026-08-12-015` steps 2–3** — delete the five measurable-grade
-   originals, remove their names from the two-sided carrier gate, repair the
-   two downstream prose lines. Pure bookkeeping now; carrier count 75 → 70.
-   EASY, one commit.
-2. **`scalarMeasure_agree_Ico_of_represents` at clamp grade** — unchanged from
-   s828/s829 and still the gate on `prop-2026-08-12-009`. Today's finding
-   raises the prior that it too is closer to a retype than to a construction:
-   read the proof for a lemma *about* `integralUnbounded` before pricing it.
+1. **`prop-2026-08-13-001`** — the deletion. Fully measured, replacement
+   landed, carrier gate is the check. One iteration once approved.
+2. **`prop-2026-08-12-009` needs its plan replaced, not executed.** §14g
+   Findings 1 and 4 supersede its one-sentence migration description. Either
+   amend it or close it in favour of `-001` plus the s828 clamp foot.
+3. **The real open question on this road** (below) — whether `RepresentsBW`
+   reaches the operators the legacy chain was written for.
+4. **For Mischa, unchanged:** `prop-2026-08-08-003` (the `horizontalLift` ODE
 - …(truncated — see latest journal)

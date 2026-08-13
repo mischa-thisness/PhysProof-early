@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T17:09:03.878515",
+  "generated": "2026-08-12T19:03:20.504196",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -40330,8 +40330,8 @@
       "difficulty": "medium",
       "blocks": [],
       "blockedBy": [],
-      "desc": "Proves \u0398 (\u222b f dE) \u0398 = \u222b f\u0304 d(\u0398E\u0398) for the in-house bounded functional calculus (conjCLM_integralBounded), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step \u2014 on a conjugation-fixed PVM, \u0398 commutes with \u222b f dE for every real-valued bounded measurable f.",
-      "relevance": "The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable \u2014 every window indicator and bounded transform is \u0398-symmetric as soon as the raw spectral projections are (commutes_integralBounded_of_fixed). What separated this from closing cpt_preserves_mass_gap \u2014 producing PVM fixity from translation intertwining \u2014 landed in s799: the translations_generated wiring plus Borel-grade spectral uniqueness (AntiunitaryBorelConjugation.lean) in place of the E(S) = 1_S(P\u2080) tie; the closure consumed this ladder's conjProj layer.",
+      "desc": "Proves \u0398 (\u222b f dE) \u0398 = \u222b f\u0304 d(\u0398E\u0398) for the in-house bounded functional calculus at the CONTINUOUS grade (conjCLM_integralBoundedContinuous, s830), plus PVM/integrand congruence lemmas and the Streater-Wightman commutation step \u2014 on a conjugation-fixed PVM, \u0398 commutes with \u222b f dE for every real-valued bounded continuous f. The measurable-grade originals (s716) carried the REFUTED weighted_stepFun_L2_convergence and were deleted in s831; the indicator instance Thm 4-4 consumes is not continuous and is a named open gap.",
+      "relevance": "The second brick on the Stone-bridge road (s716), sitting on s714's AntiunitaryConjugation: it moves the CPT commutation question from raw projections up to the whole bounded Borel dashboard of an observable \u2014 every bounded continuous transform is \u0398-symmetric as soon as the raw spectral projections are (commutes_integralBoundedContinuous_of_fixed, s830); the window-indicator case is a named open gap since the s831 deletion of the refuted-axiom-carrying measurable-grade originals. What separated this from closing cpt_preserves_mass_gap \u2014 producing PVM fixity from translation intertwining \u2014 landed in s799: the translations_generated wiring plus Borel-grade spectral uniqueness (AntiunitaryBorelConjugation.lean) in place of the E(S) = 1_S(P\u2080) tie; the closure consumed this ladder's conjProj layer.",
       "ref": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Physics/QFT/Axioms/CPTTheorem.lean, META/stone-bridge-plan-2026-06-14.md",
       "integrity": "100",
       "findings": "0",

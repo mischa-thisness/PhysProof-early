@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T17:03:19.556551",
+  "generated": "2026-08-12T19:35:56.571950",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33138,6 +33138,143 @@
       "session": 830,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Build-then-delete, with a full clean build between the two commits.** The",
+      "session": 831,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Repairing every surface the deletion touched, not just the code.** Nine prose",
+      "session": 831,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `@dashboard` fields were the most misleading of the nine.** `desc` said",
+      "session": 831,
+      "heading": "What worked",
+      "sorry_refs": [
+        "@dashboard",
+        "desc"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 nothing this iteration.** The two failures of this run both",
+      "session": 831,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A deletion has a documentation surface, and it is larger than the code",
+      "session": 831,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When a replacement narrows scope, say so in the deletion note, not only in",
+      "session": 831,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced us to be more precise about.**",
+      "session": 831,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A deleted theorem leaves a documentation shadow that still typechecks.**",
+      "session": 831,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `@dashboard` `integrity: 100` field is not an axiom-closure claim.**",
+      "session": 831,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "@dashboard",
+        "integrity: 100"
+      ]
+    },
+    {
+      "description": "**Scope narrowing is a first-class outcome and needs a first-class",
+      "session": 831,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 831,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 opening the thing.** Four sessions of carried price estimates",
+      "session": 832,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 measuring instead of reading.** The chain is `private`, so",
+      "session": 832,
+      "heading": "What worked",
+      "sorry_refs": [
+        "private"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 reading the proof, as instructed.** The retype test did fire; it",
+      "session": 832,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the plan I nearly executed.** My first instinct after reading",
+      "session": 832,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An unnamed proof step is the fourth form of the unreachable-proved-fact",
+      "session": 832,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Corollary for pricing.** \"Not in Mathlib\" and \"not in this repository\" are",
+      "session": 832,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What Lean forced precision on.** That the two predicates differ *only* in",
+      "session": 832,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*conclusion* is grade-neutral. Lean makes that split visible immediately: a",
+      "session": 832,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** That the chain is *entirely private*. Ten of eleven",
+      "session": 832,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A second-order surprise.** `assert_no_sorry` and `assert_pure_kernel` say",
+      "session": 832,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_no_sorry",
+        "assert_pure_kernel"
+      ]
     }
   ],
   "successful_strategies": [
@@ -37373,6 +37510,51 @@
       "type": "discovery",
       "context": "AntiunitaryFunctionalCalculus",
       "description": "learned \u2014 EIGHTH consecutive arc where reading the mechanism re-priced the work downward, and the mechanism is the same one s828 found: the five s716 CPT proofs never touch the measurable calculus. Each is limit-uniqueness over a stepApprox sequence, and stepApprox is grade-independent \u2014 the three c"
+    },
+    {
+      "type": "strategy",
+      "context": "session_831",
+      "description": "session 831: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "831",
+      "description": "Iteration 4, and the last of this run. Executing prop-2026-08-12-015 steps 2-3 now that the twins have had a full clean build of separation: delete the five measurable-grade originals, remove their five names from the two-sided carrier gate, repair the two downstream prose lines. Carrier set 75 -> 7"
+    },
+    {
+      "type": "strategy",
+      "context": "session_832",
+      "description": "session 832: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "scalarMeasure_agree_Ico_of_represents",
+      "description": "Objective: open the four-session-carried #1. First finding on opening: it is NOT a sorry \u2014 it is a private AXIOM (SpectralTheorem.lean:1972) whose stated blocker is the Stieltjes inversion / Herglotz-Nevanlinna gap. The clamp-grade migration therefore is not 'prove it', it is 'restate its hypotheses"
+    },
+    {
+      "type": "discovery",
+      "context": "scalarMeasure_agree_Ico_of_represents",
+      "description": "THE CHAIN SPLITS BY STATEMENT GRADE, and nobody had made this measurement in four sessions of carrying it. Nine declarations in SpectralTheorem.lean bind PVMRepresents. Reading each CONCLUSION: three are grade-neutral (the axiom itself + scalarMeasure_diag_eq_of_represents + proj_eq_of_represents sp"
+    },
+    {
+      "type": "discovery",
+      "context": "scalarMeasure_agree_Ico_of_represents",
+      "description": "THE AXIOM'S NAMED BLOCKER IS ALREADY BUILT, and the docstring is ~50 sessions stale. scalarMeasure_agree_Ico_of_represents says its warrant is missing because 'the Stieltjes inversion formula and Herglotz-Nevanlinna representation are not in Mathlib v4.30; building them requires ~500-800 lines'. Ses"
+    },
+    {
+      "type": "strategy",
+      "context": "scalarPVMMeasureB_agree_of_representsBW",
+      "description": "FOURTH FORM OF THE UNREACHABLE-PROVED-FACT WALL, and this one is the cheapest yet. The axiom's exact content \u2014 two representing PVMs give the SAME diagonal spectral measure \u2014 is already proved, pure kernel, at Borel grade. It is the anonymous 'have hmu' on line 1710 INSIDE spectral_uniqueBW's proof "
+    },
+    {
+      "type": "discovery",
+      "context": "scalarPVMMeasureB_agree_of_representsBW",
+      "description": "LANDED, kernel-checked, pure kernel: the legacy private axiom's content is now a NAMED theorem at the successor grade. scalarPVMMeasureB_agree_of_representsBW (all Borel sets, strictly stronger than the axiom) + scalarPVMMeasureB_Ico_agree_of_representsBW (the axiom's literal conclusion, and without"
+    },
+    {
+      "type": "pattern",
+      "context": "unnamed_proof_step_is_a_wall",
+      "description": "pattern: AN UNNAMED PROOF STEP IS THE FOURTH FORM OF THE UNREACHABLE-PROVED-FACT WALL, and it is the cheapest to fix and the hardest to see. The family so far: s821 a needed lemma declared PRIVATE; s797/s821 the CROSS-GRADE version (an all-sets lemma with no Borel twin); s826 an ANONYMOUS 'example' "
     }
   ],
   "effectiveness": [
@@ -42676,10 +42858,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4546,
+    "journal_insights": 4567,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 80,
+    "activity_events": 89,
     "effectiveness_scored": 346
   },
   "by_module": {

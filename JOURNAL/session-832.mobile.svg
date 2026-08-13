@@ -1,0 +1,120 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 832, portrait: two Borel PVMs with different band partitions represent the same operator; the resolvent transform and its Poisson-kernel imaginary part force a single diagonal spectral measure, proved in session 781 and unnamed until session 832.">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  (24, 36, 229, 16, "Session 832 - one spectral")
+  (24, 62, 211, 16, "measure, and the name it")
+  (24, 88, 97, 16, "was missing")
+  (24, 118, 250, 13, "two representing PVMs, one diagonal")
+  (24, 138, 243, 13, "measure - proved s781, unreachable")
+  (24, 158, 150, 13, "until it was declared")
+  (24, 188, 143, 13, "PROVED - pure kernel")
+  (24, 226, 62, 14, "E1 bands")
+  (250, 226, 62, 14, "E2 bands")
+  (24, 374, 178, 12, "different partitions, same T")
+  (24, 410, 200, 14, "probe: resolvent transform")
+  (24, 432, 165, 12, "F(z) = int (t - z)^-1 dmu_x(t)")
+  (242, 452, 8, 12, "z")
+  (24, 536, 139, 12, "Im F = Poisson kernel")
+  (24, 556, 125, 12, "y down 0 => mu_x(Icc a b)")
+  (24, 596, 108, 14, "one measure mu_x")
+  (250, 596, 46, 12, "Ico a b")
+  (24, 706, 158, 12, "...and on every Borel band")
+  (24, 726, 236, 13, "the same operator forces the same")
+  (24, 746, 236, 13, "energy bookkeeping - all that was")
+  (24, 766, 129, 13, "missing was a name")
+  (24, 794, 244, 12, "2 theorems - pure kernel - 0 new math")
+  (24, 814, 266, 11, "PhysProof - s832 - SpectralUniqueness.lean")
+-->
+  <defs>
+    <marker id="mah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#50fa7b"/>
+    </marker>
+    <linearGradient id="mmu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#50fa7b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#50fa7b" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="460" height="820" fill="#0f1420"/>
+
+  <text x="24" y="36" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#d8e2f0">Session 832 · one spectral</text>
+  <text x="24" y="62" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#d8e2f0">measure, and the name it</text>
+  <text x="24" y="88" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#d8e2f0">was missing</text>
+
+  <text x="24" y="118" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#7f93ad">two representing PVMs, one diagonal</text>
+  <text x="24" y="138" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#7f93ad">measure — proved s781, unreachable</text>
+  <text x="24" y="158" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#7f93ad">until it was declared</text>
+
+  <rect x="16" y="174" width="163" height="20" rx="10" fill="none" stroke="#50fa7b" stroke-width="1"/>
+  <text x="24" y="188" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#50fa7b">PROVED · pure kernel</text>
+
+  <!-- two band stacks -->
+  <text x="24" y="226" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#4a9eff">E₁ bands</text>
+  <text x="250" y="226" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#ffb86c">E₂ bands</text>
+  <g stroke="#4a9eff" fill="#4a9eff">
+    <rect x="24" y="238" width="146" height="22" fill-opacity="0.10" stroke-width="1"/>
+    <rect x="24" y="260" width="146" height="20" fill-opacity="0.18" stroke-width="1"/>
+    <rect x="24" y="280" width="146" height="26" fill-opacity="0.30" stroke-width="1"/>
+    <rect x="24" y="306" width="146" height="24" fill-opacity="0.18" stroke-width="1"/>
+    <rect x="24" y="330" width="146" height="20" fill-opacity="0.08" stroke-width="1"/>
+  </g>
+  <g stroke="#ffb86c" fill="#ffb86c">
+    <rect x="250" y="238" width="146" height="15" fill-opacity="0.08" stroke-width="1"/>
+    <rect x="250" y="253" width="146" height="15" fill-opacity="0.14" stroke-width="1"/>
+    <rect x="250" y="268" width="146" height="17" fill-opacity="0.22" stroke-width="1"/>
+    <rect x="250" y="285" width="146" height="18" fill-opacity="0.30" stroke-width="1"/>
+    <rect x="250" y="303" width="146" height="17" fill-opacity="0.20" stroke-width="1"/>
+    <rect x="250" y="320" width="146" height="16" fill-opacity="0.12" stroke-width="1"/>
+    <rect x="250" y="336" width="146" height="14" fill-opacity="0.06" stroke-width="1"/>
+  </g>
+  <text x="24" y="374" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#7f93ad">different partitions, same T</text>
+
+  <!-- resolvent probe -->
+  <text x="24" y="410" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#d8e2f0">probe: resolvent transform</text>
+  <text x="24" y="432" font-family="Georgia,serif" font-size="12" fill="#a9bdd4">F(z) = ∫ (t − z)⁻¹ dμₓ(t)</text>
+  <line x1="40" y1="510" x2="420" y2="510" stroke="#3a4a60" stroke-width="1"/>
+  <circle cx="230" cy="452" r="4" fill="#50fa7b"/>
+  <line x1="230" y1="457" x2="230" y2="508" stroke="#50fa7b" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+  <text x="242" y="452" font-family="Georgia,serif" font-size="12" fill="#50fa7b">z</text>
+  <path d="M 96 510 C 160 510 196 474 230 474 C 264 474 300 510 364 510" fill="none" stroke="#50fa7b" stroke-width="1.6" stroke-opacity="0.85">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M 96 510 C 160 510 196 474 230 474 C 264 474 300 510 364 510;
+              M 164 510 C 202 510 218 462 230 462 C 242 462 258 510 296 510;
+              M 96 510 C 160 510 196 474 230 474 C 264 474 300 510 364 510"/>
+  </path>
+  <text x="24" y="536" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#a9bdd4">Im F  =  Poisson kernel</text>
+  <text x="24" y="556" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#a9bdd4">y ↓ 0  ⇒  μₓ(Icc a b)</text>
+
+  <!-- one measure -->
+  <text x="24" y="596" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#50fa7b">one measure μₓ</text>
+  <path d="M 150 616 L 150 608 L 248 608 L 248 616" fill="none" stroke="#d8e2f0" stroke-width="1"/>
+  <text x="250" y="596" font-family="Georgia,serif" font-size="12" fill="#d8e2f0">Ico a b</text>
+  <line x1="24" y1="684" x2="436" y2="684" stroke="#3a4a60" stroke-width="1"/>
+  <g fill="url(#mmu)" stroke="#50fa7b" stroke-width="0.8">
+    <rect x="30" y="672" width="22" height="12"/>
+    <rect x="56" y="662" width="22" height="22"/>
+    <rect x="82" y="648" width="22" height="36"/>
+    <rect x="108" y="636" width="22" height="48"/>
+    <rect x="134" y="626" width="22" height="58"/>
+    <rect x="160" y="620" width="22" height="64"/>
+    <rect x="186" y="628" width="22" height="56"/>
+    <rect x="212" y="640" width="22" height="44"/>
+    <rect x="238" y="634" width="22" height="50"/>
+    <rect x="264" y="650" width="22" height="34"/>
+    <rect x="290" y="662" width="22" height="22"/>
+    <rect x="316" y="670" width="22" height="14"/>
+    <rect x="342" y="676" width="22" height="8"/>
+    <rect x="368" y="679" width="22" height="5"/>
+    <rect x="394" y="681" width="22" height="3"/>
+  </g>
+  <path d="M 396 576 C 420 582 424 592 430 600" fill="none" stroke="#50fa7b" stroke-width="1.4" marker-end="url(#mah)"/>
+  <text x="24" y="706" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#7f93ad">…and on every Borel band</text>
+
+  <!-- principle caption -->
+  <text x="24" y="726" font-family="Georgia,serif" font-size="13" fill="#c8d6e8">the same operator forces the same</text>
+  <text x="24" y="746" font-family="Georgia,serif" font-size="13" fill="#c8d6e8">energy bookkeeping — all that was</text>
+  <text x="24" y="766" font-family="Georgia,serif" font-size="13" fill="#c8d6e8">missing was a name</text>
+
+  <line x1="24" y1="780" x2="436" y2="780" stroke="#25324a" stroke-width="1"/>
+  <text x="24" y="794" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#a9bdd4">2 theorems · pure kernel · 0 new math</text>
+  <text x="24" y="814" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean" data-lean-line="1679">PhysProof · s832 · SpectralUniqueness.lean ↗</text>
+</svg>

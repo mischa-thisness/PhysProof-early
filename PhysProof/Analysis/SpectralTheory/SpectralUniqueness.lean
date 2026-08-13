@@ -76,6 +76,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -1675,6 +1676,60 @@ theorem measure_ext_of_integral_resolvent_eq (μ ν : Measure ℝ)
   -- +- 5. closed intervals determine the measure
   exact MeasureTheory.Measure.ext_of_Icc μ ν hIcc
 
+/-! ### The diagonal-measure step, named (s832)
+
+Through s831 the composition of C with B2 lived only as an anonymous `have`
+inside `spectral_uniqueBW`'s proof, so the fact it establishes — *two PVMs
+representing the same operator induce the same diagonal spectral measure* —
+was proved and unreachable. That fact is exactly what the legacy
+measurable-grade chain in `SpectralTheorem.lean` **axiomatizes**, as the
+private `scalarMeasure_agree_Ico_of_represents`, whose docstring still says
+the warrant is missing because "the Stieltjes inversion formula and
+Herglotz–Nevanlinna representation are not in Mathlib v4.30" and would cost
+"~500–800 lines of complex-analytic infrastructure". Sessions 775–781 built
+that infrastructure in-house, one file over; nobody connected the two
+because the connecting statement had no name.
+
+The two theorems below are that name. They add no mathematics — the proof of
+the first is the `have` verbatim — and they are what makes the axiom's
+content *citable* rather than merely present. -/
+
+/-- **The diagonal spectral measures agree** (B2 ∘ C, named s832): two Borel
+PVMs representing the same self-adjoint operator at weak-operator grade
+induce the *same* scalar spectral measure at every state.
+
+This is the measure-level heart of `spectral_uniqueBW`, extracted so it can
+be cited. It is strictly stronger than the legacy private axiom
+`SpectralTheorem.scalarMeasure_agree_Ico_of_represents`, which asserts the
+same agreement only on half-open intervals and only at the measurable grade
+(whose predicate `PVMRepresents` carries two REFUTED axioms in its type). -/
+theorem scalarPVMMeasureB_agree_of_representsBW (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E₁ E₂ : BorelPVM H)
+    (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂) (x : H) :
+    BorelPVM.scalarPVMMeasureB E₁ x = BorelPVM.scalarPVMMeasureB E₂ x :=
+  measure_ext_of_integral_resolvent_eq _ _
+    (fun z hz => integral_resolvent_eq_of_representsBW T hsa E₁ E₂ h₁ h₂ z hz x)
+
+/-- **The legacy axiom's conclusion, proved at the successor grade** (s832).
+
+`SpectralTheorem.scalarMeasure_agree_Ico_of_represents` is a private *axiom*
+asserting exactly this equality — scalar spectral measures of two
+representing PVMs agree on `Ico a b` — over the measurable-grade predicate.
+Here it is a *theorem* over `RepresentsBW`, with the standard kernel closure
+and nothing else, and without the `a < b` side condition the axiom carries.
+
+Stated separately from `scalarPVMMeasureB_agree_of_representsBW` because the
+interval form is the one the legacy chain consumes, so the correspondence
+between the axiom and its built replacement is visible at a glance rather
+than reconstructed by a reader. -/
+theorem scalarPVMMeasureB_Ico_agree_of_representsBW (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E₁ E₂ : BorelPVM H)
+    (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂)
+    (x : H) (a b : ℝ) :
+    BorelPVM.scalarPVMMeasureB E₁ x (Set.Ico a b)
+      = BorelPVM.scalarPVMMeasureB E₂ x (Set.Ico a b) := by
+  rw [scalarPVMMeasureB_agree_of_representsBW T hsa E₁ E₂ h₁ h₂ x]
+
 /-- **Weak-operator-grade uniqueness — the Stage-4 R-road, CLOSED (s781).**
 
 Two Borel PVMs representing the same self-adjoint operator at
@@ -1706,11 +1761,14 @@ theorem spectral_uniqueBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : BorelPVM H)
     (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂) :
     E₁ = E₂ := by
-  -- +- the diagonal spectral measures agree at every state (B2 + C)
+  -- +- the diagonal spectral measures agree at every state (B2 + C).
+  -- s832: this step is now the named `scalarPVMMeasureB_agree_of_representsBW`
+  -- above rather than an anonymous `have`, so the fact is citable outside
+  -- this proof — it is the content the legacy measurable-grade chain
+  -- axiomatizes.
   have hμ : ∀ x : H, BorelPVM.scalarPVMMeasureB E₁ x
-      = BorelPVM.scalarPVMMeasureB E₂ x := fun x =>
-    measure_ext_of_integral_resolvent_eq _ _
-      (fun z hz => integral_resolvent_eq_of_representsBW T hsa E₁ E₂ h₁ h₂ z hz x)
+      = BorelPVM.scalarPVMMeasureB E₂ x :=
+    fun x => scalarPVMMeasureB_agree_of_representsBW T hsa E₁ E₂ h₁ h₂ x
   -- +- band projections agree: diagonal matrix elements are measure masses
   refine BorelPVM.ext (fun S hS => ?_)
   refine OrthogonalProjection.ext_of_diag_inner _ _ (fun x => ?_)
@@ -1853,6 +1911,16 @@ example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] :
     ∃ E : BorelPVM H, BoundedTransformLift.RepresentsBW T hsa E :=
   (BoundedTransformLift.spectral_theoremB T hsa).exists
 
+-- s832: the named diagonal-measure step is reachable from outside the
+-- uniqueness proof — the property the extraction exists to give it.
+example (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E₁ E₂ : BorelPVM H)
+    (h₁ : BoundedTransformLift.RepresentsBW T hsa E₁)
+    (h₂ : BoundedTransformLift.RepresentsBW T hsa E₂) (x : H) :
+    BorelPVM.scalarPVMMeasureB E₁ x (Set.Ico 0 1)
+      = BorelPVM.scalarPVMMeasureB E₂ x (Set.Ico 0 1) :=
+  BoundedTransformLift.scalarPVMMeasureB_Ico_agree_of_representsBW
+    T hsa E₁ E₂ h₁ h₂ x 0 1
+
 end Probes
 
 end PhysProof
@@ -1862,5 +1930,15 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry BoundedTransformLift.spectral_existsBW
 assert_no_sorry BoundedTransformLift.spectral_uniqueBW
+
+-- s832: the extracted diagonal-measure step. Pinned pure-kernel because the
+-- whole point of naming it is that it is the axiom-free replacement for a
+-- private axiom in `SpectralTheorem.lean`; if it ever acquires an axiom the
+-- claim in `SpectralGeneralCaseAudit.lean` §14g stops being true and the
+-- build says so.
+assert_no_sorry BoundedTransformLift.scalarPVMMeasureB_agree_of_representsBW
+assert_no_sorry BoundedTransformLift.scalarPVMMeasureB_Ico_agree_of_representsBW
+assert_pure_kernel BoundedTransformLift.scalarPVMMeasureB_agree_of_representsBW
+assert_pure_kernel BoundedTransformLift.scalarPVMMeasureB_Ico_agree_of_representsBW
 end PhysProof
 -- ============================================================
