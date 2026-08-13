@@ -699,6 +699,62 @@ assert_axiom_carriers_confined_matching
   PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint
   PhysProof.UnboundedOperator.numberOperator_isEssSelfAdjoint
 
+-- ============================================================
+-- The Clay-road spine is clean of both REFUTED axioms (session 836)
+-- ============================================================
+-- The sentence four sessions of measurement kept circling and never stated
+-- as a build invariant.
+--
+-- Established across s832–s835: `weighted_stepFun_L2_convergence` (REFUTED
+-- s800/s801) has 70 carriers and `integralBounded_indicatorBdd_tendsto_axiom`
+-- (REFUTED s803) has 34, the 34 strictly inside the 70; every one of the 70
+-- lives under `Analysis/`; the six code uses of the measurable-grade integral
+-- API above that layer all name the Borel-grade successor `integralBoundedB`;
+-- and the single contaminated hypothesis-predicate, `PVMRepresents`, is not
+-- in the spine (`SpectralGeneralCaseAudit.lean` §14e–§14h).
+--
+-- What none of that says out loud is the claim a reader actually wants: that
+-- the declarations the Clay statement is *made of* carry neither refuted
+-- axiom. Measured s836 with `Lean.collectAxioms` — all clean, and most of
+-- them at exactly the kernel three. These pins make it a build invariant
+-- instead of a paragraph.
+--
+-- Hazard, disclosed (per `AssertNotAxiom.lean`): a *_matching negative pin
+-- goes silently vacuous if the axiom is renamed, since no resolution error
+-- fires. The positive controls that prevent that are already in this file —
+-- the `assert_axiom_carriers_confined_matching` blocks above name both
+-- axioms and fail if either stops existing — plus the two
+-- `assert_uses_axiom_matching PVMRepresents uses …` lines in
+-- `SpectralGeneralCaseAudit.lean` §14e.
+assert_not_axiom_matching PhysProof.WightmanTheory uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.WightmanTheory uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.HasMassGapB uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.HasMassGapB uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.SpectralMeasureB uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.SpectralMeasureB uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.schwingerTwoPointB_decay uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.schwingerTwoPointB_decay uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.yang_mills_existence_and_mass_gap uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.yang_mills_existence_and_mass_gap uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching PhysProof.yang_mills_existence_and_mass_gap_unconditional uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.yang_mills_existence_and_mass_gap_unconditional uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields

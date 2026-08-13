@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T20:42:02-06:00 -->
+<!-- Last updated: 2026-08-12T21:06:13-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,16 +310,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       835 sessions
+       836 sessions
 
 ### Next Priority
-1. **The two filed proposals** (`prop-2026-08-13-001`, 17 carriers;
-   `prop-2026-08-13-002`, 2 carriers) are the entire deletable surface.
-2. **The 35 replaceable ones need no consumer work** — the migration is
-   internal to `Analysis/` and every member has a continuous- or Borel-grade
-   twin already built.
-3. **Count cross-layer call sites before pricing any migration.** Three for
-   three this run.
+1. **`prop-2026-08-13-001`** (17 carriers) and **`prop-2026-08-13-002`**
+   (2 carriers) — the entire deletable surface of the 70, both fully measured,
+   both awaiting level-2 approval.
+2. **The 35 replaceable carriers** need no consumer work (s835): the migration
+   is internal to `Analysis/`.
+3. **Extend the spine pin as the spine grows.** A new headline declaration
+   that is not in this block is unchecked by default; the block should be part
+   of what "adding a capstone" means.
 4. **For Mischa, unchanged:** `prop-2026-08-08-003` ahead of
-   `prop-2026-08-08-006`; `prop-2026-08-12-011` remains the cheapest honesty
-   item on the queue.
+- …(truncated — see latest journal)
