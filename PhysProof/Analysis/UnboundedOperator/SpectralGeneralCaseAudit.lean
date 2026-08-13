@@ -1388,3 +1388,71 @@ assert_pure_kernel PhysProof.BoundedTransformLift.scalarPVMMeasureB_agree_of_rep
 assert_pure_kernel PhysProof.BoundedTransformLift.scalarPVMMeasureB_Ico_agree_of_representsBW
 assert_pure_kernel PhysProof.BoundedTransformLift.spectral_uniqueBW
 assert_pure_kernel PhysProof.BoundedTransformLift.spectral_theoremB
+
+/-! ### §14h — the retirement road has a size, and the two contaminations nest (s833)
+
+The s826 standing directive retires itself when
+`#axiom_carriers weighted_stepFun_L2_convergence` reads zero. Nobody had run
+that number since s803 (82), and the intervening deletions moved it. Measured
+s833, whole environment, 774,662 declarations scanned:
+
+| refuted axiom | reportable carriers |
+|---|---|
+| `weighted_stepFun_L2_convergence` (s800/s801) | **70** |
+| `integralBounded_indicatorBdd_tendsto_axiom` (s803) | **34** |
+
+**The 34 are a strict subset of the 70**, and the reason is structural rather
+than coincidental: the second axiom's own *statement* names `integralBounded`,
+so its type already carries the first. Retiring the first therefore removes
+the second's entire reach as a side effect; they are one repair, not two.
+That is what `prop-2026-08-08-005`'s "one migration" phrasing asserted without
+having measured it.
+
+**Composition of the 70** (grouped s833; the gate in `PhysProof.lean` pins the
+set, nothing pinned the partition):
+
+* **17** — the `SpectralTheorem.lean` uniqueness chain, all `private`, zero
+  code consumers. Deletion filed as `prop-2026-08-13-001` with the replacement
+  named and built (§14g).
+* **26** — the integral core, 11 private in `PVMIntegration.lean`
+  (`stepApprox_convergence`, `integralDomain`, `integralLinearMap`,
+  `cauchySeq_*`, …) and 15 public (`integralBounded`, `integralUnbounded`,
+  the `integralBounded_*` algebra, `weighted_stepFun_L2_convergence` itself).
+  *Replaceable, not deletable*: each has an axiom-free
+  `integralBoundedContinuous_*` twin at the continuous grade, and it is the
+  measurable grade that has no honest construction.
+* **9** — the diagonal witnesses (`diagPVM_represents_diagOpMax`,
+  `diagGapOperator_represents`, the `integralBounded_diagPVM_*` block,
+  `integralBounded_truncFun_idC_diagPVM(')`,
+  `tendsto_truncIntegrals_diagOpMax`, `diagOpMax_domain_eq_…`). Two are
+  zero-consumer measurable-grade wrappers over axiom-free twins — the
+  `prop-2026-08-12-007` shape, filed as `prop-2026-08-13-002`; the other seven
+  have live call sites and are not deletion candidates.
+* **9** — the functional-calculus remainder (`borelFunctionalCalculus`,
+  `cauchySeq_tfc`, `functionalCalculus_polynomial`, `ib_indep`,
+  `integralUnbounded_eq_limUnder`, `norm_integralBounded_le`, `tendsto_tfc`)
+  plus the two contaminated hypothesis-predicates (`PVMRepresents`,
+  `SpectralMeasure.Represents` — §14e/§14f).
+* **6** — the Stone's-theorem block (`stones_theorem_forward`,
+  `spectralGenerator_extends` / `_restriction`, and their `_unconditional`
+  companions). This is the headline-road group, the only one with no
+  zero-consumer shortcut, and the one whose migration is a construction rather
+  than a deletion.
+* **1** — `RiemannHypothesis.diagonalBKSpectralMeasure_represents`.
+* **2** — the refutations themselves
+  (`integralBounded_indicatorBdd_tendsto_axiom_yields_false`,
+  `IndicatorBddRefutation.integralBounded_bad_eq_zero`). These carry it on
+  purpose: s804's rule that a refutation must speak about the object the axiom
+  is about. They are not migration targets and must not be counted as debt.
+
+**The pin below is the nesting claim, two-sided.** `integralBounded_one`
+carries the first axiom and NOT the second, so it witnesses that the two sets
+are genuinely different (34 ⊊ 70) rather than equal; §14e already pins that
+`PVMRepresents` carries both, witnessing that they do meet. If a future repair
+makes `integralBounded_one` clean, or makes it acquire the second axiom, this
+section's partition is wrong and the build says so. -/
+
+assert_uses_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded_one uses
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded_one uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

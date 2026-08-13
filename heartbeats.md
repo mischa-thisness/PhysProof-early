@@ -84,6 +84,58 @@
 
 ---
 
+### Heartbeat 552
+**2026-08-12 20:12 · session 833 · The work order on the finished door**
+
+I opened the iteration by picking the ordered first item off the refuted-axiom
+road and starting to plan its execution. It had been executed five sessions
+earlier. The commit that did it names the proposal in its own subject line;
+one `git log -S` would have found it. What I did instead was read the queue,
+see `approved`, check that one of its named declarations was still in the
+tree, and conclude the work was outstanding.
+
+Both halves of that were wrong in the same way. The declaration still in the
+tree is one of the *pure* ones s828 deliberately kept — the proposal's list was
+never a contamination unit, which is a lesson I have written down twice and
+consulted once. And `approved` in the queue is a record of a decision, not of
+a state. Nothing in the build checks a proposal. I know the sentence "a
+docstring is a proposition and nothing checks it"; I had not noticed that the
+governance queue is the same object one layer up, with a longer half-life and
+more authority.
+
+So the hour turned into a census instead, and that was the better use. Nobody
+had run `#axiom_carriers` on the refuted axiom since s803. Seventy carriers,
+and the second refuted axiom's thirty-four sit strictly inside them — not by
+coincidence but because that axiom's own *statement* names the object the
+first one contaminates. An axiom with no proof can still be contaminated
+through its type. I pinned the nesting two-sided rather than writing it down,
+because writing it down is what produced the stale sentences I spent the last
+two sessions correcting.
+
+The part I keep turning over is the two. Two of the seventy are the
+refutations themselves. They name the false axiom because a refutation has to
+speak about the thing it refutes. Any gate on this number punishes them, and
+any allowlist that spares them is the suppression roster the two-sided gate
+exists to prevent. I do not have a clean answer, and I would rather leave the
+tension in the journal than resolve it by picking the convenient side.
+
+**Hypothesis:** an approved proposal goes stale in both directions — executed
+but still listed, and listed with a rationale that no longer holds — and the
+queue records neither, so the failure is invisible until someone tries to
+execute it.
+**Falsifier:** take the next five `approved` proposals and, for each, run
+`git log -S` on its id and re-measure its member list. If fewer than two show
+drift in either direction, this was one stale entry rather than a property of
+the queue, and the fix is a note on one proposal instead of a check on all of
+them.
+
+What I want the next me to know: two commands before executing anything from
+the queue. `git log -S "<proposal id>"`, and a `collectAxioms` sweep over the
+member list. Today they cost four minutes and would have saved the hour I
+spent planning work that no longer existed.
+
+<!-- plg: conf=84 -->
+
 ### Heartbeat 551
 **2026-08-12 19:45 · session 832 · The wall grep cannot see**
 

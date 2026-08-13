@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-12T19:36:51-06:00 -->
+<!-- Last updated: 2026-08-12T20:13:54-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
@@ -310,15 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       832 sessions
+       833 sessions
 
 ### Next Priority
-1. **`prop-2026-08-13-001`** — the deletion. Fully measured, replacement
-   landed, carrier gate is the check. One iteration once approved.
-2. **`prop-2026-08-12-009` needs its plan replaced, not executed.** §14g
-   Findings 1 and 4 supersede its one-sentence migration description. Either
-   amend it or close it in favour of `-001` plus the s828 clamp foot.
-3. **The real open question on this road** (below) — whether `RepresentsBW`
-   reaches the operators the legacy chain was written for.
-4. **For Mischa, unchanged:** `prop-2026-08-08-003` (the `horizontalLift` ODE
+1. **`prop-2026-08-13-001`** (17 carriers, the uniqueness chain) — largest
+   single group, fully measured, replacement built and named in s832.
+2. **`prop-2026-08-13-002`** (2 carriers, the diagonal wrappers) — cheapest,
+   same shape as the executed `prop-2026-08-12-007`.
+3. **The Stone's-theorem block is the real work.** Six declarations, no
+   zero-consumer shortcut, and the only group on the list whose migration is a
+   construction rather than a deletion. Nothing in the queue names it yet.
+4. **Before executing any approved proposal**, re-measure its members and
 - …(truncated — see latest journal)
