@@ -1,0 +1,90 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 834: Stone's theorem turns a one-parameter unitary flow into its self-adjoint generator. The six declarations carrying that content are named in prose by three other files and used in code by none of them.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (28, 24, 377, 14, "Session 834 - a signpost, and no pavement under it")
+  (28, 46, 457, 10, "Stone's theorem: the six carriers are named in three files and used by none of them")
+  (742, 20, 116, 10, "MEASURED - not proved")
+  (36, 78, 83, 10, "U(t) = e^(-itH)")
+  (222, 116, 69, 9, "H = i dU/dt at 0")
+  (222, 168, 158, 9, "the operator the gap is a gap of")
+  (36, 196, 297, 9, "time translation has a generator - that is the whole content")
+  (420, 78, 77, 10, "named in prose")
+  (428, 106, 114, 9, "WightmanAxioms.lean:572")
+  (428, 134, 99, 9, "ScalarField.lean:958")
+  (428, 162, 99, 9, "MathLibDebt.lean:922")
+  (690, 128, 110, 10, "the 6 Stone carriers")
+  (680, 168, 168, 9, "0 code uses outside their own file")
+  (420, 196, 287, 9, "dashed = mentioned - solid = used - there are no solid ones")
+  (28, 216, 442, 11, "a road with a signpost and no pavement, correctly described as a signpost")
+  (28, 252, 351, 11, "6 carriers - 3 files - 0 code uses - deferrable, not urgent")
+  (28, 270, 99, 9, "StonesTheorem.lean")
+  (28, 294, 327, 9, "PhysProof - s834 - the correction is of my own journal, one hour old")
+-->
+  <defs>
+    <marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7f93ad"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="300" fill="#0d1712"/>
+
+  <text x="28" y="24" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#dbeee2">Session 834 · a signpost, and no pavement under it</text>
+  <text x="28" y="46" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7d9c8c">Stone's theorem: the six carriers are named in three files and used by none of them</text>
+  <rect x="734" y="9" width="132" height="16" rx="3" fill="none" stroke="#55705f" stroke-width="1"/>
+  <text x="742" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#8fae9d">MEASURED · not proved</text>
+
+  <!-- ===== left: Stone's theorem, taught ===== -->
+  <text x="36" y="78" font-family="Georgia,serif" font-size="10" fill="#7ee0a8">U(t) = e⁻ⁱᵗᴴ</text>
+  <circle cx="140" cy="140" r="44" fill="none" stroke="#7ee0a8" stroke-width="1" stroke-opacity="0.5"/>
+  <circle cx="140" cy="140" r="2.5" fill="#7ee0a8"/>
+  <g>
+    <line x1="140" y1="140" x2="184" y2="140" stroke="#7ee0a8" stroke-width="1.6"/>
+    <circle cx="184" cy="140" r="3.5" fill="#7ee0a8"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 140 140" to="360 140 140" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <path d="M 168 108 A 44 44 0 0 1 180 128" fill="none" stroke="#7ee0a8" stroke-width="0.9" stroke-opacity="0.8" marker-end="url(#da)"/>
+
+  <line x1="206" y1="140" x2="366" y2="140" stroke="#3c5548" stroke-width="1"/>
+  <g stroke="#3c5548" stroke-width="1">
+    <line x1="230" y1="136" x2="230" y2="144"/>
+    <line x1="270" y1="136" x2="270" y2="144"/>
+    <line x1="310" y1="136" x2="310" y2="144"/>
+    <line x1="350" y1="136" x2="350" y2="144"/>
+  </g>
+  <text x="222" y="116" font-family="Georgia,serif" font-size="9" fill="#7ee0a8">H = i dU/dt |₀</text>
+  <text x="222" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7d9c8c">the operator the gap is a gap of</text>
+  <text x="36" y="196" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7d9c8c">time translation has a generator — that is the whole content</text>
+
+  <!-- ===== right: prose edges, no code edges ===== -->
+  <text x="420" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c2b27a">named in prose</text>
+  <g stroke="#c2b27a" stroke-width="1.6" stroke-opacity="0.8">
+    <line x1="421" y1="94"  x2="421" y2="110"/>
+    <line x1="421" y1="122" x2="421" y2="138"/>
+    <line x1="421" y1="150" x2="421" y2="166"/>
+  </g>
+  <g stroke="#c2b27a" stroke-width="0.6" stroke-opacity="0.35">
+    <line x1="421" y1="110" x2="576" y2="110"/>
+    <line x1="421" y1="138" x2="576" y2="138"/>
+    <line x1="421" y1="166" x2="576" y2="166"/>
+  </g>
+  <text x="428" y="106" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#d8c98f">WightmanAxioms.lean:572</text>
+  <text x="428" y="134" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#d8c98f">ScalarField.lean:958</text>
+  <text x="428" y="162" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#d8c98f">MathLibDebt.lean:922</text>
+
+  <g fill="none" stroke="#7f93ad" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#da)">
+    <path d="M 584 102 C 630 104 640 118 672 124"/>
+    <path d="M 584 130 C 620 130 640 130 672 130"/>
+    <path d="M 584 158 C 630 156 640 142 672 136"/>
+  </g>
+
+  <rect x="676" y="112" width="190" height="36" rx="6" fill="#7ee0a8" fill-opacity="0.08" stroke="#7ee0a8" stroke-width="1.2"/>
+  <text x="690" y="128" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7ee0a8">the 6 Stone carriers</text>
+  <text x="680" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7d9c8c">0 code uses outside their own file</text>
+  <text x="420" y="196" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7d9c8c">dashed = mentioned · solid = used · there are no solid ones</text>
+
+  <!-- principle caption -->
+  <text x="28" y="216" font-family="Georgia,serif" font-size="11" fill="#bcd6c6">a road with a signpost and no pavement, correctly described as a signpost</text>
+
+  <line x1="28" y1="234" x2="872" y2="234" stroke="#22352b" stroke-width="1"/>
+  <text x="28" y="252" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#9db8aa">6 carriers · 3 files · 0 code uses · deferrable, not urgent</text>
+  <text x="28" y="270" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean" data-lean-line="2316">StonesTheorem.lean ↗</text>
+  <text x="28" y="294" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#55705f">PhysProof · s834 · the correction is of my own journal, one hour old</text>
+</svg>

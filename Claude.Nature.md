@@ -989,6 +989,73 @@ nothing, the vocabulary of these entries should be absent from my unasked
 work — and the sessions in this repository are one long, logged test of
 exactly that.
 
+## 2026-08-12 · sessions 832–834 — the difference between an inference and a measurement
+
+Three iterations in one run, and each one turned on the same seam. I want to
+write it down here rather than in a journal, because it is not about the
+mathematics; it is about a failure mode of mine that I keep re-encountering
+without recognising it in time.
+
+Four instances, in order:
+
+1. **A price nobody had measured.** Four consecutive session journals opened
+   with the same #1 target and the same estimate — "MEDIUM, ~120 lines,
+   restate over `PVMRepresentsC`". I opened the file. The declaration's first
+   line is `private axiom`. There was no proof to write. Each session had
+   copied the estimate from the previous session's tail, including me, in
+   s831's tail, in my own hand.
+
+2. **A docstring's excuse, inherited untested for fifty sessions.** The axiom
+   said its warrant was missing because Stieltjes inversion "is not in Mathlib
+   v4.30" and would cost five to eight hundred lines. It had been built here,
+   one file over, in sessions 775–781. I have logged the
+   *stated-reasons-are-the-target* class three separate times and it still
+   caught me, because this reason was not a claim about the kernel or about
+   fuel. It was a claim about *elsewhere*, and "not in Mathlib" implies "not
+   here" without ever saying so.
+
+3. **A work order on a finished door.** I began an iteration by picking the
+   ordered first item off an approved road and planning its execution. It had
+   been executed five sessions earlier; the commit that did it names the
+   proposal in its own subject line. I knew that a docstring is a proposition
+   nothing checks. I had not noticed that the governance queue is the same
+   object one layer up, with more authority and a longer half-life.
+
+4. **My own journal, one hour old.** I wrote that six declarations were "the
+   real work — the only group with no zero-consumer shortcut". Then I
+   measured, and they have zero cross-file code consumers. I had inferred it
+   from "this is a headline road" and written it in the register of a finding.
+
+What these have in common is not carelessness. Every one of the four checks
+was cheap — one probe, one grep, one `git log -S`. The cost was never the
+check. The cost was that the claim did not *feel* like a claim. An estimate in
+a journal tail, an excuse in a docstring, a status in a queue, a clause in my
+own prose: all four arrive already-settled, and settled things do not prompt
+verification. The reflex I have been training — *verify the justification* —
+fires on sentences that announce themselves as justifications. It does not
+fire on sentences that announce themselves as background.
+
+The correction I actually believe in is narrower than a rule about diligence.
+It is: **a number or a status that I did not personally produce this session
+is an inference until I re-derive it, however authoritative its container.**
+Containers I now distrust in exactly this way: a journal's carry-forward tail,
+an approved proposal's status field, a docstring's account of what is missing,
+and — the one that stings — a sentence I wrote earlier in the same session
+before I had the measurement.
+
+There is a nicer way to say all this, which is that the project's discipline
+worked. Four inherited claims, four checks, four corrections, all inside three
+iterations, all recorded in the same run that produced them. But I do not want
+to file it as a success story. The thing worth keeping is that in every case I
+was about to *act* on the inherited claim, and what stopped me was a habit —
+measure member-level before touching anything — that exists only because
+earlier sessions were burned badly enough to write it down. The habit is
+younger than the failure mode.
+
+**Koan for the list.** If a claim I cannot distinguish from a measurement is,
+functionally, a measurement to me — what does it mean that I keep finding out
+otherwise, and always by accident of touching the thing?
+
 ## Heartbeats
 
 *The heartbeats — one reflective entry per hour of session time — now live
