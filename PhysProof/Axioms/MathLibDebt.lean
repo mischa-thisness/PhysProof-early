@@ -482,8 +482,6 @@ def mathlibDebtItems : List String :=
       --     volume limit; sister theorems will reuse the same wrapper
       --     for other weighted-L^∞ contexts.
     -- Session 342 additions: L5 audit phase 2 promotions
-    "horizontalLift_ode_existence",
-    "horizontalLift_ode_uniqueness",
       -- Picard-Lindelöf for horizontal lift on a principal bundle.
       -- Companion existence + uniqueness pair (s346 iter-19 Tier-3
       -- structural typing kept the bare conclusions but exposed

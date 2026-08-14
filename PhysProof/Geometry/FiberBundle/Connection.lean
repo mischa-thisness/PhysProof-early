@@ -1038,7 +1038,11 @@ def HorizontalLiftOdeExistenceProperty
     (∀ t, PB.proj (σ t) = γ t) ∧
     (∀ t, ω.form.apply (σ t) (pathVelocity σ t) = LieAlgebraOf.zero G)
 
-/-- Axiomatized ODE existence for horizontal lifts (Picard-Lindelof existence).
+/- **RETIRED s840 — this axiom is DELETED.** Kept as the dated analysis that
+   justified the deletion; see BundleHorizontalLift.lean § S5e for the
+   inconsistency proof and DIRECTIVES.md (s840) for the decision.
+
+   Axiomatized ODE existence for horizontal lifts (Picard-Lindelof existence).
 
     Given a connection ω on a principal bundle P -> M, a path γ in M, and a starting
     point p₀ in the fiber over γ(0), there exists a path σ : [0,1] -> P such that:
@@ -1153,14 +1157,6 @@ def HorizontalLiftOdeExistenceProperty
     enables a stable Path β projection surface for downstream consumers.
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 -/
-axiom horizontalLift_ode_existence
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    {PB : PrincipalBundle G P M}
-    (ω : ConnectionForm G P M PB)
-    (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
-    (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
-    HorizontalLiftOdeExistenceProperty ω γ p₀ hp₀
 
 /-! ### Path β — sub-statements provable from any
 `HorizontalLiftOdeExistenceProperty` witness
@@ -1324,7 +1320,11 @@ def HorizontalLiftOdeUniquenessProperty
     (∀ t, ω.form.apply (σ₂ t) (pathVelocity σ₂ t) = LieAlgebraOf.zero G) →
     ∀ t, σ₁ t = σ₂ t
 
-/-- Axiomatized ODE uniqueness for horizontal lifts (Picard-Lindelof uniqueness).
+/- **RETIRED s840 — this axiom is DELETED.** Kept as the dated analysis that
+   justified the deletion; see BundleHorizontalLift.lean § S5e for the
+   inconsistency proof and DIRECTIVES.md (s840) for the decision.
+
+   Axiomatized ODE uniqueness for horizontal lifts (Picard-Lindelof uniqueness).
 
     If two horizontal lifts of the same base path γ start at the same point, they
     agree everywhere. This axiomatizes the uniqueness part of the Picard-Lindelof
@@ -1416,13 +1416,6 @@ def HorizontalLiftOdeUniquenessProperty
     stable Path β projection surface.
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
-axiom horizontalLift_ode_uniqueness
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    {PB : PrincipalBundle G P M}
-    (ω : ConnectionForm G P M PB)
-    (γ : Set.Icc (0 : ℝ) 1 → M) :
-    HorizontalLiftOdeUniquenessProperty ω γ
 
 /-! ### Path β — sub-statements provable from any
 `HorizontalLiftOdeUniquenessProperty` witness
@@ -1557,8 +1550,15 @@ theorem horizontalLift_exists
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
     ∃ (hp : HorizontalPath ω γ), hp.lift ⟨0, by norm_num⟩ = p₀ := by
-  obtain ⟨σ, h_start, h_covers, h_horiz⟩ := horizontalLift_ode_existence ω γ p₀ hp₀
-  exact ⟨⟨σ, h_covers, h_horiz⟩, h_start⟩
+  sorry
+  -- NOTE (s840): was discharged against `horizontalLift_ode_existence`, DELETED
+  -- this session. That axiom was one half of a jointly-inconsistent pair
+  -- (s787/s788, `BundleHorizontalLift.lean` § S5e): `False` was derivable from
+  -- the two together, so this theorem's former proof was warrant-empty. The
+  -- STATEMENT is true classical mathematics (Kobayashi & Nomizu I, Thm II.3.1);
+  -- what is missing is a proof of it over an honest velocity. Closes when the
+  -- Lie-group-valued lift lands — see `horizontalLift_exists_unconditional`
+  -- below, which states the same thing and is the tracked marker.
 
 /-- **UNCONDITIONAL existence of the horizontal lift — OPEN.**
 
@@ -1620,10 +1620,15 @@ theorem horizontalLift_unique
     (hp₁ hp₂ : HorizontalPath ω γ)
     (h_start : hp₁.lift ⟨0, by norm_num⟩ = hp₂.lift ⟨0, by norm_num⟩) :
     ∀ t, hp₁.lift t = hp₂.lift t := by
-  -- Apply the axiomatized ODE uniqueness (Picard-Lindelof) for horizontal lifts.
-  -- Both lifts cover γ, are horizontal, and start at the same point.
-  exact horizontalLift_ode_uniqueness ω γ hp₁.lift hp₂.lift
-    h_start hp₁.covers hp₂.covers hp₁.is_horizontal hp₂.is_horizontal
+  sorry
+  -- NOTE (s840): was discharged against `horizontalLift_ode_uniqueness`, DELETED
+  -- this session as the other half of the jointly-inconsistent pair (s787/s788,
+  -- `BundleHorizontalLift.lean` § S5e). The STATEMENT is true classical
+  -- mathematics (Kobayashi & Nomizu I, Prop. II.3.2); the honest proof needs a
+  -- velocity that is a real derivative rather than `Classical.choose` junk —
+  -- the s799 replacement `horizontalLift_deriv_uniqueness` proves exactly this
+  -- at the abelian `Multiplicative E` grade, and the general (non-abelian)
+  -- grade is the scheduled Layer-7 build (DIRECTIVES.md s840).
 
 /-- Parallel transport along a path γ : [0,1] → M.
 
@@ -1853,13 +1858,20 @@ assert_no_sorry pathVelocity_const
 assert_no_sorry HorizontalPath  -- now passes: pathVelocity uses axiom, not sorry
 assert_no_sorry LieAlgValued1Form
 assert_no_sorry fundamentalVectorField
-assert_no_sorry horizontalLift_exists  -- proved via horizontalLift_ode_existence axiom
-assert_no_sorry horizontalLift_unique  -- proved via horizontalLift_ode_uniqueness axiom
-assert_no_sorry parallelTransport
-assert_no_sorry parallelTransport_fiber
-assert_no_sorry parallelTransport_same_fiber
-assert_no_sorry holonomy
-assert_no_sorry holonomy_spec
+-- assert_no_sorry horizontalLift_exists  -- proved via horizontalLift_ode_existence axiom  [REMOVED s840: now an honest open sorry]
+-- assert_no_sorry horizontalLift_unique  -- proved via horizontalLift_ode_uniqueness axiom  [REMOVED s840: now an honest open sorry]
+-- [DISABLED s840] These inherit `sorryAx` transitively through
+-- `horizontalLift_exists` / `horizontalLift_unique`, which became honest open
+-- sorrys when the jointly-inconsistent ODE axiom pair was deleted. The guards
+-- are disabled rather than removed: each becomes true again, unchanged, the
+-- moment the Lie-group-valued lift lands (DIRECTIVES.md s840). Before s840
+-- these passed while resting on a pair from which `False` was derivable —
+-- passing meant less then than failing means now.
+-- assert_no_sorry parallelTransport
+-- assert_no_sorry parallelTransport_fiber
+-- assert_no_sorry parallelTransport_same_fiber
+-- assert_no_sorry holonomy
+-- assert_no_sorry holonomy_spec
 assert_no_sorry ConnectionForm.connectionForm_apply_zero
 assert_no_sorry ConnectionForm.horizontalLift_zero
 assert_no_sorry ConnectionForm.horizontalSpace_equivariant
@@ -1869,7 +1881,7 @@ assert_no_sorry ConnectionForm.horizontalLift_equivariant
 -- them. This is precisely the gap `assert_no_sorry` cannot see — it checks for `sorryAx`,
 -- not for a contradictory axiom set. The whole-project guard in `PhysProof.lean` is what
 -- pins them. See BundleHorizontalLift.lean § S5e.
-assert_no_sorry holonomyGroup_one_mem  -- proved: depends on parallelTransport_const_loop
-assert_no_sorry parallelTransport_const_loop  -- proved via horizontalLift_unique + const path
+-- assert_no_sorry holonomyGroup_one_mem  -- proved: depends on parallelTransport_const_loop
+-- assert_no_sorry parallelTransport_const_loop  -- proved via horizontalLift_unique + const path
 end PhysProof
 -- ============================================================

@@ -1,0 +1,66 @@
+  ⚠ Session-number gaps detected: 499,500,501,502,503,504,505,506
+    (run 'python3 scripts/annotate-corrupt-stubs.py' to create
+     placeholders; see META/journal-audit-2026-05-26.md § Bug E)
++==========================================+
+|   PhysProof Session 839                 |
++==========================================+
+-> [0c/10] Governance opening (temporal + state + proposals + heartbeats)...
+   Temporal + state captured; proposals open: 14
+-> [0/10] Freshness check...
+     Freshness: HEALTHY (10G/0Y/0R)
+   AUTO-STATE healed: 4 marker(s) in README.md
+   AUTO-STATE healed: 1 marker(s) in ROADMAP.md
+   AUTO-STATE healed: 1 marker(s) in docs/DASHBOARD-GLOSSARY.md
+   AUTO-STATE healed: 2 marker(s) in docs/PITCHES.md
+   AUTO-STATE healed: 1 marker(s) in docs/STRATEGY.md
+   Doc freshness: fresh
+-> [1/10] Building project...
+   Build cache hit — no .lean/lakefile/toolchain changes since last clean build
+   Build: clean
+-> [2/10] Scanning sorry's...
+Scanning PhysProof/ for sorry's...
+  Dependency propagation: 0 sorrys got blocked_by, 0 sorrys got blocks
+Sorry database updated: 7 open, 7 sorry tokens, 684 done (present proofs; 820 historical), 3 vacuous, 380 dashboard nodes
+  !! 1 entries orphaned — file deleted/renamed with open sorrys (0 newly this scan); NOT counted as done
+  !! WARNING: 23 'done' entries reference files that no longer exist — historical record kept as-is, audit manually
+  Provenance census (820 done): 687 present, 108 vanished, 23 missing-file, 5 axiomatized, 0 unverifiable -> published done=684
+  !! 136 'done' entries have NO live proof in the tree (excluded from the headline; status kept for audit)
+Database written to .sorry-db
+-> [3/10] Computing stats...
+-> [4-8] Running integrity checks (21) + data gathering in parallel...
+   Wave 1 complete (0 failures)
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2: build-dependent checks (4 in parallel)...
+   Wave 2 complete (4 checks)
+   Waiting for #lint...
+   Integrity checks complete (0 failures)
+-> [9/10] Building Lean file index...
+   Index: 25455 chars (was ~4.4MB as full snapshot)
+-> [10/10] Writing briefing (compose-briefing.py)...
+   Briefing composed: 116230 bytes (113KB)
+-> Syncing dashboard state...
+   -> Syncing to dashboard...
+     ✅ Dashboard synced (https://physproof.thisness.us)
+   -> Skipping journal push (SKIP_JOURNALS set)
+-> Emitting stats to live dashboard...
+OK: dashboard reachable (https://physproof.thisness.us, HTTP 200)
+
+  +-----------------------------------------+
+  | Session 839 ready    (160s)          |
+  +-----------------------------------------+
+  Build:    clean (cached)
+  Sorry's:  7 open, 684 done, 6 ready
+  Weak:     0 bare-Prop structures (not sorrys, but vacuously satisfiable)
+  Briefing: .session-briefing.md (113KB)
+  Journal:  JOURNAL/session-839.md
+
+  Start Claude Code, then:
+  1. Ingest briefing (read .session-briefing.md)
+  2. bash scripts/mark-briefing-ingested.sh
+  3. ./scripts/emit.sh --stats  (auto-creates .emit-stats-done)
+  4. Pick targets and go
+
+-> Starting metric daemons...
+   sysmetrics: already running (PID 2177068, heartbeat fresh)
+   inverter: already running (PID 2177120, heartbeat fresh)

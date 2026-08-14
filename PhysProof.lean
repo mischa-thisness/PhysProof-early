@@ -497,9 +497,12 @@ import PhysProof.Interactive.Explore
 -- suppression list). When the axioms are repaired, this line fails and must be
 -- deleted — that failure is the intended notification.
 -- ============================================================
-assert_axiom_cooccurrence_confined
-  PhysProof.horizontalLift_ode_existence PhysProof.horizontalLift_ode_uniqueness to
-  PhysProof.holonomyGroup_one_mem PhysProof.parallelTransport_const_loop
+-- RETIRED s840: `assert_axiom_cooccurrence_confined` is GONE because the pair it
+-- pinned is gone. This is its designed end state, announced in its own comment
+-- above ("When the axioms are repaired, this line fails and must be deleted —
+-- that failure is the intended notification"). The two former carriers,
+-- parallelTransport_const_loop and holonomyGroup_one_mem, are no longer vacuous:
+-- they now rest on an honest open sorry instead of a derivation from False.
 
 -- ============================================================
 -- Carrier confinement for a REFUTED axiom (session 801)

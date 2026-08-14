@@ -102,6 +102,28 @@ prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
   work in the journal and the live feed; the proposal step is what is dropped,
   not the audit trail.
 
+### The horizontalLift ODE pair: delete now, accept the holes (session 840)
+
+- [2026-08-14 s840] **Delete the jointly-inconsistent `horizontalLift_ode_*` pair
+  now; accept the resulting open sorrys; build the non-abelian extension on its
+  own schedule.** Mischa's decision, answering the level-3 grade question s838
+  surfaced. **Why:** the live defect is that two axioms in the environment
+  jointly derive `False` — a soundness problem, not debt — and both alternatives
+  on the table left it in place: restating consumers at the abelian grade
+  (`Multiplicative E`, a `CommGroup`) would have narrowed the Yang-Mills road to
+  a gauge group Yang-Mills is not about while *looking* like progress, and
+  building the non-abelian extension first would have kept `False` derivable for
+  the multiple sessions that takes. Holes are honest; an inconsistency is not.
+  **How to apply:** delete the axiom pair; give the two declarations that invoke
+  them directly (`horizontalLift_exists`, `horizontalLift_unique` — measured
+  s840, everything else carries them only transitively) honest open statements;
+  let the ~13 downstream declarations inherit `sorryAx` rather than a false
+  axiom; retire `assert_axiom_cooccurrence_confined` with the pair, which is its
+  designed end state. Expect the published done count to fall — that is the
+  honest direction, as in the s837 684→682 correction. The abelian
+  `parallelTransportAlong` (s838) stands as a separately-scoped result and does
+  **not** claim to cover `SU(N)`.
+
 ### Refuted-axiom retirement — standing authorization (session 826)
 
 - [2026-08-12 s826] **Execute the whole `weighted_stepFun_L2_convergence`

@@ -457,16 +457,18 @@ theorem uniqueness_property_refutes_zero_witness
   norm_num at h1
   exact hfree h1.symm
 
-/-- The same statement against the live axiom — this is the form that shows the axiom
-    itself carries the content. Its closure deliberately contains
-    `horizontalLift_ode_uniqueness`; the positive pin below records that. -/
-theorem uniqueness_axiom_refutes_zero_witness
-    (ω : ConnectionForm G P M PB) {x : M} {p₀ : P} (hp₀ : PB.proj p₀ = x)
-    {g : G} (hfree : g • p₀ ≠ p₀) :
-    ∃ (s : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1),
-      pathVelocity_coords s t ≠ fun _ => 0 :=
-  uniqueness_property_refutes_zero_witness ω hp₀ hfree
-    (horizontalLift_ode_uniqueness ω (fun _ => x))
+/- **`uniqueness_axiom_refutes_zero_witness` — DELETED s840.** It was the
+   against-the-live-axiom form of `uniqueness_property_refutes_zero_witness`
+   above, existing to show that the AXIOM itself carried the content. The axiom
+   was deleted in s840 (DIRECTIVES.md), so the form has no referent left.
+
+   Nothing is lost: `uniqueness_property_refutes_zero_witness` takes the
+   uniqueness *property* as a hypothesis, is pure kernel, and states exactly the
+   same mathematics — that on a bundle with a genuinely free action the property
+   forces a non-zero velocity witness, contradicting the only witness ever
+   exhibited for `PathVelocityCoordsProperty`. The hypothesis form was always the
+   load-bearing one; the axiom form was the demonstration that the hypothesis was
+   live in the environment, and it no longer is. -/
 
 /-! ### S5e. THE INCONSISTENCY, AND THE CONTAINMENT APPLIED IN s787
 
@@ -705,7 +707,6 @@ assert_no_sorry connectionForm_apply_coords
 assert_no_sorry horizontality_iff_velocity_zero
 assert_no_sorry horizontal_of_const_path
 assert_no_sorry uniqueness_property_refutes_zero_witness
-assert_no_sorry uniqueness_axiom_refutes_zero_witness
 assert_no_sorry existence_property_forces_zero
 assert_no_sorry ode_axiom_pair_unsatisfiable
 assert_no_sorry horizontality_bundle_independent
@@ -761,12 +762,12 @@ assert_not_axiom_matching exists_bundle_horizontalLift_from uses
 assert_not_axiom_matching horizontal_of_const_path uses
   "PhysProof.horizontalLift_ode_existence"
 
--- The ONE positive pin in this module, and it is not a supersession pin. It records that
--- `uniqueness_axiom_refutes_zero_witness` genuinely draws its content FROM the uniqueness
--- axiom — that is the whole point of the theorem, and if a future refactor made it
--- axiom-free the theorem would no longer be saying what it claims to say.
-assert_uses_axiom_matching uniqueness_axiom_refutes_zero_witness uses
-  "PhysProof.horizontalLift_ode_uniqueness"
+-- [RETIRED s840] The one positive pin in this module recorded that
+-- `uniqueness_axiom_refutes_zero_witness` genuinely drew its content FROM the
+-- uniqueness axiom. Both the axiom and that theorem are now gone; the pin is
+-- retired with them rather than left to pass vacuously. Its own error message
+-- named this case exactly ("if that axiom was renamed or retired, update the
+-- paired pins — they may now be vacuous"), which is how the deletion was caught.
 
 /-! ## Inline tests (`#check` / `example`) -/
 
