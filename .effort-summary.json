@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-14T15:14:43Z",
+  "generated_at": "2026-08-14T22:29:51Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 7,
-    "total_attackable": 7,
+    "total_open": 9,
+    "total_attackable": 9,
     "total_fatigued_blocker": 0,
     "total_permanent": 26,
-    "red": 1,
+    "red": 3,
     "yellow": 6,
     "green": 0,
     "zero_attempts": 0,
@@ -39,6 +39,39 @@
     "verification"
   ],
   "targets": [
+    {
+      "name": "theorem horizontalLift_exists",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1545,
+      "status": "open",
+      "difficulty": "medium",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [
+        78
+      ],
+      "unmet": [
+        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
     {
       "name": "spectral_general_case_stage0",
       "file": "",
@@ -67,6 +100,40 @@
       "unmet": [
         "attempts 2/5",
         "strategy families 2/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
+      ]
+    },
+    {
+      "name": "theorem horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1614,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 2,
+      "real_attempts": 0,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 2
+      },
+      "sessions_touched": [
+        78,
+        80
+      ],
+      "unmet": [
+        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
+        "attempts 2/5",
+        "strategy families 0/3",
         "probes 0/3",
         "mathlib searches 0/1",
         "counterexample attempts 0/1"

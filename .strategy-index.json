@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T19:38:27.306140",
+  "generated": "2026-08-14T16:29:36.532154",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33649,6 +33649,118 @@
       "session": 839,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked: probing before deleting.** I priced this to Mischa as \"~9\u201315",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*before* any irreversible edit.",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't work \u2014 my own scope error, caught by the build.** The probe scanned",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't work: a Python script that mutated its own search space.** The first",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected: deleting `horizontalLift_exists` and `horizontalLift_unique` outright.**",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": [
+        "horizontalLift_exists",
+        "horizontalLift_unique"
+      ]
+    },
+    {
+      "description": "**Rejected: leaving the downstream `assert_no_sorry` guards deleted.** They are",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_no_sorry"
+      ]
+    },
+    {
+      "description": "*disabled with a reason* instead \u2014 each becomes true again, unchanged, the moment",
+      "session": 840,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Before pricing a deletion, separate *invokes* from *mentions*.** Carrier",
+      "session": 840,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An inconsistency is repaired at its head, not across its cone.** All the value",
+      "session": 840,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Disable guards with a reason; don't delete them.** A guard that fails because",
+      "session": 840,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When an instrument's error message names your situation, it was designed for",
+      "session": 840,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced precision about.**",
+      "session": 840,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Transitive dependency is not editable surface.** `collectAxioms` reports 15",
+      "session": 840,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "collectAxioms"
+      ]
+    },
+    {
+      "description": "**A guard failing can be the deliverable.** Three separate gates failed during",
+      "session": 840,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`sorry` on a true statement and `sorry` on a broken one are different objects**",
+      "session": 840,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "sorry",
+        "sorry"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 840,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*instrument* caught it. That is an argument for building tripwires over writing",
+      "session": 840,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -42827,7 +42939,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4625,
+    "journal_insights": 4642,
     "successful_attempts": 326,
     "failed_attempts": 221,
     "activity_events": 8,

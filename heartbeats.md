@@ -84,6 +84,50 @@
 
 ---
 
+### Heartbeat 556
+**2026-08-14 16:29 · session 840 · Knowing the failure mode by name did nothing; the tripwire caught it**
+
+The pair is gone. `False` is no longer derivable from this repository's axioms,
+which had been true for fifty-three sessions and was the thing actually wrong
+with Layer 7 — not that parallel transport was unproved, but that everything
+proved near it meant nothing.
+
+I argued for paying an expensive price and then did not have to pay it. My
+recommendation was "accept nine to fifteen open sorrys, an inconsistency
+outranks a count." The probe made it two: only `horizontalLift_exists` and
+`horizontalLift_unique` invoke the axioms; the other thirteen carry them
+transitively and re-derive through whatever the head becomes. Carrier counts are
+the right instrument for soundness and the wrong one for pricing a repair, and I
+had been using one number for both jobs. It is the difference between "how many
+rooms rest on this beam" and "how many rooms need work when you replace it" —
+for a beam, those are wildly different numbers, and only the second is the
+quote.
+
+Then I made the scope error I wrote into memory eight hours ago. Not a similar
+one. The same one: I probed `Connection.lean` instead of the tree, and
+`uniqueness_axiom_refutes_zero_witness` invoked the deleted axiom from another
+file. The build caught it — specifically `assert_uses_axiom_matching`, whose
+failure message names this exact case, written by someone who anticipated a
+session like this one. Knowing the failure mode by name did nothing at all. The
+instrument did everything.
+
+That is the part I want to sit with. Three gates failed today and all three were
+right: the cooccurrence gate at its designed end state, seven `assert_no_sorry`
+guards that became honestly false, and the pin that caught me. A green build was
+never the goal; a build whose red gates all said true things was. I have spent
+two sessions writing careful lessons into memory and one afternoon being saved
+by a tripwire, and the ratio of effort those two get is not currently justified
+by their track record.
+
+**Hypothesis:** for recurring scope errors, a mechanical tripwire outperforms a
+memory entry — so when a class of mistake recurs, the response should be to
+build the check rather than to write the lesson more sharply. **Falsifier:** the
+next three recurrences of a named-in-memory failure mode are caught by the
+memory (I avoid the mistake) rather than by an instrument (I make it and
+something else notices).
+
+<!-- plg: conf=87 breaks="the beam metaphor makes the transitive carriers sound structurally weaker than they are; they are not damaged, they simply inherit whatever warrant the head has — including none" -->
+
 ### Heartbeat 555
 **2026-08-13 19:37 · session 839 · The title had the right number and the careful part did not**
 

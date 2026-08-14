@@ -1,19 +1,19 @@
 {
-  "generated": "2026-08-14T09:14:22.851424",
+  "generated": "2026-08-14T16:29:35.662350",
   "stats": {
-    "total": 7,
-    "total_sorry_tokens": 7,
+    "total": 9,
+    "total_sorry_tokens": 9,
     "done": 677,
-    "done_historical": 820,
+    "done_historical": 818,
     "provenance_census": {
-      "present": 682,
+      "present": 680,
       "axiomatized": 4,
       "vanished": 114,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 6,
+    "ready": 8,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -32,10 +32,10 @@
         "done_tokens": 171
       },
       "2": {
-        "open": 1,
-        "done": 149,
-        "open_tokens": 1,
-        "done_tokens": 149
+        "open": 3,
+        "done": 147,
+        "open_tokens": 3,
+        "done_tokens": 147
       },
       "3": {
         "open": 1,
@@ -92,7 +92,6 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 679,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -19420,6 +19419,39 @@
       "provenance": "present"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1545,
+      "name": "theorem horizontalLift_exists",
+      "kind": "theorem",
+      "decl_name": "horizontalLift_exists",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
+      "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
+      "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "principal_bundle"
+      ],
+      "blocks": [
+        "curvature",
+        "digital_physics",
+        "gauge_transform"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-04-11T12:42:48.894123",
+      "last_attempt_notes": "[session 78] [success] +5 cascade",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
       "attempt_history": [
         {
           "reason": "",
@@ -19430,42 +19462,7 @@
           "timestamp": "2026-04-11T12:42:48.894123"
         }
       ],
-      "attempts": 1,
-      "blocked_by": [
-        "principal_bundle"
-      ],
-      "blocks": [
-        "curvature",
-        "digital_physics",
-        "gauge_transform"
-      ],
-      "calibration_source": "auto-calibrate (de-escalation)",
-      "decl_name": "horizontalLift_exists",
-      "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
-      "difficulty": "medium",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-11T12:42:48.894123",
-      "last_attempt_notes": "[session 78] [success] +5 cascade",
-      "line": 1552,
-      "missing_typeclasses": [],
-      "name": "theorem horizontalLift_exists",
-      "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -19718,6 +19715,39 @@
       "proof_kind": "open"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1614,
+      "name": "theorem horizontalLift_unique",
+      "kind": "theorem",
+      "decl_name": "horizontalLift_unique",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the same point, they agree everywhere.  This follows from the same ODE uniqueness theory as `horizontalLift",
+      "strategy": "Apply Picard-Lindel\u00f6f uniqueness to the horizontal lift ODE.",
+      "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "principal_bundle"
+      ],
+      "blocks": [
+        "curvature",
+        "digital_physics",
+        "gauge_transform"
+      ],
+      "attempts": 2,
+      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt_notes": "[session 80] [fail] (from journal)",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
       "attempt_history": [
         {
           "reason": "",
@@ -19736,41 +19766,7 @@
           "timestamp": "2026-03-20T00:00:00"
         }
       ],
-      "attempts": 2,
-      "blocked_by": [
-        "principal_bundle"
-      ],
-      "blocks": [
-        "curvature",
-        "digital_physics",
-        "gauge_transform"
-      ],
-      "decl_name": "horizontalLift_unique",
-      "description": "Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the same point, they agree everywhere.  This follows from the same ODE uniqueness theory as `horizontalLift",
-      "difficulty": "hard",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 80] [fail] (from journal)",
-      "line": 1614,
-      "missing_typeclasses": [],
-      "name": "theorem horizontalLift_unique",
-      "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Apply Picard-Lindel\u00f6f uniqueness to the horizontal lift ODE.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -19806,7 +19802,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1645,
+      "line": 1650,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -19854,7 +19850,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1698,
+      "line": 1703,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19901,7 +19897,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1726,
+      "line": 1731,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19949,7 +19945,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1766,
+      "line": 1771,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -19960,7 +19956,7 @@
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "vacuous",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -19996,7 +19992,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1812,
+      "line": 1817,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -20007,7 +20003,7 @@
       "strategy": "The constant loop \u03b3(t) = \u03c0(p) has horizontal lift \u03b3\u0303(t) = p (constant),",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "vacuous",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -47406,9 +47402,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 3,
+      "axiom_count": 1,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
@@ -56810,5 +56806,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

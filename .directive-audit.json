@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated_at": "2026-08-14T15:14:53Z",
+  "generated_at": "2026-08-14T22:30:30Z",
   "sessions_audited": 10,
-  "directives_total": 48,
+  "directives_total": 49,
   "counts_by_status": {
-    "unaudited": 43,
+    "unaudited": 44,
     "warn": 1,
     "pass": 4
   },
@@ -46,6 +46,13 @@
     },
     {
       "directive": "[2026-08-13 s837] **Blanket level-2 authorization for infrastructure and",
+      "status": "unaudited",
+      "evidence": "no rule registered",
+      "count": 0,
+      "rule": null
+    },
+    {
+      "directive": "[2026-08-14 s840] **Delete the jointly-inconsistent `horizontalLift_ode_*` pair",
       "status": "unaudited",
       "evidence": "no rule registered",
       "count": 0,

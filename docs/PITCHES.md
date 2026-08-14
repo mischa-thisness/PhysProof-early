@@ -31,7 +31,7 @@ would have written.
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> <!-- AUTO-STATE:axioms -->159 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
+> <!-- AUTO-STATE:axioms -->157 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
 > retired its four instance-specific axioms to stub-witness
@@ -121,13 +121,13 @@ about it" framings.
 > have probably seen:
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->855<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->677 = 575 genuine + 21 specified + 81 axiom-discharged + 5 vacuous<!-- /AUTO-STATE:counts:headline -->,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->677 = 577 genuine + 21 specified + 79 axiom-discharged + 3 vacuous<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. <!-- AUTO-STATE:axioms -->159 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->157 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.

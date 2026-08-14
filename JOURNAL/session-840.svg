@@ -1,0 +1,75 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 840: two contradictory axioms deleted; False is no longer derivable, and only two declarations needed an edit.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 352, 15, "Session 840 · False leaves the building")
+  (40, 47, 336, 10, "the horizontalLift ODE pair deleted — repair at the head, not the cone")
+  (760, 24, 60, 10, "OPEN")
+  (48, 78, 220, 11, "BEFORE — the pair, jointly inconsistent")
+  (78, 112, 154, 10, "ode_existence  (forces 0)")
+  (78, 146, 160, 10, "ode_uniqueness  (forbids 0)")
+  (280, 178, 33, 12, "False")
+  (78, 192, 200, 9, "15 carriers, 2 reaching both = vacuous")
+  (500, 78, 226, 11, "AFTER — two honest sorrys")
+  (530, 112, 152, 10, "horizontalLift_exists")
+  (530, 146, 152, 10, "horizontalLift_unique")
+  (530, 180, 190, 9, "K&N II.3.1 / II.3.2 — true, unbuilt")
+  (530, 192, 200, 9, "13 carriers inherit sorryAx, 0 edits")
+  (40, 212, 480, 11, "an open goal is unwarranted locally; an inconsistency is unwarranted everywhere")
+  (40, 250, 500, 10, "measured before deleting: 2 declarations INVOKE the axioms, 13 only inherit them")
+  (40, 266, 452, 9, "s840 — 3 gates failed, all 3 correctly · build clean 8681 jobs · axioms -2")
+  (40, 294, 340, 9, "PhysProof · session 840 · Geometry/FiberBundle/Connection.lean")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0d1117"/>
+
+  <text x="40" y="30" font-family="Georgia,serif" font-size="15" font-style="italic"
+        fill="#c9d1d9">Session 840 · False leaves the building</text>
+  <text x="40" y="47" font-family="monospace" font-size="10" fill="#7d8590">
+    the horizontalLift ODE pair deleted — repair at the head, not the cone</text>
+  <rect x="750" y="12" width="110" height="18" rx="9" fill="#16253d" stroke="#4a9eff" stroke-width="1"/>
+  <text x="760" y="24" font-family="monospace" font-size="10" fill="#4a9eff">OPEN</text>
+
+  <text x="48" y="78" font-family="monospace" font-size="11" fill="#ff6b6b">BEFORE — the pair, jointly inconsistent</text>
+
+  <circle cx="68" cy="108" r="4" fill="#ff6b6b"/>
+  <text x="78" y="112" font-family="monospace" font-size="10" fill="#c9d1d9">ode_existence  (forces 0)</text>
+  <circle cx="68" cy="142" r="4" fill="#ff6b6b"/>
+  <text x="78" y="146" font-family="monospace" font-size="10" fill="#c9d1d9">ode_uniqueness  (forbids 0)</text>
+  <path d="M 68 114 L 68 136" stroke="#ff6b6b" stroke-width="1.4"/>
+  <path d="M 76 118 L 272 168" stroke="#ff6b6b" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <path d="M 76 148 L 272 172" stroke="#ff6b6b" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="280" y="178" font-family="monospace" font-size="12" fill="#ff6b6b" font-weight="bold">False</text>
+  <text x="78" y="192" font-family="monospace" font-size="9" fill="#6e7681">15 carriers, 2 reaching both = vacuous</text>
+
+  <line x1="452" y1="70" x2="452" y2="206" stroke="#30363d" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <text x="500" y="78" font-family="monospace" font-size="11" fill="#4a9eff">AFTER — two honest sorrys</text>
+  <circle cx="520" cy="108" r="4" fill="#4a9eff"/>
+  <text x="530" y="112" font-family="monospace" font-size="10" fill="#c9d1d9">horizontalLift_exists</text>
+  <circle cx="520" cy="142" r="4" fill="#4a9eff"/>
+  <text x="530" y="146" font-family="monospace" font-size="10" fill="#c9d1d9">horizontalLift_unique</text>
+  <text x="530" y="180" font-family="monospace" font-size="9" fill="#8b949e">K&amp;N II.3.1 / II.3.2 — true, unbuilt</text>
+  <text x="530" y="192" font-family="monospace" font-size="9" fill="#6e7681">13 carriers inherit sorryAx, 0 edits</text>
+  <!-- the cone repairs itself: a wave outward from the two heads -->
+  <circle cx="520" cy="108" r="10" fill="none" stroke="#4a9eff" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" from="6" to="26" begin="0.6s" dur="1.6s" fill="freeze"/>
+    <animate attributeName="opacity" from="0.9" to="0" begin="0.6s" dur="1.6s" fill="freeze"/>
+  </circle>
+  <circle cx="520" cy="142" r="10" fill="none" stroke="#4a9eff" stroke-width="1.2" opacity="0">
+    <animate attributeName="r" from="6" to="26" begin="0.9s" dur="1.6s" fill="freeze"/>
+    <animate attributeName="opacity" from="0.9" to="0" begin="0.9s" dur="1.6s" fill="freeze"/>
+  </circle>
+
+  <text x="40" y="212" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#a9b4c0">
+    an open goal is unwarranted locally; an inconsistency is unwarranted everywhere</text>
+
+  <line x1="40" y1="234" x2="860" y2="234" stroke="#21262d" stroke-width="1"/>
+  <text x="40" y="250" font-family="monospace" font-size="10" fill="#8b949e">
+    measured before deleting: 2 declarations INVOKE the axioms, 13 only inherit them</text>
+  <text x="40" y="266" font-family="monospace" font-size="9" fill="#6e7681">
+    s840 — 3 gates failed, all 3 correctly · build clean 8681 jobs · axioms -2</text>
+
+  <text x="40" y="294" font-family="monospace" font-size="9" fill="#8fb4ff"
+        text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/Connection.lean"
+        data-lean-line="1">PhysProof · session 840 · Geometry/FiberBundle/Connection.lean ↗</text>
+</svg>

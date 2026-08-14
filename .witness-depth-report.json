@@ -1,11 +1,11 @@
 {
-  "generated": "2026-08-14T01:39:15.919412+00:00",
+  "generated": "2026-08-14T22:30:24.467698+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
-      "axiom-shim": 29,
+      "axiom-shim": 28,
       "smuggle-only": 10,
-      "type-equivalent": 5,
+      "type-equivalent": 6,
       "specification": 12,
       "no-conditional": 14
     },
@@ -1227,8 +1227,8 @@
       "conditional": {
         "name": "horizontalLift_exists",
         "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1552,
-        "kind": "axiom_discharged",
+        "line": 1545,
+        "kind": "open",
         "hypotheses": [
           "hp",
           "hp\u2080",
@@ -1262,11 +1262,9 @@
           "\u03b3",
           "\u03c9"
         ],
-        "witness_axioms": [
-          "horizontalLift_ode_existence"
-        ],
+        "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "axiom-shim"
+        "classification": "type-equivalent"
       },
       "discovery_source": "sorry-db-suffix"
     },

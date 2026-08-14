@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T09:14:23.329562",
+  "generated": "2026-08-14T16:29:33.382680",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -17531,7 +17531,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::mathlibDebtCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1088,
+      "line": 1086,
       "name": "mathlibDebtCount",
       "kind": "def",
       "signature": "def mathlibDebtCount : \u2115 := mathlibDebtItems.length /-! ## Frontier-Research Axiom Classification (session 341) Distinct from `mathlibDebtItems` (which retire when upstream Mathlib gains the corresponding lemma), the `frontierResearchItems` list captures axioms that encode *deliberately deferred research-frontier physics statements* \u2014 claims that are not blocked on a Mathlib upstream lemma but on the underlying physics not yet having a unique formal-mathematical encoding. These axioms are honest",
@@ -17539,7 +17539,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1117,
+      "line": 1115,
       "name": "frontierResearchItems",
       "kind": "def",
       "signature": "def frontierResearchItems : List String := [",
@@ -17547,7 +17547,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1359,
+      "line": 1357,
       "name": "frontierResearchCount",
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115 := frontierResearchItems.length /-! ## Principled Mathlib Debt Axioms Standard algebraic facts in characteristic 0 that Mathlib has not yet formalized. Each axiom below should be replaced with a proof (or a Mathlib import) when the corresponding upstream infrastructure arrives. -/ universe u /",
@@ -17555,7 +17555,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1388,
+      "line": 1386,
       "name": "symMap_descent_injective",
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
@@ -17563,7 +17563,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::elemMap_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1448,
+      "line": 1446,
       "name": "elemMap_injective",
       "kind": "theorem",
       "signature": "theorem elemMap_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.elemMap \u2102 h n a = 0 \u2192 a = 0",
@@ -17571,7 +17571,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1477,
+      "line": 1475,
       "name": "antiExtLift_injective",
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
@@ -17579,7 +17579,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1512,
+      "line": 1510,
       "name": "exterior_gramDet_quadForm_definite",
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
@@ -17587,7 +17587,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1602,
+      "line": 1600,
       "name": "stepFun_tendsto_continuous_of_finite_borel_measure",
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
@@ -17595,7 +17595,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1707,
+      "line": 1705,
       "name": "OrthogonalizingEvolution",
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where /",
@@ -17603,7 +17603,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1730,
+      "line": 1728,
       "name": "piHbarHalfJouleSeconds",
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d := (16566 / 10000) * (10 : \u211d) ^ (-34 : \u2124) /",
@@ -17611,7 +17611,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::margolus_levitin_bare_positivity_yields_false": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1783,
+      "line": 1781,
       "name": "margolus_levitin_bare_positivity_yields_false",
       "kind": "theorem",
       "signature": "theorem margolus_levitin_bare_positivity_yields_false (h : \u2200 E \u03c4 : \u211d, 0 < E \u2192 0 < \u03c4 \u2192 E * \u03c4 \u2265 piHbarHalfJouleSeconds) : False",
@@ -35745,17 +35745,9 @@
       "signature": "theorem uniqueness_property_refutes_zero_witness (\u03c9 : ConnectionForm G P M PB) {x : M} {p\u2080 : P} (hp\u2080 : PB.proj p\u2080 = x) {g : G} (hfree : g \u2022 p\u2080 \u2260 p\u2080) (hprop : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)) : \u2203 (s : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1), pathVelocity_coords s t \u2260 fun _ => 0",
       "hash": "3dde539f49a4c2ac"
     },
-    "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::uniqueness_axiom_refutes_zero_witness": {
-      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 463,
-      "name": "uniqueness_axiom_refutes_zero_witness",
-      "kind": "theorem",
-      "signature": "theorem uniqueness_axiom_refutes_zero_witness (\u03c9 : ConnectionForm G P M PB) {x : M} {p\u2080 : P} (hp\u2080 : PB.proj p\u2080 = x) {g : G} (hfree : g \u2022 p\u2080 \u2260 p\u2080) : \u2203 (s : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1), pathVelocity_coords s t \u2260 fun _ => 0",
-      "hash": "04156233d9dfef12"
-    },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::subsingleton_group_of_proj_injective": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 592,
+      "line": 594,
       "name": "subsingleton_group_of_proj_injective",
       "kind": "theorem",
       "signature": "theorem subsingleton_group_of_proj_injective {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (hinj : Function.Injective PB.proj) (p : P) : Subsingleton G",
@@ -35763,7 +35755,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::proj_not_injective_of_nontrivial": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 605,
+      "line": 607,
       "name": "proj_not_injective_of_nontrivial",
       "kind": "theorem",
       "signature": "theorem proj_not_injective_of_nontrivial {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Nontrivial G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (p : P) : \u00ac Function.Injective PB.proj",
@@ -35771,7 +35763,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::existence_property_forces_zero": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 617,
+      "line": 619,
       "name": "existence_property_forces_zero",
       "kind": "theorem",
       "signature": "theorem existence_property_forces_zero {P : Type} [TopologicalSpace P] [MulAction PUnit.{1} P] {PB : PrincipalBundle PUnit.{1} P P} (hproj : \u2200 p, PB.proj p = p) (\u03c9 : ConnectionForm PUnit.{1} P P PB) (\u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P) (t : Set.Icc (0:\u211d) 1) (hex : HorizontalLiftOdeExistenceProperty \u03c9 \u03c3\u2080 (\u03c3\u2080 \u27e80, by norm_num\u27e9) (hproj _)) : pathVelocity_coords \u03c3\u2080 t = fun _ => 0",
@@ -35779,7 +35771,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::horizontality_bundle_independent": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 643,
+      "line": 645,
       "name": "horizontality_bundle_independent",
       "kind": "theorem",
       "signature": "theorem horizontality_bundle_independent {G\u2081 : Type*} [Group G\u2081] [TopologicalSpace G\u2081] [IsTopologicalGroup G\u2081] {G\u2082 : Type*} [Group G\u2082] [TopologicalSpace G\u2082] [IsTopologicalGroup G\u2082] {P : Type*} [TopologicalSpace P] [MulAction G\u2081 P] [MulAction G\u2082 P] {M\u2081 M\u2082 : Type*} [TopologicalSpace M\u2081] [TopologicalSpace M\u2082] {PB\u2081 : PrincipalBundle G\u2081 P M\u2081} {PB\u2082 : PrincipalBundle G\u2082 P M\u2082} (\u03c9\u2081 : ConnectionForm G\u2081 P M\u2081 PB\u2081) (\u03c9\u2082 : ConnectionForm G\u2082 P M\u2082 PB\u2082) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1) : \u03c9\u2081.for",
@@ -35787,7 +35779,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::horizontal_collapses_to_const_of_subsingleton_base": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 661,
+      "line": 663,
       "name": "horizontal_collapses_to_const_of_subsingleton_base",
       "kind": "theorem",
       "signature": "theorem horizontal_collapses_to_const_of_subsingleton_base {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] [Subsingleton M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) {x : M} (huniq : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (hhor : \u2200 t, \u03c9.form.apply (\u03c3 t) (pathVelocity \u03c3 t) = LieAlgebraOf.zero G) (t : Set.Icc (0 : \u211d) 1) : \u03c3 t = \u03c3 \u27e80, by norm_num\u27e9",
@@ -35795,7 +35787,7 @@
     },
     "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean::ode_axiom_pair_unsatisfiable": {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 684,
+      "line": 686,
       "name": "ode_axiom_pair_unsatisfiable",
       "kind": "theorem",
       "signature": "theorem ode_axiom_pair_unsatisfiable {P : Type} [TopologicalSpace P] [MulAction PUnit.{1} P] {PB : PrincipalBundle PUnit.{1} P P} (hproj : \u2200 p, PB.proj p = p) (\u03c9 : ConnectionForm PUnit.{1} P P PB) (hex : \u2200 \u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P, HorizontalLiftOdeExistenceProperty \u03c9 \u03c3\u2080 (\u03c3\u2080 \u27e80, by norm_num\u27e9) (hproj _)) {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {M : Type*} [TopologicalSpace M] [MulAction G P] {PB' : PrincipalBundle G P M} (\u03c9' : ConnectionForm G P M PB') {x : M} {p\u2080 : P} (",
@@ -36179,7 +36171,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.lift": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1183,
+      "line": 1179,
       "name": "HorizontalLiftOdeExistenceProperty.lift",
       "kind": "def",
       "signature": "noncomputable def HorizontalLiftOdeExistenceProperty.lift {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : Set.Icc (0 : \u211d) 1 \u2192 P",
@@ -36187,7 +36179,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.initial_condition": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1195,
+      "line": 1191,
       "name": "HorizontalLiftOdeExistenceProperty.initial_condition",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.initial_condition {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : h.lift \u27e80, by norm_num\u27e9 = p\u2080",
@@ -36195,7 +36187,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.covers": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1208,
+      "line": 1204,
       "name": "HorizontalLiftOdeExistenceProperty.covers",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.covers {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) (t : Set.Icc (0 : \u211d) 1) : PB.proj (h.lift t) = \u03b3 t",
@@ -36203,7 +36195,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1222,
+      "line": 1218,
       "name": "HorizontalLiftOdeExistenceProperty.horizontal",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.horizontal {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) (t : Set.Icc (0 : \u211d) 1) : \u03c9.form.apply (h.lift t) (pathVelocity h.lift t) = LieAlgebraOf.zero G",
@@ -36211,7 +36203,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.covers_at_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1237,
+      "line": 1233,
       "name": "HorizontalLiftOdeExistenceProperty.covers_at_zero",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.covers_at_zero {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : PB.proj (h.lift \u27e80, by norm_num\u27e9) = \u03b3 \u27e80, by norm_num\u27e9",
@@ -36219,7 +36211,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.covers_at_one": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1252,
+      "line": 1248,
       "name": "HorizontalLiftOdeExistenceProperty.covers_at_one",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.covers_at_one {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : PB.proj (h.lift \u27e81, by norm_num\u27e9) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -36227,7 +36219,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.proj_lift_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1269,
+      "line": 1265,
       "name": "HorizontalLiftOdeExistenceProperty.proj_lift_zero",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.proj_lift_zero {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : PB.proj (h.lift \u27e80, by norm_num\u27e9) = \u03b3 \u27e80, by norm_num\u27e9",
@@ -36235,7 +36227,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.toHorizontalPath": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1285,
+      "line": 1281,
       "name": "HorizontalLiftOdeExistenceProperty.toHorizontalPath",
       "kind": "def",
       "signature": "noncomputable def HorizontalLiftOdeExistenceProperty.toHorizontalPath {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : HorizontalPath \u03c9 \u03b3 where lift",
@@ -36243,7 +36235,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1313,
+      "line": 1309,
       "name": "HorizontalLiftOdeUniquenessProperty",
       "kind": "def",
       "signature": "def HorizontalLiftOdeUniquenessProperty {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) : Prop",
@@ -36251,7 +36243,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.unique_at": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1438,
+      "line": 1431,
       "name": "HorizontalLiftOdeUniquenessProperty.unique_at",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.unique_at {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_horiz\u2081",
@@ -36259,7 +36251,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.endpoint_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1458,
+      "line": 1451,
       "name": "HorizontalLiftOdeUniquenessProperty.endpoint_eq",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.endpoint_eq {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_hori",
@@ -36267,7 +36259,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.lift_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1477,
+      "line": 1470,
       "name": "HorizontalLiftOdeUniquenessProperty.lift_eq",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.lift_eq {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_horiz\u2081 :",
@@ -36275,7 +36267,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.pointwise_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1501,
+      "line": 1494,
       "name": "HorizontalLiftOdeUniquenessProperty.pointwise_eq",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.pointwise_eq {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_hor",
@@ -36283,7 +36275,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.existsUnique_lift": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1521,
+      "line": 1514,
       "name": "HorizontalLiftOdeUniquenessProperty.existsUnique_lift",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.existsUnique_lift {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (hex : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) (huniq : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) : \u2203! \u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P, \u03c3 \u27e80, by norm_num\u27e9 = p\u2080 \u2227 (\u2200",
@@ -36291,7 +36283,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1552,
+      "line": 1545,
       "name": "horizontalLift_exists",
       "kind": "theorem",
       "signature": "theorem horizontalLift_exists {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080",
@@ -36315,7 +36307,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1645,
+      "line": 1650,
       "name": "parallelTransport",
       "kind": "def",
       "signature": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : P",
@@ -36323,7 +36315,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1655,
+      "line": 1660,
       "name": "parallelTransport_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj (parallelTransport \u03c9 \u03b3 p\u2080 hp\u2080) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -36331,7 +36323,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_same_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1668,
+      "line": 1673,
       "name": "parallelTransport_same_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj p = PB.proj (parallelTransport \u03c9 \u03b3 p hp)",
@@ -36339,7 +36331,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1698,
+      "line": 1703,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : G",
@@ -36347,7 +36339,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy_spec": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1710,
+      "line": 1715,
       "name": "holonomy_spec",
       "kind": "theorem",
       "signature": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : (holonomy \u03c9 \u03b3 hloop p hp) \u2022 p = parallelTransport \u03c9 \u03b3 p hp",
@@ -36355,7 +36347,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1726,
+      "line": 1731,
       "name": "holonomyGroup",
       "kind": "def",
       "signature": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : Set G",
@@ -36363,7 +36355,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_const_loop": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1766,
+      "line": 1771,
       "name": "parallelTransport_const_loop",
       "kind": "theorem",
       "signature": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : parallelTransport \u03c9 (fun _ => PB.proj p) p rfl = p",
@@ -36371,7 +36363,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup_one_mem": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1812,
+      "line": 1817,
       "name": "holonomyGroup_one_mem",
       "kind": "theorem",
       "signature": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : (1 : G) \u2208 holonomyGroup \u03c9 p",

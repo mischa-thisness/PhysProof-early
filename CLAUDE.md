@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-13T19:39:21-06:00 -->
+<!-- Last updated: 2026-08-14T16:30:30-06:00 -->
 
 ## Current Project State
 
@@ -285,13 +285,13 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 6 (+1 orphaned DB record(s) with no live declaration)
+- Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 32 (= open + permanent)
-- Done: 677 — 575 genuine · 81 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 820 — 141 excluded as stale: 114 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
+- Sorry tokens in source: 34 (= open + permanent)
+- Done: 677 — 577 genuine · 79 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 818 — 141 excluded as stale: 114 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 6
+- Ready: 8
 - Blocked: 0
 - Stuck: 0
 
@@ -310,14 +310,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       839 sessions
+       840 sessions
 
 ### Next Priority
-1. **`prop-2026-08-08-005` — the integral core, 26 of the remaining 58.** The
-   replacement grade `integralBoundedContinuous_*` exists for every member and
-   s835 measured the physics layer already migrated at 6/6 call sites. This is
-   re-routing consumers, not building mathematics. MEDIUM, expect the cross-layer
-   call-site count to be the price (s835: count them before pricing).
-2. **A prose sweep sized to the s831 base rate.** Ten sites repaired here against
-   thirteen deletions; the base rate predicts more. `make name-exists-lint`
+1. **Collapse `horizontalLift_exists` into `horizontalLift_exists_unconditional`.**
+   Same statement, both now `sorry`; the companion convention's purpose is served
+   by one marker. Re-point `parallelTransport`. TRIVIAL, ~20 lines, retires one of
+   the two sorrys created today.
+2. **Test the matrix-Lie-group re-pricing.** I claimed to Mischa that the
+   non-abelian lift may be far cheaper than "manifold-valued Picard–Lindelöf"
+   implies: solve `ġ = −A(t)g` in the ambient matrix algebra (Banach — Mathlib's
+   Grönwall applies), then show the solution stays in the group by a conserved
 - …(truncated — see latest journal)

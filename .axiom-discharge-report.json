@@ -1,7 +1,7 @@
 {
-  "generated": "2026-08-14T15:14:28.663455+00:00",
-  "total_axioms": 161,
-  "total_findings": 71,
+  "generated": "2026-08-14T22:30:18.200160+00:00",
+  "total_axioms": 159,
+  "total_findings": 70,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -112,7 +112,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 194,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1753",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1751",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -338,14 +338,6 @@
       "axiom": "strongSubadditivity_axiom",
       "axiom_location": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:1077",
       "proof_preview": "strongSubadditivity_axiom t"
-    },
-    {
-      "theorem": "horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1614,
-      "axiom": "horizontalLift_ode_uniqueness",
-      "axiom_location": "PhysProof/Geometry/FiberBundle/Connection.lean:1419",
-      "proof_preview": "by         exact horizontalLift_ode_uniqueness \u03c9 \u03b3 hp\u2081.lift hp\u2082.lift     h_start hp\u2081.covers hp\u2082.covers hp\u2081.is_horizontal hp\u2082.is_horizontal"
     },
     {
       "theorem": "gribov_no_global_gauge",
