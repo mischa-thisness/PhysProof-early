@@ -927,7 +927,8 @@ The foot of the axiom-free uniqueness chain: if `E₁` and `E₂` both represent
 `T` through `clampedIntegralUnbounded`, their clamped integrals send each
 domain element to the same vector.
 
-The clamp-grade twin of `SpectralTheorem.integralUnbounded_idℂ_eq_of_represents`,
+The clamp-grade twin of the former `SpectralTheorem.integralUnbounded_idℂ_eq_of_represents`
+(deleted s839, `prop-2026-08-13-001`),
 which states the same fact over `integralUnbounded` and therefore carries the
 REFUTED `weighted_stepFun_L2_convergence` in its *type*. This one is pure
 kernel (`assert_pure_kernel` below).

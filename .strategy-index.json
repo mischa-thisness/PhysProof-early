@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T15:19:05.140352",
+  "generated": "2026-08-13T19:38:27.306140",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33551,6 +33551,104 @@
       "session": 838,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**What worked: attributing references to their enclosing declaration.** A bare",
+      "session": 839,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't work, twice, the same way: `pgrep -f \"scripts/lake-build.sh\"`",
+      "session": 839,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pgrep -f \"scripts/lake-build.sh\""
+      ]
+    },
+    {
+      "description": "**What didn't work: my first range-deletion pass produced overlapping ranges.**",
+      "session": 839,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected: deleting the enumerated ten and letting the build find the eleventh.**",
+      "session": 839,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected: keeping `integralBounded_diagPVM_of_continuousAt` for its documentary",
+      "session": 839,
+      "heading": "What worked",
+      "sorry_refs": [
+        "integralBounded_diagPVM_of_continuousAt"
+      ]
+    },
+    {
+      "description": "*about* is prose in the header and unaffected either way.",
+      "session": 839,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A deletion list is a hypothesis about closure, and the closure has to be",
+      "session": 839,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When a proposal's title and body disagree about a count, the title may be the",
+      "session": 839,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An `axiom` is never a carrier of anything.** Obvious once stated, and it is",
+      "session": 839,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "axiom"
+      ]
+    },
+    {
+      "description": "**Verify a structural edit against structure.** Line counts, diff sizes, and",
+      "session": 839,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced precision about.**",
+      "session": 839,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Zero consumers\" is a claim about a graph, and the graph has to be built.**",
+      "session": 839,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Privacy is not closure.** All eleven members are `private`, which the",
+      "session": 839,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "private"
+      ]
+    },
+    {
+      "description": "**The kind of a declaration determines whether it can carry an axiom.** A",
+      "session": 839,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was surprising.**",
+      "session": 839,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -34143,17 +34241,17 @@
       "difficulty": "unknown"
     },
     {
-      "sorry": "spectralMeasure_unique",
-      "module": "Analysis/UnboundedOperator/SpectralTheorem",
-      "session": 153,
-      "strategy": "structure extensionality",
-      "difficulty": "medium"
-    },
-    {
       "sorry": "norm_integralBounded_le",
       "module": "Analysis/UnboundedOperator/SpectralTheorem",
       "session": 194,
       "strategy": "cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge",
+      "difficulty": "medium"
+    },
+    {
+      "sorry": "spectralMeasure_unique",
+      "module": "Analysis/UnboundedOperator/SpectralTheorem",
+      "session": 153,
+      "strategy": "structure extensionality",
       "difficulty": "medium"
     },
     {
@@ -37416,6 +37514,16 @@
       "type": "discovery",
       "context": "axiom_carrier_remeasure",
       "description": "Re-measured rather than inherited, per the stage plan's own instruction. horizontalLift_ode_existence: 10 reportable carriers (holonomy, holonomyGroup, holonomyGroup_one_mem, holonomy_spec, horizontalLift_exists, parallelTransport, parallelTransport_const_loop, parallelTransport_fiber, parallelTrans"
+    },
+    {
+      "type": "strategy",
+      "context": "session_839",
+      "description": "session 839: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "prop-2026-08-13-001",
+      "description": "Session 839: executing the two approved carrier deletions. Re-measured member-level first per the 3-for-3 staleness base rate \u2014 and the set does not close at the 10 the rationale enumerates. proj_inner_diag_of_measurable_agreement is consumed by scalarMeasure_eq_of_bounded_integrals_agree, which the"
     }
   ],
   "effectiveness": [
@@ -42719,10 +42827,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4610,
+    "journal_insights": 4625,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 6,
+    "activity_events": 8,
     "effectiveness_scored": 346
   },
   "by_module": {
@@ -43219,14 +43327,14 @@
           "session": 129
         },
         {
-          "sorry": "spectralMeasure_unique",
-          "strategy": "structure extensionality",
-          "session": 153
-        },
-        {
           "sorry": "norm_integralBounded_le",
           "strategy": "cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge",
           "session": 194
+        },
+        {
+          "sorry": "spectralMeasure_unique",
+          "strategy": "structure extensionality",
+          "session": 153
         },
         {
           "sorry": "closed_bijective_boundedInverse",

@@ -76,7 +76,7 @@ difficulty: hard
 blocks:
 blockedBy:
 desc: Proves the functional-calculus tie for the diagonal PVM — integrating f against diagPVM b lam IS the diagonal operator with symbol f ∘ lam (integralBoundedContinuous_diagPVM), via a scalar dyadic step function and an ε/Finset vanishing lemma on ℓ². Adds the mass-gap-shaped corollaries diagProj_gap_window_zero and diagProj_mass_present.
-relevance: The working half of the spectral theorem in the diagonal model — f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the measurable variants (integralBounded_diagPVM_of_continuousAt, _of_pointwise) state the honest maximal reach of the dyadic-sampling calculus — the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast is the escape hatch that later lets truncation symbols ride the tie in DiagonalRepresents.
+relevance: The working half of the spectral theorem in the diagonal model — f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the surviving measurable variant (_of_pointwise) state the honest maximal reach of the dyadic-sampling calculus — the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast is the escape hatch that later lets truncation symbols ride the tie in DiagonalRepresents.
 ref: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
 integrity: 100
 findings: 0
@@ -555,36 +555,6 @@ theorem integralBoundedContinuous_diagPVM (b : HilbertBasis ι ℂ H)
     (stepApprox_diagPVM_tendsto_diagOnBasis b lam f C hf
       (fun i => hfc.continuousAt) x)
 
-/-- **Measurable-integral form, pointwise-continuity hypothesis** — the
-    honest maximal reach of the dyadic calculus: `f` bounded measurable and
-    continuous *at each eigenvalue* `lam i` (e.g. spectral-window indicators
-    whose jumps avoid the spectrum). The general measurable case is FALSE
-    for the dyadic-sampling integral — see the module header counterexample.
-
-    Axiom note: the statement names `integralBounded`, whose definition
-    routes through the `weighted_stepFun_L2_convergence` Mathlib-debt axiom;
-    this theorem inherits that axiom from its subject (s716 precedent) —
-    the proof itself adds nothing beyond limit uniqueness. -/
-theorem integralBounded_diagPVM_of_continuousAt (b : HilbertBasis ι ℂ H)
-    (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
-    (hm : Measurable f) (hct : ∀ i, ContinuousAt f (lam i)) :
-    integralBounded (diagPVM b lam) f ⟨C, hf⟩ hm
-      = diagOnBasis b (fun i => f (lam i)) C (fun i => hf (lam i)) := by
-  ext x
-  exact tendsto_nhds_unique
-    (integralBounded_tendsto_stepApprox_meas (diagPVM b lam) f ⟨C, hf⟩ hm x)
-    (stepApprox_diagPVM_tendsto_diagOnBasis b lam f C hf hct x)
-
-/-- **Measurable-integral tie, pointwise-sampling hypothesis** (s726): the
-    honest maximal reach of the dyadic calculus stated on the hypothesis the
-    proof actually consumes — `stepScalar f n (lam i) → f (lam i)` at every
-    eigenvalue. Covers symbols continuous at each eigenvalue AND symbols
-    whose discontinuities sit at integers hit by eigenvalues (the truncation
-    symbols `truncFun idℂ N`, discontinuous exactly at `±N`, via
-    `tendsto_stepScalar_intCast`). Same axiom-inheritance note as
-    `integralBounded_diagPVM_of_continuousAt`: the statement's subject
-    carries the `weighted_stepFun_L2_convergence` Mathlib-debt axiom; the
-    proof adds nothing beyond limit uniqueness. -/
 theorem integralBounded_diagPVM_of_pointwise (b : HilbertBasis ι ℂ H)
     (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
     (hm : Measurable f)
@@ -596,17 +566,6 @@ theorem integralBounded_diagPVM_of_pointwise (b : HilbertBasis ι ℂ H)
     (integralBounded_tendsto_stepApprox_meas (diagPVM b lam) f ⟨C, hf⟩ hm x)
     (stepApprox_diagPVM_tendsto_diagOnBasis_of_pointwise b lam f C hf hpt x)
 
-/-- The tie for `integralBounded` at globally continuous `f`, via the
-    agreement lemma `integralBoundedContinuous_eq_integralBounded`. (Same
-    axiom inheritance note as `integralBounded_diagPVM_of_continuousAt`:
-    the statement's subject carries the Mathlib-debt axiom.) -/
-theorem integralBounded_diagPVM_of_continuous (b : HilbertBasis ι ℂ H)
-    (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
-    (hfc : Continuous f) :
-    integralBounded (diagPVM b lam) f ⟨C, hf⟩ hfc.measurable
-      = diagOnBasis b (fun i => f (lam i)) C (fun i => hf (lam i)) := by
-  rw [← integralBoundedContinuous_eq_integralBounded]
-  exact integralBoundedContinuous_diagPVM b lam f C hf hfc
 
 /-! ### Mass-gap-shaped corollaries
 
@@ -677,7 +636,6 @@ theorem diagProj_mass_present (b : HilbertBasis ι ℂ H) (lam : ι → ℝ)
 #check @tendsto_mulLp_norm_zero_of_pointwise
 #check @stepApprox_diagPVM_repr
 #check @integralBoundedContinuous_diagPVM
-#check @integralBounded_diagPVM_of_continuousAt
 #check @diagProj_gap_window_zero
 #check @diagProj_mass_present
 
@@ -708,8 +666,6 @@ assert_no_sorry UnboundedOperator.repr_finsetSum_apply
 assert_no_sorry UnboundedOperator.stepApprox_diagPVM_repr
 assert_no_sorry UnboundedOperator.stepApprox_diagPVM_tendsto_diagOnBasis
 assert_no_sorry UnboundedOperator.integralBoundedContinuous_diagPVM
-assert_no_sorry UnboundedOperator.integralBounded_diagPVM_of_continuousAt
-assert_no_sorry UnboundedOperator.integralBounded_diagPVM_of_continuous
 assert_no_sorry UnboundedOperator.diagProj_gap_window_zero
 assert_no_sorry UnboundedOperator.diagProj_mass_present
 end PhysProof

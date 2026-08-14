@@ -25,7 +25,8 @@ Base-case bridge lemmas linking the PhysProof-side PVM integration
 
 ## Purpose
 
-The spectral theorem uniqueness (`scalarMeasure_eq_of_bounded_integrals_agree`
+The spectral theorem uniqueness (the former `scalarMeasure_eq_of_bounded_integrals_agree`,
+deleted s839 with the warrant-empty legacy chain — `prop-2026-08-13-001`
 in SpectralTheorem.lean) and the L² convergence of weighted step-function
 sums (`weighted_stepFun_L2_convergence` in PVMIntegration.lean) both need a
 bridge that rewrites PhysProof-side Pythagorean sums as Mathlib lintegrals

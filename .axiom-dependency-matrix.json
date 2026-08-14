@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T21:19:43.771474+00:00",
+  "generated": "2026-08-14T01:39:05.608750+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -358,7 +358,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4887,
+      "line": 4890,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -392,65 +392,9 @@
       ]
     },
     {
-      "name": "PhysProof.proj_inner_diag_of_measurable_agreement",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1931,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
-      "name": "PhysProof.scalarMeasure_agree_Ico_of_represents",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1993,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
       "name": "PhysProof.tendsto_product_tfc_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 3166,
+      "line": 2272,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2214,8 +2158,6 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2276,8 +2218,6 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2338,8 +2278,6 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2517,8 +2455,6 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2577,8 +2513,6 @@
         "PhysProof.horizontalLift_ode_uniqueness",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2685,8 +2619,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2728,8 +2660,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2771,8 +2701,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2814,8 +2742,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2857,8 +2783,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2900,8 +2824,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2943,8 +2865,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -2986,8 +2906,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3029,8 +2947,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3072,8 +2988,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3115,8 +3029,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3158,8 +3070,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3201,8 +3111,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3244,8 +3152,6 @@
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.proj_inner_diag_of_measurable_agreement",
-        "PhysProof.scalarMeasure_agree_Ico_of_represents",
         "PhysProof.tendsto_product_tfc_axiom"
       ]
     },
@@ -3544,48 +3450,6 @@
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
     "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [],
     "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
-    "PhysProof.proj_inner_diag_of_measurable_agreement": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
-    "PhysProof.scalarMeasure_agree_Ico_of_represents": [
       "electron_mass",
       "hogan_holographic_noise_prediction",
       "holometer_null_result",
@@ -4338,12 +4202,12 @@
     "was": []
   },
   "stats": {
-    "total_axioms": 163,
+    "total_axioms": 161,
     "total_experiments": 63,
-    "axioms_with_experiment_coverage": 68,
-    "coverage_pct": 41.7,
-    "axioms_with_any_usage": 101,
-    "reachable_coverage_pct": 62.0,
+    "axioms_with_experiment_coverage": 66,
+    "coverage_pct": 41.0,
+    "axioms_with_any_usage": 99,
+    "reachable_coverage_pct": 61.5,
     "dead_axioms": 62,
     "reserved_axioms": 33,
     "by_level": {
@@ -4356,8 +4220,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 160,
-        "covered": 68
+        "count": 158,
+        "covered": 66
       },
       "placeholder": {
         "count": 1,

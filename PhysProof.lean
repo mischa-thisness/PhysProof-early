@@ -578,37 +578,25 @@ assert_axiom_carriers_confined
   PhysProof.UnboundedOperator.diagGapOperator_represents
   PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain
   PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax
-  PhysProof.UnboundedOperator.integralBounded_diagPVM_of_continuous
-  PhysProof.UnboundedOperator.integralBounded_diagPVM_of_continuousAt
   PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise
   PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM
   PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'
   PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax
   PhysProof.borelFunctionalCalculus
-  PhysProof.bounded_integrals_agree_of_represents
   PhysProof.cauchySeq_tfc
   PhysProof.functionalCalculus_polynomial
   PhysProof.ib_fun_indep
   PhysProof.ib_indep
-  PhysProof.ib_resolvent_left_inverse
   PhysProof.inner_tfc_eq
   PhysProof.integralBounded_inner_diag_eq_integral
   PhysProof.integralBounded_inner_eq_of_stepApprox_eq
   PhysProof.integralBounded_one_plus_z_resolvent
   PhysProof.integralUnbounded_eq_limUnder
-  PhysProof.integralUnbounded_idℂ_eq_of_represents
   PhysProof.norm_integralBounded_le
-  PhysProof.norm_tfc_idℂ_eq_of_represents
-  PhysProof.proj_eq_of_represents
-  PhysProof.resolvent_integralBounded_agree
-  PhysProof.scalarMeasure_agree_Ico_of_represents
-  PhysProof.scalarMeasure_diag_eq_of_represents
-  PhysProof.scalarMeasure_eq_of_bounded_integrals_agree
   PhysProof.spectralGenerator_extends
   PhysProof.spectralGenerator_extends_unconditional
   PhysProof.spectralGenerator_restriction
   PhysProof.spectralGenerator_restriction_unconditional
-  PhysProof.spectralMeasure_unique
   PhysProof.stones_theorem_forward
   PhysProof.stones_theorem_forward_unconditional
   PhysProof.tendsto_product_tfc

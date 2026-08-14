@@ -1295,6 +1295,25 @@ assert_pure_kernel PhysProof.BoundedTransformLift.RepresentsBW
 
 /-! ### §14g — the legacy uniqueness chain, measured end to end (s832)
 
+**EXECUTED s839 — the chain below is DELETED.** `prop-2026-08-13-001` was
+approved and run: all members were removed from `SpectralTheorem.lean`, their
+`assert_no_sorry` guards dropped, and their names removed from the two-sided
+`assert_axiom_carriers_confined` list in `PhysProof.lean`. The table is retained
+as the dated measurement that justified the deletion, not as a description of
+live code — every name in it is now absent from the tree.
+
+**One correction to the s832 record, measured s839 before executing.** This
+section and the proposal body both enumerate **ten** declarations; the closed
+subtree is **eleven**. `proj_inner_diag_of_measurable_agreement` is consumed by
+`scalarMeasure_eq_of_bounded_integrals_agree`, which neither list named, and
+that declaration's own only consumer is `scalarMeasure_diag_eq_of_represents`
+— already inside the set. So the eleventh member was load-bearing for the tenth
+and dead once the set was taken as a whole. (The proposal's *title* said eleven;
+its rationale under-counted. The two disagreed for seven sessions.) This is the
+s828 `narrative_unit_is_not_closure_unit` shape once more: a chain named by
+narrative is not a closure unit, and the boundary has to be re-derived rather
+than read off the list.
+
 `prop-2026-08-12-009` says the migration is a predicate swap and §14e pins
 why. Four sessions carried "restate the chain over `PVMRepresentsC`" as the
 #1 item without opening it. Opening it changes the plan, because the chain

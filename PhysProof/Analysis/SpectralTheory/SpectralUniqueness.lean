@@ -1682,8 +1682,10 @@ Through s831 the composition of C with B2 lived only as an anonymous `have`
 inside `spectral_uniqueBW`'s proof, so the fact it establishes — *two PVMs
 representing the same operator induce the same diagonal spectral measure* —
 was proved and unreachable. That fact is exactly what the legacy
-measurable-grade chain in `SpectralTheorem.lean` **axiomatizes**, as the
-private `scalarMeasure_agree_Ico_of_represents`, whose docstring still says
+measurable-grade chain in `SpectralTheorem.lean` **axiomatized**, as the
+private `scalarMeasure_agree_Ico_of_represents` — deleted in s839 with the rest
+of that warrant-empty chain (`prop-2026-08-13-001`), the deletion this naming
+made safe — whose docstring said
 the warrant is missing because "the Stieltjes inversion formula and
 Herglotz–Nevanlinna representation are not in Mathlib v4.30" and would cost
 "~500–800 lines of complex-analytic infrastructure". Sessions 775–781 built
@@ -1700,9 +1702,10 @@ induce the *same* scalar spectral measure at every state.
 
 This is the measure-level heart of `spectral_uniqueBW`, extracted so it can
 be cited. It is strictly stronger than the legacy private axiom
-`SpectralTheorem.scalarMeasure_agree_Ico_of_represents`, which asserts the
-same agreement only on half-open intervals and only at the measurable grade
-(whose predicate `PVMRepresents` carries two REFUTED axioms in its type). -/
+`SpectralTheorem.scalarMeasure_agree_Ico_of_represents` (deleted s839), which
+asserted the same agreement only on half-open intervals and only at the
+measurable grade (whose predicate `PVMRepresents` carries two REFUTED axioms in
+its type). -/
 theorem scalarPVMMeasureB_agree_of_representsBW (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E₁ E₂ : BorelPVM H)
     (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂) (x : H) :
@@ -1712,8 +1715,8 @@ theorem scalarPVMMeasureB_agree_of_representsBW (T : UnboundedOperator H)
 
 /-- **The legacy axiom's conclusion, proved at the successor grade** (s832).
 
-`SpectralTheorem.scalarMeasure_agree_Ico_of_represents` is a private *axiom*
-asserting exactly this equality — scalar spectral measures of two
+`SpectralTheorem.scalarMeasure_agree_Ico_of_represents` was a private *axiom*
+(deleted s839) asserting exactly this equality — scalar spectral measures of two
 representing PVMs agree on `Ico a b` — over the measurable-grade predicate.
 Here it is a *theorem* over `RepresentsBW`, with the standard kernel closure
 and nothing else, and without the `a < b` side condition the axiom carries.

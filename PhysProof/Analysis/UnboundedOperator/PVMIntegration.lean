@@ -4607,8 +4607,10 @@ theorem truncFun_measurable (f : ℝ → ℂ) (n : ℕ) (hf : Measurable f) :
   exact Measurable.ite (measurableSet_preimage (Measurable.norm hf) measurableSet_Iic) hf measurable_const
 
 /-- Indicator of the bounded level set {‖f‖ ≤ n}, valued in ℂ.
-Public (was private) because it is used by `ib_resolvent_left_inverse`
-via the norm-difference decomposition. -/
+Public (was private) because it was used by `ib_resolvent_left_inverse`
+via the norm-difference decomposition. That consumer was DELETED in s839
+(`prop-2026-08-13-001`, the warrant-empty legacy uniqueness chain), so the
+visibility is now historical rather than required. -/
 def indicatorBdd (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then 1 else 0
 
@@ -4861,7 +4863,8 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     one, and this axiom states the dyadic-Riemann one. `borel_reading_gives_id`
     proves the two disagree at the countermodel: the Borel reading gives `id`,
     the stated reading gives `0`. Taking it as Mathlib debt did unblock
-    `integralDomain_dense` and `ib_resolvent_left_inverse` without propagating
+    `integralDomain_dense` and `ib_resolvent_left_inverse` (the latter deleted
+    s839) without propagating
     a `sorry` token — and what it propagated instead was a false premise.
 
     **⚠ JUNK-ENTANGLED (2026-08-06 audit) — MEASURED WRONG, s803.** That

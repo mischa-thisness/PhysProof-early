@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T14:54:28.850340",
+  "generated": "2026-08-13T18:53:36.478082",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 369,
+    "files_audited": 370,
     "files_with_findings": 8,
-    "files_clean": 361,
+    "files_clean": 362,
     "integrity_avg": 96
   },
   "findings": [
@@ -1905,6 +1905,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-02"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+      "id": "parallel_transport_along",
+      "label": "Parallel transport along a subdivision",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",

@@ -264,9 +264,12 @@ Two axioms in this project are graded by that argument, in opposite directions:
 
 * `spectralPVM_exists_axiom` (`PVMBridge.lean`) asserts such a PVM **exists**
   for an operator with continuous spectrum, which is unprovable in ZFC.
-* `proj_inner_diag_of_measurable_agreement` (`SpectralTheorem.lean`) asserts
+* `proj_inner_diag_of_measurable_agreement` (`SpectralTheorem.lean`) asserted
   agreement on measurable sets forces agreement everywhere, which is *true*
-  under CH and fails under a real-valued measurable cardinal.
+  under CH and fails under a real-valued measurable cardinal. **DELETED s839**
+  with the rest of the warrant-empty legacy uniqueness chain
+  (`prop-2026-08-13-001`); the grading is kept here as the record of why an
+  axiom of that shape is not innocent.
 
 Both gradings were prose until now, in the docstrings of the axioms they grade
 and in `META/citation-audit-verification-s803.md`. The point of putting the

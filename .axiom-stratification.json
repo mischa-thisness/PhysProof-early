@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T21:19:23.215517+00:00",
+  "generated": "2026-08-14T01:38:45.320525+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -372,7 +372,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4887,
+      "line": 4890,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -460,7 +460,7 @@
     {
       "name": "tendsto_product_tfc_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 3166,
+      "line": 2272,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -704,14 +704,6 @@
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard (references: bekenstein, malament)"
-    },
-    {
-      "name": "scalarMeasure_agree_Ico_of_represents",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1993,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard (references: reed, simon)"
     },
     {
       "name": "strongSubadditivity_axiom",
@@ -1250,14 +1242,6 @@
       "reason": "Physics extended (some references: lean4lean)"
     },
     {
-      "name": "proj_inner_diag_of_measurable_agreement",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1931,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
       "name": "strong_qd_implies_approx_sbs",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
       "line": 513,
@@ -1349,8 +1333,6 @@
         "stones_theorem_bijection_nontrivial_axiom",
         "cameron_martin_withDensity_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1378,8 +1360,6 @@
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1464,8 +1444,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1523,8 +1501,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1604,8 +1580,6 @@
         "[open sorry in renormalization_group]",
         "adjointFieldMap_exists_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "mathlib_debt_limit_cluster_decomposition",
@@ -1679,8 +1653,6 @@
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1714,8 +1686,6 @@
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1734,8 +1704,6 @@
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1820,8 +1788,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1881,8 +1847,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1942,8 +1906,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2001,8 +1963,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2021,8 +1981,6 @@
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2095,8 +2053,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2203,8 +2159,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2274,8 +2228,6 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2323,8 +2275,6 @@
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "adjointFieldMap_exists_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
@@ -2548,8 +2498,6 @@
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2570,165 +2518,6 @@
       ]
     },
     {
-      "node_id": "cpt_theorem",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "wightman_forward_tube_analyticity_axiom",
-        "wightman_reconstruction_antiunitary_axiom",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_bb_bound",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_commensurability_origin",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_desitter_constraints",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_entropy",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_fine_tuning",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_periodicity",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_spectrum",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_test",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_time_symmetry",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
       "node_id": "dimensional_emergence",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2738,19 +2527,6 @@
         "BitCountDeterminesDimensionHolds.placeholder",
         "order_plus_number_eq_geometry",
         "bekenstein_constrains_causet_size"
-      ]
-    },
-    {
-      "node_id": "epstein_glaser",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -2806,34 +2582,6 @@
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "haag_kastler",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "hilbert_schmidt",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2868,19 +2616,6 @@
       ]
     },
     {
-      "node_id": "mass_gap_def",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
       "node_id": "mass_gap_impossible",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2889,8 +2624,6 @@
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2911,30 +2644,6 @@
         "closedN'_through_adapter",
         "weakN_through_adapter",
         "isType_through_adapter"
-      ]
-    },
-    {
-      "node_id": "ovd",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "perron_frobenius",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -2989,22 +2698,8 @@
         "MontgomeryPairCorrelationHolds.placeholder",
         "ConnesTraceFormulaHolds.placeholder",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "schrodinger",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -3022,17 +2717,6 @@
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
         "su_n_simply_connected_axiom"
-      ]
-    },
-    {
-      "node_id": "spectral_thm",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -3099,18 +2783,6 @@
       ]
     },
     {
-      "node_id": "stones_thm",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
       "node_id": "su2_irreps",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -3159,8 +2831,6 @@
         "stones_theorem_bijection_nontrivial_axiom",
         "su_n_simply_connected_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -3174,8 +2844,6 @@
         "HartleHawkingNoBoundaryHolds.placeholder",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -3190,22 +2858,190 @@
         "stones_theorem_bijection_nontrivial_axiom",
         "cameron_martin_withDensity_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
       ]
     },
     {
-      "node_id": "wightman",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
+      "node_id": "cpt_theorem",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "wightman_forward_tube_analyticity_axiom",
+        "wightman_reconstruction_antiunitary_axiom",
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_bb_bound",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_commensurability_origin",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_desitter_constraints",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_entropy",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_fine_tuning",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_periodicity",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_spectrum",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_test",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_time_symmetry",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "epstein_glaser",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
         "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "haag_kastler",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "hilbert_schmidt",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "mass_gap_def",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom",
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3223,6 +3059,26 @@
       "axioms_in_closure": [
         "OSHamiltonian_axiom",
         "cameron_martin_withDensity_axiom"
+      ]
+    },
+    {
+      "node_id": "ovd",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "perron_frobenius",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -3267,6 +3123,35 @@
       ]
     },
     {
+      "node_id": "schrodinger",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "spectral_thm",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "stones_thm",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
       "node_id": "thermo_limit",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -3274,6 +3159,17 @@
         "mathlib_debt_limit_cluster_decomposition",
         "mathlib_debt_limit_temperedness",
         "transferMatrix_spectral_square_root_exists"
+      ]
+    },
+    {
+      "node_id": "wightman",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -4958,15 +4854,15 @@
     }
   ],
   "stats": {
-    "total_axioms": 161,
+    "total_axioms": 159,
     "by_level": {
       "2": 65,
-      "3": 25,
-      "4": 70,
+      "3": 24,
+      "4": 69,
       "5": 1
     },
-    "avg_trust_level": 2.12,
-    "avg_node_trust_level": 2.12,
+    "avg_trust_level": 2.07,
+    "avg_node_trust_level": 2.07,
     "avg_axiom_level": 3.04,
     "nodes_total": 380,
     "nodes_at_level_0_1": 248,

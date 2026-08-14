@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-13T15:19:58-06:00 -->
+<!-- Last updated: 2026-08-13T19:39:21-06:00 -->
 
 ## Current Project State
 
@@ -288,8 +288,8 @@ Build completed successfully.
 - Open: 6 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 32 (= open + permanent)
-- Done: 682 — 580 genuine · 81 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 820 — 136 excluded as stale: 108 vanished, 23 missing-file, 5 now-axiom (provenance recount 2026-06-16)
+- Done: 677 — 575 genuine · 81 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 820 — 141 excluded as stale: 114 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 6
 - Blocked: 0
@@ -310,15 +310,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       838 sessions
+       839 sessions
 
 ### Next Priority
-1. **`prop-2026-08-08-003`, item (A) — the grade decision. LEVEL 3, for Mischa.**
-   Accept the abelian grade as the home for the transport API and let the
-   general-`G` markers stay open, or require the non-abelian (Lie-group-valued)
-   extension before any consumer work. This decides whether the Yang-Mills road
-   gets parallel transport from this arc or a later one. It is the only thing
-   blocking further progress on the item, and it is recorded in the proposal's
-   corrected resolution note. Everything below is downstream of it.
-
+1. **`prop-2026-08-08-005` — the integral core, 26 of the remaining 58.** The
+   replacement grade `integralBoundedContinuous_*` exists for every member and
+   s835 measured the physics layer already migrated at 6/6 call sites. This is
+   re-routing consumers, not building mathematics. MEDIUM, expect the cross-layer
+   call-site count to be the price (s835: count them before pricing).
+2. **A prose sweep sized to the s831 base rate.** Ten sites repaired here against
+   thirteen deletions; the base rate predicts more. `make name-exists-lint`
 - …(truncated — see latest journal)

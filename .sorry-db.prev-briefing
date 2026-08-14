@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-13T14:54:27.065489",
+  "generated": "2026-08-13T18:53:34.786679",
   "stats": {
     "total": 7,
     "total_sorry_tokens": 7,
@@ -20854,7 +20854,9 @@
       "blocked_by": [
         "bundle_horizontal_lift"
       ],
-      "blocks": [],
+      "blocks": [
+        "parallel_transport_along"
+      ],
       "attempts": 1,
       "last_attempt": "2026-08-07T20:25:09.049732",
       "last_attempt_notes": "[success] decomposition:point-anchored-from-variants-then-window-transfer: CLOSED pure kernel (worktree agent, integrated): exists_crossChart_pointCurve_from fixes the subdivision FIRST then picks c0 := coord_{idx 0} p0 (the chicken-and-egg was the construction's own subdivision-first factoring); exists_bundle_horizontalLift_from delegates; coord_chartPoint + HasDerivWithinAt.congr_of_mem transfer windowwise SolOde to fibreCoordPath. Statement-surface only, no new analysis \u2014 the s797 NOTE's exact route.",
@@ -20898,7 +20900,9 @@
       "blocked_by": [
         "bundle_horizontal_lift"
       ],
-      "blocks": [],
+      "blocks": [
+        "parallel_transport_along"
+      ],
       "attempts": 1,
       "last_attempt": "2026-08-07T20:25:09.147595",
       "last_attempt_notes": "[success] direct:window-induction-gronwall-eq_of_coord_eq: CLOSED pure kernel (by hand): window induction over coord_unique_on_window (Gr\u00f6nwall) + eq_of_coord_eq seam recovery + Nat.find subdivision coverage \u2014 the s797 NOTE's exact route.",
@@ -47895,6 +47899,38 @@
         {
           "title": "Nakahara, Geometry, Topology and Physics",
           "url": "https://doi.org/10.1201/9781315275826",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+      "body": "# Parallel transport along a named subdivision\n\n**`prop-2026-08-08-003`, Stage 0 and Stage 2, executed at the honest grade.**\n\n## Stage 0 \u2014 the design decision, and the measured reason for it\n\n`parallelTransport` must gain a subdivision. The proposal offered three shapes:\n(a) an explicit subdivision parameter, (b) `parallelTransportAlong` as a\nsubdivision-indexed family, (c) wait for the smooth grade. Both the proposal and\nthe s837 stage plan recommended **(b)**, on taste. This module adopts (b), and\nrecords a reason stronger than taste, measured in s838:\n\n**At this grade the endpoint is not known to be subdivision-independent, so a\nbare `parallelTransport \u03b3 p\u2080` would assert a well-definedness the grade cannot\nsupply.** `HorizontalLiftDerivUniquenessProperty` quantifies over the\nsubdivision `t` and the patch assignment `idx` and requires *both* lifts to use\nthe same ones; nothing at this grade relates `A i` to `A j` on an overlap (that\nis the gauge law, and it needs differentiable transitions \u2014 the standing\nsmooth-grade non-deliverable). So uniqueness is available exactly over a common\nsubdivision, and shape (b) is the only shape whose well-definedness theorem is\nprovable here. Shape (a) is the same content with an uglier signature; shape (c)\ndefers indefinitely.\n\nThe subdivision is therefore **in the type**, not hidden in a `Classical.choose`.\nThat is the whole point: the defect this road exists to repair\n(`BundleHorizontalLift.lean` \u00a7 S5d/S5e) was a `Classical.choose` standing where a\nreal object belonged.\n\n## What this module does NOT do \u2014 read before citing it\n\nIt does **not** retire `horizontalLift_ode_existence` or\n`horizontalLift_ode_uniqueness`, and it does not re-found `Connection.lean`'s\n`horizontalLift_exists`, `parallelTransport`, or `holonomy`. The s837 stage plan\nsaid Stage 1 would re-found `horizontalLift_exists` on\n`horizontalLift_deriv_existence`, with one hypothesis strengthened\n(`PrincipalBundle` to `LocallyTrivialPrincipalBundle`). Read off the two types\n(s838, both signatures printed and compared), the gap is **six** changes, and\nthe load-bearing one is not a strengthening:\n\n1. `PrincipalBundle G P M` to `LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9`\n   \u2014 the change the plan named, and a genuine strengthening.\n2. **`G` an arbitrary topological group, to `Multiplicative E` for `E` a normed\n   real vector space.** `Multiplicative E` is then a `CommGroup` \u2014 the instance\n   is found by `inferInstance` \u2014 so this **restricts the theorem to abelian\n   structure groups**. That is a narrowing of what the theorem is *about*, not a\n   strengthening of hypotheses about the same objects, and it is load-bearing:\n   the Yang-Mills road needs `SU(N)`, non-abelian for `N \u2265 2`.\n3. `ConnectionForm G P M PB` to a chosen per-patch field `A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)`.\n   No map from the former to the latter exists in the tree; building one is the\n   gauge-potential extraction, which needs the smooth grade.\n4. New analytic hypotheses with no counterpart in the old statement: a uniform\n   bound `\u2016A i t\u2016 \u2264 Mb i`, continuity of `fun t => -(A i t x)`, `Continuous \u03b3`,\n   and `[CompleteSpace E]`.\n5. Path domain `Set.Icc (0:\u211d) 1 \u2192 M` to `\u211d \u2192 M`.\n6. Conclusion shape: `\u2203 hp : HorizontalPath \u03c9 \u03b3, hp.lift 0 = p\u2080` to a\n   subdivision, a patch assignment, and windowwise derivative-horizontality.\n\nSo the two statements are not the same theorem at different hypothesis\nstrengths; they are theorems about different classes of bundle. The general-`G`\ntopological markers stay open and honest, and this module builds the transport\nsurface where it is actually provable.\n\n## What is proved here (genuine, no axioms)\n\n* `derivHorizontalLift_agree` \u2014 **well-definedness**: two derivative-horizontal\n  lifts of `\u03b3` through `p\u2080` over the *same* subdivision agree on `[0,1]`. From\n  the s799 uniqueness replacement.\n* `parallelTransportAlong_eq_of_lift` \u2014 the transport equals the endpoint of\n  *any* lift over that subdivision, so the `Classical.choose` in the definition\n  is inert: nothing downstream depends on which lift was chosen.\n* `parallelTransportAlong_fiber` \u2014 the transported point lies over `\u03b3 1`.\n* `parallelTransportAlong_const` \u2014 **the constant-transport theorem, genuinely\n  proved.** Its `Connection.lean` counterpart `parallelTransport_const_loop` is\n  sorry-free and **vacuous** (it reaches both members of the inconsistent pair,\n  s788). This one reaches neither, and it makes visible what the vacuous version\n  concealed: at the honest grade the hypothesis `A` annihilates the start\n  coordinate is *needed*, because in this formulation `A` is a free parameter\n  rather than the pullback of a connection along `\u03b3`. For a genuine pullback\n  along a constant path that hypothesis holds automatically \u2014 which is why the\n  classical statement is unconditional and this one is not.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 (existence) and\nProposition II.3.2 (uniqueness).",
+      "id": "parallel_transport_along",
+      "label": "Parallel transport along a subdivision",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "horizontal_velocity"
+      ],
+      "desc": "The subdivision-indexed parallel-transport API at the derivative grade \u2014 transport of a point along a base path over a NAMED subdivision, with endpoint well-definedness proved from the s799 uniqueness replacement rather than assumed, and a genuinely-proved constant-transport theorem replacing the vacuous Connection.lean one",
+      "relevance": "prop-2026-08-08-003 Stage 0 + Stage 2 executed at the grade the replacement surface actually supports. The s837 stage plan's Stage 1 (re-found horizontalLift_exists on horizontalLift_deriv_existence) is NOT executable as written \u2014 s838 measured six differences between the two grades, one of which restricts the structure group to an abelian Multiplicative E. This module builds the transport API where it is provable instead of asserting it where it is not.",
+      "diffRationale": "Medium \u2014 the analytic content was landed in s799 (existence + uniqueness replacements, both pure kernel); what is built here is the transport surface over them plus the well-definedness theorem. The constant-transport theorem is short but is the first NON-vacuous statement of its kind in the tree.",
+      "ref": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1 and Proposition II.3.2",
+      "url": "https://en.wikipedia.org/wiki/Parallel_transport",
+      "links": [
+        {
+          "title": "Wikipedia: Parallel transport",
+          "url": "https://en.wikipedia.org/wiki/Parallel_transport",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I",
+          "url": "https://doi.org/10.1002/9781118165584",
           "type": "textbook"
         }
       ],
