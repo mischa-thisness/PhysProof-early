@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T21:55:56.241348",
+  "generated": "2026-08-14T22:20:57.998732",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -19928,6 +19928,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"14\" y1=\"18\" x2=\"66\" y2=\"18\" stroke=\"var(--text2)\" stroke-width=\"1.1\"/>\n  <line x1=\"38\" y1=\"18\" x2=\"42\" y2=\"18\" stroke=\"var(--green)\" stroke-width=\"3\"/>\n  <circle cx=\"40\" cy=\"18\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"34\" x2=\"66\" y2=\"34\" stroke=\"var(--text2)\" stroke-width=\"1.1\"/>\n  <line x1=\"28\" y1=\"34\" x2=\"62\" y2=\"34\" stroke=\"var(--green)\" stroke-width=\"3\"/>\n  <circle cx=\"52\" cy=\"34\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"50\" x2=\"66\" y2=\"50\" stroke=\"var(--text2)\" stroke-width=\"1.1\"/>\n  <line x1=\"42\" y1=\"50\" x2=\"62\" y2=\"50\" stroke=\"var(--green)\" stroke-width=\"3\"/>\n  <circle cx=\"56\" cy=\"50\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"66\" x2=\"66\" y2=\"66\" stroke=\"var(--text2)\" stroke-width=\"1.1\"/>\n  <line x1=\"14\" y1=\"66\" x2=\"30\" y2=\"66\" stroke=\"var(--red)\" stroke-width=\"3\"/>\n  <circle cx=\"50\" cy=\"66\" r=\"2.6\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean": {
+      "narrative": "The first experimental anchor for the quantum-Darwinism stack. The 2019\nsix-photon photonic simulator (one system qubit, five environment photons)\nprepared the branching states quantum Darwinism is about and measured the\nmutual-information plateau; this module records the two preparation\nfidelities the paper states WITH uncertainties (0.859\u00b10.002 for the strong-\ndecoherence setting, 0.703\u00b10.004 for the weaker one) as rational\nMeasurements, checks each against the GHZ-class biseparability window\n[1/2, 1] with kernel-checked consistency proofs, and carries the Popper\nfalsifier: any biseparable model of the preparation is refuted by the\nmeasured interval. Two cross-reference theorems tie the experiments to the\nin-tree GHZ model of ObjectivityBound.lean, whose plateau ratio 1 and\nfull-environment ceiling ratio 2 are exact theorems \u2014 the profile the 2019\nand 2025 experiments' curves trace (the 2025 superconducting full-\nenvironment value \"about 1.83\" is cited in prose only, because its source\nstates no numeric uncertainty and inventing one would violate Core\nPrinciple 5).",
+      "plain": {
+        "text": "A lab in Hefei built the exact three-roomed rumor mill our GHZ model\ndescribes \u2014 one secret, five eavesdropping photons \u2014 and published signed,\nerror-barred receipts for how faithfully the mill was built. We filed those\nreceipts in the ledger, proved they clear the bar that certifies genuine\nmulti-party entanglement (fidelity above one-half), and pointed at the two\nmodel numbers the experiment's plots chase: every eavesdropper hears the\nwhole story (ratio 1), and all of them together hear it twice over\n(ratio 2).\n\nmutual-information plateau itself, which both papers report only\ngraphically; and the biseparability bar certifies the state's\nentanglement class, not the plateau shape directly.",
+        "confidence": 81,
+        "breaks": "\"receipts\" are state fidelities, one step removed from the",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": {
       "references": [
         {
@@ -20291,8 +20300,8 @@
   },
   "stats": {
     "files_with_references": 256,
-    "files_with_narratives": 325,
-    "files_with_plain": 368,
+    "files_with_narratives": 326,
+    "files_with_plain": 369,
     "total_entries": 1187,
     "by_type": {
       "PAPER": 986,

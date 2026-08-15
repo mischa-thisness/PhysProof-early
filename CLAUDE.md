@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-14T21:56:52-06:00 -->
+<!-- Last updated: 2026-08-14T22:21:53-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
@@ -310,16 +310,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       843 sessions
+       844 sessions
 
 ### Next Priority
-1. **Verify the live route post-deploy** (`curl /objectivity-geometry`,
-   part of this session's close).
-2. **Iteration-D candidate (open):** the sharp-constant question — is the
-   factor 2 tight for δ-sufficient fragments?
-3. **Standing queue:** the s840 `horizontalLift_exists` collapse remains
-   the ranked-#1 discharge (untouched by this arc, by design); the
-   glossary changelog advisory (79 sessions behind) is a separate
-   housekeeping item.
-4. **Witness-census question** (two data points: `QDarwinismSetup`,
-   `CausalSet`) — file a proposal if a third appears.
+1. **Follow-ups filed by this session:** (a) narrative-cache eviction on
+   sorry-count change (two-line close-out addition — hb 558); (b)
+   `generate-narratives.py` argument parsing; (c) journal-backfill chunk
+   retry is automatic — confirm 770/770 at a future sync.
+2. **Arc complete.** Iteration-D candidate (sharp constant) and the
+   witness-census question remain the queued research items; the s840
+   `horizontalLift_exists` collapse remains the standing ranked-#1.

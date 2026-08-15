@@ -45,6 +45,41 @@ the genuine multipartite branching structure.
    model whose plateau and ceiling are exact theorems.
 -/
 
+/- NARRATIVE
+The first experimental anchor for the quantum-Darwinism stack. The 2019
+six-photon photonic simulator (one system qubit, five environment photons)
+prepared the branching states quantum Darwinism is about and measured the
+mutual-information plateau; this module records the two preparation
+fidelities the paper states WITH uncertainties (0.859±0.002 for the strong-
+decoherence setting, 0.703±0.004 for the weaker one) as rational
+Measurements, checks each against the GHZ-class biseparability window
+[1/2, 1] with kernel-checked consistency proofs, and carries the Popper
+falsifier: any biseparable model of the preparation is refuted by the
+measured interval. Two cross-reference theorems tie the experiments to the
+in-tree GHZ model of ObjectivityBound.lean, whose plateau ratio 1 and
+full-environment ceiling ratio 2 are exact theorems — the profile the 2019
+and 2025 experiments' curves trace (the 2025 superconducting full-
+environment value "about 1.83" is cited in prose only, because its source
+states no numeric uncertainty and inventing one would violate Core
+Principle 5).
+-/
+
+/- PLAIN
+A lab in Hefei built the exact three-roomed rumor mill our GHZ model
+describes — one secret, five eavesdropping photons — and published signed,
+error-barred receipts for how faithfully the mill was built. We filed those
+receipts in the ledger, proved they clear the bar that certifies genuine
+multi-party entanglement (fidelity above one-half), and pointed at the two
+model numbers the experiment's plots chase: every eavesdropper hears the
+whole story (ratio 1), and all of them together hear it twice over
+(ratio 2).
+confidence: 81
+breaks: "receipts" are state fidelities, one step removed from the
+mutual-information plateau itself, which both papers report only
+graphically; and the biseparability bar certifies the state's
+entanglement class, not the plateau shape directly.
+-/
+
 /- @experiment
 - name: qd_photonic_branching_fidelity_A
   display_name: "QD branching-state fidelity (photonic, setting θ→A)"

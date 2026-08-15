@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T21:55:59.477446",
+  "generated": "2026-08-14T22:21:01.182396",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33908,6 +33908,32 @@
       "session": 843,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the gate itself.** It held the deploy for a real overclaim \u2014",
+      "session": 844,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Mechanism worth naming (heartbeat 558):** honest deletions manufacture",
+      "session": 844,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (small):** `generate-narratives.py --help` doesn't parse",
+      "session": 844,
+      "heading": "What worked",
+      "sorry_refs": [
+        "generate-narratives.py --help"
+      ]
+    },
+    {
+      "description": "Cache-key design surfaced as an honesty surface: a cache keyed on",
+      "session": 844,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37773,6 +37799,11 @@
       "type": "pattern",
       "context": "rclike_show_bridge",
       "description": "Reusable: when a goal mixes Complex.re/.ofReal display with RCLike lemmas, a  into FULLY RCLike vocabulary (RCLike.re + RCLike.ofReal (K := C)) crosses the defeq bridge that rw cannot; then RCLike.re_ofReal_mul etc. fire. In-tree precedent: pureStateDensity.pos. Candidate for COERCION-DISPLAY-PATTER"
+    },
+    {
+      "type": "discovery",
+      "context": "narrative_gate",
+      "description": "Deploy held by the narrative-overclaim gate \u2014 root cause NOT this arc: a cached narrative for Connection.lean claiming 1 sorry where s840's honest axiom deletion left 3. Mechanism worth naming: honest deletions manufacture overclaims downstream in cached prose. Fixed by eviction per the house memory"
     }
   ],
   "effectiveness": [
@@ -43076,10 +43107,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4662,
+    "journal_insights": 4666,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 6,
+    "activity_events": 7,
     "effectiveness_scored": 346
   },
   "by_module": {
