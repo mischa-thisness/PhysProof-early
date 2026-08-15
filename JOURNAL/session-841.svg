@@ -1,0 +1,84 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 841: the objectivity bound — quantum Darwinism redundancy capped by Bekenstein geometry">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 470, 16, "Session 841 - The Objectivity Bound")
+  (40, 46, 420, 11, "quantum Darwinism x Bekenstein: R_d(1-d)S <= 2(2piRE)")
+  (726, 22, 150, 10, "PROVED - KERNEL-PURE")
+  (60, 76, 210, 10, "I(S:F) vs fragment fraction")
+  (48, 99, 24, 8, "2S")
+  (48, 152, 18, 8, "S")
+  (150, 143, 170, 9, "classical plateau I = S")
+  (352, 88, 92, 9, "quantum x2")
+  (330, 108, 80, 8, "exp: 1.83S")
+  (90, 197, 110, 8, "fragment |F|/N ->")
+  (500, 76, 210, 10, "bounded region (R, E)")
+  (652, 128, 12, 9, "S")
+  (505, 196, 250, 10, "R_d <= 4 pi R E / ((1-d) S)")
+  (766, 132, 90, 8, "observers R_d")
+  (40, 216, 520, 11, "a bounded region admits finitely many witnesses - richer facts, fewer")
+  (40, 256, 620, 10, "13 theorems - 0 new axioms - first QDarwinismSetup witness (GHZ)")
+  (40, 270, 560, 9, "assert_pure_kernel x5: propext, Classical.choice, Quot.sound only")
+  (40, 293, 480, 9, "session 841 - ObjectivityBound.lean + QuantumDarwinismTest.lean")
+-->
+  <rect width="900" height="300" fill="#0d1117"/>
+  <!-- title band -->
+  <text x="40" y="30" fill="#e6edf3" font-size="16" font-style="italic" font-family="Georgia, serif">Session 841 · The Objectivity Bound</text>
+  <text x="40" y="46" fill="#8b949e" font-size="11" font-family="monospace">quantum Darwinism × Bekenstein: R_δ·(1−δ)·S ≤ 2·(2πRE)</text>
+  <!-- honesty badge: headline is genuine + kernel-pure -->
+  <rect x="720" y="10" width="162" height="18" rx="9" fill="#0f2818" stroke="#50fa7b" stroke-width="1"/>
+  <text x="726" y="22" fill="#50fa7b" font-size="10" font-family="monospace">PROVED · KERNEL-PURE</text>
+
+  <!-- ART BODY: left panel — the mutual-information plateau -->
+  <text x="60" y="76" fill="#4a9eff" font-size="10" font-family="monospace">I(S:F) vs fragment fraction</text>
+  <!-- axes -->
+  <line x1="70" y1="85" x2="70" y2="205" stroke="#30363d" stroke-width="1"/>
+  <line x1="70" y1="205" x2="440" y2="205" stroke="#30363d" stroke-width="1"/>
+  <!-- dashed levels: S and 2S -->
+  <line x1="70" y1="150" x2="440" y2="150" stroke="#238636" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.7"/>
+  <line x1="70" y1="97" x2="440" y2="97" stroke="#8957e5" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.7"/>
+  <text x="48" y="99" fill="#8957e5" font-size="8" font-family="monospace">2S</text>
+  <text x="48" y="152" fill="#238636" font-size="8" font-family="monospace">S</text>
+  <!-- the plateau curve: steep rise, long plateau at S, antisymmetric climb to 2S -->
+  <path d="M 70 203 C 85 203 92 155 108 151 L 330 151 C 380 151 400 100 438 98" fill="none" stroke="#4a9eff" stroke-width="2.2"/>
+  <text x="150" y="143" fill="#7ee2a8" font-size="9" font-family="monospace">classical plateau I = S</text>
+  <text x="352" y="88" fill="#8957e5" font-size="9" font-family="monospace">quantum ×2</text>
+  <!-- measured 1.83 point from the 2025 superconducting experiment -->
+  <circle cx="425" cy="106" r="3" fill="#ffb86c"/>
+  <text x="330" y="108" fill="#ffb86c" font-size="8" font-family="monospace">exp: 1.83·S</text>
+  <text x="90" y="197" fill="#8b949e" font-size="8" font-family="monospace">fragment |F|/N →</text>
+
+  <!-- ART BODY: right panel — the bounded region and its witnesses -->
+  <text x="500" y="76" fill="#4a9eff" font-size="10" font-family="monospace">bounded region (R, E)</text>
+  <circle cx="640" cy="140" r="56" fill="none" stroke="#ffb86c" stroke-width="1.4"/>
+  <!-- system qubit -->
+  <circle cx="640" cy="140" r="5" fill="#50fa7b"/>
+  <text x="652" y="128" fill="#e6edf3" font-size="9" font-family="monospace" font-weight="bold">S</text>
+  <!-- environment fragments inside the region -->
+  <circle cx="612" cy="112" r="3.5" fill="#4a9eff"/>
+  <circle cx="668" cy="112" r="3.5" fill="#4a9eff"/>
+  <circle cx="600" cy="152" r="3.5" fill="#4a9eff"/>
+  <circle cx="680" cy="152" r="3.5" fill="#4a9eff"/>
+  <circle cx="626" cy="176" r="3.5" fill="#4a9eff"/>
+  <circle cx="656" cy="176" r="3.5" fill="#4a9eff"/>
+  <line x1="640" y1="140" x2="612" y2="112" stroke="#4a9eff" stroke-width="0.7" opacity="0.6"/>
+  <line x1="640" y1="140" x2="668" y2="112" stroke="#4a9eff" stroke-width="0.7" opacity="0.6"/>
+  <line x1="640" y1="140" x2="600" y2="152" stroke="#4a9eff" stroke-width="0.7" opacity="0.6"/>
+  <line x1="640" y1="140" x2="680" y2="152" stroke="#4a9eff" stroke-width="0.7" opacity="0.6"/>
+  <line x1="640" y1="140" x2="626" y2="176" stroke="#4a9eff" stroke-width="0.7" opacity="0.6"/>
+  <line x1="640" y1="140" x2="656" y2="176" stroke="#4a9eff" stroke-width="0.7" opacity="0.6"/>
+  <!-- observers: arcs reading disjoint fragments from outside -->
+  <path d="M 700 96 A 72 72 0 0 1 716 140" fill="none" stroke="#50fa7b" stroke-width="2" opacity="0.85"/>
+  <path d="M 714 152 A 72 72 0 0 1 694 196" fill="none" stroke="#50fa7b" stroke-width="2" opacity="0.85"/>
+  <path d="M 580 200 A 72 72 0 0 1 566 152" fill="none" stroke="#50fa7b" stroke-width="2" opacity="0.85"/>
+  <text x="766" y="132" fill="#50fa7b" font-size="8" font-family="monospace">observers R_δ</text>
+  <!-- the closed-form bound -->
+  <text x="505" y="196" fill="#e6edf3" font-size="10" font-family="monospace">R_δ ≤ 4πRE / ((1−δ)·S)</text>
+
+  <!-- principle caption (the why, plain words) -->
+  <text x="40" y="216" fill="#7ee2a8" font-size="11" font-family="Georgia, serif" font-style="italic">a bounded region admits finitely many witnesses — richer facts, fewer</text>
+
+  <!-- metrics footer: one physics-result line -->
+  <text x="40" y="256" fill="#8b949e" font-size="10" font-family="monospace">13 theorems · 0 new axioms · first QDarwinismSetup witness (GHZ)</text>
+  <text x="40" y="270" fill="#6e7681" font-size="9" font-family="monospace">assert_pure_kernel ×5: propext, Classical.choice, Quot.sound only</text>
+  <!-- attribution -->
+  <text x="40" y="293" fill="#6e7681" font-size="9" font-style="italic" font-family="Georgia, serif" data-lean-file="PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean" style="cursor:pointer" text-decoration="underline">session 841 · ObjectivityBound.lean + QuantumDarwinismTest.lean ↗</text>
+</svg>

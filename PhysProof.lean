@@ -81,6 +81,7 @@ import PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest
 import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
 import PhysProof.Validation.QuantumInfo.AharonovBohmTest
 import PhysProof.Validation.QuantumInfo.MerminGHZTest
+import PhysProof.Validation.QuantumInfo.QuantumDarwinismTest
 import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.UltimateLaptopTest
 import PhysProof.Validation.SolarComputeTest
@@ -283,6 +284,7 @@ import PhysProof.Foundations.QuantumDarwinism.Redundancy
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
 import PhysProof.Foundations.QuantumDarwinism.Envariance
 import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
+import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
 
 -- Foundations: Awareness (Phase 10 — The Participatory Proof, Papers/awareness/)
 import PhysProof.Foundations.Awareness.Core

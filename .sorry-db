@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T16:29:35.662350",
+  "generated": "2026-08-14T21:36:09.953092",
   "stats": {
     "total": 9,
     "total_sorry_tokens": 9,
@@ -46863,6 +46863,65 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "body": "# The Objectivity Bound: Redundancy \u2264 Bekenstein Capacity\n\nQuantum Darwinism's redundancy R_\u03b4 counts how many observers can\nINDEPENDENTLY learn a system's pointer state, each from a disjoint\nfragment of the environment. The Bekenstein bound caps the entropy any\nbounded region can hold. This module composes the two:\n\n  R_\u03b4 \u00b7 (1-\u03b4) \u00b7 S(\u03c1_S)  \u2264  2 \u00b7 N \u00b7 L          (capacity form)\n  R_\u03b4 \u00b7 (1-\u03b4) \u00b7 S(\u03c1_S)  \u2264  2 \u00b7 2\u03c0RE           (geometric form)\n  R_\u03b4  \u2264  4\u03c0RE / ((1-\u03b4) \u00b7 S(\u03c1_S))             (closed form)\n\nObjectivity \u2014 many independent witnesses agreeing on a fact \u2014 is a\nspacetime-extensive resource: a bounded region admits only finitely\nmany independent observers of any given bit, and the richer the fact\n(larger S(\u03c1_S)), the FEWER observers can share it.\n\n## What this is NOT (non-claims, per docs/QUANTUM-GRAVITY-ROADMAP.md \u00a75)\n\n1. This does NOT solve quantum gravity; no quantum theory of gravity is\n   claimed or implied. The roadmap's \u00a70 answer (\"No\") stands.\n2. Special relativity + gravity is general relativity (1915); the open\n   problem is quantum mechanics + gravity, and this module addresses its\n   quantum\u2192classical edge only.\n3. The composition premises (`hAL`, `hcap`, `hBek`) are explicit,\n   physically-named hypotheses in the session-204\u2013207 convention of the\n   Redundancy module \u2014 deferred infrastructure made visible, not smuggled.\n4. The Bekenstein input's witness depth is inherited, not strengthened:\n   `bekensteinBound` is the repo's natural-units statement of the bound,\n   not a derivation of it.",
+      "id": "qd_objectivity_bound",
+      "label": "QD Objectivity Bound",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "qd_redundancy",
+        "bekenstein_bound"
+      ],
+      "desc": "Objectivity costs geometry \u2014 the Bekenstein bound caps quantum-Darwinist redundancy. The number of observers who can independently learn a system's pointer state from disjoint environment fragments is bounded by the information capacity of the region holding the environment, closed form R_\u03b4 \u2264 4\u03c0RE/((1-\u03b4)\u00b7S). Only finitely many observers can objectively know a bit inside a bounded region of spacetime.",
+      "relevance": "First bridge between the quantum-Darwinism stack (Foundations, Phase 6D) and the gravity-side information bounds (Physics/Quantum/BekensteinBound). Proves redundancy_le_of_capacity (R_\u03b4\u00b7(1-\u03b4)\u00b7S \u2264 2NL) and objectivity_geometrically_bounded (\u2264 2\u00b7bekensteinBound R E), both kernel-pure. Ships broadcastQubitSetup, the FIRST in-tree QDarwinismSetup instance \u2014 a GHZ-profile witness closing the joint-satisfiability gap the Redundancy module carried since s204.",
+      "diffRationale": "Medium. The csInf lower-bound extraction mirrors the inline technique in Redundancy.lean; the probe instance needs a concrete DensityOperator (maximally mixed qubit) with entropy positivity proved via non-purity rather than eigenvalue computation.",
+      "ref": "Zurek (2009), Bekenstein (1981), Blume-Kohout & Zurek (2006), Araki & Lieb (1970)",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-14",
+      "links": [
+        {
+          "title": "Quantum Darwinism (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+          "type": "wiki"
+        },
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        },
+        {
+          "title": "Bekenstein, Universal upper bound (1981)",
+          "url": "https://doi.org/10.1103/PhysRevD.23.287",
+          "type": "paper"
+        },
+        {
+          "title": "Blume-Kohout & Zurek, QD entanglement (2006)",
+          "url": "https://arxiv.org/abs/quant-ph/0505031",
+          "type": "paper"
+        },
+        {
+          "title": "Araki & Lieb, Entropy inequalities (1970)",
+          "url": "https://doi.org/10.1007/BF01646092",
+          "type": "paper"
+        },
+        {
+          "title": "Observation of QD with superconducting circuits (2025)",
+          "url": "https://doi.org/10.1126/sciadv.adx6857",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
       "body": "# QuantumInfo Bridge: Connecting Two Formalizations\n\nThis file bridges PhysProof's basis-free quantum information types with\n[Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)'s\nmatrix-based library.\n\n## Why two representations?\n\n**PhysProof** defines `DensityOperator H` as a positive trace-1 linear map\non a finite-dimensional inner product space `H`. This is basis-free and\ngeneralizes naturally to infinite dimensions (needed for Yang-Mills).\n\n**Lean-QuantumInfo** defines `MState d` as a positive trace-1 Hermitian\nmatrix indexed by a `Fintype d`. This is concrete and computationally\ngrounded, enabling proved theorems about eigenvalues and CFC.\n\nBoth are correct formalizations of the same physics. They are isomorphic\nfor finite-dimensional spaces via basis selection. This file documents\nthe correspondence and re-exports key results from Lean-QuantumInfo.\n\n## What Lean-QuantumInfo provides (that PhysProof lacked)\n\n1. **CPTP maps** \u2014 Full quantum channel hierarchy (HP/P/CP/TP/CPTP/PU/CPU)\n   with Choi matrix, Kraus representation, composition, tensor products\n2. **Strong subadditivity** \u2014 `qcmi_nonneg` (PROVED, zero sorrys!)\n3. **Von Neumann entropy** \u2014 continuity, SWAP invariance, trace formulation\n4. **Quantum relative entropy** \u2014 `qRelativeEnt` with joint convexity\n5. **Sandwiched Renyi entropy** \u2014 parameterized family, additivity\n6. **Loewner order** \u2014 explicit partial order with CFC\n7. **Matrix logarithm** \u2014 operator monotone, operator concave (proved)\n\n## Bridge strategy\n\nWe do NOT replace PhysProof's `DensityOperator` with `MState`. Instead:\n- PhysProof's basis-free types remain the primary definitions\n- Lean-QuantumInfo results are re-exported here for reference\n- Bridge theorems (sorry'd) connect the two when needed\n- New quantum channel work imports `CPTPMap` directly",
       "id": "qd_quantum_info_bridge",
@@ -56249,6 +56308,58 @@
         {
           "title": "Bennett Bernstein Brassard Vazirani 1997: Strengths and Weaknesses of Quantum Computing",
           "url": "https://arxiv.org/abs/quant-ph/9701001",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "body": "# Quantum Darwinism: the photonic branching-state test\n\nThe 2019 six-photon experiment (one system qubit, five environment\nqubits) prepared the branching states quantum Darwinism is about and\nmeasured the mutual-information plateau. The two preparation\nfidelities are the quantities the paper states WITH uncertainties;\nboth clear the GHZ-class biseparability ceiling F = 1/2, witnessing\nthe genuine multipartite branching structure.\n\n## Honesty notes\n1. The plateau curves themselves are graphical in both sources; the\n   2025 paper's full-environment value (\"about 1.83\" in units of the\n   system entropy, vs the theoretical ceiling 2) carries NO stated\n   numeric uncertainty, so it is cited in prose and deliberately NOT\n   encoded as a Measurement \u2014 fabricating an error bar to fill a field\n   would violate Core Principle 5.\n2. The inference \"F > 1/2 \u27f9 genuine multipartite entanglement\" is the\n   standard GHZ-class fidelity witness (G\u00fchne & T\u00f3th 2009, \u00a76.3); its\n   validity is a cited theorem of quantum information, not something\n   this file proves.\n3. Measuring a preparation fidelity is not measuring redundancy; the\n   cross-reference theorems connect the experiments to the in-tree GHZ\n   model whose plateau and ceiling are exact theorems.",
+      "id": "qd_darwinism_test",
+      "label": "Quantum Darwinism Photonic Test",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability",
+        "qd_objectivity_bound"
+      ],
+      "desc": "First experimental anchor for the quantum-Darwinism stack \u2014 the six-photon branching-state fidelities of the 2019 photonic quantum simulator (Chen et al., Science Bulletin 64, 580), tested against the GHZ-class biseparability threshold F > 1/2 that witnesses the genuine multipartite branching structure quantum Darwinism requires.",
+      "relevance": "Quantum Darwinism's mutual-information plateau I(S:F) \u2248 S(\u03c1_S) was observed photonically (2019) and in superconducting circuits (2025), but no Measurement anchored it in Validation/. This file records the two branching-state preparation fidelities the photonic paper states WITH uncertainties (0.859\u00b10.002 and 0.703\u00b10.004), checks them against the biseparable ceiling 1/2, and cross-references the in-tree GHZ model (broadcastQubitSetup) whose exact plateau I(S:{i}) = S and ceiling I(S:univ) = 2S are the theorems the experiments' curves trace.",
+      "ref": "Chen et al. (2019), Touil et al. (2025), G\u00fchne & T\u00f3th (2009), Zurek (2009)",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-14",
+      "links": [
+        {
+          "title": "Chen et al., Emergence of classical objectivity of quantum Darwinism in a photonic quantum simulator",
+          "url": "https://doi.org/10.1016/j.scib.2019.03.032",
+          "type": "paper"
+        },
+        {
+          "title": "Touil et al., Observation of quantum Darwinism with superconducting circuits",
+          "url": "https://doi.org/10.1126/sciadv.adx6857",
+          "type": "paper"
+        },
+        {
+          "title": "G\u00fchne & T\u00f3th, Entanglement detection",
+          "url": "https://doi.org/10.1016/j.physrep.2009.02.004",
+          "type": "paper"
+        },
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
           "type": "paper"
         }
       ],

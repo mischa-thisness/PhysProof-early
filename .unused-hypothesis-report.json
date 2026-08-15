@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T22:30:16.755262+00:00",
+  "generated": "2026-08-15T03:36:52.419240+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -444,6 +444,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hxn : (0 : \u211d) \u2264 \u2016x\u2016 := norm_nonneg x   have hyn : (0 : \u211d) \u2264 \u2016y\u2016 := norm_nonneg y   calc \u2016x * y - y * x\u2016 \u2264 \u2016x * y\u2016 + \u2016y * x\u2016 := norm_sub_le _ _     _ \u2264"
+    },
+    {
+      "name": "redundancy_le_of_capacity",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 274,
+      "unused": [
+        "h\u03b41",
+        "hL"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN   have hD : 0 < (1 - \u03b4) * setup.system_entropy := mul_pos (by linarith) hsys   have hNL : (0 : \u211d) < "
     },
     {
       "name": "redundancy_scales_linearly",
@@ -1159,6 +1172,18 @@
       "proof_preview": "by      rcases lt_or_eq_of_le hr_ge with hr_strict | hr_eq   \u00b7      set \u03b5 := (r - \u0394) / 2 with h\u03b5_def     have h\u03b5_pos : 0 < \u03b5 := by       simp only [h\u03b5_def]; lin"
     },
     {
+      "name": "minSufficientFraction_ge_inv_card",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 149,
+      "unused": [
+        "h\u03b41"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN   have hempty_not : \u00ac(fragmentMutualInfo setup \u2205 \u2265       (1 - \u03b4) * setup.system_entropy) := by     r"
+    },
+    {
       "name": "mm_hi_ratio_falsifier",
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
       "line": 507,
@@ -1628,10 +1653,10 @@
     }
   ],
   "stats": {
-    "total_findings": 132,
+    "total_findings": 134,
     "findings_with_3plus": 8,
     "high_confidence": 13,
-    "low_confidence": 119,
+    "low_confidence": 121,
     "high_confidence_3plus": 3
   }
 }

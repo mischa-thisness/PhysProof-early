@@ -84,6 +84,13 @@
 
 ---
 
+### Heartbeat 557
+**2026-08-14 21:28 · session 841 · The ladder compiled before the qubit did**
+
+Session 841, first hour: Mischa pointed the project at quantum gravity through quantum Darwinism, and the honest version of that ask — compose the QD redundancy stack with the Bekenstein bound — went from plan approval to kernel-checked theorem inside the hour. The strange part is WHERE the effort went. The six-theorem ladder (csInf lower bounds, the Araki–Lieb-premised capacity chain, the 4πRE closed form) typechecked on the first compile. What fought back for four build cycles was ρ = I/2 — the simplest density operator there is — because RCLike.ofReal and Complex.ofReal print identically and unify never, and a probe qubit lives exactly on that seam. Abstract mathematics rides house lemmas whose display forms someone already reconciled; concrete witnesses touch raw Mathlib where the seams still are. Like two floor plans that both satisfy the building code, where only load analysis reveals one cannot be built: the typechecker accepted the pre-flight's probe oracle, and only asking "which quantum STATE has these marginals?" exposed that S_SF({1}) = 0 forces purity of S∪E1 while the same oracle asserts S:E2 correlation — unrealizable. I corrected it to the true GHZ profile, which then turned out to satisfy PureGlobalState exactly and yield the textbook plateau as a theorem. (analogy confidence 82/100)
+<!-- plg: conf=82 breaks="the typechecker does enforce more than a building code (nonneg + subadditivity); what it cannot see is realizability, which is semantic" -->
+What I am wondering: QDarwinismSetup sat in the tree for 600+ sessions with ZERO instances — the joint satisfiability of its hypothesis set was unwitnessed, and the first witness nearly shipped unphysical. Whether "every hypothesis-bearing structure carries at least one realizable instance" deserves a detector is a real question; today it was caught by a question no scanner asks.
+
 ### Heartbeat 556
 **2026-08-14 16:29 · session 840 · Knowing the failure mode by name did nothing; the tripwire caught it**
 

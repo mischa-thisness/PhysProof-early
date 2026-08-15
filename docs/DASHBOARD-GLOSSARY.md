@@ -283,7 +283,7 @@ The comprehensive session-start command (`make supersession`): full build + hone
 
 **In plain terms.** Imagine a courtroom where an experimental measurement is the witness and the theory is the charge: instead of just letting the witness testify, you bundle the **measured value with its error bars, the theoretical bound it must fit inside, and a sealed proof that the error interval really lies within that bound** — checked not by a human but by Lean's kernel. A `TestablePrediction` also carries a Popper-style falsifier (the experiment that would convict the theory) and a citation pointing back to the real data. So a passing benchmark is not just a green checkmark from a test runner; it is a kernel-verified fact, standing alongside any other theorem in the library. Across 56 files, 198 such predictions anchor the formal work to PDG and CODATA measurements.
 
-The `Validation/` scaffold that makes a benchmark a theorem: measurement + theoretical bound + machine-checked consistency proof + Popper falsifier + cross-reference. <!-- AUTO-STATE:experiments -->231<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->66<!-- /AUTO-STATE:validation-files --> files (<!-- AUTO-STATE:experiments-passfail -->227 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG/CODATA. See `docs/VALIDATION-AS-PROOF.md`.
+The `Validation/` scaffold that makes a benchmark a theorem: measurement + theoretical bound + machine-checked consistency proof + Popper falsifier + cross-reference. <!-- AUTO-STATE:experiments -->233<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->67<!-- /AUTO-STATE:validation-files --> files (<!-- AUTO-STATE:experiments-passfail -->229 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG/CODATA. See `docs/VALIDATION-AS-PROOF.md`.
 
 ### Tetrahedron {#tetrahedron}
 
@@ -445,6 +445,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-840
+841
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

@@ -278,14 +278,22 @@ With Lean-QuantumInfo integrated, these PhysProof modules gain new tools:
 
 ### Information Bridge
 - **Landauer**: energy cost per CPTP channel (irreversibility = non-unitarity)
-- **Bekenstein**: S ≤ 2πRE bounds now connect to proved `Sᵥₙ_le_log_d`
+- **Bekenstein**: S ≤ 2πRE now connects as an actual THEOREM — the s841
+  objectivity bound (`ObjectivityBound.lean`:
+  `objectivity_geometrically_bounded`, kernel-pure) caps quantum-Darwinist
+  redundancy by `bekensteinBound`, discharging what this bullet wished for
+  in prose since the file was written.
 
-### Strong Subadditivity Status
+### Strong Subadditivity Status *(prose refreshed s841 — was stale since s204)*
 - **Matrix version**: PROVED (via Lean-QuantumInfo's `qcmi_nonneg`)
-- **Abstract version**: Still sorry'd in `DensityOperator.lean`
-  (requires `densityOperator_equiv_MState` bridge to transfer the proof)
-- **Transfer strategy**: Prove the bridge, then derive abstract SSA from
-  matrix SSA by choosing any orthonormal basis and applying the equivalence.
+- **Abstract version**: AXIOM-DISCHARGED in `DensityOperator.lean`
+  (`strongSubadditivity := strongSubadditivity_axiom`, s204) — no sorry;
+  the missing plumbing (functorial transfer through
+  `densityOperator_equiv_MState`) is documented at the axiom site.
+- **Transfer strategy**: unchanged — prove the transfer, retire the axiom.
+  Note the s841 objectivity-bound chain deliberately routes AROUND this
+  axiom (Araki–Lieb direction as explicit hypothesis) so the headline
+  stays kernel-pure regardless.
 -/
 
 end PhysProof.QuantumInfoBridge

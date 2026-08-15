@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T16:29:36.532154",
+  "generated": "2026-08-14T21:36:10.827131",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33761,6 +33761,85 @@
       "session": 840,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: adversarial pre-flight with per-risk fallbacks.** The Plan-agent",
+      "session": 841,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: realizability review of the probe oracle.** The pre-flight's",
+      "session": 841,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (2 cycles): `norm_cast` on mixed coercion flavors.**",
+      "session": 841,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_cast"
+      ]
+    },
+    {
+      "description": "**Didn't (1 cycle): unqualified name + defeq `rw`.** `fragmentMutualInfo`",
+      "session": 841,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw",
+        "fragmentMutualInfo"
+      ]
+    },
+    {
+      "description": "**RCLike show-bridge** (candidate for `docs/COERCION-DISPLAY-PATTERNS.md`",
+      "session": 841,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "docs/COERCION-DISPLAY-PATTERNS.md"
+      ]
+    },
+    {
+      "description": "**Non-purity beats eigenvalues**: `0 < vonNeumannEntropy \u03c1` via",
+      "session": 841,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "0 < vonNeumannEntropy \u03c1"
+      ]
+    },
+    {
+      "description": "**Projection-typed ascription for `rw`**: `have h : setup.field \u2260 0 :=",
+      "session": 841,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rw"
+      ]
+    },
+    {
+      "description": "Lean forced the honesty structure of the theorem: `QDarwinismSetup`'s",
+      "session": 841,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "QDarwinismSetup"
+      ]
+    },
+    {
+      "description": "The `redundancy = 1/sInf` junk-value hazard (`sInf \u2205 = 0`, `1/0 = 0`) is",
+      "session": 841,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "redundancy = 1/sInf",
+        "sInf \u2205 = 0",
+        "1/0 = 0"
+      ]
+    },
+    {
+      "description": "A structure can be honest and still unwitnessed: `QDarwinismSetup` carried",
+      "session": 841,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "QDarwinismSetup"
+      ]
     }
   ],
   "successful_strategies": [
@@ -37599,36 +37678,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_838",
-      "description": "session 838: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "prop-2026-08-08-003",
-      "description": "Executing the approved horizontalLift ODE-pair retirement. Stage 0 first: re-measure the consumer set (10 carriers on existence, 5 on uniqueness, 2 on both) rather than inherit the s837 pre-flight, then make the parallelTransport design decision out loud before any edit."
-    },
-    {
-      "type": "discovery",
-      "context": "prop-2026-08-08-003",
-      "description": "STAGE-1 IS NOT EXECUTABLE AS PLANNED, measured by printing both signatures. The plan said horizontalLift_exists could be re-founded on horizontalLift_deriv_existence with one hypothesis strengthened (PrincipalBundle to LocallyTrivialPrincipalBundle). The gap is SIX changes, and the load-bearing one "
-    },
-    {
-      "type": "pattern",
-      "context": "stage_plan_grade_check",
-      "description": "A STAGE PLAN THAT NAMES A REPLACEMENT MUST NAME ITS GRADE. The s837 pre-flight measured four premises with collectAxioms and all four held \u2014 the theorems exist and are pure kernel \u2014 so the plan read as executable. What collectAxioms cannot see is whether the replacement is a theorem about the SAME O"
-    },
-    {
-      "type": "pattern",
-      "context": "promote_the_exposed_quantifier",
-      "description": "The s799 existence property hides its subdivision inside an exists; the uniqueness property quantifies over it universally and demands both lifts share it. Any transport API over that pair must therefore NAME the subdivision. Factoring it into a predicate up front made the well-definedness theorem a"
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_carrier_remeasure",
-      "description": "Re-measured rather than inherited, per the stage plan's own instruction. horizontalLift_ode_existence: 10 reportable carriers (holonomy, holonomyGroup, holonomyGroup_one_mem, holonomy_spec, horizontalLift_exists, parallelTransport, parallelTransport_const_loop, parallelTransport_fiber, parallelTrans"
-    },
-    {
-      "type": "strategy",
       "context": "session_839",
       "description": "session 839: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -37636,6 +37685,26 @@
       "type": "strategy",
       "context": "prop-2026-08-13-001",
       "description": "Session 839: executing the two approved carrier deletions. Re-measured member-level first per the 3-for-3 staleness base rate \u2014 and the set does not close at the 10 the rationale enumerates. proj_inner_diag_of_measurable_agreement is consumed by scalarMeasure_eq_of_bounded_integrals_agree, which the"
+    },
+    {
+      "type": "strategy",
+      "context": "session_841",
+      "description": "session 841: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "qd_objectivity_bound",
+      "description": "Session 841 objective (Mischa-directed, supersedes ranked #1): compose the QD stack with the Bekenstein bound into a NEW theorem family \u2014 redundancy R_d is capped by geometric information capacity: R_d*(1-d)*H_S <= 2*bekensteinBound R E, closed form R_d <= 4*pi*R*E/((1-d)*H_S). All anchors genuine+s"
+    },
+    {
+      "type": "discovery",
+      "context": "broadcastQubitSetup",
+      "description": "Pre-flight probe design had unphysical oracles: S_SF := (if F=empty then S else 0) admits NO quantum state (S_SF({1})=0 forces S+E1 pure, killing the S:E2 correlation the same oracle asserts). Corrected to the TRUE GHZ profile: S_SF := (if F=univ then 0 else ln2) \u2014 now Schmidt-consistent (satisfies "
+    },
+    {
+      "type": "pattern",
+      "context": "rclike_show_bridge",
+      "description": "Reusable: when a goal mixes Complex.re/.ofReal display with RCLike lemmas, a  into FULLY RCLike vocabulary (RCLike.re + RCLike.ofReal (K := C)) crosses the defeq bridge that rw cannot; then RCLike.re_ofReal_mul etc. fire. In-tree precedent: pureStateDensity.pos. Candidate for COERCION-DISPLAY-PATTER"
     }
   ],
   "effectiveness": [
@@ -42939,10 +43008,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4642,
+    "journal_insights": 4652,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 8,
+    "activity_events": 6,
     "effectiveness_scored": 346
   },
   "by_module": {

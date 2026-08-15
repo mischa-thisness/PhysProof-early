@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-14T16:30:30-06:00 -->
+<!-- Last updated: 2026-08-14T21:37:05-06:00 -->
 
 ## Current Project State
 
@@ -310,15 +310,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       840 sessions
+       841 sessions
 
 ### Next Priority
-1. **Collapse `horizontalLift_exists` into `horizontalLift_exists_unconditional`.**
-   Same statement, both now `sorry`; the companion convention's purpose is served
-   by one marker. Re-point `parallelTransport`. TRIVIAL, ~20 lines, retires one of
-   the two sorrys created today.
-2. **Test the matrix-Lie-group re-pricing.** I claimed to Mischa that the
-   non-abelian lift may be far cheaper than "manifold-valued Picard–Lindelöf"
-   implies: solve `ġ = −A(t)g` in the ambient matrix algebra (Banach — Mathlib's
-   Grönwall applies), then show the solution stays in the group by a conserved
+1. **Iteration B (this loop, next):** `CausalRecords.lean` —
+   `antichain_records_le_causalFuture_card` (spacelike record-holders of an
+   event are bounded by its causal future's cardinality; the discrete twin
+   of today's bound) + `spacelike_records_common_cause`; then
+   `EmergenceChain.lean` — the `ClassicalityToGravityChain` composition
+   structure to `jacobson_einstein_from_thermodynamics`, honest
+   projection-grade, non-claims block mandatory.
+2. **Iteration C:** draft `Papers/objectivity-geometry/` from the landed
+   anchors (papers-index skill first; local + dashboard only; arXiv
 - …(truncated — see latest journal)

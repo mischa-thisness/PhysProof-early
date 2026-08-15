@@ -1,21 +1,7 @@
 {
-  "generated": "2026-08-14T16:29:33.382429",
-  "previous_snapshot": "2026-08-14T09:14:23.329562",
-  "total_findings": 1,
-  "by_severity": {
-    "medium": 1
-  },
-  "findings": [
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration uniqueness_axiom_refutes_zero_witness was removed",
-      "name": "uniqueness_axiom_refutes_zero_witness",
-      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
-      "line": 463,
-      "old_sig": "theorem uniqueness_axiom_refutes_zero_witness (\u03c9 : ConnectionForm G P M PB) {x : M} {p\u2080 : P} (hp\u2080 : PB.proj p\u2080 = x) {g : G} (hfree : g \u2022 p\u2080 \u2260 p\u2080) : \u2203 (s : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1",
-      "new_sig": "(removed)"
-    }
-  ]
+  "generated": "2026-08-14T21:02:41.667943",
+  "previous_snapshot": "2026-08-14T16:29:33.382680",
+  "total_findings": 0,
+  "by_severity": {},
+  "findings": []
 }
