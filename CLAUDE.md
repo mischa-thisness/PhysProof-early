@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-14T21:37:05-06:00 -->
+<!-- Last updated: 2026-08-14T21:56:52-06:00 -->
 
 ## Current Project State
 
@@ -310,16 +310,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       841 sessions
+       843 sessions
 
 ### Next Priority
-1. **Iteration B (this loop, next):** `CausalRecords.lean` —
-   `antichain_records_le_causalFuture_card` (spacelike record-holders of an
-   event are bounded by its causal future's cardinality; the discrete twin
-   of today's bound) + `spacelike_records_common_cause`; then
-   `EmergenceChain.lean` — the `ClassicalityToGravityChain` composition
-   structure to `jacobson_einstein_from_thermodynamics`, honest
-   projection-grade, non-claims block mandatory.
-2. **Iteration C:** draft `Papers/objectivity-geometry/` from the landed
-   anchors (papers-index skill first; local + dashboard only; arXiv
-- …(truncated — see latest journal)
+1. **Verify the live route post-deploy** (`curl /objectivity-geometry`,
+   part of this session's close).
+2. **Iteration-D candidate (open):** the sharp-constant question — is the
+   factor 2 tight for δ-sufficient fragments?
+3. **Standing queue:** the s840 `horizontalLift_exists` collapse remains
+   the ranked-#1 discharge (untouched by this arc, by design); the
+   glossary changelog advisory (79 sessions behind) is a separate
+   housekeeping item.
+4. **Witness-census question** (two data points: `QDarwinismSetup`,
+   `CausalSet`) — file a proposal if a third appears.

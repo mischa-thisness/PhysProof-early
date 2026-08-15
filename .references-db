@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T21:36:07.506814",
+  "generated": "2026-08-14T21:55:56.241348",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -7687,6 +7687,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"4\" y=\"20\" width=\"13\" height=\"11\" rx=\"2\" stroke=\"var(--green)\"/>\n  <rect x=\"24\" y=\"20\" width=\"13\" height=\"11\" rx=\"2\" stroke=\"var(--green)\"/>\n  <rect x=\"44\" y=\"20\" width=\"13\" height=\"11\" rx=\"2\" stroke=\"var(--amber)\"/>\n  <rect x=\"64\" y=\"20\" width=\"12\" height=\"11\" rx=\"2\" stroke=\"var(--red)\"/>\n  <line x1=\"17\" y1=\"25.5\" x2=\"23\" y2=\"25.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"37\" y1=\"25.5\" x2=\"43\" y2=\"25.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"57\" y1=\"25.5\" x2=\"63\" y2=\"25.5\" stroke=\"var(--text2)\"/>\n  <path d=\"M24 33 C 34 46, 54 46, 64 33\" stroke=\"var(--text2)\" stroke-dasharray=\"2.5 2.5\"/>\n  <line x1=\"52\" y1=\"56\" x2=\"60\" y2=\"56\" stroke=\"var(--red)\"/>\n  <line x1=\"52\" y1=\"61\" x2=\"62\" y2=\"61\" stroke=\"var(--red)\"/>\n  <line x1=\"52\" y1=\"66\" x2=\"66\" y2=\"66\" stroke=\"var(--red)\"/>\n  <line x1=\"52\" y1=\"71\" x2=\"70\" y2=\"71\" stroke=\"var(--red)\"/>\n  <line x1=\"48\" y1=\"53\" x2=\"48\" y2=\"74\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
+    "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean": {
+      "narrative": "The discrete half of the s841 objectivity arc. Over the Pregeometry causal-set\nAPI (a partial order with locally finite intervals), the module defines\n\"site s holds a record of event e\" as causal precedence e \u2264 s and proves the\ntwo theorems that make objectivity a causal-structure phenomenon: any finite\nset of record-holding sites has cardinality at most |causalFuture e| (the\norder-theoretic twin of the Bekenstein cap on observers), and two spacelike\nrecord-holders of one event force the event strictly into both pasts \u2014 the\ncommon-cause theorem, where the incomparability hypotheses do real work\n(they upgrade \u2264 to <). A four-point probe on Fin 2 \u00d7 Fin 2 instantiates\nevery hypothesis by `decide`, keeping the module honest about\nnon-vacuity.",
+      "plain": {
+        "text": "News can only reach places the event itself could reach: a record is a\ndownstream ripple. So the number of places holding the news is capped by the\nsize of the downstream region \u2014 a small watershed feeds few villages. And if\ntwo villages that have never exchanged a single messenger both tell the same\nstory, the story's source must sit strictly upstream of both: agreement\nwithout contact means a common cause, not coincidence.\n\norder relation, no distances \u2014 and the record definition deliberately counts\nPOSSIBLE record sites (causal contact), not sites that actually recorded.",
+        "confidence": 85,
+        "breaks": "\"downstream\" suggests a flowing metric; a causal set has only the",
+        "svg": null
+      }
+    },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean": {
       "references": [
         {
@@ -7959,6 +7968,15 @@
         "confidence": 70,
         "breaks": "Carbon copies are independent classical imprints, whereas the real 'smear' is quantum entanglement killing the off-diagonal coherences; the drawing also omits the predictability-sieve entropy = 0 quantification on pointer states.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"26\" y=\"20\" width=\"30\" height=\"38\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <rect x=\"20\" y=\"26\" width=\"30\" height=\"38\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <rect x=\"14\" y=\"32\" width=\"30\" height=\"38\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <circle cx=\"41\" cy=\"39\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"35\" cy=\"45\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"29\" cy=\"51\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <path d=\"M 18 61 q 3 -4 6 0 q 3 4 6 0 q 3 -4 6 0\" stroke=\"var(--amber)\" stroke-width=\"1.2\"/>\n  <line x1=\"41\" y1=\"8\" x2=\"41\" y2=\"17\" stroke=\"var(--text2)\"/>\n  <polyline points=\"37,13 41,17 45,13\" stroke=\"var(--text2)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean": {
+      "narrative": "The compiled-correspondence module of the s841-842 objectivity arc. A\nClassicalityToGravityChain bundles a quantum-Darwinism setup that HAS\nobjectivity (redundancy at threshold R\u2080) with Jacobson data satisfying the\nClausius-on-all-horizons condition; projection theorems then deliver Zurek\nclassicality on one end and the Einstein field equations (with cosmological\nfreedom) on the other, the latter by the already-proved sorry-free\njacobson_einstein_from_thermodynamics. The module's honesty is structural:\nthe missing middle \u2014 deriving Clausius from record thermodynamics \u2014 is open\nphysics and stays a field, not a theorem, with the adjacent in-repo\nVerlinde axiom cited. A flat-spacetime probe (zero curvature, zero\nstress-energy, the GHZ objectivity witness) proves the chain's hypothesis\nset is jointly realizable.",
+      "plain": {
+        "text": "Two well-built bridges stand on opposite banks: one from quantum mechanics\nto everyday facts (many copies make a thing objective), one from horizon\nheat-bookkeeping to Einstein's equations. This module builds the road that\ndeclares both bridges part of one route and drives a test car across each \u2014\nbut the ferry between the banks (getting heat-bookkeeping FROM record-making)\nis still a marked gap in the map, not a crossing. We paved what exists and\nsignposted what doesn't.\n\nshared foundations; and the probe's flat-spacetime crossing is the easiest\npossible weather \u2014 vacuum, zero curvature.",
+        "confidence": 83,
+        "breaks": "\"two banks\" undersells that both bridges live in ONE repository with",
+        "svg": null
       }
     },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean": {
@@ -20273,8 +20291,8 @@
   },
   "stats": {
     "files_with_references": 256,
-    "files_with_narratives": 323,
-    "files_with_plain": 366,
+    "files_with_narratives": 325,
+    "files_with_plain": 368,
     "total_entries": 1187,
     "by_type": {
       "PAPER": 986,

@@ -249,7 +249,7 @@ PhysProof/
 Three types of structured metadata live directly in Lean source files:
 
 - **`/- REFERENCES ... -/`** blocks — Academic citations enriched with DOIs, abstracts, citation counts via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). <!-- AUTO-STATE:reference-files -->257<!-- /AUTO-STATE:reference-files --> files have these.
-- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. <!-- AUTO-STATE:narrative-files -->323<!-- /AUTO-STATE:narrative-files --> files have these.
+- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. <!-- AUTO-STATE:narrative-files -->325<!-- /AUTO-STATE:narrative-files --> files have these.
 - **`/- @dashboard ... -/`** blocks — Dashboard node metadata (id, label, phase, difficulty, ref, url). All Targets/ and Validation/ files.
 
 ### Derived Databases (Ephemeral)
@@ -335,6 +335,7 @@ Track C (Prerequisites):   2.5 (Poincaré) + 2.7 (OVD) ────────�
                                                                      ├→ Phase 3 → Phase 4 → Phase 5 ──┐
 Track D (Computation):     BF → Turing → Gap Detector → It from Bit ┘       ↓                          │
 Track E (Information):     Kolmogorov → Solomonoff → Bekenstein ─────────→ Phase 6 (Bootstrap) ←─────┤  │
+                           Bekenstein × QD → ObjectivityBound (s841) ───→   (Phase 6D ↔ Track E edge) │  │
                            Constructor Theory → Bell → Born Rule ──────→   (partial Track A dep)        │
 Track F (Computable):      ComputableReal → CertifiedApprox ───────────→ Phase 7 (Neural Verification)  │
 Track G (Pregeometry):     Causal Sets → Faithful Embedding → Regge ───→ Phase 8 (Pregeometry Capstone) │

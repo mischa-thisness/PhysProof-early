@@ -16,6 +16,7 @@ import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-r
 import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES } from './assets/compression-intelligence-paper.js';
 import { PROOF_INDIGESTION_PAPER_HTML, PROOF_INDIGESTION_FIGURES } from './assets/proof-indigestion-paper.js';
 import { COMMON_MODEL_PAPER_HTML, COMMON_MODEL_FIGURES } from './assets/common-model-paper.js';
+import { OBJECTIVITY_GEOMETRY_PAPER_HTML } from './assets/objectivity-geometry-paper.js';
 import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
@@ -425,6 +426,16 @@ export default {
 
       // The Common Model, Compiled (Papers/common-model/) — Common Model of
       // Cognition Bulletin, Carleton OJS, three issues / 2013-2018 AAAI-BICA
+      // Objectivity Costs Geometry (Papers/objectivity-geometry/)
+      if (path === "/objectivity-geometry" || path === "/objectivity-geometry/") {
+        return new Response(withLeanRefs(OBJECTIVITY_GEOMETRY_PAPER_HTML), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
       if (path === "/common-model" || path === "/common-model/") {
         return new Response(withLeanRefs(COMMON_MODEL_PAPER_HTML), {
           headers: withSecurityHeaders({

@@ -65,7 +65,11 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 unless a declaration's transitive axiom closure is exactly the standard three.
 It existed with 265 uses and had never been pointed at the AWARENESS capstone,
 any Triangle family, or the Yang-Mills continuum limit. Session 787 added **50** guards across twelve headline modules
-(bringing the repo total to 273).
+(bringing the repo total to 273). Sessions 841–842 added **11** more across
+the objectivity-bound arc (`ObjectivityBound` ×5, `CausalRecords` ×3,
+`EmergenceChain` ×3 — the QD↔Bekenstein chain deliberately routes around the
+axiom-discharged `strongSubadditivity`, and the guards pin that design
+decision), total 284.
 
 **Prefer a guard over a sentence.** Nothing in the build checks a docstring —
 which is exactly how `ItFromBit.lean` came to advertise "a complete,

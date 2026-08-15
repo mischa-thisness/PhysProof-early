@@ -285,6 +285,8 @@ import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
 import PhysProof.Foundations.QuantumDarwinism.Envariance
 import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
+import PhysProof.Foundations.QuantumDarwinism.CausalRecords
+import PhysProof.Foundations.QuantumDarwinism.EmergenceChain
 
 -- Foundations: Awareness (Phase 10 — The Participatory Proof, Papers/awareness/)
 import PhysProof.Foundations.Awareness.Core

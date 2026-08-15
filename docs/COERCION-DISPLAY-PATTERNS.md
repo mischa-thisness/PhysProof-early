@@ -171,6 +171,51 @@ strict.
 3. **Reach for `linear_combination` when `rw` won't bite.** Especially when the goal has the right algebraic shape but the pattern is "visible but unmatchable."
 4. **Use `change` to canonicalize the goal display before applying lemmas with display-sensitive patterns.**
 
+## Pattern 6: RCLike vs Complex coercion — the `show`-bridge (session 841)
+
+**Symptom.**
+
+```
+exact mul_nonneg (by norm_num) inner_self_nonneg
+-- error: Application type mismatch:
+--   inner_self_nonneg : 0 ≤ RCLike.re (inner ?𝕜 ?x ?x)
+--   expected:           0 ≤ (inner ℂ ψ ψ).re
+```
+
+or a `rw [RCLike.re_ofReal_mul]` reporting "Did not find an occurrence of
+the pattern `RCLike.re (↑?r * ?z)`" in a goal that *displays* exactly that
+shape. Two cast/projection families print identically (`↑`, `.re`) but are
+distinct heads: `RCLike.ofReal`/`RCLike.re` vs `Complex.ofReal`/`Complex.re`.
+They are defeq through the `RCLike ℂ` instance, and `rw`/`exact`-unification
+at the pattern level refuses. `norm_cast` normalizes each family internally
+but cannot merge them under `.re`.
+
+**Wrong reflex.** Hunt for a differently-named lemma
+(`Complex.ofNat_re` — does not exist; the real names are `re_ofNat`/…), or
+build a hand `hcast` equation — its LHS elaborates in YOUR coercion flavor
+and misses the goal's.
+
+**Working pattern.** `show` the goal into FULLY RCLike vocabulary — `show`
+crosses the defeq bridge that `rw` cannot — writing the cast explicitly as
+`RCLike.ofReal (K := ℂ)` so subsequent RCLike lemmas pattern-match:
+
+```lean
+simp only [LinearMap.smul_apply, LinearMap.id_apply, inner_smul_right]
+show 0 ≤ RCLike.re ((RCLike.ofReal (K := ℂ) (2⁻¹ : ℝ)) * inner ℂ ψ ψ)
+rw [RCLike.re_ofReal_mul]                    -- Analysis/RCLike/Basic.lean:222
+exact mul_nonneg (by norm_num) inner_self_nonneg
+```
+
+The complement direction (staying in `Complex` vocabulary) works when the
+whole goal is Complex-headed: `Complex.ofReal_re`, `Complex.conj_ofReal`
+are the stable names; scalars written `((r : ℝ) : ℂ)` keep conj/re trivial.
+
+**Origin:** session 841, `mixedQubit.pos` (`ObjectivityBound.lean`) — four
+build cycles across both failure faces. In-tree precedent that made the
+bridge discoverable: `pureStateDensity.pos` (`DensityOperator.lean`),
+which `show`s into `RCLike.re` before `RCLike.re_eq_norm_of_mul_conj`.
+Two independent uses = this slot earned per the house bar.
+
 ## Future patterns to add
 
 If a sixth pattern lands, this doc has earned its place. Candidates to
