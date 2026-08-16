@@ -269,19 +269,43 @@ def call_claude_cli(user_prompt):
 # ---------------------------------------------------------------------------
 
 def main():
-    dry_run = "--dry-run" in sys.argv
+    # Argument hardening (session 845, hb-558 follow-up): this script SPENDS
+    # TOKENS on a real run, so unknown flags must fail closed. Before this,
+    # `--help` (or any typo) was silently ignored and a full generation run
+    # started — the s844 journal's "didn't (small)" item.
+    args = sys.argv[1:]
+    if any(a in ("--help", "-h") for a in args):
+        print(__doc__)
+        sys.exit(0)
+    dry_run = "--dry-run" in args
     # --limit N: call the API for at most N cache-miss files this run; carry the
     # rest forward unchanged (the budget-paced loop chunks the 281-file backfill
     # across sessions). NOTE: the script rewrites the whole .narratives-db from
     # result_files, so unprocessed files MUST be carried forward, not dropped.
     limit = None
-    if "--limit" in sys.argv:
-        _i = sys.argv.index("--limit")
-        if _i + 1 < len(sys.argv):
+    consumed = set()
+    if "--limit" in args:
+        _i = args.index("--limit")
+        consumed.add(_i)
+        if _i + 1 < len(args):
             try:
-                limit = int(sys.argv[_i + 1])
+                limit = int(args[_i + 1])
+                consumed.add(_i + 1)
             except ValueError:
-                limit = None
+                print(f"ERROR: --limit needs an integer, got {args[_i + 1]!r}",
+                      file=sys.stderr)
+                sys.exit(2)
+        else:
+            print("ERROR: --limit needs an integer argument", file=sys.stderr)
+            sys.exit(2)
+    unknown = [a for i, a in enumerate(args)
+               if i not in consumed and a != "--dry-run"]
+    if unknown:
+        print(f"ERROR: unknown argument(s): {' '.join(unknown)}",
+              file=sys.stderr)
+        print("Usage: generate-narratives.py [--dry-run] [--limit N]",
+              file=sys.stderr)
+        sys.exit(2)
 
     # Auth: uses claude CLI which handles its own OAuth
     if not dry_run:

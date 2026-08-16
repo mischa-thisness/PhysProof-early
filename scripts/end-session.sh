@@ -345,6 +345,15 @@ wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
 wait $PID_VACUOUS_AXIOMS || echo "  (vacuous axiom audit failed)"
 wait $PID_NOLINT         || echo "  (nolint audit failed)"
 
+# Narrative-cache eviction (session 845, hb-558 structural fix): the same
+# close-out scan that records a file's sorry-count change evicts that file's
+# cached narrative, so an honest repair can never leave an overclaiming
+# prose surface for the deploy gate to trip on (the s844 incident). Runs
+# after BOTH the sorry scan and the reference scan so the recomputed input
+# hashes see fresh data. Advisory — never fatal.
+EVICT_OUT=$(python3 scripts/evict-stale-narratives.py 2>/dev/null || echo "(narrative eviction unavailable)")
+echo "$EVICT_OUT" | tail -2 | sed 's/^/  /'
+
 # Post-scan learning: backfill attempt history, reclassify unblocked, extract errors, rebuild strategy index
 # These run after sorry-scan completes and update .sorry-db with accumulated knowledge
 echo "  Learning loop:"
