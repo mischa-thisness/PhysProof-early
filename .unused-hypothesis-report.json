@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15T04:21:41.309505+00:00",
+  "generated": "2026-08-16T03:38:45.975188+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -236,6 +236,20 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hcheck := phases14_c8c9_expected_verified   unfold phases14_c8c9_expected_check at hcheck   rw [List.all_eq_true] at hcheck   have hbyte0_mem : byte0."
+    },
+    {
+      "name": "redundancy_le_of_capacity_classical",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 144,
+      "unused": [
+        "h\u03b40",
+        "h\u03b41",
+        "hL"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN   have hD : 0 < (1 - \u03b4) * setup.system_entropy := mul_pos (by linarith) hsys   have hNL : (0 : \u211d) < "
     },
     {
       "name": "Measurement.addValues_interval_contains",
@@ -726,6 +740,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hT := hsa.isSymmetric      set V := Submodule.span \u2102     (Set.range fun (j : Fin (k + 1)) =>       hT.eigenvectorBasis (rfl : Module.finrank \u2102 H = Mod"
+    },
+    {
+      "name": "capacity_constant_lt_two_fails",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 570,
+      "unused": [
+        "hc"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hH : 0 < vonNeumannEntropy mixedTwoQubit := mixedTwoQubit_entropy_pos   rw [bellPair_saturates_capacity]   intro h   nlinarith"
     },
     {
       "name": "cluster_expansion_exponentialDecay",
@@ -1653,10 +1679,10 @@
     }
   ],
   "stats": {
-    "total_findings": 134,
-    "findings_with_3plus": 8,
+    "total_findings": 136,
+    "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 121,
+    "low_confidence": 123,
     "high_confidence_3plus": 3
   }
 }

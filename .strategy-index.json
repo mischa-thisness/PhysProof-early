@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T22:21:01.182396",
+  "generated": "2026-08-15T21:38:05.132020",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -33934,6 +33934,42 @@
       "session": 844,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Statement-verification before authoring paid twice.** The",
+      "session": 845,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**First-run-measures-the-detector caught two real bugs** before the",
+      "session": 845,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't:** three early emissions went out without the PLG marker",
+      "session": 845,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A hypothesis class has a boundary, and a witness can sit ON it.** The",
+      "session": 845,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The honest premise shape was forced by a counterexample at univ.**",
+      "session": 845,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Monogamy appeared as a RANK fact.** The reason no qubit system",
+      "session": 845,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37804,6 +37840,31 @@
       "type": "discovery",
       "context": "narrative_gate",
       "description": "Deploy held by the narrative-overclaim gate \u2014 root cause NOT this arc: a cached narrative for Connection.lean claiming 1 sorry where s840's honest axiom deletion left 3. Mechanism worth naming: honest deletions manufacture overclaims downstream in cached prose. Fixed by eviction per the house memory"
+    },
+    {
+      "type": "strategy",
+      "context": "session_845",
+      "description": "session 845: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "objectivity_bound_sharpness",
+      "description": "Iteration D: is the factor 2 in redundancy_le_of_capacity TIGHT? Working hypothesis from statement-analysis: 2 is attained by an Araki-Lieb-SATURATING (globally pure, maximally quantum) profile at delta=0 \u2014 exactly the regime objectivity does NOT live in \u2014 while a classical-correlations premise (Hol"
+    },
+    {
+      "type": "discovery",
+      "context": "objectivity_bound_sharpness",
+      "description": "STATEMENT-VERIFIED both sides before authoring. The purification RANK argument settled the witness design: no qubit system admits the extensive half-entropy profile (purifying dimension must reach rank(rho_E1)*rank(rho_E2)=4), so the sharpness witness is TWO BELL PAIRS on a two-qubit system \u2014 realiz"
+    },
+    {
+      "type": "pattern",
+      "context": "narrative_eviction",
+      "description": "hb-558 structural fix landed: evict-stale-narratives.py IMPORTS the generator's own compute_input_hash/sorry_summary_for_file so the eviction criterion is the cache-validity criterion by construction \u2014 no second implementation to drift. Wired into end-session Phase A after both scans join. First-run"
+    },
+    {
+      "type": "discovery",
+      "context": "witness_census",
+      "description": "The tenth rigor detector is live and its first run rewrote my picture of the tree: 49 of 228 structures are quantified over (3+ binder sites) with ZERO named in-tree producers. The headline is Observable itself \u2014 the backbone type of the quantum layer, 55 binder sites across 3 files, and not one def"
     }
   ],
   "effectiveness": [
@@ -43107,10 +43168,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4666,
+    "journal_insights": 4672,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 7,
+    "activity_events": 12,
     "effectiveness_scored": 346
   },
   "by_module": {

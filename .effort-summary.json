@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-15T04:21:16Z",
+  "generated_at": "2026-08-16T03:38:20Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 9,
-    "total_attackable": 9,
+    "total_open": 8,
+    "total_attackable": 8,
     "total_fatigued_blocker": 0,
     "total_permanent": 26,
-    "red": 3,
+    "red": 2,
     "yellow": 6,
     "green": 0,
     "zero_attempts": 0,
@@ -39,39 +39,6 @@
     "verification"
   ],
   "targets": [
-    {
-      "name": "theorem horizontalLift_exists",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1545,
-      "status": "open",
-      "difficulty": "medium",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 1,
-      "real_attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {
-        "legacy": 1
-      },
-      "sessions_touched": [
-        78
-      ],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 1/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
     {
       "name": "spectral_general_case_stage0",
       "file": "",
@@ -108,7 +75,7 @@
     {
       "name": "theorem horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1614,
+      "line": 1608,
       "status": "open",
       "difficulty": "hard",
       "tags": [],
@@ -288,14 +255,14 @@
     {
       "name": "theorem horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1592,
+      "line": 1586,
       "status": "open",
       "difficulty": "unknown",
       "tags": [],
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 27,
+      "attempts": 28,
       "real_attempts": 25,
       "distinct_families": 4,
       "probes": 0,
@@ -305,7 +272,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 1,
-        "verification": 1,
+        "verification": 2,
         "brute": 19,
         "decomposition": 4,
         "parallel": 2
@@ -321,7 +288,8 @@
         783,
         784,
         785,
-        799
+        799,
+        845
       ],
       "unmet": [
         "probes 0/3",

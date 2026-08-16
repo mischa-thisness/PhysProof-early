@@ -1,13 +1,13 @@
 {
-  "generated": "2026-08-15T04:21:48.981791+00:00",
+  "generated": "2026-08-16T03:38:53.890885+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
       "axiom-shim": 28,
       "smuggle-only": 10,
-      "type-equivalent": 6,
+      "type-equivalent": 5,
       "specification": 12,
-      "no-conditional": 14
+      "no-conditional": 15
     },
     "orphan_specified_count": 4
   },
@@ -1226,22 +1226,14 @@
       "pair_name": "horizontalLift_exists",
       "conditional": {
         "name": "horizontalLift_exists",
-        "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1545,
-        "kind": "open",
-        "hypotheses": [
-          "hp",
-          "hp\u2080",
-          "p\u2080",
-          "\u03b3",
-          "\u03c9"
-        ],
-        "conclusion_preview": "\u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080"
+        "file": null,
+        "line": null,
+        "kind": "missing"
       },
       "unconditional": {
         "name": "horizontalLift_exists_unconditional",
         "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1592,
+        "line": 1586,
         "status": "open",
         "tags": [],
         "hypotheses": [
@@ -1255,16 +1247,10 @@
       },
       "depth_gap": {
         "smuggled_hypotheses": [],
-        "shared_hypotheses": [
-          "hp",
-          "hp\u2080",
-          "p\u2080",
-          "\u03b3",
-          "\u03c9"
-        ],
+        "shared_hypotheses": [],
         "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "type-equivalent"
+        "classification": "no-conditional"
       },
       "discovery_source": "sorry-db-suffix"
     },

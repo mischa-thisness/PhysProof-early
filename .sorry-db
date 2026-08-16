@@ -1,19 +1,19 @@
 {
-  "generated": "2026-08-14T22:28:29.224975",
+  "generated": "2026-08-15T21:38:04.327040",
   "stats": {
-    "total": 9,
-    "total_sorry_tokens": 9,
+    "total": 8,
+    "total_sorry_tokens": 8,
     "done": 677,
-    "done_historical": 818,
+    "done_historical": 819,
     "provenance_census": {
       "present": 680,
       "axiomatized": 4,
-      "vanished": 114,
+      "vanished": 115,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 8,
+    "ready": 7,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -32,10 +32,10 @@
         "done_tokens": 171
       },
       "2": {
-        "open": 3,
-        "done": 147,
-        "open_tokens": 3,
-        "done_tokens": 147
+        "open": 2,
+        "done": 148,
+        "open_tokens": 2,
+        "done_tokens": 148
       },
       "3": {
         "open": 1,
@@ -19367,7 +19367,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T23:11:00.994039",
       "last_attempt_notes": "",
-      "line": 803,
+      "line": 804,
       "missing_typeclasses": [],
       "name": "def pathVelocity",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)",
@@ -19404,7 +19404,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681342",
       "last_attempt_notes": "",
-      "line": 948,
+      "line": 949,
       "missing_typeclasses": [],
       "name": "structure HorizontalPath",
       "reference": "",
@@ -19424,9 +19424,9 @@
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
       "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -19440,7 +19440,7 @@
         "gauge_transform"
       ],
       "attempts": 2,
-      "last_attempt": "2026-08-15T21:31:05.051432",
+      "last_attempt": "2026-08-15T21:38:04.130205",
       "last_attempt_notes": "[partial] verification:s845-duplicate-marker-collapse: HOUSEKEEPING, NOT PROOF: deleted the duplicate marker. Since s840's axiom-pair deletion this theorem and horizontalLift_exists_unconditional carried the SAME statement, both sorry \u2014 the scanner's 'fresh #1, attempts 1' was a renaming artifact (the mathematics behind it is the 30-attempt wall). Collapsed per the s840 journal item 1: duplicate deleted, consumers (parallelTransport, parallelTransport_fiber, parallelTransport_const_loop) re-pointed at _unconditional, K&N II.3.1 NOTE + attempt history folded into the surviving marker's docstring. Open count drops by one BY DEDUPLICATION; nothing was proved. Stale pre-s840 VACUOUS docstring on parallelTransport_const_loop corrected in the same pass.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -19469,12 +19469,13 @@
           "timestamp": "2026-08-15T21:31:05.051432"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 845
+      "proof_kind": "stale",
+      "last_attempt_session": 845,
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1592,
+      "line": 1586,
       "name": "theorem horizontalLift_exists_unconditional",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists_unconditional",
@@ -19727,19 +19728,18 @@
           "timestamp": "2026-08-15T21:31:05.246913"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 845
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1614,
+      "line": 1608,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the same point, they agree everywhere.  This follows from the same ODE uniqueness theory as `horizontalLift",
+      "description": "Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the same point, they agree everywhere.  This follows from the same ODE theory as `horizontalLift_exists_unc",
       "strategy": "Apply Picard-Lindel\u00f6f uniqueness to the horizontal lift ODE.",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
       "estimated_lines": 0,
@@ -19818,7 +19818,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1650,
+      "line": 1647,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -19866,7 +19866,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1703,
+      "line": 1701,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19913,7 +19913,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1731,
+      "line": 1729,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19961,7 +19961,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1771,
+      "line": 1766,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -20008,7 +20008,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1817,
+      "line": 1813,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -47021,6 +47021,56 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "body": "# The Sharp Constant: Factor 2 Is the Price of Quantumness\n\nSession 841 proved the Objectivity Bound R_\u03b4\u00b7(1-\u03b4)\u00b7S \u2264 2\u00b7N\u00b7L. This\nmodule answers the question that bound left open \u2014 is the 2 tight? \u2014\nin both directions:\n\n  SHARP.     A two-Bell-pair profile attains R_\u03b4\u00b7(1-\u03b4)\u00b7S = 2\u00b7N\u00b7L\n             (equality, at \u03b4 = 0). No constant c < 2 admits the bound\n             over the same hypothesis class.\n  CLASSICAL. Under the Holevo classicality premise I(S:F) \u2264 S(\u03c1_F)\n             (proper fragments) + capacity fit S \u2264 N\u00b7L, the bound\n             HALVES:  R_\u03b4\u00b7(1-\u03b4)\u00b7S \u2264 N\u00b7L,  R_\u03b4 \u2264 2\u03c0RE/((1-\u03b4)\u00b7S).\n\nThe divide is itself a theorem pair: the GHZ broadcast instance\nsatisfies the classicality premise (with equality I = S_F on proper\nfragments \u2014 the textbook plateau), while the saturating Bell-pair\nwitness provably violates it. Objectivity lives in the classical\nregime, and the classical regime pays capacity factor 1; the factor 2\nis reachable only by maximally quantum correlations, which are\nprecisely the ones with NO redundant (objective) content.\n\n## What this is NOT (non-claims)\n\n1. Sharpness is proved OVER THE HYPOTHESIS CLASS of\n   `redundancy_le_of_capacity` (oracle-level setups + hAL + hcap +\n   hne). The witness is Schmidt-consistent (`PureGlobalState`) and its\n   profile is realized by two independent Bell pairs (S = S\u2081S\u2082 \u2245 \u2102\u2074,\n   E = E\u2081E\u2082, each pair maximally entangled); the in-tree witness stays\n   at the oracle level, the same witness depth as `broadcastQubitSetup`.\n2. The classical bound takes its classicality as an explicit premise\n   (`hHolevo`), the session-204\u2013207 convention \u2014 it does not claim to\n   derive classicality from anything.\n3. Equality holds at \u03b4 = 0 and N = 2; for \u03b4 > 0 the same profile\n   family at larger N approaches the constant 2 up to an integrality\n   gap. The \u03b4 = 0 member suffices to pin the constant.\n4. No claim about quantum gravity is made or implied (see the\n   ObjectivityBound module's non-claims block, inherited unchanged).",
+      "id": "qd_objectivity_sharpness",
+      "label": "QD Sharp Constant",
+      "phase": 9,
+      "difficulty": "medium",
+      "blockedBy": [
+        "qd_objectivity_bound"
+      ],
+      "desc": "The factor 2 in the Objectivity Bound is sharp, and it is exactly the quantum/classical divide. A two-Bell-pair witness saturates R_\u03b4\u00b7(1-\u03b4)\u00b7S = 2NL (no constant below 2 is provable from the bound's hypotheses), while a Holevo-type classicality premise I(S:F) \u2264 S(\u03c1_F) provably halves the bound to R_\u03b4\u00b7(1-\u03b4)\u00b7S \u2264 NL \u2014 closed form R_\u03b4 \u2264 2\u03c0RE/((1-\u03b4)\u00b7S). GHZ satisfies the classical premise; the Bell-pair witness provably violates it.",
+      "relevance": "Iteration D of the objectivity arc (s841-844). Answers the sharp-constant question both ways, kernel-pure with zero new axioms \u2014 the quantum witness attains the constant 2, the classical regime pays only 1, and the divide itself is a pair of machine-checked theorems (broadcastQubit_holevo vs bellPair_not_classical). Ships the SECOND QDarwinismSetup instance in the tree.",
+      "diffRationale": "Medium. The saturation needs an exact minSufficientFraction computation (csInf equality, both directions), and the classical bound needs a case split at the full environment where the Holevo premise must honestly fail for pure global states.",
+      "ref": "Zurek (2009), Blume-Kohout & Zurek (2006), Holevo (1973), Horodecki-Korbicz-Horodecki (2015), Araki & Lieb (1970)",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-15",
+      "links": [
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        },
+        {
+          "title": "Blume-Kohout & Zurek, QD entanglement (2006)",
+          "url": "https://arxiv.org/abs/quant-ph/0505031",
+          "type": "paper"
+        },
+        {
+          "title": "Holevo, Information capacity bound (1973)",
+          "url": "https://www.mathnet.ru/eng/ppi903",
+          "type": "paper"
+        },
+        {
+          "title": "Korbicz, Horodecki & Horodecki, Spectrum broadcast structures (2014)",
+          "url": "https://doi.org/10.1103/PhysRevLett.112.120402",
+          "type": "paper"
+        },
+        {
+          "title": "Araki & Lieb, Entropy inequalities (1970)",
+          "url": "https://doi.org/10.1007/BF01646092",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
       "body": "# QuantumInfo Bridge: Connecting Two Formalizations\n\nThis file bridges PhysProof's basis-free quantum information types with\n[Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)'s\nmatrix-based library.\n\n## Why two representations?\n\n**PhysProof** defines `DensityOperator H` as a positive trace-1 linear map\non a finite-dimensional inner product space `H`. This is basis-free and\ngeneralizes naturally to infinite dimensions (needed for Yang-Mills).\n\n**Lean-QuantumInfo** defines `MState d` as a positive trace-1 Hermitian\nmatrix indexed by a `Fintype d`. This is concrete and computationally\ngrounded, enabling proved theorems about eigenvalues and CFC.\n\nBoth are correct formalizations of the same physics. They are isomorphic\nfor finite-dimensional spaces via basis selection. This file documents\nthe correspondence and re-exports key results from Lean-QuantumInfo.\n\n## What Lean-QuantumInfo provides (that PhysProof lacked)\n\n1. **CPTP maps** \u2014 Full quantum channel hierarchy (HP/P/CP/TP/CPTP/PU/CPU)\n   with Choi matrix, Kraus representation, composition, tensor products\n2. **Strong subadditivity** \u2014 `qcmi_nonneg` (PROVED, zero sorrys!)\n3. **Von Neumann entropy** \u2014 continuity, SWAP invariance, trace formulation\n4. **Quantum relative entropy** \u2014 `qRelativeEnt` with joint convexity\n5. **Sandwiched Renyi entropy** \u2014 parameterized family, additivity\n6. **Loewner order** \u2014 explicit partial order with CFC\n7. **Matrix logarithm** \u2014 operator monotone, operator concave (proved)\n\n## Bridge strategy\n\nWe do NOT replace PhysProof's `DensityOperator` with `MState`. Instead:\n- PhysProof's basis-free types remain the primary definitions\n- Lean-QuantumInfo results are re-exported here for reference\n- Bridge theorems (sorry'd) connect the two when needed\n- New quantum channel work imports `CPTPMap` directly",
       "id": "qd_quantum_info_bridge",
@@ -47562,7 +47612,7 @@
       ],
       "axiom_count": 1,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
@@ -47576,7 +47626,7 @@
         "connection"
       ],
       "desc": "A build-gated certificate that the horizontal-lift structural theorems (horizontality, gauge-equivariance, zero-lift) rest on Lean's three standard axioms alone \u2014 no dependence on the ODE-existence sorry or the smoothness placeholder axiom they sit beside.",
-      "relevance": "Connection.lean contains the horizontalLift_exists sorry (ODE theory) and the LieAlgValued1FormIsSmooth placeholder axiom. The structural lift lemmas, by contrast, are pure algebra of the connection form and so are pure-kernel. assert_pure_kernel pins that separation: a future edit that accidentally routes them through the sorry/axiom breaks the build.",
+      "relevance": "Connection.lean contains the horizontalLift_exists_unconditional sorry (ODE theory; sole existence marker since the s845 duplicate collapse) and the LieAlgValued1FormIsSmooth placeholder axiom. The structural lift lemmas, by contrast, are pure algebra of the connection form and so are pure-kernel. assert_pure_kernel pins that separation: a future edit that accidentally routes them through the sorry/axiom breaks the build.",
       "ref": "PhysProof/Util/AssertPureKernel.lean, Connection.lean",
       "integrity": "100",
       "findings": "0",
@@ -57016,5 +57066,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

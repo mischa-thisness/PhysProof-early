@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T22:20:57.998732",
+  "generated": "2026-08-15T21:38:01.873590",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -8162,6 +8162,15 @@
         "svg": null
       }
     },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean": {
+      "narrative": "This module closes the sharp-constant question for the Objectivity Bound of\nsession 841, in both directions at once. Downward: no constant smaller than 2\nis provable \u2014 a second concrete QDarwinismSetup instance, the two-Bell-pair\nprofile (each environment qubit a Bell partner of half the system), satisfies\nevery hypothesis of redundancy_le_of_capacity and attains the bound with\nequality at \u03b4 = 0, so any improvement of the constant is refuted by a witness.\nUpward: the constant 2 is a quantum phenomenon \u2014 adding the Holevo-type\nclassicality premise I(S:F) \u2264 S(\u03c1_F) for proper fragments (true for all\nclassical-on-S states, in particular for spectrum-broadcast structures)\nprovably halves the bound to R_\u03b4\u00b7(1-\u03b4)\u00b7S \u2264 N\u00b7L, with the closed geometric\nform R_\u03b4 \u2264 2\u03c0RE/((1-\u03b4)\u00b7S). The two regimes are separated by machine-checked\ntheorems: the GHZ broadcast instance satisfies the classical premise with\nequality on every proper fragment (the textbook plateau), while the Bell-pair\nwitness provably violates it at a named fragment. Every theorem is kernel-pure\nand the chain adds zero new axioms.",
+      "plain": {
+        "text": "A courtroom can hold N seats. A classical fact \u2014 a rumor already broadcast to\neveryone \u2014 lets each seated witness independently confirm it, and the seat\ncount caps the witnesses one-for-one: capacity factor 1. A quantum secret\nshared as entangled pairs is different: each seat holds half of a private\ntwo-party handshake, and bookkeeping total correlations (which count each\nhandshake from both ends) lets the room \"hold\" twice its seat count \u2014 capacity\nfactor 2. This module proves both numbers are exact: the handshake room\nreally reaches 2, the broadcast room can never exceed 1, and no room can beat\nthe handshake number. The kicker: the handshake room contains no objective\nfact at all \u2014 nobody in it can tell a third party what the secret was \u2014 so\nobjectivity, the thing redundancy measures, always lives under the factor-1\nceiling.\n\nmutual information reaches 2\u00b7min(S_S,S_F) for pure states \u2014 the real mechanism\nis entanglement entropy appearing in both marginals, not double-counting; and\n\"nobody can tell a third party\" overstates the formal content, which is only\nthat the Bell witness violates the Holevo premise, not a no-broadcasting\ntheorem.",
+        "confidence": 74,
+        "breaks": "the \"handshake counted from both ends\" image compresses why quantum",
+        "svg": null
+      }
+    },
     "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean": {
       "references": [
         {
@@ -8781,7 +8790,7 @@
       }
     },
     "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean": {
-      "narrative": "`Connection.lean` mixes a hard analytic gap (`horizontalLift_exists`, sorry'd \u2014\nneeds parallel-transport ODE theory) and a smoothness placeholder axiom\n(`LieAlgValued1FormIsSmooth.placeholder`) with purely algebraic structural\nlemmas about the horizontal lift: that it is horizontal (`\u03c9` kills it), that it\nis gauge-equivariant in coordinates, and that the lift of the zero tangent is\nzero. Those three are pure algebra of the connection form \u2014 they do not touch\nthe ODE sorry or the smoothness axiom.\n\nThis certificate pins that separation. Each `assert_pure_kernel` fails the\nbuild if the named structural lemma ever transitively acquires a project axiom,\na Mathlib-debt axiom, or a `sorry`. So the algebraic core of the gauge-connection\nlayer stays provably independent of the analytic gap above it \u2014 the same\nmechanical-honesty discipline applied across the s573 audit certificates.",
+      "narrative": "`Connection.lean` mixes a hard analytic gap (`horizontalLift_exists_unconditional`, sorry'd \u2014\nneeds parallel-transport ODE theory) and a smoothness placeholder axiom\n(`LieAlgValued1FormIsSmooth.placeholder`) with purely algebraic structural\nlemmas about the horizontal lift: that it is horizontal (`\u03c9` kills it), that it\nis gauge-equivariant in coordinates, and that the lift of the zero tangent is\nzero. Those three are pure algebra of the connection form \u2014 they do not touch\nthe ODE sorry or the smoothness axiom.\n\nThis certificate pins that separation. Each `assert_pure_kernel` fails the\nbuild if the named structural lemma ever transitively acquires a project axiom,\na Mathlib-debt axiom, or a `sorry`. So the algebraic core of the gauge-connection\nlayer stays provably independent of the analytic gap above it \u2014 the same\nmechanical-honesty discipline applied across the s573 audit certificates.",
       "plain": {
         "text": "Picture a room where the three load-bearing pillars must rest on the solid concrete foundation, not on the temporary scaffolding propped up beside them while an unfinished extension gets built. This file is an automatic inspector (the green checkmark) that re-checks, every time the project compiles, that three core statements about **horizontal lifts** (a way of lifting paths from a base space up into the bundle above it) lean only on plain logic \u2014 never on the still-missing analytic piece or the placeholder axiom sitting right beside them.",
         "confidence": 70,
@@ -20300,8 +20309,8 @@
   },
   "stats": {
     "files_with_references": 256,
-    "files_with_narratives": 326,
-    "files_with_plain": 369,
+    "files_with_narratives": 327,
+    "files_with_plain": 370,
     "total_entries": 1187,
     "by_type": {
       "PAPER": 986,

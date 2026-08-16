@@ -1,10 +1,10 @@
 {
-  "generated": "2026-08-14T22:21:01.253907",
-  "total_triaged": 8,
+  "generated": "2026-08-15T21:38:05.203266",
+  "total_triaged": 7,
   "verdicts": {
     "POISONED": 1,
     "FATIGUED": 5,
-    "UNKNOWN": 2
+    "UNKNOWN": 1
   },
   "results": [
     {
@@ -33,10 +33,10 @@
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1592,
+      "line": 1586,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 30,
+      "attempts": 31,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -123,21 +123,9 @@
       "blocks_count": 1
     },
     {
-      "name": "horizontalLift_exists",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1545,
-      "status": "open",
-      "difficulty": "medium",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 3
-    },
-    {
       "name": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1614,
+      "line": 1608,
       "status": "open",
       "difficulty": "hard",
       "attempts": 2,

@@ -277,21 +277,21 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-14T22:21:53-06:00 -->
+<!-- Last updated: 2026-08-15T21:38:59-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
-- Open: 8 (+1 orphaned DB record(s) with no live declaration)
+- Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 34 (= open + permanent)
+- Sorry tokens in source: 33 (= open + permanent)
 - Done: 677 — 577 genuine · 79 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 818 — 141 excluded as stale: 114 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
+- Done (historical): 819 — 142 excluded as stale: 115 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 8
+- Ready: 7
 - Blocked: 0
 - Stuck: 0
 
@@ -310,13 +310,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       844 sessions
+       845 sessions
 
 ### Next Priority
-1. **Follow-ups filed by this session:** (a) narrative-cache eviction on
-   sorry-count change (two-line close-out addition — hb 558); (b)
-   `generate-narratives.py` argument parsing; (c) journal-backfill chunk
-   retry is automatic — confirm 770/770 at a future sync.
-2. **Arc complete.** Iteration-D candidate (sharp constant) and the
-   witness-census question remain the queued research items; the s840
-   `horizontalLift_exists` collapse remains the standing ranked-#1.
+1. **For Mischa (level 3, blocked on decision, not work):**
+   `prop-2026-08-16-001` — the paper V1.0 sharp-constant section (the
+   classical closed form `2πRE/((1−δ)S)` is arguably the better headline
+   for the objectivity regime). And the standing front of the L3 queue
+   per the s835–s837 ordering: `prop-2026-08-08-006` (the Clay axiom
+   restatement) is now unblocked-by-ordering since s840 executed
+   prop-003's decision.
+2. **Witness-census follow-ups:** the 49-row report is a reading list —
+   `Observable` (55 sites, no named producer) is the striking row; a
+- …(truncated — see latest journal)
