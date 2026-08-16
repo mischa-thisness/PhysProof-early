@@ -277,7 +277,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-15T21:38:59-06:00 -->
+<!-- Last updated: 2026-08-15T22:11:21-06:00 -->
 
 ## Current Project State
 
@@ -310,16 +310,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       845 sessions
+       846 sessions
 
 ### Next Priority
-1. **For Mischa (level 3, blocked on decision, not work):**
-   `prop-2026-08-16-001` — the paper V1.0 sharp-constant section (the
-   classical closed form `2πRE/((1−δ)S)` is arguably the better headline
-   for the objectivity regime). And the standing front of the L3 queue
-   per the s835–s837 ordering: `prop-2026-08-08-006` (the Clay axiom
-   restatement) is now unblocked-by-ordering since s840 executed
-   prop-003's decision.
-2. **Witness-census follow-ups:** the 49-row report is a reading list —
-   `Observable` (55 sites, no named producer) is the striking row; a
+1. **The s840 item-2 falsifier is now the unambiguous next research
+   probe** (~200 LOC: matrix-Lie-group ODE in the ambient Banach
+   algebra + the staying-in-the-group conserved quantity). It serves
+   BOTH s840 children and either unblocks Layer 7 or corrects a
+   three-times-made claim. Right-sized for a fresh-context iteration.
+2. **`prop-2026-08-08-005`** (integral core, 26 of 58 carriers) under
+   the widened s826/s837 authorization — count cross-layer call sites
+   first (s839).
+3. **For Mischa (decision, not work):** `prop-2026-08-08-006` (front of
 - …(truncated — see latest journal)

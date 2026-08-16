@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15T21:57:38.617630",
+  "generated": "2026-08-15T22:10:25.995076",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -19789,8 +19789,7 @@
           "timestamp": "2026-08-15T22:06:21.698851"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 846
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -33015,7 +33014,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] Robertson uncertainty relation: \u0394A\u00b7\u0394B \u2265 \u00bd|\u27e8\u03c8,[A,B]\u03c8\u27e9|. Full proof via Cauchy-Schwarz on shifted operators.",
-      "line": 304,
+      "line": 329,
       "missing_typeclasses": [],
       "name": "theorem uncertainty_principle",
       "reference": "[Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -33061,7 +33060,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] exp(-iHt) is unitary via skew-adjointness",
-      "line": 351,
+      "line": 376,
       "missing_typeclasses": [],
       "name": "theorem timeEvolution_unitary",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -33107,7 +33106,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 66] [success] file now sorry-free",
-      "line": 426,
+      "line": 451,
       "missing_typeclasses": [],
       "name": "theorem ehrenfest",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -57074,5 +57073,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

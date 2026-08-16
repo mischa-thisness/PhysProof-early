@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-16T03:38:04Z",
+  "generated": "2026-08-16T04:10:26Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -62,8 +62,12 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
+        "h_start",
         "horizontalLift",
-        "horizontalLift_exists"
+        "horizontalLift_exists",
+        "horizontalLift_exists_unconditional",
+        "mfderivWithin",
+        "pathVelocity"
       ],
       "proposal": "prop-2026-08-04-004",
       "title": "Layer-7 endgame: the two horizontalLift ODE axioms CANNOT be retired as stated, and they are NOT consumer-free \u2014 restate over a real derivative, or keep and re-document"
@@ -71,7 +75,8 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_exists"
+        "horizontalLift_exists",
+        "mfderivWithin"
       ],
       "proposal": "prop-2026-08-04-006",
       "title": "SOUNDNESS: horizontalLift_ode_existence and horizontalLift_ode_uniqueness are JOINTLY INCONSISTENT \u2014 False is derivable; at least one must change"
@@ -79,7 +84,8 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_exists"
+        "horizontalLift_exists",
+        "mfderivWithin"
       ],
       "proposal": "prop-2026-08-04-007",
       "title": "Option (1) FAILED: [Nontrivial G] does not contain the ODE inconsistency \u2014 horizontality is bundle-blind, so NO bundle-side hypothesis can. Revert-or-keep, and go to option (2)"
@@ -87,7 +93,8 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "horizontalLift_exists"
+        "horizontalLift_exists",
+        "mfderivWithin"
       ],
       "proposal": "prop-2026-08-05-001",
       "title": "CORRECTION to prop-2026-08-04-007: the ODE-pair blast radius is NOT zero \u2014 parallelTransport_const_loop and holonomyGroup_one_mem are vacuous TODAY, and a whole-project guard now enforces the bound"
@@ -96,7 +103,9 @@
       "sorry": "horizontalLift_unique",
       "tokens": [
         "horizontalLift",
-        "horizontalLift_exists"
+        "horizontalLift_deriv_uniqueness",
+        "horizontalLift_exists",
+        "horizontalLift_exists_unconditional"
       ],
       "proposal": "prop-2026-08-08-003",
       "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed"
