@@ -1,0 +1,72 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (20, 24, 380, 16, "Session 845 · The constant is sharp")
+  (20, 42, 430, 11, "and it is the quantum/classical divide - Iteration D of the objectivity arc")
+  (742, 20, 60, 10, "PROVED")
+  (40, 78, 22, 9, "2S")
+  (46, 133, 12, 9, "S")
+  (52, 188, 8, 9, "0")
+  (66, 200, 8, 8, "0")
+  (296, 200, 60, 8, "fragment |F|/N")
+  (540, 200, 8, 8, "1")
+  (300, 92, 150, 9, "Bell pairs: I = |F|.S ramp")
+  (150, 120, 120, 9, "GHZ: plateau at S")
+  (575, 78, 250, 9, "2NL - quantum ceiling: ATTAINED")
+  (575, 92, 240, 9, "bellPair_saturates_capacity")
+  (575, 104, 230, 9, "R.S = 2NL, equality at delta=0")
+  (575, 118, 250, 9, "no c < 2 provable (refutation thm)")
+  (575, 148, 240, 9, "NL - classical ceiling: Holevo")
+  (575, 162, 250, 9, "redundancy_le_of_capacity_classical")
+  (575, 174, 230, 9, "R.(1-d).S <= NL when I <= S_F")
+  (20, 218, 470, 10, "objectivity is broadcast - and broadcast fills at most half the quantum ceiling")
+  (20, 252, 420, 10, "14 theorems - 0 new axioms - kernel-pure - 2nd QDarwinismSetup witness")
+  (560, 252, 300, 9, "QuantumDarwinism/ObjectivitySharpness.lean")
+  (20, 292, 460, 9, "session 845 - iteration D - GHZ satisfies the premise, Bell pairs violate it")
+-->
+  <rect width="900" height="300" fill="#0d1117"/>
+  <!-- Title band -->
+  <text x="20" y="24" font-size="16" font-style="italic" fill="#e6edf3">Session 845 · The constant is sharp</text>
+  <text x="20" y="42" font-size="11" fill="#9fb0c3">and it is the quantum/classical divide — Iteration D of the objectivity arc</text>
+  <!-- Honesty badge (genuine, kernel-pure) -->
+  <rect x="736" y="8" width="72" height="18" rx="9" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="742" y="20" font-size="10" fill="#3fb950">PROVED</text>
+  <!-- Art body: I(S:F)/S vs fragment fraction -->
+  <!-- axes -->
+  <line x1="65" y1="75" x2="65" y2="192" stroke="#30363d" stroke-width="1"/>
+  <line x1="65" y1="192" x2="545" y2="192" stroke="#30363d" stroke-width="1"/>
+  <text x="40" y="78" font-size="9" fill="#9fb0c3">2S</text>
+  <text x="46" y="133" font-size="9" fill="#9fb0c3">S</text>
+  <text x="52" y="188" font-size="9" fill="#9fb0c3">0</text>
+  <text x="66" y="200" font-size="8" fill="#6e7b8a">0</text>
+  <text x="296" y="200" font-size="8" fill="#6e7b8a">fragment |F|/N</text>
+  <text x="540" y="200" font-size="8" fill="#6e7b8a">1</text>
+  <!-- quantum ceiling 2NL at y=75 -->
+  <line x1="65" y1="75" x2="545" y2="75" stroke="#bc8cff" stroke-width="1" stroke-dasharray="6 4"/>
+  <!-- classical ceiling NL at y=130 -->
+  <line x1="65" y1="130" x2="545" y2="130" stroke="#3fb950" stroke-width="1" stroke-dasharray="6 4"/>
+  <!-- GHZ curve: jump to plateau at S, rise to 2S only at univ -->
+  <path d="M 65 192 L 89 192 L 89 130 L 521 130 L 545 75" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+  <!-- Bell-pair ramp: linear 0 to 2S -->
+  <path d="M 65 192 L 545 75" fill="none" stroke="#bc8cff" stroke-width="2.5"/>
+  <!-- saturation point -->
+  <circle cx="545" cy="75" r="5" fill="#bc8cff">
+    <animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="300" y="92" font-size="9" fill="#bc8cff" transform="rotate(-13 300 92)">Bell pairs: I = |F|·S ramp</text>
+  <text x="150" y="120" font-size="9" fill="#3fb950">GHZ: plateau at S</text>
+  <!-- Right annotation column -->
+  <text x="575" y="78" font-size="9" fill="#bc8cff">2NL — quantum ceiling: ATTAINED</text>
+  <text x="575" y="92" font-size="9" fill="#e6edf3">bellPair_saturates_capacity</text>
+  <text x="575" y="104" font-size="9" fill="#9fb0c3">R₀·S = 2NL, equality at δ = 0</text>
+  <text x="575" y="118" font-size="9" fill="#9fb0c3">no c &lt; 2 provable (refutation thm)</text>
+  <text x="575" y="148" font-size="9" fill="#3fb950">NL — classical ceiling: Holevo</text>
+  <text x="575" y="162" font-size="9" fill="#e6edf3">redundancy_le_of_capacity_classical</text>
+  <text x="575" y="174" font-size="9" fill="#9fb0c3">R_δ·(1−δ)·S ≤ NL when I ≤ S_F</text>
+  <!-- Principle caption -->
+  <text x="20" y="218" font-size="10" font-style="italic" fill="#d2a8ff">objectivity is broadcast — and broadcast fills at most half the quantum ceiling</text>
+  <!-- Metrics footer -->
+  <text x="20" y="252" font-size="10" fill="#e6edf3">14 theorems · 0 new axioms · kernel-pure · 2nd QDarwinismSetup witness</text>
+  <text x="560" y="252" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean" data-lean-line="392">QuantumDarwinism/ObjectivitySharpness.lean ↗</text>
+  <!-- Attribution -->
+  <text x="20" y="292" font-size="9" font-style="italic" fill="#6e7b8a">session 845 · iteration D · GHZ satisfies the premise, Bell pairs violate it — the divide is a theorem pair</text>
+</svg>

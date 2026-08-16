@@ -1,0 +1,61 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460=0.78: body>=14u, fine>=11u
+  (20, 42, 340, 20, "Session 845")
+  (20, 70, 400, 15, "The constant is sharp - and it is")
+  (20, 90, 380, 15, "the quantum/classical divide")
+  (360, 42, 70, 12, "PROVED")
+  (20, 132, 410, 14, "A room of N seats: a broadcast rumor")
+  (20, 152, 410, 14, "supports one witness per seat; entangled")
+  (20, 172, 410, 14, "handshakes count from both ends - twice.")
+  (48, 232, 26, 12, "2S")
+  (56, 342, 14, 12, "S")
+  (60, 452, 12, 12, "0")
+  (30, 480, 100, 11, "0    fragment |F|/N    1")
+  (120, 268, 240, 13, "Bell ramp: I = |F|.S")
+  (120, 372, 220, 13, "GHZ plateau at S")
+  (20, 530, 420, 14, "2NL quantum ceiling: ATTAINED, eq at d=0")
+  (20, 552, 400, 13, "bellPair_saturates_capacity")
+  (20, 574, 400, 13, "no c < 2 provable over the T1a class")
+  (20, 610, 420, 14, "NL classical ceiling under Holevo premise")
+  (20, 632, 420, 13, "redundancy_le_of_capacity_classical")
+  (20, 654, 400, 13, "R.(1-d).S <= NL when I(S:F) <= S_F")
+  (20, 700, 420, 13, "GHZ satisfies the premise (equality);")
+  (20, 720, 400, 13, "the Bell witness provably violates it")
+  (20, 762, 420, 12, "14 thms - 0 new axioms - kernel-pure")
+  (20, 786, 420, 11, "ObjectivitySharpness.lean - session 845")
+-->
+  <rect width="460" height="820" fill="#0d1117"/>
+  <text x="20" y="42" font-size="20" font-style="italic" fill="#e6edf3">Session 845</text>
+  <rect x="352" y="26" width="88" height="22" rx="11" fill="none" stroke="#3fb950" stroke-width="1"/>
+  <text x="360" y="42" font-size="12" fill="#3fb950">PROVED</text>
+  <text x="20" y="70" font-size="15" fill="#9fb0c3">The constant is sharp — and it is</text>
+  <text x="20" y="90" font-size="15" fill="#9fb0c3">the quantum/classical divide</text>
+  <text x="20" y="132" font-size="14" font-style="italic" fill="#d2a8ff">A room of N seats: a broadcast rumor</text>
+  <text x="20" y="152" font-size="14" font-style="italic" fill="#d2a8ff">supports one witness per seat; entangled</text>
+  <text x="20" y="172" font-size="14" font-style="italic" fill="#d2a8ff">handshakes count from both ends — twice.</text>
+  <!-- plot: x 75..430, y 225..460 -->
+  <line x1="75" y1="225" x2="75" y2="460" stroke="#30363d" stroke-width="1"/>
+  <line x1="75" y1="460" x2="430" y2="460" stroke="#30363d" stroke-width="1"/>
+  <text x="48" y="232" font-size="12" fill="#9fb0c3">2S</text>
+  <text x="56" y="342" font-size="12" fill="#9fb0c3">S</text>
+  <text x="60" y="456" font-size="12" fill="#9fb0c3">0</text>
+  <text x="30" y="480" font-size="11" fill="#6e7b8a">0&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fragment |F|/N&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;1</text>
+  <line x1="75" y1="228" x2="430" y2="228" stroke="#bc8cff" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="75" y1="338" x2="430" y2="338" stroke="#3fb950" stroke-width="1" stroke-dasharray="6 4"/>
+  <path d="M 75 460 L 93 460 L 93 338 L 412 338 L 430 228" fill="none" stroke="#3fb950" stroke-width="3"/>
+  <path d="M 75 460 L 430 228" fill="none" stroke="#bc8cff" stroke-width="3"/>
+  <circle cx="430" cy="228" r="6" fill="#bc8cff"/>
+  <text x="120" y="268" font-size="13" fill="#bc8cff">Bell ramp: I = |F|·S</text>
+  <text x="120" y="372" font-size="13" fill="#3fb950">GHZ plateau at S</text>
+  <!-- results, stacked -->
+  <text x="20" y="530" font-size="14" fill="#bc8cff">2NL quantum ceiling: ATTAINED, eq at δ=0</text>
+  <text x="20" y="552" font-size="13" fill="#e6edf3">bellPair_saturates_capacity</text>
+  <text x="20" y="574" font-size="13" fill="#9fb0c3">no c &lt; 2 provable over the T1a class</text>
+  <text x="20" y="610" font-size="14" fill="#3fb950">NL classical ceiling under Holevo premise</text>
+  <text x="20" y="632" font-size="13" fill="#e6edf3">redundancy_le_of_capacity_classical</text>
+  <text x="20" y="654" font-size="13" fill="#9fb0c3">R_δ·(1−δ)·S ≤ NL when I(S:F) ≤ S_F</text>
+  <text x="20" y="700" font-size="13" font-style="italic" fill="#d2a8ff">GHZ satisfies the premise (equality);</text>
+  <text x="20" y="720" font-size="13" font-style="italic" fill="#d2a8ff">the Bell witness provably violates it</text>
+  <text x="20" y="762" font-size="12" fill="#e6edf3">14 thms · 0 new axioms · kernel-pure</text>
+  <text x="20" y="786" font-size="11" fill="#8fb4ff" data-lean-file="PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean" data-lean-line="392">ObjectivitySharpness.lean · session 845</text>
+</svg>
