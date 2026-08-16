@@ -32,7 +32,7 @@ SHELL := /bin/bash
 # recipe-only target must join a .PHONY line.
 .PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth degenerate-witness degenerate-witness-gate name-claim-lint trust-factor
 # Wired 2026-07-29 resolving prop-2026-07-24-001 / prop-2026-07-29-003.
-.PHONY: phantom-params phantom-params-full phantom-params-gate phantom-params-self-test allsets-lint allsets-lint-full
+.PHONY: phantom-params phantom-params-full phantom-params-gate phantom-params-self-test allsets-lint allsets-lint-full witness-census witness-census-full
 # Gate joined the suite 2026-07-29 after the 22-high disclosure queue cleared.
 .PHONY: construction-tautology-gate
 
@@ -1246,6 +1246,13 @@ phantom-params-self-test:  ; @python3 scripts/detect-phantom-params.py --self-te
 allsets-lint:              ; @python3 scripts/detect-allsets-quantification.py | grep -E 'ALL-SETS|known|triaged|NEW findings'
 allsets-lint-full:         ; @python3 scripts/detect-allsets-quantification.py
 
+# Witness census (session 845): structures many theorems quantify over
+# with zero in-tree term-level witnesses — the latent-vacuity class
+# QDarwinismSetup carried for 600+ sessions (hb 557). Report-form only;
+# never a gate.
+witness-census:            ; @python3 scripts/detect-unwitnessed-structure.py --summary
+witness-census-full:       ; @python3 scripts/detect-unwitnessed-structure.py
+
 rigor:
 	@echo "── Physics rigor ──────────────────────────────────────────"
 	@$(MAKE) --no-print-directory dimension-lint
@@ -1260,6 +1267,7 @@ rigor:
 	@$(MAKE) --no-print-directory orphan-premise
 	@$(MAKE) --no-print-directory phantom-enforcement
 	@$(MAKE) --no-print-directory phantom-params
+	@$(MAKE) --no-print-directory witness-census
 
 # Every new detector ships a planted-fraud fixture with BOTH positives and
 # negative controls. An unvalidated detector is an unsupported claim, so this
@@ -1291,15 +1299,16 @@ docs-gate-selftest:
 	[ $$fail -eq 0 ] && echo "  Docs-contract gate verified in both directions." || exit 1
 
 rigor-selftest:
-	@fail=0; for s in detect-dimensional-inconsistency detect-measurement-hygiene \
+	@fail=0; count=0; for s in detect-dimensional-inconsistency detect-measurement-hygiene \
 	    detect-empirical-slack detect-unfalsifiable-prediction \
 	    detect-construction-tautology detect-kernel-trust-extension \
 	    detect-conjunct-dependence detect-orphan-premise \
-	    detect-phantom-enforcement; do \
+	    detect-phantom-enforcement detect-unwitnessed-structure; do \
+	  count=$$((count + 1)); \
 	  if python3 scripts/$$s.py --self-test >/dev/null 2>&1; then \
 	    printf "  PASS  %s\n" "$$s"; \
 	  else printf "  FAIL  %s\n" "$$s"; fail=1; fi; done; \
-	  [ $$fail -eq 0 ] && echo "  All 9 rigor detectors pass their fixtures." || exit 1
+	  [ $$fail -eq 0 ] && echo "  All $$count rigor detectors pass their fixtures." || exit 1
 
 # Opt-in gate. Reports red today by design — see docs/RIGOR-DETECTORS.md
 # for the triage state of each family.

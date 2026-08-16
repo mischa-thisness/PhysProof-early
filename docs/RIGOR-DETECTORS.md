@@ -306,3 +306,47 @@ declaration, recording a human verdict rather than silencing a class:
 Every detector ships a planted-fraud fixture in `tests/honesty-fraud-corpus/`
 carrying **both** positives and negative controls, and `make rigor-selftest`
 runs all nine. An unvalidated detector is an unsupported claim.
+
+---
+
+## Session 845 addition — the witness census (tenth detector)
+
+`make witness-census` · `scripts/detect-unwitnessed-structure.py` ·
+report: `.unwitnessed-structure-report.json` · fixture:
+`unwitnessed_structure_fixture.lean` (in `make rigor-selftest`)
+
+Asks the question the s841 arc answered by hand: **does anything in the
+tree inhabit this structure at all?** `QDarwinismSetup` sat 600+
+sessions with zero instances — every theorem quantifying over it could
+have been vacuously true, and no detector could see it (hb 557 asked
+whether the class deserves one; `CausalSet` was the second sighting,
+s842). Distinct from `orphan-premise`, which asks the per-THEOREM
+supply question — the s841/s842 instances were visible to neither.
+
+Findings: structures/classes with ≥3 binder sites (`(x : S …)`,
+`[S …]`, `{x : S …}`) and zero `def`/`instance`/`abbrev` whose type
+ascription's final arrow-segment produces S. `example : S` witnesses are
+tiered separately as **anonymous-witness-only** — inhabitation shown but
+unnameable, the s826 wall class. Suppression idiom:
+`unwitnessed-by-design` within 4 lines above the declaration.
+
+Live counts at introduction: **49 unwitnessed of 228 structures + 3
+anonymous-witness-only** across 375 files. Headline finding:
+`Observable` (`Physics/Quantum/HilbertSpaceQM.lean`) — the backbone type
+of the quantum layer — has 55 binder sites and **no named producer
+anywhere in the tree**; `PolymerType` (15 sites), `LocalHiddenVariableModel`
+(19), `LorentzianManifold` (16), `LocCovQFTTheory` (15) follow.
+
+Calibration, per the house first-run discipline (a new detector's first
+run measures the DETECTOR): two real bugs were caught against ground
+truth before shipping — `^\s*` in MULTILINE crossing newlines (broke
+line numbers → suppression misses; caught by the fixture), and the
+witness pass taking the first colon in a declaration, which can be a
+BINDER colon (`def pressure {γ : Type*} [PolymerType γ] : ℝ` counted as
+a PolymerType witness; caught because the rigor doc's own known
+positive was missing from the first live run — findings tripled 14 → 49
+after the fix). Disclosed false-negative surfaces: witnesses minted via
+anonymous constructors `⟨…⟩` inside proofs, `S.mk` applications, or
+under lambdas are not seen; a "finding" therefore means *no named
+producer*, not proved uninhabitedness. **Report-form only — never a
+gate**, per the standing never-gate-on-a-first-run rule.
