@@ -168,6 +168,19 @@ theorem Observable.spectrum_real (A : Observable H) :
   intro z hz
   exact A.isSelfAdj.im_eq_zero_of_mem_spectrum hz
 
+/-- **The identity observable — the first named `Observable` producer in
+the tree.** The s845 witness census (`make witness-census`) found
+`Observable` quantified over at 55 binder sites across three files with
+NO term-level producer anywhere: every theorem about observables ranged
+over a type nothing inhabited by name. The identity operator — measure
+"is the system there?", answer always 1 — is the canonical inhabitant,
+self-adjoint for free, and universe-polymorphic in H, so it witnesses
+inhabitation for every Hilbert space at once. -/
+noncomputable def identityObservable : Observable H where
+  op := 1
+  isSelfAdj := IsSelfAdjoint.one (H →L[ℂ] H)
+
+
 /-! ### Expectation value and Born rule -/
 
 /-- The expectation value of observable A in state ψ:
@@ -185,6 +198,18 @@ theorem expectationValue_real (A : Observable H) (ψ : QuantumState H) :
       = inner (𝕜 := ℂ) (A.op ψ.1) ψ.1 := inner_conj_symm _ _
     _ = inner (𝕜 := ℂ) ((ContinuousLinearMap.adjoint A.op) ψ.1) ψ.1 := by rw [h_adj]
     _ = inner (𝕜 := ℂ) ψ.1 (A.op ψ.1) := ContinuousLinearMap.adjoint_inner_left A.op ψ.1 ψ.1
+
+/-- The identity observable's expectation value is 1 in every state —
+⟨ψ, 1ψ⟩ = ‖ψ‖² = 1. The witness is nondegenerate: it exercises
+`expectationValue` on a concrete observable and pins the Born-rule
+normalization. -/
+theorem identityObservable_expectation (ψ : QuantumState H) :
+    expectationValue identityObservable ψ = 1 := by
+  unfold expectationValue identityObservable
+  simp only [ContinuousLinearMap.one_apply]
+  show RCLike.re (inner (𝕜 := ℂ) ψ.1 ψ.1) = 1
+  rw [inner_self_eq_norm_sq]
+  simp [ψ.2]
 
 /-- The variance of an observable in state ψ:
     Var_ψ(A) = ⟨A²⟩ − ⟨A⟩². -/
@@ -1289,6 +1314,7 @@ assert_no_sorry timeEvolution_unitary
 assert_no_sorry uncertainty_principle
 assert_no_sorry ehrenfest
 assert_no_sorry timeEvolution_hasDerivAt
+assert_no_sorry identityObservable_expectation
 assert_no_sorry timeEvolution_hasDerivAt_apply
 assert_no_sorry ehrenfest_general
 assert_no_sorry ehrenfest_general_expectation
