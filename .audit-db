@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T21:02:42.975255",
+  "generated": "2026-08-15T22:19:11.695005",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 370,
+    "files_audited": 375,
     "files_with_findings": 8,
-    "files_clean": 362,
+    "files_clean": 367,
     "integrity_avg": 96
   },
   "findings": [
@@ -1685,6 +1685,16 @@
       "auditDate": "2026-07-26"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "id": "qd_causal_records",
+      "label": "QD Causal Records",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-15"
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "id": "qd_density_operator",
       "label": "Density Operators",
@@ -1705,6 +1715,16 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "id": "qd_emergence_chain",
+      "label": "Classicality-to-Gravity Chain",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-15"
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "id": "qd_envariance",
       "label": "Envariance",
@@ -1722,6 +1742,26 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "id": "qd_objectivity_bound",
+      "label": "QD Objectivity Bound",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-14"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "id": "qd_objectivity_sharpness",
+      "label": "QD Sharp Constant",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-15"
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
@@ -2715,7 +2755,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-14"
+      "auditDate": "2026-08-15"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2828,7 +2868,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-14"
+      "auditDate": "2026-08-15"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -3503,6 +3543,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "id": "qd_darwinism_test",
+      "label": "Quantum Darwinism Photonic Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-14"
     },
     {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",

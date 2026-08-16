@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15T22:10:26.800182",
+  "generated": "2026-08-15T22:35:40.291696",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34004,6 +34004,41 @@
       "sorry_refs": [
         "horizontalLift_unique"
       ]
+    },
+    {
+      "description": "Reading the Mathlib source BEFORE writing (the `IsPicardLindelof`",
+      "session": 847,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsPicardLindelof"
+      ]
+    },
+    {
+      "description": "`noncomm_ring` closed the noncommutative rearrangement where `ring`",
+      "session": 847,
+      "heading": "What worked",
+      "sorry_refs": [
+        "noncomm_ring",
+        "ring"
+      ]
+    },
+    {
+      "description": "What didn't: the emission PLG parser rejected another",
+      "session": 847,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**\"Local existence\" is an arithmetic fact, not an analytic one, in",
+      "session": 847,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A falsifier carried is a claim compounding interest.** Three",
+      "session": 847,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37899,6 +37934,16 @@
       "type": "strategy",
       "context": "session_846",
       "description": "Iteration 5 plan per the narrative's own item 1: PRE-FLIGHT horizontalLift_unique the s838 way (print the signature, ask if topological-grade uniqueness is provable WITHOUT ODE structure) \u2014 no swing if it lands on Layer 7; then the cheap genuine census answer (standardObservable witness for the Obse"
+    },
+    {
+      "type": "strategy",
+      "context": "session_847",
+      "description": "session 847: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "matrix_lift_falsifier",
+      "description": "s847: RUN the s840 item-2 falsifier instead of carrying it a fourth session. The claim made three times: the Layer-7 referent (~900 LOC manifold-valued Picard-Lindelof) is the only road to the horizontalLift twins. The probe: solve g' = -A(t)*g in the MATRIX Banach algebra via Mathlib's actual ODE A"
     }
   ],
   "effectiveness": [
@@ -43202,10 +43247,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4677,
+    "journal_insights": 4682,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 12,
+    "activity_events": 14,
     "effectiveness_scored": 346
   },
   "by_module": {

@@ -277,12 +277,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-15T22:11:21-06:00 -->
+<!-- Last updated: 2026-08-15T22:36:35-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -310,16 +310,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       846 sessions
+       847 sessions
 
 ### Next Priority
-1. **The s840 item-2 falsifier is now the unambiguous next research
-   probe** (~200 LOC: matrix-Lie-group ODE in the ambient Banach
-   algebra + the staying-in-the-group conserved quantity). It serves
-   BOTH s840 children and either unblocks Layer 7 or corrects a
-   three-times-made claim. Right-sized for a fresh-context iteration.
-2. **`prop-2026-08-08-005`** (integral core, 26 of 58 carriers) under
-   the widened s826/s837 authorization — count cross-layer call sites
-   first (s839).
-3. **For Mischa (decision, not work):** `prop-2026-08-08-006` (front of
+1. **The two named matrix-grade bricks**: interval chaining past the
+   step bound (finite induction over a partition), and unitary-stay
+   (d/dt(g·g†) = 0 for anti-Hermitian A via `matrixLift_unique` against
+   the constant solution). Either is a clean one-session target.
+2. **Correct the carried prose**: the s840/s838 stage-plan language
+   quoting ~900 LOC for "the" road should cite the split price
+   (matrix vs manifold) — fold into the next touch of those documents
+   rather than a standalone sweep.
+3. **Standing decisions for Mischa unchanged**: `prop-2026-08-08-006`,
 - …(truncated — see latest journal)

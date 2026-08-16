@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-14T21:02:41.668252",
+  "generated": "2026-08-15T22:19:10.342450",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -33857,6 +33857,38 @@
       "signature": "theorem taoNet_le_verification (gen ver expo pub canon dig : \u211d) : (taoNet gen ver expo pub canon dig).capacity \u2264 ver",
       "hash": "157f547e858b74d8"
     },
+    "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean::HoldsRecordOf": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 98,
+      "name": "HoldsRecordOf",
+      "kind": "def",
+      "signature": "def HoldsRecordOf {C : Type*} [CausalSet C] (s e : C) : Prop := e \u2264 s /",
+      "hash": "284e814b67aa8f04"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean::records_in_causalFuture": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 107,
+      "name": "records_in_causalFuture",
+      "kind": "theorem",
+      "signature": "theorem records_in_causalFuture {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] {e s : C} (h : HoldsRecordOf s e) : s \u2208 causalFuture e",
+      "hash": "3b6aa90c9d12ba88"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean::recordHolders_card_le_causalFuture_card": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 126,
+      "name": "recordHolders_card_le_causalFuture_card",
+      "kind": "theorem",
+      "signature": "theorem recordHolders_card_le_causalFuture_card {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] (e : C) (S : Finset C) (hrec : \u2200 s \u2208 S, HoldsRecordOf s e) : S.card \u2264 (causalFuture e).card",
+      "hash": "63b64157b385027f"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean::spacelike_records_strict_common_cause": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 145,
+      "name": "spacelike_records_strict_common_cause",
+      "kind": "theorem",
+      "signature": "theorem spacelike_records_strict_common_cause {C : Type*} [CausalSet C] {e s t : C} (hst : \u00ac s \u2264 t) (hts : \u00ac t \u2264 s) (hs : HoldsRecordOf s e) (ht : HoldsRecordOf t e) : e < s \u2227 e < t",
+      "hash": "30c42881f507d4d3"
+    },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 181,
@@ -34177,6 +34209,70 @@
       "signature": "theorem pointer_states_minimize_entropy {d : \u2115} (model : PureDecoherenceModel d H_S H_E) (U : (H_S \u2297[\u2102] H_E) \u2243\u2097\u1d62[\u2102] (H_S \u2297[\u2102] H_E)) (hU : \u2200 i : Fin d, U (model.pointer_states i \u2297\u209c[\u2102] model.env_init) = model.pointer_states i \u2297\u209c[\u2102] model.env_evolved 1 i) (i : Fin d) : predictabilitySieveEntropy U model.env_init model.henv_norm (model.pointer_states i) (by rw [Orthonormal.norm_eq_one model.hortho]) = 0",
       "hash": "fc1de3bd45429087"
     },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::ClassicalityToGravityChain": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 103,
+      "name": "ClassicalityToGravityChain",
+      "kind": "structure",
+      "signature": "structure ClassicalityToGravityChain (N : \u2115) where /",
+      "hash": "6da233c3ae988151"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::chain_has_objectivity": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 125,
+      "name": "chain_has_objectivity",
+      "kind": "theorem",
+      "signature": "theorem chain_has_objectivity {N : \u2115} (c : ClassicalityToGravityChain N) : HasQuantumDarwinism c.setup c.\u03b4 c.R\u2080",
+      "hash": "317a09c844e0781d"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::chain_yields_einstein": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 133,
+      "name": "chain_yields_einstein",
+      "kind": "theorem",
+      "signature": "theorem chain_yields_einstein {N : \u2115} (c : ClassicalityToGravityChain N) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, c.data.ricci.toFun u v = 8 * Real.pi * c.data.G_newton * c.data.stressEnergy.toFun u v + f * Jacobson.minkowskiMetric.toFun u v",
+      "hash": "278a6c262c608b61"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::classicality_and_gravity": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 145,
+      "name": "classicality_and_gravity",
+      "kind": "theorem",
+      "signature": "theorem classicality_and_gravity {N : \u2115} (c : ClassicalityToGravityChain N) : HasQuantumDarwinism c.setup c.\u03b4 c.R\u2080 \u2227 \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, c.data.ricci.toFun u v = 8 * Real.pi * c.data.G_newton * c.data.stressEnergy.toFun u v + f * Jacobson.minkowskiMetric.toFun u v",
+      "hash": "0a20998cd4853b44"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::zeroForm": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 161,
+      "name": "zeroForm",
+      "kind": "def",
+      "signature": "noncomputable def zeroForm : Jacobson.SymBilinForm where toFun",
+      "hash": "cfdb641a54d8d223"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::flatVacuumData": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 168,
+      "name": "flatVacuumData",
+      "kind": "def",
+      "signature": "noncomputable def flatVacuumData : Jacobson.JacobsonData where ricci",
+      "hash": "55477db6eb337946"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::flatVacuum_clausius": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 175,
+      "name": "flatVacuum_clausius",
+      "kind": "theorem",
+      "signature": "theorem flatVacuum_clausius : Jacobson.ClausiusOnAllHorizons flatVacuumData",
+      "hash": "5849e2a55286a799"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean::flatChainProbe": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "line": 185,
+      "name": "flatChainProbe",
+      "kind": "def",
+      "signature": "noncomputable def flatChainProbe : ClassicalityToGravityChain 2 where setup",
+      "hash": "461e2d2fa256b303"
+    },
     "PhysProof/Foundations/QuantumDarwinism/Envariance.lean::IsEnvariant": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 190,
@@ -34448,6 +34544,278 @@
       "kind": "theorem",
       "signature": "theorem wheeler_survives_bell : \u00ac \u2203 (model : LocalHiddenVariableModel), model.correlation 0 0 = quantumCorrelation_singlet 0 (\u03c0 / 4) \u2227 model.correlation 0 1 = quantumCorrelation_singlet 0 (-(\u03c0 / 4)) \u2227 model.correlation 1 0 = quantumCorrelation_singlet (\u03c0 / 2) (\u03c0 / 4) \u2227 model.correlation 1 1 = quantumCorrelation_singlet (\u03c0 / 2) (-(\u03c0 / 4))",
       "hash": "482622623b596e19"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::system_entropy_le_bekenstein": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 124,
+      "name": "system_entropy_le_bekenstein",
+      "kind": "theorem",
+      "signature": "theorem system_entropy_le_bekenstein {N : \u2115} (setup : QDarwinismSetup N) (R E : \u211d) (hdim : 0 < Module.finrank \u2102 setup.H_S) (hcapS : (Module.finrank \u2102 setup.H_S : \u211d) \u2264 bekensteinMaxStates R E) : setup.system_entropy \u2264 bekensteinBound R E",
+      "hash": "428a106fe4c589c4"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::minSufficientFraction_ge_inv_card": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 149,
+      "name": "minSufficientFraction_ge_inv_card",
+      "kind": "theorem",
+      "signature": "theorem minSufficientFraction_ge_inv_card {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1)",
+      "hash": "d6abbdd5c268a796"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::minSufficientFraction_pos": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 183,
+      "name": "minSufficientFraction_pos",
+      "kind": "theorem",
+      "signature": "theorem minSufficientFraction_pos {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (hI_empty : fragmentMutualInfo setup \u2205 = 0) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) : 0 < minSufficientFraction setup \u03b4",
+      "hash": "b981126a6f90b733"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::redundancy_le_card_env": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 199,
+      "name": "redundancy_le_card_env",
+      "kind": "theorem",
+      "signature": "theorem redundancy_le_card_env {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (hI_empty : fragmentMutualInfo setup \u2205 = 0) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) : redundancy setup \u03b4 \u2264 (N : \u211d)",
+      "hash": "0d1b2165e8453009"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::sufficient_fragment_card_lower_bound": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 240,
+      "name": "sufficient_fragment_card_lower_bound",
+      "kind": "theorem",
+      "signature": "theorem sufficient_fragment_card_lower_bound {N : \u2115} (setup : QDarwinismSetup N) (\u03b4 : \u211d) (L : \u211d)",
+      "hash": "74ecb0857cf12b92"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::redundancy_le_of_capacity": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 274,
+      "name": "redundancy_le_of_capacity",
+      "kind": "theorem",
+      "signature": "theorem redundancy_le_of_capacity {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1)",
+      "hash": "7d1cc68c172aa1cf"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::objectivity_geometrically_bounded": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 339,
+      "name": "objectivity_geometrically_bounded",
+      "kind": "theorem",
+      "signature": "theorem objectivity_geometrically_bounded {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (L : \u211d) (hL : 0 < L) (hAL : \u2200 F : Finset (Fin N), setup.system_entropy - setup.S_fragment F \u2264 setup.S_system_fragment F) (hcap : \u2200 F : Finset (Fin N), setup.S_fragment F \u2264 (F.card : \u211d) * L) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) (R E : \u211d)",
+      "hash": "b18d94b21f4147dc"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::objectivity_finite_in_bounded_region": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 369,
+      "name": "objectivity_finite_in_bounded_region",
+      "kind": "theorem",
+      "signature": "theorem objectivity_finite_in_bounded_region {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (L : \u211d) (hL : 0 < L) (hAL : \u2200 F : Finset (Fin N), setup.system_entropy - setup.S_fragment F \u2264 setup.S_system_fragment F) (hcap : \u2200 F : Finset (Fin N), setup.S_fragment F \u2264 (F.card : \u211d) * L) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) (R E : \u211d) (hBek : (N : \u211d) * L \u2264 bekensteinBound R E) : redundancy setu",
+      "hash": "a3ce860b6173ac13"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 414,
+      "name": "mixedQubit",
+      "kind": "def",
+      "signature": "noncomputable def mixedQubit : DensityOperator (EuclideanSpace \u2102 (Fin 2)) where op",
+      "hash": "743873c8240aa121"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit_not_pure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 433,
+      "name": "mixedQubit_not_pure",
+      "kind": "theorem",
+      "signature": "theorem mixedQubit_not_pure : \u00ac mixedQubit.IsPure := by intro h have htr",
+      "hash": "e990dd0b927ac9dd"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit_entropy_pos": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 446,
+      "name": "mixedQubit_entropy_pos",
+      "kind": "theorem",
+      "signature": "theorem mixedQubit_entropy_pos : 0 < vonNeumannEntropy mixedQubit := by rcases lt_or_eq_of_le (vonNeumannEntropy_nonneg mixedQubit) with h | h \u00b7 exact h \u00b7 exact absurd ((vonNeumannEntropy_zero_iff_pure mixedQubit).mp h.symm) mixedQubit_not_pure /",
+      "hash": "1314f10d2d4a2685"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubitSetup": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 455,
+      "name": "broadcastQubitSetup",
+      "kind": "def",
+      "signature": "noncomputable def broadcastQubitSetup : QDarwinismSetup 2 where H_S",
+      "hash": "df6c502a5371fa8a"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_plateau": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 480,
+      "name": "broadcastQubit_plateau",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_plateau : fragmentMutualInfo broadcastQubitSetup {0} = broadcastQubitSetup.system_entropy",
+      "hash": "2feddd54385b5244"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_I_empty": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 488,
+      "name": "broadcastQubit_I_empty",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_I_empty : fragmentMutualInfo broadcastQubitSetup \u2205 = 0",
+      "hash": "3bd0a24f26457505"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubitPure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 498,
+      "name": "broadcastQubitPure",
+      "kind": "def",
+      "signature": "noncomputable def broadcastQubitPure : PureGlobalState broadcastQubitSetup where S_global_zero",
+      "hash": "b73bec958cc2a701"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_full_env_ceiling": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 517,
+      "name": "broadcastQubit_full_env_ceiling",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_full_env_ceiling : fragmentMutualInfo broadcastQubitSetup Finset.univ = 2 * broadcastQubitSetup.system_entropy",
+      "hash": "de71a1d07826f987"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_objectivity_bound": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 530,
+      "name": "broadcastQubit_objectivity_bound",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_objectivity_bound : redundancy broadcastQubitSetup (1/2) * ((1 - 1/2) * broadcastQubitSetup.system_entropy) \u2264 2 * (2 : \u211d) * vonNeumannEntropy mixedQubit",
+      "hash": "31149b616a85b744"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::redundancy_le_of_capacity_classical": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 144,
+      "name": "redundancy_le_of_capacity_classical",
+      "kind": "theorem",
+      "signature": "theorem redundancy_le_of_capacity_classical {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1)",
+      "hash": "08ee4bee9561b084"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::objectivity_geometrically_bounded_classical": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 210,
+      "name": "objectivity_geometrically_bounded_classical",
+      "kind": "theorem",
+      "signature": "theorem objectivity_geometrically_bounded_classical {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (L : \u211d) (hL : 0 < L) (hcapS : setup.system_entropy \u2264 (N : \u211d) * L) (hHolevo : \u2200 F : Finset (Fin N), F \u2260 Finset.univ \u2192 fragmentMutualInfo setup F \u2264 setup.S_fragment F) (hcap : \u2200 F : Finset (Fin N), setup.S_fragment F \u2264 (F.card : \u211d) * L) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) (R E",
+      "hash": "4ff0eb9d201e3403"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::objectivity_finite_in_bounded_region_classical": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 236,
+      "name": "objectivity_finite_in_bounded_region_classical",
+      "kind": "theorem",
+      "signature": "theorem objectivity_finite_in_bounded_region_classical {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (L : \u211d) (hL : 0 < L) (hcapS : setup.system_entropy \u2264 (N : \u211d) * L) (hHolevo : \u2200 F : Finset (Fin N), F \u2260 Finset.univ \u2192 fragmentMutualInfo setup F \u2264 setup.S_fragment F) (hcap : \u2200 F : Finset (Fin N), setup.S_fragment F \u2264 (F.card : \u211d) * L) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) (",
+      "hash": "d0a74d3f90be5279"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::broadcastQubit_holevo": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 273,
+      "name": "broadcastQubit_holevo",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_holevo : \u2200 F : Finset (Fin 2), F \u2260 Finset.univ \u2192 fragmentMutualInfo broadcastQubitSetup F \u2264 broadcastQubitSetup.S_fragment F",
+      "hash": "e31dadda4879cbfe"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::broadcastQubit_classical_bound": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 286,
+      "name": "broadcastQubit_classical_bound",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_classical_bound : redundancy broadcastQubitSetup (1/2) * ((1 - 1/2) * broadcastQubitSetup.system_entropy) \u2264 (2 : \u211d) * vonNeumannEntropy mixedQubit",
+      "hash": "7d741adf667025e8"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::mixedTwoQubit": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 340,
+      "name": "mixedTwoQubit",
+      "kind": "def",
+      "signature": "noncomputable def mixedTwoQubit : DensityOperator (EuclideanSpace \u2102 (Fin 4)) where op",
+      "hash": "5563f6cc6bafcf69"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::mixedTwoQubit_not_pure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 359,
+      "name": "mixedTwoQubit_not_pure",
+      "kind": "theorem",
+      "signature": "theorem mixedTwoQubit_not_pure : \u00ac mixedTwoQubit.IsPure := by intro h have htr",
+      "hash": "09d5d1334fedbe18"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::mixedTwoQubit_entropy_pos": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 372,
+      "name": "mixedTwoQubit_entropy_pos",
+      "kind": "theorem",
+      "signature": "theorem mixedTwoQubit_entropy_pos : 0 < vonNeumannEntropy mixedTwoQubit := by rcases lt_or_eq_of_le (vonNeumannEntropy_nonneg mixedTwoQubit) with h | h \u00b7 exact h \u00b7 exact absurd ((vonNeumannEntropy_zero_iff_pure mixedTwoQubit).mp h.symm) mixedTwoQubit_not_pure /-! ## Part IV: The Bell-pair witness \u2014 the second `QDarwinismSetup` in the tree Two independent Bell pairs: system S = S\u2081S\u2082 (two qubits, \u2102\u2074), environment E = E\u2081E\u2082 (one qubit each), with S\u2081E\u2081 and S\u2082E\u2082 maximally entangled: |\u03a8\u27e9 = |\u03a6\u207a\u27e9_{S\u2081E\u2081} ",
+      "hash": "dc24aa88655acf40"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPairSetup": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 401,
+      "name": "bellPairSetup",
+      "kind": "def",
+      "signature": "noncomputable def bellPairSetup : QDarwinismSetup 2 where H_S",
+      "hash": "c82725251893e7fd"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPair_mutualInfo": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 429,
+      "name": "bellPair_mutualInfo",
+      "kind": "theorem",
+      "signature": "theorem bellPair_mutualInfo (F : Finset (Fin 2)) : fragmentMutualInfo bellPairSetup F = (F.card : \u211d) * vonNeumannEntropy mixedTwoQubit",
+      "hash": "8ef6d6cc3d95a6b5"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPairPure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 438,
+      "name": "bellPairPure",
+      "kind": "def",
+      "signature": "noncomputable def bellPairPure : PureGlobalState bellPairSetup where S_global_zero",
+      "hash": "1e9c9784b6a65fd8"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPair_minSufficientFraction": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 463,
+      "name": "bellPair_minSufficientFraction",
+      "kind": "theorem",
+      "signature": "theorem bellPair_minSufficientFraction : minSufficientFraction bellPairSetup 0 = 1 / 2",
+      "hash": "746938c40a7b614f"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPair_redundancy": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 508,
+      "name": "bellPair_redundancy",
+      "kind": "theorem",
+      "signature": "theorem bellPair_redundancy : redundancy bellPairSetup 0 = 2 := by unfold redundancy rw [bellPair_minSufficientFraction] norm_num /",
+      "hash": "c97a4aec3f6e3daf"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPair_objectivity_bound": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 517,
+      "name": "bellPair_objectivity_bound",
+      "kind": "theorem",
+      "signature": "theorem bellPair_objectivity_bound : redundancy bellPairSetup 0 * ((1 - 0) * bellPairSetup.system_entropy) \u2264 2 * (2 : \u211d) * (vonNeumannEntropy mixedTwoQubit / 2)",
+      "hash": "65da04f7c00a4dbf"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPair_saturates_capacity": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 554,
+      "name": "bellPair_saturates_capacity",
+      "kind": "theorem",
+      "signature": "theorem bellPair_saturates_capacity : redundancy bellPairSetup 0 * ((1 - 0) * bellPairSetup.system_entropy) = 2 * (2 : \u211d) * (vonNeumannEntropy mixedTwoQubit / 2)",
+      "hash": "1ff3015425fad92c"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::capacity_constant_lt_two_fails": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 570,
+      "name": "capacity_constant_lt_two_fails",
+      "kind": "theorem",
+      "signature": "theorem capacity_constant_lt_two_fails (c : \u211d) (hc : c < 2) : \u00ac (redundancy bellPairSetup 0 * ((1 - 0) * bellPairSetup.system_entropy) \u2264 c * (2 : \u211d) * (vonNeumannEntropy mixedTwoQubit / 2))",
+      "hash": "c56fa6bfbcc2fa83"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::bellPair_not_classical": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "line": 584,
+      "name": "bellPair_not_classical",
+      "kind": "theorem",
+      "signature": "theorem bellPair_not_classical : \u00ac (\u2200 F : Finset (Fin 2), F \u2260 Finset.univ \u2192 fragmentMutualInfo bellPairSetup F \u2264 bellPairSetup.S_fragment F)",
+      "hash": "410250b8b0b2c624"
     },
     "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean::strongSubadditivity_matrix": {
       "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
@@ -35947,7 +36315,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 619,
+      "line": 620,
       "name": "PathVelocityCoordsProperty",
       "kind": "def",
       "signature": "def PathVelocityCoordsProperty (P : Type*) [TopologicalSpace P] : Prop := \u2203 (V : (Set.Icc (0 : \u211d) 1 \u2192 P) \u2192 Set.Icc (0 : \u211d) 1 \u2192 \u2115 \u2192 \u211d), \u2200 (p : P) (t : Set.Icc (0 : \u211d) 1), V (fun _ => p) t = fun _ => 0 /",
@@ -35955,7 +36323,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_coords_property": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 650,
+      "line": 651,
       "name": "pathVelocity_coords_property",
       "kind": "theorem",
       "signature": "theorem pathVelocity_coords_property (P : Type*) [TopologicalSpace P] : PathVelocityCoordsProperty P",
@@ -35963,7 +36331,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.assignment": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 671,
+      "line": 672,
       "name": "PathVelocityCoordsProperty.assignment",
       "kind": "def",
       "signature": "noncomputable def PathVelocityCoordsProperty.assignment {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) : (Set.Icc (0 : \u211d) 1 \u2192 P) \u2192 Set.Icc (0 : \u211d) 1 \u2192 \u2115 \u2192 \u211d",
@@ -35971,7 +36339,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_path": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 679,
+      "line": 680,
       "name": "PathVelocityCoordsProperty.constant_path",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_path {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) (t : Set.Icc (0 : \u211d) 1) : h.assignment (fun _ => p) t = fun _ => 0",
@@ -35979,7 +36347,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_path_apply": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 687,
+      "line": 688,
       "name": "PathVelocityCoordsProperty.constant_path_apply",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_path_apply {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) (t : Set.Icc (0 : \u211d) 1) (n : \u2115) : h.assignment (fun _ => p) t n = 0",
@@ -35987,7 +36355,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_path_all_t": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 697,
+      "line": 698,
       "name": "PathVelocityCoordsProperty.constant_path_all_t",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_path_all_t {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) : \u2200 t, h.assignment (fun _ => p) t = fun _ => 0",
@@ -35995,7 +36363,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_path_uniform": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 705,
+      "line": 706,
       "name": "PathVelocityCoordsProperty.constant_path_uniform",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_path_uniform {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) : \u2200 t n, h.assignment (fun _ => p) t n = 0",
@@ -36003,7 +36371,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_function_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 715,
+      "line": 716,
       "name": "PathVelocityCoordsProperty.constant_function_eq",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_function_eq {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (h\u03c3 : \u03c3 = fun _ => p) (t : Set.Icc (0 : \u211d) 1) : h.assignment \u03c3 t = fun _ => 0",
@@ -36011,7 +36379,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_paths_agree": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 726,
+      "line": 727,
       "name": "PathVelocityCoordsProperty.constant_paths_agree",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_paths_agree {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) (t s : Set.Icc (0 : \u211d) 1) : h.assignment (fun _ => p) t = h.assignment (fun _ => p) s",
@@ -36019,7 +36387,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.constant_path_sq_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 736,
+      "line": 737,
       "name": "PathVelocityCoordsProperty.constant_path_sq_zero",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.constant_path_sq_zero {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (p : P) (t : Set.Icc (0 : \u211d) 1) (n : \u2115) : (h.assignment (fun _ => p) t n) ^ 2 = 0",
@@ -36027,7 +36395,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.assignment_total": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 746,
+      "line": 747,
       "name": "PathVelocityCoordsProperty.assignment_total",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.assignment_total {P : Type*} [TopologicalSpace P] (h : PathVelocityCoordsProperty P) (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1) : \u2203 (v : \u2115 \u2192 \u211d), h.assignment \u03c3 t = v",
@@ -36035,7 +36403,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.zero_witness": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 758,
+      "line": 759,
       "name": "PathVelocityCoordsProperty.zero_witness",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.zero_witness (P : Type*) [TopologicalSpace P] : \u2203 (V : (Set.Icc (0 : \u211d) 1 \u2192 P) \u2192 Set.Icc (0 : \u211d) 1 \u2192 \u2115 \u2192 \u211d), \u2200 (p : P) (t : Set.Icc (0 : \u211d) 1), V (fun _ => p) t = fun _ => 0",
@@ -36043,7 +36411,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::PathVelocityCoordsProperty.nonempty": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 768,
+      "line": 769,
       "name": "PathVelocityCoordsProperty.nonempty",
       "kind": "theorem",
       "signature": "theorem PathVelocityCoordsProperty.nonempty (P : Type*) [TopologicalSpace P] : Nonempty (PathVelocityCoordsProperty P)",
@@ -36051,7 +36419,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_coords": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 785,
+      "line": 786,
       "name": "pathVelocity_coords",
       "kind": "def",
       "signature": "noncomputable def pathVelocity_coords {P : Type*} [TopologicalSpace P] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1) : \u2115 \u2192 \u211d",
@@ -36059,7 +36427,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 803,
+      "line": 804,
       "name": "pathVelocity",
       "kind": "def",
       "signature": "noncomputable def pathVelocity {P : Type*} [TopologicalSpace P] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1) : TangentData P",
@@ -36067,7 +36435,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 818,
+      "line": 819,
       "name": "pathVelocity_const_coords",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : \u211d) 1) : pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) t = fun _ => 0",
@@ -36075,7 +36443,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 826,
+      "line": 827,
       "name": "pathVelocity_const",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : \u211d) 1) : pathVelocity (fun (_ : Set.Icc (0 : \u211d) 1) => p) t = \u27e8p, fun _ => 0\u27e9",
@@ -36083,7 +36451,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords_at_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 861,
+      "line": 862,
       "name": "pathVelocity_const_coords_at_zero",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords_at_zero {P : Type*} [TopologicalSpace P] (p : P) : pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) \u27e8(0 : \u211d), by simp\u27e9 = fun _ => 0",
@@ -36091,7 +36459,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords_at_one": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 870,
+      "line": 871,
       "name": "pathVelocity_const_coords_at_one",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords_at_one {P : Type*} [TopologicalSpace P] (p : P) : pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) \u27e8(1 : \u211d), by simp\u27e9 = fun _ => 0",
@@ -36099,7 +36467,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords_apply": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 879,
+      "line": 880,
       "name": "pathVelocity_const_coords_apply",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords_apply {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : \u211d) 1) (n : \u2115) : pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) t n = 0",
@@ -36107,7 +36475,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords_sq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 888,
+      "line": 889,
       "name": "pathVelocity_const_coords_sq",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords_sq {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : \u211d) 1) (n : \u2115) : (pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) t n) ^ 2 = 0",
@@ -36115,7 +36483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords_agree": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 898,
+      "line": 899,
       "name": "pathVelocity_const_coords_agree",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords_agree {P : Type*} [TopologicalSpace P] (p : P) (t s : Set.Icc (0 : \u211d) 1) : pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) t = pathVelocity_coords (fun (_ : Set.Icc (0 : \u211d) 1) => p) s",
@@ -36123,7 +36491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_at_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 906,
+      "line": 907,
       "name": "pathVelocity_const_at_zero",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_at_zero {P : Type*} [TopologicalSpace P] (p : P) : pathVelocity (fun (_ : Set.Icc (0 : \u211d) 1) => p) \u27e8(0 : \u211d), by simp\u27e9 = \u27e8p, fun _ => 0\u27e9",
@@ -36131,7 +36499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_at_one": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 914,
+      "line": 915,
       "name": "pathVelocity_const_at_one",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_at_one {P : Type*} [TopologicalSpace P] (p : P) : pathVelocity (fun (_ : Set.Icc (0 : \u211d) 1) => p) \u27e8(1 : \u211d), by simp\u27e9 = \u27e8p, fun _ => 0\u27e9",
@@ -36139,7 +36507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_basePoint": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 925,
+      "line": 926,
       "name": "pathVelocity_const_basePoint",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_basePoint {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : \u211d) 1) : (pathVelocity (fun (_ : Set.Icc (0 : \u211d) 1) => p) t).basePoint = p",
@@ -36147,7 +36515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::pathVelocity_const_coords_field": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 933,
+      "line": 934,
       "name": "pathVelocity_const_coords_field",
       "kind": "theorem",
       "signature": "theorem pathVelocity_const_coords_field {P : Type*} [TopologicalSpace P] (p : P) (t : Set.Icc (0 : \u211d) 1) : (pathVelocity (fun (_ : Set.Icc (0 : \u211d) 1) => p) t).coords = fun _ => 0",
@@ -36155,7 +36523,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalPath": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 948,
+      "line": 949,
       "name": "HorizontalPath",
       "kind": "structure",
       "signature": "structure HorizontalPath {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) where /",
@@ -36163,7 +36531,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1029,
+      "line": 1030,
       "name": "HorizontalLiftOdeExistenceProperty",
       "kind": "def",
       "signature": "def HorizontalLiftOdeExistenceProperty {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (_hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : Prop",
@@ -36171,7 +36539,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.lift": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1179,
+      "line": 1180,
       "name": "HorizontalLiftOdeExistenceProperty.lift",
       "kind": "def",
       "signature": "noncomputable def HorizontalLiftOdeExistenceProperty.lift {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : Set.Icc (0 : \u211d) 1 \u2192 P",
@@ -36179,7 +36547,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.initial_condition": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1191,
+      "line": 1192,
       "name": "HorizontalLiftOdeExistenceProperty.initial_condition",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.initial_condition {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : h.lift \u27e80, by norm_num\u27e9 = p\u2080",
@@ -36187,7 +36555,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.covers": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1204,
+      "line": 1205,
       "name": "HorizontalLiftOdeExistenceProperty.covers",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.covers {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) (t : Set.Icc (0 : \u211d) 1) : PB.proj (h.lift t) = \u03b3 t",
@@ -36195,7 +36563,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1218,
+      "line": 1219,
       "name": "HorizontalLiftOdeExistenceProperty.horizontal",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.horizontal {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) (t : Set.Icc (0 : \u211d) 1) : \u03c9.form.apply (h.lift t) (pathVelocity h.lift t) = LieAlgebraOf.zero G",
@@ -36203,7 +36571,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.covers_at_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1233,
+      "line": 1234,
       "name": "HorizontalLiftOdeExistenceProperty.covers_at_zero",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.covers_at_zero {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : PB.proj (h.lift \u27e80, by norm_num\u27e9) = \u03b3 \u27e80, by norm_num\u27e9",
@@ -36211,7 +36579,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.covers_at_one": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1248,
+      "line": 1249,
       "name": "HorizontalLiftOdeExistenceProperty.covers_at_one",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.covers_at_one {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : PB.proj (h.lift \u27e81, by norm_num\u27e9) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -36219,7 +36587,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.proj_lift_zero": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1265,
+      "line": 1266,
       "name": "HorizontalLiftOdeExistenceProperty.proj_lift_zero",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeExistenceProperty.proj_lift_zero {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : PB.proj (h.lift \u27e80, by norm_num\u27e9) = \u03b3 \u27e80, by norm_num\u27e9",
@@ -36227,7 +36595,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeExistenceProperty.toHorizontalPath": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1281,
+      "line": 1282,
       "name": "HorizontalLiftOdeExistenceProperty.toHorizontalPath",
       "kind": "def",
       "signature": "noncomputable def HorizontalLiftOdeExistenceProperty.toHorizontalPath {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) : HorizontalPath \u03c9 \u03b3 where lift",
@@ -36235,7 +36603,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1309,
+      "line": 1310,
       "name": "HorizontalLiftOdeUniquenessProperty",
       "kind": "def",
       "signature": "def HorizontalLiftOdeUniquenessProperty {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) : Prop",
@@ -36243,7 +36611,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.unique_at": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1431,
+      "line": 1435,
       "name": "HorizontalLiftOdeUniquenessProperty.unique_at",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.unique_at {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_horiz\u2081",
@@ -36251,7 +36619,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.endpoint_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1451,
+      "line": 1455,
       "name": "HorizontalLiftOdeUniquenessProperty.endpoint_eq",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.endpoint_eq {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_hori",
@@ -36259,7 +36627,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.lift_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1470,
+      "line": 1474,
       "name": "HorizontalLiftOdeUniquenessProperty.lift_eq",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.lift_eq {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_horiz\u2081 :",
@@ -36267,7 +36635,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.pointwise_eq": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1494,
+      "line": 1498,
       "name": "HorizontalLiftOdeUniquenessProperty.pointwise_eq",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.pointwise_eq {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} (h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) (\u03c3\u2081 \u03c3\u2082 : Set.Icc (0 : \u211d) 1 \u2192 P) (h_start : \u03c3\u2081 \u27e80, by norm_num\u27e9 = \u03c3\u2082 \u27e80, by norm_num\u27e9) (h_covers\u2081 : \u2200 t, PB.proj (\u03c3\u2081 t) = \u03b3 t) (h_covers\u2082 : \u2200 t, PB.proj (\u03c3\u2082 t) = \u03b3 t) (h_hor",
@@ -36275,23 +36643,15 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::HorizontalLiftOdeUniquenessProperty.existsUnique_lift": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1514,
+      "line": 1518,
       "name": "HorizontalLiftOdeUniquenessProperty.existsUnique_lift",
       "kind": "theorem",
       "signature": "theorem HorizontalLiftOdeUniquenessProperty.existsUnique_lift {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M} {p\u2080 : P} {hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9} (hex : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080) (huniq : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3) : \u2203! \u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P, \u03c3 \u27e80, by norm_num\u27e9 = p\u2080 \u2227 (\u2200",
       "hash": "716cdcb5a5d2d629"
     },
-    "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_exists": {
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1545,
-      "name": "horizontalLift_exists",
-      "kind": "theorem",
-      "signature": "theorem horizontalLift_exists {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080",
-      "hash": "c1db89f9bc458705"
-    },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_exists_unconditional": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1592,
+      "line": 1586,
       "name": "horizontalLift_exists_unconditional",
       "kind": "theorem",
       "signature": "theorem horizontalLift_exists_unconditional {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080",
@@ -36299,7 +36659,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1614,
+      "line": 1608,
       "name": "horizontalLift_unique",
       "kind": "theorem",
       "signature": "theorem horizontalLift_unique {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hp\u2081 hp\u2082 : HorizontalPath \u03c9 \u03b3) (h_start : hp\u2081.lift \u27e80, by norm_num\u27e9 = hp\u2082.lift \u27e80, by norm_num\u27e9) : \u2200 t, hp\u2081.lift t = hp\u2082.lift t",
@@ -36307,7 +36667,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1650,
+      "line": 1647,
       "name": "parallelTransport",
       "kind": "def",
       "signature": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : P",
@@ -36315,7 +36675,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1660,
+      "line": 1657,
       "name": "parallelTransport_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj (parallelTransport \u03c9 \u03b3 p\u2080 hp\u2080) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -36323,7 +36683,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_same_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1673,
+      "line": 1671,
       "name": "parallelTransport_same_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj p = PB.proj (parallelTransport \u03c9 \u03b3 p hp)",
@@ -36331,7 +36691,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1703,
+      "line": 1701,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : G",
@@ -36339,7 +36699,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy_spec": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1715,
+      "line": 1713,
       "name": "holonomy_spec",
       "kind": "theorem",
       "signature": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : (holonomy \u03c9 \u03b3 hloop p hp) \u2022 p = parallelTransport \u03c9 \u03b3 p hp",
@@ -36347,7 +36707,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1731,
+      "line": 1729,
       "name": "holonomyGroup",
       "kind": "def",
       "signature": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : Set G",
@@ -36355,7 +36715,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_const_loop": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1771,
+      "line": 1766,
       "name": "parallelTransport_const_loop",
       "kind": "theorem",
       "signature": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : parallelTransport \u03c9 (fun _ => PB.proj p) p rfl = p",
@@ -36363,7 +36723,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup_one_mem": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1817,
+      "line": 1813,
       "name": "holonomyGroup_one_mem",
       "kind": "theorem",
       "signature": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : (1 : G) \u2208 holonomyGroup \u03c9 p",
@@ -50281,9 +50641,17 @@
       "signature": "theorem Observable.spectrum_real (A : Observable H) : A.spectrum' \u2286 {z : \u2102 | z.im = 0}",
       "hash": "15ce5c1979c343fc"
     },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::identityObservable": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 179,
+      "name": "identityObservable",
+      "kind": "def",
+      "signature": "noncomputable def identityObservable : Observable H where op",
+      "hash": "1f56df607214ed30"
+    },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::expectationValue": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 175,
+      "line": 188,
       "name": "expectationValue",
       "kind": "def",
       "signature": "noncomputable def expectationValue (A : Observable H) (\u03c8 : QuantumState H) : \u211d := (inner (\ud835\udd5c",
@@ -50291,15 +50659,23 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::expectationValue_real": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 179,
+      "line": 192,
       "name": "expectationValue_real",
       "kind": "theorem",
       "signature": "theorem expectationValue_real (A : Observable H) (\u03c8 : QuantumState H) : (inner (\ud835\udd5c",
       "hash": "0ddd0c2add80d02a"
     },
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::identityObservable_expectation": {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "line": 206,
+      "name": "identityObservable_expectation",
+      "kind": "theorem",
+      "signature": "theorem identityObservable_expectation (\u03c8 : QuantumState H) : expectationValue identityObservable \u03c8 = 1",
+      "hash": "327fc3c980140a95"
+    },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::variance": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 191,
+      "line": 216,
       "name": "variance",
       "kind": "def",
       "signature": "noncomputable def variance (A : Observable H) (\u03c8 : QuantumState H) : \u211d := expectationValue \u27e8A.op * A.op, A.isSelfAdj.pow 2\u27e9 \u03c8 - (expectationValue A \u03c8)^2 /",
@@ -50307,7 +50683,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::stdDev": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 196,
+      "line": 221,
       "name": "stdDev",
       "kind": "def",
       "signature": "noncomputable def stdDev (A : Observable H) (\u03c8 : QuantumState H) : \u211d := Real.sqrt (variance A \u03c8) /-! ### Commutator -/ /",
@@ -50315,7 +50691,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::commutator": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 202,
+      "line": 227,
       "name": "commutator",
       "kind": "def",
       "signature": "def commutator (A B : H \u2192L[\u2102] H) : H \u2192L[\u2102] H := A * B - B * A /",
@@ -50323,7 +50699,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::isCompatible": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 206,
+      "line": 231,
       "name": "isCompatible",
       "kind": "def",
       "signature": "def isCompatible (A B : Observable H) : Prop := commutator A.op B.op = 0 /-! ### Heisenberg uncertainty principle -/ /",
@@ -50331,7 +50707,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::norm_sq_shifted": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 220,
+      "line": 245,
       "name": "norm_sq_shifted",
       "kind": "lemma",
       "signature": "private lemma norm_sq_shifted (A : Observable H) (\u03c8 : QuantumState H) : \u2016A.op \u03c8.1 - (\u2191(expectationValue A \u03c8) : \u2102) \u2022 \u03c8.1\u2016^2 = variance A \u03c8",
@@ -50339,7 +50715,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::stdDev_eq_norm_shifted": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 242,
+      "line": 267,
       "name": "stdDev_eq_norm_shifted",
       "kind": "lemma",
       "signature": "private lemma stdDev_eq_norm_shifted (A : Observable H) (\u03c8 : QuantumState H) : stdDev A \u03c8 = \u2016A.op \u03c8.1 - (\u2191(expectationValue A \u03c8) : \u2102) \u2022 \u03c8.1\u2016",
@@ -50347,7 +50723,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::commutator_inner_selfAdj": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 250,
+      "line": 275,
       "name": "commutator_inner_selfAdj",
       "kind": "lemma",
       "signature": "private lemma commutator_inner_selfAdj (A B : H \u2192L[\u2102] H) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) (x : H) : inner (\ud835\udd5c",
@@ -50355,7 +50731,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::commutator_inner_eq": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 267,
+      "line": 292,
       "name": "commutator_inner_eq",
       "kind": "lemma",
       "signature": "private lemma commutator_inner_eq (A B : Observable H) (\u03c8 : QuantumState H) : inner (\ud835\udd5c",
@@ -50363,7 +50739,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::uncertainty_principle": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 304,
+      "line": 329,
       "name": "uncertainty_principle",
       "kind": "theorem",
       "signature": "theorem uncertainty_principle (A B : Observable H) (\u03c8 : QuantumState H) : stdDev A \u03c8 * stdDev B \u03c8 \u2265 (1 / 2) * \u2016(inner (\ud835\udd5c",
@@ -50371,7 +50747,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 330,
+      "line": 355,
       "name": "timeEvolution",
       "kind": "def",
       "signature": "noncomputable def timeEvolution (H_op : Observable H) (t : \u211d) : H \u2192L[\u2102] H := NormedSpace.exp ((-Complex.I * \u2191t) \u2022 H_op.op) /",
@@ -50379,7 +50755,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_unitary": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 351,
+      "line": 376,
       "name": "timeEvolution_unitary",
       "kind": "theorem",
       "signature": "theorem timeEvolution_unitary (H_op : Observable H) (t : \u211d) : (timeEvolution H_op t).adjoint * timeEvolution H_op t = 1",
@@ -50387,7 +50763,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::commutator_skewAdj": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 361,
+      "line": 386,
       "name": "commutator_skewAdj",
       "kind": "lemma",
       "signature": "private lemma commutator_skewAdj (A B : H \u2192L[\u2102] H) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) : star (commutator A B) = -commutator A B",
@@ -50395,7 +50771,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::eq_zero_of_selfAdj_and_skewAdj": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 368,
+      "line": 393,
       "name": "eq_zero_of_selfAdj_and_skewAdj",
       "kind": "lemma",
       "signature": "private lemma eq_zero_of_selfAdj_and_skewAdj (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (hskew : star T = -T) : T = 0",
@@ -50403,7 +50779,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::commutator_eq_zero_of_selfAdj": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 380,
+      "line": 405,
       "name": "commutator_eq_zero_of_selfAdj",
       "kind": "lemma",
       "signature": "private lemma commutator_eq_zero_of_selfAdj (A H_op : Observable H) (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) : commutator A.op H_op.op = 0",
@@ -50411,7 +50787,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::commute_timeEvolution_of_commutator_zero": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 388,
+      "line": 413,
       "name": "commute_timeEvolution_of_commutator_zero",
       "kind": "lemma",
       "signature": "private lemma commute_timeEvolution_of_commutator_zero (A H_op : Observable H) (t : \u211d) (hzero : commutator A.op H_op.op = 0) : Commute A.op (timeEvolution H_op t)",
@@ -50419,7 +50795,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::expectationValue_const_of_commutator_zero": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 398,
+      "line": 423,
       "name": "expectationValue_const_of_commutator_zero",
       "kind": "lemma",
       "signature": "private lemma expectationValue_const_of_commutator_zero (A H_op : Observable H) (\u03c8 : QuantumState H) (hevo : \u2200 t, \u2016timeEvolution H_op t \u03c8.1\u2016 = 1) (hzero : commutator A.op H_op.op = 0) (t : \u211d) : expectationValue A \u27e8timeEvolution H_op t \u03c8.1, hevo t\u27e9 = expectationValue A \u03c8",
@@ -50427,7 +50803,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::ehrenfest": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 426,
+      "line": 451,
       "name": "ehrenfest",
       "kind": "theorem",
       "signature": "theorem ehrenfest (A H_op : Observable H) (\u03c8 : QuantumState H) (hevo : \u2200 t, \u2016timeEvolution H_op t \u03c8.1\u2016 = 1) (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) : HasDerivAt (fun t => expectationValue A \u27e8timeEvolution H_op t \u03c8.1, hevo t\u27e9) 0 0 \u2194 expectationValue \u27e8commutator A.op H_op.op, hcomm\u27e9 \u03c8 = 0",
@@ -50435,7 +50811,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_hasDerivAt": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 472,
+      "line": 497,
       "name": "timeEvolution_hasDerivAt",
       "kind": "theorem",
       "signature": "theorem timeEvolution_hasDerivAt (H_op : Observable H) (t : \u211d) : HasDerivAt (fun s : \u211d => timeEvolution H_op s) ((-Complex.I) \u2022 (timeEvolution H_op t * H_op.op)) t",
@@ -50443,7 +50819,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::hasDerivAt_clm_comp": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 494,
+      "line": 519,
       "name": "hasDerivAt_clm_comp",
       "kind": "theorem",
       "signature": "private theorem hasDerivAt_clm_comp {F G : Type*} [NormedAddCommGroup F] [NormedSpace \u211d F] [NormedSpace \u2102 F] [IsScalarTower \u211d \u2102 F] [NormedAddCommGroup G] [NormedSpace \u211d G] [NormedSpace \u2102 G] [IsScalarTower \u211d \u2102 G] (L : F \u2192L[\u2102] G) {g : \u211d \u2192 F} {g' : F} {t : \u211d} (hg : HasDerivAt g g' t) : HasDerivAt (fun s => L (g s)) (L g') t",
@@ -50451,7 +50827,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_hasDerivAt_apply": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 504,
+      "line": 529,
       "name": "timeEvolution_hasDerivAt_apply",
       "kind": "theorem",
       "signature": "theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (fun s : \u211d => timeEvolution H_op s \u03c8.1) ((-Complex.I) \u2022 (H_op.op (timeEvolution H_op t \u03c8.1))) t",
@@ -50459,7 +50835,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::ehrenfest_general": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 527,
+      "line": 552,
       "name": "ehrenfest_general",
       "kind": "theorem",
       "signature": "theorem ehrenfest_general (A H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (fun s : \u211d => inner (\ud835\udd5c",
@@ -50467,7 +50843,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::ehrenfest_general_expectation": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 563,
+      "line": 588,
       "name": "ehrenfest_general_expectation",
       "kind": "theorem",
       "signature": "theorem ehrenfest_general_expectation (A H_op : Observable H) (\u03c8 : QuantumState H) (hevo : \u2200 s, \u2016timeEvolution H_op s \u03c8.1\u2016 = 1) (t : \u211d) : HasDerivAt (fun s : \u211d => expectationValue A \u27e8timeEvolution H_op s \u03c8.1, hevo s\u27e9) (Complex.I * inner (\ud835\udd5c",
@@ -50475,7 +50851,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 606,
+      "line": 631,
       "name": "survivalAmplitude",
       "kind": "def",
       "signature": "noncomputable def survivalAmplitude (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2102 := inner (\ud835\udd5c",
@@ -50483,7 +50859,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_zero": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 610,
+      "line": 635,
       "name": "timeEvolution_zero",
       "kind": "lemma",
       "signature": "private lemma timeEvolution_zero (H_op : Observable H) : timeEvolution H_op 0 = 1 := by unfold timeEvolution simp [NormedSpace.exp_zero] /",
@@ -50491,7 +50867,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_zero": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 615,
+      "line": 640,
       "name": "survivalAmplitude_zero",
       "kind": "theorem",
       "signature": "theorem survivalAmplitude_zero (H_op : Observable H) (\u03c8 : QuantumState H) : survivalAmplitude H_op \u03c8 0 = 1",
@@ -50499,7 +50875,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_hasDerivAt": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 626,
+      "line": 651,
       "name": "survivalAmplitude_hasDerivAt",
       "kind": "theorem",
       "signature": "theorem survivalAmplitude_hasDerivAt (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (survivalAmplitude H_op \u03c8) (-Complex.I * inner (\ud835\udd5c",
@@ -50507,7 +50883,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_hasDerivAt_zero": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 639,
+      "line": 664,
       "name": "survivalAmplitude_hasDerivAt_zero",
       "kind": "theorem",
       "signature": "theorem survivalAmplitude_hasDerivAt_zero (H_op : Observable H) (\u03c8 : QuantumState H) : HasDerivAt (survivalAmplitude H_op \u03c8) (-Complex.I * (expectationValue H_op \u03c8 : \u2102)) 0",
@@ -50515,7 +50891,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_inner_map": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 653,
+      "line": 678,
       "name": "timeEvolution_inner_map",
       "kind": "theorem",
       "signature": "theorem timeEvolution_inner_map (H_op : Observable H) (t : \u211d) (x y : H) : inner (\ud835\udd5c",
@@ -50523,7 +50899,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_isometry": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 663,
+      "line": 688,
       "name": "timeEvolution_isometry",
       "kind": "theorem",
       "signature": "theorem timeEvolution_isometry (H_op : Observable H) (t : \u211d) (x : H) : \u2016timeEvolution H_op t x\u2016 = \u2016x\u2016",
@@ -50531,7 +50907,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_speed": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 676,
+      "line": 701,
       "name": "timeEvolution_speed",
       "kind": "theorem",
       "signature": "theorem timeEvolution_speed (H_op : Observable H) (x : H) (t : \u211d) : \u2016(-Complex.I) \u2022 (H_op.op (timeEvolution H_op t x))\u2016 = \u2016H_op.op x\u2016",
@@ -50539,7 +50915,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_projective_speed": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 706,
+      "line": 731,
       "name": "timeEvolution_projective_speed",
       "kind": "theorem",
       "signature": "theorem timeEvolution_projective_speed (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2016H_op.op (timeEvolution H_op t \u03c8.1) - (\u2191(expectationValue H_op \u03c8) : \u2102) \u2022 timeEvolution H_op t \u03c8.1\u2016 = stdDev H_op \u03c8",
@@ -50547,7 +50923,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_norm_le_one": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 735,
+      "line": 760,
       "name": "survivalAmplitude_norm_le_one",
       "kind": "theorem",
       "signature": "theorem survivalAmplitude_norm_le_one (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2016survivalAmplitude H_op \u03c8 t\u2016 \u2264 1",
@@ -50555,7 +50931,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 746,
+      "line": 771,
       "name": "survivalProbability",
       "kind": "def",
       "signature": "noncomputable def survivalProbability (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u211d := \u2016survivalAmplitude H_op \u03c8 t\u2016 ^ 2 /",
@@ -50563,7 +50939,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_zero": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 750,
+      "line": 775,
       "name": "survivalProbability_zero",
       "kind": "theorem",
       "signature": "theorem survivalProbability_zero (H_op : Observable H) (\u03c8 : QuantumState H) : survivalProbability H_op \u03c8 0 = 1",
@@ -50571,7 +50947,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_nonneg": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 759,
+      "line": 784,
       "name": "survivalProbability_nonneg",
       "kind": "theorem",
       "signature": "theorem survivalProbability_nonneg (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : 0 \u2264 survivalProbability H_op \u03c8 t",
@@ -50579,7 +50955,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_le_one": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 767,
+      "line": 792,
       "name": "survivalProbability_le_one",
       "kind": "theorem",
       "signature": "theorem survivalProbability_le_one (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : survivalProbability H_op \u03c8 t \u2264 1",
@@ -50587,7 +50963,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::cosSq_le_of_arccos_le": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 782,
+      "line": 807,
       "name": "cosSq_le_of_arccos_le",
       "kind": "theorem",
       "signature": "theorem cosSq_le_of_arccos_le {r \u03b8 : \u211d} (hr1 : -1 \u2264 r) (hr2 : r \u2264 1) (h\u03b80 : 0 \u2264 \u03b8) (h\u03b8 : \u03b8 \u2264 Real.pi / 2) (hang : Real.arccos r \u2264 \u03b8) : Real.cos \u03b8 ^ 2 \u2264 r ^ 2",
@@ -50595,7 +50971,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAmplitude_orthogonal_norm": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 799,
+      "line": 824,
       "name": "survivalAmplitude_orthogonal_norm",
       "kind": "theorem",
       "signature": "theorem survivalAmplitude_orthogonal_norm (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : \u2016timeEvolution H_op t \u03c8.1 - (survivalAmplitude H_op \u03c8 t) \u2022 \u03c8.1\u2016 ^ 2 = 1 - \u2016survivalAmplitude H_op \u03c8 t\u2016 ^ 2",
@@ -50603,7 +50979,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::shifted_velocity_orthogonal": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 820,
+      "line": 845,
       "name": "shifted_velocity_orthogonal",
       "kind": "theorem",
       "signature": "theorem shifted_velocity_orthogonal (H_op : Observable H) (\u03c8 : QuantumState H) : inner (\ud835\udd5c",
@@ -50611,7 +50987,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_hasDerivAt": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 840,
+      "line": 865,
       "name": "survivalProbability_hasDerivAt",
       "kind": "theorem",
       "signature": "theorem survivalProbability_hasDerivAt (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (survivalProbability H_op \u03c8) (2 * inner (\ud835\udd5c",
@@ -50619,7 +50995,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_deriv_abs_le": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 864,
+      "line": 889,
       "name": "survivalProbability_deriv_abs_le",
       "kind": "theorem",
       "signature": "theorem survivalProbability_deriv_abs_le (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : |2 * inner (\ud835\udd5c",
@@ -50627,7 +51003,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::stdDev_nonneg": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 943,
+      "line": 968,
       "name": "stdDev_nonneg",
       "kind": "theorem",
       "signature": "theorem stdDev_nonneg (A : Observable H) (\u03c8 : QuantumState H) : 0 \u2264 stdDev A \u03c8 := Real.sqrt_nonneg _ open Filter Topology Set in /",
@@ -50635,7 +51011,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_continuous": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 949,
+      "line": 974,
       "name": "survivalProbability_continuous",
       "kind": "theorem",
       "signature": "theorem survivalProbability_continuous (H_op : Observable H) (\u03c8 : QuantumState H) : Continuous (survivalProbability H_op \u03c8)",
@@ -50643,7 +51019,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAngle_hasDerivAt_lobe": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 960,
+      "line": 985,
       "name": "survivalAngle_hasDerivAt_lobe",
       "kind": "theorem",
       "signature": "theorem survivalAngle_hasDerivAt_lobe (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) (hpos : 0 < survivalProbability H_op \u03c8 t) (hlt : survivalProbability H_op \u03c8 t < 1) : \u2203 d : \u211d, HasDerivAt (fun s => Real.arccos (Real.sqrt (survivalProbability H_op \u03c8 s))) d t \u2227 |d| \u2264 stdDev H_op \u03c8",
@@ -50651,7 +51027,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::sqrt_one_sub_survivalProbability_le": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 1017,
+      "line": 1042,
       "name": "sqrt_one_sub_survivalProbability_le",
       "kind": "theorem",
       "signature": "theorem sqrt_one_sub_survivalProbability_le (H_op : Observable H) (\u03c8 : QuantumState H) {x z : \u211d} (hP1 : survivalProbability H_op \u03c8 x = 1) (hxz : x \u2264 z) : Real.sqrt (1 - survivalProbability H_op \u03c8 z) \u2264 stdDev H_op \u03c8 * (z - x)",
@@ -50659,7 +51035,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalAngle_right_slope_le_at_one": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 1134,
+      "line": 1159,
       "name": "survivalAngle_right_slope_le_at_one",
       "kind": "theorem",
       "signature": "theorem survivalAngle_right_slope_le_at_one (H_op : Observable H) (\u03c8 : QuantumState H) (x : \u211d) (hP1 : survivalProbability H_op \u03c8 x = 1) (r : \u211d) (hr : stdDev H_op \u03c8 < r) : \u2203\u1da0 z in \ud835\udcdd[>] x, slope (fun s => Real.arccos (Real.sqrt (survivalProbability H_op \u03c8 s))) x z < r",
@@ -50667,7 +51043,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::arccos_survivalProbability_le": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 1199,
+      "line": 1224,
       "name": "arccos_survivalProbability_le",
       "kind": "theorem",
       "signature": "theorem arccos_survivalProbability_le (H_op : Observable H) (\u03c8 : QuantumState H) {t : \u211d} (ht : 0 \u2264 t) : Real.arccos (Real.sqrt (survivalProbability H_op \u03c8 t)) \u2264 stdDev H_op \u03c8 * t",
@@ -50675,7 +51051,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::survivalProbability_ge_cosSq": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 1246,
+      "line": 1271,
       "name": "survivalProbability_ge_cosSq",
       "kind": "theorem",
       "signature": "theorem survivalProbability_ge_cosSq (H_op : Observable H) (\u03c8 : QuantumState H) {t : \u211d} (ht : 0 \u2264 t) (ht\u03c0 : stdDev H_op \u03c8 * t \u2264 Real.pi / 2) : Real.cos (stdDev H_op \u03c8 * t) ^ 2 \u2264 survivalProbability H_op \u03c8 t",
@@ -50683,7 +51059,7 @@
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::orthogonalization_time_bound": {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 1269,
+      "line": 1294,
       "name": "orthogonalization_time_bound",
       "kind": "theorem",
       "signature": "theorem orthogonalization_time_bound (H_op : Observable H) (\u03c8 : QuantumState H) {\u03c4 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (horth : survivalProbability H_op \u03c8 \u03c4 = 0) : Real.pi / 2 \u2264 stdDev H_op \u03c8 * \u03c4",
@@ -65984,6 +66360,62 @@
       "kind": "theorem",
       "signature": "theorem grover_3qubit_iterations_matches_derived : (grover_3qubit_iterations.value : \u211d) = ((\u230a(Real.pi / 4) * Real.sqrt 8\u230b : \u2124) : \u211d)",
       "hash": "5bc90e08633f1c7b"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qdPhotonicBranchingFidelityA": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 130,
+      "name": "qdPhotonicBranchingFidelityA",
+      "kind": "def",
+      "signature": "def qdPhotonicBranchingFidelityA : Measurement where experimentName",
+      "hash": "31cbb830f4125932"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qdPhotonicBranchingFidelityB": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 142,
+      "name": "qdPhotonicBranchingFidelityB",
+      "kind": "def",
+      "signature": "def qdPhotonicBranchingFidelityB : Measurement where experimentName",
+      "hash": "16150d672641ac9c"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qdPhotonicObjectivityTestA_consistent": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 171,
+      "name": "qdPhotonicObjectivityTestA_consistent",
+      "kind": "theorem",
+      "signature": "theorem qdPhotonicObjectivityTestA_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "0fc6eb1d1c7f97a8"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qdPhotonicObjectivityTestB_consistent": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 188,
+      "name": "qdPhotonicObjectivityTestB_consistent",
+      "kind": "theorem",
+      "signature": "theorem qdPhotonicObjectivityTestB_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "fbe237f2700abe75"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::qd_photonic_falsifies_biseparability": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 205,
+      "name": "qd_photonic_falsifies_biseparability",
+      "kind": "theorem",
+      "signature": "theorem qd_photonic_falsifies_biseparability (T : Prop) (hT : T \u2192 (qdPhotonicBranchingFidelityA.value : \u211d) - qdPhotonicBranchingFidelityA.uncertainty \u2264 1/2) : \u00ac T",
+      "hash": "4807c3ff803fb7ed"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::ghz_model_plateau_ratio_one": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 226,
+      "name": "ghz_model_plateau_ratio_one",
+      "kind": "theorem",
+      "signature": "theorem ghz_model_plateau_ratio_one : QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {0} / QuantumDarwinism.broadcastQubitSetup.system_entropy = 1",
+      "hash": "a04227d66804864f"
+    },
+    "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean::ghz_model_ceiling_ratio_two": {
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "line": 238,
+      "name": "ghz_model_ceiling_ratio_two",
+      "kind": "theorem",
+      "signature": "theorem ghz_model_ceiling_ratio_two : QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup Finset.univ / QuantumDarwinism.broadcastQubitSetup.system_entropy = 2",
+      "hash": "a4f196728e8f839b"
     },
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean::barreiro_2008_sdc_capacity": {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",

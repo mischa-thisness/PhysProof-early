@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15T22:19:09.862347",
+  "generated": "2026-08-15T22:35:39.377759",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -19735,8 +19735,7 @@
           "timestamp": "2026-08-15T22:31:08.412497"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 847
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -48126,6 +48125,46 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "body": "# The Matrix Lift Probe: the s840 re-pricing falsifier, run\n\nThe claim under test (made s840, carried s841-846 unrun): the honest\nroad to the `horizontalLift` twins is charter Layer 7 \u2014 manifold-valued\nPicard-Lindel\u00f6f + flow extension + equivariant patching, ~900 LOC \u2014\nbecause \"Mathlib Picard-Lindel\u00f6f requires NormedSpace + HasDerivAt and\nthe bundle total space carries only TopologicalSpace.\"\n\nThe probe: for MATRIX gauge groups the lift equation in a trivialisation\nis the linear ODE g'(t) = -A(t)\u00b7g(t) in the ambient Banach algebra, and\nthat setting HAS the NormedSpace structure. Measured here:\n\n* Existence \u2014 Mathlib's `IsPicardLindelof` applies verbatim; one\n  instance yields a solution on the ENTIRE requested `Icc` (locality is\n  only the `L\u00b7T \u2264 a` arithmetic between the field bound and the ball).\n* Uniqueness \u2014 Gronwall (`ODE_solution_unique_of_mem_Icc_right`),\n  global-in-the-ball, same grade.\n\n## What this does and does not re-price (honest scope)\n\n1. The bundle-grade twins are NOT closed by this file \u2014 their statements\n   quantify over a bare TopologicalSpace total space with a\n  `Classical.choose` velocity; this probe lives at the matrix grade.\n2. What remains for a full matrix-grade lift: interval CHAINING past the\n   `L\u00b7T \u2264 a` step bound (finite induction, elementary), and the\n   unitary-stay conservation argument (g\u00b7g\u2020 solves a linear ODE with\n   constant solution 1; uniqueness forces g\u00b7g\u2020 \u2261 1 for anti-Hermitian A\n   \u2014 the Gronwall route landed here is exactly the tool). Both are\n   bounded, named bricks \u2014 nothing in them is manifold PL.\n3. Verdict for the Layer-7 pricing: the ~900-LOC estimate conflates the\n   manifold-general case with the matrix case; the matrix case rides\n   existing Mathlib API at two orders of magnitude less code. Recorded\n   in the s847 journal + attempt-log.",
+      "id": "matrix_horizontal_lift",
+      "label": "Matrix Horizontal Lift",
+      "phase": 2,
+      "difficulty": "medium",
+      "blockedBy": [
+        "connection"
+      ],
+      "desc": "The s840 item-2 falsifier, RUN \u2014 does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer \u2014 YES at the Banach-algebra grade \u2014 existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic) and Gronwall uniqueness, both landed here. What remains for the full re-pricing is NAMED with measurements \u2014 interval chaining, the unitary-stay conservation argument, and the type gap to the bundle-grade twins.",
+      "relevance": "Three sessions carried the claim that the horizontalLift twins' only road is a ~900-LOC manifold-valued Picard-Lindelof build. This probe converts that third-hand claim into first-hand measurement \u2014 for MATRIX gauge groups, the linear lift ODE needs no manifold PL at all \u2014 the field is a mulLeft continuous linear map, Mathlib's IsPicardLindelof applies verbatim, and uniqueness is Gronwall. The bundle-grade twins are untouched (different types; the probe does not close them) but the Layer-7 pricing conversation now has a measured floor.",
+      "diffRationale": "Medium. The mathematics is textbook linear-ODE theory; the work is instantiating Mathlib's IsPicardLindelof fields (nnnorm coercions, subtype time, interval arithmetic) honestly.",
+      "ref": "Kobayashi & Nomizu I \u00a7II.3, Hartman (Ordinary Differential Equations) Ch. IV, Mathlib Analysis.ODE",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/PicardLindelof.html",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-15",
+      "links": [
+        {
+          "title": "Mathlib PicardLindelof",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/PicardLindelof.html",
+          "type": "docs"
+        },
+        {
+          "title": "Mathlib Gronwall",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/Gronwall.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kobayashi & Nomizu I",
+          "url": "https://doi.org/10.1002/9781118165584",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
       "body": "# Parallel transport along a named subdivision\n\n**`prop-2026-08-08-003`, Stage 0 and Stage 2, executed at the honest grade.**\n\n## Stage 0 \u2014 the design decision, and the measured reason for it\n\n`parallelTransport` must gain a subdivision. The proposal offered three shapes:\n(a) an explicit subdivision parameter, (b) `parallelTransportAlong` as a\nsubdivision-indexed family, (c) wait for the smooth grade. Both the proposal and\nthe s837 stage plan recommended **(b)**, on taste. This module adopts (b), and\nrecords a reason stronger than taste, measured in s838:\n\n**At this grade the endpoint is not known to be subdivision-independent, so a\nbare `parallelTransport \u03b3 p\u2080` would assert a well-definedness the grade cannot\nsupply.** `HorizontalLiftDerivUniquenessProperty` quantifies over the\nsubdivision `t` and the patch assignment `idx` and requires *both* lifts to use\nthe same ones; nothing at this grade relates `A i` to `A j` on an overlap (that\nis the gauge law, and it needs differentiable transitions \u2014 the standing\nsmooth-grade non-deliverable). So uniqueness is available exactly over a common\nsubdivision, and shape (b) is the only shape whose well-definedness theorem is\nprovable here. Shape (a) is the same content with an uglier signature; shape (c)\ndefers indefinitely.\n\nThe subdivision is therefore **in the type**, not hidden in a `Classical.choose`.\nThat is the whole point: the defect this road exists to repair\n(`BundleHorizontalLift.lean` \u00a7 S5d/S5e) was a `Classical.choose` standing where a\nreal object belonged.\n\n## What this module does NOT do \u2014 read before citing it\n\nIt does **not** retire `horizontalLift_ode_existence` or\n`horizontalLift_ode_uniqueness`, and it does not re-found `Connection.lean`'s\n`horizontalLift_exists`, `parallelTransport`, or `holonomy`. The s837 stage plan\nsaid Stage 1 would re-found `horizontalLift_exists` on\n`horizontalLift_deriv_existence`, with one hypothesis strengthened\n(`PrincipalBundle` to `LocallyTrivialPrincipalBundle`). Read off the two types\n(s838, both signatures printed and compared), the gap is **six** changes, and\nthe load-bearing one is not a strengthening:\n\n1. `PrincipalBundle G P M` to `LocallyTrivialPrincipalBundle (Multiplicative E) P M \u03b9`\n   \u2014 the change the plan named, and a genuine strengthening.\n2. **`G` an arbitrary topological group, to `Multiplicative E` for `E` a normed\n   real vector space.** `Multiplicative E` is then a `CommGroup` \u2014 the instance\n   is found by `inferInstance` \u2014 so this **restricts the theorem to abelian\n   structure groups**. That is a narrowing of what the theorem is *about*, not a\n   strengthening of hypotheses about the same objects, and it is load-bearing:\n   the Yang-Mills road needs `SU(N)`, non-abelian for `N \u2265 2`.\n3. `ConnectionForm G P M PB` to a chosen per-patch field `A : \u03b9 \u2192 \u211d \u2192 (E \u2192L[\u211d] E)`.\n   No map from the former to the latter exists in the tree; building one is the\n   gauge-potential extraction, which needs the smooth grade.\n4. New analytic hypotheses with no counterpart in the old statement: a uniform\n   bound `\u2016A i t\u2016 \u2264 Mb i`, continuity of `fun t => -(A i t x)`, `Continuous \u03b3`,\n   and `[CompleteSpace E]`.\n5. Path domain `Set.Icc (0:\u211d) 1 \u2192 M` to `\u211d \u2192 M`.\n6. Conclusion shape: `\u2203 hp : HorizontalPath \u03c9 \u03b3, hp.lift 0 = p\u2080` to a\n   subdivision, a patch assignment, and windowwise derivative-horizontality.\n\nSo the two statements are not the same theorem at different hypothesis\nstrengths; they are theorems about different classes of bundle. The general-`G`\ntopological markers stay open and honest, and this module builds the transport\nsurface where it is actually provable.\n\n## What is proved here (genuine, no axioms)\n\n* `derivHorizontalLift_agree` \u2014 **well-definedness**: two derivative-horizontal\n  lifts of `\u03b3` through `p\u2080` over the *same* subdivision agree on `[0,1]`. From\n  the s799 uniqueness replacement.\n* `parallelTransportAlong_eq_of_lift` \u2014 the transport equals the endpoint of\n  *any* lift over that subdivision, so the `Classical.choose` in the definition\n  is inert: nothing downstream depends on which lift was chosen.\n* `parallelTransportAlong_fiber` \u2014 the transported point lies over `\u03b3 1`.\n* `parallelTransportAlong_const` \u2014 **the constant-transport theorem, genuinely\n  proved.** Its `Connection.lean` counterpart `parallelTransport_const_loop` is\n  sorry-free and **vacuous** (it reaches both members of the inconsistent pair,\n  s788). This one reaches neither, and it makes visible what the vacuous version\n  concealed: at the honest grade the hypothesis `A` annihilates the start\n  coordinate is *needed*, because in this formulation `A` is a free parameter\n  rather than the pullback of a connection along `\u03b3`. For a genuine pullback\n  along a constant path that hypothesis holds automatically \u2014 which is why the\n  classical statement is unconditional and this one is not.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 (existence) and\nProposition II.3.2 (uniqueness).",
       "id": "parallel_transport_along",
@@ -57081,5 +57120,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }
