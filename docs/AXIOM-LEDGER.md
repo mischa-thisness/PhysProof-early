@@ -69,7 +69,10 @@ any Triangle family, or the Yang-Mills continuum limit. Session 787 added **50**
 the objectivity-bound arc (`ObjectivityBound` ×5, `CausalRecords` ×3,
 `EmergenceChain` ×3 — the QD↔Bekenstein chain deliberately routes around the
 axiom-discharged `strongSubadditivity`, and the guards pin that design
-decision), total 284.
+decision), total 284. Session 845 added **7** on the sharp-constant module
+(`ObjectivitySharpness` — the classical-regime bound, its geometric forms, the
+GHZ classical instance, and the Bell-pair saturation/sharpness/divide
+theorems, same routing discipline), total 291.
 
 **Prefer a guard over a sentence.** Nothing in the build checks a docstring —
 which is exactly how `ItFromBit.lean` came to advertise "a complete,

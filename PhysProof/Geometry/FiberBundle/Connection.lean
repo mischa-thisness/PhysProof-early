@@ -551,7 +551,8 @@ transport of p₀ along γ is defined as γ̃(1).
 
 The existence and uniqueness of the horizontal lift follows from the standard ODE
 existence theorem (Picard-Lindelöf) applied to the horizontal lift equation on P.
-We factor this into `horizontalLift_exists` (sorry'd, requires ODE theory) and
+We factor this into `horizontalLift_exists_unconditional` (sorry'd, requires
+ODE theory; the sole existence marker since the s845 duplicate collapse) and
 build `parallelTransport` and `holonomy` on top of it as genuine definitions.
 -/
 
@@ -1384,7 +1385,10 @@ def HorizontalLiftOdeUniquenessProperty
 
     **Consequence.** Anything proved from *both* axioms is vacuous. Anything
     proved from *one* is untouched by this argument — `horizontalLift_exists`
-    uses only existence, `horizontalLift_unique` only uniqueness. Repairing this
+    (the conditional marker of that era; collapsed into
+    `horizontalLift_exists_unconditional` in s845 after the s840 axiom
+    deletion made the two identical) used only existence,
+    `horizontalLift_unique` only uniqueness. Repairing this
     requires changing at least one axiom and is a level-2+ decision, filed
     separately; option B of `prop-2026-08-04-004` authorised re-documentation
     only, which is what this note is.
@@ -1533,59 +1537,49 @@ theorem HorizontalLiftOdeUniquenessProperty.existsUnique_lift
   · exact h_horiz_σ
   · exact hex.horizontal
 
-/-- Existence of horizontal lifts: given a connection ω, a path γ in M, and a starting
-    point p₀ in the fiber over γ(0), there exists a horizontal lift starting at p₀.
+/-- **Existence of the horizontal lift — OPEN.**
 
-    This is the fundamental existence theorem for parallel transport. The proof uses
-    the axiomatized `horizontalLift_ode_existence` (Picard-Lindelof existence for the
-    horizontal lift ODE) to obtain a path σ with the required properties, then packages
-    it as a `HorizontalPath`.
+    Given a connection ω, a path γ in M, and a starting point p₀ in the
+    fiber over γ(0), there exists a horizontal lift starting at p₀. The
+    fundamental existence theorem for parallel transport.
 
-    REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 -/
-theorem horizontalLift_exists
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    {PB : PrincipalBundle G P M}
-    (ω : ConnectionForm G P M PB)
-    (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
-    (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
-    ∃ (hp : HorizontalPath ω γ), hp.lift ⟨0, by norm_num⟩ = p₀ := by
-  sorry
-  -- NOTE (s840): was discharged against `horizontalLift_ode_existence`, DELETED
-  -- this session. That axiom was one half of a jointly-inconsistent pair
-  -- (s787/s788, `BundleHorizontalLift.lean` § S5e): `False` was derivable from
-  -- the two together, so this theorem's former proof was warrant-empty. The
-  -- STATEMENT is true classical mathematics (Kobayashi & Nomizu I, Thm II.3.1);
-  -- what is missing is a proof of it over an honest velocity. Closes when the
-  -- Lie-group-valued lift lands — see `horizontalLift_exists_unconditional`
-  -- below, which states the same thing and is the tracked marker.
+    The STATEMENT is true classical mathematics (Kobayashi & Nomizu I,
+    Thm II.3.1). Its former proof was discharged against
+    `horizontalLift_ode_existence`, DELETED in s840 as one half of a
+    jointly-inconsistent axiom pair (s787/s788,
+    `BundleHorizontalLift.lean` § S5e — `False` was derivable from the
+    two together, so the discharge was warrant-empty). What is missing
+    is a proof over an honest velocity.
 
-/-- **UNCONDITIONAL existence of the horizontal lift — OPEN.**
+    **History of the name.** From s469 (ST-B1) to s845 this marker had a
+    twin: the conditional `horizontalLift_exists`, axiom-discharged
+    against the ODE axiom, with this `_unconditional` companion as the
+    honest restatement. The s840 axiom deletion made the two statements
+    IDENTICAL (both open); s845 collapsed the duplicate — the twin was
+    deleted and its consumers (`parallelTransport` and downstream)
+    re-pointed here. The `_unconditional` name is kept for ledger
+    continuity: it carries the 30-attempt history, the s573/s576/s670
+    postmortems, and the wall record. The collapse retired one open
+    sorry by deduplication; it proved nothing.
 
-    Same conclusion as `horizontalLift_exists` (above), but with no
-    appeal to `horizontalLift_ode_existence`. This is the honest open
-    admission that PhysProof has not yet formalised the ODE-existence
-    theory required to discharge the Mathlib-debt axiom on which
-    `horizontalLift_exists` rests.
-
-    **What would close this companion.** The Picard-Lindelof existence
-    theorem for the horizontal-lift ODE on the trivialisation chart,
-    plus the equivariant patching across overlapping trivialisations,
-    plus a compactness argument on the unit interval to ensure the
-    local solutions extend to all of `[0,1]`. The PhysProof Yang-Mills
+    **What would close this.** The Picard-Lindelof existence theorem
+    for the horizontal-lift ODE on the trivialisation chart, plus the
+    equivariant patching across overlapping trivialisations, plus a
+    compactness argument on the unit interval to ensure the local
+    solutions extend to all of `[0,1]`. The PhysProof Yang-Mills
     construction charter (`docs/YANG-MILLS-CONSTRUCTION.md`, session
     397) commits this work to Layer 7 (Differential geometry / principal
     bundles, ~600 LOC) of the in-house analysis stack — the charter
-    files the three `horizontalLift_ode_*` / `pathVelocity_const_coords`
-    Picard-Lindelöf retirements under Layer 7 (charter §"Layer 7",
-    lines 294/303-305/319/605). A genuinely-stated *smooth* companion
-    `horizontalLift_exists_smooth` (Banach model fibre, Mathlib
-    Picard-Lindelöf) is built beside this marker in
+    files the `horizontalLift_ode_*` / `pathVelocity_const_coords`
+    Picard-Lindelöf retirements under Layer 7. A genuinely-stated
+    *smooth* companion `horizontalLift_exists_smooth` (Banach model
+    fibre, Mathlib Picard-Lindelöf) is built beside this marker in
     `Geometry/FiberBundle/HorizontalLiftPicard.lean`; it does NOT close
-    this topological marker (different, non-smooth types).
+    this topological marker (different, non-smooth types), and the
+    abelian-grade transport API lives in `ParallelTransportAlong.lean`
+    (s838), separately scoped and not claiming `SU(N)`.
 
-    Companion to the axiom-discharged `horizontalLift_exists` above
-    (ST-B1, session 469). Tagged `honest-unconditional` in `.sorry-db`.
+    Tagged `honest-unconditional` in `.sorry-db`.
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 (the ODE
     existence step). -/
@@ -1598,17 +1592,17 @@ theorem horizontalLift_exists_unconditional
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
     ∃ (hp : HorizontalPath ω γ), hp.lift ⟨0, by norm_num⟩ = p₀ := by
   sorry
-  -- NOTE: honest companion added session 469 (ST-B1). The conditional
-  -- `horizontalLift_exists` above is axiom-discharged via
-  -- `horizontalLift_ode_existence`; this companion is the honest
-  -- restatement that retires when Picard-Lindelof + equivariant
-  -- patching land in PhysProof's analysis stack (charter Layer 7).
+  -- NOTE: honest open statement (s469 companion; s840 axiom-pair
+  -- deletion; s845 duplicate-marker collapse — housekeeping, not
+  -- proof). Retires when Picard-Lindelof + equivariant patching land
+  -- in PhysProof's analysis stack (charter Layer 7).
 
 /-- Uniqueness of horizontal lifts: if two horizontal paths lift the same base path
     and start at the same point, they agree everywhere.
 
-    This follows from the same ODE uniqueness theory as `horizontalLift_exists`:
-    the horizontal lift equation has a unique solution by Picard-Lindelöf.
+    This follows from the same ODE theory as
+    `horizontalLift_exists_unconditional`: the horizontal lift equation
+    has a unique solution by Picard-Lindelöf.
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 theorem horizontalLift_unique
@@ -1643,10 +1637,13 @@ theorem horizontalLift_unique
     which measures the curvature (field strength) enclosed by the loop.
 
     ## Mathematical content
-    The definition uses `horizontalLift_exists` (proved via the axiomatized
-    `horizontalLift_ode_existence`) to obtain the horizontal lift, then evaluates
-    it at t = 1. The axiom `horizontalLift_ode_existence` is the single point where
-    ODE existence theory (Picard-Lindelof) is assumed. -/
+    The definition uses `horizontalLift_exists_unconditional` (an OPEN
+    sorry since the s840 deletion of the inconsistent ODE-axiom pair;
+    re-pointed here by the s845 duplicate-marker collapse) to obtain the
+    horizontal lift, then evaluates it at t = 1. Until charter Layer 7
+    lands the ODE existence theory, every value of this definition
+    carries `sorryAx` in its kernel closure — visible debt, not a silent
+    axiom. -/
 noncomputable def parallelTransport
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -1654,7 +1651,7 @@ noncomputable def parallelTransport
     (ω : ConnectionForm G P M PB)
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) : P :=
-  (horizontalLift_exists ω γ p₀ hp₀).choose.lift ⟨1, by norm_num⟩
+  (horizontalLift_exists_unconditional ω γ p₀ hp₀).choose.lift ⟨1, by norm_num⟩
 
 /-- The parallel-transported point lies in the fiber over γ(1). -/
 theorem parallelTransport_fiber
@@ -1665,7 +1662,8 @@ theorem parallelTransport_fiber
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
     PB.proj (parallelTransport ω γ p₀ hp₀) = γ ⟨1, by norm_num⟩ := by
-  exact (horizontalLift_exists ω γ p₀ hp₀).choose.covers ⟨1, by norm_num⟩
+  exact (horizontalLift_exists_unconditional ω γ p₀ hp₀).choose.covers
+    ⟨1, by norm_num⟩
 
 /-- For a closed loop, the parallel-transported point lies in the same fiber as the
     starting point. This is because parallelTransport lands in the fiber over γ(1),
@@ -1740,24 +1738,21 @@ def holonomyGroup
 
 /-- Parallel transport along a constant loop returns the starting point.
 
-    **⚠ VACUOUS AS OF SESSION 788 — this theorem currently proves nothing.**
-    Its proof uses `horizontalLift_exists` (which carries
-    `horizontalLift_ode_existence`) *and* `horizontalLift_unique` (which carries
-    `horizontalLift_ode_uniqueness`). Session 787 established that those two axioms are
-    **jointly inconsistent** — see `BundleHorizontalLift.lean` § S5e — so `False` is
-    derivable from the pair and anything proved from both is derivable from `False`.
-    Session 787's record asserted that no declaration reached both; a whole-environment
-    `collectAxioms` sweep (`PhysProof/Util/AxiomCooccurrence.lean`) found this one and
-    `holonomyGroup_one_mem`, and `#print axioms` confirms both.
-
-    The *statement* is true mathematics (Kobayashi–Nomizu II.3.2). What it lacks is a
-    proof, and it will keep lacking one until the axiom pair is repaired
-    (`prop-2026-08-04-007`, approved 2026-08-06: the failed `[Nontrivial G]` containment
-    was REVERTED in s797, and the `mfderivWithin` restatement — the only route that
-    removes the cause — is chartered; its first brick is the derivative-based
-    horizontality interface in `HorizontalVelocity.lean`). Recorded rather
-    than deleted, and pinned by `assert_axiom_cooccurrence_confined` in `PhysProof.lean`
-    so the set of such theorems cannot grow silently.
+    **Status (s840/s845).** Through s839 this theorem was VACUOUS: its
+    proof reached BOTH halves of the jointly-inconsistent
+    `horizontalLift_ode_*` axiom pair (s787/s788,
+    `BundleHorizontalLift.lean` § S5e), so it was derivable from
+    `False` (the s788 sweep `PhysProof/Util/AxiomCooccurrence.lean`
+    found this theorem and `holonomyGroup_one_mem`). The s840 deletion
+    of that pair ended the vacuity: the proof now routes through the two
+    honest open sorrys (`horizontalLift_exists_unconditional` — the s845
+    duplicate-marker collapse re-pointed it here — and
+    `horizontalLift_unique`), so its kernel closure carries `sorryAx`:
+    visible debt, no longer an inconsistency. The co-occurrence guard
+    `assert_axiom_cooccurrence_confined` was retired at its designed end
+    state in s840. The *statement* is true mathematics
+    (Kobayashi–Nomizu II.3.2) and becomes a genuine theorem when charter
+    Layer 7 closes the two sorrys.
 
     For the constant loop γ(t) = π(p), the horizontal lift is γ̃(t) = p (the constant
     path at p), so the parallel transport endpoint γ̃(1) = p.
@@ -1765,7 +1760,7 @@ def holonomyGroup
     The proof constructs the constant path at p as an explicit HorizontalPath witness
     (horizontal because pathVelocity_const gives zero velocity, and connectionForm_apply_zero
     shows ω vanishes on the zero vector), then applies horizontalLift_unique to show the
-    chosen lift from horizontalLift_exists agrees with this constant path.
+    chosen lift from `horizontalLift_exists_unconditional` agrees with this constant path.
 
     REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 theorem parallelTransport_const_loop
@@ -1787,10 +1782,11 @@ theorem parallelTransport_const_loop
         rw [pathVelocity_const]
         -- ω applied to zero tangent vector is zero by connectionForm_apply_zero
         exact ConnectionForm.connectionForm_apply_zero ω p }
-  -- The chosen lift from horizontalLift_exists
-  let hp_chosen := (horizontalLift_exists ω (fun _ => PB.proj p) p rfl).choose
+  -- The chosen lift from horizontalLift_exists_unconditional
+  let hp_chosen :=
+    (horizontalLift_exists_unconditional ω (fun _ => PB.proj p) p rfl).choose
   have h_start : hp_chosen.lift ⟨0, by norm_num⟩ = p :=
-    (horizontalLift_exists ω (fun _ => PB.proj p) p rfl).choose_spec
+    (horizontalLift_exists_unconditional ω (fun _ => PB.proj p) p rfl).choose_spec
   -- By uniqueness, the chosen lift agrees with the constant path at every t
   have h_eq := horizontalLift_unique ω (fun _ => PB.proj p) hp_chosen hp_const
     (by rw [h_start])
@@ -1858,10 +1854,11 @@ assert_no_sorry pathVelocity_const
 assert_no_sorry HorizontalPath  -- now passes: pathVelocity uses axiom, not sorry
 assert_no_sorry LieAlgValued1Form
 assert_no_sorry fundamentalVectorField
--- assert_no_sorry horizontalLift_exists  -- proved via horizontalLift_ode_existence axiom  [REMOVED s840: now an honest open sorry]
+-- assert_no_sorry horizontalLift_exists  -- proved via horizontalLift_ode_existence axiom  [REMOVED s840: now an honest open sorry; s845: the duplicate marker itself was collapsed into horizontalLift_exists_unconditional]
 -- assert_no_sorry horizontalLift_unique  -- proved via horizontalLift_ode_uniqueness axiom  [REMOVED s840: now an honest open sorry]
 -- [DISABLED s840] These inherit `sorryAx` transitively through
--- `horizontalLift_exists` / `horizontalLift_unique`, which became honest open
+-- `horizontalLift_exists_unconditional` / `horizontalLift_unique` (the sole
+-- existence marker since the s845 collapse), which became honest open
 -- sorrys when the jointly-inconsistent ODE axiom pair was deleted. The guards
 -- are disabled rather than removed: each becomes true again, unchanged, the
 -- moment the Lie-group-valued lift lands (DIRECTIVES.md s840). Before s840

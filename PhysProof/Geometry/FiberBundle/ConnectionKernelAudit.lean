@@ -11,7 +11,7 @@ difficulty: easy
 blocks:
 blockedBy: connection
 desc: A build-gated certificate that the horizontal-lift structural theorems (horizontality, gauge-equivariance, zero-lift) rest on Lean's three standard axioms alone — no dependence on the ODE-existence sorry or the smoothness placeholder axiom they sit beside.
-relevance: Connection.lean contains the horizontalLift_exists sorry (ODE theory) and the LieAlgValued1FormIsSmooth placeholder axiom. The structural lift lemmas, by contrast, are pure algebra of the connection form and so are pure-kernel. assert_pure_kernel pins that separation: a future edit that accidentally routes them through the sorry/axiom breaks the build.
+relevance: Connection.lean contains the horizontalLift_exists_unconditional sorry (ODE theory; sole existence marker since the s845 duplicate collapse) and the LieAlgValued1FormIsSmooth placeholder axiom. The structural lift lemmas, by contrast, are pure algebra of the connection form and so are pure-kernel. assert_pure_kernel pins that separation: a future edit that accidentally routes them through the sorry/axiom breaks the build.
 ref: PhysProof/Util/AssertPureKernel.lean, Connection.lean
 links:
   - Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. II | https://doi.org/10.1002/9781118788561 | source
@@ -26,7 +26,7 @@ only on Lean's three standard axioms.
 -/
 
 /- NARRATIVE
-`Connection.lean` mixes a hard analytic gap (`horizontalLift_exists`, sorry'd —
+`Connection.lean` mixes a hard analytic gap (`horizontalLift_exists_unconditional`, sorry'd —
 needs parallel-transport ODE theory) and a smoothness placeholder axiom
 (`LieAlgValued1FormIsSmooth.placeholder`) with purely algebraic structural
 lemmas about the horizontal lift: that it is horizontal (`ω` kills it), that it
