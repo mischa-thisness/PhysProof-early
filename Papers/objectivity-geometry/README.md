@@ -69,7 +69,7 @@ Re-run the bundler after every `index.html` edit, then `make deploy`.
   significance revision; no mathematical content changed. New §1 (why quantum
   Darwinism matters: intersubjectivity half of the measurement problem,
   Riedel–Zurek everyday-redundancy numbers, Brandão–Piani–Horodecki
-  genericity), four "In plain terms" boxes (aware-sun convention), §8
+  genericity), five "In plain terms" boxes (aware-sun convention), §8
   four-platform experimental survey (Ciampini 2018 + Unden 2019 in prose;
   Measurement discipline unchanged), new §9 back-of-envelope scale section
   (desk ceiling ≈3×10²⁶ knowers/bit-fact; capacity-filling facts admit ≤1
