@@ -38,10 +38,10 @@
 <h1>Objectivity Costs Geometry</h1>
 <p class="subtitle">The Bekenstein bound caps quantum-Darwinist redundancy:
 a kernel-checked composition</p>
-<p class="byline">PhysProof (Mischa &amp; Claude) · V0.2 draft · sessions
-841–843, August 2026 · Lean anchors:
-<code>PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound, CausalRecords,
-EmergenceChain}.lean</code>,
+<p class="byline">PhysProof (Mischa &amp; Claude) · V1.0 · sessions
+841–845, August 2026 · Lean anchors:
+<code>PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound, ObjectivitySharpness,
+CausalRecords, EmergenceChain}.lean</code>,
 <code>PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean</code></p>
 
 <h2>Abstract</h2>
@@ -57,7 +57,9 @@ Lean 4, kernel-checked, with zero new axioms — into the
 <p class="theorem-display">
 R<sub>δ</sub> · (1−δ) · S(ρ<sub>S</sub>) ≤ 2 · (2πRE),
 &nbsp;&nbsp;equivalently&nbsp;&nbsp;
-R<sub>δ</sub> ≤ 4πRE / ((1−δ) · S(ρ<sub>S</sub>)).
+R<sub>δ</sub> ≤ 4πRE / ((1−δ) · S(ρ<sub>S</sub>));<br>
+in the objectivity regime (Holevo premise, §2b):&nbsp;&nbsp;
+R<sub>δ</sub> ≤ 2πRE / ((1−δ) · S(ρ<sub>S</sub>)).
 </p>
 <p>
 Only finitely many observers can independently know a fact inside a bounded
@@ -69,7 +71,12 @@ record-holders force a strict common cause), and a compiled chain connects
 the objectivity end to Jacobson's thermodynamic derivation of the Einstein
 equations at honest composition grade. Every claim below is labeled with
 its machine-checked status; every premise is named in a binder, never
-smuggled.
+smuggled. V1.0 settles the constant (session 845): the factor 2 is
+<em>attained with equality</em> by a two-Bell-pair witness — no constant
+below 2 is provable over the bound's hypotheses — and under the Holevo
+classicality premise, which the spectrum-broadcast (objectivity) regime
+satisfies, the bound provably halves. The factor 2 is exactly the
+quantum/classical divide, machine-checked from both sides (§2b).
 </p>
 
 <h2>1. What is proved (and at what grade)</h2>
@@ -95,6 +102,29 @@ repository (GHZ profile), exercising every hypothesis nondegenerately</td>
 <td>exact classical plateau I(S:{i}) = S and quantum ceiling
 I(S:univ) = 2S in the GHZ model</td>
 <td>genuine</td></tr>
+<tr><td><code>redundancy_le_of_capacity_classical</code></td>
+<td>the classical regime pays capacity factor 1: R<sub>δ</sub>·(1−δ)·S ≤ NL
+under the Holevo premise on proper fragments (V1.0, §2b)</td>
+<td>genuine · kernel-pure</td></tr>
+<tr><td><code>objectivity_finite_in_bounded_region_classical</code></td>
+<td>closed classical form R<sub>δ</sub> ≤ 2πRE/((1−δ)·S) — half the quantum
+ceiling (with <code>objectivity_geometrically_bounded_classical</code>)</td>
+<td>genuine · kernel-pure</td></tr>
+<tr><td><code>bellPairSetup</code> + <code>bellPair_objectivity_bound</code></td>
+<td>the second <code>QDarwinismSetup</code> instance (two independent Bell
+pairs, Schmidt-consistent via <code>bellPairPure</code>), satisfying every
+hypothesis of the capacity bound</td>
+<td>genuine</td></tr>
+<tr><td><code>bellPair_redundancy</code> / <code>bellPair_saturates_capacity</code></td>
+<td>R₀ = 2 exactly; the factor 2 is attained with equality at δ = 0</td>
+<td>genuine · kernel-pure (<code>bellPair_saturates_capacity</code>)</td></tr>
+<tr><td><code>capacity_constant_lt_two_fails</code></td>
+<td>sharpness: for every c &lt; 2 the c-bound fails on the witness</td>
+<td>genuine · kernel-pure</td></tr>
+<tr><td><code>broadcastQubit_holevo</code> / <code>bellPair_not_classical</code></td>
+<td>the divide, theorem-paired: GHZ satisfies the Holevo premise (with
+equality on proper fragments); the saturating witness violates it at {0}</td>
+<td>genuine · kernel-pure (<code>bellPair_not_classical</code>)</td></tr>
 <tr><td><code>recordHolders_card_le_causalFuture_card</code></td>
 <td>discrete twin: record-holding sites ≤ |causalFuture e|</td>
 <td>genuine · kernel-pure</td></tr>
@@ -138,6 +168,77 @@ ln 2 appears anywhere), the geometric form follows. A non-vacuity premise
 total-correlation ceiling, exactly saturated at full environment for pure
 global states and approached at ≈1.83·S in the 2025 superconducting-circuit
 experiment (§5).
+</p>
+
+<h2>2b. The constant is sharp, and it is the quantum/classical divide</h2>
+<p>
+V0.2 left exactly one item in its queue: is the factor 2 tight? Session
+845 (<code>ObjectivitySharpness.lean</code> — fourteen theorems, all
+guarded <code>assert_no_sorry</code>, the headline chain
+<code>assert_pure_kernel</code>, zero new axioms) settles it in both
+directions at once.
+</p>
+<p>
+<strong>Downward — the 2 is attained.</strong> The second concrete
+<code>QDarwinismSetup</code> instance in the repository is the extremal
+partner of the GHZ broadcast: two independent Bell pairs
+(|Φ⁺⟩<sub>S₁E₁</sub> ⊗ |Φ⁺⟩<sub>S₂E₂</sub>), entered at the same oracle
+level as the first witness, with the extensive profile
+S(ρ<sub>F</sub>) = |F|·S/2 and Schmidt consistency exhibited
+(<code>bellPairPure</code>). Its mutual information is exactly linear
+(<code>bellPair_mutualInfo</code>) — no plateau; each environment qubit
+adds a full quantum share — and the Araki–Lieb premise holds with
+<em>equality</em> at every fragment, which is what lets the capacity
+ceiling be reached. The minimum sufficient fraction at δ = 0 computes
+to exactly ½ (a two-sided csInf argument), so R₀ = 2 and
+R₀·S(ρ<sub>S</sub>) = 2NL <em>with equality</em>
+(<code>bellPair_saturates_capacity</code>). Sharpness is then a
+refutation statement, which Lean states more cleanly than prose ever
+could: for every c &lt; 2, the c-version of the capacity bound is
+<em>false</em> on this witness (<code>capacity_constant_lt_two_fails</code>)
+— and the witness satisfies every hypothesis of the original theorem
+(<code>bellPair_objectivity_bound</code>). No smaller constant is
+provable over the bound's hypothesis class.
+</p>
+<p>
+<strong>Upward — classicality halves it.</strong> Add the Holevo
+premise: I(S:F) ≤ S(ρ<sub>F</sub>) for every <em>proper</em> fragment.
+This is true for every classical-on-S (cq) state (Holevo 1973), and
+spectrum-broadcast structures — the states that make facts objective
+(Korbicz–Horodecki–Horodecki 2014) — are cq, so the regime objectivity
+actually lives in satisfies it. Together with the capacity fit
+S(ρ<sub>S</sub>) ≤ N·L, the bound provably halves:
+R<sub>δ</sub>·(1−δ)·S ≤ N·L, geometric form ≤ bekensteinBound R E,
+closed form R<sub>δ</sub> ≤ 2πRE/((1−δ)·S)
+(<code>redundancy_le_of_capacity_classical</code> and companions, all
+kernel-pure). The proper-fragment restriction is forced, not cosmetic:
+a pure global state has I(S:E) = 2S &gt; S(ρ<sub>E</sub>) at the full
+environment, so the unrestricted premise would exclude every model the
+theorem most wants to speak about; the full-environment member is
+carried by the capacity fit instead. That residue is the honest shape
+of the premise, discovered by the counterexample at univ.
+</p>
+<p>
+<strong>The divide is a theorem pair, not an interpretation.</strong>
+The GHZ broadcast instance satisfies the classical premise <em>with
+equality</em> on every proper fragment
+(<code>broadcastQubit_holevo</code> — the textbook plateau seen from
+the classical side), while the saturating Bell-pair witness provably
+violates it at the named fragment {0}
+(<code>bellPair_not_classical</code>). The factor 2 is therefore
+reachable only by maximally quantum correlations — precisely the ones
+with no redundant, hence no objective, content — and the objectivity
+regime pays capacity factor 1. For objective facts the better headline
+is the halved closed form: R<sub>δ</sub> ≤ 2πRE/((1−δ)·S(ρ<sub>S</sub>)).
+</p>
+<p>
+One smaller finding rides along. The witness's system must have Hilbert
+dimension 4: no qubit system admits a pure global state with the
+extensive half-entropy profile, because the purifying dimension must
+reach rank(ρ<sub>E₁</sub>)·rank(ρ<sub>E₂</sub>) = 4
+(<code>mixedTwoQubit</code>). Monogamy enters as a <em>rank</em>
+argument rather than an entropy inequality — and the
+satisfiable-vs-realizable axis of §3 earns its keep a second time.
 </p>
 
 <h2>3. The first witness, and why it matters</h2>
@@ -199,6 +300,20 @@ INGREDIENTS are all standard physics; the composed bound and its
 kernel-checked form appear to be new. Absence of evidence from two
 targeted sweeps is not proof of absence; a contrary citation would be a
 welcome correction (the post-publication protocol's cite-worthy class).</li>
+<li>Sharpness (§2b) is claimed over the <em>hypothesis class</em> of
+<code>redundancy_le_of_capacity</code> — oracle-level setups satisfying
+hAL, hcap and non-vacuity — at the same witness depth as the GHZ
+instance: the Bell-pair profile is Schmidt-consistent and realized by
+|Φ⁺⟩⊗|Φ⁺⟩, but the in-tree object stays at the oracle level. Equality
+is exhibited at δ = 0, N = 2, which pins the constant; for δ &gt; 0 the
+same profile family approaches 2 up to an integrality gap, and no claim
+of exact δ &gt; 0 saturation is made. The classical bound takes its
+classicality premise as an explicit input (Holevo 1973 for cq states) —
+it does not derive classicality from anything. On novelty: session
+845's sweep found the nearest adjacency in arXiv:2509.17775 (capacity
+constraints as limits on objectivity — already cited in item 5); no
+formalized or Bekenstein-composed version of the two-sided constant
+appears there.</li>
 </ol>
 
 <h2>4b. Figures</h2>
@@ -266,6 +381,39 @@ record-holders s, t of e force e strictly below both. Right: the
 classicality-to-gravity chain — both bridges are theorems, the ferry
 between them is an explicitly held field.</figcaption>
 </figure>
+<figure>
+<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two extremal profiles and the factor-2 divide">
+  <rect width="760" height="240" fill="#0d1117"/>
+  <text x="20" y="24" fill="#4a9eff" font-size="12" font-family="monospace">two extremal profiles</text>
+  <line x1="40" y1="40" x2="40" y2="200" stroke="#30363d"/>
+  <line x1="40" y1="200" x2="360" y2="200" stroke="#30363d"/>
+  <line x1="40" y1="140" x2="360" y2="140" stroke="#238636" stroke-dasharray="4 4" opacity="0.7"/>
+  <line x1="40" y1="70" x2="360" y2="70" stroke="#8957e5" stroke-dasharray="4 4" opacity="0.7"/>
+  <text x="16" y="73" fill="#8957e5" font-size="10" font-family="monospace">2S</text>
+  <text x="22" y="143" fill="#238636" font-size="10" font-family="monospace">S</text>
+  <path d="M 40 197 C 55 197 62 145 80 141 L 275 141 C 320 141 335 74 358 71" fill="none" stroke="#4a9eff" stroke-width="2.2"/>
+  <line x1="40" y1="197" x2="358" y2="71" stroke="#ff7b72" stroke-width="2.2"/>
+  <text x="96" y="128" fill="#4a9eff" font-size="10" font-family="monospace">GHZ: plateau (classical)</text>
+  <text x="170" y="180" fill="#ff7b72" font-size="10" font-family="monospace">Bell pairs: linear (quantum)</text>
+  <text x="420" y="24" fill="#4a9eff" font-size="12" font-family="monospace">the divide, theorem-paired</text>
+  <rect x="420" y="40" width="304" height="66" rx="8" fill="#161b22" stroke="#238636"/>
+  <text x="432" y="60" fill="#7ee2a8" font-size="10" font-family="monospace">objectivity regime (GHZ / SBS): Holevo ✓</text>
+  <text x="432" y="78" fill="#e6edf3" font-size="10" font-family="monospace">ceiling N·L → R_δ ≤ 2πRE/((1−δ)·S)</text>
+  <text x="432" y="96" fill="#8b949e" font-size="9" font-family="monospace">broadcastQubit_holevo (equality, proper F)</text>
+  <line x1="420" y1="118" x2="724" y2="118" stroke="#ffb86c" stroke-dasharray="6 5" opacity="0.85"/>
+  <rect x="420" y="130" width="304" height="66" rx="8" fill="#161b22" stroke="#8957e5"/>
+  <text x="432" y="150" fill="#d2a8ff" font-size="10" font-family="monospace">maximally quantum (Bell pairs): Holevo ✗ at {0}</text>
+  <text x="432" y="168" fill="#e6edf3" font-size="10" font-family="monospace">attains 2·N·L exactly at δ = 0 — sharp</text>
+  <text x="432" y="186" fill="#8b949e" font-size="9" font-family="monospace">capacity_constant_lt_two_fails (∀ c&lt;2: refuted)</text>
+  <text x="420" y="216" fill="#ffb86c" font-size="11" font-family="monospace">the factor 2 IS the quantum/classical divide</text>
+</svg>
+<figcaption>Fig. 3 — Left: the two extremal mutual-information profiles;
+the GHZ broadcast plateaus at S (every proper fragment already knows
+everything a classical witness can), the Bell-pair witness climbs
+linearly to 2S (each qubit adds a full quantum share, nothing is
+redundant). Right: the two regimes and their machine-checked ceilings;
+the factor 2 between them is a theorem pair, not an interpretation.</figcaption>
+</figure>
 
 <h2>5. Experimental anchors</h2>
 <p>
@@ -290,7 +438,8 @@ Classical objective reality is a <em>resource</em> with a geometric
 budget. In any bounded region, the number of observers who can
 independently come to know a fact is finite — and the richer the fact,
 the fewer its possible independent witnesses, at exchange rate
-4πRE per (1−δ)·S. The discrete twin says the same thing in
+4πRE per (1−δ)·S — and in the classical regime where objective facts
+actually live, half that: 2πRE (§2b). The discrete twin says the same thing in
 order-theoretic currency: records live in the causal future, a finite
 future admits finitely many record-holders, and spacelike witnesses of one
 event owe their agreement to a strict common cause. Objectivity, on both
@@ -300,6 +449,20 @@ information bounds his it-from-bit program runs on.
 </p>
 
 <h2>Version</h2>
+<p><strong>V1.0 — 2026-08-16 (Lean: session 845; revision executed on
+Mischa's approval of prop-2026-08-16-001).</strong> The V0.2 queue's
+sharp-constant question is settled both ways and folded in as §2b +
+Fig. 3: the factor 2 is attained with equality by a two-Bell-pair
+witness (<code>bellPair_saturates_capacity</code>; no constant below 2
+is provable over the bound's hypotheses,
+<code>capacity_constant_lt_two_fails</code>), and the Holevo
+classicality premise — the objectivity regime — provably halves the
+bound to R<sub>δ</sub> ≤ 2πRE/((1−δ)·S)
+(<code>redundancy_le_of_capacity_classical</code>); the divide is a
+theorem pair (<code>broadcastQubit_holevo</code> /
+<code>bellPair_not_classical</code>). Structural parity landed
+alongside: README, refs.bib, papers-index entry, ledger rows. Remaining
+queue: none open (arXiv deposit stays separately gated per AUTONOMY).</p>
 <p><strong>V0.2 — 2026-08-15 (session 843).</strong> Polish iteration:
 two hand-authored figures added; the two-axis literature sweep completed
 and folded into §4 (no prior QD formalization in any proof assistant; no

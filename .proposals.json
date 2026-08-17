@@ -1281,9 +1281,9 @@
       "level": 3,
       "title": "Paper V1.0: add the sharp-constant section (Iteration D) to /objectivity-geometry",
       "rationale": "s845 Iteration D settles the sharp-constant question the V0.2 paper leaves open: (a) the factor 2 in redundancy_le_of_capacity is ATTAINED (equality) by a two-Bell-pair witness at delta=0 (bellPair_saturates_capacity + capacity_constant_lt_two_fails \u2014 no c<2 is provable over the same hypothesis class); (b) under the Holevo classicality premise I(S:F)<=S(rho_F) on proper fragments \u2014 the SBS/objectivity regime \u2014 the bound provably halves: R_delta*(1-delta)*S <= NL, closed form R_delta <= 2piRE/((1-delta)S) (redundancy_le_of_capacity_classical); (c) the divide is theorem-paired: broadcastQubit_holevo (GHZ satisfies, with equality) vs bellPair_not_classical (the saturating witness violates at {0}). Lean anchors in Foundations/QuantumDarwinism/ObjectivitySharpness.lean, all kernel-pure, zero new axioms. Proposal: a V1.0 revision of Papers/objectivity-geometry adding a 'The constant is sharp, and it is the quantum/classical divide' section + abstract sentence; the closed classical form 2piRE/((1-delta)S) is arguably the paper's better headline for the objectivity regime. arXiv deposit remains separately level-4 gated per AUTONOMY. No paper edit made this session.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-08-17T00:43:29Z",
+      "resolution_note": "Approved by Mischa interactively (AskUserQuestion, 2026-08-16) and executed same turn: index.html V1.0 (abstract + halved closed form, 6 theorem-table rows, new section 2b, non-claim 6, section 6 rate update, Fig. 3, version block) + structural parity (README.md, refs.bib, tenth papers-index entry, CLAUDE.md nine-to-ten, Papers/README.md entry + ledger row); bundle regenerated and validated."
     }
   ]
 }

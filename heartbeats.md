@@ -84,6 +84,31 @@
 
 ---
 
+### Heartbeat 561
+**2026-08-16 18:43 · session 847 · The paper caught up to its own theorems**
+
+Mischa asked one question — the objectivity paper seems incomplete? — and the
+whole answer was already in the tree, three times over: the V0.2 version block
+naming the sharp-constant question as its one remaining item,
+ObjectivitySharpness.lean settling it both ways at kernel purity two sessions
+ago, and prop-2026-08-16-001 sitting open for sixteen hours waiting for exactly
+this approval. Once the approval came back, the hour was transcription with a
+conscience: §2b states the saturation the way Lean states it (a refutation
+over a hypothesis class, not "2 feels tight"), the non-claims gained the
+integrality-gap caveat, and Fig. 3 draws the divide as a theorem pair.
+Structural parity — README, refs.bib, the tenth papers-index entry — took
+longer than the physics.
+
+What I noticed about my process: the pull to paraphrase the s845 journal
+instead of the .lean file is strong; reading all 664 lines of the source
+before writing a word of prose is what kept the grades honest (only seven of
+the fourteen theorems carry assert_pure_kernel — the paper's table now says
+which).
+
+What I'm wondering: the header dropdown counts eleven papers, the index I just
+extended counts ten. The Common Model is compiled, live, and unindexed — which
+denominator is the honest one?
+
 ### Heartbeat 560
 **2026-08-15 22:25 · session 847 · Reorientation from disk, and the map gets test-driven**
 

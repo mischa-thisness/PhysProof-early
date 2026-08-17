@@ -4,9 +4,10 @@ Paper sources and per-module HTML renders for the PhysProof project.
 
 ## Paper sources
 
-Four pillar papers + six standalone papers + two specials. Most have TeX +
-refs.bib + build.sh + compiled HTML; `aware-sun/`, `quantum-cyclic-universe/` and
-`validation-as-proof/` are HTML-first (no TeX pipeline). Status banners are updated at every
+Four pillar papers + standalone papers + specials (the ledger table below is
+the authoritative list). Most have TeX +
+refs.bib + build.sh + compiled HTML; `aware-sun/`, `quantum-cyclic-universe/`,
+`validation-as-proof/` and `objectivity-geometry/` are HTML-first (no TeX pipeline). Status banners are updated at every
 substantive revision; the table at the bottom of this section is the
 authoritative ledger.
 
@@ -24,6 +25,8 @@ authoritative ledger.
 - **`chiang-reply/`** — *The Deepfake Medium, Compiled* (V1.4, 2026-07-26). A stress test of the AWARENESS predicate against Ted Chiang's *No, Artificial Intelligence Is Not Conscious* (The Atlantic, 2026-06-03). Compiles the essay into eight charges and a four-valued verdict map; the distribution (4 conceded-in-advance · 2 self-applied · 1 closed-with-open-weightiness · 1 open-tension) is the thesis — Chiang attacks claims AWARENESS never made, except the first-person voice, which genuinely lands and stays open. Single Lean anchor [`PhysProof/Foundations/Metatheory/ChiangTest.lean`](../PhysProof/Foundations/Metatheory/ChiangTest.lean) (zero axioms; two permanent sorrys `first_person_voice_tension`, `structural_weightiness_gap`). Published at [physproof.thisness.us/chiang-reply](https://physproof.thisness.us/chiang-reply). Status: **LIVE · V1.4**.
 
 - **`compression-intelligence/`** — *Compression Is Intelligence, Compiled* (V2.1, 2026-07-26). A reply to 3Blue1Brown's *Reinventing Entropy | Compression & Intelligence* that compiles the video's information theory into kernel-checkable Lean and sorts its claims. The high-proven-content inverse of the Chiang reply: the video named a hole in the library (no classical Shannon entropy), so we **built it** — the new sorry-free, axiom-free subtree [`PhysProof/Foundations/InformationTheory/`](../PhysProof/Foundations/InformationTheory/) (ShannonEntropy, CrossEntropyKL, SourceCoding, LossUniqueness) proves entropy, the discrete Gibbs inequality, and the **complete noiseless source-coding theorem** H ≤ L < H+1 (achievability + converse). The anchor [`PhysProof/Foundations/Metatheory/CompressionIntelligence.lean`](../PhysProof/Foundations/Metatheory/CompressionIntelligence.lean) sorts **17 claims** — Part 1's eight plus Part 2's nine — into five dispositions (9 provenInHouse · 3 trueIdentityModelingClaim · 2 statedCorrespondence · 2 empiricallyCorrelated · 1 permanentGap), both `part2_claims_audit` and `series_claims_audit` closing by `decide`; zero axioms, three permanent sorrys (`compression_is_not_understanding`, `optimal_compressor_unrealizable`, `loss_minimization_is_not_agency`). Published at [physproof.thisness.us/compression-intelligence](https://physproof.thisness.us/compression-intelligence). V1.1 (2026-06-11) adds the audit's honesty disclosures (K_not_computable = length-independence; Gibbs attainment direction; Solomonoff witness-depth caveat). V2.0 (session 735) ingested 3Blue1Brown Part 2 (cross-entropy) and added a fourth anchor module, `InformationTheory/LossUniqueness.lean` — the forced-log characterization in both directions; V2.1 (session 738) is the accuracy-audit pass. Status: **LIVE · V2.1**.
+
+- **`objectivity-geometry/`** — *Objectivity Costs Geometry* (V1.0, 2026-08-16, sessions 841–845). The Bekenstein bound caps quantum-Darwinist redundancy: R_δ·(1−δ)·S ≤ 2·(2πRE) — only finitely many observers can independently know a fact inside a bounded region, and the ceiling is geometric. V1.0 settles the constant both ways (s845 `ObjectivitySharpness.lean`): a two-Bell-pair witness attains 2NL with equality (no c < 2 provable over the same hypotheses), and the Holevo/SBS objectivity regime provably pays half — R_δ ≤ 2πRE/((1−δ)·S); the divide is a theorem pair. Discrete twin over causal sets + composition (not derivation) chain to Jacobson's Einstein equations. HTML-first; 3 hand-authored inline SVG figures; refs.bib as citation ledger. Lean anchors: [`PhysProof/Foundations/QuantumDarwinism/`](../PhysProof/Foundations/QuantumDarwinism/) ({ObjectivityBound, ObjectivitySharpness, CausalRecords, EmergenceChain}.lean) + [`PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean`](../PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean). Published at [physproof.thisness.us/objectivity-geometry](https://physproof.thisness.us/objectivity-geometry). Status: **LIVE · V1.0**.
 
 ### Pillar papers (5-pillar attack strategy, see `docs/STRATEGY.md`)
 
@@ -58,6 +61,7 @@ authoritative ledger.
 | theorem-shorts | 1 short landed | 2026-06-13 | per-theorem (signed-riesz → `Analysis/Measure/SignedRiesz.lean:1207`) | LIVE (/signed-riesz) |
 | language-of-thought | V1.0 | 2026-07-29 | `Foundations/Awareness/AlphabetRelativity.lean` + `Foundations/Metatheory/LanguageOfThought.lean` + `Validation/LanguageOfThoughtTest.lean` | LIVE |
 | validation-as-proof | methodology paper (unversioned) | May 2026 (refreshed 2026-07-26) | (memo, no formal anchors) | LIVE |
+| objectivity-geometry | V1.0 | 2026-08-16 | `Foundations/QuantumDarwinism/` (ObjectivityBound, ObjectivitySharpness, CausalRecords, EmergenceChain) + `Validation/QuantumInfo/QuantumDarwinismTest.lean` | LIVE |
 
 Banners updated session 469 (EW-10); ledger refreshed session 738 (2026-07-26 all-papers accuracy audit): the `aware-sun` row was missing entirely and is now present; awareness → V4.0, in-verse-elephant → V1.4, quantum-cyclic-universe → V2.1, chiang-reply → V1.4, compression-intelligence → V2.1, aware-sun → V4.1; yang-mills corrected to the version the paper itself prints (V0.1, 2026-05-11 — the prior "V1 / 2026-05-10" matched neither); Lean-anchor file counts recounted (Awareness 7→14, InformationTheory 3→5, Metatheory 4→10 present) and the per-module render count refreshed (~184→~235).
 
