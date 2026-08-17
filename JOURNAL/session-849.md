@@ -300,3 +300,16 @@ matches the work. Two things surfaced during it:
    is shared state — every peer emit inherits it. (First draft of this item
    blamed the close-out pipeline's own auto-emit step; the peer session
    corrected the record before commit.)
+3. **The close-out commit `d043652c3` carries s850 Lean work.** Its diff
+   includes the concurrent s850 session's `HorizontalLiftPicard.lean`
+   (+138: general-linear Gronwall uniqueness), `MatrixHorizontalLift.lean`
+   (−316/+…: `matrixLift_chained_exists` re-proved as a corollary, s849 seam
+   lemmas retired), `Connection.lean` (note), and the untracked
+   `scripts/detect-unimported-modules.py` — despite the three `.lean` hashes
+   sitting in `.session-lean-snapshot`. Cause, read from
+   `scripts/_session-lib.sh:git_add_tracked`: step 1 correctly skips foreign
+   `.lean` files, then step 3 runs `git add PhysProof/` and sweeps them anyway
+   — the prop-2026-08-05-003 guard is dead code in effect (third live
+   instance of the s787/s788 hazard). Provenance and credit for that Lean
+   work: the s850 journal. History stays as pushed (AUTONOMY L4); the s850
+   session owns the lifecycle-script fix.
