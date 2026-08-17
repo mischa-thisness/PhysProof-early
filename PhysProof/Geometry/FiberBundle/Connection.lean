@@ -1621,8 +1621,13 @@ theorem horizontalLift_unique
   -- mathematics (Kobayashi & Nomizu I, Prop. II.3.2); the honest proof needs a
   -- velocity that is a real derivative rather than `Classical.choose` junk —
   -- the s799 replacement `horizontalLift_deriv_uniqueness` proves exactly this
-  -- at the abelian `Multiplicative E` grade, and the general (non-abelian)
-  -- grade is the scheduled Layer-7 build (DIRECTIVES.md s840).
+  -- at the abelian `Multiplicative E` grade; s850 landed the general-LINEAR
+  -- (non-abelian, chart-local Banach) grade as
+  -- `horizontalLift_Icc_unique_of_linear` (Gronwall) beside the general-linear
+  -- existence in `HorizontalLiftPicard.lean` (K&N I Prop. II.3.2, executed).
+  -- What separates that from THIS marker is the type gap (bare TopologicalSpace
+  -- total space, `Classical.choose` velocity), not ODE mathematics — the
+  -- scheduled Layer-7 build (DIRECTIVES.md s840) is the bundle-grade statement.
 
 /-- Parallel transport along a path γ : [0,1] → M.
 

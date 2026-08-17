@@ -4,7 +4,7 @@ label: Matrix Horizontal Lift
 phase: 2
 difficulty: medium
 blockedBy: connection
-desc: The s840 item-2 falsifier, RUN — does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer — YES at the Banach-algebra grade — existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic), Gronwall uniqueness, and (s848) the unitary-stay conservation law: for anti-Hermitian A a solution starting in unitary 𝔸 stays there (star g·g by pointwise-zero derivative, g·star g by Gronwall against the constant solution), and (s849) interval CHAINING — full-interval existence for arbitrary T with no step-bound premise, by finite induction over ⌈2CT⌉₊+1 Picard-Lindelöf slabs glued at their seams. Both named matrix-grade bricks are landed; what remains is the type gap to the bundle-grade twins.
+desc: The s840 item-2 falsifier, RUN — does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer — YES at the Banach-algebra grade — existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic), Gronwall uniqueness, and (s848) the unitary-stay conservation law: for anti-Hermitian A a solution starting in unitary 𝔸 stays there (star g·g by pointwise-zero derivative, g·star g by Gronwall against the constant solution), and (s849, corrected s850) interval CHAINING — full-interval existence for arbitrary T with no step-bound premise; s849 built it by hand, s850 found the project already carried it (HorizontalLiftPicard.lean's general-linear exists_horizontalLift_Icc_of_linear, s786) and re-proved it as that corollary, retiring the duplicate seam lemmas. Both named matrix-grade bricks are landed (one as an in-house corollary); what remains is the type gap to the bundle-grade twins.
 relevance: Three sessions carried the claim that the horizontalLift twins' only road is a ~900-LOC manifold-valued Picard-Lindelof build. This probe converts that third-hand claim into first-hand measurement — for MATRIX gauge groups, the linear lift ODE needs no manifold PL at all — the field is a mulLeft continuous linear map, Mathlib's IsPicardLindelof applies verbatim, and uniqueness is Gronwall. The bundle-grade twins are untouched (different types; the probe does not close them) but the Layer-7 pricing conversation now has a measured floor.
 diffRationale: Medium. The mathematics is textbook linear-ODE theory; the work is instantiating Mathlib's IsPicardLindelof fields (nnnorm coercions, subtype time, interval arithmetic) honestly.
 ref: Kobayashi & Nomizu I §II.3, Hartman (Ordinary Differential Equations) Ch. IV, Mathlib Analysis.ODE
@@ -16,7 +16,7 @@ links:
 integrity: 100
 findings: 0
 contagion: 0
-auditDate: 2026-08-16
+auditDate: 2026-08-17
 ---
 # The Matrix Lift Probe: the s840 re-pricing falsifier, run
 
@@ -45,13 +45,18 @@ that setting HAS the NormedSpace structure. Measured here:
    anti-Hermitian A both unitarity equations are conserved (star g · g by
    pointwise-zero derivative + mean-value constancy; g · star g by the
    Gronwall uniqueness route against the constant solution 1). Interval
-   CHAINING (s849): `matrixLift_chained_exists` gives existence on all
-   of `[0, T]` for arbitrary `T` from continuity + a norm bound alone —
-   the `a`, `L`, `hstep` premises of `matrixLift_exists` are gone — by
-   finite induction over `⌈2CT⌉₊ + 1` Picard-Lindelöf slabs
-   (`matrixLift_exists_short`) glued at their seams
-   (`hasDerivWithinAt_glueAt`, `HasDerivWithinAt.union` at the junction,
-   vacuous on the far side). Nothing in either brick is manifold PL.
+   CHAINING (s849, provenance corrected s850): `matrixLift_chained_exists`
+   gives existence on all of `[0, T]` for arbitrary `T` from continuity +
+   a norm bound alone — the `a`, `L`, `hstep` premises of
+   `matrixLift_exists` are gone. s849 proved it by a bespoke
+   `⌈2CT⌉₊ + 1`-slab induction with its own seam lemma; s850 measured
+   that `HorizontalLiftPicard.lean` had carried the general-linear
+   version (`exists_horizontalLift_Icc_of_linear`, s786–787, same
+   construction) all along, re-proved the matrix theorem as that
+   corollary, and deleted the duplicates. Nothing in either brick is
+   manifold PL — and, since s850, general-linear UNIQUENESS
+   (`horizontalLift_Icc_unique_of_linear`, Gronwall) sits beside the
+   general-linear existence in `HorizontalLiftPicard.lean`.
 3. Verdict for the Layer-7 pricing: the ~900-LOC estimate conflates the
    manifold-general case with the matrix case; the matrix case rides
    existing Mathlib API at two orders of magnitude less code. Recorded
@@ -73,10 +78,12 @@ types carry no norm); the unitary-conservation brick landed in s848 —
 anti-Hermitian coefficients keep the solution in the unitary group, one
 equation by pointwise cancellation, the other by Gronwall — and the interval-
 chaining brick landed in s849: existence on any interval, with no step-bound
-premise, by gluing finitely many short Picard-Lindelöf slabs, the seam
-handled by a one-sided-derivative union. The probe's value is the corrected price:
+premise — first by gluing finitely many short Picard-Lindelöf slabs, then
+(s850) recognised as a special case of the project's own general-linear
+existence theorem in HorizontalLiftPicard.lean and re-proved as that
+corollary. The probe's value is the corrected price:
 what was quoted at the manifold rate is, for matrices, an application of
-library theorems.
+library theorems — Mathlib's, and, it turned out, this repository's own.
 -/
 
 /- PLAIN
@@ -87,19 +94,22 @@ standard size: the parts are on the shelf (Mathlib's existence and uniqueness
 theorems fit it directly). Both remaining fittings are now installed
 — the handrail that keeps every climber on the staircase (solutions that
 start unitary stay unitary), and the joining of staircase segments end to
-end (short flights, each guaranteed by the shelf theorem, bolted flush at
-every landing so the whole climb from 0 to T is one continuous stair). The quote was for a different, genuinely custom
-staircase elsewhere in the building — that one still costs what it costs.
-confidence: 76
+end (short flights bolted flush at every landing so the whole climb from 0
+to T is one continuous stair). The joining was first machined by hand;
+then someone opened the building's own store-room and found the same
+joint already made, in a more general size, two shelves over — so the
+hand-made copy was scrapped and the store-room part is used. The quote
+was for a different, genuinely custom staircase elsewhere in the building
+— that one still costs what it costs.
+confidence: 74
 breaks: the "parts on the shelf" image understates that assembling the four
 IsPicardLindelof bounds is real work shown in this file; the "handrail" image
 compresses a conservation law into a safety feature (what is proved is that
 two products stay equal to 1, one by exact cancellation, one by a uniqueness
-theorem); "bolted flush at every landing" hides that the seam is a
-statement about one-sided derivatives (the far side is vacuous, not
-bolted); and the "different staircase" (the topological-grade bundle
-statements) is not merely elsewhere — its types cannot host these parts at
-all.
+theorem); "the same joint in a more general size" is a theorem about any
+Banach space specialised to a Banach algebra, not a physical part; and
+the "different staircase" (the topological-grade bundle statements) is
+not merely elsewhere — its types cannot host these parts at all.
 -/
 
 import Mathlib.Analysis.ODE.PicardLindelof
@@ -112,6 +122,7 @@ import Mathlib.Topology.Algebra.Star
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
+import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 
 set_option autoImplicit false
 
@@ -391,129 +402,54 @@ example : ∀ t ∈ Icc (0 : ℝ) 1, (fun _ : ℝ => (1 : ℂ)) t ∈ unitary �
 
 end Unitary
 
-/-! ## Interval chaining (session 849)
+/-! ## Interval chaining (session 849 → corrected session 850)
 
 The last named matrix-grade brick (header item 2): existence on `[0, T]`
-for ARBITRARY `T`, with no step-bound premise. Mathlib has no
-"concatenation of ODE solutions is a solution" combinator (checked s849:
-`Analysis/ODE/*` and `Geometry/Manifold/IntegralCurve/*` — the latter's
-`piecewise` gluing is for autonomous manifold curves on `Ioo`), so the
-mechanism is built here in three elementary pieces:
+for ARBITRARY `T`, with no step-bound premise.
 
-* `hasDerivWithinAt_glueAt` — two solutions of `g' = v t (g t)` on
-  `[a, b]` and `[b, c]` that agree at the junction glue to a solution on
-  `[a, c]`. At the junction the derivative is `HasDerivWithinAt.union`
-  of the two one-sided ones; away from it the far side is vacuous
-  (`t ∉ closure` of the far interval), so no ε-δ appears anywhere.
-* `matrixLift_exists_short` — one Picard-Lindelöf instance covers any
-  interval with `C · length ≤ 1/2`, from any initial value: the ball
-  radius `‖g₀‖ + 1` and the field bound `C(2‖g₀‖ + 1)` make the step
-  arithmetic `L · h ≤ a` automatic. This is what retires the `L`, `a`,
-  `hstep` premises of `matrixLift_exists`.
-* `matrixLift_chained_exists` — finite induction over
-  `N = ⌈2CT⌉₊ + 1` uniform steps of length `T/N`.
+**Correction of the record (s850).** The s849 landing grepped Mathlib
+for a "concatenation of ODE solutions" combinator (correctly: none in
+`Analysis/ODE/*`; `Geometry/Manifold/IntegralCurve/*`'s `piecewise` is
+for autonomous manifold curves on `Ioo`) and then built the mechanism
+here from scratch — a glued curve `glueAt`, a seam lemma
+`hasDerivWithinAt_glueAt`, a short-window existence
+`matrixLift_exists_short`, and a `⌈2CT⌉₊ + 1`-step induction. What that
+grep did not cover was THIS project's own tree:
+`Geometry/FiberBundle/HorizontalLiftPicard.lean` has carried the seam
+lemma (`hasDerivWithinAt_Icc_glue`, s784), the window induction
+(`exists_hasDerivWithinAt_Icc_of_windows`, s786) and the full-interval
+GENERAL-linear existence `exists_horizontalLift_Icc_of_linear` — any
+Banach `E`, any `[a, b]`, the identical `⌈2M(b−a)⌉₊ + 1` construction —
+since s786–787, sixty sessions earlier. The matrix case is its
+specialisation along `A t ↦ ContinuousLinearMap.mul ℝ 𝔸 (A t)`
+(operator norm `≤ ‖A t‖` by `opNorm_mul_apply_le`).
 
-Nothing here is manifold Picard-Lindelöf; the whole cost is the seam
-bookkeeping the s848 header predicted. -/
+So `matrixLift_chained_exists` below keeps its s849 STATEMENT verbatim
+and is now PROVED as that corollary (~15 lines); the s849 duplicates
+(`glueAt`, `glueAt_of_le/ge`, `hasDerivWithinAt_glueAt`,
+`matrixLift_exists_short`) were deleted after measuring zero consumers
+outside their own file. The theorem is unchanged for every downstream
+reader; only its provenance is corrected. The reusable seam lemma the
+s849 journal advertised is `hasDerivWithinAt_Icc_glue` /
+`hasDerivWithinAt_Icc_glue_gen` in `HorizontalLiftPicard.lean` — use
+those. Nothing here is manifold Picard-Lindelöf. -/
 
 section Chaining
 
-/-- The glued curve: `g₁` up to and including the junction `b`, `g₂` after. -/
-noncomputable def glueAt (b : ℝ) (g₁ g₂ : ℝ → 𝔸) : ℝ → 𝔸 :=
-  fun t => if t ≤ b then g₁ t else g₂ t
+/-- **FULL-INTERVAL EXISTENCE at the matrix grade.** For a continuous
+coefficient with `‖A t‖ ≤ C` on `[0, T]`, the lift ODE
+`g' = -A(t)·g, g(0) = g₀` has a solution on ALL of `[0, T]`, for
+arbitrary `T ≥ 0` — no ball, no field bound, no step premise.
 
-theorem glueAt_of_le {b : ℝ} {g₁ g₂ : ℝ → 𝔸} {t : ℝ} (ht : t ≤ b) :
-    glueAt b g₁ g₂ t = g₁ t := by
-  simp [glueAt, ht]
-
-theorem glueAt_of_ge {b : ℝ} {g₁ g₂ : ℝ → 𝔸} (hjoin : g₁ b = g₂ b) {t : ℝ}
-    (ht : b ≤ t) : glueAt b g₁ g₂ t = g₂ t := by
-  rcases ht.lt_or_eq with hlt | heq
-  · simp [glueAt, not_le.mpr hlt]
-  · subst heq; simp [glueAt, hjoin]
-
-/-- **Gluing ODE solutions at a junction.** For any time-dependent field
-`v`, solutions on `[a, b]` and `[b, c]` agreeing at `b` glue to a
-solution on `[a, c]`. The seam is `HasDerivWithinAt.union`; away from the
-seam the far interval is not in the closure, so its one-sided derivative
-is vacuous. -/
-theorem hasDerivWithinAt_glueAt
-    (v : ℝ → 𝔸 → 𝔸) (g₁ g₂ : ℝ → 𝔸) {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c)
-    (h₁ : ∀ t ∈ Icc a b, HasDerivWithinAt g₁ (v t (g₁ t)) (Icc a b) t)
-    (h₂ : ∀ t ∈ Icc b c, HasDerivWithinAt g₂ (v t (g₂ t)) (Icc b c) t)
-    (hjoin : g₁ b = g₂ b) :
-    ∀ t ∈ Icc a c,
-      HasDerivWithinAt (glueAt b g₁ g₂) (v t (glueAt b g₁ g₂ t)) (Icc a c) t := by
-  intro t ht
-  rw [← Icc_union_Icc_eq_Icc hab hbc]
-  have hL : HasDerivWithinAt (glueAt b g₁ g₂) (v t (glueAt b g₁ g₂ t)) (Icc a b) t := by
-    by_cases htb : t ≤ b
-    · have hmem : t ∈ Icc a b := ⟨ht.1, htb⟩
-      rw [glueAt_of_le htb]
-      exact (h₁ t hmem).congr_of_mem (fun x hx => glueAt_of_le hx.2) hmem
-    · rw [hasDerivWithinAt_iff_hasFDerivWithinAt]
-      apply HasFDerivWithinAt.of_notMem_closure
-      rw [closure_Icc]
-      exact fun h => htb h.2
-  have hR : HasDerivWithinAt (glueAt b g₁ g₂) (v t (glueAt b g₁ g₂ t)) (Icc b c) t := by
-    by_cases hbt : b ≤ t
-    · have hmem : t ∈ Icc b c := ⟨hbt, ht.2⟩
-      rw [glueAt_of_ge hjoin hbt]
-      exact (h₂ t hmem).congr_of_mem (fun x hx => glueAt_of_ge hjoin hx.1) hmem
-    · rw [hasDerivWithinAt_iff_hasFDerivWithinAt]
-      apply HasFDerivWithinAt.of_notMem_closure
-      rw [closure_Icc]
-      exact fun h => hbt h.1
-  exact hL.union hR
-
-/-- **Short-interval existence with NO step-bound premise.** On any
-interval `[s₀, s₁]` with `C · (s₁ - s₀) ≤ 1/2`, the lift ODE has a
-solution from ANY initial value: take the ball radius `‖g₀‖ + 1` and
-field bound `C(2‖g₀‖ + 1)`; then `L · (s₁ - s₀) ≤ (2‖g₀‖+1)/2 ≤ ‖g₀‖ + 1`
-is the step arithmetic, automatically. This is what retires the
-`a`, `L`, `hstep` premises of `matrixLift_exists`. -/
-theorem matrixLift_exists_short
-    (A : ℝ → 𝔸) (s₀ s₁ : ℝ) (hs : s₀ ≤ s₁) (g₀ : 𝔸) (C : ℝ≥0)
-    (hAc : ContinuousOn A (Icc s₀ s₁))
-    (hC : ∀ t ∈ Icc s₀ s₁, ‖A t‖₊ ≤ C)
-    (hshort : (C : ℝ) * (s₁ - s₀) ≤ 1 / 2) :
-    ∃ g : ℝ → 𝔸, g s₀ = g₀ ∧
-      ∀ t ∈ Icc s₀ s₁, HasDerivWithinAt g (-(A t * g t)) (Icc s₀ s₁) t := by
-  have hPL : IsPicardLindelof (fun t g => -(A t * g))
-      (tmin := s₀) (tmax := s₁) ⟨s₀, le_refl s₀, hs⟩ g₀
-      (‖g₀‖₊ + 1) 0 (C * (2 * ‖g₀‖₊ + 1)) C := by
-    refine ⟨fun t ht => ?_, fun g _ => ?_, fun t ht g hg => ?_, ?_⟩
-    · exact ((lipschitzWith_neg_mulLeft (A t)).lipschitzOnWith).weaken (hC t ht)
-    · exact (hAc.mul continuousOn_const).neg
-    · have hg' : ‖g‖ ≤ 2 * ‖g₀‖ + 1 := by
-        rw [Metric.mem_closedBall, dist_eq_norm] at hg
-        push_cast at hg
-        calc ‖g‖ = ‖g₀ + (g - g₀)‖ := by simp
-          _ ≤ ‖g₀‖ + ‖g - g₀‖ := norm_add_le _ _
-          _ ≤ ‖g₀‖ + (‖g₀‖ + 1) := by linarith
-          _ = 2 * ‖g₀‖ + 1 := by ring
-      have hA' : ‖A t‖ ≤ C := by exact_mod_cast hC t ht
-      rw [norm_neg]
-      push_cast
-      calc ‖A t * g‖ ≤ ‖A t‖ * ‖g‖ := norm_mul_le _ _
-        _ ≤ C * (2 * ‖g₀‖ + 1) :=
-          mul_le_mul hA' hg' (norm_nonneg _) (NNReal.coe_nonneg _)
-    · dsimp only
-      rw [sub_self, max_eq_left (sub_nonneg.mpr hs), NNReal.coe_zero, sub_zero]
-      push_cast
-      nlinarith [norm_nonneg g₀, hshort]
-  obtain ⟨α, hα0, hα⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
-  exact ⟨α, hα0, hα⟩
-
-/-- **FULL-INTERVAL EXISTENCE at the matrix grade — the last named
-brick, landed.** For a continuous coefficient with `‖A t‖ ≤ C` on
-`[0, T]`, the lift ODE `g' = -A(t)·g, g(0) = g₀` has a solution on ALL
-of `[0, T]`, for arbitrary `T ≥ 0` — no ball, no field bound, no step
-premise. Proof: `N = ⌈2CT⌉₊ + 1` uniform steps of length `T/N`, each
-covered by `matrixLift_exists_short`, glued by `hasDerivWithinAt_glueAt`.
-Together with `matrixLift_unique` (Gronwall) this is the complete
-matrix-grade horizontal lift: existence + uniqueness on any interval,
-from Mathlib's ODE API plus ~100 lines of seam bookkeeping. -/
+Proof (s850): the general-linear existence theorem
+`exists_horizontalLift_Icc_of_linear` (`HorizontalLiftPicard.lean`,
+s786–787) instantiated at `E := 𝔸`, `A t := ContinuousLinearMap.mul ℝ 𝔸 (A t)`.
+Together with `matrixLift_unique` (Gronwall) — and, at the general-linear
+grade, `horizontalLift_Icc_unique_of_linear` (s850) — this is the
+complete matrix-grade horizontal lift: existence + uniqueness on any
+interval, from Mathlib's ODE API plus the project's own window
+induction. (Statement unchanged from s849; the s849 bespoke proof was
+a re-derivation of the s786 result and was retired.) -/
 theorem matrixLift_chained_exists
     (A : ℝ → 𝔸) (T : ℝ) (hT0 : 0 ≤ T) (g₀ : 𝔸) (C : ℝ≥0)
     (hAc : ContinuousOn A (Icc 0 T))
@@ -521,70 +457,24 @@ theorem matrixLift_chained_exists
     ∃ g : ℝ → 𝔸, g 0 = g₀ ∧
       ∀ t ∈ Icc (0 : ℝ) T,
         HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t := by
-  -- Step size: N = ⌈2CT⌉₊ + 1 steps of length h = T / N, so C·h ≤ 1/2.
-  set M : ℕ := ⌈2 * (C : ℝ) * T⌉₊ with hM
-  set h : ℝ := T / ((M : ℝ) + 1) with hh
-  have hMpos : (0 : ℝ) < (M : ℝ) + 1 := by positivity
-  have hh0 : 0 ≤ h := div_nonneg hT0 hMpos.le
-  have hstep : (C : ℝ) * h ≤ 1 / 2 := by
-    have hle : 2 * (C : ℝ) * T ≤ (M : ℝ) + 1 := by
-      have := Nat.le_ceil (2 * (C : ℝ) * T)
-      linarith
-    rw [hh, mul_div_assoc']
-    rw [div_le_iff₀ hMpos]
-    linarith
-  have hMT : ((M : ℝ) + 1) * h = T := by
-    rw [hh]; field_simp
-  -- Induction: a solution on [0, (k+1)h] for every k with (k+1) ≤ M+1.
-  have key : ∀ k : ℕ, (k : ℝ) + 1 ≤ (M : ℝ) + 1 →
-      ∃ g : ℝ → 𝔸, g 0 = g₀ ∧
-        ∀ t ∈ Icc (0 : ℝ) (((k : ℝ) + 1) * h),
-          HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) (((k : ℝ) + 1) * h)) t := by
-    intro k
-    induction k with
-    | zero =>
-      intro _
-      simp only [Nat.cast_zero, zero_add, one_mul]
-      have hsub : Icc (0 : ℝ) h ⊆ Icc 0 T := by
-        apply Icc_subset_Icc le_rfl
-        rw [← hMT]
-        have : (1 : ℝ) ≤ (M : ℝ) + 1 := by simp
-        nlinarith
-      exact matrixLift_exists_short A 0 h hh0 g₀ C (hAc.mono hsub)
-        (fun t ht => hC t (hsub ht)) (by simpa using hstep)
-    | succ k ih =>
-      intro hk
-      have hk' : (k : ℝ) + 1 ≤ (M : ℝ) + 1 := by
-        push_cast at hk; linarith
-      obtain ⟨g₁, hg₁0, hg₁⟩ := ih hk'
-      -- the next slab [ (k+1)h, (k+2)h ]
-      have hb : (0 : ℝ) ≤ ((k : ℝ) + 1) * h := by positivity
-      have hbc : ((k : ℝ) + 1) * h ≤ (((k + 1 : ℕ) : ℝ) + 1) * h := by
-        push_cast
-        exact mul_le_mul_of_nonneg_right (by linarith) hh0
-      have hcT : (((k + 1 : ℕ) : ℝ) + 1) * h ≤ T := by
-        rw [← hMT]
-        exact mul_le_mul_of_nonneg_right hk hh0
-      have hsub : Icc (((k : ℝ) + 1) * h) ((((k + 1 : ℕ) : ℝ) + 1) * h) ⊆ Icc 0 T :=
-        Icc_subset_Icc hb hcT
-      have hshort : (C : ℝ) * ((((k + 1 : ℕ) : ℝ) + 1) * h - ((k : ℝ) + 1) * h) ≤ 1 / 2 := by
-        push_cast
-        have : (((k : ℝ) + 1 + 1) * h - ((k : ℝ) + 1) * h) = h := by ring
-        rw [this]; exact hstep
-      obtain ⟨g₂, hg₂0, hg₂⟩ := matrixLift_exists_short A
-        (((k : ℝ) + 1) * h) ((((k + 1 : ℕ) : ℝ) + 1) * h) hbc
-        (g₁ (((k : ℝ) + 1) * h)) C (hAc.mono hsub) (fun t ht => hC t (hsub ht)) hshort
-      refine ⟨glueAt (((k : ℝ) + 1) * h) g₁ g₂, ?_, ?_⟩
-      · rw [glueAt_of_le hb, hg₁0]
-      · exact hasDerivWithinAt_glueAt (fun t g => -(A t * g)) g₁ g₂ hb hbc hg₁ hg₂ hg₂0.symm
-  obtain ⟨g, hg0, hg⟩ := key M le_rfl
-  rw [hMT] at hg
-  exact ⟨g, hg0, hg⟩
+  -- operator-norm bound for left multiplication: ‖mul ℝ 𝔸 (A t)‖ ≤ ‖A t‖ ≤ C
+  have hA' : ∀ t ∈ Icc (0 : ℝ) T,
+      ‖ContinuousLinearMap.mul ℝ 𝔸 (A t)‖ ≤ (C : ℝ) := by
+    intro t ht
+    exact (ContinuousLinearMap.opNorm_mul_apply_le ℝ 𝔸 (A t)).trans
+      (by exact_mod_cast hC t ht)
+  -- t ↦ -(A t * x) is continuous on [0, T] for each fixed x
+  have hcont : ∀ x : 𝔸,
+      ContinuousOn (fun t => -(ContinuousLinearMap.mul ℝ 𝔸 (A t) x)) (Icc 0 T) := by
+    intro x
+    simp only [ContinuousLinearMap.mul_apply']
+    exact (hAc.mul continuousOn_const).neg
+  obtain ⟨g, hg0, hg⟩ := exists_horizontalLift_Icc_of_linear (E := 𝔸)
+    (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (A t)) hT0 C hA' hcont g₀
+  refine ⟨g, hg0, fun t ht => ?_⟩
+  simpa [ContinuousLinearMap.mul_apply'] using hg t ht
 
 -- Type-check verification (Core Principle 6)
-#check @glueAt
-#check @hasDerivWithinAt_glueAt
-#check @matrixLift_exists_short
 #check @matrixLift_chained_exists
 
 -- Inline probe (Core Principle 6): the premise set is inhabited — the
@@ -595,6 +485,26 @@ example : ∃ g : ℝ → ℂ, g 0 = 1 ∧ ∀ t ∈ Icc (0 : ℝ) 100,
     HasDerivWithinAt g (-((fun _ : ℝ => (0 : ℂ)) t * g t)) (Icc (0 : ℝ) 100) t :=
   matrixLift_chained_exists (fun _ => 0) 100 (by norm_num) 1 0
     continuousOn_const (fun t _ => by simp)
+
+-- Inline probe (s850): existence + uniqueness compose at the matrix grade
+-- via the general-linear uniqueness — any two chained lifts from `g₀`
+-- agree on `[0, T]`.
+example (A : ℝ → ℂ) (T : ℝ) (hT0 : 0 ≤ T) (g₀ : ℂ) (C : ℝ≥0)
+    (hAc : ContinuousOn A (Icc 0 T))
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (g' : ℝ → ℂ) (hg'0 : g' 0 = g₀)
+    (hg' : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt g' (-(A t * g' t)) (Icc (0 : ℝ) T) t) :
+    ∃ g : ℝ → ℂ, g 0 = g₀ ∧ EqOn g' g (Icc 0 T) := by
+  obtain ⟨g, hg0, hg⟩ := matrixLift_chained_exists A T hT0 g₀ C hAc hC
+  refine ⟨g, hg0, ?_⟩
+  have hA' : ∀ t ∈ Ico (0 : ℝ) T, ‖ContinuousLinearMap.mul ℝ ℂ (A t)‖ ≤ (C : ℝ) :=
+    fun t ht => (ContinuousLinearMap.opNorm_mul_apply_le ℝ ℂ (A t)).trans
+      (by exact_mod_cast hC t (Ico_subset_Icc_self ht))
+  refine horizontalLift_Icc_unique_of_linear
+    (A := fun t => ContinuousLinearMap.mul ℝ ℂ (A t)) C hA'
+    (fun t ht => ?_) (fun t ht => ?_) (by rw [hg'0, hg0])
+  · simpa [ContinuousLinearMap.mul_apply'] using hg' t ht
+  · simpa [ContinuousLinearMap.mul_apply'] using hg t ht
 
 end Chaining
 
@@ -613,8 +523,6 @@ assert_no_sorry MatrixHorizontalLift.lipschitzWith_conjugationField
 assert_no_sorry MatrixHorizontalLift.matrixLift_star_mul_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_star_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mem_unitary
-assert_no_sorry MatrixHorizontalLift.hasDerivWithinAt_glueAt
-assert_no_sorry MatrixHorizontalLift.matrixLift_exists_short
 assert_no_sorry MatrixHorizontalLift.matrixLift_chained_exists
 end PhysProof
 -- ============================================================
@@ -631,8 +539,6 @@ assert_pure_kernel lipschitzWith_conjugationField
 assert_pure_kernel matrixLift_star_mul_conserved
 assert_pure_kernel matrixLift_mul_star_conserved
 assert_pure_kernel matrixLift_mem_unitary
-assert_pure_kernel hasDerivWithinAt_glueAt
-assert_pure_kernel matrixLift_exists_short
 assert_pure_kernel matrixLift_chained_exists
 end PhysProof.MatrixHorizontalLift
 -- ============================================================

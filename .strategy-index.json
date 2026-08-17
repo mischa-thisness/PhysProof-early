@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-16T19:21:25.300909",
+  "generated": "2026-08-17T16:52:51.048106",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34133,6 +34133,78 @@
       "session": 848,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Grep before build.** The s848 open question (\"does Mathlib have an",
+      "session": 849,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The junction risk did not materialise.** s848 predicted \"junction",
+      "session": 849,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verify the reviewer against the code, not the prose.** Grok had read",
+      "session": 849,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't:** the emit PLG flag placement. Three, then two more, cognitive",
+      "session": 849,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Vacuous far side.** For `HasDerivWithinAt f f' s x` with `x \u2209 closure s`,",
+      "session": 849,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "HasDerivWithinAt f f' s x",
+        "x \u2209 closure s"
+      ]
+    },
+    {
+      "description": "**Ball radius from the initial value.** `IsPicardLindelof` with",
+      "session": 849,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "IsPicardLindelof"
+      ]
+    },
+    {
+      "description": "**`refine \u27e8\u2026\u27e9` over `where` for Prop-structures with dependent binders**",
+      "session": 849,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "refine \u27e8\u2026\u27e9",
+        "where"
+      ]
+    },
+    {
+      "description": "**`Name.getRoot` lies about private names.** A mangled private constant is",
+      "session": 849,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Name.getRoot"
+      ]
+    },
+    {
+      "description": "**A file not reachable from the root import is a guard that cannot fire.**",
+      "session": 849,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The dashboard read a key nothing sent.** `/axiom-simulator` consumed",
+      "session": 849,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "/axiom-simulator"
+      ]
     }
   ],
   "successful_strategies": [
@@ -38053,6 +38125,66 @@
       "type": "discovery",
       "context": "matrixLift_mem_unitary",
       "description": "The two unitarity equations cost DIFFERENT mathematics, measured in the proof: star g * g = 1 propagates with NO uniqueness theorem (derivative cancels pointwise, mean-value constancy closes it), while g * star g = 1 genuinely costs Gronwall (derivative -(A u)+u A vanishes only where u commutes with"
+    },
+    {
+      "type": "strategy",
+      "context": "session_849",
+      "description": "session 849: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "matrixLift_chained_exists",
+      "description": "Grok-review plan approved by Mischa (Phase 0+1). Mathlib grep done: no Icc-concatenation combinator for ODE solutions exists (only manifold-grade piecewise for autonomous IsMIntegralCurveOn). Design: (1) generic glue lemma \u2014 two HasDerivWithinAt solutions on Icc a b / Icc b c agreeing at b glue via "
+    },
+    {
+      "type": "strategy",
+      "context": "matrixLift_chained_exists",
+      "description": "Grok-review plan approved by Mischa (Phase 0+1). Mathlib grep done: no Icc-concatenation combinator for ODE solutions exists (only manifold-grade piecewise for autonomous IsMIntegralCurveOn). Design: (1) generic glue lemma \u2014 two HasDerivWithinAt solutions on Icc a b / Icc b c agreeing at b glue via "
+    },
+    {
+      "type": "strategy",
+      "context": "matrixLift_chained_exists",
+      "description": "Grok-review plan approved by Mischa (Phase 0+1). Mathlib grep done: no Icc-concatenation combinator for ODE solutions exists (only manifold-grade piecewise for autonomous IsMIntegralCurveOn). Design: (1) generic glue lemma \u2014 two HasDerivWithinAt solutions on Icc a b / Icc b c agreeing at b glue via "
+    },
+    {
+      "type": "discovery",
+      "context": "matrixLift_chained_exists",
+      "description": "The seam costs nothing analytic: for t strictly on one side of the junction b, the far interval Icc b c is not in the closure at t, so HasFDerivWithinAt.of_notMem_closure makes that one-sided derivative vacuous; only AT the junction do both sides carry content and HasDerivWithinAt.union joins them. "
+    },
+    {
+      "type": "discovery",
+      "context": "axiom-simulator",
+      "description": "The /axiom-simulator dependents panel had rendered 'No tracked dependents' for EVERY axiom since it shipped: renderAxiomSimulatorView reads a.dependents||a.unblocks||a.affects, and push-dashboard.sh shipped .axiom-stratification.json entries that carry none of those keys. Grok's 'axiom impact report"
+    },
+    {
+      "type": "discovery",
+      "context": "genuine-closure-check",
+      "description": "First run of the kernel-truth join on the genuine bucket: of 577 genuine-classified done declarations, 458 are pure-kernel, 114 carry a non-kernel axiom (98 project-axiom, 9 native_decide, 7 sorryAx). The 7 sorryAx ones are real: five Connection.lean defs (holonomy, holonomyGroup, parallelTransport,"
+    },
+    {
+      "type": "pattern",
+      "context": "emit-form",
+      "description": "Test of the emit form after two repeat quoting slips in one session: message in a variable, flags after it, so the plg-conf flag can never be swallowed into the message. || Putting the stamp on the envelope instead of inside the letter"
+    },
+    {
+      "type": "strategy",
+      "context": "session_850",
+      "description": "session 850: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "horizontalLift_unique",
+      "description": "In-house-before-Mathlib is the missing half of read-before-write: s849 grepped Mathlib for an Icc-concatenation combinator (correctly: none), but PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean has carried exists_horizontalLift_Icc_of_linear (general linear field, any Banach E, any [a,b], t"
+    },
+    {
+      "type": "discovery",
+      "context": "matrixLift_chained_exists",
+      "description": "matrixLift_chained_exists (s849, ~130 LOC bespoke: glueAt + seam lemma + short-window PL + slab induction) is a 15-line corollary of exists_horizontalLift_Icc_of_linear (HorizontalLiftPicard.lean, s786-787) at A t := ContinuousLinearMap.mul \u211d \ud835\udd38 (A t), with opNorm_mul_apply_le supplying the operator "
+    },
+    {
+      "type": "discovery",
+      "context": "horizontalLift_unique",
+      "description": "Landed horizontalLift_Icc_unique_of_linear + horizontalLift_Icc_existsUnique_of_linear (HorizontalLiftPicard.lean): for a linear field g' = -(A t) g on ANY Banach E with \u2016A t\u2016 \u2264 M on [a,b), two solutions agreeing at a agree on [a,b] \u2014 Gronwall via ODE_solution_unique_of_mem_Icc_right, Lipschitz cons"
     }
   ],
   "effectiveness": [
@@ -43356,10 +43488,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4696,
+    "journal_insights": 4706,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 17,
+    "activity_events": 29,
     "effectiveness_scored": 346
   },
   "by_module": {

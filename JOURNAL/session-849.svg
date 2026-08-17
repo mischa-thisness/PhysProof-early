@@ -1,0 +1,85 @@
+<svg viewBox="0 0 900 300" width="900" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 849: the last matrix brick — a full-interval lift from short glued slabs — and an outside review priced against the tree">
+<!-- LAYOUT (x, y, est_width, font_size, "content") — every text run listed; bands: title <50, art 60–222, metrics 240–295
+  (24, 29, 620, 17, "s849 — the last matrix brick, and a review priced against the tree")
+  (24, 48, 560, 11, "g' = −A(t)·g on ALL of [0,T]:  N = ⌈2CT⌉₊+1 short slabs, glued at the seams")
+  (40, 80, 380, 11, "one slab: C·h ≤ 1/2  ⇒  L·h ≤ a for free (ball radius ‖g₀‖+1)")
+  (40, 96, 360, 10, "matrixLift_exists_short — any start value, no step-bound premise")
+  (44, 128, 20, 9, "0")
+  (150, 128, 30, 9, "t₁")
+  (256, 128, 30, 9, "t₂")
+  (362, 128, 30, 9, "t₃")
+  (405, 128, 20, 9, "T")
+  (40, 186, 400, 10, "seam t_k: the far slab is not in the closure ⇒ that one-sided derivative is vacuous")
+  (40, 202, 400, 10, "only AT t_k do both halves carry content → HasDerivWithinAt.union joins them")
+  (40, 218, 400, 10, "feared junction bookkeeping = two by_cases + one union  (~130 proof LOC)")
+  (470, 80, 300, 12, "Grok's list, checked against the tree first")
+  (470, 100, 380, 10, "✔ Cylindrical / HilbertGaussian absent → prop-2026-08-17-001")
+  (470, 116, 380, 10, "✘ 'MassGapFromLattice open sorrys' — 0 tokens; Haar→L² at :399")
+  (470, 132, 380, 10, "✘ HasMassGap · 2D lock · DAG linter — already done")
+  (470, 148, 380, 10, "½ Gaussian measure: extend GaussianMeasure.lean, not duplicate")
+  (470, 172, 300, 12, "genuine ∩ collectAxioms — first run of a new instrument")
+  (470, 212, 400, 10, "458 pure · 114 carry a project axiom / native_decide / sorryAx · 5 unresolved")
+  (24, 254, 420, 10, "kernel-pure ✓ genuine — matrixLift_chained_exists ↗")
+  (460, 254, 420, 10, "Phase 0 + all five Phase 1 tooling items landed · 4 commits · full build 8687 clean")
+  (24, 272, 850, 10, "Why it works: a long solution is many short local ones joined at seams, and at each seam only one side has anything to say.")
+  (24, 288, 850, 10, "integrity checks 43→44 · /axiom-simulator dependents 0→157/157 axioms · genuine 577 = 458 pure + 114 impure + 5 unresolved")
+-->
+<!-- PRINCIPLE: a Picard–Lindelöf slab is local because L·h ≤ a couples step to Lipschitz constant; choosing the ball radius from the initial value makes the step uniform, and gluing needs content only at the seam. -->
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="24" y="29" fill="#e6edf3" font-size="17" font-family="monospace">s849 — the last matrix brick, and a review priced against the tree</text>
+  <text x="24" y="48" fill="#8b949e" font-size="11" font-family="monospace">g' = −A(t)·g on ALL of [0,T]:  N = ⌈2CT⌉₊+1 short slabs, glued at the seams</text>
+
+  <!-- ── left panel: the chained lift ── -->
+  <rect x="24" y="62" width="420" height="164" rx="8" fill="#161b22" stroke="#238636"/>
+  <text x="40" y="80" fill="#7ee2a8" font-size="11" font-family="monospace">one slab: C·h ≤ 1/2  ⇒  L·h ≤ a for free (ball radius ‖g₀‖+1)</text>
+  <text x="40" y="96" fill="#8b949e" font-size="10" font-family="monospace">matrixLift_exists_short — any start value, no step-bound premise</text>
+
+  <!-- the interval [0,T] as four slabs; a solution curve riding across; seams as vertical ticks -->
+  <line x1="44" y1="150" x2="416" y2="150" stroke="#30363d" stroke-width="1"/>
+  <rect x="44"  y="136" width="106" height="28" fill="#1f6feb" fill-opacity="0.18" stroke="#1f6feb"/>
+  <rect x="150" y="136" width="106" height="28" fill="#1f6feb" fill-opacity="0.18" stroke="#1f6feb"/>
+  <rect x="256" y="136" width="106" height="28" fill="#1f6feb" fill-opacity="0.18" stroke="#1f6feb"/>
+  <rect x="362" y="136" width="54"  height="28" fill="#1f6feb" fill-opacity="0.18" stroke="#1f6feb"/>
+  <text x="44"  y="128" fill="#8b949e" font-size="9" font-family="monospace">0</text>
+  <text x="150" y="128" fill="#ffb86c" font-size="9" font-family="monospace">t₁</text>
+  <text x="256" y="128" fill="#ffb86c" font-size="9" font-family="monospace">t₂</text>
+  <text x="362" y="128" fill="#ffb86c" font-size="9" font-family="monospace">t₃</text>
+  <text x="405" y="128" fill="#8b949e" font-size="9" font-family="monospace">T</text>
+  <!-- seams -->
+  <line x1="150" y1="132" x2="150" y2="168" stroke="#ffb86c" stroke-width="1.6"/>
+  <line x1="256" y1="132" x2="256" y2="168" stroke="#ffb86c" stroke-width="1.6"/>
+  <line x1="362" y1="132" x2="362" y2="168" stroke="#ffb86c" stroke-width="1.6"/>
+  <!-- the glued solution g(t): one continuous curve, re-anchored at each seam -->
+  <path d="M 44 158 C 80 140, 120 146, 150 143 C 190 138, 220 156, 256 152 C 290 148, 330 140, 362 146 C 380 149, 400 158, 416 156"
+        fill="none" stroke="#50fa7b" stroke-width="2.4"/>
+  <circle cx="44"  cy="158" r="3.2" fill="#50fa7b"/>
+  <circle cx="150" cy="143" r="3.2" fill="#ffb86c"/>
+  <circle cx="256" cy="152" r="3.2" fill="#ffb86c"/>
+  <circle cx="362" cy="146" r="3.2" fill="#ffb86c"/>
+  <circle cx="416" cy="156" r="3.2" fill="#50fa7b"/>
+
+  <text x="40" y="186" fill="#e6edf3" font-size="10" font-family="monospace">seam t_k: the far slab is not in the closure ⇒ that one-sided derivative is vacuous</text>
+  <text x="40" y="202" fill="#e6edf3" font-size="10" font-family="monospace">only AT t_k do both halves carry content → HasDerivWithinAt.union joins them</text>
+  <text x="40" y="218" fill="#8b949e" font-size="10" font-family="monospace">feared junction bookkeeping = two by_cases + one union  (~130 proof LOC)</text>
+
+  <!-- ── right panel: the review, verified against the code, and the new instrument ── -->
+  <rect x="458" y="62" width="418" height="164" rx="8" fill="#161b22" stroke="#8957e5"/>
+  <text x="470" y="80" fill="#ffb86c" font-size="12" font-family="monospace">Grok's list, checked against the tree first</text>
+  <text x="470" y="100" fill="#7ee2a8" font-size="10" font-family="monospace">✔ Cylindrical / HilbertGaussian absent → prop-2026-08-17-001</text>
+  <text x="470" y="116" fill="#f78166" font-size="10" font-family="monospace">✘ 'MassGapFromLattice open sorrys' — 0 tokens; Haar→L² at :399</text>
+  <text x="470" y="132" fill="#f78166" font-size="10" font-family="monospace">✘ HasMassGap · 2D lock · DAG linter — already done</text>
+  <text x="470" y="148" fill="#e3b341" font-size="10" font-family="monospace">½ Gaussian measure: extend GaussianMeasure.lean, not duplicate</text>
+
+  <text x="470" y="172" fill="#d2a8ff" font-size="12" font-family="monospace">genuine ∩ collectAxioms — first run of a new instrument</text>
+  <!-- stacked bar: 577 genuine-done = 458 pure | 114 impure | 5 unresolved (400px total) -->
+  <rect x="470" y="180" width="317" height="14" fill="#238636"/>
+  <rect x="787" y="180" width="79"  height="14" fill="#e3b341"/>
+  <rect x="866" y="180" width="4"   height="14" fill="#8b949e"/>
+  <text x="470" y="212" fill="#e6edf3" font-size="10" font-family="monospace">458 pure · 114 carry a project axiom / native_decide / sorryAx · 5 unresolved</text>
+
+  <!-- ── metrics band ── -->
+  <text x="24" y="254" fill="#50fa7b" font-size="10" font-family="monospace">kernel-pure ✓ genuine — <tspan data-lean-file="PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean" data-lean-line="517" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">matrixLift_chained_exists ↗</tspan></text>
+  <text x="460" y="254" fill="#8b949e" font-size="10" font-family="monospace">Phase 0 + all five Phase 1 tooling items landed · 4 commits · full build 8687 clean</text>
+  <text x="24" y="272" fill="#e6edf3" font-size="10" font-family="monospace">Why it works: a long solution is many short local ones joined at seams, and at each seam only one side has anything to say.</text>
+  <text x="24" y="288" fill="#8b949e" font-size="10" font-family="monospace">integrity checks 43→44 · /axiom-simulator dependents 0→157/157 axioms · genuine 577 = 458 pure + 114 impure + 5 unresolved</text>
+</svg>

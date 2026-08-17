@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-16T21:01:25.089881",
+  "generated": "2026-08-17T16:52:47.591556",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -36667,7 +36667,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1647,
+      "line": 1652,
       "name": "parallelTransport",
       "kind": "def",
       "signature": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : P",
@@ -36675,7 +36675,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1657,
+      "line": 1662,
       "name": "parallelTransport_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj (parallelTransport \u03c9 \u03b3 p\u2080 hp\u2080) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -36683,7 +36683,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_same_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1671,
+      "line": 1676,
       "name": "parallelTransport_same_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj p = PB.proj (parallelTransport \u03c9 \u03b3 p hp)",
@@ -36691,7 +36691,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1701,
+      "line": 1706,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : G",
@@ -36699,7 +36699,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy_spec": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1713,
+      "line": 1718,
       "name": "holonomy_spec",
       "kind": "theorem",
       "signature": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : (holonomy \u03c9 \u03b3 hloop p hp) \u2022 p = parallelTransport \u03c9 \u03b3 p hp",
@@ -36707,7 +36707,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1729,
+      "line": 1734,
       "name": "holonomyGroup",
       "kind": "def",
       "signature": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : Set G",
@@ -36715,7 +36715,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_const_loop": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1766,
+      "line": 1771,
       "name": "parallelTransport_const_loop",
       "kind": "theorem",
       "signature": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : parallelTransport \u03c9 (fun _ => PB.proj p) p rfl = p",
@@ -36723,7 +36723,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup_one_mem": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1813,
+      "line": 1818,
       "name": "holonomyGroup_one_mem",
       "kind": "theorem",
       "signature": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : (1 : G) \u2208 holonomyGroup \u03c9 p",
@@ -38355,7 +38355,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::TrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 156,
+      "line": 163,
       "name": "TrivConnectionData",
       "kind": "structure",
       "signature": "structure TrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -38363,7 +38363,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 329,
+      "line": 336,
       "name": "liftField",
       "kind": "def",
       "signature": "noncomputable def liftField (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => -(D.drift t) /",
@@ -38371,7 +38371,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 336,
+      "line": 343,
       "name": "connFormApply",
       "kind": "def",
       "signature": "noncomputable def connFormApply (D : AbelianTrivConnectionData B E) (b : B) (vb : B) (vg : E) : E",
@@ -38379,7 +38379,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 346,
+      "line": 353,
       "name": "connFormApply_liftField",
       "kind": "theorem",
       "signature": "theorem connFormApply_liftField (D : AbelianTrivConnectionData B E) (t : \u211d) : D.connFormApply (D.basePath t) (D.baseVel t) (D.liftField t) = 0",
@@ -38387,7 +38387,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_eq_zero_iff": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 353,
+      "line": 360,
       "name": "connFormApply_eq_zero_iff",
       "kind": "theorem",
       "signature": "theorem connFormApply_eq_zero_iff (D : AbelianTrivConnectionData B E) (t : \u211d) (v : E) : D.connFormApply (D.basePath t) (D.baseVel t) v = 0 \u2194 v = D.liftField t",
@@ -38395,7 +38395,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_chartLocal_of_picardLindelof": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 233,
+      "line": 240,
       "name": "horizontalLift_chartLocal_of_picardLindelof",
       "kind": "theorem",
       "signature": "theorem horizontalLift_chartLocal_of_picardLindelof [CompleteSpace E] (D : TrivConnectionData B E) (g\u2080 : E) (a L K : \u211d\u22650) (hPL : IsPicardLindelof D.liftField (\u27e8(0 : \u211d), by norm_num\u27e9 : Set.Icc (0 : \u211d) 1) g\u2080 a 0 L K) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t (g t)) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (g t) (D.baseVel t) v = 0)",
@@ -38403,7 +38403,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::flatHorizontalLift_constDrift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 271,
+      "line": 278,
       "name": "flatHorizontalLift_constDrift_exists",
       "kind": "theorem",
       "signature": "theorem flatHorizontalLift_constDrift_exists [CompleteSpace E] (g\u2080 v : E) (hv : \u2016v\u2016 \u2264 1) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
@@ -38411,7 +38411,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::AbelianTrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 311,
+      "line": 318,
       "name": "AbelianTrivConnectionData",
       "kind": "structure",
       "signature": "structure AbelianTrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -38419,7 +38419,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::drift": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 324,
+      "line": 331,
       "name": "drift",
       "kind": "def",
       "signature": "noncomputable def drift (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => D.gaugePotential (D.basePath t) (D.baseVel t) /",
@@ -38427,7 +38427,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 388,
+      "line": 395,
       "name": "abelianHorizontalLift_exists",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_exists [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (D.baseVel t) v = 0)",
@@ -38435,7 +38435,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 435,
+      "line": 443,
       "name": "abelianHorizontalLift_unique",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_unique (D : AbelianTrivConnectionData B E) (f g : \u211d \u2192 E) (hf : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt f (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (h0 : f 0 = g 0) : Set.EqOn f g (Set.Icc (0 : \u211d) 1)",
@@ -38443,7 +38443,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField_continuous": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 493,
+      "line": 501,
       "name": "liftField_continuous",
       "kind": "theorem",
       "signature": "theorem liftField_continuous (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) : Continuous D.liftField",
@@ -38451,7 +38451,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 500,
+      "line": 508,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy (D : AbelianTrivConnectionData B E) (s t : \u211d) : E := \u222b x in s..t, D.liftField x @[simp]",
@@ -38459,7 +38459,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy_self": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 504,
+      "line": 512,
       "name": "holonomy_self",
       "kind": "theorem",
       "signature": "theorem holonomy_self (D : AbelianTrivConnectionData B E) (t : \u211d) : D.holonomy t t = 0",
@@ -38467,7 +38467,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy_add_adjacent": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 512,
+      "line": 520,
       "name": "holonomy_add_adjacent",
       "kind": "theorem",
       "signature": "theorem holonomy_add_adjacent (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (a b c : \u211d) : D.holonomy a b + D.holonomy b c = D.holonomy a c",
@@ -38475,7 +38475,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_eq_holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 525,
+      "line": 533,
       "name": "abelianHorizontalLift_eq_holonomy",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_eq_holonomy [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g : \u211d \u2192 E) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, g t = g 0 + D.holonomy 0 t",
@@ -38483,7 +38483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::transitionHolonomy": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 552,
+      "line": 560,
       "name": "transitionHolonomy",
       "kind": "def",
       "signature": "noncomputable def transitionHolonomy (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (s t : \u211d) : E",
@@ -38491,7 +38491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::transitionHolonomy_cocycle": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 560,
+      "line": 568,
       "name": "transitionHolonomy_cocycle",
       "kind": "theorem",
       "signature": "theorem transitionHolonomy_cocycle (D\u2081 D\u2082 D\u2083 : AbelianTrivConnectionData B E) (s t : \u211d) : transitionHolonomy D\u2081 D\u2082 s t + transitionHolonomy D\u2082 D\u2083 s t = transitionHolonomy D\u2081 D\u2083 s t",
@@ -38499,7 +38499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianLift_transition_law": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 572,
+      "line": 580,
       "name": "abelianLift_transition_law",
       "kind": "theorem",
       "signature": "theorem abelianLift_transition_law [CompleteSpace E] (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (hcont\u2081 : Continuous D\u2081.drift) (hcont\u2082 : Continuous D\u2082.drift) (g\u2081 g\u2082 : \u211d \u2192 E) (hg\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g\u2081 (D\u2081.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg\u2082 : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g\u2082 (D\u2082.liftField t) (Set.Icc (0 : \u211d) 1) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, g\u2082 t - g\u2081 t = (g\u2082 0 - g\u2081 0) + transitionHolonomy D\u2081 D\u2082 0 t",
@@ -38507,7 +38507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_vacuous_of_gt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 641,
+      "line": 649,
       "name": "hasDerivWithinAt_Icc_vacuous_of_gt",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_vacuous_of_gt {f : \u211d \u2192 E} {v : E} {a b t : \u211d} (h : b < t) : HasDerivWithinAt f v (Set.Icc a b) t",
@@ -38515,7 +38515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_vacuous_of_lt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 649,
+      "line": 657,
       "name": "hasDerivWithinAt_Icc_vacuous_of_lt",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_vacuous_of_lt {f : \u211d \u2192 E} {v : E} {a b t : \u211d} (h : t < a) : HasDerivWithinAt f v (Set.Icc a b) t",
@@ -38523,7 +38523,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_glue_gen": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 684,
+      "line": 692,
       "name": "hasDerivWithinAt_Icc_glue_gen",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_glue_gen {f : \u211d \u2192 E \u2192 E} {g\u2081 g\u2082 : \u211d \u2192 E} {a b c : \u211d} (hab : a \u2264 b) (hbc : b \u2264 c) (h\u2081 : \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g\u2081 (f t (g\u2081 t)) (Set.Icc a b) t) (h\u2082 : \u2200 t \u2208 Set.Icc b c, HasDerivWithinAt g\u2082 (f t (g\u2082 t)) (Set.Icc b c) t) (hseam : g\u2081 b = g\u2082 b) : \u2200 t \u2208 Set.Icc a c, HasDerivWithinAt (fun u => if u \u2264 b then g\u2081 u else g\u2082 u) (f t ((fun u => if u \u2264 b then g\u2081 u else g\u2082 u) t)) (Set.Icc a c) t",
@@ -38531,7 +38531,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_glue": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 730,
+      "line": 738,
       "name": "hasDerivWithinAt_Icc_glue",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_glue {f : \u211d \u2192 E \u2192 E} {g\u2081 g\u2082 : \u211d \u2192 E} {tStar : \u211d} (ht0 : 0 \u2264 tStar) (ht1 : tStar \u2264 1) (h\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) tStar, HasDerivWithinAt g\u2081 (f t (g\u2081 t)) (Set.Icc (0 : \u211d) tStar) t) (h\u2082 : \u2200 t \u2208 Set.Icc tStar (1 : \u211d), HasDerivWithinAt g\u2082 (f t (g\u2082 t)) (Set.Icc tStar (1 : \u211d)) t) (hseam : g\u2081 tStar = g\u2082 tStar) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt (fun u => if u \u2264 tStar then g\u2081 u else g\u2082 u) (f t ((fun u => if u \u2264 tStar then g\u2081 u else g\u2082 u) t)) (Set.Icc (0 : \u211d) 1) t",
@@ -38539,7 +38539,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianLift_shiftedFTC_hasDerivWithinAt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 748,
+      "line": 756,
       "name": "abelianLift_shiftedFTC_hasDerivWithinAt",
       "kind": "theorem",
       "signature": "theorem abelianLift_shiftedFTC_hasDerivWithinAt [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (c : E) (s t : \u211d) (S : Set \u211d) : HasDerivWithinAt (fun u => c + \u222b x in s..u, D.liftField x) (D.liftField t) S t",
@@ -38547,7 +38547,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_concat": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 777,
+      "line": 785,
       "name": "abelianHorizontalLift_concat",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_concat (D\u2081 D\u2082 : AbelianTrivConnectionData B E) {tStar : \u211d} (ht0 : 0 \u2264 tStar) (ht1 : tStar \u2264 1) (hfield : D\u2081.liftField tStar = D\u2082.liftField tStar) (g\u2081 g\u2082 : \u211d \u2192 E) (hg\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) tStar, HasDerivWithinAt g\u2081 (D\u2081.liftField t) (Set.Icc (0 : \u211d) tStar) t) (hg\u2082 : \u2200 t \u2208 Set.Icc tStar (1 : \u211d), HasDerivWithinAt g\u2082 (D\u2082.liftField t) (Set.Icc tStar (1 : \u211d)) t) (hstate : g\u2081 tStar = g\u2082 tStar) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt (fun u => if u \u2264 tStar then g\u2081 u ",
@@ -38555,7 +38555,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_concat_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 848,
+      "line": 856,
       "name": "abelianHorizontalLift_concat_exists",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_concat_exists [CompleteSpace E] (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (hcont\u2081 : Continuous D\u2081.drift) (hcont\u2082 : Continuous D\u2082.drift) {tStar : \u211d} (ht0 : 0 \u2264 tStar) (ht1 : tStar \u2264 1) (hfield : D\u2081.liftField tStar = D\u2082.liftField tStar) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (if t \u2264 tStar then D\u2081.liftField t else D\u2082.liftField t) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
@@ -38563,7 +38563,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_singleton_any": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 947,
+      "line": 955,
       "name": "hasDerivWithinAt_singleton_any",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_singleton_any (g : \u211d \u2192 E) (v : E) (x : \u211d) : HasDerivWithinAt g v {x} x",
@@ -38571,7 +38571,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_of_windows_gen": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 972,
+      "line": 980,
       "name": "exists_hasDerivWithinAt_Icc_of_windows_gen",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_of_windows_gen {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} {a : \u211d} (hTmono : Monotone T) (hT0 : T 0 = a) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2200 N : \u2115, \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 \u2200 t \u2208 Set.Icc a (T N), HasDerivWithinAt g (f t (g t)) (Set.Icc a (T N)) t",
@@ -38579,7 +38579,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_of_windows": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1003,
+      "line": 1011,
       "name": "exists_hasDerivWithinAt_Icc_of_windows",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_of_windows {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} (hTmono : Monotone T) (hT0 : T 0 = 0) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2200 N : \u2115, \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) (T N), HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : \u211d) (T N)) t",
@@ -38587,7 +38587,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_zero_one_of_windows": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1017,
+      "line": 1025,
       "name": "exists_hasDerivWithinAt_Icc_zero_one_of_windows",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_zero_one_of_windows {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} {N : \u2115} (hTmono : Monotone T) (hT0 : T 0 = 0) (hTN : T N = 1) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : \u211d) 1) t",
@@ -38595,7 +38595,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_isPicardLindelof_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1062,
+      "line": 1070,
       "name": "exists_isPicardLindelof_of_linear",
       "kind": "theorem",
       "signature": "theorem exists_isPicardLindelof_of_linear {A : \u211d \u2192 (E \u2192L[\u211d] E)} {tmin tmax : \u211d} (t\u2080 : Set.Icc tmin tmax) (x\u2080 : E) (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc tmin tmax, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc tmin tmax)) (hsmall : (M : \u211d) * (tmax - tmin) \u2264 1 / 2) : \u2203 a L : \u211d\u22650, IsPicardLindelof (fun t x => -(A t x)) t\u2080 x\u2080 a 0 L M",
@@ -38603,7 +38603,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_horizontalLift_Icc_zero_one_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1138,
+      "line": 1146,
       "name": "exists_horizontalLift_Icc_zero_one_of_linear",
       "kind": "theorem",
       "signature": "theorem exists_horizontalLift_Icc_zero_one_of_linear [CompleteSpace E] {A : \u211d \u2192 (E \u2192L[\u211d] E)} (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc (0 : \u211d) 1)) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (-(A t (g t))) (Set.Icc (0 : \u211d) 1) t",
@@ -38611,7 +38611,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_ab_of_windows": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1202,
+      "line": 1210,
       "name": "exists_hasDerivWithinAt_Icc_ab_of_windows",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_ab_of_windows {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} {N : \u2115} {a b : \u211d} (hTmono : Monotone T) (hT0 : T 0 = a) (hTN : T N = b) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g (f t (g t)) (Set.Icc a b) t",
@@ -38619,11 +38619,27 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_horizontalLift_Icc_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1231,
+      "line": 1239,
       "name": "exists_horizontalLift_Icc_of_linear",
       "kind": "theorem",
       "signature": "theorem exists_horizontalLift_Icc_of_linear [CompleteSpace E] {A : \u211d \u2192 (E \u2192L[\u211d] E)} {a b : \u211d} (hab : a \u2264 b) (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc a b, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc a b)) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t",
       "hash": "b8fcadc0f85acea5"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_Icc_unique_of_linear": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 1335,
+      "name": "horizontalLift_Icc_unique_of_linear",
+      "kind": "theorem",
+      "signature": "theorem horizontalLift_Icc_unique_of_linear {A : \u211d \u2192 (E \u2192L[\u211d] E)} {a b : \u211d} (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Ico a b, \u2016A t\u2016 \u2264 (M : \u211d)) {g\u2081 g\u2082 : \u211d \u2192 E} (hg\u2081 : \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g\u2081 (-(A t (g\u2081 t))) (Set.Icc a b) t) (hg\u2082 : \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g\u2082 (-(A t (g\u2082 t))) (Set.Icc a b) t) (h0 : g\u2081 a = g\u2082 a) : Set.EqOn g\u2081 g\u2082 (Set.Icc a b)",
+      "hash": "8fc389ff2e407290"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_Icc_existsUnique_of_linear": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 1367,
+      "name": "horizontalLift_Icc_existsUnique_of_linear",
+      "kind": "theorem",
+      "signature": "theorem horizontalLift_Icc_existsUnique_of_linear [CompleteSpace E] {A : \u211d \u2192 (E \u2192L[\u211d] E)} {a b : \u211d} (hab : a \u2264 b) (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc a b, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc a b)) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t) \u2227 \u2200 g' : \u211d \u2192 E, g' a = g\u2080 \u2192 (\u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g' (-(A t (g' t))) (Set.Icc a b) t) \u2192 Set.EqOn g' g (Set.Icc a b)",
+      "hash": "1b82d3919b8c21bb"
     },
     "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean::horizontalVelocitySlice": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
@@ -39075,7 +39091,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::lipschitzWith_neg_mulLeft": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 115,
+      "line": 142,
       "name": "lipschitzWith_neg_mulLeft",
       "kind": "theorem",
       "signature": "theorem lipschitzWith_neg_mulLeft (Amat : \ud835\udd38) : LipschitzWith \u2016Amat\u2016\u208a (fun g : \ud835\udd38 => -(Amat * g))",
@@ -39083,7 +39099,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::isPicardLindelof_neg_mulLeft": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 130,
+      "line": 157,
       "name": "isPicardLindelof_neg_mulLeft",
       "kind": "theorem",
       "signature": "theorem isPicardLindelof_neg_mulLeft (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C a L : \u211d\u22650)",
@@ -39091,7 +39107,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 156,
+      "line": 185,
       "name": "matrixLift_exists",
       "kind": "theorem",
       "signature": "theorem matrixLift_exists (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C a L : \u211d\u22650) (hA : \u2200 g \u2208 Metric.closedBall g\u2080 (a : \u211d), ContinuousOn (fun t => -(A t * g)) (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hL : \u2200 t \u2208 Icc (0 : \u211d) T, \u2200 g \u2208 Metric.closedBall g\u2080 (a : \u211d), \u2016-(A t * g)\u2016 \u2264 L) (hstep : (L : \u211d) * T \u2264 a) : \u2203 g : \u211d \u2192 \ud835\udd38, g 0 = g\u2080 \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t",
@@ -39099,7 +39115,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 175,
+      "line": 204,
       "name": "matrixLift_unique",
       "kind": "theorem",
       "signature": "theorem matrixLift_unique (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hg\u2081 : ContinuousOn g\u2081 (Icc 0 T)) (hg\u2081' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g\u2081 (-(A t * g\u2081 t)) (Ici t) t) (hg\u2082 : ContinuousOn g\u2082 (Icc 0 T)) (hg\u2082' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g\u2082 (-(A t * g\u2082 t)) (Ici t) t) (h0 : g\u2081 0 = g\u2082 0) : EqOn g\u2081 g\u2082 (Icc 0 T)",
@@ -39107,7 +39123,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::lipschitzWith_conjugationField": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 230,
+      "line": 259,
       "name": "lipschitzWith_conjugationField",
       "kind": "theorem",
       "signature": "theorem lipschitzWith_conjugationField (Amat : \ud835\udd38) : LipschitzWith (2 * \u2016Amat\u2016\u208a) (fun X : \ud835\udd38 => -(Amat * X) + X * Amat)",
@@ -39115,7 +39131,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_star_mul_conserved": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 254,
+      "line": 283,
       "name": "matrixLift_star_mul_conserved",
       "kind": "theorem",
       "signature": "theorem matrixLift_star_mul_conserved (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : star (g 0) * g 0 = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, star (g t) * g t = 1",
@@ -39123,7 +39139,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mul_star_conserved": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 286,
+      "line": 315,
       "name": "matrixLift_mul_star_conserved",
       "kind": "theorem",
       "signature": "theorem matrixLift_mul_star_conserved (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 * star (g 0) = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, g t * star (g t) = 1",
@@ -39131,11 +39147,19 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_unitary": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 334,
+      "line": 363,
       "name": "matrixLift_mem_unitary",
       "kind": "theorem",
       "signature": "theorem matrixLift_mem_unitary (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 \u2208 unitary \ud835\udd38) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 unitary \ud835\udd38",
       "hash": "ee04b0840c104d13"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_chained_exists": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 453,
+      "name": "matrixLift_chained_exists",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_chained_exists (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C : \u211d\u22650) (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) : \u2203 g : \u211d \u2192 \ud835\udd38, g 0 = g\u2080 \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t",
+      "hash": "8c4995407d005cf6"
     },
     "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean::IsSubdivision": {
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
@@ -46651,7 +46675,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::SpatialLatticeHilbert": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 134,
+      "line": 135,
       "name": "SpatialLatticeHilbert",
       "kind": "def",
       "signature": "def SpatialLatticeHilbert (d L : \u2115) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : Type _",
@@ -46659,7 +46683,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 172,
+      "line": 173,
       "name": "transferMatrix",
       "kind": "def",
       "signature": "noncomputable def transferMatrix (d L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) /- The temporal Wilson action between adjacent spatial slices: S_temporal(U, V) = \u03b2 * \u03a3_{temporal plaquettes p} (1 - (1/N) Re Tr U_p) where U_p is built from U (at time t), V (at time t+1), and the temporal link variables integrated out. The sorry reflects that this quantity requires specifying the representation trace. SORRY STATUS: Temporal action kernel DIFFICULTY: Hard \u2014 requires trace in fundamental representat",
@@ -46667,7 +46691,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_ne_zero": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 210,
+      "line": 211,
       "name": "transferMatrix_kernel_ne_zero",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_ne_zero (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Complex.exp (-(\u03b2 : \u2102) * (temporalAction U V : \u2102)) \u2260 0",
@@ -46675,7 +46699,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_eq_ofReal": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 228,
+      "line": 229,
       "name": "transferMatrix_kernel_eq_ofReal",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_eq_ofReal (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Complex.exp (-(\u03b2 : \u2102) * (temporalAction U V : \u2102)) = (Real.exp (-\u03b2 * temporalAction U V) : \u2102)",
@@ -46683,7 +46707,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_real_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 248,
+      "line": 249,
       "name": "transferMatrix_kernel_real_pos",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_real_pos (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : 0 < Real.exp (-\u03b2 * temporalAction U V)",
@@ -46691,7 +46715,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_symm": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 266,
+      "line": 267,
       "name": "transferMatrix_kernel_symm",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_symm (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (hsymm : \u2200 U V, temporalAction U V = temporalAction V U) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Complex.exp (-(\u03b2 : \u2102) * (temporalAction U V : \u2102)) = Complex.exp (-(\u03b2 : \u2102) * (temporalAction V U : \u2102))",
@@ -46699,7 +46723,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_le_one": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 285,
+      "line": 286,
       "name": "transferMatrix_kernel_le_one",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_le_one (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (hS : \u2200 U V, 0 \u2264 \u03b2 * temporalAction U V) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Real.exp (-\u03b2 * temporalAction U V) \u2264 1",
@@ -46707,7 +46731,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_nonneg_real": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 303,
+      "line": 304,
       "name": "transferMatrix_kernel_nonneg_real",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_nonneg_real (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : 0 \u2264 Real.exp (-\u03b2 * temporalAction U V)",
@@ -46715,7 +46739,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_mul": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 322,
+      "line": 323,
       "name": "transferMatrix_kernel_mul",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_mul (\u03b2 : \u211d) (S\u2081 S\u2082 : \u211d) : Real.exp (-\u03b2 * S\u2081) * Real.exp (-\u03b2 * S\u2082) = Real.exp (-\u03b2 * (S\u2081 + S\u2082))",
@@ -46723,7 +46747,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_positive": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 352,
+      "line": 353,
       "name": "transferMatrix_positive",
       "kind": "theorem",
       "signature": "theorem transferMatrix_positive (L : \u2115) (\u03b2 : \u211d) (_h\u03b2 : 0 < \u03b2) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) /- Conditional form (session 209): axiomatize the Mercer/spectral-theorem output \u2014 the positive square root A = T^{1/2} of the transfer matrix. Steps 5-10 of the full proof (L\u00b2 structure + compactness + spectral",
@@ -46731,7 +46755,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::TransferMatrixSquareRootProperty": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 539,
+      "line": 540,
       "name": "TransferMatrixSquareRootProperty",
       "kind": "def",
       "signature": "def TransferMatrixSquareRootProperty (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) : Prop",
@@ -46739,7 +46763,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_double_application": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 569,
+      "line": 570,
       "name": "transferMatrix_squareRoot_double_application",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_double_application (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), \u2200 (\u03c8 : SpatialLatticeHilbert d L G), A (A \u03c8) = transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8",
@@ -46747,7 +46771,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_comp_eq": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 586,
+      "line": 587,
       "name": "transferMatrix_squareRoot_comp_eq",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_comp_eq (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), A \u2218 A = transferMatrix G d L \u03b2 \u03bc temporalAction",
@@ -46755,7 +46779,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_zero_case": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 606,
+      "line": 607,
       "name": "transferMatrix_squareRoot_zero_case",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_zero_case (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (hT_zero : \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = (fun _ : Fin ((d - 1) * L ^ (d - 1)) \u2192 G => (0 : \u2102))) : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction",
@@ -46763,7 +46787,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_idempotent_iff": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 625,
+      "line": 626,
       "name": "transferMatrix_squareRoot_idempotent_iff",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_idempotent_iff (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h_idem : \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction (transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8) = transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8) : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction",
@@ -46771,7 +46795,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_via_T_squared": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 645,
+      "line": 646,
       "name": "transferMatrix_squareRoot_via_T_squared",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_via_T_squared (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction (transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8) = A (A (A (A \u03c8)))",
@@ -46779,7 +46803,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_extract": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 667,
+      "line": 668,
       "name": "transferMatrix_squareRoot_extract",
       "kind": "def",
       "signature": "noncomputable def transferMatrix_squareRoot_extract (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G",
@@ -46787,7 +46811,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_extract_spec": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 678,
+      "line": 679,
       "name": "transferMatrix_squareRoot_extract_spec",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_extract_spec (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) : \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = transferMatrix_squareRoot_extract d G L \u03b2 \u03bc temporalAction h (transferMatrix_squareRoot_extract d G L \u03b2 \u03bc temporalAction h \u03c8)",
@@ -46795,7 +46819,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_pointwise_factor": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 697,
+      "line": 698,
       "name": "transferMatrix_squareRoot_pointwise_factor",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_pointwise_factor (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) (\u03c8\u2080 : SpatialLatticeHilbert d L G) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8\u2080 = A (A \u03c8\u2080)",
@@ -46803,7 +46827,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_squareRoot_extract_comp_eq": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 715,
+      "line": 716,
       "name": "transferMatrix_squareRoot_extract_comp_eq",
       "kind": "theorem",
       "signature": "theorem transferMatrix_squareRoot_extract_comp_eq (L : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (h : TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction) : transferMatrix_squareRoot_extract d G L \u03b2 \u03bc temporalAction h \u2218 transferMatrix_squareRoot_extract d G L \u03b2 \u03bc temporalAction h = transferMatrix G d L \u03b2 \u03bc temporalAction",
@@ -46811,7 +46835,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_positive_unconditional": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 747,
+      "line": 748,
       "name": "transferMatrix_positive_unconditional",
       "kind": "theorem",
       "signature": "theorem transferMatrix_positive_unconditional (L : \u2115) (\u03b2 : \u211d) (_h\u03b2 : 0 < \u03b2) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = A (A \u03c8)",
@@ -46819,7 +46843,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::partitionFunction": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 865,
+      "line": 866,
       "name": "partitionFunction",
       "kind": "def",
       "signature": "noncomputable def partitionFunction (d L Nt : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) /- The temporal Wilson action kernel (sorry'd \u2014 requires trace function). SORRY STATUS: Temporal action kernel (same as in transferMatrix) DIFFICULTY: Hard STRATEGY: Specify by S_temporal(U, V) = the sum over temporal plaquettes connecting spatial config U (time t) to V (time t+1). Each temporal plaquette involves two temporal links (in direction \u03bc\u2080) and two spatial links. The kernel integrates over these temp",
@@ -46827,7 +46851,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::OSKernelDecomposition": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 933,
+      "line": 934,
       "name": "OSKernelDecomposition",
       "kind": "structure",
       "signature": "structure OSKernelDecomposition (N : \u2115) where /",
@@ -46835,7 +46859,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_os_factorization": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 969,
+      "line": 970,
       "name": "transferMatrix_kernel_os_factorization",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_os_factorization {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (U V : Fin N \u2192 G) : Real.exp (-\u03b2 * os.temporalAction U V) = Real.exp (-\u03b2 * os.spatialAction U / 2) * Real.exp (-\u03b2 * os.kineticAction U V) * Real.exp (-\u03b2 * os.spatialAction V / 2)",
@@ -46843,7 +46867,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::os_spatial_factor_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 987,
+      "line": 988,
       "name": "os_spatial_factor_pos",
       "kind": "theorem",
       "signature": "theorem os_spatial_factor_pos {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (U : Fin N \u2192 G) : 0 < Real.exp (-\u03b2 * os.spatialAction U / 2)",
@@ -46851,7 +46875,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::os_kinetic_kernel_symm": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 998,
+      "line": 999,
       "name": "os_kinetic_kernel_symm",
       "kind": "theorem",
       "signature": "theorem os_kinetic_kernel_symm {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (U V : Fin N \u2192 G) : Real.exp (-\u03b2 * os.kineticAction U V) = Real.exp (-\u03b2 * os.kineticAction V U)",
@@ -46859,7 +46883,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_kernel_quadratic_nonneg": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1028,
+      "line": 1029,
       "name": "transferMatrix_kernel_quadratic_nonneg",
       "kind": "theorem",
       "signature": "theorem transferMatrix_kernel_quadratic_nonneg {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (configs : Finset (Fin N \u2192 G)) (\u03c8 : (Fin N \u2192 G) \u2192 \u2102) /- The kinetic kernel is positive semi-definite as a matrix on configs: for all \u03c6, \u03a3_{U,V} \u03c6(U)* \u00b7 exp(-\u03b2 S_kin(U,V)) \u00b7 \u03c6(V) \u2265 0. This holds because S_kin is obtained from Haar integration of a positive kernel (the temporal plaquette Boltzmann factor). -/ (hkin_psd : \u2200 (\u03c6 : (Fin N \u2192 G) \u2192 \u2102), 0 \u2264 (\u2211 U \u2208 configs, \u2211 V \u2208 configs, (starRingEnd \u2102 (\u03c6 U)) *",
@@ -46867,7 +46891,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEigenvalue2D": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1080,
+      "line": 1081,
       "name": "transferEigenvalue2D",
       "kind": "def",
       "signature": "noncomputable def transferEigenvalue2D (g C a : \u211d) : \u211d := Real.exp (-(g ^ 2) * C * a / 2) /",
@@ -46875,7 +46899,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEigenvalue2D_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1084,
+      "line": 1085,
       "name": "transferEigenvalue2D_pos",
       "kind": "theorem",
       "signature": "theorem transferEigenvalue2D_pos (g C a : \u211d) : 0 < transferEigenvalue2D g C a := Real.exp_pos _ /",
@@ -46883,7 +46907,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv0": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1088,
+      "line": 1089,
       "name": "transferEv0",
       "kind": "def",
       "signature": "noncomputable def transferEv0 (g a : \u211d) : \u211d := transferEigenvalue2D g 0 a /",
@@ -46891,7 +46915,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv1": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1091,
+      "line": 1092,
       "name": "transferEv1",
       "kind": "def",
       "signature": "noncomputable def transferEv1 (g : \u211d) (N : \u2115) (a : \u211d) : \u211d := transferEigenvalue2D g (N : \u211d) a @[simp] theorem transferEv0_eq_one (g a : \u211d) : transferEv0 g a = 1",
@@ -46899,7 +46923,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv0_eq_one": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1094,
+      "line": 1095,
       "name": "transferEv0_eq_one",
       "kind": "theorem",
       "signature": "@[simp] theorem transferEv0_eq_one (g a : \u211d) : transferEv0 g a = 1 := by simp [transferEv0, transferEigenvalue2D] theorem transferEv0_pos (g a : \u211d) : 0 < transferEv0 g a",
@@ -46907,7 +46931,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv0_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1097,
+      "line": 1098,
       "name": "transferEv0_pos",
       "kind": "theorem",
       "signature": "theorem transferEv0_pos (g a : \u211d) : 0 < transferEv0 g a := transferEigenvalue2D_pos g 0 a theorem transferEv1_pos (g : \u211d) (N : \u2115) (a : \u211d) : 0 < transferEv1 g N a",
@@ -46915,7 +46939,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv1_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1100,
+      "line": 1101,
       "name": "transferEv1_pos",
       "kind": "theorem",
       "signature": "theorem transferEv1_pos (g : \u211d) (N : \u2115) (a : \u211d) : 0 < transferEv1 g N a := transferEigenvalue2D_pos g (N : \u211d) a /",
@@ -46923,7 +46947,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferEv_ordered": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1104,
+      "line": 1105,
       "name": "transferEv_ordered",
       "kind": "theorem",
       "signature": "theorem transferEv_ordered (g : \u211d) (N : \u2115) (a : \u211d) (hg : 0 < g) (hN : 0 < N) (ha : 0 < a) : 0 < transferEv1 g N a \u2227 transferEv1 g N a < transferEv0 g a",
@@ -46931,15 +46955,23 @@
     },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::latticeMassGap_transferEv_eq": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1120,
+      "line": 1121,
       "name": "latticeMassGap_transferEv_eq",
       "kind": "theorem",
       "signature": "theorem latticeMassGap_transferEv_eq (g : \u211d) (N : \u2115) (a : \u211d) (ha : 0 < a) : LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a = g ^ 2 * (N : \u211d) / 2",
       "hash": "bf1f1a6b900af6a6"
     },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::latticeMassGap_transferEv_eq_massGap_2D_SUN": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 1135,
+      "name": "latticeMassGap_transferEv_eq_massGap_2D_SUN",
+      "kind": "theorem",
+      "signature": "theorem latticeMassGap_transferEv_eq_massGap_2D_SUN (g : \u211d) (N : \u2115) (a : \u211d) (ha : 0 < a) : LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a = PhysProof.TwoDimensional.massGap_2D_SUN g N",
+      "hash": "20e3de334c69eeb7"
+    },
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::latticeGapSurvives_2D_SUN_export": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 1129,
+      "line": 1142,
       "name": "latticeGapSurvives_2D_SUN_export",
       "kind": "theorem",
       "signature": "theorem latticeGapSurvives_2D_SUN_export (g : \u211d) (N : \u2115) (hg : 0 < g) (hN : 0 < N) : \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a",

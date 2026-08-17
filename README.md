@@ -171,7 +171,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Metric | Value |
 |--------|-------|
 | Lean source files | <!-- AUTO-STATE:lean-files -->376<!-- /AUTO-STATE:lean-files --> |
-| Lines of Lean | <!-- AUTO-STATE:lean-loc -->262104<!-- /AUTO-STATE:lean-loc --> |
+| Lines of Lean | <!-- AUTO-STATE:lean-loc -->262390<!-- /AUTO-STATE:lean-loc --> |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->26<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->8<!-- /AUTO-STATE:sorrys:open-tokens --> raw tokens — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->677 = 577 genuine + 21 specified + 79 axiom-discharged + 3 vacuous<!-- /AUTO-STATE:counts:headline --> |
@@ -181,7 +181,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->386<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->562<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->849<!-- /AUTO-STATE:session --> |
-| Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->43<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
+| Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->44<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | v4.30.0-rc1 |
 
@@ -445,7 +445,7 @@ No proof assistant has ever formalized:
 
 PhysProof is developed through [Claude Code](https://claude.com/claude-code) sessions, often with parallel sub-agents working on independent proof targets in isolated git worktrees.
 
-**`make session`** prepares a comprehensive briefing (`.session-briefing.md`) via the v2 composer (`scripts/compose-briefing.py`, shipped session 267): builds the project, runs the <!-- AUTO-STATE:integrity-checks -->43<!-- /AUTO-STATE:integrity-checks --> integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, then runs 10 synthesis helpers (heartbeat digest, strategic carry-forward, per-target strategy cards, Mathlib blocker inventory, cross-session digest, plausible plays, …) and the four honest-count detectors (conditional-form, axiom-discharge, exfalso, unused-hypothesis) + proof-kind classifier. The briefing renders 58 `##` sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section and preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing. See [docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md) for the full section inventory and extension protocol.
+**`make session`** prepares a comprehensive briefing (`.session-briefing.md`) via the v2 composer (`scripts/compose-briefing.py`, shipped session 267): builds the project, runs the <!-- AUTO-STATE:integrity-checks -->44<!-- /AUTO-STATE:integrity-checks --> integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, then runs 10 synthesis helpers (heartbeat digest, strategic carry-forward, per-target strategy cards, Mathlib blocker inventory, cross-session digest, plausible plays, …) and the four honest-count detectors (conditional-form, axiom-discharge, exfalso, unused-hypothesis) + proof-kind classifier. The briefing renders 58 `##` sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section and preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing. See [docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md) for the full section inventory and extension protocol.
 
 **`make end MSG="..."`** wraps up: scans sorrys (with backup + post-write validation), checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), tracks core integrity step failures (exits 1 if any fail), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (required sections + placeholder detection), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
 
@@ -467,7 +467,7 @@ A total of <!-- AUTO-STATE:session -->849<!-- /AUTO-STATE:session --> sessions h
 
 ## Proof integrity
 
-PhysProof uses an automated integrity system: `make integrity` runs <!-- AUTO-STATE:integrity-checks -->43<!-- /AUTO-STATE:integrity-checks --> standalone checks (22 reported dimensions). They run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit. Session 247 added a second layer: the four honest-count detectors (`make conditional-form`, `make axiom-discharge`, `make exfalso`, `make unused-hyp`) plus the proof-kind classifier that distinguishes genuine / specified / axiom-discharged / vacuous proofs.
+PhysProof uses an automated integrity system: `make integrity` runs <!-- AUTO-STATE:integrity-checks -->44<!-- /AUTO-STATE:integrity-checks --> standalone checks (22 reported dimensions). They run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit. Session 247 added a second layer: the four honest-count detectors (`make conditional-form`, `make axiom-discharge`, `make exfalso`, `make unused-hyp`) plus the proof-kind classifier that distinguishes genuine / specified / axiom-discharged / vacuous proofs.
 
 | Check | What it catches |
 |-------|-----------------|

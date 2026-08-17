@@ -59,8 +59,13 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
   multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness
   condition (`L·max ≤ a−r`), which for a linear field `M(t)·g` forces the operator bound
   `< 1` over `[0,1]` — the unconditional general case needs Gronwall global existence /
-  interval gluing. The *gluing* half of that now lands below (`hasDerivWithinAt_Icc_glue`);
-  the subdivision bookkeeping that consumes it is still open.
+  interval gluing. Both halves have since landed below: the *gluing* seam lemma
+  (`hasDerivWithinAt_Icc_glue`, s784) and the subdivision induction that consumes it
+  (`exists_hasDerivWithinAt_Icc_of_windows`, s786), giving the **unconditional general-
+  linear existence** `exists_horizontalLift_Icc_of_linear` on any `[a,b]` (s786–787), and
+  — s850 — its **uniqueness** companion `horizontalLift_Icc_unique_of_linear` by Gronwall
+  (`ODE_solution_unique_of_mem_Icc_right`), so the chart-local linear lift is now an
+  existence-AND-uniqueness result (`horizontalLift_Icc_existsUnique_of_linear`).
 * `flatHorizontalLift_constDrift_exists` — **unconditional** and **non-degenerate**:
   the flat connection with constant fibre drift `v`, whose lift `g(t) = g₀ + t·v`
   genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via
@@ -128,6 +133,7 @@ breaks: The flat trail-and-level picture hides that the real object is a connect
 -/
 
 import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -135,6 +141,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 namespace PhysProof
 
@@ -429,8 +436,9 @@ theorem abelianHorizontalLift_exists [CompleteSpace E]
     function with the same initial value coincide": the difference `f - g` has zero
     within-derivative on `[0,1]`, hence is constant (`constant_of_derivWithin_zero`), hence
     zero. No Gronwall / Lipschitz machinery is needed at this g-independent layer; the
-    Gronwall route (`ODE_solution_unique_of_mem_Icc_right`) is what will generalise to the
-    non-abelian linear field. Uniqueness is on `[0,1]` only (the lift is not pinned off the
+    Gronwall route (`ODE_solution_unique_of_mem_Icc_right`) is what generalises to the
+    non-abelian linear field — landed s850 as `horizontalLift_Icc_unique_of_linear` below.
+    Uniqueness is on `[0,1]` only (the lift is not pinned off the
     interval), so the conclusion is `Set.EqOn` rather than global equality. -/
 theorem abelianHorizontalLift_unique
     (D : AbelianTrivConnectionData B E) (f g : ℝ → E)
@@ -1288,6 +1296,89 @@ theorem exists_horizontalLift_Icc_of_linear [CompleteSpace E]
     hsmall
   exact hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
 
+/-! ## Uniqueness at the general-linear grade (session 850)
+
+`abelianHorizontalLift_unique` (s671) closed uniqueness for the g-independent field by the
+FTC, and its docstring named the Gronwall route as "what will generalise to the non-abelian
+linear field". This section is that generalisation. The mechanism is the one Mathlib
+already packages as `ODE_solution_unique_of_mem_Icc_right`: a field that is uniformly
+Lipschitz in the state on `[a,b)` admits at most one right-differentiable trajectory per
+initial value. For `f t x = −(A t) x` the Lipschitz constant is `‖A t‖` (a continuous
+linear map is `‖·‖₊`-Lipschitz), so a uniform operator bound `‖A t‖ ≤ M` is the only
+hypothesis beyond the two solutions themselves.
+
+The statement is shaped to compose with `exists_horizontalLift_Icc_of_linear`: both
+solutions are given as within-`[a,b]` derivatives at every point of `[a,b]` (the form the
+existence theorem produces), and the two conversions the Gronwall lemma needs —
+continuity on `[a,b]` and right-derivatives on `[a,b)` — are derived, not assumed
+(`HasDerivWithinAt.continuousOn`; `Icc_mem_nhdsGE_of_mem` +
+`HasDerivWithinAt.mono_of_mem_nhdsWithin`).
+
+Read against the topological marker `horizontalLift_unique` (`Connection.lean`), this is
+Kobayashi–Nomizu I, Prop. II.3.2 at the chart-local Banach grade: the "same ODE theory"
+that marker's docstring appeals to, executed. It does NOT close the marker — that
+statement lives over a bare `TopologicalSpace` total space with a `Classical.choose`
+velocity (see the module header) — but it is the honest decomposition step: what remains
+between here and the bundle-grade twin is the type gap, not the ODE mathematics. -/
+
+/-- **Uniqueness of the chart-local horizontal lift for a linear field, by Gronwall.**
+
+    For `A : ℝ → (E →L[ℝ] E)` with `‖A t‖ ≤ M` on `[a,b)`, any two solutions of
+    `ġ = −(A t) g` on `[a,b]` (within-`[a,b]` derivatives at every point of `[a,b]`) that
+    agree at `t = a` agree on all of `[a,b]`. Mechanism: `ODE_solution_unique_of_mem_Icc_right`
+    (Gronwall) with the state-Lipschitz constant `‖A t‖₊ ≤ M` supplied by
+    `ContinuousLinearMap.lipschitz`; continuity on `[a,b]` and right-derivatives on `[a,b)`
+    are derived from the within-`[a,b]` derivatives. Charter Layer 7. Pure kernel.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2; Hartman, *Ordinary
+    Differential Equations*, Ch. III (Gronwall). -/
+theorem horizontalLift_Icc_unique_of_linear
+    {A : ℝ → (E →L[ℝ] E)} {a b : ℝ} (M : ℝ≥0)
+    (hA : ∀ t ∈ Set.Ico a b, ‖A t‖ ≤ (M : ℝ))
+    {g₁ g₂ : ℝ → E}
+    (hg₁ : ∀ t ∈ Set.Icc a b, HasDerivWithinAt g₁ (-(A t (g₁ t))) (Set.Icc a b) t)
+    (hg₂ : ∀ t ∈ Set.Icc a b, HasDerivWithinAt g₂ (-(A t (g₂ t))) (Set.Icc a b) t)
+    (h0 : g₁ a = g₂ a) :
+    Set.EqOn g₁ g₂ (Set.Icc a b) := by
+  have hcont₁ : ContinuousOn g₁ (Set.Icc a b) := HasDerivWithinAt.continuousOn hg₁
+  have hcont₂ : ContinuousOn g₂ (Set.Icc a b) := HasDerivWithinAt.continuousOn hg₂
+  -- within-`[a,b]` derivatives at points of `[a,b)` are right-derivatives (`Icc a b ∈ 𝓝[≥] t`)
+  have hright : ∀ (g : ℝ → E),
+      (∀ t ∈ Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t) →
+      ∀ t ∈ Set.Ico a b, HasDerivWithinAt g (-(A t (g t))) (Set.Ici t) t := by
+    intro g hg t ht
+    exact (hg t (Set.Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin
+      (Icc_mem_nhdsGE_of_mem ht)
+  refine ODE_solution_unique_of_mem_Icc_right
+    (v := fun t x => -(A t x)) (s := fun _ => Set.univ) (K := M)
+    (fun t ht => ?_) hcont₁ (hright g₁ hg₁) (fun t _ => Set.mem_univ _)
+    hcont₂ (hright g₂ hg₂) (fun t _ => Set.mem_univ _) h0
+  -- the state-Lipschitz constant of `x ↦ −(A t) x` is `‖A t‖₊`, weakened to `M`
+  have hlip : LipschitzWith ‖A t‖₊ (fun x : E => -(A t x)) := by
+    have h := (-(A t)).lipschitz
+    simpa [ContinuousLinearMap.neg_apply, nnnorm_neg] using h
+  exact (hlip.weaken (by exact_mod_cast hA t ht)).lipschitzOnWith
+
+/-- **Existence AND uniqueness of the chart-local linear horizontal lift on `[a,b]`.**
+    Composition of `exists_horizontalLift_Icc_of_linear` (s786–787) with
+    `horizontalLift_Icc_unique_of_linear` (s850): for a continuous linear field with a
+    uniform operator bound there is a lift from every initial state, and every other lift
+    from the same state agrees with it on `[a,b]`. Charter Layer 7. -/
+theorem horizontalLift_Icc_existsUnique_of_linear [CompleteSpace E]
+    {A : ℝ → (E →L[ℝ] E)} {a b : ℝ} (hab : a ≤ b) (M : ℝ≥0)
+    (hA : ∀ t ∈ Set.Icc a b, ‖A t‖ ≤ (M : ℝ))
+    (hcont : ∀ x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc a b))
+    (g₀ : E) :
+    ∃ g : ℝ → E, g a = g₀ ∧
+      (∀ t ∈ Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t) ∧
+      ∀ g' : ℝ → E, g' a = g₀ →
+        (∀ t ∈ Set.Icc a b, HasDerivWithinAt g' (-(A t (g' t))) (Set.Icc a b) t) →
+        Set.EqOn g' g (Set.Icc a b) := by
+  obtain ⟨g, hg0, hgd⟩ := exists_horizontalLift_Icc_of_linear hab M hA hcont g₀
+  refine ⟨g, hg0, hgd, fun g' hg'0 hg'd => ?_⟩
+  exact horizontalLift_Icc_unique_of_linear M
+    (fun t ht => hA t (Set.Ico_subset_Icc_self ht)) hg'd hgd (by rw [hg'0, hg0])
+
 assert_no_sorry horizontalLift_chartLocal_of_picardLindelof
 assert_no_sorry flatHorizontalLift_constDrift_exists
 assert_no_sorry abelianHorizontalLift_exists
@@ -1304,6 +1395,9 @@ assert_no_sorry exists_hasDerivWithinAt_Icc_of_windows
 assert_no_sorry exists_hasDerivWithinAt_Icc_zero_one_of_windows
 assert_no_sorry exists_isPicardLindelof_of_linear
 assert_no_sorry exists_horizontalLift_Icc_zero_one_of_linear
+assert_no_sorry exists_horizontalLift_Icc_of_linear
+assert_no_sorry horizontalLift_Icc_unique_of_linear
+assert_no_sorry horizontalLift_Icc_existsUnique_of_linear
 
 /-! ## Inline tests (`#check` / `example`) -/
 
@@ -1421,6 +1515,32 @@ example : HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) (2 : ℝ) (Set.Icc (0 : �
 #check @exists_hasDerivWithinAt_Icc_zero_one_of_windows
 #check @exists_isPicardLindelof_of_linear
 #check @exists_horizontalLift_Icc_zero_one_of_linear
+#check @exists_horizontalLift_Icc_of_linear
+#check @horizontalLift_Icc_unique_of_linear
+#check @horizontalLift_Icc_existsUnique_of_linear
+
+-- UNIQUENESS PROBE (s850) — the general-linear uniqueness is not vacuous and it bites on a
+-- state-dependent field: for `A t = 10·id` on `[0,1]` the decaying exponential
+-- `g₀·exp(−10t)` is A solution, and by the theorem it is THE solution from `g₀`.
+example (g₀ : ℝ) (g : ℝ → ℝ) (hg0 : g 0 = g₀)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivWithinAt g (-(((10 : ℝ) • ContinuousLinearMap.id ℝ ℝ) (g t)))
+        (Set.Icc (0 : ℝ) 1) t) :
+    Set.EqOn g (fun t => g₀ * Real.exp (-(10 * t))) (Set.Icc (0 : ℝ) 1) := by
+  refine horizontalLift_Icc_unique_of_linear
+    (A := fun _ => (10 : ℝ) • ContinuousLinearMap.id ℝ ℝ) 10 (fun t _ => ?_) hg
+    (fun t _ => ?_) (by simp [hg0])
+  · rw [norm_smul]
+    have hid : ‖ContinuousLinearMap.id ℝ ℝ‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+    have h10 : ‖(10 : ℝ)‖ = 10 := by norm_num
+    have hc : ((10 : ℝ≥0) : ℝ) = 10 := by norm_num
+    rw [h10, hc]
+    linarith
+  · have h1 : HasDerivAt (fun u : ℝ => -(10 * u)) (-10) t := by
+      simpa using ((hasDerivAt_id t).const_mul (10 : ℝ)).neg
+    have h2 := (h1.exp.const_mul g₀).hasDerivWithinAt (s := Set.Icc (0 : ℝ) 1)
+    convert h2 using 1
+    simp; ring
 
 -- STAGE-3 PROBE — subdivision bought something the one-shot route cannot have. Take
 -- `E = ℝ` and the constant gauge field `A t = 10·id`. A single Picard-Lindelöf
@@ -1467,3 +1587,13 @@ example : ∃ g : ℝ → ℝ, g 0 = 1 ∧
     simpa using (h1.exp.const_mul x).hasDerivWithinAt
 
 end PhysProof
+
+-- ============================================================
+-- Pure-kernel guards (session 850): the linear chart-local lift, existence + uniqueness,
+-- rides only Mathlib's ODE API — no project axiom, no sorry, no native_decide.
+namespace PhysProof
+assert_pure_kernel exists_horizontalLift_Icc_of_linear
+assert_pure_kernel horizontalLift_Icc_unique_of_linear
+assert_pure_kernel horizontalLift_Icc_existsUnique_of_linear
+end PhysProof
+-- ============================================================
