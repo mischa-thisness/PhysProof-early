@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15T22:19:10.342450",
+  "generated": "2026-08-16T19:21:22.095918",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -39072,6 +39072,70 @@
       "kind": "def",
       "signature": "def probeUnitTrivialization : (probeUnitBundle (G := G)).Trivialization where toHomeomorph",
       "hash": "a519121d728c1b03"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::lipschitzWith_neg_mulLeft": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 115,
+      "name": "lipschitzWith_neg_mulLeft",
+      "kind": "theorem",
+      "signature": "theorem lipschitzWith_neg_mulLeft (Amat : \ud835\udd38) : LipschitzWith \u2016Amat\u2016\u208a (fun g : \ud835\udd38 => -(Amat * g))",
+      "hash": "40e251a47643a30f"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::isPicardLindelof_neg_mulLeft": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 130,
+      "name": "isPicardLindelof_neg_mulLeft",
+      "kind": "theorem",
+      "signature": "theorem isPicardLindelof_neg_mulLeft (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C a L : \u211d\u22650)",
+      "hash": "9467e5491ca7369a"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_exists": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 156,
+      "name": "matrixLift_exists",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_exists (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C a L : \u211d\u22650) (hA : \u2200 g \u2208 Metric.closedBall g\u2080 (a : \u211d), ContinuousOn (fun t => -(A t * g)) (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hL : \u2200 t \u2208 Icc (0 : \u211d) T, \u2200 g \u2208 Metric.closedBall g\u2080 (a : \u211d), \u2016-(A t * g)\u2016 \u2264 L) (hstep : (L : \u211d) * T \u2264 a) : \u2203 g : \u211d \u2192 \ud835\udd38, g 0 = g\u2080 \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t",
+      "hash": "1382807b498ae375"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_unique": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 175,
+      "name": "matrixLift_unique",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_unique (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hg\u2081 : ContinuousOn g\u2081 (Icc 0 T)) (hg\u2081' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g\u2081 (-(A t * g\u2081 t)) (Ici t) t) (hg\u2082 : ContinuousOn g\u2082 (Icc 0 T)) (hg\u2082' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g\u2082 (-(A t * g\u2082 t)) (Ici t) t) (h0 : g\u2081 0 = g\u2082 0) : EqOn g\u2081 g\u2082 (Icc 0 T)",
+      "hash": "4a792abc6399c4b8"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::lipschitzWith_conjugationField": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 230,
+      "name": "lipschitzWith_conjugationField",
+      "kind": "theorem",
+      "signature": "theorem lipschitzWith_conjugationField (Amat : \ud835\udd38) : LipschitzWith (2 * \u2016Amat\u2016\u208a) (fun X : \ud835\udd38 => -(Amat * X) + X * Amat)",
+      "hash": "f8f259f9f5fe1c65"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_star_mul_conserved": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 254,
+      "name": "matrixLift_star_mul_conserved",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_star_mul_conserved (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : star (g 0) * g 0 = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, star (g t) * g t = 1",
+      "hash": "38b855675def0878"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mul_star_conserved": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 286,
+      "name": "matrixLift_mul_star_conserved",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_mul_star_conserved (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 * star (g 0) = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, g t * star (g t) = 1",
+      "hash": "56aa1264ede083b0"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_unitary": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 334,
+      "name": "matrixLift_mem_unitary",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_mem_unitary (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 \u2208 unitary \ud835\udd38) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 unitary \ud835\udd38",
+      "hash": "ee04b0840c104d13"
     },
     "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean::IsSubdivision": {
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",

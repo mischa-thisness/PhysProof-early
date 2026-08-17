@@ -278,12 +278,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-15T22:36:35-06:00 -->
+<!-- Last updated: 2026-08-16T19:22:19-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -311,16 +311,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       847 sessions
+       848 sessions
 
 ### Next Priority
-1. **The two named matrix-grade bricks**: interval chaining past the
-   step bound (finite induction over a partition), and unitary-stay
-   (d/dt(g·g†) = 0 for anti-Hermitian A via `matrixLift_unique` against
-   the constant solution). Either is a clean one-session target.
-2. **Correct the carried prose**: the s840/s838 stage-plan language
-   quoting ~900 LOC for "the" road should cite the split price
-   (matrix vs manifold) — fold into the next touch of those documents
-   rather than a standalone sweep.
-3. **Standing decisions for Mischa unchanged**: `prop-2026-08-08-006`,
+1. **`matrixLift_chained_exists`** (`MatrixHorizontalLift.lean`) — interval
+   chaining past `L·T ≤ a`. Unblocks: full-interval matrix lift for
+   arbitrary `T`, removing the step-bound premise. Strategy: finite
+   induction over a uniform partition with `isPicardLindelof_neg_mulLeft`
+   re-anchored at `g t_k` per segment; glue `HasDerivWithinAt` at junctions.
+   FIRST grep Mathlib for an `Icc`-concatenation combinator for ODE
+   solutions before hand-rolling. MEDIUM, ~80–150 lines; key risk is the
+   junction within-set bookkeeping.
 - …(truncated — see latest journal)

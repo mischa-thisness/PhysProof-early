@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15T22:35:40.291696",
+  "generated": "2026-08-16T19:21:25.300909",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34039,6 +34039,100 @@
       "session": 847,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: reading Mathlib source before writing.** All five load-bearing",
+      "session": 848,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The single build error, and what it revealed:** I read",
+      "session": 848,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: `show` before `rw` on beta-redex goals.** The uniqueness API's",
+      "session": 848,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "rw"
+      ]
+    },
+    {
+      "description": "**Rejected: proving `star g \u00b7 g` by the same Gronwall route** (symmetric",
+      "session": 848,
+      "heading": "What worked",
+      "sorry_refs": [
+        "star g \u00b7 g"
+      ]
+    },
+    {
+      "description": "**Checked and dodged: the abelian-only shortcut.** Mathlib's",
+      "session": 848,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Conservation via uniqueness-against-the-constant-solution.** To prove",
+      "session": 848,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The two-mechanism split of a conservation law.** Before reaching for",
+      "session": 848,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Star-through-derivative.** `HasDerivWithinAt.star` (context:",
+      "session": 848,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "HasDerivWithinAt.star"
+      ]
+    },
+    {
+      "description": "**(a) What Lean forced:**",
+      "session": 848,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The uniqueness API consumes RIGHT-derivatives with within-sets",
+      "session": 848,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Section-variable binder style is invisible on the theorem line",
+      "session": 848,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The anti-Hermitian hypothesis is consumed at exactly ONE rewrite site per",
+      "session": 848,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`unitary.mem_iff_star_mul_self` is abelian-gated (`CommMonoid` section):",
+      "session": 848,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "unitary.mem_iff_star_mul_self",
+        "CommMonoid"
+      ]
+    },
+    {
+      "description": "**(b) What was surprising:** the two unitarity equations are NOT symmetric",
+      "session": 848,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -37944,6 +38038,21 @@
       "type": "strategy",
       "context": "matrix_lift_falsifier",
       "description": "s847: RUN the s840 item-2 falsifier instead of carrying it a fourth session. The claim made three times: the Layer-7 referent (~900 LOC manifold-valued Picard-Lindelof) is the only road to the horizontalLift twins. The probe: solve g' = -A(t)*g in the MATRIX Banach algebra via Mathlib's actual ODE A"
+    },
+    {
+      "type": "strategy",
+      "context": "session_848",
+      "description": "session 848: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "matrixLift_unitary_stay",
+      "description": "Statement-verify first (s838 discipline), then: u := g\u00b7g\u2020 satisfies u' = -A\u00b7u + u\u00b7A with u 0 = 1; the constant 1 solves the same ODE; the field X \u21a6 -A\u00b7X + X\u00b7A is Lipschitz (bound 2\u00b7\u2016A\u2016), so the same Gronwall uniqueness machinery s847 used for matrixLift_unique closes u \u2261 1 || Like checking a spinnin"
+    },
+    {
+      "type": "discovery",
+      "context": "matrixLift_mem_unitary",
+      "description": "The two unitarity equations cost DIFFERENT mathematics, measured in the proof: star g * g = 1 propagates with NO uniqueness theorem (derivative cancels pointwise, mean-value constancy closes it), while g * star g = 1 genuinely costs Gronwall (derivative -(A u)+u A vanishes only where u commutes with"
     }
   ],
   "effectiveness": [
@@ -43247,10 +43356,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4682,
+    "journal_insights": 4696,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 14,
+    "activity_events": 17,
     "effectiveness_scored": 346
   },
   "by_module": {

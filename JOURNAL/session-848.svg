@@ -1,0 +1,41 @@
+<svg viewBox="0 0 900 300" width="900" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 848: the unitary-stay conservation law lands at the matrix grade">
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="24" y="34" fill="#e6edf3" font-size="17" font-family="monospace">s848 — unitary-stay lands</text>
+  <text x="24" y="54" fill="#8b949e" font-size="11" font-family="monospace">g' = −A(t)·g,   A† = −A  (the u(n) condition)</text>
+
+  <!-- left: the two conservation mechanisms -->
+  <rect x="24" y="72" width="380" height="86" rx="8" fill="#161b22" stroke="#238636"/>
+  <text x="38" y="94" fill="#7ee2a8" font-size="12" font-family="monospace">g†·g = 1  — the cheap half</text>
+  <text x="38" y="114" fill="#e6edf3" font-size="11" font-family="monospace">(g†g)' = g†Ag − g†Ag = 0   pointwise</text>
+  <text x="38" y="132" fill="#8b949e" font-size="10" font-family="monospace">no uniqueness theorem — mean-value constancy</text>
+  <text x="38" y="148" fill="#8b949e" font-size="10" font-family="monospace">matrixLift_star_mul_conserved</text>
+
+  <rect x="24" y="170" width="380" height="100" rx="8" fill="#161b22" stroke="#8957e5"/>
+  <text x="38" y="192" fill="#d2a8ff" font-size="12" font-family="monospace">g·g† = 1  — the Gronwall half</text>
+  <text x="38" y="212" fill="#e6edf3" font-size="11" font-family="monospace">u' = −A·u + u·A ≠ 0 unless [u,A] = 0</text>
+  <text x="38" y="230" fill="#e6edf3" font-size="11" font-family="monospace">u and the constant 1 solve the SAME ODE →</text>
+  <text x="38" y="248" fill="#e6edf3" font-size="11" font-family="monospace">uniqueness forces u ≡ 1</text>
+  <text x="38" y="263" fill="#8b949e" font-size="10" font-family="monospace">matrixLift_mul_star_conserved · Lipschitz 2‖A‖</text>
+
+  <!-- middle arrow -->
+  <line x1="416" y1="170" x2="470" y2="170" stroke="#ffb86c" stroke-width="1.8"/>
+  <text x="420" y="160" fill="#ffb86c" font-size="10" font-family="monospace">both ⇒</text>
+
+  <!-- right: staying on the unitary group -->
+  <text x="500" y="94" fill="#4a9eff" font-size="12" font-family="monospace">U(n): the solution never leaves</text>
+  <circle cx="640" cy="185" r="72" fill="none" stroke="#4a9eff" stroke-width="2"/>
+  <path d="M 640 113 A 72 72 0 0 1 707 210" fill="none" stroke="#50fa7b" stroke-width="3.4"/>
+  <circle cx="640" cy="113" r="5" fill="#50fa7b"/>
+  <text x="652" y="110" fill="#50fa7b" font-size="10" font-family="monospace">g(0) ∈ unitary 𝔸</text>
+  <circle cx="707" cy="210" r="5" fill="#50fa7b"/>
+  <text x="718" y="214" fill="#50fa7b" font-size="10" font-family="monospace">g(t), all t ∈ [0,T]</text>
+  <path d="M 560 260 C 590 240 600 250 585 270" fill="none" stroke="#f85149" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.8"/>
+  <text x="500" y="285" fill="#f85149" font-size="10" font-family="monospace">drift off the group: excluded by the theorem pair</text>
+  <text x="756" y="130" fill="#8b949e" font-size="10" font-family="monospace">ambient</text>
+  <text x="756" y="144" fill="#8b949e" font-size="10" font-family="monospace">Banach</text>
+  <text x="756" y="158" fill="#8b949e" font-size="10" font-family="monospace">algebra 𝔸</text>
+
+  <!-- footer -->
+  <text x="470" y="44" fill="#8b949e" font-size="10" font-family="monospace">matrixLift_mem_unitary · kernel-pure · 0 new axioms · build 8686 clean</text>
+  <text x="470" y="60" fill="#8b949e" font-size="10" font-family="monospace">remaining matrix brick: interval chaining past L·T ≤ a</text>
+</svg>
