@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 850 mobile — general-linear uniqueness by Gronwall; the chaining brick as a corollary; the type gap still open">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale ~360/460 = 0.78 → body ≥14u (~10.9px), fine ≥11u (~8.6px)
+  (24, 40, 400, 20, "Session 850")
+  (24, 66, 410, 14, "the toolbox two drawers over")
+  (356, 40, 70, 12, "PROVED")
+  (24, 110, 300, 14, "ONE RULE, TWO WALKERS")
+  (30, 292, 340, 12, "|g1 - g2|(t) <= |g1 - g2|(a) e^{Mt} = 0")
+  (60, 165, 100, 11, "g' = -A(t)·g")
+  (300, 258, 80, 11, "|A(t)| <= M")
+  (28, 272, 10, 11, "a")
+  (410, 272, 10, 11, "b")
+  (24, 330, 400, 14, "N = ceil(2M(b-a)) + 1 windows (already in the tree, s786)")
+  (34, 358, 160, 11, "M·h <= 1/2 per window")
+  (24, 470, 400, 12, "exists_horizontalLift_Icc_of_linear · s786-787")
+  (24, 508, 400, 14, "THE TYPE GAP — still open, by design (s840)")
+  (36, 546, 130, 11, "Banach E, norm")
+  (36, 562, 150, 11, "A : R -> E ->L E")
+  (36, 578, 130, 11, "exists + unique")
+  (36, 594, 160, 11, "chart-local · s786/s850")
+  (250, 546, 180, 11, "bare TopologicalSpace P")
+  (250, 562, 190, 11, "Classical.choose velocity")
+  (250, 578, 150, 11, "HorizontalPath")
+  (250, 594, 170, 11, "sorry · Connection.lean:1608")
+  (24, 660, 420, 14, "a rule with bounded sensitivity to where you")
+  (24, 678, 420, 14, "stand cannot let two obedient walkers drift apart")
+  (24, 730, 420, 13, "horizontalLift_Icc_unique_of_linear · pure kernel")
+  (24, 748, 420, 13, "matrixLift_chained_exists = corollary of s786")
+  (24, 800, 420, 11, "session 850 · HorizontalLiftPicard.lean:1335")
+-->
+<defs>
+  <linearGradient id="bgm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111a24"/>
+  </linearGradient>
+  <linearGradient id="conem" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#50fa7b" stop-opacity="0.35"/><stop offset="1" stop-color="#50fa7b" stop-opacity="0.04"/>
+  </linearGradient>
+  <marker id="arrm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#8fb4ff"/>
+  </marker>
+</defs>
+<rect width="460" height="820" fill="url(#bgm)"/>
+
+<!-- title -->
+<text x="24" y="40" font-size="20" font-style="italic" fill="#e6edf3">Session 850</text>
+<text x="24" y="66" font-size="14" fill="#9aa8b8">the toolbox two drawers over</text>
+<rect x="348" y="27" width="86" height="18" rx="9" fill="#12351f" stroke="#50fa7b" stroke-width="1"/>
+<text x="356" y="40" font-size="12" fill="#50fa7b">PROVED</text>
+
+<!-- panel 1: Gronwall -->
+<text x="24" y="110" font-size="14" fill="#8fb4ff">ONE RULE, TWO WALKERS</text>
+<line x1="34" y1="260" x2="420" y2="260" stroke="#3a4655" stroke-width="1"/>
+<line x1="34" y1="260" x2="34" y2="130" stroke="#3a4655" stroke-width="1"/>
+<text x="28" y="272" font-size="11" fill="#6b7785">a</text>
+<text x="410" y="272" font-size="11" fill="#6b7785">b</text>
+<path d="M34 200 L420 140 L420 250 Z" fill="url(#conem)"/>
+<path d="M34 200 C 130 150, 230 236, 420 186" fill="none" stroke="#50fa7b" stroke-width="3"/>
+<path d="M34 200 C 130 150, 230 236, 420 186" fill="none" stroke="#e6edf3" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.9">
+  <animate attributeName="stroke-dashoffset" values="0;-18" dur="2.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="34" cy="200" r="4.5" fill="#50fa7b"/>
+<line x1="130" y1="176" x2="152" y2="181" stroke="#8fb4ff" stroke-width="1.4" marker-end="url(#arrm)"/>
+<line x1="240" y1="214" x2="262" y2="209" stroke="#8fb4ff" stroke-width="1.4" marker-end="url(#arrm)"/>
+<line x1="340" y1="200" x2="362" y2="195" stroke="#8fb4ff" stroke-width="1.4" marker-end="url(#arrm)"/>
+<text x="60" y="165" font-size="11" fill="#8fb4ff">g' = −A(t)·g</text>
+<text x="300" y="258" font-size="11" fill="#9aa8b8">‖A(t)‖ ≤ M</text>
+<text x="30" y="292" font-size="12" fill="#e6edf3">|g₁−g₂|(t) ≤ |g₁−g₂|(a)·e^{Mt} = 0</text>
+
+<!-- panel 2: windows -->
+<text x="24" y="330" font-size="14" fill="#8fb4ff">N = ⌈2M(b−a)⌉₊ + 1 windows (already in the tree, s786)</text>
+<g stroke="#3a4655" stroke-width="1" fill="#16222e">
+  <rect x="30" y="344" width="80" height="110"/><rect x="110" y="344" width="80" height="110"/>
+  <rect x="190" y="344" width="80" height="110"/><rect x="270" y="344" width="80" height="110"/>
+  <rect x="350" y="344" width="80" height="110"/>
+</g>
+<path d="M30 430 C 60 414, 90 388, 110 386 S 160 412, 190 402 S 240 366, 270 372 S 320 412, 350 400 S 400 366, 430 372" fill="none" stroke="#f1c40f" stroke-width="2.6"/>
+<g fill="#f1c40f"><circle cx="110" cy="386" r="3.2"/><circle cx="190" cy="402" r="3.2"/><circle cx="270" cy="372" r="3.2"/><circle cx="350" cy="400" r="3.2"/></g>
+<text x="34" y="358" font-size="11" fill="#9aa8b8">M·h ≤ ½ per window</text>
+<text x="24" y="470" font-size="12" fill="#e6edf3">exists_horizontalLift_Icc_of_linear · s786–787</text>
+
+<!-- panel 3: type gap -->
+<text x="24" y="508" font-size="14" fill="#8fb4ff">THE TYPE GAP — still open, by design (s840)</text>
+<rect x="28" y="528" width="196" height="84" rx="5" fill="#12351f" stroke="#50fa7b" stroke-width="1"/>
+<text x="36" y="546" font-size="11" fill="#50fa7b">Banach E, ‖·‖</text>
+<text x="36" y="562" font-size="11" fill="#50fa7b">A : ℝ → E →L E</text>
+<text x="36" y="578" font-size="11" fill="#50fa7b">exists + unique</text>
+<text x="36" y="594" font-size="11" fill="#9aa8b8">chart-local · s786/s850</text>
+<rect x="242" y="528" width="196" height="84" rx="5" fill="none" stroke="#f0a020" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="250" y="546" font-size="11" fill="#f0a020">bare TopologicalSpace P</text>
+<text x="250" y="562" font-size="11" fill="#f0a020">Classical.choose velocity</text>
+<text x="250" y="578" font-size="11" fill="#f0a020">HorizontalPath ω γ</text>
+<text x="250" y="594" font-size="11" fill="#9aa8b8">sorry · Connection.lean:1608</text>
+<line x1="226" y1="570" x2="240" y2="570" stroke="#f0a020" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+<!-- principle caption -->
+<text x="24" y="660" font-size="14" fill="#c9d4e0">a rule with bounded sensitivity to where you</text>
+<text x="24" y="678" font-size="14" fill="#c9d4e0">stand cannot let two obedient walkers drift apart</text>
+
+<!-- metrics -->
+<text x="24" y="730" font-size="13" fill="#e6edf3">horizontalLift_Icc_unique_of_linear · pure kernel</text>
+<text x="24" y="748" font-size="13" fill="#e6edf3">matrixLift_chained_exists = corollary of s786</text>
+
+<!-- attribution -->
+<text x="24" y="800" font-size="11" font-style="italic" fill="#8fb4ff" data-lean-file="PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean" data-lean-line="1335" style="cursor:pointer" text-decoration="underline">session 850 · HorizontalLiftPicard.lean:1335 ↗</text>
+</svg>

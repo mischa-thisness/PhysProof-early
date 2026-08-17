@@ -179,7 +179,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Axioms | <!-- AUTO-STATE:axioms -->157 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 63 · L3 24 · L4 69 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->2.1<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->40.3%<!-- /AUTO-STATE:axioms:coverage-pct --> have experimental coverage via the dependency graph |
 | Experiments | <!-- AUTO-STATE:experiments -->233<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->67<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->229 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->386<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
-| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->563<!-- /AUTO-STATE:heartbeats --> |
+| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->564<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->850<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->44<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |

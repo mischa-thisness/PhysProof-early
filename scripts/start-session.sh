@@ -409,9 +409,18 @@ fi  # warm-start gate for integrity header
 if ! $WARM_START; then
 # ── Wave 1 (no build dependency) + Steps 5-8 — all launched together ──
 
-# 4a. Audit scan (@audit tags → .audit-db)
+# 4a. Audit scan (@audit tags → .audit-db) + orphan check (s850). The Makefile's
+#     `audit: orphan-check` prerequisite never ran here (this calls the scanner
+#     directly), so an un-imported module — whose assert_* guards never execute
+#     in a full build — was invisible to `make session`. Fold the verdict into
+#     audit.out; a non-allowlisted orphan prints a `!!` line the summary
+#     classifies CRITICAL.
 (
     bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true
+    echo ""
+    if ! bash scripts/check-orphans.sh 2>>"$TMPDIR_SESSION/audit-errors"; then
+        echo "!! ORPHANED MODULES: unreachable from PhysProof.lean — their guards never run in a full build (make orphan-check)"
+    fi
 ) > "$TMPDIR_SESSION/audit.out" &
 PID_AUDIT=$!
 

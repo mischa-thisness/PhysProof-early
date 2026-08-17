@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T16:52:51.048106",
+  "generated": "2026-08-17T17:23:55.360451",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34205,6 +34205,113 @@
       "sorry_refs": [
         "/axiom-simulator"
       ]
+    },
+    {
+      "description": "**Worked: measure before believing, in both directions.** The s849 duplication was",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*continuity* on `[a,b]`, while everything this file produces is within-`[a,b]` derivatives at",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": [
+        "[a,b]",
+        "[a,b]"
+      ]
+    },
+    {
+      "description": "**Worked, uncomfortably: in-house-before-Mathlib caught its own author within the hour.**",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: two drivers, one working tree, third instance.** The peer conversation's",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the second blind check fell out of the first.** Re-running `make integrity` to",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make integrity"
+      ]
+    },
+    {
+      "description": "**Worked: the shared-index sweep got a root cause and a fix.** The peer read",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected:** deleting `matrixLift_unique` in favour of the general uniqueness (different",
+      "session": 850,
+      "heading": "What worked",
+      "sorry_refs": [
+        "matrixLift_unique"
+      ]
+    },
+    {
+      "description": "Gronwall-from-within-derivatives bridge: when solutions come as",
+      "session": 850,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Lipschitz constant of a continuous-linear field with a sign: `(-(A t)).lipschitz` then",
+      "session": 850,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(-(A t)).lipschitz"
+      ]
+    },
+    {
+      "description": "-(A t x))`; weaken to the uniform bound with `.weaken (by exact_mod_cast hA t ht)` and",
+      "session": 850,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "; weaken to the uniform bound with "
+      ]
+    },
+    {
+      "description": "Matrix-grade \u2194 general-linear transport: `ContinuousLinearMap.mul \u211d \ud835\udd38 a` is left",
+      "session": 850,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "ContinuousLinearMap.mul \u211d \ud835\udd38 a"
+      ]
+    },
+    {
+      "description": "In-house-before-Mathlib pre-flight (process pattern, two hits today): grep `PhysProof/` AND",
+      "session": 850,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "PhysProof/"
+      ]
+    },
+    {
+      "description": "Lean forced the distinction the prose blurred: \"the same ODE theory\" is two theorems with",
+      "session": 850,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The kernel does not care where a theorem lives; the *search* does. Two proofs of the same",
+      "session": 850,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "A guard that never runs is a sentence. `assert_pure_kernel` on 18 declarations in an",
+      "session": 850,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_pure_kernel"
+      ]
     }
   ],
   "successful_strategies": [
@@ -38185,6 +38292,21 @@
       "type": "discovery",
       "context": "horizontalLift_unique",
       "description": "Landed horizontalLift_Icc_unique_of_linear + horizontalLift_Icc_existsUnique_of_linear (HorizontalLiftPicard.lean): for a linear field g' = -(A t) g on ANY Banach E with \u2016A t\u2016 \u2264 M on [a,b), two solutions agreeing at a agree on [a,b] \u2014 Gronwall via ODE_solution_unique_of_mem_Icc_right, Lipschitz cons"
+    },
+    {
+      "type": "discovery",
+      "context": "weighted_stepFun_L2_convergence",
+      "description": "prop-2026-08-08-005 measured, finally (ten sessions carried unrun): the s849 axiom-closure census puts weighted_stepFun_L2_convergence at 61 reportable carriers today (s801: 54, s833: 70 \u2014 different instruments; this one is the batch collectAxioms sweep, private decls included). By FILE: PVMIntegrat"
+    },
+    {
+      "type": "pattern",
+      "context": "in_house_before_mathlib",
+      "description": "In-house-before-Mathlib is a real half of read-before-write, and today it bit TWICE in one afternoon in opposite directions: (1) s849 grepped Mathlib for an Icc-gluing combinator and re-derived what HorizontalLiftPicard.lean (same directory) had held since s786; (2) I then wrote a 224-line un-import"
+    },
+    {
+      "type": "strategy",
+      "context": "Cylindrical.lean",
+      "description": "prop-2026-08-17-001 approved and started: Cylindrical.lean design fixed after a 4-sweep research pass (local Mathlib has IsProjectiveMeasureFamily/projectiveFamilyContent/infinitePi but NO general Kolmogorov extension, NO Bochner, NO MeasurableSpace on WeakDual; bochner/OSforGFF prove Minlos on IsHi"
     }
   ],
   "effectiveness": [
@@ -43488,10 +43610,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4706,
+    "journal_insights": 4721,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 29,
+    "activity_events": 32,
     "effectiveness_scored": 346
   },
   "by_module": {

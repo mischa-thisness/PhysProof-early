@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-16T21:01:24.769462",
+  "generated": "2026-08-17T17:23:55.861294",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
@@ -22,26 +22,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1608,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 53,
-      "components": {
-        "base": 53,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
     },
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -104,14 +84,34 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1608,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 35,
+      "components": {
+        "base": 35,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1586,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 24,
+      "score": 30,
       "components": {
-        "base": 34,
+        "base": 40,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

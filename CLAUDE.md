@@ -168,7 +168,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs 44 standalone checks as of 2026-08-16 — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line), audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs 44 standalone checks as of 2026-08-17 — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-17T16:53:48-06:00 -->
+<!-- Last updated: 2026-08-17T17:24:52-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       849 sessions
+       850 sessions
 
 ### Next Priority
-1. **`prop-2026-08-17-001` (Phase 2)** — `Analysis/Measure/Cylindrical.lean`
-   first (types + Kolmogorov extension + Minlos as charter-cited axiom), reading
-   OSforGFF's nuclear-space route before designing types; then extend
-   `GaussianMeasure.lean` toward the free scalar field on `𝒮′(ℝ⁴)`. Multi-session.
-2. **Un-imported-module detector** (cheap, L2 blanket): flag any
-   `PhysProof/**/*.lean` not reachable from `PhysProof.lean`. The s847–848
-   guards were the second sighting of this class after the s840 `assert_*`
-   audit; a detector ends it.
+1. **The bundle-grade statement over a norm-carrying matrix structure group** (new theorem
+   next to `horizontalLift_unique`, or in `HorizontalLiftPicard.lean` §Stage 4 / `CrossChartLift`
+   territory): state horizontal-lift existence+uniqueness for a `LocallyTrivialPrincipalBundle`
+   whose fibre is a Banach algebra so `HorizontalPath` can be reached from
+   `horizontalLift_Icc_existsUnique_of_linear` through the trivialisation. This is the s841-style
+   pre-flight target: PRINT the binder types of `HorizontalPath`, `ConnectionForm`,
 - …(truncated — see latest journal)

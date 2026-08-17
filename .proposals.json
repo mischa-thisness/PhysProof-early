@@ -1284,6 +1284,18 @@
       "status": "approved",
       "resolved_at": "2026-08-17T00:43:29Z",
       "resolution_note": "Approved by Mischa interactively (AskUserQuestion, 2026-08-16) and executed same turn: index.html V1.0 (abstract + halved closed form, 6 theorem-table rows, new section 2b, non-claim 6, section 6 rate update, Fig. 3, version block) + structural parity (README.md, refs.bib, tenth papers-index entry, CLAUDE.md nine-to-ten, Papers/README.md entry + ledger row); bundle regenerated and validated."
+    },
+    {
+      "id": "prop-2026-08-17-001",
+      "created_at": "2026-08-17T03:35:22Z",
+      "expires_at": "2026-09-16T03:35:22Z",
+      "session": 849,
+      "level": 2,
+      "title": "Charter Layers 3+4: create PhysProof/Analysis/Measure/Cylindrical.lean and PhysProof/Analysis/Gaussian/HilbertGaussian.lean (new directories, build-queue #7/#8)",
+      "rationale": "Grok-review plan Phase 2 (Mischa-approved 2026-08-16, Phase 0+1 executed s849, Phase 2 = proposal only). Verified state: Analysis/Measure/ holds only SignedRiesz.lean, zero Minlos/cylindrical/nuclear/RKHS decls anywhere; Analysis/Gaussian/ absent \u2014 but FunctionalIntegral/GaussianMeasure.lean (863 L, 0 sorry, 1 private axiom) already carries GaussianMeasure + Cameron-Martin, so L4 EXTENDS it (trace-class covariance form, free scalar field as a Gaussian measure on \ud835\udcae\u2032(\u211d\u2074) with covariance (-\u0394+m\u00b2)\u207b\u00b9, free YM measure, Wick ordering) rather than duplicating. Both filenames are the charter's own entry points (docs/YANG-MILLS-CONSTRUCTION.md \u00a71 L3/L4). Sequence smallest-brick-first: (1) Cylindrical.lean \u2014 CylindricalMeasure E (consistent finite-dim projections) + Kolmogorov-extension statement + Minlos as a charter-cited axiom with file/LOC retirement note, chip at it; read mrdouglasny/OSforGFF (axiom-free Euclidean GFF via Minlos on nuclear spaces, Lean 4, docs/FRONTIER-RESEARCH.md:138) before designing types; (2) HilbertGaussian.lean re-exporting/refining GaussianMeasure; (3) only then Layer 10 (OS for the free scalar), build-queue #9. Level 2 because each is a new PhysProof/<SubDir>/ (AUTONOMY L2); the charter names them, so execute unless rejected.",
+      "status": "approved",
+      "resolved_at": "2026-08-17T23:23:26Z",
+      "resolution_note": "Approved by Mischa in-conversation 2026-08-17 ('do (a) then start on prop-2026-08-17-001'); executing smallest-brick-first: Analysis/Measure/Cylindrical.lean this session in worktree wt/cylindrical-l3 (peer s850 session owns Geometry/FiberBundle + lifecycle); Analysis/Gaussian/HilbertGaussian.lean deferred to the next slice"
     }
   ]
 }

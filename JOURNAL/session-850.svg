@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 850 — the toolbox two drawers over: general-linear uniqueness by Gronwall, and the chaining brick as a corollary">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 500, 16, "Session 850 · the toolbox two drawers over")
+  (40, 46, 560, 11, "Gronwall pins every linear lift; the chaining brick was already in the tree")
+  (728, 21, 66, 10, "PROVED")
+  (40, 78, 200, 10, "ONE RULE, TWO WALKERS")
+  (60, 190, 300, 9, "|g1 - g2|(t) <= |g1 - g2|(a) e^{Mt} = 0")
+  (330, 78, 240, 10, "N = ceil(2M(b-a)) + 1 windows")
+  (330, 190, 260, 9, "exists_horizontalLift_Icc_of_linear  s786")
+  (610, 78, 250, 10, "THE TYPE GAP (still open)")
+  (610, 190, 260, 9, "horizontalLift_unique  Connection.lean:1608")
+  (40, 214, 620, 11, "a rule with bounded sensitivity to where you stand cannot let two obedient walkers drift apart")
+  (40, 256, 700, 12, "horizontalLift_Icc_unique_of_linear + existsUnique_of_linear · pure kernel · matrixLift_chained_exists = corollary of s786")
+  (40, 293, 640, 9, "session 850 · HorizontalLiftPicard.lean:1335 · Gronwall (ODE_solution_unique_of_mem_Icc_right) · window induction s786-787")
+  (46, 182, 6, 8, "a")
+  (292, 182, 6, 8, "b")
+  (120, 102, 60, 8, "g' = -A(t)·g")
+  (200, 158, 50, 8, "|A(t)| <= M")
+  (346, 108, 90, 8, "M·h <= 1/2 per window")
+  (628, 112, 60, 8, "Banach E, norm")
+  (628, 126, 66, 8, "A : R -> E ->L E")
+  (628, 140, 66, 8, "exists + unique")
+  (628, 156, 96, 8, "chart-local · s786/s850")
+  (760, 112, 96, 8, "bare TopologicalSpace P")
+  (760, 126, 100, 8, "Classical.choose velocity")
+  (760, 140, 80, 8, "HorizontalPath")
+  (760, 156, 96, 8, "sorry · by design (s840)")
+-->
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#111a24"/>
+  </linearGradient>
+  <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#50fa7b" stop-opacity="0.35"/><stop offset="1" stop-color="#50fa7b" stop-opacity="0.04"/>
+  </linearGradient>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#8fb4ff"/>
+  </marker>
+  <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#50fa7b"/>
+  </marker>
+</defs>
+<rect width="900" height="300" fill="url(#bg)"/>
+
+<!-- title band -->
+<text x="40" y="30" font-size="16" font-style="italic" fill="#e6edf3">Session 850 · the toolbox two drawers over</text>
+<text x="40" y="46" font-size="11" fill="#9aa8b8">Gronwall pins every linear lift; the chaining brick was already in the tree</text>
+<!-- honesty badge: horizontalLift_Icc_unique_of_linear is genuine (kernel-checked, pure) -->
+<rect x="720" y="10" width="82" height="16" rx="8" fill="#12351f" stroke="#50fa7b" stroke-width="1"/>
+<text x="728" y="21" font-size="10" fill="#50fa7b">PROVED</text>
+
+<!-- ═══ panel 1: Gronwall — one rule, two walkers ═══ -->
+<text x="40" y="78" font-size="10" fill="#8fb4ff">ONE RULE, TWO WALKERS</text>
+<!-- axis -->
+<line x1="50" y1="170" x2="300" y2="170" stroke="#3a4655" stroke-width="1"/>
+<line x1="50" y1="170" x2="50" y2="90" stroke="#3a4655" stroke-width="1"/>
+<text x="46" y="182" font-size="8" fill="#6b7785">a</text>
+<text x="292" y="182" font-size="8" fill="#6b7785">b</text>
+<!-- the Gronwall cone: allowed drift e^{Mt}·|difference at a| — but the difference at a is 0, so the cone collapses -->
+<path d="M50 130 L300 96 L300 164 Z" fill="url(#cone)"/>
+<!-- two candidate solutions g1, g2 from the same start: they coincide (drawn as one green curve with a ghost dashed twin that snaps onto it) -->
+<path d="M50 130 C 110 100, 170 150, 300 122" fill="none" stroke="#50fa7b" stroke-width="2.4"/>
+<path d="M50 130 C 110 100, 170 150, 300 122" fill="none" stroke="#e6edf3" stroke-width="1" stroke-dasharray="3 4" opacity="0.9">
+  <animate attributeName="stroke-dashoffset" values="0;-14" dur="2.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="50" cy="130" r="3.5" fill="#50fa7b"/>
+<!-- the field arrows: same rule everywhere -->
+<line x1="110" y1="112" x2="126" y2="116" stroke="#8fb4ff" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="180" y1="136" x2="196" y2="132" stroke="#8fb4ff" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="245" y1="128" x2="261" y2="125" stroke="#8fb4ff" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="120" y="102" font-size="8" fill="#8fb4ff">g' = −A(t)·g</text>
+<text x="200" y="158" font-size="8" fill="#9aa8b8">‖A(t)‖ ≤ M</text>
+<text x="60" y="190" font-size="9" fill="#e6edf3">|g₁−g₂|(t) ≤ |g₁−g₂|(a)·e^{Mt} = 0</text>
+
+<!-- ═══ panel 2: the window induction that already existed ═══ -->
+<text x="330" y="78" font-size="10" fill="#8fb4ff">N = ⌈2M(b−a)⌉₊ + 1 windows</text>
+<line x1="340" y1="170" x2="580" y2="170" stroke="#3a4655" stroke-width="1"/>
+<!-- five slabs, each a Picard-Lindelöf window; solution threads through, seams marked -->
+<g stroke="#3a4655" stroke-width="1" fill="#16222e">
+  <rect x="340" y="96" width="48" height="74"/><rect x="388" y="96" width="48" height="74"/>
+  <rect x="436" y="96" width="48" height="74"/><rect x="484" y="96" width="48" height="74"/>
+  <rect x="532" y="96" width="48" height="74"/>
+</g>
+<path d="M340 150 C 360 140, 376 128, 388 126 S 420 140, 436 134 S 468 112, 484 116 S 520 140, 532 130 S 566 108, 580 112" fill="none" stroke="#f1c40f" stroke-width="2"/>
+<g fill="#f1c40f"><circle cx="388" cy="126" r="2.4"/><circle cx="436" cy="134" r="2.4"/><circle cx="484" cy="116" r="2.4"/><circle cx="532" cy="130" r="2.4"/></g>
+<text x="346" y="108" font-size="8" fill="#9aa8b8">M·h ≤ ½ per window</text>
+<text x="330" y="190" font-size="9" fill="#e6edf3">exists_horizontalLift_Icc_of_linear · s786</text>
+<!-- provenance arrow: s849's matrix theorem is a corollary of this -->
+<line x1="560" y1="84" x2="600" y2="84" stroke="#50fa7b" stroke-width="1" marker-end="url(#arrg)"/>
+
+<!-- ═══ panel 3: the type gap — honest seam ═══ -->
+<text x="610" y="78" font-size="10" fill="#8fb4ff">THE TYPE GAP (still open)</text>
+<!-- chart-local Banach world (solid) vs bundle total space (dashed) -->
+<rect x="620" y="96" width="110" height="74" rx="4" fill="#12351f" stroke="#50fa7b" stroke-width="1"/>
+<text x="628" y="112" font-size="8" fill="#50fa7b">Banach E, ‖·‖</text>
+<text x="628" y="126" font-size="8" fill="#50fa7b">A : ℝ → E →L E</text>
+<text x="628" y="140" font-size="8" fill="#50fa7b">exists + unique</text>
+<text x="628" y="156" font-size="8" fill="#9aa8b8">chart-local · s786/s850</text>
+<rect x="752" y="96" width="112" height="74" rx="4" fill="none" stroke="#f0a020" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="760" y="112" font-size="8" fill="#f0a020">bare TopologicalSpace P</text>
+<text x="760" y="126" font-size="8" fill="#f0a020">Classical.choose velocity</text>
+<text x="760" y="140" font-size="8" fill="#f0a020">HorizontalPath ω γ</text>
+<text x="760" y="156" font-size="8" fill="#9aa8b8">sorry · by design (s840)</text>
+<line x1="732" y1="133" x2="750" y2="133" stroke="#f0a020" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="610" y="190" font-size="9" fill="#e6edf3">horizontalLift_unique · Connection.lean:1608</text>
+
+<!-- principle caption -->
+<text x="40" y="214" font-size="11" fill="#c9d4e0">a rule with bounded sensitivity to where you stand cannot let two obedient walkers drift apart</text>
+
+<!-- metrics: one physics-result line -->
+<text x="40" y="256" font-size="12" fill="#e6edf3">horizontalLift_Icc_unique_of_linear + existsUnique_of_linear · pure kernel · matrixLift_chained_exists = corollary of s786</text>
+
+<!-- attribution + Lean link -->
+<text x="40" y="293" font-size="9" font-style="italic" fill="#8fb4ff" data-lean-file="PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean" data-lean-line="1335" style="cursor:pointer" text-decoration="underline">session 850 · HorizontalLiftPicard.lean:1335 ↗ · Gronwall (ODE_solution_unique_of_mem_Icc_right) · window induction s786-787</text>
+</svg>

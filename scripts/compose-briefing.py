@@ -1205,8 +1205,57 @@ def s_sorry_table() -> str:
     return "\n".join(rows)
 
 
+def _kernel_closure_axis() -> str:
+    """Kernel-closure axis on the `genuine` bucket (session 850, from the s849
+    `genuine-closure-check` report).
+
+    `classify-proof-kind.py` never calls Lean: `genuine` is the residual of four
+    proof-FORM detectors. `.genuine-closure-report.json` (make
+    genuine-closure-check) joins that bucket against a real `collectAxioms`
+    closure. Surfaced here as a LABELLED AXIS beside the form buckets — the
+    counts above are unchanged; whether `sorryAx`-poisoned members should be
+    demoted out of `genuine` is `prop-2026-08-05-002`'s decision, not this
+    section's. Read the kernel over the label."""
+    p = PROJECT_DIR / ".genuine-closure-report.json"
+    if not p.is_file():
+        return ""
+    try:
+        r = json.loads(p.read_text())
+    except Exception:
+        return ""
+    total = r.get("genuine_done_total")
+    pure = r.get("pure")
+    impure = r.get("impure")
+    unres = r.get("unresolved")
+    if total is None:
+        return ""
+    by = r.get("impure_by_bucket") or {}
+    lines = [
+        "",
+        "### Kernel-closure axis on `genuine` (collectAxioms, not proof form)",
+        "",
+        f"`genuine` = **{total}** → pure-kernel **{pure}** · impure **{impure}** "
+        f"(project-axiom {by.get('project-axiom', 0)} · native_decide {by.get('native_decide', 0)} · "
+        f"**sorryAx {by.get('sorry', 0)}**) · unresolved {unres}. "
+        "Impure-by-project-axiom is expected on the YM road (Killing–Cartan, OS reconstruction); "
+        "the `sorryAx` members are `genuine` in FORM and sorry-poisoned in the KERNEL — a "
+        "proof-form verdict that reads as an axiom-free one. Taxonomy question: `prop-2026-08-05-002`. "
+        "Report: `.genuine-closure-report.json` (`make genuine-closure-check`).",
+    ]
+    poisoned = [f for f in (r.get("findings") or []) if "sorry" in (f.get("buckets") or f.get("bucket") or [])]
+    if poisoned:
+        lines.append("")
+        lines.append("sorryAx-poisoned `genuine` members (kernel truth over label):")
+        for f in poisoned[:12]:
+            lines.append(f"- `{f.get('name','?')}` — `{f.get('file','?')}:{f.get('line','?')}`")
+        if len(poisoned) > 12:
+            lines.append(f"- … +{len(poisoned) - 12} more in the report")
+    return "\n".join(lines)
+
+
 def s_honest_breakdown() -> str:
-    return strip_ascii_banners(section_or_generate("proof-kind", ("classify-proof-kind.py", "--markdown")))
+    base = strip_ascii_banners(section_or_generate("proof-kind", ("classify-proof-kind.py", "--markdown")))
+    return base + _kernel_closure_axis()
 
 
 def s_integrity() -> str:

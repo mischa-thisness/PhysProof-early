@@ -384,7 +384,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate cooccurrence-guard conditional-form-gate
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -930,11 +930,17 @@ pillar-links: ; @python3 scripts/check-pillar-links.py
 conclusion-defeq:      ; @python3 scripts/detect-conclusion-defeq-axiom.py
 conclusion-defeq-gate: ; @python3 scripts/detect-conclusion-defeq-axiom.py --gate --summary
 
-# Axiom-cooccurrence confinement (s797, Bundle C): standalone re-execution of
-# the ODE-pair guard via collectAxioms over the whole environment (~11s from
-# warm .oleans). Two-sided by design — see scripts/lean/CooccurrenceGuard.lean.
-cooccurrence-guard:
-	@lake env lean scripts/lean/CooccurrenceGuard.lean && echo "  cooccurrence-guard: ODE-pair carriers confined (2 listed, 2 found)"
+# Axiom-cooccurrence confinement (s797, Bundle C) — RETIRED s850. The guard's
+# subject, the jointly-inconsistent horizontalLift_ode_{existence,uniqueness}
+# pair, was DELETED in s840 (DIRECTIVES.md s840: "retire
+# assert_axiom_cooccurrence_confined with the pair, which is its designed end
+# state"). The build-time twin in PhysProof.lean was retired then; this
+# standalone twin (scripts/lean/CooccurrenceGuard.lean) was not, so it named a
+# constant that no longer exists and `make integrity` had been RED on it since
+# s840 — unseen for ten sessions because no lifecycle command runs
+# `make integrity` (the same blindness that hid the orphan-check gap). The
+# reusable primitive `assert_axiom_cooccurrence_confined`
+# (PhysProof/Util/AxiomCooccurrence.lean) stays for the next inconsistent pair.
 
 # Unified dispatcher for the 6 push-* scripts. Session 311 (Tier 5 of
 # audit) added this so the distinct-purpose scripts have one discoverable
@@ -1065,6 +1071,14 @@ conditional-form: ; @python3 scripts/detect-conditional-form.py
 conditional-form-gate: ; @python3 scripts/detect-conditional-form.py --gate --summary
 module-graph: ; @python3 scripts/export-module-import-graph.py
 module-graph-md: ; @python3 scripts/export-module-import-graph.py --markdown
+# orphan-check (2026-05-29; joined INTEGRITY_CHECKS s850): a module unreachable from
+# PhysProof.lean is never built, so its assert_* guards never run. It had been wired
+# ONLY as `audit: orphan-check`, a Makefile prerequisite the lifecycle scripts bypass
+# (start-session/end-session call audit-scan.sh directly) — which is how
+# MatrixHorizontalLift.lean sat unwired for two sessions (s847-848) with 18 dead
+# guards while integrity read green. Now an explicit suite member AND run in
+# start-session Wave 1 (folded into audit.out). Gate: exit 1 on any non-allowlisted
+# orphan (scripts/orphan-allowlist.txt, one module per line with a reason comment).
 orphan-check: ; @bash scripts/check-orphans.sh   # fail if any module is unreachable from PhysProof.lean
 
 # ── Honest-count tooling (session 247) ───────────────────────

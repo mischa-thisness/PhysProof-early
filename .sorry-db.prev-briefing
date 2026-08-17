@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-16T21:01:24.551508",
+  "generated": "2026-08-17T16:16:00.594527",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -29377,7 +29377,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] type-level sorry eliminated",
-      "line": 134,
+      "line": 135,
       "missing_typeclasses": [],
       "name": "def SpatialLatticeHilbert",
       "reference": "[Kogut, Rev. Mod. Phys. 51, Section IV.A](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A)",
@@ -29413,7 +29413,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342081",
       "last_attempt_notes": "",
-      "line": 172,
+      "line": 173,
       "missing_typeclasses": [],
       "name": "def transferMatrix",
       "reference": "[Creutz, Ch. 8](https://doi.org/10.1017/CBO9780511564048)",
@@ -29429,7 +29429,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 352,
+      "line": 353,
       "name": "theorem transferMatrix_positive",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
@@ -29467,7 +29467,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 747,
+      "line": 748,
       "name": "theorem transferMatrix_positive_unconditional",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive_unconditional",
@@ -29527,7 +29527,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342090",
       "last_attempt_notes": "",
-      "line": 865,
+      "line": 866,
       "missing_typeclasses": [],
       "name": "def partitionFunction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -48133,7 +48133,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "body": "# The Matrix Lift Probe: the s840 re-pricing falsifier, run\n\nThe claim under test (made s840, carried s841-846 unrun): the honest\nroad to the `horizontalLift` twins is charter Layer 7 \u2014 manifold-valued\nPicard-Lindel\u00f6f + flow extension + equivariant patching, ~900 LOC \u2014\nbecause \"Mathlib Picard-Lindel\u00f6f requires NormedSpace + HasDerivAt and\nthe bundle total space carries only TopologicalSpace.\"\n\nThe probe: for MATRIX gauge groups the lift equation in a trivialisation\nis the linear ODE g'(t) = -A(t)\u00b7g(t) in the ambient Banach algebra, and\nthat setting HAS the NormedSpace structure. Measured here:\n\n* Existence \u2014 Mathlib's `IsPicardLindelof` applies verbatim; one\n  instance yields a solution on the ENTIRE requested `Icc` (locality is\n  only the `L\u00b7T \u2264 a` arithmetic between the field bound and the ball).\n* Uniqueness \u2014 Gronwall (`ODE_solution_unique_of_mem_Icc_right`),\n  global-in-the-ball, same grade.\n\n## What this does and does not re-price (honest scope)\n\n1. The bundle-grade twins are NOT closed by this file \u2014 their statements\n   quantify over a bare TopologicalSpace total space with a\n  `Classical.choose` velocity; this probe lives at the matrix grade.\n2. What remains for a full matrix-grade lift: interval CHAINING past the\n   `L\u00b7T \u2264 a` step bound (finite induction, elementary). The second named\n   brick \u2014 unitary-stay \u2014 LANDED s848 in this file: for anti-Hermitian A\n   both unitarity equations are conserved (star g \u00b7 g by pointwise-zero\n   derivative + mean-value constancy; g \u00b7 star g by the Gronwall\n   uniqueness route against the constant solution 1, exactly the tool\n   the s847 header named). Nothing in either brick is manifold PL.\n3. Verdict for the Layer-7 pricing: the ~900-LOC estimate conflates the\n   manifold-general case with the matrix case; the matrix case rides\n   existing Mathlib API at two orders of magnitude less code. Recorded\n   in the s847 journal + attempt-log.",
+      "body": "# The Matrix Lift Probe: the s840 re-pricing falsifier, run\n\nThe claim under test (made s840, carried s841-846 unrun): the honest\nroad to the `horizontalLift` twins is charter Layer 7 \u2014 manifold-valued\nPicard-Lindel\u00f6f + flow extension + equivariant patching, ~900 LOC \u2014\nbecause \"Mathlib Picard-Lindel\u00f6f requires NormedSpace + HasDerivAt and\nthe bundle total space carries only TopologicalSpace.\"\n\nThe probe: for MATRIX gauge groups the lift equation in a trivialisation\nis the linear ODE g'(t) = -A(t)\u00b7g(t) in the ambient Banach algebra, and\nthat setting HAS the NormedSpace structure. Measured here:\n\n* Existence \u2014 Mathlib's `IsPicardLindelof` applies verbatim; one\n  instance yields a solution on the ENTIRE requested `Icc` (locality is\n  only the `L\u00b7T \u2264 a` arithmetic between the field bound and the ball).\n* Uniqueness \u2014 Gronwall (`ODE_solution_unique_of_mem_Icc_right`),\n  global-in-the-ball, same grade.\n\n## What this does and does not re-price (honest scope)\n\n1. The bundle-grade twins are NOT closed by this file \u2014 their statements\n   quantify over a bare TopologicalSpace total space with a\n  `Classical.choose` velocity; this probe lives at the matrix grade.\n2. Both named matrix-grade bricks are LANDED. Unitary-stay (s848): for\n   anti-Hermitian A both unitarity equations are conserved (star g \u00b7 g by\n   pointwise-zero derivative + mean-value constancy; g \u00b7 star g by the\n   Gronwall uniqueness route against the constant solution 1). Interval\n   CHAINING (s849): `matrixLift_chained_exists` gives existence on all\n   of `[0, T]` for arbitrary `T` from continuity + a norm bound alone \u2014\n   the `a`, `L`, `hstep` premises of `matrixLift_exists` are gone \u2014 by\n   finite induction over `\u23082CT\u2309\u208a + 1` Picard-Lindel\u00f6f slabs\n   (`matrixLift_exists_short`) glued at their seams\n   (`hasDerivWithinAt_glueAt`, `HasDerivWithinAt.union` at the junction,\n   vacuous on the far side). Nothing in either brick is manifold PL.\n3. Verdict for the Layer-7 pricing: the ~900-LOC estimate conflates the\n   manifold-general case with the matrix case; the matrix case rides\n   existing Mathlib API at two orders of magnitude less code. Recorded\n   in the s847 journal + attempt-log.",
       "id": "matrix_horizontal_lift",
       "label": "Matrix Horizontal Lift",
       "phase": 2,
@@ -48141,7 +48141,7 @@
       "blockedBy": [
         "connection"
       ],
-      "desc": "The s840 item-2 falsifier, RUN \u2014 does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer \u2014 YES at the Banach-algebra grade \u2014 existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic), Gronwall uniqueness, and (s848) the unitary-stay conservation law: for anti-Hermitian A a solution starting in unitary \ud835\udd38 stays there (star g\u00b7g by pointwise-zero derivative, g\u00b7star g by Gronwall against the constant solution). What remains \u2014 interval chaining past the step bound, and the type gap to the bundle-grade twins.",
+      "desc": "The s840 item-2 falsifier, RUN \u2014 does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer \u2014 YES at the Banach-algebra grade \u2014 existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic), Gronwall uniqueness, and (s848) the unitary-stay conservation law: for anti-Hermitian A a solution starting in unitary \ud835\udd38 stays there (star g\u00b7g by pointwise-zero derivative, g\u00b7star g by Gronwall against the constant solution), and (s849) interval CHAINING \u2014 full-interval existence for arbitrary T with no step-bound premise, by finite induction over \u23082CT\u2309\u208a+1 Picard-Lindel\u00f6f slabs glued at their seams. Both named matrix-grade bricks are landed; what remains is the type gap to the bundle-grade twins.",
       "relevance": "Three sessions carried the claim that the horizontalLift twins' only road is a ~900-LOC manifold-valued Picard-Lindelof build. This probe converts that third-hand claim into first-hand measurement \u2014 for MATRIX gauge groups, the linear lift ODE needs no manifold PL at all \u2014 the field is a mulLeft continuous linear map, Mathlib's IsPicardLindelof applies verbatim, and uniqueness is Gronwall. The bundle-grade twins are untouched (different types; the probe does not close them) but the Layer-7 pricing conversation now has a measured floor.",
       "diffRationale": "Medium. The mathematics is textbook linear-ODE theory; the work is instantiating Mathlib's IsPicardLindelof fields (nnnorm coercions, subtype time, interval arithmetic) honestly.",
       "ref": "Kobayashi & Nomizu I \u00a7II.3, Hartman (Ordinary Differential Equations) Ch. IV, Mathlib Analysis.ODE",
@@ -48149,7 +48149,7 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
-      "auditDate": "2026-08-15",
+      "auditDate": "2026-08-16",
       "links": [
         {
           "title": "Mathlib PicardLindelof",

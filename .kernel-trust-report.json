@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T00:46:42.407015+00:00",
+  "generated": "2026-08-17T23:19:35.330582+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -579,9 +579,9 @@
       "token": "native_decide",
       "module": "PhysProof.Util.AxiomCarriers",
       "file": "PhysProof/Util/AxiomCarriers.lean",
-      "line": 195,
+      "line": 223,
       "decl": "isGeneratedName",
-      "decl_line": 193,
+      "decl_line": 220,
       "module_discloses": false,
       "suppressed": false,
       "disclosure": "named-only",
@@ -592,9 +592,9 @@
       "token": "native_decide",
       "module": "PhysProof.Util.AxiomCarriers",
       "file": "PhysProof/Util/AxiomCarriers.lean",
-      "line": 238,
+      "line": 266,
       "decl": "carrierCensus",
-      "decl_line": 230,
+      "decl_line": 258,
       "module_discloses": false,
       "suppressed": false,
       "disclosure": "none",
@@ -622,7 +622,7 @@
       "decl": "carrierCensus",
       "module": "PhysProof.Util.AxiomCarriers",
       "file": "PhysProof/Util/AxiomCarriers.lean",
-      "line": 238,
+      "line": 266,
       "disclosure": "none",
       "module_discloses": false,
       "adds": "Lean.ofReduceBool",
@@ -1098,7 +1098,7 @@
       "decl": "isGeneratedName",
       "module": "PhysProof.Util.AxiomCarriers",
       "file": "PhysProof/Util/AxiomCarriers.lean",
-      "line": 195,
+      "line": 223,
       "disclosure": "named-only",
       "module_discloses": false,
       "adds": "Lean.ofReduceBool",
@@ -1990,10 +1990,14 @@
     "PhysProof.Foundations.ProofEconomy.ExpositionChannel": "kernel-pure",
     "PhysProof.Foundations.ProofEconomy.Goodhart": "kernel-pure",
     "PhysProof.Foundations.ProofEconomy.Pipeline": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.CausalRecords": "compiler-trusted-transitive",
     "PhysProof.Foundations.QuantumDarwinism.DensityOperator": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.Einselection": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.EmergenceChain": "compiler-trusted-transitive",
     "PhysProof.Foundations.QuantumDarwinism.Envariance": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound": "compiler-trusted-transitive",
+    "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness": "compiler-trusted-transitive",
     "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.Redundancy": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast": "kernel-pure",
@@ -2013,6 +2017,8 @@
     "PhysProof.Geometry.FiberBundle.HorizontalVelocity": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.KillingForm": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.LocalTriviality": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.ParallelTransportAlong": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle": "kernel-pure",
     "PhysProof.Geometry.Riemannian.HodgeStar": "kernel-pure",
     "PhysProof.Interactive.Explore": "compiler-trusted-transitive",
@@ -2178,6 +2184,7 @@
     "PhysProof.Validation.QuantumInfo.HOMDipTest": "kernel-pure",
     "PhysProof.Validation.QuantumInfo.MerminGHZTest": "kernel-pure",
     "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest": "kernel-pure",
+    "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest": "compiler-trusted-transitive",
     "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest": "kernel-pure",
     "PhysProof.Validation.QuantumInfo.TeleportationTest": "kernel-pure",
     "PhysProof.Validation.QuantumSpeedLimitTest": "kernel-pure",
@@ -2194,9 +2201,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 369,
-    "modules": 369,
-    "import_edges": 835,
+    "files_scanned": 376,
+    "modules": 376,
+    "import_edges": 862,
     "escape_sites": 47,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2216,14 +2223,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 308,
+      "kernel-pure": 310,
       "compiler-trusted-direct": 7,
-      "compiler-trusted-transitive": 54
+      "compiler-trusted-transitive": 59
     },
     "module_tier_pct": {
-      "kernel-pure": 83.5,
+      "kernel-pure": 82.4,
       "compiler-trusted-direct": 1.9,
-      "compiler-trusted-transitive": 14.6
+      "compiler-trusted-transitive": 15.7
     },
     "headline_anchors": 19,
     "headline_direct": 0,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-12T00:46:34.955764+00:00",
+  "generated": "2026-08-17T23:19:19.754236+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -2539,63 +2539,6 @@
       "cross_reports": []
     },
     {
-      "name": "ib_resolvent_left_inverse",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: constructSpectralPVM_domain_scalarMeasure_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "resolvent_integralBounded_agree",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: constructSpectralPVM_domain_scalarMeasure_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "bounded_integrals_agree_of_represents",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: constructSpectralPVM_domain_scalarMeasure_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
       "name": "integralBounded_inner_diag_eq_integral",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "status": "done",
@@ -2611,49 +2554,6 @@
       ],
       "bonus": [],
       "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: constructSpectralPVM_domain_scalarMeasure_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "spectralMeasure_unique",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: constructSpectralPVM_domain_scalarMeasure_axiom"
-        }
-      ],
-      "bonus": [
-        {
-          "name": "stable_20_sessions",
-          "value": 5.0
-        }
-      ],
-      "score": 65.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -7386,35 +7286,6 @@
       "cross_reports": []
     },
     {
-      "name": "horizontalLift_exists",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 40.0,
-      "base_reason": "axiom_discharged\u2192?@L?",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.15,
-          "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in connection]"
-        },
-        {
-          "name": "witness_depth_declared_grade",
-          "value": 0.9,
-          "evidence": "proved at declared witness grade (pair: horizontalLift_exists)"
-        }
-      ],
-      "bonus": [
-        {
-          "name": "stable_20_sessions",
-          "value": 5.0
-        }
-      ],
-      "score": 10.4,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "status": "open",
@@ -7436,10 +7307,10 @@
     {
       "name": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192horizontalLift_ode_uniqueness@L2",
+      "status": "open",
+      "proof_kind": "open",
+      "base": 0.0,
+      "base_reason": "status=open",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7447,14 +7318,9 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in connection]"
         }
       ],
-      "bonus": [
-        {
-          "name": "stable_20_sessions",
-          "value": 5.0
-        }
-      ],
-      "score": 17.8,
-      "dominant_factor": "axiom_closure_min_level",
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=open)",
       "cross_reports": []
     },
     {
@@ -7533,9 +7399,9 @@
       "name": "parallelTransport_const_loop",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "status": "done",
-      "proof_kind": "vacuous",
-      "base": 0.0,
-      "base_reason": "proof_kind=vacuous",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7549,17 +7415,17 @@
           "value": 5.0
         }
       ],
-      "score": 5.0,
-      "dominant_factor": "base(proof_kind=vacuous)",
+      "score": 20.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
       "name": "holonomyGroup_one_mem",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "status": "done",
-      "proof_kind": "vacuous",
-      "base": 0.0,
-      "base_reason": "proof_kind=vacuous",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7573,8 +7439,8 @@
           "value": 5.0
         }
       ],
-      "score": 5.0,
-      "dominant_factor": "base(proof_kind=vacuous)",
+      "score": 20.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
@@ -8036,8 +7902,13 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in connection]"
         }
       ],
-      "bonus": [],
-      "score": 15.0,
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 20.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -8055,8 +7926,13 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in connection]"
         }
       ],
-      "bonus": [],
-      "score": 15.0,
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 20.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -9775,6 +9651,25 @@
       "cross_reports": []
     },
     {
+      "name": "jost_cpt_theorem",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "status": "done",
+      "proof_kind": "axiom_discharged",
+      "base": 40.0,
+      "base_reason": "axiom_discharged\u2192?@L?",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 0.6,
+          "evidence": "closure_source=exact; weakest axiom in node closure: adjointFieldMap_exists_axiom"
+        }
+      ],
+      "bonus": [],
+      "score": 24.0,
+      "dominant_factor": "base(axiom_discharged\u2192?@L?)",
+      "cross_reports": []
+    },
+    {
       "name": "cpt_theorem_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "status": "done",
@@ -9857,8 +9752,13 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: adjointFieldMap_exists_axiom"
         }
       ],
-      "bonus": [],
-      "score": 60.0,
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 65.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -15877,16 +15777,16 @@
     }
   ],
   "stats": {
-    "count": 719,
-    "excluded_stale": 136,
+    "count": 714,
+    "excluded_stale": 142,
     "decile_histogram": [
-      62,
-      125,
-      73,
+      61,
+      121,
+      78,
       10,
       102,
       6,
-      82,
+      77,
       12,
       37,
       210
@@ -15895,7 +15795,7 @@
     "mean": 53.37,
     "median": 45.0,
     "count_below_50": 372,
-    "done_count_below_50": 339,
+    "done_count_below_50": 338,
     "ten_lowest": [
       {
         "name": "gluonRep_dim",
@@ -15950,50 +15850,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-08-06T15:12:43.108593+00:00",
-    "prev_mean": 54.79,
-    "mean_delta": -1.42,
-    "changed": 59,
-    "new_declarations": [
-      "horizontalLift_deriv_existence|PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
-      "horizontalLift_deriv_uniqueness|PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean"
-    ],
-    "removed_declarations": [
-      "bounded_spectral_theorem|PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "spectral_theorem|PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean"
-    ],
-    "top_movers": [
-      {
-        "name": "wilsonAction_continuum_limit|PhysProof/Targets/MassGapFromLattice.lean",
-        "prev": 90.0,
-        "now": 5.0,
-        "delta": -85.0
-      },
-      {
-        "name": "cpt_preserves_mass_gap|PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "prev": 0.0,
-        "now": 60.0,
-        "delta": 60.0
-      },
-      {
-        "name": "os_reconstruction_with_mass_gap_unconditional|PhysProof/Targets/MassGapFromOS.lean",
-        "prev": 100.0,
-        "now": 40.0,
-        "delta": -60.0
-      },
-      {
-        "name": "lattice_to_wightman_unconditional|PhysProof/Targets/MassGapFromLattice.lean",
-        "prev": 85.0,
-        "now": 34.0,
-        "delta": -51.0
-      },
-      {
-        "name": "CPTOperator.preserves_norm|PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "prev": 20.0,
-        "now": 65.0,
-        "delta": 45.0
-      }
-    ]
+    "prev_generated": "2026-08-17T23:18:00.993233+00:00",
+    "prev_mean": 53.37,
+    "mean_delta": 0.0,
+    "changed": 0,
+    "new_declarations": [],
+    "removed_declarations": [],
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

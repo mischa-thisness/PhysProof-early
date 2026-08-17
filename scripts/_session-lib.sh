@@ -110,6 +110,21 @@ EOF
     for d in "${tracked_dirs[@]}"; do
         [ -d "$PROJECT_DIR/$d" ] && git add "$PROJECT_DIR/$d" 2>/dev/null || true
     done
+    # 3b. Re-apply the FOREIGN-LEAN GUARD after the directory adds (s850).
+    # `git add PhysProof/` above stages EVERY dirty file under the tree —
+    # including the foreign .lean files step 1 deliberately skipped — so the
+    # guard was dead code in effect: its third live instance (s849 close-out
+    # d043652c3, run from the s850 seat) swept three of the concurrent
+    # session's in-progress .lean files with hashes that DID match the
+    # snapshot. Un-stage them again here; step 1's warning names them.
+    if [ -n "$foreign_lean" ]; then
+        while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            git restore --staged -- "$f" 2>/dev/null || git reset -q -- "$f" 2>/dev/null || true
+        done <<EOF
+$foreign_lean
+EOF
+    fi
 
     # 4. Stage named top-level files
     local top_files=(CLAUDE.md README.md Makefile lakefile.toml lean-toolchain
