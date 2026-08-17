@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T03:01:26.514942+00:00",
+  "generated": "2026-08-17T03:18:21.142758+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -112,7 +112,7 @@
     {
       "name": "transferMatrix_positive",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 352,
+      "line": 353,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: A, h_factor",
       "self_annotated": true,
@@ -217,13 +217,30 @@
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
       "self_annotated": false,
-      "counted_as_done": true
+      "counted_as_done": true,
+      "allowlist_reason": "Not conditional-form: an axiom-discharge (body = gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG) that the detector's TAUTOLOGICAL bucket also matches. The docstring discloses it in the axiom-discharge idiom ('Discharged in session 239 via gribov_no_global_gauge_axiom'), classify-proof-kind files it as axiom_discharged, and s787 repaired the axiom (opaque GribovAdmissibleTopology hypothesis + gribov_hypothesis_is_necessary). Writing 'conditional form' into that docstring would be a false disclosure."
     }
   ],
   "stats": {
-    "total_theorems": 6143,
+    "total_theorems": 6149,
     "conditional_count": 23,
-    "tautological_count": 1
+    "tautological_count": 1,
+    "done_counted": 21,
+    "done_counted_undisclosed": 0,
+    "done_counted_allowlisted": 1
   },
+  "undisclosed": [],
+  "allowlisted": [
+    {
+      "name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 758,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": true,
+      "allowlist_reason": "Not conditional-form: an axiom-discharge (body = gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG) that the detector's TAUTOLOGICAL bucket also matches. The docstring discloses it in the axiom-discharge idiom ('Discharged in session 239 via gribov_no_global_gauge_axiom'), classify-proof-kind files it as axiom_discharged, and s787 repaired the axiom (opaque GribovAdmissibleTopology hypothesis + gribov_hypothesis_is_necessary). Writing 'conditional form' into that docstring would be a false disclosure."
+    }
+  ],
   "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form"
 }

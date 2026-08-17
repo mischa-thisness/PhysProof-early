@@ -28,6 +28,7 @@ from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+from _sorry_classify import is_permanent  # noqa: E402  (s849: shared router)
 
 
 def load(p: Path):
@@ -151,8 +152,12 @@ def main() -> int:
     pri = load(Path(args.priority)) or {}
     heartbeat_dir = latest_heartbeat_directive(Path(args.nature))
 
-    total_open = sum(1 for s in db.get("sorrys", []) if s.get("status") == "open")
-    ready_count = sum(1 for s in db.get("sorrys", []) if s.get("status") == "ready")
+    # s849: permanent-by-design admissions never count as open/ready plays,
+    # regardless of what the status field says (shared classifier wins).
+    total_open = sum(1 for s in db.get("sorrys", [])
+                     if s.get("status") == "open" and not is_permanent(s))
+    ready_count = sum(1 for s in db.get("sorrys", [])
+                      if s.get("status") == "ready" and not is_permanent(s))
     # s711: count triage FATIGUED verdicts from the ranking (the authoritative
     # per-target verdict), not tag substrings — the tag scan always read 0 and
     # produced the flatly false "N open, 0 FATIGUED ... KEEP TRYING" play while

@@ -35,6 +35,12 @@ SHELL := /bin/bash
 .PHONY: phantom-params phantom-params-full phantom-params-gate phantom-params-self-test allsets-lint allsets-lint-full witness-census witness-census-full
 # Gate joined the suite 2026-07-29 after the 22-high disclosure queue cleared.
 .PHONY: construction-tautology-gate
+# conditional-form-gate (s849, Grok-review Phase 1.3): fires only on done-counted
+# conditional-form/tautological theorems that are NEITHER self-annotated in
+# source ('conditional form' / 'CONDITIONAL' — the _unconditional-companion
+# convention) NOR in .conditional-form-allowlist.json (reason-required). Green
+# at wiring: 21 done-counted = 20 self-annotated + 1 allowlisted + 0 undisclosed.
+.PHONY: conditional-form-gate
 
 help:
 	@echo "PhysProof Commands"
@@ -157,6 +163,7 @@ help:
 	@echo "  make axiom-discharge   Detect theorems whose body is one axiom invocation"
 	@echo "  make exfalso           Detect exfalso-on-false-hypothesis proofs"
 	@echo "  make conditional-form  Detect conditional-form tautology capstones"
+	@echo "  make conditional-form-gate  Gate: fail on UNDISCLOSED done-counted conditional-form (s849)"
 	@echo ""
 	@echo "  Housekeeping"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -375,7 +382,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate cooccurrence-guard
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate cooccurrence-guard conditional-form-gate
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -1053,6 +1060,7 @@ vacuous-update: ; @python3 scripts/detect-vacuous.py --update-db || true
 monitor: ; @python3 scripts/emit-sysmetrics.py --interval 5
 axiom-matrix: ; @python3 scripts/axiom-dependency-matrix.py
 conditional-form: ; @python3 scripts/detect-conditional-form.py
+conditional-form-gate: ; @python3 scripts/detect-conditional-form.py --gate --summary
 module-graph: ; @python3 scripts/export-module-import-graph.py
 module-graph-md: ; @python3 scripts/export-module-import-graph.py --markdown
 orphan-check: ; @bash scripts/check-orphans.sh   # fail if any module is unreachable from PhysProof.lean

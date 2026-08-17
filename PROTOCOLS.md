@@ -193,7 +193,7 @@ Five analysis tools exposing structural fraud the token-counter cannot see. All 
 
 | Command | What it catches |
 |---------|-----------------|
-| `make conditional-form` | Theorems taking conclusion as input (hypothesis → tuple projection). |
+| `make conditional-form` | Theorems taking conclusion as input (hypothesis → tuple projection). `make conditional-form-gate` (s849, in `INTEGRITY_CHECKS`) fails only on done-counted findings that are neither self-annotated in source nor in the reason-required `.conditional-form-allowlist.json`. |
 | `make axiom-discharge` | Theorems whose body is `some_axiom args`. |
 | `make exfalso` | Proofs discharging via `exfalso`/`absurd` from an unsatisfiable hypothesis. |
 | `make unused-hyp` | Cosmetic binders never referenced in conclusion or body. |

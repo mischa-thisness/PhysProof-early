@@ -36,6 +36,9 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _sorry_classify import is_fatigued_blocker  # noqa: E402  (s849: shared router)
+
 ROOT = Path(__file__).resolve().parent.parent
 CHARTER = ROOT / "docs" / "YANG-MILLS-CONSTRUCTION.md"
 AXIOM_STRAT = ROOT / ".axiom-stratification.json"
@@ -145,12 +148,9 @@ def fatigued_blockers(db: Optional[dict]) -> List[Dict[str, Any]]:
     """Return open sorrys tagged mathlib-blocker AND status=stuck."""
     if not db:
         return []
-    out: List[Dict[str, Any]] = []
-    for s in db.get("sorrys", []):
-        tags = s.get("tags") or []
-        if "mathlib-blocker" in tags and s.get("status") == "stuck":
-            out.append(s)
-    return out
+    # s849: the tag-to-class rule lives in _sorry_classify (PROTOCOLS.md says
+    # it is the ONE place that owns the mapping); this used to re-implement it.
+    return [s for s in db.get("sorrys", []) if is_fatigued_blocker(s)]
 
 
 # ───────────────────────────────────────────────────────────────────────────

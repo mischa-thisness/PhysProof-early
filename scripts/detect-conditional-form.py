@@ -582,6 +582,29 @@ def has_conditional_form_annotation(thm):
     return "conditional form" in full.lower() or "CONDITIONAL" in full
 
 
+ALLOWLIST_PATH = os.path.join(PROJECT_DIR, ".conditional-form-allowlist.json")
+
+
+def load_allowlist():
+    """Load `.conditional-form-allowlist.json` (s849). Every entry needs
+    `name` + `reason`; entries are reported in their own bucket, never
+    silently dropped. The allowlist covers the rare done-counted finding
+    that is honestly disclosed in words the annotation scan does not
+    recognise (today: one axiom-discharge whose docstring says
+    "Discharged … via …_axiom"). Missing file → empty allowlist."""
+    try:
+        with open(ALLOWLIST_PATH) as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out = {}
+    for e in data.get("entries", []):
+        name, reason = e.get("name"), e.get("reason")
+        if name and reason:
+            out[name] = reason
+    return out
+
+
 # ============================================================
 # Main
 # ============================================================
@@ -595,9 +618,12 @@ def main():
     parser.add_argument("--summary", action="store_true",
                         help="Summary counts only")
     parser.add_argument("--gate", action="store_true",
-                        help="Exit 1 when done-counted conditional-form "
-                             "theorems exist (CI/gate mode; fails closed "
-                             "with exit 2 when nothing was scanned)")
+                        help="Exit 1 when UNDISCLOSED done-counted "
+                             "conditional-form/tautological theorems exist — "
+                             "i.e. neither self-annotated in source ('conditional "
+                             "form' / 'CONDITIONAL') nor in "
+                             ".conditional-form-allowlist.json (CI/gate mode; "
+                             "fails closed with exit 2 when nothing was scanned)")
     parser.add_argument("--root", type=str, default=None,
                         help="Override Lean source root (skips writing the "
                              "production report file; use for adversarial "
@@ -638,6 +664,24 @@ def main():
     done_conditional = sum(
         1 for e in conditional_form + tautological if e["counted_as_done"]
     )
+    # s849 gate semantics: a done-counted finding is DISCLOSED when the source
+    # self-annotates it (the project's `_unconditional`-companion convention
+    # marks every reduction lemma "conditional form") or when a reasoned
+    # allowlist entry covers it. The gate fires only on the undisclosed rest —
+    # the same disclosed/undisclosed split `construction-tautology-gate` uses.
+    allowlist = load_allowlist() if not skip_report_write else {}
+    undisclosed = []
+    allowlisted = []
+    for e in conditional_form + tautological:
+        if not e["counted_as_done"]:
+            continue
+        if e["self_annotated"]:
+            continue
+        if e["name"] in allowlist:
+            e["allowlist_reason"] = allowlist[e["name"]]
+            allowlisted.append(e)
+        else:
+            undisclosed.append(e)
 
     report = {
         "generated": datetime.now(timezone.utc).isoformat(),
@@ -647,7 +691,12 @@ def main():
             "total_theorems": total_theorems,
             "conditional_count": len(conditional_form),
             "tautological_count": len(tautological),
+            "done_counted": done_conditional,
+            "done_counted_undisclosed": len(undisclosed),
+            "done_counted_allowlisted": len(allowlisted),
         },
+        "undisclosed": undisclosed,
+        "allowlisted": allowlisted,
         "done_count_adjustment": (
             f"{done_conditional} theorems counted as 'done' are actually "
             f"conditional-form"
@@ -666,7 +715,16 @@ def main():
             print("GATE FAIL (closed): no theorems scanned — missing or "
                   "unreadable source tree", file=sys.stderr)
             gate_exit = 2
-        elif done_conditional > 0:
+        elif undisclosed:
+            print(f"GATE FAIL: {len(undisclosed)} done-counted conditional-form/"
+                  f"tautological theorem(s) neither self-annotated nor "
+                  f"allowlisted:", file=sys.stderr)
+            for e in undisclosed:
+                print(f"  - {e['name']}  ({e['file']}:{e['line']}) — "
+                      f"{e['reason']}", file=sys.stderr)
+            print("  Fix: add an in-source 'conditional form' disclosure + an "
+                  "_unconditional companion, or a reasoned entry in "
+                  ".conditional-form-allowlist.json", file=sys.stderr)
             gate_exit = 1
 
     if args.json:
@@ -684,7 +742,11 @@ def main():
                f"/ {total_theorems} total theorems")
         if done_conditional > 0:
             eprint(f"WARNING: {done_conditional} theorems counted as 'done' "
-                   f"are conditional-form")
+                   f"are conditional-form "
+                   f"({len(undisclosed)} undisclosed, "
+                   f"{len(allowlisted)} allowlisted, "
+                   f"{done_conditional - len(undisclosed) - len(allowlisted)} "
+                   f"self-annotated)")
         if not skip_report_write:
             eprint(f"Report: {os.path.relpath(REPORT_PATH, PROJECT_DIR)}")
         return gate_exit

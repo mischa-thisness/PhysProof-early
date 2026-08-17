@@ -1,0 +1,10 @@
+{
+  "_comment": "Allowlist for scripts/detect-conditional-form.py --gate (s849). Every entry requires a reason. Entries are reported in their own bucket ('allowlisted'), never silently dropped. The gate fires only on done-counted findings that are neither self-annotated in source ('conditional form' / 'CONDITIONAL') nor listed here. Prefer the in-source disclosure; use this file only when the honest disclosure is already present in words the annotation scan does not recognise.",
+  "entries": [
+    {
+      "name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "reason": "Not conditional-form: an axiom-discharge (body = gribov_no_global_gauge_axiom τ hτ hG) that the detector's TAUTOLOGICAL bucket also matches. The docstring discloses it in the axiom-discharge idiom ('Discharged in session 239 via gribov_no_global_gauge_axiom'), classify-proof-kind files it as axiom_discharged, and s787 repaired the axiom (opaque GribovAdmissibleTopology hypothesis + gribov_hypothesis_is_necessary). Writing 'conditional form' into that docstring would be a false disclosure."
+    }
+  ]
+}

@@ -35,6 +35,7 @@ import time
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import _persistence_score as _ps  # canonical never-give-up base score (audit 2026-06-18)
+from _sorry_classify import is_permanent  # s849: shared permanent-admission router (was status-only here)
 
 DIFFICULTY_SCORES = _ps.DIFFICULTY_SCORES
 
@@ -281,6 +282,11 @@ def main():
         if status == 'done':
             continue
         if status not in valid_statuses:
+            continue
+        # s849: route through the shared classifier, not the status field alone —
+        # a permanent-by-design admission whose status drifted back to open/ready
+        # must never enter the target queue (PROTOCOLS.md § Target classes).
+        if is_permanent(s):
             continue
         if not check_unblocked(s, all_sorrys, node_status):
             continue
