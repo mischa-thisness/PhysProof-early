@@ -1080,6 +1080,21 @@ def mathlibDebtItems : List String :=
       -- Foundations/Metatheory/Lean4LeanAdapter.lean. Rides with the
       -- Lean4Lean port that also retires the five IsDefEq axioms
       -- (Carneiro arXiv:2403.14064). ~2 k LOC for the whole adapter.
+    "minlos_extension_axiom",
+      -- Analysis/Measure/Cylindrical.lean (s850, prop-2026-08-17-001).
+      -- Minlos's theorem: on a separable countably-Hilbert nuclear space a
+      -- cylindrical measure with continuous characteristic functional is
+      -- the cylindrical trace of a probability measure on the weak dual.
+      -- Charter (in-house) retirement plan, charter Layer 3:
+      --   * PhysProof/Analysis/Measure/Kolmogorov.lean (NEW, ~0.6 k LOC):
+      --     general projective-limit theorem over Mathlib's
+      --     projectiveFamilyContent (the kolmogorov_extension4 residual).
+      --   * PhysProof/Analysis/Measure/Minlos.lean (NEW, ~8 k LOC): finite-
+      --     dimensional Bochner + nuclear concentration, ported from the
+      --     Douglas-Hoback `bochner` Lean 4 proof (0 sorry / 0 axiom,
+      --     Mathlib v4.33.0-rc1) — statement kept verbatim-compatible so
+      --     the discharge is a type bridge (ofMeasure marginals + finite-
+      --     dimensional charFun uniqueness).
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
