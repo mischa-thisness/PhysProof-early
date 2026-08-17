@@ -101,6 +101,7 @@ PAPER: [Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](http
 -/
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+import PhysProof.Physics.QFT.TwoDimensional.YangMills2D
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
@@ -1125,6 +1126,18 @@ theorem latticeMassGap_transferEv_eq (g : ℝ) (N : ℕ) (a : ℝ) (ha : 0 < a) 
   rw [div_eq_iff ha']
   ring
 
+/-- **The import edge the docstring above promised (s849).** The exported
+2-D lattice gap IS the closed-form `massGap_2D_SUN` of `YangMills2D.lean`
+— stated as a theorem across the actual import rather than as prose, so
+`ConstructiveQFTTest.lean`'s kernel lock on Δ = g²N/2 and this
+transfer-matrix export are now the same number by `rfl` + one rewrite,
+not by two independent re-derivations that happen to agree. -/
+theorem latticeMassGap_transferEv_eq_massGap_2D_SUN (g : ℝ) (N : ℕ) (a : ℝ) (ha : 0 < a) :
+    LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a
+      = PhysProof.TwoDimensional.massGap_2D_SUN g N := by
+  rw [latticeMassGap_transferEv_eq g N a ha]
+  rfl
+
 /-- s573-approved NON-VACUOUS export: the 2-D SU(N) lattice mass gap admits a uniform positive lower bound across ALL lattice spacings, stated over the DEFINED eigenvalue functions transferEv0/transferEv1 (not existential witnesses -> s573 gaming unavailable). gapBound = g^2*N/2 > 0 is achieved with equality at every a>0. INTENDED GENERAL RESTATEMENT (documented, NOT proved -- 4-D open): the LatticeLimit.lean target has identical shape (exists gapBound>0, forall a>0, gapBound <= LatticeMassGap (evDef0 a)(evDef1 a) a) with evDef0/evDef1 the two largest eigenvalues of the 4-D Wilson transfer matrix (needs spectral theorem/Mercer axiom + Balaban RG + cluster expansion, ~1500pp). This brick does NOT touch the LatticeLimit.lean sorry. -/
 theorem latticeGapSurvives_2D_SUN_export (g : ℝ) (N : ℕ) (hg : 0 < g) (hN : 0 < N) :
     ∃ (gapBound : ℝ), 0 < gapBound ∧
@@ -1186,6 +1199,7 @@ assert_no_sorry transferEv0_pos
 assert_no_sorry transferEv1_pos
 assert_no_sorry transferEv_ordered
 assert_no_sorry latticeMassGap_transferEv_eq
+assert_no_sorry latticeMassGap_transferEv_eq_massGap_2D_SUN
 assert_no_sorry latticeGapSurvives_2D_SUN_export
 end PhysProof.Constructive
 -- ============================================================
