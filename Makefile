@@ -32,7 +32,7 @@ SHELL := /bin/bash
 # recipe-only target must join a .PHONY line.
 .PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth degenerate-witness degenerate-witness-gate name-claim-lint trust-factor
 # Wired 2026-07-29 resolving prop-2026-07-24-001 / prop-2026-07-29-003.
-.PHONY: phantom-params phantom-params-full phantom-params-gate phantom-params-self-test allsets-lint allsets-lint-full witness-census witness-census-full
+.PHONY: phantom-params phantom-params-full phantom-params-gate phantom-params-self-test allsets-lint allsets-lint-full witness-census witness-census-full axiom-carriers axiom-carriers-force axiom-census-selftest genuine-closure-check genuine-closure-summary
 # Gate joined the suite 2026-07-29 after the 22-high disclosure queue cleared.
 .PHONY: construction-tautology-gate
 # conditional-form-gate (s849, Grok-review Phase 1.3): fires only on done-counted
@@ -164,6 +164,8 @@ help:
 	@echo "  make exfalso           Detect exfalso-on-false-hypothesis proofs"
 	@echo "  make conditional-form  Detect conditional-form tautology capstones"
 	@echo "  make conditional-form-gate  Gate: fail on UNDISCLOSED done-counted conditional-form (s849)"
+	@echo "  make axiom-carriers    axiom → carrier census (collectAxioms sweep, .axiom-closure-census.json)"
+	@echo "  make genuine-closure-check  genuine-classified decls whose kernel closure has a non-kernel axiom (report)"
 	@echo ""
 	@echo "  Housekeeping"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -1260,6 +1262,18 @@ allsets-lint-full:         ; @python3 scripts/detect-allsets-quantification.py
 # never a gate.
 witness-census:            ; @python3 scripts/detect-unwitnessed-structure.py --summary
 witness-census-full:       ; @python3 scripts/detect-unwitnessed-structure.py
+
+# axiom-closure census (s849, Grok-review Phase 1.1/1.2). ONE collectAxioms
+# sweep, cached on Lean mtime, feeding two questions: axiom → carriers (the
+# batch/JSON form of #axiom_carriers, shipped to /axiom-simulator by
+# push-dashboard.sh) and genuine-classified decls with a NON-kernel closure
+# (the kernel-truth side of the proof-kind join; report-form only per the
+# never-gate-on-a-first-run rule).
+axiom-carriers:            ; @python3 scripts/axiom-closure-census.py --summary
+axiom-carriers-force:      ; @python3 scripts/axiom-closure-census.py --force --summary
+axiom-census-selftest:     ; @python3 scripts/axiom-closure-census.py --self-test
+genuine-closure-check:     ; @python3 scripts/axiom-closure-census.py --summary >/dev/null && python3 scripts/genuine-closure-check.py
+genuine-closure-summary:   ; @python3 scripts/axiom-closure-census.py --summary >/dev/null && python3 scripts/genuine-closure-check.py --summary
 
 rigor:
 	@echo "── Physics rigor ──────────────────────────────────────────"

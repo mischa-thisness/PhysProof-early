@@ -350,3 +350,52 @@ anonymous constructors `⟨…⟩` inside proofs, `S.mk` applications, or
 under lambdas are not seen; a "finding" therefore means *no named
 producer*, not proved uninhabitedness. **Report-form only — never a
 gate**, per the standing never-gate-on-a-first-run rule.
+
+---
+
+## Session 849 addition — the axiom-closure census + the genuine-closure check
+
+`make axiom-carriers` · `make genuine-closure-check` ·
+`scripts/axiom-closure-census.py` (+ `--self-test`, `make axiom-census-selftest`) ·
+`scripts/genuine-closure-check.py` · reports: `.axiom-closure-census.json`
+(tracked, ~250 KB) + `.axiom-closure-pure.json` (gitignored, the ~15k
+pure-kernel names) + `.genuine-closure-report.json`.
+
+**One primitive, two questions.** A single `Lean.collectAxioms` sweep over every
+project constant (public and private — `privateToUserName?`, not `getRoot`;
+the first run's `getRoot` filter silently dropped every private declaration
+and showed up as 64 unresolved names), cached on Lean mtime, ~3 s. From it:
+
+1. **axiom → carriers.** The batch/JSON form of `#axiom_carriers` /
+   `#axiom_carrier_census` (`PhysProof/Util/AxiomCarriers.lean`), which until
+   s849 existed only one axiom at a time inside a Lean file. `push-dashboard.sh`
+   now attaches it as `intelligence.axioms[].dependents` (157/157 axioms
+   matched by full-name suffix, compiler auxiliaries such as `.eq_1` /
+   `.casesOn` filtered) and ships `.axiom-dependency-matrix.json` as
+   `intelligence.axiom_matrix` — the `/axiom-simulator` dependents panel had
+   rendered "No tracked dependents" for every axiom since it shipped, because
+   it read a key nothing sent. Grok's "axiom impact report" was two-thirds
+   built and one dead wire.
+2. **genuine-classified declarations with a non-kernel closure.**
+   `classify-proof-kind.py` never calls Lean; `genuine` is the residual of
+   four proof-FORM detectors. First run (s849): of **577** genuine-classified
+   done declarations, **458 pure-kernel · 114 impure · 5 unresolved**
+   (the sorry-scanner's synthetic `inst_X_L216` names for anonymous instances).
+   Impure by bucket: project-axiom 98 · `native_decide` 9 · **`sorryAx` 7** —
+   five `Connection.lean` defs (`holonomy`, `holonomyGroup`,
+   `parallelTransport`, …) inheriting from the s840 honest-open
+   `horizontalLift_exists`, and two `WickRotation.lean` theorems inheriting
+   from `Wightman_massGap_implies_OS_massGap`. Those seven are `done` +
+   `genuine` in `.sorry-db` and sorry-poisoned in the kernel; the headline
+   `genuine` count includes them. That is a proof-FORM verdict being read as an
+   axiom-FREE one, which is the gap this report exists to size — whether the
+   taxonomy should grow a bucket for it is `prop-2026-08-05-002`'s question,
+   not this detector's.
+
+**Calibration.** `--self-test` is two-sided against the live tree: every name in
+`.kernel-sorry-db` `poisoned_full` must be a `sorryAx` carrier here (43 = 43),
+the `assert_pure_kernel`-guarded `it_from_bit` must be pure, and
+`yang_mills_existence_and_mass_gap` must carry `compact_simple_classification`
+(docs/AXIOM-LEDGER.md §1). **Report-form only — no gate**, per the
+never-gate-on-a-first-run rule; the hits above were read against source before
+this section was written.

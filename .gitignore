@@ -85,6 +85,9 @@ tests/node_modules/
 # no-op that only made `git status` misreport them; the rest are now
 # tracked too so fresh clones carry dashboard data. Accept the churn.
 
+# axiom-closure census sibling: ~700 KB pure-kernel name list, regenerable (s849)
+.axiom-closure-pure.json
+
 # Session state (transient, per-session)
 .session-loop-state.json
 .session-loop-protocol.md

@@ -69,7 +69,7 @@ fi
 
 export PAYLOAD_FILE BUILD_STATUS GIT_HASH
 python3 <<'PYSCRIPT'
-import json, sys, os, subprocess
+import json, sys, os, subprocess, re
 from datetime import datetime
 
 sorry_db = {'stats': {}, 'sorrys': []}
@@ -493,6 +493,80 @@ if os.path.isfile('.axiom-stratification.json'):
     # powers the modal's blast-radius panel. ~120 B.
     intelligence['axiom_stats'] = ax.get('stats', {})
     intelligence['trust_stats'] = ax.get('stats', {})
+    # s849: attach real kernel-closure carriers as `dependents` so the
+    # /axiom-simulator dependents panel renders. It reads a.dependents ||
+    # a.unblocks || a.affects, and .axiom-stratification.json entries carry
+    # none of those keys — the panel had shown "No tracked dependents" for
+    # every axiom in production since it shipped. Source:
+    # .axiom-closure-census.json (scripts/axiom-closure-census.py, a
+    # Lean.collectAxioms sweep). Match a stratification axiom (short name,
+    # possibly private) to census keys (fully-qualified, possibly mangled
+    # `_private.<Module>.0.PhysProof.<name>`) by exact suffix; ambiguity → the
+    # candidate whose mangled module matches the axiom's file, else the
+    # union is NOT taken — we ship nothing rather than a wrong list.
+    if os.path.isfile('.axiom-closure-census.json'):
+        try:
+            with open('.axiom-closure-census.json') as f:
+                census = json.load(f)
+            carriers = census.get('carriers', {})
+            attached = 0
+            for a in intelligence['axioms']:
+                nm = a.get('name', '')
+                # full stratification name as a dot-bounded suffix of the
+                # census key (names like `Foo.placeholder` need both parts)
+                cands = [c for c in carriers if c == nm or c.endswith('.' + nm)]
+                if len(cands) > 1:
+                    mod = (a.get('file') or '').replace('/', '.').replace('.lean', '')
+                    cands = [c for c in cands if mod and mod in c] or cands
+                if len(cands) == 1:
+                    deps = carriers.get(cands[0], [])
+                    # user-facing names, deduped, capped for payload size
+                    seen, out = set(), []
+                    _aux = re.compile(r'\.(eq_\d+|match_\d+|proof_\d+|eq_def|'
+                                      r'noConfusion|noConfusionType|rec|recOn|'
+                                      r'casesOn|below|brecOn|binductionOn|inj|'
+                                      r'injEq|sizeOf_spec|ctorIdx|toCtorIdx)$')
+                    for d in deps:
+                        u = d
+                        if u.startswith('_private.'):
+                            # _private.<Module>.0.PhysProof.foo → PhysProof.foo
+                            parts = u.split('.0.', 1)
+                            u = parts[1] if len(parts) == 2 else u
+                        # drop compiler-generated auxiliaries (eq_n, casesOn,
+                        # …) — the panel is a triage list of theorems/defs,
+                        # the raw census keeps every carrier
+                        if _aux.search(u):
+                            continue
+                        if u not in seen:
+                            seen.add(u); out.append(u)
+                    a['dependents'] = out[:400]
+                    a['dependents_total'] = len(out)
+                    a['dependents_source'] = 'collectAxioms'
+                    attached += 1
+            # s849: also ship the axiom → experiments matrix (~70 KB) that
+            # axiom-dependency-matrix.py has produced since s213 but nothing
+            # ever pushed. The simulator can then show, per axiom, both the
+            # theorems above it (collectAxioms) and the experiments that would
+            # break if it were wrong (make axiom-matrix).
+            if os.path.isfile('.axiom-dependency-matrix.json'):
+                try:
+                    with open('.axiom-dependency-matrix.json') as f2:
+                        adm = json.load(f2)
+                    intelligence['axiom_matrix'] = {
+                        'generated': adm.get('generated'),
+                        'stats': adm.get('stats', {}),
+                        'axioms': adm.get('axioms', []),
+                    }
+                except (OSError, json.JSONDecodeError):
+                    pass
+            intelligence['axiom_carriers_meta'] = {
+                'generated': census.get('generated'),
+                'scanned': census.get('scanned'),
+                'impure_count': census.get('impure_count'),
+                'attached': attached,
+            }
+        except (OSError, json.JSONDecodeError, KeyError):
+            pass
 
 # Conditional form report — tautological/conditional theorems
 if os.path.isfile('.conditional-form-report.json'):
