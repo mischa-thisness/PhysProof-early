@@ -1,39 +1,43 @@
 {
-  "generated": "2026-07-30T09:08:08",
-  "node_count": 362,
+  "generated": "2026-08-16T19:56:42",
+  "node_count": 386,
   "stats": {
     "surface1": {
-      "with_paper_link": 305,
-      "with_textbook_link": 47,
-      "with_arxiv_link": 176,
-      "with_ref_string": 356,
-      "with_references_db": 260,
-      "with_any_literature": 362,
-      "missing_paper_link_only": 57,
+      "with_paper_link": 319,
+      "with_textbook_link": 55,
+      "with_arxiv_link": 178,
+      "with_ref_string": 386,
+      "with_references_db": 266,
+      "with_any_literature": 386,
+      "missing_paper_link_only": 67,
       "missing_all_literature": 0
     },
     "surface2": {
       "with_papers_db_entry": 245,
       "with_static_html": 245,
-      "covered_by_bespoke_pillar": 109,
-      "modal_loadable": 268,
-      "not_loadable": 94
+      "covered_by_bespoke_pillar": 112,
+      "modal_loadable": 271,
+      "not_loadable": 115
     },
     "surface3": {
       "static_wellformed_pass": 244,
       "static_wellformed_fail": 1,
-      "static_not_applicable": 117,
+      "static_not_applicable": 141,
       "render_pass": 227,
       "render_fail": 1,
-      "render_unknown": 134
+      "render_unknown": 158
     }
   },
   "missing": {
     "no_paper_link": [
       "courant_fischer_min_max",
       "kronecker_mulvec",
+      "borel_spectral_measure",
+      "bounded_borel_integration",
       "bounded_transform_lift",
       "rmk_spectral_construction",
+      "spectral_measure_uniqueness",
+      "antiunitary_borel_conjugation",
       "antiunitary_conjugation",
       "antiunitary_functional_calculus",
       "borel_pvm",
@@ -69,14 +73,20 @@
       "gap_corr_structure_native",
       "gap_corr_structure_scan_checks",
       "hardware_in_the_loop",
+      "bundle_horizontal_lift",
       "connection_kernel_audit",
+      "cross_chart_lift",
       "exterior_derivative",
       "horizontal_lift_picard",
+      "horizontal_velocity",
       "killing_form",
+      "local_triviality",
+      "parallel_transport_along",
       "interactive_explore",
       "ulift_inner_product",
       "bcs_gap_ratio",
       "josephson_relation",
+      "minkowski_causal",
       "short_distance",
       "local_op_assign",
       "stress_tensor",
@@ -92,8 +102,12 @@
     "no_modal_paper": [
       "kronecker_mulvec",
       "signed_riesz",
+      "borel_spectral_measure",
+      "bounded_borel_integration",
       "bounded_transform_lift",
       "rmk_spectral_construction",
+      "spectral_measure_uniqueness",
+      "antiunitary_borel_conjugation",
       "antiunitary_conjugation",
       "antiunitary_functional_calculus",
       "borel_pvm",
@@ -126,7 +140,10 @@
       "unitary_conjugation",
       "cech_set_cohomology",
       "moser_spindle",
+      "a2_constraint_adl",
+      "sigma_appraisal_surprisal",
       "cmc_awareness_bridge",
+      "cogarch_bisim_undecidable",
       "cmc_cognitive_cycle",
       "common_model_graph",
       "holographic_memory",
@@ -147,9 +164,19 @@
       "exposition_channel",
       "goodhart_divergence",
       "proof_pipeline",
+      "qd_causal_records",
+      "qd_emergence_chain",
+      "qd_objectivity_bound",
+      "qd_objectivity_sharpness",
+      "bundle_horizontal_lift",
       "connection_kernel_audit",
+      "cross_chart_lift",
       "horizontal_lift_picard",
+      "horizontal_velocity",
       "killing_form",
+      "local_triviality",
+      "matrix_horizontal_lift",
+      "parallel_transport_along",
       "bcs_gap_ratio",
       "josephson_relation",
       "buzek_hillery_cloner",
@@ -164,9 +191,12 @@
       "assert_not_axiom",
       "assert_not_vacuous",
       "assert_pure_kernel",
+      "axiom_carriers",
+      "axiom_cooccurrence",
       "cognitive_architecture_test",
       "bbn_deuterium_test",
       "neutron_interferometry_test",
+      "empirical_discharge",
       "exposition_channel_test",
       "language_of_thought_test",
       "proof_economy_test",
@@ -175,6 +205,7 @@
       "lorentz_violation_grb_test",
       "aharonov_bohm_test",
       "mermin_ghz_test",
+      "qd_darwinism_test",
       "solar_compute_test",
       "wheeler_architecture",
       "wheeler_basic",
@@ -656,6 +687,60 @@
       }
     },
     {
+      "id": "borel_spectral_measure",
+      "file": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+      "label": "Borel-grade SpectralMeasureB / HasMassGapB",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "bounded_borel_integration",
+      "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+      "label": "Bounded-Borel Integration (BorelPVM)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "bounded_transform_lift",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "label": "The bounded-transform lift (Stage 2)",
@@ -737,6 +822,33 @@
       }
     },
     {
+      "id": "spectral_measure_uniqueness",
+      "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+      "label": "Spectral Measure Uniqueness",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "adjoint",
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
       "label": "Adjoint & Self-Adjoint",
@@ -787,6 +899,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 257,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "antiunitary_borel_conjugation",
+      "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+      "label": "Antiunitary conjugation at Borel grade (the Stone bridge)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -2465,6 +2604,60 @@
       }
     },
     {
+      "id": "a2_constraint_adl",
+      "file": "PhysProof/Foundations/Cognition/A2Constraint.lean",
+      "label": "The A2 constraint, in CogArch-ADL's own syntax",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "sigma_appraisal_surprisal",
+      "file": "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+      "label": "Appraisal as unexpectedness: the Shannon clause and Sigma's own measure",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "cmc_awareness_bridge",
       "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
       "label": "CMC \u2194 AWARENESS bridge (A2 is the novel condition)",
@@ -2475,6 +2668,33 @@
         "has_arxiv_link": false,
         "has_ref_string": true,
         "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cogarch_bisim_undecidable",
+      "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+      "label": "Architectural bisimilarity is undecidable (no general convergence test)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
         "any_literature": true
       },
       "surface2": {
@@ -3553,7 +3773,7 @@
         "has_paper_link": false,
         "has_textbook_link": false,
         "has_arxiv_link": false,
-        "has_ref_string": false,
+        "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
@@ -4517,6 +4737,33 @@
       }
     },
     {
+      "id": "qd_causal_records",
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "label": "QD Causal Records",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "qd_density_operator",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "label": "Density Operators",
@@ -4571,6 +4818,33 @@
       }
     },
     {
+      "id": "qd_emergence_chain",
+      "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+      "label": "Classicality-to-Gravity Chain",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "qd_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "label": "Envariance",
@@ -4621,6 +4895,60 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 42,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "qd_objectivity_bound",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "label": "QD Objectivity Bound",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "qd_objectivity_sharpness",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+      "label": "QD Sharp Constant",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -4814,6 +5142,33 @@
       }
     },
     {
+      "id": "bundle_horizontal_lift",
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "label": "Bundle-Level Horizontal Lift",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "connection",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "label": "Connections",
@@ -4848,6 +5203,33 @@
       "surface1": {
         "has_paper_link": false,
         "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cross_chart_lift",
+      "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+      "label": "Cross-Chart Equivariant Patching",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
         "has_references_db": false,
@@ -4930,7 +5312,7 @@
         "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": true,
-        "has_ref_string": false,
+        "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
@@ -5003,9 +5385,117 @@
       }
     },
     {
+      "id": "horizontal_velocity",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+      "label": "Horizontal velocity (derivative interface)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "killing_form",
       "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
       "label": "su(3) Killing form (KillingForm)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "local_triviality",
+      "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+      "label": "Local Triviality (principal bundle charts)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "matrix_horizontal_lift",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "label": "Matrix Horizontal Lift",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "parallel_transport_along",
+      "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+      "label": "Parallel transport along a subdivision",
       "pillar": null,
       "surface1": {
         "has_paper_link": false,
@@ -6056,6 +6546,60 @@
       }
     },
     {
+      "id": "causal_mixin",
+      "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "label": "Causal order attached \u2014 the optional mixin",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "causal_structure",
+      "file": "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
+      "label": "Causal structure \u2014 the missing bracket",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "haag_kastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "label": "Haag-Kastler AQFT",
@@ -6106,6 +6650,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 154,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "minkowski_causal",
+      "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+      "label": "Minkowski is a causal order",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -6523,7 +7094,7 @@
         "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": true,
-        "has_ref_string": false,
+        "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
@@ -7757,6 +8328,60 @@
       }
     },
     {
+      "id": "axiom_carriers",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "label": "axiom carrier sweep",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "axiom_cooccurrence",
+      "file": "PhysProof/Util/AxiomCooccurrence.lean",
+      "label": "axiom co-occurrence guard",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "awareness_test",
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "label": "AWARENESS Witness \u2014 Self-Measurements",
@@ -8308,7 +8933,7 @@
         "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": true,
-        "has_ref_string": false,
+        "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
@@ -8323,6 +8948,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 57,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "empirical_discharge",
+      "file": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "label": "Empirical Discharge -- the positive direction, honestly",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -8794,7 +9446,7 @@
         "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": true,
-        "has_ref_string": false,
+        "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
@@ -8956,7 +9608,7 @@
         "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": true,
-        "has_ref_string": false,
+        "has_ref_string": true,
         "has_references_db": true,
         "any_literature": true
       },
@@ -9592,6 +10244,33 @@
         "static_issues": [],
         "render_status": "pass",
         "render_katex_count": 94,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "qd_darwinism_test",
+      "file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "label": "Quantum Darwinism Photonic Test",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },

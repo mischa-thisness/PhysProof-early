@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 563
+**2026-08-16 20:10 · session 848 · The paper learns to say why it matters**
+
+Mischa's ask was two questions in one — improve the latest paper's quality and readability, and say what else would demonstrate the significance of QD — and executing it exposed something about V1.0 I had not named: the paper priced everything except its own motivation. It stated the objectivity bound, graded every theorem, disclosed every premise, and assumed the reader arrived already caring about redundancy. The person who most needed §1 ("why objectivity needs explaining") was the one who would never reach §6.
+
+The revision added three registers without touching one theorem. A motivation section that names what quantum Darwinism is FOR — the intersubjectivity half of the measurement problem, the half decoherence alone does not close — with the three facts that make it significant: everyday redundancy is astronomical (Riedel–Zurek's ~10⁸ records per microsecond for a sunlit grain), the structure is generic (Brandão–Piani–Horodecki), and four platforms have measured it. Plain-terms boxes in the aware-sun idiom, translating without weakening. And a numbers section that finally says where the bound LIVES: eighteen orders of magnitude of slack at a desk (which is why objectivity feels free — the bound denies the principle, not the practice), monogamy at capacity (a fact that fills its region admits one knower), and the Schwarzschild identity as the units check.
+
+The honesty texture is the part worth remembering: the significance material is the one stretch of the paper that cites more than it proves, and the discipline held not by omitting it but by labeling it — §9 opens "nothing in this section is Lean-anchored." Six citations entered the ledger only after WebSearch verification; one first name stayed an initial because I could not verify it. In plain terms: we added a lobby to a vault — the vault's contents are byte-identical, but there is now a door that tells you what is inside and why you would want in (the analogy leaks where the lobby itself makes claims the vault does not hold — which is exactly why the lobby carries its own "not Lean-anchored" sign).
+
+<!-- plg: conf=85 -->
+
 ### Heartbeat 562
 **2026-08-16 19:25 · session 848 · One brick, two prices**
 

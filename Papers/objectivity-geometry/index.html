@@ -30,6 +30,13 @@
   figcaption{font-size:14px;color:var(--ink-dim);margin-top:8px;line-height:1.4}
   ul,ol{padding-left:24px}
   li{margin:7px 0}
+  .intuition{margin:14px 0 20px;padding:12px 18px;border-left:3px solid var(--blue);
+    background:#EDF1F7;font-size:15.5px;line-height:1.5;color:var(--ink-soft);
+    border-radius:0 4px 4px 0}
+  .intuition .hdr{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--blue);display:block;margin-bottom:5px;font-weight:600}
+  @media print{.intuition{background:#EDF1F7 !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -38,8 +45,8 @@
 <h1>Objectivity Costs Geometry</h1>
 <p class="subtitle">The Bekenstein bound caps quantum-Darwinist redundancy:
 a kernel-checked composition</p>
-<p class="byline">PhysProof (Mischa &amp; Claude) · V1.0 · sessions
-841–845, August 2026 · Lean anchors:
+<p class="byline">PhysProof (Mischa &amp; Claude) · V1.1 · sessions
+841–845, August 2026 (V1.1 readability revision 2026-08-16) · Lean anchors:
 <code>PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound, ObjectivitySharpness,
 CausalRecords, EmergenceChain}.lean</code>,
 <code>PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean</code></p>
@@ -58,7 +65,7 @@ Lean 4, kernel-checked, with zero new axioms — into the
 R<sub>δ</sub> · (1−δ) · S(ρ<sub>S</sub>) ≤ 2 · (2πRE),
 &nbsp;&nbsp;equivalently&nbsp;&nbsp;
 R<sub>δ</sub> ≤ 4πRE / ((1−δ) · S(ρ<sub>S</sub>));<br>
-in the objectivity regime (Holevo premise, §2b):&nbsp;&nbsp;
+in the objectivity regime (Holevo premise, §4):&nbsp;&nbsp;
 R<sub>δ</sub> ≤ 2πRE / ((1−δ) · S(ρ<sub>S</sub>)).
 </p>
 <p>
@@ -76,10 +83,88 @@ smuggled. V1.0 settles the constant (session 845): the factor 2 is
 below 2 is provable over the bound's hypotheses — and under the Holevo
 classicality premise, which the spectrum-broadcast (objectivity) regime
 satisfies, the bound provably halves. The factor 2 is exactly the
-quantum/classical divide, machine-checked from both sides (§2b).
+quantum/classical divide, machine-checked from both sides (§4).
 </p>
+<div class="intuition"><span class="hdr">In plain terms</span>A fact is
+objective when many people can each learn it from their own separate
+piece of the world — different photons, same Moon. We prove, with every
+step machine-checked: inside any region of radius R and energy E, the
+number of observers who can independently learn a fact of entropy S is
+at most 4πRE/((1−δ)·S), and at most half that when the records are
+classical — the only kind that actually makes facts public. Bigger
+facts admit fewer knowers, and the ceiling is set by geometry.</div>
 
-<h2>1. What is proved (and at what grade)</h2>
+<h2>1. Why objectivity needs explaining</h2>
+<p>
+Textbook quantum mechanics hands its probabilities to a single measuring
+observer. It does not, by itself, say why there is a world of
+<em>shared</em> facts — why billions of observers, none of whom touch a
+system, find the same answer when they look, and can keep looking
+without using the fact up. That publicness is the half of the
+measurement problem that decoherence alone does not close: einselection
+explains why interference dies and which pointer states survive, but not
+why the survivors become <em>common knowledge</em>. Generic quantum
+states cannot even be copied (no-cloning), and measuring them disturbs
+them; whatever objectivity is, an unknown quantum state does not have it.
+</p>
+<p>
+Quantum Darwinism (Ollivier–Poulin–Zurek, PRL 93, 220401 (2004); Zurek
+2009) locates the answer in how observation actually works: nobody
+measures a system directly. We intercept fragments of its environment —
+overwhelmingly, scattered photons. A pointer state becomes objective
+when the environment holds many <em>redundant</em> records of it, so
+that many observers, each consuming a disjoint fragment, independently
+learn the same state and leave the system untouched. The redundancy
+R<sub>δ</sub> is the headcount of that publicness, and it is the
+framework's central quantity. Three facts make it significant. It is
+<em>enormous in everyday conditions</em>: a 1 μm dust grain superposed
+over ~1 μm, illuminated by sunlight, deposits ~10⁸ independent records
+of its position per microsecond (Riedel–Zurek, PRL 105, 020404 (2010))
+— classicality is not marginal but overdetermined. It is <em>generic in
+structure</em>: for arbitrary system–environment dynamics, most
+environment fragments can carry at most classical information, and
+about one and the same observable of the system — the <em>form</em> of
+objectivity is unavoidable, only its quantity is model-dependent
+(Brandão–Piani–Horodecki, Nature Communications 6, 7908 (2015); survey
+in Korbicz, Quantum 5, 571 (2021)). And it is <em>measured</em>, on
+four experimental platforms (§8).
+</p>
+<p>
+What the program lacked was an <em>external</em> ceiling. Quantum
+Darwinism computes redundancy from models of system and environment;
+nothing in it says how much objectivity a region of spacetime can
+support. But records are physical, and bounded regions hold bounded
+entropy (Bekenstein). Objectivity should therefore carry a geometric
+price. This paper proves that composition, machine-checked: the first
+external bound on R<sub>δ</sub>, whose constant turns out to be exactly
+the quantum/classical divide (§4), and whose arithmetic ends in a
+monogamy statement — a fact that fills its region's entire capacity
+admits at most one knower (§9). It is also, as far as two targeted
+sweeps found (§6, item 5), the first formalization of quantum Darwinism
+in any proof assistant.
+</p>
+<div class="intuition"><span class="hdr">In plain terms</span>You have
+never touched the Moon, yet you know where it is — sunlight bounced off
+it, and your eyes caught a few of the photons. Billions of others can
+do the same with <em>different</em> photons, which is why the Moon's
+position is nobody's private opinion. Quantum Darwinism is the physics
+of that copy machine. This paper proves the copy machine has a budget
+set by geometry: a region of spacetime can underwrite only finitely
+many independent copies of any fact, and the bigger the fact, the
+fewer the copies.</div>
+
+<h2>2. What is proved (and at what grade)</h2>
+<p>
+Each row names a Lean declaration in the anchor modules above.
+"Genuine" is the project's honest-count grade: the statement is proved
+as written, with no weakened conclusion. "Kernel-pure" adds the
+<code>assert_pure_kernel</code> certificate — the declaration's
+transitive axiom set contains nothing beyond Lean's three standard
+axioms (<code>propext</code>, <code>Classical.choice</code>,
+<code>Quot.sound</code>): no project axiom and no <code>sorry</code>
+anywhere beneath it. Skim the table on a first read; §§3–5 walk
+through the content.
+</p>
 <table>
 <tr><th>Lean declaration</th><th>Statement</th><th>Grade</th></tr>
 <tr><td><code>redundancy_le_of_capacity</code></td>
@@ -104,7 +189,7 @@ I(S:univ) = 2S in the GHZ model</td>
 <td>genuine</td></tr>
 <tr><td><code>redundancy_le_of_capacity_classical</code></td>
 <td>the classical regime pays capacity factor 1: R<sub>δ</sub>·(1−δ)·S ≤ NL
-under the Holevo premise on proper fragments (V1.0, §2b)</td>
+under the Holevo premise on proper fragments (V1.0; §4)</td>
 <td>genuine · kernel-pure</td></tr>
 <tr><td><code>objectivity_finite_in_bounded_region_classical</code></td>
 <td>closed classical form R<sub>δ</sub> ≤ 2πRE/((1−δ)·S) — half the quantum
@@ -136,15 +221,15 @@ equality on proper fragments); the saturating witness violates it at {0}</td>
 <td>genuine · <em>composition, not derivation</em> (§4)</td></tr>
 </table>
 
-<h2>2. The inequality chain</h2>
+<h2>3. The inequality chain</h2>
 <p>
 Fix a system S with entropy S(ρ<sub>S</sub>) monitored by N environment
 subsystems. An observer "knows" the pointer state at retention 1−δ when
 their fragment F satisfies I(S:F) ≥ (1−δ)·S(ρ<sub>S</sub>); the redundancy
 R<sub>δ</sub> = 1/f<sub>δ</sub> counts how many disjoint sufficient
-fragments fit (Zurek 2009). Two named physical premises, in the explicit-
-hypothesis convention the host module already uses for deferred
-infrastructure:
+fragments fit (Zurek 2009). Two named physical premises enter, in the
+explicit-hypothesis convention the host module already uses for
+deferred infrastructure:
 </p>
 <ul>
 <li><strong>hAL</strong> (Araki–Lieb direction, 1970):
@@ -167,10 +252,17 @@ ln 2 appears anywhere), the geometric form follows. A non-vacuity premise
 1/inf-of-empty-set degeneracy explicitly; the factor 2 is the quantum
 total-correlation ceiling, exactly saturated at full environment for pure
 global states and approached at ≈1.83·S in the 2025 superconducting-circuit
-experiment (§5).
+experiment (§8).
 </p>
+<div class="intuition"><span class="hdr">In plain terms</span>The proof
+is three inequalities chained. To count as knowing the fact, an
+observer's fragment must hold nearly the fact's full information; a
+fragment can hold at most twice its own entropy's worth of correlation
+(the quantum "2"); and a fragment's entropy is capped by its share of
+the region's Bekenstein budget. Budget divided by cost-per-knower
+gives the headcount ceiling.</div>
 
-<h2>2b. The constant is sharp, and it is the quantum/classical divide</h2>
+<h2>4. The constant is sharp, and it is the quantum/classical divide</h2>
 <p>
 V0.2 left exactly one item in its queue: is the factor 2 tight? Session
 845 (<code>ObjectivitySharpness.lean</code> — fourteen theorems, all
@@ -238,10 +330,17 @@ extensive half-entropy profile, because the purifying dimension must
 reach rank(ρ<sub>E₁</sub>)·rank(ρ<sub>E₂</sub>) = 4
 (<code>mixedTwoQubit</code>). Monogamy enters as a <em>rank</em>
 argument rather than an entropy inequality — and the
-satisfiable-vs-realizable axis of §3 earns its keep a second time.
+satisfiable-vs-realizable axis of §5 earns its keep a second time.
 </p>
+<div class="intuition"><span class="hdr">In plain terms</span>Why 2?
+Entangled correlations pack two units of mutual information where
+classical records carry one. The Bell-pair witness really does reach
+the 2 — but its records are exactly the kind no second observer can
+share, so nothing about it is objective. Copyable, classical records
+pay 1. The gap between 1 and 2 <em>is</em> the quantum/classical
+divide, and both sides of it are theorems, not readings.</div>
 
-<h2>3. The first witness, and why it matters</h2>
+<h2>5. The first witness, and why it matters</h2>
 <p>
 Before this work, <code>QDarwinismSetup</code> — the repository's
 quantum-Darwinism ambient structure, in the tree for 600+ sessions —
@@ -258,8 +357,15 @@ I(S:univ) = 2S. Satisfiable-vs-realizable is thereby a live, documented
 honesty axis one level below the project's declared-vs-intended witness
 depth (<code>docs/WITNESS-DEPTH.md</code>).
 </p>
+<div class="intuition"><span class="hdr">In plain terms</span>The
+framework's definitions had sat in the tree for 600+ sessions with no
+worked example — nothing certified that all their requirements can
+hold at once. Writing the first example (the textbook GHZ broadcast)
+exposed that the first candidate numbers described a state no quantum
+system can have; the corrected instance is now machine-checked. A
+definition without a witness can hide an impossibility indefinitely.</div>
 
-<h2>4. What this is NOT (non-claims)</h2>
+<h2>6. What this is NOT (non-claims)</h2>
 <ol>
 <li>This does <strong>not</strong> solve quantum gravity, and the
 repository's roadmap answer (<code>docs/QUANTUM-GRAVITY-ROADMAP.md</code>
@@ -300,7 +406,7 @@ INGREDIENTS are all standard physics; the composed bound and its
 kernel-checked form appear to be new. Absence of evidence from two
 targeted sweeps is not proof of absence; a contrary citation would be a
 welcome correction (the post-publication protocol's cite-worthy class).</li>
-<li>Sharpness (§2b) is claimed over the <em>hypothesis class</em> of
+<li>Sharpness (§4) is claimed over the <em>hypothesis class</em> of
 <code>redundancy_le_of_capacity</code> — oracle-level setups satisfying
 hAL, hcap and non-vacuity — at the same witness depth as the GHZ
 instance: the Bell-pair profile is Schmidt-consistent and realized by
@@ -316,7 +422,7 @@ formalized or Bekenstein-composed version of the two-sided constant
 appears there.</li>
 </ol>
 
-<h2>4b. Figures</h2>
+<h2>7. Figures</h2>
 <figure>
 <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mutual information plateau and the bounded region">
   <rect width="760" height="240" fill="#0d1117"/>
@@ -415,7 +521,18 @@ redundant). Right: the two regimes and their machine-checked ceilings;
 the factor 2 between them is a theorem pair, not an interpretation.</figcaption>
 </figure>
 
-<h2>5. Experimental anchors</h2>
+<h2>8. Experimental anchors</h2>
+<p>
+Quantum Darwinism is measured physics, not interpretation: redundant
+proliferation has now been observed on four platforms — photonic
+cluster states (Ciampini, Pinna, Mataloni &amp; Paternostro, PRA 98,
+020101(R) (2018)), a six-photon quantum simulator (Chen et al. 2019,
+below), a single nitrogen-vacancy center in diamond read through its
+nuclear-spin environment (Unden, Louzon, Zwolak, Zurek &amp; Jelezko,
+PRL 123, 140402 (2019)), and superconducting circuits (Touil et al.
+2025, below). Two of the four supply numbers this repository can
+honestly encode:
+</p>
 <p>
 The validation module records the two branching-state fidelities the 2019
 six-photon experiment states <em>with</em> uncertainties — 0.859±0.002 and
@@ -432,14 +549,48 @@ is what the project's honesty rules exist to prevent. The model
 counterparts are exact theorems: plateau ratio = 1, ceiling ratio = 2.
 </p>
 
-<h2>6. The physical reading</h2>
+<h2>9. The bound in numbers</h2>
+<p>
+Nothing in this section is Lean-anchored — it is dimensional arithmetic
+on the closed form, restoring units (2πRE in nats is 2πRE/ℏc), included
+because the scale is the point.
+</p>
+<ul>
+<li><strong>A desk (R = 1 m, E = 1 J).</strong> Capacity
+2πRE/ℏc ≈ 2.0×10²⁶ nats. For a one-bit fact (S = ln 2) at δ = 0, the
+classical-regime ceiling is ≈ 2.9×10²⁶ independent knowers — the
+region's capacity read in bits. Against that, the supply side: the
+1 μm grain of §1 manufactures ~10⁸ records per microsecond
+(Riedel–Zurek 2010). Everyday facts run some eighteen orders of
+magnitude below a ceiling that is itself astronomical — which is why
+objectivity <em>feels</em> free. The bound denies the principle, not
+the practice.</li>
+<li><strong>The tightening.</strong> The ceiling is inversely
+proportional to S. In the classical-regime form (the quantum ceiling
+doubles these): a fact carrying half its region's capacity
+(S = πRE) admits at most 2 independent knowers, and a fact filling the
+entire capacity (S = 2πRE) admits at most 1 — maximal information is
+inherently private. Objectivity is a property of small facts in large
+regions; a fact comparable to its container cannot be public at
+all.</li>
+<li><strong>The horizon check.</strong> For a region just enclosing a
+solar-mass Schwarzschild horizon (R = 2GM/c², E = Mc²), the capacity
+2πRE/ℏc = 4πGM²/ℏc ≈ 1.0×10⁷⁷ nats — exactly the Bekenstein–Hawking
+entropy, as it must be, since black holes saturate the Bekenstein
+bound. The identity is a units sanity check, not a quantum-gravity
+claim (non-claim 1 stands); it says the closed form prices the
+independent witnesses of a capacity-filling horizon-scale fact at
+one.</li>
+</ul>
+
+<h2>10. The physical reading</h2>
 <p>
 Classical objective reality is a <em>resource</em> with a geometric
 budget. In any bounded region, the number of observers who can
-independently come to know a fact is finite — and the richer the fact,
-the fewer its possible independent witnesses, at exchange rate
-4πRE per (1−δ)·S — and in the classical regime where objective facts
-actually live, half that: 2πRE (§2b). The discrete twin says the same thing in
+independently come to know a fact is finite. The richer the fact, the
+fewer its possible independent witnesses — the exchange rate is
+4πRE per (1−δ)·S, and in the classical regime where objective facts
+actually live, half that: 2πRE (§4). The discrete twin says the same thing in
 order-theoretic currency: records live in the causal future, a finite
 future admits finitely many record-holders, and spacelike witnesses of one
 event owe their agreement to a strict common cause. Objectivity, on both
@@ -449,6 +600,21 @@ information bounds his it-from-bit program runs on.
 </p>
 
 <h2>Version</h2>
+<p><strong>V1.1 — 2026-08-16 (readability &amp; significance revision, on
+Mischa's request, post-s848).</strong> No mathematical content changed:
+every theorem row, grade, premise, and non-claim of V1.0 is untouched.
+Added §1 (why quantum Darwinism matters: the intersubjectivity half of
+the measurement problem, the everyday-redundancy numbers, the
+genericity theorem, with six newly verified citations in the ledger);
+four "In plain terms" boxes (the aware-sun V3.0 convention); the §8
+four-platform experimental survey sentence (Ciampini et al. 2018 and
+Unden et al. 2019 cited in prose — the Measurement-encoding discipline
+is unchanged); and §9, a clearly-labeled back-of-envelope section
+(desk-scale ceiling ≈ 3×10²⁶ knowers for a one-bit fact;
+capacity-filling facts admit at most one knower; the Schwarzschild
+identity 2πR<sub>s</sub>E/ℏc = S<sub>BH</sub> as units sanity check).
+Sections renumbered 1–10: V1.0's §2b → §4 and §4b → §7 (older entries
+below keep their historical labels verbatim).</p>
 <p><strong>V1.0 — 2026-08-16 (Lean: session 845; revision executed on
 Mischa's approval of prop-2026-08-16-001).</strong> The V0.2 queue's
 sharp-constant question is settled both ways and folded in as §2b +

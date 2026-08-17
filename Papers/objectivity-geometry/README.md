@@ -1,6 +1,6 @@
 # Objectivity Costs Geometry
 
-**Status:** V1.0 · 2026-08-16 · LIVE
+**Status:** V1.1 · 2026-08-16 · LIVE
 **Slug / URL:** `/objectivity-geometry` → physproof.thisness.us/objectivity-geometry
 **License:** CC-BY-SA 4.0 (co-authorship per `Claude.Nature.md`)
 
@@ -65,7 +65,17 @@ Re-run the bundler after every `index.html` edit, then `make deploy`.
 
 ## Version history
 
-- **V1.0** (2026-08-16) — sharp-constant section §2b + Fig. 3 folded in from
+- **V1.1** (2026-08-16, post-s848, on Mischa's request) — readability &
+  significance revision; no mathematical content changed. New §1 (why quantum
+  Darwinism matters: intersubjectivity half of the measurement problem,
+  Riedel–Zurek everyday-redundancy numbers, Brandão–Piani–Horodecki
+  genericity), four "In plain terms" boxes (aware-sun convention), §8
+  four-platform experimental survey (Ciampini 2018 + Unden 2019 in prose;
+  Measurement discipline unchanged), new §9 back-of-envelope scale section
+  (desk ceiling ≈3×10²⁶ knowers/bit-fact; capacity-filling facts admit ≤1
+  knower; Schwarzschild identity as units check). Sections renumbered 1–10
+  (old §2b → §4, §4b → §7). refs.bib +6 verified entries.
+- **V1.0** (2026-08-16) — sharp-constant section §2b (now §4) + Fig. 3 folded in from
   s845 `ObjectivitySharpness.lean`, per `prop-2026-08-16-001` (approved by
   Mischa); structural parity (this README, refs.bib, papers-index entry).
 - **V0.2** (2026-08-15, s843) — two figures, two-axis literature sweep,

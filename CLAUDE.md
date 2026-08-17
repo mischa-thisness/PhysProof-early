@@ -66,7 +66,7 @@ that distinguishes genuine proofs from conditional-form, axiom-discharged,
 or vacuous "done" work.
 
 **Companion papers.** Eleven of them, from *The In-Verse Elephant, Compiled*
-(s306) through *Objectivity Costs Geometry* (V1.0, s841–845) — full index in
+(s306) through *Objectivity Costs Geometry* (V1.1, s841–845) — full index in
 the `papers-index` skill; invoke it when the papers are in scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
