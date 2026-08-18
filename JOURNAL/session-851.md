@@ -315,3 +315,67 @@ retired.
 - `discovery` exists_bundle_horizontalLift_unitary — first non-abelian bundle-grade lift.
 - `calibration` orphan-check — live tripwire test on the first new module since s850.
 - (see feed for the remaining explain / connection / milestone events)
+
+---
+
+## Second seat (s851b) — the Proof Atlas: every declaration on one GPU map
+
+*(Appended by the second seat of session 851, 2026-08-17 evening; commit f3cbdb8e0, with the
+Makefile targets, DASHBOARD-GUIDE section, mobile-audit route and client-app.js links carried by
+the concurrent responsive-tiers seat, f6f09d8fa..b969277e2. Plan file:
+`~/.claude/plans/research-and-invent-a-zippy-stardust.md`.)*
+
+**Goal.** Mischa asked for a graph view of the *entire* Lean source — visually rich, legible at
+every level, drilling to detail, surprising, GPU/WASM-accelerated. The dashboard's Graph view drew
+388 file-level nodes with hand-curated conceptual edges as one SVG string; the 9,470 declarations
+and their real dependency edges had never been drawn by anything.
+
+**What landed.** `/atlas`, a standalone WebGL2 page (`dashboard/src/atlas/`, real ES modules — the
+first in the repo — bundled by a second esbuild stage): a polar **proof sun**. Radius = longest
+dependency path above the Mathlib bedrock (equal-area rings with a floor, so the 52-step
+spectral/Yang-Mills spine reads as towers and is labelled as such); angle = 13 curated
+plain-language continents (`scripts/atlas-regions.json`) over the SEMANTIC_PATH_RULES clusters;
+light = kernel purity from the whole-environment axiom census (kernel-pure warm white, axiom
+carriers tinted by worst trust level, open sorrys as embers, permanent sorrys as hollow rings,
+axioms as 4-ray stars, uncensused grey — never silently pure); size = fan-in; the bedrock core =
+the 192 most-cited Mathlib constants as named stars + 22 namespace plates. Edges (27,460 internal,
+51,890 into the bedrock) come from the `.ilean` reference index Lean already writes — each usage
+tuple names its enclosing declaration — joined to `.decl-index` by `(file, selectionLine+1)`
+(96.6 %). Three semantic-zoom bands, a band-aware guide card in the PLG voice, plain-names toggle,
+per-declaration inspect (statement, docstring, module PLAIN gloss + confidence, honesty/closure,
+deps, provenance, open-source hand-off), ancestry pulse, session time-lapse, sun↔strata morph,
+bedrock-star hover, DOM fallback without WebGL. Payload: `PATL v1` binary contract
+(`data/format.js` ↔ `scripts/atlas_format.py`, round-trip tested), 293 KB gz, pre-gzipped in KV
+because Cloudflare does not compress octet-stream; deploy syncs it after the decl-index and Layer 4
+probes it. Gates: contract round-trip, offline headless render harness (12/12 on the real
+artefact), smoke ATLAS-01..06, mobile-audit `/atlas` (0 overflow at 320/390/768), graph-audit
+`check_atlas_report`, +11 glossary entries.
+
+**Decisions on "consider WASM / GPU".** Bespoke WebGL2 (10⁴ points + 4·10⁴ edges is trivial there
+and needs custom shaders; libraries would come from a CDN the deploy gate blanks). WebGPU deferred
+(patchy on Linux, no adapter in the headless gate, no benefit once layout is precomputed). WASM not
+in v1 (the CSP lacks `'wasm-unsafe-eval'`; nothing heavy runs client-side).
+
+**What worked / what didn't.** Research first (4 recon reports → 3-perspective design panel → 2
+adversarial reviews) caught real defects before code: the octet-stream compression trap, ilean
+names being namespace-qualified not module-prefixed, the invisible deep spine without depth
+gridlines. The Day-0 frozen contract let the data pipeline and the client build in parallel and
+integrate on the first try. What didn't: a `SendMessage` to a running workflow subagent *forked* a
+second copy of it, and the two wrote `build-proof-atlas.py` concurrently — an hour of untangling.
+Recorded in memory. Two seats on one tree worked because both used targeted edits and told each
+other which files they owned; the peer carried six of my small edits inside its own commit when the
+hunks could not be split.
+
+**In plain language.** Imagine every statement in the library as a star, and the mathematics we
+borrow from Mathlib as the sun's core: the farther a star sits from the core, the more steps of
+reasoning stand under it, and its colour says how honestly it was earned. Zoom in and the sun
+becomes continents, then chapters, then single statements you can click. — *Where the picture
+breaks:* distance counts steps, not difficulty; and the threads show what a proof mentions, not
+every fact the checker used.
+
+Analogy confidence: 82/100
+Breaks down where: distance counts steps not difficulty; ilean threads are what a proof mentions, a sound subset of what the kernel used; statements inherit their file's birth session in the time-lapse.
+
+**Next.** Real-hardware fps pass (`?debug=1` HUD is in), guided tours from NAMED_PATHWAYS, the light
+"ink" stage, WebGPU sub-graph physics as an optional module, kernel-true `getUsedConstants` edges;
+census owners: 51 theorem-like declarations outside the `PhysProof.*` root are never censused.
