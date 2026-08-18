@@ -1089,12 +1089,13 @@ def mathlibDebtItems : List String :=
       --   * PhysProof/Analysis/Measure/Kolmogorov.lean (NEW, ~0.6 k LOC):
       --     general projective-limit theorem over Mathlib's
       --     projectiveFamilyContent (the kolmogorov_extension4 residual).
-      --   * PhysProof/Analysis/Measure/Minlos.lean (NEW, ~8 k LOC): finite-
-      --     dimensional Bochner + nuclear concentration, ported from the
-      --     Douglas-Hoback `bochner` Lean 4 proof (0 sorry / 0 axiom,
-      --     Mathlib v4.33.0-rc1) — statement kept verbatim-compatible so
-      --     the discharge is a type bridge (ofMeasure marginals + finite-
-      --     dimensional charFun uniqueness).
+      --   * PhysProof/Analysis/Measure/Minlos.lean (NEW, ~3.5-4 k LOC):
+      --     nuclear concentration + measurable projection onto WeakDual,
+      --     ported from the Douglas-Hoback `bochner` Lean 4 proof (0 sorry /
+      --     0 axiom, Mathlib v4.33.0-rc1); the finite-dimensional Bochner
+      --     step is NOT needed because the marginals are given. Statement
+      --     kept verbatim-compatible so the discharge is a type bridge
+      --     (ofMeasure marginals + finite-dimensional charFun uniqueness).
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
