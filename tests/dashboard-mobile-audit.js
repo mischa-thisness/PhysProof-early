@@ -220,6 +220,12 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
     // its computed px is not the UI legibility signal this probe is about (the
     // SVG rule is the portrait mobile twin, docs/SVG-PROTOCOL.md).
     if (el.closest && el.closest('svg')) continue;
+    // <sub>/<sup> render at ~0.75em BY DESIGN. Once the base is on the floor
+    // (12px prose -> 9.5px subscript) that ratio is correct typography, and
+    // forcing a subscript up to the floor would be the actual defect. Skipped
+    // here rather than exempted in the gate, so the number stays meaningful.
+    const tn = el.tagName;
+    if (tn === 'SUB' || tn === 'SUP') continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
     const style = getComputedStyle(el);
