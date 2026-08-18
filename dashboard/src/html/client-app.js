@@ -16015,6 +16015,11 @@ function ppViewportPairHtml(desktopSvg, mobileSvg) {
   var d = ppSvgResponsive(desktopSvg);
   var m = ppSvgResponsive(mobileSvg);
   if (!d && !m) return '';
+  // (s851) A "twin" that is byte-identical to the desktop canvas is not a
+  // portrait re-composition, it is the same 900-wide artwork under a second
+  // name -- showing it on a phone would be the ~3px-text problem the solo-hide
+  // rule exists to avoid. Treat it as solo so the compact tiers keep hiding it.
+  if (m && d && m === d) m = null;
   if (m) {
     return '<div class="pp-svg-has-mobile">'
       + '<div class="pp-svg-desktop">' + d + '</div>'

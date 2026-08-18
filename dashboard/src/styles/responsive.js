@@ -332,6 +332,24 @@ export const RESPONSIVE_CSS = `
   /* Titles keep a step above their body. */
   .detail-name, .hb-card-title, .journal-goal { font-size: 13px; }
 
+  /* Some views inject their own <style> at render time (the sorrys wall, the
+     More sheet), which lands AFTER this stylesheet in the document and wins on
+     source order at equal specificity. Those classes need the override. */
+  .sorry-card-file, .sorry-card-badge, .sorry-card-meta, .sorry-filter-label,
+  .more-menu-item { font-size: 11px !important; }
+  .sorry-card-name, .sorry-card-desc { font-size: 12px !important; }
+
+  /* Portrait artwork twins. ppSanitizeSvg injects an inline width:100% on
+     every rendered SVG, so a 460x820 portrait twin stretched to the panel
+     width becomes ~1237px tall -- on the tablet /live that was the thing
+     painting over the feed. Cap it to the viewport and centre it. */
+  .journal-svg .pp-svg-mobile svg,
+  .hb-card-svg .pp-svg-mobile svg {
+    width: auto !important; max-width: 100%;
+    height: auto !important; max-height: 70vh;
+    display: block; margin: 0 auto;
+  }
+
   /* Inline sizes. A good share of the dense type is written as
      style="font-size:8px" straight into the markup, which no class selector
      can reach and which beats every non-important rule above. The pre-existing

@@ -11,9 +11,9 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-start-bg loop-end envcheck-force compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness knowledge query-history reclassify strategies metrics loop loop-start loop-start-bg loop-end envcheck-force compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form atlas atlas-force atlas-check atlas-render
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit mobile-audit mobile-audit-prod
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
@@ -1061,6 +1061,21 @@ papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-
 papers-coverage: ; @python3 scripts/papers-coverage-audit.py
 papers-render-check: ; @echo "Running KaTeX render audit (~12-17 min)..." && node tests/papers-render-audit.js
 node-inspect-test: ; @echo "Rendering every node's inspect panel (renderDetail regression)..." && node tests/node-inspect-regression.js
+# Responsive audit (s851). mobile-audit renders the WORKING TREE shell against
+# live production data (document request intercepted, /api passes through), so a
+# CSS or layout change is measurable in seconds without a deploy -- and a green
+# build does NOT prove a stylesheet survived, only a render does. mobile-audit-prod
+# measures what is actually live and gates on it. Widths span phone/tablet/desktop
+# because the tablet tier is the one that historically broke unwatched.
+MOBILE_AUDIT_WIDTHS ?= 320,390,600,768,834,1024,1280,1440
+MOBILE_AUDIT_ROUTES ?= /,/live,/sorrys,/lessons
+mobile-audit: ; @cd tests && node dashboard-mobile-audit.js --local-shell \
+	  --widths $(MOBILE_AUDIT_WIDTHS) --routes $(MOBILE_AUDIT_ROUTES) \
+	  --out mobile-audit/local $(MOBILE_AUDIT_ARGS)
+mobile-audit-prod: ; @cd tests && node dashboard-mobile-audit.js \
+	  --url https://physproof.thisness.us --skip-server \
+	  --widths $(MOBILE_AUDIT_WIDTHS) --routes $(MOBILE_AUDIT_ROUTES) \
+	  --out mobile-audit/prod --gate $(MOBILE_AUDIT_ARGS)
 papers-audit: papers-coverage papers-render-check
 	@python3 scripts/papers-coverage-audit.py   # re-run to merge render results into JSON
 diagrams: ; @bash scripts/push-diagrams.sh
@@ -1071,6 +1086,18 @@ conditional-form: ; @python3 scripts/detect-conditional-form.py
 conditional-form-gate: ; @python3 scripts/detect-conditional-form.py --gate --summary
 module-graph: ; @python3 scripts/export-module-import-graph.py
 module-graph-md: ; @python3 scripts/export-module-import-graph.py --markdown
+# Proof Atlas (s851): the declaration-level GPU graph at /atlas. `atlas` builds
+# .proof-atlas/ (gitignored) from the .ilean files Lean wrote on the last build
+# plus the honesty databases (see docs/DASHBOARD-GUIDE.md "Proof Atlas");
+# --allow-stale degrades modules whose ilean is older than the source instead
+# of failing (run scripts/lake-build.sh first for a clean report). `atlas-check`
+# validates the artefact against the frozen binary contract and prints the
+# self-report thresholds; `atlas-render` runs the offline headless render harness.
+# make deploy runs the build + KV sync itself (scripts/deploy-dashboard.sh).
+atlas: ; @python3 scripts/build-proof-atlas.py --out .proof-atlas --allow-stale --summary
+atlas-force: ; @python3 scripts/build-proof-atlas.py --out .proof-atlas --allow-stale --summary --force
+atlas-check: ; @node tests/atlas-format-roundtrip.mjs .proof-atlas && python3 scripts/graph-audit.py | grep -E '^\s*[·⚠✗] atlas' || true
+atlas-render: ; @node tests/atlas-render.mjs
 # orphan-check (2026-05-29; joined INTEGRITY_CHECKS s850): a module unreachable from
 # PhysProof.lean is never built, so its assert_* guards never run. It had been wired
 # ONLY as `audit: orphan-check`, a Makefile prerequisite the lifecycle scripts bypass

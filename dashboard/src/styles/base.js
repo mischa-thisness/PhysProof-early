@@ -1217,11 +1217,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hide the Proof Stories pill on phone — the hamburger "Essays" menu already
      lists every milestone, so showing it twice is redundant. */
   .proof-stories-wrap { display: none; }
-  /* Hide ALL journal session-art on phone (even portrait twins): at ~390px the
-     900-wide art is ~3px text — noise above the readable journal markdown. The
-     ≤1023 rule hides only solo art; this covers the byte-identical twins too.
-     (mobile-audit [22]) */
-  .journal-svg { display: none; }
+  /* (s851) The blanket hide is gone. It was written when a "twin" could be the
+     900-wide desktop art relabelled, so hiding everything was the honest call;
+     but 178 sessions now ship a real 460x820 portrait twin composed for exactly
+     this width (docs/SVG-PROTOCOL.md), and hiding those threw away work that
+     was done. Solo (twin-less) art stays hidden by the <=1023 rule above --
+     900-wide art is ~3px of text on a phone -- and responsive.js sizes the
+     twins that remain. */
   /* Keep the wordmark + alffa glyph on one centered line and give the alffa SVG real
      left separation, so its internal left whitespace can't slide back over the end of
      "PhysProof". (audit s584 VIS-01) */

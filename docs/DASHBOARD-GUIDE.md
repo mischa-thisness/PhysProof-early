@@ -15,6 +15,7 @@ Live at **https://physproof.thisness.us/**
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
 | `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + sketch ≥ 30% + not poisoned + not vacuous. Click navigates to graph and opens the detail panel. |
 | `/glossary` | (More menu) | Deep-linkable glossary page (mirrors `docs/DASHBOARD-GLOSSARY.md`); Cmd-K searchable. |
+| `/atlas` | **Proof Atlas** (More menu / Cmd-K / Graph controls) | **Proof Atlas (s851).** Standalone GPU (WebGL2) page — every module *and every declaration* of the Lean source on one polar map: radius = dependency depth above the Mathlib bedrock, angle = curated continent, colour = honest-count status / trust level, size = fan-in, edges = the compiler's own `.ilean` reference index. Three semantic-zoom bands, inspect panel per declaration, ancestry pulse, session time-lapse. Not an SPA view — its own shell + script (`dashboard/src/atlas/`), see the **Proof Atlas** section below. |
 | `/awareness` | **Awareness** (More menu) | The Participatory Proof paper (April 2026). |
 | `/awareness/live` | (More menu) | **AWARENESS Live (F4).** Four panels with live evaluation of A1 (Alphabetization Closure), A2 (Thermodynamic Grounding — currently CONDITIONAL), A3 (Honest Self-Accounting — bucket counts from `.proof-kind-summary.json`), A4 (Empirical Coupling). Carries the paper §4 negative-claim disclaimer. |
 | `/falsifiers` | (More menu) | **How would PhysProof be wrong? (F5).** Curated falsifiers across pillars with status pills (UNFALSIFIED · UNTESTED · WOULD FALSIFY · TESTED PASSED). Each entry carries the falsifier description, anchor files, and pillar tag. |
@@ -40,7 +41,28 @@ First-visit-to-graph orientation card (cookie-gated). Three lines of value prop 
 
 ### Header IA & navigation
 
-`renderHeader()` exposes Graph / Live in `navLinks` (exactly two top-nav links). Every other route — Sorrys, Awareness, AWARENESS-Live, falsifiers, In-Verse Elephant, lessons, honest-history, axiom-simulator, glossary, RSS feed — lives in the **More** popover. The bottom-tab bar (phone-only) has Graph / Live / Journals / Search / **More** / Theme. URL-only routes are no longer hidden.
+`renderHeader()` exposes Graph / Live in `navLinks` (exactly two top-nav links). Every other route — Sorrys, Awareness, AWARENESS-Live, falsifiers, In-Verse Elephant, lessons, honest-history, axiom-simulator, glossary, RSS feed — lives in the **More** popover. The bottom-tab bar (phone-only) has Graph / Live / Journals / Heartbeats / **More**. URL-only routes are no longer hidden.
+
+**One navigation model, all tiers (s851).** The More popover (`#nav-more-btn`, desktop + tablet) and the phone bottom-tab More sheet (`#tab-more-toggle`) both render from `renderMoreMenuHtml()` over four arrays near `VIEW_IDS` in `client-app.js`: `PP_MORE_ROUTES` (secondary SPA routes + glossary + feeds), `PP_PAPERS` (all 11), `PP_ESSAYS` (milestone essays), `PP_DOCS` (CLAUDE.md / Claude.Nature / README / source / analytics / privacy). **Adding a route or paper is one entry in one array** — it appears on every tier at once. Before this the phone hardcoded its own list and had drifted to 6 of 11 papers, while the tablet had no menu at all: six routes were keyboard-only there. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo` instead of reloading. The phone hamburger (`initMobileMenu`) is gone — its contents are the Docs and Proof Stories sections of the same menu.
+
+### Responsive tiers (s851)
+
+Three tiers, defined once in `dashboard/src/styles/responsive.js` (`RESPONSIVE_CSS`, appended LAST in `shell.js` so it wins on cascade order) and matched in JS by `_isCompact()` / `_isPhone()` in `client-app.js`:
+
+| Tier | Width | Navigation | Live view | Graph |
+|------|-------|-----------|-----------|-------|
+| **phone** | ≤ 599 | bottom tab bar + More sheet | one panel at a time | List by default, Graph on request |
+| **tablet** | 600–1023 | header Graph / Live / More ▾ + search icon | one panel at a time via `.live-subnav` | Graph by default, List on request |
+| **desktop** | ≥ 1024 | header nav + More ▾ | all three panels | SVG graph + sidebar |
+
+Load-bearing invariants:
+
+- **`#content` is the ONE scroll container at ≤1023.** Everything inside it flows; nothing else may clip. `renderCurrentView()` no longer writes inline `overflow`/`padding` on the compact tiers (it still does on desktop). The two worst bugs this pass fixed were both violations of exactly this: the phone `.live-container` clip (s584) and the tablet graph route, where an inline `overflow:hidden` clipped 17 249 px of list with no scroller anywhere.
+- **Sub-views** are `body.mobile-view-{live,journals,heartbeats}`, set by `navigateTo` whenever `_isCompact()`. Two controls write the same state and `_syncSubviewControls()` keeps both marked.
+- **Graph mode** is `body.graph-svg-mode` + `localStorage['physproof.graph.mode']`. `renderGraph()` gates on `_svgGraphActive()`, so a phone that never opts in still builds no SVG, and switching back to List frees it.
+- **Type floors**: 11 px labels / 12 px prose at ≤1023, one step larger on phone, as two grouped blocks in `responsive.js`. Two documented exceptions stay small: micro-labels printed inside 14–16 px bars, and SVG text (artwork legibility is the portrait mobile twin — `docs/SVG-PROTOCOL.md`). The inline-size catch-all carries `:not(svg *)` for that reason: SVG text is sized by a font-size *attribute* in viewBox units, and forcing CSS px on it breaks the composed layout rather than enlarging anything.
+
+**Verify with `make mobile-audit`** (working-tree shell + live production data, no deploy) and `make mobile-audit-prod` (what is actually live, `--gate`). A green build does not prove a stylesheet survived — only a render does (s584: an even pair of backticks in a CSS comment evaluates the whole stylesheet to `0` and blanks it with every gate passing).
 
 ### Status Bar
 
@@ -386,6 +408,20 @@ After `wrangler publish`, the deploy script runs 3 layers of production verifica
 
 Layer 1 warnings are expected during edge propagation (CDN takes ~30s). Layer 2 catches esbuild minification bugs. Layer 3 catches runtime rendering issues.
 
+Layer 4 (API probes) additionally checks `/api/atlas/manifest` (JSON) and, when an atlas is published, that `/api/atlas/bin/<hash>` answers 200 with `Content-Encoding: gzip` under the 600 KB budget. The pre-deploy Worker startup smoke also fetches `/atlas` and requires the atlas shell + script tag.
+
+## Proof Atlas (`/atlas`, session 851)
+
+The declaration-level graph. Everything is in `dashboard/src/atlas/` (real ES modules — the first in the repo; `README.md` there is the architecture and interface map) plus `dashboard/src/api/atlas.js` (Worker routes) and `scripts/build-proof-atlas.py` (data pipeline).
+
+**Data.** `make atlas` (or the deploy step) runs `scripts/build-proof-atlas.py`, which reads the `.ilean` files Lean writes on every build (`.lake/build/lib/lean/PhysProof/**/*.ilean` — each usage carries its enclosing declaration, so declaration→declaration edges come from the compiler, not from a scan), joins them to `.decl-index.json` by `(file, selection line + 1)` (ilean lines are 0-based), and folds in `.signature-registry` (statements), `.axiom-closure-census.json` (per-declaration axiom closure → status/trust), `.sorry-db` (proof kind, sorry status, attempt sessions), `.narratives-db` / in-source `PLAIN` blocks (plain-language glosses), docstrings from source, and git history (birth session per file). It writes `.proof-atlas/` (gitignored): `atlas-<hash>.bin(.gz)`, `manifest.json`, `detail-<hash>-d<k>.json` per continent, `report.json` (join rates, orphan targets, catch-all pressure, SCCs, histograms, coverage), `kv-manifest.txt`. Continents are curated in `scripts/atlas-regions.json`; the fine-grained clusters come from the same `SEMANTIC_PATH_RULES` the Graph view uses (read via `scripts/graph-audit.py`), and every cluster must map to exactly one continent (build + `make graph-audit` enforce it). Binary contract: `dashboard/src/atlas/data/format.js` ↔ `scripts/atlas_format.py`, mirrored and round-trip tested by `node tests/atlas-format-roundtrip.mjs [.proof-atlas]`.
+
+**Serving.** `esbuild.config.mjs` runs two stages: the atlas client bundles first (iife, minified) and is exposed to the Worker build as the virtual modules `atlas:client` / `atlas:hash`; `dashboard/src/atlas/serve.js` builds the HTML shell. Routes in `dashboard/src/index.js`: `/atlas` (HTML, `max-age=60`, swr 1 h) and `/atlas/atlas.<hash>.js` (immutable). KV keys: `atlas:manifest`, `atlas:bin:<hash>`, `atlas:detail:<hash>:d<k>` — written by `scripts/deploy-dashboard.sh` after the decl-index sync (hashed blobs with a 180-day TTL, manifest last; a failed build keeps the previous atlas and never aborts the deploy). CSP is unchanged: same-origin script, no WASM, no blob workers.
+
+**Verification.** `node tests/atlas-format-roundtrip.mjs .proof-atlas` (contract), `node tests/atlas-render.mjs [--data DIR] [--require-gl]` (offline headless render: no console errors, points lit, labels placed, inspect panel for a random sample of declarations, band screenshots, and the no-WebGL fallback), `node tests/dashboard-smoke.js` (ATLAS-01..06 section — names deliberately avoid the three tokens Layer 3 greps), `node tests/dashboard-mobile-audit.js --routes /atlas`, `make graph-audit` (`check_atlas_report`). Performance budget: 60 fps at the full graph on an integrated GPU, ≤ 1 pick readback per frame, payload ≤ 600 KB gzipped.
+
+**Design.** Radius = longest dependency path above the bedrock (equal-area rings with a minimum ring width so the deep spine reads as towers), angle = continent (share ∝ √count), Mathlib core = top-K "bedrock stars" + namespace plates. Status colours: kernel-pure warm white, axiom-carrying by worst trust level (amber → red), open sorry ember, permanent sorry hollow ring, axiom 4-ray star, defs cool blue squares, instances diamonds; glyph shape always encodes status (never colour-only). Guide card copy is band-aware and PLG-voiced (analogy + where it breaks); the "names" toggle swaps Lean jargon for plain words. The Graph view (`/`) is untouched — the atlas links to it via `/#node:<basename>` and to the source viewer via `PPLeanRefs.open` / `/?file=…#L…`.
+
 ## Live Feed Emit Protocol
 
 The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit when you have something to say** — no quotas, no filler. Infrastructure events are filtered by default.
@@ -569,6 +605,9 @@ Key endpoints in `dashboard/src/api/routes.js`:
 | `/api/history` | GET | Sorry count history over time |
 | `/api/file` | GET | Lean source file content (accepts the root `PhysProof.lean`) |
 | `/api/decl-index` | GET | Declaration index — name → file:line, outlines, axiom levels, detector marks, import graph, provenance (lazy, ~100 KB gz) |
+| `/api/atlas/manifest` | GET | Proof Atlas manifest (hash of the current payload, counts, enums, continents, shard URLs, sources); `{"published":false}` (200) when no atlas has been synced yet |
+| `/api/atlas/bin/<hash>` | GET | Proof Atlas binary payload (`PATL` container, see `dashboard/src/atlas/data/format.js`); stored pre-gzipped in KV and served with `Content-Encoding: gzip`, immutable |
+| `/api/atlas/detail/<hash>/d<k>` | GET | Per-continent detail shard (statements, docstrings, closures, module PLAIN glosses), immutable |
 | `/api/paper` | GET | Generated mathematical paper HTML |
 | `/api/analytics` | POST | Session analytics data |
 | `/feed.xml` | GET | RSS feed of recent events |
