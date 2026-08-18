@@ -23,19 +23,22 @@
 // the whole stylesheet to 0 and blanks it with a clean build (s584).
 export const RESPONSIVE_CSS = `
 /* ===================================================================== */
-/* == COMPACT TIER (<=1023): phone + tablet share the layout model ===== */
+/* == HEADER LAYOUT (<=1279): compact tiers AND narrow desktop ========= */
 /* ===================================================================== */
-@media (max-width: 1023px) {
+/* renderHeaderHtml nests the stats three levels deep inside a column flex
+   (.pp-header-left > .pp-header-title) sitting beside a flex-shrink:0 nav, so
+   the stats column is squeezed by whatever the nav needs and every pill stacks
+   one per row. That produced a 566px header on a 768px tablet (55% of the
+   screen) -- and the same squeeze, measured after the fix shipped, was still
+   costing a 1024px desktop seven stacked rows. display:contents dissolves the
+   two wrapper divs so logo / wordmark / subtitle / stats / nav become direct
+   flex children of .pp-header, orderable and able to claim a full row.
+   Both wrappers carry an INLINE display:flex, hence !important.
 
-  /* ---- Header ----------------------------------------------------- */
-  /* renderHeaderHtml nests stats three levels deep inside a column flex
-     (.pp-header-left > .pp-header-title) that sits beside a flex-shrink:0
-     nav, so the stats column was squeezed to ~214px at 768 and every pill
-     stacked one-per-row (header 565px = 55% of an iPad screen). display:
-     contents dissolves the two wrapper divs so logo / title / subtitle /
-     stats / nav become direct flex children of .pp-header and can be
-     ordered and given real widths. Both wrappers carry an INLINE
-     display:flex, hence !important. */
+   This block is LAYOUT ONLY and runs to 1279. The compact-tier restyling
+   (pill chips, type floors, collapse behaviour) stays at <=1023 below, so a
+   narrow desktop gets the roomier header without being turned into a tablet. */
+@media (max-width: 1279px) {
   .pp-header { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; }
   .pp-header-left, .pp-header-title { display: contents !important; }
   /* The logo column carries an INLINE flex-direction:column, which is what
@@ -47,16 +50,23 @@ export const RESPONSIVE_CSS = `
     align-items: center !important; gap: 4px 6px;
     margin-top: 0 !important; position: static !important;
   }
+  .logo-wrap { flex: 0 0 auto; }
   .logo-wrap svg { height: 44px; width: auto; }
   .pp-header h1 { order: 1; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; align-items: center; margin: 0; }
   .pp-header-nav { order: 2; flex: 0 1 auto; margin-left: auto !important; justify-content: flex-end; row-gap: 4px; }
   .pp-subtitle { order: 3; flex: 1 1 100%; margin: 0; }
   #stats-inline { order: 4; flex: 1 1 100%; min-width: 0; }
-  /* The meta links are absolutely positioned against the logo column on
+  /* The meta links are absolutely positioned against the logo column on wide
      desktop (inline style); in the chip row they must flow. */
   .pp-meta-link { position: static !important; top: auto !important; left: auto !important; margin-top: 0 !important; display: inline-flex; align-items: center; min-height: 30px; font-size: 12px !important; white-space: nowrap; }
   .pp-meta-link span { font-size: 12px !important; }
-  .logo-wrap { flex: 0 0 auto; }
+  .pp-stats { margin-left: 0 !important; width: 100%; }
+}
+
+/* ===================================================================== */
+/* == COMPACT TIER (<=1023): phone + tablet share the layout model ===== */
+/* ===================================================================== */
+@media (max-width: 1023px) {
 
   /* Stat chips: the phone pill language, widened to the tablet tier so a
      row packs 4-6 chips instead of stacking. The collapse-behind-"more"
