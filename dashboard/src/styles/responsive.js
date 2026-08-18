@@ -214,6 +214,9 @@ export const RESPONSIVE_CSS = `
 @media (max-width: 1023px) {
   .more-item { font-size: 13px; min-height: 44px; display: flex; align-items: center; }
   .more-label { font-size: 10px; padding: 8px 14px 4px; }
+  /* The caret is a glyph rather than text, so it does not carry the type floor,
+     but at 8px beside 11px labels it reads as a speck on a touch screen. */
+  .nav-more-btn .ps-caret { font-size: 10px; }
 }
 /* The Actions section (Search / Toggle theme) duplicates affordances that
    exist as their own controls on desktop. */
