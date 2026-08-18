@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T16:16:00.594527",
+  "generated": "2026-08-17T19:44:57.523265",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -19765,9 +19765,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 3,
-      "last_attempt": "2026-08-15T22:06:21.698851",
-      "last_attempt_notes": "[partial] verification:s838-style-grade-preflight: PRINTED THE SIGNATURE AND ASKED THE GRADE QUESTION before any swing (narrative item 1). Verdict: NOT provable at the topological grade \u2014 P carries only TopologicalSpace, is_horizontal routes through pathVelocity = Classical.choose of a Prop-existential exposing ONLY the constant-path clause, and uniqueness has no ODE to invoke; AND not refutable either \u2014 the same opacity that blocks proving horizontality for nonconstant lifts blocks CONSTRUCTING two distinct provably-horizontal paths (only constant lifts are provably horizontal, and h_start forces equal constants). The statement is undetermined by the API's exposed properties: the mirror of the s573/s576 exists-side verdict. This is s840's SECOND child, same wall as horizontalLift_exists_unconditional \u2014 'attempts 2' measures the NAME's age, not the mathematics'. Named referent unchanged: charter Layer 7 (replace pathVelocity with a real derivative \u2014 mfderivWithin \u2014 then manifold Picard-Lindelof uniqueness; the s799 horizontalLift_deriv_uniqueness proves it at the abelian Multiplicative-E grade only, six signature differences from general G, measured s838). DO NOT re-swing tactically; the s840 item-2 matrix-Lie-group falsifier (~200 LOC) is the queued probe that serves both children.",
+      "attempts": 5,
+      "last_attempt": "2026-08-17T16:49:07.980186",
+      "last_attempt_notes": "[partial] decomposition:general-linear-chart-local-uniqueness-via-gronwall-LANDED: GENUINE decomposition attempt (first real attempt on this target per effort-check). Decomposed horizontalLift_unique (bundle grade, K&N I Prop II.3.2) into (a) chart-local uniqueness for the linear lift field \u0121 = -(A t) g on a Banach model E, any [a,b] \u2014 LANDED as HorizontalLiftPicard.horizontalLift_Icc_unique_of_linear via ODE_solution_unique_of_mem_Icc_right (Gronwall), Lipschitz constant \u2016A t\u2016\u208a from ContinuousLinearMap.lipschitz, Icc-within \u2192 Ici-within conversion by Icc_mem_nhdsGE_of_mem, ~20 LOC, pure kernel + assert_pure_kernel; plus horizontalLift_Icc_existsUnique_of_linear composing it with the s786 existence; plus (b) the type gap to the bundle-grade marker (bare TopologicalSpace P, Classical.choose velocity) which is NOT closed and is the s840-accepted hole. Also proved that s849's matrixLift_chained_exists is a 15-line corollary of the s786 exists_horizontalLift_Icc_of_linear (in-house duplication; duplicates deleted after zero-consumer measurement). Next: bundle-grade statement over a norm-carrying matrix structure group so this analysis can reach a HorizontalPath.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19801,6 +19801,20 @@
           "result": "partial",
           "reason": "PRINTED THE SIGNATURE AND ASKED THE GRADE QUESTION before any swing (narrative item 1). Verdict: NOT provable at the topological grade \u2014 P carries only TopologicalSpace, is_horizontal routes through pathVelocity = Classical.choose of a Prop-existential exposing ONLY the constant-path clause, and uniqueness has no ODE to invoke; AND not refutable either \u2014 the same opacity that blocks proving horizontality for nonconstant lifts blocks CONSTRUCTING two distinct provably-horizontal paths (only constant lifts are provably horizontal, and h_start forces equal constants). The statement is undetermined by the API's exposed properties: the mirror of the s573/s576 exists-side verdict. This is s840's SECOND child, same wall as horizontalLift_exists_unconditional \u2014 'attempts 2' measures the NAME's age, not the mathematics'. Named referent unchanged: charter Layer 7 (replace pathVelocity with a real derivative \u2014 mfderivWithin \u2014 then manifold Picard-Lindelof uniqueness; the s799 horizontalLift_deriv_uniqueness proves it at the abelian Multiplicative-E grade only, six signature differences from general G, measured s838). DO NOT re-swing tactically; the s840 item-2 matrix-Lie-group falsifier (~200 LOC) is the queued probe that serves both children.",
           "timestamp": "2026-08-15T22:06:21.698851"
+        },
+        {
+          "session": 850,
+          "strategy": "mathlib-lookup:gronwall-uniqueness-and-in-house-linear-existence",
+          "result": "partial",
+          "reason": "Searched Mathlib for the uniqueness engine: ODE_solution_unique_of_mem_Icc_right (Gronwall.lean:244) takes LipschitzOnWith K (v t) on Ico a b + right-derivatives HasDerivWithinAt within Ici t + ContinuousOn on Icc; ContinuousLinearMap.lipschitz gives \u2016f\u2016\u208a-Lipschitz; Icc_mem_nhdsGE_of_mem + HasDerivWithinAt.mono_of_mem_nhdsWithin convert an Icc-within derivative to an Ici-within one. Searched the PROJECT tree too (the half s849 skipped): HorizontalLiftPicard.lean:1231 exists_horizontalLift_Icc_of_linear (s786-787) already gives full-interval existence for a general linear field on any Banach E \u2014 s849 matrixLift_chained_exists is its mulLeft special case; and HorizontalLiftPicard.lean:432 names general-linear Gronwall uniqueness as the missing brick (only abelian FTC uniqueness exists there; matrixLift_unique is \ud835\udd38-grade only). Decomposition target for this session: prove chart-local uniqueness at the general-linear grade.",
+          "timestamp": "2026-08-17T16:28:12.772807"
+        },
+        {
+          "session": 850,
+          "strategy": "decomposition:general-linear-chart-local-uniqueness-via-gronwall-LANDED",
+          "result": "partial",
+          "reason": "GENUINE decomposition attempt (first real attempt on this target per effort-check). Decomposed horizontalLift_unique (bundle grade, K&N I Prop II.3.2) into (a) chart-local uniqueness for the linear lift field \u0121 = -(A t) g on a Banach model E, any [a,b] \u2014 LANDED as HorizontalLiftPicard.horizontalLift_Icc_unique_of_linear via ODE_solution_unique_of_mem_Icc_right (Gronwall), Lipschitz constant \u2016A t\u2016\u208a from ContinuousLinearMap.lipschitz, Icc-within \u2192 Ici-within conversion by Icc_mem_nhdsGE_of_mem, ~20 LOC, pure kernel + assert_pure_kernel; plus horizontalLift_Icc_existsUnique_of_linear composing it with the s786 existence; plus (b) the type gap to the bundle-grade marker (bare TopologicalSpace P, Classical.choose velocity) which is NOT closed and is the s840-accepted hole. Also proved that s849's matrixLift_chained_exists is a 15-line corollary of the s786 exists_horizontalLift_Icc_of_linear (in-house duplication; duplicates deleted after zero-consumer measurement). Next: bundle-grade statement over a norm-carrying matrix structure group so this analysis can reach a HorizontalPath.",
+          "timestamp": "2026-08-17T16:49:07.980186"
         }
       ],
       "proof_kind": "open"
@@ -19839,7 +19853,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1647,
+      "line": 1652,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -19887,7 +19901,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1701,
+      "line": 1706,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19934,7 +19948,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1729,
+      "line": 1734,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -19982,7 +19996,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1766,
+      "line": 1771,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -20029,7 +20043,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1813,
+      "line": 1818,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -39705,6 +39719,62 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "body": "# Cylindrical measures and Minlos's theorem\n\nCharter Layer 3 entry point (docs/YANG-MILLS-CONSTRUCTION.md \u00a71). A\n`CylindricalMeasure E` is the family of finite-dimensional marginals of a\nwould-be measure on the dual of `E`: for every `n` and every `f : Fin n \u2192 E` a\nprobability measure on `\u211d\u207f`, consistent under every linear map between such\nfinite families (Schwartz's definition; the single consistency law subsumes\nrestriction, permutation and every linear relation among test vectors). The\ncharacteristic functional `charFn \u03bc f = \u222b exp(i t) d(marginal of f)` is then a\nDEFINITION, not an application of Bochner's theorem \u2014 so the file needs no\nfinite-dimensional Bochner theorem to state anything. The cylinder \u03c3-algebra\non `WeakDual \u211d E` (generated by the evaluation maps `\u03c9 \u21a6 \u03c9 f`) makes every\ngenuine probability measure `\u03bd` on the dual induce a cylindrical measure\n`ofMeasure \u03bd`; Minlos's theorem is the converse for nuclear `E`, and enters as\nthe ONE axiom `minlos_extension_axiom` (retirement route: the bochner/OSforGFF\nLean 4 proof minus its Bochner step, ~4 k LOC, ported as an in-house build;\nthe marginals are given, so no finite-dimensional Bochner theorem is needed).\nNuclearity is defined for\nreal (Hilbertian seminorms with Hilbert\u2013Schmidt embeddings, verbatim-compatible\nwith bochner's `IsHilbertNuclear`) so the future port is a type bridge, not a\nredesign. Everything definitional \u2014 the Dirac and `ofMeasure` inhabitants,\n`charFn \u03bc 0 = 1`, `charFn (ofMeasure \u03bd) = charFunctional \u03bd` \u2014 is proved\nkernel-pure; no theorem in this file depends on the axiom (the\n`assert_pure_kernel` guards at the end of the file are the build invariant).",
+      "id": "cylindrical_measure",
+      "label": "Cylindrical measures + Minlos (Cylindrical)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Charter Layer 3 entry point. A cylindrical measure on a real vector space E is the consistent family of its finite-dimensional marginals \u2014 one probability measure on \u211d\u207f for every finite family of test vectors, consistent under every linear map \u2014 together with the cylinder \u03c3-algebra on the weak dual and the characteristic functional. Minlos's theorem (nuclear E \u21d2 a cylindrical measure with continuous characteristic functional is the trace of a genuine probability measure on E\u2032) enters as ONE charter-cited axiom; everything definitional is proved.",
+      "relevance": "The mathematical home of every Euclidean path integral in the project. The free scalar field on \ud835\udcae\u2032(\u211d\u2074) (charter Layer 4), the free Yang-Mills measure, and every OS-axiom verification (Layer 10) are probability measures on a dual space obtained exactly this way. Layer 3 is build-queue item #7 in docs/YANG-MILLS-CONSTRUCTION.md \u00a73.",
+      "ref": "docs/YANG-MILLS-CONSTRUCTION.md \u00a71 Layer 3; PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean; PhysProof/Axioms/MathLibDebt.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Gel'fand & Vilenkin, Generalized Functions Vol. 4",
+          "url": "https://doi.org/10.1016/C2013-0-12224-6",
+          "type": "book"
+        },
+        {
+          "title": "Minlos 1959, Generalized random processes and their extension to a measure",
+          "url": "https://www.mathnet.ru/eng/tm1188",
+          "type": "paper"
+        },
+        {
+          "title": "Bogachev, Gaussian Measures (AMS)",
+          "url": "https://bookstore.ams.org/surv-62",
+          "type": "book"
+        },
+        {
+          "title": "Douglas\u2013Hoback, bochner (Lean 4 Bochner + Minlos, 0 sorry / 0 axiom)",
+          "url": "https://github.com/mrdouglasny/bochner",
+          "type": "code"
+        },
+        {
+          "title": "Douglas et al., OSforGFF (Lean 4 Euclidean GFF via Minlos)",
+          "url": "https://github.com/mrdouglasny/OSforGFF",
+          "type": "code"
+        },
+        {
+          "title": "Mathlib: MeasureTheory.Constructions.Projective",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Constructions/Projective.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: WeakDual",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/WeakDual.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
       "body": "# Signed Riesz\u2013Markov\u2013Kakutani representation\n\nExtends Mathlib's positive Riesz\u2013Markov\u2013Kakutani theorem to signed measures: a bounded\nlinear functional on C(K, \u211d) splits as \u03c6\u207a \u2212 \u03c6\u207b (Folland \u00a77.3 supremum construction, proved\nhere from scratch), each part gets a Riesz measure, and their difference represents \u03c6 \u2014\nwith uniqueness via Jordan decomposition and regularity. Sorry-free and axiom-free\n(the header's \"scaffolding only\" status note is stale; the proofs landed by session 419).\nThis is the measure-theoretic half of the in-house retirement path for the Cybenko\nuniversal-approximation axiom.",
       "id": "signed_riesz",
@@ -47946,7 +48016,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "body": "# Smooth horizontal-lift existence (chart-local, Picard-Lindel\u00f6f)\n\nThis module builds a **genuinely-stated, genuinely-proved** smooth horizontal-lift\nexistence theorem, sitting *beside* \u2014 and explicitly NOT closing \u2014 the topological\nplaceholder `horizontalLift_exists_unconditional`\n(`Geometry/FiberBundle/Connection.lean`).\n\n## Why a new file, not an in-place discharge\n\nThe topological `_unconditional` marker quantifies over an *arbitrary* topological\nbundle (`[TopologicalSpace P]`, `LieAlgebraOf G = {coords : \u2115 \u2192 \u211d}` with no bracket,\nno norm, no vector-space structure, `pathVelocity_coords` a `Classical.choose`\nprojection). Over that model the horizontality conclusion is vacuous-or-false \u2014\nsession 252/573/576/605/670 established it is *provably unprovable as a theorem in\nplace* and softening it would be dishonest. So that 11-line sorry remains an honest\nopen marker; the real mathematics gets built here, over a genuinely smooth model.\n\n## The smooth model\n\nIn a local trivialization `\u03c0\u207b\u00b9(U) \u2245 U \u00d7 G`, model the base chart by a Banach space\n`B` and the group/fibre chart by a Banach space `E` (the Lie algebra in the\nexponential chart, or the matrix algebra for a matrix group). A connection in the\nchart is a gauge potential `A : B \u2192 (B \u2192L[\u211d] (E \u2192L[\u211d] E))`; pulled back along a path\n`\u03b3` with velocity `\u03b3'`, the horizontal-lift ODE is\n\n  `\u0121(t) = -(A(\u03b3(t)) (\u03b3'(t))) (g(t))`   (the field `liftField`).\n\nThe trivialized connection 1-form is `\u03c9(b,g)(v_b, v_g) = v_g + (A b v_b) g`\n(`connFormApply`); the lift `t \u21a6 (\u03b3(t), g(t))` is horizontal iff `\u03c9` annihilates its\nvelocity `(\u03b3'(t), \u0121(t))`, which is *exactly* the ODE.\n\n## Honest status (what this does and does NOT do)\n\n* `horizontalLift_chartLocal_of_picardLindelof` \u2014 **proved**, but **conditional on a\n  `IsPicardLindelof` hypothesis** (the name discloses this). For the general *linear*\n  gauge field discharging this unconditionally over the whole unit interval is genuinely\n  multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness\n  condition (`L\u00b7max \u2264 a\u2212r`), which for a linear field `M(t)\u00b7g` forces the operator bound\n  `< 1` over `[0,1]` \u2014 the unconditional general case needs Gronwall global existence /\n  interval gluing. The *gluing* half of that now lands below (`hasDerivWithinAt_Icc_glue`);\n  the subdivision bookkeeping that consumes it is still open.\n* `flatHorizontalLift_constDrift_exists` \u2014 **unconditional** and **non-degenerate**:\n  the flat connection with constant fibre drift `v`, whose lift `g(t) = g\u2080 + t\u00b7v`\n  genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via\n  `of_time_independent`.\n* `abelianHorizontalLift_exists` \u2014 **unconditional**, **non-degenerate**, and strictly\n  more general than `constDrift`: the abelian / g-independent connection (E-valued gauge\n  potential), whose lift ODE `\u0121 = -a(t)` is a pure continuous drift solved *directly by\n  the fundamental theorem of calculus* \u2014 **no Picard-Lindel\u00f6f, no Lipschitz, no\n  smallness**. Genuine horizontality is pinned to the actual derivative. For a\n  non-constant continuous `a` the lift is genuinely non-affine.\n* `abelianHorizontalLift_unique` \u2014 **uniqueness** companion of the abelian existence:\n  any two solutions agreeing at `t = 0` agree on all of `[0,1]` (`Set.EqOn`). At this\n  g-independent layer this is the elementary FTC uniqueness (zero-derivative difference\n  is constant), not Gronwall; with existence it gives existence-and-uniqueness of the\n  abelian lift on the unit interval.\n* **Abelian holonomy + cocycle patching** (`holonomy`, `holonomy_add_adjacent`,\n  `abelianHorizontalLift_eq_holonomy`, `transitionHolonomy`, `transitionHolonomy_cocycle`,\n  `abelianLift_transition_law`) \u2014 the chart-level equivariant-patching layer. The Wilson\n  line `hol(s,t) = \u222b\u209b\u1d57 liftField` composes additively along the path (path-composition\n  cocycle), every lift is `g 0 + hol(0,\u00b7)` (uniqueness-backed canonical form), and two\n  trivialization-lifts over a common base path differ by the initial offset plus a\n  transition holonomy that satisfies the \u010cech 1-cocycle condition on triple overlaps and\n  is an explicit coboundary \u2014 so the abelian lifts patch with no holonomy obstruction.\n  All axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only).\n* **Interval gluing across a seam** (`hasDerivWithinAt_Icc_glue`,\n  `abelianLift_shiftedFTC_hasDerivWithinAt`, `abelianHorizontalLift_concat`,\n  `abelianHorizontalLift_concat_exists`) \u2014 the subdivision layer that defeats\n  Picard-Lindel\u00f6f's smallness clause. Two solutions of the *same* field on `[0,t*]` and\n  `[t*,1]` with agreeing seam states splice into one solution on `[0,1]`; at the abelian\n  layer two *different* charts do the same provided their lift fields agree at the\n  handover time, and the spliced lift's endpoint is the **concatenated Wilson line**\n  `g\u2080 + hol\u2081(0,t*) + hol\u2082(t*,1)`. The seam hypothesis is load-bearing, not bookkeeping:\n  without it the splice has a corner and no two-sided within-`[0,1]` derivative exists\n  there at all. Unconditional (FTC witnesses only), with genuine horizontality on\n  whichever chart owns each time.\n* It does **NOT** close `horizontalLift_exists_unconditional` (different,\n  non-smooth types \u2014 bare `B \u00d7 E` chart, no bundle; the holonomy patching is chart-level\n  over a *common* base path, and the gluing is along a subdivided *time* interval, not\n  across overlapping *base* charts).\n\nCharter Layer 7 (Differential geometry / principal bundles),\n`docs/YANG-MILLS-CONSTRUCTION.md`.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara \u00a710.3.",
+      "body": "# Smooth horizontal-lift existence (chart-local, Picard-Lindel\u00f6f)\n\nThis module builds a **genuinely-stated, genuinely-proved** smooth horizontal-lift\nexistence theorem, sitting *beside* \u2014 and explicitly NOT closing \u2014 the topological\nplaceholder `horizontalLift_exists_unconditional`\n(`Geometry/FiberBundle/Connection.lean`).\n\n## Why a new file, not an in-place discharge\n\nThe topological `_unconditional` marker quantifies over an *arbitrary* topological\nbundle (`[TopologicalSpace P]`, `LieAlgebraOf G = {coords : \u2115 \u2192 \u211d}` with no bracket,\nno norm, no vector-space structure, `pathVelocity_coords` a `Classical.choose`\nprojection). Over that model the horizontality conclusion is vacuous-or-false \u2014\nsession 252/573/576/605/670 established it is *provably unprovable as a theorem in\nplace* and softening it would be dishonest. So that 11-line sorry remains an honest\nopen marker; the real mathematics gets built here, over a genuinely smooth model.\n\n## The smooth model\n\nIn a local trivialization `\u03c0\u207b\u00b9(U) \u2245 U \u00d7 G`, model the base chart by a Banach space\n`B` and the group/fibre chart by a Banach space `E` (the Lie algebra in the\nexponential chart, or the matrix algebra for a matrix group). A connection in the\nchart is a gauge potential `A : B \u2192 (B \u2192L[\u211d] (E \u2192L[\u211d] E))`; pulled back along a path\n`\u03b3` with velocity `\u03b3'`, the horizontal-lift ODE is\n\n  `\u0121(t) = -(A(\u03b3(t)) (\u03b3'(t))) (g(t))`   (the field `liftField`).\n\nThe trivialized connection 1-form is `\u03c9(b,g)(v_b, v_g) = v_g + (A b v_b) g`\n(`connFormApply`); the lift `t \u21a6 (\u03b3(t), g(t))` is horizontal iff `\u03c9` annihilates its\nvelocity `(\u03b3'(t), \u0121(t))`, which is *exactly* the ODE.\n\n## Honest status (what this does and does NOT do)\n\n* `horizontalLift_chartLocal_of_picardLindelof` \u2014 **proved**, but **conditional on a\n  `IsPicardLindelof` hypothesis** (the name discloses this). For the general *linear*\n  gauge field discharging this unconditionally over the whole unit interval is genuinely\n  multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness\n  condition (`L\u00b7max \u2264 a\u2212r`), which for a linear field `M(t)\u00b7g` forces the operator bound\n  `< 1` over `[0,1]` \u2014 the unconditional general case needs Gronwall global existence /\n  interval gluing. Both halves have since landed below: the *gluing* seam lemma\n  (`hasDerivWithinAt_Icc_glue`, s784) and the subdivision induction that consumes it\n  (`exists_hasDerivWithinAt_Icc_of_windows`, s786), giving the **unconditional general-\n  linear existence** `exists_horizontalLift_Icc_of_linear` on any `[a,b]` (s786\u2013787), and\n  \u2014 s850 \u2014 its **uniqueness** companion `horizontalLift_Icc_unique_of_linear` by Gronwall\n  (`ODE_solution_unique_of_mem_Icc_right`), so the chart-local linear lift is now an\n  existence-AND-uniqueness result (`horizontalLift_Icc_existsUnique_of_linear`).\n* `flatHorizontalLift_constDrift_exists` \u2014 **unconditional** and **non-degenerate**:\n  the flat connection with constant fibre drift `v`, whose lift `g(t) = g\u2080 + t\u00b7v`\n  genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via\n  `of_time_independent`.\n* `abelianHorizontalLift_exists` \u2014 **unconditional**, **non-degenerate**, and strictly\n  more general than `constDrift`: the abelian / g-independent connection (E-valued gauge\n  potential), whose lift ODE `\u0121 = -a(t)` is a pure continuous drift solved *directly by\n  the fundamental theorem of calculus* \u2014 **no Picard-Lindel\u00f6f, no Lipschitz, no\n  smallness**. Genuine horizontality is pinned to the actual derivative. For a\n  non-constant continuous `a` the lift is genuinely non-affine.\n* `abelianHorizontalLift_unique` \u2014 **uniqueness** companion of the abelian existence:\n  any two solutions agreeing at `t = 0` agree on all of `[0,1]` (`Set.EqOn`). At this\n  g-independent layer this is the elementary FTC uniqueness (zero-derivative difference\n  is constant), not Gronwall; with existence it gives existence-and-uniqueness of the\n  abelian lift on the unit interval.\n* **Abelian holonomy + cocycle patching** (`holonomy`, `holonomy_add_adjacent`,\n  `abelianHorizontalLift_eq_holonomy`, `transitionHolonomy`, `transitionHolonomy_cocycle`,\n  `abelianLift_transition_law`) \u2014 the chart-level equivariant-patching layer. The Wilson\n  line `hol(s,t) = \u222b\u209b\u1d57 liftField` composes additively along the path (path-composition\n  cocycle), every lift is `g 0 + hol(0,\u00b7)` (uniqueness-backed canonical form), and two\n  trivialization-lifts over a common base path differ by the initial offset plus a\n  transition holonomy that satisfies the \u010cech 1-cocycle condition on triple overlaps and\n  is an explicit coboundary \u2014 so the abelian lifts patch with no holonomy obstruction.\n  All axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only).\n* **Interval gluing across a seam** (`hasDerivWithinAt_Icc_glue`,\n  `abelianLift_shiftedFTC_hasDerivWithinAt`, `abelianHorizontalLift_concat`,\n  `abelianHorizontalLift_concat_exists`) \u2014 the subdivision layer that defeats\n  Picard-Lindel\u00f6f's smallness clause. Two solutions of the *same* field on `[0,t*]` and\n  `[t*,1]` with agreeing seam states splice into one solution on `[0,1]`; at the abelian\n  layer two *different* charts do the same provided their lift fields agree at the\n  handover time, and the spliced lift's endpoint is the **concatenated Wilson line**\n  `g\u2080 + hol\u2081(0,t*) + hol\u2082(t*,1)`. The seam hypothesis is load-bearing, not bookkeeping:\n  without it the splice has a corner and no two-sided within-`[0,1]` derivative exists\n  there at all. Unconditional (FTC witnesses only), with genuine horizontality on\n  whichever chart owns each time.\n* It does **NOT** close `horizontalLift_exists_unconditional` (different,\n  non-smooth types \u2014 bare `B \u00d7 E` chart, no bundle; the holonomy patching is chart-level\n  over a *common* base path, and the gluing is along a subdivided *time* interval, not\n  across overlapping *base* charts).\n\nCharter Layer 7 (Differential geometry / principal bundles),\n`docs/YANG-MILLS-CONSTRUCTION.md`.\n\nREFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara \u00a710.3.",
       "id": "horizontal_lift_picard",
       "label": "Horizontal Lift (smooth, Picard-Lindel\u00f6f)",
       "phase": 2,
@@ -48133,7 +48203,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "body": "# The Matrix Lift Probe: the s840 re-pricing falsifier, run\n\nThe claim under test (made s840, carried s841-846 unrun): the honest\nroad to the `horizontalLift` twins is charter Layer 7 \u2014 manifold-valued\nPicard-Lindel\u00f6f + flow extension + equivariant patching, ~900 LOC \u2014\nbecause \"Mathlib Picard-Lindel\u00f6f requires NormedSpace + HasDerivAt and\nthe bundle total space carries only TopologicalSpace.\"\n\nThe probe: for MATRIX gauge groups the lift equation in a trivialisation\nis the linear ODE g'(t) = -A(t)\u00b7g(t) in the ambient Banach algebra, and\nthat setting HAS the NormedSpace structure. Measured here:\n\n* Existence \u2014 Mathlib's `IsPicardLindelof` applies verbatim; one\n  instance yields a solution on the ENTIRE requested `Icc` (locality is\n  only the `L\u00b7T \u2264 a` arithmetic between the field bound and the ball).\n* Uniqueness \u2014 Gronwall (`ODE_solution_unique_of_mem_Icc_right`),\n  global-in-the-ball, same grade.\n\n## What this does and does not re-price (honest scope)\n\n1. The bundle-grade twins are NOT closed by this file \u2014 their statements\n   quantify over a bare TopologicalSpace total space with a\n  `Classical.choose` velocity; this probe lives at the matrix grade.\n2. Both named matrix-grade bricks are LANDED. Unitary-stay (s848): for\n   anti-Hermitian A both unitarity equations are conserved (star g \u00b7 g by\n   pointwise-zero derivative + mean-value constancy; g \u00b7 star g by the\n   Gronwall uniqueness route against the constant solution 1). Interval\n   CHAINING (s849): `matrixLift_chained_exists` gives existence on all\n   of `[0, T]` for arbitrary `T` from continuity + a norm bound alone \u2014\n   the `a`, `L`, `hstep` premises of `matrixLift_exists` are gone \u2014 by\n   finite induction over `\u23082CT\u2309\u208a + 1` Picard-Lindel\u00f6f slabs\n   (`matrixLift_exists_short`) glued at their seams\n   (`hasDerivWithinAt_glueAt`, `HasDerivWithinAt.union` at the junction,\n   vacuous on the far side). Nothing in either brick is manifold PL.\n3. Verdict for the Layer-7 pricing: the ~900-LOC estimate conflates the\n   manifold-general case with the matrix case; the matrix case rides\n   existing Mathlib API at two orders of magnitude less code. Recorded\n   in the s847 journal + attempt-log.",
+      "body": "# The Matrix Lift Probe: the s840 re-pricing falsifier, run\n\nThe claim under test (made s840, carried s841-846 unrun): the honest\nroad to the `horizontalLift` twins is charter Layer 7 \u2014 manifold-valued\nPicard-Lindel\u00f6f + flow extension + equivariant patching, ~900 LOC \u2014\nbecause \"Mathlib Picard-Lindel\u00f6f requires NormedSpace + HasDerivAt and\nthe bundle total space carries only TopologicalSpace.\"\n\nThe probe: for MATRIX gauge groups the lift equation in a trivialisation\nis the linear ODE g'(t) = -A(t)\u00b7g(t) in the ambient Banach algebra, and\nthat setting HAS the NormedSpace structure. Measured here:\n\n* Existence \u2014 Mathlib's `IsPicardLindelof` applies verbatim; one\n  instance yields a solution on the ENTIRE requested `Icc` (locality is\n  only the `L\u00b7T \u2264 a` arithmetic between the field bound and the ball).\n* Uniqueness \u2014 Gronwall (`ODE_solution_unique_of_mem_Icc_right`),\n  global-in-the-ball, same grade.\n\n## What this does and does not re-price (honest scope)\n\n1. The bundle-grade twins are NOT closed by this file \u2014 their statements\n   quantify over a bare TopologicalSpace total space with a\n  `Classical.choose` velocity; this probe lives at the matrix grade.\n2. Both named matrix-grade bricks are LANDED. Unitary-stay (s848): for\n   anti-Hermitian A both unitarity equations are conserved (star g \u00b7 g by\n   pointwise-zero derivative + mean-value constancy; g \u00b7 star g by the\n   Gronwall uniqueness route against the constant solution 1). Interval\n   CHAINING (s849, provenance corrected s850): `matrixLift_chained_exists`\n   gives existence on all of `[0, T]` for arbitrary `T` from continuity +\n   a norm bound alone \u2014 the `a`, `L`, `hstep` premises of\n   `matrixLift_exists` are gone. s849 proved it by a bespoke\n   `\u23082CT\u2309\u208a + 1`-slab induction with its own seam lemma; s850 measured\n   that `HorizontalLiftPicard.lean` had carried the general-linear\n   version (`exists_horizontalLift_Icc_of_linear`, s786\u2013787, same\n   construction) all along, re-proved the matrix theorem as that\n   corollary, and deleted the duplicates. Nothing in either brick is\n   manifold PL \u2014 and, since s850, general-linear UNIQUENESS\n   (`horizontalLift_Icc_unique_of_linear`, Gronwall) sits beside the\n   general-linear existence in `HorizontalLiftPicard.lean`.\n3. Verdict for the Layer-7 pricing: the ~900-LOC estimate conflates the\n   manifold-general case with the matrix case; the matrix case rides\n   existing Mathlib API at two orders of magnitude less code. Recorded\n   in the s847 journal + attempt-log.",
       "id": "matrix_horizontal_lift",
       "label": "Matrix Horizontal Lift",
       "phase": 2,
@@ -48141,7 +48211,7 @@
       "blockedBy": [
         "connection"
       ],
-      "desc": "The s840 item-2 falsifier, RUN \u2014 does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer \u2014 YES at the Banach-algebra grade \u2014 existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic), Gronwall uniqueness, and (s848) the unitary-stay conservation law: for anti-Hermitian A a solution starting in unitary \ud835\udd38 stays there (star g\u00b7g by pointwise-zero derivative, g\u00b7star g by Gronwall against the constant solution), and (s849) interval CHAINING \u2014 full-interval existence for arbitrary T with no step-bound premise, by finite induction over \u23082CT\u2309\u208a+1 Picard-Lindel\u00f6f slabs glued at their seams. Both named matrix-grade bricks are landed; what remains is the type gap to the bundle-grade twins.",
+      "desc": "The s840 item-2 falsifier, RUN \u2014 does Mathlib's existing ODE API solve the matrix-group lift equation g' = -A(t)g at a fraction of the Layer-7 estimate? Measured answer \u2014 YES at the Banach-algebra grade \u2014 existence on a full Icc from one IsPicardLindelof instance (locality is only the L*T <= a arithmetic), Gronwall uniqueness, and (s848) the unitary-stay conservation law: for anti-Hermitian A a solution starting in unitary \ud835\udd38 stays there (star g\u00b7g by pointwise-zero derivative, g\u00b7star g by Gronwall against the constant solution), and (s849, corrected s850) interval CHAINING \u2014 full-interval existence for arbitrary T with no step-bound premise; s849 built it by hand, s850 found the project already carried it (HorizontalLiftPicard.lean's general-linear exists_horizontalLift_Icc_of_linear, s786) and re-proved it as that corollary, retiring the duplicate seam lemmas. Both named matrix-grade bricks are landed (one as an in-house corollary); what remains is the type gap to the bundle-grade twins.",
       "relevance": "Three sessions carried the claim that the horizontalLift twins' only road is a ~900-LOC manifold-valued Picard-Lindelof build. This probe converts that third-hand claim into first-hand measurement \u2014 for MATRIX gauge groups, the linear lift ODE needs no manifold PL at all \u2014 the field is a mulLeft continuous linear map, Mathlib's IsPicardLindelof applies verbatim, and uniqueness is Gronwall. The bundle-grade twins are untouched (different types; the probe does not close them) but the Layer-7 pricing conversation now has a measured floor.",
       "diffRationale": "Medium. The mathematics is textbook linear-ODE theory; the work is instantiating Mathlib's IsPicardLindelof fields (nnnorm coercions, subtype time, interval arithmetic) honestly.",
       "ref": "Kobayashi & Nomizu I \u00a7II.3, Hartman (Ordinary Differential Equations) Ch. IV, Mathlib Analysis.ODE",
@@ -48149,7 +48219,7 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
-      "auditDate": "2026-08-16",
+      "auditDate": "2026-08-17",
       "links": [
         {
           "title": "Mathlib PicardLindelof",

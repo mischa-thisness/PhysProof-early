@@ -1,0 +1,317 @@
+# Session 851 — 2026-08-17 ("Layer 7 leaves the abelian grade": the first non-abelian bundle-grade horizontal lift, U(n), from three joins)
+
+## Goal
+
+The s850 close-out left one named next step on the horizontalLift road: "the one honest
+one-session move is a *statement* — a bundle-grade lift for a matrix structure group whose
+type carries a norm, so the landed analysis can reach it". This session ran the s841-style
+pre-flight before authoring a line: print the binders of `HorizontalPath`, `ConnectionForm`,
+`LieAlgebraOf`, `TangentData`, `pathVelocity_coords`, `PrincipalBundle`,
+`LocallyTrivialPrincipalBundle`, `LocalTrivialization`, and read the s787 Stage-4 assembly and
+the s797–799 Stage-5 payload. The pre-flight changed the deliverable from a *statement* to a
+*theorem*: `Connection.lean`'s marker cannot be reached (its Lie algebra is `{coords : ℕ → ℝ}`,
+its velocity is `Classical.choose` — no norm exists to carry a derivative), but the s799
+bundle-grade replacements DO exist over `LocallyTrivialPrincipalBundle` — only at the abelian
+`Multiplicative E` grade — and Stage 4's `exists_crossChart_pointCurve` is *generic in the
+structure group*: it needs only a solver predicate `Sol : ι → ℝ → ℝ → (ℝ → G) → Prop`. The
+matrix probe (s847–849) already built that solver at the Banach-algebra grade, including the
+unitary-stay conservation law. So the s840 "non-abelian extension on its own schedule" had all
+its parts on the shelf; the brick is the join at `G := unitary 𝔸`. Second thread: fold the
+peer seat's Cylindrical.lean brick (charter Layer 3 entry point, `fdeac65dd`/`1ae456c1d`) into
+the record with its axioms re-measured on main, and verify the first lifecycle run of the s850
+orphan-check wiring.
+
+**Outcome:** 0/1 open sorrys closed (by design — the topological marker is the s840 hole);
+1 new module (`UnitaryBundleLift.lean`, ~120 code LOC, 5 theorems + 1 def, all pure kernel,
+5 `assert_pure_kernel` guards) — the FIRST non-abelian bundle-grade horizontal lift in the
+tree, existence + windowwise uniqueness for structure group `unitary 𝔸` (so `U(n)`, every `n`);
+peer's Layer-3 brick credited with `#print axioms` reproduced on main; orphan-check tripwire
+verified live (fired on the unwired new module, cleared after one import line).
+
+## What we proved
+
+- `UnitaryBundleLift.matrixLift_mem_unitary_Icc` — unitary-stay on an arbitrary window
+  `[lo, hi]`: the s848 `[0,T]` conservation law (`matrixLift_mem_unitary`) transported by the
+  shift `u ↦ u + lo`. The shift needs three conversions, all library: continuity of the shifted
+  curve (`ContinuousOn.comp` with `continuous_add_const`), right-derivatives at shifted points
+  (`mono_of_mem_nhdsWithin (Icc_mem_nhdsGE_of_mem _)` then `HasDerivWithinAt.scomp` with the
+  translation, `one_smul` closes), and the two-sided window arithmetic (`linarith`). ~30 lines.
+- `UnitaryBundleLift.SolOdeUnitary` (def) — the unitary chart-local lift ODE as a Stage-4
+  solver predicate: the *coerced* fibre coordinate `s ↦ (c s : 𝔸)` of a `unitary 𝔸`-valued
+  window curve has `HasDerivWithinAt` velocity `−A_i(t)·(c t)` on `[lo, hi]`. Compare
+  `SolOde` (s797), whose fibre is the additive Banach space read multiplicatively; here the
+  product is the algebra's own, non-commutative one.
+- `UnitaryBundleLift.exists_solOdeUnitary` — Stage 4's solver hypothesis discharged at the
+  unitary grade: `exists_horizontalLift_Icc_of_linear` at `E := 𝔸`,
+  `A ↦ ContinuousLinearMap.mul ℝ 𝔸 (A i t)` (bound via `opNorm_mul_apply_le`) produces the
+  algebra-valued window solution from `(a : 𝔸)`; `matrixLift_mem_unitary_Icc` keeps it in the
+  group; the group-valued curve is `fun s => if h : g s ∈ unitary 𝔸 then ⟨g s, h⟩ else a`, and
+  `HasDerivWithinAt.congr_of_mem` transports the derivative through the coercion on the window
+  (junk off-window is never inspected). Reversed windows are vacuous, exactly as in
+  `exists_solOde`. ~35 lines.
+- `UnitaryBundleLift.solOdeUnitary_unique_on_window` — two `SolOdeUnitary` solutions on the
+  same window with the same value at `lo` agree on the window as group elements:
+  `horizontalLift_Icc_unique_of_linear` (s850, Gronwall) at `E := 𝔸`, then `Subtype.ext` of
+  the coerced curves. ~15 lines. This is the first consumer of yesterday's brick.
+- `UnitaryBundleLift.exists_bundle_horizontalLift_unitary` and `_from` — the Stage-5 payload
+  over `LocallyTrivialPrincipalBundle (unitary 𝔸) P M ι`: for a continuous base path,
+  per-chart anti-Hermitian fields with per-chart bounds and continuity, and an initial
+  fibre coordinate (resp. an initial point `p₀` over `γ 0`, with windows-in-patch exposed),
+  a subdivision, patch assignment, windowwise unitary curves and one path `p : ℝ → P` exist
+  with each window's fibre coordinate solving `ġ = −A_{idx n}(t)·g` and `π (p s) = γ s`.
+  Both are one-line applications of Stage 4 (`exists_crossChart_pointCurve(_from)`) with
+  `Sol := SolOdeUnitary A`. `IsTopologicalGroup (unitary 𝔸)` comes from Mathlib
+  (`Topology/Algebra/Star/Unitary.lean`) given `ContinuousMul` + `ContinuousStar`.
+- Probes: over `𝔸 = ℂ` with the constant anti-Hermitian field `A ≡ I`, the solver returns
+  a window solution of `ġ = −i·g` from `1` — the rotating phase `e^{−it}`, a genuinely moving
+  unitary curve — and uniqueness pins any two such to each other. (`unitary ℂ` is commutative;
+  the probe exercises the unitary-stay and subtype plumbing, the theorems are stated for
+  arbitrary `𝔸`.)
+
+## What we advanced but didn't complete
+
+- `horizontalLift_unique` (`Connection.lean:1608`) — second genuine `decomposition:` family
+  entry (s850 gave it the first). What separates the landed mathematics from the marker is
+  now stated three ways in the tree: the marker's NOTE (s850), `HorizontalVelocity.lean`'s
+  header (s799), and this module's header — the marker's own types (`LieAlgebraOf G` with
+  coordinate lists, `Classical.choose` velocity) cannot host a derivative; the honest bundle-
+  grade mathematics lives over `LocallyTrivialPrincipalBundle` and now reaches `U(n)`. Not
+  closed and not closable by proof effort (s840). Named next bricks: the `SU(n)` determinant
+  refinement (a conservation law for `det`, out of scope since s848), a gauge law tying `A i`
+  to `A j` on overlaps (needs differentiable transitions — the standing smooth-grade item),
+  continuity of the assembled `p`.
+- **Cylindrical.lean (charter Layer 3 entry point) — credited, not authored here.** Landed by
+  the peer seat as `fdeac65dd` (design/prose corrected in `1ae456c1d`) under
+  `prop-2026-08-17-001`. Stated as measured on main this session
+  (`lake env lean` at `1ae456c1d`): `CylindricalMeasure.charFn_zero`, `charFn_ofMeasure`,
+  `ofMeasure_eq_of_extends`, `diracZero`, `ofMeasure`, `WeakDual.measurable_eval` →
+  `[propext, Classical.choice, Quot.sound]`; `minlos_extension_axiom` →
+  `[propext, Classical.choice, PhysProof.minlos_extension_axiom, Quot.sound]`. Design as the
+  peer reported it: `CylindricalMeasure E` (E a bare real vector space) = finite-dimensional
+  marginals `marginal n f : Measure (Fin n → ℝ)`, all probability measures, with ONE
+  linear-consistency law `marginal m (fun j => ∑ i, M j i • f i) = (marginal n f).map (M.mulVec)`
+  for every real `m×n` matrix `M` (Schwartz's definition — the law that makes the Minlos
+  statement true; a merely projective family admits counterexamples); `charFn` a definition;
+  cylinder σ-algebra on `WeakDual ℝ E` as `⨆ f, comap (ω ↦ ω f)`; inhabitants `diracZero`,
+  `ofMeasure ν`; `Extends`; nuclearity `Seminorm.IsHilbertian / IsHilbertSchmidtEmbedding /
+  class IsHilbertNuclear` compatible with Douglas–Hoback `bochner`; ONE axiom
+  `minlos_extension_axiom` (existence only, charter §4.3 docstring, retirement route
+  `Kolmogorov.lean` ~0.6k + `Minlos.lean` ~3.5–4k after the design judge corrected the
+  first ~8k estimate — the marginal form does not need finite-dim Bochner), 7 + 7 guards,
+  registry line in `MathLibDebt.lean`, one root import. The judge's verified extension source
+  (`~/.claude/plans/cylindrical-merged-verified.lean`, 499 lines, 1 sorry) is the Layer-4
+  first slice: Gaussian witness → Kolmogorov glue → σ-algebra lemmas → `charFn_neg` →
+  `toProjectiveFamily` bridge.
+
+## What worked / what didn't
+
+- **Worked: the pre-flight changed the deliverable, upward.** The narrative asked for a
+  *statement*; printing binders showed the statement over `Connection.lean`'s types is
+  unreachable by construction, while the s799 replacements plus Stage 4's group-genericity
+  meant a *theorem* was three joins away. Nothing was invented: the algebra solver, the
+  unitary-stay law, the general-linear uniqueness and the assembly all pre-existed. This is
+  the s850 lesson (in-house before Mathlib) applied to a design decision instead of a search —
+  "grep the tree" here meant "read `CrossChartLift.lean`'s `Sol` parameter".
+- **Worked: the s850 tripwire on its first real customer.** `bash scripts/check-orphans.sh`
+  before the root import: `✖ ORPHANED (1) — PhysProof.Geometry.FiberBundle.UnitaryBundleLift`;
+  after one import line: `✓ no orphaned modules`. And this session's `make session` Wave 1
+  ran it inside the *Audit scan* dimension (0 failures) — the fix's thesis ("name the COMMAND
+  that runs the check") held on its first lifecycle run.
+- **What cost time:** `omit … in` must precede the docstring, not sit between the docstring
+  and `theorem` ("unexpected token 'omit'; expected 'lemma'"); `continuous_add_right` is
+  deprecated for `continuous_add_const`. Two one-line fixes; the mathematics elaborated first
+  pass in the scratch probe.
+- **Rejected:** stating the unitary lift over `Connection.lean`'s `HorizontalPath` (impossible
+  as typed); generalising `matrixLift_mem_unitary` in place to `[a,b]` (touches three s848
+  theorems; the shift lemma is 30 lines and leaves them alone); claiming `SU(n)` (the
+  determinant conservation is a separate brick and the s848 header says so).
+- **Coordination:** the peer seat closed s849, merged Cylindrical.lean, wrote heartbeat 566
+  and cleared the tree before this session's `make session`; no shared-index incident this
+  session (the s850 `git_add_tracked` step 3b is live but was not exercised — nothing foreign
+  was dirty).
+
+## Proof patterns discovered
+
+- Group-generic assembly + algebra-grade solver: when a Stage-4-style theorem takes an
+  abstract solver predicate `Sol : ι → ℝ → ℝ → (ℝ → G) → Prop`, a non-abelian instance costs
+  exactly one solver theorem `∀ i lo hi a, ∃ c, c lo = a ∧ Sol i lo hi c`; state `Sol` on
+  the coerced fibre coordinate `(c s : 𝔸)` so the derivative lives in the algebra and the
+  group is a subtype read off by `dif` + `HasDerivWithinAt.congr_of_mem`.
+- Window shift for `[0,T]` conservation laws: `key := law (fun u => A (u + lo)) (hi − lo)
+  (fun u => g (u + lo)) …`, with `HasDerivWithinAt.scomp u ((hasDerivAt_id u).add_const lo)
+  .hasDerivWithinAt (MapsTo (·+lo) (Ici u) (Ici (u+lo)))` and `simpa` (`one_smul`); recover
+  at `s` via `key (s − lo)`.
+- `unitary 𝔸` as a structure group: `Group`, subtype `TopologicalSpace`, and
+  `IsTopologicalGroup` are all Mathlib instances given `[ContinuousMul 𝔸] [ContinuousStar 𝔸]`
+  (`Mathlib/Topology/Algebra/Star/Unitary.lean`); a `NormedRing` supplies `ContinuousMul`.
+
+## Difficulty calibration
+
+- `horizontalLift_unique`: rated HARD, actually EASY-MEDIUM at the grade the mathematics
+  reaches — the non-abelian bundle-grade existence + windowwise uniqueness landed in ~120 LOC
+  first-pass; the HARD is entirely the type gap the s840 decision keeps open (leave the
+  rating; the strategy card should say "reachable at the LocallyTrivial grade for U(n)").
+- `exists_bundle_horizontalLift_unitary`: rated MEDIUM (statement, ~120–180 LOC, risk =
+  Classical.choose velocity), actually MEDIUM as a THEOREM (~120 LOC) — size held, kind
+  under-predicted, risk dissolved by moving grades rather than fighting the type.
+- `Cylindrical.lean` (peer): rated EASY–MEDIUM ~150 LOC, actually MEDIUM ~475 lines with
+  prose/guards — shape held (type design was the risk, resolved by the linear-consistency
+  law), size under by ~3× once documentation is counted.
+
+## Literature
+
+- Kobayashi & Nomizu, *Foundations of Differential Geometry* I, Thm II.3.1 + Prop II.3.2
+  (existence and uniqueness of horizontal lifts) — the classical target; today's theorems
+  are the `U(n)`, locally-trivial, per-chart form. https://doi.org/10.1002/9781118165584
+- Nakahara, *Geometry, Topology and Physics* §10.3 — parallel transport in a local
+  trivialisation, the physical reading of `ġ = −A(γ(t))(γ'(t)) g`.
+- Mathlib `Mathlib/Topology/Algebra/Star/Unitary.lean` — `IsTopologicalGroup (unitary R)`;
+  `Mathlib/Analysis/ODE/Gronwall.lean`; `Mathlib/Analysis/Normed/Operator/Mul.lean`
+  (`ContinuousLinearMap.mul`, `opNorm_mul_apply_le`).
+- Schwartz, *Radon Measures on Arbitrary Topological Spaces and Cylindrical Measures*
+  (1973) — the linear-consistency definition of a cylindrical measure the peer's Layer-3 brick
+  adopts; Minlos (1959) for the extension theorem it axiomatises.
+- Douglas–Hoback, `mrdouglasny/OSforGFF` (arXiv:2603.15770) — the `bochner`/Minlos route
+  the peer's nuclearity definitions are made verbatim-compatible with.
+
+## Formalization insights
+
+- "Generic in the structure group" was a property Stage 4 had for two months without anyone
+  cashing it: `Sol` was a parameter precisely so the abelian solver could be swapped later, and
+  the swap turned out to be a solver theorem plus a subtype coercion. The design was right;
+  the follow-through was waiting on the matrix bricks (s847–849) — and on someone printing
+  the parameter's type.
+- Non-abelian arrives through the ALGEBRA, not the group: the ODE is stated for `g : ℝ → 𝔸`
+  and the group enters only as an invariant set (unitary-stay). That is why no manifold
+  structure on `U(n)` was ever needed — the group is a closed subset of a Banach algebra where
+  Mathlib's ODE theory already lives.
+- The peer's Layer-3 design carries the same shape one floor down: `CylindricalMeasure` is
+  stated on a bare vector space with the topology entering only in the Minlos axiom's
+  hypotheses — the object is defined where the mathematics is cheap, the analysis attaches
+  where it is needed.
+
+## In plain language
+
+Yesterday proved that two hikers obeying one turn-by-turn rule from one trailhead walk one
+trail, for frames that can only *slide* along the trail (the abelian case that earlier
+sessions had reached at the bundle level). Today the frames are allowed to *rotate* — like a
+gyroscope's orientation, which for the unitary group means a complex rotation matrix. Three
+things that were already on the shelf make it work: the rotating-frame equation can be solved
+in the algebra of all matrices (yesterday's and s847's theorems); a frame that starts as a
+true rotation stays a true rotation (s848's conservation law, slid along to whichever stretch
+of trail you are on); and the hand-off between map sheets never asked what kind of frame it
+was carrying (s787's assembly). Two rotating frames obeying one rule from one start never
+disagree — Gronwall again. What is still not proved: that the rule on one map sheet is
+consistent with the rule on the next (that would need smooth transitions), that the frame's
+determinant stays one (`SU(n)`), and anything about the older topological-only statement in
+`Connection.lean`, whose types cannot hold a derivative and which stays open on purpose.
+
+Analogy confidence: 76/100
+
+## How this connects to the mass gap
+
+Yang-Mills is a theory of connections on principal `SU(N)`-bundles; the charter's Layer 7
+needs horizontal lifts (parallel transport, holonomy, curvature) for the gauge groups the
+theory is actually about, and until today every bundle-grade lift in the tree was over an
+abelian group — a road that provably does not lead to `SU(N)`. Today the road reaches `U(n)`
+for every `n` at the locally-trivial grade with real derivatives: existence of the lift over
+any continuous base path, and uniqueness on each window. The remaining Layer-7 items are now
+concrete and named — the `SU(n)` determinant conservation, the gauge law across overlaps
+(smooth transitions), continuity of the assembled path — rather than "the non-abelian
+extension" as a phrase. One floor down, the peer's Layer-3 entry point opened the measure-
+theoretic side (cylindrical measures, the Minlos axiom with a priced retirement route), which
+is where the Yang-Mills *measure* will eventually live. The It-from-Bit angle: the non-abelian
+brick was information the tree already contained — three theorems and one unfilled parameter
+— and the only new content was the join.
+
+## What should happen next
+
+1. **`SU(n)` determinant conservation** at the algebra grade: for `𝔸 = Matrix (Fin n) (Fin n) ℂ`
+   and traceless anti-Hermitian `A`, `det (g t) = 1` propagates (Jacobi/Liouville:
+   `(det g)' = tr(−A)·det g = 0`). Mathlib has `Matrix.det` and the derivative of `det`
+   along a curve (`HasDerivAt` of `Matrix.det`? — grep `Matrix.det` + `HasDerivAt` in
+   `Mathlib/Analysis/Calculus/` first; if absent, `Matrix.det_succ_row` induction is the
+   in-house route). MEDIUM, ~150 LOC, key risk: the derivative-of-determinant lemma.
+2. **`prop-2026-08-08-005` in the measured order** (s850: 61 carriers, 60 in
+   `Analysis/UnboundedOperator/`, one cross-layer site): prop-009 predicate swap first.
+   Standing authorization covers execution.
+3. **Layer-4 first slice** (peer's verified source, `~/.claude/plans/cylindrical-merged-
+   verified.lean`): Gaussian cylindrical family from a covariance form via
+   `multivariateGaussian`, then Kolmogorov glue — coordinate with the peer seat if it is
+   still driving.
+4. **Delete the transient memory** `project_s851_credit_paragraph_cylindrical` — folded above.
+
+### Previous predictions
+
+- s850: "bundle-grade matrix-group lift statement: MEDIUM ~120–180 LOC, key risk
+  `pathVelocity_coords` is `Classical.choose`-opaque" — size HELD (~120), kind EXCEEDED
+  (theorem, not statement), risk DISSOLVED by moving grades rather than fighting the type.
+- s850: "prop-009 predicate swap: MEDIUM–HARD" — not attempted this session; carried.
+- s849 (peer's item): "Cylindrical.lean scaffold EASY–MEDIUM ~150 LOC one session" — landed
+  in one session at 475 lines including prose/guards; type design was indeed the risk and
+  was resolved by the linear-consistency law.
+
+### Predictions for next session
+
+- `SU(n)` determinant conservation (`MatrixHorizontalLift.lean` or a new
+  `SpecialUnitaryLift.lean`): MEDIUM, ~150 LOC, key risk: Mathlib's derivative of `det`
+  along a curve (Jacobi's formula) — if absent, ~80 extra LOC of in-house Jacobi.
+- prop-009 (`PVMRepresentsC` swap over `SpectralTheorem.lean`): MEDIUM–HARD, ~300–500 LOC,
+  key risk: nine restatements, hypothesis-type closure (s815).
+
+## Open questions
+
+- Stage 4's assembly is generic in `G` and now has two instances (abelian `Multiplicative E`,
+  non-abelian `unitary 𝔸`). Is there a single statement over an arbitrary complete normed
+  algebra's *unit group* `𝔸ˣ` (GL(n)) with no star at all — existence needs only that
+  solutions of `ġ = −A g` from an invertible start stay invertible, which is Liouville's
+  formula / the inverse-ODE `(g⁻¹)' = g⁻¹ A` — that would subsume both without an
+  anti-Hermitian hypothesis?
+- The `verify-docs-read.py` gate reads "the newest transcript in the project dir". With two
+  concurrent conversations, the newest is whichever wrote last — the peer's transcript could
+  have made this seat's contract read 0/40 (it did not this time). Worth a per-session
+  transcript pin.
+
+---
+
+## Sorry status changes
+
+- No `.sorry-db` status changes. `horizontalLift_unique` gains a second `decomposition:`
+  entry (s851, partial — non-abelian bundle-grade lift landed at the `LocallyTrivial` grade).
+- New declarations (never sorried): `UnitaryBundleLift.{matrixLift_mem_unitary_Icc,
+  SolOdeUnitary, exists_solOdeUnitary, solOdeUnitary_unique_on_window,
+  exists_bundle_horizontalLift_unitary, exists_bundle_horizontalLift_unitary_from}`.
+
+Scanner: 8 open (7 + 1 orphaned record), 677 done (+0 this session)
+
+## Session audit (22 dimensions)
+
+From the s851 briefing (`make session`, 19:44):
+
+```
+**15/22 PASS** | 7 warnings | 0 critical | 0 skipped
+PASS: Audit scan, Vacuous declarations, Axiom contagion, Dependency graph, Signature drift,
+Full axiom audit, Proof metrics, Noncomputable audit, Structure fields, Tautology audit,
+Instance sorrys, Citation lint, Dashboard YAML, Proof chain, @[nolint] audit
+### WARNING: Axiom traces / Sorry docs (26/33) / @[csimp] (native_decide 209) / #lint (367,
+chronic) / Import hygiene (nuclear 50) / Environment replay (background) / Vacuous axioms (1,
+by design)
+```
+
+Manual observations: the *Audit scan* dimension now includes the orphan check (first
+lifecycle run — clean); the check fired live on the unwired new module before its root import
+and cleared after. `make integrity` at s850 close: 44 standalone checks, cooccurrence-guard
+retired.
+
+## Files modified
+
+- `PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean` (new, ~330 lines incl. header):
+  the non-abelian bundle-grade lift; wired into `PhysProof.lean` (one import line).
+- `JOURNAL/session-851.md`, `.svg`, `.mobile.svg`; `heartbeats.md` (#567).
+
+## Activity log highlights
+
+- `session_start` 851 · `strategy` horizontalLift_unique (pre-flight: compare binders).
+- `discovery` exists_bundle_horizontalLift_unitary — first non-abelian bundle-grade lift.
+- `calibration` orphan-check — live tripwire test on the first new module since s850.
+- (see feed for the remaining explain / connection / milestone events)

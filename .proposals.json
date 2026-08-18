@@ -1296,6 +1296,18 @@
       "status": "approved",
       "resolved_at": "2026-08-17T23:23:26Z",
       "resolution_note": "Approved by Mischa in-conversation 2026-08-17 ('do (a) then start on prop-2026-08-17-001'); executing smallest-brick-first: Analysis/Measure/Cylindrical.lean this session in worktree wt/cylindrical-l3 (peer s850 session owns Geometry/FiberBundle + lifecycle); Analysis/Gaussian/HilbertGaussian.lean deferred to the next slice"
+    },
+    {
+      "id": "prop-2026-08-18-001",
+      "created_at": "2026-08-18T02:12:40Z",
+      "expires_at": "2026-09-17T02:12:40Z",
+      "session": 851,
+      "level": 2,
+      "title": "Address moderate drift detected by meta-review 2026-08-18",
+      "rationale": "Meta-review flagged moderate drift. FAIL: undisclosed vacuous declaration(s): quantumDiscord_nonneg, wilsonAction_continuum_limit \u2014 an exfalso from a false hypothesis, or a trivial proof carrying no disclosure tag. WARN: per-session avg over 20: manual=5.0/15 \u00b7 thinking=0.0/3 \u00b7 svg=1.2/1; level-3 action markers detected: Mathlib version change \u2014 verify approval; 1130 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1094, 'regime_land_informational': 24, 'svg_missing': 2, 'end_session_failed': 12, 'user_loop_end': 3, 'svg_twin_missing': 3, 'lifecycle_step_killed': 4, 'warm_start_died': 1, 'my_own_process_group': 1, 'loop_lock_contended': 5}. See META/review-2026-08-18.md for full detail. Auto-drafted by meta-review.py.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -111,6 +111,7 @@ import PhysProof.Geometry.FiberBundle.LocalTriviality
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import PhysProof.Geometry.FiberBundle.MatrixHorizontalLift
+import PhysProof.Geometry.FiberBundle.UnitaryBundleLift
 import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.BundleHorizontalLift
 import PhysProof.Geometry.FiberBundle.HorizontalVelocity

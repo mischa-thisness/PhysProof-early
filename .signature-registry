@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T17:23:51.910638",
+  "generated": "2026-08-17T20:11:39.541335",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3008,6 +3008,182 @@
       "kind": "theorem",
       "signature": "theorem mulVec_kronecker_prod {m n : Type*} [Fintype m] [Fintype n] {R : Type*} [CommSemiring R] (A : Matrix m m R) (B : Matrix n n R) (a : m \u2192 R) (b : n \u2192 R) : (A \u2297\u2096 B).mulVec (fun p => a p.1 * b p.2) = fun p => (A.mulVec a) p.1 * (B.mulVec b) p.2",
       "hash": "d835acaafddde009"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::_root_.Seminorm.IsHilbertian": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 169,
+      "name": "_root_.Seminorm.IsHilbertian",
+      "kind": "def",
+      "signature": "def _root_.Seminorm.IsHilbertian (p : Seminorm \u211d E) : Prop := \u2200 x y : E, p (x + y) ^ 2 + p (x - y) ^ 2 = 2 * (p x ^ 2 + p y ^ 2) /",
+      "hash": "0c599fa39b8ebea2"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::_root_.Seminorm.innerProd": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 174,
+      "name": "_root_.Seminorm.innerProd",
+      "kind": "def",
+      "signature": "def _root_.Seminorm.innerProd (p : Seminorm \u211d E) (x y : E) : \u211d := (p (x + y) ^ 2 - p (x - y) ^ 2) / 4 /",
+      "hash": "f79eb60bfa3a2aa0"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::_root_.Seminorm.IsOrthonormalSeq": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 178,
+      "name": "_root_.Seminorm.IsOrthonormalSeq",
+      "kind": "def",
+      "signature": "def _root_.Seminorm.IsOrthonormalSeq (p : Seminorm \u211d E) {n : \u2115} (e : Fin n \u2192 E) : Prop := \u2200 i j, p.innerProd (e i) (e j) = if i = j then 1 else 0 /",
+      "hash": "421d5dd666b09aa1"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::_root_.Seminorm.IsHilbertSchmidtEmbedding": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 184,
+      "name": "_root_.Seminorm.IsHilbertSchmidtEmbedding",
+      "kind": "def",
+      "signature": "def _root_.Seminorm.IsHilbertSchmidtEmbedding (p q : Seminorm \u211d E) : Prop := q \u2264 p \u2227 \u2203 C : \u211d, \u2200 (n : \u2115) (e : Fin n \u2192 E), p.IsOrthonormalSeq e \u2192 \u2211 i, q (e i) ^ 2 \u2264 C /",
+      "hash": "43ad93b1f18e4e8f"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::IsHilbertNuclear": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 193,
+      "name": "IsHilbertNuclear",
+      "kind": "class",
+      "signature": "class IsHilbertNuclear (E : Type*) [AddCommGroup E] [Module \u211d E] [TopologicalSpace E] : Prop where nuclear_hilbert_embeddings : \u2203 p : \u2115 \u2192 Seminorm \u211d E, (\u2200 n, (p n).IsHilbertian) \u2227 WithSeminorms (fun n => p n) \u2227 (\u2200 n, (p (n + 1)).IsHilbertSchmidtEmbedding (p n))",
+      "hash": "862001cd68d92989"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::WeakDual.cylinderMeasurableSpace": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 215,
+      "name": "WeakDual.cylinderMeasurableSpace",
+      "kind": "instance",
+      "signature": "instance WeakDual.cylinderMeasurableSpace : MeasurableSpace (WeakDual \u211d E) := \u2a06 f : E, MeasurableSpace.comap (fun \u03c9 : WeakDual \u211d E => \u03c9 f) inferInstance /",
+      "hash": "0df4c1d4bdbf7e2a"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::WeakDual.measurable_eval": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 219,
+      "name": "WeakDual.measurable_eval",
+      "kind": "theorem",
+      "signature": "theorem WeakDual.measurable_eval (f : E) : Measurable (fun \u03c9 : WeakDual \u211d E => \u03c9 f)",
+      "hash": "6b2cb833501837a3"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::WeakDual.evalAt": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 226,
+      "name": "WeakDual.evalAt",
+      "kind": "def",
+      "signature": "def WeakDual.evalAt {n : \u2115} (f : Fin n \u2192 E) : WeakDual \u211d E \u2192 (Fin n \u2192 \u211d) := fun \u03c9 i => \u03c9 (f i)",
+      "hash": "8ca9db108b8eb177"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::WeakDual.measurable_evalAt": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 229,
+      "name": "WeakDual.measurable_evalAt",
+      "kind": "theorem",
+      "signature": "theorem WeakDual.measurable_evalAt {n : \u2115} (f : Fin n \u2192 E) : Measurable (WeakDual.evalAt f)",
+      "hash": "e904dc28f2acf772"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::measurable_mulVec": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 238,
+      "name": "measurable_mulVec",
+      "kind": "theorem",
+      "signature": "theorem measurable_mulVec {m n : \u2115} (M : Matrix (Fin m) (Fin n) \u211d) : Measurable (fun v : Fin n \u2192 \u211d => M.mulVec v)",
+      "hash": "d644c2f089959225"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::CylindricalMeasure": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 262,
+      "name": "CylindricalMeasure",
+      "kind": "structure",
+      "signature": "structure CylindricalMeasure (E : Type*) [AddCommGroup E] [Module \u211d E] where /",
+      "hash": "c48616662437dc89"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::diracZero": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 281,
+      "name": "diracZero",
+      "kind": "def",
+      "signature": "def diracZero : CylindricalMeasure E where marginal _ _",
+      "hash": "4e3909f9ed549a59"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::charFn": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 293,
+      "name": "charFn",
+      "kind": "def",
+      "signature": "def charFn (\u03bc : CylindricalMeasure E) (f : E) : \u2102 := \u222b t : Fin 1 \u2192 \u211d, Complex.exp (Complex.I * (t 0 : \u2102)) \u2202(\u03bc.marginal 1 (fun _ => f)) /",
+      "hash": "21a24502aa1af39c"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::marginal_one_zero": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 298,
+      "name": "marginal_one_zero",
+      "kind": "theorem",
+      "signature": "theorem marginal_one_zero (\u03bc : CylindricalMeasure E) : \u03bc.marginal 1 (fun _ => (0 : E)) = Measure.dirac 0",
+      "hash": "534ad40ed8bc9531"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::charFn_zero": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 312,
+      "name": "charFn_zero",
+      "kind": "theorem",
+      "signature": "theorem charFn_zero (\u03bc : CylindricalMeasure E) : \u03bc.charFn 0 = 1 := by unfold charFn rw [marginal_one_zero, integral_dirac] simp",
+      "hash": "4eb321ef078662e1"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::ofMeasure": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 325,
+      "name": "ofMeasure",
+      "kind": "def",
+      "signature": "def ofMeasure (\u03bd : Measure (WeakDual \u211d E)) [IsProbabilityMeasure \u03bd] : CylindricalMeasure E where marginal _ f",
+      "hash": "435ad5d732e3a7e7"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::charFunctional": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 339,
+      "name": "charFunctional",
+      "kind": "def",
+      "signature": "def charFunctional (\u03bd : Measure (WeakDual \u211d E)) (f : E) : \u2102 := \u222b \u03c9, Complex.exp (Complex.I * ((\u03c9 f : \u211d) : \u2102)) \u2202\u03bd /",
+      "hash": "1ed77e394686c242"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::charFn_ofMeasure": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 344,
+      "name": "charFn_ofMeasure",
+      "kind": "theorem",
+      "signature": "theorem charFn_ofMeasure (\u03bd : Measure (WeakDual \u211d E)) [IsProbabilityMeasure \u03bd] (f : E) : (ofMeasure \u03bd).charFn f = charFunctional \u03bd f",
+      "hash": "d0b889913da26dee"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::Extends": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 355,
+      "name": "Extends",
+      "kind": "def",
+      "signature": "def Extends (\u03bd : Measure (WeakDual \u211d E)) (\u03bc : CylindricalMeasure E) : Prop := \u2200 (n : \u2115) (f : Fin n \u2192 E), \u03bd.map (WeakDual.evalAt f) = \u03bc.marginal n f /",
+      "hash": "5469e084ba82f939"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::extends_ofMeasure": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 360,
+      "name": "extends_ofMeasure",
+      "kind": "theorem",
+      "signature": "theorem extends_ofMeasure (\u03bd : Measure (WeakDual \u211d E)) [IsProbabilityMeasure \u03bd] : Extends \u03bd (ofMeasure \u03bd)",
+      "hash": "040d01b50895718c"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::ofMeasure_eq_of_extends": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 365,
+      "name": "ofMeasure_eq_of_extends",
+      "kind": "theorem",
+      "signature": "theorem ofMeasure_eq_of_extends (\u03bd : Measure (WeakDual \u211d E)) [IsProbabilityMeasure \u03bd] (\u03bc : CylindricalMeasure E) (h : Extends \u03bd \u03bc) : ofMeasure \u03bd = \u03bc",
+      "hash": "2029074338c1eb1e"
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean::charFn_eq_charFunctional_of_extends": {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 370,
+      "name": "charFn_eq_charFunctional_of_extends",
+      "kind": "theorem",
+      "signature": "theorem charFn_eq_charFunctional_of_extends (\u03bd : Measure (WeakDual \u211d E)) [IsProbabilityMeasure \u03bd] (\u03bc : CylindricalMeasure E) (h : Extends \u03bd \u03bc) (f : E) : \u03bc.charFn f = charFunctional \u03bd f",
+      "hash": "e107dcff8e190e02"
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
@@ -17531,7 +17707,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::mathlibDebtCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1086,
+      "line": 1102,
       "name": "mathlibDebtCount",
       "kind": "def",
       "signature": "def mathlibDebtCount : \u2115 := mathlibDebtItems.length /-! ## Frontier-Research Axiom Classification (session 341) Distinct from `mathlibDebtItems` (which retire when upstream Mathlib gains the corresponding lemma), the `frontierResearchItems` list captures axioms that encode *deliberately deferred research-frontier physics statements* \u2014 claims that are not blocked on a Mathlib upstream lemma but on the underlying physics not yet having a unique formal-mathematical encoding. These axioms are honest",
@@ -17539,7 +17715,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1115,
+      "line": 1131,
       "name": "frontierResearchItems",
       "kind": "def",
       "signature": "def frontierResearchItems : List String := [",
@@ -17547,7 +17723,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1357,
+      "line": 1373,
       "name": "frontierResearchCount",
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115 := frontierResearchItems.length /-! ## Principled Mathlib Debt Axioms Standard algebraic facts in characteristic 0 that Mathlib has not yet formalized. Each axiom below should be replaced with a proof (or a Mathlib import) when the corresponding upstream infrastructure arrives. -/ universe u /",
@@ -17555,7 +17731,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1386,
+      "line": 1402,
       "name": "symMap_descent_injective",
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
@@ -17563,7 +17739,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::elemMap_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1446,
+      "line": 1462,
       "name": "elemMap_injective",
       "kind": "theorem",
       "signature": "theorem elemMap_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.elemMap \u2102 h n a = 0 \u2192 a = 0",
@@ -17571,7 +17747,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1475,
+      "line": 1491,
       "name": "antiExtLift_injective",
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
@@ -17579,7 +17755,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1510,
+      "line": 1526,
       "name": "exterior_gramDet_quadForm_definite",
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
@@ -17587,7 +17763,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1600,
+      "line": 1616,
       "name": "stepFun_tendsto_continuous_of_finite_borel_measure",
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
@@ -17595,7 +17771,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1705,
+      "line": 1721,
       "name": "OrthogonalizingEvolution",
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where /",
@@ -17603,7 +17779,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1728,
+      "line": 1744,
       "name": "piHbarHalfJouleSeconds",
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d := (16566 / 10000) * (10 : \u211d) ^ (-34 : \u2124) /",
@@ -17611,7 +17787,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::margolus_levitin_bare_positivity_yields_false": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1781,
+      "line": 1797,
       "name": "margolus_levitin_bare_positivity_yields_false",
       "kind": "theorem",
       "signature": "theorem margolus_levitin_bare_positivity_yields_false (h : \u2200 E \u03c4 : \u211d, 0 < E \u2192 0 < \u03c4 \u2192 E * \u03c4 \u2265 piHbarHalfJouleSeconds) : False",
@@ -39352,6 +39528,54 @@
       "kind": "theorem",
       "signature": "theorem determined_by_function (f : GaugeTransformation PB) : \u2203 phi : P -> G, (\u2200 p : P, f.toFun p = (phi p) \u2022 p) \u2227 (\u2200 (g : G) (p : P), phi (g \u2022 p) = g * phi p * g\u207b\u00b9)",
       "hash": "97c2b86d9e1400f5"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::matrixLift_mem_unitary_Icc": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 124,
+      "name": "matrixLift_mem_unitary_Icc",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_mem_unitary_Icc (A : \u211d \u2192 \ud835\udd38) {lo hi : \u211d} (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Icc lo hi, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Icc lo hi, star (A t) = -(A t)) (hg : \u2200 t \u2208 Icc lo hi, HasDerivWithinAt g (-(A t * g t)) (Icc lo hi) t) (h0 : g lo \u2208 unitary \ud835\udd38) : \u2200 s \u2208 Icc lo hi, g s \u2208 unitary \ud835\udd38",
+      "hash": "732b3e7bff622de5"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::SolOdeUnitary": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 162,
+      "name": "SolOdeUnitary",
+      "kind": "def",
+      "signature": "def SolOdeUnitary {\u03b9 : Type*} (A : \u03b9 \u2192 \u211d \u2192 \ud835\udd38) (i : \u03b9) (lo hi : \u211d) (c : \u211d \u2192 unitary \ud835\udd38) : Prop",
+      "hash": "f51031cb75dc7a0c"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::exists_solOdeUnitary": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 174,
+      "name": "exists_solOdeUnitary",
+      "kind": "theorem",
+      "signature": "theorem exists_solOdeUnitary {\u03b9 : Type*} (A : \u03b9 \u2192 \u211d \u2192 \ud835\udd38) (Mb : \u03b9 \u2192 \u211d\u22650) (hA : \u2200 i t, \u2016A i t\u2016\u208a \u2264 Mb i) (hcont : \u2200 i, Continuous (A i)) (hanti : \u2200 i t, star (A i t) = -(A i t)) (i : \u03b9) (lo hi : \u211d) (a : unitary \ud835\udd38) : \u2203 c : \u211d \u2192 unitary \ud835\udd38, c lo = a \u2227 SolOdeUnitary A i lo hi c",
+      "hash": "1560ac731e3d6e05"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::solOdeUnitary_unique_on_window": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 223,
+      "name": "solOdeUnitary_unique_on_window",
+      "kind": "theorem",
+      "signature": "theorem solOdeUnitary_unique_on_window {\u03b9 : Type*} (A : \u03b9 \u2192 \u211d \u2192 \ud835\udd38) (Mb : \u03b9 \u2192 \u211d\u22650) (hA : \u2200 i t, \u2016A i t\u2016\u208a \u2264 Mb i) (i : \u03b9) {lo hi : \u211d} {c\u2081 c\u2082 : \u211d \u2192 unitary \ud835\udd38} (h\u2081 : SolOdeUnitary A i lo hi c\u2081) (h\u2082 : SolOdeUnitary A i lo hi c\u2082) (h0 : c\u2081 lo = c\u2082 lo) : \u2200 s \u2208 Icc lo hi, c\u2081 s = c\u2082 s",
+      "hash": "24f94f73c4b38da4"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::exists_bundle_horizontalLift_unitary": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 265,
+      "name": "exists_bundle_horizontalLift_unitary",
+      "kind": "theorem",
+      "signature": "theorem exists_bundle_horizontalLift_unitary (LTB : LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 \ud835\udd38) (Mb : \u03b9 \u2192 \u211d\u22650) (hA : \u2200 i t, \u2016A i t\u2016\u208a \u2264 Mb i) (hcont : \u2200 i, Continuous (A i)) (hanti : \u2200 i t, star (A i t) = -(A i t)) (c\u2080 : unitary \ud835\udd38) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 unitary \ud835\udd38) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 c 0 (t 0) = c\u2080 \u2227 (\u2200 n, SolOdeUnitary A (idx n) (t n) (t (n + 1)) (c n)) \u2227 (\u2200 n, \u2200 s \u2208 Icc (t n) ",
+      "hash": "2074a33f7ca63383"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::exists_bundle_horizontalLift_unitary_from": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 288,
+      "name": "exists_bundle_horizontalLift_unitary_from",
+      "kind": "theorem",
+      "signature": "theorem exists_bundle_horizontalLift_unitary_from (LTB : LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 \ud835\udd38) (Mb : \u03b9 \u2192 \u211d\u22650) (hA : \u2200 i t, \u2016A i t\u2016\u208a \u2264 Mb i) (hcont : \u2200 i, Continuous (A i)) (hanti : \u2200 i t, star (A i t) = -(A i t)) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 unitary \ud835\udd38) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 p 0 = p\u2080 \u2227 (\u2200 n, \u2200 s \u2208 Icc (t n) (t (n + 1)), \u03b3 s \u2208 LTB.baseSet (idx n)) ",
+      "hash": "31e437455064cd5b"
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T17:20:00.423953",
+  "generated": "2026-08-17T19:45:02.615433",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 376,
+    "files_audited": 377,
     "files_with_findings": 8,
-    "files_clean": 368,
+    "files_clean": 369,
     "integrity_avg": 96
   },
   "findings": [
@@ -267,6 +267,15 @@
       "id": "kronecker_mulvec",
       "label": "Kronecker\u2013mulVec bridge",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "id": "cylindrical_measure",
+      "label": "Cylindrical measures + Minlos (Cylindrical)",
+      "phase": 1,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T17:23:54.559843",
+  "generated": "2026-08-17T20:11:42.177306",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -19765,9 +19765,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 5,
-      "last_attempt": "2026-08-17T16:49:07.980186",
-      "last_attempt_notes": "[partial] decomposition:general-linear-chart-local-uniqueness-via-gronwall-LANDED: GENUINE decomposition attempt (first real attempt on this target per effort-check). Decomposed horizontalLift_unique (bundle grade, K&N I Prop II.3.2) into (a) chart-local uniqueness for the linear lift field \u0121 = -(A t) g on a Banach model E, any [a,b] \u2014 LANDED as HorizontalLiftPicard.horizontalLift_Icc_unique_of_linear via ODE_solution_unique_of_mem_Icc_right (Gronwall), Lipschitz constant \u2016A t\u2016\u208a from ContinuousLinearMap.lipschitz, Icc-within \u2192 Ici-within conversion by Icc_mem_nhdsGE_of_mem, ~20 LOC, pure kernel + assert_pure_kernel; plus horizontalLift_Icc_existsUnique_of_linear composing it with the s786 existence; plus (b) the type gap to the bundle-grade marker (bare TopologicalSpace P, Classical.choose velocity) which is NOT closed and is the s840-accepted hole. Also proved that s849's matrixLift_chained_exists is a 15-line corollary of the s786 exists_horizontalLift_Icc_of_linear (in-house duplication; duplicates deleted after zero-consumer measurement). Next: bundle-grade statement over a norm-carrying matrix structure group so this analysis can reach a HorizontalPath.",
+      "attempts": 6,
+      "last_attempt": "2026-08-17T20:05:34.229566",
+      "last_attempt_notes": "[partial] decomposition:non-abelian-bundle-grade-lift-over-unitary-A-LANDED: GENUINE decomposition, second real family entry. Pre-flight (printed binders): Connection.lean's marker lives over LieAlgebraOf G = {coords : \u2115 \u2192 \u211d} + TangentData + Classical.choose pathVelocity \u2014 no norm anywhere; the s799 bundle-grade replacements (BundleHorizontalLift/HorizontalVelocity) exist but only over the ABELIAN Multiplicative E; Stage 4's exists_crossChart_pointCurve is generic in G. So the decomposition step that closes the s840 'non-abelian extension' gap at the bundle grade is: G := unitary \ud835\udd38 with the s847-849 matrix solver + unitary-stay. LANDED as PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean: SolOdeUnitary, exists_solOdeUnitary (general-linear existence at \ud835\udd38 + matrixLift_mem_unitary shifted to [lo,hi]), solOdeUnitary_unique_on_window (Gronwall via s850 horizontalLift_Icc_unique_of_linear), exists_bundle_horizontalLift_unitary (+ _from) over LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9 \u2014 the first NON-ABELIAN bundle-grade lift in the tree, U(n) for all n, pure kernel, 5 assert_pure_kernel guards, wired into the root (orphan-check fired live before the import and cleared after). NOT closed: the topological marker itself (type gap, s840 by design); the SU(n) determinant refinement; a gauge law across overlaps; continuity of the assembled p.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19815,6 +19815,13 @@
           "result": "partial",
           "reason": "GENUINE decomposition attempt (first real attempt on this target per effort-check). Decomposed horizontalLift_unique (bundle grade, K&N I Prop II.3.2) into (a) chart-local uniqueness for the linear lift field \u0121 = -(A t) g on a Banach model E, any [a,b] \u2014 LANDED as HorizontalLiftPicard.horizontalLift_Icc_unique_of_linear via ODE_solution_unique_of_mem_Icc_right (Gronwall), Lipschitz constant \u2016A t\u2016\u208a from ContinuousLinearMap.lipschitz, Icc-within \u2192 Ici-within conversion by Icc_mem_nhdsGE_of_mem, ~20 LOC, pure kernel + assert_pure_kernel; plus horizontalLift_Icc_existsUnique_of_linear composing it with the s786 existence; plus (b) the type gap to the bundle-grade marker (bare TopologicalSpace P, Classical.choose velocity) which is NOT closed and is the s840-accepted hole. Also proved that s849's matrixLift_chained_exists is a 15-line corollary of the s786 exists_horizontalLift_Icc_of_linear (in-house duplication; duplicates deleted after zero-consumer measurement). Next: bundle-grade statement over a norm-carrying matrix structure group so this analysis can reach a HorizontalPath.",
           "timestamp": "2026-08-17T16:49:07.980186"
+        },
+        {
+          "session": 851,
+          "strategy": "decomposition:non-abelian-bundle-grade-lift-over-unitary-A-LANDED",
+          "result": "partial",
+          "reason": "GENUINE decomposition, second real family entry. Pre-flight (printed binders): Connection.lean's marker lives over LieAlgebraOf G = {coords : \u2115 \u2192 \u211d} + TangentData + Classical.choose pathVelocity \u2014 no norm anywhere; the s799 bundle-grade replacements (BundleHorizontalLift/HorizontalVelocity) exist but only over the ABELIAN Multiplicative E; Stage 4's exists_crossChart_pointCurve is generic in G. So the decomposition step that closes the s840 'non-abelian extension' gap at the bundle grade is: G := unitary \ud835\udd38 with the s847-849 matrix solver + unitary-stay. LANDED as PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean: SolOdeUnitary, exists_solOdeUnitary (general-linear existence at \ud835\udd38 + matrixLift_mem_unitary shifted to [lo,hi]), solOdeUnitary_unique_on_window (Gronwall via s850 horizontalLift_Icc_unique_of_linear), exists_bundle_horizontalLift_unitary (+ _from) over LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9 \u2014 the first NON-ABELIAN bundle-grade lift in the tree, U(n) for all n, pure kernel, 5 assert_pure_kernel guards, wired into the root (orphan-check fired live before the import and cleared after). NOT closed: the topological marker itself (type gap, s840 by design); the SU(n) determinant refinement; a gauge law across overlaps; continuity of the assembled p.",
+          "timestamp": "2026-08-17T20:05:34.229566"
         }
       ],
       "proof_kind": "open"
@@ -39719,6 +39726,62 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "body": "# Cylindrical measures and Minlos's theorem\n\nCharter Layer 3 entry point (docs/YANG-MILLS-CONSTRUCTION.md \u00a71). A\n`CylindricalMeasure E` is the family of finite-dimensional marginals of a\nwould-be measure on the dual of `E`: for every `n` and every `f : Fin n \u2192 E` a\nprobability measure on `\u211d\u207f`, consistent under every linear map between such\nfinite families (Schwartz's definition; the single consistency law subsumes\nrestriction, permutation and every linear relation among test vectors). The\ncharacteristic functional `charFn \u03bc f = \u222b exp(i t) d(marginal of f)` is then a\nDEFINITION, not an application of Bochner's theorem \u2014 so the file needs no\nfinite-dimensional Bochner theorem to state anything. The cylinder \u03c3-algebra\non `WeakDual \u211d E` (generated by the evaluation maps `\u03c9 \u21a6 \u03c9 f`) makes every\ngenuine probability measure `\u03bd` on the dual induce a cylindrical measure\n`ofMeasure \u03bd`; Minlos's theorem is the converse for nuclear `E`, and enters as\nthe ONE axiom `minlos_extension_axiom` (retirement route: the bochner/OSforGFF\nLean 4 proof minus its Bochner step, ~4 k LOC, ported as an in-house build;\nthe marginals are given, so no finite-dimensional Bochner theorem is needed).\nNuclearity is defined for\nreal (Hilbertian seminorms with Hilbert\u2013Schmidt embeddings, verbatim-compatible\nwith bochner's `IsHilbertNuclear`) so the future port is a type bridge, not a\nredesign. Everything definitional \u2014 the Dirac and `ofMeasure` inhabitants,\n`charFn \u03bc 0 = 1`, `charFn (ofMeasure \u03bd) = charFunctional \u03bd` \u2014 is proved\nkernel-pure; no theorem in this file depends on the axiom (the\n`assert_pure_kernel` guards at the end of the file are the build invariant).",
+      "id": "cylindrical_measure",
+      "label": "Cylindrical measures + Minlos (Cylindrical)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Charter Layer 3 entry point. A cylindrical measure on a real vector space E is the consistent family of its finite-dimensional marginals \u2014 one probability measure on \u211d\u207f for every finite family of test vectors, consistent under every linear map \u2014 together with the cylinder \u03c3-algebra on the weak dual and the characteristic functional. Minlos's theorem (nuclear E \u21d2 a cylindrical measure with continuous characteristic functional is the trace of a genuine probability measure on E\u2032) enters as ONE charter-cited axiom; everything definitional is proved.",
+      "relevance": "The mathematical home of every Euclidean path integral in the project. The free scalar field on \ud835\udcae\u2032(\u211d\u2074) (charter Layer 4), the free Yang-Mills measure, and every OS-axiom verification (Layer 10) are probability measures on a dual space obtained exactly this way. Layer 3 is build-queue item #7 in docs/YANG-MILLS-CONSTRUCTION.md \u00a73.",
+      "ref": "docs/YANG-MILLS-CONSTRUCTION.md \u00a71 Layer 3; PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean; PhysProof/Axioms/MathLibDebt.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Gel'fand & Vilenkin, Generalized Functions Vol. 4",
+          "url": "https://doi.org/10.1016/C2013-0-12224-6",
+          "type": "book"
+        },
+        {
+          "title": "Minlos 1959, Generalized random processes and their extension to a measure",
+          "url": "https://www.mathnet.ru/eng/tm1188",
+          "type": "paper"
+        },
+        {
+          "title": "Bogachev, Gaussian Measures (AMS)",
+          "url": "https://bookstore.ams.org/surv-62",
+          "type": "book"
+        },
+        {
+          "title": "Douglas\u2013Hoback, bochner (Lean 4 Bochner + Minlos, 0 sorry / 0 axiom)",
+          "url": "https://github.com/mrdouglasny/bochner",
+          "type": "code"
+        },
+        {
+          "title": "Douglas et al., OSforGFF (Lean 4 Euclidean GFF via Minlos)",
+          "url": "https://github.com/mrdouglasny/OSforGFF",
+          "type": "code"
+        },
+        {
+          "title": "Mathlib: MeasureTheory.Constructions.Projective",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Constructions/Projective.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: WeakDual",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/WeakDual.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
       "body": "# Signed Riesz\u2013Markov\u2013Kakutani representation\n\nExtends Mathlib's positive Riesz\u2013Markov\u2013Kakutani theorem to signed measures: a bounded\nlinear functional on C(K, \u211d) splits as \u03c6\u207a \u2212 \u03c6\u207b (Folland \u00a77.3 supremum construction, proved\nhere from scratch), each part gets a Riesz measure, and their difference represents \u03c6 \u2014\nwith uniqueness via Jordan decomposition and regularity. Sorry-free and axiom-free\n(the header's \"scaffolding only\" status note is stale; the proofs landed by session 419).\nThis is the measure-theoretic half of the in-house retirement path for the Cybenko\nuniversal-approximation axiom.",
       "id": "signed_riesz",
@@ -48296,6 +48359,46 @@
         {
           "title": "Catren 2008: Geometric foundations of classical Yang-Mills theory",
           "url": "https://arxiv.org/abs/0807.4222",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "body": "# The unitary bundle lift \u2014 Layer 7 leaves the abelian grade\n\nEvery bundle-grade horizontal lift landed so far (`BundleHorizontalLift.lean` S5,\n`HorizontalVelocity.lean`, `ParallelTransportAlong.lean`) has structure group\n`Multiplicative E` \u2014 an ABELIAN group, so that the chart-local ODE `\u0121 = \u2212A(t)g` could\nbe solved in the additive Banach space `E`. That is a separately-scoped result and does\nnot claim `SU(N)` (DIRECTIVES.md s840). Meanwhile Stage 4 (`CrossChartLift.lean`) is\ngeneric in `G`: `exists_crossChart_pointCurve` takes ANY solver predicate\n`Sol : \u03b9 \u2192 \u211d \u2192 \u211d \u2192 (\u211d \u2192 G) \u2192 Prop` and assembles windowwise `G`-curves through the\ntransitions into one path over `\u03b3`. And the matrix probe (`MatrixHorizontalLift.lean`,\ns847-849) solved exactly the non-abelian chart-local equation \u2014 `g' = \u2212A(t)\u00b7g` in a\ncomplete normed algebra `\ud835\udd38` \u2014 and proved that for anti-Hermitian `A` a solution that\nstarts unitary STAYS unitary (`matrixLift_mem_unitary`).\n\nThis module joins them at `G := unitary \ud835\udd38`:\n\n* `SolOdeUnitary A i lo hi c` \u2014 the coerced fibre coordinate of a `unitary \ud835\udd38`-valued\n  window curve solves `\u0121 = \u2212A_i(t)\u00b7g` on `[lo, hi]` (real `HasDerivWithinAt`);\n* `exists_solOdeUnitary` \u2014 Stage 4's solver hypothesis, discharged: from every unitary\n  starting value on every window (general-linear existence at the algebra grade +\n  unitary-stay shifted to the window);\n* `solOdeUnitary_unique_on_window` \u2014 two window solutions agreeing at `lo` agree on\n  the window (Gronwall, via `horizontalLift_Icc_unique_of_linear`, s850);\n* `exists_bundle_horizontalLift_unitary` / `_from` \u2014 the Stage-5 payload over a\n  locally trivial principal `unitary \ud835\udd38`-bundle, existence of the assembled lift.\n\n## Honest scope\n\n1. **This is the FIRST non-abelian bundle-grade lift in the tree**, and it is\n   existence + windowwise uniqueness \u2014 not the `SU(n)` determinant refinement (out of\n   scope, as in s848), not continuity of the assembled `p`, and not a gauge law\n   relating `A i` to `A j` on overlaps (the per-chart fields are an arbitrary family,\n   exactly as in the abelian payload \u2014 see `exists_bundle_horizontalLift`'s docstring).\n2. **The type gap to `Connection.lean`'s `HorizontalPath` is unchanged.** That marker\n   quantifies over a bare `TopologicalSpace P` with a `Classical.choose` velocity and\n   stays open by the s840 decision. What this module changes is which grade the honest\n   mathematics reaches: from \"abelian only\" to \"any complete normed *-algebra's unitary\n   group\", which includes `U(n)` for every `n`.\n3. Nothing here is manifold Picard-Lindel\u00f6f; every analytic step is a library theorem\n   of this repository or of Mathlib.",
+      "id": "unitary_bundle_lift",
+      "label": "Unitary Bundle Lift (non-abelian, U(n))",
+      "phase": 2,
+      "difficulty": "medium",
+      "blockedBy": [
+        "bundle_horizontal_lift"
+      ],
+      "desc": "The first NON-ABELIAN bundle-grade horizontal lift \u2014 a locally trivial principal U(n)-bundle (structure group `unitary \ud835\udd38`, \ud835\udd38 a complete normed *-algebra, e.g. matrices) with per-chart anti-Hermitian gauge fields admits a lift of every continuous base path from every point, with a REAL HasDerivWithinAt fibre velocity `\u0121 = \u2212A(t)\u00b7g` on every window (existence via Stage 4's group-generic assembly + the s847-849 matrix solver + unitary-stay), and two such lifts agreeing at a window's left end agree on the window (Gronwall via the s850 general-linear uniqueness). Type gap to Connection.lean's HorizontalPath is unchanged (documented).",
+      "relevance": "s840 accepted the twins' holes and scheduled \"the non-abelian extension on its own schedule\"; every landed bundle-grade lift until now (s797-799 BundleHorizontalLift, HorizontalVelocity) is over `Multiplicative E`, an abelian group \u2014 a gauge group Yang-Mills is not about. Stage 4 (CrossChartLift) is generic in the structure group and only ever needed a solver; the matrix probe (s847-849) built that solver for the Banach-algebra grade and proved solutions starting unitary stay unitary. This module is the join: G = unitary \ud835\udd38 is non-abelian, the assembly is verbatim Stage 4, and nothing here is manifold Picard-Lindel\u00f6f.",
+      "diffRationale": "Medium \u2014 three library joins (Stage 4 assembly, matrix solver, unitary-stay), one window shift, one subtype congruence; the honest scope caveats of the abelian payload (per-chart fields, no gauge law, no continuity of the assembled p) carry over verbatim.",
+      "ref": "Kobayashi & Nomizu I, Thm II.3.1 + Prop II.3.2; Nakahara \u00a710.3; Mathlib Topology.Algebra.Star.Unitary",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Star/Unitary.html",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-17",
+      "links": [
+        {
+          "title": "Mathlib unitary group as a topological group",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Star/Unitary.html",
+          "type": "docs"
+        },
+        {
+          "title": "Mathlib Gronwall",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/Gronwall.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kobayashi & Nomizu I",
+          "url": "https://doi.org/10.1002/9781118165584",
           "type": "paper"
         }
       ],

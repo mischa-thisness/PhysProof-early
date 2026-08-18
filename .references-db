@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T17:23:51.566697",
+  "generated": "2026-08-17T20:11:39.175899",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1391,6 +1391,14 @@
         "confidence": 80,
         "breaks": "Metaphor hides that the rule only holds for separable (unentangled) product inputs, and that the machines act linearly, not as arbitrary dial-turners.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"9\" cy=\"40\" r=\"3\" stroke=\"var(--text2)\"/>\n  <line x1=\"11\" y1=\"38\" x2=\"31\" y2=\"22\" stroke=\"var(--text2)\"/>\n  <rect x=\"30\" y=\"9\" width=\"20\" height=\"12\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"50\" y1=\"21\" x2=\"62\" y2=\"37\" stroke=\"var(--text2)\"/>\n  <line x1=\"11\" y1=\"42\" x2=\"31\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <rect x=\"31\" y=\"52\" width=\"15\" height=\"9\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"31\" y=\"64\" width=\"15\" height=\"9\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"46\" y1=\"62\" x2=\"62\" y2=\"43\" stroke=\"var(--text2)\"/>\n  <circle cx=\"68\" cy=\"40\" r=\"7\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"63.2\" y1=\"35.2\" x2=\"72.8\" y2=\"44.8\" stroke=\"var(--green)\"/>\n  <line x1=\"72.8\" y1=\"35.2\" x2=\"63.2\" y2=\"44.8\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Analysis/Measure/Cylindrical.lean": {
+      "plain": {
+        "text": "A recipe book for a dish nobody has cooked yet. The dish is a probability measure on the space of all field configurations; the book lists, for every finite set of \"tastings\" (test functions), the exact distribution the tastings would have \u2014 and one rule says the tasting menus must agree with each other whenever some tastings are linear combinations of others. That book IS a cylindrical measure. Its \"flavour profile\" (characteristic functional) is read straight off the one-tasting pages, so no deep theorem is needed to write it down. Any real dish produces such a book (`ofMeasure`); Minlos's theorem is the IOU that says: in a fine-enough kitchen (a nuclear space, e.g. Schwartz functions) a consistent book with a continuous flavour profile always comes from a real dish. That IOU is the one axiom here.",
+        "confidence": 74,
+        "breaks": "\"menus must agree\" hides that agreement is demanded under every LINEAR map, not just sub-menus; \"fine-enough kitchen\" makes nuclearity sound like a quality grade when it is a smallness condition (Hilbert\u2013Schmidt embeddings between successive Hilbertian seminorms); and the analogy has no image for the cylinder \u03c3-algebra, which is what makes \"comes from a real dish\" a statement with content.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"26\" stroke=\"var(--text3)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"66\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"14\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"22\" y2=\"58\" stroke=\"var(--green)\"/>\n  <circle cx=\"66\" cy=\"40\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"14\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"22\" cy=\"58\" r=\"3\" fill=\"var(--green)\" stroke=\"none\"/>\n  <path d=\"M60 32 C 64 36, 64 44, 60 48\" stroke=\"var(--amber)\"/>\n  <text x=\"8\" y=\"12\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">dual E\u2032</text>\n  <text x=\"46\" y=\"76\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">marginals</text>\n  <text x=\"66\" y=\"28\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">consistent</text>\n</svg>"
       }
     },
     "PhysProof/Analysis/Measure/SignedRiesz.lean": {
@@ -9339,6 +9347,15 @@
         "confidence": 70,
         "breaks": "the dial image fits an abelian rotation and loses the non-abelian conjugation law (g\u00b7phi\u00b7g\u207b\u00b9) gauge transformations actually obey, and it hides the continuity/topology that makes 'globally untwisted' a topological fact rather than mere bookkeeping.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"66\" x2=\"72\" y2=\"66\" stroke=\"var(--text2)\"/>\n  <line x1=\"20\" y1=\"66\" x2=\"20\" y2=\"50\" stroke=\"var(--text2)\"/>\n  <line x1=\"42\" y1=\"66\" x2=\"42\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"64\" y1=\"66\" x2=\"64\" y2=\"50\" stroke=\"var(--text2)\"/>\n  <circle cx=\"20\" cy=\"44\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"64\" cy=\"44\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"42\" cy=\"33\" r=\"9\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <circle cx=\"42\" cy=\"33\" r=\"1.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"42\" y1=\"33\" x2=\"37\" y2=\"27\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"42\" y1=\"33\" x2=\"49\" y2=\"31\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M37 27 A8 8 0 0 1 49 31\" stroke=\"var(--green)\"/>\n  <line x1=\"20\" y1=\"38\" x2=\"20\" y2=\"35\" stroke=\"var(--amber)\"/>\n  <line x1=\"64\" y1=\"38\" x2=\"64\" y2=\"35\" stroke=\"var(--amber)\"/>\n  <polyline points=\"20,35 42,22 64,35\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean": {
+      "narrative": "Parallel transport on a principal bundle asks for a curve in the total space that lies\nover a given base path and moves \"horizontally\" with respect to a connection. Earlier\nsessions proved that such lifts exist and are unique when the structure group is an\nadditive Banach space read multiplicatively \u2014 an abelian setting that excludes the\ngauge groups of Yang-Mills. This module lifts that restriction to the unitary group of\nany complete normed star-algebra, so in particular to U(n): the chart-local equation\nbecomes a genuinely non-commutative linear ODE in the algebra, solved by the matrix\ntheorems of sessions 847-849, kept inside the group by the unitary-stay conservation\nlaw, and assembled across chart boundaries by the group-generic Stage-4 transport. Two\nlifts from the same window start coincide by Gronwall. The remaining honest boundary is\nstated: the topological-grade marker in Connection.lean is untouched, and no gauge law\nties the per-chart fields together.",
+      "plain": {
+        "text": "Carrying a reference frame along a trail without twisting it by hand: for a frame that\ncan only slide (the abelian case) this was already proved. This module handles frames\nthat can ROTATE \u2014 like a rigid body whose orientation is a rotation matrix \u2014 using the\nrule that a frame which starts as a genuine rotation stays a genuine rotation, and that\ntwo frames obeying the same turning rule from the same start never drift apart. Crossing\nfrom one map sheet to the next is handled by the same hand-off procedure as before, which\nnever cared what kind of frame was being carried.\n\n\"map sheets\" hand-off assumes the per-sheet turning rules are given independently \u2014 no\nconsistency between sheets is proved here; and \"never twisting by hand\" is\nderivative-horizontality on each window, not a global geometric statement about the\nbundle's connection form.",
+        "confidence": 78,
+        "breaks": "\"rotate\" is the U(n) picture (complex unitary), not literally 3-D rotations; the",
+        "svg": null
       }
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean": {
@@ -20318,8 +20335,8 @@
   },
   "stats": {
     "files_with_references": 256,
-    "files_with_narratives": 328,
-    "files_with_plain": 371,
+    "files_with_narratives": 329,
+    "files_with_plain": 373,
     "total_entries": 1187,
     "by_type": {
       "PAPER": 986,

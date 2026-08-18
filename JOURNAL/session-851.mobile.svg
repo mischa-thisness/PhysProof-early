@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="Session 851 mobile — the first non-abelian bundle-grade horizontal lift over a principal U(n)-bundle">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale ~0.78 → body ≥14u, fine ≥11u
+  (24, 40, 400, 20, "Session 851")
+  (24, 66, 410, 14, "Layer 7 leaves the abelian grade")
+  (356, 40, 70, 12, "PROVED")
+  (24, 110, 400, 14, "TOTAL SPACE P — unitary curves, one path")
+  (36, 262, 80, 11, "chart i0")
+  (136, 262, 80, 11, "chart i1")
+  (236, 262, 80, 11, "chart i2")
+  (336, 262, 80, 11, "chart i3")
+  (24, 296, 300, 12, "base path γ : [0,1] → M")
+  (150, 224, 110, 11, "c_j = c_i · g_ij")
+  (24, 340, 400, 14, "THE JOIN — nothing new was invented")
+  (36, 372, 380, 12, "Stage-4 assembly · generic in G · s787")
+  (36, 398, 380, 12, "matrix solver g' = -A·g · s847-849")
+  (36, 424, 380, 12, "unitary-stay · s848, shifted to [lo,hi]")
+  (36, 450, 380, 12, "Gronwall uniqueness · s850")
+  (36, 496, 380, 12, "G := unitary 𝔸 — non-abelian, U(n) for all n")
+  (24, 560, 420, 14, "a rotating frame that starts true stays true,")
+  (24, 578, 420, 14, "and the map-sheet hand-off never asked")
+  (24, 596, 420, 14, "what it was carrying")
+  (24, 660, 420, 13, "exists_bundle_horizontalLift_unitary (+_from)")
+  (24, 678, 420, 13, "solOdeUnitary_unique_on_window · pure kernel")
+  (24, 720, 420, 12, "open: SU(n) det · gauge law on overlaps")
+  (24, 738, 420, 12, "Connection.lean marker (type gap, s840)")
+  (24, 800, 420, 11, "session 851 · UnitaryBundleLift.lean:265")
+-->
+<defs>
+  <linearGradient id="bgm851" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#101a26"/>
+  </linearGradient>
+  <marker id="arrm851" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#50fa7b"/>
+  </marker>
+</defs>
+<rect width="460" height="820" fill="url(#bgm851)"/>
+<text x="24" y="40" font-size="20" font-style="italic" fill="#e6edf3">Session 851</text>
+<text x="24" y="66" font-size="14" fill="#9aa8b8">Layer 7 leaves the abelian grade</text>
+<rect x="348" y="27" width="86" height="18" rx="9" fill="#12351f" stroke="#50fa7b" stroke-width="1"/>
+<text x="356" y="40" font-size="12" fill="#50fa7b">PROVED</text>
+
+<text x="24" y="110" font-size="14" fill="#8fb4ff">TOTAL SPACE P — unitary curves, one path</text>
+<g stroke="#3a4655" stroke-width="1" fill="#16222e">
+  <rect x="30" y="124" width="100" height="126"/><rect x="130" y="124" width="100" height="126"/>
+  <rect x="230" y="124" width="100" height="126"/><rect x="330" y="124" width="100" height="126"/>
+</g>
+<text x="36" y="262" font-size="11" fill="#6b7785">chart i₀</text>
+<text x="136" y="262" font-size="11" fill="#6b7785">chart i₁</text>
+<text x="236" y="262" font-size="11" fill="#6b7785">chart i₂</text>
+<text x="336" y="262" font-size="11" fill="#6b7785">chart i₃</text>
+<line x1="30" y1="282" x2="430" y2="282" stroke="#3a4655" stroke-width="1.6"/>
+<circle cx="30" cy="282" r="3" fill="#9aa8b8"/><circle cx="430" cy="282" r="3" fill="#9aa8b8"/>
+<text x="24" y="296" font-size="12" fill="#9aa8b8">base path γ : [0,1] → M</text>
+<path d="M30 220 C 60 170, 100 210, 130 190 S 190 150, 230 170 S 290 226, 330 200 S 390 154, 430 168" fill="none" stroke="#50fa7b" stroke-width="3"/>
+<g fill="#f1c40f"><circle cx="130" cy="190" r="4"/><circle cx="230" cy="170" r="4"/><circle cx="330" cy="200" r="4"/></g>
+<text x="150" y="224" font-size="11" fill="#f1c40f">c_j = c_i · g_ij</text>
+<g stroke="#8fb4ff" stroke-width="1.5" fill="none">
+  <circle cx="80" cy="190" r="12"/><line x1="80" y1="190" x2="89" y2="181"/>
+  <circle cx="180" cy="168" r="12"/><line x1="180" y1="168" x2="189" y2="175"/>
+  <circle cx="280" cy="198" r="12"/><line x1="280" y1="198" x2="271" y2="190"/>
+  <circle cx="380" cy="176" r="12"/><line x1="380" y1="176" x2="388" y2="186"/>
+</g>
+<g stroke="#3a4655" stroke-dasharray="3 4">
+  <line x1="80" y1="202" x2="80" y2="280"/><line x1="180" y1="180" x2="180" y2="280"/>
+  <line x1="280" y1="210" x2="280" y2="280"/><line x1="380" y1="188" x2="380" y2="280"/>
+</g>
+
+<text x="24" y="340" font-size="14" fill="#8fb4ff">THE JOIN — nothing new was invented</text>
+<g fill="#16222e" stroke="#3a4655" stroke-width="1">
+  <rect x="28" y="356" width="400" height="22" rx="4"/><rect x="28" y="382" width="400" height="22" rx="4"/>
+  <rect x="28" y="408" width="400" height="22" rx="4"/><rect x="28" y="434" width="400" height="22" rx="4"/>
+</g>
+<text x="36" y="372" font-size="12" fill="#e6edf3">Stage-4 assembly · generic in G · s787</text>
+<text x="36" y="398" font-size="12" fill="#e6edf3">matrix solver g′ = −A·g · s847-849</text>
+<text x="36" y="424" font-size="12" fill="#e6edf3">unitary-stay · s848, shifted to [lo,hi]</text>
+<text x="36" y="450" font-size="12" fill="#e6edf3">Gronwall uniqueness · s850</text>
+<line x1="228" y1="460" x2="228" y2="476" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#arrm851)"/>
+<rect x="28" y="480" width="400" height="22" rx="4" fill="#12351f" stroke="#50fa7b" stroke-width="1"/>
+<text x="36" y="496" font-size="12" fill="#50fa7b">G := unitary 𝔸 — non-abelian, U(n) for all n</text>
+
+<text x="24" y="560" font-size="14" fill="#c9d4e0">a rotating frame that starts true stays true,</text>
+<text x="24" y="578" font-size="14" fill="#c9d4e0">and the map-sheet hand-off never asked</text>
+<text x="24" y="596" font-size="14" fill="#c9d4e0">what it was carrying</text>
+
+<text x="24" y="660" font-size="13" fill="#e6edf3">exists_bundle_horizontalLift_unitary (+_from)</text>
+<text x="24" y="678" font-size="13" fill="#e6edf3">solOdeUnitary_unique_on_window · pure kernel</text>
+<text x="24" y="720" font-size="12" fill="#f0a020">open: SU(n) det · gauge law on overlaps</text>
+<text x="24" y="738" font-size="12" fill="#f0a020">Connection.lean marker (type gap, s840)</text>
+<text x="24" y="800" font-size="11" font-style="italic" fill="#8fb4ff" data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean" data-lean-line="265" style="cursor:pointer" text-decoration="underline">session 851 · UnitaryBundleLift.lean:265 ↗</text>
+</svg>

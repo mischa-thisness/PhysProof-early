@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-17T17:24:52-06:00 -->
+<!-- Last updated: 2026-08-17T20:12:41-06:00 -->
 
 ## Current Project State
 
@@ -311,13 +311,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       850 sessions
+       851 sessions
 
 ### Next Priority
-1. **The bundle-grade statement over a norm-carrying matrix structure group** (new theorem
-   next to `horizontalLift_unique`, or in `HorizontalLiftPicard.lean` §Stage 4 / `CrossChartLift`
-   territory): state horizontal-lift existence+uniqueness for a `LocallyTrivialPrincipalBundle`
-   whose fibre is a Banach algebra so `HorizontalPath` can be reached from
-   `horizontalLift_Icc_existsUnique_of_linear` through the trivialisation. This is the s841-style
-   pre-flight target: PRINT the binder types of `HorizontalPath`, `ConnectionForm`,
+1. **`SU(n)` determinant conservation** at the algebra grade: for `𝔸 = Matrix (Fin n) (Fin n) ℂ`
+   and traceless anti-Hermitian `A`, `det (g t) = 1` propagates (Jacobi/Liouville:
+   `(det g)' = tr(−A)·det g = 0`). Mathlib has `Matrix.det` and the derivative of `det`
+   along a curve (`HasDerivAt` of `Matrix.det`? — grep `Matrix.det` + `HasDerivAt` in
+   `Mathlib/Analysis/Calculus/` first; if absent, `Matrix.det_succ_row` induction is the
+   in-house route). MEDIUM, ~150 LOC, key risk: the derivative-of-determinant lemma.
 - …(truncated — see latest journal)

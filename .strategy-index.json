@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T17:23:55.360451",
+  "generated": "2026-08-17T20:11:43.002468",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34312,6 +34312,97 @@
       "sorry_refs": [
         "assert_pure_kernel"
       ]
+    },
+    {
+      "description": "**Worked: the pre-flight changed the deliverable, upward.** The narrative asked for a",
+      "session": 851,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*statement*; printing binders showed the statement over `Connection.lean`'s types is",
+      "session": 851,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Connection.lean"
+      ]
+    },
+    {
+      "description": "**Worked: the s850 tripwire on its first real customer.** `bash scripts/check-orphans.sh`",
+      "session": 851,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bash scripts/check-orphans.sh"
+      ]
+    },
+    {
+      "description": "**What cost time:** `omit \u2026 in` must precede the docstring, not sit between the docstring",
+      "session": 851,
+      "heading": "What worked",
+      "sorry_refs": [
+        "omit \u2026 in"
+      ]
+    },
+    {
+      "description": "**Rejected:** stating the unitary lift over `Connection.lean`'s `HorizontalPath` (impossible",
+      "session": 851,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Connection.lean",
+        "HorizontalPath"
+      ]
+    },
+    {
+      "description": "**Coordination:** the peer seat closed s849, merged Cylindrical.lean, wrote heartbeat 566",
+      "session": 851,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "Group-generic assembly + algebra-grade solver: when a Stage-4-style theorem takes an",
+      "session": 851,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Window shift for `[0,T]` conservation laws: `key := law (fun u => A (u + lo)) (hi \u2212 lo)",
+      "session": 851,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "[0,T]"
+      ]
+    },
+    {
+      "description": "`unitary \ud835\udd38` as a structure group: `Group`, subtype `TopologicalSpace`, and",
+      "session": 851,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "unitary \ud835\udd38",
+        "Group",
+        "TopologicalSpace"
+      ]
+    },
+    {
+      "description": "\"Generic in the structure group\" was a property Stage 4 had for two months without anyone",
+      "session": 851,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Non-abelian arrives through the ALGEBRA, not the group: the ODE is stated for `g : \u211d \u2192 \ud835\udd38`",
+      "session": 851,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "g : \u211d \u2192 \ud835\udd38"
+      ]
+    },
+    {
+      "description": "The peer's Layer-3 design carries the same shape one floor down: `CylindricalMeasure` is",
+      "session": 851,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "CylindricalMeasure"
+      ]
     }
   ],
   "successful_strategies": [
@@ -38307,6 +38398,36 @@
       "type": "strategy",
       "context": "Cylindrical.lean",
       "description": "prop-2026-08-17-001 approved and started: Cylindrical.lean design fixed after a 4-sweep research pass (local Mathlib has IsProjectiveMeasureFamily/projectiveFamilyContent/infinitePi but NO general Kolmogorov extension, NO Bochner, NO MeasurableSpace on WeakDual; bochner/OSforGFF prove Minlos on IsHi"
+    },
+    {
+      "type": "strategy",
+      "context": "session_851",
+      "description": "session 851: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "horizontalLift_unique",
+      "description": "Pre-flight before the bundle-grade brick: the s850 uniqueness lives over a Banach chart (E, A : \u211d \u2192 E \u2192L E); the marker lives over PrincipalBundle G P M with TopologicalSpace P and a Classical.choose velocity. Before writing ONE line of statement, print the binders of HorizontalPath, ConnectionForm,"
+    },
+    {
+      "type": "discovery",
+      "context": "exists_bundle_horizontalLift_unitary",
+      "description": "LANDED: PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean \u2014 the first NON-ABELIAN bundle-grade horizontal lift in the tree. exists_bundle_horizontalLift_unitary(_from): over a locally trivial principal (unitary \ud835\udd38)-bundle (\ud835\udd38 any complete normed *-algebra, so U(n) for every n), per-chart anti-Herm"
+    },
+    {
+      "type": "discovery",
+      "context": "exists_crossChart_pointCurve",
+      "description": "Pre-flight finding: the tree already had BOTH bundle-grade replacement statements \u2014 exists_bundle_horizontalLift_from (S5, s799) and horizontalLift_deriv_uniqueness (s799) \u2014 but ONLY over Multiplicative E, an abelian group; and Stage 4 exists_crossChart_pointCurve is generic in G with an abstract so"
+    },
+    {
+      "type": "pattern",
+      "context": "matrixLift_mem_unitary_Icc",
+      "description": "Reusable: a [0,T] conservation law transports to any window [lo,hi] by composing with u \u21a6 u+lo \u2014 ContinuousOn.comp (continuous_add_const lo).continuousOn for continuity, HasDerivWithinAt.scomp with ((hasDerivAt_id u).add_const lo).hasDerivWithinAt for the right-derivative (one_smul closes), MapsTo ("
+    },
+    {
+      "type": "pattern",
+      "context": "SolOdeUnitary",
+      "description": "Reusable: to feed a group-valued curve to a Stage-4-style assembly when the ODE lives in the ambient algebra, define c s := if h : g s \u2208 G then \u27e8g s, h\u27e9 else a and prove the derivative statement on the COERCION (c s : \ud835\udd38) via HasDerivWithinAt.congr_of_mem over the window \u2014 junk off-window is never in"
     }
   ],
   "effectiveness": [
@@ -43610,10 +43731,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4721,
+    "journal_insights": 4733,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 32,
+    "activity_events": 38,
     "effectiveness_scored": 346
   },
   "by_module": {

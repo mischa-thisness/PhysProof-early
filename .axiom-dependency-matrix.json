@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T23:24:36.073886+00:00",
+  "generated": "2026-08-18T02:12:24.433148+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -326,6 +326,14 @@
       ]
     },
     {
+      "name": "PhysProof.minlos_extension_axiom",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 425,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
       "name": "PhysProof.spectralPVM_exists_axiom",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 551,
@@ -450,7 +458,7 @@
     {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1669,
+      "line": 1685,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -458,7 +466,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1751,
+      "line": 1767,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -3345,6 +3353,7 @@
       "z_boson_mass",
       "z_boson_width"
     ],
+    "PhysProof.minlos_extension_axiom": [],
     "PhysProof.spectralPVM_exists_axiom": [
       "hogan_holographic_noise_prediction",
       "holometer_null_result",
@@ -4066,14 +4075,14 @@
     "was": []
   },
   "stats": {
-    "total_axioms": 159,
+    "total_axioms": 160,
     "total_experiments": 63,
     "axioms_with_experiment_coverage": 64,
-    "coverage_pct": 40.3,
-    "axioms_with_any_usage": 97,
-    "reachable_coverage_pct": 61.0,
+    "coverage_pct": 40.0,
+    "axioms_with_any_usage": 98,
+    "reachable_coverage_pct": 61.2,
     "dead_axioms": 62,
-    "reserved_axioms": 33,
+    "reserved_axioms": 34,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4084,7 +4093,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 156,
+        "count": 157,
         "covered": 64
       },
       "placeholder": {
