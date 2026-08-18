@@ -1377,6 +1377,15 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Validation/(CasimirQHE|Superconductor)Test"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "validation-condensed" },
   // Framework-level validations (consistency / falsifiability / mutation / cross / etc.) -> bootstrap
   // These implement the "formal -> experiment" glue that the bootstrap pillar owns.
+  // Session 851: the subdirectory-organised Validation files (ParticlePhysics/,
+  // QuantumGravity/, CosmologyGravity/, CondensedMatter/, QuantumInfo/) post-date
+  // the rules above and all fell to the coarse "validation" catch-all; give them
+  // their own clusters (mirrored as extra_rules in scripts/atlas-regions.json).
+  { match: new RegExp("^(PhysProof/)?Validation/ParticlePhysics/"), sub_phase: null, track: "H", layer: 3, pillar: "gut", cluster: "validation-particle" },
+  { match: new RegExp("^(PhysProof/)?Validation/QuantumGravity/"), sub_phase: null, track: "G", layer: 2, pillar: "bootstrap", cluster: "validation-qgrav" },
+  { match: new RegExp("^(PhysProof/)?Validation/CosmologyGravity/"), sub_phase: null, track: "G", layer: 3, pillar: "bootstrap", cluster: "validation-cosmo" },
+  { match: new RegExp("^(PhysProof/)?Validation/CondensedMatter/"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "validation-condensed" },
+  { match: new RegExp("^(PhysProof/)?Validation/QuantumInfo/"), sub_phase: null, track: "E", layer: 2, pillar: "bootstrap", cluster: "validation-qinfo" },
   { match: new RegExp("^(PhysProof/)?Validation/(Consistency|CrossValidation|Falsifiability|Measurement|MutationTest|TestablePrediction)"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "validation-framework" },
   // Any other validation file -> bootstrap fallback (formal<->experiment bridge lives there)
   { match: new RegExp("^(PhysProof/)?Validation/"), sub_phase: null, track: "V", layer: 3, pillar: "bootstrap", cluster: "validation" },
@@ -5963,6 +5972,69 @@ function _isPhone() {
   catch (_) { return window.innerWidth < 600; }
 }
 
+// =====================================================// Graph mode (session 851)
+// The SVG dependency graph was desktop-only: renderGraph() early-returned at
+// <=1023 and the list view stood in for it. That is the right DEFAULT on a
+// phone (a 283-node SVG rebuild is real battery on every poll) but it is not a
+// reason a tablet or a curious phone user should be unable to see the graph at
+// all -- the lens / colour / filter / overlay axes exist nowhere else. Mode is
+// remembered per browser; tablets default to the graph, phones to the list.
+var GRAPH_MODE_KEY = 'physproof.graph.mode';
+function _graphModePref() {
+  try {
+    var v = localStorage.getItem(GRAPH_MODE_KEY);
+    if (v === 'svg' || v === 'list') return v;
+  } catch (_) { /* private mode */ }
+  return _isPhone() ? 'list' : 'svg';
+}
+// True when the SVG should be built at all: always on desktop, on the compact
+// tiers only when the reader asked for it.
+function _svgGraphActive() { return !_isCompact() || _graphModePref() === 'svg'; }
+function applyGraphMode() {
+  try {
+    var on = _isCompact() && _graphModePref() === 'svg';
+    document.body.classList.toggle('graph-svg-mode', on);
+    var toggle = document.querySelector('.graph-mode-toggle');
+    if (toggle) {
+      toggle.querySelectorAll('[data-graph-mode]').forEach(function(b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-graph-mode') === _graphModePref() ? 'true' : 'false');
+      });
+    }
+  } catch (_) {}
+}
+function setGraphMode(mode) {
+  if (mode !== 'svg' && mode !== 'list') return;
+  try { localStorage.setItem(GRAPH_MODE_KEY, mode); } catch (_) {}
+  applyGraphMode();
+  if (mode === 'svg') {
+    renderGraph();
+    initTouchPanZoom();
+    renderLegend();
+  } else {
+    // Release the SVG so a phone that peeked at the graph does not keep
+    // ~283 nodes of DOM alive for the rest of the session.
+    var host = document.getElementById('graph-svg');
+    if (host) host.innerHTML = '';
+    window._lastGraphSig = '';
+  }
+}
+function renderGraphModeToggleHtml() {
+  return '<div class="graph-mode-toggle" role="group" aria-label="Graph display mode">'
+    + '<button type="button" class="graph-mode-btn" data-graph-mode="list" aria-pressed="false">List</button>'
+    + '<button type="button" class="graph-mode-btn" data-graph-mode="svg" aria-pressed="false">Graph</button>'
+    + '<span class="graph-mode-hint">pinch to zoom, tap a node to inspect</span>'
+    + '</div>';
+}
+function bindGraphModeToggle() {
+  var el = document.querySelector('.graph-mode-toggle');
+  if (!el || el._ppBound) return;
+  el._ppBound = true;
+  el.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-graph-mode]') : null;
+    if (btn) setGraphMode(btn.getAttribute('data-graph-mode'));
+  });
+}
+
 // =====================================================// Navigation model — ONE source of truth (session 851)
 // The desktop/tablet "More" popover, the phone tab-bar More sheet and the
 // header Papers popover all render from these arrays. Previously the phone
@@ -5990,6 +6062,7 @@ var PP_MORE_ROUTES = [
   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history' },
   { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator' },
   { href: '/glossary', action: 'glossary', label: 'Glossary' },
+  { href: '/atlas', label: 'Proof Atlas (every declaration, GPU map)', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true },
   { href: '/feed.xml', label: 'RSS feed', external: true },
 ];
@@ -8471,7 +8544,8 @@ function initDrawer() {
 function renderGraphView() {
   var content = document.getElementById('content');
 
-  var html = '<div class="main-3col">'
+  var html = renderGraphModeToggleHtml()
+    + '<div class="main-3col">'
     + '<div class="graph-wrap">'
     + '<div id="graph-controls" class="graph-controls"></div>'
     + '<div id="graph-svg"></div>'
@@ -8498,6 +8572,8 @@ function renderGraphView() {
 
   content.innerHTML = html;
 
+  applyGraphMode();
+  bindGraphModeToggle();
   renderGraph();
   initTouchPanZoom();
   renderDetail();
@@ -8650,7 +8726,10 @@ function renderGraph() {
   // canonical surface there); building the ~283-node SVG on every render is
   // wasted CPU and battery on phones/tablets. Skip it — the resize handler
   // rebuilds when the viewport crosses back to desktop. (mobile-audit [17])
-  try { if (window.matchMedia && window.matchMedia('(max-width: 1023px)').matches) return; } catch (_) {}
+  // (s851) Was an unconditional <=1023 skip; now it honours the reader's
+  // List/Graph choice, so the graph is reachable on tablet and phone while a
+  // phone that never asks for it still pays nothing.
+  try { if (!_svgGraphActive()) return; } catch (_) {}
   _recencyNowCache = null; // recompute the Recency "now" reference once per render
   try {
     _renderGraphInner(graphEl);
@@ -12448,7 +12527,9 @@ function sec_declarations(ctx) {
   rows.forEach(function(d) { tally[d.kind] = (tally[d.kind] || 0) + 1; });
   var tallyStr = Object.keys(tally).sort().map(function(k) { return tally[k] + ' ' + k; }).join(' · ');
   var html = '<div class="detail-section">' + title;
-  html += '<div style="font-size:9px;color:var(--text3);margin-bottom:4px">' + rows.length + ' declarations — ' + esc(tallyStr) + '</div>';
+  var atlasMod = full.replace(/\\.lean$/, '').split('/').join('.');
+  html += '<div style="font-size:9px;color:var(--text3);margin-bottom:4px">' + rows.length + ' declarations — ' + esc(tallyStr)
+    + ' · <a href="/atlas?focus=m:' + encodeURIComponent(atlasMod) + '" style="color:var(--purple)" title="See every declaration of this file, with its dependencies, on the Proof Atlas">see these in the Atlas ↗</a></div>';
   html += '<div style="max-height:230px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:2px 0">';
   var lastNs = null;
   rows.forEach(function(d) {
@@ -12729,6 +12810,7 @@ function renderCommandPaletteResults(query) {
   var ROUTES = [
     { kind: 'route', label: 'Graph', sub: 'Dependency graph of all proof targets', href: '/' },
     { kind: 'route', label: 'Live', sub: 'Real-time session activity feed', href: '/live' },
+    { kind: 'route', label: 'Proof Atlas', sub: 'GPU map of every declaration in the Lean source', href: '/atlas' },
     { kind: 'route', label: 'Wall of Sorrys', sub: 'Browse all open proof obligations', href: '/sorrys' },
     { kind: 'route', label: 'Awareness paper', sub: 'The Participatory Proof (April 2026)', href: '/awareness' },
     { kind: 'route', label: 'AWARENESS live (A1–A4)', sub: 'Live evaluation of the four conditions', href: '/awareness/live' },
@@ -14360,6 +14442,9 @@ function renderGraphControls() {
   });
   html += '<button title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
   html += '<button title="Animate the dependency edges (flowing lines) and node pulses. Off by default — continuous SVG animation is CPU-heavy and causes flicker on this many nodes. Your choice is remembered." onclick="toggleGraphMotion()" style="' + btnStyle + 'border:1px solid ' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--border)') + ';background:' + (GRAPH_MOTION ? 'color-mix(in srgb, var(--coral) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--text2)') + ';font-weight:' + (GRAPH_MOTION ? '700' : '500') + '">' + (GRAPH_MOTION ? 'Motion ✓' : 'Motion') + '</button>';
+  // Proof Atlas (s851): the declaration-level GPU map lives on its own page —
+  // this chip is the hand-off from the module-level graph.
+  html += '<a href="/atlas" title="Open the Proof Atlas: every module AND every declaration of the Lean source on one GPU-rendered polar map (radius = dependency depth above Mathlib, colour = honest-count status)." style="' + btnStyle + 'text-decoration:none;display:inline-block;border:1px solid var(--purple);background:color-mix(in srgb, var(--purple) 14%, var(--bg2));color:var(--purple);font-weight:600">Atlas ↗</a>';
   html += '</div>';
   // --- Pathway dropdown ---
   var selectStyle = 'font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);line-height:1.3;';
@@ -20745,7 +20830,7 @@ async function fetchData(retries) {
     // when the underlying node data actually changed. Mobile (<=1023) still falls
     // through to the full path so its list view stays fresh (the SVG is display:none).
     var _isDesktopGraph = false;
-    try { _isDesktopGraph = !(window.matchMedia && window.matchMedia('(max-width: 1023px)').matches); } catch (_) {}
+    try { _isDesktopGraph = _svgGraphActive(); } catch (_) {}
     if (!isFirstLoad && currentView === 'graph' && _isDesktopGraph && document.querySelector('.graph-wrap')) {
       if (_graphDataSignature() !== window._lastGraphSig) {
         var _gw = document.querySelector('.graph-wrap');
@@ -21679,10 +21764,21 @@ document.addEventListener('visibilitychange', function() {
 function initTouchPanZoom() {
   var wrap = document.querySelector('.graph-wrap');
   if (!wrap) return;
-  var svg = wrap.querySelector('svg');
-  if (!svg) return;
+  // (s851) Three fixes at once.
+  //  1. Idempotent. renderGraphView() calls this on every render and the
+  //     in-place refresh path re-runs it too, so the listeners used to stack
+  //     up on the persistent .graph-wrap.
+  //  2. The svg is resolved per gesture instead of captured at bind time,
+  //     which went stale on every graph rebuild.
+  //  3. It no longer bails when the svg is absent: on the compact tiers the
+  //     graph is built only after the reader picks Graph mode, and this used
+  //     to return before binding anything -- which is why pinch/pan existed
+  //     in the source but could not be reached on any touch device.
+  if (wrap._ppTouchBound) return;
+  wrap._ppTouchBound = true;
+  function currentSvg() { return wrap.querySelector('svg'); }
 
-  var state = { dist: 0, vb: null, mid: null, panning: false, startX: 0, startY: 0, startVB: null };
+  var state = { dist: 0, vb: null, mid: null, panning: false, startX: 0, startY: 0, startVB: null, natW: 0 };
 
   function getDist(touches) {
     var dx = touches[1].clientX - touches[0].clientX;
@@ -21697,26 +21793,50 @@ function initTouchPanZoom() {
     };
   }
 
-  function parseVB() {
-    var parts = svg.getAttribute('viewBox').split(/[\\s,]+/).map(Number);
+  function parseVB(el) {
+    if (!el) return null;
+    var vb = el.getAttribute('viewBox');
+    if (!vb) return null;
+    var parts = vb.split(/[\s,]+/).map(Number);
+    if (parts.length < 4 || parts.some(isNaN)) return null;
     return { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
   }
 
+  // The natural (unzoomed) width, remembered from the first viewBox seen, so
+  // one-finger drag can tell "zoomed in, pan the graph" from "not zoomed,
+  // let the page scroll".
+  function naturalWidth(el) {
+    if (!state.natW) {
+      var vb0 = parseVB(el);
+      if (vb0) state.natW = vb0.w;
+    }
+    return state.natW;
+  }
+
   wrap.addEventListener('touchstart', function(e) {
+    var svg = currentSvg();
+    if (!svg) return;
     if (e.touches.length === 2) {
       e.preventDefault();
       state.dist = getDist(e.touches);
       state.mid = getMid(e.touches);
-      state.vb = parseVB();
+      state.vb = parseVB(svg);
+      naturalWidth(svg);
     } else if (e.touches.length === 1) {
-      state.panning = true;
+      var vb = parseVB(svg);
+      naturalWidth(svg);
+      // Only take over a one-finger drag once the reader has zoomed in;
+      // otherwise the gesture belongs to the page scroll.
+      state.panning = !!(vb && state.natW && vb.w < state.natW * 0.98);
       state.startX = e.touches[0].clientX;
       state.startY = e.touches[0].clientY;
-      state.startVB = parseVB();
+      state.startVB = state.panning ? vb : null;
     }
   }, { passive: false });
 
   wrap.addEventListener('touchmove', function(e) {
+    var svg = currentSvg();
+    if (!svg) return;
     if (e.touches.length === 2 && state.vb) {
       e.preventDefault();
       var scale = state.dist / getDist(e.touches);
@@ -21729,11 +21849,13 @@ function initTouchPanZoom() {
       svg.setAttribute('viewBox',
         (state.vb.x + dx) + ' ' + (state.vb.y + dy) + ' ' + newW + ' ' + newH);
     } else if (e.touches.length === 1 && state.panning && state.startVB) {
-      var ratio = state.startVB.w / wrap.clientWidth;
-      var dx = (state.startX - e.touches[0].clientX) * ratio;
-      var dy = (state.startY - e.touches[0].clientY) * ratio;
+      // Claim the gesture so the page does not scroll under the pan.
+      e.preventDefault();
+      var pratio = state.startVB.w / wrap.clientWidth;
+      var pdx = (state.startX - e.touches[0].clientX) * pratio;
+      var pdy = (state.startY - e.touches[0].clientY) * pratio;
       svg.setAttribute('viewBox',
-        (state.startVB.x + dx) + ' ' + (state.startVB.y + dy) + ' ' + state.startVB.w + ' ' + state.startVB.h);
+        (state.startVB.x + pdx) + ' ' + (state.startVB.y + pdy) + ' ' + state.startVB.w + ' ' + state.startVB.h);
     }
   }, { passive: false });
 

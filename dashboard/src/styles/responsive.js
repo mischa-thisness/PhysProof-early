@@ -337,16 +337,19 @@ export const RESPONSIVE_CSS = `
      can reach and which beats every non-important rule above. The pre-existing
      catch-all was scoped to #content, so it never saw the report modals, the
      Lean viewer or anything else attached to body. */
-  [style*="font-size:7px"], [style*="font-size: 7px"],
-  [style*="font-size:7.5px"], [style*="font-size: 7.5px"],
-  [style*="font-size:8px"], [style*="font-size: 8px"],
-  [style*="font-size:8.5px"], [style*="font-size: 8.5px"],
-  [style*="font-size:9px"], [style*="font-size: 9px"],
-  [style*="font-size:9.5px"], [style*="font-size: 9.5px"],
-  [style*="font-size:10px"], [style*="font-size: 10px"],
-  [style*="font-size:10.5px"], [style*="font-size: 10.5px"] { font-size: 11px !important; }
-  /* SVG artwork keeps its own scale: its text is drawn in viewBox units. */
-  svg [style*="font-size"], svg text { font-size: revert !important; }
+  /* :not(svg *) keeps this out of artwork. SVG text is drawn in viewBox units
+     and sized by a font-size ATTRIBUTE, so forcing 11 CSS px on it does not
+     enlarge a label, it breaks the layout the viewBox was composed for -- the
+     graph node cards overflowed their own boxes the first time this shipped
+     without the exclusion. */
+  [style*="font-size:7px"]:not(svg *), [style*="font-size: 7px"]:not(svg *),
+  [style*="font-size:7.5px"]:not(svg *), [style*="font-size: 7.5px"]:not(svg *),
+  [style*="font-size:8px"]:not(svg *), [style*="font-size: 8px"]:not(svg *),
+  [style*="font-size:8.5px"]:not(svg *), [style*="font-size: 8.5px"]:not(svg *),
+  [style*="font-size:9px"]:not(svg *), [style*="font-size: 9px"]:not(svg *),
+  [style*="font-size:9.5px"]:not(svg *), [style*="font-size: 9.5px"]:not(svg *),
+  [style*="font-size:10px"]:not(svg *), [style*="font-size: 10px"]:not(svg *),
+  [style*="font-size:10.5px"]:not(svg *), [style*="font-size: 10.5px"]:not(svg *) { font-size: 11px !important; }
 }
 
 @media (max-width: 599px) {

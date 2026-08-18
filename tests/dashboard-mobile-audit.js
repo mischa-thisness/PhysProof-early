@@ -90,6 +90,7 @@ const DEFAULT_ROUTES = [
   '/lessons',          // Lessons learned
   '/honest-history',   // Honest-count trajectory (SVG chart)
   '/axiom-simulator',  // Axiom-discharge simulator
+  '/atlas',            // Proof Atlas (standalone GPU page, dedicated Worker branch — s851)
 ];
 const ROUTES = flag('--routes', DEFAULT_ROUTES.join(',')).split(',');
 
