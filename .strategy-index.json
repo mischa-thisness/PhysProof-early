@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T20:11:43.002468",
+  "generated": "2026-08-17T22:58:02.892947",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38241,31 +38241,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_841",
-      "description": "session 841: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "qd_objectivity_bound",
-      "description": "Session 841 objective (Mischa-directed, supersedes ranked #1): compose the QD stack with the Bekenstein bound into a NEW theorem family \u2014 redundancy R_d is capped by geometric information capacity: R_d*(1-d)*H_S <= 2*bekensteinBound R E, closed form R_d <= 4*pi*R*E/((1-d)*H_S). All anchors genuine+s"
-    },
-    {
-      "type": "discovery",
-      "context": "broadcastQubitSetup",
-      "description": "Pre-flight probe design had unphysical oracles: S_SF := (if F=empty then S else 0) admits NO quantum state (S_SF({1})=0 forces S+E1 pure, killing the S:E2 correlation the same oracle asserts). Corrected to the TRUE GHZ profile: S_SF := (if F=univ then 0 else ln2) \u2014 now Schmidt-consistent (satisfies "
-    },
-    {
-      "type": "pattern",
-      "context": "rclike_show_bridge",
-      "description": "Reusable: when a goal mixes Complex.re/.ofReal display with RCLike lemmas, a  into FULLY RCLike vocabulary (RCLike.re + RCLike.ofReal (K := C)) crosses the defeq bridge that rw cannot; then RCLike.re_ofReal_mul etc. fire. In-tree precedent: pureStateDensity.pos. Candidate for COERCION-DISPLAY-PATTER"
-    },
-    {
-      "type": "discovery",
-      "context": "narrative_gate",
-      "description": "Deploy held by the narrative-overclaim gate \u2014 root cause NOT this arc: a cached narrative for Connection.lean claiming 1 sorry where s840's honest axiom deletion left 3. Mechanism worth naming: honest deletions manufacture overclaims downstream in cached prose. Fixed by eviction per the house memory"
-    },
-    {
-      "type": "strategy",
       "context": "session_845",
       "description": "session 845: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -38428,6 +38403,21 @@
       "type": "pattern",
       "context": "SolOdeUnitary",
       "description": "Reusable: to feed a group-valued curve to a Stage-4-style assembly when the ODE lives in the ambient algebra, define c s := if h : g s \u2208 G then \u27e8g s, h\u27e9 else a and prove the derivative statement on the COERCION (c s : \ud835\udd38) via HasDerivWithinAt.congr_of_mem over the window \u2014 junk off-window is never in"
+    },
+    {
+      "type": "pattern",
+      "context": "responsive-audit-loop",
+      "description": "make mobile-audit --local-shell renders the WORKING TREE shell against live production data in ~10 seconds \u2014 puppeteer intercepts only the document request and answers it with a locally built buildSpaHtml(), letting every /api call pass through. Uncommitted CSS measured against real data, no deploy,"
+    },
+    {
+      "type": "pattern",
+      "context": "responsive-audit-loop",
+      "description": "make mobile-audit --local-shell renders the WORKING TREE shell against live production data in ~10 seconds: puppeteer intercepts only the document request and answers it with a locally built buildSpaHtml(), letting every /api call pass through. Uncommitted CSS measured against real data, no deploy, "
+    },
+    {
+      "type": "discovery",
+      "context": "ilean-edges",
+      "description": "The declaration-level dependency graph already existed on disk: Lean's .ilean v5 files carry every reference with its enclosing declaration name (0-based lines; full range starts at the docstring); 39k raw edges, 27k after dropping #check/example enclosures and collapsing projections; the only scrip"
     }
   ],
   "effectiveness": [
@@ -43734,7 +43724,7 @@
     "journal_insights": 4733,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 38,
+    "activity_events": 36,
     "effectiveness_scored": 346
   },
   "by_module": {
