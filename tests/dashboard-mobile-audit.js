@@ -523,6 +523,15 @@ const OVERLAP_FN = () => {
             return req.continue();
           });
         }
+        // Start every measurement from a first-visit state. The browser is
+        // reused across routes and widths, so localStorage persists between
+        // them -- and once the harness itself began driving the graph
+        // List/Graph toggle, a choice made at 768 leaked into the phone run and
+        // that iteration no longer measured the default it claimed to. Ordering
+        // must not change the numbers.
+        await page.evaluateOnNewDocument(() => {
+          try { localStorage.clear(); sessionStorage.clear(); } catch (_) { /* private mode */ }
+        });
         const pageErrors = [];
         page.on('pageerror', e => pageErrors.push(e.message.slice(0, 120)));
 
