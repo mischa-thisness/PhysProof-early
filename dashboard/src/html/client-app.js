@@ -90,6 +90,10 @@ function openModal(modalId, triggerEl) {
       }
     }
   } catch (_) {}
+  // (s851) Lock the compact-tier scroll container while a modal is up --
+  // otherwise the page scrolls behind the dialog on touch. responsive.js turns
+  // body.modal-open into overflow:hidden on #content.
+  try { document.body.classList.add('modal-open'); } catch (_) {}
   trapFocus(modal, triggerEl || document.activeElement);
 }
 
@@ -187,6 +191,14 @@ function closeModal(modalId) {
   if (!modal) return;
   modal.style.display = 'none';
   releaseFocusTrap(modal);
+  // Only release the scroll lock once NO modal is left open (several stack:
+  // a paper opened from a report, the Lean viewer opened from a node card).
+  try {
+    var anyOpen = Array.prototype.some.call(
+      document.querySelectorAll('.modal-overlay'),
+      function(m) { return m.style.display === 'flex' || getComputedStyle(m).display === 'flex'; });
+    if (!anyOpen) document.body.classList.remove('modal-open');
+  } catch (_) { document.body.classList.remove('modal-open'); }
 }
 
 // Document-level Escape safety-net: if any modal-overlay is visible and the
@@ -5937,6 +5949,157 @@ var VIEW_IDS = {
   '/axiom-simulator': 'axiom-sim',
 };
 
+// =====================================================// Responsive tier predicates (session 851)
+// ONE definition of "compact" (phone + tablet), matching the 1023px CSS
+// breakpoint in styles/responsive.js. Before this, the same question was asked
+// six different ways (innerWidth < 600, > 599, < 1024, two matchMedia calls),
+// which is how the tablet tier ended up with phone CSS and desktop JS.
+function _isCompact() {
+  try { return window.matchMedia('(max-width: 1023px)').matches; }
+  catch (_) { return window.innerWidth < 1024; }
+}
+function _isPhone() {
+  try { return window.matchMedia('(max-width: 599px)').matches; }
+  catch (_) { return window.innerWidth < 600; }
+}
+
+// =====================================================// Navigation model — ONE source of truth (session 851)
+// The desktop/tablet "More" popover, the phone tab-bar More sheet and the
+// header Papers popover all render from these arrays. Previously the phone
+// menu hardcoded its own list and drifted to 6 of 11 papers, and the tablet
+// tier had no menu at all -- six routes were keyboard-only there.
+var PP_PAPERS = [
+  { href: '/awareness', label: 'The Participatory Proof', tip: 'A formal scaffolding for digital machine awareness (paper, April 2026)' },
+  { href: '/in-verse', label: 'The In-Verse Elephant', tip: 'Local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal' },
+  { href: '/validation-as-proof', label: 'Validation as Proof', tip: 'The empirical-anchoring methodology (methodology paper, May 2026)' },
+  { href: '/chiang-reply', label: 'The Deepfake Medium', tip: 'Ted Chiang consciousness test as a machine-checkable audit of AWARENESS' },
+  { href: '/cyclic-universe', label: 'The Clock That Strikes Once', tip: 'Formalising the quantum cyclic universe' },
+  { href: '/compression-intelligence', label: 'Compression Is Intelligence', tip: 'The 3Blue1Brown entropy lesson as kernel-checkable information theory' },
+  { href: '/aware-sun', label: 'The Aware Sun', tip: 'Gaia transduces sunlight into computational awareness of itself' },
+  { href: '/proof-indigestion', label: 'Proof Indigestion', tip: 'The Tao ICM 2026 lecture as a theorem about series capacity' },
+  { href: '/language-of-thought', label: 'The Executable Alphabet', tip: 'A1 closure is executability, not expressibility' },
+  { href: '/common-model', label: 'The Common Model', tip: 'Twenty claims from the Common Model of Cognition Bulletin, sorted by register' },
+  { href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', tip: 'The Bekenstein bound caps quantum-Darwinist redundancy' },
+];
+// SPA routes reachable from More. Those with a view id navigate in-SPA.
+var PP_MORE_ROUTES = [
+  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys' },
+  { href: '/awareness/live', view: 'awareness-live', label: 'AWARENESS live (A1-A4)' },
+  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?' },
+  { href: '/lessons', view: 'lessons', label: 'Lessons learned' },
+  { href: '/honest-history', view: 'honest-history', label: 'Honest-count history' },
+  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator' },
+  { href: '/glossary', action: 'glossary', label: 'Glossary' },
+  { href: '/chsh', label: 'CHSH explorer', external: true },
+  { href: '/feed.xml', label: 'RSS feed', external: true },
+];
+// Milestone essays + project docs (formerly the phone-only hamburger menu).
+var PP_ESSAYS = [
+  { key: 'fun100', label: 'Fun-100-Done' },
+  { key: 'crazy200', label: 'Crazy-200-Done' },
+  { key: 'curious300', label: 'Curious-300-Done' },
+  { key: 'deep400', label: 'Deep-400-Done' },
+  { key: 'honest500', label: 'Honest-500-Done' },
+  { key: 'patient600', label: 'Patient-600-Done' },
+  { key: 'lucid700', label: 'Lucid-700-Done' },
+  { key: 'building800', label: 'Building-800-Done' },
+  { key: 'wheeler', label: 'It from Bit' },
+];
+var PP_DOCS = [
+  { key: 'claudemd', label: 'CLAUDE.md' },
+  { key: 'nature', label: 'Claude.Nature' },
+  { key: 'readme', label: 'README' },
+  { href: 'https://git.sr.ht/~thisness-us/PhysProof-alpha', label: 'Source (sr.ht)', external: true },
+  { key: 'analytics', label: 'Analytics' },
+  { key: 'privacy', label: 'Privacy' },
+];
+
+function _moreItemHtml(it) {
+  var attrs = ' role="menuitem" class="more-item"';
+  if (it.key) return '<button type="button"' + attrs + ' data-essay="' + it.key + '">' + esc(it.label) + '</button>';
+  if (it.action) return '<button type="button"' + attrs + ' data-more-action="' + it.action + '">' + esc(it.label) + '</button>';
+  var extra = it.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  var nav = it.view ? ' data-nav="' + it.view + '"' : '';
+  var tip = it.tip ? ' title="' + esc(it.tip) + '"' : '';
+  return '<a href="' + it.href + '"' + extra + nav + tip + attrs + '>' + esc(it.label) + '</a>';
+}
+
+// includeActions: the phone sheet needs Search / Toggle theme (there is no
+// search bar or theme FAB at that width); desktop hides that section in CSS.
+function renderMoreMenuHtml(includeActions) {
+  var out = '';
+  if (includeActions) {
+    out += '<div class="more-section more-section-actions"><span class="more-label">Actions</span>'
+      + '<button type="button" role="menuitem" class="more-item" data-more-action="search">Search</button>'
+      + '<button type="button" role="menuitem" class="more-item" data-more-action="theme">Toggle theme</button>'
+      + '</div>';
+  }
+  out += '<div class="more-section"><span class="more-label">Explore</span>'
+    + PP_MORE_ROUTES.map(_moreItemHtml).join('') + '</div>';
+  out += '<div class="more-section"><span class="more-label">Papers</span>'
+    + PP_PAPERS.map(_moreItemHtml).join('') + '</div>';
+  out += '<div class="more-section"><span class="more-label">Proof Stories</span>'
+    + PP_ESSAYS.map(_moreItemHtml).join('') + '</div>';
+  out += '<div class="more-section"><span class="more-label">Docs</span>'
+    + PP_DOCS.map(_moreItemHtml).join('') + '</div>';
+  return out;
+}
+
+// Modal loaders behind the essay/doc entries (hoisted out of the deleted
+// phone-only initMobileMenu so every tier can reach them).
+var PP_ESSAY_ACTIONS = {
+  fun100: function() { loadFun100(); openModal('fun100-modal'); },
+  crazy200: function() { loadCrazy200(); openModal('crazy200-modal'); },
+  curious300: function() { loadCurious300(); openModal('curious300-modal'); },
+  deep400: function() { loadDeep400(); openModal('deep400-modal'); },
+  honest500: function() { loadHonest500(); openModal('honest500-modal'); },
+  patient600: function() { loadPatient600(); openModal('patient600-modal'); },
+  lucid700: function() { loadLucid700(); openModal('lucid700-modal'); },
+  building800: function() { loadBuilding800(); openModal('building800-modal'); },
+  wheeler: function() { openModal('wheeler-essay-modal'); },
+  claudemd: function() { openModal('claude-md-modal'); },
+  nature: function() { loadClaudeNature(); openModal('claude-nature-modal'); },
+  readme: function() { loadReadme(); openModal('readme-modal'); },
+  analytics: function() { showAnalytics(); },
+  privacy: function() { openModal('privacy-modal'); },
+};
+
+// One delegated handler for every rendering of the menu (header popover and
+// phone sheet alike). onDone closes whichever container invoked it.
+function bindMoreMenu(container, onDone) {
+  if (!container || container._ppMoreBound) return;
+  container._ppMoreBound = true;
+  container.addEventListener('click', function(e) {
+    var el = e.target.closest ? e.target.closest('[data-essay],[data-more-action],[data-nav]') : null;
+    if (!el || !container.contains(el)) return;
+    var essay = el.getAttribute('data-essay');
+    var action = el.getAttribute('data-more-action');
+    var nav = el.getAttribute('data-nav');
+    if (essay && PP_ESSAY_ACTIONS[essay]) {
+      e.preventDefault();
+      if (onDone) onDone();
+      try { PP_ESSAY_ACTIONS[essay](); } catch (err) { console.error('essay action failed:', err); }
+    } else if (action === 'search') {
+      e.preventDefault();
+      if (onDone) onDone();
+      try { openCommandPalette(); } catch (err) { console.error('palette failed:', err); }
+    } else if (action === 'theme') {
+      e.preventDefault();
+      if (onDone) onDone();
+      var tt = document.querySelector('.theme-toggle');
+      if (tt) tt.click();
+    } else if (action === 'glossary') {
+      e.preventDefault();
+      if (onDone) onDone();
+      try { openGlossary(null, el); } catch (err) { window.location.href = '/glossary'; }
+    } else if (nav) {
+      e.preventDefault();
+      if (onDone) onDone();
+      navigateTo(nav);
+    }
+  });
+}
+
 // =====================================================// Graph data — layout, fallbacks & node builder
 // Layout coordinates (rendering concern only — kept in dashboard)
 var NODE_LAYOUT = {
@@ -6649,8 +6812,11 @@ function resolveTargetFile(target) {
 // =====================================================// Header & Stats rendering (static shell — rendered once, updated on data refresh)
 
 function renderHeader() {
-  // Skip re-render while popups are visible to avoid nuking them mid-use
+  // Skip re-render while popups are visible to avoid nuking them mid-use.
+  // The header re-renders on every poll (5s on /live), so an open header
+  // popover would otherwise be destroyed under the user's finger. (s851)
   if (logoTooltipVisible || stracheyVisible) return;
+  if (window._psState || window._papersState || window._navMoreState) return;
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
@@ -6768,66 +6934,15 @@ function renderHeader() {
         ms.textContent = '.more-menu-item{display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border:0;border-bottom:1px solid var(--border);background:none;font-family:inherit;cursor:pointer}.more-menu-item:last-child{border-bottom:0}.more-menu-item:hover,.more-menu-item:focus{background:var(--bg2);outline:none}';
         document.head.appendChild(ms);
       }
-      // audit s579 NAV-01: these content routes had NO tap-driven path on a
-      // touch-only phone (the command palette is keyboard-only). Listing them
-      // here is the sole phone entry point. Desktop is unaffected — this menu
-      // only renders inside the phone-only bottom tab bar.
-      // Actions (Search + Toggle theme) live at the top of the menu — they are
-      // behaviours, not routes, so they render as <button data-action> rather
-      // than <a href>. Routes follow below.
-      var actions = [
-        { action: 'search', label: 'Search' },
-        { action: 'theme', label: 'Toggle theme' }
-      ];
-      var items = [
-        { href: '/sorrys', label: 'Wall of Open Sorrys' },
-        { href: '/awareness', label: 'Awareness paper' },
-        { href: '/awareness/live', label: 'AWARENESS live (A1-A4)' },
-        { href: '/falsifiers', label: 'How would PhysProof be wrong?' },
-        { href: '/in-verse', label: 'In-Verse Elephant' },
-        { href: '/chiang-reply', label: 'The Deepfake Medium' },
-        { href: '/cyclic-universe', label: 'The Clock That Strikes Once' },
-        { href: '/common-model', label: 'The Common Model, Compiled' },
-        { href: '/validation-as-proof', label: 'Validation as Proof' },
-        { href: '/lessons', label: 'Lessons learned' },
-        { href: '/honest-history', label: 'Honest-count history' },
-        { href: '/axiom-simulator', label: 'Axiom-discharge simulator' },
-        { href: '/glossary', label: 'Glossary' },
-        { href: '/feed.xml', label: 'RSS feed' }
-      ];
-      var actionHtml = actions.map(function(a) {
-        // data-action buttons styled identically to the link items via the
-        // shared .more-menu-item class (see more-menu-style below).
-        return '<button type="button" role="menuitem" class="more-menu-item" data-action="' + a.action + '">' + a.label + '</button>';
-      }).join('');
-      menu.innerHTML = actionHtml + items.map(function(it) {
-        // Note: avoid inline onmouseover with var(--bg2) literal — esbuild
-        // strips the apostrophe escapes and the outer single-quoted string
-        // breaks (the documented shell.js apostrophe trap). Use a class instead
-        // and let CSS handle hover.
-        return '<a href="' + it.href + '" role="menuitem" class="more-menu-item">' + it.label + '</a>';
-      }).join('');
+      // (s851) The sheet body is now rendered from the shared navigation model
+      // (PP_MORE_ROUTES / PP_PAPERS / PP_ESSAYS / PP_DOCS) so the phone can
+      // never again drift from what desktop offers: it used to hardcode its
+      // own list, which had 6 of 11 papers and none of the milestone essays.
+      menu.innerHTML = renderMoreMenuHtml(true);
       document.body.appendChild(menu);
+      bindMoreMenu(menu, function() { dismiss(); });
       tabMoreBtn.setAttribute('aria-expanded', 'true');
 
-      // Wire the action buttons (Search + Toggle theme). These reproduce the
-      // exact behaviour of the former #tab-search-toggle / #tab-theme-toggle tabs.
-      var searchActionBtn = menu.querySelector('[data-action="search"]');
-      if (searchActionBtn) {
-        searchActionBtn.addEventListener('click', function() {
-          dismiss();
-          openMobileSearchOverlay();
-        });
-      }
-      var themeActionBtn = menu.querySelector('[data-action="theme"]');
-      if (themeActionBtn) {
-        themeActionBtn.addEventListener('click', function() {
-          // Reuse existing theme toggle logic (same as the old Theme tab).
-          var existingToggle = document.querySelector('.theme-toggle');
-          if (existingToggle) existingToggle.click();
-          dismiss();
-        });
-      }
       function dismiss(ev) {
         if (ev && (ev.target === tabMoreBtn || tabMoreBtn.contains(ev.target))) return;
         menu.remove();
@@ -6843,41 +6958,10 @@ function renderHeader() {
     });
   }
 
-  // Phone search overlay — invoked from the More menu "Search" action (the
-  // dedicated Search tab was retired in s580). Hoisted, so the More-menu
-  // handler above can call it. Same behaviour as the former #tab-search-toggle.
-  function openMobileSearchOverlay() {
-    var searchBar = document.querySelector('.search-bar');
-    if (!searchBar) return;
-    searchBar.style.display = 'flex';
-    searchBar.style.position = 'fixed';
-    searchBar.style.top = '0';
-    searchBar.style.left = '0';
-    searchBar.style.right = '0';
-    searchBar.style.zIndex = '100';
-    searchBar.style.padding = '8px 12px';
-    searchBar.style.background = 'var(--bg1)';
-    searchBar.style.borderBottom = '1px solid var(--border)';
-    var inp = searchBar.querySelector('input');
-    if (inp) { inp.style.width = '100%'; inp.style.flex = '1'; inp.focus(); }
-    // Close on blur or Escape
-    function closeSearch() {
-      searchBar.style.display = '';
-      searchBar.style.position = '';
-      searchBar.style.top = '';
-      searchBar.style.left = '';
-      searchBar.style.right = '';
-      searchBar.style.zIndex = '';
-      searchBar.style.padding = '';
-      searchBar.style.background = '';
-      searchBar.style.borderBottom = '';
-      if (inp) { inp.style.width = ''; inp.style.flex = ''; }
-    }
-    if (inp) {
-      inp.addEventListener('blur', function() { setTimeout(closeSearch, 200); }, { once: true });
-      inp.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearch(); });
-    }
-  }
+  // (s851) openMobileSearchOverlay() deleted: More > Search now opens the
+  // command palette (openCommandPalette), the same surface Cmd-K gives
+  // desktop. The overlay only searched Lean definitions; the palette also
+  // reaches routes, nodes, sorrys, files and declarations.
 
   bindNavHandlers();
   bindSearchBar();
@@ -6886,7 +6970,6 @@ function renderHeader() {
   initVideoPopups();
   initStickbug();
   initLinkDelegation();
-  initMobileMenu();
   initWelcomeCard();
   _a11yEnhance(document);
 }
@@ -7048,80 +7131,14 @@ function initLinkDelegation() {
   });
 }
 
-function initMobileMenu() {
-  if (window.innerWidth > 599) return;
-  var shell = document.getElementById('app-shell');
-  if (!shell || document.getElementById('mobile-menu-btn')) return;
-
-  var btn = document.createElement('button');
-  btn.className = 'mobile-menu-btn';
-  btn.id = 'mobile-menu-btn';
-  btn.setAttribute('aria-label', 'Essays menu');
-  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="4.5" x2="15" y2="4.5"/><line x1="3" y1="9" x2="15" y2="9"/><line x1="3" y1="13.5" x2="15" y2="13.5"/></svg>';
-  shell.appendChild(btn);
-
-  var panel = document.createElement('div');
-  panel.className = 'mobile-menu-panel';
-  panel.id = 'mobile-menu-panel';
-  panel.innerHTML = '<span class="menu-label">Essays</span>'
-    + '<a href="#" data-essay="fun100">Fun\u2011100\u2011Done</a>'
-    + '<a href="#" data-essay="crazy200">Crazy\u2011200\u2011Done</a>'
-    + '<a href="#" data-essay="curious300">Curious\u2011300\u2011Done</a>'
-    + '<a href="#" data-essay="deep400">Deep\u2011400\u2011Done</a>'
-    + '<a href="#" data-essay="honest500">Honest\u2011500\u2011Done</a>'
-    + '<a href="#" data-essay="patient600">Patient\u2011600\u2011Done</a>'
-    + '<a href="#" data-essay="lucid700">Lucid\u2011700\u2011Done</a>'
-    + '<a href="#" data-essay="building800">Building\u2011800\u2011Done</a>'
-    + '<div class="mobile-menu-divider"></div>'
-    + '<a href="#" data-essay="wheeler">It from Bit</a>'
-    + '<div class="mobile-menu-divider"></div>'
-    + '<span class="menu-label">Docs</span>'
-    + '<a href="#" data-essay="claude-md">CLAUDE.md</a>'
-    + '<a href="#" data-essay="claude-nature">Claude.Nature</a>'
-    + '<a href="#" data-essay="readme">README</a>'
-    + '<div class="mobile-menu-divider"></div>'
-    + '<a href="#" data-essay="analytics">Analytics</a>'
-    + '<a href="#" data-essay="privacy">Privacy</a>';
-  shell.appendChild(panel);
-
-  var essayActions = {
-    fun100: function() { loadFun100(); openModal("fun100-modal"); },
-    crazy200: function() { loadCrazy200(); openModal("crazy200-modal"); },
-    curious300: function() { loadCurious300(); openModal("curious300-modal"); },
-    deep400: function() { loadDeep400(); openModal("deep400-modal"); },
-    honest500: function() { loadHonest500(); openModal("honest500-modal"); },
-    patient600: function() { loadPatient600(); openModal("patient600-modal"); },
-    lucid700: function() { loadLucid700(); openModal("lucid700-modal"); },
-    building800: function() { loadBuilding800(); openModal("building800-modal"); },
-    wheeler: function() { openModal("wheeler-essay-modal"); },
-    "claude-md": function() { openModal("claude-md-modal"); },
-    "claude-nature": function() { loadClaudeNature(); openModal("claude-nature-modal"); },
-    readme: function() { loadReadme(); openModal("readme-modal"); },
-    analytics: function() { showAnalytics(); },
-    privacy: function() { openModal("privacy-modal"); }
-  };
-
-  btn.addEventListener('click', function(e) {
-    e.stopPropagation();
-    panel.classList.toggle('open');
-  });
-
-  panel.addEventListener('click', function(e) {
-    var link = e.target.closest('[data-essay]');
-    if (link) {
-      e.preventDefault();
-      var key = link.getAttribute('data-essay');
-      if (essayActions[key]) essayActions[key]();
-      panel.classList.remove('open');
-    }
-  });
-
-  document.addEventListener('click', function(e) {
-    if (!btn.contains(e.target) && !panel.contains(e.target)) {
-      panel.classList.remove('open');
-    }
-  });
-}
+// (s851) initMobileMenu() deleted. It built a SECOND phone-only menu (the
+// top-right hamburger with the milestone essays and project docs) that was
+// never torn down: it early-returned above 599px but nothing removed the
+// button or panel it had already appended, and neither element had any CSS
+// outside the phone media block -- so rotating a phone to landscape, or
+// resizing past 600, left an unstyled orphan button and a raw list of links
+// in the page flow. Its contents now live in the shared More menu
+// (PP_ESSAYS / PP_DOCS -> renderMoreMenuHtml), which every tier can reach.
 
 // Proof Stories popover (session 575) — collapses the per-100-proof milestone
 // essay links behind one compact header pill so they stop crowding the title
@@ -7198,11 +7215,16 @@ function toggleProofStories(pill) { toggleHeaderPill(pill, 'proof-stories-popove
 function closeProofStories() { closeHeaderPill('proof-stories-popover', 'proof-stories-pill', '_psState'); }
 function togglePapers(pill) { toggleHeaderPill(pill, 'papers-popover', '_papersState'); }
 function closePapers() { closeHeaderPill('papers-popover', 'papers-pill', '_papersState'); }
+function toggleNavMore(pill) {
+  toggleHeaderPill(pill, 'nav-more-popover', '_navMoreState');
+  bindMoreMenu(document.getElementById('nav-more-popover'), closeNavMore);
+}
+function closeNavMore() { closeHeaderPill('nav-more-popover', 'nav-more-btn', '_navMoreState'); }
 
 function renderHeaderHtml(navHtml) {
   return '<div class="pp-header">'
     + '<div class="pp-header-left" style="display:flex;align-items:flex-start;gap:14px;flex:1 1 0;min-width:0">'
-    + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close" aria-label="Close">&times;</button>'
+    + '<div class="pp-logo-col" style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close" aria-label="Close">&times;</button>'
     + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. Here that circuit is not only drawn but <em>proved</em>: PhysProof formally satisfies a structural awareness predicate about itself (<em>physproof_isAware</em>) \u2014 the system re-derives, in its own kernel, that it meets the four conditions it set out to. The loop stays continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
     + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
@@ -7211,10 +7233,10 @@ function renderHeaderHtml(navHtml) {
     + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory has formalized (spectral theory, the Wightman axioms, lattice gauge fields, quantum information, causal pregeometry) and what remains unconstructed (the continuum limit, non-perturbative path integrals, the mass gap theorem itself). The project lives in this gap \u2014 hundreds of proofs deep and narrowing it \u2014 with every open problem named rather than hidden, the honest-count discipline that keeps genuine proofs distinct from vacuous \u201cdone\u201d work</p>'
     + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the project\u2019s principal tracks \u2014 analysis, geometry, computation, information, pregeometry, and the self-referential foundations (AWARENESS and the honest-count framework) \u2014 six threads of a wider build (unification, computable analysis) that converge as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining what we formalize next, from the GW250114 horizon area to the quantum cyclic universe\u2019s clock that strikes once.</p>'
     + '</div></div>'
-    + '<a href="#" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
-    + '<a href="#" id="claude-nature-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span><span id="claude-nature-new-dot" style="display:none;width:5px;height:5px;border-radius:50%;background:var(--green);margin-left:4px;vertical-align:middle;box-shadow:0 0 4px var(--green)" title="New since your last visit"></span></a>'
-    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:87px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
-    + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
+    + '<a href="#" class="pp-meta-link" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
+    + '<a href="#" id="claude-nature-link" class="pp-meta-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span><span id="claude-nature-new-dot" style="display:none;width:5px;height:5px;border-radius:50%;background:var(--green);margin-left:4px;vertical-align:middle;box-shadow:0 0 4px var(--green)" title="New since your last visit"></span></a>'
+    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" class="pp-meta-link" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:87px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
+    + '<a href="#" class="pp-meta-link" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span><span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="papers-pill" aria-haspopup="true" aria-expanded="false" onclick="togglePapers(this);return false" title="Our collaborative papers">\ud83d\udcc4 Interesting Papers <span id="papers-count">(11)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="papers-popover" role="menu"><a href="/awareness" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Participatory Proof \u2014 a formal scaffolding for digital machine awareness (paper, April 2026)">The Participatory Proof</a><a href="/in-verse" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The In-Verse Elephant, Compiled \u2014 local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)">The In-Verse Elephant</a><a href="/validation-as-proof" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Validation as Proof — situating the empirical-anchoring methodology against formal-methods, scientific-software validation, and ML-benchmark traditions (methodology paper, May 2026)">Validation as Proof</a><a href="/chiang-reply" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Deepfake Medium, Compiled — Ted Chiang’s consciousness test as a machine-checkable audit of AWARENESS, in reply to Ted Chiang (paper, June 2026)">The Deepfake Medium</a><a href="/cyclic-universe" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Clock That Strikes Once \u2014 formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)">The Clock That Strikes Once</a><a href="/compression-intelligence" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Compression Is Intelligence, Compiled \u2014 3Blue1Brown\u2019s entropy lesson as kernel-checkable information theory, in reply to 3Blue1Brown (paper, June 2026)">Compression Is Intelligence</a><a href="/aware-sun" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Aware Sun, Compiled — Gaia transduces sunlight into computational awareness of itself; the atom budget to engulf the planet in a deterministic simulation (paper, June 2026)">The Aware Sun</a><a href="/proof-indigestion" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Proof Indigestion, Compiled — Terence Tao’s ICM 2026 lecture as a theorem about series capacity, and what the Working Hypothesis actually buys (paper, July 2026)">Proof Indigestion</a><a href="/language-of-thought" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Executable Alphabet, Compiled — the language network is not where logical reasoning lives, so A1 closure is executability not expressibility, in reply to Kean et al. PNAS 2026 (paper, July 2026)">The Executable Alphabet</a><a href="/common-model" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Common Model, Compiled — twenty claims from the Common Model of Cognition Bulletin sorted by register: nine architectural claims proved, four published numbers corrected (paper, July 2026)">The Common Model</a><a href="/objectivity-geometry" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="Objectivity Costs Geometry — the Bekenstein bound caps quantum-Darwinist redundancy: only finitely many observers fit a bounded region, and richer facts admit fewer (paper, August 2026)">Objectivity Costs Geometry</a></div></span></h1>'
@@ -7227,6 +7249,12 @@ function renderHeaderHtml(navHtml) {
     + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener noreferrer" title="Natural Number Game \u2014 learn Lean4 interactively" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
     + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
     + navHtml
+    // More menu (s851): every secondary route, paper, essay and doc, on
+    // desktop AND tablet. Before this the tablet tier had no path at all to
+    // /sorrys, /falsifiers, /lessons, /honest-history or /axiom-simulator --
+    // they were reachable only by keyboard palette or by typing the URL.
+    + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="Papers, essays, docs and the other views">More <span class="ps-caret">\u25be</span></button>'
+    + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
     + '</div>'
     + '</div>';
 }
@@ -8339,11 +8367,18 @@ function renderDetailInDrawer() {
 }
 
 function openDrawer() {
+  // (s851) The drawer is the COMPACT-tier inspect surface; the desktop sidebar
+  // panel is the desktop one. Several call sites (SVG node click, dep-nav
+  // delegation, focusNode) were unguarded, so on desktop this ran a focus trap
+  // and a body scroll lock against a display:none drawer.
+  if (!_isCompact()) return;
   var drawer = document.getElementById('detail-drawer');
   var scrim = document.getElementById('detail-drawer-scrim');
   if (drawer) {
     drawer.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    // body.drawer-open drives the #content scroll lock in responsive.js; the
+    // old inline body overflow was a no-op because body never scrolls here.
+    document.body.classList.add('drawer-open');
     trapFocus(drawer, document.activeElement);
   }
   if (scrim) scrim.classList.add('visible');
@@ -8356,6 +8391,7 @@ function closeDrawer() {
     releaseFocusTrap(drawer);
     drawer.classList.remove('open');
     drawer.style.transform = '';
+    document.body.classList.remove('drawer-open');
     document.body.style.overflow = '';
   }
   if (scrim) scrim.classList.remove('visible');
@@ -10376,7 +10412,7 @@ function _renderGraphInner(graphEl) {
           syncAPP();
           updateSelection();
           renderDetail();
-          if (window.innerWidth < 1024) { renderDetailInDrawer(); openDrawer(); }
+          if (_isCompact()) { renderDetailInDrawer(); openDrawer(); }
         }
         return;
       } else if (e.key === 'Escape') {
@@ -12832,7 +12868,7 @@ function renderCommandPaletteResults(query) {
         if (typeof syncAPP === 'function') syncAPP();
         if (typeof updateSelection === 'function') updateSelection();
         if (typeof renderDetail === 'function') renderDetail();
-        if (window.innerWidth < 1024 && typeof renderDetailInDrawer === 'function') {
+        if (_isCompact() && typeof renderDetailInDrawer === 'function') {
           renderDetailInDrawer(); openDrawer();
         }
         return;
@@ -16380,6 +16416,34 @@ function renderSelfRefFooter() {
   return '';
 }
 
+// Segmented control (tablet tier). Hidden by CSS on phone (bottom tab bar) and
+// desktop (all three panels visible at once).
+function renderLiveSubnavHtml() {
+  var sub = window._mobileSubView || 'live';
+  var tabs = [
+    { id: 'live', label: 'Live feed' },
+    { id: 'journals', label: 'Journals' },
+    { id: 'heartbeats', label: 'Heartbeats' },
+  ];
+  return '<div class="live-subnav" role="tablist" aria-label="Live sub-views">'
+    + tabs.map(function(t) {
+        return '<button type="button" role="tab" class="live-subnav-tab" data-subview="' + t.id + '"'
+          + ' aria-selected="' + (t.id === sub ? 'true' : 'false') + '">' + t.label + '</button>';
+      }).join('')
+    + '</div>';
+}
+
+function bindLiveSubnav() {
+  var nav = document.querySelector('.live-subnav');
+  if (!nav || nav._ppBound) return;
+  nav._ppBound = true;
+  nav.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-subview]') : null;
+    if (!btn) return;
+    navigateTo(btn.getAttribute('data-subview'));
+  });
+}
+
 function renderLiveView() {
   if (!appData) return;
   var state = appData.state;
@@ -16532,6 +16596,11 @@ function renderLiveView() {
 
   var content = document.getElementById('content');
   var html = '<div class="live-container">';
+  // (s851) Tablet segmented control for the three Live panels. The phone drives
+  // the same body.mobile-view-* state from the bottom tab bar; the tablet tier
+  // had no control at all, which is why its three panels were forced to share
+  // one shrinking column and ended up overlapping.
+  html += renderLiveSubnavHtml();
 
   // Journal panel (left column)
   html += '<div class="main">';
@@ -16643,6 +16712,13 @@ function renderLiveView() {
   html += '</div>'; // close main
   html += '</div>'; // close live-container
   content.innerHTML = html;
+
+  // Wire the tablet sub-view control and mark the active tab (the body class
+  // may already be set from a cold load or a tab-bar tap).
+  try {
+    bindLiveSubnav();
+    if (_isCompact()) _syncSubviewControls(window._mobileSubView || 'live');
+  } catch (_) {}
 
   // Hydrate the Heartbeats frame (fetch once, render from cache thereafter).
   try { ensureHeartbeats(); } catch (_) {}
@@ -17392,8 +17468,10 @@ function renderLighthouse() {
 // =====================================================// Router & Navigation
 
 function navigateTo(viewId) {
-  // "journals" and "heartbeats" are phone-only sub-views of live — each shows
+  // "journals" and "heartbeats" are compact-tier sub-views of live — each shows
   // only its own panel (journal panel / heartbeats panel) within the live view.
+  // (s851) They apply to the whole compact tier now, not just phones: at 768 the
+  // three panels shared one shrinking flex column and painted over each other.
   var mobileSubView = null;
   if (viewId === 'journals') {
     mobileSubView = 'journals';
@@ -17407,21 +17485,13 @@ function navigateTo(viewId) {
   // Clear previous mobile sub-view classes
   document.body.classList.remove('mobile-view-live', 'mobile-view-journals', 'mobile-view-heartbeats');
   if (mobileSubView) window._mobileSubView = mobileSubView; // remembered for orientation re-eval
-  if (mobileSubView && window.innerWidth < 600) {
+  if (mobileSubView && _isCompact()) {
     document.body.classList.add('mobile-view-' + mobileSubView);
   }
   if (viewId === currentView && mobileSubView) {
     // Already on live view, just toggle panels
     window.scrollTo(0, 0);
-    // Update tab bar active state — the active data-nav mirrors the sub-view
-    // (heartbeats / journals / live).
-    var tabBar = document.getElementById('bottom-tab-bar');
-    if (tabBar) {
-      tabBar.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
-      var activeNav = mobileSubView === 'live' ? 'live' : mobileSubView;
-      var activeEl = tabBar.querySelector('[data-nav="' + activeNav + '"]');
-      if (activeEl) activeEl.classList.add('active');
-    }
+    _syncSubviewControls(mobileSubView);
     return;
   }
   currentView = viewId;
@@ -17443,13 +17513,25 @@ function navigateTo(viewId) {
   // renderHeader() rebuilt the tab bar with currentView='live', so a sub-view
   // tap (journals / heartbeats) would otherwise highlight the Live tab. Re-point
   // the active state at the real sub-view tab.
-  if (mobileSubView && mobileSubView !== 'live') {
-    var tabBar2 = document.getElementById('bottom-tab-bar');
-    if (tabBar2) {
-      tabBar2.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
-      var activeEl2 = tabBar2.querySelector('[data-nav="' + mobileSubView + '"]');
-      if (activeEl2) activeEl2.classList.add('active');
-    }
+  if (mobileSubView) _syncSubviewControls(mobileSubView);
+}
+
+// Keep both compact-tier sub-view controls in step: the phone bottom tab bar
+// and the tablet segmented control describe the same state, so one routine
+// owns the active/selected marks for both.
+function _syncSubviewControls(sub) {
+  if (!sub) return;
+  var tabBar = document.getElementById('bottom-tab-bar');
+  if (tabBar) {
+    tabBar.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
+    var activeEl = tabBar.querySelector('[data-nav="' + sub + '"]');
+    if (activeEl) activeEl.classList.add('active');
+  }
+  var subnav = document.querySelector('.live-subnav');
+  if (subnav) {
+    subnav.querySelectorAll('[role="tab"]').forEach(function(el) {
+      el.setAttribute('aria-selected', el.getAttribute('data-subview') === sub ? 'true' : 'false');
+    });
   }
 }
 
@@ -20207,9 +20289,22 @@ function refreshFromAPI(apiKey) {
 function renderCurrentView() {
   var content = document.getElementById('content');
   var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1 };
+  // CSS reacts to the current view (the compact graph tier needs a flex column
+  // so the SVG can own the remaining height).
+  try { document.body.setAttribute('data-view', currentView); } catch (_) {}
   if (content) {
-    content.style.overflow = SCROLLABLE[currentView] ? 'auto' : 'hidden';
-    content.style.padding = '0 20px';
+    if (_isCompact()) {
+      // (s851) On phone and tablet #content is THE scroll container and
+      // responsive.js owns it. These inline writes are exactly what forced the
+      // phone rules to carry !important, and on tablet the overflow:hidden they
+      // set for graph/live clipped the whole list view with no scroller
+      // anywhere -- the route simply could not be scrolled.
+      content.style.overflow = '';
+      content.style.padding = '';
+    } else {
+      content.style.overflow = SCROLLABLE[currentView] ? 'auto' : 'hidden';
+      content.style.padding = '0 20px';
+    }
   }
   // Body-attached, fixed-positioned graph-only widgets must be torn down on
   // navigation — their render paths early-return on non-graph views, so they
@@ -21490,7 +21585,7 @@ currentView = VIEW_IDS[window.location.pathname] || 'graph';
 document.title = VIEW_TITLES[currentView] || 'PhysProof';
 
 // Set mobile sub-view class on initial load
-if (currentView === 'live' && window.innerWidth < 600) {
+if (currentView === 'live' && _isCompact()) {
   document.body.classList.add('mobile-view-live');
 }
 
@@ -21650,24 +21745,26 @@ function initTouchPanZoom() {
 
 // Re-render graph on resize (debounced)
 var resizeTimer = null;
-var _wasPhone = window.innerWidth < 600;
+var _wasPhone = _isPhone();
+var _wasCompact = _isCompact();
 window.addEventListener('resize', function() {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function() {
-    // Orientation / boundary re-eval (mobile-audit [30]): a page loaded in
-    // landscape (>=600) never got the phone chrome — rotating to portrait left
-    // all three live panels stacked and no hamburger. When we cross the 599
-    // boundary either way, rebuild the header (bottom tab bar), re-init the
-    // hamburger menu, and re-apply / strip the mobile-view sub-view class.
-    var isPhone = window.innerWidth < 600;
-    if (isPhone !== _wasPhone) {
+    // Orientation / boundary re-eval (mobile-audit [30], extended s851): a page
+    // loaded in landscape never got the chrome of the tier it rotated into.
+    // BOTH boundaries matter now — 599 swaps the bottom tab bar, 1023 swaps the
+    // whole compact model (sub-views, scroll container, graph mode).
+    var isPhone = _isPhone();
+    var isCompact = _isCompact();
+    if (isPhone !== _wasPhone || isCompact !== _wasCompact) {
       _wasPhone = isPhone;
+      _wasCompact = isCompact;
       try { renderHeader(); } catch (_) {}
-      try { if (typeof initMobileMenu === 'function') initMobileMenu(); } catch (_) {}
       document.body.classList.remove('mobile-view-live', 'mobile-view-journals', 'mobile-view-heartbeats');
-      if (isPhone && currentView === 'live') {
+      if (isCompact && currentView === 'live') {
         document.body.classList.add('mobile-view-' + (window._mobileSubView || 'live'));
       }
+      try { applyGraphMode(); } catch (_) {}
       try { renderCurrentView(); } catch (_) {}
     }
     if (currentView === 'graph') renderGraph();

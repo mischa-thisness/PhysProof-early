@@ -987,11 +987,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      collapsed to ~2px and the whole feed/journal/heartbeats content became
      unreachable. Flow them as a scrolling flex column with real min-heights so
      .main scrolls internally (graph uses .main-3col, untouched). (mobile-audit P0) */
-  .main { display: flex; flex-direction: column; grid-template-columns: 1fr; height: 100%; overflow-y: auto; gap: 12px; }
-  .left-col, .right-col { display: flex; flex-direction: column; overflow: visible; gap: 12px; min-height: 0; }
-  .left-col > .journal-panel { flex: 0 0 auto; min-height: 56vh; max-height: none; }
-  .heartbeats-panel { flex: 0 0 auto; min-height: 44vh; max-height: none; }
-  .feed { flex: 0 0 auto; max-height: none; }
+  /* (s851) The 600-1023 Live layout moved to styles/responsive.js. The flex
+     column that lived here left .left-col/.right-col shrinkable with
+     overflow:visible, so at 768 they compressed to 241px/160px and their
+     content painted over each other while the heartbeats panel ended up at
+     y~38000 -- unreachable. The compact tier now shows ONE panel at a time,
+     driven by the same body.mobile-view-* classes the phone uses. */
   .stats { grid-template-columns: repeat(3, 1fr); }
 
   /* Hide decorative elements */
@@ -1019,8 +1020,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* ---- mobile-audit tablet-tier (600-1023) fixes ---- */
   /* Header: stats wrap to their own full-width row so pills pack several across
      instead of stacking one-per-row beside empty nav (header was ~477px at 768). */
-  .pp-header { row-gap: 6px; }
-  .pp-stats { flex-basis: 100%; margin-left: 0; }
+  /* (s851) .pp-header row-gap + the .pp-stats flex-basis rule that used to
+     live here moved to styles/responsive.js. flex-basis:100% was a no-op:
+     .pp-stats is not a child of .pp-header but of .pp-header-title, a column
+     flex three levels down. */
   /* Typography floor: these UI micro-labels are authored at 6-8px for the dense
      desktop sidebar and are sub-legible on a tablet. Lift to an 8-9px floor. */
   .bs-labels span { font-size: 8px; }
@@ -1046,9 +1049,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* === PHONE TIER (<600px) — stacks with tablet rules above === */
 @media (max-width: 599px) {
   /* Header: compact on phone */
-  .pp-header { flex-direction: column; align-items: flex-start !important; gap: 4px; margin-bottom: 4px !important; }
-  .pp-header-left { gap: 6px !important; width: 100%; }
-  .pp-header-title { margin-top: 2px !important; margin-left: 0 !important; }
+  /* (s851) The column-header rules moved to styles/responsive.js, which
+     dissolves .pp-header-left/.pp-header-title with display:contents so the
+     logo no longer stacks a 200px badge column beside a 7-line subtitle
+     (the phone header was 339px = 40% of an iPhone screen). */
   .pp-header h1 { font-size: 20px !important; flex-wrap: wrap; }
   /* Subtitle → 12px legibility floor on phone (mobile-audit FONT). The inline
      prose links inside it (computational / "it from bit") and .strachey-dots
@@ -1225,81 +1229,19 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .alffa-wrap svg { height: 11px !important; }
   .pp-header h1 { flex-wrap: nowrap !important; align-items: center !important; }
 
-  /* Mobile essays menu (top-right hamburger) */
-  .mobile-menu-btn {
-    display: flex;
-    position: fixed;
-    top: 8px;
-    right: 12px;
-    z-index: 150;
-    width: 44px;
-    height: 44px;
-    align-items: center;
-    justify-content: center;
-    background: color-mix(in srgb, var(--bg1) 92%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text2);
-    cursor: pointer;
-    font-family: inherit;
-    padding: 0;
-  }
-  .mobile-menu-btn svg { width: 18px; height: 18px; }
-  .mobile-menu-panel {
-    display: none;
-    position: fixed;
-    top: 56px;
-    right: 12px;
-    z-index: 150;
-    background: var(--bg1);
-    border: 1px solid var(--border3);
-    border-radius: 10px;
-    padding: 8px 0;
-    min-width: 180px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    /* Cap height + scroll so the full essays/docs list is reachable on short
-       phones instead of overflowing below the fold. (mobile-audit [24]) */
-    max-height: calc(100dvh - 72px);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .mobile-menu-panel.open { display: block; }
-  .mobile-menu-panel a {
-    display: block;
-    padding: 10px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--amber);
-    text-decoration: none;
-  }
-  .mobile-menu-panel a:active { background: color-mix(in srgb, var(--amber) 10%, transparent); }
-  .mobile-menu-divider { height: 1px; background: var(--border); margin: 4px 12px; }
-  .mobile-menu-panel .menu-label {
-    display: block;
-    padding: 6px 16px 2px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--text3);
-    text-transform: uppercase;
-  }
+  /* (s851) The phone hamburger menu block was deleted with
+     initMobileMenu(): its contents (milestone essays + project docs) moved
+     into the shared More menu, which desktop and tablet can also reach.
+     Its button/panel had rules ONLY inside this media block, so once the
+     JS had created them a resize past 600px left unstyled orphans. */
 
   /* Logo: smaller on mobile */
   .logo-wrap svg { width: 40px !important; height: 58px !important; }
 
-  /* sr.ht + README links carry desktop-tuned absolute positions (left:87px / left:132px)
-     that float into dead space beside the 40px phone logo — reset both to inline flow,
-     lift to the 12px legibility floor, and give each a 44px tap height (transparent
-     padding, so the hit area grows without visual bulk). (audit s584 VIS-02 + mobile-audit TAP) */
-  a[href*="sr.ht"][style*="position:absolute"],
-  a[onclick*="loadReadme"] {
-    position: static !important;
-    display: inline-flex !important; align-items: center; justify-content: center;
-    min-height: 44px; min-width: 44px; box-sizing: border-box;
-    font-size: 12px !important;
-  }
+  /* (s851) The sr.ht / README de-absoluting rule moved to responsive.js as
+     .pp-meta-link, which now covers the tablet tier too. It had to go: its
+     display:inline-flex !important out-specified the phone rule that hides
+     these two links (they live in More > Docs now), so they stayed visible. */
 
   /* Hide footer on phone — saves vertical space */
   #footer { display: none !important; }
@@ -1308,14 +1250,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* (.hyp-panel-toggle hide now lives in the @media(max-width:1023px) block so it
      also covers the 600-1023 tablet tier — mobile-audit P2.) */
 
-  /* Header title/subtitle must clear the fixed 44px hamburger button (top:8px;
-     right:12px) so trailing words aren't occluded. (mobile-audit P2) */
-  .pp-header-title, .pp-subtitle { padding-right: 50px; }
-  /* Respect the notch: push the fixed hamburger + header below the status bar on
-     notched iPhones (viewport-fit=cover is set). max() no-ops on flat-top devices
-     and desktop. (mobile-audit P3) */
-  .mobile-menu-btn { top: max(8px, env(safe-area-inset-top, 0px)); }
-  #header { padding-top: max(12px, env(safe-area-inset-top, 0px)); }
+  /* (s851) The 50px right gutter on the title/subtitle is gone with the fixed
+     hamburger it was reserving room for; responsive.js zeroes it. */
+  /* Respect the notch: push the header below the status bar on notched iPhones
+     (viewport-fit=cover is set). max() no-ops on flat-top devices and desktop.
+     (mobile-audit P3) */
+  #header { padding-top: max(12px, env(safe-area-inset-top, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
   /* Contain pull-to-refresh / scroll-chaining so a swipe at the top of the feed
      doesn't reload the page and discard feed position + filters. (mobile-audit P2) */
   #content { overscroll-behavior-y: contain; }
@@ -1350,14 +1290,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      transparent, so the target grows without visual bulk. Inline prose links in
      the subtitle (computational / "it from bit") are WCAG-2.5.5-exempt as text
      runs, so they get the font bump only — their tap size is left to the line. */
-  a[onclick*="claude-md-modal"],
-  #claude-nature-link {
-    display: inline-flex !important; align-items: center;
-    min-height: 44px; box-sizing: border-box;
-    font-size: 12px !important;
-  }
-  /* The gradient text lives in the inner span; it inherits the 12px above, but
-     pin it so the -webkit-text-fill gradient span can't fall back to 9px. */
+  /* (s851) Sizing for these two identity chips is the shared .pp-meta-link
+     rule in responsive.js; only the gradient-span floor stays here. */
   a[onclick*="claude-md-modal"] span,
   #claude-nature-link #claude-nature-label { font-size: 12px !important; }
   /* Keep the "new since last visit" dot small — it is decoration, not text. */

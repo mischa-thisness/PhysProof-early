@@ -206,7 +206,12 @@ export const COMPONENT_CSS = `
 /* === Stats Collapse (phone only) === */
 .pp-stats-extra { display: contents; }
 .pp-stats-toggle { display: none; }
-@media (max-width: 599px) {
+/* (s851) The physics / integrity / narrative groups collapse behind the "more"
+   toggle across the whole compact tier, not just phone: at 768 the full set is
+   six rows of pills and the header alone ate 46% of an iPad screen. The
+   stricter phone rule (only the proved chip until "more" is tapped, s584c)
+   still lives in base.js and stays phone-only. */
+@media (max-width: 1023px) {
   .pp-stats-extra { display: none; }
   .pp-stats-extra.expanded { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
   /* The "more"/"less" toggle reveals the collapsed physics/integrity/narrative stat
@@ -232,9 +237,11 @@ export const COMPONENT_CSS = `
   }
 }
 
-/* === Search Collapse (phone only) === */
+/* === Search Collapse (compact tiers) === */
+/* (s851) Widened from phone-only to <=1023: on tablet the 220px search input
+   pushed the nav onto its own header row. It expands inline on tap. */
 .search-bar-phone-toggle { display: none; }
-@media (max-width: 599px) {
+@media (max-width: 1023px) {
   .search-bar.collapsed input { display: none; }
   .search-bar.collapsed { width: auto; }
   .search-bar-phone-toggle {

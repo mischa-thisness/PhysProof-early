@@ -21,6 +21,8 @@
 //   node dashboard-mobile-audit.js --url https://physproof.thisness.us
 //   node dashboard-mobile-audit.js --skip-server --url http://localhost:8787
 //   node dashboard-mobile-audit.js --widths 360,390 --routes /,/live
+//   node dashboard-mobile-audit.js --local-shell            # working-tree CSS/JS + live data
+//   node dashboard-mobile-audit.js --local-shell --gate --out /tmp/run1
 //
 // Exit code is always 0 (this is an audit, not a gate) unless a fatal
 // harness error occurs. Findings live in the JSON report.
@@ -47,13 +49,32 @@ function flag(name, fallback) {
 }
 const skipServer = args.includes('--skip-server');
 const urlFlagIdx = args.indexOf('--url');
-const baseUrl = (urlFlagIdx !== -1 && args[urlFlagIdx + 1]) ? args[urlFlagIdx + 1] : 'http://localhost:8787';
-const outDir = path.join(__dirname, 'mobile-audit');
+// --local-shell renders the WORKING TREE shell (buildSpaHtml) against real
+// production /api data: the document request is intercepted and answered with
+// locally built HTML, everything else passes through. That is the fast edit
+// loop for CSS/JS work -- no wrangler, no deploy, real data.
+const localShell = args.includes('--local-shell');
+const gate = args.includes('--gate');
+const defaultBase = localShell ? 'https://physproof.thisness.us' : 'http://localhost:8787';
+const baseUrl = (urlFlagIdx !== -1 && args[urlFlagIdx + 1]) ? args[urlFlagIdx + 1] : defaultBase;
+const outDir = path.resolve(flag('--out', path.join(__dirname, 'mobile-audit')));
 
 // Mobile viewport widths to test. 320 = narrowest in use (iPhone SE 1st gen,
 // fold outer). 360 = most common Android. 390 = most common iPhone. 768 = the
 // "tablet dead zone" between the 599px phone breakpoint and the 1023px one.
-const WIDTHS = flag('--widths', '320,360,390,768').split(',').map(Number);
+const WIDTHS = flag('--widths', '320,390,600,768,834,1024,1280,1440').split(',').map(Number);
+
+// Real device heights per width (the old width*2.1 gave a 1613px-tall "768"
+// tablet, which hides every vertical-budget problem -- header ratio, panel
+// stacking, scroll traps -- behind an impossible viewport).
+const HEIGHTS = {
+  320: 568, 360: 740, 390: 844, 412: 915, 600: 960,
+  768: 1024, 834: 1112, 1024: 768, 1280: 800, 1440: 900,
+};
+function heightFor(w) { return HEIGHTS[w] || Math.round(w * 1.6); }
+
+// Tiers, matching the CSS: phone <=599, tablet 600-1023, desktop >=1024.
+function tierOf(w) { return w < 600 ? 'phone' : (w < 1024 ? 'tablet' : 'desktop'); }
 
 // SPA routes (client-side router) + key standalone paper routes.
 // Keep in sync with SPA_ROUTES in dashboard/src/index.js — routes retired
@@ -78,6 +99,28 @@ const FONT_MIN = 12;      // px — below this body text is hard to read on phon
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+// Build the SPA shell from the working tree (esbuild-emit buildSpaHtml) so the
+// audit can render UNCOMMITTED CSS/JS. Mirrors tests/render-lean-viewer.mjs.
+function buildLocalShell() {
+  const { execFileSync } = require('child_process');
+  const os = require('os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-shell-'));
+  const repo = path.resolve(__dirname, '..');
+  const entry = path.join(tmp, '_entry.mjs');
+  const outHtml = path.join(tmp, 'spa.html');
+  fs.writeFileSync(entry,
+    'import { buildSpaHtml } from ' + JSON.stringify(repo + '/dashboard/src/html/shell.js') + ';\n' +
+    'import fs from "fs";\n' +
+    'fs.writeFileSync(' + JSON.stringify(outHtml) + ', buildSpaHtml({}));\n');
+  execFileSync('npx', ['esbuild', entry, '--bundle', '--platform=node',
+    '--loader:.woff2=binary', '--outfile=' + path.join(tmp, '_emit.cjs'), '--log-level=warning'],
+    { cwd: path.join(repo, 'dashboard'), stdio: 'inherit' });
+  execFileSync('node', [path.join(tmp, '_emit.cjs')], { stdio: 'inherit' });
+  const html = fs.readFileSync(outHtml, 'utf8');
+  console.log('Local shell built: ' + html.length + ' bytes (working tree)');
+  return html;
+}
+
 async function waitForServer(url, timeoutMs = 30000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -172,6 +215,10 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
     // only leaf-ish elements with direct text
     const hasDirectText = Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
     if (!hasDirectText) continue;
+    // SVG <text> is artwork drawn in user units and scaled by the viewBox, so
+    // its computed px is not the UI legibility signal this probe is about (the
+    // SVG rule is the portrait mobile twin, docs/SVG-PROTOCOL.md).
+    if (el.closest && el.closest('svg')) continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
     const style = getComputedStyle(el);
@@ -189,6 +236,13 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
   tinyFonts.sort((a, b) => a.px - b.px);
 
   // ---- mobile chrome presence ----
+  const isVisible = (el) => {
+    if (!el) return false;
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
   const bottomTab = document.querySelector('.mobile-tab-bar, .bottom-tab-bar, [class*="bottom-tab"], nav[class*="mobile"]');
   const hamburger = document.querySelector('.mobile-menu-btn, .hamburger, [class*="hamburger"], [aria-label*="menu" i]');
   let bottomTabH = 0;
@@ -197,6 +251,48 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
     const sb = getComputedStyle(bottomTab);
     if (sb.display !== 'none' && sb.visibility !== 'hidden') bottomTabH = Math.round(rb.height);
   }
+  // A leaked/orphaned hamburger (created on a phone load, never removed on
+  // resize) is a real defect, so record VISIBILITY, not mere presence.
+  const hamburgerVisible = isVisible(hamburger);
+
+  // ---- vertical budget: how much of the screen is chrome? ----
+  const headerEl = document.getElementById('header');
+  const headerPx = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 0;
+  const headerPct = headerEl ? Math.round((headerPx / window.innerHeight) * 100) / 100 : 0;
+
+  // ---- panel overlap (the tablet /live failure: shrunk flex columns whose
+  // overflow:visible content paints on top of the next panel) ----
+  const panelSels = ['.journal-panel', '.feed', '.heartbeats-panel', '.graph-list-view', '.graph-wrap'];
+  const panels = [];
+  for (const sel of panelSels) {
+    const el = document.querySelector(sel);
+    if (!isVisible(el)) continue;
+    const r = el.getBoundingClientRect();
+    panels.push({ sel, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) });
+  }
+  const overlaps = [];
+  for (let i = 0; i < panels.length; i++) {
+    for (let j = i + 1; j < panels.length; j++) {
+      const a = panels[i], b = panels[j];
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 8 && oy > 8) overlaps.push({ a: a.sel, b: b.sel, area: Math.round(ox * oy) });
+    }
+  }
+
+  // ---- navigation reachability (the parity question) ----
+  const navMoreBtn = document.getElementById('nav-more-btn');
+  const tabMoreBtn = document.getElementById('tab-more-toggle');
+  const navLinks = Array.from(document.querySelectorAll('.pp-header-nav a, .pp-header-nav button'))
+    .filter(isVisible).length;
+  const nav = {
+    navMoreVisible: isVisible(navMoreBtn),
+    tabMoreVisible: isVisible(tabMoreBtn),
+    navLinksVisible: navLinks,
+    bottomTabItems: Array.from(document.querySelectorAll('.bottom-tab-item')).filter(isVisible).length,
+    liveSubnavTabs: Array.from(document.querySelectorAll('.live-subnav [role="tab"]')).filter(isVisible).length,
+    graphModeToggle: isVisible(document.querySelector('.graph-mode-toggle')),
+  };
 
   // ---- body / page sanity ----
   const bodyTextLen = document.body.innerText.trim().length;
@@ -217,6 +313,11 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
     bottomTabPresent: !!bottomTab,
     bottomTabH,
     hamburgerPresent: !!hamburger,
+    hamburgerVisible,
+    headerPx,
+    headerPct,
+    overlaps,
+    nav,
     bodyTextLen,
     scrollH,
     blank: bodyTextLen < 80,
@@ -271,9 +372,35 @@ const SCROLL_FN = () => {
   }
   traps.sort((a, b) => b.clippedPx - a.clippedPx);
 
+  // #content itself can be the trap: renderCurrentView() inline-sets
+  // overflow:hidden for the graph/live views, and before the >=1023 fix that
+  // clipped the whole tablet list view with no scroller anywhere. The old probe
+  // only looked at DESCENDANTS of #content, so it could not see this.
+  let contentTrapped = false;
+  if (content) {
+    const cs = getComputedStyle(content);
+    const clipsSelf = cs.overflowY === 'hidden' || cs.overflowY === 'clip';
+    const clippedPx = contentScrollH - contentClientH;
+    if (clipsSelf && clippedPx > 40) {
+      // Not a trap if a big inner element is itself a scroller (desktop model:
+      // .graph-wrap / .journal-panel scroll internally).
+      let innerScroller = false;
+      for (const el of content.querySelectorAll('*')) {
+        const s2 = getComputedStyle(el);
+        if (s2.display === 'none' || s2.visibility === 'hidden') continue;
+        if (!/(auto|scroll)/.test(s2.overflowY)) continue;
+        if (el.scrollHeight > el.clientHeight + 8 && el.clientHeight >= contentClientH * 0.5) { innerScroller = true; break; }
+      }
+      if (!innerScroller) {
+        contentTrapped = true;
+        traps.unshift({ sel: '#content', clippedPx: Math.round(clippedPx), boxH: Math.round(contentClientH) });
+      }
+    }
+  }
+
   // "Trapped" = the visible content overflows the viewport but #content can't
   // scroll to reveal it. That's the user-facing failure.
-  const trapped = !contentScrollable && traps.length > 0 && traps[0].clippedPx > 40;
+  const trapped = contentTrapped || (!contentScrollable && traps.length > 0 && traps[0].clippedPx > 40);
 
   return {
     docScrollable,
@@ -281,9 +408,41 @@ const SCROLL_FN = () => {
     contentOverflow: Math.round(contentOverflow),
     contentClientH: Math.round(contentClientH),
     contentScrollH: Math.round(contentScrollH),
+    contentTrapped,
     trapped,
     traps: traps.slice(0, 8),
   };
+};
+
+// Panel-overlap re-probe, used after driving a sub-view. Same rule as the one
+// inside MEASURE_FN: two visible panels whose rects intersect are painting over
+// each other, which is what the tablet /live tier did before the fix.
+const OVERLAP_FN = () => {
+  const vis = (el) => {
+    if (!el) return false;
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const sels = ['.journal-panel', '.feed', '.heartbeats-panel', '.graph-list-view', '.graph-wrap'];
+  const boxes = [];
+  for (const sel of sels) {
+    const el = document.querySelector(sel);
+    if (!vis(el)) continue;
+    const r = el.getBoundingClientRect();
+    boxes.push({ sel, top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+  }
+  const overlaps = [];
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 8 && oy > 8) overlaps.push({ a: a.sel, b: b.sel, area: Math.round(ox * oy) });
+    }
+  }
+  return { overlaps };
 };
 
 // ---------------------------------------------------------------------------
@@ -292,15 +451,20 @@ const SCROLL_FN = () => {
 (async () => {
   let wranglerProc = null;
   let browser = null;
+  let exitCode = 0;
   const report = { baseUrl, generatedAt: new Date().toISOString(), widths: WIDTHS, routes: ROUTES, results: [] };
 
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
   try {
-    const needLocalServer = !skipServer && urlFlagIdx === -1;
+    const localHtml = localShell ? buildLocalShell() : null;
+    const needLocalServer = !skipServer && !localShell && urlFlagIdx === -1;
     if (needLocalServer) {
       console.log('Starting wrangler dev in dashboard/ ...');
-      wranglerProc = spawn('npx', ['wrangler', 'dev', '--port', '8787'], {
+      // --config is mandatory: wrangler 4.x otherwise walks up and picks
+      // wrangler.papers.jsonc at the repo root, serving an assets-only worker
+      // whose SPA routes 404 (documented in scripts/deploy-dashboard.sh).
+      wranglerProc = spawn('npx', ['wrangler', 'dev', '--config', './wrangler.toml', '--port', '8787'], {
         cwd: path.resolve(__dirname, '..', 'dashboard'),
         stdio: ['ignore', 'pipe', 'pipe'], detached: false,
       });
@@ -311,10 +475,11 @@ const SCROLL_FN = () => {
       wranglerProc.on('error', e => { console.error(`wrangler failed: ${e.message}`); process.exit(1); });
       await waitForServer(baseUrl, 30000);
       console.log('Server ready.');
-    } else if (!skipServer) {
+    } else if (!skipServer && !localShell) {
       console.log(`Testing external URL: ${baseUrl}`);
       await waitForServer(baseUrl, 15000);
     }
+    if (localShell) console.log(`Local shell + live data from ${baseUrl}`);
 
     console.log('Launching headless browser ...');
     browser = await puppeteer.launch({
@@ -325,20 +490,37 @@ const SCROLL_FN = () => {
     for (const route of ROUTES) {
       for (const width of WIDTHS) {
         const page = await browser.newPage();
-        const isPhone = width < 600;
+        const tier = tierOf(width);
+        const isPhone = tier === 'phone';
+        const isTouch = tier !== 'desktop';
         await page.setViewport({
-          width, height: Math.round(width * 2.1),
-          deviceScaleFactor: 2, isMobile: isPhone, hasTouch: isPhone,
+          width, height: heightFor(width),
+          deviceScaleFactor: 2, isMobile: isTouch, hasTouch: isTouch,
         });
         // A real mobile UA so any UA-sniffing path takes the phone branch.
-        await page.setUserAgent(
-          'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-        );
+        // Tablets get a touch UA too -- measuring 768 as a small desktop was
+        // how the tablet tier stayed broken through three audits.
+        if (isTouch) {
+          await page.setUserAgent(isPhone
+            ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+            : 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
+        }
+        if (localShell) {
+          await page.setRequestInterception(true);
+          page.on('request', (req) => {
+            try {
+              if (req.resourceType() === 'document' && req.url().indexOf(baseUrl) === 0) {
+                return req.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: localHtml });
+              }
+            } catch (_) { /* fall through */ }
+            return req.continue();
+          });
+        }
         const pageErrors = [];
         page.on('pageerror', e => pageErrors.push(e.message.slice(0, 120)));
 
         const url = `${baseUrl}${route}`;
-        let measure = null, shot = null, err = null, scroll = null, subviews = [];
+        let measure = null, shot = null, err = null, scroll = null, subviews = [], menus = null;
         try {
           await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(async () => {
             // networkidle2 can hang on long-poll feeds; fall back to domcontentloaded
@@ -357,22 +539,85 @@ const SCROLL_FN = () => {
           // More) and re-probe scroll per sub-view. This reproduces the exact
           // "tap a tab, can't scroll" report — the sub-views share one .live-container
           // and toggle via body.mobile-view-* classes, so each must be checked.
-          if (isPhone) {
-            const tabCount = await page.$$eval('.bottom-tab-item', els => els.length).catch(() => 0);
+          // Sub-view driving. Phone: the bottom tab bar. Tablet: the in-content
+          // Live segmented control + the graph List/Graph toggle. Both tiers get
+          // the same scroll/overlap re-probe per state.
+          const driveSel = isPhone ? '.bottom-tab-item'
+            : (tier === 'tablet'
+                ? (route === '/live' ? '.live-subnav [role="tab"]' : '.graph-mode-toggle button')
+                : null);
+          if (driveSel) {
+            const tabCount = await page.$$eval(driveSel, els => els.length).catch(() => 0);
             for (let ti = 0; ti < tabCount; ti++) {
               try {
-                const label = await page.$$eval('.bottom-tab-item',
+                const label = await page.$$eval(driveSel,
                   (els, i) => (els[i] && els[i].textContent || '').trim().slice(0, 16), ti);
-                await page.$$eval('.bottom-tab-item', (els, i) => { if (els[i]) els[i].click(); }, ti);
-                await new Promise(r => setTimeout(r, 900));
+                await page.$$eval(driveSel, (els, i) => { if (els[i]) els[i].click(); }, ti);
+                await new Promise(r => setTimeout(r, 1100));
                 const sp = await page.evaluate(SCROLL_FN);
+                const sm = await page.evaluate(OVERLAP_FN);
                 const slabel = (label || ('tab' + ti)).replace(/[^a-z0-9]/gi, '').toLowerCase() || ('tab' + ti);
                 const sfile = `${slug(route)}__${width}__${slabel}.png`;
                 await page.screenshot({ path: path.join(outDir, sfile), fullPage: true }).catch(() => {});
-                subviews.push({ tab: label, ...sp, screenshot: path.relative(__dirname, path.join(outDir, sfile)) });
+                subviews.push({ tab: label, ...sp, ...sm, screenshot: path.relative(__dirname, path.join(outDir, sfile)) });
               } catch { /* best-effort per tab */ }
             }
           }
+
+          // Menu reachability: open More (phone sheet or header popover) and
+          // count what it actually offers, then check Search opens the palette.
+          try {
+            menus = await page.evaluate(async () => {
+              const vis = (el) => {
+                if (!el) return false;
+                const s = getComputedStyle(el);
+                if (s.display === 'none' || s.visibility === 'hidden') return false;
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.height > 0;
+              };
+              const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+              const out = { moreItems: 0, paperItems: 0, routeItems: 0, searchOpens: false, kind: null };
+              const navMore = document.getElementById('nav-more-btn');
+              const tabMore = document.getElementById('tab-more-toggle');
+              const btn = vis(navMore) ? navMore : (vis(tabMore) ? tabMore : null);
+              if (!btn) return out;
+              out.kind = btn.id;
+              // The sub-view drive loop may have already opened the phone sheet
+              // (More is one of the bottom tabs); clicking again would TOGGLE it
+              // shut and report zero items.
+              const findMenu = () => {
+                const cands = [document.getElementById('tab-more-menu'), document.getElementById('nav-more-popover')];
+                return cands.find(m => m && vis(m)) || null;
+              };
+              // The sub-view drive loop may already have opened the phone sheet
+              // (More is one of the bottom tabs); clicking again would toggle it
+              // shut and report zero items. Pick the VISIBLE container: the
+              // desktop popover is in the DOM at phone width too, inside a
+              // display:none nav, and choosing it reported 0 items.
+              if (!findMenu()) { btn.click(); await sleep(400); }
+              const menu = findMenu();
+              if (menu) {
+                const items = Array.from(menu.querySelectorAll('a, button')).filter(vis);
+                out.moreItems = items.length;
+                out.routeItems = items.filter(a => (a.getAttribute('href') || '').indexOf('/') === 0 || a.hasAttribute('data-nav')).length;
+                out.paperItems = items.filter(a => /awareness|in-verse|chiang|cyclic|common-model|validation-as-proof|compression|aware-sun|proof-indigestion|language-of-thought|objectivity/.test(a.getAttribute('href') || '')).length;
+                const search = items.find(a => /search/i.test((a.textContent || '')));
+                if (search) {
+                  search.click();
+                  await sleep(500);
+                  out.searchOpens = !!(document.getElementById('cmdk-overlay') || document.querySelector('.cmdk-overlay'));
+                  const esc = document.getElementById('cmdk-close');
+                  if (esc) esc.click();
+                }
+              }
+              await sleep(150);
+              const still = document.getElementById('nav-more-popover');
+              if (still && still.classList.contains('open')) btn.click();
+              const sheet = document.getElementById('tab-more-menu');
+              if (sheet) sheet.remove();
+              return out;
+            });
+          } catch (e) { menus = { error: String(e.message || e).slice(0, 80) }; }
         } catch (e) {
           err = e.message.slice(0, 160);
         }
@@ -381,9 +626,11 @@ const SCROLL_FN = () => {
           screenshot: shot ? path.relative(__dirname, shot) : null,
           pageErrors: pageErrors.slice(0, 5),
           error: err,
+          tier,
           ...(measure || {}),
           scroll,
           subviews,
+          menus,
         };
         report.results.push(entry);
         const trapNote = scroll && scroll.trapped
@@ -391,8 +638,14 @@ const SCROLL_FN = () => {
           : (scroll ? `scroll=${scroll.contentScrollable ? 'ok' : 'none'}` : '');
         const subTrapped = subviews.filter(s => s.trapped).map(s => (s.tab || '?'));
         const subNote = subTrapped.length ? `subviews-trapped[${subTrapped.join(',')}]` : '';
+        const subOverlaps = subviews.reduce((n, sv) => n + ((sv.overlaps || []).length), 0);
+        const ovNote = (measure && measure.overlaps && measure.overlaps.length) || subOverlaps
+          ? `OVERLAP=${(measure.overlaps || []).length + subOverlaps}` : '';
+        const hdrNote = measure ? `hdr=${measure.headerPx}px(${Math.round(measure.headerPct * 100)}%)` : '';
+        const menuNote = menus && !menus.error
+          ? `more=${menus.moreItems}(papers ${menus.paperItems}${menus.searchOpens ? ',search ok' : ''})` : '';
         const tag = err ? `ERROR ${err}` :
-          `overflow=${measure.overflowPx}px tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${trapNote} ${subNote} ${measure.blank ? 'BLANK' : ''}`;
+          `overflow=${measure.overflowPx}px ${hdrNote} tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${trapNote} ${ovNote} ${subNote} ${menuNote} ${measure.blank ? 'BLANK' : ''}`;
         console.log(`  ${route} @${width}  ${tag}`);
         await page.close();
       }
@@ -427,8 +680,53 @@ const SCROLL_FN = () => {
       if (s.blankW.length) flags.push(`BLANK@${s.blankW.join(',')}`);
       console.log(`  ${route.padEnd(20)} ${flags.length ? flags.join('  ') : 'clean'}`);
     }
+    // ---- gate verdict (opt-in via --gate) ----
+    // Thresholds are the acceptance numbers from the responsive-tier plan.
+    const failures = [];
+    for (const r of report.results) {
+      if (r.error) { failures.push(`${r.route}@${r.width}: ${r.error}`); continue; }
+      const where = `${r.route}@${r.width}`;
+      if (r.blank) failures.push(`${where}: BLANK`);
+      if ((r.overflowPx || 0) > 1) failures.push(`${where}: horizontal overflow ${r.overflowPx}px`);
+      if (r.scroll && r.scroll.trapped) failures.push(`${where}: scroll trap`);
+      if ((r.subviews || []).some(sv => sv.trapped)) failures.push(`${where}: sub-view scroll trap`);
+      const ov = (r.overlaps || []).length + (r.subviews || []).reduce((n, sv) => n + ((sv.overlaps || []).length), 0);
+      if (ov > 0) failures.push(`${where}: ${ov} panel overlap(s)`);
+      // Header budget, measured two ways because neither alone is honest.
+      // The RATIO catches a header that swallows a tall screen; the ABSOLUTE
+      // px catches nothing on a short one (an iPhone SE is 568px tall, so a
+      // perfectly compact 284px header still reads as 50% there). A tier fails
+      // only when it breaches BOTH, i.e. the header is both large in itself and
+      // large relative to the screen. The phone header legitimately carries the
+      // logo, wordmark, two identity chips, a 3-line subtitle and the headline
+      // metric; the pre-fix values it must keep catching were 339px / 40% on a
+      // phone and 566px / 55% on a tablet.
+      const hdrPctMax = r.tier === 'phone' ? 0.34 : (r.tier === 'tablet' ? 0.32 : 0.42);
+      const hdrPxMax = r.tier === 'desktop' ? 340 : 300;
+      if (r.headerPct > hdrPctMax && r.headerPx > hdrPxMax) {
+        failures.push(`${where}: header ${r.headerPx}px (${Math.round(r.headerPct * 100)}%) > ${hdrPxMax}px + ${Math.round(hdrPctMax * 100)}%`);
+      }
+      // Type floor per tier. The compact tiers carry a real floor (11px) set in
+      // styles/responsive.js. Desktop keeps its historic density -- a handful of
+      // 7.5px micro-labels in the live feed predate this work and are read at
+      // arm's length on a large screen -- so its bar is set where that density
+      // sits rather than pretending the pass changed it.
+      const fontMin = r.tier === 'desktop' ? 7 : 11;
+      if (r.minFontPx != null && r.minFontPx < fontMin) failures.push(`${where}: font ${r.minFontPx}px < ${fontMin}px`);
+      if (r.hamburgerVisible && r.tier !== 'phone') failures.push(`${where}: orphaned hamburger visible`);
+    }
+    if (failures.length) {
+      console.log('\n=== Gate findings (' + failures.length + ') ===');
+      failures.forEach(f => console.log('  ! ' + f));
+    } else {
+      console.log('\nGate: clean across ' + report.results.length + ' route/width combinations.');
+    }
+    report.gate = { failures, clean: failures.length === 0 };
+    fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
+    if (gate && failures.length) { exitCode = 1; }
   } catch (err) {
     console.error(`\nFATAL: ${err.message}`);
+    exitCode = 1;
   } finally {
     if (browser) await browser.close().catch(() => {});
     if (wranglerProc) {
@@ -436,6 +734,8 @@ const SCROLL_FN = () => {
       await new Promise(r => setTimeout(r, 1000));
       try { process.kill(-wranglerProc.pid, 'SIGKILL'); } catch { /* dead */ }
     }
-    process.exit(0);
+    // Exit 0 unless --gate was requested and something failed: this stays an
+    // audit by default, and becomes a gate only when asked.
+    process.exit(exitCode);
   }
 })();

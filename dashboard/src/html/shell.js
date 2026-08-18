@@ -7,6 +7,7 @@ import { LIVE_CSS } from '../styles/live.js';
 import { COMPONENT_CSS } from '../styles/components.js';
 import { ANIMATION_CSS } from '../styles/animations.js';
 import { PAPER_CSS } from '../styles/paper.js';
+import { RESPONSIVE_CSS } from '../styles/responsive.js';
 // The nine SVG / data / icon bindings these three modules provided are now
 // imported by html/client-app.js, which is the only place that referenced
 // them (verified: each appeared exactly once in shell.js — its own import).
@@ -744,6 +745,10 @@ export function buildSpaHtml(opts) {
     + COMPONENT_CSS + '\n'
     + PAPER_CSS + '\n'
     + LEAN_REFS_CSS + '\n'
+    // LAST: the responsive tier model owns phone/tablet/desktop-narrow layout.
+    // Later in the cascade means it wins at equal specificity without
+    // !important. See dashboard/src/styles/responsive.js.
+    + RESPONSIVE_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;
