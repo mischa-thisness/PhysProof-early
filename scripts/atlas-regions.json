@@ -1,0 +1,49 @@
+{
+  "schema": "atlas-regions-v1",
+  "_comment": "Curated continents for the Proof Atlas (/atlas). Every cluster id produced by SEMANTIC_PATH_RULES (dashboard/src/html/client-app.js, read via scripts/graph-audit.py extract_semantic_rules) must belong to exactly one region; scripts/build-proof-atlas.py fails otherwise. Order = angular order around the sun, starting at 12 o'clock and going clockwise. Glosses are authored copy: no project statistics (check-doc-freshness); counts come from the data.",
+  "extra_rules": [
+    {"_comment": "Inserted BEFORE the pattern named in `before`; mirrors what should also land in client-app.js SEMANTIC_PATH_RULES. Deduplicated if the JS already has the pattern.", "before": "^(PhysProof/)?Validation/",
+     "rules": [
+       {"match": "^(PhysProof/)?Validation/ParticlePhysics/", "cluster": "validation-particle"},
+       {"match": "^(PhysProof/)?Validation/QuantumGravity/",  "cluster": "validation-qgrav"},
+       {"match": "^(PhysProof/)?Validation/CosmologyGravity/", "cluster": "validation-cosmo"},
+       {"match": "^(PhysProof/)?Validation/CondensedMatter/",  "cluster": "validation-condensed"},
+       {"match": "^(PhysProof/)?Validation/QuantumInfo/",      "cluster": "validation-qinfo"}
+     ]}
+  ],
+  "bedrock": {
+    "name": "Mathematical Bedrock",
+    "gloss": "Mathlib and Lean's core: the mathematics the project takes as given",
+    "star_count": 192,
+    "plate_namespaces": ["Init", "Mathlib.Data", "Mathlib.Algebra", "Mathlib.Analysis", "Mathlib.Topology", "Mathlib.Order", "Mathlib.LinearAlgebra", "Mathlib.MeasureTheory", "Mathlib.Logic", "Mathlib.GroupTheory", "Mathlib.Combinatorics", "Mathlib.Computability", "Mathlib.NumberTheory", "Mathlib.Probability", "Mathlib.Geometry", "Mathlib.Tactic", "Mathlib.SetTheory", "Mathlib.CategoryTheory", "Mathlib.RingTheory", "Mathlib.FieldTheory", "Mathlib.Dynamics", "Mathlib.Control", "Batteries", "Lean", "Std", "QuantumInfo"],
+    "plate_other": "Other libraries"
+  },
+  "regions": [
+    {"id": "operators", "name": "Unbounded Operators", "gloss": "Self-adjoint operators on Hilbert space: domains, adjoints, spectra",
+     "clusters": ["unbounded-operators", "spectral-theorem", "stones-theorem", "semigroup", "diagonal-model", "multiplication-operators", "hilbert-schmidt", "perron-frobenius"]},
+    {"id": "spectral", "name": "The Spectral Road", "gloss": "Spectral theory built toward the mass gap: measures, gaps, distributions",
+     "clusters": ["spectral-bridge", "spectral-gap", "distributions", "functional-integral", "analysis"]},
+    {"id": "qft", "name": "Quantum Field Theory", "gloss": "Fields on spacetime: Wightman axioms, free fields, lattice gauge theory",
+     "clusters": ["wightman-axioms", "free-field", "lattice-gauge", "2d-ym", "renormalization", "poincare", "qft"]},
+    {"id": "summits", "name": "The Summits", "gloss": "The headline targets: Yang-Mills mass gap, unification, Riemann, bootstrap",
+     "clusters": ["ym-target", "ym-strategy", "bootstrap-target", "pregeometry-target", "gut-target", "riemann", "targets"]},
+    {"id": "geometry", "name": "Geometry & Bundles", "gloss": "Fibre bundles, connections, curvature: the language of gauge fields",
+     "clusters": ["fiber-bundles", "riemannian", "geometry", "classical-physics", "classical-ym"]},
+    {"id": "symmetry", "name": "Symmetry & Unification", "gloss": "Lie groups and algebras, and the grand-unified gauge structure",
+     "clusters": ["lie-groups", "algebra", "grand-unified"]},
+    {"id": "quantum", "name": "Quantum Mechanics", "gloss": "States, measurement, entanglement, and the systems physics is tested on",
+     "clusters": ["quantum-mechanics", "bell", "bekenstein", "condensed-matter"]},
+    {"id": "validation", "name": "Validation against Experiment", "gloss": "Predictions checked against measured data, field by field",
+     "clusters": ["validation-framework", "validation-particle", "validation-qgrav", "validation-cosmo", "validation-condensed", "validation-qinfo", "validation-sm", "validation-ym", "validation-bootstrap", "validation-pregeom", "validation"]},
+    {"id": "spacetime", "name": "Spacetime, Gravity & Cosmology", "gloss": "Where geometry comes from: causal sets, spin networks, holography, cyclic cosmology",
+     "clusters": ["causal-sets", "regge-cdt", "spin-networks", "dimensional-emergence", "pregeometry", "holography", "jacobson-wdw", "cyclic-universe"]},
+    {"id": "computation", "name": "Computation & It from Bit", "gloss": "Bits, programs, automata, computable reals: physics from computation up",
+     "clusters": ["it-from-bit", "cellular-automata", "reversible-computation", "computable-analysis", "computable-physics", "wheeler", "combinatorics"]},
+    {"id": "information", "name": "Information & Thermodynamics", "gloss": "Entropy, Landauer, the Born rule, quantum Darwinism, constructor theory",
+     "clusters": ["algorithmic-information", "constructor-theory", "born-rule", "quantum-darwinism", "info-thermodynamics", "information-theory", "proof-economy", "bridge", "foundations"]},
+    {"id": "mind", "name": "Awareness & Metatheory", "gloss": "Formal models of awareness and cognition, and the project reasoning about its own proofs",
+     "clusters": ["awareness", "cognition", "metatheory", "cech-cohomology"]},
+    {"id": "scaffolding", "name": "Scaffolding & Debt", "gloss": "Units, constants, borrowed Mathlib facts, and the guards that keep proofs honest",
+     "clusters": ["foundations-core", "axiom-debt", "mathlib-debt", "assert-guards", "linters", "interactive", "audit", "other"]}
+  ]
+}

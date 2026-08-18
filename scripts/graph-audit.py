@@ -59,6 +59,8 @@ SESSION_NUMBER = ROOT / ".session-number"
 MODULE_GRAPH = ROOT / ".module-import-graph.json"
 AUDIT_DB = ROOT / ".audit-db"
 CONTAGION_HEATMAP = ROOT / ".contagion-heatmap.json"
+ATLAS_DIR = ROOT / ".proof-atlas"                # Proof Atlas artefacts (gitignored)
+ATLAS_REGIONS = ROOT / "scripts" / "atlas-regions.json"
 
 IMPORT_COVERAGE_THRESHOLD = 0.95  # warn if < 95% of import edges map to nodes
 
@@ -271,6 +273,86 @@ def check_import_graph_freshness(mg: dict) -> list[tuple[str, str]]:
     return [("info", msg)]
 
 
+def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
+                       decl_index_path: Path | None = None) -> list[tuple[str, str]]:
+    """Proof Atlas (/atlas) artefact health — JSON-based, so it cannot be
+    silently vacated by a client refactor (the s764 lesson). Reads
+    .proof-atlas/report.json + manifest.json written by
+    scripts/build-proof-atlas.py; the thresholds are the plan's acceptance
+    numbers. Also asserts every SEMANTIC_PATH_RULES cluster maps to exactly
+    one continent in scripts/atlas-regions.json (the region file's own
+    catch-all guard) and that the atlas is still reachable from the SPA nav.
+    """
+    out: list[tuple[str, str]] = []
+    # (a) regions.json covers every cluster the client rules can produce
+    regions = _load_json(regions_json)
+    if not regions:
+        return [("warn", "atlas: scripts/atlas-regions.json missing or unreadable — /atlas cannot be built")]
+    seen: dict[str, str] = {}
+    dup = []
+    for r in regions.get("regions", []):
+        for c in r.get("clusters", []):
+            if c in seen:
+                dup.append(c)
+            seen[c] = r.get("id", "?")
+    js_clusters = {c for _, c in extract_semantic_rules(client_src)}
+    extra = {rule.get("cluster") for grp in regions.get("extra_rules", []) for rule in grp.get("rules", [])}
+    unmapped = sorted((js_clusters | extra) - set(seen))
+    if dup:
+        out.append(("error", "atlas: cluster(s) listed in more than one continent: %s" % ", ".join(sorted(set(dup)))))
+    if unmapped:
+        out.append(("error", "atlas: cluster(s) with no continent in scripts/atlas-regions.json: %s" % ", ".join(unmapped)))
+    if not dup and not unmapped:
+        out.append(("info", "atlas: %d clusters -> %d continents, complete" % (len(seen), len(regions.get("regions", [])))))
+    # (b) the artefact and its self-report
+    manifest = _load_json(atlas_dir / "manifest.json")
+    report = _load_json(atlas_dir / "report.json")
+    if not manifest or not report:
+        out.append(("warn", "atlas: .proof-atlas/ has no manifest.json/report.json — run scripts/build-proof-atlas.py"))
+    else:
+        counts = manifest.get("counts") or {}
+        gz = (manifest.get("bin") or {}).get("gzBytes")
+        if isinstance(gz, int) and gz > 600 * 1024:
+            out.append(("error", "atlas: bin.gz is %d bytes (> 600 KB budget)" % gz))
+        jr = report.get("joinRate", report.get("join_rate"))
+        if isinstance(jr, (int, float)) and jr < 0.95:
+            out.append(("warn", "atlas: ilean->decl-index join rate %.3f < 0.95" % jr))
+        orphan = report.get("orphanTargetRate", report.get("orphan_target_rate"))
+        if isinstance(orphan, (int, float)) and orphan > 0.01:
+            out.append(("warn", "atlas: orphan target rate %.3f > 1%%" % orphan))
+        catch = report.get("catchAllFiles", report.get("catch_all_files"))
+        if isinstance(catch, list) and catch:
+            out.append(("error", "atlas: %d file(s) matched only the catch-all rule: %s" % (len(catch), ", ".join(catch[:5]))))
+        scc = report.get("sccNontrivial", report.get("scc_nontrivial"))
+        if isinstance(scc, int) and scc > 5:
+            out.append(("warn", "atlas: %d non-trivial SCCs in the dependency graph (expected <= 5)" % scc))
+        # freshness vs the ileans it was built from
+        try:
+            newest = max(p.stat().st_mtime for p in (ROOT / ".lake/build/lib/lean/PhysProof").rglob("*.ilean"))
+            src_m = (manifest.get("sources") or {}).get("ileanMaxMtime")
+            try:
+                src_m = float(src_m)
+            except (TypeError, ValueError):
+                src_m = None
+            if src_m is not None and newest - src_m > 60:
+                out.append(("warn", "atlas: artefact older than the newest .ilean by %.0f min — rebuild via scripts/build-proof-atlas.py" % ((newest - src_m) / 60)))
+        except (ValueError, OSError):
+            pass
+        # decl count vs decl-index
+        di = _load_json(decl_index_path or (ROOT / ".decl-index.json"))
+        if di and counts.get("decls"):
+            n_di = sum(len(o) for o in (di.get("o") or []))
+            if n_di and abs(counts["decls"] - n_di) > 0.05 * n_di:
+                out.append(("warn", "atlas: %d decl nodes vs %d decl-index declarations (>5%% apart)" % (counts["decls"], n_di)))
+        if not any(l in ("error", "warn") and m.startswith("atlas:") and "bin.gz" not in m for l, m in out[1:]):
+            out.append(("info", "atlas: artefact %s — %s decls, %s edges, %s star edges, gz %s bytes" % (
+                manifest.get("hash", "?"), counts.get("decls", "?"), counts.get("edges", "?"), counts.get("starEdges", "?"), gz)))
+    # (c) reachability from the SPA nav (More menu / Cmd-K)
+    if "'/atlas'" not in client_src and '"/atlas"' not in client_src:
+        out.append(("warn", "atlas: no '/atlas' link in client-app.js — the Proof Atlas is unreachable from the SPA nav"))
+    return out
+
+
 def run_audit() -> list[tuple[str, str]]:
     shell_src = _read_text(SHELL_JS) + "\n" + _read_text(CLIENT_APP_JS)
     push_src = _read_text(ROOT / "scripts" / "push-dashboard.sh")
@@ -289,6 +371,7 @@ def run_audit() -> list[tuple[str, str]]:
     findings += check_import_mapping(nodes, mg)
     findings += check_lens_categorization(shell_src, nodes)
     findings += check_import_graph_freshness(mg)
+    findings += check_atlas_report(ATLAS_DIR, ATLAS_REGIONS, _read_text(CLIENT_APP_JS))
     return findings
 
 
@@ -324,6 +407,16 @@ def self_test() -> int:
         '(n.kind || "").toLowerCase() !== "axiom"', "!(n.axiom_count > 0)")
     res_ok = check_lens_categorization(fake_ok, [{"id": "n1", "file": "PhysProof/Analysis/A.lean"}])
     assert all(l != "error" for l, _ in res_ok), "false positive on healthy lens wiring: %r" % res_ok
+    # atlas: a cluster missing from the continents file must be an error; a
+    # complete file must not be
+    with tempfile.TemporaryDirectory() as td:
+        rj = Path(td) / "regions.json"
+        rj.write_text(json.dumps({"regions": [{"id": "a", "clusters": ["analysis", "other"]}], "extra_rules": []}))
+        res = check_atlas_report(Path(td) / "nope", rj, fake_ok, Path(td) / "nodi.json")
+        assert not any(l == "error" and "no continent" in m for l, m in res), "false positive: %r" % res
+        rj.write_text(json.dumps({"regions": [{"id": "a", "clusters": ["something-else"]}], "extra_rules": []}))
+        res = check_atlas_report(Path(td) / "nope", rj, fake_ok, Path(td) / "nodi.json")
+        assert any(l == "error" and "analysis" in m for l, m in res), "unmapped atlas cluster not flagged: %r" % res
     print("self-test: PASS")
     return 0
 

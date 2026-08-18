@@ -181,6 +181,72 @@ Clauser–Horne–Shimony–Holt: a classical bound on correlations between meas
 
 ## Graph and information theory
 
+### Proof Atlas {#proof-atlas}
+
+**In plain terms.** The whole library drawn as a sun: the bright core is the mathematics the project takes as given (Mathlib and Lean's core), every dot outside is one PhysProof statement, distance from the centre is how many steps of reasoning stand under it, and colour is how honestly it was earned. Zoom in and continents become chapters become single statements.
+
+The declaration-level GPU graph view at `/atlas`: every module and declaration on a polar map (radius = dependency depth above the bedrock, angle = continent), coloured by proof kind and trust level, sized by fan-in, with edges from the compiler's `.ilean` reference index. Three semantic-zoom bands; every colour and count traces to a field of the published payload.
+
+### bedrock {#bedrock}
+
+**In plain terms.** The ground the building stands on but did not pour: Mathlib and the Lean core library. In the atlas it is the core of the sun, with its most-used pieces drawn as named stars.
+
+The set of external constants PhysProof declarations reference (Mathlib, `Init`, `Batteries`, `Lean`, QuantumInfo). Depth is measured from it; the top-K constants by usage are individual star nodes, the rest namespace plates.
+
+### dependency depth {#dependency-depth}
+
+**In plain terms.** The floor number of a statement: the longest chain of "this uses that" between it and the bedrock. A high floor means a long staircase underneath, not necessarily a hard or important result.
+
+Longest path from a declaration to one with no internal dependencies over the compiler-recorded reference graph (a sound subset of true dependencies, so a lower bound). The atlas's radial coordinate.
+
+### fan-in {#fan-in}
+
+**In plain terms.** How many other statements lean directly on this one — the load-bearing walls of the library. Sets dot size in the atlas.
+
+In-degree in the internal reference graph; drives node size (log law) and label ranking.
+
+### kernel-pure {#kernel-pure}
+
+**In plain terms.** Proved from the bedrock alone: the checker traces it down to Lean's three built-in axioms and nothing else — no project assumption, no gap, no "trust the compiler". The warm-white dots.
+
+Axiom closure contains only `propext`, `Classical.choice`, `Quot.sound`; taken from the whole-environment census, never from source patterns. Newer-than-census declarations show as uncensused.
+
+### axiom closure {#axiom-closure}
+
+**In plain terms.** Follow every "uses" arrow downward until you hit assumptions; the set you collect is what the theorem ultimately rests on. Select an axiom in the atlas and everything downstream floods in its colour.
+
+The axioms in the transitive closure of a declaration's dependencies (`collectAxioms`, the engine behind `#print axioms`); the worst trust level in it sets the atlas colour, `sorryAx` marks resting on a gap.
+
+### semantic zoom {#semantic-zoom}
+
+**In plain terms.** Like a paper map: countries from afar, towns closer, street names with your nose on the page. Continents, then Lean files as chapters, then single statements — the ink matches what you can read.
+
+Three rendering bands keyed on screen pixels per world unit with hysteresis; label placement by a screen grid ranked by fan-in, milestones and open gaps; never below the mobile legibility floor.
+
+### atlas continent {#atlas-continent}
+
+**In plain terms.** The named wedges of the sun — Unbounded Operators, Quantum Field Theory, The Summits, Computation and It from Bit, Awareness and Metatheory, and so on: an editorial map of which files belong together. Dependency threads cross the borders freely.
+
+Curated regions in `scripts/atlas-regions.json`: an ordered list of the path-rule clusters; every cluster in exactly one continent (the build and `make graph-audit` enforce it). Angular share proportional to the square root of the declaration count.
+
+### proof lineage {#proof-lineage}
+
+**In plain terms.** Click a theorem and its family tree lights up down to the bedrock, a pulse of light travelling inward along the threads. The reverse cone — what rests on it — is one keystroke away. Silent automation is not drawn, so the true foundation can be wider than the lit one.
+
+The ancestry cone by breadth-first search over the internal reference graph, written into a GPU highlight mask and animated one wavefront per depth level (instant under reduced motion).
+
+### bedrock star {#bedrock-star}
+
+**In plain terms.** The few pieces of bedrock used so constantly — reals, complexes, finite index types, inner products — that they get their own bright stars at the centre. Hover one and everything leaning on it lights up.
+
+Top-K external constants by usage, placed at the usage-weighted circular mean of their citing declarations, radius shrinking toward the centre with spread; star edges drawn only on hover/selection.
+
+### time-lapse {#time-lapse}
+
+**In plain terms.** Drag the session slider back and the sun shrinks to almost nothing; play it forward and the library grows outward from the core, embers flaring where gaps were open and turning to light when they closed. Statements inherit their file's birthday.
+
+Per-declaration birth session (first commit of the file) and, for sorrys, the session of the last successful attempt; rendered as GPU uniforms with no refetch.
+
 ### Laplacian {#laplacian}
 
 **In plain terms.** Picture a network of springs: every edge of the graph is a spring tying two nodes together, and the **Laplacian** `L = D - A` is the stiffness matrix of that whole contraption. Pluck it and it rings at certain frequencies — those are its eigenvalues. The number of frequencies that are exactly zero tells you how many separate, disconnected springy clumps you have, and the lowest nonzero one (the **spectral gap** $\lambda_2$) tells you how floppy the weakest connection is — how easily a wiggle, or a piece of information, sloshes from one side of the network to the other.

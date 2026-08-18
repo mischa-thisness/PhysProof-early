@@ -166,6 +166,15 @@ else
         SMOKE_OK=false
     fi
     shopt -u nocasematch
+
+    # The Proof Atlas standalone page rides on the same Worker (a second esbuild
+    # stage inlines its script; dashboard/src/atlas/serve.js). A missing route
+    # or a broken atlas shell must fail here, not after the deploy.
+    ATLAS_HTML_SMOKE=$(curl -sf "http://localhost:$SMOKE_PORT/atlas" 2>/dev/null || echo "")
+    if [[ "$ATLAS_HTML_SMOKE" != *"<!DOCTYPE html>"* ]] || [[ "$ATLAS_HTML_SMOKE" != *"/atlas/atlas."* ]]; then
+        echo "  ❌ FAIL: /atlas did not return the Proof Atlas shell (${#ATLAS_HTML_SMOKE} bytes)"
+        SMOKE_OK=false
+    fi
 fi
 
 # Tear down
@@ -443,8 +452,14 @@ fi
 kv_put_file() {
     local key="$1"
     local file="$2"
+    # Optional 3rd arg: expiration TTL in seconds (KV drops the key after it).
+    # Used for the content-hashed Proof Atlas blobs so old hashes age out
+    # instead of accumulating one set per deploy; never below 24 h (the HTML
+    # is cached up to 1 h and the manifest swr up to 1 h).
+    local ttl_qs=""
+    if [ -n "${3:-}" ]; then ttl_qs="?expiration_ttl=$3"; fi
     curl -sf --connect-timeout 10 --max-time 120 -X PUT \
-        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}" \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}${ttl_qs}" \
         -H @"$CF_HEADERS_FILE" \
         -H "Content-Type: application/octet-stream" \
         --data-binary "@${file}" >/dev/null 2>&1
@@ -457,7 +472,7 @@ kv_put_file() {
 # diagnostics already discarded (curl output goes to /dev/null).
 KV_FAIL=0
 kv_put() {
-    kv_put_file "$1" "$2" || { echo "  ⚠ KV put failed: $1"; KV_FAIL=$((KV_FAIL + 1)); }
+    kv_put_file "$1" "$2" "${3:-}" || { echo "  ⚠ KV put failed: $1"; KV_FAIL=$((KV_FAIL + 1)); }
 }
 
 # Sync CLAUDE.md (the worker reads the "claude-md" key for /api/claude-md).
@@ -558,6 +573,40 @@ if python3 "$PROJECT_DIR/scripts/build-decl-index.py"; then
     fi
 else
     echo "   ⚠ decl-index build failed — keeping the previously synced index"
+fi
+
+# Sync the Proof Atlas (/atlas) — the declaration-level GPU graph payload.
+# scripts/build-proof-atlas.py reads the .ilean files Lean already wrote plus
+# the honesty databases and emits .proof-atlas/ (gitignored): a content-hashed
+# gzipped binary (atlas:bin:<hash>), per-continent detail shards
+# (atlas:detail:<hash>:d<k>) and LAST the manifest (atlas:manifest) so a client
+# never sees a manifest pointing at blobs that are not there yet. Wrapped
+# exactly like the decl-index block: a failed build keeps the previously
+# published atlas and never aborts the deploy. --allow-stale: an ilean older
+# than its source (mid-session edits) degrades that module to decl-index-only
+# nodes instead of failing. Hashed blobs carry a 180-day TTL (kv-manifest.txt
+# lists them; the manifest key has none). Contract: dashboard/src/atlas/data/format.js.
+echo "-> Syncing Proof Atlas..."
+ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
+if python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --allow-stale --summary >/tmp/atlas-build.log 2>&1; then
+    tail -3 /tmp/atlas-build.log | sed 's/^/   /'
+    if [ -s "$ATLAS_DIR/kv-manifest.txt" ] && [ -s "$ATLAS_DIR/manifest.json" ]; then
+        ATLAS_PUTS=0
+        while IFS=$'\t' read -r akey afile; do
+            [ -z "$akey" ] && continue
+            case "$akey" in
+                atlas:manifest) kv_put "$akey" "$ATLAS_DIR/$afile" ;;
+                *)              kv_put "$akey" "$ATLAS_DIR/$afile" 15552000 ;;
+            esac
+            ATLAS_PUTS=$((ATLAS_PUTS + 1))
+        done < "$ATLAS_DIR/kv-manifest.txt"
+        echo "   atlas: $ATLAS_PUTS KV puts (hash $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hash"])' "$ATLAS_DIR/manifest.json" 2>/dev/null))"
+    else
+        echo "   ⚠ .proof-atlas/kv-manifest.txt or manifest.json missing — atlas not synced"
+    fi
+else
+    echo "   ⚠ atlas build failed (see /tmp/atlas-build.log) — keeping the previously published atlas"
+    tail -5 /tmp/atlas-build.log | sed 's/^/     /'
 fi
 
 # Sync papers from .papers-db to KV (paper:<path> keys)
@@ -776,10 +825,35 @@ probe_route() {
 }
 
 PROBE_COUNT=0
-for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml"; do
+for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml" "/api/atlas/manifest:json"; do
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
 done
+# Proof Atlas binary: the manifest names the current hash; the blob must come
+# back 200, gzip-encoded (the Worker stores it pre-compressed and serves it
+# with encodeBody:'manual' because Cloudflare does not compress
+# application/octet-stream) and under the 600 KB budget. Only probed when the
+# manifest says an atlas is published — {"published":false} is a valid state
+# (first deploy, or the build was skipped) and must not fail the deploy.
+ATLAS_HASH=$(curl -s --max-time 15 "https://${DOMAIN}/api/atlas/manifest" 2>/dev/null | python3 -c 'import json,sys
+try:
+    m=json.load(sys.stdin); print(m.get("hash","") if m.get("published",True) else "")
+except Exception: print("")' 2>/dev/null)
+if [ -n "$ATLAS_HASH" ]; then
+    ATLAS_HDRS=$(curl -sI --max-time 20 -H 'Accept-Encoding: gzip' "https://${DOMAIN}/api/atlas/bin/${ATLAS_HASH}" 2>/dev/null | tr -d '\r')
+    ATLAS_CODE=$(printf '%s\n' "$ATLAS_HDRS" | awk 'toupper($1) ~ /^HTTP\// {c=$2} END {print c}')
+    ATLAS_ENC=$(printf '%s\n' "$ATLAS_HDRS" | awk -F': ' 'tolower($1)=="content-encoding" {print tolower($2)}')
+    ATLAS_LEN=$(printf '%s\n' "$ATLAS_HDRS" | awk -F': ' 'tolower($1)=="content-length" {print $2}')
+    if [ "$ATLAS_CODE" = "200" ] && [ "$ATLAS_ENC" = "gzip" ] && { [ -z "$ATLAS_LEN" ] || [ "$ATLAS_LEN" -le 614400 ]; }; then
+        echo "  ✅ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → 200 gzip ${ATLAS_LEN:-?} bytes"
+    else
+        echo "  ❌ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → HTTP ${ATLAS_CODE:-000}, encoding '${ATLAS_ENC:-none}', ${ATLAS_LEN:-?} bytes (expected 200 + gzip ≤ 600 KB)"
+        LAYER4_OK=false
+    fi
+    PROBE_COUNT=$((PROBE_COUNT + 1))
+else
+    echo "  ℹ Layer 4 (API): no atlas published yet — bin probe skipped"
+fi
 # Latest session route. Keyed on the newest journal that actually EXISTS on
 # disk, not on .session-number.
 #

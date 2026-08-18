@@ -1,0 +1,143 @@
+// Proof Atlas — legend, generated from manifest.enums (every colour traces to
+// data) with counts computed client-side from STAT/KIND/REGN. Click a row =
+// isolate that status / kind / continent (click again to clear). Footer:
+// "axiom census as of session N" from manifest.sources.
+//
+// Glossary slugs used here (must exist in html/glossary.js — coverage gate):
+//   glossary#proof-atlas glossary#bedrock glossary#dependency-depth
+//   glossary#fan-in glossary#kernel-pure glossary#axiom-closure
+//   glossary#semantic-zoom glossary#atlas-continent glossary#proof-lineage
+//   glossary#bedrock-star glossary#time-lapse glossary#proof-kind
+//   glossary#honest-count glossary#trust-level glossary#axiom-discharge
+//   glossary#module-dag
+import { STATUS, KIND, TRUST } from '../data/format.js';
+import { STATUS_PLAIN, statusCss } from '../palette.js';
+
+const STATUS_ORDER = ['KERNEL_PURE', 'CARRIES_AXIOM', 'COMPILER_TRUSTED', 'AXIOM', 'SORRY_OPEN', 'SORRY_PERMANENT', 'SORRY_TAINTED', 'VACUOUS', 'AXIOM_DISCHARGED', 'CONDITIONAL_FORM', 'DEF', 'STRUCTURE', 'INSTANCE', 'OPAQUE', 'OTHER', 'UNCENSUSED', 'BEDROCK_STAR', 'BEDROCK_PLATE'];
+const STATUS_LEAN = {
+  KERNEL_PURE: 'kernel-pure', CARRIES_AXIOM: 'carries axiom', COMPILER_TRUSTED: 'compiler-trusted', AXIOM: 'axiom',
+  SORRY_OPEN: 'open sorry', SORRY_PERMANENT: 'permanent sorry', SORRY_TAINTED: 'sorry-tainted', VACUOUS: 'vacuous',
+  AXIOM_DISCHARGED: 'axiom-discharged', CONDITIONAL_FORM: 'conditional form', DEF: 'def', STRUCTURE: 'structure / class / inductive',
+  INSTANCE: 'instance', OPAQUE: 'opaque', OTHER: 'other', UNCENSUSED: 'uncensused', BEDROCK_STAR: 'bedrock star', BEDROCK_PLATE: 'bedrock plate',
+};
+const TRUST_LABEL = { 1: 'L2 Mathlib debt', 2: 'L3 physics standard', 3: 'L4 physics extended', 4: 'L5 placeholder' };
+const GLYPH = { AXIOM: 'star4', SORRY_OPEN: 'ember', SORRY_PERMANENT: 'ring', SORRY_TAINTED: 'dashed', VACUOUS: 'crossed', AXIOM_DISCHARGED: 'ringed', CONDITIONAL_FORM: 'notch', DEF: 'square', STRUCTURE: 'square', OPAQUE: 'square', INSTANCE: 'diamond', BEDROCK_STAR: 'star6', BEDROCK_PLATE: 'ring' };
+
+export function drawGlyph(cv, shape, color) {
+  const c = cv.getContext('2d'); const w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.3;
+  c.clearRect(0, 0, w, h);
+  c.fillStyle = color; c.strokeStyle = color; c.lineWidth = Math.max(1.5, r * 0.35);
+  c.beginPath();
+  switch (shape) {
+    case 'ring': c.arc(cx, cy, r * 0.85, 0, Math.PI * 2); c.stroke(); break;
+    case 'dashed': c.setLineDash([2.5, 2.5]); c.arc(cx, cy, r * 0.85, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); break;
+    case 'square': c.rect(cx - r * 0.85, cy - r * 0.85, r * 1.7, r * 1.7); c.fill(); break;
+    case 'diamond': c.moveTo(cx, cy - r * 1.05); c.lineTo(cx + r * 1.05, cy); c.lineTo(cx, cy + r * 1.05); c.lineTo(cx - r * 1.05, cy); c.closePath(); c.fill(); break;
+    case 'star4': case 'star6': {
+      const n = shape === 'star4' ? 4 : 6;
+      for (let k = 0; k < n * 2; k++) { const a = k * Math.PI / n - Math.PI / 2; const rr = (k % 2 === 0) ? r * 1.35 : r * 0.4; const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a); if (k === 0) c.moveTo(x, y); else c.lineTo(x, y); }
+      c.closePath(); c.fill(); break;
+    }
+    case 'crossed': c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(cx - r * 0.7, cy - r * 0.7); c.lineTo(cx + r * 0.7, cy + r * 0.7); c.moveTo(cx + r * 0.7, cy - r * 0.7); c.lineTo(cx - r * 0.7, cy + r * 0.7); c.stroke(); break;
+    case 'ringed': c.arc(cx, cy, r * 0.7, 0, Math.PI * 2); c.fill(); c.beginPath(); c.lineWidth = 1.2; c.arc(cx, cy, r * 1.25, 0, Math.PI * 2); c.stroke(); break;
+    case 'notch': c.arc(cx, cy, r, 0.5, Math.PI * 2 - 0.5); c.lineTo(cx, cy); c.closePath(); c.fill(); break;
+    case 'ember': { const g = c.createRadialGradient(cx, cy, 0, cx, cy, r * 1.6); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.arc(cx, cy, r * 1.6, 0, Math.PI * 2); c.fill(); break; }
+    default: c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
+  }
+}
+
+export function createLegend(el, atlas, opts) {
+  opts = opts || {};
+  let pal = opts.palette;
+  const S = atlas.S;
+  const onIsolate = opts.onIsolate || (() => {});
+  const manifest = atlas.manifest;
+  const enums = manifest.enums || {};
+  let isolate = { mode: 0, kind: 0 };
+  let names = opts.names || 'plain';
+
+  // counts
+  const statusCount = new Uint32Array(32), kindCount = new Uint32Array(16), regionCount = new Uint32Array(64), carriesByTrust = new Uint32Array(8);
+  for (let i = 0; i < atlas.N; i++) {
+    statusCount[S.STAT[i]]++; kindCount[Math.min(15, S.KIND[i])]++;
+    if (i < atlas.nDecl) { const r = S.REGN[i]; if (r < 64) regionCount[r]++; }
+    if (S.STAT[i] === STATUS.CARRIES_AXIOM) { const t = S.TRST[i]; carriesByTrust[t >= 1 && t <= 4 ? t : 0]++; }
+  }
+  function censusFooter() {
+    const src = manifest.sources || {};
+    const sess = src.censusSession || src.census_session;
+    if (sess) return 'axiom census as of session ' + sess;
+    if (src.censusGenerated) return 'axiom census as of ' + String(src.censusGenerated).slice(0, 10);
+    return 'axiom census as of session ' + (manifest.sessionMax || '?');
+  }
+  function row(mode, kind, glyph, color, label, sub, n) {
+    const b = document.createElement('button');
+    b.className = 'a-leg-row' + (n === 0 ? ' is-zero' : '');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', (isolate.mode === mode && isolate.kind === kind) ? 'true' : 'false');
+    const cv = document.createElement('canvas'); cv.className = 'a-leg-glyph'; cv.width = 36; cv.height = 36; cv.style.width = '18px'; cv.style.height = '18px';
+    drawGlyph(cv, glyph, color);
+    const nm = document.createElement('span'); nm.className = 'a-leg-name'; nm.textContent = label; if (sub) nm.title = sub;
+    const cnt = document.createElement('span'); cnt.className = 'a-leg-n'; cnt.textContent = String(n);
+    b.append(cv, nm, cnt);
+    b.addEventListener('click', () => {
+      if (isolate.mode === mode && isolate.kind === kind) isolate = { mode: 0, kind: 0 }; else isolate = { mode, kind };
+      onIsolate(isolate.mode, isolate.kind);
+      render();
+    });
+    return b;
+  }
+  function render() {
+    el.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'a-panel-head';
+    const h = document.createElement('h3'); h.textContent = 'Legend';
+    const hint = document.createElement('span'); hint.style.cssText = 'color:var(--text3);font-size:12px'; hint.textContent = 'click a row to isolate';
+    const x = document.createElement('button'); x.className = 'a-x'; x.type = 'button'; x.setAttribute('aria-label', 'Close legend'); x.innerHTML = '&times;';
+    x.addEventListener('click', () => { if (opts.onClose) opts.onClose(); });
+    head.append(h, hint, x);
+    const body = document.createElement('div'); body.className = 'a-panel-body';
+    const g1 = document.createElement('div'); g1.className = 'a-leg-group'; g1.textContent = 'What each dot means (honesty)';
+    body.appendChild(g1);
+    const statusEnum = enums.status || STATUS;
+    for (const name of STATUS_ORDER) {
+      if (statusEnum[name] === undefined) continue;
+      const idx = statusEnum[name];
+      const n = statusCount[idx] || 0;
+      const label = names === 'lean' ? STATUS_LEAN[name] || name.toLowerCase() : (STATUS_PLAIN[name] || name.toLowerCase());
+      if (name === 'CARRIES_AXIOM') {
+        for (let t = 1; t <= 4; t++) {
+          const c = carriesByTrust[t]; if (!c && t > 1) continue;
+          body.appendChild(row(1, idx, 'disc', statusCss(pal, idx, t), (names === 'lean' ? 'carries axiom · ' : 'rests on assumptions · ') + TRUST_LABEL[t], STATUS_LEAN[name], c));
+        }
+        if (carriesByTrust[0]) body.appendChild(row(1, idx, 'disc', statusCss(pal, idx, 0), label + ' (level unknown)', STATUS_LEAN[name], carriesByTrust[0]));
+        continue;
+      }
+      body.appendChild(row(1, idx, GLYPH[name] || 'disc', statusCss(pal, idx, 0), label, STATUS_LEAN[name], n));
+    }
+    const g2 = document.createElement('div'); g2.className = 'a-leg-group'; g2.textContent = 'Continents';
+    body.appendChild(g2);
+    for (let r = 0; r < atlas.R; r++) {
+      body.appendChild(row(3, r, 'disc', pal.css.regionCss[Math.min(12, r)], atlas.regionName(r), atlas.regionGloss(r), regionCount[r] || 0));
+    }
+    const g3 = document.createElement('div'); g3.className = 'a-leg-group'; g3.textContent = 'Size';
+    body.appendChild(g3);
+    const sz = document.createElement('div'); sz.style.cssText = 'color:var(--text2);padding:2px 4px;';
+    sz.innerHTML = 'Bigger = more statements lean on it (<a href="/glossary#fan-in" target="_blank" rel="noopener">fan-in</a>), never importance. Distance from the centre = <a href="/glossary#dependency-depth" target="_blank" rel="noopener">steps of reasoning</a> above the <a href="/glossary#bedrock" target="_blank" rel="noopener">bedrock</a>.';
+    body.appendChild(sz);
+    const foot = document.createElement('div'); foot.className = 'a-leg-foot';
+    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" target="_blank" rel="noopener">trust levels</a>';
+    body.appendChild(foot);
+    el.append(head, body);
+  }
+  render();
+  return {
+    render,
+    setPalette(p) { pal = p; render(); },
+    setNames(m) { names = m; render(); },
+    isolate: () => isolate,
+    clear() { if (isolate.mode) { isolate = { mode: 0, kind: 0 }; onIsolate(0, 0); render(); } },
+    counts: { status: statusCount, kind: kindCount, region: regionCount, carriesByTrust },
+  };
+}
+
+export { TRUST, KIND };

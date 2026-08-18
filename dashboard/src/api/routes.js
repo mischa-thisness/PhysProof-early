@@ -2,6 +2,7 @@
 import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
 import { handleDataRequest } from './data.js';
+import { handleAtlasApi } from './atlas.js';
 
 // Tiny non-cryptographic string hash for ETag derivation (FNV-1a 32-bit).
 // We want stability and speed, not collision resistance — same input always
@@ -1329,6 +1330,11 @@ ${items}
       // Data pipeline routes (PDG, CODATA, HEPData)
       if (path.startsWith("/api/data/")) {
         return handleDataRequest(request, env, path, url);
+      }
+
+      // Proof Atlas artefacts (manifest / gzip bin / detail shards) — api/atlas.js
+      if (path.startsWith("/api/atlas/")) {
+        return handleAtlasApi(request, env, path, url);
       }
 
       return new Response("Not found", { status: 404, headers: apiHeaders });

@@ -5,6 +5,7 @@ import { buildSpaHtml } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { CHSH_HTML } from './html/chsh.js';
+import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE } from './atlas/serve.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
@@ -218,6 +219,39 @@ export default {
       // inside the in-page modal; cross-origin embedding is still blocked.
       if (path === "/glossary") {
         return new Response(withLeanRefs(GLOSSARY_HTML), { headers: withFramableSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+      }
+
+      // Proof Atlas — every module and declaration of the Lean source as one
+      // GPU-drawn map (dashboard/src/atlas/). Standalone page, NOT an SPA
+      // route: its client is the content-hashed bundle below, served
+      // immutable; the HTML carries a short public cache + ETag. withLeanRefs
+      // gives it the shared source overlay (PPLeanRefs.open) for free.
+      if (path === "/atlas" || path === "/atlas/") {
+        var atlasBody = withLeanRefs(ATLAS_HTML);
+        var atlasEtag = '"' + atlasBody.length.toString(16) + '-' + fnv1aHex(atlasBody) + '-' + ATLAS_HASH + '"';
+        var atlasHeaders = withSecurityHeaders({
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=60, stale-while-revalidate=3600",
+          "ETag": atlasEtag
+        });
+        if (etagMatches(request.headers.get("If-None-Match"), atlasEtag)) {
+          return new Response(null, { status: 304, headers: atlasHeaders });
+        }
+        return new Response(atlasBody, { headers: atlasHeaders });
+      }
+      var atlasScript = path.match(ATLAS_SCRIPT_RE);
+      if (atlasScript) {
+        if (atlasScript[1] !== ATLAS_HASH) {
+          // A stale HTML page asking for a bundle this deploy no longer has:
+          // 404 (never serve a different hash under a hashed name).
+          return new Response("atlas bundle not found", { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
+        }
+        return new Response(ATLAS_JS, {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/javascript; charset=utf-8",
+            "Cache-Control": "public, max-age=31536000, immutable"
+          })
+        });
       }
 
       // Interactive Bell/CHSH demo — the first hands-on physics surface on the dashboard.

@@ -1,0 +1,106 @@
+// Proof Atlas — URL-backed store.
+//
+// {layout:'sun'|'strata', lens:'purity'|'kind'|'region'|'age',
+//  focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null,
+//  v:'x,y,s', t:<session>|null, names:'plain'|'lean', debug, nogl}
+// pushState on focus change; debounced replaceState (250 ms) for the camera;
+// popstate restores focus + camera. Query keys: layout lens focus v t names debug nogl.
+
+const LAYOUTS = new Set(['sun', 'strata']);
+const LENSES = new Set(['purity', 'kind', 'region', 'age']);
+const NAMES = new Set(['plain', 'lean']);
+
+export function fromURL(search) {
+  const q = new URLSearchParams(search || (typeof location !== 'undefined' ? location.search : ''));
+  const layout = q.get('layout');
+  const lens = q.get('lens');
+  const names = q.get('names');
+  const t = q.get('t');
+  const focus = q.get('focus');
+  const v = q.get('v');
+  return {
+    layout: LAYOUTS.has(layout) ? layout : 'sun',
+    lens: LENSES.has(lens) ? lens : 'purity',
+    focus: focus && /^[dmrb]:.+/.test(focus) ? focus : null,
+    v: v && /^-?[\d.]+,-?[\d.]+,[\d.]+$/.test(v) ? v : null,
+    t: t !== null && /^\d{1,5}$/.test(t) ? parseInt(t, 10) : null,
+    names: NAMES.has(names) ? names : 'plain',
+    debug: q.get('debug') === '1',
+    nogl: q.get('nogl') === '1',
+  };
+}
+
+export function toQuery(state) {
+  const q = new URLSearchParams();
+  if (state.layout && state.layout !== 'sun') q.set('layout', state.layout);
+  if (state.lens && state.lens !== 'purity') q.set('lens', state.lens);
+  if (state.focus) q.set('focus', state.focus);
+  if (state.v) q.set('v', state.v);
+  if (state.t !== null && state.t !== undefined) q.set('t', String(state.t));
+  if (state.names && state.names !== 'plain') q.set('names', state.names);
+  if (state.debug) q.set('debug', '1');
+  if (state.nogl) q.set('nogl', '1');
+  const s = q.toString();
+  return s ? '?' + s : '';
+}
+
+export function createStore(initial) {
+  const state = Object.assign({}, initial);
+  const listeners = new Set();
+  let replaceTimer = 0;
+  let suppress = false;
+
+  function emit(keys) {
+    for (const fn of listeners) { try { fn(state, keys); } catch (e) { console.error(e); } }
+  }
+  function writeURL(push) {
+    if (typeof history === 'undefined' || suppress) return;
+    const url = location.pathname + toQuery(state) + location.hash;
+    try {
+      if (push) history.pushState({ atlas: snapshot() }, '', url);
+      else history.replaceState({ atlas: snapshot() }, '', url);
+    } catch (e) { /* opaque origins refuse; harmless */ }
+  }
+  function snapshot() {
+    return { layout: state.layout, lens: state.lens, focus: state.focus, v: state.v, t: state.t, names: state.names, debug: state.debug, nogl: state.nogl };
+  }
+  const store = {
+    get: () => state,
+    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    // set(patch, {push}) — focus changes push, everything else replaces (debounced).
+    set(patch, opts) {
+      opts = opts || {};
+      const changed = [];
+      for (const k of Object.keys(patch)) {
+        if (state[k] !== patch[k]) { state[k] = patch[k]; changed.push(k); }
+      }
+      if (!changed.length) return;
+      emit(changed);
+      if (opts.silent) return;
+      const push = opts.push !== undefined ? opts.push : changed.includes('focus');
+      if (push) { clearTimeout(replaceTimer); writeURL(true); }
+      else {
+        clearTimeout(replaceTimer);
+        replaceTimer = setTimeout(() => writeURL(false), 250);
+      }
+    },
+    snapshot,
+    // Restore from popstate without writing the URL back.
+    restore(snap) {
+      suppress = true;
+      try { store.set(snap, { silent: false }); } finally { suppress = false; }
+    },
+  };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('popstate', (ev) => {
+      const snap = (ev.state && ev.state.atlas) || fromURL(location.search);
+      const patch = {};
+      for (const k of ['layout', 'lens', 'focus', 'v', 't', 'names']) patch[k] = snap[k] === undefined ? null : snap[k];
+      if (patch.layout === null) patch.layout = 'sun';
+      if (patch.lens === null) patch.lens = 'purity';
+      if (patch.names === null) patch.names = 'plain';
+      store.restore(patch);
+    });
+  }
+  return store;
+}

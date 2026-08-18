@@ -184,6 +184,8 @@ docs/papers/*.pdf
 # Derived from the .lean sources at deploy time (scripts/build-decl-index.py);
 # regenerated on every deploy, so committing it is 400 KB of churn per session.
 .decl-index.json
+# Proof Atlas build output (scripts/build-proof-atlas.py); regenerated at deploy, served from KV
+.proof-atlas/
 # Offline render harness output (tests/render-lean-viewer.mjs)
 .render-out/
 .universe-eig-cache.json
@@ -215,3 +217,5 @@ docs/papers/*.pdf
 .s[0-9][0-9][0-9]-loopstart.log
 .s[0-9][0-9][0-9]-resume.log
 .envcheck-cache-test.*
+# Proof Atlas offline render harness output (tests/atlas-render.mjs)
+.atlas-render-out/

@@ -1,0 +1,121 @@
+{
+ "bin": {
+  "bytes": 2392,
+  "url": "/api/atlas/bin/58a9dfa82d7d"
+ },
+ "counts": {
+  "clusters": 2,
+  "decls": 7,
+  "edges": 8,
+  "maxDepth": 4,
+  "modules": 2,
+  "nodes": 11,
+  "plates": 2,
+  "regions": 2,
+  "starEdges": 7,
+  "stars": 2
+ },
+ "detail": [
+  {
+   "region": 0,
+   "shard": "d0",
+   "url": "/api/atlas/detail/58a9dfa82d7d/d0"
+  },
+  {
+   "region": 1,
+   "shard": "d1",
+   "url": "/api/atlas/detail/58a9dfa82d7d/d1"
+  }
+ ],
+ "enums": {
+  "flags": {
+   "AXIOM_DISCHARGED": 2,
+   "CONDITIONAL_FORM": 1,
+   "EXFALSO_VACUOUS": 4,
+   "HAS_DOC": 16,
+   "HAS_SORRY_RECORD": 32,
+   "MILESTONE_FILE": 64,
+   "PRIVATE": 128,
+   "UNUSED_HYP": 8
+  },
+  "kind": {
+   "abbrev": 3,
+   "axiom": 7,
+   "class": 5,
+   "def": 2,
+   "inductive": 8,
+   "instance": 6,
+   "lemma": 1,
+   "opaque": 9,
+   "other": 10,
+   "plate": 12,
+   "star": 11,
+   "structure": 4,
+   "theorem": 0
+  },
+  "status": {
+   "AXIOM": 0,
+   "AXIOM_DISCHARGED": 5,
+   "BEDROCK_PLATE": 16,
+   "BEDROCK_STAR": 15,
+   "CARRIES_AXIOM": 7,
+   "COMPILER_TRUSTED": 8,
+   "CONDITIONAL_FORM": 6,
+   "DEF": 10,
+   "INSTANCE": 12,
+   "KERNEL_PURE": 9,
+   "OPAQUE": 13,
+   "OTHER": 14,
+   "SORRY_OPEN": 1,
+   "SORRY_PERMANENT": 2,
+   "SORRY_TAINTED": 3,
+   "STRUCTURE": 11,
+   "UNCENSUSED": 17,
+   "VACUOUS": 4
+  },
+  "trust": {
+   "COMPILER_TRUSTED": 5,
+   "KERNEL_PURE": 0,
+   "MATHLIB_DEBT": 1,
+   "PHYSICS_EXTENDED": 3,
+   "PHYSICS_STANDARD": 2,
+   "PLACEHOLDER": 4,
+   "SORRY": 6,
+   "UNCENSUSED": 255,
+   "UNSTRATIFIED": 7
+  }
+ },
+ "generated": "fixture",
+ "hash": "58a9dfa82d7d",
+ "regions": [
+  {
+   "count": 4,
+   "gloss": "Operators and their spectra, in miniature",
+   "id": 0,
+   "name": "Toy Analysis",
+   "slug": "toy-analysis"
+  },
+  {
+   "count": 3,
+   "gloss": "A tiny quantum sandbox",
+   "id": 1,
+   "name": "Toy Physics",
+   "slug": "toy-physics"
+  }
+ ],
+ "report": {
+  "joinRate": 1.0
+ },
+ "schema": "proof-atlas-v1",
+ "sessionMax": 851,
+ "sources": {
+  "fixture": true
+ },
+ "version": 1,
+ "world": {
+  "R_CORE": 90,
+  "R_MAX": 1000,
+  "R_MIN": 110,
+  "R_PLATES": 100
+ }
+}

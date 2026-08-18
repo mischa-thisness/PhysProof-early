@@ -213,6 +213,29 @@ export const THEME_CSS = `
   --warning: var(--amber);
   --danger: var(--red);
   --info: var(--blue);
+
+  /* === Proof Atlas (/atlas) tokens ===
+     The atlas stage is always dark (additive glow needs it); its chrome
+     follows the theme. Region hues are muted and DISTINCT from the status
+     colours: red/amber stay reserved for axioms, open sorrys and trust
+     levels, so no continent may borrow them. Read at runtime by
+     dashboard/src/atlas/palette.js via getComputedStyle — never hex in
+     shaders. */
+  --atlas-stage: #0d0d0d;
+  --atlas-pure: light-dark(#e2c98a, #ffe9b0);      /* kernel-pure: warm white-gold */
+  --atlas-region-0:  light-dark(#3a6ea5, #5b8fd6);  /* steel blue    — operators */
+  --atlas-region-1:  light-dark(#2f7f86, #3fa9b1);  /* teal          — spectral road */
+  --atlas-region-2:  light-dark(#6a4fb3, #8f78d8);  /* violet        — QFT */
+  --atlas-region-3:  light-dark(#a24f8f, #cf74bd);  /* orchid        — summits */
+  --atlas-region-4:  light-dark(#3f7d5a, #5fae7f);  /* moss green    — geometry */
+  --atlas-region-5:  light-dark(#7a6a2f, #b3a04a);  /* olive gold    — symmetry */
+  --atlas-region-6:  light-dark(#2f6f9e, #4c9bd1);  /* azure         — quantum */
+  --atlas-region-7:  light-dark(#3d8a7a, #62b8a5);  /* sea green     — validation */
+  --atlas-region-8:  light-dark(#5a5aa8, #8080d0);  /* indigo        — spacetime */
+  --atlas-region-9:  light-dark(#2d8a8a, #45b5b5);  /* cyan-teal     — computation */
+  --atlas-region-10: light-dark(#8a4c7a, #b56ea3);  /* mauve         — information */
+  --atlas-region-11: light-dark(#5b6b9a, #8a9ad0);  /* periwinkle    — mind */
+  --atlas-region-12: light-dark(#6d6d6d, #8c8c8c);  /* neutral grey  — scaffolding */
 }
 
 /* Manual override selectors */
