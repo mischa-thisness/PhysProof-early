@@ -513,6 +513,100 @@ example (A : ℝ → ℂ) (T : ℝ) (hT0 : 0 ≤ T) (g₀ : ℂ) (C : ℝ≥0)
 
 end Chaining
 
+/-! ## Right-equivariance — what makes it a PRINCIPAL connection (session 853)
+
+The s838 `parallelTransportAlong` brick is scoped to an ABELIAN structure
+group (`Multiplicative E`, a `CommGroup`) and the s840 directive is explicit
+that it "does **not** claim to cover `SU(N)`". This section supplies the
+missing property at the matrix grade, and it is the property that makes a
+horizontal lift *parallel transport* rather than merely a solved ODE:
+
+**the lift is equivariant under right translation by the structure group.**
+
+Concretely: translate a solution on the right by a fixed `a` and you get the
+solution through `g₀ · a`. The lift ODE `g' = -A(t)·g` acts on the LEFT, so
+right multiplication commutes past it — one line of `HasDerivWithinAt.mul_const`
+— and Gronwall uniqueness then forces every solution to be
+`(fundamental solution) · (its own initial value)`.
+
+Three consequences, and they are the reason this is worth stating:
+
+* **Transport is right multiplication by ONE group element.** Not a family of
+  unrelated maps indexed by the starting point: the same `Φ t` moves every
+  fibre element, which is precisely `P × G → P` equivariance.
+* **Transport is a bijection of the fibre**, with inverse right multiplication
+  by `Φ t⁻¹` whenever `Φ t` is a unit — and for anti-Hermitian `A` it always
+  is, by the s848 unitary-stay brick.
+* **Composition is free.** Transport over `[0,t]` then translating is the same
+  as transporting the translated point, so the groupoid law needs no separate
+  argument; it is `mul_assoc`.
+
+Combined with §SpecialUnitary above: for a traceless anti-Hermitian
+coefficient the fundamental solution lies in `SU(n)`, so transport is right
+multiplication by an `SU(n)` element and the whole fibre orbit stays in the
+gauge group. -/
+
+section Equivariance
+
+/-- **Right-translating a solution gives a solution.** The lift field acts by
+LEFT multiplication, so `g ↦ g · a` commutes past it: if `g` solves
+`g' = -A(t)·g` then so does `fun t => g t * a`, with initial value `g 0 * a`.
+
+This is the infinitesimal form of the principal-bundle equivariance condition
+`R_a ∘ (horizontal lift) = (horizontal lift) ∘ R_a`, at the matrix grade. -/
+theorem matrixLift_mul_const
+    (A : ℝ → 𝔸) (T : ℝ) (g : ℝ → 𝔸) (a : 𝔸)
+    (hg' : ∀ t ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Ici t) t) :
+    ∀ t ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt (fun τ => g τ * a) (-(A t * (g t * a))) (Ici t) t := by
+  intro t ht
+  have h := (hg' t ht).mul_const a
+  have heq : -(A t * g t) * a = -(A t * (g t * a)) := by noncomm_ring
+  rwa [heq] at h
+
+/-- **Every solution is the fundamental solution times its initial value.**
+
+Let `Φ` solve the lift ODE with `Φ 0 = 1`. Then any solution `g` of the same
+ODE satisfies `g t = Φ t * g 0` on `[0, T]`. Proof: `fun t => Φ t * g 0` is a
+solution (`matrixLift_mul_const`) agreeing with `g` at `0`, and Gronwall
+uniqueness (`matrixLift_unique`) does the rest.
+
+This is the equivariance statement in usable form — transport from ANY
+starting point is right multiplication by the SAME element `Φ t`, so the
+lift is a group action on the fibre rather than a family of unrelated maps. -/
+theorem matrixLift_eq_fundamental_mul
+    (A : ℝ → 𝔸) (T : ℝ) (Φ g : ℝ → 𝔸) (C : ℝ≥0)
+    (hC : ∀ t ∈ Ico (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (hΦ : ContinuousOn Φ (Icc 0 T))
+    (hΦ' : ∀ t ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt Φ (-(A t * Φ t)) (Ici t) t)
+    (hΦ0 : Φ 0 = 1)
+    (hg : ContinuousOn g (Icc 0 T))
+    (hg' : ∀ t ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Ici t) t) :
+    EqOn g (fun t => Φ t * g 0) (Icc 0 T) := by
+  refine matrixLift_unique A T g (fun t => Φ t * g 0) C hC hg hg'
+    (hΦ.mul continuousOn_const) ?_ ?_
+  · exact matrixLift_mul_const A T Φ (g 0) hΦ'
+  · show g 0 = Φ 0 * g 0
+    rw [hΦ0, one_mul]
+
+-- Type-check verification (Core Principle 6)
+#check @matrixLift_mul_const
+#check @matrixLift_eq_fundamental_mul
+
+-- Inline probe (Core Principle 6): equivariance is nondegenerate — the
+-- translate really is a different curve. Over 𝔸 = ℂ with A = 0 the
+-- fundamental solution is constant 1, so transport from a is a itself,
+-- and the two curves g ≡ 1 and g · a differ whenever a ≠ 1.
+example (a : ℂ) (ha : a ≠ 1) :
+    (fun _ : ℝ => (1 : ℂ)) ≠ (fun τ : ℝ => (1 : ℂ) * a) := by
+  intro h
+  exact ha (by simpa using (congrFun h 0).symm)
+
+end Equivariance
+
 /-! ## Determinant conservation — the SU(n) refinement (session 852)
 
 The s848 unitary-stay brick puts the lift in `U(n)`. The structure group
@@ -757,7 +851,26 @@ theorem matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
   · -- the unitary half, at the matrix grade, from the s848 brick
     exact matrixLift_mem_unitary A T g C hC hanti hg hg' hu0
 
+/-- **The whole fibre orbit stays in the gauge group.** Combining the two
+sections: transport is right multiplication by the fundamental solution
+(`matrixLift_eq_fundamental_mul`), and for a traceless anti-Hermitian
+coefficient that element lies in `SU(n)`
+(`matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt`), so every point of
+the fibre is carried to a point of the fibre — `SU(n)` is a submonoid and the
+product of two of its elements is one of its elements.
+
+Stated as the one-line corollary it is, because the content is entirely in
+the two theorems it composes: what makes this parallel transport in a
+principal `SU(n)`-bundle rather than an ODE that happens to preserve a
+determinant is that the SAME element moves every fibre point. -/
+theorem transport_mem_specialUnitaryGroup {Φt a : Matrix m m ℂ}
+    (hΦ : Φt ∈ Matrix.specialUnitaryGroup m ℂ)
+    (ha : a ∈ Matrix.specialUnitaryGroup m ℂ) :
+    Φt * a ∈ Matrix.specialUnitaryGroup m ℂ :=
+  Submonoid.mul_mem _ hΦ ha
+
 -- Type-check verification (Core Principle 6)
+#check @transport_mem_specialUnitaryGroup
 #check @linftyOp_nnnorm_entry_le
 #check @entryL
 #check @hasDerivWithinAt_entry
@@ -805,6 +918,9 @@ assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup
 assert_no_sorry MatrixHorizontalLift.linftyOp_nnnorm_entry_le
 assert_no_sorry MatrixHorizontalLift.hasDerivWithinAt_entry
 assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
+assert_no_sorry MatrixHorizontalLift.matrixLift_mul_const
+assert_no_sorry MatrixHorizontalLift.matrixLift_eq_fundamental_mul
+assert_no_sorry MatrixHorizontalLift.transport_mem_specialUnitaryGroup
 end PhysProof
 -- ============================================================
 
@@ -827,5 +943,8 @@ assert_pure_kernel matrixLift_mem_specialUnitaryGroup
 assert_pure_kernel linftyOp_nnnorm_entry_le
 assert_pure_kernel hasDerivWithinAt_entry
 assert_pure_kernel matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
+assert_pure_kernel matrixLift_mul_const
+assert_pure_kernel matrixLift_eq_fundamental_mul
+assert_pure_kernel transport_mem_specialUnitaryGroup
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
