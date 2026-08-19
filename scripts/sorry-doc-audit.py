@@ -77,6 +77,13 @@ def audit_sorry_docs(lean_dir):
         'undocumented': 0,
         'partial': 0,
         'permanent_admission': 0,
+        # s854: the project's WRITTEN standard (CLAUDE.md § Sorry
+        # Documentation) is "Add a brief `-- NOTE:` comment with the sorry".
+        # The field this scanner ENFORCES is `-- SORRY STATUS:`. Those are
+        # different conventions and they have drifted apart: counted
+        # separately so the drift is visible instead of showing up as a
+        # coverage number that means neither thing.
+        'note_style': 0,
     }
 
     for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
@@ -147,6 +154,14 @@ def audit_sorry_docs(lean_dir):
                 field for field in RECOMMENDED_FIELDS
                 if re.search(rf'--\s*{field}:', context, re.IGNORECASE)
             ]
+
+            # `NOTE\b[^:\n]*:` not `NOTE:` — the live convention writes
+            # `-- NOTE (s840): ...` with a session parenthetical before the
+            # colon, and the narrow pattern missed exactly one of seven on
+            # its first run (Connection.lean:1617). Checked against source
+            # rather than believed.
+            if re.search(r'--\s*NOTE\b[^:\n]*:', context, re.IGNORECASE):
+                stats['note_style'] += 1
 
             if has_required and len(has_recommended) >= 2:
                 stats['fully_documented'] += 1
@@ -234,11 +249,85 @@ def audit_noncomputable(lean_dir):
 # Main
 # ============================================================
 
+def _self_test() -> int:
+    """Pin the two conventions and the exempt/documented split.
+
+    s854: this scanner's headline said "26/33 sorrys documented (79%)" while
+    ZERO sorrys carried the field it enforces — the numerator was the EXEMPT
+    bucket. And the first fix here counted 6 of 7 `-- NOTE:` because the live
+    convention writes `-- NOTE (s840):` with a parenthetical before the colon.
+    Both shapes are pinned below so neither can come back silently."""
+    import shutil
+    import tempfile
+    fails = []
+    tmp = tempfile.mkdtemp(prefix='sorry-doc-selftest-')
+    try:
+        root = os.path.join(tmp, 'src')
+        os.makedirs(root)
+        # One case per FILE. The permanent-admission check scans +-20 lines
+        # around each sorry, so a single HONEST_OPEN_GAP marker in a shared
+        # file marks every sorry in it exempt — which is exactly what the
+        # first version of this fixture did, reporting 5 exempt of 5. The
+        # window's reach is real behaviour; the fixture must not trip it.
+        cases = {
+            'PlainNote.lean':
+                "theorem plainNote : True := by\n  sorry\n"
+                "  -- NOTE: a bare NOTE, the CLAUDE.md standard\n",
+            'ParenNote.lean':
+                "theorem parenNote : True := by\n  sorry\n"
+                "  -- NOTE (s840): a NOTE with a session parenthetical\n",
+            'StatusField.lean':
+                "theorem statusField : True := by\n  sorry\n"
+                "  -- SORRY STATUS: open\n  -- DIFFICULTY: hard\n"
+                "  -- STRATEGY: none\n",
+            'Bare.lean':
+                "theorem bare : True := by\n  sorry\n",
+            'Exempt.lean':
+                "theorem exempt : True := by\n  sorry\n"
+                "  -- HONEST_OPEN_GAP: paper admission\n",
+        }
+        for name, body in cases.items():
+            with open(os.path.join(root, name), 'w', encoding='utf-8') as f:
+                f.write(body)
+        _f, st = audit_sorry_docs(root)
+        if st.get('note_style', 0) != 2:
+            fails.append(f"NOTE convention: expected 2 (bare + parenthetical), "
+                         f"got {st.get('note_style', 0)} — the s854 narrow-pattern bug")
+        if st['fully_documented'] != 1:
+            fails.append(f"SORRY STATUS convention: expected 1, got {st['fully_documented']}")
+        if st.get('permanent_admission', 0) != 1:
+            fails.append(f"exempt: expected 1, got {st.get('permanent_admission', 0)}")
+        if st['undocumented'] != 3:
+            fails.append(f"undocumented: expected 3 (two NOTE-only + one bare), "
+                         f"got {st['undocumented']}")
+        # the exempt bucket must NOT be the documented numerator
+        non_ex = st['total_sorrys'] - st.get('permanent_admission', 0)
+        real = st['fully_documented'] + st['partial']
+        if real >= non_ex:
+            fails.append("coverage numerator still absorbs the exempt bucket (s854)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    if fails:
+        print("sorry-doc self-test FAILED:")
+        for f_ in fails:
+            print(f"  \u2717 {f_}")
+        return 1
+    print("sorry-doc self-test PASSED (5 assertions: both documentation "
+          "conventions, the exempt bucket, the undocumented count, and that "
+          "exempt is not counted as documented)")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description='Audit sorry docs and noncomputable creep')
     parser.add_argument('--summary', action='store_true')
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--self-test', action='store_true',
+                        help='pin both documentation conventions (s854)')
     args = parser.parse_args()
+
+    if args.self_test:
+        sys.exit(_self_test())
 
     doc_findings, doc_stats = audit_sorry_docs(LEAN_DIR)
     nc_findings, nc_stats = audit_noncomputable(LEAN_DIR)
@@ -256,11 +345,26 @@ def main():
         json.dump(result, sys.stdout, indent=2)
         return
 
+    # s854 reconciliation. The old summary printed
+    #   "Docs: 26/33 sorrys documented (79%), 7 missing"
+    # and that numerator was `documented`, which is
+    #   permanent_admission (26) + fully_documented (0) + partial (0).
+    # So NO sorry in the tree carried the enforced field, and the 79% was the
+    # EXEMPT fraction wearing the word "documented". The number a reader
+    # wants is coverage over the sorrys that are actually required to carry
+    # documentation, which was 0 of 7. Report the parts, not a ratio whose
+    # numerator means something else.
+    non_exempt = doc_stats['total_sorrys'] - doc_stats.get('permanent_admission', 0)
+    real_documented = doc_stats['fully_documented'] + doc_stats['partial']
+    real_pct = (real_documented / max(non_exempt, 1)) * 100
+
     if args.summary:
-        doc_pct = (doc_stats['documented'] / max(doc_stats['total_sorrys'], 1)) * 100
         nc_status = 'clean' if nc_stats['computable_violations'] == 0 else f"{nc_stats['computable_violations']} violations"
-        print(f"Docs: {doc_stats['documented']}/{doc_stats['total_sorrys']} sorrys documented "
-              f"({doc_pct:.0f}%), {doc_stats['undocumented']} missing | "
+        print(f"Sorry docs: {real_documented}/{non_exempt} non-exempt carry "
+              f"`SORRY STATUS` ({real_pct:.0f}%), "
+              f"{doc_stats.get('note_style', 0)}/{non_exempt} carry `-- NOTE:` "
+              f"(CLAUDE.md's stated standard), "
+              f"{doc_stats.get('permanent_admission', 0)} exempt | "
               f"Noncomputable: {nc_status}")
         return
 
@@ -271,12 +375,26 @@ def main():
 
     print(f"### Sorry Documentation\n")
     print(f"  Total sorrys:       {doc_stats['total_sorrys']}")
-    print(f"  Fully documented:   {doc_stats['fully_documented']}")
-    print(f"  Partially doc'd:    {doc_stats['partial']}")
-    print(f"  Permanent (paper-§8): {doc_stats.get('permanent_admission', 0)}")
-    print(f"  Undocumented:       {doc_stats['undocumented']}")
-    doc_pct = (doc_stats['documented'] / max(doc_stats['total_sorrys'], 1)) * 100
-    print(f"  Coverage:           {doc_pct:.0f}%")
+    print(f"  Exempt (paper-\u00a78):  {doc_stats.get('permanent_admission', 0)}  "
+          f"(self-documenting by design; not a coverage numerator)")
+    print(f"  Non-exempt:         {non_exempt}")
+    print()
+    print(f"  ENFORCED convention  `-- SORRY STATUS:`")
+    print(f"    fully documented: {doc_stats['fully_documented']}")
+    print(f"    partially doc'd:  {doc_stats['partial']}")
+    print(f"    undocumented:     {doc_stats['undocumented']}")
+    print(f"    coverage:         {real_pct:.0f}% of non-exempt")
+    print()
+    print(f"  STATED convention    `-- NOTE:`  (CLAUDE.md \u00a7 Sorry Documentation)")
+    note_pct = (doc_stats.get('note_style', 0) / max(non_exempt, 1)) * 100
+    print(f"    carry a NOTE:     {doc_stats.get('note_style', 0)}  "
+          f"({note_pct:.0f}% of non-exempt)")
+    if doc_stats.get('note_style', 0) > real_documented:
+        print()
+        print(f"  \u26a0 CONVENTION DRIFT: {doc_stats.get('note_style', 0)} sorrys carry the")
+        print(f"    standard CLAUDE.md asks for and {real_documented} carry the field this")
+        print(f"    scanner enforces. The old summary line reported the EXEMPT")
+        print(f"    fraction as \"documented\" and hid both numbers (s854).")
 
     if doc_stats['undocumented'] > 0:
         print(f"\n  Undocumented sorrys (top 15):\n")

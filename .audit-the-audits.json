@@ -113,14 +113,17 @@
       "scripts": [
         "sorry-doc-audit.py"
       ],
-      "can_fail": false,
+      "can_fail": true,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
       "gate_mode_unused": false,
-      "has_control": false,
-      "control_reasons": [],
-      "declared_intent": null
+      "has_control": true,
+      "control_reasons": [
+        "sorry-doc-audit.py --self-test",
+        "make sorry-docs-selftest"
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "csimp",
@@ -708,16 +711,15 @@
     }
   ],
   "matrix": {
-    "gate_with_control": 21,
-    "gate_without_control": 15,
+    "gate_with_control": 22,
+    "gate_without_control": 14,
     "advisory_with_control": 3,
     "advisory_without_control": 7,
     "recipe_unresolved": 0,
-    "syntactic_gate_that_cannot_fail": 13
+    "syntactic_gate_that_cannot_fail": 12
   },
   "syntactic_gate_that_cannot_fail": [
     "contagion",
-    "sorry-docs",
     "csimp",
     "lint",
     "imports",
@@ -731,7 +733,6 @@
     "rigor-gate-advisory"
   ],
   "cannot_fail_and_intent_undeclared": [
-    "sorry-docs",
     "lint",
     "imports",
     "proof-metrics"
@@ -751,7 +752,6 @@
     "audit",
     "deps",
     "sig-drift",
-    "sorry-docs",
     "lint",
     "imports",
     "axioms",

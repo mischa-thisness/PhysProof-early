@@ -40,6 +40,10 @@
     "csimp": {
       "kind": "advisory",
       "reason": "Report form. The gate is the sibling target `csimp-gate` (s853), which fires on a compiler-trust escape site with no reason-carrying entry in .compiler-trust-registry.json and ships with a six-assertion self-test. Same split as contagion/contagion-gate."
+    },
+    "sorry-docs": {
+      "kind": "advisory",
+      "reason": "Report form, and s854 measured why gating it would be wrong as written: the check enforces a `-- SORRY STATUS:` field that ZERO live sorrys carry, while all 7 non-exempt sorrys carry the `-- NOTE:` standard CLAUDE.md actually asks for. Its old headline (\"26/33 documented, 79%\") used the EXEMPT bucket as the numerator and hid both numbers. The report now prints the enforced convention, the stated convention, and the drift between them; gating would need the project to decide which convention is the standard, which is prop-2026-08-19-004's question. Self-test: `make sorry-docs-selftest`."
     }
   }
 }

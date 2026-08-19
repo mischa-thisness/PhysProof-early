@@ -602,6 +602,12 @@ sig-drift:
 sorry-docs:
 	@python3 scripts/sorry-doc-audit.py
 
+# sorry-docs is a REPORT and stays one (its intent is recorded in
+# .integrity-check-intent.json as of s854, with the measurement behind it).
+# Its self-test pins both documentation conventions so the s854 headline bug
+# -- reporting the EXEMPT fraction as "documented" -- cannot come back.
+sorry-docs-selftest: ; @python3 scripts/sorry-doc-audit.py --self-test
+
 csimp:
 	@bash scripts/csimp-scan.sh
 
