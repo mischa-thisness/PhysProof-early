@@ -1308,6 +1308,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-19-001",
+      "created_at": "2026-08-19T03:00:57Z",
+      "expires_at": "2026-09-18T03:00:57Z",
+      "session": 851,
+      "level": 2,
+      "title": "Papers masthead is 711px on a landscape phone \u2014 /awareness costs ~2 screens of scrolling before the paper starts",
+      "rationale": "Measured on live production during the s851b chrome-declaration work (peer seat, e9e9bf6e1): /awareness at 844x390 has a masthead of 711px against a 390px viewport \u2014 182%. It is position:static and scrolls away (top 30 -> -570 under scroll), so it is correctly NOT chrome: the mobile-audit CHROME map declares '/awareness': 'none' and the chrome budget rightly does not apply. That is exactly why this needs its own pass \u2014 no gate will ever report it. A reader who rotates a phone scrolls roughly two screens of title block before the first line of the paper. Scope: the papers bundle (dashboard/src/assets/*-paper.js and the shared paper shell), not the dashboard chrome. Suggested shape: a height-keyed rule that compacts the masthead on short viewports the way styles/responsive.js compacts the SPA header, then re-measure at 844x390 / 740x360 / 932x430 and confirm the paper's first paragraph is above the fold. Level 2 because it spans the papers bundle and would re-run every bundler.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
