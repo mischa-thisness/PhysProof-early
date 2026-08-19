@@ -47,6 +47,8 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 The full dashboard-JS gotcha list (deploy method, `minify: true`, array-bracket balance, `new Function` vs `vm.Script`, apostrophe escaping, comment separators, incremental deploy) lives in **[DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)** — the canonical home per `../OPERATIONS.md` — and is enforced by `scripts/validate-dashboard-js.js`. Read it before editing `shell.js` / `esbuild.config.mjs`.
 
+The responsive/CSS gotchas live in the same file's **Responsive tiers** section: the `min-height: 0` flex default (three failures in s851, appearing as both panel *overlap* and body *clipping*), a probe that measures absent chrome and reports a passing `0`, and landscape as a tier width breakpoints cannot express (844×390 carried a 255 px header — 65 % of the viewport — while all eight audited widths passed). Verify CSS with `make mobile-audit`; a green build does not prove a stylesheet survived, only a render does.
+
 ## Physics-Specific
 
 1. **Inner product convention:** Physics: linear in 2nd argument (⟨φ|ψ⟩). Mathlib: linear in 1st. Use Mathlib's convention in code, document physics convention in comments.
