@@ -125,6 +125,9 @@ import PhysProof.Util.AssertPureKernel
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import PhysProof.Analysis.Matrix.DeterminantDerivative
 import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 set_option autoImplicit false
 
@@ -534,27 +537,21 @@ written. The formula is built in-house in
 `PhysProof/Analysis/Matrix/DeterminantDerivative.lean` — charter Layer 1
 adjacency — and imported here.
 
-**Grade note, stated rather than smuggled.** The theorems in this section
-take the velocity hypothesis ENTRYWISE (`HasDerivWithinAt (fun τ => g τ i j) …`),
-not as one derivative in a matrix norm. That is the honest hypothesis for a
-determinant statement — `det` is a polynomial in the entries and knows
-nothing about which of Mathlib's several matrix norms a caller picked — and
-it keeps this section independent of the scoped norm instance
-`matrixLift_exists` would be instantiated at. Two consequences worth being
-explicit about:
+**Grade note.** The theorems in THIS section take the velocity hypothesis
+ENTRYWISE (`HasDerivWithinAt (fun τ => g τ i j) …`), not as one derivative in
+a matrix norm. That is the honest hypothesis for a determinant statement —
+`det` is a polynomial in the entries and knows nothing about which of
+Mathlib's several matrix norms a caller picked — so these three theorems are
+independent of any norm instance, and `matrixLift_mem_specialUnitaryGroup`
+correspondingly takes the unitary half as a HYPOTHESIS rather than deriving
+it from `matrixLift_mem_unitary`.
 
-* `matrixLift_mem_specialUnitaryGroup` takes the unitary half as a
-  HYPOTHESIS rather than deriving it from `matrixLift_mem_unitary`. The
-  two bricks are stated at different grades and this file does not pretend
-  otherwise.
-* The missing joint is a bridge `HasDerivWithinAt g G s t → ∀ i j,
-  HasDerivWithinAt (fun τ => g τ i j) (G i j) s t` under a NAMED norm
-  instance (`Matrix.linftyOpNormedRing`, `open scoped Matrix.Norms.Operator`),
-  which needs an entry bound `‖M i j‖ ≤ ‖M‖` for the row-sum operator norm
-  (absent from Mathlib; provable from `linfty_opNNNorm_def` via
-  `Finset.single_le_sum` + `le_ciSup`) plus `CompleteSpace` / `ContinuousStar`
-  instances at that norm. That is the next brick on this road; nothing here
-  claims it. -/
+The joint between the two grades is built in the `SUBridge` section below
+(`hasDerivWithinAt_entry`), and
+`matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt` is the composed
+theorem that takes only the matrix-valued hypothesis. Both grades are kept:
+a caller who has entrywise derivatives and no matrix norm can still use this
+section. -/
 
 section SpecialUnitary
 
@@ -662,6 +659,130 @@ example :
 
 end SpecialUnitary
 
+/-! ## The entry bridge, and the composed SU(n)-stay theorem (session 852)
+
+The grade note above named one missing joint: the two bricks meet only if a
+matrix-valued `HasDerivWithinAt` implies the entrywise ones. It does, under a
+NAMED norm — Mathlib's row-sum operator norm
+(`Matrix.linftyOpNormedRing`, `open scoped Matrix.Norms.Operator`), which is
+the instance that makes `Matrix m m ℂ` a `NormedRing` in the first place and
+therefore the one a caller of `matrixLift_exists` is already using.
+
+Three facts were measured rather than assumed, and two of the three answers
+were better than the price quoted in the grade note:
+
+* **The entry bound is not in Mathlib** but is five lines from
+  `linfty_opNNNorm_def`: `‖M i j‖₊ ≤ ∑_j' ‖M i j'‖₊ ≤ sup_i ∑_j' ‖M i j'‖₊`.
+  (`linfty_opNNNorm_def` states the norm as a `Finset.sup`, not a `ciSup` —
+  `Finset.le_sup`, not `le_ciSup`.)
+* **`ContinuousStar`, `StarModule ℝ`, `NormedAlgebra ℝ` all resolve** at this
+  norm with no help. The grade note expected to have to build `ContinuousStar`;
+  it did not.
+* **`CompleteSpace` does NOT resolve, and neither does `FiniteDimensional ℝ`** —
+  because `Matrix m m ℂ` is a `def` over `m → m → ℂ` and instance search does
+  not cross that barrier. `inferInstanceAs` crosses it in one line, and
+  `FiniteDimensional.complete` then supplies completeness. Both are declared
+  `local instance` here so nothing leaks into other files' instance search. -/
+
+section SUBridge
+
+open scoped Matrix.Norms.Operator
+
+variable {m : Type*} [Fintype m] [DecidableEq m]
+
+/-- `Matrix m m ℂ` is finite-dimensional over `ℝ`. Instance search does not
+see this because `Matrix` is a `def` over the Pi type; `inferInstanceAs`
+crosses the barrier. Local — this file needs it to reach `CompleteSpace`,
+and a global instance would change instance search elsewhere. -/
+local instance instFiniteDimensionalRealMatrix :
+    FiniteDimensional ℝ (Matrix m m ℂ) :=
+  inferInstanceAs (Module.Finite ℝ (m → m → ℂ))
+
+/-- **The entry bound for the row-sum operator norm.** Every entry of a
+matrix is bounded by its `linfty_op` norm: the entry is one summand of its
+own row sum, and the norm is the supremum of the row sums. Not in Mathlib. -/
+theorem linftyOp_nnnorm_entry_le (M : Matrix m m ℂ) (i j : m) :
+    ‖M i j‖₊ ≤ ‖M‖₊ := by
+  rw [Matrix.linfty_opNNNorm_def]
+  refine le_trans ?_ (Finset.le_sup (f := fun i => ∑ j, ‖M i j‖₊) (Finset.mem_univ i))
+  exact Finset.single_le_sum (f := fun j => ‖M i j‖₊) (fun _ _ => zero_le _)
+    (Finset.mem_univ j)
+
+/-- Entry extraction as a continuous `ℝ`-linear map, with operator norm at
+most 1 by `linftyOp_nnnorm_entry_le`. This is what carries a derivative
+through: composing a curve with a continuous linear map differentiates
+termwise. -/
+noncomputable def entryL (i j : m) : Matrix m m ℂ →L[ℝ] ℂ :=
+  LinearMap.mkContinuous (Matrix.entryLinearMap ℝ ℂ i j) 1 (fun M => by
+    simpa using (linftyOp_nnnorm_entry_le M i j : (‖M i j‖₊ : ℝ) ≤ (‖M‖₊ : ℝ)))
+
+@[simp] theorem entryL_apply (i j : m) (M : Matrix m m ℂ) : entryL i j M = M i j := rfl
+
+/-- **The bridge.** A matrix-valued derivative-within is entrywise. This is
+the joint the s852 grade note named as missing; it composes `entryL` (a
+continuous linear map) with the curve. -/
+theorem hasDerivWithinAt_entry {g : ℝ → Matrix m m ℂ} {G : Matrix m m ℂ}
+    {s : Set ℝ} {t : ℝ} (hg : HasDerivWithinAt g G s t) (i j : m) :
+    HasDerivWithinAt (fun τ => g τ i j) (G i j) s t :=
+  (entryL i j).hasFDerivAt.comp_hasDerivWithinAt t hg
+
+/-- **SU(n)-STAY, composed.** For a coefficient that is bounded,
+anti-Hermitian AND traceless on `[0, T]` — the `su(n)` Lie-algebra
+conditions — a solution of the lift ODE that starts in `SU(n)` stays in
+`SU(n)` for all of `[0, T]`.
+
+This is the full matrix-grade statement the s848 unitary brick reached only
+half of. Both halves ride the same matrix-valued hypothesis: the unitary half
+directly (`matrixLift_mem_unitary`), the determinant half through
+`hasDerivWithinAt_entry`. Nothing manifold appears; staying in the actual
+Yang-Mills structure group is a theorem of the ambient Banach algebra plus
+one in-house determinant derivative. -/
+theorem matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
+    (A : ℝ → Matrix m m ℂ) (T : ℝ) (g : ℝ → Matrix m m ℂ) (C : ℝ≥0)
+    (hC : ∀ t ∈ Ico (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (hanti : ∀ t ∈ Ico (0 : ℝ) T, star (A t) = -(A t))
+    (htrace : ∀ t ∈ Ico (0 : ℝ) T, Matrix.trace (A t) = 0)
+    (hg : ContinuousOn g (Icc 0 T))
+    (hg' : ∀ t ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Ici t) t)
+    (h0 : g 0 ∈ Matrix.specialUnitaryGroup m ℂ) :
+    ∀ t ∈ Icc (0 : ℝ) T, g t ∈ Matrix.specialUnitaryGroup m ℂ := by
+  obtain ⟨hu0, hd0⟩ := Matrix.mem_specialUnitaryGroup_iff.mp h0
+  refine matrixLift_mem_specialUnitaryGroup A T g htrace ?_ ?_ ?_ hd0
+  · -- the determinant is continuous because every entry is
+    exact MatrixDeterminantDerivative.continuousOn_det g (Icc 0 T)
+      (fun i j => (entryL i j).continuous.comp_continuousOn hg)
+  · -- the entrywise velocity, via the bridge
+    exact fun t ht i j => hasDerivWithinAt_entry (hg' t ht) i j
+  · -- the unitary half, at the matrix grade, from the s848 brick
+    exact matrixLift_mem_unitary A T g C hC hanti hg hg' hu0
+
+-- Type-check verification (Core Principle 6)
+#check @linftyOp_nnnorm_entry_le
+#check @entryL
+#check @hasDerivWithinAt_entry
+#check @matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
+
+-- Inline probe (Core Principle 6): the composed premise set is inhabited —
+-- the zero coefficient (bounded, anti-Hermitian, traceless) with the
+-- constant identity solution, which starts in SU(2). Degenerate by design:
+-- it checks joint satisfiability of all seven premises at once, which is
+-- what a composed theorem can most easily get wrong.
+example : ∀ t ∈ Icc (0 : ℝ) 1,
+    ((fun _ : ℝ => (1 : Matrix (Fin 2) (Fin 2) ℂ)) t)
+      ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  refine matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
+    (fun _ => 0) 1 (fun _ => 1) 0 ?_ ?_ ?_ ?_ ?_ ?_
+  · intro t _; simp
+  · intro t _; simp
+  · intro t _; simp
+  · exact continuousOn_const
+  · intro t _
+    simpa using hasDerivWithinAt_const t (Ici t) (1 : Matrix (Fin 2) (Fin 2) ℂ)
+  · exact Matrix.mem_specialUnitaryGroup_iff.mpr ⟨(unitary _).one_mem, by simp⟩
+
+end SUBridge
+
 end MatrixHorizontalLift
 
 end PhysProof
@@ -681,6 +802,9 @@ assert_no_sorry MatrixHorizontalLift.matrixLift_chained_exists
 assert_no_sorry MatrixHorizontalLift.matrixLift_det_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_det_one
 assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup
+assert_no_sorry MatrixHorizontalLift.linftyOp_nnnorm_entry_le
+assert_no_sorry MatrixHorizontalLift.hasDerivWithinAt_entry
+assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
 end PhysProof
 -- ============================================================
 
@@ -700,5 +824,8 @@ assert_pure_kernel matrixLift_chained_exists
 assert_pure_kernel matrixLift_det_conserved
 assert_pure_kernel matrixLift_det_one
 assert_pure_kernel matrixLift_mem_specialUnitaryGroup
+assert_pure_kernel linftyOp_nnnorm_entry_le
+assert_pure_kernel hasDerivWithinAt_entry
+assert_pure_kernel matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
