@@ -1344,6 +1344,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-19-004",
+      "created_at": "2026-08-19T05:00:54Z",
+      "expires_at": "2026-09-18T05:00:54Z",
+      "session": 853,
+      "level": 2,
+      "title": "The four remaining unfailable integrity checks: gate them, or declare them advisory",
+      "rationale": "MEASURED (make audit-the-audits, s853). Of 46 INTEGRITY_CHECKS targets, 13 are unguarded in the Makefile and cannot fail as invoked. Nine of those are advisory by an already-stated design and are now recorded as such in .integrity-check-intent.json, each entry transcribing what the script's own output or docs/AUDIT-PROTOCOL.md already says. Two (contagion, csimp) gained real sibling gates this session, each with a two-sided self-test, and each found bugs in the thing it gates on its FIRST run.\n\nFOUR REMAIN WITH NO RECORDED INTENT ANYWHERE, and their intent is a judgement rather than a transcription, which is why this is a proposal and not a commit:\n\n* sorry-docs -- reports coverage (\"26/33 sorrys documented (79%), 7 missing\"). A gate shape exists (a ratchet: coverage may not DROP), but choosing a floor is a standards decision.\n* lint -- reports 367 env-linter errors across 10556 declarations. The REAL gate here is the Lean build itself (6 build-gated linters block compilation); make lint is the informational 19-linter sweep. Gating it would need a baseline registry like .nolint-registry.\n* imports -- reports 50 nuclear whole-Mathlib imports. A ratchet on NEW ones is easy and probably right, but the 50 existing would need registering first.\n* proof-metrics -- reports proof-term size, \"detects bloat or suspicious shrinkage\". Suspicious SHRINKAGE is the honesty-relevant direction (a proof getting smaller can mean it got weaker), which is a genuinely useful gate -- but the threshold is a judgement.\n\nRECOMMENDATION: gate imports (new-nuclear-import ratchet) and proof-metrics (shrinkage ratchet), since both have honesty content and an obvious baseline; declare lint advisory (the real gate is the build) and sorry-docs advisory with a coverage ratchet later. Each new gate to ship with its own two-sided self-test, per the rule this session established the hard way -- both gates added today found bugs in their own subject on the first run, and one of them found two bugs in ITSELF.\n\nWHY IT MATTERS: the defect was never a count of broken gates. It is that INTEGRITY_CHECKS prints real gates, deliberate advisories and accidental non-gates in the same ink, and every session close-out has counted all of them as evidence. Nine are now labelled; four are not.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
