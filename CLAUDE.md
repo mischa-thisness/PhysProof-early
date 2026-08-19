@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-18T23:16:05-06:00 -->
+<!-- Last updated: 2026-08-19T14:53:08-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       853 sessions
+       854 sessions
 
 ### Next Priority
-1. **`prop-2026-08-19-004`** — the four remaining unfailable checks. Two have
-   obvious ratchets (`imports`: no new nuclear imports; `proof-metrics`:
-   suspicious *shrinkage*, the honesty-relevant direction). Two are standards
-   decisions. Each new gate ships with its own two-sided self-test — that rule
-   was earned twice today.
-2. **Re-verify the other detectors' historical numbers.** Three of four bugs
-   found today lived in reports that had never been gates. `sorry-docs`
-   (79% coverage), `imports` (50 nuclear), and `proof-metrics` are all
+1. **`prop-2026-08-19-004`** — `imports` and `proof-metrics` ratchets. Both
+   now carry their measurements; the decision is which direction counts as a
+   regression.
+2. **The holonomy brick.** Transport is an isomorphism and `SU(n)`-valued;
+   the holonomy group is the loop case. Needs concatenation of solutions
+   across windows, for which s851's `matrixLift_mem_unitary_Icc` is the
+   template.
+3. **`prop-2026-08-19-003`** still awaits Mischa on `uv_stability`.
+4. **A partner-check sweep.** The reconciliation pass worked because each
 - …(truncated — see latest journal)

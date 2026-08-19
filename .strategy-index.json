@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T23:15:09.075037",
+  "generated": "2026-08-19T14:52:12.344689",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34556,6 +34556,80 @@
       "session": 853,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 reconciling a number against the other place that states it.**",
+      "session": 854,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the clean result.** `imports` reconciled exactly. Without it the",
+      "session": 854,
+      "heading": "What worked",
+      "sorry_refs": [
+        "imports"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 my own NOTE counter, on its first run.** It said 6 of 7. The",
+      "session": 854,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 the first self-test fixture.** It put all five documentation",
+      "session": 854,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 backticks in a shell string, again.** Inside a",
+      "session": 854,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reconcile, don't re-read.** A number that is internally consistent cannot be",
+      "session": 854,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A cross-check that agrees to the unit is worth more than a plausible",
+      "session": 854,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`grep -c` prints AND exits.** `$(grep -c \u2026 || echo 0)` yields `\"0\\n0\"` on",
+      "session": 854,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "grep -c",
+        "$(grep -c \u2026 || echo 0)",
+        "\"0\\n0\""
+      ]
+    },
+    {
+      "description": "**Lean forced precision on: what \"proved\" counts.** In prose, \"11467 proved\"",
+      "session": 854,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising: the strongest positive result was an agreement, not a proof.**",
+      "session": 854,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Revealing: hazard comments do not propagate.** The `grep -c` trap is",
+      "session": 854,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "grep -c"
+      ]
     }
   ],
   "successful_strategies": [
@@ -38426,6 +38500,21 @@
       "type": "discovery",
       "context": "axiom_contagion_false_positives",
       "description": "THE GATE FOUND TWO BUGS IN THE THING IT GATES, ON ITS FIRST RUN. contagion-gate went red immediately on verdictByte (Soundness.lean:510) -- a def with NO sorry in it at all. Mechanism: axiom-contagion.py took body_start = content.find(\":=\", start_pos) over the WHOLE FILE, so a pattern-matching def ("
+    },
+    {
+      "type": "strategy",
+      "context": "session_854",
+      "description": "session 854: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "854",
+      "description": "Objective (iteration 3): reconcile, not build. Yesterday three reports were checked and three had errors -- and all three were reports that had never been gates, so nothing ever forced their numbers to be answered. The remaining never-gated checks (sorry-docs 79 percent coverage, imports 50 nuclear,"
+    },
+    {
+      "type": "discovery",
+      "context": "proof_metrics_vocabulary",
+      "description": "RECONCILIATION PASS COMPLETE: four never-gated reports checked, three had errors, one was clean -- and the clean one matters, because it means the pass is finding real defects rather than confirming a prior. imports: 380 files and 50 whole-Mathlib imports, both reproduced by independent grep, no err"
     }
   ],
   "effectiveness": [
@@ -43729,10 +43818,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4756,
+    "journal_insights": 4767,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 7,
+    "activity_events": 10,
     "effectiveness_scored": 346
   },
   "by_module": {

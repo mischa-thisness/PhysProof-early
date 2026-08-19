@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:17:41.107512",
+  "generated": "2026-08-18T23:24:26.420825",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 378,
+    "files_audited": 380,
     "files_with_findings": 8,
-    "files_clean": 370,
+    "files_clean": 372,
     "integrity_avg": 96
   },
   "findings": [
@@ -261,6 +261,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "id": "matrix_determinant_derivative",
+      "label": "Determinant Derivative (Jacobi / Liouville)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-18"
     },
     {
       "file": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
@@ -2525,6 +2535,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "id": "renormalization_group_statement_audit",
+      "label": "uv_stability gaming witness \u2014 executed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-18"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",

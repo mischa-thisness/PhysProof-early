@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:17:37.486433",
+  "generated": "2026-08-18T23:24:23.152164",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3000,6 +3000,78 @@
       "kind": "theorem",
       "signature": "theorem continuousKernel_hilbertSchmidtNorm_finite {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] (\u03bc : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure \u03bc] (K : X \u2192 X \u2192 \u2102) (hK : Continuous (fun p : X \u00d7 X => K p.1 p.2)) : \u2203 (C : \u211d), 0 \u2264 C \u2227 \u2200 (x : X), \u222b (y : X), \u2016K x y\u2016 ^ 2 \u2202\u03bc \u2264 C",
       "hash": "a07fe7d88a1c6855"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::det_eq_sum_perm_row": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 142,
+      "name": "det_eq_sum_perm_row",
+      "kind": "theorem",
+      "signature": "theorem det_eq_sum_perm_row (M : Matrix n n \ud835\udd38) : M.det = \u2211 \u03c3 : Equiv.Perm n, ((Equiv.Perm.sign \u03c3 : \u2124) : \ud835\udd38) * \u220f i, M i (\u03c3 i)",
+      "hash": "597a79c13d8bdc52"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::det_updateRow_eq_sum_perm": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 150,
+      "name": "det_updateRow_eq_sum_perm",
+      "kind": "theorem",
+      "signature": "theorem det_updateRow_eq_sum_perm (M : Matrix n n \ud835\udd38) (j : n) (v : n \u2192 \ud835\udd38) : (M.updateRow j v).det = \u2211 \u03c3 : Equiv.Perm n, ((Equiv.Perm.sign \u03c3 : \u2124) : \ud835\udd38) * ((\u220f i \u2208 Finset.univ.erase j, M i (\u03c3 i)) * v (\u03c3 j))",
+      "hash": "b80ec84dd7df8b06"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::continuousOn_det": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 169,
+      "name": "continuousOn_det",
+      "kind": "theorem",
+      "signature": "theorem continuousOn_det {X : Type*} [TopologicalSpace X] (g : X \u2192 Matrix n n \ud835\udd38) (s : Set X) (hg : \u2200 i j, ContinuousOn (fun x => g x i j) s) : ContinuousOn (fun x => (g x).det) s",
+      "hash": "bb3c5c70f2835f75"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::hasDerivWithinAt_det": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 190,
+      "name": "hasDerivWithinAt_det",
+      "kind": "theorem",
+      "signature": "theorem hasDerivWithinAt_det (g : \ud835\udd5c \u2192 Matrix n n \ud835\udd38) (g' : Matrix n n \ud835\udd38) (s : Set \ud835\udd5c) (t : \ud835\udd5c) (hg : \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) (g' i j) s t) : HasDerivWithinAt (fun \u03c4 => (g \u03c4).det) (\u2211 j, ((g t).updateRow j (g' j)).det) s t",
+      "hash": "3a37d353e439ab71"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::hasDerivAt_det": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 228,
+      "name": "hasDerivAt_det",
+      "kind": "theorem",
+      "signature": "theorem hasDerivAt_det (g : \ud835\udd5c \u2192 Matrix n n \ud835\udd38) (g' : Matrix n n \ud835\udd38) (t : \ud835\udd5c) (hg : \u2200 i j, HasDerivAt (fun \u03c4 => g \u03c4 i j) (g' i j) t) : HasDerivAt (fun \u03c4 => (g \u03c4).det) (\u2211 j, ((g t).updateRow j (g' j)).det) t",
+      "hash": "73cdf7c3c22df29b"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::row_mul_eq_sum_smul": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 245,
+      "name": "row_mul_eq_sum_smul",
+      "kind": "theorem",
+      "signature": "theorem row_mul_eq_sum_smul (M X : Matrix n n \ud835\udd38) (j : n) : (X * M) j = \u2211 k, X j k \u2022 M k",
+      "hash": "8def436648bc86c7"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::sum_det_updateRow_mul": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 255,
+      "name": "sum_det_updateRow_mul",
+      "kind": "theorem",
+      "signature": "theorem sum_det_updateRow_mul (M X : Matrix n n \ud835\udd38) : (\u2211 j, (M.updateRow j ((X * M) j)).det) = Matrix.trace X * M.det",
+      "hash": "e35d9fbf85926b57"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::hasDerivWithinAt_det_of_mulLeft": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 272,
+      "name": "hasDerivWithinAt_det_of_mulLeft",
+      "kind": "theorem",
+      "signature": "theorem hasDerivWithinAt_det_of_mulLeft (g : \ud835\udd5c \u2192 Matrix n n \ud835\udd38) (X : Matrix n n \ud835\udd38) (s : Set \ud835\udd5c) (t : \ud835\udd5c) (hg : \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((X * g t) i j) s t) : HasDerivWithinAt (fun \u03c4 => (g \u03c4).det) (Matrix.trace X * (g t).det) s t",
+      "hash": "16121d4310e42398"
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean::hasDerivAt_det_of_mulLeft": {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "line": 280,
+      "name": "hasDerivAt_det_of_mulLeft",
+      "kind": "theorem",
+      "signature": "theorem hasDerivAt_det_of_mulLeft (g : \ud835\udd5c \u2192 Matrix n n \ud835\udd38) (X : Matrix n n \ud835\udd38) (t : \ud835\udd5c) (hg : \u2200 i j, HasDerivAt (fun \u03c4 => g \u03c4 i j) ((X * g t) i j) t) : HasDerivAt (fun \u03c4 => (g \u03c4).det) (Matrix.trace X * (g t).det) t",
+      "hash": "792b136ef36618ca"
     },
     "PhysProof/Analysis/Matrix/KroneckerMulVec.lean::mulVec_kronecker_prod": {
       "file": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
@@ -39267,7 +39339,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::lipschitzWith_neg_mulLeft": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 142,
+      "line": 147,
       "name": "lipschitzWith_neg_mulLeft",
       "kind": "theorem",
       "signature": "theorem lipschitzWith_neg_mulLeft (Amat : \ud835\udd38) : LipschitzWith \u2016Amat\u2016\u208a (fun g : \ud835\udd38 => -(Amat * g))",
@@ -39275,7 +39347,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::isPicardLindelof_neg_mulLeft": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 157,
+      "line": 162,
       "name": "isPicardLindelof_neg_mulLeft",
       "kind": "theorem",
       "signature": "theorem isPicardLindelof_neg_mulLeft (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C a L : \u211d\u22650)",
@@ -39283,7 +39355,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 185,
+      "line": 190,
       "name": "matrixLift_exists",
       "kind": "theorem",
       "signature": "theorem matrixLift_exists (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C a L : \u211d\u22650) (hA : \u2200 g \u2208 Metric.closedBall g\u2080 (a : \u211d), ContinuousOn (fun t => -(A t * g)) (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hL : \u2200 t \u2208 Icc (0 : \u211d) T, \u2200 g \u2208 Metric.closedBall g\u2080 (a : \u211d), \u2016-(A t * g)\u2016 \u2264 L) (hstep : (L : \u211d) * T \u2264 a) : \u2203 g : \u211d \u2192 \ud835\udd38, g 0 = g\u2080 \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t",
@@ -39291,7 +39363,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 204,
+      "line": 209,
       "name": "matrixLift_unique",
       "kind": "theorem",
       "signature": "theorem matrixLift_unique (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hg\u2081 : ContinuousOn g\u2081 (Icc 0 T)) (hg\u2081' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g\u2081 (-(A t * g\u2081 t)) (Ici t) t) (hg\u2082 : ContinuousOn g\u2082 (Icc 0 T)) (hg\u2082' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g\u2082 (-(A t * g\u2082 t)) (Ici t) t) (h0 : g\u2081 0 = g\u2082 0) : EqOn g\u2081 g\u2082 (Icc 0 T)",
@@ -39299,7 +39371,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::lipschitzWith_conjugationField": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 259,
+      "line": 264,
       "name": "lipschitzWith_conjugationField",
       "kind": "theorem",
       "signature": "theorem lipschitzWith_conjugationField (Amat : \ud835\udd38) : LipschitzWith (2 * \u2016Amat\u2016\u208a) (fun X : \ud835\udd38 => -(Amat * X) + X * Amat)",
@@ -39307,7 +39379,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_star_mul_conserved": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 283,
+      "line": 288,
       "name": "matrixLift_star_mul_conserved",
       "kind": "theorem",
       "signature": "theorem matrixLift_star_mul_conserved (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : star (g 0) * g 0 = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, star (g t) * g t = 1",
@@ -39315,7 +39387,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mul_star_conserved": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 315,
+      "line": 320,
       "name": "matrixLift_mul_star_conserved",
       "kind": "theorem",
       "signature": "theorem matrixLift_mul_star_conserved (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 * star (g 0) = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, g t * star (g t) = 1",
@@ -39323,7 +39395,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_unitary": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 363,
+      "line": 368,
       "name": "matrixLift_mem_unitary",
       "kind": "theorem",
       "signature": "theorem matrixLift_mem_unitary (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 \u2208 unitary \ud835\udd38) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 unitary \ud835\udd38",
@@ -39331,11 +39403,107 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_chained_exists": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 453,
+      "line": 458,
       "name": "matrixLift_chained_exists",
       "kind": "theorem",
       "signature": "theorem matrixLift_chained_exists (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : \ud835\udd38) (C : \u211d\u22650) (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) : \u2203 g : \u211d \u2192 \ud835\udd38, g 0 = g\u2080 \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t",
       "hash": "8c4995407d005cf6"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mul_const": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 557,
+      "name": "matrixLift_mul_const",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_mul_const (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (a : \ud835\udd38) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt (fun \u03c4 => g \u03c4 * a) (-(A t * (g t * a))) (Ici t) t",
+      "hash": "dca9f0d30f6e05a3"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_eq_fundamental_mul": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 578,
+      "name": "matrixLift_eq_fundamental_mul",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_eq_fundamental_mul (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (\u03a6 g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (h\u03a6 : ContinuousOn \u03a6 (Icc 0 T)) (h\u03a6' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt \u03a6 (-(A t * \u03a6 t)) (Ici t) t) (h\u03a60 : \u03a6 0 = 1) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) : EqOn g (fun t => \u03a6 t * g 0) (Icc 0 T)",
+      "hash": "ed2a329c793b3eca"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_det_conserved": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 666,
+      "name": "matrixLift_det_conserved",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_det_conserved (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((-(A t * g t)) i j) (Ici t) t) : \u2200 t \u2208 Icc (0 : \u211d) T, (g t).det = (g 0).det",
+      "hash": "f0cf97902ac275f3"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_det_one": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 687,
+      "name": "matrixLift_det_one",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_det_one (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((-(A t * g t)) i j) (Ici t) t) (h0 : (g 0).det = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, (g t).det = 1",
+      "hash": "c221599c12e97bb6"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_specialUnitaryGroup": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 706,
+      "name": "matrixLift_mem_specialUnitaryGroup",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_mem_specialUnitaryGroup (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((-(A t * g t)) i j) (Ici t) t) (hunitary : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.unitaryGroup m \u2102) (h0 : (g 0).det = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specialUnitaryGroup m \u2102",
+      "hash": "1dc41ad3f5e6a00a"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::linftyOp_nnnorm_entry_le": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 798,
+      "name": "linftyOp_nnnorm_entry_le",
+      "kind": "theorem",
+      "signature": "theorem linftyOp_nnnorm_entry_le (M : Matrix m m \u2102) (i j : m) : \u2016M i j\u2016\u208a \u2264 \u2016M\u2016\u208a",
+      "hash": "5bc1eacb2e1cc484"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::entryL": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 809,
+      "name": "entryL",
+      "kind": "def",
+      "signature": "noncomputable def entryL (i j : m) : Matrix m m \u2102 \u2192L[\u211d] \u2102 := LinearMap.mkContinuous (Matrix.entryLinearMap \u211d \u2102 i j) 1 (fun M => by simpa using (linftyOp_nnnorm_entry_le M i j : (\u2016M i j\u2016\u208a : \u211d) \u2264 (\u2016M\u2016\u208a : \u211d))) @[simp] theorem entryL_apply (i j : m) (M : Matrix m m \u2102) : entryL i j M = M i j",
+      "hash": "2618caacad56f5f8"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::entryL_apply": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 813,
+      "name": "entryL_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem entryL_apply (i j : m) (M : Matrix m m \u2102) : entryL i j M = M i j := rfl /",
+      "hash": "d194a56074efe4b2"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::hasDerivWithinAt_entry": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 818,
+      "name": "hasDerivWithinAt_entry",
+      "kind": "theorem",
+      "signature": "theorem hasDerivWithinAt_entry {g : \u211d \u2192 Matrix m m \u2102} {G : Matrix m m \u2102} {s : Set \u211d} {t : \u211d} (hg : HasDerivWithinAt g G s t) (i j : m) : HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) (G i j) s t",
+      "hash": "57a0a23102678be0"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 834,
+      "name": "matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 \u2208 Matrix.specialUnitaryGroup m \u2102) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specialUnitaryGroup m \u2102",
+      "hash": "2befe179ab61faaa"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::transport_mem_specialUnitaryGroup": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 866,
+      "name": "transport_mem_specialUnitaryGroup",
+      "kind": "theorem",
+      "signature": "theorem transport_mem_specialUnitaryGroup {\u03a6t a : Matrix m m \u2102} (h\u03a6 : \u03a6t \u2208 Matrix.specialUnitaryGroup m \u2102) (ha : a \u2208 Matrix.specialUnitaryGroup m \u2102) : \u03a6t * a \u2208 Matrix.specialUnitaryGroup m \u2102",
+      "hash": "cc5c2164cf17f8c1"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::exists_matrixLift_mem_specialUnitaryGroup": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 899,
+      "name": "exists_matrixLift_mem_specialUnitaryGroup",
+      "kind": "theorem",
+      "signature": "theorem exists_matrixLift_mem_specialUnitaryGroup (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : Matrix m m \u2102) (C : \u211d\u22650) (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Icc (0 : \u211d) T, star (A t) = -(A t)) (htrace : \u2200 t \u2208 Icc (0 : \u211d) T, Matrix.trace (A t) = 0) (h0 : g\u2080 \u2208 Matrix.specialUnitaryGroup m \u2102) : \u2203 g : \u211d \u2192 Matrix m m \u2102, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specia",
+      "hash": "a1e65087fe2c5db8"
     },
     "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean::IsSubdivision": {
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
@@ -46459,7 +46627,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::CouplingRecursion": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 454,
+      "line": 463,
       "name": "CouplingRecursion",
       "kind": "structure",
       "signature": "structure CouplingRecursion where /",
@@ -46467,7 +46635,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::couplingRecursion_invSq_growth_linear": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 509,
+      "line": 518,
       "name": "couplingRecursion_invSq_growth_linear",
       "kind": "theorem",
       "signature": "theorem couplingRecursion_invSq_growth_linear (rec : CouplingRecursion) (M : \u211d) (hM : \u2200 k, rec.b\u2080 + rec.r k \u2264 M) : \u2200 k, (rec.g k)\u207b\u00b9 ^ 2 \u2264 (rec.g 0)\u207b\u00b9 ^ 2 + k * M",
@@ -46475,7 +46643,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::couplingRecursion_increment_uniform_bound": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 532,
+      "line": 541,
       "name": "couplingRecursion_increment_uniform_bound",
       "kind": "theorem",
       "signature": "theorem couplingRecursion_increment_uniform_bound (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hbound : \u2200 k, rec.g k \u2264 \u03b3\u2080) : \u2200 k, rec.b\u2080 + rec.r k \u2264 rec.b\u2080 + rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf",
@@ -46483,7 +46651,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_control": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 568,
+      "line": 577,
       "name": "coupling_control",
       "kind": "theorem",
       "signature": "theorem coupling_control (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) /- Monotonicity: if g_k \u2264 \u03b3\u2080 then the remainder bound at g_k is at most the remainder bound at \u03b3\u2080. This holds when g \u21a6 C_sf\u00b7g\u00b2 + C_lf\u00b7exp(-p\u2080(g)) is monotone on (0, \u03b3\u2080], which is true for small \u03b3\u2080. -/ (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.",
@@ -46491,7 +46659,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_tendsto_zero": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 647,
+      "line": 656,
       "name": "coupling_tendsto_zero",
       "kind": "theorem",
       "signature": "theorem coupling_tendsto_zero (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : Filter.Tendsto rec.g Filter.atTop (nhds 0)",
@@ -46499,7 +46667,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_rate_explicit": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 708,
+      "line": 717,
       "name": "coupling_rate_explicit",
       "kind": "theorem",
       "signature": "theorem coupling_rate_explicit (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : \u2200 k : \u2115, 1 \u2264 k \u2192 rec.g k \u2264 Real.sqrt (2 / (rec.b\u2080 * (k : \u211d)))",
@@ -46507,7 +46675,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_isBigO_inv_sqrt": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 756,
+      "line": 765,
       "name": "coupling_isBigO_inv_sqrt",
       "kind": "theorem",
       "signature": "theorem coupling_isBigO_inv_sqrt (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : (fun k : \u2115 => rec.g k) =O[Filter.atTop] (fun k : \u2115 => (Real.sqrt (k : \u211d))\u207b\u00b9)",
@@ -46515,7 +46683,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::latticeLinks_at_scale": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 820,
+      "line": 829,
       "name": "latticeLinks_at_scale",
       "kind": "def",
       "signature": "def latticeLinks_at_scale (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := 4 * vol ^ (d : \u211d) * (2 : \u211d) ^ ((d : \u2124) * (k : \u2124)) /",
@@ -46523,7 +46691,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 831,
+      "line": 840,
       "name": "linkDecayProduct",
       "kind": "def",
       "signature": "def linkDecayProduct (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := latticeLinks_at_scale d vol k * (2 : \u211d) ^ (-(d : \u2124) * (k : \u2124)) /",
@@ -46531,11 +46699,75 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct_independent_of_k": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 846,
+      "line": 855,
       "name": "linkDecayProduct_independent_of_k",
       "kind": "theorem",
       "signature": "theorem linkDecayProduct_independent_of_k (d : \u2115) (vol : \u211d) (k : \u2115) : linkDecayProduct d vol k = 4 * vol ^ (d : \u211d)",
       "hash": "2a7cc442b751a2e9"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::halvingBlockSpin": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 157,
+      "name": "halvingBlockSpin",
+      "kind": "def",
+      "signature": "noncomputable def halvingBlockSpin : BlockSpinTransformation 4 where blockFactor",
+      "hash": "0a12f4183383b917"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::halvingSteps": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 165,
+      "name": "halvingSteps",
+      "kind": "def",
+      "signature": "noncomputable def halvingSteps (g : \u211d) : \u2115 \u2192 RGStep 4 := fun k => { blocking",
+      "hash": "0fc1acfd4356d27c"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::halvingSteps_coupling_in": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 174,
+      "name": "halvingSteps_coupling_in",
+      "kind": "theorem",
+      "signature": "@[simp] theorem halvingSteps_coupling_in (g : \u211d) (k : \u2115) : (halvingSteps g k).coupling_in = g / 2 ^ k",
+      "hash": "1365938655ebac20"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::halvingSteps_coupling_out": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 177,
+      "name": "halvingSteps_coupling_out",
+      "kind": "theorem",
+      "signature": "@[simp] theorem halvingSteps_coupling_out (g : \u211d) (k : \u2115) : (halvingSteps g k).coupling_out = g / 2 ^ (k + 1)",
+      "hash": "ea6a33df99d4386e"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::uv_stability_conclusion_is_gameable": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 194,
+      "name": "uv_stability_conclusion_is_gameable",
+      "kind": "theorem",
+      "signature": "theorem uv_stability_conclusion_is_gameable : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), (rg_steps 0).coupling_in = g \u2227 (\u2200 k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) \u2227 \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in",
+      "hash": "41b23fd1c7a64140"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::two_pow_sq": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 212,
+      "name": "two_pow_sq",
+      "kind": "theorem",
+      "signature": "theorem two_pow_sq (k : \u2115) : ((2 : \u211d) ^ k) ^ 2 = 4 ^ k := by rw [\u2190 pow_mul, pow_mul'] norm_num /",
+      "hash": "e3f391f1c0b424bd"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::halvingSteps_invSq": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 217,
+      "name": "halvingSteps_invSq",
+      "kind": "theorem",
+      "signature": "theorem halvingSteps_invSq (g : \u211d) (hg : 0 < g) (k : \u2115) : ((halvingSteps g k).coupling_in)\u207b\u00b9 ^ 2 = 4 ^ k / g ^ 2",
+      "hash": "ef941e5983182b8b"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::no_couplingRecursion_of_halving": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 234,
+      "name": "no_couplingRecursion_of_halving",
+      "kind": "theorem",
+      "signature": "theorem no_couplingRecursion_of_halving (g : \u211d) (hg : 0 < g) : \u00ac \u2203 rec : CouplingRecursion, rec.g = fun k => g / 2 ^ k",
+      "hash": "3fb52f53d56a031c"
     },
     "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean::LatticeSymmetryStatus": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
