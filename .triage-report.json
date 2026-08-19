@@ -1,35 +1,11 @@
 {
-  "generated": "2026-08-18T22:19:55.339853",
+  "generated": "2026-08-18T22:47:42.339981",
   "total_triaged": 7,
   "verdicts": {
-    "POISONED": 1,
-    "FATIGUED": 5,
+    "FATIGUED": 6,
     "UNKNOWN": 1
   },
   "results": [
-    {
-      "name": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 562,
-      "status": "open",
-      "difficulty": "very-hard",
-      "attempts": 24,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'verdictByte' (medium severity)"
-        },
-        {
-          "check": "fatigue",
-          "verdict": "FATIGUED",
-          "reason": "21 failed attempts. Reasons: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
-        }
-      ],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -85,6 +61,24 @@
         "has completeness condition"
       ],
       "blocks_count": 2
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 562,
+      "status": "open",
+      "difficulty": "very-hard",
+      "attempts": 24,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "21 failed attempts. Reasons: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
     },
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",

@@ -384,7 +384,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
+INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -520,6 +520,14 @@ audit-state-paths:
 
 contagion:
 	@python3 scripts/axiom-contagion.py
+
+# contagion-gate (s853): the failure path `make contagion` never had. Fires on
+# a non-allowlisted sorry'd DEFINITION (invisible at every use site, unlike a
+# theorem sorry) or a poisoned milestone. Ships with its own two-sided positive
+# control -- the s852 audit found six checks that read as gates and could not
+# fail; adding a seventh without a control would have been the same defect.
+contagion-gate: ; @python3 scripts/axiom-contagion.py --gate
+contagion-selftest: ; @python3 scripts/axiom-contagion.py --self-test
 
 # ── Autonomous Governance Layer (session 310+) ──────────────
 # See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md for the framework.

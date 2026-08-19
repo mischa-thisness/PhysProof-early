@@ -1,5 +1,5 @@
 {
-  "total_checks": 44,
+  "total_checks": 45,
   "rows": [
     {
       "target": "audit",
@@ -10,8 +10,10 @@
       "recipe_lines": 3,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "vacuous-update",
@@ -22,10 +24,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "contagion",
@@ -36,8 +40,29 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
-      "has_control": false,
-      "control_reasons": []
+      "gate_mode_unused": true,
+      "has_control": true,
+      "control_reasons": [
+        "axiom-contagion.py --self-test",
+        "make contagion-selftest"
+      ],
+      "declared_intent": "advisory"
+    },
+    {
+      "target": "contagion-gate",
+      "scripts": [
+        "axiom-contagion.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "gate_mode_unused": false,
+      "has_control": true,
+      "control_reasons": [
+        "axiom-contagion.py --self-test"
+      ],
+      "declared_intent": null
     },
     {
       "target": "deps",
@@ -48,8 +73,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "sig-drift",
@@ -60,8 +87,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "sorry-docs",
@@ -72,8 +101,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "csimp",
@@ -84,8 +115,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "lint",
@@ -96,8 +129,10 @@
       "recipe_lines": 10,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "imports",
@@ -108,8 +143,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "axioms",
@@ -120,8 +157,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "envcheck",
@@ -132,8 +171,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "proof-metrics",
@@ -144,8 +185,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "noncomputable",
@@ -156,8 +199,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "struct-fields",
@@ -168,8 +213,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "tautologies",
@@ -180,10 +227,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "instance-sorrys",
@@ -194,8 +243,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "vacuous-axioms",
@@ -206,8 +257,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "citation-lint",
@@ -218,8 +271,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "dashboard-yaml-lint",
@@ -230,8 +285,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "proof-chain-lint",
@@ -242,8 +299,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "glossary-semantic",
@@ -254,10 +313,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": false,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "check-glossary-semantic.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "glossary-coverage",
@@ -268,10 +329,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "check-glossary-coverage.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "doc-freshness",
@@ -282,10 +345,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "check-doc-freshness.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "doc-stale",
@@ -296,20 +361,24 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "pillar-links",
       "scripts": [
         "check-pillar-links.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": "advisory"
     },
     {
       "target": "nolint-audit",
@@ -320,8 +389,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "check-bounds",
@@ -332,10 +403,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "controlled by `make test-bound-widening` (derived)"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "honesty-self-test",
@@ -346,10 +419,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "target IS a control harness"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "test-bound-widening",
@@ -360,10 +435,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "target IS a control harness"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "plg-coverage",
@@ -378,8 +455,10 @@
       "recipe_lines": 10,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": "advisory"
     },
     {
       "target": "admission-tags",
@@ -390,8 +469,10 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     },
     {
       "target": "axiom-gate",
@@ -402,80 +483,92 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "degenerate-witness",
       "scripts": [
         "detect-degenerate-witness.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "name-claim-lint",
       "scripts": [
         "lint-name-claim.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "trust-factor",
       "scripts": [
         "trust-factor.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "name-exists-lint",
       "scripts": [
         "lint-name-existence.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": true,
       "control_reasons": [
         "lint-name-existence.py --self-test"
-      ]
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "allsets-lint",
       "scripts": [
         "detect-allsets-quantification.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": true,
       "control_reasons": [
         "detect-allsets-quantification.py --self-test"
-      ]
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "construction-tautology-gate",
@@ -486,10 +579,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "detect-construction-tautology.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "phantom-params-gate",
@@ -500,10 +595,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "detect-phantom-params.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "kernel-trust-gate",
@@ -514,10 +611,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "detect-kernel-trust-extension.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "rigor-gate-advisory",
@@ -528,10 +627,11 @@
         "detect-kernel-trust-extension.py",
         "detect-phantom-enforcement.py"
       ],
-      "can_fail": true,
+      "can_fail": false,
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": true,
       "has_control": true,
       "control_reasons": [
         "detect-dimensional-inconsistency.py --self-test",
@@ -539,7 +639,8 @@
         "detect-unfalsifiable-prediction.py --self-test",
         "detect-kernel-trust-extension.py --self-test",
         "detect-phantom-enforcement.py --self-test"
-      ]
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "conclusion-defeq-gate",
@@ -550,10 +651,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "detect-conclusion-defeq-axiom.py --self-test"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "conditional-form-gate",
@@ -564,10 +667,12 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": true,
       "control_reasons": [
         "controlled by `make honesty-self-test` (derived)"
-      ]
+      ],
+      "declared_intent": null
     },
     {
       "target": "orphan-check",
@@ -578,17 +683,19 @@
       "recipe_lines": 1,
       "recipe_missing": false,
       "gate": true,
+      "gate_mode_unused": false,
       "has_control": false,
-      "control_reasons": []
+      "control_reasons": [],
+      "declared_intent": null
     }
   ],
   "matrix": {
-    "gate_with_control": 17,
-    "gate_without_control": 17,
+    "gate_with_control": 19,
+    "gate_without_control": 16,
     "advisory_with_control": 3,
     "advisory_without_control": 7,
     "recipe_unresolved": 0,
-    "syntactic_gate_that_cannot_fail": 6
+    "syntactic_gate_that_cannot_fail": 13
   },
   "syntactic_gate_that_cannot_fail": [
     "contagion",
@@ -596,11 +703,35 @@
     "csimp",
     "lint",
     "imports",
+    "proof-metrics",
+    "pillar-links",
+    "degenerate-witness",
+    "name-claim-lint",
+    "trust-factor",
+    "name-exists-lint",
+    "allsets-lint",
+    "rigor-gate-advisory"
+  ],
+  "cannot_fail_and_intent_undeclared": [
+    "sorry-docs",
+    "csimp",
+    "lint",
+    "imports",
     "proof-metrics"
+  ],
+  "gating_flag_available_but_not_passed": [
+    "contagion",
+    "pillar-links",
+    "plg-coverage",
+    "degenerate-witness",
+    "name-claim-lint",
+    "trust-factor",
+    "name-exists-lint",
+    "allsets-lint",
+    "rigor-gate-advisory"
   ],
   "gate_without_control": [
     "audit",
-    "contagion",
     "deps",
     "sig-drift",
     "sorry-docs",

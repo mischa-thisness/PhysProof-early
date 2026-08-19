@@ -59,6 +59,7 @@ import sys
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAKEFILE = os.path.join(PROJECT_DIR, "Makefile")
+INTENT_FILE = os.path.join(PROJECT_DIR, ".integrity-check-intent.json")
 
 SCRIPT_RE = re.compile(r"scripts/([A-Za-z0-9_.-]+\.(?:py|sh|js|mjs))")
 TESTS_RE = re.compile(r"tests/([A-Za-z0-9_./-]+)")
@@ -67,6 +68,13 @@ GUARD_RE = re.compile(r"\|\|\s*true\s*$")
 TARGET_RE = re.compile(r"^([A-Za-z0-9_.%\-]+)\s*:(?!=)")
 # A nonzero-exit path anywhere in the script. Absent => the check provably
 # cannot fail, whatever the Makefile suggests: it is advisory in fact.
+# A script may HAVE a gating mode and simply not be invoked in it. Adding a
+# `--gate` sibling target made `axiom-contagion.py` capable of exiting nonzero,
+# which flipped the plain `contagion` row out of the cannot-fail list even
+# though `make contagion` itself is still incapable of failing. That is the
+# flattering direction, so it gets its own column: the check is measured on the
+# INVOCATION, not on the script's best mode.
+GATING_FLAG_RE = re.compile(r"--gate\b|--strict\b")
 NONZERO_EXIT_RE = re.compile(
     r"sys\.exit\s*\(\s*(?!0\s*\))"      # python: sys.exit(<not literal 0>)
     r"|\bexit\s+[1-9]"                      # shell: exit 1
@@ -221,18 +229,32 @@ def classify(target: str, recipes, targets, script_cache,
                 if h != target:
                     control_reasons.append(f"controlled by `make {h}` (derived)")
 
-    # can this check produce a nonzero exit at all?
+    # can this check produce a nonzero exit AS INVOKED?
     can_fail = None
+    gate_mode_unused = False
     if scripts:
         can_fail = False
+        recipe_text = " ".join(recipe)
         for s_ in scripts:
             src = script_cache.get(s_)
             if src is None:
                 src = read(os.path.join(PROJECT_DIR, "scripts", s_))
                 script_cache[s_] = src
-            if src and NONZERO_EXIT_RE.search(src):
+            if not src:
+                continue
+            if NONZERO_EXIT_RE.search(src):
                 can_fail = True
-                break
+            # the script offers a gating flag the recipe never passes
+            if GATING_FLAG_RE.search(src) and not GATING_FLAG_RE.search(recipe_text):
+                gate_mode_unused = True
+        # a gating mode that is never invoked does not make THIS check fallible
+        if gate_mode_unused and not GATING_FLAG_RE.search(recipe_text):
+            has_own_exit = any(
+                (script_cache.get(s_) or "") and NONZERO_EXIT_RE.search(script_cache[s_] or "")
+                and not GATING_FLAG_RE.search(script_cache[s_] or "")
+                for s_ in scripts)
+            if not has_own_exit:
+                can_fail = False
 
     return {
         "target": target,
@@ -241,9 +263,30 @@ def classify(target: str, recipes, targets, script_cache,
         "recipe_lines": len(recipe),
         "recipe_missing": not recipe,
         "gate": unguarded,
+        "gate_mode_unused": gate_mode_unused,
         "has_control": bool(control_reasons),
         "control_reasons": control_reasons,
     }
+
+
+def load_intent():
+    """Declared intent per check. Reason-required, and only recording what is
+    ALREADY stated in a script's own output or in docs/AUDIT-PROTOCOL.md --
+    see the file's own _comment. Checks that say nothing anywhere stay
+    undeclared on purpose: deciding their intent is a judgement, not a
+    transcription, and the undeclared set is the actionable one."""
+    raw = read(INTENT_FILE)
+    if raw is None:
+        return {}
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return {}
+    out = {}
+    for name, e in (data.get("intent") or {}).items():
+        if (e.get("reason") or "").strip():
+            out[name] = e
+    return out
 
 
 def build_report():
@@ -260,7 +303,12 @@ def build_report():
     gate_ctrl = [r for r in known if r["gate"] and r["has_control"]]
     adv_no_ctrl = [r for r in known if not r["gate"] and not r["has_control"]]
     adv_ctrl = [r for r in known if not r["gate"] and r["has_control"]]
+    intent = load_intent()
+    for r in rows:
+        r["declared_intent"] = (intent.get(r["target"]) or {}).get("kind")
     unfailable = [r for r in known if r["gate"] and r["can_fail"] is False]
+    undeclared_unfailable = [r for r in unfailable if r["declared_intent"] is None]
+    unused_gate_mode = [r for r in known if r.get("gate_mode_unused")]
     return {
         "total_checks": len(rows),
         "rows": rows,
@@ -273,6 +321,8 @@ def build_report():
             "syntactic_gate_that_cannot_fail": len(unfailable),
         },
         "syntactic_gate_that_cannot_fail": [r["target"] for r in unfailable],
+        "cannot_fail_and_intent_undeclared": [r["target"] for r in undeclared_unfailable],
+        "gating_flag_available_but_not_passed": [r["target"] for r in unused_gate_mode],
         "gate_without_control": [r["target"] for r in gate_no_ctrl],
         "unresolved_recipes": [r["target"] for r in rows if r["recipe_missing"]],
         "caveats": [
@@ -308,7 +358,20 @@ def print_report(rep) -> None:
     if rep["syntactic_gate_that_cannot_fail"]:
         print("UNGUARDED IN THE MAKEFILE BUT PROVABLY CANNOT FAIL")
         print("(no nonzero-exit path in any script it runs — reads as a gate, is not one):")
-        for t in rep["syntactic_gate_that_cannot_fail"]:
+        for r in rep["rows"]:
+            if r["target"] in rep["syntactic_gate_that_cannot_fail"]:
+                mark = "declared advisory" if r["declared_intent"] else "** INTENT UNDECLARED **"
+                print(f"  {r['target']:<24} {mark}")
+        print()
+        print(f"  -> {len(rep['cannot_fail_and_intent_undeclared'])} of "
+              f"{len(rep['syntactic_gate_that_cannot_fail'])} have no recorded intent."
+              f" That is the actionable set: for each, either give it a failure")
+        print("     path or declare it advisory in .integrity-check-intent.json.")
+        print()
+    if rep["gating_flag_available_but_not_passed"]:
+        print("SCRIPT OFFERS --gate/--strict BUT THE RECIPE DOES NOT PASS IT")
+        print("(the check is measured on the invocation, not the script's best mode):")
+        for t in rep["gating_flag_available_but_not_passed"]:
             print(f"  {t}")
         print()
     if rep["unresolved_recipes"]:

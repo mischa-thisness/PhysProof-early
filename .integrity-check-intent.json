@@ -1,0 +1,41 @@
+{
+  "_comment": "Declared intent per INTEGRITY_CHECKS target (s853). The s852 audit-the-audits run found checks that are unguarded in the Makefile and cannot fail as invoked -- but that population mixes three different things, and the suite prints them identically: real gates, DELIBERATE advisories, and accidental non-gates. This file records the first distinction. Only entries whose advisory status is ALREADY stated in the script's own output or in docs/AUDIT-PROTOCOL.md are declared here -- each carries the citation. Checks that say nothing anywhere are deliberately left UNDECLARED: deciding their intent is a judgement, not a transcription, and audit-the-audits reports them as the actionable set.",
+  "intent": {
+    "contagion": {
+      "kind": "advisory",
+      "reason": "Report form. The gate is the sibling target `contagion-gate` (s853), which fires on a non-allowlisted sorry'd definition or a poisoned milestone and ships with a two-sided self-test."
+    },
+    "pillar-links": {
+      "kind": "advisory",
+      "reason": "The script's own output says so: check-pillar-links.py prints '(advisory -- run with --gate to enforce)'."
+    },
+    "plg-coverage": {
+      "kind": "advisory",
+      "reason": "docs/AUDIT-PROTOCOL.md: 'make plg-coverage (wired into INTEGRITY_CHECKS) is the advisory ramp: it reports analogy + confidence coverage across all surfaces ... without blocking'."
+    },
+    "degenerate-witness": {
+      "kind": "advisory",
+      "reason": "docs/AUDIT-PROTOCOL.md: 'degenerate-witness runs report-form in the suite -- its --gate form waits on the 8-site mode-b triage'."
+    },
+    "name-claim-lint": {
+      "kind": "advisory",
+      "reason": "docs/AUDIT-PROTOCOL.md detector table: 'Advisory.' (name-vs-statement contradiction lint, s711)."
+    },
+    "trust-factor": {
+      "kind": "advisory",
+      "reason": "docs/AUDIT-PROTOCOL.md detector table: report form writing .trust-factors.json plus a .prev diff; no pass/fail semantics."
+    },
+    "name-exists-lint": {
+      "kind": "advisory",
+      "reason": "docs/AUDIT-PROTOCOL.md: standalone-only check #13, allowlist-backed fabrication lint; deliberately NOT a 23rd reported dimension."
+    },
+    "allsets-lint": {
+      "kind": "advisory",
+      "reason": "docs/AUDIT-PROTOCOL.md: 'allsets-lint -- prop-2026-07-24-001, advisory, its NEW-findings precondition already met'."
+    },
+    "rigor-gate-advisory": {
+      "kind": "advisory",
+      "reason": "Advisory by name. docs/RIGOR-DETECTORS.md: the nine rigor detectors are 'available, not wired' / 'red today by design'; make rigor-gate is opt-in."
+    }
+  }
+}

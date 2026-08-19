@@ -1,0 +1,4 @@
+{
+  "_comment": "Reason-required allowlist for contagion-gate (scripts/axiom-contagion.py --gate, session 853). An entry WITHOUT a non-empty `reason` is ignored by the loader, so silencing a finding costs a sentence. A sorry'd def is invisible at every use site -- allowlisting one is a deliberate acceptance of silent downstream poisoning, not a formality. Empty at wiring: the tree has had 0 source-level sorry'd defs since s439, so a red run means a NEW one.",
+  "allow": []
+}
