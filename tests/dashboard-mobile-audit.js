@@ -13,14 +13,18 @@
 //   - Fixed-element / content overlap risk (bottom-tab bar overlapping the
 //     end of scrollable content; fixed chrome covering the viewport).
 //   - Presence of the mobile chrome (bottom tab bar, hamburger) per route.
+//   - Vertical budget on SHORT viewports: --widths accepts WxH pairs, and the
+//     default set includes three landscape phones. A width-only sweep cannot
+//     see a header that is fine at 844x1112 and 65% of the screen at 844x390.
 //
-// It writes a JSON report + full-page PNG screenshots, one per (route,width).
+// It writes a JSON report + full-page PNG screenshots, one per (route,viewport).
 //
 // Usage:
 //   node dashboard-mobile-audit.js                              # local wrangler dev
 //   node dashboard-mobile-audit.js --url https://physproof.thisness.us
 //   node dashboard-mobile-audit.js --skip-server --url http://localhost:8787
 //   node dashboard-mobile-audit.js --widths 360,390 --routes /,/live
+//   node dashboard-mobile-audit.js --widths 844x390,932x430    # landscape phones
 //   node dashboard-mobile-audit.js --local-shell            # working-tree CSS/JS + live data
 //   node dashboard-mobile-audit.js --local-shell --gate --out /tmp/run1
 //
@@ -62,7 +66,22 @@ const outDir = path.resolve(flag('--out', path.join(__dirname, 'mobile-audit')))
 // Mobile viewport widths to test. 320 = narrowest in use (iPhone SE 1st gen,
 // fold outer). 360 = most common Android. 390 = most common iPhone. 768 = the
 // "tablet dead zone" between the 599px phone breakpoint and the 1023px one.
-const WIDTHS = flag('--widths', '320,390,600,768,834,1024,1280,1440').split(',').map(Number);
+// An entry is either a bare width (portrait, height from the table below) or an
+// explicit WxH pair. The pairs exist because a width-only sweep is blind by
+// construction to anything the viewport HEIGHT causes: a landscape phone is
+// wide enough to match the tablet tier and short enough that the tier's header
+// is most of the screen. s851 shipped eight widths, 40 combinations and a green
+// gate while 844x390 carried a 255px header over a 390px viewport -- 65%, with
+// the feed entirely off-screen. Every one of those widths was portrait. The
+// three landscape pairs below are the tripwire for that class of defect.
+const LANDSCAPE = '844x390,740x360,932x430';
+const WIDTHS = flag('--widths', '320,390,600,768,834,1024,1280,1440,' + LANDSCAPE)
+  .split(',')
+  .map((tok) => {
+    const m = String(tok).trim().match(/^(\d+)x(\d+)$/i);
+    return m ? { w: Number(m[1]), h: Number(m[2]) } : { w: Number(tok), h: null };
+  })
+  .filter((v) => Number.isFinite(v.w) && v.w > 0);
 
 // Real device heights per width (the old width*2.1 gave a 1613px-tall "768"
 // tablet, which hides every vertical-budget problem -- header ratio, panel
@@ -72,6 +91,10 @@ const HEIGHTS = {
   768: 1024, 834: 1112, 1024: 768, 1280: 800, 1440: 900,
 };
 function heightFor(w) { return HEIGHTS[w] || Math.round(w * 1.6); }
+// A viewport is short when the height-keyed compact rules in styles/responsive.js
+// fire (max-height:500px). Reported so a reader can tell which regime a row is in.
+function isShort(h) { return h <= 500; }
+function labelFor(v) { return v.h ? (v.w + 'x' + v.h) : String(v.w); }
 
 // Tiers, matching the CSS: phone <=599, tablet 600-1023, desktop >=1024.
 function tierOf(w) { return w < 600 ? 'phone' : (w < 1024 ? 'tablet' : 'desktop'); }
@@ -495,13 +518,19 @@ const OVERLAP_FN = () => {
     });
 
     for (const route of ROUTES) {
-      for (const width of WIDTHS) {
+      for (const viewport of WIDTHS) {
+        const width = viewport.w;
+        const height = viewport.h || heightFor(width);
+        const vpLabel = labelFor(viewport);
         const page = await browser.newPage();
         const tier = tierOf(width);
         const isPhone = tier === 'phone';
-        const isTouch = tier !== 'desktop';
+        // A landscape phone reports the tablet tier by width, but it is a phone
+        // in the hand: give it the phone UA so any UA-sniffing path agrees with
+        // the finger holding it.
+        const isTouch = tier !== 'desktop' || isShort(height);
         await page.setViewport({
-          width, height: heightFor(width),
+          width, height,
           deviceScaleFactor: 2, isMobile: isTouch, hasTouch: isTouch,
         });
         // A real mobile UA so any UA-sniffing path takes the phone branch.
@@ -545,7 +574,7 @@ const OVERLAP_FN = () => {
           await new Promise(r => setTimeout(r, 4500)); // client-side render + data fetch
           measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN);
           scroll = await page.evaluate(SCROLL_FN);
-          const file = `${slug(route)}__${width}.png`;
+          const file = `${slug(route)}__${vpLabel}.png`;
           shot = path.join(outDir, file);
           await page.screenshot({ path: shot, fullPage: true }).catch(async () => {
             await page.screenshot({ path: shot, fullPage: false });
@@ -573,7 +602,7 @@ const OVERLAP_FN = () => {
                 const sp = await page.evaluate(SCROLL_FN);
                 const sm = await page.evaluate(OVERLAP_FN);
                 const slabel = (label || ('tab' + ti)).replace(/[^a-z0-9]/gi, '').toLowerCase() || ('tab' + ti);
-                const sfile = `${slug(route)}__${width}__${slabel}.png`;
+                const sfile = `${slug(route)}__${vpLabel}__${slabel}.png`;
                 await page.screenshot({ path: path.join(outDir, sfile), fullPage: true }).catch(() => {});
                 subviews.push({ tab: label, ...sp, ...sm, screenshot: path.relative(__dirname, path.join(outDir, sfile)) });
               } catch { /* best-effort per tab */ }
@@ -638,7 +667,7 @@ const OVERLAP_FN = () => {
           err = e.message.slice(0, 160);
         }
         const entry = {
-          route, width, url,
+          route, width, height, viewport: vpLabel, short: isShort(height), url,
           screenshot: shot ? path.relative(__dirname, shot) : null,
           pageErrors: pageErrors.slice(0, 5),
           error: err,
@@ -662,7 +691,7 @@ const OVERLAP_FN = () => {
           ? `more=${menus.moreItems}(papers ${menus.paperItems}${menus.searchOpens ? ',search ok' : ''})` : '';
         const tag = err ? `ERROR ${err}` :
           `overflow=${measure.overflowPx}px ${hdrNote} tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${trapNote} ${ovNote} ${subNote} ${menuNote} ${measure.blank ? 'BLANK' : ''}`;
-        console.log(`  ${route} @${width}  ${tag}`);
+        console.log(`  ${route} @${vpLabel}  ${tag}`);
         await page.close();
       }
     }
@@ -700,8 +729,8 @@ const OVERLAP_FN = () => {
     // Thresholds are the acceptance numbers from the responsive-tier plan.
     const failures = [];
     for (const r of report.results) {
-      if (r.error) { failures.push(`${r.route}@${r.width}: ${r.error}`); continue; }
-      const where = `${r.route}@${r.width}`;
+      if (r.error) { failures.push(`${r.route}@${r.viewport || r.width}: ${r.error}`); continue; }
+      const where = `${r.route}@${r.viewport || r.width}`;
       if (r.blank) failures.push(`${where}: BLANK`);
       if ((r.overflowPx || 0) > 1) failures.push(`${where}: horizontal overflow ${r.overflowPx}px`);
       if (r.scroll && r.scroll.trapped) failures.push(`${where}: scroll trap`);

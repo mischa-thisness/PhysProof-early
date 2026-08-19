@@ -196,7 +196,12 @@ export const RESPONSIVE_CSS = `
      thing on a screen this short, and one tap brings them back. */
   .pp-stats > .pp-stat-clickable ~ .pp-stat-clickable { display: none; }
   .pp-stats:has(.pp-stats-extra.expanded) > .pp-stat-clickable ~ .pp-stat-clickable { display: inline-flex; }
-  .pp-stats-toggle { min-height: 34px; }
+  /* The stat chip and its toggle keep the 44px tap target the rest of the
+     compact tier carries. Shrinking them to 34px bought 10px of a 390px
+     viewport -- 2.5% -- and cost the one thing a phone in a hand needs most,
+     so the height came back. Everything else in this block gives up CONTENT
+     (a subtitle, four chips) rather than REACH. */
+  .pp-stats-toggle, .pp-stats > .pp-stat-clickable { min-height: 44px; }
   /* The drawer and the More sheet are viewport-height fractions; on a 390px
      tall screen 55vh is 214px, so give them more of it. */
   .detail-drawer { max-height: 78vh; }
