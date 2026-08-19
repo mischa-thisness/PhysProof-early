@@ -534,12 +534,12 @@ Three consequences, and they are the reason this is worth stating:
 * **Transport is right multiplication by ONE group element.** Not a family of
   unrelated maps indexed by the starting point: the same `Φ t` moves every
   fibre element, which is precisely `P × G → P` equivariance.
-* **Transport is a bijection of the fibre**, with inverse right multiplication
-  by `Φ t⁻¹` whenever `Φ t` is a unit — and for anti-Hermitian `A` it always
-  is, by the s848 unitary-stay brick.
-* **Composition is free.** Transport over `[0,t]` then translating is the same
-  as transporting the translated point, so the groupoid law needs no separate
-  argument; it is `mul_assoc`.
+* **Transport is a bijection of the fibre** — proved below as
+  `mul_left_bijective_of_mem_unitary`, with the explicit inverse `star u`;
+  the s848 unitary-stay brick supplies the hypothesis for anti-Hermitian `A`.
+* **Composition is `mul_assoc`** — proved below as `transport_comp`. Both of
+  these were prose in the first version of this section, and nothing in the
+  build checks a docstring, so they are theorems now.
 
 Combined with §SpecialUnitary above: for a traceless anti-Hermitian
 coefficient the fundamental solution lies in `SU(n)`, so transport is right
@@ -592,7 +592,42 @@ theorem matrixLift_eq_fundamental_mul
   · show g 0 = Φ 0 * g 0
     rw [hΦ0, one_mul]
 
+/-- **Transport is a bijection of the fibre, with an explicit inverse.**
+
+The §Equivariance docstring above claims transport is reversible; nothing in
+the build checks a docstring, so here it is as a theorem. For `u` in the
+unitary group, right multiplication by `u` is a bijection with inverse right
+multiplication by `star u` — and `matrixLift_mem_unitary` (s848) supplies the
+hypothesis for any lift with anti-Hermitian coefficient.
+
+Together with `matrixLift_eq_fundamental_mul` this is the statement that
+parallel transport along a path is an isomorphism of fibres rather than an
+arbitrary map, which is the second half of what "principal connection" buys
+(the first half being that it is the SAME map for every point). -/
+theorem mul_left_bijective_of_mem_unitary [StarRing 𝔸] (u : 𝔸) (hu : u ∈ unitary 𝔸) :
+    Function.Bijective (fun a : 𝔸 => u * a) := by
+  obtain ⟨hl, hr⟩ := unitary.mem_iff.mp hu
+  refine Function.bijective_iff_has_inverse.mpr ⟨fun b => star u * b, ?_, ?_⟩
+  · intro a
+    show star u * (u * a) = a
+    rw [← mul_assoc, hl, one_mul]
+  · intro b
+    show u * (star u * b) = b
+    rw [← mul_assoc, hr, one_mul]
+
+/-- **Composition is `mul_assoc`.** The other §Equivariance docstring claim,
+proved rather than asserted: transporting by `u` and then by `v` is
+transporting by the single element `v * u`. There is no separate groupoid
+argument to make — associativity of the algebra IS the composition law, which
+is the point of transport being right multiplication by one element. -/
+theorem transport_comp (u v : 𝔸) :
+    ((fun a : 𝔸 => v * a) ∘ (fun a : 𝔸 => u * a)) = fun a : 𝔸 => (v * u) * a := by
+  funext a
+  simp [Function.comp, mul_assoc]
+
 -- Type-check verification (Core Principle 6)
+#check @mul_left_bijective_of_mem_unitary
+#check @transport_comp
 #check @matrixLift_mul_const
 #check @matrixLift_eq_fundamental_mul
 
@@ -984,6 +1019,8 @@ assert_no_sorry MatrixHorizontalLift.hasDerivWithinAt_entry
 assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_const
 assert_no_sorry MatrixHorizontalLift.matrixLift_eq_fundamental_mul
+assert_no_sorry MatrixHorizontalLift.mul_left_bijective_of_mem_unitary
+assert_no_sorry MatrixHorizontalLift.transport_comp
 assert_no_sorry MatrixHorizontalLift.transport_mem_specialUnitaryGroup
 assert_no_sorry MatrixHorizontalLift.exists_matrixLift_mem_specialUnitaryGroup
 end PhysProof
@@ -1010,6 +1047,8 @@ assert_pure_kernel hasDerivWithinAt_entry
 assert_pure_kernel matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
 assert_pure_kernel matrixLift_mul_const
 assert_pure_kernel matrixLift_eq_fundamental_mul
+assert_pure_kernel mul_left_bijective_of_mem_unitary
+assert_pure_kernel transport_comp
 assert_pure_kernel transport_mem_specialUnitaryGroup
 assert_pure_kernel exists_matrixLift_mem_specialUnitaryGroup
 end PhysProof.MatrixHorizontalLift
