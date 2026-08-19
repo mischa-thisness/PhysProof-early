@@ -1,0 +1,92 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine-print >= 11 units (~8.6px)
+  (26, 46, 320, 20, "Session 854")
+  (26, 74, 340, 15, "reconcile, don't re-read")
+  (26, 100, 300, 13, "transport composes; four reports")
+  (26, 118, 300, 13, "checked against their partners")
+  (300, 126, 62, 12, "PROVED")
+  (26, 170, 340, 15, "Transport twice = transport")
+  (26, 190, 340, 15, "once, by one group element")
+  (50, 222, 150, 12, "x star u - the way back")
+  (216, 236, 30, 12, "u a")
+  (120, 320, 22, 13, "x u")
+  (300, 320, 22, 13, "x v")
+  (54, 424, 10, 12, "a")
+  (150, 428, 50, 13, "x (v u)")
+  (368, 424, 40, 12, "v u a")
+  (26, 480, 340, 15, "Four reports against the")
+  (26, 500, 340, 15, "place each is also stated")
+  (44, 540, 240, 13, "sorry-docs: 26/33 docd vs 0/7")
+  (44, 578, 240, 13, "proof-metrics: 11467 vs 677")
+  (44, 616, 240, 13, "run-lint: 0 vs the string 0-0")
+  (44, 654, 260, 13, "sorry tokens: kernel 33 = source 33")
+  (26, 690, 300, 13, "3 of 4 disagreed with their partner")
+  (26, 730, 350, 14, "mul_left_bijective_of_mem_unitary")
+  (26, 750, 350, 14, "+ transport_comp")
+  (26, 790, 350, 11, "session 854 - 2 theorems + 4 reports reconciled")
+  (26, 806, 350, 11, "3 wrong - no new gates, by design")
+-->
+<defs>
+  <marker id="mt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="mt2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8fb4ff"/>
+  </marker>
+</defs>
+
+<rect width="460" height="820" fill="#0e1117"/>
+
+<text x="26" y="46" font-size="20" font-style="italic" fill="#e6edf3">Session 854</text>
+<text x="26" y="74" font-size="15" fill="#c9d4e3">reconcile, don&#8217;t re-read</text>
+<text x="26" y="100" font-size="13" fill="#8b98ad">transport composes; four reports</text>
+<text x="26" y="118" font-size="13" fill="#8b98ad">checked against their partners</text>
+<rect x="292" y="112" width="80" height="20" rx="10" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="300" y="126" font-size="12" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- panel 1: the composition triangle -->
+<text x="26" y="170" font-size="15" fill="#8fb4ff">Transport twice = transport</text>
+<text x="26" y="190" font-size="15" fill="#8fb4ff">once, by one group element</text>
+
+<line x1="82" y1="392" x2="220" y2="258" stroke="#50fa7b" stroke-width="2.2" marker-end="url(#mt1)"/>
+<line x1="242" y1="258" x2="378" y2="392" stroke="#50fa7b" stroke-width="2.2" marker-end="url(#mt1)"/>
+<line x1="82" y1="404" x2="372" y2="404" stroke="#8fb4ff" stroke-width="2.6" marker-end="url(#mt2)"/>
+
+<circle cx="70" cy="400" r="6" fill="#e6edf3"/>
+<circle cx="230" cy="250" r="6" fill="#50fa7b"/>
+<circle cx="390" cy="400" r="6" fill="#8fb4ff"/>
+
+<text x="120" y="320" font-size="13" fill="#50fa7b">x u</text>
+<text x="300" y="320" font-size="13" fill="#50fa7b">x v</text>
+<text x="216" y="236" font-size="12" fill="#8b98ad">u a</text>
+<text x="54" y="424" font-size="12" fill="#8b98ad">a</text>
+<text x="368" y="424" font-size="12" fill="#8b98ad">v u a</text>
+<text x="150" y="428" font-size="13" fill="#8fb4ff">x (v u)</text>
+
+<path d="M220,254 C160,224 96,256 68,388" fill="none" stroke="#8fb4ff" stroke-width="1.6"
+      stroke-dasharray="7 6" marker-end="url(#mt2)">
+  <animate attributeName="stroke-dashoffset" values="0;-26" dur="2.6s" repeatCount="indefinite"/>
+</path>
+<text x="50" y="222" font-size="12" fill="#8fb4ff">x star u &#183; the way back</text>
+
+<!-- panel 2: four reports against their partners -->
+<text x="26" y="480" font-size="15" fill="#8fb4ff">Four reports against the</text>
+<text x="26" y="500" font-size="15" fill="#8fb4ff">place each is also stated</text>
+
+<rect x="36" y="520" width="390" height="28" rx="6" fill="none" stroke="#ff7b72" stroke-width="1.2"/>
+<rect x="36" y="558" width="390" height="28" rx="6" fill="none" stroke="#ff7b72" stroke-width="1.2"/>
+<rect x="36" y="596" width="390" height="28" rx="6" fill="none" stroke="#ff7b72" stroke-width="1.2"/>
+<rect x="36" y="634" width="390" height="28" rx="6" fill="#50fa7b" fill-opacity="0.10" stroke="#50fa7b" stroke-width="1.4"/>
+
+<text x="44" y="540" font-size="13" fill="#ff7b72">sorry-docs: 26/33 doc&#8217;d vs 0/7</text>
+<text x="44" y="578" font-size="13" fill="#ff7b72">proof-metrics: 11467 vs 677</text>
+<text x="44" y="616" font-size="13" fill="#ff7b72">run-lint: 0 vs the string 0-0</text>
+<text x="44" y="654" font-size="13" fill="#50fa7b">sorry tokens: kernel 33 = source 33</text>
+<text x="26" y="690" font-size="13" fill="#8b98ad">3 of 4 disagreed with their partner</text>
+
+<text x="26" y="730" font-size="14" fill="#e6edf3">mul_left_bijective_of_mem_unitary</text>
+<text x="26" y="750" font-size="14" fill="#e6edf3">+ transport_comp</text>
+<text x="26" y="790" font-size="11" font-style="italic" fill="#6f7a94">session 854 &#183; 2 theorems + 4 reports reconciled</text>
+<text x="26" y="806" font-size="11" font-style="italic" fill="#6f7a94">3 wrong &#183; no new gates, by design</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 312, 16, "Session 854 - reconcile, don't re-read")
+  (40, 46, 320, 11, "a number is falsified by its partner, never by rereading it")
+  (760, 20, 40, 10, "PROVED")
+  (40, 76, 110, 10, "transport, twice over")
+  (110, 88, 92, 8, "x star u - the way back")
+  (128, 132, 14, 8, "x u")
+  (234, 92, 14, 8, "u a")
+  (296, 132, 14, 8, "x v")
+  (78, 196, 6, 8, "a")
+  (176, 196, 30, 8, "x (v u)")
+  (216, 196, 94, 8, "one element, both steps")
+  (346, 196, 22, 8, "v u a")
+  (620, 76, 212, 10, "each number vs the place it is also stated")
+  (626, 104, 130, 8, "sorry-docs: 26/33 docd  vs  0/7")
+  (626, 128, 112, 8, "proof-metrics: 11467  vs  677")
+  (626, 152, 126, 8, "run-lint: 0  vs  the string 0-0")
+  (626, 176, 142, 8, "sorry tokens: kernel 33 = source 33")
+  (620, 196, 142, 8, "3 of 4 disagreed with their partner")
+  (40, 214, 693, 11, "a number that is internally consistent cannot be falsified by reading it again - only by finding the other place it is stated")
+  (40, 252, 300, 12, "mul_left_bijective_of_mem_unitary + transport_comp")
+  (470, 252, 158, 10, "MatrixHorizontalLift.lean:607")
+  (40, 294, 370, 9, "session 854 - 2 theorems + 4 reports reconciled, 3 wrong - no new gates, by design")
+-->
+<defs>
+  <marker id="t1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="t2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8fb4ff"/>
+  </marker>
+</defs>
+
+<rect width="900" height="300" fill="#0e1117"/>
+
+<!-- ===== title band 0-50 ===== -->
+<text x="40" y="30" font-size="16" font-style="italic" fill="#e6edf3">Session 854 &#183; reconcile, don&#8217;t re-read</text>
+<text x="40" y="46" font-size="11" fill="#8b98ad">a number is falsified by its partner, never by rereading it</text>
+<rect x="752" y="9" width="58" height="16" rx="8" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<text x="760" y="20" font-size="10" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- ===== LEFT panel: the composition triangle ===== -->
+<text x="40" y="76" font-size="10" fill="#8fb4ff">transport, twice over</text>
+
+<!-- the two-step path: a -> u a -> v u a -->
+<line x1="98" y1="175" x2="212" y2="105" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#t1)"/>
+<line x1="228" y1="105" x2="352" y2="175" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#t1)"/>
+<!-- the single-step composite, which lands in exactly the same place -->
+<line x1="98" y1="183" x2="344" y2="183" stroke="#8fb4ff" stroke-width="2" marker-end="url(#t2)"/>
+
+<circle cx="90" cy="180" r="4" fill="#e6edf3"/>
+<circle cx="220" cy="100" r="4" fill="#50fa7b"/>
+<circle cx="360" cy="180" r="4" fill="#8fb4ff"/>
+
+<text x="128" y="132" font-size="8" fill="#50fa7b">x u</text>
+<text x="296" y="132" font-size="8" fill="#50fa7b">x v</text>
+<text x="234" y="92" font-size="8" fill="#8b98ad">u a</text>
+<text x="78" y="196" font-size="8" fill="#8b98ad">a</text>
+<text x="346" y="196" font-size="8" fill="#8b98ad">v u a</text>
+<text x="176" y="196" font-size="8" fill="#8fb4ff">x (v u)</text>
+<text x="216" y="196" font-size="8" fill="#6f7a94">one element, both steps</text>
+
+<!-- the way back: star u undoes u, so each step is a bijection of the fibre -->
+<path d="M212,102 C168,86 118,110 92,172" fill="none" stroke="#8fb4ff" stroke-width="1.1"
+      stroke-dasharray="5 4" marker-end="url(#t2)">
+  <animate attributeName="stroke-dashoffset" values="0;-18" dur="2.6s" repeatCount="indefinite"/>
+</path>
+<text x="110" y="88" font-size="8" fill="#8fb4ff">x star u &#183; the way back</text>
+
+<!-- ===== RIGHT panel: four reports against their partners ===== -->
+<text x="620" y="76" font-size="10" fill="#8fb4ff">each number vs the place it is also stated</text>
+
+<rect x="620" y="90" width="240" height="20" rx="4" fill="none" stroke="#ff7b72" stroke-width="1"/>
+<rect x="620" y="114" width="240" height="20" rx="4" fill="none" stroke="#ff7b72" stroke-width="1"/>
+<rect x="620" y="138" width="240" height="20" rx="4" fill="none" stroke="#ff7b72" stroke-width="1"/>
+<rect x="620" y="162" width="240" height="20" rx="4" fill="#50fa7b" fill-opacity="0.10" stroke="#50fa7b" stroke-width="1.2"/>
+
+<text x="626" y="104" font-size="8" fill="#ff7b72">sorry-docs: 26/33 doc&#8217;d &#160;vs&#160; 0/7</text>
+<text x="626" y="128" font-size="8" fill="#ff7b72">proof-metrics: 11467 &#160;vs&#160; 677</text>
+<text x="626" y="152" font-size="8" fill="#ff7b72">run-lint: 0 &#160;vs&#160; the string 0-0</text>
+<text x="626" y="176" font-size="8" fill="#50fa7b">sorry tokens: kernel 33 = source 33</text>
+<text x="620" y="196" font-size="8" fill="#8b98ad">3 of 4 disagreed with their partner</text>
+
+<!-- ===== principle caption 200-222 ===== -->
+<text x="40" y="214" font-size="11" fill="#c9d4e3">a number that is internally consistent cannot be falsified by reading it again &#8212; only by finding the other place it is stated</text>
+
+<!-- ===== metrics footer 235-278 ===== -->
+<text x="40" y="252" font-size="12" fill="#e6edf3">mul_left_bijective_of_mem_unitary + transport_comp</text>
+<text x="470" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+      data-lean-file="PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean" data-lean-line="607">MatrixHorizontalLift.lean:607 &#8599;</text>
+
+<!-- ===== attribution 285-300 ===== -->
+<text x="40" y="294" font-size="9" font-style="italic" fill="#6f7a94">session 854 &#183; 2 theorems + 4 reports reconciled, 3 wrong &#183; no new gates, by design</text>
+</svg>
