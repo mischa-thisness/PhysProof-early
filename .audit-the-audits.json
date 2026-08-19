@@ -1,5 +1,5 @@
 {
-  "total_checks": 45,
+  "total_checks": 46,
   "rows": [
     {
       "target": "audit",
@@ -79,6 +79,22 @@
       "declared_intent": null
     },
     {
+      "target": "csimp-gate",
+      "scripts": [
+        "compiler-trust-scan.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "gate_mode_unused": false,
+      "has_control": true,
+      "control_reasons": [
+        "compiler-trust-scan.py --self-test"
+      ],
+      "declared_intent": null
+    },
+    {
       "target": "sig-drift",
       "scripts": [
         "signature-registry.py"
@@ -116,9 +132,11 @@
       "recipe_missing": false,
       "gate": true,
       "gate_mode_unused": false,
-      "has_control": false,
-      "control_reasons": [],
-      "declared_intent": null
+      "has_control": true,
+      "control_reasons": [
+        "make csimp-selftest"
+      ],
+      "declared_intent": "advisory"
     },
     {
       "target": "lint",
@@ -690,8 +708,8 @@
     }
   ],
   "matrix": {
-    "gate_with_control": 19,
-    "gate_without_control": 16,
+    "gate_with_control": 21,
+    "gate_without_control": 15,
     "advisory_with_control": 3,
     "advisory_without_control": 7,
     "recipe_unresolved": 0,
@@ -714,7 +732,6 @@
   ],
   "cannot_fail_and_intent_undeclared": [
     "sorry-docs",
-    "csimp",
     "lint",
     "imports",
     "proof-metrics"
@@ -735,7 +752,6 @@
     "deps",
     "sig-drift",
     "sorry-docs",
-    "csimp",
     "lint",
     "imports",
     "axioms",

@@ -36,6 +36,10 @@
     "rigor-gate-advisory": {
       "kind": "advisory",
       "reason": "Advisory by name. docs/RIGOR-DETECTORS.md: the nine rigor detectors are 'available, not wired' / 'red today by design'; make rigor-gate is opt-in."
+    },
+    "csimp": {
+      "kind": "advisory",
+      "reason": "Report form. The gate is the sibling target `csimp-gate` (s853), which fires on a compiler-trust escape site with no reason-carrying entry in .compiler-trust-registry.json and ships with a six-assertion self-test. Same split as contagion/contagion-gate."
     }
   }
 }

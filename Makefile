@@ -384,7 +384,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
+INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -604,6 +604,14 @@ sorry-docs:
 
 csimp:
 	@bash scripts/csimp-scan.sh
+
+# compiler-trust-gate (s853): the failure path `make csimp` never had. Fires on
+# an escape site (@[csimp] / @[implemented_by] / @[extern]) with no
+# reason-carrying entry in .compiler-trust-registry.json. These bypass
+# `#print axioms` entirely (lean4#7463), so a NEW one appearing silently is the
+# worst case the honesty machinery can have.
+csimp-gate: ; @python3 scripts/compiler-trust-scan.py --gate
+csimp-selftest: ; @python3 scripts/compiler-trust-scan.py --self-test
 
 imports:
 	@bash scripts/check-imports.sh
