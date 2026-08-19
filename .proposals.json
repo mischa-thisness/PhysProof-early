@@ -1320,6 +1320,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-19-002",
+      "created_at": "2026-08-19T03:04:18Z",
+      "expires_at": "2026-09-18T03:04:18Z",
+      "session": 851,
+      "level": 2,
+      "title": "A second make end overwrites the session's TRUE emission score with a near-empty post-close-out window",
+      "rationale": "MEASURED s851: the first close-out recorded Emission 100/100 EXCELLENT (25 activity, 22 thinking, 1 SVG). Running 'make end' a second time recorded 22/100 LOW (2 activity, 2 thinking, 0 SVG) for the SAME session number, replacing it. The record was wrong in the DB until restored by hand.\n\nMECHANISM (read, not guessed). emission-compliance.py delimits a session window by session_start/session_end events in JOURNAL/activity.log (:190-242). A completed close-out EMITS session_end, so any later run measures a new window containing only post-close-out work. record_session() then dedupes by session number (:466 removes prior entries for that session) and appends, so LAST WRITE WINS -- even though the two writes measured different windows under the same label. The number is true for the window and false for the session: the same true-number/wrong-question shape as the s851 chrome/landscape/Layer-4 findings.\n\nWHY IT MATTERS. The DB feeds the analytics line ('compliance-trend improving') and the briefing, so a spurious LOW becomes next session's evidence. It is silent: nothing warns that a record was replaced by a measurement of a different window, and the close-out prints the LOW score as if it described the session.\n\nSUGGESTED SHAPE (not implemented, deliberately -- this changes lifecycle semantics and deserves its own before/after): key records by (session, window_start) rather than session alone; or refuse to replace an existing record whose window strictly contains the new one; or have --record skip when the window is empty of activity and say so, rather than writing a 22. Whichever is chosen, the close-out should say 'window since session_end at HH:MM' next to the score so a reader can see WHICH window produced it.\n\nREPRO: run 'make end' twice in a session; compare .emission-compliance.json before and after the second run.\n\nRelated s851 instances of the same class: a header budget measuring an element the page lacks (fixed, e9e9bf6e1), a gzip assertion that never executed (86e6f166b, peer), a width-only sweep blind to height (bc29ee9c6).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

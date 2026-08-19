@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T20:10:57.324771",
+  "generated": "2026-08-18T21:01:07.350927",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38238,188 +38238,7 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [
-    {
-      "type": "strategy",
-      "context": "session_845",
-      "description": "session 845: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "objectivity_bound_sharpness",
-      "description": "Iteration D: is the factor 2 in redundancy_le_of_capacity TIGHT? Working hypothesis from statement-analysis: 2 is attained by an Araki-Lieb-SATURATING (globally pure, maximally quantum) profile at delta=0 \u2014 exactly the regime objectivity does NOT live in \u2014 while a classical-correlations premise (Hol"
-    },
-    {
-      "type": "discovery",
-      "context": "objectivity_bound_sharpness",
-      "description": "STATEMENT-VERIFIED both sides before authoring. The purification RANK argument settled the witness design: no qubit system admits the extensive half-entropy profile (purifying dimension must reach rank(rho_E1)*rank(rho_E2)=4), so the sharpness witness is TWO BELL PAIRS on a two-qubit system \u2014 realiz"
-    },
-    {
-      "type": "pattern",
-      "context": "narrative_eviction",
-      "description": "hb-558 structural fix landed: evict-stale-narratives.py IMPORTS the generator's own compute_input_hash/sorry_summary_for_file so the eviction criterion is the cache-validity criterion by construction \u2014 no second implementation to drift. Wired into end-session Phase A after both scans join. First-run"
-    },
-    {
-      "type": "discovery",
-      "context": "witness_census",
-      "description": "The tenth rigor detector is live and its first run rewrote my picture of the tree: 49 of 228 structures are quantified over (3+ binder sites) with ZERO named in-tree producers. The headline is Observable itself \u2014 the backbone type of the quantum layer, 55 binder sites across 3 files, and not one def"
-    },
-    {
-      "type": "strategy",
-      "context": "session_846",
-      "description": "session 846: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_846",
-      "description": "Iteration 5 plan per the narrative's own item 1: PRE-FLIGHT horizontalLift_unique the s838 way (print the signature, ask if topological-grade uniqueness is provable WITHOUT ODE structure) \u2014 no swing if it lands on Layer 7; then the cheap genuine census answer (standardObservable witness for the Obse"
-    },
-    {
-      "type": "strategy",
-      "context": "session_847",
-      "description": "session 847: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "matrix_lift_falsifier",
-      "description": "s847: RUN the s840 item-2 falsifier instead of carrying it a fourth session. The claim made three times: the Layer-7 referent (~900 LOC manifold-valued Picard-Lindelof) is the only road to the horizontalLift twins. The probe: solve g' = -A(t)*g in the MATRIX Banach algebra via Mathlib's actual ODE A"
-    },
-    {
-      "type": "strategy",
-      "context": "session_848",
-      "description": "session 848: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "matrixLift_unitary_stay",
-      "description": "Statement-verify first (s838 discipline), then: u := g\u00b7g\u2020 satisfies u' = -A\u00b7u + u\u00b7A with u 0 = 1; the constant 1 solves the same ODE; the field X \u21a6 -A\u00b7X + X\u00b7A is Lipschitz (bound 2\u00b7\u2016A\u2016), so the same Gronwall uniqueness machinery s847 used for matrixLift_unique closes u \u2261 1 || Like checking a spinnin"
-    },
-    {
-      "type": "discovery",
-      "context": "matrixLift_mem_unitary",
-      "description": "The two unitarity equations cost DIFFERENT mathematics, measured in the proof: star g * g = 1 propagates with NO uniqueness theorem (derivative cancels pointwise, mean-value constancy closes it), while g * star g = 1 genuinely costs Gronwall (derivative -(A u)+u A vanishes only where u commutes with"
-    },
-    {
-      "type": "strategy",
-      "context": "session_849",
-      "description": "session 849: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "matrixLift_chained_exists",
-      "description": "Grok-review plan approved by Mischa (Phase 0+1). Mathlib grep done: no Icc-concatenation combinator for ODE solutions exists (only manifold-grade piecewise for autonomous IsMIntegralCurveOn). Design: (1) generic glue lemma \u2014 two HasDerivWithinAt solutions on Icc a b / Icc b c agreeing at b glue via "
-    },
-    {
-      "type": "strategy",
-      "context": "matrixLift_chained_exists",
-      "description": "Grok-review plan approved by Mischa (Phase 0+1). Mathlib grep done: no Icc-concatenation combinator for ODE solutions exists (only manifold-grade piecewise for autonomous IsMIntegralCurveOn). Design: (1) generic glue lemma \u2014 two HasDerivWithinAt solutions on Icc a b / Icc b c agreeing at b glue via "
-    },
-    {
-      "type": "strategy",
-      "context": "matrixLift_chained_exists",
-      "description": "Grok-review plan approved by Mischa (Phase 0+1). Mathlib grep done: no Icc-concatenation combinator for ODE solutions exists (only manifold-grade piecewise for autonomous IsMIntegralCurveOn). Design: (1) generic glue lemma \u2014 two HasDerivWithinAt solutions on Icc a b / Icc b c agreeing at b glue via "
-    },
-    {
-      "type": "discovery",
-      "context": "matrixLift_chained_exists",
-      "description": "The seam costs nothing analytic: for t strictly on one side of the junction b, the far interval Icc b c is not in the closure at t, so HasFDerivWithinAt.of_notMem_closure makes that one-sided derivative vacuous; only AT the junction do both sides carry content and HasDerivWithinAt.union joins them. "
-    },
-    {
-      "type": "discovery",
-      "context": "axiom-simulator",
-      "description": "The /axiom-simulator dependents panel had rendered 'No tracked dependents' for EVERY axiom since it shipped: renderAxiomSimulatorView reads a.dependents||a.unblocks||a.affects, and push-dashboard.sh shipped .axiom-stratification.json entries that carry none of those keys. Grok's 'axiom impact report"
-    },
-    {
-      "type": "discovery",
-      "context": "genuine-closure-check",
-      "description": "First run of the kernel-truth join on the genuine bucket: of 577 genuine-classified done declarations, 458 are pure-kernel, 114 carry a non-kernel axiom (98 project-axiom, 9 native_decide, 7 sorryAx). The 7 sorryAx ones are real: five Connection.lean defs (holonomy, holonomyGroup, parallelTransport,"
-    },
-    {
-      "type": "pattern",
-      "context": "emit-form",
-      "description": "Test of the emit form after two repeat quoting slips in one session: message in a variable, flags after it, so the plg-conf flag can never be swallowed into the message. || Putting the stamp on the envelope instead of inside the letter"
-    },
-    {
-      "type": "strategy",
-      "context": "session_850",
-      "description": "session 850: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_unique",
-      "description": "In-house-before-Mathlib is the missing half of read-before-write: s849 grepped Mathlib for an Icc-concatenation combinator (correctly: none), but PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean has carried exists_horizontalLift_Icc_of_linear (general linear field, any Banach E, any [a,b], t"
-    },
-    {
-      "type": "discovery",
-      "context": "matrixLift_chained_exists",
-      "description": "matrixLift_chained_exists (s849, ~130 LOC bespoke: glueAt + seam lemma + short-window PL + slab induction) is a 15-line corollary of exists_horizontalLift_Icc_of_linear (HorizontalLiftPicard.lean, s786-787) at A t := ContinuousLinearMap.mul \u211d \ud835\udd38 (A t), with opNorm_mul_apply_le supplying the operator "
-    },
-    {
-      "type": "discovery",
-      "context": "horizontalLift_unique",
-      "description": "Landed horizontalLift_Icc_unique_of_linear + horizontalLift_Icc_existsUnique_of_linear (HorizontalLiftPicard.lean): for a linear field g' = -(A t) g on ANY Banach E with \u2016A t\u2016 \u2264 M on [a,b), two solutions agreeing at a agree on [a,b] \u2014 Gronwall via ODE_solution_unique_of_mem_Icc_right, Lipschitz cons"
-    },
-    {
-      "type": "discovery",
-      "context": "weighted_stepFun_L2_convergence",
-      "description": "prop-2026-08-08-005 measured, finally (ten sessions carried unrun): the s849 axiom-closure census puts weighted_stepFun_L2_convergence at 61 reportable carriers today (s801: 54, s833: 70 \u2014 different instruments; this one is the batch collectAxioms sweep, private decls included). By FILE: PVMIntegrat"
-    },
-    {
-      "type": "pattern",
-      "context": "in_house_before_mathlib",
-      "description": "In-house-before-Mathlib is a real half of read-before-write, and today it bit TWICE in one afternoon in opposite directions: (1) s849 grepped Mathlib for an Icc-gluing combinator and re-derived what HorizontalLiftPicard.lean (same directory) had held since s786; (2) I then wrote a 224-line un-import"
-    },
-    {
-      "type": "strategy",
-      "context": "Cylindrical.lean",
-      "description": "prop-2026-08-17-001 approved and started: Cylindrical.lean design fixed after a 4-sweep research pass (local Mathlib has IsProjectiveMeasureFamily/projectiveFamilyContent/infinitePi but NO general Kolmogorov extension, NO Bochner, NO MeasurableSpace on WeakDual; bochner/OSforGFF prove Minlos on IsHi"
-    },
-    {
-      "type": "strategy",
-      "context": "session_851",
-      "description": "session 851: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_unique",
-      "description": "Pre-flight before the bundle-grade brick: the s850 uniqueness lives over a Banach chart (E, A : \u211d \u2192 E \u2192L E); the marker lives over PrincipalBundle G P M with TopologicalSpace P and a Classical.choose velocity. Before writing ONE line of statement, print the binders of HorizontalPath, ConnectionForm,"
-    },
-    {
-      "type": "discovery",
-      "context": "exists_bundle_horizontalLift_unitary",
-      "description": "LANDED: PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean \u2014 the first NON-ABELIAN bundle-grade horizontal lift in the tree. exists_bundle_horizontalLift_unitary(_from): over a locally trivial principal (unitary \ud835\udd38)-bundle (\ud835\udd38 any complete normed *-algebra, so U(n) for every n), per-chart anti-Herm"
-    },
-    {
-      "type": "discovery",
-      "context": "exists_crossChart_pointCurve",
-      "description": "Pre-flight finding: the tree already had BOTH bundle-grade replacement statements \u2014 exists_bundle_horizontalLift_from (S5, s799) and horizontalLift_deriv_uniqueness (s799) \u2014 but ONLY over Multiplicative E, an abelian group; and Stage 4 exists_crossChart_pointCurve is generic in G with an abstract so"
-    },
-    {
-      "type": "pattern",
-      "context": "matrixLift_mem_unitary_Icc",
-      "description": "Reusable: a [0,T] conservation law transports to any window [lo,hi] by composing with u \u21a6 u+lo \u2014 ContinuousOn.comp (continuous_add_const lo).continuousOn for continuity, HasDerivWithinAt.scomp with ((hasDerivAt_id u).add_const lo).hasDerivWithinAt for the right-derivative (one_smul closes), MapsTo ("
-    },
-    {
-      "type": "pattern",
-      "context": "SolOdeUnitary",
-      "description": "Reusable: to feed a group-valued curve to a Stage-4-style assembly when the ODE lives in the ambient algebra, define c s := if h : g s \u2208 G then \u27e8g s, h\u27e9 else a and prove the derivative statement on the COERCION (c s : \ud835\udd38) via HasDerivWithinAt.congr_of_mem over the window \u2014 junk off-window is never in"
-    },
-    {
-      "type": "pattern",
-      "context": "responsive-audit-loop",
-      "description": "make mobile-audit --local-shell renders the WORKING TREE shell against live production data in ~10 seconds \u2014 puppeteer intercepts only the document request and answers it with a locally built buildSpaHtml(), letting every /api call pass through. Uncommitted CSS measured against real data, no deploy,"
-    },
-    {
-      "type": "pattern",
-      "context": "responsive-audit-loop",
-      "description": "make mobile-audit --local-shell renders the WORKING TREE shell against live production data in ~10 seconds: puppeteer intercepts only the document request and answers it with a locally built buildSpaHtml(), letting every /api call pass through. Uncommitted CSS measured against real data, no deploy, "
-    },
-    {
-      "type": "discovery",
-      "context": "ilean-edges",
-      "description": "The declaration-level dependency graph already existed on disk: Lean's .ilean v5 files carry every reference with its enclosing declaration name (0-based lines; full range starts at the docstring); 39k raw edges, 27k after dropping #check/example enclosures and collapsing projections; the only scrip"
-    }
-  ],
+  "activity_strategies": [],
   "effectiveness": [
     {
       "strategy": "decomposition:point-anchored-from-variants-then-window-transfer",
@@ -43724,7 +43543,7 @@
     "journal_insights": 4733,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 36,
+    "activity_events": 0,
     "effectiveness_scored": 346
   },
   "by_module": {
