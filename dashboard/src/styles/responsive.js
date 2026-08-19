@@ -172,6 +172,38 @@ export const RESPONSIVE_CSS = `
 }
 
 /* ===================================================================== */
+/* == SHORT VIEWPORTS: a rotated phone is not a small tablet =========== */
+/* ===================================================================== */
+/* Landscape phones are wide enough to read as the tablet tier and short
+   enough that the tier's header is most of the screen: measured on live
+   production at 844x390, the header came to 207px, 53% of the viewport,
+   leaving 183px for the page. Width-only breakpoints cannot see this, which
+   is why it survived a sweep that covered eight widths -- every one of them
+   in portrait. Height is the constraint here, so the query asks about height:
+   drop the subtitle and the identity chips (both reachable from More > Docs),
+   shrink the logo, and give the content back. */
+@media (max-width: 1023px) and (max-height: 500px) {
+  .pp-subtitle { display: none; }
+  .pp-meta-link { display: none !important; }
+  .logo-wrap svg { height: 30px; }
+  .pp-header { gap: 2px 8px; margin-bottom: 4px; }
+  .pp-header h1 { font-size: 19px !important; }
+  #header { padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: 4px; }
+  .pp-stats { margin-top: 0 !important; }
+  /* Collapse the stat chips behind the "more" toggle, the way a portrait phone
+     already does (s584c). On a 360px-tall screen the full set wraps to three
+     rows and the header still reaches 45%; the metrics are the least urgent
+     thing on a screen this short, and one tap brings them back. */
+  .pp-stats > .pp-stat-clickable ~ .pp-stat-clickable { display: none; }
+  .pp-stats:has(.pp-stats-extra.expanded) > .pp-stat-clickable ~ .pp-stat-clickable { display: inline-flex; }
+  .pp-stats-toggle { min-height: 34px; }
+  /* The drawer and the More sheet are viewport-height fractions; on a 390px
+     tall screen 55vh is 214px, so give them more of it. */
+  .detail-drawer { max-height: 78vh; }
+  #tab-more-menu { max-height: calc(100dvh - var(--tabbar-h, 52px) - 8px); }
+}
+
+/* ===================================================================== */
 /* == TABLET (600-1023): header nav + Live segmented control =========== */
 /* ===================================================================== */
 @media (min-width: 600px) and (max-width: 1023px) {
@@ -226,7 +258,7 @@ export const RESPONSIVE_CSS = `
   .more-label { font-size: 10px; padding: 8px 14px 4px; }
   /* The caret is a glyph rather than text, so it does not carry the type floor,
      but at 8px beside 11px labels it reads as a speck on a touch screen. */
-  .nav-more-btn .ps-caret { font-size: 10px; }
+  .nav-more-btn .ps-caret { font-size: 11px; }
 }
 /* The Actions section (Search / Toggle theme) duplicates affordances that
    exist as their own controls on desktop. */
