@@ -151,14 +151,23 @@ function boot() {
     // ---- panels
     const panels = { guide: els.guide, legend: els.legend, time: els.timeline, keys: els.keys };
     const panelBtn = { guide: els.btnGuide, legend: els.btnLegend, time: els.btnTime, keys: els.btnKeys };
+    // Panels compete with the stage for room, and the constraint is HEIGHT, not
+    // width: a landscape phone (844x390) is wide enough to look like a desktop
+    // and short enough that an open guide card covers a third of the sun and
+    // clips its own body (measured on production: 105px of a 334px card, with
+    // the tools row below the fold and no scroll affordance). 500px is the same
+    // short-viewport threshold tests/dashboard-mobile-audit.js flags as `short`
+    // and styles/responsive.js keys its compact rules on.
+    function isCompactViewport() { return window.innerWidth <= 599 || window.innerHeight <= 500; }
+
     function togglePanel(name, force) {
       const p = panels[name]; if (!p) return;
       const show = force === undefined ? p.hidden : !!force;
       p.hidden = !show;
       if (panelBtn[name] && name !== 'keys') panelBtn[name].setAttribute('aria-pressed', show ? 'true' : 'false');
       if (name === 'guide') { if (show) guide.show(); else guide.hide(); }
-      // phones: one sheet at a time
-      if (show && window.innerWidth <= 599) for (const k of Object.keys(panels)) if (k !== name && k !== 'keys') { panels[k].hidden = true; if (panelBtn[k]) panelBtn[k].setAttribute('aria-pressed', 'false'); }
+      // one sheet at a time where there is no room for two
+      if (show && isCompactViewport()) for (const k of Object.keys(panels)) if (k !== name && k !== 'keys') { panels[k].hidden = true; if (panelBtn[k]) panelBtn[k].setAttribute('aria-pressed', 'false'); }
     }
     els.btnGuide.addEventListener('click', () => togglePanel('guide'));
     els.btnLegend.addEventListener('click', () => togglePanel('legend'));
@@ -167,7 +176,7 @@ function boot() {
     els.fabGuide.addEventListener('click', () => togglePanel('guide'));
     els.fabLegend.addEventListener('click', () => togglePanel('legend'));
     els.fabTime.addEventListener('click', () => togglePanel('time'));
-    if (window.innerWidth <= 599) togglePanel('guide', false);
+    if (isCompactViewport()) togglePanel('guide', false);
     if (store.get().t !== null) togglePanel('time', true);
     els.btnLayout.addEventListener('click', toggleLayout);
     els.btnNames.addEventListener('click', toggleNames);

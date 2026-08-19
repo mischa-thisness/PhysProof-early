@@ -135,7 +135,10 @@ button, input { font: inherit; }
 .a-panel .a-panel-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .a-panel .a-panel-head .a-x { margin-left: auto; min-width: 32px; min-height: 32px; background: none; border: 0; color: var(--text2); cursor: pointer; font-size: 16px; line-height: 1; border-radius: var(--radius-sm); }
 .a-panel .a-panel-head .a-x:hover { background: var(--bg2); color: var(--text-bright); }
-.a-panel .a-panel-body { padding: 8px 10px; overflow: auto; }
+/* min-height:0 is load-bearing, not decoration: a flex item defaults to
+   min-height:auto, which refuses to shrink below its content, so an
+   overflow:auto body inside a max-height card overflows instead of scrolling. */
+.a-panel .a-panel-body { padding: 8px 10px; overflow: auto; min-height: 0; }
 
 #atlas-guide { left: 12px; bottom: 64px; width: min(360px, calc(100% - 24px)); max-height: 40vh; display: flex; flex-direction: column; }
 #atlas-guide .a-panel-body { line-height: 1.5; }
@@ -203,6 +206,13 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 @media (max-width: 1023px) {
   #atlas-inspect { width: min(360px, calc(100% - 24px)); }
   #atlas-legend { max-height: 36vh; }
+  /* Touch tier: every bar control meets the 44px standard the rest of the
+     dashboard holds (components.js floors .nav-link the same way at the same
+     breakpoint). These render 59x32 / 25px tall otherwise -- reach given up to
+     save pixels the stage does not need. Covers the landscape phones too, which
+     are all narrower than 1023. */
+  #atlas-bar .a-btn, #atlas-bar button, #atlas-bar .a-back { min-height: 44px; display: inline-flex; align-items: center; }
+  #atlas-crumb button { min-height: 44px; }
 }
 @media (max-width: 599px) {
   #atlas-bar { gap: 6px; padding: 4px 6px; }
@@ -227,6 +237,18 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
   #atlas-fabs { display: flex; }
   #atlas-status { top: 8px; font-size: 12px; }
 }
+/* Short viewports (landscape phones: 844x390, 740x360, 932x430). These are wide
+   enough to miss every width-keyed rule above and short enough that a panel and
+   the stage cannot both have room. Panels stay reachable — bounded, scrollable,
+   and closed by default (see isCompactViewport in main.js) rather than open and
+   clipped. Same 500px threshold the mobile-audit harness marks "short". */
+@media (max-height: 500px) {
+  #atlas-guide, #atlas-legend { max-height: calc(100dvh - 108px); bottom: 12px; }
+  #atlas-guide { width: min(320px, calc(100% - 24px)); }
+  #atlas-keys { max-height: calc(100dvh - 24px); }
+  #atlas-inspect { max-height: calc(100dvh - 60px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
