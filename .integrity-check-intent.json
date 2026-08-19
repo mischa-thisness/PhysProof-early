@@ -44,6 +44,14 @@
     "sorry-docs": {
       "kind": "advisory",
       "reason": "Report form, and s854 measured why gating it would be wrong as written: the check enforces a `-- SORRY STATUS:` field that ZERO live sorrys carry, while all 7 non-exempt sorrys carry the `-- NOTE:` standard CLAUDE.md actually asks for. Its old headline (\"26/33 documented, 79%\") used the EXEMPT bucket as the numerator and hid both numbers. The report now prints the enforced convention, the stated convention, and the drift between them; gating would need the project to decide which convention is the standard, which is prop-2026-08-19-004's question. Self-test: `make sorry-docs-selftest`."
+    },
+    "imports": {
+      "kind": "advisory",
+      "reason": "Report form, and s854 RECONCILED it against source independently: 380 lean files (matching check-orphans' 380 reachable modules) and 50 whole-Mathlib imports, both reproduced by direct grep. The one clean report of the four checked that day. A new-nuclear-import ratchet is the obvious gate and is recommended in prop-2026-08-19-004, but it needs the 50 existing ones registered first, which is a decision about whether they are debt or design."
+    },
+    "proof-metrics": {
+      "kind": "advisory",
+      "reason": "Report form. s854 found its headline used the word 'proved' for a count of THEOREM DECLARATIONS in the environment (11467) -- including auto-generated ones and, crucially, theorems whose bodies carry a sorry -- while 'proved' is the load-bearing honest-count term meaning 577 genuine / 677 headline. Labels corrected and a theorems_with_sorry field added, which reads 33 and cross-checks exactly against the source-level 33 sorry tokens (7 open + 26 permanent). A suspicious-SHRINKAGE ratchet is the honesty-relevant gate and is recommended in prop-2026-08-19-004; the threshold is a judgement."
     }
   }
 }

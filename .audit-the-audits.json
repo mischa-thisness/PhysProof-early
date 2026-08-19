@@ -167,7 +167,7 @@
       "gate_mode_unused": false,
       "has_control": false,
       "control_reasons": [],
-      "declared_intent": null
+      "declared_intent": "advisory"
     },
     {
       "target": "axioms",
@@ -209,7 +209,7 @@
       "gate_mode_unused": false,
       "has_control": false,
       "control_reasons": [],
-      "declared_intent": null
+      "declared_intent": "advisory"
     },
     {
       "target": "noncomputable",
@@ -733,9 +733,7 @@
     "rigor-gate-advisory"
   ],
   "cannot_fail_and_intent_undeclared": [
-    "lint",
-    "imports",
-    "proof-metrics"
+    "lint"
   ],
   "gating_flag_available_but_not_passed": [
     "contagion",
