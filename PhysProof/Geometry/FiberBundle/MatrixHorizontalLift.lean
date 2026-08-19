@@ -869,7 +869,71 @@ theorem transport_mem_specialUnitaryGroup {Φt a : Matrix m m ℂ}
     Φt * a ∈ Matrix.specialUnitaryGroup m ℂ :=
   Submonoid.mul_mem _ hΦ ha
 
+/-- **EXISTENCE of an SU(n)-valued lift — the headline of this road.**
+
+For a coefficient that is continuous, norm-bounded, anti-Hermitian AND
+traceless on `[0, T]` — exactly the conditions saying `A t` takes values in
+the Lie algebra `su(n)` — the lift ODE `g' = -A(t)·g` has a solution on the
+WHOLE of `[0, T]` starting from any `g₀ ∈ SU(n)`, and that solution stays in
+`SU(n)` at every time.
+
+This is an assembly, and every piece was built separately on this road:
+
+* `matrixLift_chained_exists` (s849, re-proved s850 as a corollary of the
+  project's own general-linear existence) supplies the solution on an
+  arbitrary interval with no step-bound premise;
+* `matrixLift_mem_unitary` (s848) keeps it unitary — `star g · g` by
+  pointwise cancellation, `g · star g` by Gronwall against the constant
+  solution `1`;
+* `matrixLift_det_one` (s852) keeps the determinant at 1, via the in-house
+  Jacobi/Liouville formula, which is what upgrades `U(n)` to `SU(n)`;
+* `hasDerivWithinAt_entry` (s852) is the joint between the matrix-valued
+  hypothesis the first two consume and the entrywise one the third needs.
+
+Nothing manifold appears anywhere. Existence, uniqueness, staying in the
+gauge group, and right-equivariance are all theorems of the ambient Banach
+algebra plus Mathlib's ODE API plus one determinant derivative we had to
+build ourselves. The bundle-grade twins in `Connection.lean` remain open and
+untouched — their types carry no norm, and that gap is a TYPE, not a
+difficulty. -/
+theorem exists_matrixLift_mem_specialUnitaryGroup
+    (A : ℝ → Matrix m m ℂ) (T : ℝ) (hT0 : 0 ≤ T) (g₀ : Matrix m m ℂ) (C : ℝ≥0)
+    (hAc : ContinuousOn A (Icc 0 T))
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (hanti : ∀ t ∈ Icc (0 : ℝ) T, star (A t) = -(A t))
+    (htrace : ∀ t ∈ Icc (0 : ℝ) T, Matrix.trace (A t) = 0)
+    (h0 : g₀ ∈ Matrix.specialUnitaryGroup m ℂ) :
+    ∃ g : ℝ → Matrix m m ℂ, g 0 = g₀ ∧
+      (∀ t ∈ Icc (0 : ℝ) T,
+        HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) ∧
+      ∀ t ∈ Icc (0 : ℝ) T, g t ∈ Matrix.specialUnitaryGroup m ℂ := by
+  obtain ⟨hu0, hd0⟩ := Matrix.mem_specialUnitaryGroup_iff.mp h0
+  obtain ⟨g, hg0, hgd⟩ := matrixLift_chained_exists A T hT0 g₀ C hAc hC
+  refine ⟨g, hg0, hgd, ?_⟩
+  -- continuity comes free from differentiability on the interval
+  have hcont : ContinuousOn g (Icc 0 T) := HasDerivWithinAt.continuousOn hgd
+  -- the conservation laws want a right-derivative at interior times; the
+  -- `Icc`-within derivative restricts to `Ici` because `Icc 0 T` is a
+  -- neighbourhood of `t` within `Ici t` for `t ∈ Ico 0 T` (the s851 idiom).
+  have hIci : ∀ t ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Ici t) t := fun t ht =>
+    (hgd t (Ico_subset_Icc_self ht)).mono_of_mem_nhdsWithin
+      (Icc_mem_nhdsGE_of_mem ht)
+  intro t ht
+  refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨?_, ?_⟩
+  · exact matrixLift_mem_unitary A T g C
+      (fun s hs => hC s (Ico_subset_Icc_self hs))
+      (fun s hs => hanti s (Ico_subset_Icc_self hs))
+      hcont hIci (hg0 ▸ hu0) t ht
+  · refine matrixLift_det_one A T g
+      (fun s hs => htrace s (Ico_subset_Icc_self hs))
+      (MatrixDeterminantDerivative.continuousOn_det g (Icc 0 T)
+        (fun i j => (entryL i j).continuous.comp_continuousOn hcont))
+      (fun s hs i j => hasDerivWithinAt_entry (hIci s hs) i j)
+      (hg0 ▸ hd0) t ht
+
 -- Type-check verification (Core Principle 6)
+#check @exists_matrixLift_mem_specialUnitaryGroup
 #check @transport_mem_specialUnitaryGroup
 #check @linftyOp_nnnorm_entry_le
 #check @entryL
@@ -921,6 +985,7 @@ assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup_of_hasDe
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_const
 assert_no_sorry MatrixHorizontalLift.matrixLift_eq_fundamental_mul
 assert_no_sorry MatrixHorizontalLift.transport_mem_specialUnitaryGroup
+assert_no_sorry MatrixHorizontalLift.exists_matrixLift_mem_specialUnitaryGroup
 end PhysProof
 -- ============================================================
 
@@ -946,5 +1011,6 @@ assert_pure_kernel matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt
 assert_pure_kernel matrixLift_mul_const
 assert_pure_kernel matrixLift_eq_fundamental_mul
 assert_pure_kernel transport_mem_specialUnitaryGroup
+assert_pure_kernel exists_matrixLift_mem_specialUnitaryGroup
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
