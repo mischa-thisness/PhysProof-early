@@ -30,5 +30,13 @@
     "refused_since_session": 647,
     "note": "The `∃ inp` slack makes the literal Prop degenerately satisfiable by an input-echo program (and by a constant-output program while typeCheck is the constant stub). Reopened s647; DO NOT close via either escape. Honest closure: RM simulation-correctness (strong typeCheck_rm_simulable) + RM→BF compilation with a pinned input encoding, blocked on finite-VEnv environments.",
     "source_comment_line": 592
+  },
+  {
+    "decl_name": "uv_stability",
+    "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+    "degenerate_witness_shape": "geometric-coupling-sequence",
+    "refused_since_session": 852,
+    "note": "PROVED gameable, not merely suspected. The conclusion is a CLOSED statement -- N, _hN and _bsp appear nowhere in it -- and the halving flow g/2^k discharges all three conjuncts (initial condition, chaining, strict decrease). Exhibited as a term: RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable (pure kernel, zero sorry). The separation is proved too: no_couplingRecursion_of_halving shows NO CouplingRecursion has that sequence as its coupling flow, because the recursion forces r_k = 3*4^k/g^2 - b0 (unbounded) while remainder_bound caps |r_k| by the constant C_sf*g^2 + C_lf. DO NOT CLOSE AS STATED -- a one-line close is now literally available and taking it is the forbidden vacuous close (s573 LatticeLimit ruling + Physical Realism Principle). Honest repair: add a rate-bound clause demanding the flow lie between the two linear envelopes the file already proves (couplingRecursion_invSq_growth_linear upper, coupling_control lower). Statement change, gated: prop-2026-08-19-003.",
+    "source_comment_line": 412
   }
 ]

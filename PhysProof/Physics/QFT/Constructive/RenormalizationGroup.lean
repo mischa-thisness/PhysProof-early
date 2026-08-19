@@ -409,6 +409,7 @@ theorem uv_stability (N : ℕ) (_hN : 2 ≤ N)
           (∀ k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
           ∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by
   sorry
+  -- DO NOT CLOSE (s852, registered in .refused-escapes.json).
   -- NOTE (s852): the two claims below are no longer prose. The gaming
   --   witness is EXHIBITED as a term and the separation is PROVED in
   --   PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean
