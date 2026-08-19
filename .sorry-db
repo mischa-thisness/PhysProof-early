@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:01:06.397008",
+  "generated": "2026-08-18T21:17:36.471971",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -91,8 +91,7 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    },
-    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
+    }
   },
   "sorrys": [
     {
@@ -28594,10 +28593,12 @@
       "blocks": [
         "continuum"
       ],
-      "attempts": 24,
-      "last_attempt": "2026-08-05T16:59:56.178125",
-      "last_attempt_notes": "[partial] direct:attacked-the-target-itself-and-found-the-missing-clause: RAN MY OWN FALSIFIER from heartbeat 521 \u2014 after four sessions of working the layer BELOW a wall and never attacking, the falsifier was to attack a FATIGUED target directly. uv_stability was RED with only 2 strategy families, most under-invested by the Effort Protocol measure. RESULT ON THE TARGET: the documented verdict is CONFIRMED by construction, not inherited. Checked RGStep (blocking, coupling_in, coupling_out, flow) and BlockSpinTransformation (blockFactor + positivity, effectiveCoupling : R -> R an ARBITRARY function, effectiveCoupling_pos). effectiveCoupling := fun h => h/2 satisfies every law, so the halving witness IS constructible and the existential IS gameable. Closing it = fraud. Sorry stands. NEW FINDING the docstring does not state: the statement demands only coupling_out < coupling_in \u2014 DECREASE \u2014 and says nothing about the RATE, while the physics fixes the rate and this same file already formalizes it. CouplingRecursion: g_(k+1)^-2 = g_k^-2 + b0 + r_k with |r_k| <= C_sf g_k^2 + C_lf exp(-p0(g_k)). So g_k^-2 grows at most LINEARLY and g_k decays like 1/sqrt(k); the gaming witness g/2^k has g_k^-2 = 4^k/g^2, EXPONENTIAL. The defect is therefore ONE MISSING CLAUSE (a rate bound), not a diffuse gameability. LANDED, both assert_pure_kernel and neither resting on the Balaban package: couplingRecursion_invSq_growth_linear (g_k^-2 <= g_0^-2 + k*M by induction \u2014 the speed limit on asymptotic freedom, the half uv_stability omits) and couplingRecursion_increment_uniform_bound (once the coupling stays below gamma0 the increment is bounded by the CONSTANT b0 + C_sf gamma0^2 + C_lf, using exp(-p0 g) <= 1). Together with the existing coupling_control lower bound g_k^-2 >= g_0^-2 + k*b0/2, the flow is pinned between two LINEAR envelopes \u2014 which no geometric sequence lies in. VERDICT ON MY OWN HYPOTHESIS: this is ONE data point and it cuts both ways. Attacking the target reproduced the known diagnosis (supporting the hypothesis that the target is not where movement is), but the attack ALSO produced a new finding and two theorems the four road-sessions never would have \u2014 so the honest read is that attacking is not worthless, it is differently productive. Two more walls needed before the falsifier resolves.",
-      "tags": [],
+      "attempts": 25,
+      "last_attempt": "2026-08-18T22:01:16.258440",
+      "last_attempt_notes": "[partial] direct:execute-the-stated-reason-gaming-witness-EXHIBITED: GENUINE ATTEMPT, and it changes the verdict class. Rather than re-attack, I executed the file's own two never-run stated reasons (memory: stated_reasons_are_the_target -- 4/4 FALSE on execution; here both were TRUE and both are now theorems). LANDED in a new module RenormalizationGroupStatementAudit.lean, pure kernel, zero sorry: (1) uv_stability_conclusion_is_gameable proves the EXACT conclusion of uv_stability with NO BalabanStructuralPackage, no N, no hypothesis at all -- the conclusion is a closed statement (N/_hN/_bsp appear nowhere in it) and the halving flow g/2^k discharges all three conjuncts. (2) no_couplingRecursion_of_halving proves the separation the s795 prose asserted: NO CouplingRecursion has that sequence as its coupling flow, because the recursion forces r_k = 3*4^k/g^2 - b0 (unbounded) while remainder_bound + g_k<=g + exp(-p0)<=1 caps |r_k| by the constant C_sf*g^2 + C_lf; one pow_unbounded_of_one_lt step closes it. CONSEQUENCE: uv_stability is not an unproved hard theorem, it is a TRUE statement whose truth is free, sitting under a sorry that marks a DIFFERENT unstated theorem. Twenty-two prior attempts could not have failed for a mathematical reason. Per Effort-Protocol R7 this converts the bail from a self-authored reason string into a committed counterexample. uv_stability deliberately NOT closed (forbidden vacuous close, s573 LatticeLimit ruling + Physical Realism Principle); the one-line close is now visibly available and the module says so. REPAIR NEEDED (gated, statement change): add a rate-bound clause demanding rg_steps lie between the two linear envelopes the file already proves -- couplingRecursion_invSq_growth_linear (upper, s795) and coupling_control (lower). The separation theorem is what makes that clause bite. NEXT SESSION: do not re-attack; act on the proposal.",
+      "tags": [
+        "statement-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -28775,9 +28776,18 @@
           "result": "partial",
           "reason": "RAN MY OWN FALSIFIER from heartbeat 521 \u2014 after four sessions of working the layer BELOW a wall and never attacking, the falsifier was to attack a FATIGUED target directly. uv_stability was RED with only 2 strategy families, most under-invested by the Effort Protocol measure. RESULT ON THE TARGET: the documented verdict is CONFIRMED by construction, not inherited. Checked RGStep (blocking, coupling_in, coupling_out, flow) and BlockSpinTransformation (blockFactor + positivity, effectiveCoupling : R -> R an ARBITRARY function, effectiveCoupling_pos). effectiveCoupling := fun h => h/2 satisfies every law, so the halving witness IS constructible and the existential IS gameable. Closing it = fraud. Sorry stands. NEW FINDING the docstring does not state: the statement demands only coupling_out < coupling_in \u2014 DECREASE \u2014 and says nothing about the RATE, while the physics fixes the rate and this same file already formalizes it. CouplingRecursion: g_(k+1)^-2 = g_k^-2 + b0 + r_k with |r_k| <= C_sf g_k^2 + C_lf exp(-p0(g_k)). So g_k^-2 grows at most LINEARLY and g_k decays like 1/sqrt(k); the gaming witness g/2^k has g_k^-2 = 4^k/g^2, EXPONENTIAL. The defect is therefore ONE MISSING CLAUSE (a rate bound), not a diffuse gameability. LANDED, both assert_pure_kernel and neither resting on the Balaban package: couplingRecursion_invSq_growth_linear (g_k^-2 <= g_0^-2 + k*M by induction \u2014 the speed limit on asymptotic freedom, the half uv_stability omits) and couplingRecursion_increment_uniform_bound (once the coupling stays below gamma0 the increment is bounded by the CONSTANT b0 + C_sf gamma0^2 + C_lf, using exp(-p0 g) <= 1). Together with the existing coupling_control lower bound g_k^-2 >= g_0^-2 + k*b0/2, the flow is pinned between two LINEAR envelopes \u2014 which no geometric sequence lies in. VERDICT ON MY OWN HYPOTHESIS: this is ONE data point and it cuts both ways. Attacking the target reproduced the known diagnosis (supporting the hypothesis that the target is not where movement is), but the attack ALSO produced a new finding and two theorems the four road-sessions never would have \u2014 so the honest read is that attacking is not worthless, it is differently productive. Two more walls needed before the falsifier resolves.",
           "timestamp": "2026-08-05T16:59:56.178125"
+        },
+        {
+          "session": 852,
+          "strategy": "direct:execute-the-stated-reason-gaming-witness-EXHIBITED",
+          "result": "partial",
+          "reason": "GENUINE ATTEMPT, and it changes the verdict class. Rather than re-attack, I executed the file's own two never-run stated reasons (memory: stated_reasons_are_the_target -- 4/4 FALSE on execution; here both were TRUE and both are now theorems). LANDED in a new module RenormalizationGroupStatementAudit.lean, pure kernel, zero sorry: (1) uv_stability_conclusion_is_gameable proves the EXACT conclusion of uv_stability with NO BalabanStructuralPackage, no N, no hypothesis at all -- the conclusion is a closed statement (N/_hN/_bsp appear nowhere in it) and the halving flow g/2^k discharges all three conjuncts. (2) no_couplingRecursion_of_halving proves the separation the s795 prose asserted: NO CouplingRecursion has that sequence as its coupling flow, because the recursion forces r_k = 3*4^k/g^2 - b0 (unbounded) while remainder_bound + g_k<=g + exp(-p0)<=1 caps |r_k| by the constant C_sf*g^2 + C_lf; one pow_unbounded_of_one_lt step closes it. CONSEQUENCE: uv_stability is not an unproved hard theorem, it is a TRUE statement whose truth is free, sitting under a sorry that marks a DIFFERENT unstated theorem. Twenty-two prior attempts could not have failed for a mathematical reason. Per Effort-Protocol R7 this converts the bail from a self-authored reason string into a committed counterexample. uv_stability deliberately NOT closed (forbidden vacuous close, s573 LatticeLimit ruling + Physical Realism Principle); the one-line close is now visibly available and the module says so. REPAIR NEEDED (gated, statement change): add a rate-bound clause demanding rg_steps lie between the two linear envelopes the file already proves -- couplingRecursion_invSq_growth_linear (upper, s795) and coupling_control (lower). The separation theorem is what makes that clause bite. NEXT SESSION: do not re-attack; act on the proposal.",
+          "timestamp": "2026-08-18T22:01:16.258440"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 852,
+      "last_real_attempt_session": 852
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -57244,8 +57254,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

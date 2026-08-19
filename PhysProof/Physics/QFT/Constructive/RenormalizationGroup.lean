@@ -409,6 +409,14 @@ theorem uv_stability (N : ℕ) (_hN : 2 ≤ N)
           (∀ k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
           ∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by
   sorry
+  -- NOTE (s852): the two claims below are no longer prose. The gaming
+  --   witness is EXHIBITED as a term and the separation is PROVED in
+  --   PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean
+  --   (`uv_stability_conclusion_is_gameable`, `no_couplingRecursion_of_halving`,
+  --   both pure-kernel). Consequence: this is a STATEMENT finding with
+  --   corroborating evidence, not an unproved hard theorem — a one-line close
+  --   is now visibly available and taking it is fraud. The repair (a rate-bound
+  --   clause) is a gated statement change; see the proposal queue.
   -- NOTE: reopened 2026-06-11 (source-audit finding: gaming-witness close).
   --   The prior sorry-free body gamed the existential with a hand-built
   --   halving BlockSpin transformation and a constant step sequence,

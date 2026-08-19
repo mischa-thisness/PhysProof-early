@@ -227,6 +227,7 @@ import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Constructive.WickRotation
 import PhysProof.Physics.QFT.Constructive.ThermodynamicLimit
 import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
 -- Physics: QFT 2D Exact Solutions

@@ -1332,6 +1332,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-19-003",
+      "created_at": "2026-08-19T04:01:38Z",
+      "expires_at": "2026-09-18T04:01:38Z",
+      "session": 852,
+      "level": 3,
+      "title": "Restate uv_stability with a rate-bound clause \u2014 the gameability is now PROVED, not suspected",
+      "rationale": "FINDING (kernel-checked, s852, PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean, both theorems pure-kernel and sorry-free):\n\n1. uv_stability_conclusion_is_gameable proves the EXACT conclusion of uv_stability with NO BalabanStructuralPackage, no N, and no hypothesis of any kind. The conclusion is a closed statement -- N, _hN and _bsp appear nowhere in it -- and the halving flow g/2^k discharges all three conjuncts (initial condition, chaining, strict decrease).\n\n2. no_couplingRecursion_of_halving proves the separation: NO CouplingRecursion has that halving sequence as its coupling flow. The recursion g_{k+1}^-2 = g_k^-2 + b0 + r_k forces r_k = 3*4^k/g^2 - b0, which is unbounded, while remainder_bound together with g_k <= g and exp(-p0) <= 1 caps |r_k| by the constant C_sf*g^2 + C_lf.\n\nWHY THIS IS A DECISION AND NOT WORK: uv_stability has been the tree's most-neglected attackable target for 56 sessions with 22 real attempts logged. None of those attempts could have failed for a mathematical reason -- the statement is TRUE and its truth is free. The sorry is honest (it marks an unstated intended theorem) but its CLASS was wrong: it was ranked as an unproved hard theorem when it is a statement bug. The in-file NOTE suspected exactly this twice, in s573-derived prose and again in s795, and had never been executed. It is now executed.\n\nPROPOSED REPAIR (statement change, hence level 3 -- the s837 blanket L2 infrastructure authorization explicitly excludes statement changes): add a rate-bound clause to uv_stability's existential. The file already proves both envelopes the clause needs:\n  * upper: couplingRecursion_invSq_growth_linear (s795) -- g_k^-2 <= g_0^-2 + k*M for a uniform increment bound M;\n  * lower: coupling_control -- g_k^-2 >= g_0^-2 + k*b0/2.\nThe honest statement demands the rg_steps flow lie between those two linear envelopes -- equivalently, demands the flow BE a CouplingRecursion rather than merely decrease. no_couplingRecursion_of_halving is what makes that clause bite: it proves the gaming witness is excluded by exactly that clause and by nothing weaker.\n\nWHAT I DID NOT DO: uv_stability is deliberately left as an open sorry. A one-line close is now visibly available (the audit module proves its conclusion) and taking it would be the forbidden vacuous close the s573 LatticeLimit ruling and the Physical Realism Principle both refuse. The audit module says so in its docstring in as many words.\n\nASK: approve the restatement (and its shape), or reject and let uv_stability stand as written with the statement-bug tag now applied in .sorry-db. Either answer is actionable; leaving it open re-costs a briefing slot every session, which is what the last 56 sessions did.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
