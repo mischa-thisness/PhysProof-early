@@ -43,7 +43,14 @@ LINT_OUT=$(lake env lean "$TMPFILE" 2>&1 || true)
 # Or: "-- Found 0 errors in N declarations with M linters"
 
 # Check for import failures (modules that didn't compile)
-IMPORT_ERRORS=$(echo "$LINT_OUT" | grep -c 'does not exist' 2>/dev/null || echo 0)
+# `grep -c` PRINTS "0" and ALSO exits 1 on zero matches, so `|| echo 0`
+# appends a second "0" and the value becomes the two-line string "0\n0".
+# That made every clean run print `[: 0\n0: integer expected` from the
+# test below -- silently, for as long as this check could not fail (s854).
+# House idiom (lake-build.sh:175, start-session.sh:1083): swallow with
+# `|| true`, then default via parameter expansion.
+IMPORT_ERRORS=$(echo "$LINT_OUT" | grep -c 'does not exist' 2>/dev/null || true)
+IMPORT_ERRORS=${IMPORT_ERRORS:-0}
 
 FOUND_LINE=$(echo "$LINT_OUT" | grep -oP 'Found \d+ errors in \d+ declarations.*' | head -1 || true)
 

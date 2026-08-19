@@ -153,7 +153,7 @@
       "gate_mode_unused": false,
       "has_control": false,
       "control_reasons": [],
-      "declared_intent": null
+      "declared_intent": "advisory"
     },
     {
       "target": "imports",
@@ -732,9 +732,7 @@
     "allsets-lint",
     "rigor-gate-advisory"
   ],
-  "cannot_fail_and_intent_undeclared": [
-    "lint"
-  ],
+  "cannot_fail_and_intent_undeclared": [],
   "gating_flag_available_but_not_passed": [
     "contagion",
     "pillar-links",

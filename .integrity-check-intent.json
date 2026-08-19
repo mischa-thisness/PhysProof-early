@@ -52,6 +52,10 @@
     "proof-metrics": {
       "kind": "advisory",
       "reason": "Report form. s854 found its headline used the word 'proved' for a count of THEOREM DECLARATIONS in the environment (11467) -- including auto-generated ones and, crucially, theorems whose bodies carry a sorry -- while 'proved' is the load-bearing honest-count term meaning 577 genuine / 677 headline. Labels corrected and a theorems_with_sorry field added, which reads 33 and cross-checks exactly against the source-level 33 sorry tokens (7 open + 26 permanent). A suspicious-SHRINKAGE ratchet is the honesty-relevant gate and is recommended in prop-2026-08-19-004; the threshold is a judgement."
+    },
+    "lint": {
+      "kind": "advisory",
+      "reason": "Report form, and correctly so: the REAL gate is the Lean build, whose 6 build-gated linters (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs) block compilation on an unsuppressed error. `make lint` is the informational 19-linter sweep, and its 367 'errors' are Mathlib #lint vocabulary for findings from the 13 non-blocking linters (unusedArguments ~156, docBlame ~75, simpNF, dupNamespace, ...), consistent with docs/AUDIT-PROTOCOL.md. s854 reconciled the output and fixed a real shell bug it had been printing silently: grep -c prints 0 AND exits 1 on zero matches, so `|| echo 0` made IMPORT_ERRORS the two-line string 0\\n0 and the import-failure test threw '[: integer expected' on every clean run. Same hazard fixed at 4 latent sites in check-imports.sh; the project had already documented it three times (lake-build.sh:175, start-session.sh:1083, lean-oracle.sh:28) and two scripts still carried it."
     }
   }
 }

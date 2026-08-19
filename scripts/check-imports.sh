@@ -50,7 +50,9 @@ HEAVY_FILES=""
 
 for f in PhysProof/**/*.lean; do
     [ -f "$f" ] || continue
-    IMPORT_COUNT=$(grep -c '^import ' "$f" 2>/dev/null || echo 0)
+    # grep -c prints 0 AND exits 1 on zero matches (see run-lint.sh, s854)
+    IMPORT_COUNT=$(grep -c '^import ' "$f" 2>/dev/null || true)
+    IMPORT_COUNT=${IMPORT_COUNT:-0}
     TOTAL_IMPORTS=$((TOTAL_IMPORTS + IMPORT_COUNT))
     TOTAL_FILES=$((TOTAL_FILES + 1))
 
@@ -62,7 +64,8 @@ done
 
 # Check for 'import Mathlib' (nuclear option — should be narrowed)
 NUCLEAR=$(grep -rn '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null || true)
-NUCLEAR_COUNT=$(echo "$NUCLEAR" | grep -c 'import Mathlib' 2>/dev/null || echo 0)
+NUCLEAR_COUNT=$(echo "$NUCLEAR" | grep -c 'import Mathlib' 2>/dev/null || true)
+NUCLEAR_COUNT=${NUCLEAR_COUNT:-0}
 
 # Check for duplicate imports within files
 DUPES=""
@@ -77,11 +80,13 @@ done
 if $SUMMARY_MODE; then
     HEAVY_COUNT=0
     if [ -n "$HEAVY_FILES" ]; then
-        HEAVY_COUNT=$(printf '%s' "$HEAVY_FILES" | grep -c '\.lean' 2>/dev/null || echo 0)
+        HEAVY_COUNT=$(printf '%s' "$HEAVY_FILES" | grep -c '\.lean' 2>/dev/null || true)
+        HEAVY_COUNT=${HEAVY_COUNT:-0}
     fi
     DUPE_COUNT=0
     if [ -n "$DUPES" ]; then
-        DUPE_COUNT=$(printf '%s' "$DUPES" | grep -c '\.lean' 2>/dev/null || echo 0)
+        DUPE_COUNT=$(printf '%s' "$DUPES" | grep -c '\.lean' 2>/dev/null || true)
+        DUPE_COUNT=${DUPE_COUNT:-0}
     fi
     echo "$TOTAL_FILES files, $TOTAL_IMPORTS imports. Nuclear ('import Mathlib'): $NUCLEAR_COUNT. Heavy (>8): $HEAVY_COUNT. Dupes: $DUPE_COUNT."
     exit 0
