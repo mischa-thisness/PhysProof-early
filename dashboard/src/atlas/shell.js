@@ -206,13 +206,18 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 @media (max-width: 1023px) {
   #atlas-inspect { width: min(360px, calc(100% - 24px)); }
   #atlas-legend { max-height: 36vh; }
-  /* Touch tier: every bar control meets the 44px standard the rest of the
-     dashboard holds (components.js floors .nav-link the same way at the same
-     breakpoint). These render 59x32 / 25px tall otherwise -- reach given up to
-     save pixels the stage does not need. Covers the landscape phones too, which
-     are all narrower than 1023. */
-  #atlas-bar .a-btn, #atlas-bar button, #atlas-bar .a-back { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* Tablet and landscape-phone tier only (600-1023). The phone tier below already
+   meets the 44px standard -- measured 0 undersized controls at 390x844 and
+   320x568 -- so extending this down there only cost 48px of bar for nothing.
+   Between 600 and 1023 the bar rendered 59x32 buttons on touch devices: reach
+   given up to save pixels the stage does not need. Same standard, same
+   breakpoint, as components.js applies to .nav-link in the SPA. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  #atlas-bar .a-btn, #atlas-bar button, #atlas-bar .a-back { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   #atlas-crumb button { min-height: 44px; }
+  #atlas-btn-keys { min-width: 44px; }
 }
 @media (max-width: 599px) {
   #atlas-bar { gap: 6px; padding: 4px 6px; }
