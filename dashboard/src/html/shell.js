@@ -25,6 +25,30 @@ const HTML_HEAD = `<!DOCTYPE html>
   try{var t=localStorage.getItem('theme');
   if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}
 })();
+/* Start the state fetch before the app exists. Measured: the document is fully
+   received at ~107ms, but the client script is ~2MB and the browser spends
+   ~1.1s parsing it before any app code runs -- so the network sat idle while
+   the CPU chewed, and /api/state did not start until 1232ms. Kicking it here
+   overlaps a ~590ms download with that parse. fetchData() consumes this promise
+   on its first (non-lite) call and falls back to its own fetch if it is missing
+   or failed. The URL must stay identical to the one fetchData builds when
+   _stateHydrated is false. */
+(function(){
+  try{
+    /* Only when the bottleneck is CPU, not bandwidth. Measured both regimes:
+       unthrottled the fetch starts 386ms earlier and the graph lands ~470ms
+       sooner; on an emulated 5 Mbps link the same fetch competes with the
+       document's own bytes and pushed DOMContentLoaded 1.5s LATER. The
+       connection API says which regime we are in; when in doubt, skip it and
+       let fetchData issue its own request as before. */
+    var c=navigator.connection;
+    var fast=!c||(!c.saveData&&(c.effectiveType==='4g'||c.effectiveType===undefined)&&(!c.downlink||c.downlink>=5));
+    if(fast){
+      window.__ppStatePreload=fetch('/api/state?include=sessions,events,sysmetrics',{credentials:'same-origin'});
+      window.__ppStatePreload.catch(function(){});
+    }
+  }catch(_){window.__ppStatePreload=null;}
+})();
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>

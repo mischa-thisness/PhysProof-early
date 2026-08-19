@@ -5824,6 +5824,39 @@ var STATUS_ICONS = {
 var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
+// Detail-panel data: literature references and PLG narratives. Fetched OFF the
+// first-paint path (see fetchData) and at most once each; if one lands while a
+// node is selected, the open panel is re-rendered so the section fills in.
+var _panelDataInFlight = false;
+var _panelDataScheduled = false;
+// Idle prefetch: warm before the first click, but never in front of the graph.
+function _schedulePanelData() {
+  if (_panelDataScheduled || (refData && narrativeData)) return;
+  _panelDataScheduled = true;
+  var go = function() { loadPanelData(); };
+  if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 6000 });
+  else setTimeout(go, 2500);
+}
+function loadPanelData() {
+  if (_panelDataInFlight || (refData && narrativeData)) return;
+  _panelDataInFlight = true;
+  var want = [];
+  if (!refData) want.push(['/api/references', function(j) { refData = j; }]);
+  if (!narrativeData) want.push(['/api/narratives', function(j) { narrativeData = j; }]);
+  if (!want.length) { _panelDataInFlight = false; return; }
+  Promise.all(want.map(function(w) {
+    return fetch(w[0]).then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(j) { if (j) w[1](j); }).catch(function() {});
+  })).then(function() {
+    _panelDataInFlight = false;
+    _panelDataScheduled = false;
+    // Only repaint if something is actually showing this data.
+    try {
+      if (typeof selectedNode !== 'undefined' && selectedNode && typeof renderDetail === 'function') renderDetail();
+    } catch (e) {}
+  });
+}
+
 var refData = null;
 var narrativeData = null;
 var intelData = null;
@@ -8614,8 +8647,12 @@ function renderGraphView() {
   bindListViewHandlers();
 
   // Lazy-fetch intelligence data for decision-support overlays in inspect panel
-  // (also used by the proof-kind and effort stat-bar modals, which can open from any view)
-  loadIntelData();
+  // (also used by the proof-kind and effort stat-bar modals, which can open from any view).
+  // Deferred to idle: nothing on the first screen reads it, but it is ~164 KB that
+  // used to compete with the graph's own first paint. Every reader either awaits
+  // this promise (loadIntelData is memoised) or re-renders when it resolves.
+  if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 3000 });
+  else setTimeout(loadIntelData, 400);
 
   // Load mascot SVG inline (preserves animations, no white background)
   var mascotEl = document.getElementById('sidebar-mascot');
@@ -12640,6 +12677,10 @@ function renderDetail() {
     return;
   }
   if (mascotEl) mascotEl.style.display = 'none';
+  // On demand: a node is open, so the literature list and the plain-language
+  // gloss are now on screen. No-op once loaded / in flight; re-renders this
+  // panel when it lands.
+  if (!refData || !narrativeData) loadPanelData();
   var ctx = buildDetailCtx(selectedNode);
   // Build each group's HTML by reducing the per-section registry, then assemble
   // in the exact prior decision-first order: identity + state + context +
@@ -20574,16 +20615,35 @@ async function fetchData(retries) {
     // sessions signature change (i.e. a push landed). _stateHydrated gates it.
     var useLite = window._stateHydrated && appData && appData.state;
     var stateUrl = '/api/state?include=sessions,events,sysmetrics' + (useLite ? '&lite=1' : '');
-    var [resp, refResp, narrResp] = await Promise.all([
-      fetch(stateUrl),
-      refData ? Promise.resolve(null) : fetch('/api/references').catch(function() { return null; }),
-      narrativeData ? Promise.resolve(null) : fetch('/api/narratives').catch(function() { return null; })
-    ]);
+    // First paint waits on the STATE only. /api/references (~470 KB) and
+    // /api/narratives (~251 KB) feed the detail panel's literature list and its
+    // plain-language gloss -- nothing on screen before a node is clicked -- yet
+    // they used to sit in this Promise.all, so the first render blocked on 721 KB
+    // it could not use. Measured on production: they land at 606 ms and 300 ms
+    // against a 1467 ms first contentful paint. They are now kicked off without
+    // being awaited; every consumer is already null-guarded (the panel renders an
+    // honest blank until they arrive), and _refetchPanelData re-renders the panel
+    // if one lands while a node is open. See loadPanelData below.
+    // Consume the head preload on the first full fetch (see shell.js): it was
+    // started before this script finished parsing, so it is usually already in
+    // flight or done. Single-use, and any failure falls through to a normal
+    // fetch so a preload that 404s or races can never strand the app.
+    var resp = null;
+    if (!useLite && window.__ppStatePreload) {
+      var _pre = window.__ppStatePreload;
+      window.__ppStatePreload = null;
+      resp = await _pre.catch(function() { return null; });
+      if (resp && !resp.ok) resp = null;
+    }
+    if (!resp) resp = await fetch(stateUrl);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     var newData = await resp.json();
     _clearStaleDataNotice();
-    if (refResp && refResp.ok) refData = await refResp.json();
-    if (narrResp && narrResp.ok) narrativeData = await narrResp.json();
+    // NOT here: kicking these off right after the state made first paint fast
+    // but pushed the graph 630 ms LATER (measured), because parsing 721 KB of
+    // JSON competes with building ~9.3k SVG nodes on the same thread. They are
+    // requested on idle, and on demand the moment a panel actually needs them.
+    _schedulePanelData();
 
     if (newData.lite) {
       // Splice the cached heavy blobs back in so the wholesale appData=newData

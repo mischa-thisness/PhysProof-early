@@ -363,7 +363,16 @@ export const LEAN_REFS_JS = String.raw`
   }
 
   function start() {
-    load(function () { enhance(document.body); });
+    // Reference linking is a progressive enhancement: enhance() is a no-op until
+    // the index is ready (state !== 'ready' returns 0), and the MutationObserver
+    // below re-scans whatever arrives later, so nothing is lost by starting late.
+    // It was fetching 118 KB and running a full-document scan during boot --
+    // measured at 90 ms of main-thread time in a load profile, competing with the
+    // first render for no user-visible gain, since there is nothing to click yet.
+    // On idle instead; the timeout keeps it prompt on a busy main thread.
+    var warm = function () { load(function () { enhance(document.body); }); };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 600);
     try {
       new MutationObserver(function (muts) {
         for (var i = 0; i < muts.length; i++) {
