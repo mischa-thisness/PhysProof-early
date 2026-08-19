@@ -487,3 +487,61 @@ the room, and then trusting my eyes over its light. *(Analogy confidence: 80/100
 where: a detector is passive and single-signal, while the harness actively drives the interface
 across a dozen measures; and the failure was three independent scoping choices, not one misplaced
 device.)*
+
+### Coda (s851c) — the sweep had certified only one axis
+
+After the close-out had been written, a last check at a viewport the whole pass had never
+tried: a phone **rotated**. At 844×390 the header was **255px of 390 — 65%**, and at 740×360
+it was **298px of 360 — 83%**. The before-screenshot is the argument: on `/live` the header,
+the stat pills and the sub-nav filled the screen edge to edge and the feed had **zero visible
+rows**. Not cramped — absent.
+
+The mechanism is a sentence long. A landscape phone is wide enough to match the tablet tier
+(600–1023) and short enough that the tier's header is most of the screen. So the fix keys on
+the axis that actually constrains — `@media (max-width:1023px) and (max-height:500px)` — and
+gives up **content** (subtitle, identity chips, expanded stats, all still in More → Docs)
+while giving up no **reach**.
+
+| | before | after |
+|---|---|---|
+| 844×390 (iPhone 14 landscape) | 255px = 65% | 104px = 27% |
+| 740×360 | 298px = 83% | 104px = 29% |
+| 932×430 | — | 104px = 24% |
+
+**The lesson is about the harness, not the header.** 8 widths × 5 routes = 40 combinations,
+gate clean, deployed twice — and every width was portrait. A parameter sweep certifies only
+the axis it varies; the defect lived on the one it held fixed. "All 8 widths pass" reads as
+coverage, but the denominator was *widths*, not *viewports* — the same blind-denominator error
+this project has now made in four different instruments. So `--widths` learned to accept `WxH`
+pairs and the default set ships three landscape phones: the fix without the tripwire would
+just be waiting to regress.
+
+Three readings in the first landscape run looked like regressions. A controlled A/B — three
+reps per arm, both arms carrying the peer's `client-app.js` so the only variable was my
+stylesheet, built from isolated source copies so the shared tree was never mutated — showed
+that **none of them was what it looked like**. 1440 reading 249px against a 211px baseline:
+the arm *without* my change also read 249, and the split tracked stat-pill hydration (12 pills/5
+rows vs 18/7). Portrait `/live` reading 191px against 266px: that rep had `stat=0`, the stats
+had not loaded — an improvement that was really a missing element, which is the flattering
+kind of wrong. And 844×390 reading 255px against my own 207px baseline was a **real** +48px
+that belonged to the atlas seat's new nav chip, which they had measured independently and
+volunteered before I could go hunting in my own correct CSS. 255 − 207 = 48, to the pixel,
+from two instruments that never spoke. Accepted rather than mitigated: the band's landscape
+phones are absorbed by the new block, so the cost is only ever paid by portrait tablets at 16%
+of a 24% budget.
+
+One thing the fix had quietly borrowed got paid back: the short-viewport block first dropped
+the stat chip and its toggle to 34px. That bought 10px of a 390px viewport — 2.5% — against a
+44px target that WCAG, the Apple HIG, the rest of the tier and my own plan all agreed on.
+Shipping it would have been a silent exception to my own stated bar, so the height came back.
+Final gate: clean across 14 route/viewport combinations, landscape included.
+
+<!-- plg: conf=86 -->
+**In plain language.** I had tested a doorway by walking through it at every width a person
+could be, and concluded it was safe — having never once considered that a person might be
+carrying something, or ducking. The doorway was fine; my definition of "every way through"
+was the thing with a hole in it. *(Analogy confidence: 86/100. Breaks down where: a doorway's
+second dimension is obvious to anyone looking, whereas a viewport's height is genuinely easy
+to hold fixed without noticing — and the analogy has nothing to say about the more interesting
+half, which is that two of the three suspicious numbers turned out to be measurement noise and
+the third belonged to somebody else.)*
