@@ -168,7 +168,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs 44 standalone checks as of 2026-08-17 — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line), audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->46<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -278,12 +278,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-18T22:20:51-06:00 -->
+<!-- Last updated: 2026-08-18T23:13:41-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -311,14 +311,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       852 sessions
+       853 sessions
 
 ### Next Priority
-1. **`prop-2026-08-19-003` is a decision, not work.** Restate `uv_stability`
-   with the rate-bound clause, or reject and let it stand with the
-   `statement-bug` tag. Either answer is actionable; leaving it open re-costs a
-   briefing slot every session, which is what the last 56 sessions did.
-2. **The six gates that cannot fail** — `contagion`, `sorry-docs`, `csimp`,
-   `lint`, `imports`, `proof-metrics`. Per check: give it a nonzero-exit path,
-   or move it out of `INTEGRITY_CHECKS` into an explicitly advisory list. Both
+1. **`prop-2026-08-19-004`** — the four remaining unfailable checks. Two have
+   obvious ratchets (`imports`: no new nuclear imports; `proof-metrics`:
+   suspicious *shrinkage*, the honesty-relevant direction). Two are standards
+   decisions. Each new gate ships with its own two-sided self-test — that rule
+   was earned twice today.
+2. **Re-verify the other detectors' historical numbers.** Three of four bugs
+   found today lived in reports that had never been gates. `sorry-docs`
+   (79% coverage), `imports` (50 nuclear), and `proof-metrics` are all
 - …(truncated — see latest journal)

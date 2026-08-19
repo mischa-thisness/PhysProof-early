@@ -1,0 +1,105 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine-print >= 11 units (~8.6px)
+  (26, 46, 320, 20, "Session 853")
+  (26, 74, 340, 15, "the door turns once, and")
+  (26, 94, 340, 15, "everyone turns with it")
+  (26, 126, 300, 13, "right-equivariance at the matrix grade")
+  (300, 126, 62, 12, "PROVED")
+  (26, 176, 340, 15, "One base path. One fibre over")
+  (26, 196, 340, 15, "each end. One shared arrow.")
+  (30, 300, 60, 12, "fibre")
+  (150, 396, 190, 12, "the SAME element")
+  (150, 414, 190, 12, "moves every point")
+  (36, 456, 60, 12, "base")
+  (300, 456, 60, 12, "gamma")
+  (26, 506, 340, 15, "What keeps the whole orbit")
+  (26, 526, 340, 15, "inside the gauge group")
+  (44, 568, 200, 13, "A t bounded")
+  (44, 606, 240, 13, "star A = -A -> unitary")
+  (44, 644, 240, 13, "trace A = 0 -> det 1")
+  (150, 690, 200, 14, "stays in SU(n)")
+  (150, 710, 200, 12, "for all t in [0,T]")
+  (26, 748, 350, 14, "exists_matrixLift_mem_")
+  (26, 766, 350, 14, "specialUnitaryGroup")
+  (26, 790, 350, 11, "session 853 - 4 theorems + 2 gates, pure kernel")
+  (26, 806, 350, 11, "bundle grade untouched, by design")
+-->
+<defs>
+  <marker id="me1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="me2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8fb4ff"/>
+  </marker>
+  <linearGradient id="msu" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#50fa7b" stop-opacity="0.06"/>
+    <stop offset="1" stop-color="#50fa7b" stop-opacity="0.22"/>
+  </linearGradient>
+</defs>
+
+<rect width="460" height="820" fill="#0e1117"/>
+
+<text x="26" y="46" font-size="20" font-style="italic" fill="#e6edf3">Session 853</text>
+<text x="26" y="74" font-size="15" fill="#c9d4e3">the door turns once, and</text>
+<text x="26" y="94" font-size="15" fill="#c9d4e3">everyone turns with it</text>
+<text x="26" y="126" font-size="13" fill="#8b98ad">right-equivariance at the matrix grade</text>
+<rect x="292" y="112" width="80" height="20" rx="10" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="300" y="126" font-size="12" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- panel 1: the fibre and the shared element (stacked, full width) -->
+<text x="26" y="176" font-size="15" fill="#8fb4ff">One base path. One fibre over</text>
+<text x="26" y="196" font-size="15" fill="#8fb4ff">each end. One shared arrow.</text>
+
+<line x1="46" y1="446" x2="420" y2="446" stroke="#3a4356" stroke-width="1.6"/>
+<path d="M80,446 C160,434 260,436 360,446" fill="none" stroke="#8fb4ff" stroke-width="2" marker-end="url(#me2)"/>
+<circle cx="80" cy="446" r="4" fill="#e6edf3"/>
+<circle cx="360" cy="446" r="4" fill="#e6edf3"/>
+<text x="36" y="456" font-size="12" fill="#8b98ad">base</text>
+<text x="300" y="456" font-size="12" fill="#8b98ad">gamma</text>
+
+<line x1="80" y1="308" x2="80" y2="438" stroke="#4a5468" stroke-width="1.4"/>
+<line x1="360" y1="308" x2="360" y2="438" stroke="#4a5468" stroke-width="1.4"/>
+<text x="30" y="300" font-size="12" fill="#8b98ad">fibre</text>
+
+<g>
+  <circle cx="80" cy="330" r="4.5" fill="#8fb4ff"/>
+  <circle cx="80" cy="360" r="4.5" fill="#8fb4ff"/>
+  <circle cx="80" cy="390" r="4.5" fill="#8fb4ff"/>
+  <line x1="92" y1="330" x2="348" y2="322" stroke="#50fa7b" stroke-width="2.2" marker-end="url(#me1)"/>
+  <line x1="92" y1="360" x2="348" y2="352" stroke="#50fa7b" stroke-width="2.2" marker-end="url(#me1)"/>
+  <line x1="92" y1="390" x2="348" y2="382" stroke="#50fa7b" stroke-width="2.2" marker-end="url(#me1)"/>
+  <circle cx="360" cy="322" r="4.5" fill="#50fa7b"/>
+  <circle cx="360" cy="352" r="4.5" fill="#50fa7b"/>
+  <circle cx="360" cy="382" r="4.5" fill="#50fa7b"/>
+</g>
+<text x="150" y="396" font-size="12" fill="#50fa7b">the SAME element</text>
+<text x="150" y="414" font-size="12" fill="#50fa7b">moves every point</text>
+
+<!-- panel 2: the three su(n) conditions -->
+<text x="26" y="506" font-size="15" fill="#8fb4ff">What keeps the whole orbit</text>
+<text x="26" y="526" font-size="15" fill="#8fb4ff">inside the gauge group</text>
+
+<rect x="36" y="552" width="290" height="26" rx="6" fill="none" stroke="#4a5468" stroke-width="1.2"/>
+<rect x="36" y="590" width="290" height="26" rx="6" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<rect x="36" y="628" width="290" height="26" rx="6" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="44" y="568" font-size="13" fill="#8b98ad">A t bounded</text>
+<text x="44" y="606" font-size="13" fill="#50fa7b">star A = -A -&gt; unitary</text>
+<text x="44" y="644" font-size="13" fill="#50fa7b">trace A = 0 -&gt; det 1</text>
+
+<path d="M326,565 C360,600 366,630 372,660" fill="none" stroke="#4a5468" stroke-width="1.2"/>
+<path d="M326,603 C356,620 366,640 372,660" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<path d="M326,641 C352,648 366,652 372,660" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+
+<rect x="130" y="668" width="240" height="40" rx="20" fill="url(#msu)" stroke="#50fa7b" stroke-width="1.4"/>
+<text x="150" y="690" font-size="14" fill="#50fa7b">stays in SU(n)</text>
+<text x="150" y="710" font-size="12" fill="#8b98ad">for all t in [0,T]</text>
+<circle cx="348" cy="688" r="5" fill="#50fa7b">
+  <animate attributeName="r" values="4;5.6;4" dur="3.4s" repeatCount="indefinite"/>
+</circle>
+
+<text x="26" y="748" font-size="14" fill="#e6edf3">exists_matrixLift_mem_</text>
+<text x="26" y="766" font-size="14" fill="#e6edf3">specialUnitaryGroup</text>
+<text x="26" y="790" font-size="11" font-style="italic" fill="#6f7a94">session 853 &#183; 4 theorems + 2 gates, pure kernel</text>
+<text x="26" y="806" font-size="11" font-style="italic" fill="#6f7a94">bundle grade untouched, by design</text>
+</svg>

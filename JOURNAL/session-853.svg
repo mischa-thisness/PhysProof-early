@@ -1,0 +1,107 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 432, 16, "Session 853 - the door turns once, and everyone turns with it")
+  (40, 46, 424, 11, "right-equivariance: transport is multiplication by ONE element, the same for every point")
+  (760, 20, 40, 10, "PROVED")
+  (40, 76, 194, 10, "the fibre over one base point")
+  (620, 76, 199, 10, "what keeps the whole orbit inside")
+  (60, 196, 44, 8, "base")
+  (108, 90, 66, 8, "fibre")
+  (236, 118, 92, 8, "same arrow")
+  (236, 130, 92, 8, "every point")
+  (330, 196, 34, 8, "gamma")
+  (626, 100, 88, 8, "A t bounded")
+  (626, 122, 130, 8, "star A = -A -> unitary")
+  (626, 144, 130, 8, "trace A = 0 -> det 1")
+  (656, 176, 96, 9, "stays in SU(n)")
+  (656, 192, 96, 8, "for all t in [0,T]")
+  (40, 214, 655, 11, "a group action carries the whole fibre with one element, which is why the motion is reversible and two paths compose for free")
+  (40, 252, 383, 12, "exists_matrixLift_mem_specialUnitaryGroup - A valued in su(n)")
+  (470, 252, 320, 10, "MatrixHorizontalLift.lean:936")
+  (40, 294, 401, 9, "session 853 - 4 theorems + 2 gates, all pure kernel - bundle grade untouched, by design")
+-->
+<defs>
+  <marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="e2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8fb4ff"/>
+  </marker>
+  <linearGradient id="su" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#50fa7b" stop-opacity="0.05"/>
+    <stop offset="1" stop-color="#50fa7b" stop-opacity="0.20"/>
+  </linearGradient>
+</defs>
+
+<rect width="900" height="300" fill="#0e1117"/>
+
+<!-- ===== title band 0-50 ===== -->
+<text x="40" y="30" font-size="16" font-style="italic" fill="#e6edf3">Session 853 &#183; the door turns once, and everyone turns with it</text>
+<text x="40" y="46" font-size="11" fill="#8b98ad">right-equivariance: transport is multiplication by ONE element, the same for every point</text>
+<rect x="752" y="9" width="58" height="16" rx="8" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<text x="760" y="20" font-size="10" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- ===== LEFT panel: the fibre and the shared element ===== -->
+<text x="40" y="76" font-size="10" fill="#8fb4ff">the fibre over one base point</text>
+
+<!-- base line + the path gamma -->
+<line x1="60" y1="186" x2="400" y2="186" stroke="#3a4356" stroke-width="1.2"/>
+<path d="M110,186 C180,178 260,180 350,186" fill="none" stroke="#8fb4ff" stroke-width="1.4" marker-end="url(#e2)"/>
+<circle cx="110" cy="186" r="2.5" fill="#e6edf3"/>
+<circle cx="350" cy="186" r="2.5" fill="#e6edf3"/>
+<text x="60" y="196" font-size="8" fill="#8b98ad">base</text>
+<text x="330" y="196" font-size="8" fill="#8b98ad">gamma</text>
+
+<!-- the two fibres, drawn as vertical hairs -->
+<line x1="110" y1="98" x2="110" y2="180" stroke="#4a5468" stroke-width="1"/>
+<line x1="350" y1="98" x2="350" y2="180" stroke="#4a5468" stroke-width="1"/>
+<text x="108" y="90" font-size="8" fill="#8b98ad">fibre</text>
+
+<!-- four fibre points, each carried by the SAME arrow (identical dx,dy) -->
+<g>
+  <circle cx="110" cy="112" r="3" fill="#8fb4ff"/>
+  <circle cx="110" cy="134" r="3" fill="#8fb4ff"/>
+  <circle cx="110" cy="156" r="3" fill="#8fb4ff"/>
+  <line x1="118" y1="112" x2="342" y2="106" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#e1)"/>
+  <line x1="118" y1="134" x2="342" y2="128" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#e1)"/>
+  <line x1="118" y1="156" x2="342" y2="150" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#e1)"/>
+  <circle cx="350" cy="106" r="3" fill="#50fa7b"/>
+  <circle cx="350" cy="128" r="3" fill="#50fa7b"/>
+  <circle cx="350" cy="150" r="3" fill="#50fa7b"/>
+</g>
+<text x="236" y="118" font-size="8" fill="#50fa7b">same arrow</text>
+<text x="236" y="130" font-size="8" fill="#50fa7b">every point</text>
+
+<!-- ===== RIGHT panel: the three su(n) conditions and what each buys ===== -->
+<text x="620" y="76" font-size="10" fill="#8fb4ff">what keeps the whole orbit inside</text>
+
+<rect x="620" y="88" width="180" height="20" rx="4" fill="none" stroke="#4a5468" stroke-width="1"/>
+<rect x="620" y="110" width="180" height="20" rx="4" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<rect x="620" y="132" width="180" height="20" rx="4" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<text x="626" y="100" font-size="8" fill="#8b98ad">A t bounded</text>
+<text x="626" y="122" font-size="8" fill="#50fa7b">star A = -A -&gt; unitary</text>
+<text x="626" y="144" font-size="8" fill="#50fa7b">trace A = 0 -&gt; det 1</text>
+
+<!-- the three conditions funnel down into the SU(n) band -->
+<path d="M804,98 C824,120 820,148 800,166" fill="none" stroke="#4a5468" stroke-width="1"/>
+<path d="M804,120 C822,136 816,156 800,168" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<path d="M804,142 C818,152 812,164 800,170" fill="none" stroke="#50fa7b" stroke-width="1"/>
+
+<rect x="620" y="158" width="180" height="26" rx="13" fill="url(#su)" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="656" y="176" font-size="9" fill="#50fa7b">stays in SU(n)</text>
+<text x="656" y="192" font-size="8" fill="#8b98ad">for all t in [0,T]</text>
+<circle cx="638" cy="171" r="4" fill="#50fa7b">
+  <animate attributeName="r" values="3.2;4.4;3.2" dur="3.4s" repeatCount="indefinite"/>
+</circle>
+
+<!-- ===== principle caption 200-222 ===== -->
+<text x="40" y="214" font-size="11" fill="#c9d4e3">a group action carries the whole fibre with one element, which is why the motion is reversible and two paths compose for free</text>
+
+<!-- ===== metrics footer 235-278 ===== -->
+<text x="40" y="252" font-size="12" fill="#e6edf3">exists_matrixLift_mem_specialUnitaryGroup &#8212; A valued in su(n)</text>
+<text x="470" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+      data-lean-file="PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean" data-lean-line="936">MatrixHorizontalLift.lean:936 &#8599;</text>
+
+<!-- ===== attribution 285-300 ===== -->
+<text x="40" y="294" font-size="9" font-style="italic" fill="#6f7a94">session 853 &#183; 4 theorems + 2 gates, all pure kernel &#183; bundle grade untouched, by design</text>
+</svg>
