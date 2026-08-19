@@ -1,0 +1,112 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 449, 16, "Session 852 - the trace is the rate a volume changes")
+  (40, 46, 449, 11, "Jacobi and Liouville, built in house - and a theorem that was never a theorem")
+  (760, 20, 40, 10, "PROVED")
+  (40, 76, 237, 10, "det = signed volume of the box its rows span")
+  (460, 76, 188, 10, "the rate clause uv_stability forgot")
+  (180, 172, 22, 8, "row j")
+  (270, 141, 130, 8, "velocity of row j")
+  (236, 176, 108, 8, "along itself -> counts")
+  (150, 90, 96, 8, "sideways -> free")
+  (40, 193, 119, 9, "shear forever: area fixed")
+  (470, 92, 30, 8, "g^-2")
+  (800, 196, 55, 8, "RG step k")
+  (516, 118, 210, 8, "every CouplingRecursion lives here")
+  (700, 106, 148, 8, "halving: 4^k, leaves it")
+  (700, 118, 40, 8, "OPEN")
+  (40, 214, 666, 11, "a volume cannot feel an edge sliding along itself, so only the self-components count - and that sum is the trace")
+  (40, 252, 397, 12, "hasDerivWithinAt_det_of_mulLeft : (det g)' = trace X * det g")
+  (470, 252, 340, 10, "DeterminantDerivative.lean:272")
+  (40, 294, 392, 9, "session 852 - 15 theorems, all pure kernel - uv_stability left open, deliberately")
+-->
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8fb4ff"/>
+  </marker>
+  <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6f7a94"/>
+  </marker>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#50fa7b" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#50fa7b" stop-opacity="0.06"/>
+  </linearGradient>
+</defs>
+
+<rect width="900" height="300" fill="#0e1117"/>
+
+<!-- ===== title band 0-50 ===== -->
+<text x="40" y="30" font-size="16" font-style="italic" fill="#e6edf3">Session 852 &#183; the trace is the rate a volume changes</text>
+<text x="40" y="46" font-size="11" fill="#8b98ad">Jacobi and Liouville, built in house &#8212; and a theorem that was never a theorem</text>
+<rect x="752" y="9" width="58" height="16" rx="8" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<text x="760" y="20" font-size="10" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- ===== art body 60-195 : LEFT panel, the volume box ===== -->
+<text x="40" y="76" font-size="10" fill="#8fb4ff">det = signed volume of the box its rows span</text>
+
+<!-- the box: origin (105,178), r1 = (140,-26), r2 = (48,-70) -->
+<g>
+  <polygon points="105,178 245,152 293,82 153,108" fill="#8fb4ff" fill-opacity="0.10" stroke="#8fb4ff" stroke-width="1.2">
+    <animate attributeName="points" dur="9s" repeatCount="indefinite"
+      values="105,178 245,152 293,82 153,108;
+              105,178 245,152 316,86 176,112;
+              105,178 245,152 270,78 130,104;
+              105,178 245,152 293,82 153,108"/>
+  </polygon>
+  <!-- the two row vectors -->
+  <line x1="105" y1="178" x2="245" y2="152" stroke="#8fb4ff" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="105" y1="178" x2="153" y2="108" stroke="#8fb4ff" stroke-width="1.6" marker-end="url(#ar)"/>
+  <circle cx="105" cy="178" r="2.5" fill="#e6edf3"/>
+</g>
+
+<!-- velocity at the tip of row j, decomposed -->
+<line x1="245" y1="152" x2="292" y2="143" stroke="#6f7a94" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arm)"/>
+<text x="270" y="141" font-size="8" fill="#6f7a94">velocity of row j</text>
+<!-- self-component: parallel to r1, the one that counts -->
+<line x1="245" y1="152" x2="283" y2="145" stroke="#50fa7b" stroke-width="2" marker-end="url(#arg)"/>
+<text x="236" y="176" font-size="8" fill="#50fa7b">along itself &#8594; counts</text>
+<!-- cross-component: parallel to r2, free -->
+<line x1="153" y1="108" x2="177" y2="73" stroke="#6f7a94" stroke-width="1.2" stroke-dasharray="2 3" marker-end="url(#arm)"/>
+<text x="150" y="90" font-size="8" fill="#6f7a94">sideways &#8594; free</text>
+
+<text x="180" y="172" font-size="8" fill="#8b98ad">row j</text>
+<text x="40" y="193" font-size="9" fill="#e6edf3">shear forever: area fixed</text>
+
+<!-- ===== art body 60-195 : RIGHT panel, the rate envelope ===== -->
+<text x="460" y="76" font-size="10" fill="#8fb4ff">the rate clause uv_stability forgot</text>
+
+<!-- axes -->
+<line x1="490" y1="186" x2="856" y2="186" stroke="#3a4356" stroke-width="1"/>
+<line x1="490" y1="186" x2="490" y2="90" stroke="#3a4356" stroke-width="1"/>
+<text x="470" y="92" font-size="8" fill="#8b98ad">g^-2</text>
+<text x="800" y="196" font-size="8" fill="#8b98ad">RG step k</text>
+
+<!-- the two linear envelopes and the band between them -->
+<polygon points="490,178 856,104 856,142 490,178" fill="url(#band)"/>
+<line x1="490" y1="178" x2="856" y2="104" stroke="#50fa7b" stroke-width="1.2"/>
+<line x1="490" y1="178" x2="856" y2="142" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="516" y="118" font-size="8" fill="#50fa7b">every CouplingRecursion lives here</text>
+
+<!-- the halving witness: exponential, exits the band -->
+<path d="M490,180 C596,178 660,170 706,148 C748,128 772,112 792,96"
+      fill="none" stroke="#ffb454" stroke-width="1.6" stroke-dasharray="5 3">
+  <animate attributeName="stroke-dashoffset" from="0" to="16" dur="2.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="792" cy="96" r="3" fill="none" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="700" y="106" font-size="8" fill="#ffb454">halving: 4^k, leaves it</text>
+<text x="700" y="118" font-size="8" fill="#ffb454" letter-spacing="1">OPEN</text>
+
+<!-- ===== principle caption 200-222 ===== -->
+<text x="40" y="214" font-size="11" fill="#c9d4e3">a volume cannot feel an edge sliding along itself, so only the self-components count &#8212; and that sum is the trace</text>
+
+<!-- ===== metrics footer 235-278 ===== -->
+<text x="40" y="252" font-size="12" fill="#e6edf3">hasDerivWithinAt_det_of_mulLeft : (det g)&#8242; = trace X &#183; det g</text>
+<text x="470" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+      data-lean-file="PhysProof/Analysis/Matrix/DeterminantDerivative.lean" data-lean-line="272">DeterminantDerivative.lean:272 &#8599;</text>
+
+<!-- ===== attribution 285-300 ===== -->
+<text x="40" y="294" font-size="9" font-style="italic" fill="#6f7a94">session 852 &#183; 15 theorems, all pure kernel &#183; uv_stability left open, deliberately</text>
+</svg>

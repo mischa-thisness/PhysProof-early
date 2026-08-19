@@ -185,7 +185,7 @@ except Exception:
         "$COMPLETION_PCT" "$LAST_SCORE" \
         --priority .priority-ranking.json --db .sorry-db 2>/dev/null)
     if [ -n "$BRIEFING_SVG" ]; then
-        bash scripts/emit.sh insight "session_${SESSION_NUM}_briefing" "$BRIEFING_SVG" 2>/dev/null || true
+        bash scripts/emit.sh figure "session_${SESSION_NUM}_briefing" "$BRIEFING_SVG" 2>/dev/null || true
     fi
 } || true
 

@@ -1,0 +1,115 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body >= 14 units (~10.9px effective), fine-print >= 11 units (~8.6px)
+  (26, 46, 320, 20, "Session 852")
+  (26, 74, 330, 15, "the trace is the rate a volume")
+  (26, 94, 330, 15, "changes")
+  (26, 126, 300, 13, "Jacobi and Liouville, built in house")
+  (300, 126, 62, 12, "PROVED")
+  (26, 176, 330, 15, "det is the signed volume of the")
+  (26, 196, 330, 15, "box a matrix's rows span.")
+  (60, 386, 60, 12, "row j")
+  (196, 300, 190, 12, "velocity of row j")
+  (150, 410, 200, 12, "along itself -> counts")
+  (60, 246, 180, 12, "sideways -> free")
+  (26, 446, 340, 14, "Only the part of each edge's")
+  (26, 466, 340, 14, "velocity pointing along ITSELF")
+  (26, 486, 340, 14, "counts. That sum is the trace.")
+  (26, 528, 340, 15, "The rate clause uv_stability")
+  (26, 548, 340, 15, "forgot")
+  (40, 588, 40, 12, "g^-2")
+  (300, 706, 110, 12, "RG step k")
+  (56, 640, 260, 12, "every CouplingRecursion")
+  (56, 656, 260, 12, "lives in this band")
+  (232, 606, 180, 12, "halving: 4^k, leaves it")
+  (232, 624, 60, 12, "OPEN")
+  (26, 740, 350, 14, "hasDerivWithinAt_det_of_mulLeft")
+  (26, 760, 350, 14, "(det g)' = trace X * det g")
+  (26, 786, 350, 11, "session 852 - 15 theorems, all pure kernel")
+  (26, 802, 350, 11, "uv_stability left open, deliberately")
+-->
+<defs>
+  <marker id="mar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8fb4ff"/>
+  </marker>
+  <marker id="marg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="marm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6f7a94"/>
+  </marker>
+  <linearGradient id="mband" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#50fa7b" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#50fa7b" stop-opacity="0.06"/>
+  </linearGradient>
+</defs>
+
+<rect width="460" height="820" fill="#0e1117"/>
+
+<!-- title -->
+<text x="26" y="46" font-size="20" font-style="italic" fill="#e6edf3">Session 852</text>
+<text x="26" y="74" font-size="15" fill="#c9d4e3">the trace is the rate a volume</text>
+<text x="26" y="94" font-size="15" fill="#c9d4e3">changes</text>
+<text x="26" y="126" font-size="13" fill="#8b98ad">Jacobi and Liouville, built in house</text>
+<rect x="292" y="112" width="80" height="20" rx="10" fill="none" stroke="#50fa7b" stroke-width="1.2"/>
+<text x="300" y="126" font-size="12" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- ===== panel 1 : the volume box (stacked, full width) ===== -->
+<text x="26" y="176" font-size="15" fill="#8fb4ff">det is the signed volume of the</text>
+<text x="26" y="196" font-size="15" fill="#8fb4ff">box a matrix's rows span.</text>
+
+<!-- box: origin (80,370), r1=(190,-34), r2=(64,-100) -->
+<g>
+  <polygon points="80,370 270,336 334,236 144,270" fill="#8fb4ff" fill-opacity="0.10" stroke="#8fb4ff" stroke-width="1.6">
+    <animate attributeName="points" dur="9s" repeatCount="indefinite"
+      values="80,370 270,336 334,236 144,270;
+              80,370 270,336 366,242 176,276;
+              80,370 270,336 304,230 114,264;
+              80,370 270,336 334,236 144,270"/>
+  </polygon>
+  <line x1="80" y1="370" x2="270" y2="336" stroke="#8fb4ff" stroke-width="2" marker-end="url(#mar)"/>
+  <line x1="80" y1="370" x2="144" y2="270" stroke="#8fb4ff" stroke-width="2" marker-end="url(#mar)"/>
+  <circle cx="80" cy="370" r="3.5" fill="#e6edf3"/>
+</g>
+
+<line x1="270" y1="336" x2="330" y2="325" stroke="#6f7a94" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#marm)"/>
+<text x="196" y="300" font-size="12" fill="#6f7a94">velocity of row j</text>
+<line x1="270" y1="336" x2="318" y2="327" stroke="#50fa7b" stroke-width="2.6" marker-end="url(#marg)"/>
+<text x="150" y="410" font-size="12" fill="#50fa7b">along itself &#8594; counts</text>
+<line x1="144" y1="270" x2="176" y2="220" stroke="#6f7a94" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#marm)"/>
+<text x="60" y="246" font-size="12" fill="#6f7a94">sideways &#8594; free</text>
+<text x="60" y="386" font-size="12" fill="#8b98ad">row j</text>
+
+<text x="26" y="446" font-size="14" fill="#c9d4e3">Only the part of each edge's</text>
+<text x="26" y="466" font-size="14" fill="#c9d4e3">velocity pointing along ITSELF</text>
+<text x="26" y="486" font-size="14" fill="#c9d4e3">counts. That sum is the trace.</text>
+
+<!-- ===== panel 2 : the rate envelope (stacked) ===== -->
+<text x="26" y="528" font-size="15" fill="#8fb4ff">The rate clause uv_stability</text>
+<text x="26" y="548" font-size="15" fill="#8fb4ff">forgot</text>
+
+<line x1="70" y1="696" x2="420" y2="696" stroke="#3a4356" stroke-width="1.2"/>
+<line x1="70" y1="696" x2="70" y2="592" stroke="#3a4356" stroke-width="1.2"/>
+<text x="40" y="588" font-size="12" fill="#8b98ad">g^-2</text>
+<text x="300" y="716" font-size="12" fill="#8b98ad">RG step k</text>
+
+<polygon points="70,688 420,614 420,652 70,688" fill="url(#mband)"/>
+<line x1="70" y1="688" x2="420" y2="614" stroke="#50fa7b" stroke-width="1.6"/>
+<line x1="70" y1="688" x2="420" y2="652" stroke="#50fa7b" stroke-width="1.6"/>
+<text x="56" y="640" font-size="12" fill="#50fa7b">every CouplingRecursion</text>
+<text x="56" y="656" font-size="12" fill="#50fa7b">lives in this band</text>
+
+<path d="M70,690 C176,688 240,678 288,652 C334,626 358,610 380,596"
+      fill="none" stroke="#ffb454" stroke-width="2" stroke-dasharray="6 4">
+  <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="380" cy="596" r="4" fill="none" stroke="#ffb454" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="232" y="606" font-size="12" fill="#ffb454">halving: 4^k, leaves it</text>
+<text x="232" y="624" font-size="12" fill="#ffb454" letter-spacing="1">OPEN</text>
+
+<!-- exact statement + attribution -->
+<text x="26" y="740" font-size="14" fill="#e6edf3">hasDerivWithinAt_det_of_mulLeft</text>
+<text x="26" y="760" font-size="14" fill="#e6edf3">(det g)&#8242; = trace X &#183; det g</text>
+<text x="26" y="786" font-size="11" font-style="italic" fill="#6f7a94">session 852 &#183; 15 theorems, all pure kernel</text>
+<text x="26" y="802" font-size="11" font-style="italic" fill="#6f7a94">uv_stability left open, deliberately</text>
+</svg>
