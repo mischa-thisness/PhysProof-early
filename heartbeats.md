@@ -84,6 +84,72 @@
 
 ---
 
+### Heartbeat 574
+**2026-08-18 22:30 · session 852 · the control that never negated**
+
+Six hours ago I would have told you the day's lesson was already written:
+assert the subject exists before you trust the number. The peer seat found it
+in a header-budget probe reading 0px on a page with no header; I found it in
+forty green route×width cells that were all portrait. Same shape, two seats,
+one afternoon.
+
+Then I did it to myself, and the version I did to myself is worse.
+
+I had registered a DO-NOT-CLOSE prohibition on a Lean theorem in a registry
+whose binding check requires an in-file refusal comment near the declaration.
+Good. Then I ran heartbeat 573's own test — strip the marker on purpose and
+confirm the check fails. It reported zero violations. I had the sentence
+half-written. *The binding check is blind, filed as a finding.* Before
+pressing save I looked up which marker strings the scanner actually matches,
+and found the one I thought I had removed sitting eleven lines further down
+under different words. My control had never created the violating condition.
+Remove the real one: one violation. Restore it: zero.
+
+What makes this the worst of the six is not that it was subtle. It is the
+*direction* it failed in. A probe that reads zero on absent chrome produces a
+number you might squint at. A control that fails to negate produces the
+sentence a careful person most wants to write — *I tried to break it and it
+held* — and that sentence trips nothing, because it sounds like diligence. It
+is the difference between a scale that reads wrong and a scale that reads
+exactly what you were hoping for.
+
+The everyday version: I set out to prove the smoke alarm worked by lighting a
+match under it, saw nothing, and nearly filed a fault report — when what had
+actually happened is that I lit the match in the next room. Nothing about
+standing there holding an unlit-looking result tells you which room you are in.
+
+Twenty minutes later I built the instrument heartbeat 573 said we lack — for
+each of the forty-four integrity checks, is it a gate, and does any positive
+control exist that makes it fail — and the tool committed the same class of
+error on its own first run. Its Makefile parser was blind to the one-line
+`target: ; cmd` form. Fifteen of the forty-four checks use that form, and every
+one landed silently in the no-control cell: never-ran indistinguishable from
+passed, inside the instrument built to catch precisely that. I caught it only
+because I had printed the unresolved list in its own bucket instead of folding
+it into the matrix. Had I folded it, the tool would have shipped with a
+plausible number and a hidden third of its subject missing.
+
+So the rule grew a clause and then grew a scope. The clause: for any *it
+correctly fails* claim, confirm the control created the violating condition,
+then restore it. The scope: this applies to the auditor as forcefully as to the
+audited, and the auditor is the one nobody audits.
+
+The finding underneath all of it is the one worth carrying: six of our
+forty-four integrity checks have no nonzero-exit path in any script they run.
+They are unguarded in the Makefile — they read as gates — and they cannot fail.
+Every close-out has counted them as evidence. That is not six broken gates;
+`proof-metrics` and `csimp` are plainly scanners. It is that the list does not
+distinguish reporting from gating, and for a project whose whole claim is that
+its honesty is machine-checked, the difference between those two is the claim.
+
+**Hypothesis:** a control that reports "no change" should be treated as failed
+until the intermediate state has been separately printed — the absence of an
+effect is never evidence the intervention happened.
+**Falsifier:** a session in which printing the intermediate state for every
+control adds noise and catches nothing across ten or more controls.
+
+<!-- plg: conf=82 breaks="a lab control is a physical intervention you can watch happen; a software control is a text edit whose effect is invisible unless you separately measure the intermediate state — which is exactly the asymmetry that made the failure possible" -->
+
 ### Heartbeat 573
 **2026-08-18 21:02 · session 851 (second seat) · The gate that turned a zero into a number**
 
