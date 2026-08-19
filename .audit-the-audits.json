@@ -1,0 +1,626 @@
+{
+  "total_checks": 44,
+  "rows": [
+    {
+      "target": "audit",
+      "scripts": [
+        "audit-scan.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 3,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "vacuous-update",
+      "scripts": [
+        "detect-vacuous.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "contagion",
+      "scripts": [
+        "axiom-contagion.py"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "deps",
+      "scripts": [
+        "validate-deps.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "sig-drift",
+      "scripts": [
+        "signature-registry.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "sorry-docs",
+      "scripts": [
+        "sorry-doc-audit.py"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "csimp",
+      "scripts": [
+        "csimp-scan.sh"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "lint",
+      "scripts": [
+        "run-lint.sh"
+      ],
+      "can_fail": false,
+      "recipe_lines": 10,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "imports",
+      "scripts": [
+        "check-imports.sh"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "axioms",
+      "scripts": [
+        "axiom-audit.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "envcheck",
+      "scripts": [
+        "envcheck.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "proof-metrics",
+      "scripts": [
+        "proof-metrics.sh"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "noncomputable",
+      "scripts": [
+        "noncomputable-audit.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "struct-fields",
+      "scripts": [
+        "structure-field-audit.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "tautologies",
+      "scripts": [
+        "tautology-audit.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "instance-sorrys",
+      "scripts": [
+        "instance-sorry-audit.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "vacuous-axioms",
+      "scripts": [
+        "vacuous-axiom-audit.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "citation-lint",
+      "scripts": [
+        "citation-lint.sh"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "dashboard-yaml-lint",
+      "scripts": [
+        "dashboard-yaml-lint.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "proof-chain-lint",
+      "scripts": [
+        "proof-chain-lint.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "glossary-semantic",
+      "scripts": [
+        "check-glossary-semantic.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "has_control": true,
+      "control_reasons": [
+        "check-glossary-semantic.py --self-test"
+      ]
+    },
+    {
+      "target": "glossary-coverage",
+      "scripts": [
+        "check-glossary-coverage.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "check-glossary-coverage.py --self-test"
+      ]
+    },
+    {
+      "target": "doc-freshness",
+      "scripts": [
+        "check-doc-freshness.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "check-doc-freshness.py --self-test"
+      ]
+    },
+    {
+      "target": "doc-stale",
+      "scripts": [
+        "check-doc-staleness.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "pillar-links",
+      "scripts": [
+        "check-pillar-links.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "nolint-audit",
+      "scripts": [
+        "nolint-audit.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "check-bounds",
+      "scripts": [
+        "check-bound-widening.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make test-bound-widening` (derived)"
+      ]
+    },
+    {
+      "target": "honesty-self-test",
+      "scripts": [
+        "test-honesty-detectors.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "target IS a control harness"
+      ]
+    },
+    {
+      "target": "test-bound-widening",
+      "scripts": [
+        "test-bound-widening.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "target IS a control harness"
+      ]
+    },
+    {
+      "target": "plg-coverage",
+      "scripts": [
+        "plg-confidence-metric.py",
+        "narrative-audit.py",
+        "heartbeat-lint.py",
+        "emission-compliance.py",
+        "journal-quality.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 10,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "admission-tags",
+      "scripts": [
+        "check-admission-tags.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    },
+    {
+      "target": "axiom-gate",
+      "scripts": [
+        "detect-totalised-operator-axiom.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "degenerate-witness",
+      "scripts": [
+        "detect-degenerate-witness.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "name-claim-lint",
+      "scripts": [
+        "lint-name-claim.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "trust-factor",
+      "scripts": [
+        "trust-factor.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "name-exists-lint",
+      "scripts": [
+        "lint-name-existence.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "lint-name-existence.py --self-test"
+      ]
+    },
+    {
+      "target": "allsets-lint",
+      "scripts": [
+        "detect-allsets-quantification.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-allsets-quantification.py --self-test"
+      ]
+    },
+    {
+      "target": "construction-tautology-gate",
+      "scripts": [
+        "detect-construction-tautology.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-construction-tautology.py --self-test"
+      ]
+    },
+    {
+      "target": "phantom-params-gate",
+      "scripts": [
+        "detect-phantom-params.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-phantom-params.py --self-test"
+      ]
+    },
+    {
+      "target": "kernel-trust-gate",
+      "scripts": [
+        "detect-kernel-trust-extension.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-kernel-trust-extension.py --self-test"
+      ]
+    },
+    {
+      "target": "rigor-gate-advisory",
+      "scripts": [
+        "detect-dimensional-inconsistency.py",
+        "detect-measurement-hygiene.py",
+        "detect-unfalsifiable-prediction.py",
+        "detect-kernel-trust-extension.py",
+        "detect-phantom-enforcement.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-dimensional-inconsistency.py --self-test",
+        "detect-measurement-hygiene.py --self-test",
+        "detect-unfalsifiable-prediction.py --self-test",
+        "detect-kernel-trust-extension.py --self-test",
+        "detect-phantom-enforcement.py --self-test"
+      ]
+    },
+    {
+      "target": "conclusion-defeq-gate",
+      "scripts": [
+        "detect-conclusion-defeq-axiom.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-conclusion-defeq-axiom.py --self-test"
+      ]
+    },
+    {
+      "target": "conditional-form-gate",
+      "scripts": [
+        "detect-conditional-form.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make honesty-self-test` (derived)"
+      ]
+    },
+    {
+      "target": "orphan-check",
+      "scripts": [
+        "check-orphans.sh"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "has_control": false,
+      "control_reasons": []
+    }
+  ],
+  "matrix": {
+    "gate_with_control": 17,
+    "gate_without_control": 17,
+    "advisory_with_control": 3,
+    "advisory_without_control": 7,
+    "recipe_unresolved": 0,
+    "syntactic_gate_that_cannot_fail": 6
+  },
+  "syntactic_gate_that_cannot_fail": [
+    "contagion",
+    "sorry-docs",
+    "csimp",
+    "lint",
+    "imports",
+    "proof-metrics"
+  ],
+  "gate_without_control": [
+    "audit",
+    "contagion",
+    "deps",
+    "sig-drift",
+    "sorry-docs",
+    "csimp",
+    "lint",
+    "imports",
+    "axioms",
+    "envcheck",
+    "proof-metrics",
+    "doc-stale",
+    "pillar-links",
+    "nolint-audit",
+    "plg-coverage",
+    "admission-tags",
+    "orphan-check"
+  ],
+  "unresolved_recipes": [],
+  "caveats": [
+    "GATE is inferred from the absence of a trailing `|| true`; a script that always exits 0 is advisory in fact. Upper bound on gates.",
+    "HAS_CONTROL is inferred from a --self-test flag, a *-selftest make target, or a tests/ fixture in the recipe; none proves the control contains a must-fail case. Upper bound on controls.",
+    "Both biases run optimistic, so gate_without_control is a LOWER bound."
+  ]
+}

@@ -1121,6 +1121,13 @@ exfalso: ; @python3 scripts/detect-exfalso-vacuous.py
 proof-kind: ; @python3 scripts/classify-proof-kind.py
 honest: ; @python3 scripts/classify-proof-kind.py --markdown
 honesty-self-test: ; @python3 scripts/test-honesty-detectors.py
+
+# The audit of the audits (s852, hb 573's missing instrument). For each
+# INTEGRITY_CHECKS target: is it a gate, and does any positive control exist
+# that makes it FAIL? Report-form only and deliberately NOT in
+# INTEGRITY_CHECKS -- a new detector's first run measures the detector.
+audit-the-audits: ; @python3 scripts/audit-the-audits.py
+audit-the-audits-selftest: ; @python3 scripts/audit-the-audits.py --self-test
 witness-depth: ; @python3 scripts/detect-witness-depth.py
 trust-weighted: ; @python3 scripts/compute-trust-weighted.py
 
