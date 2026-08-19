@@ -153,6 +153,7 @@ import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 
 -- Analysis: Hilbert-Schmidt & Perron-Frobenius (Constructive QFT infrastructure)
 import PhysProof.Analysis.HilbertSchmidt
+import PhysProof.Analysis.Matrix.DeterminantDerivative
 import PhysProof.Analysis.Matrix.KroneckerMulVec
 import PhysProof.Analysis.PerronFrobenius
 

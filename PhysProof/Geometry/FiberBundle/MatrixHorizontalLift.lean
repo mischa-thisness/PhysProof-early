@@ -123,6 +123,8 @@ import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
+import PhysProof.Analysis.Matrix.DeterminantDerivative
+import Mathlib.LinearAlgebra.UnitaryGroup
 
 set_option autoImplicit false
 
@@ -508,6 +510,158 @@ example (A : ℝ → ℂ) (T : ℝ) (hT0 : 0 ≤ T) (g₀ : ℂ) (C : ℝ≥0)
 
 end Chaining
 
+/-! ## Determinant conservation — the SU(n) refinement (session 852)
+
+The s848 unitary-stay brick puts the lift in `U(n)`. The structure group
+Yang-Mills is actually about is `SU(n)`, and the whole difference is one
+number: the determinant. Liouville's formula supplies it. Along
+`g' = -A(t)·g` the determinant satisfies a SCALAR linear ODE,
+
+    (det g)' = trace (-A t) · det g = -(trace (A t)) · det g,
+
+so a TRACELESS coefficient — the `su(n)` condition sitting on top of
+`u(n)`'s anti-Hermiticity — leaves `det g` exactly constant. No new
+analysis: the same mean-value constancy that closed the cheap half of
+unitarity closes this, once the derivative of `det` along a curve exists.
+
+**Where the derivative came from.** Nowhere upstream. Mathlib carries no
+Jacobi formula and no differentiability instance for `Matrix.det`, and
+lists the companion identity `det (exp A) = exp (trace A)` as an open TODO
+at the head of `Analysis/Normed/Algebra/MatrixExponential.lean`; PhysProof
+carried nothing (its only adjugate uses are 3×3 Cramer expansions in
+`SpecialOrthogonalGroup.lean`). Both were measured before any Lean was
+written. The formula is built in-house in
+`PhysProof/Analysis/Matrix/DeterminantDerivative.lean` — charter Layer 1
+adjacency — and imported here.
+
+**Grade note, stated rather than smuggled.** The theorems in this section
+take the velocity hypothesis ENTRYWISE (`HasDerivWithinAt (fun τ => g τ i j) …`),
+not as one derivative in a matrix norm. That is the honest hypothesis for a
+determinant statement — `det` is a polynomial in the entries and knows
+nothing about which of Mathlib's several matrix norms a caller picked — and
+it keeps this section independent of the scoped norm instance
+`matrixLift_exists` would be instantiated at. Two consequences worth being
+explicit about:
+
+* `matrixLift_mem_specialUnitaryGroup` takes the unitary half as a
+  HYPOTHESIS rather than deriving it from `matrixLift_mem_unitary`. The
+  two bricks are stated at different grades and this file does not pretend
+  otherwise.
+* The missing joint is a bridge `HasDerivWithinAt g G s t → ∀ i j,
+  HasDerivWithinAt (fun τ => g τ i j) (G i j) s t` under a NAMED norm
+  instance (`Matrix.linftyOpNormedRing`, `open scoped Matrix.Norms.Operator`),
+  which needs an entry bound `‖M i j‖ ≤ ‖M‖` for the row-sum operator norm
+  (absent from Mathlib; provable from `linfty_opNNNorm_def` via
+  `Finset.single_le_sum` + `le_ciSup`) plus `CompleteSpace` / `ContinuousStar`
+  instances at that norm. That is the next brick on this road; nothing here
+  claims it. -/
+
+section SpecialUnitary
+
+variable {m : Type*} [Fintype m] [DecidableEq m]
+
+/-- **Determinant conservation along the lift ODE — Liouville.** For a
+traceless coefficient the determinant of a solution of `g' = -A(t)·g` is
+constant on `[0, T]`.
+
+The derivative of `det (g t)` is `trace (-(A t)) · det (g t)` by the
+in-house Liouville formula
+(`MatrixDeterminantDerivative.hasDerivWithinAt_det_of_mulLeft`), and the
+trace hypothesis makes that zero at every interior time; mean-value
+constancy (`constant_of_has_deriv_right_zero`) does the rest — the same
+mechanism as the `g† · g` half of the unitary-stay brick, and for the same
+reason: the derivative cancels pointwise rather than needing a uniqueness
+theorem. -/
+theorem matrixLift_det_conserved
+    (A : ℝ → Matrix m m ℂ) (T : ℝ) (g : ℝ → Matrix m m ℂ)
+    (htrace : ∀ t ∈ Ico (0 : ℝ) T, Matrix.trace (A t) = 0)
+    (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T))
+    (hg' : ∀ t ∈ Ico (0 : ℝ) T, ∀ i j,
+      HasDerivWithinAt (fun τ => g τ i j) ((-(A t * g t)) i j) (Ici t) t) :
+    ∀ t ∈ Icc (0 : ℝ) T, (g t).det = (g 0).det := by
+  refine constant_of_has_deriv_right_zero hcont ?_
+  intro t ht
+  have hentry : ∀ i j, HasDerivWithinAt (fun τ => g τ i j)
+      (((-(A t)) * g t) i j) (Ici t) t := by
+    intro i j
+    rw [neg_mul]
+    exact hg' t ht i j
+  have h := MatrixDeterminantDerivative.hasDerivWithinAt_det_of_mulLeft
+    (𝕜 := ℝ) g (-(A t)) (Ici t) t hentry
+  rwa [Matrix.trace_neg, htrace t ht, neg_zero, zero_mul] at h
+
+/-- **Unit determinant propagates — the `SU(n)` half of staying in the
+group.** A solution of the lift ODE with a traceless coefficient that
+starts with `det = 1` keeps it on all of `[0, T]`. -/
+theorem matrixLift_det_one
+    (A : ℝ → Matrix m m ℂ) (T : ℝ) (g : ℝ → Matrix m m ℂ)
+    (htrace : ∀ t ∈ Ico (0 : ℝ) T, Matrix.trace (A t) = 0)
+    (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T))
+    (hg' : ∀ t ∈ Ico (0 : ℝ) T, ∀ i j,
+      HasDerivWithinAt (fun τ => g τ i j) ((-(A t * g t)) i j) (Ici t) t)
+    (h0 : (g 0).det = 1) :
+    ∀ t ∈ Icc (0 : ℝ) T, (g t).det = 1 := by
+  intro t ht
+  rw [matrixLift_det_conserved A T g htrace hcont hg' t ht, h0]
+
+/-- **SU(n)-stay.** Mathlib's `specialUnitaryGroup` is exactly
+`unitaryGroup ⊓ ker det`, so the two conservation laws compose: whatever
+keeps the lift unitary, together with the traceless coefficient keeping its
+determinant at 1, keeps it in `SU(n)` on all of `[0, T]`.
+
+The unitary premise is taken as a hypothesis by design — see the grade note
+above; `matrixLift_mem_unitary` supplies it once a caller fixes a matrix
+norm, and that bridge is the named next brick. -/
+theorem matrixLift_mem_specialUnitaryGroup
+    (A : ℝ → Matrix m m ℂ) (T : ℝ) (g : ℝ → Matrix m m ℂ)
+    (htrace : ∀ t ∈ Ico (0 : ℝ) T, Matrix.trace (A t) = 0)
+    (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T))
+    (hg' : ∀ t ∈ Ico (0 : ℝ) T, ∀ i j,
+      HasDerivWithinAt (fun τ => g τ i j) ((-(A t * g t)) i j) (Ici t) t)
+    (hunitary : ∀ t ∈ Icc (0 : ℝ) T, g t ∈ Matrix.unitaryGroup m ℂ)
+    (h0 : (g 0).det = 1) :
+    ∀ t ∈ Icc (0 : ℝ) T, g t ∈ Matrix.specialUnitaryGroup m ℂ := fun t ht =>
+  Matrix.mem_specialUnitaryGroup_iff.mpr
+    ⟨hunitary t ht, matrixLift_det_one A T g htrace hcont hg' h0 t ht⟩
+
+-- Type-check verification (Core Principle 6)
+#check @matrixLift_det_conserved
+#check @matrixLift_det_one
+#check @matrixLift_mem_specialUnitaryGroup
+
+-- Inline probe (Core Principle 6): the premise set is jointly satisfiable —
+-- the zero coefficient (traceless) with the constant identity solution
+-- inhabits every premise. Degenerate by design: it checks satisfiability,
+-- not depth.
+example : ∀ t ∈ Icc (0 : ℝ) 1,
+    ((fun _ : ℝ => (1 : Matrix (Fin 2) (Fin 2) ℂ)) t).det = 1 := by
+  refine matrixLift_det_one (fun _ => 0) 1 (fun _ => 1) ?_ ?_ ?_ ?_
+  · intro t _; simp
+  · exact continuousOn_const
+  · intro t _ i j
+    simpa using hasDerivWithinAt_const t (Ici t) ((1 : Matrix (Fin 2) (Fin 2) ℂ) i j)
+  · simp
+
+-- Inline probe: the hypothesis class is NOT just the zero coefficient — the
+-- `su(2)` generator `diag(i, -i)` is nonzero, anti-Hermitian (the `u(n)`
+-- condition the s848 brick needs) AND traceless (the `su(n)` condition this
+-- section needs), so the two premises are jointly nondegenerate.
+example :
+    (!![Complex.I, 0; 0, -Complex.I] : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 ∧
+    star (!![Complex.I, 0; 0, -Complex.I] : Matrix (Fin 2) (Fin 2) ℂ)
+      = -(!![Complex.I, 0; 0, -Complex.I] : Matrix (Fin 2) (Fin 2) ℂ) ∧
+    Matrix.trace (!![Complex.I, 0; 0, -Complex.I] : Matrix (Fin 2) (Fin 2) ℂ) = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
+    simp at this
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.star_apply, Matrix.conjTranspose_apply, Complex.ext_iff]
+  · simp [Matrix.trace_fin_two_of]
+
+end SpecialUnitary
+
 end MatrixHorizontalLift
 
 end PhysProof
@@ -524,6 +678,9 @@ assert_no_sorry MatrixHorizontalLift.matrixLift_star_mul_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_star_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mem_unitary
 assert_no_sorry MatrixHorizontalLift.matrixLift_chained_exists
+assert_no_sorry MatrixHorizontalLift.matrixLift_det_conserved
+assert_no_sorry MatrixHorizontalLift.matrixLift_det_one
+assert_no_sorry MatrixHorizontalLift.matrixLift_mem_specialUnitaryGroup
 end PhysProof
 -- ============================================================
 
@@ -540,5 +697,8 @@ assert_pure_kernel matrixLift_star_mul_conserved
 assert_pure_kernel matrixLift_mul_star_conserved
 assert_pure_kernel matrixLift_mem_unitary
 assert_pure_kernel matrixLift_chained_exists
+assert_pure_kernel matrixLift_det_conserved
+assert_pure_kernel matrixLift_det_one
+assert_pure_kernel matrixLift_mem_specialUnitaryGroup
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
