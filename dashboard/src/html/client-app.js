@@ -6054,6 +6054,20 @@ var PP_PAPERS = [
   { href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', tip: 'The Bekenstein bound caps quantum-Darwinist redundancy' },
 ];
 // SPA routes reachable from More. Those with a view id navigate in-SPA.
+// Proof Atlas mark (s851b). The logo IS the view: a bright core (the Mathlib
+// bedrock the project takes as given), two open depth arcs (rings of "steps of
+// reasoning above the bedrock"), and declarations sitting out on them. Open
+// arcs rather than closed rings so the mark reads as a map, not a target, and
+// no rays so it cannot be mistaken for a brightness/theme control. currentColor
+// throughout, so it inherits the nav link colour and its amber hover/active.
+var ATLAS_NAV_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false" style="flex:0 0 auto">'
+  + '<path d="M17.36 14.25 A8.5 8.5 0 1 1 7.09 2.01" opacity="0.5"/>'
+  + '<path d="M4.93 8.15 A5.4 5.4 0 1 1 10.94 15.32" opacity="0.8"/>'
+  + '<circle cx="10" cy="10" r="2.3" fill="currentColor" stroke="none"/>'
+  + '<circle cx="14.14" cy="6.53" r="1.4" fill="currentColor" stroke="none"/>'
+  + '<circle cx="5.75" cy="17.36" r="1.2" fill="currentColor" stroke="none"/>'
+  + '</svg>';
+
 var PP_MORE_ROUTES = [
   { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys' },
   { href: '/awareness/live', view: 'awareness-live', label: 'AWARENESS live (A1-A4)' },
@@ -6893,6 +6907,11 @@ function renderHeader() {
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
+    // Proof Atlas (s851b): a standalone GPU page, NOT an SPA view — no id, so
+    // no data-nav, so bindNavHandlers leaves the click alone and the browser
+    // does a real navigation. It carries the one icon in the row because it is
+    // the one destination that leaves the app shell.
+    { href: '/atlas', label: 'Atlas', icon: ATLAS_NAV_ICON, tip: 'Proof Atlas — every module and every declaration of the Lean source on one GPU map' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -6924,7 +6943,20 @@ function renderHeader() {
   var navHtml = navLinks.map(function(n) {
     var label = n.label;
     if (n.id === 'live') label = liveDot + label;
-    return '<a href="' + n.href + '" class="nav-link' + (n.id === currentView ? ' active' : '') + '" data-nav="' + n.id + '" title="' + n.tip + '">' + label + '</a>';
+    if (n.icon) label = n.icon + '<span class="nav-link-label">' + label + '</span>';
+    // No id => a real page outside the SPA: plain href, never marked active
+    // (currentView only ever names an in-app view).
+    var navAttr = n.id ? ' data-nav="' + n.id + '"' : '';
+    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '');
+    var style = n.icon ? ' style="gap:5px"' : '';
+    // The icon is decorative (aria-hidden); aria-label names the destination in
+    // full, and .nav-link-label/.nav-link-icon name the parts so a tier rule can
+    // hide the word later in one line. Measured before shipping: the chip is
+    // ~82px, and between ~810-920px viewport it moves the nav onto its own
+    // header row (131px -> 179px) — the same two-row shape the header already
+    // takes at <=800px (192px). Nothing overflows or overlaps at any width.
+    var aria = n.icon ? ' aria-label="' + (n.aria || n.label) + '"' : '';
+    return '<a href="' + n.href + '" class="' + cls + '"' + navAttr + style + aria + ' title="' + n.tip + '">' + label + '</a>';
   }).join('');
 
   document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
