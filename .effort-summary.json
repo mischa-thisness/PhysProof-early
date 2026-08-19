@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-19T03:01:25Z",
+  "generated_at": "2026-08-19T04:20:11Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -109,41 +109,6 @@
       ]
     },
     {
-      "name": "theorem uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 23,
-      "real_attempts": 22,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": true,
-      "ladder_max_step": 6,
-      "family_counts": {
-        "legacy": 1,
-        "decomposition": 2,
-        "brute": 19,
-        "direct": 1
-      },
-      "sessions_touched": [
-        648,
-        675,
-        711,
-        795
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 2054,
@@ -208,6 +173,44 @@
         676,
         711,
         803
+      ],
+      "unmet": [
+        "probes 0/3",
+        "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "statement-bug"
+      ],
+      "class": "attackable",
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 24,
+      "real_attempts": 23,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 4,
+      "postmortem_written": true,
+      "ladder_max_step": 6,
+      "family_counts": {
+        "legacy": 1,
+        "decomposition": 2,
+        "brute": 19,
+        "direct": 2
+      },
+      "sessions_touched": [
+        648,
+        675,
+        711,
+        795,
+        852
       ],
       "unmet": [
         "probes 0/3",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:01:07.919442",
+  "generated": "2026-08-18T22:19:55.773755",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
@@ -64,34 +64,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 40,
-      "components": {
-        "base": 50,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1608,
       "kind": "theorem",
       "difficulty": "hard",
-      "score": 35,
+      "score": 38,
       "components": {
-        "base": 35,
+        "base": 38,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +89,9 @@
       "line": 1586,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 33,
+      "score": 36,
       "components": {
-        "base": 43,
+        "base": 46,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -142,6 +122,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "POISONED"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 4,
+      "components": {
+        "base": 14,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
     }
   ]
 }

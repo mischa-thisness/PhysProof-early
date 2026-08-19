@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:01:07.350927",
+  "generated": "2026-08-18T22:19:55.268765",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34403,6 +34403,85 @@
       "sorry_refs": [
         "CylindricalMeasure"
       ]
+    },
+    {
+      "description": "**Worked \u2014 pre-flight on BOTH shelves, then read the answer.** The",
+      "session": 852,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 executing a stated reason instead of re-attacking.** Memory",
+      "session": 852,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 my first negative control.** I registered `uv_stability` in",
+      "session": 852,
+      "heading": "What worked",
+      "sorry_refs": [
+        "uv_stability"
+      ]
+    },
+    {
+      "description": "*flattering* direction: \"I tried to break it and it held\" is the sentence a",
+      "session": 852,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 my own new detector, twice.** `audit-the-audits.py`'s Makefile",
+      "session": 852,
+      "heading": "What worked",
+      "sorry_refs": [
+        "audit-the-audits.py"
+      ]
+    },
+    {
+      "description": "**`det_updateRow_sum` as a Liouville engine.** When a matrix curve's velocity",
+      "session": 852,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "det_updateRow_sum"
+      ]
+    },
+    {
+      "description": "**Cross the `def` barrier with `inferInstanceAs`, and expect it exactly at",
+      "session": 852,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "def",
+        "inferInstanceAs"
+      ]
+    },
+    {
+      "description": "**A control harness names what it controls.** `test-honesty-detectors.py`",
+      "session": 852,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "test-honesty-detectors.py"
+      ]
+    },
+    {
+      "description": "**Lean forced precision on: which index the permutation acts on.** Mathlib's",
+      "session": 852,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising: `HasDerivWithinAt.sum` returns a Pi-sum.** Its conclusion is",
+      "session": 852,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "HasDerivWithinAt.sum"
+      ]
+    },
+    {
+      "description": "**Revealing: the underscore binders were load-bearing evidence.**",
+      "session": 852,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -38238,7 +38317,28 @@
       "difficulty": "hard"
     }
   ],
-  "activity_strategies": [],
+  "activity_strategies": [
+    {
+      "type": "strategy",
+      "context": "session_852",
+      "description": "session 852: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "852",
+      "description": "Objective: do NOT re-swing horizontalLift_unique (verdict standing since s846, the gap is a TYPE not a proof). Instead take the named next brick on the road the last five sessions actually advanced: SU(n) determinant conservation along the matrix lift ODE -- for traceless anti-Hermitian A, det(g t) "
+    },
+    {
+      "type": "discovery",
+      "context": "su_det_conservation",
+      "description": "PRE-FLIGHT MEASURED, both sides. IN-HOUSE first (s849/s850 lesson): zero det-derivative machinery anywhere in PhysProof -- the only adjugate uses are SO(n) 3x3 Cramer expansions. MATHLIB: no Jacobi formula, no Differentiable/ContDiff instance for Matrix.det, and MatrixExponential.lean line 57 lists "
+    },
+    {
+      "type": "discovery",
+      "context": "uv_stability",
+      "description": "And the repair is now SPECIFIC rather than hopeful. no_couplingRecursion_of_halving (pure kernel): no CouplingRecursion has the halving sequence as its coupling flow -- the recursion forces r_k = 3*4^k/g^2 - b0, unbounded, while remainder_bound plus g_k <= g plus exp(-p0) <= 1 caps |r_k| by a CONSTA"
+    }
+  ],
   "effectiveness": [
     {
       "strategy": "decomposition:point-anchored-from-variants-then-window-transfer",
@@ -43540,10 +43640,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4733,
+    "journal_insights": 4744,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 0,
+    "activity_events": 4,
     "effectiveness_scored": 346
   },
   "by_module": {

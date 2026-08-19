@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T23:19:22.158818+00:00",
+  "generated": "2026-08-19T04:08:25.351789+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -49,9 +49,9 @@
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 403,
-      "realism_risk": "medium",
+      "realism_risk": "high",
       "reasons": [
-        "existential over a function type \u2014 constant-witness gameable unless the constraints pin the function (verify before attempting)"
+        "registered refused escape (shape geometric-coupling-sequence, refused since s852) \u2014 RESTATE before proving; do not close as typed"
       ],
       "conclusion_preview": "\u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), (rg_steps 0).coupling_in = g \u2227 (\u2200 k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) \u2227 \u2200 k"
     }
@@ -141,10 +141,10 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 376,
-    "done_theorems_scanned": 6107,
+    "files_scanned": 380,
+    "done_theorems_scanned": 6143,
     "open_sorries_checked": 7,
-    "registry_entries": 4,
+    "registry_entries": 5,
     "registry_missing": false,
     "sorry_db_loaded": true,
     "stub_structures": [

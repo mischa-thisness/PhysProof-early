@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T03:01:53.496402+00:00",
+  "generated": "2026-08-19T04:20:38.250428+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -828,7 +828,7 @@
     {
       "name": "couplingRecursion_increment_uniform_bound",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 532,
+      "line": 541,
       "unused": [
         "h\u03b3\u2080"
       ],
@@ -1064,6 +1064,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hnum : 0 < m_g ^ 2 :=     lt_of_le_of_ne (sq_nonneg m_g) (Ne.symm (pow_ne_zer"
+    },
+    {
+      "name": "halvingSteps_invSq",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 217,
+      "unused": [
+        "hg"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [halvingSteps_coupling_in]   rw [inv_div, div_pow, two_pow_sq]"
     },
     {
       "name": "hasMassGap_of_dirichletFormLink",
@@ -1679,10 +1691,10 @@
     }
   ],
   "stats": {
-    "total_findings": 136,
+    "total_findings": 137,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 123,
+    "low_confidence": 124,
     "high_confidence_3plus": 3
   }
 }

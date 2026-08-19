@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T19:45:02.615433",
+  "generated": "2026-08-18T21:17:41.107512",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 377,
+    "files_audited": 378,
     "files_with_findings": 8,
-    "files_clean": 369,
+    "files_clean": 370,
     "integrity_avg": 96
   },
   "findings": [
@@ -1984,6 +1984,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "id": "unitary_bundle_lift",
+      "label": "Unitary Bundle Lift (non-abelian, U(n))",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-17"
+    },
+    {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
       "id": "hodge",
       "label": "Hodge Star",
@@ -2774,7 +2784,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-17"
+      "auditDate": "2026-08-18"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2887,7 +2897,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-17"
+      "auditDate": "2026-08-18"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

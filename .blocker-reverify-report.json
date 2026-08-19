@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T03:01:06Z",
+  "generated": "2026-08-19T04:19:54Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -325,11 +325,28 @@
     {
       "sorry": "uv_stability",
       "tokens": [
+        "LatticeLimit"
+      ],
+      "proposal": "prop-2026-07-12-001",
+      "title": "Triage the 8 degenerate-witness mode-b sites (supersedes/extends prop-2026-06-12-001 with s711 detector evidence)"
+    },
+    {
+      "sorry": "uv_stability",
+      "tokens": [
         "CouplingRecursion",
+        "LatticeLimit",
         "uv_stability"
       ],
       "proposal": "prop-2026-08-05-006",
       "title": "Blocker descriptions go stale silently - 3 of 3 audited were wrong. Add a re-verification trigger, because .proposals.json and .sorry-db do not talk"
+    },
+    {
+      "sorry": "uv_stability",
+      "tokens": [
+        "stated_reasons_are_the_target"
+      ],
+      "proposal": "prop-2026-08-13-001",
+      "title": "Delete the legacy measurable-grade uniqueness chain from SpectralTheorem.lean: 11 private declarations, zero code consumers, two private axioms, both refuted axioms in every type \u2014 replacement built and now named"
     }
   ]
 }

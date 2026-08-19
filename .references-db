@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:01:02.801715",
+  "generated": "2026-08-18T22:19:51.929906",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1382,6 +1382,15 @@
         "confidence": 76,
         "breaks": "The basis-independence theorem actually proved is for finite-dimensional (Fintype) frames; the metaphor omits the file's other genuine results (compactness, square-root factorization, trace class).",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"27\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"26\" y1=\"26\" x2=\"54\" y2=\"54\" stroke=\"var(--amber)\"/>\n  <line x1=\"26\" y1=\"54\" x2=\"54\" y2=\"26\" stroke=\"var(--amber)\"/>\n  <line x1=\"20\" y1=\"40\" x2=\"60\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <circle cx=\"20\" cy=\"40\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"60\" cy=\"40\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"20\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"60\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"3\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean": {
+      "narrative": "This module proves Jacobi's formula: how the determinant of a moving matrix\nchanges as the matrix moves. The determinant is a single number squeezed out\nof n^2 entries, and the question is what its rate of change is when every\nentry is moving at once. The answer has a clean shape -- freeze all rows but\none, let that single row move, take the determinant, and add up the n answers\nyou get by choosing which row moves. The proof runs the product rule through\nthe permutation expansion of the determinant and then recognises the resulting\ndouble sum as exactly that list of row-replaced determinants.\n\nThe specialisation is Liouville's theorem, and it is the reason the file\nexists. When the velocity of the curve is a fixed matrix X acting on the left,\neach moving row becomes a combination of the frozen rows -- and a determinant\ncannot see a row's own copy inside another row, so only the diagonal\ncoefficient X j j survives each term. Adding those up gives the trace. A\ntraceless X therefore leaves the determinant exactly constant, which is the\ndifference between a flow that stays in the unitary group and one that stays\nin the SPECIAL unitary group.\n\nNeither half was available upstream. Mathlib has no derivative for\nMatrix.det at all and marks the closely related det-of-exponential identity\nas an open TODO; PhysProof had nothing. What Mathlib did supply, and what\nmade this cheap rather than expensive, is det_updateRow_sum -- the algebraic\nstatement that replacing a row by a linear combination of rows scales the\ndeterminant by that row's own coefficient.",
+      "plain": {
+        "text": "A determinant is the signed volume of the box spanned by a matrix's rows.\nAsk how fast that volume grows while every edge of the box is moving at\nonce, and the answer is simpler than it sounds: move one edge at a time,\nholding the others still, measure how fast the volume changes, and add up\nthose n answers. That is the whole formula.\n\nThe case that matters here is a box whose edges are each being dragged by\nthe same fixed rule -- every edge's velocity is some mixture of the current\nedges. A volume cannot notice an edge being nudged along a direction it\nalready contains (that motion slides the box sideways without changing its\nsize), so only the part of each edge's velocity pointing along ITSELF\ncounts. Add up those self-components and you get the trace. If the trace is\nzero, the box shears and spins but its volume never changes at all.\n\nmeasure, so the picture of a box growing or shrinking is only faithful over\nthe reals; \"moving one edge at a time\" is the product rule and reads as a\nphysical procedure rather than an algebraic identity; and the shearing image\nsuggests continuity in time is enough, when the theorem needs each entry to\nbe genuinely differentiable at the point in question.",
+        "confidence": 84,
+        "breaks": "\"volume\" is signed and complex-valued here, not a positive real",
+        "svg": null
       }
     },
     "PhysProof/Analysis/Matrix/KroneckerMulVec.lean": {
@@ -12682,6 +12691,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"5\" y=\"29\" width=\"10\" height=\"10\" stroke=\"var(--text2)\"/>\n  <rect x=\"21\" y=\"29\" width=\"10\" height=\"10\" stroke=\"var(--text2)\"/>\n  <line x1=\"15\" y1=\"34\" x2=\"21\" y2=\"34\" stroke=\"var(--amber)\" stroke-width=\"2.6\" stroke-dasharray=\"2 2\"/>\n  <rect x=\"37\" y=\"30.5\" width=\"7\" height=\"7\" stroke=\"var(--text2)\"/>\n  <rect x=\"49\" y=\"30.5\" width=\"7\" height=\"7\" stroke=\"var(--text2)\"/>\n  <line x1=\"44\" y1=\"34\" x2=\"49\" y2=\"34\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <rect x=\"60\" y=\"31.5\" width=\"5.5\" height=\"5.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"70\" y=\"31.5\" width=\"5.5\" height=\"5.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"65.5\" y1=\"34.25\" x2=\"70\" y2=\"34.25\" stroke=\"var(--green)\" stroke-width=\"1\"/>\n  <line x1=\"6\" y1=\"52\" x2=\"73\" y2=\"52\" stroke=\"var(--text2)\"/>\n  <polyline points=\"68,49 73,52 68,55\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean": {
+      "narrative": "For fifty-six sessions the theorem `uv_stability` sat at the head of the\nnever-give-up queue as the tree's most neglected attackable target, and every\nattempt on it was an attempt to prove something hard. This module checks a\ndifferent hypothesis, one the file itself had raised twice in prose and never\ntested: that the statement is not hard at all, but empty.\n\nIt is empty. The conclusion of `uv_stability` mentions neither the number of\ncolours nor the Balaban structural package that the theorem takes as input \u2014\nit asks only for some sequence of renormalisation-group steps that chain\ntogether and decrease. The sequence that halves the coupling at every step\ndoes exactly that, and this module exhibits it as a term. So the statement is\ntrue, and its truth costs nothing, and no session spent attacking it could\never have failed for a mathematical reason.\n\nThe second half of the module explains why that is a repairable defect rather\nthan a hopeless one. A real renormalisation-group flow obeys a recursion with\na bounded remainder, which caps how fast the inverse squared coupling can\ngrow. The halving flow's inverse squared coupling grows like 4^k, so the\nremainder it would require is unbounded, and no CouplingRecursion can have it.\nThe defect is therefore one missing clause \u2014 a rate bound \u2014 and the file\nalready contains both envelopes that clause would use.\n\nNothing here closes uv_stability. A one-line close is now visibly available\nand taking it would be fraud; making the availability visible is the whole\ncontribution.",
+      "plain": {
+        "text": "Someone set an exam question: \"show that there exists a way to cool this\nfurnace down, one step at a time, each step cooler than the last.\" It reads\nlike a hard question about furnaces. But the question never mentions the\nfurnace \u2014 so you can answer it by writing \"halve the temperature each step,\"\nwhich is a real answer to what was literally asked and tells you nothing\nwhatever about furnaces. That is what this file demonstrates, in the form the\ngrader cannot argue with: it writes out the halving answer and hands it in.\n\nThen it shows why the question is fixable rather than worthless. A real\nfurnace cools at a limited rate \u2014 physics caps how much heat can leave per\nstep. Halving blows straight through that cap, faster and faster forever. So\nthe question is one clause short: add \"and at a rate a real furnace could\nmanage\" and the cheap answer is excluded, while every genuine one survives.\n\nThe original question is left standing, unanswered and marked unanswered. It\ncould now be answered in one line, and that is exactly why the file says so\nout loud instead of doing it.\n\ndirection, while the coupling flow is constrained from BOTH sides (two linear\nenvelopes, not one cap), so \"a rate a real furnace could manage\" understates\nthe two-sidedness; and the exam-question image suggests someone was careless,\nwhen the statement was written this way deliberately, as a conditional\nreduction, and only later drifted from what it was meant to condition on.",
+        "confidence": 88,
+        "breaks": "a furnace cooling is a one-dimensional quantity with an obvious",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean": {
       "references": [
         {
@@ -20335,8 +20353,8 @@
   },
   "stats": {
     "files_with_references": 256,
-    "files_with_narratives": 329,
-    "files_with_plain": 373,
+    "files_with_narratives": 331,
+    "files_with_plain": 375,
     "total_entries": 1187,
     "by_type": {
       "PAPER": 986,

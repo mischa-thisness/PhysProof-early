@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T21:17:36.471971",
+  "generated": "2026-08-18T22:19:54.462137",
   "stats": {
     "total": 8,
     "total_sorry_tokens": 8,
@@ -91,7 +91,8 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    }
+    },
+    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
     {
@@ -28785,9 +28786,7 @@
           "timestamp": "2026-08-18T22:01:16.258440"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 852,
-      "last_real_attempt_session": 852
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -39708,6 +39707,44 @@
           "title": "LinearMap.trace (Mathlib)",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Trace.html",
           "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "body": "# Jacobi's formula, in house\n\n`Matrix.det` is a polynomial in the entries, so a curve of matrices that is\ndifferentiable entrywise has a differentiable determinant. Mathlib does not\nsay so anywhere: there is no `Differentiable`/`ContDiff` instance for\n`Matrix.det`, no Jacobi formula, and the closest companion result\n(`det (exp A) = exp (trace A)`) sits in the TODO list at the head of\n`Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean`. Both facts were\nmeasured before this file was written; so was the absence of any\ndet-derivative machinery in PhysProof itself.\n\n## The two halves\n\n**Analytic.** Write `det M = sum over permutations of (sign) * prod over\nrows i of M i (sigma i)`. Each summand is a finite product of\ndifferentiable scalar functions, so `HasDerivWithinAt.fun_finset_prod`\ndifferentiates it: the derivative of the product is the sum, over the\nfactor `j` being differentiated, of the velocity entry `g' j (sigma j)`\ntimes the product of the remaining factors. Summing over permutations and\nexchanging the two sums gives exactly the permutation expansion of the\ndeterminant of `g t` with row `j` replaced by row `j` of `g'`.\n\n**Algebraic.** For the linear field `g' = X * g`, row `j` of `X * g` is\n`sum over k of X j k` times row `k` of `g` -- a linear combination of the\nrows of `g` itself. Mathlib's `det_updateRow_sum` says that replacing a row\nby a combination of rows multiplies the determinant by the coefficient of\nthat same row, so every off-diagonal `X j k` dies and only `X j j`\nsurvives. Summing over `j` leaves `trace X * det (g t)`.\n\n## What this is not\n\nThe formula here is the *row* form. The column form is its transpose and\nis not stated separately. Nothing in this file mentions unitarity, anti-\nHermiticity, or a gauge group: it is a statement about a differentiable\ncurve in a matrix algebra over a normed commutative ring. The application\nthat motivated it -- SU(n) staying-in-the-group along the horizontal-lift\nODE -- lives in `Geometry/FiberBundle/MatrixHorizontalLift.lean` and\nimports this file rather than duplicating it.",
+      "id": "matrix_determinant_derivative",
+      "label": "Determinant Derivative (Jacobi / Liouville)",
+      "phase": 1,
+      "difficulty": "medium",
+      "blockedBy": [],
+      "desc": "Jacobi's formula in row form -- the derivative of `t -> det (g t)` along a differentiable matrix curve is the sum over rows `j` of the determinant of `g t` with row `j` replaced by the corresponding row of the velocity. Built in-house per the Yang-Mills charter: Mathlib carries neither the formula nor any differentiability instance for `Matrix.det`, and lists the companion identity `det (exp A) = exp (trace A)` as an open TODO (`Analysis/Normed/Algebra/MatrixExponential.lean`). The specialisation this file exists for is Liouville's theorem -- when the velocity is `X * g t`, the derivative collapses to `trace X * det (g t)`, so a traceless coefficient conserves the determinant exactly.",
+      "relevance": "The determinant is the one invariant separating SU(n) from U(n), and every route to it runs through the derivative of `det` along a curve. With this file the matrix-grade horizontal-lift road reaches the SPECIAL unitary group -- the actual Yang-Mills structure group -- rather than stopping at U(n). It is stated for a general normed commutative algebra and a general parameter field, so it serves any later flow argument (one-parameter subgroups, Wronskians, volume-preserving flows) rather than only this one.",
+      "diffRationale": "Medium. The analytic half is a product rule over the permutation sum (`HasDerivWithinAt.fun_finset_prod` applied per permutation, then summed); the algebraic half is Mathlib's `det_updateRow_sum`. The work is the index bookkeeping that identifies the resulting double sum with a sum of row-replaced determinants.",
+      "ref": "Jacobi (1841); Bellman, Introduction to Matrix Analysis, Ch. 10; Hartman, Ordinary Differential Equations, Thm IV.1.2 (Liouville)",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.html",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-18",
+      "links": [
+        {
+          "title": "Mathlib det_updateRow_sum",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.html",
+          "type": "docs"
+        },
+        {
+          "title": "Mathlib HasDerivWithinAt.finset_prod",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Mul.html",
+          "type": "docs"
+        },
+        {
+          "title": "Hartman ODE",
+          "url": "https://doi.org/10.1137/1.9780898719222",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -51424,6 +51461,42 @@
       "sorry_count": 1
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "body": "# The `uv_stability` gaming witness, executed\n\n`RenormalizationGroup.lean` carries two claims about `uv_stability` in prose:\n\n1. \"even the chained existential is gameable (e.g. by the halving sequence\n   `g / 2^k`)\" \u2014 the reason the `sorry` is preserved;\n2. \"The gaming witness `g / 2^k` has `g_k\u207b\u00b2 = 4^k / g\u00b2` \u2014 exponential\n   growth, wildly faster than any `CouplingRecursion` permits\" \u2014 the reason\n   the defect is one missing clause rather than an unfixable existential.\n\nBoth are true. Neither had been run. This module runs them.\n\n## What is proved here\n\n* `uv_stability_conclusion_is_gameable` \u2014 the exact conclusion of\n  `uv_stability`, with **no** `BalabanStructuralPackage`, no `N`, no\n  hypothesis at all beyond the halving construction. The conclusion of\n  `uv_stability` is a closed statement: `N`, `_hN` and `_bsp` appear\n  nowhere in it, which is why the underscore-prefixed binders are honest\n  and also why the theorem certifies nothing about Balaban's programme.\n* `no_couplingRecursion_of_halving` \u2014 the separation. No\n  `CouplingRecursion` has `fun k => g / 2^k` as its coupling sequence: the\n  recursion `g_{k+1}\u207b\u00b2 = g_k\u207b\u00b2 + b\u2080 + r_k` forces\n  `r_k = 3\u00b74^k/g\u00b2 \u2212 b\u2080`, which is unbounded, while `remainder_bound`\n  together with `g_k \u2264 g` and `exp(\u2212p\u2080) \u2264 1` caps `|r_k|` by the constant\n  `C_sf\u00b7g\u00b2 + C_lf`.\n\n## What is NOT done, deliberately\n\n**`uv_stability` is not closed.** It stays a `sorry`. Closing it with\n`uv_stability_conclusion_is_gameable` would be the forbidden vacuous close\nits own NOTE refuses and the s573 `LatticeLimit` ruling forbids \u2014 the\nPhysical Realism Principle in `CLAUDE.md` is explicit that a definition or\nproof which typechecks but does not match the physics is worse than a\n`sorry` with the right type. A one-line close is *available*; taking it\nwould be fraud, and the point of this module is to make that availability\nvisible rather than to use it.\n\n**The statement is not repaired.** Changing a Lean statement is gated\n(`AUTONOMY.md` level 3; the s837 blanket level-2 infrastructure\nauthorisation explicitly excludes statement changes). The repair is filed\nas a proposal. What the repair needs is stated below, since the audit is\nworth more than the diagnosis alone.\n\n## What a non-gameable restatement demands\n\nThe missing clause is a **rate bound**, and `RenormalizationGroup.lean`\nalready knows how to state it. `couplingRecursion_invSq_growth_linear`\n(s795) proves `g_k\u207b\u00b2 \u2264 g_0\u207b\u00b2 + k\u00b7M` for a uniform increment bound `M`, and\n`coupling_control` supplies the matching lower envelope\n`g_k\u207b\u00b2 \u2265 g_0\u207b\u00b2 + k\u00b7b\u2080/2`. Any honest `uv_stability` must demand its\n`rg_steps` lie between those two linear envelopes \u2014 equivalently, must\ndemand the flow BE a `CouplingRecursion` rather than merely decrease. The\nseparation theorem here is what makes that demand bite: it proves the\nhalving witness is excluded by exactly that clause and by nothing weaker.",
+      "id": "renormalization_group_statement_audit",
+      "label": "uv_stability gaming witness \u2014 executed",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "renormalization_group"
+      ],
+      "desc": "Executes the two stated-but-unexecuted reasons in RenormalizationGroup.lean's uv_stability NOTE. (1) The conclusion of uv_stability is EXHIBITED as a term with no Balaban input at all -- the halving flow g/2^k satisfies all three conjuncts, so \"the chained existential is gameable\" stops being a docstring claim and becomes a kernel-checked theorem. (2) The separation is proved: no CouplingRecursion has that halving sequence as its coupling flow, because the recursion forces a remainder r_k = 3*4^k/g^2 - b0 while remainder_bound caps |r_k| by a constant. The two together convert the uv_stability sorry from a self-authored bail reason into a corroborated statement finding, which is what the Effort Protocol requires before a target may leave the attackable pool.",
+      "relevance": "uv_stability was the longest-frozen attackable target in the tree (56 sessions since a real attempt, 22 real attempts). Every one of those attempts was spent on a statement whose own file already suspected it was under-specified -- and the suspicion had never been executed. This module executes it. The finding is not \"the theorem is hard\" but \"the theorem as written is TRUE and says nothing\", which is a different verdict with a different remedy: restate, do not re-attack. uv_stability itself is deliberately NOT closed by this file.",
+      "diffRationale": "Medium. The gaming witness is a short construction; the separation needs the recursion algebra plus one Archimedean step (pow_unbounded_of_one_lt) to defeat the constant remainder bound.",
+      "ref": "Balaban, Commun. Math. Phys. 109 (1987) Prop 4.1; RenormalizationGroup.lean sessions 795 and 852",
+      "url": "https://link.springer.com/article/10.1007/BF01206955",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-18",
+      "links": [
+        {
+          "title": "Balaban 1987",
+          "url": "https://doi.org/10.1007/BF01206955",
+          "type": "paper"
+        },
+        {
+          "title": "Effort Protocol (bail must be earned)",
+          "url": "https://physproof.thisness.us/",
+          "type": "docs"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
       "body": "# Symmetry Recovery in Lattice Gauge Theory\n\nThe lattice regularization \u039b = \u2124^d breaks several continuous symmetries\nof \u211d^d but preserves gauge invariance exactly \u2014 this is Wilson's (1974)\nfundamental insight. The broken symmetries (rotation, translation) are\nrecovered in the continuum limit a \u2192 0 via Osterwalder-Schrader\nreconstruction, which promotes Euclidean covariance to full Poincar\u00e9\ncovariance.\n\nThis file is the formal answer to the criticism: \"How does discrete\nphysics reconcile with continuous symmetries?\" It doesn't need to,\nbecause the lattice is a *regularization tool*, not an ontological\nclaim about discrete spacetime.\n\n## Main definitions\n\n* `LatticeSymmetryStatus` \u2014 classification of which symmetries the\n  lattice preserves, breaks, and recovers\n* `gauge_invariance_is_exact` \u2014 delegates to proved\n  `wilsonAction_gauge_invariant`\n* `wilsonAction_classical_limit` \u2014 Wilson \u2192 continuum YM as a \u2192 0\n  (True placeholder \u2014 needs continuum gauge field definition)\n* `continuum_limit_implies_poincare` \u2014 continuum limit \u21d2 Poincar\u00e9\n  covariance (True placeholder \u2014 needs OS reconstruction)\n* `it_from_bit_handles_continuous_symmetries` \u2014 summary defense\n\n## Physics context\n\nThe standard criticism of digital physics (Wikipedia, et al.) states:\n\"extant models of digital physics face challenges, particularly in\nreconciling with several continuous symmetries.\" PhysProof's response:\n\n1. **Gauge invariance: EXACT** \u2014 proved sorry-free in LatticeGaugeTheory.lean\n   (`wilsonAction_gauge_invariant`, `plaquetteVariable_gauge_transform`)\n2. **Rotation/translation: BROKEN then RECOVERED** \u2014 the lattice breaks\n   SO(d) to the hypercubic group and \u211d^d to \u2124^d, but the continuum\n   limit a \u2192 0 restores both\n3. **The lattice is a tool, not an ontology** \u2014 this is the standard\n   approach endorsed by the Clay Mathematics Institute for the\n   Millennium Prize problem\n\n## References\n\n* Wilson, Phys. Rev. D 10 (1974) \u2014 lattice gauge theory with exact\n  gauge invariance\n* Symanzik, Nucl. Phys. B 226 (1983) \u2014 improved lattice action,\n  classical limit\n* Osterwalder & Schrader, Commun. Math. Phys. (1973, 1975) \u2014 Euclidean\n  axioms and reconstruction of Wightman theories\n* Montvay & Munster, Quantum Fields on a Lattice \u2014 comprehensive textbook",
       "id": "symmetry_recovery",
@@ -57254,5 +57327,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

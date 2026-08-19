@@ -278,12 +278,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-18T21:02:07-06:00 -->
+<!-- Last updated: 2026-08-18T22:20:51-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -311,13 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       851 sessions
+       852 sessions
 
 ### Next Priority
-1. **`SU(n)` determinant conservation** at the algebra grade: for `𝔸 = Matrix (Fin n) (Fin n) ℂ`
-   and traceless anti-Hermitian `A`, `det (g t) = 1` propagates (Jacobi/Liouville:
-   `(det g)' = tr(−A)·det g = 0`). Mathlib has `Matrix.det` and the derivative of `det`
-   along a curve (`HasDerivAt` of `Matrix.det`? — grep `Matrix.det` + `HasDerivAt` in
-   `Mathlib/Analysis/Calculus/` first; if absent, `Matrix.det_succ_row` induction is the
-   in-house route). MEDIUM, ~150 LOC, key risk: the derivative-of-determinant lemma.
+1. **`prop-2026-08-19-003` is a decision, not work.** Restate `uv_stability`
+   with the rate-bound clause, or reject and let it stand with the
+   `statement-bug` tag. Either answer is actionable; leaving it open re-costs a
+   briefing slot every session, which is what the last 56 sessions did.
+2. **The six gates that cannot fail** — `contagion`, `sorry-docs`, `csimp`,
+   `lint`, `imports`, `proof-metrics`. Per check: give it a nonzero-exit path,
+   or move it out of `INTEGRITY_CHECKS` into an explicitly advisory list. Both
 - …(truncated — see latest journal)
