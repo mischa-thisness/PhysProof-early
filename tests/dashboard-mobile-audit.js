@@ -120,6 +120,52 @@ const ROUTES = flag('--routes', DEFAULT_ROUTES.join(',')).split(',');
 const TAP_MIN = 44;       // px — minimum comfortable tap target
 const FONT_MIN = 12;      // px — below this body text is hard to read on phones
 
+// Which element carries each route's persistent chrome, and therefore which
+// element the vertical budget is measured against.
+//
+// This map exists because of a specific defect class (found s851 by the /atlas
+// seat, auditing their own change): the budget probe measured `#header`, and a
+// standalone page has none, so it reported 0px and PASSED. A probe whose
+// subject does not exist on the page reads as a green cell exactly like a real
+// pass -- the number was true and the question was wrong. Meanwhile /atlas was
+// carrying an 81px bar with sixteen 32px controls at 844x390, entirely
+// unmeasured.
+//
+// So a route must DECLARE its chrome. Absence from this map is itself a
+// finding, deliberately: defaulting an unknown route to `#header` would hand
+// the next standalone page exactly the free pass /atlas had, which fixes the
+// instance and leaves the class. Adding a route costs one line, which is the
+// right amount of friction for the thing that cost us a real defect.
+//
+// Value is a CSS selector, or the string 'none' for a route that genuinely has
+// no persistent chrome (declared, not assumed).
+const CHROME = {
+  '/': '#header',
+  '/live': '#header',
+  '/sorrys': '#header',
+  '/awareness/live': '#header',
+  '/falsifiers': '#header',
+  '/lessons': '#header',
+  '/honest-history': '#header',
+  '/axiom-simulator': '#header',
+  '/atlas': '#atlas-bar',
+  // Standalone paper page. It HAS a <header class="masthead">, but MEASURED
+  // (844x390, production): position static, top 30 -> -570 under scroll, i.e.
+  // it scrolls away. That is a title block -- content -- not persistent
+  // chrome. Declaring it as chrome applied the vertical-budget threshold to a
+  // masthead and produced "711px (182%)", a red cell whose only meaning was
+  // "this paper has a title page": a true number answering the wrong question,
+  // which is the exact defect this map exists to kill. So: 'none', and the
+  // 'none' declaration is itself falsified below rather than trusted.
+  // (Separately real, and NOT this gate's business: 711px of masthead on a
+  // 390px-tall screen means ~2 screens of scrolling before the paper starts.
+  // That is a content-layout finding for the papers bundle, not a chrome one.)
+  '/awareness': 'none',
+};
+function chromeFor(route) {
+  return Object.prototype.hasOwnProperty.call(CHROME, route) ? CHROME[route] : null;
+}
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -160,7 +206,7 @@ function slug(route) {
 
 // In-page measurement. Returns a structured per-(route,width) finding object.
 // Runs entirely in the browser context.
-const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
+const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN, CHROME_SEL) => {
   const docW = document.documentElement.scrollWidth;
   const innerW = window.innerWidth;
   const overflowPx = Math.max(0, docW - innerW);
@@ -286,9 +332,50 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
   const hamburgerVisible = isVisible(hamburger);
 
   // ---- vertical budget: how much of the screen is chrome? ----
-  const headerEl = document.getElementById('header');
-  const headerPx = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 0;
-  const headerPct = headerEl ? Math.round((headerPx / window.innerHeight) * 100) / 100 : 0;
+  // Measure the chrome the ROUTE DECLARES (see the CHROME map), not a
+  // hardcoded #header. A missing subject is reported as such -- chromeFound
+  // false -- so the gate can tell "this page has no chrome to measure" apart
+  // from "this page's chrome measures fine", which a bare 0 could not.
+  // A 'none' declaration must be falsifiable, or it is just the free pass
+  // again with a signature on it. If a route claims no persistent chrome,
+  // nothing pinned to the viewport may be eating it: any visible fixed/sticky
+  // element taller than 25% of the screen contradicts the claim.
+  //
+  // KNOWN LIMIT, stated rather than left for someone to assume away: this
+  // catches fixed/sticky chrome, NOT app-shell chrome. The SPA's own #header
+  // is position:static and stays put only because the document does not
+  // scroll (#content does), so a route that falsely declared 'none' while
+  // rendering the app shell would still slip through. Closing that needs a
+  // scroll-and-remeasure inside the page, which is why it is not here yet.
+  // The check below is a real falsifier for standalone pages -- which is the
+  // only kind of route 'none' is ever legitimate for -- and no more.
+  const pinnedOffenders = [];
+  if (CHROME_SEL === 'none') {
+    for (const el of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      const rr = el.getBoundingClientRect();
+      if (rr.width <= 0 || rr.height <= 0) continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (rr.height > window.innerHeight * 0.25) {
+        pinnedOffenders.push({
+          sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : ''),
+          h: Math.round(rr.height), pos: cs.position,
+        });
+      }
+    }
+  }
+  const chromeSel = (CHROME_SEL && CHROME_SEL !== 'none') ? CHROME_SEL : null;
+  const chromeEl = chromeSel ? document.querySelector(chromeSel) : null;
+  const chromeFound = !!chromeEl && isVisible(chromeEl);
+  const chromePx = chromeFound ? Math.round(chromeEl.getBoundingClientRect().height) : 0;
+  const chromePct = chromeFound ? Math.round((chromePx / window.innerHeight) * 100) / 100 : 0;
+  // headerPx/headerPct keep their names and meaning for every route whose
+  // declared chrome IS #header, so existing report readers and thresholds
+  // continue to work; they now simply follow the declaration.
+  const headerEl = chromeEl;
+  const headerPx = chromePx;
+  const headerPct = chromePct;
 
   // ---- panel overlap (the tablet /live failure: shrunk flex columns whose
   // overflow:visible content paints on top of the next panel) ----
@@ -340,6 +427,12 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
     tinyFonts: tinyFonts.slice(0, 15),
     tinyFontsCount: tinyFonts.length,
     minFontPx: tinyFonts.length ? tinyFonts[0].px : null,
+    chromeSel: chromeSel,
+    pinnedOffenders: pinnedOffenders.slice(0, 5),
+    chromeDeclared: CHROME_SEL || null,
+    chromeFound,
+    chromePx,
+    chromePct,
     bottomTabPresent: !!bottomTab,
     bottomTabH,
     hamburgerPresent: !!hamburger,
@@ -522,6 +615,7 @@ const OVERLAP_FN = () => {
         const width = viewport.w;
         const height = viewport.h || heightFor(width);
         const vpLabel = labelFor(viewport);
+        const chromeDecl = chromeFor(route);
         const page = await browser.newPage();
         const tier = tierOf(width);
         const isPhone = tier === 'phone';
@@ -572,7 +666,7 @@ const OVERLAP_FN = () => {
             await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
           });
           await new Promise(r => setTimeout(r, 4500)); // client-side render + data fetch
-          measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN);
+          measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN, chromeDecl);
           scroll = await page.evaluate(SCROLL_FN);
           const file = `${slug(route)}__${vpLabel}.png`;
           shot = path.join(outDir, file);
@@ -667,7 +761,7 @@ const OVERLAP_FN = () => {
           err = e.message.slice(0, 160);
         }
         const entry = {
-          route, width, height, viewport: vpLabel, short: isShort(height), url,
+          route, width, height, viewport: vpLabel, short: isShort(height), chromeDecl, url,
           screenshot: shot ? path.relative(__dirname, shot) : null,
           pageErrors: pageErrors.slice(0, 5),
           error: err,
@@ -686,7 +780,7 @@ const OVERLAP_FN = () => {
         const subOverlaps = subviews.reduce((n, sv) => n + ((sv.overlaps || []).length), 0);
         const ovNote = (measure && measure.overlaps && measure.overlaps.length) || subOverlaps
           ? `OVERLAP=${(measure.overlaps || []).length + subOverlaps}` : '';
-        const hdrNote = measure ? `hdr=${measure.headerPx}px(${Math.round(measure.headerPct * 100)}%)` : '';
+        const hdrNote = measure ? (measure.chromeDeclared === 'none' ? 'chrome=none(declared)' : `chrome=${measure.chromeSel || '?'} ${measure.chromeFound ? measure.chromePx + 'px(' + Math.round(measure.chromePct * 100) + '%)' : 'NOT-FOUND'}`) : '';
         const menuNote = menus && !menus.error
           ? `more=${menus.moreItems}(papers ${menus.paperItems}${menus.searchOpens ? ',search ok' : ''})` : '';
         const tag = err ? `ERROR ${err}` :
@@ -737,6 +831,20 @@ const OVERLAP_FN = () => {
       if ((r.subviews || []).some(sv => sv.trapped)) failures.push(`${where}: sub-view scroll trap`);
       const ov = (r.overlaps || []).length + (r.subviews || []).reduce((n, sv) => n + ((sv.overlaps || []).length), 0);
       if (ov > 0) failures.push(`${where}: ${ov} panel overlap(s)`);
+      // Chrome declaration. A budget probe pointed at an element the page does
+      // not have reports 0px and PASSES -- it reads as a green cell exactly
+      // like a real pass, which is how /atlas carried an unmeasured 81px bar
+      // through every audit. So the route must declare what carries its
+      // chrome, an undeclared route is a finding, and a declared selector that
+      // is absent is a finding rather than a zero.
+      if (!r.chromeDecl) {
+        failures.push(`${where}: route not declared in the CHROME map -- add it (selector, or 'none' if it genuinely has no chrome). An undeclared route would otherwise be measured against an element it may not have.`);
+      } else if (r.chromeDecl === 'none' && (r.pinnedOffenders || []).length) {
+        const o = r.pinnedOffenders[0];
+        failures.push(`${where}: route declares chrome 'none' but ${o.sel} is ${o.pos} and ${o.h}px tall -- the declaration is false, give the route a real chrome selector`);
+      } else if (r.chromeDecl !== 'none' && !r.chromeFound) {
+        failures.push(`${where}: declared chrome ${r.chromeDecl} not found or not visible -- the vertical budget measured nothing (this is the /atlas hdr=0 defect class, not a pass)`);
+      }
       // Header budget, measured two ways because neither alone is honest.
       // The RATIO catches a header that swallows a tall screen; the ABSOLUTE
       // px catches nothing on a short one (an iPhone SE is 568px tall, so a
