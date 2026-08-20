@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T15:32:45.983886",
+  "generated": "2026-08-20T15:54:27.474865",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35052,6 +35052,78 @@
         "example",
         "restBump"
       ]
+    },
+    {
+      "description": "**Worked: asking whether my own conditional had an instance.** The three",
+      "session": 862,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: `smul_mul_assoc` as the load-bearing step.** The chain rule delivers",
+      "session": 862,
+      "heading": "What worked",
+      "sorry_refs": [
+        "smul_mul_assoc"
+      ]
+    },
+    {
+      "description": "**Didn't work: `omit [NormedAlgebra \u211d \ud835\udd38]` on the rest-preservation lemma.**",
+      "session": 862,
+      "heading": "What worked",
+      "sorry_refs": [
+        "omit [NormedAlgebra \u211d \ud835\udd38]"
+      ]
+    },
+    {
+      "description": "**Didn't work, and abandoned deliberately: proving `2\u03b5 \u2264 T` from the calculus",
+      "session": 862,
+      "heading": "What worked",
+      "sorry_refs": [
+        "2\u03b5 \u2264 T"
+      ]
+    },
+    {
+      "description": "**BEFORE ASSEMBLING A CONDITIONAL, ASK WHETHER ANYTHING SATISFIES ITS HYPOTHESES.** Four correct implications compose into a theorem that may have no instances, and nothing in the honest-count machine",
+      "session": 862,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "PolymerType"
+      ]
+    },
+    {
+      "description": "**A HYPOTHESIS SET WHOSE DISTINCT REQUIREMENTS COLLAPSE AT THE WITNESS IS ONE THE WITNESS IS NOT EXERCISING.** At `T = 0` the conditions `\u03c6 0 = 0` and `\u03c6 T = T` are literally the same proposition writ",
+      "session": 862,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "T = 0",
+        "\u03c6 0 = 0",
+        "\u03c6 T = T"
+      ]
+    },
+    {
+      "description": "**STATE THE OBSTRUCTION ON THE OBJECT THAT NEEDS NO MACHINERY.** \"Any usable reparametrisation needs `2\u03b5 \u2264 T`\" looks like a calculus fact about `\u03c6` and is really a covering fact about two half-open wi",
+      "session": 862,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "2\u03b5 \u2264 T",
+        "\u03c6",
+        "d\u03c6",
+        "\u03c6"
+      ]
+    },
+    {
+      "description": "**THE `omit` LIST IS PART OF THE STATEMENT, NOT THE PROOF.** `omit [NormedAlgebra \u211d \ud835\udd38]` is right for lemmas about `RestsAtEnds` (which needs only a `Zero`) and wrong the moment a statement writes `r \u2022",
+      "session": 862,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "omit",
+        "omit [NormedAlgebra \u211d \ud835\udd38]",
+        "RestsAtEnds",
+        "Zero",
+        "r \u2022 a",
+        "omit"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39051,6 +39123,11 @@
       "type": "pattern",
       "context": "mutation_beats_coverage",
       "description": "REUSABLE, and it is a standard rather than a technique: PROVE A FIXTURE ENTRY IS LOAD-BEARING BY PLANTING THE BUG IT EXISTS FOR. Coverage said detect-empirical-slack was at 83 percent and rose to 84 after the fix -- a number that would have looked the same if the entry asserted nothing. What actuall"
+    },
+    {
+      "type": "strategy",
+      "context": "session_862",
+      "description": "session 862: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -44384,10 +44461,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4827,
+    "journal_insights": 4835,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 30,
+    "activity_events": 31,
     "effectiveness_scored": 348
   },
   "by_module": {

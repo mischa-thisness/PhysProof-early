@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T15:33:43-06:00 -->
+<!-- Last updated: 2026-08-20T15:55:25-06:00 -->
 
 ## Current Project State
 
@@ -311,14 +311,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       861 sessions
+       862 sessions
 
 ### Next Priority
-1. **The cutoff reparametrisation lemma** — the other half of s856's item, and
-   now the only one left. Given an arbitrary coefficient, produce a rest-at-ends
-   one with the same transport. This needs a reparametrisation *and* an
-   invariance theorem, and is a genuinely larger piece than the closure was.
-2. **`prop-2026-08-20-003` / `-004`** are both blocked on a decision, not work,
-   and both are the same shape as the s859 `FaithfulEmbedding` finding.
-3. **`detect-kernel-trust-extension` needs an import-graph fixture.** It is the
+1. **Build the `φ`.** This is now the single named brick between here and a
+   statable holonomy group: monotone, fixing `0` and `T`, `dφ` vanishing near
+   both ends, `2ε ≤ T` (proved necessary this session). Either the bump-integral
+   route (interval integrals + FTC) or piecewise flat–smoothstep–flat (friction
+   at the two corners, where one-sided derivatives must agree). The second is
+   probably cheaper and needs no new Mathlib area.
+2. **`detect-kernel-trust-extension` needs an import-graph fixture** — the one
+   confirmed `pexp-859-01` instance a fixture *addition* cannot fix, and it
 - …(truncated — see latest journal)

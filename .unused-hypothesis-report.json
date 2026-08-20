@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T21:33:30.162839+00:00",
+  "generated": "2026-08-20T21:55:12.083747+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1536,6 +1536,18 @@
       "proof_preview": "by      have hopen := @UnboundedOperator.resolventSet_isOpen _ _ _ _ A   rw [Metric.isOpen_iff] at hopen   obtain \u27e8\u03b5, h\u03b5_pos, hball\u27e9 := hopen z\u2080 hz\u2080            "
     },
     {
+      "name": "restsAtEnds_covers_of_lt",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1705,
+      "unused": [
+        "hlt"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8hlo, hhi\u27e9 := h   intro t ht   by_cases hcase : t < \u03b5   \u00b7 exact hlo t ht.1 hcase   \u00b7 exact hhi t (by linarith [not_lt.mp hcase]) ht.2"
+    },
+    {
       "name": "scanBodyPrefix_run",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
       "line": 608,
@@ -1765,10 +1777,10 @@
     }
   ],
   "stats": {
-    "total_findings": 143,
+    "total_findings": 144,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 130,
+    "low_confidence": 131,
     "high_confidence_3plus": 3
   }
 }
