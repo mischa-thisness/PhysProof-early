@@ -27,6 +27,7 @@ const SORRY_SET = new Set([STATUS.SORRY_OPEN, STATUS.SORRY_PERMANENT, STATUS.SOR
 export function createBook(el, atlas, opts) {
   opts = opts || {};
   const app = opts.app || {};
+  const motionOK = opts.motionOK !== false;
   const S = atlas.S;
   const manifest = atlas.manifest || {};
   const regionsMeta = Array.isArray(manifest.regions) ? manifest.regions : [];
@@ -272,14 +273,14 @@ export function createBook(el, atlas, opts) {
     if (kind === 'r') { r = idx; }
     else if (kind === 'm') { r = moduleChapter(idx); }
     else if (kind === 'd' && idx < atlas.nDecl) { r = S.REGN[idx]; }
-    if (r === NONE_U8 || r < 0 || r >= atlas.R) { scroll.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (r === NONE_U8 || r < 0 || r >= atlas.R) { scroll.scrollTo({ top: 0, behavior: motionOK ? 'smooth' : 'auto' }); return; }
     const ch = chapters[r];
     if (!ch.det.open) { ch.det.open = true; if (!ch.built) buildChapter(r); }
     if (kind === 'm') target = ch.modSecs.get(idx) || ch.det;
     else if (kind === 'd') target = ch.modSecs.get(S.MODL[idx]) || ch.det;
     else target = ch.det;
     lastPeek = r;
-    try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { target.scrollIntoView(); }
+    try { target.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'start' }); } catch (e) { target.scrollIntoView(); }
   }
 
   function isOpen() { return !el.hidden; }

@@ -421,7 +421,15 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 .a-bk-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--a-mg-line); flex: 0 0 auto; }
 .a-bk-head h2 { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-mg-strong); }
 .a-bk-hint { color: var(--a-mg-dim); font-size: 12px; margin-right: auto; }
-.a-bk-scroll { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 24px; font-size: 13px; line-height: 1.5; }
+.a-bk-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 24px; font-size: 13px; line-height: 1.5; }
+/* min-height: 0 is DEFENSIVE here, not load-bearing: a flex item with
+   overflow other than visible already gets an automatic minimum of zero
+   (css-flexbox-1 §4.5), unlike the guide-card case in docs/GOTCHAS.md
+   863972ba7 where overflow sat on a child. Stated explicitly so a future
+   refactor that moves the overflow cannot silently reintroduce the trap.
+   The ::after spacer IS load-bearing: without it the last chapters can
+   never reach the scroll-sync observer's top-45% reading band. */
+.a-bk-scroll::after { content: ''; display: block; height: 50vh; }
 .a-bk-scroll p { margin: 6px 0; }
 .a-bk-dim { color: var(--a-mg-dim); }
 .a-bk-intro h3, .a-bk-routes h3 { margin: 14px 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-mg-strong); }

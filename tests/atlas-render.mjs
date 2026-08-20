@@ -434,6 +434,12 @@ if (hasData) {
 // clear again, and the two sync directions must both move something real.
 if (hasData) {
   const { browser, page, errors } = await launch(chosen.args);
+  // The sync LOGIC is the subject here, not the easing: under SwiftShader the
+  // browser's rAF ticks at ~2.7 fps, so smooth scrollIntoView and eased camera
+  // flights stall far past any reasonable fixed wait (measured: the first run
+  // of these checks failed on timing alone, with the reveal visibly completed
+  // in the end-of-run screenshot). Reduced motion makes both paths instant.
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.goto(ORIGIN + '/atlas?book=1', { waitUntil: 'domcontentloaded', timeout: 60000 });
   let ok = false;
   try {
@@ -505,9 +511,14 @@ if (hasData) {
     const det = chs[Math.min(10, chs.length - 1)];
     const before = { cx: a.camera.cx, cy: a.camera.cy, s: a.camera.scale, url: location.search };
     scroll.scrollTop = det.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - 4;
-    await new Promise((r) => setTimeout(r, 1400));
-    const after = { cx: a.camera.cx, cy: a.camera.cy, s: a.camera.scale };
-    return { moved: Math.abs(after.cx - before.cx) + Math.abs(after.cy - before.cy) > 1 || Math.abs(after.s - before.s) > 0.01, focusInURL: /focus=/.test(location.search) && !/focus=/.test(before.url) };
+    // poll: IntersectionObserver delivery and the flight are both rAF-aligned,
+    // and rAF is slow under software GL — wait for movement, not for a clock
+    let moved = false;
+    for (let k = 0; k < 40 && !moved; k++) {
+      await new Promise((r) => setTimeout(r, 200));
+      moved = Math.abs(a.camera.cx - before.cx) + Math.abs(a.camera.cy - before.cy) > 1 || Math.abs(a.camera.scale - before.s) > 0.01;
+    }
+    return { moved, scrollTop: scroll.scrollTop, focusInURL: /focus=/.test(location.search) && !/focus=/.test(before.url) };
   });
   check('scrolling the book flies the camera without touching history', sync.moved && !sync.focusInURL, JSON.stringify(sync));
 
@@ -518,9 +529,13 @@ if (hasData) {
     await new Promise((r) => setTimeout(r, 200));
     const before = scroll.scrollTop;
     window.__atlas.debug.focusRegion(7);
-    await new Promise((r) => setTimeout(r, 1000));
+    let after = scroll.scrollTop;
+    for (let k = 0; k < 40 && after <= before + 40; k++) {
+      await new Promise((r) => setTimeout(r, 200));
+      after = scroll.scrollTop;
+    }
     const det = document.querySelectorAll('#atlas-book .a-bk-ch')[7];
-    return { before, after: scroll.scrollTop, open: !!det && det.open };
+    return { before, after, open: !!det && det.open };
   });
   check('selecting a continent on the map turns the book to its chapter', m2b.open && m2b.after > m2b.before + 40, JSON.stringify(m2b));
 

@@ -216,7 +216,7 @@ function boot() {
     // history); map→book goes through the reveal calls in the focus functions.
     const fileToModule = new Map();
     for (let m = 0; m < atlas.M; m++) fileToModule.set(atlas.moduleFile(m), m);
-    const book = createBook(els.book, atlas, { app: {
+    const book = createBook(els.book, atlas, { motionOK, app: {
       onClose: () => toggleBook(false),
       focusModule: (m) => focusModule(m),
       focusNode: (i) => focusNode(i),

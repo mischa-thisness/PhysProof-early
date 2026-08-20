@@ -712,3 +712,114 @@ None at this seat either. Open stays 7 (+1 orphaned), permanent 26. All
 | `dashboard/src/index.js`, `dashboard/src/html/client-app.js` | route + nav entry |
 | `PhysProof.lean` | five new root imports |
 | `heartbeats.md` | heartbeat 580 |
+
+---
+
+# Part 3 — Seat 1: the atlas as blueprint (milestones A and B, and two sweeps)
+
+Mischa asked for the atlas to read "more like a blueprint — more visual and
+textual context for the entire graph network." The recon's headline held all
+the way through: this was a RELOCATION problem, not an authoring problem.
+Statements, docstrings, module descriptions, plain glosses, literature refs —
+nearly all of it already existed, hidden behind hover and click. The two
+senses of "blueprint" (leanblueprint's document+graph pair; ASME Y14's
+self-annotating drawing) turned out to want the same thing: context that is
+ON the sheet, not behind an interaction.
+
+## What landed
+
+**Milestone A — the drawing annotates itself.** Persistent margin (title
+block with the DWG content hash, live scale, sheet/band/stage/zone rows, a
+live FRONTIER counter, REV; six general notes; DO-NOT-SCALE stamp; the
+revision table; locator), an always-on legend, two-channel nodes (fill =
+honesty, ring = census health), dimension-line depth rings, neatline + zone
+grid with `?zone=` deep links, eight detail callouts with a plate strip,
+curved continent names, hull hatching, hidden-line time-lapse ghosts, and
+the `?stage=blueprint` cyanotype. The frontier lens is the semantic heart:
+every non-pure statement whose direct dependencies are all kernel-pure —
+leanblueprint's `can_prove`, computed client-side in one pass. The title
+block currently reads FRONTIER: 206. That number is the most actionable
+integer the dashboard has ever displayed.
+
+**Milestone B — the Book.** The document half of the pair, rendered into the
+same viewport: one chapter per continent (authored intro from the manifest,
+live schedule table computed from the bin, module descriptions + literature
+refs, landmark statements fetched from the region's detail shard on first
+open), a prologue for the bedrock, and the seven named pathways as routes
+drawable onto the drawing as numbered file-to-file polylines. The scroll-link
+is bidirectional and deliberately asymmetric: Book-scroll PEEKS the camera
+(mask + flight, no selection, no history entries — the pushState spam a
+naive sync would generate is why `peekRegion` exists); map selection does a
+full reveal in the Book. Desktop splits the grid so the stage genuinely
+shrinks; compact viewports get a bottom sheet; print emits the open chapters.
+
+## The instrument thread, continued from Part 1
+
+Part 1 of this journal is about instruments being wrong until they are run
+against themselves. Seat 1's evening supplied three more instances:
+
+1. **The live probe's only FAIL was its own case-sensitivity.** Production
+   verification of milestone A reported "0 DETAIL letters" — the plates
+   render `Detail A` in textContent and uppercase it with CSS. The page was
+   right; the probe was wrong. (Also: my FRONTIER regex matched the SHEET
+   row's text and a stray digit from BAND — it "passed" on the neighbour.
+   Re-probed with the full rows; the real counter was there.)
+
+2. **A wrong diagnosis, retracted before it shipped.** The Book's two
+   sync checks failed with scrollTop pinned at 0. I diagnosed the classic
+   flex `min-height:auto` trap (GOTCHAS 863972ba7), wrote "LOAD-BEARING"
+   into a comment, fixed it — and the rerun failed 34/36 IDENTICALLY. The
+   spec says a flex item with overflow≠visible already has automatic
+   minimum size zero; the container had been scrollable all along. The
+   comment now says DEFENSIVE, and says why. Stated reasons are the target.
+
+3. **The real cause was in the harness's own printout.** "scripted pan: 5
+   rAF ticks in 1852 ms (~2.7 fps)" — under SwiftShader, rAF starves, and
+   smooth scrollIntoView, IntersectionObserver delivery, and camera flights
+   are all rAF-aligned. My fixed 1000–1400 ms waits expired mid-animation;
+   the end-of-run screenshot shows the reveal COMPLETED (chapter 08 at the
+   panel top). The checks now emulate reduced motion (the sync logic is the
+   subject, not the easing — and reveal() honouring reduced motion is an
+   a11y obligation the test pressure surfaced) and poll-until-moved instead
+   of trusting a clock. One genuinely load-bearing fix did come out of the
+   failures: a 50vh tail spacer, without which the last chapters can never
+   reach the observer's reading band — a UX flaw only the falsifier saw.
+
+## Shared history, twice more
+
+Both milestones were swept off this seat's working tree by the loop seat's
+close-outs mid-commit — milestone A into 6c243b56e ("session update", 81
+files), milestone B into 9e9707ba0 (49 files) — the s575/s647/s856 hazard,
+caught both times by the post-commit `git show --stat` the memory
+prescribes. Both were already pushed; both got provenance records instead
+of rewrites (0c6440c5f; and the sync-fix commit carries milestone B's).
+The stranger half: the loop DEPLOYED milestone A before this seat verified
+it — production verification replaced pre-deploy verification, and held.
+In a shared tree, authorship and shipment decouple; the deployer did not
+know what it was carrying.
+
+## In plain language
+
+The star map got its margins back. An engineer's drawing carries its own
+title block, notes, revision table and detail callouts, so you can read the
+whole sheet without asking anyone; the atlas now does the same, and its
+companion Book turns the same data into chapters you can scroll — the map
+flying alongside like a camera operator who read the script. Confidence
+86/100: the analogy undersells one thing — a real drawing is frozen at
+issue, while every number on this sheet re-derives from the live proof
+state; and it oversells nothing that I can find.
+
+## Files (seat 1, both milestones — carried in 6c243b56e and 9e9707ba0)
+
+Client: `ui/book.js` NEW, `ui/margin.js` NEW, `ui/callouts.js` NEW,
+`zones.js` NEW, `gl/frame.js` NEW; `labels.js` (+curved names, dimensions,
+callouts, routes), `main.js` (wiring for both milestones), `shell.js`
+(margins, Book split, bp tokens), `gl/{points,hulls,renderer,textures}.js`,
+`palette.js`, `state.js` (+zone/stage/book), `interact.js` (+S/+B keys),
+`ui/{guide,inspect,legend}.js`, `graph/traverse.js` (computeFrontier).
+Pipeline: `scripts/build-proof-atlas.py` (+pathways/callouts/revisions/
+chapters/moduleDescs/moduleRefs), `scripts/atlas-regions.json` (13 authored
+chapters), `scripts/graph-audit.py` (pathway drift check). Tests:
+`tests/atlas-render.mjs` (26 → 36 checks). Docs: atlas README,
+DASHBOARD-GUIDE, glossary +3 entries (atlas-frontier, blueprint-stage,
+atlas-book) + s856 changelog card, DASHBOARD-GLOSSARY mirrors.
