@@ -292,6 +292,7 @@ import PhysProof.Foundations.QuantumDarwinism.Envariance
 import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
 import PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness
+import PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast
 import PhysProof.Foundations.QuantumDarwinism.CausalRecords
 import PhysProof.Foundations.QuantumDarwinism.EmergenceChain
 
