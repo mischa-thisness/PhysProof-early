@@ -75,7 +75,13 @@ def main():
     parser.add_argument('--bump', action='store_true', help='Increment attempt count by 1')
     parser.add_argument('--blocks', help='Comma-separated list of sorrys this unblocks')
     parser.add_argument('--blocked-by', help='Comma-separated list of sorrys blocking this')
-    parser.add_argument('--tags', help='Comma-separated tags')
+    parser.add_argument('--tags',
+                        help='Comma-separated tags — REPLACES the existing '
+                             'set. Use --add-tag to append.')
+    parser.add_argument('--add-tag', action='append', default=[],
+                        metavar='TAG',
+                        help='Append a tag, preserving the existing set. '
+                             'Repeatable. Idempotent.')
     parser.add_argument('--reference', help='Reference (textbook, paper)')
     # Architectural state fields
     parser.add_argument('--dummy-model', dest='dummy_model_candidate', help='Dummy model candidate type (e.g. "Unit", "EuclideanSpace")')
@@ -165,7 +171,25 @@ def main():
             sorry['status'] = 'blocked'
 
     if args.tags:
-        sorry['tags'] = [t.strip() for t in args.tags.split(',')]
+        # REPLACES. s860: tagging a Clay-road capstone `statement-bug` this
+        # way silently dropped `millennium-prize`, `capstone` and
+        # `honest-unconditional` from `yang_mills_continuum_limit_unconditional`
+        # — caught only because the result was printed back. The warning
+        # below and `--add-tag` exist so the next caller does not have to be
+        # that lucky.
+        new_tags = [t.strip() for t in args.tags.split(',') if t.strip()]
+        dropped = [t for t in (sorry.get('tags') or []) if t not in new_tags]
+        if dropped:
+            print(f"  !! --tags REPLACED the tag set; dropped: "
+                  f"{', '.join(dropped)}  (use --add-tag to append)")
+        sorry['tags'] = new_tags
+    if args.add_tag:
+        existing = list(sorry.get('tags') or [])
+        for t in args.add_tag:
+            t = t.strip()
+            if t and t not in existing:
+                existing.append(t)
+        sorry['tags'] = existing
 
     if args.reference:
         sorry['reference'] = args.reference
