@@ -405,8 +405,9 @@ giving the exact textbook mutual-information profile
   I(S:∅) = 0 · I(S:{i}) = S(ρ_S) (the classical plateau) ·
   I(S:univ) = 2·S(ρ_S) (the quantum ceiling),
 Schmidt-consistent with `PureGlobalState`. The entropy value ln 2 enters
-only as `vonNeumannEntropy mixedQubit` — positivity is proved via
-non-purity, never by computing an eigenvalue. -/
+only as `vonNeumannEntropy mixedQubit` — in this module positivity is
+proved via non-purity, no eigenvalue computed. (The value itself became
+a theorem in s858: `vonNeumannEntropy_mixedQubit`, DiagonalEntropy.lean.) -/
 
 /-- The maximally mixed qubit ρ = I/2 on ℂ². The scalar is written as an
 explicit real coercion `((2⁻¹ : ℝ) : ℂ)` so the hermiticity/positivity
@@ -443,7 +444,9 @@ theorem mixedQubit_not_pure : ¬ mixedQubit.IsPure := by
 
 /-- The maximally mixed qubit has strictly positive entropy — from
 non-purity via `vonNeumannEntropy_zero_iff_pure`, with no eigenvalue
-computation. (The exact value ln 2 is true but not needed here.) -/
+computation. (The exact value is not needed here; it had lived only in
+prose until s858 — now it is the theorem `vonNeumannEntropy_mixedQubit`
+in DiagonalEntropy.lean.) -/
 theorem mixedQubit_entropy_pos : 0 < vonNeumannEntropy mixedQubit := by
   rcases lt_or_eq_of_le (vonNeumannEntropy_nonneg mixedQubit) with h | h
   · exact h

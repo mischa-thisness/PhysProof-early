@@ -190,6 +190,19 @@ structure DensityOperator (H : Type*) [NormedAddCommGroup H]
   /-- Unit trace: Tr(ρ) = 1. -/
   trace_one : LinearMap.trace ℂ H op = 1
 
+/-- Two density operators with equal underlying operators are equal:
+the remaining fields are propositions, so proof irrelevance closes them.
+This is the `ext` principle `DensityOperator` equality reduces to.
+(Promoted from BroadcastCircuit.lean in s858 — every marginal-equality
+proof wants it.) -/
+theorem DensityOperator.op_injective {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
+    {ρ σ : DensityOperator H} (h : ρ.op = σ.op) : ρ = σ := by
+  obtain ⟨op₁, h₁, p₁, t₁⟩ := ρ
+  obtain ⟨op₂, h₂, p₂, t₂⟩ := σ
+  obtain rfl : op₁ = op₂ := h
+  rfl
+
 /-- A density operator is pure iff ρ² = ρ (idempotent).
 Pure states are rank-1 projectors |ψ⟩⟨ψ| for unit ψ.
 
@@ -1113,6 +1126,7 @@ theorem strongSubadditivity
 
 -- Type-check verification
 #check @DensityOperator
+#check @DensityOperator.op_injective
 #check @DensityOperator.IsPure
 #check @DensityOperator.isSymmetric
 #check @DensityOperator.isPositive

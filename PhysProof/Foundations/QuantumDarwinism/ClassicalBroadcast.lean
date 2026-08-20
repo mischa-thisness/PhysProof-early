@@ -56,11 +56,12 @@ computation in the tree, and the first witness family for
 2. **Oracle-level witness depth.** The entropies are DECLARED profile
    data: `S_fragment` and `S_system_fragment` are assigned the values the
    perfectly-correlated classical ensemble p(0) = p(1) = ½ would have, and
-   `ρ_S = mixedQubit` is a stand-in anchoring the von Neumann tie
-   symbolically. Nothing here is computed from a measured joint
-   distribution — the Shannon-pinned upgrade (a diagonal-density/FinDist
-   bridge computing these oracles from an explicit distribution) is
-   future work.
+   `ρ_S = mixedQubit` is a stand-in anchoring the von Neumann tie.
+   Nothing here is computed from a measured joint distribution. The
+   Shannon-pinned upgrade landed in s856 (`DiagonalEntropy.lean`,
+   `casBroadcastSetupH`), and since s858 the stand-in itself is pinned —
+   `vonNeumannEntropy_mixedQubit` computes S(mixedQubit) = Real.log 2
+   there. THIS module's oracles remain declared.
 3. **Only the `*_classical` capacity-factor-1 family applies.** The
    `PureGlobalState` / `complementary_redundancy` bookkeeping (the 2S
    ceiling) is quantum-only, and `casBroadcast_not_pure` PROVES this
@@ -102,8 +103,8 @@ papered over: there the threshold degenerates to 0, the empty fragment
 qualifies, and the sInf collapses to 0, which is why the hypothesis is
 strict. Everything is at the oracle level of witness depth, stated as a NEW
 proposed instantiation — no peer-reviewed work applies redundancy
-quantitatively to classical CAS — with the Shannon-pinned upgrade named as
-future work.
+quantitatively to classical CAS. (The Shannon-pinned upgrade this
+narrative once named as future work landed in DiagonalEntropy.lean.)
 -/
 
 /- PLAIN
@@ -152,9 +153,10 @@ ln2 ≤ ln2 at F = ∅ and 0 ≤ ln2 elsewhere. Both hold, and both are
 proved below (`subadditivity` field, `casBroadcast_arakiLieb`).
 
 The value ln 2 enters only as `vonNeumannEntropy mixedQubit` — the
-stand-in density operator anchoring the tie symbolically; positivity
-comes from `mixedQubit_entropy_pos`, never from an eigenvalue
-computation. -/
+stand-in density operator anchoring the tie; within this module,
+positivity comes from `mixedQubit_entropy_pos`, computation-free.
+(Since s858 the anchor is also evaluated: `vonNeumannEntropy_mixedQubit`
+in DiagonalEntropy.lean proves it equals `Real.log 2` exactly.) -/
 
 /-- **The first general-N `QDarwinismSetup` in the tree**: the classical
 broadcast (CAS) profile — one macro-bit perfectly copied into N agents,

@@ -39,8 +39,11 @@ appeared only in docstrings. This module builds the state in the kernel:
 2. No entropy VALUE is computed here. `ghz_system_entropy_from_circuit`
    transfers the symbolic equality S(Tr_E |GHZ⟩⟨GHZ|) =
    `broadcastQubitSetup.system_entropy` by rewriting along the headline;
-   the number ln 2 is neither computed nor needed (the setup itself
-   proves positivity via non-purity, never by eigenvalue computation).
+   the number ln 2 is neither computed nor needed in this module (the
+   setup proves positivity via non-purity). Since s858 the value IS
+   computed downstream — `vonNeumannEntropy_mixedQubit`
+   (DiagonalEntropy.lean) — so combined with this file's headline the
+   circuit's system marginal has entropy exactly `Real.log 2`.
 3. Tracing over the environment JOINTLY is the bipartite S|(E₁E₂) split.
    It does not produce per-fragment marginals ρ_{E₁}, ρ_{E₂}; those are
    again blocked on the indexed-tensor-product upgrade of non-claim 1.
@@ -211,16 +214,9 @@ example : inner ℂ (qubitBasis 0 ⊗ₜ[ℂ] envPair 1) ghzVec = 0 := by
 noncomputable def ghzDensity : DensityOperator (Q2 ⊗[ℂ] E2) :=
   pureStateDensity ghzVec ghzVec_norm
 
-/-- Two density operators with equal underlying operators are equal:
-the remaining fields are propositions, so proof irrelevance closes them.
-This is the `ext` principle `DensityOperator` equality reduces to. -/
-theorem DensityOperator.op_injective {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
-    {ρ σ : DensityOperator H} (h : ρ.op = σ.op) : ρ = σ := by
-  obtain ⟨op₁, h₁, p₁, t₁⟩ := ρ
-  obtain ⟨op₂, h₂, p₂, t₂⟩ := σ
-  obtain rfl : op₁ = op₂ := h
-  rfl
+-- `DensityOperator.op_injective` (the ext principle this file's headline
+-- rests on) was born here and promoted to DensityOperator.lean in s858;
+-- the proofs below use the promoted declaration.
 
 /-- **The marginal computation.** Matrix elements of Tr_E |GHZ⟩⟨GHZ|
 against arbitrary system vectors φ, ψ: the double sum over the abstract
@@ -439,7 +435,6 @@ example : 0 < vonNeumannEntropy ghzDensity.traceRight ∧
 #check @envPair_norm
 #check @ghzVec_norm
 #check @ghzDensity
-#check @DensityOperator.op_injective
 #check @inner_ghz_partial
 #check @ghz_reduced_system
 #check @ghz_system_entropy_from_circuit

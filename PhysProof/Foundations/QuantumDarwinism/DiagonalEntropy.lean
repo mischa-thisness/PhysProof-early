@@ -4,10 +4,10 @@ label: Diagonal Entropy (Shannon Bridge)
 phase: 9
 difficulty: hard
 blocks:
-blockedBy: qd_density_operator, shannon_entropy, classical_broadcast, info_joint_distribution
+blockedBy: qd_density_operator, shannon_entropy, classical_broadcast, info_joint_distribution, qd_objectivity_bound
 domain: quantum_darwinism
 witness_level: intended
-desc: The Shannon–von Neumann bridge — the diagonal density operator diag(p₁,…,pₙ) built from a finite probability distribution, and the theorem that its von Neumann entropy IS the Shannon entropy of the distribution, S(diag p) = H(p). Proved by connecting Mathlib's choice-ordered LinearMap.IsSymmetric.eigenvalues to the diagonal entries through the characteristic polynomial: both index the same root multiset of charpoly, and the negMulLog sum is permutation-invariant. Also lands casBroadcastSetupH, the Shannon-pinned classical-broadcast setup whose entropy oracles are computed from an explicit distribution rather than declared.
+desc: The Shannon–von Neumann bridge — the diagonal density operator diag(p₁,…,pₙ) built from a finite probability distribution, and the theorem that its von Neumann entropy IS the Shannon entropy of the distribution, S(diag p) = H(p). Proved by connecting Mathlib's choice-ordered LinearMap.IsSymmetric.eigenvalues to the diagonal entries through the characteristic polynomial: both index the same root multiset of charpoly, and the negMulLog sum is permutation-invariant. Also lands casBroadcastSetupH, the Shannon-pinned classical-broadcast setup whose entropy oracles are computed from an explicit distribution rather than declared, and (s858) the tree's first computed von Neumann entropy of a named state — mixedQubit = diag(½,½) via op_injective, so vonNeumannEntropy_mixedQubit evaluates S(mixedQubit) = Real.log 2 and broadcastQubitSetup_system_entropy pins the GHZ instance's oracle to that value.
 relevance: Closes the declared/computed gap that ClassicalBroadcast.lean's non-claim 2 named as future work — the classical-broadcast oracles were profile data anchored by a symbolic mixedQubit stand-in; casBroadcastSetupH computes them from p via vonNeumannEntropy_diagonal, so hsystem_entropy is a THEOREM tie, not an rfl on a stand-in. The bridge itself is the standard "classical states are diagonal quantum states" identification, machine-checked at the operator (not matrix) level.
 diffRationale: Hard. The statement is textbook but Mathlib's eigenvalues function is an unordered choice sorted in decreasing order; equating the eigenvalue multiset with the diagonal-entry multiset requires the charpoly detour (toMatrix in the coordinate basis = diagonal, charpoly_diagonal, roots_prod, roots_charpoly_eq_eigenvalues, then Multiset injectivity through ℝ → ℂ). Zero axioms, zero sorry.
 ref: von Neumann (1932), Ch. V; Nielsen & Chuang (2000), §11.3.1 ("the entropy of a classical-quantum state")
@@ -41,7 +41,13 @@ invariant. The payoff theorem casBroadcastSetupH upgrades ClassicalBroadcast's
 declared entropy oracles to COMPUTED ones: the system state is
 diagonalDensityOperator p, its entropy is H p, and the tie hsystem_entropy is
 the bridge theorem itself — exactly the "Shannon-pinned upgrade" that module's
-non-claim 2 recorded as future work.
+non-claim 2 recorded as future work. Part V (s858) turns the bridge back on
+the tree's own anchor state: mixedQubit is identified with the diagonal
+operator of the uniform bit (op_injective + one defeq change), so
+vonNeumannEntropy_mixedQubit computes S(mixedQubit) = Real.log 2 — the first
+von Neumann entropy of a named state the tree has ever evaluated rather than
+merely bounded — and broadcastQubitSetup_system_entropy carries the value to
+the GHZ instance's oracle.
 -/
 
 /- PLAIN
@@ -268,6 +274,72 @@ theorem casBroadcastH_plateau (N : ℕ) (p : FinDist (Fin 2))
   rw [if_neg hFe]
   ring
 
+/-! ## Part V: The first computed von Neumann entropy of a named state
+
+`mixedQubit` (ObjectivityBound.lean) has carried only POSITIVITY since
+s841 — proved via non-purity, the value ln 2 never computed. The bridge
+changes that: `mixedQubit` IS the diagonal density operator of the
+uniform two-point distribution, so its entropy is `H` of that
+distribution — `Real.log 2`, exactly. The stand-in every oracle-level
+instance anchors to is now an evaluated quantity. -/
+
+/-- The uniform two-point distribution, with a literal `1 / 2` so the
+    identification with `mixedQubit` below is definitionally transparent.
+    (Agrees with `uniformDist (Fin 2)` — see the inline test.) -/
+noncomputable def uniformTwo : FinDist (Fin 2) where
+  prob := fun _ => 1 / 2
+  nonneg := fun _ => by norm_num
+  sum_one := by rw [Fin.sum_univ_two]; norm_num
+
+@[simp] lemma uniformTwo_prob (i : Fin 2) : uniformTwo.prob i = 1 / 2 := rfl
+
+/-- Shannon entropy of the uniform bit: `H = log 2` (one bit, in nats). -/
+theorem H_uniformTwo : H uniformTwo = Real.log 2 := by
+  unfold H
+  rw [Fin.sum_univ_two]
+  simp only [uniformTwo_prob, Real.negMulLog, one_div, Real.log_inv]
+  ring
+
+/-- **The identification**: `mixedQubit` is the diagonal density operator
+    of the uniform bit. Both operators multiply every coordinate by 1/2;
+    `DensityOperator.op_injective` closes the rest by proof irrelevance. -/
+theorem mixedQubit_eq_diagonal :
+    mixedQubit = diagonalDensityOperator uniformTwo := by
+  apply DensityOperator.op_injective
+  refine LinearMap.ext fun x => ?_
+  ext i
+  change ((2⁻¹ : ℝ) : ℂ) * x i = ((1 / 2 : ℝ) : ℂ) * x i
+  norm_num
+
+/-- **The first computed von Neumann entropy of a named state in the
+    tree**: `S(mixedQubit) = Real.log 2`, exactly. Until s858 the tree
+    knew only `0 < S(mixedQubit)` (`mixedQubit_entropy_pos`, via
+    non-purity); the diagonal bridge evaluates it. -/
+theorem vonNeumannEntropy_mixedQubit :
+    vonNeumannEntropy mixedQubit = Real.log 2 := by
+  rw [mixedQubit_eq_diagonal, vonNeumannEntropy_diagonal, H_uniformTwo]
+
+/-- The GHZ instance's entropy oracle, evaluated: the `system_entropy`
+    every `broadcastQubitSetup` theorem is stated against equals
+    `Real.log 2`. -/
+theorem broadcastQubitSetup_system_entropy :
+    broadcastQubitSetup.system_entropy = Real.log 2 := by
+  change vonNeumannEntropy mixedQubit = Real.log 2
+  exact vonNeumannEntropy_mixedQubit
+
+-- The computed value agrees with the computation-free positivity route
+-- (`mixedQubit_entropy_pos` is untouched; this rederives it).
+example : 0 < vonNeumannEntropy mixedQubit := by
+  rw [vonNeumannEntropy_mixedQubit]; exact Real.log_pos (by norm_num)
+
+-- The literal-probability distribution IS the library uniform.
+example : uniformTwo = uniformDist (Fin 2) := by
+  ext i; simp [uniformDist]
+
+-- And its entropy matches the library's log-card formula.
+example : H uniformTwo = Real.log (Fintype.card (Fin 2)) := by
+  rw [H_uniformTwo]; norm_num
+
 /-! ### Inline tests (CLAUDE.md principle 6) -/
 
 -- The bridge instantiates: the uniform diagonal state on ℂ² has entropy
@@ -287,7 +359,7 @@ example :
 example :
     (casBroadcastSetupH 3 (uniformDist (Fin 2))).system_entropy
       = Real.log 2 := by
-  show H (uniformDist (Fin 2)) = Real.log 2
+  change H (uniformDist (Fin 2)) = Real.log 2
   rw [H_uniform_eq_log_card]
   norm_num
 
@@ -301,6 +373,11 @@ example (p : FinDist (Fin 2)) :
 #check @vonNeumannEntropy_diagonal
 #check @casBroadcastSetupH
 #check @casBroadcastH_plateau
+#check @uniformTwo
+#check @H_uniformTwo
+#check @mixedQubit_eq_diagonal
+#check @vonNeumannEntropy_mixedQubit
+#check @broadcastQubitSetup_system_entropy
 
 end QuantumDarwinism
 
@@ -313,6 +390,10 @@ assert_no_sorry QuantumDarwinism.toMatrix_diagonalOp
 assert_no_sorry QuantumDarwinism.charpoly_diagonalOp
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_diagonal
 assert_no_sorry QuantumDarwinism.casBroadcastH_plateau
+assert_no_sorry QuantumDarwinism.H_uniformTwo
+assert_no_sorry QuantumDarwinism.mixedQubit_eq_diagonal
+assert_no_sorry QuantumDarwinism.vonNeumannEntropy_mixedQubit
+assert_no_sorry QuantumDarwinism.broadcastQubitSetup_system_entropy
 end PhysProof
 -- ============================================================
 
@@ -325,5 +406,9 @@ end PhysProof
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel vonNeumannEntropy_diagonal
 assert_pure_kernel casBroadcastH_plateau
+assert_pure_kernel H_uniformTwo
+assert_pure_kernel mixedQubit_eq_diagonal
+assert_pure_kernel vonNeumannEntropy_mixedQubit
+assert_pure_kernel broadcastQubitSetup_system_entropy
 end PhysProof.QuantumDarwinism
 -- ============================================================
