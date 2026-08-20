@@ -91,6 +91,7 @@ exactly the antichain/disjointness structure the formal redundancy encodes.
 
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.Redundancy
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
 import PhysProof.Physics.Quantum.BekensteinBound
 import PhysProof.Util.AssertPureKernel
 
@@ -659,6 +660,44 @@ example : broadcastQubitSetup.system_entropy ≤ bekensteinBound 1 1 := by
     push_cast
     linarith
 
+/-- Each single-qubit fragment of the GHZ instance meets the
+half-information threshold — both fields of `StrongQuantumDarwinism`
+below reduce to this one fact. Public per the house private-lemma
+convention (session 150). -/
+theorem broadcastQubit_singleton_meets_half (k : Fin 2) :
+    fragmentMutualInfo broadcastQubitSetup {k} ≥
+      (1 - 1/2) * broadcastQubitSetup.system_entropy := by
+  have hne_univ : ({k} : Finset (Fin 2)) ≠ Finset.univ := by
+    intro h
+    have hcard := congrArg Finset.card h
+    simp [Finset.card_univ] at hcard
+  rw [broadcastQubit_mutualInfo_of_ne {k} (Finset.singleton_ne_empty k)
+    hne_univ]
+  have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos
+  change vonNeumannEntropy mixedQubit ≥
+    (1 - 1/2) * vonNeumannEntropy mixedQubit
+  linarith
+
+/-- **The first `StrongQuantumDarwinism` witness in the tree** — the GHZ
+instance with singleton fragments `k ↦ {k}` at δ = ε = ½. Both fields
+follow from the plateau: each single environment qubit already carries
+the system's full classical information.
+
+**Honesty note.** This witnesses the structure *as it exists*: its
+`low_discord` field is the structure's own documented simplification (a
+mutual-information bound standing in for the true discord condition —
+see the inline SORRY STATUS at the field in `SpectrumBroadcast.lean`).
+It is NOT a formalization of the full Le & Olaya-Castro (2019) zero-
+discord condition; that upgrade needs `quantumDiscord` over reduced
+states, the same partial-trace-over-subsets infrastructure the oracle
+level defers. Before this witness the structure had ZERO named in-tree
+producers (the s845 witness-census class) — every theorem quantifying
+over it was satisfiable-unknown. -/
+def broadcastQubit_strongQD :
+    StrongQuantumDarwinism broadcastQubitSetup (fun k => {k}) (1/2) (1/2) where
+  high_mutual_info := broadcastQubit_singleton_meets_half
+  low_discord := broadcastQubit_singleton_meets_half
+
 -- Type-check verification
 #check @system_entropy_le_bekenstein
 #check @minSufficientFraction_ge_inv_card
@@ -673,6 +712,8 @@ example : broadcastQubitSetup.system_entropy ≤ bekensteinBound 1 1 := by
 #check @broadcastQubit_mutualInfo_of_ne
 #check @broadcastQubit_minSufficientFraction
 #check @broadcastQubit_redundancy
+#check @broadcastQubit_singleton_meets_half
+#check @broadcastQubit_strongQD
 
 end QuantumDarwinism
 
@@ -698,6 +739,8 @@ assert_no_sorry QuantumDarwinism.broadcastQubit_full_env_ceiling
 assert_no_sorry QuantumDarwinism.broadcastQubit_mutualInfo_of_ne
 assert_no_sorry QuantumDarwinism.broadcastQubit_minSufficientFraction
 assert_no_sorry QuantumDarwinism.broadcastQubit_redundancy
+assert_no_sorry QuantumDarwinism.broadcastQubit_singleton_meets_half
+assert_no_sorry QuantumDarwinism.broadcastQubit_strongQD
 end PhysProof
 -- ============================================================
 
@@ -719,5 +762,6 @@ assert_pure_kernel objectivity_finite_in_bounded_region
 assert_pure_kernel broadcastQubit_objectivity_bound
 assert_pure_kernel broadcastQubit_minSufficientFraction
 assert_pure_kernel broadcastQubit_redundancy
+assert_pure_kernel broadcastQubit_strongQD
 end PhysProof.QuantumDarwinism
 -- ============================================================
