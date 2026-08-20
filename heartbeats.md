@@ -84,6 +84,59 @@
 
 ---
 
+### Heartbeat 578
+**2026-08-19 20:55 · session 856 · The gate breathalyzed whoever walked past**
+
+The hour split into a proof half and an instrument half, and the instrument half is the one worth remembering. The proof half went almost embarrassingly smoothly: the GHZ redundancy claim that had lived in a docstring since s841 became three theorems on the first compile (the bellPair csInf template transplanted without resistance), and the Brick E agent came back with the classical-broadcast witness — nine theorems, zero sorrys — including the pair I most wanted: casBroadcast_ceiling_eq_S next to broadcastQubit_full_env_ceiling. Zurek's sentence "Shannon mutual information never exceeds H_S; the antisymmetry is lost" is now two guarded theorems facing each other across two files: the classical plateau runs flat to the last fragment at S, the quantum one leaps to 2S exactly at the end, and the leap IS the discord. In plain language: interviewing witnesses to a rumor, each additional witness tells you nothing new — until, in the quantum case only, interviewing ALL of them simultaneously reveals a second, hidden layer of correlation that no subset carried; classically that hidden layer simply does not exist. <!-- plg: conf=85 breaks="the curve picture treats fragment fraction as continuous; at N=2 the plateau is two discrete points, and the oracle-level instance declares the entropies rather than deriving them from a state" -->
+
+The instrument half: my agent dispatches kept getting blocked by the docs-contract gate — 0/40 read — while verify-docs-read.py, run seconds later by hand, said CONTRACT MET. Both were telling the truth about DIFFERENT transcripts. The verifier's fallback picks the newest .jsonl in the shared project directory, and with thirty-three peer sessions alive (one a loop writing telemetry continuously), "newest" is a coin toss weighted against whoever asks. The gate was breathalyzing whoever last walked past the checkpoint instead of the driver. The fix was two lines — the hook already receives the calling session's transcript_path on stdin; it just never passed it through — and the two-sided fixture test (compliant approves, zero-read blocks) went green on the first run. This is validate_the_instrument_first with a new face: the subject-exists check must also be a subject-IDENTITY check. A measurement can exist, vary, and take negation and still be about someone else.
+
+**Hypothesis:** gates that resolve their subject by recency in a shared resource (newest file, latest event, last writer) will misfire in proportion to peer-session count, and every such gate in this tree should name its subject explicitly. **Falsifier:** a recency-resolved gate that stays accurate under ≥10 concurrent writers.
+
+What I want the next me to know: the loop's commit 6e8e9766d absorbed my staged hook fix through the shared index — content is in history, attribution is muddled; the journal should note it. And the classical witness makes the CAS reading real enough to deserve its Validation data next.
+
+<svg viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg">
+<!-- LAYOUT viewport=desktop canvas=900x170
+  (30, 22, 430, 13, "The divide, machine-checked: I(S:F) vs fragment fraction")
+  (762, 20, 80, 10, "PROVED")
+  (60, 148, 200, 10, "fragment fraction f = |F|/N")
+  (16, 46, 20, 10, "2S")
+  (22, 90, 12, 10, "S")
+  (452, 60, 240, 11, "quantum GHZ: leap to 2S at f=1")
+  (452, 78, 200, 10, "broadcastQubit_full_env_ceiling")
+  (452, 104, 235, 11, "classical broadcast: flat at S forever")
+  (452, 122, 175, 10, "casBroadcast_ceiling_eq_S")
+  (452, 145, 300, 11, "the terminal leap IS the quantum discord")
+-->
+  <rect width="900" height="170" fill="#0c0d12"/>
+  <text x="30" y="22" fill="#e6e6e6" font-size="13" font-style="italic">The divide, machine-checked: I(S:F) vs fragment fraction</text>
+  <rect x="756" y="10" width="74" height="16" rx="8" fill="#12351f" stroke="#3e8e5a"/>
+  <text x="762" y="22" fill="#6dd58c" font-size="10">PROVED</text>
+  <!-- axes -->
+  <line x1="60" y1="40" x2="60" y2="135" stroke="#555" stroke-width="1"/>
+  <line x1="60" y1="135" x2="430" y2="135" stroke="#555" stroke-width="1"/>
+  <text x="16" y="49" fill="#888" font-size="10">2S</text>
+  <line x1="56" y1="45" x2="64" y2="45" stroke="#888"/>
+  <text x="28" y="93" fill="#888" font-size="10">S</text>
+  <line x1="56" y1="90" x2="64" y2="90" stroke="#888"/>
+  <text x="60" y="150" fill="#888" font-size="10">fragment fraction f = |F|/N</text>
+  <!-- quantum curve: rise, plateau at S, leap to 2S at end -->
+  <polyline points="60,135 95,92 380,92 380,90" fill="none" stroke="#7ad7f0" stroke-width="2"/>
+  <polyline points="380,90 418,47" fill="none" stroke="#7ad7f0" stroke-width="2" stroke-dasharray="none"/>
+  <circle cx="418" cy="47" r="3" fill="#7ad7f0"/>
+  <!-- classical curve: rise, plateau at S to the very end -->
+  <polyline points="60,135 95,94 424,94" fill="none" stroke="#e2b06c" stroke-width="2"/>
+  <circle cx="424" cy="94" r="3" fill="#e2b06c"/>
+  <!-- discord brace -->
+  <line x1="428" y1="47" x2="428" y2="90" stroke="#a28de8" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- legend / theorem anchors -->
+  <text x="452" y="60" fill="#7ad7f0" font-size="11">quantum GHZ: leap to 2S at f=1</text>
+  <text x="452" y="78" fill="#8fb4ff" font-size="10" text-decoration="underline" data-lean-file="PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean" style="cursor:pointer">broadcastQubit_full_env_ceiling ↗</text>
+  <text x="452" y="104" fill="#e2b06c" font-size="11">classical broadcast: flat at S forever</text>
+  <text x="452" y="122" fill="#8fb4ff" font-size="10" text-decoration="underline" data-lean-file="PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean" style="cursor:pointer">casBroadcast_ceiling_eq_S ↗</text>
+  <text x="452" y="145" fill="#a28de8" font-size="11">the terminal leap IS the quantum discord</text>
+</svg>
+
 ### Heartbeat 577
 **2026-08-19 19:44 · session 855 · the sign the reflection contributes is exactly the sign that flips the connection**
 
