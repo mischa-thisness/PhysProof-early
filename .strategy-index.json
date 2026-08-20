@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T15:07:21.536651",
+  "generated": "2026-08-20T15:32:45.983886",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34984,6 +34984,74 @@
       "session": 860,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: reading s856's own next-step as a specification.** It said \"closure of",
+      "session": 861,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: promoting to the class instead of shipping a tuple.** The first draft",
+      "session": 861,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: naming the bump.** Two anonymous `example`s carried the non-degeneracy",
+      "session": 861,
+      "heading": "What worked",
+      "sorry_refs": [
+        "example"
+      ]
+    },
+    {
+      "description": "**Didn't work: coverage as evidence that a fixture entry does anything.** Adding",
+      "session": 861,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**PROVE A FIXTURE ENTRY IS LOAD-BEARING BY PLANTING THE BUG IT EXISTS FOR.** Coverage cannot distinguish an entry that *asserts* from one that merely *executes*, and the percentage moves the same eith",
+      "session": 861,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "--self-test",
+        "cp",
+        "Validation/MutationTest.lean"
+      ]
+    },
+    {
+      "description": "**A REST WINDOW WIDER THAN ITS OWN PIECE IS WHERE A CONCATENATION CLOSURE ACTUALLY LIVES.** The `\u03b5 \u2264 T` cases of `restsAtEnds_concat` are bookkeeping; the content is `T\u2081 < \u03b5` and `T\u2082 < \u03b5`, where a poi",
+      "session": 861,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03b5 \u2264 T",
+        "restsAtEnds_concat",
+        "T\u2081 < \u03b5",
+        "T\u2082 < \u03b5",
+        "0 \u2264 T"
+      ]
+    },
+    {
+      "description": "**A CONJUNCTION OF TWO PROVED LEMMAS IS NOT A CLOSURE THEOREM.** `\u27e8reverse, concat\u27e9` typechecks and adds nothing; the reader could write it. The closure statement worth having quantifies over the *ope",
+      "session": 861,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u27e8reverse, concat\u27e9",
+        "Set.MapsTo f S S",
+        "Set"
+      ]
+    },
+    {
+      "description": "**NAME THE WITNESS THAT MAKES A HYPOTHESIS CLASS NON-DEGENERATE.** A class whose only known inhabitant is `0` makes every theorem over it suspect, and an anonymous `example` proving otherwise cannot b",
+      "session": 861,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "0",
+        "example",
+        "restBump"
+      ]
     }
   ],
   "successful_strategies": [
@@ -38968,6 +39036,21 @@
       "type": "strategy",
       "context": "session_860",
       "description": "session 860: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_861",
+      "description": "session 861: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_861",
+      "description": "Register switch, deliberately: two iterations of instrument work is enough of one shape. Target is restsAtEnds_concat on the transport road -- s856 named closure of the rest condition under reversal AND concatenation as the missing ingredient for a holonomy GROUP, landed the reversal half (restsAtEn"
+    },
+    {
+      "type": "pattern",
+      "context": "mutation_beats_coverage",
+      "description": "REUSABLE, and it is a standard rather than a technique: PROVE A FIXTURE ENTRY IS LOAD-BEARING BY PLANTING THE BUG IT EXISTS FOR. Coverage said detect-empirical-slack was at 83 percent and rose to 84 after the fix -- a number that would have looked the same if the entry asserted nothing. What actuall"
     }
   ],
   "effectiveness": [
@@ -44301,10 +44384,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4819,
+    "journal_insights": 4827,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 27,
+    "activity_events": 30,
     "effectiveness_scored": 348
   },
   "by_module": {

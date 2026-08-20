@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T15:08:19-06:00 -->
+<!-- Last updated: 2026-08-20T15:33:43-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       860 sessions
+       861 sessions
 
 ### Next Priority
-1. **`prop-2026-08-20-003` (`LocMorphism`) is still the highest-leverage single
-   decision**, and `prop-2026-08-20-004` (`QuantumToClassicalChain`) now sits
-   beside it. Both are the same shape as the s859 `FaithfulEmbedding` finding;
-   both change a public type; neither is mine to decide.
-2. **Read the seven remaining rows of `audit-selftest-coverage.py`.** Three
-   instances confirmed (`detect-unrealized-clause`,
-   `detect-kernel-trust-extension`, `detect-unfalsifiable-prediction`), one
-   candidate checked and rejected (`eval_rational`'s untested `^`/paren paths
+1. **The cutoff reparametrisation lemma** — the other half of s856's item, and
+   now the only one left. Given an arbitrary coefficient, produce a rest-at-ends
+   one with the same transport. This needs a reparametrisation *and* an
+   invariance theorem, and is a genuinely larger piece than the closure was.
+2. **`prop-2026-08-20-003` / `-004`** are both blocked on a decision, not work,
+   and both are the same shape as the s859 `FaithfulEmbedding` finding.
+3. **`detect-kernel-trust-extension` needs an import-graph fixture.** It is the
 - …(truncated — see latest journal)

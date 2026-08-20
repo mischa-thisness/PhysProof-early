@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T21:08:06.194621+00:00",
+  "generated": "2026-08-20T21:33:30.162839+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -484,6 +484,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN         obtain \u27e8x, hx_def\u27e9 : \u2203 x : \u211d, x = (1 - \u03b4) * setup.system_entropy / \u03b7 :=     \u27e8_, rfl\u27e9   have "
+    },
+    {
+      "name": "restsAtEnds_concat",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1481,
+      "unused": [
+        "hT\u2081",
+        "hT\u2082"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8h\u2081lo, h\u2081hi\u27e9 := h\u2081   obtain \u27e8h\u2082lo, h\u2082hi\u27e9 := h\u2082   constructor   \u00b7 intro t ht0 ht\u03b5     by_cases hlt : t < T\u2081     \u00b7 simpa [concatCoeff, hlt] using h\u2081lo"
     },
     {
       "name": "rt_subadditivity",
@@ -1752,10 +1765,10 @@
     }
   ],
   "stats": {
-    "total_findings": 142,
+    "total_findings": 143,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 129,
+    "low_confidence": 130,
     "high_confidence_3plus": 3
   }
 }
