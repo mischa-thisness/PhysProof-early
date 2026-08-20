@@ -1,0 +1,277 @@
+{
+ "findings": [
+  {
+   "structure": "FaithfulEmbedding",
+   "kind": "structure",
+   "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+   "line": 136,
+   "fields": [
+    "map",
+    "injective",
+    "order_preserving"
+   ],
+   "clauses_claimed": 2,
+   "clauses_unrealized": [
+    2
+   ],
+   "severity": "high",
+   "clauses_symbolic": [],
+   "missing": [
+    {
+     "n": 2,
+     "text": "The density of embedded points matches the spacetime volume",
+     "hits": [],
+     "content_words": [
+      "density",
+      "embedded",
+      "match",
+      "matches",
+      "point",
+      "points",
+      "spacetime",
+      "volume"
+     ]
+    }
+   ],
+   "realized": [
+    {
+     "n": 1,
+     "text": "The embedding preserves causal order",
+     "hits": [
+      "causal",
+      "order",
+      "preserv",
+      "preserves"
+     ]
+    }
+   ]
+  },
+  {
+   "structure": "BlockSpinTransformation",
+   "kind": "structure",
+   "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+   "line": 155,
+   "fields": [
+    "blockFactor",
+    "blockFactor_pos",
+    "effectiveCoupling",
+    "effectiveCoupling_pos"
+   ],
+   "clauses_claimed": 4,
+   "clauses_unrealized": [
+    2,
+    3,
+    4
+   ],
+   "severity": "high",
+   "clauses_symbolic": [],
+   "missing": [
+    {
+     "n": 2,
+     "text": "Defining block link variables as averaged parallel transporters",
+     "hits": [],
+     "content_words": [
+      "averag",
+      "averaged",
+      "defin",
+      "defining",
+      "parallel",
+      "transporter",
+      "transporters",
+      "variabl",
+      "variables"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Integrating out the short-distance (fluctuation) fields",
+     "hits": [],
+     "content_words": [
+      "distance",
+      "fluctuation",
+      "integrat",
+      "integrating",
+      "short"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Rescaling the lattice spacing to maintain the same UV cutoff",
+     "hits": [],
+     "content_words": [
+      "cutoff",
+      "lattice",
+      "maintain",
+      "rescal",
+      "rescaling",
+      "spac",
+      "spacing"
+     ]
+    }
+   ],
+   "realized": [
+    {
+     "n": 1,
+     "text": "Grouping links into \"blocks\" of size L in each spatial direction",
+     "hits": [
+      "blocks"
+     ]
+    }
+   ]
+  },
+  {
+   "structure": "C0Semigroup",
+   "kind": "structure",
+   "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+   "line": 200,
+   "fields": [
+    "map_zero",
+    "map_add",
+    "strong_continuity"
+   ],
+   "clauses_claimed": 3,
+   "clauses_unrealized": [
+    2
+   ],
+   "severity": "medium",
+   "clauses_symbolic": [
+    1
+   ],
+   "missing": [
+    {
+     "n": 2,
+     "text": "T(s + t) = T(s) T(t) for all s, t \u2265 0 (semigroup property)",
+     "hits": [],
+     "content_words": [
+      "semigroup"
+     ]
+    }
+   ],
+   "realized": [
+    {
+     "n": 3,
+     "text": "For each x, the map t \u21a6 T(t)x is continuous on [0, \u221e)",
+     "hits": [
+      "continuou",
+      "continuous",
+      "map"
+     ]
+    }
+   ]
+  },
+  {
+   "structure": "QuantumToClassicalChain",
+   "kind": "structure",
+   "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+   "line": 180,
+   "fields": [
+    "decoherence_model",
+    "has_decoherence",
+    "schmidt",
+    "probabilities",
+    "born_rule_axiom",
+    "no_hidden_variables"
+   ],
+   "clauses_claimed": 4,
+   "clauses_unrealized": [
+    4
+   ],
+   "severity": "medium",
+   "clauses_symbolic": [],
+   "missing": [
+    {
+     "n": 4,
+     "text": "**Objectivity**: multiple observers agree (consensus, not pre-existence)",
+     "hits": [],
+     "content_words": [
+      "agree",
+      "consensu",
+      "consensus",
+      "existence",
+      "multiple",
+      "objectivity",
+      "observer",
+      "observers",
+      "pre"
+     ]
+    }
+   ],
+   "realized": [
+    {
+     "n": 1,
+     "text": "**Einselection**: environment selects pointer states (not predetermined)",
+     "hits": [
+      "stat",
+      "states"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "**Decoherence**: off-diagonal terms decay (not reading hidden values)",
+     "hits": [
+      "decoherence",
+      "hidden"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "**Redundancy**: pointer state info copied to many environment fragments",
+     "hits": [
+      "state"
+     ]
+    }
+   ]
+  },
+  {
+   "structure": "LocMorphism",
+   "kind": "structure",
+   "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+   "line": 189,
+   "fields": [
+    "map",
+    "injective",
+    "causallyConvex",
+    "preservesOrientation"
+   ],
+   "clauses_claimed": 3,
+   "clauses_unrealized": [
+    2
+   ],
+   "severity": "medium",
+   "clauses_symbolic": [],
+   "missing": [
+    {
+     "n": 2,
+     "text": "The metric (isometric)",
+     "hits": [],
+     "content_words": [
+      "isometric",
+      "metric"
+     ]
+    }
+   ],
+   "realized": [
+    {
+     "n": 1,
+     "text": "The causal structure (order-preserving)",
+     "hits": [
+      "preserv",
+      "preserving"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Causal convexity (no \"shortcuts\" through the complement)",
+     "hits": [
+      "convexity"
+     ]
+    }
+   ]
+  }
+ ],
+ "files_scanned": 387,
+ "stats": {
+  "total": 5,
+  "high": 2
+ }
+}

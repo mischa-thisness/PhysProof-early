@@ -1256,6 +1256,7 @@ honesty:
 # runs every planted-fraud fixture; the `-gate` forms are opt-in.
 # ============================================================
 .PHONY: rigor rigor-selftest rigor-gate \
+	unrealized-clause unrealized-clause-selftest \
         dimension-lint dimension-lint-full dimension-lint-gate \
         measurement-hygiene measurement-hygiene-full measurement-hygiene-gate \
         empirical-slack empirical-slack-full \
@@ -1349,6 +1350,12 @@ allsets-lint-full:         ; @python3 scripts/detect-allsets-quantification.py
 # QDarwinismSetup carried for 600+ sessions (hb 557). Report-form only;
 # never a gate.
 witness-census:            ; @python3 scripts/detect-unwitnessed-structure.py --summary
+## unrealized-clause — s859. Does every enumerated clause in a structure's
+## docstring have a field behind it? Report-form only, never a gate: the
+## signal is lexical, so a clause realised under different vocabulary reads
+## as missing. Calibration on the first live run is in the script docstring.
+unrealized-clause:         ; @python3 scripts/detect-unrealized-clause.py
+unrealized-clause-selftest: ; @python3 scripts/detect-unrealized-clause.py --self-test
 witness-census-full:       ; @python3 scripts/detect-unwitnessed-structure.py
 
 # axiom-closure census (s849, Grok-review Phase 1.1/1.2). ONE collectAxioms
@@ -1378,6 +1385,7 @@ rigor:
 	@$(MAKE) --no-print-directory phantom-enforcement
 	@$(MAKE) --no-print-directory phantom-params
 	@$(MAKE) --no-print-directory witness-census
+	@$(MAKE) --no-print-directory unrealized-clause
 
 # Every new detector ships a planted-fraud fixture with BOTH positives and
 # negative controls. An unvalidated detector is an unsupported claim, so this
@@ -1413,7 +1421,8 @@ rigor-selftest:
 	    detect-empirical-slack detect-unfalsifiable-prediction \
 	    detect-construction-tautology detect-kernel-trust-extension \
 	    detect-conjunct-dependence detect-orphan-premise \
-	    detect-phantom-enforcement detect-unwitnessed-structure; do \
+	    detect-phantom-enforcement detect-unwitnessed-structure \
+	    detect-unrealized-clause; do \
 	  count=$$((count + 1)); \
 	  if python3 scripts/$$s.py --self-test >/dev/null 2>&1; then \
 	    printf "  PASS  %s\n" "$$s"; \

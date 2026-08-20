@@ -353,6 +353,50 @@ gate**, per the standing never-gate-on-a-first-run rule.
 
 ---
 
+## Session 859 addition — the unrealized-clause detector (eleventh)
+
+`make unrealized-clause` · `scripts/detect-unrealized-clause.py`
+(+ `--self-test`, in `make rigor-selftest`) · report:
+`.unrealized-clause-report.json`
+
+Asks: **does every enumerated clause in a structure's docstring have a
+field behind it?** `Pregeometry.FaithfulEmbedding` promises two
+conditions — order preservation and matching element density to
+spacetime volume — and carries three fields, all three of which realise
+clause 1. Clause 2 has no field at all. That single absence is why a
+target spacetime with `volume ≡ 0` satisfies `FaithfulEmbedding`, why
+the s440 closure of `bits_to_geometry_unconditional` could pick that
+witness, and why the s647 audit had to disclose the vacuity in prose.
+One missing field, three downstream findings, and the same promise
+repeated in the module header and the `@dashboard` relevance line.
+
+Distinct from every existing detector, which read the *proof*: this one
+compares a structure's advertised obligations against its type. Nearest
+neighbour is `phantom-enforcement` (does "the type system enforces this"
+have a mechanism), but that asks about a claim made *for* a type former,
+not about clauses enumerated *inside* a docstring.
+
+Findings: a numbered clause whose discriminating content words appear in
+no field name, no field type, no `extends` parent, and no structure named
+by an instance binder. Suppression idiom: `unrealized-clause-by-design`
+within 4 lines above the declaration.
+
+**Report-form only — never a gate**, per the never-gate-on-a-first-run
+rule, and because the signal is lexical: a clause realised under
+different vocabulary reads as missing.
+
+Calibration, per the house first-run discipline: five mechanical bugs,
+found by reading the hits rather than the count, arc 12 → 8 → 7 → 4 → 5.
+The one worth carrying forward is the last — folding parameter binders
+into the haystack dropped the detector's own founding instance while the
+**self-test stayed green**, because the fixture never defined the type
+the index needed and so the index path was never exercised. A green
+self-test over a fixture that avoids the code path is not a test of that
+path. Full arc, and the read of every surviving hit (4 of 5 genuine), in
+the script docstring.
+
+---
+
 ## Session 849 addition — the axiom-closure census + the genuine-closure check
 
 `make axiom-carriers` · `make genuine-closure-check` ·
