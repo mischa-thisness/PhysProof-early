@@ -1,0 +1,97 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 863: the rest schedule built from Mathlib's smooth transition, flat by construction rather than glued at corners, closing the s856 item">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 330, 16, "Session 863 - flat because of how it is built")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 402, 10, "restSchedule T eps t = T * smoothTransition ((t - eps)/(T - 2 eps))")
+  (40, 74, 132, 10, "THE PIECEWISE ROUTE")
+  (44, 178, 154, 9, "two corners to reconcile")
+  (330, 128, 12, 14, "vs")
+  (400, 74, 138, 10, "ONE SMOOTH EXPRESSION")
+  (404, 178, 182, 9, "flat where it is already constant")
+  (676, 100, 60, 9, "arg < 0")
+  (676, 116, 60, 9, "arg > 1")
+  (676, 140, 176, 9, "STRICTLY, which is what makes")
+  (676, 154, 158, 9, "the derivative vanish too")
+  (40, 218, 462, 11, "the obstruction and the enabling hypothesis were the same inequality")
+  (40, 256, 440, 11, "exists_reparam_into_restingCoeffs : unconditional, 2 eps < T")
+  (620, 256, 176, 10, "MatrixHorizontalLift.lean:1729")
+  (40, 294, 340, 9, "s863 - s856's item closed: the class is stable and reachable")
+-->
+  <defs>
+    <linearGradient id="s863bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#0f1926"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s863bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 863 · flat because of how it is built</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">restSchedule T ε t = T · smoothTransition ((t − ε)/(T − 2ε))</text>
+
+  <!-- ===== left: the route not taken ===== -->
+  <text x="40" y="74" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE PIECEWISE ROUTE</text>
+  <line x1="44" y1="164" x2="300" y2="164" stroke="#3d4c66" stroke-width="1"/>
+  <!-- three pieces, drawn as three separate strokes with visible joins -->
+  <path d="M44 158 L106 158" fill="none" stroke="#e0b88a" stroke-width="2" stroke-opacity="0.8"/>
+  <path d="M106 158 C 150 158, 194 96, 238 96" fill="none" stroke="#e0b88a"
+        stroke-width="2" stroke-opacity="0.8"/>
+  <path d="M238 96 L300 96" fill="none" stroke="#e0b88a" stroke-width="2" stroke-opacity="0.8"/>
+  <circle cx="106" cy="158" r="5" fill="none" stroke="#e08a8a" stroke-width="1.6"/>
+  <circle cx="238" cy="96" r="5" fill="none" stroke="#e08a8a" stroke-width="1.6"/>
+  <text x="44" y="178" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e08a8a">two corners to reconcile</text>
+
+  <text x="330" y="128" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <!-- ===== right: one expression ===== -->
+  <text x="400" y="74" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">ONE SMOOTH EXPRESSION</text>
+  <rect x="404" y="88" width="66" height="80" fill="#5b6b86" fill-opacity="0.14"/>
+  <rect x="594" y="88" width="66" height="80" fill="#5b6b86" fill-opacity="0.14"/>
+  <line x1="404" y1="164" x2="660" y2="164" stroke="#3d4c66" stroke-width="1"/>
+  <path d="M404 158 L470 158 C 512 158, 552 96, 594 96 L660 96"
+        fill="none" stroke="#6ee7b7" stroke-width="2.4"/>
+  <circle cx="404" cy="158" r="3.2" fill="#6ee7b7"/>
+  <circle cx="660" cy="96" r="3.2" fill="#6ee7b7"/>
+  <text x="404" y="178" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">flat where it is already constant</text>
+
+  <!-- the strictness note: the argument leaves [0,1] on both sides -->
+  <line x1="666" y1="96" x2="666" y2="158" stroke="#22304a" stroke-width="1"/>
+  <path d="M470 152 L668 106" stroke="#5b6b86" stroke-width="0.9"
+        stroke-dasharray="3 3" stroke-opacity="0.6"/>
+  <path d="M594 102 L668 122" stroke="#5b6b86" stroke-width="0.9"
+        stroke-dasharray="3 3" stroke-opacity="0.6"/>
+  <text x="676" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">arg &lt; 0</text>
+  <text x="676" y="116" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">arg &gt; 1</text>
+  <text x="676" y="140" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#c9d8f0">STRICTLY, which is what makes</text>
+  <text x="676" y="154" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#c9d8f0">the derivative vanish too</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">the obstruction and the enabling hypothesis were the same inequality</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="236" x2="860" y2="236" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="256" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">exists_reparam_into_restingCoeffs : unconditional, 2ε &lt; T</text>
+  <text x="620" y="256" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean"
+        data-lean-line="1729">MatrixHorizontalLift.lean:1729 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s863 · s856's item closed: the class is stable and reachable</text>
+</svg>
