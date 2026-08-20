@@ -327,6 +327,75 @@ theorem yang_mills_continuum_limit_unconditional
   refine ⟨1, one_pos, fun _ => 1, fun _ _ => one_pos, ?_⟩
   exact tendsto_const_nhds
 
+-- ============================================================
+-- THE PREDICATE IS POSITIVITY (session 860)
+-- ============================================================
+
+/-! ### What `ContinuumMassGap` actually says
+
+The docstring above states, in prose, that the unconditional theorem's
+inhabitation claim "reduces to `∃ positive real converging to itself`."
+Nothing in the build checks a docstring, and the s858 mode-b join found this
+declaration sitting inside the headline `genuine` count for six hundred and
+ten sessions on the strength of that sentence.
+
+The sentence is true, and it is provable. `ContinuumMassGap` quantifies over
+an **arbitrary** `gapAtSpacing : ℝ → ℝ`, so the existential is discharged by
+the constant function at `Delta` and the predicate collapses to its own first
+conjunct. `continuumMassGap_iff_pos` below is that collapse as an `iff`.
+
+Three consequences worth having as theorems rather than as a note:
+
+* every positive real satisfies it, so the claim separates nothing;
+* the compact gauge group `_G` in the unconditional theorem's signature is a
+  phantom — the predicate does not mention it, so no instantiation can
+  strengthen or weaken the claim (a fact of the signature, not a theorem; see
+  the note below the lemmas);
+* the Millennium content is entirely in the conditional-form
+  `yang_mills_continuum_limit`, which ties `gapAtSpacing` to the Wilson
+  action.
+
+This is rung 1 of the s855 statement ladder, and it is the third member of
+that class after `uv_stability` and
+`latticeGapSurvivesContinuumLimit_unconditional` (both tagged `statement-bug`
+in s856). The difference is that this one is *closed*, so it contributes to
+the headline while the other two sit visibly open. Nothing here changes the
+existing statements — the repair that would is a restatement at rung 3
+(`gapAtSpacing` derived from a Wilson-action plaquette expectation), which
+needs Balaban's UV stability and is charter Layer 14. -/
+
+/-- **`ContinuumMassGap Delta` is equivalent to `0 < Delta`.**
+
+Forward is the first conjunct. Backward takes `gapAtSpacing` constant at
+`Delta`: positivity is the hypothesis and convergence is
+`tendsto_const_nhds`. So the predicate carries no information beyond the
+positivity of a real number — the docstring of
+`yang_mills_continuum_limit_unconditional`, as a theorem. -/
+theorem continuumMassGap_iff_pos (Delta : ℝ) :
+    ContinuumMassGap Delta ↔ 0 < Delta := by
+  constructor
+  · exact fun h => h.1
+  · intro hpos
+    exact ⟨hpos, fun _ => Delta, fun _ _ => hpos, tendsto_const_nhds⟩
+
+/-- **Every positive real is a continuum mass gap**, so the existential
+`yang_mills_continuum_limit_unconditional` proves distinguishes nothing:
+`1`, `π`, and `10 ^ 100` all satisfy it. -/
+theorem continuumMassGap_of_pos {Delta : ℝ} (hpos : 0 < Delta) :
+    ContinuumMassGap Delta :=
+  (continuumMassGap_iff_pos Delta).mpr hpos
+
+-- On the phantom gauge group: `yang_mills_continuum_limit_unconditional`
+-- binds a compact topological group `_G` whose conclusion never mentions it,
+-- so the claim is the same proposition at every gauge theory. That is
+-- readable from the signature and there is deliberately NO theorem for it
+-- here: `(∃ Δ, ContinuumMassGap Δ) ↔ (∃ Δ, ContinuumMassGap Δ)` at two
+-- groups is `Iff.rfl`, a tautology wearing a physics name — the shape
+-- `make tautologies` exists to catch. A first draft of this section did
+-- write that theorem, with a docstring naming `Unit` and `Bool` that its
+-- type did not carry; noting the near-miss because it is the same defect
+-- this section exists to record, one hour after building a detector for it.
+
 end PhysProof.Constructive
 
 -- ============================================================
@@ -336,6 +405,8 @@ assert_no_sorry ContinuumLimitExists
 assert_no_sorry ContinuumMassGap
 assert_no_sorry yang_mills_continuum_limit
 assert_no_sorry yang_mills_continuum_limit_unconditional
+assert_no_sorry continuumMassGap_iff_pos
+assert_no_sorry continuumMassGap_of_pos
 end PhysProof.Constructive
 -- ============================================================
 
