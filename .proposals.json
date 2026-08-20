@@ -1356,6 +1356,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-20-001",
+      "created_at": "2026-08-20T01:59:03Z",
+      "expires_at": "2026-09-19T01:59:03Z",
+      "session": 855,
+      "level": 3,
+      "title": "Restate latticeGapSurvivesContinuumLimit_unconditional at rung 3 (defined transfer eigenvalues), or accept the statement-bug tag",
+      "rationale": "Same shape as prop-2026-08-19-003 (uv_stability), and now with the ladder measured rather than suspected. LatticeLimitStatementAudit.lean (s855, 6 theorems, pure kernel) proves: (rung 1) the target conclusion as typed is EQUIVALENT to \"there exists a positive real\" -- an iff, so the compact-group binder is inert and the theorem is unfalsifiable; (rung 2) pinning the gap to the LatticeMassGap formula while leaving the two eigenvalue functions existential does NOT fix it -- the s573 exp(-a)/exp(-2a) witness gives gap identically 1; (rung 3) with the eigenvalue pair DEFINED the statement separates real inputs, proved in both directions -- it FAILS for ev0=1, ev1=exp(-a^2) (gap = a, no uniform floor) and HOLDS for the 2-D SU(N) transferEv0/transferEv1 pair with gapBound = g^2 N/2.\n\nPROPOSED: restate latticeGapSurvivesContinuumLimit_unconditional at rung 3, i.e. quantify over DEFINED eigenvalue functions the way latticeGapSurvives_2D_SUN_export (TransferMatrix.lean, s797) already does, rather than over an existential gap function. The 4-D construction of that pair stays genuinely open (spectral theorem / Mercer for compact self-adjoint integral operators on L2(G^N, Haar), plus Balaban RG and the cluster expansion) -- so the restated theorem would still carry an honest sorry, but it would be a sorry standing for physics rather than for a sentence that cannot be wrong.\n\nALTERNATIVE, equally honest: reject and let the target stand with a statement-bug tag, as with uv_stability. Either answer is actionable; leaving it open re-costs a briefing slot every session, and this target has been the most-neglected entry for 55 sessions.\n\nWHY LEVEL 3: restating a registered refused escape changes what the tree claims about the Yang-Mills road. That is Mischas call, not mine. The audit module is landed either way and closes nothing.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
