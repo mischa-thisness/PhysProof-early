@@ -1147,6 +1147,175 @@ example : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 ∧
 
 end Reversal
 
+/-! ## Concatenation — the third closure law, at the grade that admits it (session 856)
+
+s855 proved inverses at the symmetric `Icc 0 T` grade and, in the same
+session, proved why products cannot join them there:
+`no_hasDerivWithinAt_of_seam_velocity_mismatch` (`HorizontalLiftPicard.lean`)
+shows that a splice whose one-sided velocities disagree has **no** two-sided
+derivative at the seam, for any value. Concatenating two connections that do
+not happen to agree at the handover is exactly that situation.
+
+The forward grade has no such obstruction. `HasDerivWithinAt … (Ici t) t` is a
+right derivative, and a concatenation only ever needs the right-hand
+derivative at the seam — the left branch is not consulted there at all. So the
+splice glues with **no compatibility premise**: `A₁ T₁` and `A₂ 0` may differ
+freely.
+
+That is the whole content of the grade observation from s855, now with both
+halves proved: the symmetric grade is closed under reversal and not under
+concatenation; the forward grade is closed under concatenation and not under
+reversal. Neither is deficient — they answer different questions — and the
+classical repair that makes both available at once (reparametrise so the
+connection comes to rest near the endpoints) is a further condition, not a
+better grade.
+
+**Honest scope.** With identity (`A = 0`), inverses (s855, `Icc` grade) and
+products (here, `Ici` grade) the three closure laws are all proved, but they
+are NOT yet proved at one common grade, so this does not assemble into "the
+transports form a group" without the endpoint-rest condition. That statement
+is not made here. -/
+
+section Concatenation
+
+/-- The concatenated coefficient: run `A₁` on `[0, T₁)`, then `A₂` shifted to
+start at `T₁`. At the seam the value is `A₂ 0`, which is the one the forward
+derivative consults. -/
+noncomputable def concatCoeff (A₁ A₂ : ℝ → 𝔸) (T₁ : ℝ) : ℝ → 𝔸 :=
+  fun t => if t < T₁ then A₁ t else A₂ (t - T₁)
+
+/-- The concatenated lift: follow `g₁`, then follow `g₂` **right-translated by
+the state reached at the seam**. The translation is what makes the two pieces
+compose — it is the §Equivariance mechanism (`matrixLift_mul_const`) doing the
+joining work, not a new construction. -/
+noncomputable def concatLift (g₁ g₂ : ℝ → 𝔸) (T₁ : ℝ) : ℝ → 𝔸 :=
+  fun t => if t ≤ T₁ then g₁ t else g₂ (t - T₁) * g₁ T₁
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- The splice starts where `g₁` starts. -/
+theorem concatLift_zero (g₁ g₂ : ℝ → 𝔸) (T₁ : ℝ) (hT₁ : 0 ≤ T₁) :
+    concatLift g₁ g₂ T₁ 0 = g₁ 0 := by
+  simp [concatLift, hT₁]
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The endpoint is the product, in the order the transports compose.**
+`g₂ T₂ * g₁ T₁` — first `g₁`, then `g₂` — matching `transport_comp` (s854),
+where transporting by `u` then `v` is transporting by `v * u`.
+
+No normalisation premise: `g₂ 0 = 1` is what makes the two branches AGREE at
+the seam (needed by `matrixLift_concat`), but the endpoint is strictly inside
+the second branch, so it does not enter here. The hypothesis was written and
+then removed when the linter showed it unused — a premise nothing consumes
+misreports what the theorem depends on. -/
+theorem concatLift_end (g₁ g₂ : ℝ → 𝔸) (T₁ T₂ : ℝ) (hT₂ : 0 < T₂) :
+    concatLift g₁ g₂ T₁ (T₁ + T₂) = g₂ T₂ * g₁ T₁ := by
+  have h : ¬ (T₁ + T₂ ≤ T₁) := by linarith
+  simp only [concatLift, if_neg h]
+  congr 1
+  ring_nf
+
+omit [CompleteSpace 𝔸] in
+/-- **Products glue at the forward grade, with no seam premise.**
+
+If `g₁` lifts `A₁` on `[0, T₁)` and `g₂` lifts `A₂` on `[0, T₂)`, both in the
+right-derivative sense, then the splice lifts the concatenated coefficient on
+all of `[0, T₁ + T₂)`.
+
+Nothing relates `A₁ T₁` to `A₂ 0`. At the seam the goal is a derivative within
+`Ici T₁`, which never looks left, so the left branch's velocity is simply not
+part of the question — which is the precise sense in which the s855
+obstruction does not apply here.
+
+Three cases. Below the seam the splice agrees with `g₁` on a right
+neighbourhood (`Iio T₁` is open), so `congr_of_eventuallyEq` transports the
+hypothesis. At and above it the splice agrees with the translated `g₂` on the
+whole of `Ici t` — at the seam itself only because `g₂ 0 = 1` makes both
+branches give `g₁ T₁` — and the derivative is the shift (`scomp` along
+`τ ↦ τ - T₁`, derivative `1`) followed by right translation. -/
+theorem matrixLift_concat
+    (A₁ A₂ : ℝ → 𝔸) (T₁ T₂ : ℝ) (g₁ g₂ : ℝ → 𝔸)
+    (hg₂0 : g₂ 0 = 1)
+    (h₁ : ∀ t ∈ Ico (0 : ℝ) T₁, HasDerivWithinAt g₁ (-(A₁ t * g₁ t)) (Ici t) t)
+    (h₂ : ∀ t ∈ Ico (0 : ℝ) T₂, HasDerivWithinAt g₂ (-(A₂ t * g₂ t)) (Ici t) t) :
+    ∀ t ∈ Ico (0 : ℝ) (T₁ + T₂),
+      HasDerivWithinAt (concatLift g₁ g₂ T₁)
+        (-(concatCoeff A₁ A₂ T₁ t * concatLift g₁ g₂ T₁ t)) (Ici t) t := by
+  intro t ht
+  obtain ⟨ht0, htT⟩ := ht
+  by_cases hlt : t < T₁
+  · -- BELOW THE SEAM: the splice is `g₁` on a right neighbourhood of `t`.
+    have hmem : t ∈ Ico (0 : ℝ) T₁ := ⟨ht0, hlt⟩
+    have hval : concatLift g₁ g₂ T₁ t = g₁ t := by
+      simp [concatLift, le_of_lt hlt]
+    have heq : concatLift g₁ g₂ T₁ =ᶠ[nhdsWithin t (Ici t)] g₁ := by
+      refine Filter.eventually_of_mem
+        (mem_nhdsWithin_of_mem_nhds (isOpen_Iio.mem_nhds hlt)) ?_
+      intro τ hτ
+      simp [concatLift, le_of_lt (Set.mem_Iio.mp hτ)]
+    have hcoeff : concatCoeff A₁ A₂ T₁ t = A₁ t := by simp [concatCoeff, hlt]
+    rw [hval, hcoeff]
+    exact (h₁ t hmem).congr_of_eventuallyEq heq hval
+  · -- AT OR ABOVE THE SEAM: the splice is the translated `g₂` on all of `Ici t`.
+    replace hlt : T₁ ≤ t := not_lt.mp hlt
+    have hs0 : 0 ≤ t - T₁ := by linarith
+    have hsT : t - T₁ < T₂ := by linarith
+    have hmem : t - T₁ ∈ Ico (0 : ℝ) T₂ := ⟨hs0, hsT⟩
+    have hEq : Set.EqOn (concatLift g₁ g₂ T₁) (fun τ => g₂ (τ - T₁) * g₁ T₁) (Ici t) := by
+      intro τ hτ
+      have hτT : T₁ ≤ τ := le_trans hlt hτ
+      by_cases hle : τ ≤ T₁
+      · have hτeq : τ = T₁ := le_antisymm hle hτT
+        simp [concatLift, hτeq, hg₂0]
+      · simp [concatLift, hle]
+    -- shift: `τ ↦ τ - T₁` maps `Ici t` into `Ici (t - T₁)` with derivative 1
+    have hmaps : Set.MapsTo (fun τ : ℝ => τ - T₁) (Ici t) (Ici (t - T₁)) := by
+      intro τ hτ
+      exact sub_le_sub_right hτ T₁
+    have hshift : HasDerivWithinAt (fun τ : ℝ => τ - T₁) 1 (Ici t) t := by
+      simpa using (hasDerivWithinAt_id t (Ici t)).sub_const T₁
+    have hcomp : HasDerivWithinAt (fun τ => g₂ (τ - T₁))
+        (-(A₂ (t - T₁) * g₂ (t - T₁))) (Ici t) t := by
+      have := (h₂ (t - T₁) hmem).scomp t hshift hmaps
+      simpa [Function.comp] using this
+    have hmul := hcomp.mul_const (g₁ T₁)
+    have hval : concatLift g₁ g₂ T₁ t = g₂ (t - T₁) * g₁ T₁ := hEq Set.self_mem_Ici
+    have hcoeff : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by
+      simp [concatCoeff, not_lt.mpr hlt]
+    rw [hval, hcoeff]
+    have hring : -(A₂ (t - T₁) * g₂ (t - T₁)) * g₁ T₁
+        = -(A₂ (t - T₁) * (g₂ (t - T₁) * g₁ T₁)) := by noncomm_ring
+    rw [hring] at hmul
+    exact hmul.congr (fun s hs => hEq hs) hval
+
+-- Type-check verification (Core Principle 6)
+#check @concatCoeff
+#check @concatLift
+#check @concatLift_zero
+#check @concatLift_end
+#check @matrixLift_concat
+
+-- Inline probe (Core Principle 6): the seam is genuinely UNCONSTRAINED — the
+-- theorem is applied with two coefficients that disagree at the handover
+-- (`A₁ ≡ N`, `A₂ ≡ 0`), which is exactly the configuration the s855 seam
+-- theorem shows has no two-sided derivative. At the forward grade it glues.
+example (N : 𝔸) (hN : N * N = 0) (T₁ T₂ : ℝ) :
+    ∀ t ∈ Ico (0 : ℝ) (T₁ + T₂),
+      HasDerivWithinAt (concatLift (fun t => (1 : 𝔸) - t • N) (fun _ => (1 : 𝔸)) T₁)
+        (-(concatCoeff (fun _ => N) (fun _ => 0) T₁ t *
+            concatLift (fun t => (1 : 𝔸) - t • N) (fun _ => (1 : 𝔸)) T₁ t)) (Ici t) t := by
+  refine matrixLift_concat (fun _ => N) (fun _ => 0) T₁ T₂ _ _ rfl ?_ ?_
+  · intro t _
+    have h : HasDerivWithinAt (fun t : ℝ => (1 : 𝔸) - t • N) (-N) (Ici t) t := by
+      simpa using (hasDerivWithinAt_const t (Ici t) (1 : 𝔸)).sub
+        ((hasDerivWithinAt_id t (Ici t)).smul_const N)
+    have heq : -(N * ((1 : 𝔸) - t • N)) = -N := by
+      rw [mul_sub, mul_one, mul_smul_comm, hN, smul_zero, sub_zero]
+    rwa [heq]
+  · intro t _
+    simpa using hasDerivWithinAt_const t (Ici t) (1 : 𝔸)
+
+end Concatenation
+
 end MatrixHorizontalLift
 
 end PhysProof
@@ -1179,6 +1348,11 @@ assert_no_sorry MatrixHorizontalLift.matrixLift_reverse
 assert_no_sorry MatrixHorizontalLift.reverse_involutive
 assert_no_sorry MatrixHorizontalLift.reverse_star_eq_neg
 assert_no_sorry MatrixHorizontalLift.matrixLift_reverse_star_transport
+assert_no_sorry MatrixHorizontalLift.concatCoeff
+assert_no_sorry MatrixHorizontalLift.concatLift
+assert_no_sorry MatrixHorizontalLift.concatLift_zero
+assert_no_sorry MatrixHorizontalLift.concatLift_end
+assert_no_sorry MatrixHorizontalLift.matrixLift_concat
 end PhysProof
 -- ============================================================
 
@@ -1211,5 +1385,10 @@ assert_pure_kernel matrixLift_reverse
 assert_pure_kernel reverse_involutive
 assert_pure_kernel reverse_star_eq_neg
 assert_pure_kernel matrixLift_reverse_star_transport
+assert_pure_kernel concatCoeff
+assert_pure_kernel concatLift
+assert_pure_kernel concatLift_zero
+assert_pure_kernel concatLift_end
+assert_pure_kernel matrixLift_concat
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
