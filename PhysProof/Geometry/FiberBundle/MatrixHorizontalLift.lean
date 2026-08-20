@@ -1546,7 +1546,178 @@ theorem concat_mem_restingCoeffs {A₁ A₂ : ℝ → 𝔸} {T₁ T₂ ε : ℝ}
     concatCoeff A₁ A₂ T₁ ∈ RestingCoeffs (T₁ + T₂) ε :=
   restsAtEnds_concat A₁ A₂ T₁ T₂ ε hT₁ hT₂ h₁ h₂
 
+/-! ### Reparametrisation — the other half of the s856 item
+
+`restsAtEnds_concat` and `mapsTo_reverse_restingCoeffs` say the rest class is
+*stable*. They do not say it is *reachable*: an arbitrary connection
+coefficient need not rest at the ends of its own interval, and nothing so far
+gets it there.
+
+The classical route is to reparametrise — slow the traversal to a stop near
+each end. Under `t ↦ φ t` the lift becomes `g ∘ φ` and the coefficient becomes
+`dφ • (A ∘ φ)`, which vanishes wherever `dφ` does **regardless of `A`**. So the
+rest condition is bought by the reparametrisation alone, and the two theorems
+below are the price and the receipt:
+
+* `matrixLift_reparam` — `g ∘ φ` solves the ODE for `dφ • (A ∘ φ)`;
+* `reparam_mem_restingCoeffs` — that coefficient rests whenever `dφ` does;
+* `reparam_endpoints` — and the transport is unchanged, since `φ 0 = 0` and
+  `φ T = T` make the composite agree with `g` at both ends.
+
+**What is still missing, named:** the *existence* of such a `φ` — monotone,
+fixing `0` and `T`, with `dφ` vanishing on `[0, ε)` and `(T - ε, T]`. The
+construction is `φ t = T · (∫₀ᵗ ψ) / (∫₀ᵀ ψ)` for a bump `ψ ≥ 0` supported away
+from the ends, which needs interval integrals and FTC rather than the ODE
+machinery here. That is the remaining brick, and it is deliberately not
+smuggled in as a hypothesis-free claim. -/
+
+section Reparametrisation
+
+/-- **Reparametrisation transports the ODE.** If `g` solves `g' = -(A t) g` on
+`[0, T]` and `φ` maps `[0, T]` into itself with derivative `dφ`, then `g ∘ φ`
+solves the same equation with coefficient `dφ • (A ∘ φ)`.
+
+The chain rule gives the `dφ t •` factor on the derivative; `smul_mul_assoc`
+moves it onto the coefficient, which is what makes the result an ODE of the
+same *shape* rather than merely a differentiated composite. -/
+theorem matrixLift_reparam (A g : ℝ → 𝔸) (φ dφ : ℝ → ℝ) (T : ℝ)
+    (hmaps : Set.MapsTo φ (Set.Icc 0 T) (Set.Icc 0 T))
+    (hφ : ∀ t ∈ Set.Icc (0 : ℝ) T, HasDerivWithinAt φ (dφ t) (Set.Icc 0 T) t)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) :
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      HasDerivWithinAt (g ∘ φ) (-((dφ t • A (φ t)) * (g ∘ φ) t))
+        (Set.Icc 0 T) t := by
+  intro t ht
+  have hchain := (hg (φ t) (hmaps ht)).scomp t (hφ t ht) hmaps
+  have hre : dφ t • -(A (φ t) * g (φ t)) = -((dφ t • A (φ t)) * g (φ t)) := by
+    rw [smul_neg, smul_mul_assoc]
+  rwa [hre] at hchain
+
+-- `NormedAlgebra ℝ 𝔸` is NOT omittable here: the statement's `dφ t • A (φ t)`
+-- is the ℝ-action on 𝔸, so it is referenced by the type, not just the proof.
+omit [CompleteSpace 𝔸] in
+/-- **The reparametrised coefficient rests wherever `dφ` does — whatever `A`
+is.** This is the whole point of reparametrising: the rest condition is a
+property of the *traversal*, not of the connection, so it can be arranged
+without touching the physics. -/
+theorem reparam_mem_restingCoeffs (A : ℝ → 𝔸) (φ dφ : ℝ → ℝ) (T ε : ℝ)
+    (hdφ : RestsAtEnds dφ T ε) :
+    (fun t => dφ t • A (φ t)) ∈ RestingCoeffs T ε := by
+  obtain ⟨hlo, hhi⟩ := hdφ
+  exact ⟨fun t h0 hε => by simp [hlo t h0 hε],
+         fun t hε hT => by simp [hhi t hε hT]⟩
+
+/-- **The transport is unchanged.** A reparametrisation that fixes the two
+endpoints leaves the lift's endpoint values alone, so it changes how the path
+is traversed and not where it ends up — which is what makes the rest condition
+free rather than a weakening. -/
+theorem reparam_endpoints (g : ℝ → 𝔸) (φ : ℝ → ℝ) (T : ℝ)
+    (h0 : φ 0 = 0) (hT : φ T = T) :
+    (g ∘ φ) 0 = g 0 ∧ (g ∘ φ) T = g T := by
+  constructor <;> simp [Function.comp, h0, hT]
+
+/-- **Reparametrisation into the rest class, assembled.**
+
+Given a traversal `φ` that fixes both endpoints, maps `[0, T]` into itself and
+comes to rest near each end, the reparametrised problem has all three
+properties at once: its coefficient lies in `RestingCoeffs T ε`, the composite
+still solves the ODE, and the endpoint transport is untouched.
+
+With `restsAtEnds_concat` and `mapsTo_reverse_restingCoeffs` this is everything
+the holonomy-group construction needs from the analysis side **except** the
+existence of `φ`, which is named in this section's header and not assumed
+here — the hypotheses below are exactly what a construction would have to
+supply. -/
+theorem reparam_into_restingCoeffs (A g : ℝ → 𝔸) (φ dφ : ℝ → ℝ) (T ε : ℝ)
+    (h0 : φ 0 = 0) (hT : φ T = T)
+    (hmaps : Set.MapsTo φ (Set.Icc 0 T) (Set.Icc 0 T))
+    (hφ : ∀ t ∈ Set.Icc (0 : ℝ) T, HasDerivWithinAt φ (dφ t) (Set.Icc 0 T) t)
+    (hdφ : RestsAtEnds dφ T ε)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) :
+    (fun t => dφ t • A (φ t)) ∈ RestingCoeffs T ε ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) T,
+      HasDerivWithinAt (g ∘ φ) (-((dφ t • A (φ t)) * (g ∘ φ) t))
+        (Set.Icc 0 T) t) ∧
+    (g ∘ φ) T = g T :=
+  ⟨reparam_mem_restingCoeffs A φ dφ T ε hdφ,
+   matrixLift_reparam A g φ dφ T hmaps hφ hg,
+   (reparam_endpoints g φ T h0 hT).2⟩
+
+/-! #### Is any of this inhabited?
+
+`reparam_into_restingCoeffs` is a conditional over four hypotheses on `φ`, and
+this tree exhibits **no** `φ` satisfying them at a non-degenerate `T`. That is
+the same shape s859 spent the day flagging elsewhere, so it is stated here
+rather than left for a later audit to find.
+
+What *is* exhibited below is the floor: at `T = 0` the constant map satisfies
+every hypothesis, so the set is consistent and the theorem is not vacuous in
+the "contradictory premises" sense. It is equally clear that this witness
+carries nothing — the interval is a point and no traversal happens.
+
+The gap between the two is exactly the missing construction, and the theorem
+after next records the shape a real witness must have: `dφ` cannot vanish
+identically, so the rest windows cannot cover `[0, T]`, so any usable `φ`
+needs `2ε ≤ T` and a genuine climb in between. -/
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The floor witness — degenerate, and labelled.**
+
+At `T = 0` the constant map `φ ≡ 0` with `dφ ≡ 0` satisfies every hypothesis of
+`reparam_into_restingCoeffs`. This proves the hypothesis set is *consistent*;
+it proves nothing else. The interval is a single point, `φ` traverses nothing,
+and the rest condition holds because there is nowhere for the coefficient to be
+nonzero.
+
+The sharpest tell is in the statement itself: at `T = 0` the two endpoint
+conditions `φ 0 = 0` and `φ T = T` are **the same condition**, written twice.
+A hypothesis set whose distinct requirements collapse into one at the witness
+is a hypothesis set the witness is not exercising.
+
+A non-degenerate witness — `T > 0`, `φ` climbing from `0` to `T`, `dφ` vanishing
+only near the ends — is the construction named in this section's header and is
+not built here. -/
+theorem reparam_floor_witness (ε : ℝ) :
+    (fun _ : ℝ => (0 : ℝ)) 0 = 0 ∧
+    (fun _ : ℝ => (0 : ℝ)) 0 = (0 : ℝ) ∧
+    Set.MapsTo (fun _ : ℝ => (0 : ℝ)) (Set.Icc 0 0) (Set.Icc 0 0) ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) 0,
+      HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) ((fun _ : ℝ => (0 : ℝ)) t)
+        (Set.Icc 0 0) t) ∧
+    RestsAtEnds (fun _ : ℝ => (0 : ℝ)) 0 ε :=
+  ⟨rfl, rfl,
+   fun _ hx => by simpa using hx,
+   fun _ _ => by simpa using (hasDerivWithinAt_const _ _ (0 : ℝ)),
+   ⟨fun _ _ _ => rfl, fun _ _ _ => rfl⟩⟩
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **What a non-degenerate witness must satisfy.**
+
+If the rest windows cover `[0, T]` — which happens exactly when `T < 2ε`, since
+then `T - ε < ε` — the coefficient `dφ` vanishes on all of `[0, T]`. So any `φ`
+that actually climbs needs `2ε ≤ T`, and this is the constraint the missing
+construction has to respect: the flat stretches at the two ends cannot overlap.
+
+Stated on the coefficient rather than on `φ`, so it needs no calculus: it is a
+fact about whether two half-open windows can cover a closed interval. -/
+theorem restsAtEnds_covers_of_lt (dφ : ℝ → 𝔸) (T ε : ℝ) (hlt : T < 2 * ε)
+    (h : RestsAtEnds dφ T ε) : ∀ t ∈ Set.Icc (0 : ℝ) T, dφ t = 0 := by
+  obtain ⟨hlo, hhi⟩ := h
+  intro t ht
+  by_cases hcase : t < ε
+  · exact hlo t ht.1 hcase
+  · exact hhi t (by linarith [not_lt.mp hcase]) ht.2
+
+end Reparametrisation
+
 -- Type-check verification (Core Principle 6)
+#check @matrixLift_reparam
+#check @reparam_mem_restingCoeffs
+#check @reparam_into_restingCoeffs
+#check @reparam_floor_witness
+#check @restsAtEnds_covers_of_lt
 #check @RestsAtEnds
 #check @restsAtEnds_reverse
 #check @restsAtEnds_concat
@@ -1620,6 +1791,13 @@ assert_pure_kernel MatrixHorizontalLift.restBump_restsAtEnds
 assert_pure_kernel MatrixHorizontalLift.concat_restBump_mem
 assert_pure_kernel MatrixHorizontalLift.concat_restBump_ne_zero_left
 assert_pure_kernel MatrixHorizontalLift.concat_restBump_ne_zero_right
+-- s862: reparametrisation invariance + the honest floor.
+assert_pure_kernel MatrixHorizontalLift.matrixLift_reparam
+assert_pure_kernel MatrixHorizontalLift.reparam_mem_restingCoeffs
+assert_pure_kernel MatrixHorizontalLift.reparam_endpoints
+assert_pure_kernel MatrixHorizontalLift.reparam_into_restingCoeffs
+assert_pure_kernel MatrixHorizontalLift.reparam_floor_witness
+assert_pure_kernel MatrixHorizontalLift.restsAtEnds_covers_of_lt
 assert_no_sorry MatrixHorizontalLift.lipschitzWith_conjugationField
 assert_no_sorry MatrixHorizontalLift.matrixLift_star_mul_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_star_conserved
