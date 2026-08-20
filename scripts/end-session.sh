@@ -1240,10 +1240,59 @@ fi
 # Refresh parallel-outcomes.json so briefing helpers pick up the latest matrix.
 python3 scripts/parallel-outcomes.py --json-only 2>/dev/null || true
 
-# Worktree cleanup
+# Worktree cleanup — OWNERSHIP-CHECKED since s859.
+#
+# Until s859 this loop removed EVERY worktree under .claude/worktrees/ with
+# `git worktree remove --force`, falling back to `rm -rf`, while printing
+# "No stale worktrees". The word "stale" appeared only in the message; the
+# logic had no staleness test, no ownership test, and no dirty test. Under
+# one seat that is merely aggressive. Under two it is destructive: the QD
+# seat lost BOTH Workflow isolation worktrees (wf_55edb608-311-1/-2) mid-task
+# with its session alive, because THIS seat ran `make end`. Salvage was total
+# via agent reports, but that was luck, not design.
+#
+# Three guards now, in order of cost:
+#   1. IN USE      — some live process has its cwd inside the worktree.
+#   2. DIRTY       — uncommitted changes; never destroyed silently, reported.
+#   3. TOO YOUNG   — modified within WORKTREE_MIN_AGE_MIN minutes; a worktree
+#                    an agent is about to write into looks idle for seconds.
+# Only a worktree that passes all three is removed. Skips are printed, so a
+# growing skip count is visible rather than silent.
+WORKTREE_MIN_AGE_MIN="${PHYSPROOF_WORKTREE_MIN_AGE_MIN:-30}"
 WORKTREE_COUNT=0
+WORKTREE_SKIPPED=0
 while IFS= read -r wt_path; do
     [ -z "$wt_path" ] && continue
+    [ -d "$wt_path" ] || continue
+
+    # (1) in use by a live process?
+    wt_in_use=""
+    for cwdlink in /proc/[0-9]*/cwd; do
+        target=$(readlink "$cwdlink" 2>/dev/null) || continue
+        case "$target" in
+            "$wt_path"|"$wt_path"/*) wt_in_use="yes"; break ;;
+        esac
+    done
+    if [ -n "$wt_in_use" ]; then
+        echo "  ⏭  worktree IN USE by a live process, kept: $wt_path"
+        WORKTREE_SKIPPED=$((WORKTREE_SKIPPED + 1))
+        continue
+    fi
+
+    # (2) uncommitted work?
+    if [ -n "$(git -C "$wt_path" status --porcelain 2>/dev/null)" ]; then
+        echo "  ⏭  worktree DIRTY, kept (salvage before removing): $wt_path"
+        WORKTREE_SKIPPED=$((WORKTREE_SKIPPED + 1))
+        continue
+    fi
+
+    # (3) recently touched?
+    if [ -n "$(find "$wt_path" -maxdepth 0 -mmin -"$WORKTREE_MIN_AGE_MIN" 2>/dev/null)" ]; then
+        echo "  ⏭  worktree touched < ${WORKTREE_MIN_AGE_MIN}m ago, kept: $wt_path"
+        WORKTREE_SKIPPED=$((WORKTREE_SKIPPED + 1))
+        continue
+    fi
+
     git worktree remove --force "$wt_path" 2>/dev/null || rm -rf "$wt_path"
     WORKTREE_COUNT=$((WORKTREE_COUNT + 1))
 done < <(git worktree list 2>/dev/null | grep '\.claude/worktrees/' | awk '{print $1}')
@@ -1257,9 +1306,12 @@ while IFS= read -r branch; do
 done < <(git branch 2>/dev/null | grep 'worktree-agent')
 
 if [ "$WORKTREE_COUNT" -gt 0 ] || [ "$BRANCH_COUNT" -gt 0 ]; then
-    echo "  Cleaned $WORKTREE_COUNT worktrees, $BRANCH_COUNT branches"
+    echo "  Cleaned $WORKTREE_COUNT worktrees, $BRANCH_COUNT branches" \
+         "($WORKTREE_SKIPPED kept: in use / dirty / recent)"
+elif [ "$WORKTREE_SKIPPED" -gt 0 ]; then
+    echo "  No worktrees removed ($WORKTREE_SKIPPED kept: in use / dirty / recent)"
 else
-    echo "  No stale worktrees"
+    echo "  No worktrees under .claude/worktrees/"
 fi
 
 # Journal stub generation if needed

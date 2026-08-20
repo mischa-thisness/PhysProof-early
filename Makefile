@@ -613,6 +613,9 @@ sorry-docs:
 # wearing the word "documented" -- cannot come back) and both gate arms.
 sorry-docs-selftest: ; @python3 scripts/sorry-doc-audit.py --self-test
 imports-selftest: ; @bash scripts/check-imports.sh --self-test
+# s859: the reaper that ate another seat's live worktrees. The fixture
+# EXTRACTS the loop body from end-session.sh, so it tests shipped code.
+worktree-reaper-selftest: ; @bash scripts/worktree-reaper-selftest.sh
 proof-metrics-gate-selftest: ; @python3 scripts/proof-metrics-gate.py --self-test
 
 csimp:
