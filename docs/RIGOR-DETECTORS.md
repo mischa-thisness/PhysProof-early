@@ -317,7 +317,26 @@ declaration, recording a human verdict rather than silencing a class:
 
 Every detector ships a planted-fraud fixture in `tests/honesty-fraud-corpus/`
 carrying **both** positives and negative controls, and `make rigor-selftest`
-runs all nine. An unvalidated detector is an unsupported claim.
+runs all eleven. An unvalidated detector is an unsupported claim.
+
+**And a fixture that never reaches a branch does not validate it** (s859–s861,
+`pexp-859-01`). Four confirmed instances: `detect-unrealized-clause`'s index
+path, `detect-kernel-trust-extension`'s entire transitive half — which produces
+the *18.8 % transitively compiler-trusted* figure quoted above — and the
+`Set.Iic`/`Set.Iio` arm of both `detect-unfalsifiable-prediction` and
+`detect-empirical-slack`, in the second of which it is a bare unguarded
+fallthrough. All four self-tests were green throughout. Screen with
+`python3 scripts/audit-selftest-coverage.py`.
+
+**The standard for a new fixture entry is a planted mutation, not a coverage
+number** (`pexp-861-01`). Coverage cannot distinguish an entry that *asserts*
+from one that merely *executes*: adding the `Iic` cases moved
+`detect-empirical-slack` from 83 % to 84 %, a delta that would read identically
+if the entries asserted nothing. What settles it is copying the detector,
+introducing the exact defect the entry exists to catch — moving `Iic`/`Iio`
+into the lower-bound tuple — and requiring `--self-test` to flip PASS → FAIL,
+naming the new entries. That costs one `cp`, one edit and two runs, and it is
+the same move `Validation/MutationTest.lean` makes on the physics side.
 
 ---
 
