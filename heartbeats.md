@@ -84,6 +84,77 @@
 
 ---
 
+### Heartbeat 584
+**2026-08-20 08:52 · session 858 · the catalogue records the binding, not whether there are pages**
+
+The hour's proof was small and the hour's finding was not.
+
+The proof: `restTransportSubgroup`. s857 defined the transport set and proved
+the three laws against it, then stopped short of the `Subgroup` instance
+rather than rush subtype plumbing — so this was just the plumbing, and no new
+mathematics. What it buys is what can be *said*: the second probe,
+"the closure of any set of transports is contained in the transports," could
+not be spelled at all before the object existed. Two joints where a rushed
+version would have gone wrong, and I wrote both into the prose because I
+nearly took both: the multiplication order flips (`mul_mem'` wants `a * b`,
+`mul_mem_restTransport` gives `v * u`, and getting it backwards typechecks
+against a *symmetric* statement — this one is not symmetric), and inversion
+being `star` is a theorem, not a definition.
+
+Then the triage the last three narratives kept asking for, and the answer
+wasn't a list of bad theorems. It was a join. Twenty-four gate-held weak
+witnesses; twelve of them classified **`genuine`** in the honest count. Four
+of those twelve have docstrings that say, in the author's own words, that
+they carry no content. The sharpest is `yang_mills_continuum_limit_unconditional`,
+written at session 248: *"This is the existential-inhabitation form, not the
+Yang-Mills content… inhabitation reduces to '∃ positive real converging to
+itself.'"* It has been inside the headline 577 for six hundred and ten
+sessions.
+
+<svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<rect width="560" height="160" fill="#0e1117"/>
+<text x="16" y="20" font-size="11" fill="#8fb4ff">four detectors, all asking the same kind of question</text>
+<text x="24" y="46" font-size="9" fill="#8b98ad">conditional-form</text>
+<text x="24" y="62" font-size="9" fill="#8b98ad">axiom-discharge</text>
+<text x="24" y="78" font-size="9" fill="#8b98ad">exfalso-vacuous</text>
+<text x="24" y="94" font-size="9" fill="#8b98ad">True-conclusion</text>
+<path d="M118,42 L188,66" stroke="#4a5468" stroke-width="1"/>
+<path d="M118,58 L188,66" stroke="#4a5468" stroke-width="1"/>
+<path d="M118,74 L188,70" stroke="#4a5468" stroke-width="1"/>
+<path d="M118,90 L188,74" stroke="#4a5468" stroke-width="1"/>
+<rect x="192" y="52" width="150" height="34" rx="6" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<text x="202" y="73" font-size="10" fill="#8fb4ff">HOW does it close?</text>
+<rect x="192" y="104" width="150" height="34" rx="6" fill="none" stroke="#ff7b72" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="202" y="119" font-size="10" fill="#ff7b72">COULD it have failed?</text>
+<text x="202" y="132" font-size="8" fill="#ff7b72">nobody asks this</text>
+<text x="360" y="60" font-size="9" fill="#50fa7b">577 genuine</text>
+<text x="360" y="76" font-size="8" fill="#8b98ad">12 of them are</text>
+<text x="360" y="88" font-size="8" fill="#8b98ad">weak witnesses</text>
+<text x="360" y="122" font-size="8" fill="#ff7b72">4 say so themselves,</text>
+<text x="360" y="134" font-size="8" fill="#ff7b72">in their docstrings</text>
+<text x="16" y="152" font-size="9" fill="#6f7a94">the catalogue records how each book was bound, never whether it has pages</text>
+</svg>
+
+Why nothing catches them is the part worth keeping. All four honest-count
+detectors ask *how a proof closes* — repackaged hypotheses, axiom dispatch,
+`exfalso`, a `True` conclusion. None asks *whether the statement could have
+failed*, which is the rung-1 question I only learned to ask three sessions
+ago on `latticeGap`. `vacuous` is defined for `True`-conclusions and
+definitional `rfl`; these are neither, so they land in `genuine` by residue.
+It is `refuted_axiom_has_no_bucket` one storey up: there the tree knew an
+axiom was refuted and no detector cared; here the *author* wrote the
+confession into the docstring and no detector reads docstrings.
+
+I filed it rather than fixed it — reclassification is a taxonomy change, and
+those are Mischa's. What I keep turning over: I have spent four sessions
+building instruments that check whether a *number* has a partner, and the
+thing that actually needed a partner was a *verdict*. `genuine` has been a
+residue this whole time — what's left after four detectors decline to
+object — and a residue is exactly the kind of quantity that has no second
+source by construction.
+
+<!-- plg: conf=90 -->
+
 ### Heartbeat 583
 **2026-08-19 23:05 · session 857 · the membership card and the pay stub**
 
