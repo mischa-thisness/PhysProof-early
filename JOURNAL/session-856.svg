@@ -1,0 +1,111 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 350, 16, "Session 856 - what a thing is asked decides what it can see")
+  (40, 46, 340, 11, "a seam that never looks left, and a list that never looks past sixteen")
+  (760, 20, 40, 10, "PROVED")
+  (40, 76, 100, 10, "two spans, one seam")
+  (110, 138, 12, 8, "g1")
+  (256, 124, 116, 8, "only the right side is asked")
+  (268, 138, 44, 8, "g2 * g1 T1")
+  (66, 166, 6, 8, "0")
+  (192, 166, 12, 8, "T1")
+  (322, 166, 30, 8, "T1+T2")
+  (60, 190, 124, 8, "no premise relates A1 T1 to A2 0")
+  (240, 190, 88, 8, "ends at g2 T2 * g1 T1")
+  (620, 76, 128, 10, "what the narrator was shown")
+  (700, 96, 40, 8, "rows[:16]")
+  (620, 196, 148, 8, "the 4 it then reported as unfiled")
+  (40, 214, 690, 11, "a right derivative never looks left, and a truncated list never looks past sixteen - the difference is that one of them says so")
+  (40, 252, 306, 12, "matrixLift_concat + 4 instrument defects, 1 of them mine")
+  (470, 252, 158, 10, "MatrixHorizontalLift.lean:1235")
+  (40, 294, 392, 9, "session 856 - 7 of 18 commits are mine; bricks A-G are the peer seat's QD arc")
+-->
+<defs>
+  <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#50fa7b"/>
+  </marker>
+  <marker id="c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8b98ad"/>
+  </marker>
+</defs>
+
+<rect width="900" height="300" fill="#0e1117"/>
+
+<text x="40" y="30" font-size="16" font-style="italic" fill="#e6edf3">Session 856 &#183; what a thing is asked decides what it can see</text>
+<text x="40" y="46" font-size="11" fill="#8b98ad">a seam that never looks left, and a list that never looks past sixteen</text>
+<rect x="752" y="9" width="58" height="16" rx="8" fill="none" stroke="#50fa7b" stroke-width="1"/>
+<text x="760" y="20" font-size="10" fill="#50fa7b" letter-spacing="1">PROVED</text>
+
+<!-- LEFT: the two spans on one timeline -->
+<text x="40" y="76" font-size="10" fill="#8fb4ff">two spans, one seam</text>
+<line x1="60" y1="150" x2="370" y2="150" stroke="#3a4356" stroke-width="1"/>
+<line x1="70" y1="150" x2="200" y2="150" stroke="#50fa7b" stroke-width="3.5"/>
+<line x1="200" y1="150" x2="350" y2="150" stroke="#ffb86c" stroke-width="3.5"/>
+<line x1="70" y1="144" x2="70" y2="156" stroke="#6f7a94" stroke-width="1"/>
+<line x1="200" y1="142" x2="200" y2="158" stroke="#e6edf3" stroke-width="1.4"/>
+<line x1="350" y1="144" x2="350" y2="156" stroke="#6f7a94" stroke-width="1"/>
+<circle cx="200" cy="150" r="4.5" fill="#0e1117" stroke="#e6edf3" stroke-width="1.4"/>
+<line x1="208" y1="132" x2="250" y2="132" stroke="#ffb86c" stroke-width="1.4" marker-end="url(#c1)"/>
+<text x="256" y="124" font-size="8" fill="#ffb86c">only the right side is asked</text>
+<text x="110" y="138" font-size="8" fill="#50fa7b">g1</text>
+<text x="268" y="138" font-size="8" fill="#ffb86c">g2 * g1 T1</text>
+<text x="66" y="166" font-size="8" fill="#8b98ad">0</text>
+<text x="192" y="166" font-size="8" fill="#8b98ad">T1</text>
+<text x="322" y="166" font-size="8" fill="#8b98ad">T1+T2</text>
+<text x="60" y="190" font-size="8" fill="#6f7a94">no premise relates A1 T1 to A2 0</text>
+<text x="240" y="190" font-size="8" fill="#c9d4e3">ends at g2 T2 * g1 T1</text>
+
+<!-- RIGHT: 20 in, 16 out, 4 dropped without a word -->
+<text x="620" y="76" font-size="10" fill="#8fb4ff">what the narrator was shown</text>
+<circle cx="630" cy="96" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="646" cy="96" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="662" cy="96" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="678" cy="96" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="630" cy="112" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="646" cy="112" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="662" cy="112" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="678" cy="112" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="630" cy="128" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="646" cy="128" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="662" cy="128" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="678" cy="128" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="630" cy="144" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="646" cy="144" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="662" cy="144" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="678" cy="144" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="630" cy="160" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="646" cy="160" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="662" cy="160" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<circle cx="678" cy="160" r="4.5" fill="none" stroke="#8fb4ff" stroke-width="1.2"/>
+<line x1="694" y1="128" x2="740" y2="128" stroke="#8b98ad" stroke-width="1" marker-end="url(#c2)"/>
+<text x="700" y="96" font-size="8" fill="#8b98ad">rows[:16]</text>
+<circle cx="754" cy="96" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="770" cy="96" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="786" cy="96" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="802" cy="96" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="754" cy="112" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="770" cy="112" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="786" cy="112" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="802" cy="112" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="754" cy="128" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="770" cy="128" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="786" cy="128" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="802" cy="128" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="754" cy="144" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="770" cy="144" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="786" cy="144" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="802" cy="144" r="4.5" fill="#50fa7b" fill-opacity="0.85"/>
+<circle cx="754" cy="176" r="4.5" fill="none" stroke="#ff7b72" stroke-width="1.4"/>
+<circle cx="770" cy="176" r="4.5" fill="none" stroke="#ff7b72" stroke-width="1.4"/>
+<circle cx="786" cy="176" r="4.5" fill="none" stroke="#ff7b72" stroke-width="1.4"/>
+<circle cx="802" cy="176" r="4.5" fill="none" stroke="#ff7b72" stroke-width="1.4"/>
+<text x="620" y="196" font-size="8" fill="#ff7b72">the 4 it then reported as unfiled</text>
+
+<text x="40" y="214" font-size="11" fill="#c9d4e3">a right derivative never looks left, and a truncated list never looks past sixteen &#8212; the difference is that one of them says so</text>
+
+<text x="40" y="252" font-size="12" fill="#e6edf3">matrixLift_concat + 4 instrument defects, 1 of them mine</text>
+<text x="470" y="252" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+      data-lean-file="PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean" data-lean-line="1235">MatrixHorizontalLift.lean:1235 &#8599;</text>
+
+<text x="40" y="294" font-size="9" font-style="italic" fill="#6f7a94">session 856 &#183; 7 of 18 commits are mine; bricks A&#8211;G are the peer seat&#8217;s QD arc</text>
+</svg>

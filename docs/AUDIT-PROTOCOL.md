@@ -380,8 +380,8 @@ ground-truth validation rather than from theory:
 
 Audit-relevant metadata lives directly in Lean source files:
 
-- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (<!-- AUTO-STATE:reference-files -->257<!-- /AUTO-STATE:reference-files --> files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
-- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (<!-- AUTO-STATE:narrative-files -->331<!-- /AUTO-STATE:narrative-files --> files).
+- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (<!-- AUTO-STATE:reference-files -->258<!-- /AUTO-STATE:reference-files --> files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
+- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (<!-- AUTO-STATE:narrative-files -->336<!-- /AUTO-STATE:narrative-files --> files).
 - **`/- @dashboard -/` blocks** — Node metadata (id, label, phase, difficulty, ref, url).
 
 ## Known Audit Findings
