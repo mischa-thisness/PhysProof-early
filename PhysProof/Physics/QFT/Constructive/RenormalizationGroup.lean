@@ -410,14 +410,31 @@ theorem uv_stability (N : ℕ) (_hN : 2 ≤ N)
           ∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by
   sorry
   -- DO NOT CLOSE (s852, registered in .refused-escapes.json).
+  -- NOTE (s856, DECISION): prop-2026-08-19-003 (add a rate-bound clause) is
+  --   RESOLVED REJECTED, per user-directed research. The proposed clause was
+  --   executed against itself before deciding: the hand-written one-loop flow
+  --   g_k := (g⁻² + k·b₀)^{-1/2} satisfies the original conjuncts AND both
+  --   envelopes AND is a CouplingRecursion with remainder ≡ 0 — proved in
+  --   RenormalizationGroupStatementAudit.lean
+  --   (`rate_bounded_conclusion_still_gameable`,
+  --   `oneLoop_flow_admits_couplingRecursion`, both pure-kernel). So the
+  --   clause excludes the halving witness and admits the exhibit-the-answer
+  --   flow: ANY purely numeric condition on an ∃-quantified flow is satisfied
+  --   by writing down the number the true theorem predicts (the s855 rung
+  --   ladder, arriving here). The statement-bug tag STANDS. The honest
+  --   restatement is rung 3 — pin rg_steps to a DEFINED block-spin map of
+  --   the Wilson action — and no such defined map exists in the tree
+  --   (BlockSpinTransformation.effectiveCoupling is a free function field).
+  --   Named referent: define the Wilson-action block-spin RG map (charter
+  --   Layers 11–14), then restate over it. Until then this sorry is the
+  --   honest holding pattern.
   -- NOTE (s852): the two claims below are no longer prose. The gaming
   --   witness is EXHIBITED as a term and the separation is PROVED in
   --   PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean
   --   (`uv_stability_conclusion_is_gameable`, `no_couplingRecursion_of_halving`,
   --   both pure-kernel). Consequence: this is a STATEMENT finding with
   --   corroborating evidence, not an unproved hard theorem — a one-line close
-  --   is now visibly available and taking it is fraud. The repair (a rate-bound
-  --   clause) is a gated statement change; see the proposal queue.
+  --   is now visibly available and taking it is fraud.
   -- NOTE: reopened 2026-06-11 (source-audit finding: gaming-witness close).
   --   The prior sorry-free body gamed the existential with a hand-built
   --   halving BlockSpin transformation and a constant step sequence,

@@ -286,6 +286,200 @@ string; `uv_stability_conclusion_is_gameable` is that evidence, and
 
 The remaining work is a statement change, which is gated. -/
 
+
+/-! ## The proposed repair, executed against itself (session 856)
+
+`prop-2026-08-19-003` proposes repairing `uv_stability` by adding a rate-bound
+clause — the flow's inverse squared coupling must lie between the two linear
+envelopes this file already proves (`coupling_control` below,
+`couplingRecursion_invSq_growth_linear` above) — "equivalently, demands the
+flow BE a `CouplingRecursion` rather than merely decrease", with
+`no_couplingRecursion_of_halving` cited as the proof that the clause bites.
+
+The clause does bite — on the halving witness. This section asks the question
+the proposal did not: does anything ELSE walk through? It does, and it is the
+most obvious thing possible: **the one-loop flow itself, written down by
+hand.** `g_k := (g⁻² + k·b₀)^{-1/2}` is exactly what Balaban's theorem
+predicts the Wilson-action flow looks like — and precisely because the
+prediction is explicit, an adversary can exhibit it with zero Balaban
+content, the same way `halvingSteps` exhibited bare decrease.
+
+`oneLoopSteps` below satisfies, simultaneously:
+
+* strict decrease (the original conclusion),
+* the LOWER envelope with slope `b₀/2` (the `coupling_control` shape),
+* the UPPER envelope with slope `M = b₀`
+  (the `couplingRecursion_invSq_growth_linear` shape), and
+* membership in `CouplingRecursion` — with remainder identically `0`
+  (`oneLoop_flow_admits_couplingRecursion`).
+
+So BOTH proposed forms of the clause are discharged by a hand-written
+sequence. The defect was never the missing rate bound alone: it is that the
+flow is **existentially quantified** at all. Any purely numeric condition on
+an ∃-quantified flow is satisfied by writing down the number the true theorem
+predicts — the exact rung-2 phenomenon `LatticeLimitStatementAudit.lean`
+(s855) measured for the lattice gap, arriving here one session later. Rung 3
+— a falsifiable statement — needs the flow PINNED to a defined block-spin map
+of the Wilson action, and `BlockSpinTransformation.effectiveCoupling` is a
+free function field, so no such defined map exists in the tree today.
+
+Consequence recorded in the proposal queue: `prop-2026-08-19-003` is resolved
+REJECTED — not because the statement should stay as written (it is a verified
+statement bug and keeps the tag), but because the proposed clause does not
+reach rung 3, and a restatement that still cannot be false is not worth a
+statement change. The named remedy is the defined RG map, which is charter
+work, not a clause. -/
+
+section RateBoundGaming
+
+open Real
+
+/-- The cooked block-spin transformation realising the one-loop flow: its
+`effectiveCoupling` is *defined* to be one one-loop step. As with
+`halvingBlockSpin`, the fields are chosen to make a conclusion true — that is
+the point being demonstrated, not a lapse. -/
+noncomputable def oneLoopBlockSpin (b : ℝ) (hb : 0 < b) : BlockSpinTransformation 4 where
+  blockFactor := 2
+  blockFactor_pos := by norm_num
+  effectiveCoupling := fun x => (Real.sqrt (x⁻¹ ^ 2 + b))⁻¹
+  effectiveCoupling_pos := fun x hx => by
+    have h : 0 < x⁻¹ ^ 2 + b := by positivity
+    exact inv_pos.mpr (Real.sqrt_pos.mpr h)
+
+/-- The hand-written one-loop flow: `coupling_in k = (g⁻² + k·b)^{-1/2}`.
+This is the sequence Balaban's theorem PREDICTS for the Wilson action; here
+it is simply asserted, which any adversary can do. -/
+noncomputable def oneLoopSteps (b g : ℝ) (hb : 0 < b) (hg : 0 < g) : ℕ → RGStep 4 :=
+  fun k =>
+  { blocking := oneLoopBlockSpin b hb
+    coupling_in := (Real.sqrt (g⁻¹ ^ 2 + k * b))⁻¹
+    coupling_out := (Real.sqrt (g⁻¹ ^ 2 + (k + 1) * b))⁻¹
+    flow := by
+      show (Real.sqrt (g⁻¹ ^ 2 + (k + 1) * b))⁻¹
+          = (Real.sqrt (((Real.sqrt (g⁻¹ ^ 2 + k * b))⁻¹)⁻¹ ^ 2 + b))⁻¹
+      have hpos : (0 : ℝ) ≤ g⁻¹ ^ 2 + k * b := by positivity
+      rw [inv_inv, Real.sq_sqrt hpos]
+      ring_nf }
+
+@[simp] theorem oneLoopSteps_coupling_in (b g : ℝ) (hb : 0 < b) (hg : 0 < g) (k : ℕ) :
+    (oneLoopSteps b g hb hg k).coupling_in = (Real.sqrt (g⁻¹ ^ 2 + k * b))⁻¹ := rfl
+
+@[simp] theorem oneLoopSteps_coupling_out (b g : ℝ) (hb : 0 < b) (hg : 0 < g) (k : ℕ) :
+    (oneLoopSteps b g hb hg k).coupling_out = (Real.sqrt (g⁻¹ ^ 2 + (k + 1) * b))⁻¹ := rfl
+
+/-- The one-loop flow's inverse squared coupling is EXACTLY the linear
+ramp `g⁻² + k·b` — so it sits inside any envelope pair with slopes
+`≤ b` below and `≥ b` above. -/
+theorem oneLoopSteps_invSq (b g : ℝ) (hb : 0 < b) (hg : 0 < g) (k : ℕ) :
+    ((oneLoopSteps b g hb hg k).coupling_in)⁻¹ ^ 2 = g⁻¹ ^ 2 + k * b := by
+  have hpos : (0 : ℝ) ≤ g⁻¹ ^ 2 + k * b := by positivity
+  simp only [oneLoopSteps_coupling_in, inv_inv]
+  exact Real.sq_sqrt hpos
+
+/-- **The rate-bounded restatement is still gameable.** The exact conclusion
+`prop-2026-08-19-003` proposes — the original three conjuncts PLUS the lower
+envelope at slope `b₀/2` PLUS a linear upper envelope — proved with no
+`BalabanStructuralPackage`, no hypothesis at all beyond `2 ≤ N`, by the
+hand-written one-loop flow. -/
+theorem rate_bounded_conclusion_still_gameable (N : ℕ) (hN : 2 ≤ N) :
+    ∃ (g₀ : ℝ), 0 < g₀ ∧
+      ∀ (g : ℝ), 0 < g → g < g₀ →
+        ∃ (rg_steps : ℕ → RGStep 4),
+          (rg_steps 0).coupling_in = g ∧
+          (∀ k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+          (∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in) ∧
+          (∀ k : ℕ, ((rg_steps 0).coupling_in)⁻¹ ^ 2
+              + k * (betaCoefficient_SUN N / 2)
+              ≤ ((rg_steps k).coupling_in)⁻¹ ^ 2) ∧
+          (∃ M : ℝ, ∀ k : ℕ, ((rg_steps k).coupling_in)⁻¹ ^ 2
+              ≤ ((rg_steps 0).coupling_in)⁻¹ ^ 2 + k * M) := by
+  set b := betaCoefficient_SUN N with hbdef
+  have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)
+  refine ⟨1, one_pos, fun g hg _ => ?_⟩
+  have hstart : (oneLoopSteps b g hb hg 0).coupling_in = g := by
+    simp only [oneLoopSteps_coupling_in, Nat.cast_zero, zero_mul, add_zero]
+    rw [Real.sqrt_sq_eq_abs, abs_of_pos (inv_pos.mpr hg), inv_inv]
+  refine ⟨oneLoopSteps b g hb hg, hstart, fun k => ?_, fun k => ?_, fun k => ?_, ⟨b, fun k => ?_⟩⟩
+  · -- chaining: a cast-congruence, ↑(k+1) = ↑k + 1 inside the radicand
+    simp only [oneLoopSteps_coupling_in, oneLoopSteps_coupling_out]
+    push_cast
+    ring_nf
+  · -- strict decrease: the radicand strictly grows, sqrt is strictly mono,
+    -- inverse is strictly anti-mono on positives
+    have h1 : (0 : ℝ) < g⁻¹ ^ 2 + k * b := by positivity
+    have h2 : g⁻¹ ^ 2 + (k : ℝ) * b < g⁻¹ ^ 2 + ((k : ℝ) + 1) * b := by nlinarith
+    have hs : Real.sqrt (g⁻¹ ^ 2 + k * b) < Real.sqrt (g⁻¹ ^ 2 + ((k : ℝ) + 1) * b) :=
+      Real.sqrt_lt_sqrt h1.le h2
+    have hsp : 0 < Real.sqrt (g⁻¹ ^ 2 + k * b) := Real.sqrt_pos.mpr h1
+    have hlt := one_div_lt_one_div_of_lt hsp hs
+    rw [one_div, one_div] at hlt
+    simpa only [oneLoopSteps_coupling_in, oneLoopSteps_coupling_out] using hlt
+  · -- lower envelope at slope b/2
+    rw [oneLoopSteps_invSq, oneLoopSteps_invSq]
+    push_cast
+    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    nlinarith
+  · -- upper envelope with M = b, met with equality
+    rw [oneLoopSteps_invSq, oneLoopSteps_invSq]
+    push_cast
+    linarith
+
+/-- **The `CouplingRecursion` form of the clause is also satisfied** — the
+one-loop flow IS a `CouplingRecursion`, with remainder identically zero. So
+demanding "the flow be a `CouplingRecursion`" (the proposal's equivalent
+phrasing) excludes the halving witness and admits this one. -/
+theorem oneLoop_flow_admits_couplingRecursion (N : ℕ) (hN : 2 ≤ N)
+    (g : ℝ) (hg : 0 < g) :
+    ∃ rec : CouplingRecursion,
+      rec.N = N ∧
+      rec.g = fun k => (oneLoopSteps (betaCoefficient_SUN N) g
+        (betaCoefficient_SUN_pos N (by omega)) hg k).coupling_in := by
+  set b := betaCoefficient_SUN N with hbdef
+  have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)
+  refine ⟨{ N := N, hN := hN
+            b₀ := b, hb₀ := hbdef
+            C_sf := 1, hC_sf := one_pos
+            C_lf := 1, hC_lf := one_pos
+            p₀ := fun _ => 1, hp₀_pos := fun _ _ => one_pos
+            g := fun k => (oneLoopSteps b g hb hg k).coupling_in
+            hg_pos := fun k => ?_
+            r := fun _ => 0
+            recursion := fun k => ?_
+            remainder_bound := fun k => ?_ }, rfl, rfl⟩
+  · -- positivity of the flow
+    have h1 : (0 : ℝ) < g⁻¹ ^ 2 + k * b := by positivity
+    exact inv_pos.mpr (Real.sqrt_pos.mpr h1)
+  · -- the recursion with r ≡ 0
+    rw [oneLoopSteps_invSq, oneLoopSteps_invSq]
+    push_cast; ring
+  · -- |0| ≤ C_sf·g_k² + C_lf·exp(−1)
+    have h1 : (0 : ℝ) < g⁻¹ ^ 2 + k * b := by positivity
+    have hgk : 0 < (oneLoopSteps b g hb hg k).coupling_in :=
+      inv_pos.mpr (Real.sqrt_pos.mpr h1)
+    have hexp : 0 < Real.exp (-1 : ℝ) := Real.exp_pos _
+    simp only [abs_zero]
+    nlinarith [sq_nonneg ((oneLoopSteps b g hb hg k).coupling_in)]
+
+-- Type-check verification (Core Principle 6)
+#check @rate_bounded_conclusion_still_gameable
+#check @oneLoop_flow_admits_couplingRecursion
+#check @oneLoopSteps_invSq
+
+-- Inline probe (Core Principle 6): the one-loop exhibit genuinely moves —
+-- it is not the constant flow — so the gaming class it represents is
+-- nondegenerate.
+example : (oneLoopSteps 1 1 one_pos one_pos 1).coupling_in
+    < (oneLoopSteps 1 1 one_pos one_pos 0).coupling_in := by
+  have h1 : (0 : ℝ) < (1 : ℝ)⁻¹ ^ 2 + (0 : ℕ) * 1 := by norm_num
+  have h2 : ((1 : ℝ)⁻¹ ^ 2 + (0 : ℕ) * 1 : ℝ) < (1 : ℝ)⁻¹ ^ 2 + (1 : ℕ) * 1 := by norm_num
+  have hs := Real.sqrt_lt_sqrt h1.le h2
+  have hsp : 0 < Real.sqrt ((1 : ℝ)⁻¹ ^ 2 + (0 : ℕ) * 1) := Real.sqrt_pos.mpr h1
+  have hlt := one_div_lt_one_div_of_lt hsp hs
+  rw [one_div, one_div] at hlt
+  simpa only [oneLoopSteps_coupling_in] using hlt
+
+end RateBoundGaming
+
 -- Type-check verification (Core Principle 6)
 #check @uv_stability_conclusion_is_gameable
 #check @no_couplingRecursion_of_halving
@@ -311,6 +505,9 @@ namespace PhysProof.Constructive
 assert_no_sorry RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable
 assert_no_sorry RenormalizationGroupStatementAudit.no_couplingRecursion_of_halving
 assert_no_sorry RenormalizationGroupStatementAudit.halvingSteps_invSq
+assert_no_sorry RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable
+assert_no_sorry RenormalizationGroupStatementAudit.oneLoop_flow_admits_couplingRecursion
+assert_no_sorry RenormalizationGroupStatementAudit.oneLoopSteps_invSq
 end PhysProof.Constructive
 -- ============================================================
 
@@ -322,5 +519,8 @@ namespace PhysProof.Constructive.RenormalizationGroupStatementAudit
 assert_pure_kernel uv_stability_conclusion_is_gameable
 assert_pure_kernel no_couplingRecursion_of_halving
 assert_pure_kernel halvingSteps_invSq
+assert_pure_kernel rate_bounded_conclusion_still_gameable
+assert_pure_kernel oneLoop_flow_admits_couplingRecursion
+assert_pure_kernel oneLoopSteps_invSq
 end PhysProof.Constructive.RenormalizationGroupStatementAudit
 -- ============================================================
