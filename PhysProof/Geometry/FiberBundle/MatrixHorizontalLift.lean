@@ -1316,6 +1316,177 @@ example (N : 𝔸) (hN : N * N = 0) (T₁ T₂ : ℝ) :
 
 end Concatenation
 
+/-! ## The endpoint-rest condition — where the two grades meet (session 856)
+
+Three facts are now proved and they fit together exactly:
+
+* **s855** — at the symmetric `Icc` grade a splice whose one-sided velocities
+  disagree has NO derivative at the seam, for any value
+  (`no_hasDerivWithinAt_of_seam_velocity_mismatch`).
+* **§Concatenation above** — at the forward `Ici` grade the seam is never
+  asked about the left branch, so products glue with no premise at all.
+* **Here** — at the `Icc` grade products glue exactly when the two
+  coefficients AGREE at the handover, and the classical endpoint-rest
+  condition is the standard way to arrange that: if both vanish there, they
+  agree there trivially.
+
+So the grade split is not a defect to be worked around; it is a statement
+about what each question can see, and the rest condition is the price of
+asking both at once. That price is one hypothesis, `A₁ T₁ = A₂ 0`, and the
+proof below shows it is the ONLY thing the `Icc`-grade concatenation needs
+beyond what the forward grade already had.
+
+Reversal preserves the rest condition (`restsAtEnds_reverse`), so the
+unified grade is closed under both closure laws — which is the missing
+ingredient for a holonomy *group*. That statement still is not made here:
+it needs the transports to be collected into a set, and this section supplies
+the analysis, not the algebra. -/
+
+section EndpointRest
+
+/-- **At rest near the ends.** `A` vanishes on `[0, ε)` and on `(T - ε, T]`.
+The classical condition on a loop reparametrised to start and stop at rest;
+here it is stated on the connection, which is where it does its work. -/
+def RestsAtEnds (A : ℝ → 𝔸) (T ε : ℝ) : Prop :=
+  (∀ t, 0 ≤ t → t < ε → A t = 0) ∧ (∀ t, T - ε < t → t ≤ T → A t = 0)
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **Rest survives reversal.** The reversed coefficient `σ ↦ -A (T - σ)` is
+at rest near the ends of `[0, T]` whenever `A` is — the two ends simply swap
+roles. This is what makes the rest condition usable: the grade it unlocks is
+closed under BOTH closure laws, not just the one it was introduced for. -/
+theorem restsAtEnds_reverse (A : ℝ → 𝔸) (T ε : ℝ) (h : RestsAtEnds A T ε) :
+    RestsAtEnds (fun σ => -A (T - σ)) T ε := by
+  obtain ⟨hlo, hhi⟩ := h
+  constructor
+  · intro t ht0 htε
+    have : T - ε < T - t := by linarith
+    simp [hhi (T - t) this (by linarith)]
+  · intro t htε htT
+    have h0 : (0 : ℝ) ≤ T - t := by linarith
+    simp [hlo (T - t) h0 (by linarith)]
+
+omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **On the first window the concatenated coefficient IS the first one** —
+provided they agree at the handover.
+
+Below the seam this is definitional. AT the seam the concatenation takes the
+SECOND branch (`A₂ 0`), because the forward derivative there consults the
+second branch; the first window's hypothesis offers `A₁ T₁`. Those are
+different terms, and `hseam` is exactly the assumption that they are the same
+vector. Everything the `Icc`-grade concatenation needs beyond the forward
+grade is this one line. -/
+theorem concatCoeff_eqOn_left
+    (A₁ A₂ : ℝ → 𝔸) (T₁ : ℝ) (hseam : A₁ T₁ = A₂ 0) :
+    Set.EqOn (concatCoeff A₁ A₂ T₁) A₁ (Set.Icc 0 T₁) := by
+  intro t ht
+  by_cases hlt : t < T₁
+  · simp [concatCoeff, hlt]
+  · have htT : t = T₁ := le_antisymm ht.2 (not_lt.mp hlt)
+    simp [concatCoeff, htT, hseam]
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **Endpoint rest supplies the seam agreement.** If `A₁` is at rest near the
+ends of `[0, T₁]` and `A₂` near the ends of `[0, T₂]`, then both vanish at the
+handover, so they agree there for free. -/
+theorem seam_agree_of_restsAtEnds
+    (A₁ A₂ : ℝ → 𝔸) (T₁ T₂ ε : ℝ) (hε : 0 < ε)
+    (h₁ : RestsAtEnds A₁ T₁ ε) (h₂ : RestsAtEnds A₂ T₂ ε) :
+    A₁ T₁ = A₂ 0 := by
+  rw [h₁.2 T₁ (by linarith) le_rfl, h₂.1 0 le_rfl hε]
+
+omit [CompleteSpace 𝔸] in
+/-- **Products glue at the SYMMETRIC grade too, given seam agreement.**
+
+The same splice as `matrixLift_concat`, now with two-sided derivatives within
+`[0, T₁ + T₂]` — the grade at which `matrixLift_reverse` lives. The proof is
+the project's own seam lemma (`hasDerivWithinAt_Icc_glue_gen`,
+`HorizontalLiftPicard.lean`) applied to the single field
+`f t x = -(concatCoeff A₁ A₂ T₁ t * x)`; the glue lemma needs the two pieces
+to solve THE SAME field and to agree in state at the seam, and `hseam` is what
+makes the first window's hypothesis a statement about that field.
+
+With `seam_agree_of_restsAtEnds` supplying `hseam`, inverses (s855) and
+products (here) are finally available at one grade. -/
+theorem matrixLift_concat_Icc
+    (A₁ A₂ : ℝ → 𝔸) (T₁ T₂ : ℝ) (hT₁ : 0 ≤ T₁) (hT₂ : 0 ≤ T₂)
+    (g₁ g₂ : ℝ → 𝔸) (hg₂0 : g₂ 0 = 1) (hseam : A₁ T₁ = A₂ 0)
+    (h₁ : ∀ t ∈ Set.Icc (0 : ℝ) T₁,
+      HasDerivWithinAt g₁ (-(A₁ t * g₁ t)) (Set.Icc (0 : ℝ) T₁) t)
+    (h₂ : ∀ t ∈ Set.Icc (0 : ℝ) T₂,
+      HasDerivWithinAt g₂ (-(A₂ t * g₂ t)) (Set.Icc (0 : ℝ) T₂) t) :
+    ∀ t ∈ Set.Icc (0 : ℝ) (T₁ + T₂),
+      HasDerivWithinAt (concatLift g₁ g₂ T₁)
+        (-(concatCoeff A₁ A₂ T₁ t * concatLift g₁ g₂ T₁ t))
+        (Set.Icc (0 : ℝ) (T₁ + T₂)) t := by
+  have hcoeff := concatCoeff_eqOn_left A₁ A₂ T₁ hseam
+  -- FIRST WINDOW: g₁ already solves the concatenated field, via `hcoeff`.
+  have hL : ∀ t ∈ Set.Icc (0 : ℝ) T₁,
+      HasDerivWithinAt g₁ (-(concatCoeff A₁ A₂ T₁ t * g₁ t))
+        (Set.Icc (0 : ℝ) T₁) t := by
+    intro t ht
+    rw [hcoeff ht]
+    exact h₁ t ht
+  -- SECOND WINDOW: the shifted, right-translated g₂.
+  have hR : ∀ t ∈ Set.Icc T₁ (T₁ + T₂),
+      HasDerivWithinAt (fun u => g₂ (u - T₁) * g₁ T₁)
+        (-(concatCoeff A₁ A₂ T₁ t * (g₂ (t - T₁) * g₁ T₁)))
+        (Set.Icc T₁ (T₁ + T₂)) t := by
+    intro t ht
+    obtain ⟨htlo, hthi⟩ := ht
+    have hmem : t - T₁ ∈ Set.Icc (0 : ℝ) T₂ := ⟨by linarith, by linarith⟩
+    have hmaps : Set.MapsTo (fun u : ℝ => u - T₁) (Set.Icc T₁ (T₁ + T₂))
+        (Set.Icc (0 : ℝ) T₂) := by
+      rintro u ⟨u0, u1⟩
+      exact ⟨by linarith, by linarith⟩
+    have hshift : HasDerivWithinAt (fun u : ℝ => u - T₁) 1
+        (Set.Icc T₁ (T₁ + T₂)) t := by
+      simpa using (hasDerivWithinAt_id t (Set.Icc T₁ (T₁ + T₂))).sub_const T₁
+    have hcomp : HasDerivWithinAt (fun u => g₂ (u - T₁))
+        (-(A₂ (t - T₁) * g₂ (t - T₁))) (Set.Icc T₁ (T₁ + T₂)) t := by
+      simpa [Function.comp] using (h₂ (t - T₁) hmem).scomp t hshift hmaps
+    have hmul := hcomp.mul_const (g₁ T₁)
+    have hc : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by
+      simp [concatCoeff, not_lt.mpr htlo]
+    rw [hc]
+    have hring : -(A₂ (t - T₁) * g₂ (t - T₁)) * g₁ T₁
+        = -(A₂ (t - T₁) * (g₂ (t - T₁) * g₁ T₁)) := by noncomm_ring
+    rwa [hring] at hmul
+  -- STATE AGREEMENT at the seam, which is where `g₂ 0 = 1` is used.
+  have hstate : g₁ T₁ = (fun u => g₂ (u - T₁) * g₁ T₁) T₁ := by
+    simp [hg₂0]
+  have hglue := PhysProof.hasDerivWithinAt_Icc_glue_gen
+    (f := fun t x => -(concatCoeff A₁ A₂ T₁ t * x))
+    hT₁ (by linarith : T₁ ≤ T₁ + T₂) hL hR hstate
+  intro t ht
+  exact hglue t ht
+
+-- Type-check verification (Core Principle 6)
+#check @RestsAtEnds
+#check @restsAtEnds_reverse
+#check @concatCoeff_eqOn_left
+#check @seam_agree_of_restsAtEnds
+#check @matrixLift_concat_Icc
+
+-- Inline probe (Core Principle 6): the rest condition is inhabited by more
+-- than the zero coefficient — a bump that is zero near both ends and nonzero
+-- in the middle satisfies it, so the hypothesis class is not degenerate.
+example : RestsAtEnds (fun t : ℝ => if 1 < t ∧ t < 3 then (1 : ℂ) else 0) 4 1 := by
+  constructor
+  · intro t _ htε
+    have : ¬ (1 < t ∧ t < 3) := fun h => absurd h.1 (by linarith)
+    simp [this]
+  · intro t htε _
+    have : ¬ (1 < t ∧ t < 3) := fun h => absurd h.2 (by linarith)
+    simp [this]
+
+-- Inline probe: the same bump is genuinely NONZERO in the middle, so the
+-- previous probe is not satisfied vacuously by the zero function.
+example : (if 1 < (2 : ℝ) ∧ (2 : ℝ) < 3 then (1 : ℂ) else 0) ≠ 0 := by
+  norm_num
+
+end EndpointRest
+
 end MatrixHorizontalLift
 
 end PhysProof
@@ -1353,6 +1524,11 @@ assert_no_sorry MatrixHorizontalLift.concatLift
 assert_no_sorry MatrixHorizontalLift.concatLift_zero
 assert_no_sorry MatrixHorizontalLift.concatLift_end
 assert_no_sorry MatrixHorizontalLift.matrixLift_concat
+assert_no_sorry MatrixHorizontalLift.RestsAtEnds
+assert_no_sorry MatrixHorizontalLift.restsAtEnds_reverse
+assert_no_sorry MatrixHorizontalLift.concatCoeff_eqOn_left
+assert_no_sorry MatrixHorizontalLift.seam_agree_of_restsAtEnds
+assert_no_sorry MatrixHorizontalLift.matrixLift_concat_Icc
 end PhysProof
 -- ============================================================
 
@@ -1390,5 +1566,10 @@ assert_pure_kernel concatLift
 assert_pure_kernel concatLift_zero
 assert_pure_kernel concatLift_end
 assert_pure_kernel matrixLift_concat
+assert_pure_kernel RestsAtEnds
+assert_pure_kernel restsAtEnds_reverse
+assert_pure_kernel concatCoeff_eqOn_left
+assert_pure_kernel seam_agree_of_restsAtEnds
+assert_pure_kernel matrixLift_concat_Icc
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
