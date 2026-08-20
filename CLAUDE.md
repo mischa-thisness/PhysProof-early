@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-19T22:42:25-06:00 -->
+<!-- Last updated: 2026-08-19T23:09:14-06:00 -->
 
 ## Current Project State
 
@@ -311,16 +311,12 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       856 sessions
+       857 sessions
 
 ### Next Priority
-1. **The endpoint-rest condition**, unifying the two grades. Bounded: a cutoff
-   reparametrisation lemma plus closure of the rest condition under reversal
-   and concatenation. The obstruction is already proved, so the work knows its
-   own shape.
-2. **`prop-2026-08-08-006` — 11 days old and the highest-stakes item in the
-   queue.** The Clay axiom's admissibility conditions sit in its conclusion,
-   which makes it FALSE as written. A restatement, not a proof. Awaiting
-   Mischa.
-3. **The other three L3 decisions** (`-012-001` docs contract, `-019-003`
-- …(truncated — see latest journal)
+1. **The `Subgroup (unitary 𝔸)` packaging** over `restTransport_mem_unitary`
+   — subtype plumbing, bounded.
+2. **Run the memo's test** when the migration next comes up: PVMIntegration's
+   28 carriers, one iteration, land-or-die.
+3. **The degenerate-witness mode-b triage** (19 disclosed weak witnesses
+   holding a gate) — the remaining live item from the 856 narrative.
