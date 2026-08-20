@@ -543,6 +543,103 @@ example {u v : 𝔸} (hu : IsRestTransport u) (hv : IsRestTransport v) :
 
 end TransportSet
 
+/-! ## The subgroup packaging (session 858)
+
+s857 defined `IsRestTransport` and proved the three membership laws against
+it, then deliberately stopped short of constructing the `Subgroup` instance
+rather than rush the subtype plumbing. This is that brick.
+
+`restTransportSubgroup` is a `Subgroup (unitary 𝔸)`: the transports, carried
+as elements of Mathlib's unitary group, with the three laws supplying
+`one_mem'`, `mul_mem'` and `inv_mem'` directly. The point is not new
+mathematics — every field is one of s857's theorems — but that the group
+structure stops being three standalone lemmas and becomes an object the
+Mathlib API applies to: `Subgroup.closure`, `≤`, `Subgroup.map` along a
+group hom, and everything else that takes a `Subgroup` argument.
+
+Two joints are worth naming because they are where a rushed version would
+have gone wrong:
+
+* **The multiplication order flips.** `Subgroup.mul_mem'` asks for
+  `a * b ∈ S` from `ha : a ∈ S`, `hb : b ∈ S`, while
+  `mul_mem_restTransport hu hv : IsRestTransport (v * u)` — because
+  `transport_comp` (s854) composes *first `u`, then `v`* into `v * u`. So the
+  arguments are supplied in the opposite order to the binders, and getting
+  that backwards would still typecheck against a symmetric statement. It is
+  not symmetric: the transports live in a noncommutative algebra.
+
+* **Inversion is `star`, and that is a theorem, not a definition.**
+  `Unitary.star_eq_inv` identifies the group inverse with `star`, and
+  `star_mem_restTransport` (s857) is what makes `star u` a transport — which
+  it proves *without* a unitarity premise, because
+  `restTransport_mem_unitary` derives that from membership. The subgroup
+  therefore needs no side conditions at all. -/
+
+section SubgroupPackaging
+
+open MatrixHorizontalLift in
+/-- **The rest-transport subgroup of the unitary group.**
+
+Carrier: those unitaries realised as the endpoint of a lift of an admissible
+coefficient. The three s857 laws are the three fields; `star_eq_inv` turns
+the `star` law into the inverse law. -/
+def restTransportSubgroup : Subgroup (unitary 𝔸) where
+  carrier := {u : unitary 𝔸 | IsRestTransport (u : 𝔸)}
+  one_mem' := by
+    show IsRestTransport ((1 : unitary 𝔸) : 𝔸)
+    simpa using (one_mem_restTransport : IsRestTransport (1 : 𝔸))
+  mul_mem' := by
+    intro a b ha hb
+    -- NOTE the order: `mul_mem_restTransport hu hv` gives `v * u`, because
+    -- transport composes first-then-second into second * first (s854
+    -- `transport_comp`). For `a * b` the first factor applied is `b`.
+    show IsRestTransport ((a * b : unitary 𝔸) : 𝔸)
+    simpa using mul_mem_restTransport (u := (b : 𝔸)) (v := (a : 𝔸)) hb ha
+  inv_mem' := by
+    intro a ha
+    show IsRestTransport ((a⁻¹ : unitary 𝔸) : 𝔸)
+    rw [← Unitary.star_eq_inv]
+    simpa using star_mem_restTransport ha
+
+@[simp] theorem mem_restTransportSubgroup {u : unitary 𝔸} :
+    u ∈ restTransportSubgroup ↔ IsRestTransport (u : 𝔸) := Iff.rfl
+
+/-- **The packaging is faithful: membership in the subgroup is exactly the
+s857 predicate.** Stated over the ambient algebra, so a caller holding a
+bare `u : 𝔸` with a unitarity proof can cross in either direction without
+unfolding the subtype. -/
+theorem mem_restTransportSubgroup_iff_of_mem_unitary {u : 𝔸} (hu : u ∈ unitary 𝔸) :
+    (⟨u, hu⟩ : unitary 𝔸) ∈ restTransportSubgroup ↔ IsRestTransport u := Iff.rfl
+
+/-- **Every rest transport is a member.** The bridge in the useful direction:
+`restTransport_mem_unitary` (s857) supplies the unitarity, so a caller needs
+only the transport property. -/
+theorem restTransport_mem_subgroup {u : 𝔸} (hu : IsRestTransport u) :
+    (⟨u, restTransport_mem_unitary hu⟩ : unitary 𝔸) ∈ restTransportSubgroup := hu
+
+-- Type-check verification (Core Principle 6)
+#check @restTransportSubgroup
+#check @mem_restTransportSubgroup
+#check @restTransport_mem_subgroup
+
+-- Inline probe (Core Principle 6): the Mathlib API now applies — closure,
+-- products of members, and inverses all typecheck through the instance
+-- rather than through the standalone lemmas.
+example {a b : unitary 𝔸} (ha : a ∈ restTransportSubgroup)
+    (hb : b ∈ restTransportSubgroup) :
+    a * b⁻¹ ∈ restTransportSubgroup :=
+  mul_mem ha (inv_mem hb)
+
+-- Inline probe: this is what the packaging buys that the lemmas did not —
+-- `Subgroup.closure` of any set of transports is contained in it, a
+-- statement that could not even be spelled before the instance existed.
+example (S : Set (unitary 𝔸))
+    (hS : ∀ x ∈ S, x ∈ (restTransportSubgroup : Subgroup (unitary 𝔸))) :
+    Subgroup.closure S ≤ restTransportSubgroup :=
+  (Subgroup.closure_le _).mpr hS
+
+end SubgroupPackaging
+
 end UnitaryBundleLift
 end PhysProof
 
@@ -558,6 +655,10 @@ assert_no_sorry UnitaryBundleLift.restTransport_mem_unitary
 assert_no_sorry UnitaryBundleLift.one_mem_restTransport
 assert_no_sorry UnitaryBundleLift.star_mem_restTransport
 assert_no_sorry UnitaryBundleLift.mul_mem_restTransport
+assert_no_sorry UnitaryBundleLift.restTransportSubgroup
+assert_no_sorry UnitaryBundleLift.mem_restTransportSubgroup
+assert_no_sorry UnitaryBundleLift.mem_restTransportSubgroup_iff_of_mem_unitary
+assert_no_sorry UnitaryBundleLift.restTransport_mem_subgroup
 end PhysProof
 -- ============================================================
 
@@ -575,5 +676,9 @@ assert_pure_kernel restTransport_mem_unitary
 assert_pure_kernel one_mem_restTransport
 assert_pure_kernel star_mem_restTransport
 assert_pure_kernel mul_mem_restTransport
+assert_pure_kernel restTransportSubgroup
+assert_pure_kernel mem_restTransportSubgroup
+assert_pure_kernel mem_restTransportSubgroup_iff_of_mem_unitary
+assert_pure_kernel restTransport_mem_subgroup
 end PhysProof.UnitaryBundleLift
 -- ============================================================
