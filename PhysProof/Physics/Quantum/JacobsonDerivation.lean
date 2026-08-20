@@ -69,6 +69,7 @@ PAPER: Jacobson, Phys. Rev. Lett. 75 (1995) 1260
 
 import PhysProof.Linter
 import PhysProof.Physics.Quantum.BekensteinBound
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
 /-!
 # Jacobson's Derivation: Einstein Equations from Thermodynamics
@@ -747,6 +748,118 @@ theorem verlinde_entropic_gravity : VerlindeEntropicGravityHolds :=
   -- DIFFICULTY: needs holographic-screen surface-integral apparatus
   -- REFERENCE: Verlinde, JHEP 1104 (2011) 029
 
+-- ============================================================
+-- NON-DEGENERATE JACOBSON DATA (session 859)
+-- ============================================================
+
+/-! ### Clausius on a horizon that carries something
+
+`ClausiusOnAllHorizons data` says `R_kk = 8πG · T_kk` for every null `k`.
+The condition is satisfied by `ricci = stressEnergy = 0`, where it reads
+`0 = 8πG·0` — the witness `geometry_to_gravity_unconditional`
+(`Targets/PregeometryTarget.lean`) used at s440 and disclosed in a
+docstring warning at s647.
+
+That witness is honest but empty: `jacobson_einstein_from_thermodynamics`
+applied to it derives the Einstein equation between two zero tensors.
+The definitions below exhibit an instance where the Clausius relation is
+a *non-trivial equation on a real horizon generator*, and prove the zero
+witness fails that strengthening. -/
+
+/-- The **energy-density form** `T = dt ⊗ dt`.
+
+`T(u,v) = u⁰v⁰`, so `T(k,k) = (k⁰)²` is the energy density a static
+observer measures along `k`. Unlike `minkowskiMetric`, it does **not**
+vanish on the null cone: for `k = (1,1,0,0)`, `η(k,k) = 0` while
+`T(k,k) = 1`. That is what makes it usable as a non-degenerate Clausius
+source — the null condition annihilates the pure-trace direction, so a
+witness proportional to `η` would be invisible to the constraint. -/
+noncomputable def energyDensityForm : SymBilinForm where
+  toFun u v := u 0 * v 0
+  symm := by intro u v; ring
+  bilin_left := by
+    intro a u v w; simp [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+  bilin_right := by
+    intro a u v w; simp [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+
+/-- A canonical null generator: `k = (1,1,0,0)`, with `η(k,k) = -1+1 = 0`. -/
+def nullGenerator : Fin 4 → ℝ := ![1, 1, 0, 0]
+
+theorem nullGenerator_isNull : isNull nullGenerator := by
+  unfold isNull SymBilinForm.eval nullGenerator minkowskiMetric
+  simp
+
+/-- The **s440 floor witness**, named: `ricci = stressEnergy = 0`. -/
+noncomputable def zeroJacobsonData : JacobsonData where
+  ricci := SymBilinForm.smul 0 minkowskiMetric
+  stressEnergy := SymBilinForm.smul 0 minkowskiMetric
+  G_newton := 1
+  G_pos := one_pos
+
+/-- **Null dust**: Ricci focusing sourced by a genuine energy density.
+
+`R = T_dust`, `T = (8π)⁻¹ T_dust`, `G = 1`, so the Clausius relation
+`R_kk = 8πG·T_kk` holds identically — and on the null generator
+`k = (1,1,0,0)` both sides equal 1 rather than 0. This is the
+pressureless null-fluid case of Jacobson's argument: a real horizon
+generator along which a real energy flux produces a real focusing. -/
+noncomputable def nullDustJacobsonData : JacobsonData where
+  ricci := energyDensityForm
+  stressEnergy := SymBilinForm.smul (1 / (8 * Real.pi)) energyDensityForm
+  G_newton := 1
+  G_pos := one_pos
+
+theorem nullDust_clausius : ClausiusOnAllHorizons nullDustJacobsonData := by
+  intro k _
+  show energyDensityForm.eval k
+      = 8 * Real.pi * 1 * (SymBilinForm.smul (1 / (8 * Real.pi)) energyDensityForm).eval k
+  unfold SymBilinForm.eval SymBilinForm.smul
+  have hpi : (8 : ℝ) * Real.pi ≠ 0 := by positivity
+  field_simp
+
+/-- The null-dust instance is **non-degenerate**: the Clausius relation is
+a genuine equation between nonzero quantities on a real null generator. -/
+theorem nullDust_nondegenerate :
+    isNull nullGenerator ∧
+    nullDustJacobsonData.ricci.eval nullGenerator ≠ 0 ∧
+    nullDustJacobsonData.stressEnergy.eval nullGenerator ≠ 0 := by
+  refine ⟨nullGenerator_isNull, ?_, ?_⟩
+  · show energyDensityForm.eval nullGenerator ≠ 0
+    unfold SymBilinForm.eval energyDensityForm nullGenerator
+    norm_num
+  · show (SymBilinForm.smul (1 / (8 * Real.pi)) energyDensityForm).eval nullGenerator ≠ 0
+    unfold SymBilinForm.eval SymBilinForm.smul energyDensityForm nullGenerator
+    have : (0 : ℝ) < Real.pi := Real.pi_pos
+    simp
+
+/-- **The zero witness satisfies Clausius vacuously.** Both sides are 0
+on every vector, null or not — the s647 vacuity note as a theorem. -/
+theorem zeroJacobsonData_clausius_is_vacuous :
+    ClausiusOnAllHorizons zeroJacobsonData ∧
+    (∀ v, zeroJacobsonData.ricci.eval v = 0) ∧
+    (∀ v, zeroJacobsonData.stressEnergy.eval v = 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro k _
+    show (SymBilinForm.smul 0 minkowskiMetric).eval k
+        = 8 * Real.pi * 1 * (SymBilinForm.smul 0 minkowskiMetric).eval k
+    unfold SymBilinForm.eval SymBilinForm.smul
+    ring
+  · intro v
+    show (SymBilinForm.smul 0 minkowskiMetric).eval v = 0
+    unfold SymBilinForm.eval SymBilinForm.smul; ring
+  · intro v
+    show (SymBilinForm.smul 0 minkowskiMetric).eval v = 0
+    unfold SymBilinForm.eval SymBilinForm.smul; ring
+
+/-- The separation: the zero witness provably **fails** the
+non-degeneracy the null-dust witness satisfies. -/
+theorem zeroJacobsonData_not_nondegenerate :
+    ¬ ∃ k, isNull k ∧
+        zeroJacobsonData.ricci.eval k ≠ 0 ∧
+        zeroJacobsonData.stressEnergy.eval k ≠ 0 := by
+  rintro ⟨k, -, hr, -⟩
+  exact hr (zeroJacobsonData_clausius_is_vacuous.2.1 k)
+
 end PhysProof.Jacobson
 
 -- ============================================================
@@ -756,5 +869,11 @@ assert_no_sorry null_determines_tensor
 assert_no_sorry jacobson_einstein_from_thermodynamics
 assert_no_sorry gravity_is_equation_of_state
 assert_no_sorry verlinde_entropic_gravity
+-- s859: non-degenerate Clausius data + the zero-witness separation.
+assert_pure_kernel nullGenerator_isNull
+assert_pure_kernel nullDust_clausius
+assert_pure_kernel nullDust_nondegenerate
+assert_pure_kernel zeroJacobsonData_clausius_is_vacuous
+assert_pure_kernel zeroJacobsonData_not_nondegenerate
 end PhysProof.Jacobson
 -- ============================================================

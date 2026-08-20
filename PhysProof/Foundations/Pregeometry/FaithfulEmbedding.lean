@@ -68,6 +68,8 @@ PAPER: Hawking, King, McCarthy, "A new topology for curved space-time which inco
 -/
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
+import PhysProof.Util.AssertPureKernel
+import Mathlib.Data.Set.Card
 import Mathlib.Util.AssertNoSorry
 /-!
 # Faithful Embedding of Causal Sets
@@ -230,6 +232,193 @@ theorem faithful_order_reflecting {C : Type*} [CausalSet C]
     {x y : C} (h : M.causalOrder (e.map x) (e.map y)) : x ≤ y :=
   (e.order_preserving x y).mpr h
 
+-- ============================================================
+-- THE NUMBER HALF: counting density (session 859)
+-- ============================================================
+
+/-! ### Order + number = geometry
+
+Three places in this file promise a volume condition — the module
+docstring ("2. Volume-preserving: |C ∩ region| ≈ Vol(region) / l_P^d"),
+the `@dashboard` relevance line ("with element density matching spacetime
+volume"), and the `FaithfulEmbedding` docstring's own clause 2. The
+structure carries **no such field**: `map`, `injective`,
+`order_preserving`, and nothing else.
+
+That gap is not cosmetic. Bombelli-Lee-Meyer-Sorkin's programme is
+*order + number = geometry*: Malament's theorem gives the conformal
+class from the order alone, and the **element count** supplies the
+conformal factor. A `FaithfulEmbedding` therefore formalises exactly
+half of causal-set theory — which is why a target spacetime whose volume
+vanishes identically satisfies it, and why the s440 closure of
+`bits_to_geometry_unconditional` (`Targets/PregeometryTarget.lean`) could
+close with `volume := fun _ => 0`.
+
+The definitions below add the missing half at the resolution the
+placeholder `LorentzianManifold` can express, and make the s440
+degeneracy a theorem rather than a docstring warning
+(`floorSpacetime_no_volumeFaithfulEmbedding`). -/
+
+/-- A **volume-faithful** embedding: order-preserving *and*
+counting-density-matching.
+
+The added field is the number half of "order + number = geometry": the
+spacetime volume of an embedded Alexandrov set `[x,y]` equals that
+interval's causal-set element count `causalVolume x y`, i.e. unit
+density in Planck units. This is the condition
+`FaithfulEmbedding`'s docstring names and its type omits.
+
+Not the Hauptvermutung and not Sorkin sprinkling — those need a smooth
+Lorentzian metric (charter Layer 7). This is the strongest density
+statement the placeholder `LorentzianManifold` can carry. -/
+structure VolumeFaithfulEmbedding (C : Type*) [CausalSet C]
+    (M : LorentzianManifold) extends FaithfulEmbedding C M where
+  /-- Order + number = geometry: an embedded causal interval's spacetime
+  volume is its element count (unit density, Planck units). -/
+  interval_volume : ∀ x y : C,
+    M.volume (toFaithfulEmbedding.map '' Set.Icc x y) = (causalVolume x y : ℝ)
+
+/-- The **counting-measure spacetime** over a causal set: the causet
+carrying its own causal order, with the volume of a region defined as
+the number of causet elements it contains.
+
+No smooth structure — but a genuinely non-degenerate volume, and the
+minimal object realising "order + number = geometry". -/
+noncomputable def countingSpacetime (C : Type) [CausalSet C] : LorentzianManifold where
+  carrier := C
+  dim := 4
+  causalOrder := (· ≤ ·)
+  volume := fun S => (S.ncard : ℝ)
+  causal_refl := le_refl
+  causal_antisymm := fun _ _ => le_antisymm
+  causal_trans := fun _ _ _ => le_trans
+  volume_nonneg := fun _ => Nat.cast_nonneg _
+
+/-- The **s440 floor witness**, named.
+
+`bits_to_geometry_unconditional` closes by exhibiting exactly this
+manifold — the causal set relabelled, with `volume ≡ 0` — embedded by
+the identity. Naming it is what lets the vacuity note become the
+theorem `floorSpacetime_no_volumeFaithfulEmbedding`; an anonymous
+witness inside a proof term cannot be quantified over. -/
+def floorSpacetime (C : Type) [CausalSet C] : LorentzianManifold where
+  carrier := C
+  dim := 4
+  causalOrder := (· ≤ ·)
+  volume := fun _ => 0
+  causal_refl := le_refl
+  causal_antisymm := fun _ _ => le_antisymm
+  causal_trans := fun _ _ _ => le_trans
+  volume_nonneg := fun _ => le_refl _
+
+/-- The identity embedding of a causal set into its floor spacetime —
+the witness `bits_to_geometry_unconditional` actually uses. -/
+def floorEmbedding (C : Type) [CausalSet C] :
+    FaithfulEmbedding C (floorSpacetime C) where
+  map := id
+  injective := Function.injective_id
+  order_preserving := fun _ _ => Iff.rfl
+
+/-- **Every causal set embeds volume-faithfully into its own
+counting-measure spacetime.**
+
+The identity map is order-preserving by construction; the counting
+measure reproduces `causalVolume` on every Alexandrov set because
+`Set.Icc x y` is the coercion of the finite `Finset.Icc x y`. This is
+the honest strengthening of the s440 closure: the same existence claim,
+now carrying the density condition. -/
+noncomputable def countingEmbedding (C : Type) [CausalSet C] :
+    VolumeFaithfulEmbedding C (countingSpacetime C) where
+  map := id
+  injective := Function.injective_id
+  order_preserving := fun _ _ => Iff.rfl
+  interval_volume := by
+    intro x y
+    show ((id '' Set.Icc x y).ncard : ℝ) = (causalVolume x y : ℝ)
+    rw [Set.image_id, ← Finset.coe_Icc, Set.ncard_coe_finset]
+    rfl
+
+/-- **The floor witness carries no volume-faithful embedding.**
+
+For any inhabited causal set, a target whose volume vanishes identically
+fails the density condition on the singleton interval `[x,x]`, whose
+element count is 1. So `floorSpacetime` satisfies `FaithfulEmbedding`
+(the order half is all that type asks for) and provably fails
+`VolumeFaithfulEmbedding` — the s647 vacuity note for
+`bits_to_geometry_unconditional`, promoted from prose to a
+machine-checked separation. -/
+theorem zeroVolume_no_volumeFaithfulEmbedding {C : Type*} [CausalSet C] (x : C)
+    (M : LorentzianManifold) (hzero : ∀ S, M.volume S = 0) :
+    IsEmpty (VolumeFaithfulEmbedding C M) := by
+  constructor
+  intro e
+  have h := e.interval_volume x x
+  rw [hzero] at h
+  have hone : causalVolume x x = 1 := by
+    simp [causalVolume, causalInterval]
+  rw [hone] at h
+  norm_num at h
+
+/-- The separation, specialised to the named s440 witness. -/
+theorem floorSpacetime_no_volumeFaithfulEmbedding (C : Type) [CausalSet C] (x : C) :
+    IsEmpty (VolumeFaithfulEmbedding C (floorSpacetime C)) :=
+  zeroVolume_no_volumeFaithfulEmbedding x _ (fun _ => rfl)
+
+/-- A **two-event antichain spacetime**: two causally unrelated events,
+carrying the counting measure, hence total volume 2.
+
+The minimal geometry in which locality has anything to say — a single
+point admits no spacelike pair, so no algebra of observables localised
+in causally disjoint regions can be non-trivial there. -/
+noncomputable def spacelikePairSpacetime : LorentzianManifold where
+  carrier := Bool
+  dim := 4
+  causalOrder := (· = ·)
+  volume := fun S => (S.ncard : ℝ)
+  causal_refl := fun _ => rfl
+  causal_antisymm := fun _ _ h _ => h
+  causal_trans := fun _ _ _ h₁ h₂ => h₁.trans h₂
+  volume_nonneg := fun _ => Nat.cast_nonneg _
+
+/-- The **s440 point witness**, named: `gravity_to_matter_unconditional`
+closes by exhibiting this one-point spacetime with `volume ≡ 0`. -/
+def pointSpacetime : LorentzianManifold.{0} where
+  carrier := PUnit.{1}
+  dim := 4
+  causalOrder := fun _ _ => True
+  volume := fun _ => 0
+  causal_refl := fun _ => trivial
+  causal_antisymm := fun _ _ _ _ => Subsingleton.elim _ _
+  causal_trans := fun _ _ _ _ _ => trivial
+  volume_nonneg := fun _ => le_refl _
+
+/-- The antichain spacetime has a genuine spacelike pair. -/
+theorem spacelikePairSpacetime_has_spacelike_pair :
+    ∃ x y : spacelikePairSpacetime.carrier,
+      ¬ spacelikePairSpacetime.causalOrder x y ∧
+      ¬ spacelikePairSpacetime.causalOrder y x :=
+  ⟨true, false, by simp [spacelikePairSpacetime], by simp [spacelikePairSpacetime]⟩
+
+/-- The antichain spacetime has strictly positive total volume. -/
+theorem spacelikePairSpacetime_volume_pos :
+    0 < spacelikePairSpacetime.volume Set.univ := by
+  show (0 : ℝ) < ((Set.univ : Set Bool).ncard : ℝ)
+  rw [Set.ncard_univ]
+  simp
+
+/-- **The point witness has no spacelike pair** — everything causally
+precedes everything, because there is only one event. The s647 vacuity
+note for `gravity_to_matter_unconditional`, as a theorem. -/
+theorem pointSpacetime_no_spacelike_pair :
+    ¬ ∃ x y : pointSpacetime.carrier,
+        ¬ pointSpacetime.causalOrder x y ∧ ¬ pointSpacetime.causalOrder y x := by
+  rintro ⟨x, y, hxy, -⟩
+  exact hxy trivial
+
+/-- **The point witness has zero total volume** — the second half of the
+same degeneracy. -/
+theorem pointSpacetime_volume_zero : pointSpacetime.volume Set.univ = 0 := rfl
+
 end PhysProof.Pregeometry
 
 -- ============================================================
@@ -238,5 +427,13 @@ namespace PhysProof.Pregeometry
 assert_no_sorry hauptvermutung
 assert_no_sorry kleitman_rothschild_statement
 assert_no_sorry malament_theorem
+-- s859: the number half of order + number = geometry.
+assert_pure_kernel countingEmbedding
+assert_pure_kernel zeroVolume_no_volumeFaithfulEmbedding
+assert_pure_kernel floorSpacetime_no_volumeFaithfulEmbedding
+assert_pure_kernel spacelikePairSpacetime_has_spacelike_pair
+assert_pure_kernel spacelikePairSpacetime_volume_pos
+assert_pure_kernel pointSpacetime_no_spacelike_pair
+assert_pure_kernel pointSpacetime_volume_zero
 end PhysProof.Pregeometry
 -- ============================================================

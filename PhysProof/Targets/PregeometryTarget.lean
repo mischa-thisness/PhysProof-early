@@ -80,6 +80,7 @@ import PhysProof.Physics.Quantum.JacobsonDerivation
 import PhysProof.Physics.Quantum.WheelerDeWitt
 import PhysProof.Targets.HolographicEntropy
 import PhysProof.Targets.DigitalPhysicsBootstrap
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
 /-!
 # Wheeler's Pregeometry Thesis: Spacetime from Information
@@ -293,6 +294,14 @@ theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
     genuine Sorkin-sprinkling content lives in the axiom-discharged
     headline + opaque `BitsToGeometryHolds` (Charter Layer 7).
 
+    ⚠ NOW A THEOREM (s859): this note is no longer only a note. The
+    witness shape is named `Pregeometry.floorSpacetime`, and
+    `bits_to_geometry_grade_separation` below proves it satisfies THIS
+    statement and admits no `VolumeFaithfulEmbedding` — the density
+    condition `FaithfulEmbedding`'s own docstring names and its type
+    omits. The strengthened bridge is
+    `bits_to_geometry_unconditional_strong`.
+
     Companion to the axiom-discharged `bits_to_geometry` above. -/
 theorem bits_to_geometry_unconditional
     (C : Type) [_h : PhysProof.Pregeometry.CausalSet C] :
@@ -345,6 +354,13 @@ theorem bits_to_geometry_unconditional
     the genuine Jacobson derivation lives in the axiom-discharged
     headline + opaque `GeometryToGravityHolds` (Charter Layer 7).
 
+    ⚠ NOW A THEOREM (s859): the witness is named
+    `Jacobson.zeroJacobsonData`, and `geometry_to_gravity_grade_separation`
+    below proves it satisfies Clausius with Ricci identically zero, while
+    `Jacobson.nullDustJacobsonData` satisfies Clausius as a non-trivial
+    equation on a real null generator. The strengthened bridge is
+    `geometry_to_gravity_unconditional_strong`.
+
     Companion to the axiom-discharged `geometry_to_gravity` above. -/
 theorem geometry_to_gravity_unconditional :
     ∃ (data : PhysProof.Jacobson.JacobsonData),
@@ -388,6 +404,12 @@ theorem geometry_to_gravity_unconditional :
     LCQFT functor or observable algebra appears in the type; the
     genuine claim lives in the axiom-discharged headline + opaque
     `GravityToMatterHolds` (Charter Layer 7 / 9).
+
+    ⚠ NOW A THEOREM (s859): the witness is named
+    `Pregeometry.pointSpacetime`, and `gravity_to_matter_grade_separation`
+    below proves it has zero total volume and no spacelike pair, so no
+    two regions of it are causally disjoint. The strengthened bridge is
+    `gravity_to_matter_unconditional_strong`.
 
     Companion to the axiom-discharged `gravity_to_matter` above. -/
 theorem gravity_to_matter_unconditional :
@@ -489,6 +511,12 @@ theorem universe_bit_count_bound_unconditional :
     that all four bridges align on a SINGLE emergent spacetime — lives
     in the axiom-discharged headline + opaque `PregeometryThesisHolds`.
 
+    ⚠ PARTLY A THEOREM (s859): three of the four conjuncts now have a
+    strengthened form, conjoined in
+    `pregeometry_thesis_unconditional_strong` below. The single-spacetime
+    alignment clause remains unclaimed there too — the strengthened legs
+    are witnessed over different manifolds.
+
     Companion to the axiom-discharged `pregeometry_thesis` above. -/
 theorem pregeometry_thesis_unconditional :
     /- bits → geometry: every causal set faithfully embeds somewhere -/
@@ -517,6 +545,180 @@ theorem pregeometry_thesis_unconditional :
   --   single emergent spacetime — lives in the axiom-discharged
   --   headline + opaque `PregeometryThesisHolds`.
 
+-- ============================================================
+-- THE STATEMENT LADDER (session 859)
+-- ============================================================
+
+/-! ### Grade separations for the three floor witnesses
+
+Three of the `_unconditional` companions above close at a floor witness
+whose emptiness is disclosed only in a docstring: `bits_to_geometry`
+(target volume ≡ 0), `geometry_to_gravity` (Ricci = stress-energy = 0),
+`gravity_to_matter` (`PUnit` carrier). Nothing in the build checks a
+docstring, so each ⚠ VACUITY note is an unverified claim about the
+project's own honesty.
+
+This section replaces those three notes with theorems, on the s706
+`thermostat_isAware` / `thermostat_not_isAwareRich` pattern: for each
+bridge, exhibit **one object** that satisfies the s440 statement and
+provably fails a strengthened one, alongside an object satisfying both.
+That makes "the weak statement is weaker" a machine-checked fact and
+gives the strengthening a witness rather than a wish.
+
+The weak companions are deliberately left untouched — including their
+proof bodies. Rewriting them to cite the named floor objects would move
+the constant lambdas out of the flagged proof previews and quiet
+`detect-degenerate-witness` without improving any content, which is
+the classifier-evasion shape s814 named.
+
+What the strengthenings are **not**: none of them builds a smooth
+Lorentzian manifold, a Sorkin sprinkling, or an LCQFT functor. Those
+remain charter Layer 7 / 9. Each strengthening is the strongest claim
+the placeholder types can carry, and each is chosen to be exactly the
+condition its floor witness violates. -/
+
+/-- **bits → geometry, at the density grade.**
+
+Every causal set embeds into a spacetime whose volume *counts its
+elements* — the number half of Bombelli-Lee-Meyer-Sorkin's
+"order + number = geometry", which `FaithfulEmbedding` names in prose
+and omits from its type (see
+`PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean`).
+
+Strictly stronger than `bits_to_geometry_unconditional`: the s440 floor
+witness satisfies that statement and provably fails this one. -/
+theorem bits_to_geometry_unconditional_strong
+    (C : Type) [PhysProof.Pregeometry.CausalSet C] :
+    ∃ (M : PhysProof.Pregeometry.LorentzianManifold.{0}),
+      Nonempty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C M) :=
+  ⟨PhysProof.Pregeometry.countingSpacetime C,
+   ⟨PhysProof.Pregeometry.countingEmbedding C⟩⟩
+
+/-- **The bits → geometry grade separation.**
+
+One object, two verdicts: `floorSpacetime C` — the causal set relabelled
+with `volume ≡ 0`, the shape `bits_to_geometry_unconditional` closes
+with — satisfies the s440 statement and admits **no** volume-faithful
+embedding, while `countingSpacetime C` satisfies both. The s647 ⚠ VACUITY
+note for that companion, as a theorem. -/
+theorem bits_to_geometry_grade_separation
+    (C : Type) [PhysProof.Pregeometry.CausalSet C] (x : C) :
+    Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C
+        (PhysProof.Pregeometry.floorSpacetime C)) ∧
+    IsEmpty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C
+        (PhysProof.Pregeometry.floorSpacetime C)) ∧
+    Nonempty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C
+        (PhysProof.Pregeometry.countingSpacetime C)) :=
+  ⟨⟨PhysProof.Pregeometry.floorEmbedding C⟩,
+   PhysProof.Pregeometry.floorSpacetime_no_volumeFaithfulEmbedding C x,
+   ⟨PhysProof.Pregeometry.countingEmbedding C⟩⟩
+
+/-- **geometry → gravity, at the non-degenerate grade.**
+
+Jacobson data exists for which the Clausius relation `R_kk = 8πG·T_kk`
+holds *and is a non-trivial equation on a real null generator* — the
+pressureless null-dust case, where a genuine energy flux produces a
+genuine Ricci focusing.
+
+Strictly stronger than `geometry_to_gravity_unconditional`, whose
+witness sets both tensors to zero and reads `0 = 8πG·0`. -/
+theorem geometry_to_gravity_unconditional_strong :
+    ∃ (data : PhysProof.Jacobson.JacobsonData),
+      PhysProof.Jacobson.ClausiusOnAllHorizons data ∧
+      ∃ k, PhysProof.Jacobson.isNull k ∧
+        data.ricci.eval k ≠ 0 ∧ data.stressEnergy.eval k ≠ 0 :=
+  ⟨PhysProof.Jacobson.nullDustJacobsonData,
+   PhysProof.Jacobson.nullDust_clausius,
+   PhysProof.Jacobson.nullGenerator,
+   PhysProof.Jacobson.nullDust_nondegenerate.1,
+   PhysProof.Jacobson.nullDust_nondegenerate.2.1,
+   PhysProof.Jacobson.nullDust_nondegenerate.2.2⟩
+
+/-- **The geometry → gravity grade separation.**
+
+`zeroJacobsonData` satisfies Clausius on every horizon and has Ricci
+identically zero, so no null generator carries anything; the null-dust
+data satisfies Clausius *and* is non-degenerate. The s647 ⚠ VACUITY
+note for `geometry_to_gravity_unconditional`, as a theorem. -/
+theorem geometry_to_gravity_grade_separation :
+    PhysProof.Jacobson.ClausiusOnAllHorizons PhysProof.Jacobson.zeroJacobsonData ∧
+    (¬ ∃ k, PhysProof.Jacobson.isNull k ∧
+        PhysProof.Jacobson.zeroJacobsonData.ricci.eval k ≠ 0 ∧
+        PhysProof.Jacobson.zeroJacobsonData.stressEnergy.eval k ≠ 0) ∧
+    PhysProof.Jacobson.ClausiusOnAllHorizons PhysProof.Jacobson.nullDustJacobsonData :=
+  ⟨PhysProof.Jacobson.zeroJacobsonData_clausius_is_vacuous.1,
+   PhysProof.Jacobson.zeroJacobsonData_not_nondegenerate,
+   PhysProof.Jacobson.nullDust_clausius⟩
+
+/-- **gravity → matter, at the causally non-trivial grade.**
+
+A spacetime exists that has positive dimension, strictly positive total
+volume, and a genuine **spacelike pair** — two events neither of which
+causally precedes the other. That pair is the minimal precondition for
+an observable algebra with any locality content at all: in a spacetime
+where everything causally precedes everything, no two regions are
+causally disjoint and there is nothing for locality to say.
+
+Strictly stronger than `gravity_to_matter_unconditional`, whose witness
+is a single point with `volume ≡ 0`. Still far short of the LCQFT
+functor the axiom-discharged headline claims — that is charter Layer
+7 / 9 — but it does exercise the structure the floor witness collapses. -/
+theorem gravity_to_matter_unconditional_strong :
+    ∃ (M : PhysProof.Pregeometry.LorentzianManifold.{0}),
+      0 < M.dim ∧ 0 < M.volume Set.univ ∧
+      ∃ x y : M.carrier, ¬ M.causalOrder x y ∧ ¬ M.causalOrder y x :=
+  ⟨PhysProof.Pregeometry.spacelikePairSpacetime,
+   by decide,
+   PhysProof.Pregeometry.spacelikePairSpacetime_volume_pos,
+   PhysProof.Pregeometry.spacelikePairSpacetime_has_spacelike_pair⟩
+
+/-- **The gravity → matter grade separation.**
+
+`pointSpacetime` — the `PUnit` witness — has positive dimension (so it
+satisfies the s440 statement), zero total volume, and no spacelike pair.
+The s647 ⚠ VACUITY note for `gravity_to_matter_unconditional`, as a
+theorem. -/
+theorem gravity_to_matter_grade_separation :
+    0 < PhysProof.Pregeometry.pointSpacetime.dim ∧
+    PhysProof.Pregeometry.pointSpacetime.volume Set.univ = 0 ∧
+    (¬ ∃ x y : PhysProof.Pregeometry.pointSpacetime.carrier,
+        ¬ PhysProof.Pregeometry.pointSpacetime.causalOrder x y ∧
+        ¬ PhysProof.Pregeometry.pointSpacetime.causalOrder y x) :=
+  ⟨by decide,
+   PhysProof.Pregeometry.pointSpacetime_volume_zero,
+   PhysProof.Pregeometry.pointSpacetime_no_spacelike_pair⟩
+
+/-- **The pregeometry thesis at the strengthened grade.**
+
+`pregeometry_thesis_unconditional` conjoins the four bridge companions,
+each at its floor witness. This version conjoins the *strengthened*
+form of the three bridges that had one, leaving the Landauer conjunct
+unchanged.
+
+What is still **not** claimed — and this is the honest residue the
+strengthening does not touch — is the docstring's synthesis clause:
+that the four bridges align on a **single** emergent spacetime. They do
+not here; the density leg is witnessed over `countingSpacetime C` and
+the locality leg over `spacelikePairSpacetime`. Aligning them is the
+substantive content that remains in the axiom-discharged headline and
+the opaque `PregeometryThesisHolds`. -/
+theorem pregeometry_thesis_unconditional_strong :
+    (∀ (C : Type) [PhysProof.Pregeometry.CausalSet C],
+      ∃ (M : PhysProof.Pregeometry.LorentzianManifold.{0}),
+        Nonempty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C M)) ∧
+    (∃ (data : PhysProof.Jacobson.JacobsonData),
+      PhysProof.Jacobson.ClausiusOnAllHorizons data ∧
+      ∃ k, PhysProof.Jacobson.isNull k ∧
+        data.ricci.eval k ≠ 0 ∧ data.stressEnergy.eval k ≠ 0) ∧
+    (∃ (M : PhysProof.Pregeometry.LorentzianManifold.{0}),
+      0 < M.dim ∧ 0 < M.volume Set.univ ∧
+      ∃ x y : M.carrier, ¬ M.causalOrder x y ∧ ¬ M.causalOrder y x) ∧
+    (∃ (kT_ln2 : ℝ), 0 < kT_ln2) := by
+  refine ⟨?_, geometry_to_gravity_unconditional_strong,
+    gravity_to_matter_unconditional_strong, the_bootstrap_unconditional⟩
+  intro C _h
+  exact bits_to_geometry_unconditional_strong C
+
 end PhysProof.PregeometryTarget
 
 -- ============================================================
@@ -534,5 +736,13 @@ assert_no_sorry pregeometry_thesis_unconditional
 assert_no_sorry the_bootstrap_unconditional
 assert_no_sorry universe_bit_count_bound_unconditional
 assert_no_sorry bits_to_geometry_unconditional
+-- s859 statement ladder: strengthened bridges + grade separations.
+assert_pure_kernel bits_to_geometry_unconditional_strong
+assert_pure_kernel bits_to_geometry_grade_separation
+assert_pure_kernel geometry_to_gravity_unconditional_strong
+assert_pure_kernel geometry_to_gravity_grade_separation
+assert_pure_kernel gravity_to_matter_unconditional_strong
+assert_pure_kernel gravity_to_matter_grade_separation
+assert_pure_kernel pregeometry_thesis_unconditional_strong
 end PhysProof.PregeometryTarget
 -- ============================================================
