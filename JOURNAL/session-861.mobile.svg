@@ -1,0 +1,100 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 861 portrait: the endpoint-rest condition survives concatenation, closing the class under both transport laws">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 861")
+  (28, 72, 300, 15, "closed under both laws")
+  (28, 100, 400, 14, "RestsAtEnds is stable under reversal")
+  (28, 120, 380, 14, "and under concatenation")
+  (28, 172, 210, 13, "THE CONCATENATED COEFFICIENT")
+  (40, 208, 22, 12, "eps")
+  (386, 208, 22, 12, "eps")
+  (28, 320, 8, 12, "0")
+  (196, 320, 18, 12, "T1")
+  (372, 320, 50, 12, "T1 + T2")
+  (28, 360, 380, 14, "both vanish at the seam:")
+  (28, 382, 200, 15, "A1 T1 = A2 0")
+  (28, 440, 190, 13, "AND UNDER REVERSAL")
+  (28, 560, 400, 13, "MapsTo (reversal)")
+  (28, 582, 400, 13, "RestingCoeffs RestingCoeffs")
+  (28, 640, 400, 14, "a window wider than its own piece")
+  (28, 662, 380, 14, "is answered by the other piece")
+  (28, 722, 400, 13, "restsAtEnds_concat")
+  (28, 744, 400, 12, "rest at both ends survives the seam")
+  (28, 800, 330, 11, "s861 - 7 declarations, all pure kernel")
+-->
+  <defs>
+    <linearGradient id="m861bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m861bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 861</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">closed under both laws</text>
+  <text x="28" y="100" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">RestsAtEnds is stable under reversal</text>
+  <text x="28" y="120" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">and under concatenation</text>
+
+  <text x="28" y="172" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">THE CONCATENATED COEFFICIENT</text>
+
+  <rect x="28" y="196" width="34" height="110" fill="#5b6b86" fill-opacity="0.14"/>
+  <rect x="398" y="196" width="34" height="110" fill="#5b6b86" fill-opacity="0.14"/>
+  <text x="40" y="208" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#5b6b86">ε</text>
+  <text x="386" y="208" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#5b6b86">ε</text>
+
+  <line x1="200" y1="190" x2="200" y2="312" stroke="#5b6b86" stroke-width="1.2"
+        stroke-dasharray="5 5"/>
+  <path d="M28 306 L70 306 Q88 306 90 226 L128 226 Q146 226 148 306 L232 306
+           Q260 306 262 244 L342 244 Q370 244 372 306 L432 306"
+        fill="none" stroke="#6ee7b7" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="28" y1="306" x2="432" y2="306" stroke="#3d4c66" stroke-width="1.2"/>
+  <circle cx="200" cy="306" r="5" fill="#6ee7b7"/>
+
+  <text x="28" y="320" font-family="Georgia,serif" font-size="12" fill="#5b6b86">0</text>
+  <text x="196" y="320" font-family="Georgia,serif" font-size="12" fill="#5b6b86">T₁</text>
+  <text x="372" y="320" font-family="Georgia,serif" font-size="12" fill="#5b6b86">T₁ + T₂</text>
+
+  <text x="28" y="360" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">both vanish at the seam:</text>
+  <text x="28" y="382" font-family="Georgia,serif" font-size="15"
+        fill="#c9d8f0">A₁ T₁ = A₂ 0</text>
+
+  <text x="28" y="440" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">AND UNDER REVERSAL</text>
+  <rect x="28" y="460" width="30" height="70" fill="#5b6b86" fill-opacity="0.14"/>
+  <rect x="402" y="460" width="30" height="70" fill="#5b6b86" fill-opacity="0.14"/>
+  <path d="M28 530 L74 530 Q94 530 96 496 L188 496 Q214 496 216 530 L262 530
+           Q282 530 284 478 L344 478 Q368 478 370 530 L432 530"
+        fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-opacity="0.75"
+        stroke-linejoin="round"/>
+  <line x1="28" y1="530" x2="432" y2="530" stroke="#3d4c66" stroke-width="1.2"/>
+  <text x="28" y="560" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">MapsTo (reversal)</text>
+  <text x="28" y="582" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">RestingCoeffs RestingCoeffs</text>
+
+  <line x1="28" y1="612" x2="432" y2="612" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="640" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">a window wider than its own piece</text>
+  <text x="28" y="662" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">is answered by the other piece</text>
+
+  <text x="28" y="722" font-family="Georgia,serif" font-size="13"
+        fill="#c9d8f0">restsAtEnds_concat</text>
+  <text x="28" y="744" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#8fa3c0">rest at both ends survives the seam</text>
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s861 · 7 declarations, all pure kernel</text>
+</svg>

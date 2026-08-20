@@ -1,0 +1,96 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 861: the endpoint-rest condition survives concatenation, so the class of resting coefficients is closed under both transport laws">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 300, 16, "Session 861 - closed under both laws")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 424, 10, "RestsAtEnds is stable under reversal and concatenation")
+  (40, 70, 154, 10, "THE CONCATENATED COEFFICIENT")
+  (58, 92, 20, 9, "eps")
+  (762, 92, 20, 9, "eps")
+  (322, 116, 173, 9, "both vanish here: A1 T1 = A2 0")
+  (52, 156, 6, 9, "0")
+  (294, 156, 14, 9, "T1")
+  (762, 156, 38, 9, "T1 + T2")
+  (40, 178, 110, 10, "AND UNDER REVERSAL")
+  (556, 196, 244, 9, "MapsTo (reversal) RestingCoeffs RestingCoeffs")
+  (40, 218, 468, 11, "a window wider than its own piece is answered by the other piece")
+  (40, 256, 462, 11, "restsAtEnds_concat : rest at both ends survives the seam")
+  (620, 256, 176, 10, "MatrixHorizontalLift.lean:1468")
+  (40, 294, 350, 9, "s861 - 7 declarations, all pure kernel - the class is a Set now")
+-->
+  <defs>
+    <linearGradient id="s861bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s861bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 861 · closed under both laws</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">RestsAtEnds is stable under reversal and concatenation</text>
+
+  <!-- ===== the concatenated coefficient ===== -->
+  <text x="40" y="70" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE CONCATENATED COEFFICIENT</text>
+
+  <!-- the rest windows at the two outer ends -->
+  <rect x="52" y="82" width="48" height="58" fill="#5b6b86" fill-opacity="0.14"/>
+  <rect x="752" y="82" width="48" height="58" fill="#5b6b86" fill-opacity="0.14"/>
+  <text x="58" y="92" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5b6b86">ε</text>
+  <text x="762" y="92" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5b6b86">ε</text>
+
+  <!-- the seam -->
+  <line x1="300" y1="78" x2="300" y2="146" stroke="#5b6b86" stroke-width="1"
+        stroke-dasharray="4 4"/>
+
+  <!-- A1 then A2: each a bump, flat at its own two ends, so flat across the seam -->
+  <path d="M52 140 L120 140 Q150 140 152 96 L204 96 Q234 96 236 140 L370 140
+           Q420 140 422 106 L638 106 Q688 106 690 140 L800 140"
+        fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="52" y1="140" x2="800" y2="140" stroke="#3d4c66" stroke-width="1"/>
+
+  <circle cx="300" cy="140" r="3.4" fill="#6ee7b7"/>
+  <path d="M316 120 L296 134" stroke="#5b6b86" stroke-width="1" fill="none"/>
+  <text x="322" y="116" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">both vanish here: A₁ T₁ = A₂ 0</text>
+
+  <text x="52" y="156" font-family="Georgia,serif" font-size="9" fill="#5b6b86">0</text>
+  <text x="294" y="156" font-family="Georgia,serif" font-size="9" fill="#5b6b86">T₁</text>
+  <text x="762" y="156" font-family="Georgia,serif" font-size="9" fill="#5b6b86">T₁ + T₂</text>
+
+  <!-- ===== and under reversal ===== -->
+  <text x="40" y="178" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">AND UNDER REVERSAL</text>
+  <rect x="200" y="180" width="26" height="20" fill="#5b6b86" fill-opacity="0.14"/>
+  <rect x="518" y="180" width="26" height="20" fill="#5b6b86" fill-opacity="0.14"/>
+  <!-- the same profile, mirrored and negated: the two ends swap roles -->
+  <path d="M200 190 L236 190 Q252 190 254 200 L344 200 Q368 200 370 190 L410 190
+           Q424 190 426 182 L462 182 Q478 182 480 190 L544 190"
+        fill="none" stroke="#6ee7b7" stroke-width="1.8" stroke-opacity="0.75"/>
+  <line x1="200" y1="190" x2="544" y2="190" stroke="#3d4c66" stroke-width="1"/>
+  <text x="556" y="196" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">MapsTo (reversal) RestingCoeffs RestingCoeffs</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">a window wider than its own piece is answered by the other piece</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="236" x2="860" y2="236" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="256" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">restsAtEnds_concat : rest at both ends survives the seam</text>
+  <text x="620" y="256" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean"
+        data-lean-line="1468">MatrixHorizontalLift.lean:1468 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s861 · 7 declarations, all pure kernel · the class is a Set now</text>
+</svg>
