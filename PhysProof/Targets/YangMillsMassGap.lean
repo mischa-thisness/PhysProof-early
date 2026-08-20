@@ -383,35 +383,47 @@ theorem yang_mills_existence_and_mass_gap
     * Schwinger-Dyson equation verification for the constructed 2-point
       function against the classical Euler-Lagrange operator;
     * Classical-limit compatibility: the bounded-below / minimizer / non-
-      triviality conditions on `classicalAction` must hold for the input
-      to be physically meaningful.
+      triviality conditions on `classicalAction` — HYPOTHESES since s856
+      (they were in the conclusion before, which made the axiom false; see
+      the repair record above).
 
-    **⚠ FALSE AS STATED — KERNEL-CHECKED (s801).** The sentence that used to
-    close the bullet above read: "for adversarial inputs — e.g. unbounded-below
-    actions — the axiom is vacuously compatible in the mathematical sense that
-    no Wightman QFT can satisfy the classical-limit condition." That sentence
-    *is* the counterexample, mislabelled. "No Wightman QFT can satisfy the
-    condition" and "there exists a Wightman QFT satisfying the condition" — the
-    axiom's conclusion — are contradictories, not a vacuity. `hasClassicalLimit`
-    conjoins `∃ C, ∀ φ, classicalAction φ ≥ C` with three other clauses, and
-    `classicalAction` here is universally quantified over *all* functions
-    `(MinkowskiSpace → ℝ) → ℝ`, with no admissibility hypothesis. Instantiate at
-    `classicalAction := fun φ => -(φ 0)`: the constant field `fun _ => 1 − C`
-    beats any candidate `C`, so the first conjunct fails for every `qft`, the
-    existential is false, and the axiom entails `False`. Verified by
-    elaboration; `#print axioms` on the derivation names this axiom and nothing
-    else load-bearing. The record is
-    `constructive_yang_mills_existence_unbounded_action_yields_false` below,
-    stated in hypothesis form so it never invokes the axiom.
+    **REPAIRED (s856) — the s801 falsity, and what changed.** From s250 to
+    s856 this axiom universally quantified `classicalAction` over *all*
+    functions with no admissibility hypothesis, while its conclusion asserted
+    `hasClassicalLimit`, whose first conjunct demands the action be bounded
+    below. At `classicalAction := fun φ => -(φ 0)` that conjunct fails for
+    every `qft`, so the axiom entailed `False` — kernel-checked s801, recorded
+    below in hypothesis form as
+    `constructive_yang_mills_existence_unbounded_action_yields_false` (which
+    refutes the PRE-s856 statement and stands as the reason for this shape).
+    The docstring had named that counterexample since s250 and mislabelled it
+    "vacuously compatible".
 
-    **What is and is not damaged.** The Clay problem supplies the Yang-Mills
-    action, which *is* bounded below, so the physics the axiom was written to
-    encode is untouched. What is wrong is the *quantification*: the three
-    admissibility conditions belong in the axiom's hypotheses and were placed in
-    its conclusion, so the axiom promises a QFT for actions no QFT can have. The
-    repair is a signature change (`prop-2026-08-08-006`, level 3) — it alters
-    what the project's Clay-statement closure claims, which is not a call to
-    make unilaterally.
+    The repair (prop-2026-08-08-006, approved and executed s856 under user
+    direction) moves the three admissibility conditions — bounded below,
+    minimizer exists, nontrivial — from the conclusion's `hasClassicalLimit`
+    conjunct into explicit HYPOTHESES. The Clay problem supplies the
+    Yang-Mills action, which satisfies all three, so the axiom now says the
+    true thing the Clay statement says: for an ADMISSIBLE classical action
+    there is a nontrivial gapped Wightman theory realizing it.
+
+    **The Euler-Lagrange operator moved into the conclusion (same repair,
+    second channel).** The pre-s856 form also universally quantified
+    `eulerLagrangeOp`, and the s799 note above already concedes that channel:
+    an operator unrelated to any genuine field equation (e.g. `fun _ _ => 0`)
+    makes the strengthened Schwinger-Dyson conjunct unsatisfiable — the same
+    quantifier disease on the second input, mathematically false even where
+    the kernel cannot yet refute it (a formal refutation needs a concrete
+    Schwartz function with nonvanishing self-integral, not built in-tree).
+    Repair: the conclusion now asserts `∃ eulerLagrangeOp, hasClassicalLimit
+    classicalAction eulerLagrangeOp` — the theory comes with field equations
+    compatible with its own 2-point data, rather than being promised for an
+    arbitrary given operator. HONEST REMAINDER: this loosens the action↔theory
+    tie to "SD holds for some operator"; the tie to *the action's own*
+    Euler-Lagrange operator needs the variational derivative, which is not
+    formalized. When it lands, replace the existential with
+    `eulerLagrangeOp := eulerLagrange classicalAction` — that upgrade is on
+    the retirement path below.
 
     Carriers, measured with `#axiom_carriers` (s801): six —
     `yang_mills_existence_and_mass_gap_unconditional`,
@@ -443,7 +455,10 @@ axiom constructive_yang_mills_existence_axiom
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
     (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
-    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) :
+    (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)
+    (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,
+      ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)
+    (hNontrivial : ∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) :
     ∃ (H_space : Type)
       (_ : NormedAddCommGroup H_space)
       (_ : InnerProductSpace ℂ H_space)
@@ -451,7 +466,8 @@ axiom constructive_yang_mills_existence_axiom
       (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-      qft.hasClassicalLimit classicalAction eulerLagrangeOp
+      ∃ eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ,
+        qft.hasClassicalLimit classicalAction eulerLagrangeOp
 
 /-- **UNCONDITIONAL Clay Millennium Yang-Mills mass gap — CLOSED (axiomatic), session 250.**
 
@@ -485,14 +501,19 @@ axiom constructive_yang_mills_existence_axiom
     the theorem's content. When Lean formalizations of Balaban's UV
     stability, cluster expansion, and OS reconstruction land, the axiom can
     be replaced with a composed proof — and only then does the classification
-    change. Note also s801: the axiom as quantified is FALSE, and
-    `prop-2026-08-08-006` proposes moving its admissibility conditions from
-    conclusion to hypotheses. -/
+    change. Note also s801/s856: the axiom as quantified from s250 to s856
+    was FALSE; `prop-2026-08-08-006` (approved and executed s856) moved its
+    admissibility conditions from conclusion to hypotheses and its
+    Euler-Lagrange operator from binder to conclusion-existential — this
+    theorem's signature moved with it. -/
 theorem yang_mills_existence_and_mass_gap_unconditional
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
     (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
-    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) :
+    (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)
+    (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,
+      ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)
+    (hNontrivial : ∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) :
     ∃ (H_space : Type)
       (_ : NormedAddCommGroup H_space)
       (_ : InnerProductSpace ℂ H_space)
@@ -500,13 +521,15 @@ theorem yang_mills_existence_and_mass_gap_unconditional
       (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-      qft.hasClassicalLimit classicalAction eulerLagrangeOp := by
+      ∃ eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ,
+        qft.hasClassicalLimit classicalAction eulerLagrangeOp := by
   -- Unpack the full Clay-Millennium data from the principled Mathlib-debt
   -- axiom `constructive_yang_mills_existence_axiom`: a Hilbert space, the
   -- inner-product / completeness structure, a Wightman theory, and three
   -- conjuncts (nontriviality + mass gap + classical-limit compatibility).
   obtain ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩ :=
-    constructive_yang_mills_existence_axiom G classicalAction eulerLagrangeOp
+    constructive_yang_mills_existence_axiom G classicalAction
+      hBoundedBelow hMinimizer hNontrivial
   -- Repackage the output into the target existential. (s814: the sentence
   -- that stood here called this "a genuine structural reconstruction …
   -- not naked axiom dispatch". That is the argument s797 retracted in the
@@ -561,7 +584,14 @@ to session 801 *in the docstring of the axiom it describes*, which is the most
 prominent place it could possibly have been. Prose in the right place was not
 enough; something has to fail. If the axiom is ever repaired by moving the
 admissibility conditions into its hypotheses, this theorem keeps standing as
-the record of why — and if anyone moves them back, it stops being history. -/
+the record of why — and if anyone moves them back, it stops being history.
+
+**The repair landed (s856, prop-2026-08-08-006).** The axiom above now takes
+the three admissibility conditions as hypotheses and existentially quantifies
+the Euler-Lagrange operator in its conclusion. The hypothesis `h` of THIS
+theorem is the PRE-s856 statement, kept verbatim: this is the record of what
+was wrong, and it refutes exactly the form that stood for 606 sessions. It no
+longer matches the live axiom's statement — that is the point. -/
 theorem constructive_yang_mills_existence_unbounded_action_yields_false
     {G : Type} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     (h : ∀ (classicalAction : (MinkowskiSpace → ℝ) → ℝ)

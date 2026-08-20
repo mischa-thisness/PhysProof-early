@@ -625,23 +625,21 @@ assert_axiom_carriers_confined
 -- ============================================================
 -- Carrier confinement: the Clay-road axiom (session 801)
 -- ============================================================
--- `constructive_yang_mills_existence_axiom` universally quantifies over
--- `classicalAction` with no admissibility hypothesis, while its conclusion
--- asserts `hasClassicalLimit`, whose first conjunct demands the action be
--- bounded below. At `classicalAction := fun φ => -(φ 0)` the conclusion is
--- false for every qft, so the axiom entails `False` — kernel-checked, recorded
--- in hypothesis form as
--- `constructive_yang_mills_existence_unbounded_action_yields_false`.
+-- REPAIRED s856 (prop-2026-08-08-006, approved and executed under user
+-- direction). From s250 to s856 `constructive_yang_mills_existence_axiom`
+-- universally quantified `classicalAction` with no admissibility hypothesis
+-- while its conclusion demanded the action be bounded below; at
+-- `classicalAction := fun φ => -(φ 0)` it entailed `False` (kernel-checked
+-- s801, recorded in hypothesis form as
+-- `constructive_yang_mills_existence_unbounded_action_yields_false`, which
+-- now refutes the PRE-s856 form and stands as the record). The three
+-- admissibility conditions are hypotheses since s856, and the Euler-Lagrange
+-- operator moved from a universally quantified binder to an existential in
+-- the conclusion (the s799-noted second channel: a junk operator made the
+-- strengthened Schwinger-Dyson conjunct unsatisfiable).
 --
--- The axiom's own docstring has named this counterexample since session 250
--- and called it "vacuously compatible". It is not vacuity; it is falsity.
---
--- The physics is fine: the Yang-Mills action IS bounded below, so the Clay
--- input is admissible. The defect is that the three admissibility conditions
--- sit in the conclusion instead of the hypotheses. Repairing that changes what
--- the project's Clay-statement closure claims, so it is proposed
--- (prop-2026-08-08-006, level 3), not taken unilaterally. Until then this gate
--- keeps the reach from growing and keeps the list from rotting.
+-- This gate remains: the repair changes what the axiom SAYS, not who may
+-- carry it. Confinement keeps the reach from growing silently.
 assert_axiom_carriers_confined
   PhysProof.constructive_yang_mills_existence_axiom to
   PhysProof.constructive_yang_mills_existence_axiom

@@ -638,9 +638,15 @@ theorem grand_unified_proof_su5_unconditional
     /- 5. Gauge boson count -/
     ((5 : ℕ) ^ 2 - 1 = 24) := by
   -- Conjunct 3 (mass gap): extract from the YM unconditional axiom at SU(5).
+  -- s856: the instantiation action is the constant 1 — a DUMMY chosen only to
+  -- satisfy the axiom's (new) admissibility hypotheses, legitimate here
+  -- because the classical-limit conjunct is discarded (`_` below); the old
+  -- zero action was never admissible (it fails nontriviality) and rode in
+  -- only because the pre-s856 axiom demanded nothing of its action.
   have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, _⟩ :=
     yang_mills_existence_and_mass_gap_unconditional
-      SU5 (fun _ => 0) (fun _ _ => 0)
+      SU5 (fun _ => 1)
+        ⟨1, fun _ => le_rfl⟩ ⟨fun _ => 0, fun _ => le_rfl⟩ ⟨fun _ => 0, one_ne_zero⟩
   exact
     ⟨⟨inclSM, smKernel_le_inclSM_ker, inclSM_quotient_injective⟩,
      anomaly_cancels_su5,
@@ -686,7 +692,8 @@ theorem grand_unified_proof_spin10_unconditional :
   -- Conjunct 4 (mass gap): from YM unconditional at Spin(10).
   have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, _⟩ :=
     yang_mills_existence_and_mass_gap_unconditional
-      Spin10 (fun _ => 0) (fun _ _ => 0)
+      Spin10 (fun _ => 1)
+        ⟨1, fun _ => le_rfl⟩ ⟨fun _ => 0, fun _ => le_rfl⟩ ⟨fun _ => 0, one_ne_zero⟩
   exact
     ⟨baez_huerta_commutative,
      spinor_dim_formula,
@@ -732,17 +739,20 @@ theorem mass_gap_universality_unconditional :
   · -- QCD: SU(3)
     have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, _⟩ :=
       yang_mills_existence_and_mass_gap_unconditional
-        (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (fun _ => 0) (fun _ _ => 0)
+        (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (fun _ => 1)
+          ⟨1, fun _ => le_rfl⟩ ⟨fun _ => 0, fun _ => le_rfl⟩ ⟨fun _ => 0, one_ne_zero⟩
     exact ⟨H, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
   · -- SU(5)
     have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, _⟩ :=
       yang_mills_existence_and_mass_gap_unconditional
-        SU5 (fun _ => 0) (fun _ _ => 0)
+        SU5 (fun _ => 1)
+          ⟨1, fun _ => le_rfl⟩ ⟨fun _ => 0, fun _ => le_rfl⟩ ⟨fun _ => 0, one_ne_zero⟩
     exact ⟨H, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
   · -- Spin(10)
     have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, _⟩ :=
       yang_mills_existence_and_mass_gap_unconditional
-        Spin10 (fun _ => 0) (fun _ _ => 0)
+        Spin10 (fun _ => 1)
+          ⟨1, fun _ => le_rfl⟩ ⟨fun _ => 0, fun _ => le_rfl⟩ ⟨fun _ => 0, one_ne_zero⟩
     exact ⟨H, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
   -- NOTE: honest companion added s439, closed s440. Each conjunct is
   --   discharged via `yang_mills_existence_and_mass_gap_unconditional`
@@ -812,7 +822,8 @@ theorem grand_unified_bootstrap_unconditional :
   -- from the 8-tuple to the 6-tuple needed here (drop classicalLimit).
   have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ_qcd, hΔ_qcd, hgap⟩, _⟩ :=
     yang_mills_existence_and_mass_gap_unconditional
-      (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (fun _ => 0) (fun _ _ => 0)
+      (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (fun _ => 1)
+        ⟨1, fun _ => le_rfl⟩ ⟨fun _ => 0, fun _ => le_rfl⟩ ⟨fun _ => 0, one_ne_zero⟩
   refine ⟨⟨H, hnag, hips, hcs, qft, hnt, Δ_qcd, hΔ_qcd, hgap⟩,
     anomaly_cancels_su5,
     ⟨by decide, fun spec fuel hfuel => it_from_bit spec fuel hfuel⟩, ?_⟩
