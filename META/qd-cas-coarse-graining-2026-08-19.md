@@ -86,9 +86,17 @@ same *quantity* measured under other names — see §3.
 - **Puchalla et al. 2005**, Neuron 46:493, doi:10.1016/j.neuron.2005.03.026 —
   retinal population code carries ~10-fold redundancy → R_δ ≈ 10, f_δ ≈ 0.1.
 - **Dubuis et al. 2013**, PNAS 110:16301, doi:10.1073/pnas.1315642110 —
-  gap genes carry ≈ 4.2 bits positional information, ~2 bits/gene (encode in
-  `Validation/` only with the exact uncertainty confirmed against the full
-  text; fabrication-refusal precedent s842).
+  gap-gene positional information. **s858 verification update: the "≈4.2
+  bits" figure this memo originally carried matches NO primary statement
+  we can reach.** The arXiv v1 (arXiv:1201.0198, 2011, read directly)
+  states "I = 4.57 ± 0.02 bits" (small-noise/Gaussian average) and
+  "I = 4.97 ± 0.23 bits" (direct estimate); secondary literature
+  (arXiv:2312.05963) cites "4.3 bits" for the published decoding map;
+  PNAS/Cell/PubMed are 403/blocked from this seat. Five candidate values
+  across versions and methods — DO NOT encode any of them in
+  `Validation/` until the PNAS 2013 published text is read directly
+  (fabrication-refusal precedent s842; the omission in
+  CollectiveComputationTest.lean stands).
 - **Ciampini et al. 2018**, PRA 98:020101 — measured plateau degradation
   when fragments interact: the non-interacting-fragments assumption is
   load-bearing.
