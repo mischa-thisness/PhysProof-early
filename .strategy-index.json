@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T14:52:12.344689",
+  "generated": "2026-08-19T20:05:21.272279",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34630,6 +34630,71 @@
       "sorry_refs": [
         "grep -c"
       ]
+    },
+    {
+      "description": "**Worked \u2014 asking which grade a lemma needs before writing it.** The reversal",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*was* the mathematics.",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 executing a docstring instead of trusting it.** The seam claim was",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**true**, which is worth recording because the last four in-file stated",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 fixing a naming defect at the source.** Two surfaces disagreed",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 my first `emit.sh session_start`.** I wrote",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": [
+        "emit.sh session_start"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 running `compose-briefing.py --help`.** It has no `--help`; it",
+      "session": 855,
+      "heading": "What worked",
+      "sorry_refs": [
+        "compose-briefing.py --help",
+        "--help"
+      ]
+    },
+    {
+      "description": "**The two closure laws of parallel transport live at different derivative",
+      "session": 855,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Name it at the source, not at each consumer.** When N surfaces disagree",
+      "session": 855,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A statement ladder is a better bail than a difficulty report.** For a target",
+      "session": 855,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -38467,21 +38532,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_852",
-      "description": "session 852: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "852",
-      "description": "Objective: do NOT re-swing horizontalLift_unique (verdict standing since s846, the gap is a TYPE not a proof). Instead take the named next brick on the road the last five sessions actually advanced: SU(n) determinant conservation along the matrix lift ODE -- for traceless anti-Hermitian A, det(g t) "
-    },
-    {
-      "type": "discovery",
-      "context": "su_det_conservation",
-      "description": "PRE-FLIGHT MEASURED, both sides. IN-HOUSE first (s849/s850 lesson): zero det-derivative machinery anywhere in PhysProof -- the only adjugate uses are SO(n) 3x3 Cramer expansions. MATHLIB: no Jacobi formula, no Differentiable/ContDiff instance for Matrix.det, and MatrixExponential.lean line 57 lists "
-    },
-    {
       "type": "discovery",
       "context": "uv_stability",
       "description": "And the repair is now SPECIFIC rather than hopeful. no_couplingRecursion_of_halving (pure kernel): no CouplingRecursion has the halving sequence as its coupling flow -- the recursion forces r_k = 3*4^k/g^2 - b0, unbounded, while remainder_bound plus g_k <= g plus exp(-p0) <= 1 caps |r_k| by a CONSTA"
@@ -38515,6 +38565,31 @@
       "type": "discovery",
       "context": "proof_metrics_vocabulary",
       "description": "RECONCILIATION PASS COMPLETE: four never-gated reports checked, three had errors, one was clean -- and the clean one matters, because it means the pass is finding real defects rather than confirming a prior. imports: 380 files and 50 whole-Mathlib imports, both reproduced by independent grep, no err"
+    },
+    {
+      "type": "strategy",
+      "context": "session_855",
+      "description": "session 855: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "holonomy-brick",
+      "description": "Play: the holonomy brick. Transport is now an isomorphism of fibres (s854) and SU(n)-valued (s852); the missing closure property is INVERSES. Route: time reversal at the Icc 0 T grade -- Icc 0 T is symmetric under sigma to T-sigma, so HasDerivWithinAt.scomp with the affine map carries a lift for A t"
+    },
+    {
+      "type": "discovery",
+      "context": "latticeGap_statement_ladder",
+      "description": "STATEMENT LADDER EXECUTED on the trees most neglected attackable target (55 sessions since a real attempt, 22 real attempts). latticeGapSurvivesContinuumLimit_unconditional is NOT an unproved hard theorem -- it is UNFALSIFIABLE as typed, and the file plus the refused-escape registry had both suspect"
+    },
+    {
+      "type": "pattern",
+      "context": "transport_grade_rule",
+      "description": "REUSABLE, and it is a choice-of-grade rule rather than a technique: THE TWO CLOSURE LAWS OF PARALLEL TRANSPORT LIVE AT DIFFERENT DERIVATIVE GRADES, and no single grade gives both for free. Inverses want the SYMMETRIC grade -- HasDerivWithinAt within Icc 0 T -- because Icc 0 T is its own image under "
+    },
+    {
+      "type": "pattern",
+      "context": "name_it_at_the_source",
+      "description": "REUSABLE, and it changes where a reconciliation fix goes: FIX THE NAME AT THE SOURCE, NOT AT EACH CONSUMER. Todays partner-check found the same off-by-one in two places -- the briefings Sorry-progress table and the dashboards open_sorrys token -- because both read .sorry-db stats.total, which is ope"
     }
   ],
   "effectiveness": [
@@ -43818,10 +43893,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4767,
+    "journal_insights": 4777,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 10,
+    "activity_events": 12,
     "effectiveness_scored": 346
   },
   "by_module": {

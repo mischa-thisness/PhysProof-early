@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-19T14:53:08-06:00 -->
+<!-- Last updated: 2026-08-19T20:06:17-06:00 -->
 
 ## Current Project State
 
@@ -311,16 +311,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       854 sessions
+       855 sessions
 
 ### Next Priority
-1. **`prop-2026-08-19-004`** — `imports` and `proof-metrics` ratchets. Both
-   now carry their measurements; the decision is which direction counts as a
-   regression.
-2. **The holonomy brick.** Transport is an isomorphism and `SU(n)`-valued;
-   the holonomy group is the loop case. Needs concatenation of solutions
-   across windows, for which s851's `matrixLift_mem_unitary_Icc` is the
-   template.
-3. **`prop-2026-08-19-003`** still awaits Mischa on `uv_stability`.
-4. **A partner-check sweep.** The reconciliation pass worked because each
+1. **Concatenation at the forward grade**, with the endpoint-rest condition,
+   completing the three closure laws. The obstruction is proved; the remaining
+   work is the time-rescaling lemma plus `hasDerivWithinAt_Icc_glue`.
+2. **`prop-2026-08-20-001`** — restate the `latticeGap` target at rung 3, or
+   accept the `statement-bug` tag. Awaiting Mischa; the evidence is landed
+   either way.
+3. **The single-sourced-number enumeration.** Cheap from
+   `.audit-the-audits.json` plus the AUTO-STATE registry, and it would give
+   the reconciliation pass its denominator for the first time.
 - …(truncated — see latest journal)

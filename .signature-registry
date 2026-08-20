@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-18T23:24:23.152164",
+  "generated": "2026-08-19T15:01:41.371845",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -39425,9 +39425,25 @@
       "signature": "theorem matrixLift_eq_fundamental_mul (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (\u03a6 g : \u211d \u2192 \ud835\udd38) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (h\u03a6 : ContinuousOn \u03a6 (Icc 0 T)) (h\u03a6' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt \u03a6 (-(A t * \u03a6 t)) (Ici t) t) (h\u03a60 : \u03a6 0 = 1) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) : EqOn g (fun t => \u03a6 t * g 0) (Icc 0 T)",
       "hash": "ed2a329c793b3eca"
     },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::mul_left_bijective_of_mem_unitary": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 607,
+      "name": "mul_left_bijective_of_mem_unitary",
+      "kind": "theorem",
+      "signature": "theorem mul_left_bijective_of_mem_unitary [StarRing \ud835\udd38] (u : \ud835\udd38) (hu : u \u2208 unitary \ud835\udd38) : Function.Bijective (fun a : \ud835\udd38 => u * a)",
+      "hash": "79776e60b5d3c200"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::transport_comp": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 623,
+      "name": "transport_comp",
+      "kind": "theorem",
+      "signature": "theorem transport_comp (u v : \ud835\udd38) : ((fun a : \ud835\udd38 => v * a) \u2218 (fun a : \ud835\udd38 => u * a)) = fun a : \ud835\udd38 => (v * u) * a",
+      "hash": "25707eb8e3320691"
+    },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_det_conserved": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 666,
+      "line": 701,
       "name": "matrixLift_det_conserved",
       "kind": "theorem",
       "signature": "theorem matrixLift_det_conserved (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((-(A t * g t)) i j) (Ici t) t) : \u2200 t \u2208 Icc (0 : \u211d) T, (g t).det = (g 0).det",
@@ -39435,7 +39451,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_det_one": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 687,
+      "line": 722,
       "name": "matrixLift_det_one",
       "kind": "theorem",
       "signature": "theorem matrixLift_det_one (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((-(A t * g t)) i j) (Ici t) t) (h0 : (g 0).det = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, (g t).det = 1",
@@ -39443,7 +39459,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_specialUnitaryGroup": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 706,
+      "line": 741,
       "name": "matrixLift_mem_specialUnitaryGroup",
       "kind": "theorem",
       "signature": "theorem matrixLift_mem_specialUnitaryGroup (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hcont : ContinuousOn (fun t => (g t).det) (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, \u2200 i j, HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) ((-(A t * g t)) i j) (Ici t) t) (hunitary : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.unitaryGroup m \u2102) (h0 : (g 0).det = 1) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specialUnitaryGroup m \u2102",
@@ -39451,7 +39467,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::linftyOp_nnnorm_entry_le": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 798,
+      "line": 833,
       "name": "linftyOp_nnnorm_entry_le",
       "kind": "theorem",
       "signature": "theorem linftyOp_nnnorm_entry_le (M : Matrix m m \u2102) (i j : m) : \u2016M i j\u2016\u208a \u2264 \u2016M\u2016\u208a",
@@ -39459,7 +39475,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::entryL": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 809,
+      "line": 844,
       "name": "entryL",
       "kind": "def",
       "signature": "noncomputable def entryL (i j : m) : Matrix m m \u2102 \u2192L[\u211d] \u2102 := LinearMap.mkContinuous (Matrix.entryLinearMap \u211d \u2102 i j) 1 (fun M => by simpa using (linftyOp_nnnorm_entry_le M i j : (\u2016M i j\u2016\u208a : \u211d) \u2264 (\u2016M\u2016\u208a : \u211d))) @[simp] theorem entryL_apply (i j : m) (M : Matrix m m \u2102) : entryL i j M = M i j",
@@ -39467,7 +39483,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::entryL_apply": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 813,
+      "line": 848,
       "name": "entryL_apply",
       "kind": "theorem",
       "signature": "@[simp] theorem entryL_apply (i j : m) (M : Matrix m m \u2102) : entryL i j M = M i j := rfl /",
@@ -39475,7 +39491,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::hasDerivWithinAt_entry": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 818,
+      "line": 853,
       "name": "hasDerivWithinAt_entry",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_entry {g : \u211d \u2192 Matrix m m \u2102} {G : Matrix m m \u2102} {s : Set \u211d} {t : \u211d} (hg : HasDerivWithinAt g G s t) (i j : m) : HasDerivWithinAt (fun \u03c4 => g \u03c4 i j) (G i j) s t",
@@ -39483,7 +39499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 834,
+      "line": 869,
       "name": "matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt",
       "kind": "theorem",
       "signature": "theorem matrixLift_mem_specialUnitaryGroup_of_hasDerivWithinAt (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (g : \u211d \u2192 Matrix m m \u2102) (C : \u211d\u22650) (hC : \u2200 t \u2208 Ico (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Ico (0 : \u211d) T, star (A t) = -(A t)) (htrace : \u2200 t \u2208 Ico (0 : \u211d) T, Matrix.trace (A t) = 0) (hg : ContinuousOn g (Icc 0 T)) (hg' : \u2200 t \u2208 Ico (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Ici t) t) (h0 : g 0 \u2208 Matrix.specialUnitaryGroup m \u2102) : \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specialUnitaryGroup m \u2102",
@@ -39491,7 +39507,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::transport_mem_specialUnitaryGroup": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 866,
+      "line": 901,
       "name": "transport_mem_specialUnitaryGroup",
       "kind": "theorem",
       "signature": "theorem transport_mem_specialUnitaryGroup {\u03a6t a : Matrix m m \u2102} (h\u03a6 : \u03a6t \u2208 Matrix.specialUnitaryGroup m \u2102) (ha : a \u2208 Matrix.specialUnitaryGroup m \u2102) : \u03a6t * a \u2208 Matrix.specialUnitaryGroup m \u2102",
@@ -39499,7 +39515,7 @@
     },
     "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::exists_matrixLift_mem_specialUnitaryGroup": {
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 899,
+      "line": 934,
       "name": "exists_matrixLift_mem_specialUnitaryGroup",
       "kind": "theorem",
       "signature": "theorem exists_matrixLift_mem_specialUnitaryGroup (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : Matrix m m \u2102) (C : \u211d\u22650) (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Icc (0 : \u211d) T, star (A t) = -(A t)) (htrace : \u2200 t \u2208 Icc (0 : \u211d) T, Matrix.trace (A t) = 0) (h0 : g\u2080 \u2208 Matrix.specialUnitaryGroup m \u2102) : \u2203 g : \u211d \u2192 Matrix m m \u2102, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specia",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T20:52:31.187046+00:00",
+  "generated": "2026-08-20T02:05:40.033204+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -1637,6 +1637,24 @@
     },
     {
       "node_id": "lattice_limit",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in lattice_limit]",
+        "mathlib_debt_limit_cluster_decomposition",
+        "mathlib_debt_limit_temperedness",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "OSHamiltonian_axiom",
+        "adjointFieldMap_exists_axiom",
+        "cameron_martin_withDensity_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "lattice_limit_statement_audit",
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
@@ -4902,11 +4920,11 @@
       "4": 69,
       "5": 1
     },
-    "avg_trust_level": 2.12,
-    "avg_node_trust_level": 2.12,
+    "avg_trust_level": 2.13,
+    "avg_node_trust_level": 2.13,
     "avg_axiom_level": 3.04,
-    "nodes_total": 390,
+    "nodes_total": 391,
     "nodes_at_level_0_1": 249,
-    "nodes_at_level_3_plus": 118
+    "nodes_at_level_3_plus": 119
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T14:52:12.860484",
+  "generated": "2026-08-19T20:05:21.774078",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
@@ -44,6 +44,46 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1608,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 47,
+      "components": {
+        "base": 47,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1586,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 45,
+      "components": {
+        "base": 55,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 562,
@@ -64,69 +104,29 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 198,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 40,
-      "components": {
-        "base": 50,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1608,
-      "kind": "theorem",
-      "difficulty": "hard",
-      "score": 38,
-      "components": {
-        "base": 38,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1586,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 36,
-      "components": {
-        "base": 46,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
       "name": "uv_stability",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 403,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 13,
+      "components": {
+        "base": 23,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 198,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": 4,
