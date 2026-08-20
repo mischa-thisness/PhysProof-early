@@ -171,7 +171,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Metric | Value |
 |--------|-------|
 | Lean source files | <!-- AUTO-STATE:lean-files -->386<!-- /AUTO-STATE:lean-files --> |
-| Lines of Lean | <!-- AUTO-STATE:lean-loc -->267297<!-- /AUTO-STATE:lean-loc --> |
+| Lines of Lean | <!-- AUTO-STATE:lean-loc -->267478<!-- /AUTO-STATE:lean-loc --> |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->26<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->8<!-- /AUTO-STATE:sorrys:open-tokens --> raw tokens — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->677 = 577 genuine + 21 specified + 79 axiom-discharged + 3 vacuous<!-- /AUTO-STATE:counts:headline --> |

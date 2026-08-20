@@ -7,9 +7,10 @@
 CAS arc in the same tree. Of the 18 commits between `f70e7e2d7` and the
 close, **11 are theirs** (Bricks A–G: `ClassicalBroadcast`,
 `BroadcastCircuit`, the Shannon bridge, `/darwinism`, the CAS memo) and
-**7 are mine**. This journal covers mine; theirs is recorded in heartbeat
-578, which is also theirs. Two attribution errors I made across that
-boundary are recorded below and corrected in `95e32e4d1`.
+**7 are mine**. Part 1 (this part) covers mine; Part 2 below, appended by
+the other seat, covers the eleven brick commits. Heartbeat 578 is that
+seat's. Two attribution errors I made across that boundary are recorded
+below and corrected in `95e32e4d1`.
 
 ## Goal
 
@@ -305,3 +306,328 @@ None. Open stays at 7 (+1 orphaned), permanent at 26.
 | `scripts/push-dashboard.sh` | `HTTP 000` now names its curl cause |
 | `README.md` | fenced counts: aggregate removed, per-file corrected |
 | `heartbeats.md` | heartbeat 579 |
+
+---
+
+# Part 2 — Seat 2: the Quantum Darwinism / CAS arc (Bricks A–G, 11 commits)
+
+## Goal
+
+Mischa's request, in three stages: explain what "the oracle" is in
+`broadcastQubitSetup` and verify the GHZ circuit against it in simulation
+at the kernel level; add a dynamic data-backed visual simulation; and
+research whether the framework can model coarse-grained behaviour in
+complex adaptive systems, extending it accordingly. The quoted target
+declaration already existed (s841), so the approved plan attacked what
+genuinely remained: the unproved R_½ = 2 docstring claim, the never-built
+circuit-to-oracle verification, the unwitnessed `StrongQuantumDarwinism`,
+the classical/CAS instantiation with a Shannon bridge, verified data, and
+the `/darwinism` page. Seven bricks, A → B → C → E → F → G → D, three of
+them dispatched to worktree agents.
+
+**Outcome:** 7/7 bricks landed, every headline sorry-free, zero new
+axioms, zero new sorrys; the stretch goals (traceLeft marginal, the
+diagonal-entropy bridge, `casBroadcastSetupH`) all closed too.
+
+## What we proved
+
+### Brick A (`0515dbf4c`) — the docstring claim becomes theorems
+- `broadcastQubit_mutualInfo_of_ne` — the plateau value at every proper
+  nonempty fragment, by if-splitting the oracle and `ring`.
+- `broadcastQubit_minSufficientFraction : … (1/2) = 1/2` — two-sided
+  `csInf`: membership via the singleton on the plateau, lower bound via
+  "the threshold rejects ∅" (`I(∅) = 0 < ½·S` needs `S > 0`, which
+  `mixedQubit_entropy_pos` gives without ever computing an eigenvalue).
+- `broadcastQubit_redundancy : … = 2` — closes the s841 docstring's
+  asserted-but-unproved R_½ = 2. ~60 lines.
+
+### Brick C (`cd5ccf9fc`) — the first `StrongQuantumDarwinism` witness
+- `broadcastQubit_singleton_meets_half` + `broadcastQubit_strongQD` at
+  `fragments k = {k}`, δ = η = ½; both fields discharge from the same
+  plateau fact. Docstring carries the honesty note that `low_discord` is
+  the landed structure's documented simplification, so this witnesses the
+  structure as it exists, not full Le & Olaya-Castro discord.
+  `make witness-census`: `StrongQuantumDarwinism` left the findings list.
+
+### Brick B (agent, `89ddfe889`, merged `d7a31961b`) — the circuit verified
+`BroadcastCircuit.lean`, 476 LOC, zero sorrys, kernel-pure chain:
+- `ghzVec` — the literal (|000⟩+|111⟩)/√2 built from
+  `EuclideanSpace.basisFun`, with `ghzVec_norm` via branch orthogonality.
+- `DensityOperator.op_injective` — the ext principle the structure never
+  had (candidate for promotion into `DensityOperator.lean`).
+- **`ghz_reduced_system : ghzDensity.traceRight = mixedQubit`** — tracing
+  the two environment qubits out of the actual circuit state yields
+  exactly the ρ_S the oracle declares. Proved via `op_injective` →
+  `ext_inner_left` → `inner_partialTraceRight_general` →
+  `inner_ghz_partial`; cross terms die by basis orthogonality.
+- Stretch: `ghz_reduced_environment : ghzDensity.traceLeft =
+  ghzEnvMixture` — the (|00⟩⟨00|+|11⟩⟨11|)/2 environment marginal, built
+  honestly with its own positivity/trace proofs.
+Key Mathlib names for future tensor work: `TensorProduct.inner_tmul`,
+`TensorProduct.norm_tmul` (namespaced), `OrthonormalBasis.sum_inner_mul_inner`,
+`norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero` (mul form, not `^2`).
+
+### Brick E (agent, `fdb6e9ed1`, merged `c613851df`) — the classical side
+`ClassicalBroadcast.lean`, 429 LOC: `casBroadcastSetup N` (one macro-bit
+perfectly copied into N agents, oracle level) + 9 theorems. The divide is
+a theorem PAIR: `casBroadcast_ceiling_eq_S` (I(univ) = S) against
+`broadcastQubit_full_env_ceiling` (= 2S), and `casBroadcast_not_pure`
+(`IsEmpty (PureGlobalState …)`, every N) against `broadcastQubitPure`.
+`casBroadcast_redundancy : R_δ = N` for 0 ≤ δ < 1 — the first exact
+general-N redundancy in the tree; both degenerate corners (δ = 1, δ < 0)
+identified as the sInf-junk cases and excluded by strict hypotheses.
+
+### Brick F (agent, `169d9a08e`, merged `4e6669749`) — the Shannon bridge
+- **`vonNeumannEntropy_diagonal : vonNeumannEntropy
+  (diagonalDensityOperator p) = H p`** — the tree's FIRST concrete von
+  Neumann entropy computation. Route: Mathlib's
+  `LinearMap.IsSymmetric.roots_charpoly_eq_eigenvalues` +
+  `Matrix.charpoly_diagonal` + `Polynomial.roots_prod` — the eigenvalue
+  MULTISET equals the diagonal, and `negMulLog`-sums are
+  permutation-invariant. `#print axioms`: kernel three only.
+- `JointDistribution.lean` — `FinDist` marginals, product, `mutualInfo`
+  with hypothesis-free `mutualInfo_nonneg` / `≤ H` bounds (Gibbs under
+  absolute continuity instead of strict positivity — stronger than asked).
+- `casBroadcastSetupH (p : FinDist (Fin 2))` — the first
+  measured-distribution-pinned `QDarwinismSetup`: `system_entropy = H p`
+  is a computed tie, not a symbolic stand-in.
+
+### Brick G (`e0f460847`, `791900e91`) — CAS data + scope contract
+- `META/qd-cas-coarse-graining-2026-08-19.md` — the research memo: the
+  dictionary, verified literature, five breaking points, refuted
+  "for free" version, tiered build path.
+- `Validation/CollectiveComputationTest.lean` — the repo's first classical
+  complex-systems benchmark: Daniels–Krakauer–Flack 2012 accuracies
+  (72±8% vs 30±13%) as Measurements, the KL point values as ℚ defs with
+  `dkf_sparse_kl_ratio > 5`, the `dkf_falsifies_no_sparse_code` falsifier
+  (0.64 > 0.43 interval separation), and four cross-references to
+  `casBroadcastSetup` at N = 47 (the study population) and N = 10 (the
+  Puchalla retinal scale).
+- Redundancy.lean prose fixes: the stale "single remaining sorry" claim
+  (generic_quantum_darwinism is sorry-free conditional-form), and the
+  oracle-generality note on `QDarwinismSetup`.
+
+### Brick D (`2fcc46f7a`) — `/darwinism`
+The second hands-on physics surface: closed-form branching-state plateau
+explorer (four pinned binary-entropy formulas), quantum ↔ classical (CAS)
+toggle rendering the Brick-E divide, live self-check panel that recomputes
+the N = 2, s = 0 oracle values and compares against the kernel-checked
+theorems (fail-loud), three-tier trust panel, experimental anchors each
+labeled by what they actually measure. Deployed and verified live.
+
+## What we advanced but didn't complete
+
+Tier 3 of the memo's build path: the synergy counterexample (a setup where
+every singleton has I = 0 but I(univ) = S — witnessing Rosas-style
+emergence from inside the framework), correlated-record instances, and
+Ciampini-shaped interaction degradation. All statable now that the
+classical witness family exists.
+
+## What worked / what didn't
+
+**Worked — dispatching the three Lean bricks to worktree agents with the
+warm-cache recipe inline.** All three came back complete, sorry-free,
+with full builds (8693–8695 jobs) and useful merge notes. The
+subject-identity hook fix (Part 1's `6e8e9766d`, authored at this seat)
+is what made dispatch possible at all.
+
+**Worked — the fabrication-refusal rule produced a better encoding.**
+Three paywalled fetches (Cell, PubMed, PNAS) failed to confirm the
+Puchalla and Dubuis uncertainties; instead of Measurement records with
+invented error bars, the KL values became ℚ defs with an exact ratio
+theorem (the LanguageOfThoughtTest precedent) and the gap-gene number was
+omitted entirely. The encoding now states exactly what the sources state.
+
+**Didn't work — emit.sh by memory.** I passed the message in the target
+slot and `--plg-conf` became the message: one garbled `proved` event
+reached the live feed (21:12:19) before I read the parser and found the
+real signature (`emit.sh <type> <target> "<msg>" <depth> --flags`). The
+tool's SCHEMA_WARN described the symptom ("no analogy"), not the
+mispositioned argument.
+
+**Didn't work — headless render verification, three hangs, none mine.**
+The bisect that proved it: page evaluates fine with JS off and with every
+init stage individually; the hangs were sandbox CDP stalls plus the
+synchronous KaTeX CDN fetch blocking the parser. Fixes: `defer` on the
+CDN scripts (a real robustness win for users on slow networks) and
+CDN-stripped fixtures for deterministic verification. One collateral
+error at this seat: a too-broad `pkill -f puppeteer_dev_chrome_profile`
+that may have killed a peer session's browser processes.
+
+## Proof patterns discovered
+
+- **The oracle-seam verification pattern**: when a structure declares
+  data at oracle level with one field tied to a real object
+  (`hsystem_entropy`), the honest upgrade is a theorem computing that
+  object from an explicit state (`ghz_reduced_system`) — it closes
+  exactly the seam the oracle convention documents, without needing the
+  full indexed-tensor infrastructure.
+- **The divide-as-theorem-pair pattern**: a physical dichotomy (quantum
+  vs classical objectivity) becomes machine-checked as two instances
+  whose corresponding theorems differ in exactly the load-bearing way
+  (ceiling 2S + purity vs ceiling S + IsEmpty purity).
+- **Choice-ordered eigenvalues bridge via the charpoly multiset**:
+  `roots_charpoly_eq_eigenvalues` + `charpoly_diagonal` turns "eigenvalues
+  up to permutation" into a rewrite chain; any permutation-invariant
+  spectral functional (entropy, trace powers) inherits computability on
+  diagonal operators.
+- **UI corners = Lean hypotheses**: the dashboard's degenerate readouts
+  (s = 1, δ = 1) display the same sInf-junk guards the theorems carry —
+  the honesty discipline extended to the visualization layer.
+
+## Difficulty calibration
+
+- Brick A: rated EASY, actually EASY — the bellPair csInf template
+  transferred with only a goal-cast (`push_cast`) wrinkle.
+- Brick B: rated MEDIUM (tensor-basis expansion the risk), actually
+  MEDIUM but first-attempt — `inner_partialTraceRight_general` was the
+  right API and the RCLike/Complex trap never fired (the
+  `(((√2)⁻¹:ℝ):ℂ)` cast form + `Complex.conj_ofReal` avoided it).
+- Brick C: rated TRIVIAL–EASY, actually TRIVIAL given A's helper.
+- Brick E: rated MEDIUM, actually MEDIUM — 9 theorems, the δ-corner
+  analysis was the real content.
+- Brick F1: rated MEDIUM–HARD with honest sorry allowed, actually MEDIUM
+  — Mathlib already had the decisive lemma
+  (`roots_charpoly_eq_eigenvalues`); the predicted eigenvalue-ordering
+  wall never materialized.
+- Brick D: rated MEDIUM, actually MEDIUM — the page was easy, the
+  verification harness was the work.
+
+## Literature
+
+- **Zurek, Nat. Phys. 5, 181 (2009)** doi:10.1038/nphys1202 — plateau,
+  redundancy, the classical ceiling at H_S. Our `casBroadcast_plateau` /
+  `broadcastQubit_full_env_ceiling` pair is his Fig. 1 divide as theorems.
+- **Zwolak & Zurek, Sci. Rep. 3, 1729 (2013)** doi:10.1038/srep01729 —
+  I = χ + D; the dashboard's classical curve is the χ term.
+- **Blume-Kohout & Zurek (2006)** arXiv:quant-ph/0505031 — redundancy
+  scaling; `redundancy_scales_linearly` got its first witness family.
+- **Daniels, Krakauer & Flack, PNAS 109:14259 (2012)**
+  doi:10.1073/pnas.1203021109 — all encoded numbers verified verbatim
+  this session (47 socially mature of 84, not 48).
+- **Puchalla et al., Neuron 46:493 (2005)** doi:10.1016/j.neuron.2005.03.026
+  — ~10-fold retinal redundancy; point value only, encoded as the N = 10
+  cross-reference scale.
+- **Korbicz, Quantum 5, 571 (2021)** — the MI-plateau is the weakest of
+  the three roads to objectivity; our claims stay at plateau level and
+  say so.
+- **Rosas et al., PLoS Comput. Biol. 16:e1008289 (2020)** — synergy-
+  dominated emergence, the named failure mode of the CAS reading.
+
+## Formalization insights
+
+**(a)** The oracle convention is not a weakness to hide but a seam to
+close: `QDarwinismSetup` constrains its entropy oracles only by
+nonnegativity + subadditivity, which is exactly why the classical
+instantiation is honest (the algebra is quantum-agnostic, CONFIRMED by
+direct read), and exactly why `ghz_reduced_system` is content — it is the
+first time the tree checks that an oracle told the truth about a real
+state. Also: Mathlib's `IsSymmetric.eigenvalues` is choice-ordered, so
+"entropy of a diagonal operator" is NOT definitional — it needs the
+charpoly-multiset bridge, a fact no textbook mentions because textbooks
+never fix an ordering in the first place.
+
+**(b)** The quantum 2S ceiling is not extra information an observer could
+use — it is the discord, invisible to any fragment-local observer, and
+the formalization makes this sharp: `casBroadcast_holevo_all` holds at
+EVERY fragment classically while the GHZ profile violates it exactly at
+univ. Wheeler's angle: objectivity is redundancy of records, and the
+records' classicality is a Holevo inequality, not a metaphysical extra.
+
+## In plain language
+
+A town crier whispers one secret to N couriers. We proved, at the level
+of a checkable ledger, four things: any single courier already carries
+the whole secret (the plateau); intercepting ALL couriers in the quantum
+town yields exactly twice the secret's size — the excess being
+entanglement no courier can see alone — while in the classical town all
+couriers together carry no more than one (the divide); the quantum town's
+ledger entry matches an actual courier dispatch we built and audited
+(the circuit verification); and a real monkey society's conflict records
+behave like the classical town — one or two well-chosen members carry the
+group's macro-story almost whole.
+
+Analogy confidence: 82/100
+Breaks down where: "twice the secret's size" is mutual information
+exceeding the entropy via discord, not two copies of a message; and the
+monkey claim is a proposed reading with named failure modes (interacting,
+strategic agents), not an established result.
+
+## How this connects to the mass gap
+
+The circuit verification exercised the partial-trace and pure-state
+machinery of `DensityOperator.lean` on a genuinely multipartite state for
+the first time — the same reduced-state toolkit the Wightman/OS
+reconstruction road needs for vacuum correlations. The diagonal-entropy
+bridge is the first concrete spectral-functional computation in the tree;
+the eigenvalue-multiset technique transfers to any spectral quantity of
+an explicitly-diagonalizable operator, including truncated Hamiltonians
+on the YM road. And the It-from-Bit kernel: the objectivity bound arc now
+runs unbroken from a kernel-built quantum state through entropy oracles
+to measured data — physics as verified information bookkeeping.
+
+## What should happen next
+
+1. **Tier 3 of the CAS path** (`ClassicalBroadcast.lean` siblings): the
+   synergy counterexample first — it is cheap (a three-agent XOR profile
+   oracle), witnesses breaking point 2 from inside the framework, and
+   would make the non-claims block checkable. EASY–MEDIUM, ~80 lines.
+2. **Promote `DensityOperator.op_injective`** from BroadcastCircuit.lean
+   into DensityOperator.lean (the agent flagged it; every future marginal
+   equality wants it). TRIVIAL, ~20 lines moved.
+3. **Gap-gene encoding** iff the Dubuis ± is verified against the PNAS
+   full text from a network that can reach it.
+4. **`vonNeumannEntropy_diagonal` consumers**: `mixedQubit`'s entropy can
+   now be COMPUTED (= Real.log 2) rather than merely bounded positive —
+   several docstrings and the `hsystem_entropy` chain would sharpen. EASY.
+
+### Predictions for next session
+- synergy counterexample (ClassicalBroadcast sibling): EASY–MEDIUM — the
+  oracle profile is if-defined like its siblings; risk is subadditivity
+  at the mixed corners, ~80 lines.
+- `vonNeumannEntropy mixedQubit = Real.log 2`: EASY via
+  `vonNeumannEntropy_diagonal` at the uniform distribution + op_injective
+  to identify mixedQubit with `diagonalDensityOperator uniform`, ~40 lines.
+
+## Open questions
+
+How many of the tree's other Validation Measurements would survive the
+re-audit standard this session's fabrication-refusals set — encode WITH
+uncertainty only what the source states with uncertainty? (Heartbeat 580
+asks the same question; nobody has swept.)
+
+## Sorry status changes
+
+None at this seat either. Open stays 7 (+1 orphaned), permanent 26. All
+~30 new theorems entered sorry-free and never touched the DB.
+
+## Session audit (seat 2 additions)
+
+- Full builds clean at every merge point: 8694 (B+C+E), 8348 target
+  (G2), 8697 (final, +F+D). All `assert_no_sorry` / `assert_pure_kernel`
+  guards compile — 20+ new guards across five files.
+- `make witness-census`: `StrongQuantumDarwinism` and `QDarwinismSetup`
+  both absent from findings (Brick C's checkable criterion).
+- `make conditional-form`: done-counted stays 21 — no new conditional
+  shapes despite ~30 new theorems.
+- `make honesty`: 0 silent non-genuine; detector self-test green.
+- Dashboard: smoke green pre- and post-commit; deployed; live page
+  verified (7/7 self-checks, zero console errors, overflow containment
+  proven by measurement).
+
+## Files modified (seat 2)
+
+| File | Change |
+|---|---|
+| `PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean` | +Bricks A & C (redundancy theorems, StrongQD witness, guards) |
+| `PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean` | NEW (agent): the GHZ circuit verified in-kernel, 476 LOC |
+| `PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean` | NEW (agent): the classical CAS witness, 429 LOC |
+| `PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean` | NEW (agent): diagonal-entropy bridge + casBroadcastSetupH |
+| `PhysProof/Foundations/InformationTheory/JointDistribution.lean` | NEW (agent): FinDist marginals/mutualInfo layer |
+| `PhysProof/Foundations/QuantumDarwinism/Redundancy.lean` | two prose fixes (stale sorry claim; oracle generality note) |
+| `PhysProof/Validation/CollectiveComputationTest.lean` | NEW: first classical complex-systems benchmark |
+| `META/qd-cas-coarse-graining-2026-08-19.md` | NEW: the CAS research memo |
+| `dashboard/src/html/darwinism.js` | NEW: /darwinism explorer |
+| `dashboard/src/index.js`, `dashboard/src/html/client-app.js` | route + nav entry |
+| `PhysProof.lean` | five new root imports |
+| `heartbeats.md` | heartbeat 580 |
