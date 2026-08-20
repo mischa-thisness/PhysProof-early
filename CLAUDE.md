@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-19T23:09:14-06:00 -->
+<!-- Last updated: 2026-08-20T08:55:10-06:00 -->
 
 ## Current Project State
 
@@ -311,12 +311,12 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       857 sessions
+       858 sessions
 
 ### Next Priority
-1. **The `Subgroup (unitary 𝔸)` packaging** over `restTransport_mem_unitary`
-   — subtype plumbing, bounded.
-2. **Run the memo's test** when the migration next comes up: PVMIntegration's
-   28 carriers, one iteration, land-or-die.
-3. **The degenerate-witness mode-b triage** (19 disclosed weak witnesses
-   holding a gate) — the remaining live item from the 856 narrative.
+1. **`prop-2026-08-20-002`** — the `inhabitation-only` bucket. Blocked on
+   decision, not work.
+2. **Tag `yang_mills_continuum_limit_unconditional`** alongside its two
+   siblings, whichever way the taxonomy goes — the three are one class.
+3. **The three `PregeometryTarget` capstones** are the cheapest real repair
+   (each has a named honest strengthening, none is on the Clay road).

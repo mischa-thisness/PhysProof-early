@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T23:08:16.250813",
+  "generated": "2026-08-20T08:54:07.876011",
   "stats": {
     "total": 8,
     "open": 7,
@@ -19767,9 +19767,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 6,
-      "last_attempt": "2026-08-17T20:05:34.229566",
-      "last_attempt_notes": "[partial] decomposition:non-abelian-bundle-grade-lift-over-unitary-A-LANDED: GENUINE decomposition, second real family entry. Pre-flight (printed binders): Connection.lean's marker lives over LieAlgebraOf G = {coords : \u2115 \u2192 \u211d} + TangentData + Classical.choose pathVelocity \u2014 no norm anywhere; the s799 bundle-grade replacements (BundleHorizontalLift/HorizontalVelocity) exist but only over the ABELIAN Multiplicative E; Stage 4's exists_crossChart_pointCurve is generic in G. So the decomposition step that closes the s840 'non-abelian extension' gap at the bundle grade is: G := unitary \ud835\udd38 with the s847-849 matrix solver + unitary-stay. LANDED as PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean: SolOdeUnitary, exists_solOdeUnitary (general-linear existence at \ud835\udd38 + matrixLift_mem_unitary shifted to [lo,hi]), solOdeUnitary_unique_on_window (Gronwall via s850 horizontalLift_Icc_unique_of_linear), exists_bundle_horizontalLift_unitary (+ _from) over LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9 \u2014 the first NON-ABELIAN bundle-grade lift in the tree, U(n) for all n, pure kernel, 5 assert_pure_kernel guards, wired into the root (orphan-check fired live before the import and cleared after). NOT closed: the topological marker itself (type gap, s840 by design); the SU(n) determinant refinement; a gauge law across overlaps; continuity of the assembled p.",
+      "attempts": 7,
+      "last_attempt": "2026-08-20T08:51:37.865562",
+      "last_attempt_notes": "[partial] verification:declined-again-referent-is-the-transport-road: Declined the ranked #1 for the seventh consecutive session, per the partition's own language (the wall stays visible as rotation, not as an instruction to attack) and the s846 grade verdict that has stood eleven sessions: the marker quantifies over a bare TopologicalSpace total space with a Classical.choose velocity, so no matrix-grade work reaches it. The road's actual continuation was taken instead and landed: restTransportSubgroup (Subgroup (unitary A) over s857's IsRestTransport), which makes the transport group structure a Mathlib-native object. Named referent for the marker unchanged: charter Layer 7 manifold-valued Picard-Lindelof. No proof effort applied to the marker; staleness clock NOT reset.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19824,6 +19824,13 @@
           "result": "partial",
           "reason": "GENUINE decomposition, second real family entry. Pre-flight (printed binders): Connection.lean's marker lives over LieAlgebraOf G = {coords : \u2115 \u2192 \u211d} + TangentData + Classical.choose pathVelocity \u2014 no norm anywhere; the s799 bundle-grade replacements (BundleHorizontalLift/HorizontalVelocity) exist but only over the ABELIAN Multiplicative E; Stage 4's exists_crossChart_pointCurve is generic in G. So the decomposition step that closes the s840 'non-abelian extension' gap at the bundle grade is: G := unitary \ud835\udd38 with the s847-849 matrix solver + unitary-stay. LANDED as PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean: SolOdeUnitary, exists_solOdeUnitary (general-linear existence at \ud835\udd38 + matrixLift_mem_unitary shifted to [lo,hi]), solOdeUnitary_unique_on_window (Gronwall via s850 horizontalLift_Icc_unique_of_linear), exists_bundle_horizontalLift_unitary (+ _from) over LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9 \u2014 the first NON-ABELIAN bundle-grade lift in the tree, U(n) for all n, pure kernel, 5 assert_pure_kernel guards, wired into the root (orphan-check fired live before the import and cleared after). NOT closed: the topological marker itself (type gap, s840 by design); the SU(n) determinant refinement; a gauge law across overlaps; continuity of the assembled p.",
           "timestamp": "2026-08-17T20:05:34.229566"
+        },
+        {
+          "session": 858,
+          "strategy": "verification:declined-again-referent-is-the-transport-road",
+          "result": "partial",
+          "reason": "Declined the ranked #1 for the seventh consecutive session, per the partition's own language (the wall stays visible as rotation, not as an instruction to attack) and the s846 grade verdict that has stood eleven sessions: the marker quantifies over a bare TopologicalSpace total space with a Classical.choose velocity, so no matrix-grade work reaches it. The road's actual continuation was taken instead and landed: restTransportSubgroup (Subgroup (unitary A) over s857's IsRestTransport), which makes the transport group structure a Mathlib-native object. Named referent for the marker unchanged: charter Layer 7 manifold-valued Picard-Lindelof. No proof effort applied to the marker; staleness clock NOT reset.",
+          "timestamp": "2026-08-20T08:51:37.865562"
         }
       ],
       "proof_kind": "open"

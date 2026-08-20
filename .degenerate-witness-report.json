@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T02:51:21.899980+00:00",
+  "generated": "2026-08-20T14:49:19.380490+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -177,11 +177,20 @@
     {
       "name": "targetConclusion_iff_exists_pos",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
-      "line": 125,
+      "line": 137,
       "check": "constant-identifier-witness",
       "severity": "medium",
       "detail": "witness component `fun _ => x` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
       "proof_preview": "by   constructor   \u00b7 rintro \u27e8gapBound, hpos, _\u27e9     exact \u27e8gapBound, hpos\u27e9   \u00b7 rintro \u27e8x, hx\u27e9     exact \u27e8x, hx, fun _ => x, fun _ _ => le_rf"
+    },
+    {
+      "name": "oneLoop_flow_admits_couplingRecursion",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 431,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 1` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by   set b := betaCoefficient_SUN N with hbdef   have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)   refine \u27e8{ N := N, hN := hN       "
     },
     {
       "name": "timeOrderedProduct_causal_factorization_unconditional",
@@ -200,6 +209,42 @@
       "severity": "medium",
       "detail": "witness component `fun _ => none` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
       "proof_preview": "by   constructor   \u00b7 obtain \u27e8prog, inp, bfFuel, output, hrun\u27e9 :=       h_tc_bf { constants := fun _ => none, defeqs := fun _ => False }"
+    },
+    {
+      "name": "grand_unified_proof_su5_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 619,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by                     have \u27e8H, hnag, hips, hcs, qft, hnt, \u27e8\u0394, h\u0394, hgap\u27e9, _\u27e9 :=     yang_mills_existence_and_mass_gap_unconditional       SU"
+    },
+    {
+      "name": "grand_unified_proof_spin10_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 673,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by      have \u27e8H, hnag, hips, hcs, qft, hnt, \u27e8\u0394, h\u0394, hgap\u27e9, _\u27e9 :=     yang_mills_existence_and_mass_gap_unconditional       Spin10 (fun _ => "
+    },
+    {
+      "name": "mass_gap_universality_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 717,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by               refine \u27e8?_, ?_, ?_\u27e9   \u00b7      have \u27e8H, hnag, hips, hcs, qft, hnt, \u27e8\u0394, h\u0394, hgap\u27e9, _\u27e9 :=       yang_mills_existence_and_mass_g"
+    },
+    {
+      "name": "grand_unified_bootstrap_unconditional",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 793,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by            have \u27e8H, hnag, hips, hcs, qft, hnt, \u27e8\u0394_qcd, h\u0394_qcd, hgap\u27e9, _\u27e9 :=     yang_mills_existence_and_mass_gap_unconditional       (\u21a5("
     },
     {
       "name": "bits_to_geometry_unconditional",
@@ -231,8 +276,8 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 381,
-    "done_theorems_scanned": 6166,
+    "files_scanned": 386,
+    "done_theorems_scanned": 6239,
     "open_sorries_checked": 7,
     "registry_entries": 5,
     "registry_missing": false,
@@ -244,7 +289,7 @@
       "trivialOSTheory": "OSTheory"
     },
     "mode_a_count": 5,
-    "mode_b_count": 19,
+    "mode_b_count": 24,
     "registry_violation_count": 0,
     "mode_b_critical": 0
   }
