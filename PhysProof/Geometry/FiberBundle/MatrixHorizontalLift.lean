@@ -1461,29 +1461,143 @@ theorem matrixLift_concat_Icc
   intro t ht
   exact hglue t ht
 
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **Rest survives concatenation.** If `A₁` is at rest near the ends of
+`[0, T₁]` and `A₂` near the ends of `[0, T₂]`, the concatenated coefficient is
+at rest near the ends of `[0, T₁ + T₂]`.
+
+Together with `restsAtEnds_reverse` this closes the rest-at-ends class under
+**both** closure laws — the missing ingredient s856 named for a holonomy
+*group*, since `matrixLift_concat_Icc` and `matrixLift_reverse` now land inside
+the same hypothesis class rather than merely at the same derivative grade.
+
+The two interesting cases are the ones where a rest window is wider than the
+piece it belongs to. When `T₁ < ε` a point near the START of the concatenation
+can already sit past the seam, so it is `A₂`'s *lower* window that has to
+answer for it; symmetrically when `T₂ < ε` a point near the END can still sit
+before the seam and `A₁`'s *upper* window answers. Both go through because the
+windows are stated with `<` against a shifted argument, and `0 ≤ T₁`, `0 ≤ T₂`
+are exactly what carries the shift. -/
+theorem restsAtEnds_concat (A₁ A₂ : ℝ → 𝔸) (T₁ T₂ ε : ℝ)
+    (hT₁ : 0 ≤ T₁) (hT₂ : 0 ≤ T₂)
+    (h₁ : RestsAtEnds A₁ T₁ ε) (h₂ : RestsAtEnds A₂ T₂ ε) :
+    RestsAtEnds (concatCoeff A₁ A₂ T₁) (T₁ + T₂) ε := by
+  obtain ⟨h₁lo, h₁hi⟩ := h₁
+  obtain ⟨h₂lo, h₂hi⟩ := h₂
+  constructor
+  · intro t ht0 htε
+    by_cases hlt : t < T₁
+    · simpa [concatCoeff, hlt] using h₁lo t ht0 htε
+    · -- past the seam already: T₁ < ε, so `A₂`'s lower window answers
+      have hge : T₁ ≤ t := not_lt.mp hlt
+      simpa [concatCoeff, hlt] using
+        h₂lo (t - T₁) (by linarith) (by linarith)
+  · intro t htε htT
+    by_cases hlt : t < T₁
+    · -- still before the seam: T₂ < ε, so `A₁`'s upper window answers
+      simpa [concatCoeff, hlt] using
+        h₁hi t (by linarith) (le_of_lt hlt)
+    · have hge : T₁ ≤ t := not_lt.mp hlt
+      simpa [concatCoeff, hlt] using
+        h₂hi (t - T₁) (by linarith) (by linarith)
+
+/-! ### The class, not the coefficient
+
+`restsAtEnds_reverse` and `restsAtEnds_concat` are statements about a
+coefficient. What s856 actually needs for a holonomy *group* is a statement
+about the **operation**: that reversal maps the rest-at-ends class into
+itself, so the hypothesis does not degrade as transports are composed.
+
+That is the s799/s857 promotion idiom — name the object and the quantifier
+becomes sayable. `Set.MapsTo` over `RestingCoeffs` says "reversal is an
+operation ON the class", which neither lemma above can express, and it is the
+shape `restTransportSubgroup` (s858) consumed on the algebra side. -/
+
+/-- The coefficients at rest near the ends of `[0, T]`, as a set. -/
+def RestingCoeffs (T ε : ℝ) : Set (ℝ → 𝔸) := {A | RestsAtEnds A T ε}
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+@[simp] theorem mem_restingCoeffs {A : ℝ → 𝔸} {T ε : ℝ} :
+    A ∈ RestingCoeffs T ε ↔ RestsAtEnds A T ε := Iff.rfl
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **Reversal is an operation on the class.** Not "the reverse of this
+coefficient rests" but "reversal maps the class into itself" — the form a
+group construction can quantify over. -/
+theorem mapsTo_reverse_restingCoeffs (T ε : ℝ) :
+    Set.MapsTo (fun (A : ℝ → 𝔸) σ => -A (T - σ))
+      (RestingCoeffs T ε) (RestingCoeffs T ε) :=
+  fun _ hA => restsAtEnds_reverse _ T ε hA
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **Concatenation is a binary operation on the class**, stated over the two
+windows it joins: `RestingCoeffs T₁ ε × RestingCoeffs T₂ ε → RestingCoeffs
+(T₁ + T₂) ε`. With `mapsTo_reverse_restingCoeffs` this is the closure s856
+named — the price of asking both derivative grades at once is paid once, not
+per product.
+
+What this is not: closure of the hypothesis class, not the group law.
+Collecting the transports themselves into a `Subgroup` is the algebra step
+(`restTransportSubgroup`, s858); connecting curvature to holonomy is
+Ambrose–Singer, still unbuilt. -/
+theorem concat_mem_restingCoeffs {A₁ A₂ : ℝ → 𝔸} {T₁ T₂ ε : ℝ}
+    (hT₁ : 0 ≤ T₁) (hT₂ : 0 ≤ T₂)
+    (h₁ : A₁ ∈ RestingCoeffs T₁ ε) (h₂ : A₂ ∈ RestingCoeffs T₂ ε) :
+    concatCoeff A₁ A₂ T₁ ∈ RestingCoeffs (T₁ + T₂) ε :=
+  restsAtEnds_concat A₁ A₂ T₁ T₂ ε hT₁ hT₂ h₁ h₂
+
 -- Type-check verification (Core Principle 6)
 #check @RestsAtEnds
 #check @restsAtEnds_reverse
+#check @restsAtEnds_concat
+#check @RestingCoeffs
+#check @mapsTo_reverse_restingCoeffs
+#check @concat_mem_restingCoeffs
 #check @concatCoeff_eqOn_left
 #check @seam_agree_of_restsAtEnds
 #check @matrixLift_concat_Icc
 
--- Inline probe (Core Principle 6): the rest condition is inhabited by more
--- than the zero coefficient — a bump that is zero near both ends and nonzero
--- in the middle satisfies it, so the hypothesis class is not degenerate.
-example : RestsAtEnds (fun t : ℝ => if 1 < t ∧ t < 3 then (1 : ℂ) else 0) 4 1 := by
+/-! ### Non-degeneracy witness
+
+The two probes below were anonymous `example`s until s861. An anonymous
+`example` is a proved fact nothing can cite (s826), and the non-degeneracy of
+the rest-at-ends class is exactly what the closure lemmas above need to not be
+statements about the zero function. Named, they are reachable. -/
+
+/-- A coefficient that is zero near both ends of `[0, 4]` and `1` in the
+middle — the witness that `RestsAtEnds` is not satisfied only by `0`. -/
+noncomputable def restBump : ℝ → ℂ := fun t => if 1 < t ∧ t < 3 then 1 else 0
+
+/-- The bump rests at both ends of `[0, 4]` with `ε = 1`. -/
+theorem restBump_restsAtEnds : RestsAtEnds restBump 4 1 := by
   constructor
   · intro t _ htε
     have : ¬ (1 < t ∧ t < 3) := fun h => absurd h.1 (by linarith)
-    simp [this]
+    simp [restBump, this]
   · intro t htε _
     have : ¬ (1 < t ∧ t < 3) := fun h => absurd h.2 (by linarith)
-    simp [this]
+    simp [restBump, this]
 
--- Inline probe: the same bump is genuinely NONZERO in the middle, so the
--- previous probe is not satisfied vacuously by the zero function.
-example : (if 1 < (2 : ℝ) ∧ (2 : ℝ) < 3 then (1 : ℂ) else 0) ≠ 0 := by
-  norm_num
+/-- …and is genuinely nonzero in the middle, so the previous theorem is not
+satisfied vacuously by the zero function. -/
+theorem restBump_ne_zero : restBump 2 ≠ 0 := by
+  norm_num [restBump]
+
+/-- **The closure lemmas have content.** Concatenating the bump with itself
+lands in `RestingCoeffs 8 1`, and the result is nonzero in BOTH halves — at
+`t = 2` from the first piece and at `t = 6` from the second. So
+`concat_mem_restingCoeffs` is not a statement about the zero coefficient, and
+the seam did not erase either half. -/
+theorem concat_restBump_mem :
+    concatCoeff restBump restBump 4 ∈ RestingCoeffs (4 + 4) 1 :=
+  concat_mem_restingCoeffs (by norm_num) (by norm_num)
+    restBump_restsAtEnds restBump_restsAtEnds
+
+theorem concat_restBump_ne_zero_left : concatCoeff restBump restBump 4 2 ≠ 0 := by
+  norm_num [concatCoeff, restBump]
+
+theorem concat_restBump_ne_zero_right : concatCoeff restBump restBump 4 6 ≠ 0 := by
+  norm_num [concatCoeff, restBump]
 
 end EndpointRest
 
@@ -1498,6 +1612,14 @@ assert_no_sorry MatrixHorizontalLift.lipschitzWith_neg_mulLeft
 assert_no_sorry MatrixHorizontalLift.isPicardLindelof_neg_mulLeft
 assert_no_sorry MatrixHorizontalLift.matrixLift_exists
 assert_no_sorry MatrixHorizontalLift.matrixLift_unique
+-- s861: the rest-at-ends class is closed under both transport laws.
+assert_pure_kernel MatrixHorizontalLift.restsAtEnds_concat
+assert_pure_kernel MatrixHorizontalLift.mapsTo_reverse_restingCoeffs
+assert_pure_kernel MatrixHorizontalLift.concat_mem_restingCoeffs
+assert_pure_kernel MatrixHorizontalLift.restBump_restsAtEnds
+assert_pure_kernel MatrixHorizontalLift.concat_restBump_mem
+assert_pure_kernel MatrixHorizontalLift.concat_restBump_ne_zero_left
+assert_pure_kernel MatrixHorizontalLift.concat_restBump_ne_zero_right
 assert_no_sorry MatrixHorizontalLift.lipschitzWith_conjugationField
 assert_no_sorry MatrixHorizontalLift.matrixLift_star_mul_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_star_conserved
