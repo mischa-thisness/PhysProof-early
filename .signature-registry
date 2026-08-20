@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T14:43:18.076875",
+  "generated": "2026-08-20T16:02:51.223729",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -40441,6 +40441,134 @@
       "signature": "theorem matrixLift_concat_Icc (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 T\u2082 : \u211d) (hT\u2081 : 0 \u2264 T\u2081) (hT\u2082 : 0 \u2264 T\u2082) (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (hg\u20820 : g\u2082 0 = 1) (hseam : A\u2081 T\u2081 = A\u2082 0) (h\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2081, HasDerivWithinAt g\u2081 (-(A\u2081 t * g\u2081 t)) (Set.Icc (0 : \u211d) T\u2081) t) (h\u2082 : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2082, HasDerivWithinAt g\u2082 (-(A\u2082 t * g\u2082 t)) (Set.Icc (0 : \u211d) T\u2082) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) (T\u2081 + T\u2082), HasDerivWithinAt (concatLift g\u2081 g\u2082 T\u2081) (-(concatCoeff A\u2081 A\u2082 T\u2081 t * concatLift g\u2081 g\u2082 T\u2081 t)) (Set.Icc (0 : \u211d) (T\u2081 + T\u2082)) t",
       "hash": "18d9b899217eee09"
     },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::restsAtEnds_concat": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1481,
+      "name": "restsAtEnds_concat",
+      "kind": "theorem",
+      "signature": "theorem restsAtEnds_concat (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 T\u2082 \u03b5 : \u211d) (hT\u2081 : 0 \u2264 T\u2081) (hT\u2082 : 0 \u2264 T\u2082) (h\u2081 : RestsAtEnds A\u2081 T\u2081 \u03b5) (h\u2082 : RestsAtEnds A\u2082 T\u2082 \u03b5) : RestsAtEnds (concatCoeff A\u2081 A\u2082 T\u2081) (T\u2081 + T\u2082) \u03b5",
+      "hash": "0f96e5bcd40195b8"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::RestingCoeffs": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1517,
+      "name": "RestingCoeffs",
+      "kind": "def",
+      "signature": "def RestingCoeffs (T \u03b5 : \u211d) : Set (\u211d \u2192 \ud835\udd38) := {A | RestsAtEnds A T \u03b5} omit [NormedAlgebra \u211d \ud835\udd38] [CompleteSpace \ud835\udd38] in @[simp] theorem mem_restingCoeffs {A : \u211d \u2192 \ud835\udd38} {T \u03b5 : \u211d} : A \u2208 RestingCoeffs T \u03b5 \u2194 RestsAtEnds A T \u03b5",
+      "hash": "83225268f5797280"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::mapsTo_reverse_restingCoeffs": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1527,
+      "name": "mapsTo_reverse_restingCoeffs",
+      "kind": "theorem",
+      "signature": "theorem mapsTo_reverse_restingCoeffs (T \u03b5 : \u211d) : Set.MapsTo (fun (A : \u211d \u2192 \ud835\udd38) \u03c3 => -A (T - \u03c3)) (RestingCoeffs T \u03b5) (RestingCoeffs T \u03b5)",
+      "hash": "9030c5d062d51de0"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concat_mem_restingCoeffs": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1543,
+      "name": "concat_mem_restingCoeffs",
+      "kind": "theorem",
+      "signature": "theorem concat_mem_restingCoeffs {A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38} {T\u2081 T\u2082 \u03b5 : \u211d} (hT\u2081 : 0 \u2264 T\u2081) (hT\u2082 : 0 \u2264 T\u2082) (h\u2081 : A\u2081 \u2208 RestingCoeffs T\u2081 \u03b5) (h\u2082 : A\u2082 \u2208 RestingCoeffs T\u2082 \u03b5) : concatCoeff A\u2081 A\u2082 T\u2081 \u2208 RestingCoeffs (T\u2081 + T\u2082) \u03b5",
+      "hash": "9df0043a385de08f"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_reparam": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1583,
+      "name": "matrixLift_reparam",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_reparam (A g : \u211d \u2192 \ud835\udd38) (\u03c6 d\u03c6 : \u211d \u2192 \u211d) (T : \u211d) (hmaps : Set.MapsTo \u03c6 (Set.Icc 0 T) (Set.Icc 0 T)) (h\u03c6 : \u2200 t \u2208 Set.Icc (0 : \u211d) T, HasDerivWithinAt \u03c6 (d\u03c6 t) (Set.Icc 0 T) t) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) T, HasDerivWithinAt (g \u2218 \u03c6) (-((d\u03c6 t \u2022 A (\u03c6 t)) * (g \u2218 \u03c6) t)) (Set.Icc 0 T) t",
+      "hash": "d932beef828b7178"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::reparam_mem_restingCoeffs": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1604,
+      "name": "reparam_mem_restingCoeffs",
+      "kind": "theorem",
+      "signature": "theorem reparam_mem_restingCoeffs (A : \u211d \u2192 \ud835\udd38) (\u03c6 d\u03c6 : \u211d \u2192 \u211d) (T \u03b5 : \u211d) (hd\u03c6 : RestsAtEnds d\u03c6 T \u03b5) : (fun t => d\u03c6 t \u2022 A (\u03c6 t)) \u2208 RestingCoeffs T \u03b5",
+      "hash": "5147f3076ed35d28"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::reparam_endpoints": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1615,
+      "name": "reparam_endpoints",
+      "kind": "theorem",
+      "signature": "theorem reparam_endpoints (g : \u211d \u2192 \ud835\udd38) (\u03c6 : \u211d \u2192 \u211d) (T : \u211d) (h0 : \u03c6 0 = 0) (hT : \u03c6 T = T) : (g \u2218 \u03c6) 0 = g 0 \u2227 (g \u2218 \u03c6) T = g T",
+      "hash": "308d428913e878e8"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::reparam_into_restingCoeffs": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1632,
+      "name": "reparam_into_restingCoeffs",
+      "kind": "theorem",
+      "signature": "theorem reparam_into_restingCoeffs (A g : \u211d \u2192 \ud835\udd38) (\u03c6 d\u03c6 : \u211d \u2192 \u211d) (T \u03b5 : \u211d) (h0 : \u03c6 0 = 0) (hT : \u03c6 T = T) (hmaps : Set.MapsTo \u03c6 (Set.Icc 0 T) (Set.Icc 0 T)) (h\u03c6 : \u2200 t \u2208 Set.Icc (0 : \u211d) T, HasDerivWithinAt \u03c6 (d\u03c6 t) (Set.Icc 0 T) t) (hd\u03c6 : RestsAtEnds d\u03c6 T \u03b5) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) : (fun t => d\u03c6 t \u2022 A (\u03c6 t)) \u2208 RestingCoeffs T \u03b5 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) T, HasDerivWithinAt (g \u2218 \u03c6) (-((d\u03c6 t \u2022 A (\u03c6 t)) * (g \u2218 \u03c6) t)) (Set.Icc 0 T) t) \u2227 (g \u2218 \u03c6) ",
+      "hash": "0d7003bf68547312"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::reparam_floor_witness": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1682,
+      "name": "reparam_floor_witness",
+      "kind": "theorem",
+      "signature": "theorem reparam_floor_witness (\u03b5 : \u211d) : (fun _ : \u211d => (0 : \u211d)) 0 = 0 \u2227 (fun _ : \u211d => (0 : \u211d)) 0 = (0 : \u211d) \u2227 Set.MapsTo (fun _ : \u211d => (0 : \u211d)) (Set.Icc 0 0) (Set.Icc 0 0) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 0, HasDerivWithinAt (fun _ : \u211d => (0 : \u211d)) ((fun _ : \u211d => (0 : \u211d)) t) (Set.Icc 0 0) t) \u2227 RestsAtEnds (fun _ : \u211d => (0 : \u211d)) 0 \u03b5",
+      "hash": "e917c1ad7e448f6e"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::restsAtEnds_covers_of_lt": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1705,
+      "name": "restsAtEnds_covers_of_lt",
+      "kind": "theorem",
+      "signature": "theorem restsAtEnds_covers_of_lt (d\u03c6 : \u211d \u2192 \ud835\udd38) (T \u03b5 : \u211d) (hlt : T < 2 * \u03b5) (h : RestsAtEnds d\u03c6 T \u03b5) : \u2200 t \u2208 Set.Icc (0 : \u211d) T, d\u03c6 t = 0",
+      "hash": "a53be962907fb9a4"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::restBump": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1740,
+      "name": "restBump",
+      "kind": "def",
+      "signature": "noncomputable def restBump : \u211d \u2192 \u2102 := fun t => if 1 < t \u2227 t < 3 then 1 else 0 /",
+      "hash": "191674d5d4c88d34"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::restBump_restsAtEnds": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1743,
+      "name": "restBump_restsAtEnds",
+      "kind": "theorem",
+      "signature": "theorem restBump_restsAtEnds : RestsAtEnds restBump 4 1 := by constructor \u00b7 intro t _ ht\u03b5 have : \u00ac (1 < t \u2227 t < 3)",
+      "hash": "0f7a14d848631d40"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::restBump_ne_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1754,
+      "name": "restBump_ne_zero",
+      "kind": "theorem",
+      "signature": "theorem restBump_ne_zero : restBump 2 \u2260 0 := by norm_num [restBump] /",
+      "hash": "d576fdd813167b2b"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concat_restBump_mem": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1762,
+      "name": "concat_restBump_mem",
+      "kind": "theorem",
+      "signature": "theorem concat_restBump_mem : concatCoeff restBump restBump 4 \u2208 RestingCoeffs (4 + 4) 1",
+      "hash": "b64e302104ee8997"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concat_restBump_ne_zero_left": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1767,
+      "name": "concat_restBump_ne_zero_left",
+      "kind": "theorem",
+      "signature": "theorem concat_restBump_ne_zero_left : concatCoeff restBump restBump 4 2 \u2260 0 := by norm_num [concatCoeff, restBump] theorem concat_restBump_ne_zero_right : concatCoeff restBump restBump 4 6 \u2260 0",
+      "hash": "9d1d3a0bfcdc4a86"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concat_restBump_ne_zero_right": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1770,
+      "name": "concat_restBump_ne_zero_right",
+      "kind": "theorem",
+      "signature": "theorem concat_restBump_ne_zero_right : concatCoeff restBump restBump 4 6 \u2260 0 := by norm_num [concatCoeff, restBump]",
+      "hash": "7a7ba437075c79cd"
+    },
     "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean::IsSubdivision": {
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
       "line": 123,
@@ -47344,6 +47472,22 @@
       "kind": "theorem",
       "signature": "theorem yang_mills_continuum_limit_unconditional (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] : \u2203 (\u0394' : \u211d), ContinuumMassGap \u0394'",
       "hash": "bde7093d2c986baa"
+    },
+    "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean::continuumMassGap_iff_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 374,
+      "name": "continuumMassGap_iff_pos",
+      "kind": "theorem",
+      "signature": "theorem continuumMassGap_iff_pos (Delta : \u211d) : ContinuumMassGap Delta \u2194 0 < Delta",
+      "hash": "51a0adc7c560226f"
+    },
+    "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean::continuumMassGap_of_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 384,
+      "name": "continuumMassGap_of_pos",
+      "kind": "theorem",
+      "signature": "theorem continuumMassGap_of_pos {Delta : \u211d} (hpos : 0 < Delta) : ContinuumMassGap Delta",
+      "hash": "1968eb733faa8183"
     },
     "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean::LatticeSites": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",

@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T15:55:25-06:00 -->
+<!-- Last updated: 2026-08-20T16:25:30-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       862 sessions
+       863 sessions
 
 ### Next Priority
-1. **Build the `φ`.** This is now the single named brick between here and a
-   statable holonomy group: monotone, fixing `0` and `T`, `dφ` vanishing near
-   both ends, `2ε ≤ T` (proved necessary this session). Either the bump-integral
-   route (interval integrals + FTC) or piecewise flat–smoothstep–flat (friction
-   at the two corners, where one-sided derivatives must agree). The second is
-   probably cheaper and needs no new Mathlib area.
-2. **`detect-kernel-trust-extension` needs an import-graph fixture** — the one
-   confirmed `pexp-859-01` instance a fixture *addition* cannot fix, and it
+1. **Collect the transports over the rest class into a group.** The analysis is
+   now complete for it: closure under both laws (s861), reachability (s863), and
+   `restTransportSubgroup` (s857/s858) is the algebra pattern to follow. This is
+   the first point at which "the holonomy of an `su(n)`-valued connection is a
+   subgroup of `SU(n)`" becomes statable without softening.
+2. **Ambrose–Singer** is the destination and remains unbuilt. It needs curvature
+   connected to holonomy, and nothing in this arc has touched curvature.
 - …(truncated — see latest journal)

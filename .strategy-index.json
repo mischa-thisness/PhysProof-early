@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T15:54:27.474865",
+  "generated": "2026-08-20T16:24:32.847741",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35124,6 +35124,89 @@
         "r \u2022 a",
         "omit"
       ]
+    },
+    {
+      "description": "**Worked: reading the obstruction as a specification, again.** s862 named two",
+      "session": 863,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*why* the obvious routes were expensive is what made the search for a third one",
+      "session": 863,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: statement verification before writing any Lean.** Four checks, all",
+      "session": 863,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: `ContDiff.differentiable` with `le_rfl`.** It wants `n \u2260 0`, not",
+      "session": 863,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ContDiff.differentiable",
+        "le_rfl",
+        "n \u2260 0"
+      ]
+    },
+    {
+      "description": "**Didn't work: `simp` closing the endpoint lemmas.** It normalised `(0 - \u03b5)` to",
+      "session": 863,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp",
+        "(0 - \u03b5)"
+      ]
+    },
+    {
+      "description": "**AN OBSTRUCTION AND AN ENABLING HYPOTHESIS CAN BE THE SAME INEQUALITY.** `2\u03b5 < T` was derived in s862 as a *necessary condition* \u2014 below it the rest windows cover the interval and nothing can climb. ",
+      "session": 863,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "2\u03b5 < T",
+        "[0,1]"
+      ]
+    },
+    {
+      "description": "**PREFER A GLOBALLY-DEFINED FUNCTION THAT IS ALREADY CONSTANT WHERE YOU NEED FLATNESS.** The instinct for \"flat, then climbing, then flat\" is to define it piecewise, and then pay for the corners where",
+      "session": 863,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Real.smoothTransition",
+        "C^\u221e",
+        "\u211d",
+        "[0,1]",
+        "if"
+      ]
+    },
+    {
+      "description": "**STRICT VERSUS NON-STRICT IS THE DIFFERENCE BETWEEN A VANISHING VALUE AND A VANISHING DERIVATIVE.** `smoothTransition 0 = 0` and `deriv smoothTransition 0` is a different question. The rest condition",
+      "session": 863,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "smoothTransition 0 = 0",
+        "deriv smoothTransition 0",
+        "[0,1]"
+      ]
+    },
+    {
+      "description": "**WHEN `simp` NORMALISES THE GOAL AWAY FROM YOUR HYPOTHESIS, `show` THE GOAL BACK.** `simp [restSchedule, h]` turned `(0 - \u03b5)` into `-\u03b5` and stranded the hypothesis stated with `(0 - \u03b5)`. Writing `sho",
+      "session": 863,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "simp",
+        "show",
+        "simp [restSchedule, h]",
+        "(0 - \u03b5)",
+        "-\u03b5",
+        "(0 - \u03b5)",
+        "show T * smoothTransition ((0 - \u03b5) / (T - 2*\u03b5)) = 0",
+        "rw"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39128,6 +39211,16 @@
       "type": "strategy",
       "context": "session_862",
       "description": "session 862: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_863",
+      "description": "session 863: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_863",
+      "description": "Target: build the phi that s862 named and did not supply -- the single named brick between here and a statable holonomy group. The piecewise flat-smoothstep-flat route has two corners where one-sided derivatives must agree, which is the derivative-grade friction this road keeps paying. Mathlib's Rea"
     }
   ],
   "effectiveness": [
@@ -44461,10 +44554,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4835,
+    "journal_insights": 4844,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 31,
+    "activity_events": 33,
     "effectiveness_scored": 348
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T21:55:12.083747+00:00",
+  "generated": "2026-08-20T22:25:17.443026+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -486,9 +486,61 @@
       "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN         obtain \u27e8x, hx_def\u27e9 : \u2203 x : \u211d, x = (1 - \u03b4) * setup.system_entropy / \u03b7 :=     \u27e8_, rfl\u27e9   have "
     },
     {
+      "name": "restSchedule_end",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1756,
+      "unused": [
+        "h\u03b5",
+        "hT"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hD : 0 < T - 2 * \u03b5 := by linarith   have h : (1 : \u211d) \u2264 (T - \u03b5) / (T - 2 * \u03b5) := by     rw [le_div_iff\u2080 hD]; linarith   show T * Real.smoothTransition "
+    },
+    {
+      "name": "restSchedule_hasDerivAt",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1776,
+      "unused": [
+        "h\u03b5",
+        "hT"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hD : T - 2 * \u03b5 \u2260 0 := by intro h; linarith [sub_eq_zero.mp h]   have hinner : HasDerivAt (fun x : \u211d => (x - \u03b5) / (T - 2 * \u03b5))       (1 / (T - 2 * \u03b5)) "
+    },
+    {
+      "name": "restSchedule_mapsTo",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1764,
+      "unused": [
+        "h\u03b5",
+        "hT"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hT0 : (0 : \u211d) < T := by linarith   intro t _   refine \u27e8?_, ?_\u27e9   \u00b7 exact mul_nonneg hT0.le (Real.smoothTransition.nonneg _)   \u00b7 calc restSchedule T \u03b5 "
+    },
+    {
+      "name": "restSchedule_zero",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1748,
+      "unused": [
+        "h\u03b5",
+        "hT"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hD : 0 < T - 2 * \u03b5 := by linarith   have h : (0 - \u03b5) / (T - 2 * \u03b5) \u2264 0 :=     div_nonpos_of_nonpos_of_nonneg (by linarith) hD.le   show T * Real.smoot"
+    },
+    {
       "name": "restsAtEnds_concat",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1481,
+      "line": 1482,
       "unused": [
         "hT\u2081",
         "hT\u2082"
@@ -830,7 +882,7 @@
     {
       "name": "concatLift_end",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1210,
+      "line": 1211,
       "unused": [
         "hT\u2082"
       ],
@@ -1262,7 +1314,7 @@
     {
       "name": "matrixLift_concat_Icc",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1411,
+      "line": 1412,
       "unused": [
         "hT\u2082"
       ],
@@ -1536,9 +1588,21 @@
       "proof_preview": "by      have hopen := @UnboundedOperator.resolventSet_isOpen _ _ _ _ A   rw [Metric.isOpen_iff] at hopen   obtain \u27e8\u03b5, h\u03b5_pos, hball\u27e9 := hopen z\u2080 hz\u2080            "
     },
     {
+      "name": "restScheduleDeriv_restsAtEnds",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1796,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hD : 0 < T - 2 * \u03b5 := by linarith   have key : \u2200 u : \u211d, (u < 0 \u2228 1 < u) \u2192 deriv Real.smoothTransition u = 0 := by     rintro u (hu | hu)     \u00b7 have : "
+    },
+    {
       "name": "restsAtEnds_covers_of_lt",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1705,
+      "line": 1706,
       "unused": [
         "hlt"
       ],
@@ -1777,10 +1841,10 @@
     }
   ],
   "stats": {
-    "total_findings": 144,
+    "total_findings": 149,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 131,
+    "low_confidence": 136,
     "high_confidence_3plus": 3
   }
 }
