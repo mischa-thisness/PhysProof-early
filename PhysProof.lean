@@ -259,6 +259,7 @@ import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 import PhysProof.Foundations.InformationTheory.ShannonEntropy
 import PhysProof.Foundations.InformationTheory.CrossEntropyKL
+import PhysProof.Foundations.InformationTheory.JointDistribution
 import PhysProof.Foundations.InformationTheory.SourceCoding
 import PhysProof.Foundations.InformationTheory.LossUniqueness
 import PhysProof.Foundations.InformationTheory.SparseSubframe
@@ -293,6 +294,7 @@ import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
 import PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness
 import PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast
+import PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy
 import PhysProof.Foundations.QuantumDarwinism.CausalRecords
 import PhysProof.Foundations.QuantumDarwinism.EmergenceChain
 
