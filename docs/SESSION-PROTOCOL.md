@@ -242,6 +242,7 @@ Claude: session-loop.sh resume  # regime=LAND (no attackable work) → AUTO-STOP
 | Auto-journal | `generate-auto-journal.py` | ~2s | (writes enriched journal) |
 | Git commit+push | Phase D+E | ~10s | 2 events (commit, sync) |
 | Phase E intelligence | retrospective recording | ~1s | (parallel with dashboard sync) |
+| Universe metrics | `compute-universe-metrics.py` | ~2s | (graph spectra for the dashboard) |
 | Warm start | `start-session.sh --warm` | ~12s | 6 pipeline events |
 | Freshness check | `freshness-watchdog.py --repair` | ~2s | (auto-repairs stale indexes/daemons) |
 | Proof work | Claude autonomous | ~20-40min | 25-40 events |
@@ -255,6 +256,16 @@ The loop reads the `limits` event from `JOURNAL/activity.log` (format: `5h:USED/
 - **regime = LAND** (session 308) — `check_regime` in `session-loop.sh` calls `scripts/regime-detect.py --loop-gate` after each iteration. If the regime detector says the ready-proof pool is exhausted AND no housekeeping signal remains, the loop stops with `stop_reason=regime_land` — regardless of budget. This is the fix for session 307's under-scoping (arc closed at 6 % budget because "loop mode no longer fits the remaining work").
 
 Check manually: `bash scripts/session-loop.sh budget` · `python3 scripts/regime-detect.py`
+
+**A row missing from this table is a cost nobody can see.** `compute-universe-metrics.py`
+was absent from it until s860, and had been spending **~14 minutes** of every
+cycle that added a dashboard node — a pure-Python Jacobi eigendecomposition of
+the 397×397 dependency Laplacian whose content-keyed cache (s750) had gone
+sixteen consecutive sessions without a hit, because a new node changes the
+matrix size and therefore the key. The measured per-iteration figures above were
+cache-hit numbers, i.e. measured on the cycles that changed nothing. Fixed s860
+(optional numpy, Jacobi fallback under `--no-numpy`, cache hit/miss printed on
+every run): 1.7 s on a forced miss. When adding a lifecycle step, add its row.
 
 ### Regime classification (session 308)
 
