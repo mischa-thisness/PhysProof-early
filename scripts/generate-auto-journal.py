@@ -454,6 +454,8 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
     attempts = [a for a in (events.get('attempt', []) + events.get('stuck', []))
                 if _is_meaningful_event(a)]
     if attempts:
+        if len(attempts) > 10:
+            sections.append(f'({len(attempts)} total; first 10 shown)')
         for a in attempts[:10]:
             sections.append(f'- `{a["context"]}`: {_event_display(a, 120)}')
     else:
@@ -463,6 +465,8 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
     # What worked — enriched with effectiveness data
     sections.append('## What worked / what didn\'t\n')
     if proved:
+        if len(proved) > 5:
+            sections.append(f'({len(proved)} total; first 5 shown)')
         for s in proved[:5]:
             history = s.get('attempt_history', [])
             last = history[-1] if history else {}
@@ -482,7 +486,10 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
         for t in list(failed_targets)[:3]:
             sections.append(f'- `{t}`: **Didn\'t work** — attempted but not proved')
     elif [e for e in events.get('insight', []) if _is_meaningful_event(e)]:
-        for e in [e for e in events['insight'] if _is_meaningful_event(e)][:5]:
+        _mi = [e for e in events['insight'] if _is_meaningful_event(e)]
+        if len(_mi) > 5:
+            sections.append(f'({len(_mi)} total; first 5 shown)')
+        for e in _mi[:5]:
             sections.append(f'- {_event_display(e, 100)}')
     else:
         sections.append('(no successful strategies recorded)')
@@ -498,6 +505,8 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
     if discoveries:
         # Group by theme keywords
         seen = set()
+        if len(discoveries) > 8:
+            sections.append(f'({len(discoveries)} total; first 8 shown)')
         for d in discoveries[:8]:
             text = _event_display(d, 150)
             if text and text not in seen:
@@ -542,6 +551,8 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
     sections.append('## Literature\n')
     if proved:
         sections.append('Literature references for proved theorems (fill manually with WebSearch):')
+        if len(proved) > 5:
+            sections.append(f'({len(proved)} total; first 5 shown)')
         for s in proved[:5]:
             ref = s.get('reference', '')
             name = s.get('decl_name', '?')
@@ -574,6 +585,8 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
                     sections.append(f'- {p}')
                 sections.append('')
         else:
+            if len(insights) > 5:
+                sections.append(f'({len(insights)} total; first 5 shown)')
             for i in insights[:5]:
                 text = _event_display(i, 150)
                 if text:

@@ -905,6 +905,9 @@ def s_session_objective() -> str:
             lines.append("")
             for s in sig[:4]:
                 lines.append(f"- {s}")
+            if len(sig) > 4:
+                # a silent cap manufactures findings downstream (s856)
+                lines.append(f"- (+{len(sig) - 4} more housekeeping signal(s) not shown)")
         lines.append("")
         lines.append("Take the cheapest mechanical confidence wins from the Confidence-frontier "
                      "section below, or run `make build-queue` for the in-house construction queue.")
@@ -1775,7 +1778,8 @@ def s_calibration_delta() -> str:
         "",
     ]
     if deltas:
-        lines.append("**Notable changes:**")
+        cap_note = (f" (showing 8 of {len(deltas)})" if len(deltas) > 8 else "")
+        lines.append(f"**Notable changes:{cap_note}**")
         for d in deltas[:8]:
             name = d.get("name", "?")
             what = d.get("kind") or d.get("change") or "changed"
