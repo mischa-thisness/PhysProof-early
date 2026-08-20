@@ -359,6 +359,11 @@ fi
 # STEP 3: STATS (from sorry-db, needed for briefing header + terminal)
 # ══════════════════════════════════════════════════════════════════════
 echo "-> [3/10] Computing stats..."
+# NOTE (s855): this is `grep -c` summed over files, i.e. the number of
+# LINES containing the substring "sorry" -- dominated by docstrings,
+# assert_no_sorry guards and -- NOTE: prose. It is NOT the sorry-token
+# count (33 = open + permanent) and NOT the occurrence count. Kept as a
+# prose-growth tripwire; every consumer must label it for what it is.
 SORRY_COUNT=$(grep -rc 'sorry' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$2}END{print s}' || echo "?")
 
 STATS=$(python3 -c "
@@ -1006,7 +1011,7 @@ $DOCTOR_REPORT
 
 - Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "**$ERRORS build errors**")
 - Sorrys — open: $TOTAL · done: $DONE · ready: $READY · blocked: $BLOCKED · stuck: $STUCK
-- Raw sorry tokens: $SORRY_COUNT · Weak axioms: $WEAK_AXIOMS
+- Lines mentioning "sorry" (incl. docstrings + guards): $SORRY_COUNT · Weak axioms: $WEAK_AXIOMS
 MINIMAL
         bash scripts/emit.sh stuck "session_${SESSION_ID}" "compose-briefing.py failed + no prev — minimal shell written" 2 2>/dev/null || true
     fi

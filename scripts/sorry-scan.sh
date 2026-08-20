@@ -511,7 +511,17 @@ entries.sort(key=lambda e: (e.get('file', ''), e.get('line', 0)))
 
 # 'permanent' = permanent-by-design paper admission (an intentional open gap, NOT
 # open work). Excluded from the open headline and tracked separately so `total`
-# is the honest count of sorrys we are actually trying to close (audit 2026-06-18).
+# is close to the honest count of sorrys we are actually trying to close
+# (audit 2026-06-18).
+#
+# CORRECTION (s855): `total` is open PLUS orphaned — an orphaned record has no
+# live declaration, so it is not work anyone can do, and the sentence above was
+# off by exactly that. Rather than change `total` (many consumers), the honest
+# quantities are published beside it as `open` and `orphaned`; every surface
+# that means "sorrys we are trying to close" should read `open`. Found by the
+# partner-check sweep: the briefing printed `total` under the label "Open
+# sorry's" (8) while its own honest-count block printed 7, and README/CLAUDE.md
+# both already carried the orphan caveat.
 open_entries = [s for s in entries if s['status'] not in ('done', 'permanent')]
 done_entries = [s for s in entries if s['status'] == 'done']
 permanent_entries = [s for s in entries if s['status'] == 'permanent']
@@ -776,6 +786,8 @@ db = {
     'generated': datetime.now().isoformat(),
     'stats': {
         'total': len(open_entries),
+        'open': len([s for s in entries if s['status'] == 'open']),
+        'orphaned': len([s for s in entries if s['status'] == 'orphaned']),
         'total_sorry_tokens': total_sorry_tokens,
         'done': done_present_count,
         'done_historical': len(genuine_done_entries),

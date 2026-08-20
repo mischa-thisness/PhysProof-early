@@ -451,17 +451,37 @@ def diff_prev(current_main_sections: Dict[str, str]) -> str:
             bits.append(f"Last briefing was session {prev_sess} — {gap} sessions ago.")
 
     # Parse prev sorry totals
-    m_prev_open = re.search(r"\|\s*Open sorry'?s\s*\|\s*(\d+)\s*\|", prev_text)
+    # s855: prefer the machine anchor. The human label used to print
+    # `stats.total` (open + orphaned); comparing a re-based 7 against a
+    # legacy 8 would manufacture a −1 that no proof caused, so a previous
+    # briefing without the anchor gets an explicit re-basing note instead
+    # of a delta.
+    _db = get_sorry_db()
+    _recs = (_db.get("sorrys") or []) if _db else []
+    if isinstance(_recs, dict):
+        _recs = list(_recs.values())
+    cur_open_val = (sum(1 for r in _recs if r.get("status") == "open")
+                    if _db else None)
+    m_anchor = re.search(r"<!--\s*open-sorrys-honest:\s*(\d+)\s*-->", prev_text)
+    m_prev_open = m_anchor or re.search(
+        r"\|\s*Open sorry'?s\s*\|\s*(\d+)\s*\|", prev_text)
     if m_prev_open:
         prev_open = int(m_prev_open.group(1))
         try:
-            cur_open = int(TOTAL)
-            delta = cur_open - prev_open
-            if delta == 0:
-                bits.append(f"Open sorrys: unchanged at {cur_open}.")
+            cur_open = cur_open_val if cur_open_val is not None else int(TOTAL)
+            if m_anchor is None and cur_open_val is not None:
+                bits.append(
+                    f"Open-sorry count re-based in session 855: this table now "
+                    f"reports open sorrys only ({cur_open}); the previous "
+                    f"briefing's {prev_open} also counted orphaned DB records. "
+                    f"Delta suppressed once — the quantity changed, not the tree.")
             else:
-                sign = "+" if delta > 0 else ""
-                bits.append(f"Open sorrys: {prev_open} → {cur_open} ({sign}{delta}).")
+                delta = cur_open - prev_open
+                if delta == 0:
+                    bits.append(f"Open sorrys: unchanged at {cur_open}.")
+                else:
+                    sign = "+" if delta > 0 else ""
+                    bits.append(f"Open sorrys: {prev_open} → {cur_open} ({sign}{delta}).")
         except ValueError:
             pass
 
@@ -1190,18 +1210,89 @@ def s_build_status() -> str:
     return "\n".join(lines)
 
 
+def _sorry_mention_lines() -> str:
+    """Lines under `PhysProof/` containing the substring "sorry".
+
+    Computed here rather than read from `SORRY_COUNT` because that env var
+    is exported only by `start-session.sh`; on a direct compose the old code
+    fell back to `.sorry-db`'s `total_sorry_tokens` (8 — sorry tokens among
+    OPEN entries, a correctly-named quantity at its source) and printed it
+    under the same label as the 4215-line grep. Same cell, two quantities
+    differing by 500x, selected by whether the compose was warm. One
+    implementation, always the same question. Duplicated in
+    `start-session.sh` for its own minimal shell; both are labelled."""
+    root = PROJECT_DIR / "PhysProof"
+    if not root.is_dir():
+        return str(SORRY_COUNT)
+    n = 0
+    for f in root.rglob("*.lean"):
+        try:
+            for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+                if "sorry" in line:
+                    n += 1
+        except OSError:
+            continue
+    return str(n)
+
+
 def s_sorry_table() -> str:
+    """Sorry-progress table — labels corrected session 855.
+
+    Partner-check finding (s854 method, run against this table): two of its
+    seven rows named a different quantity than their label, and the same
+    briefing stated the honest figure elsewhere with no reconciliation.
+
+      * "Open sorry's" printed `stats.total`, which is open PLUS orphaned
+        records (8 = 7 + 1). The Honest-proof-kind section of the same
+        document printed `open: 7`, and CLAUDE.md gets it right
+        ("Open: 7 (+1 orphaned DB record)"). Two numbers, one word, one
+        document.
+      * "Raw sorry tokens" printed `SORRY_COUNT`, exported by
+        `start-session.sh` as `grep -rc 'sorry' --include='*.lean'` summed
+        over files — i.e. the number of LINES containing the substring
+        (4215), which is dominated by docstrings, `assert_no_sorry` guards
+        and `-- NOTE:` prose. It is neither tokens (4393 occurrences) nor
+        sorry tokens (33 = open + permanent). And when the env var is
+        absent the row falls back to `stats.total_sorry_tokens` (8), so the
+        cell's MEANING depended on whether the compose was warm or direct.
+
+    Both are now derived from `.sorry-db` records and labelled for what they
+    are; the grep line-count is kept, renamed, because it is a useful
+    tripwire for accidental prose growth. Falls back to the previous
+    behaviour if `.sorry-db` is unreadable (WS-1, never print `?`)."""
+    db = get_sorry_db()
+    open_n = orphan_n = perm_n = None
+    if db:
+        recs = db.get("sorrys") or []
+        if isinstance(recs, dict):
+            recs = list(recs.values())
+        open_n = sum(1 for r in recs if r.get("status") == "open")
+        orphan_n = sum(1 for r in recs if r.get("status") == "orphaned")
+        perm_n = db.get("stats", {}).get("permanent")
     rows = [
         "| Metric | Count |",
         "|--------|------:|",
-        f"| Open sorry's | {TOTAL} |",
+        f"| Open sorry's | {open_n if open_n is not None else TOTAL} |",
+    ]
+    if orphan_n:
+        rows.append(f"| Orphaned DB records (no live declaration) | {orphan_n} |")
+    rows += [
         f"| Proven (done) | {DONE} |",
         f"| Ready to attempt | {READY} |",
         f"| Blocked | {BLOCKED} |",
         f"| Stuck | {STUCK} |",
-        f"| Raw sorry tokens | {SORRY_COUNT} |",
+    ]
+    if open_n is not None and perm_n is not None:
+        rows.append(f"| Sorry tokens in source (open + permanent) | {open_n + perm_n} |")
+    rows += [
+        f'| Lines mentioning "sorry" (incl. docstrings + guards) | {_sorry_mention_lines()} |',
         f"| Weak axioms (bare Prop) | {WEAK_AXIOMS} |",
     ]
+    if open_n is not None:
+        # Unambiguous machine-readable anchor for the Δ section, which used
+        # to re-parse the human label and would otherwise read the s855
+        # re-basing as a real −1.
+        rows.append(f"<!-- open-sorrys-honest: {open_n} -->")
     return "\n".join(rows)
 
 

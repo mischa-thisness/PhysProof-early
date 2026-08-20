@@ -62,7 +62,12 @@ def recount_stats(db: dict) -> dict:
     else:
         census = old_stats.get('provenance_census', {})
     db['stats'] = {
+        # `total` is open PLUS orphaned; `open` is the honest count of sorrys
+        # anyone can actually work on (s855 partner-check — see the same note
+        # in sorry-scan.sh).
         'total': len(open_entries),
+        'open': len([s for s in sorrys if s.get('status') == 'open']),
+        'orphaned': len([s for s in sorrys if s.get('status') == 'orphaned']),
         'total_sorry_tokens': sum(s.get('sorry_count', 1) for s in open_entries),
         'done': len(present_done),
         'done_historical': len(genuine_done),

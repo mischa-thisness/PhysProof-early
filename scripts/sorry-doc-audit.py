@@ -290,6 +290,13 @@ def _self_test() -> int:
             with open(os.path.join(root, name), 'w', encoding='utf-8') as f:
                 f.write(body)
         _f, st = audit_sorry_docs(root)
+        # SUBJECT EXISTS. Every pin below is a count, and a scanner that
+        # walked an empty tree satisfies any pin whose expectation happens
+        # to be zero. Assert the denominator first (s851b house rule:
+        # subject-exists / axis-varied / negation-took).
+        if st['total_sorrys'] != 5:
+            fails.append(f"SUBJECT DID NOT EXIST: fixture has 5 sorrys, "
+                         f"scanner saw {st['total_sorrys']}")
         if st.get('note_style', 0) != 2:
             fails.append(f"NOTE convention: expected 2 (bare + parenthetical), "
                          f"got {st.get('note_style', 0)} — the s854 narrow-pattern bug")
@@ -305,6 +312,26 @@ def _self_test() -> int:
         real = st['fully_documented'] + st['partial']
         if real >= non_ex:
             fails.append("coverage numerator still absorbs the exempt bucket (s854)")
+        # NEGATION TOOK. Strip every documentation comment and the verdict
+        # must MOVE. Five exact-count pins on ONE corpus cannot distinguish
+        # a working classifier from one that is reading something else and
+        # coincidentally agreeing; a second arm can (hb 574 / pexp-852-01).
+        bare_root = os.path.join(tmp, 'bare')
+        os.makedirs(bare_root)
+        for name, body in cases.items():
+            stripped = "\n".join(ln for ln in body.splitlines()
+                                  if not ln.strip().startswith('--')) + "\n"
+            with open(os.path.join(bare_root, name), 'w', encoding='utf-8') as f:
+                f.write(stripped)
+        _f2, st2 = audit_sorry_docs(bare_root)
+        if st2['total_sorrys'] != st['total_sorrys']:
+            fails.append("ARMS NOT COMPARABLE: stripping comments changed the "
+                         f"sorry count ({st['total_sorrys']} -> "
+                         f"{st2['total_sorrys']})")
+        if st2['undocumented'] == st['undocumented']:
+            fails.append("ARMS DID NOT SEPARATE: removing every documentation "
+                         "comment left undocumented at "
+                         f"{st['undocumented']}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if fails:
@@ -312,9 +339,10 @@ def _self_test() -> int:
         for f_ in fails:
             print(f"  \u2717 {f_}")
         return 1
-    print("sorry-doc self-test PASSED (5 assertions: both documentation "
-          "conventions, the exempt bucket, the undocumented count, and that "
-          "exempt is not counted as documented)")
+    print("sorry-doc self-test PASSED (8 assertions: subject-exists, both "
+          "documentation conventions, the exempt bucket, the undocumented "
+          "count, that exempt is not counted as documented, and a two-arm "
+          "separation check that the verdict moves when the docs are stripped)")
     return 0
 
 

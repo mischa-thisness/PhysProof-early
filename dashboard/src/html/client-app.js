@@ -1894,7 +1894,12 @@ function ppLiveTokens() {
   var st = (typeof appData !== 'undefined' && appData && appData.state
             && appData.state.sorry_db && appData.state.sorry_db.stats) || null;
   if (st) {
-    if (st.total_sorry_tokens != null) t['open_sorrys'] = String(st.total_sorry_tokens);
+    // s855: prefer stats.open (sorrys anyone can work on). total_sorry_tokens
+    // counts open PLUS the orphaned record with no live declaration, so this
+    // cell used to read 8 where README/CLAUDE.md read 7.
+    if (st.open != null) t['open_sorrys'] = String(st.open);
+    else if (st.total_sorry_tokens != null) t['open_sorrys'] = String(st.total_sorry_tokens);
+    if (st.orphaned != null) t['orphaned_sorrys'] = String(st.orphaned);
     if (st.permanent != null) t['permanent_sorrys'] = String(st.permanent);
     if (st.done != null && t['headline_done'] == null) t['headline_done'] = String(st.done);
   }
