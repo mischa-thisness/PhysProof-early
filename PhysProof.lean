@@ -296,6 +296,7 @@ import PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness
 import PhysProof.Foundations.QuantumDarwinism.BroadcastCircuit
 import PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast
 import PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy
+import PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast
 import PhysProof.Foundations.QuantumDarwinism.CausalRecords
 import PhysProof.Foundations.QuantumDarwinism.EmergenceChain
 
