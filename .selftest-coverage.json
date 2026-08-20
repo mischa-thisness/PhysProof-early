@@ -1,0 +1,627 @@
+[
+ {
+  "detector": "detect-dimensional-inconsistency",
+  "executable": 473,
+  "covered": 409,
+  "pct": 86.5,
+  "unrun_analysis_lines": 34,
+  "unrun_analysis_fns": [
+   [
+    "eval_dim_expr",
+    9
+   ],
+   [
+    "check_base_table",
+    7
+   ],
+   [
+    "check_comparisons",
+    5
+   ],
+   [
+    "check_bounds",
+    4
+   ],
+   [
+    "strip_comments",
+    3
+   ],
+   [
+    "collect_docstring",
+    3
+   ],
+   [
+    "compat_note",
+    1
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "resolve_dim_defs",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 1,
+  "unrun_plumbing_lines": 29
+ },
+ {
+  "detector": "detect-measurement-hygiene",
+  "executable": 427,
+  "covered": 353,
+  "pct": 82.7,
+  "unrun_analysis_lines": 34,
+  "unrun_analysis_fns": [
+   [
+    "eval_rational",
+    15
+   ],
+   [
+    "quote_form",
+    6
+   ],
+   [
+    "classify_zero_uncertainty",
+    3
+   ],
+   [
+    "strip_line_comment",
+    2
+   ],
+   [
+    "parse_records",
+    2
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "_is_pow10",
+    1
+   ],
+   [
+    "sig_figs",
+    1
+   ],
+   [
+    "is_toy",
+    1
+   ],
+   [
+    "theorem_referenced_names",
+    1
+   ],
+   [
+    "F",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 14,
+  "unrun_plumbing_lines": 26
+ },
+ {
+  "detector": "detect-empirical-slack",
+  "executable": 691,
+  "covered": 576,
+  "pct": 83.4,
+  "unrun_analysis_lines": 57,
+  "unrun_analysis_fns": [
+   [
+    "_p_atom",
+    11
+   ],
+   [
+    "parse_bound",
+    11
+   ],
+   [
+    "blank_comments",
+    3
+   ],
+   [
+    "_p_expr",
+    3
+   ],
+   [
+    "_p_pow",
+    3
+   ],
+   [
+    "strip_outer_parens",
+    3
+   ],
+   [
+    "collect_measurements",
+    3
+   ],
+   [
+    "_p_unary",
+    2
+   ],
+   [
+    "eval_expr",
+    2
+   ],
+   [
+    "read_arg",
+    2
+   ],
+   [
+    "in_hypothesis_position",
+    2
+   ],
+   [
+    "flog10",
+    2
+   ],
+   [
+    "build_profile",
+    2
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "_match_paren",
+    1
+   ],
+   [
+    "_p_term",
+    1
+   ],
+   [
+    "collect_tp_bounds",
+    1
+   ],
+   [
+    "collect_scalar_defs",
+    1
+   ],
+   [
+    "is_negated",
+    1
+   ],
+   [
+    "collect_claim_sites",
+    1
+   ],
+   [
+    "fmt",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 7,
+  "unrun_plumbing_lines": 51
+ },
+ {
+  "detector": "detect-unfalsifiable-prediction",
+  "executable": 535,
+  "covered": 431,
+  "pct": 80.6,
+  "unrun_analysis_lines": 73,
+  "unrun_analysis_fns": [
+   [
+    "parse_bound",
+    11
+   ],
+   [
+    "_balanced",
+    9
+   ],
+   [
+    "atom",
+    8
+   ],
+   [
+    "resolve_measurement",
+    7
+   ],
+   [
+    "check_c3",
+    7
+   ],
+   [
+    "check_c4",
+    6
+   ],
+   [
+    "power",
+    4
+   ],
+   [
+    "expr",
+    3
+   ],
+   [
+    "to_rational",
+    3
+   ],
+   [
+    "term",
+    2
+   ],
+   [
+    "check_c1",
+    2
+   ],
+   [
+    "check_c5",
+    2
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "relpath",
+    1
+   ],
+   [
+    "_strip_ascriptions",
+    1
+   ],
+   [
+    "unary",
+    1
+   ],
+   [
+    "fmt_num",
+    1
+   ],
+   [
+    "field_block",
+    1
+   ],
+   [
+    "build_model",
+    1
+   ],
+   [
+    "_unquote",
+    1
+   ],
+   [
+    "edge_reachability",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 0,
+  "unrun_plumbing_lines": 31
+ },
+ {
+  "detector": "detect-construction-tautology",
+  "executable": 560,
+  "covered": 486,
+  "pct": 86.8,
+  "unrun_analysis_lines": 25,
+  "unrun_analysis_fns": [
+   [
+    "classify_closure",
+    10
+   ],
+   [
+    "strip_comments",
+    3
+   ],
+   [
+    "index_file",
+    3
+   ],
+   [
+    "extract_proof_decls",
+    3
+   ],
+   [
+    "simp_args_are_local",
+    2
+   ],
+   [
+    "interface_lemma_owner",
+    1
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "lookup",
+    1
+   ],
+   [
+    "stipulation_span",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 12,
+  "unrun_plumbing_lines": 37
+ },
+ {
+  "detector": "detect-kernel-trust-extension",
+  "executable": 441,
+  "covered": 267,
+  "pct": 60.5,
+  "unrun_analysis_lines": 41,
+  "unrun_analysis_fns": [
+   [
+    "shortest_path_to",
+    13
+   ],
+   [
+    "transitive_closure",
+    13
+   ],
+   [
+    "split_code_and_prose",
+    5
+   ],
+   [
+    "advisory_kernel_reducible",
+    4
+   ],
+   [
+    "soften",
+    2
+   ],
+   [
+    "signature_of",
+    2
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "is_suppressed",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 89,
+  "unrun_plumbing_lines": 44
+ },
+ {
+  "detector": "detect-conjunct-dependence",
+  "executable": 592,
+  "covered": 486,
+  "pct": 82.1,
+  "unrun_analysis_lines": 47,
+  "unrun_analysis_fns": [
+   [
+    "pair_evidence",
+    6
+   ],
+   [
+    "anonymous_components",
+    5
+   ],
+   [
+    "structure_fields",
+    4
+   ],
+   [
+    "positive_at",
+    4
+   ],
+   [
+    "is_named_component_value",
+    4
+   ],
+   [
+    "strip_binder_prefix",
+    3
+   ],
+   [
+    "find_independence_witnesses",
+    3
+   ],
+   [
+    "analyse",
+    3
+   ],
+   [
+    "conjunct_head",
+    2
+   ],
+   [
+    "negates_a_conjunction",
+    2
+   ],
+   [
+    "add_decl",
+    2
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "fully_parenthesised",
+    1
+   ],
+   [
+    "split_top_level",
+    1
+   ],
+   [
+    "flatten_conjuncts",
+    1
+   ],
+   [
+    "extract_decls",
+    1
+   ],
+   [
+    "looks_prop",
+    1
+   ],
+   [
+    "component_head",
+    1
+   ],
+   [
+    "positive_same_decl",
+    1
+   ],
+   [
+    "instance_field_assignments",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 5,
+  "unrun_plumbing_lines": 54
+ },
+ {
+  "detector": "detect-orphan-premise",
+  "executable": 489,
+  "covered": 414,
+  "pct": 84.7,
+  "unrun_analysis_lines": 30,
+  "unrun_analysis_fns": [
+   [
+    "peel_binders",
+    13
+   ],
+   [
+    "antecedent_heads",
+    3
+   ],
+   [
+    "parse_file",
+    3
+   ],
+   [
+    "head_symbol",
+    2
+   ],
+   [
+    "conclusion_heads",
+    2
+   ],
+   [
+    "split_binders_and_conclusion",
+    2
+   ],
+   [
+    "binder_premises",
+    2
+   ],
+   [
+    "depth0_split",
+    1
+   ],
+   [
+    "is_predicate_conclusion",
+    1
+   ],
+   [
+    "analyse",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 14,
+  "unrun_plumbing_lines": 31
+ },
+ {
+  "detector": "detect-phantom-enforcement",
+  "executable": 271,
+  "covered": 214,
+  "pct": 79.0,
+  "unrun_analysis_lines": 23,
+  "unrun_analysis_fns": [
+   [
+    "extract_type_formers",
+    9
+   ],
+   [
+    "analyse",
+    7
+   ],
+   [
+    "parse_binder_groups",
+    2
+   ],
+   [
+    "read_file",
+    1
+   ],
+   [
+    "rel",
+    1
+   ],
+   [
+    "phantom_parameters",
+    1
+   ],
+   [
+    "disclosure_near",
+    1
+   ],
+   [
+    "module_of",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 0,
+  "unrun_plumbing_lines": 34
+ },
+ {
+  "detector": "detect-unwitnessed-structure",
+  "executable": 176,
+  "covered": 124,
+  "pct": 70.5,
+  "unrun_analysis_lines": 16,
+  "unrun_analysis_fns": [
+   [
+    "run",
+    8
+   ],
+   [
+    "top_level_colon",
+    3
+   ],
+   [
+    "final_segment",
+    2
+   ],
+   [
+    "census",
+    2
+   ],
+   [
+    "collect",
+    1
+   ]
+  ],
+  "unrun_traversal_lines": 3,
+  "unrun_plumbing_lines": 33
+ },
+ {
+  "detector": "detect-unrealized-clause",
+  "executable": 204,
+  "covered": 142,
+  "pct": 69.6,
+  "unrun_analysis_lines": 19,
+  "unrun_analysis_fns": [
+   [
+    "parse_structures",
+    7
+   ],
+   [
+    "strip_docstrings",
+    5
+   ],
+   [
+    "clauses",
+    4
+   ],
+   [
+    "analyse",
+    3
+   ]
+  ],
+  "unrun_traversal_lines": 30,
+  "unrun_plumbing_lines": 13
+ }
+]

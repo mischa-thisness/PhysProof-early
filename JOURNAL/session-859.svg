@@ -1,0 +1,170 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 859: the counting-density condition that FaithfulEmbedding named in prose and never carried in its type">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 334, 16, "Session 859 · order + number = geometry")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 456, 10, "the density condition FaithfulEmbedding named in prose and never carried in its type")
+  (40, 78, 94, 10, "A CAUSAL INTERVAL")
+  (330, 78, 116, 10, "TWO CANDIDATE VOLUMES")
+  (615, 78, 116, 10, "CLAUSIUS ON A HORIZON")
+  (330, 100, 243, 9, "Sorkin sprinkling - smooth metric - OPEN, Layer 7")
+  (330, 118, 165, 10, "floorSpacetime  vol = 0")
+  (745, 118, 84, 9, "zero data:  0 = 0")
+  (330, 160, 176, 10, "countingSpacetime  vol = 5")
+  (745, 158, 84, 9, "null dust:  1 = 1")
+  (103, 102, 7, 11, "y")
+  (103, 170, 7, 11, "x")
+  (722, 108, 7, 11, "k")
+  (52, 190, 121, 10, "|[x,y]| = 5 elements")
+  (330, 190, 228, 9, "IsEmpty vs Nonempty VolumeFaithfulEmbedding")
+  (615, 190, 168, 9, "R_kk = 8piG T_kk : 1 = 1, not 0 = 0")
+  (40, 214, 581, 11, "the order says which events could have touched; only the counting says how much room they sit in")
+  (40, 256, 520, 11, "VolumeFaithfulEmbedding.interval_volume : M.volume (map '' Icc x y) = causalVolume x y")
+  (620, 256, 154, 10, "FaithfulEmbedding.lean:136")
+  (40, 294, 342, 9, "s859 · 19 declarations, all pure kernel · 12 assert_pure_kernel guards")
+-->
+  <defs>
+    <linearGradient id="s859bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <marker id="s859ar" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6ee7b7"/>
+    </marker>
+    <marker id="s859dim" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b86"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s859bg)"/>
+
+  <!-- ===== title band ===== -->
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 859 · order + number = geometry</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">the density condition FaithfulEmbedding named in prose and never carried in its type</text>
+
+  <!-- ===== panel A — the causal interval ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">A CAUSAL INTERVAL</text>
+
+  <!-- the Alexandrov set [x,y]: x, three incomparable middles, y -->
+  <polygon points="95,98 132,137 95,176 58,137" fill="#6ee7b7" fill-opacity="0.07"
+           stroke="#6ee7b7" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>
+  <g stroke="#6ee7b7" stroke-width="1.4" stroke-opacity="0.75">
+    <line x1="95" y1="170" x2="68" y2="142"/>
+    <line x1="95" y1="170" x2="95" y2="143"/>
+    <line x1="95" y1="170" x2="122" y2="142"/>
+    <line x1="68" y1="132" x2="95" y2="104"/>
+    <line x1="95" y1="131" x2="95" y2="104"/>
+    <line x1="122" y1="132" x2="95" y2="104"/>
+  </g>
+  <circle cx="95" cy="176" r="4.6" fill="#6ee7b7"/>
+  <circle cx="95" cy="98" r="4.6" fill="#6ee7b7"/>
+  <circle cx="64" cy="137" r="3.8" fill="#6ee7b7" fill-opacity="0.7"/>
+  <circle cx="95" cy="137" r="3.8" fill="#6ee7b7" fill-opacity="0.7"/>
+  <circle cx="126" cy="137" r="3.8" fill="#6ee7b7" fill-opacity="0.7"/>
+  <!-- events outside the interval: order alone does not bound them -->
+  <circle cx="35" cy="112" r="3" fill="none" stroke="#3d4c66" stroke-width="1.2"/>
+  <circle cx="158" cy="160" r="3" fill="none" stroke="#3d4c66" stroke-width="1.2"/>
+  <text x="103" y="102" font-family="Georgia,serif" font-size="11" fill="#9fb4d4">y</text>
+  <text x="103" y="170" font-family="Georgia,serif" font-size="11" fill="#9fb4d4">x</text>
+  <text x="52" y="190" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">|[x,y]| = 5 elements</text>
+
+  <!-- ===== panel B — the two candidate volumes ===== -->
+  <text x="330" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">TWO CANDIDATE VOLUMES</text>
+
+  <!-- the rung above: still open, drawn open -->
+  <line x1="330" y1="90" x2="575" y2="90" stroke="#5b6b86" stroke-width="1"
+        stroke-dasharray="5 4" stroke-opacity="0.7">
+    <animate attributeName="stroke-dashoffset" values="0;9" dur="2.4s" repeatCount="indefinite"/>
+  </line>
+  <text x="330" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5b6b86">Sorkin sprinkling · smooth metric — OPEN, Layer 7</text>
+
+  <!-- floor witness: an empty gauge -->
+  <text x="330" y="118" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">floorSpacetime  vol = 0</text>
+  <rect x="505" y="107" width="70" height="13" rx="2" fill="none"
+        stroke="#e08a8a" stroke-width="1.2" stroke-opacity="0.85"/>
+  <line x1="505" y1="120" x2="575" y2="107" stroke="#e08a8a" stroke-width="1.2" stroke-opacity="0.85"/>
+
+  <!-- counting witness: the gauge fills to the element count -->
+  <text x="330" y="160" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">countingSpacetime  vol = 5</text>
+  <rect x="505" y="149" width="70" height="13" rx="2" fill="none"
+        stroke="#6ee7b7" stroke-width="1.2"/>
+  <rect x="506" y="150" width="0" height="11" rx="1" fill="#6ee7b7" fill-opacity="0.55">
+    <animate attributeName="width" values="0;68" dur="1.6s" begin="0.3s" fill="freeze"/>
+  </rect>
+  <!-- five ticks: the gauge is a count, not a measure -->
+  <g stroke="#0b1220" stroke-width="1">
+    <line x1="519" y1="150" x2="519" y2="161"/>
+    <line x1="533" y1="150" x2="533" y2="161"/>
+    <line x1="547" y1="150" x2="547" y2="161"/>
+    <line x1="561" y1="150" x2="561" y2="161"/>
+  </g>
+  <!-- the interval feeding the gauge -->
+  <path d="M175 137 C 240 137, 250 155, 320 155" fill="none" stroke="#6ee7b7"
+        stroke-width="1.2" stroke-opacity="0.5" marker-end="url(#s859ar)"/>
+  <path d="M175 130 C 240 130, 250 113, 320 113" fill="none" stroke="#5b6b86"
+        stroke-width="1.1" stroke-opacity="0.5" marker-end="url(#s859dim)"/>
+  <text x="330" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">IsEmpty vs Nonempty VolumeFaithfulEmbedding</text>
+
+  <!-- ===== panel C — Clausius on a horizon ===== -->
+  <text x="615" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">CLAUSIUS ON A HORIZON</text>
+
+  <!-- local light cone, with one generator k carrying flux -->
+  <path d="M672 175 L627 108 M672 175 L717 108" stroke="#3d4c66" stroke-width="1.2" fill="none"/>
+  <path d="M627 108 Q672 99 717 108" stroke="#3d4c66" stroke-width="1" fill="none"/>
+  <line x1="672" y1="175" x2="717" y2="108" stroke="#6ee7b7" stroke-width="2.2"/>
+  <circle cx="672" cy="175" r="3" fill="#6ee7b7"/>
+  <text x="722" y="108" font-family="Georgia,serif" font-size="11" fill="#6ee7b7">k</text>
+
+  <!-- two readings of the same balance -->
+  <g stroke="#5b6b86" stroke-width="1.1" stroke-opacity="0.75">
+    <line x1="750" y1="106" x2="828" y2="106"/>
+    <line x1="789" y1="106" x2="789" y2="99"/>
+    <path d="M744 106 a6 5 0 0 0 12 0" fill="none"/>
+    <path d="M822 106 a6 5 0 0 0 12 0" fill="none"/>
+  </g>
+  <text x="745" y="118" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5b6b86">zero data:  0 = 0</text>
+
+  <g stroke="#6ee7b7" stroke-width="1.4">
+    <line x1="750" y1="146" x2="828" y2="146"/>
+    <line x1="789" y1="146" x2="789" y2="139"/>
+    <path d="M744 146 a6 5 0 0 0 12 0" fill="none"/>
+    <path d="M822 146 a6 5 0 0 0 12 0" fill="none"/>
+  </g>
+  <circle cx="750" cy="152" r="3.4" fill="#6ee7b7"/>
+  <circle cx="828" cy="152" r="3.4" fill="#6ee7b7"/>
+  <text x="745" y="158" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#c9d8f0">null dust:  1 = 1</text>
+  <text x="615" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">R_kk = 8πG T_kk : 1 = 1, not 0 = 0</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="214" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">the order says which events could have touched; only the counting says how much room they sit in</text>
+
+  <!-- ===== metrics footer — one physics result ===== -->
+  <line x1="40" y1="234" x2="860" y2="234" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="256" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">VolumeFaithfulEmbedding.interval_volume : M.volume (map '' Icc x y) = causalVolume x y</text>
+  <text x="620" y="256" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean"
+        data-lean-line="136">FaithfulEmbedding.lean:136 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s859 · 19 declarations, all pure kernel · 12 assert_pure_kernel guards</text>
+</svg>

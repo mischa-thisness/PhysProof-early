@@ -1380,6 +1380,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-20-003",
+      "created_at": "2026-08-20T20:08:15Z",
+      "expires_at": "2026-09-19T20:08:15Z",
+      "session": 859,
+      "level": 2,
+      "title": "LocMorphism is named an isometric embedding and carries no isometry field",
+      "rationale": "Found by the s859 unrealized-clause detector and read against source. PhysProof/Physics/QFT/Axioms/LCQFT.lean:189 declares 'A morphism in Loc: a causally convex isometric embedding' and enumerates three things morphisms must preserve: (1) causal structure, (2) the metric (isometric), (3) causal convexity. The structure carries map, injective, causallyConvex, preservesOrientation. There is no isometry field, so a LocMorphism need not be an isometry -- and isometry is what makes locally covariant QFT covariant. Compounding: causallyConvex and preservesOrientation both DEFAULT to their .placeholder axioms, so a caller supplying neither still gets a LocMorphism. Same shape as FaithfulEmbedding (fixed additively in s859 via VolumeFaithfulEmbedding). Adding a field to LocMorphism changes a public type and breaks every construction site, so this is gated per the s837 carve-out (statement changes file and wait). Two routes: (a) add an isometry field and repair the construction sites, or (b) the additive route used for FaithfulEmbedding -- an IsometricLocMorphism extension plus a separation theorem showing the current identity/inclusion witnesses satisfy the weak form. Route (b) is level 1 and could land without this proposal; filing because route (a) is the one that makes the Loc category correct.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

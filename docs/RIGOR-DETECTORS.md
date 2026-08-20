@@ -280,6 +280,18 @@ exact failure this suite exists to catch.
   documented noise. Treat this one as a ranked reading list, never a gate.
 - **`construction-tautology` and `kernel-trust` overlap** on 21 of 99
   undisclosed findings (both see `native_decide`). Disclosed in both docstrings.
+- **`kernel-trust`'s transitive half has never run under its own self-test**
+  (s859). The self-test calls `scan_file` on one fixture and checks disclosure
+  classification; it never builds the import graph, so `shortest_path_to` and
+  `transitive_closure` — the two functions that produce the *18.8% transitively
+  compiler-trusted* figure quoted above — do not execute. The roster reads
+  11/11 PASS either way. Screen the rest with
+  `python3 scripts/audit-selftest-coverage.py`, which traces each `--self-test`
+  and buckets the unrun lines into plumbing / whole-tree traversal / **analysis**
+  (only the third matters — a fixture legitimately skips the first two).
+  Logged as `pexp-859-01`; by that experiment's own falsifier two instances is
+  the boundary between an incident and a class, so this is recorded as two
+  instances and a cheap way to check the other nine, **not** as a class.
 
 ### Triage state
 
