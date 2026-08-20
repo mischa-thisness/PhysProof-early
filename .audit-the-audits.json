@@ -114,7 +114,7 @@
         "sorry-doc-audit.py"
       ],
       "can_fail": true,
-      "recipe_lines": 1,
+      "recipe_lines": 2,
       "recipe_missing": false,
       "gate": true,
       "gate_mode_unused": false,
@@ -123,7 +123,7 @@
         "sorry-doc-audit.py --self-test",
         "make sorry-docs-selftest"
       ],
-      "declared_intent": "advisory"
+      "declared_intent": "gate"
     },
     {
       "target": "csimp",
@@ -160,14 +160,17 @@
       "scripts": [
         "check-imports.sh"
       ],
-      "can_fail": false,
-      "recipe_lines": 1,
+      "can_fail": true,
+      "recipe_lines": 2,
       "recipe_missing": false,
       "gate": true,
       "gate_mode_unused": false,
-      "has_control": false,
-      "control_reasons": [],
-      "declared_intent": "advisory"
+      "has_control": true,
+      "control_reasons": [
+        "check-imports.sh --self-test",
+        "make imports-selftest"
+      ],
+      "declared_intent": "gate"
     },
     {
       "target": "axioms",
@@ -200,16 +203,19 @@
     {
       "target": "proof-metrics",
       "scripts": [
-        "proof-metrics.sh"
+        "proof-metrics.sh",
+        "proof-metrics-gate.py"
       ],
-      "can_fail": false,
-      "recipe_lines": 1,
+      "can_fail": true,
+      "recipe_lines": 2,
       "recipe_missing": false,
       "gate": true,
       "gate_mode_unused": false,
-      "has_control": false,
-      "control_reasons": [],
-      "declared_intent": "advisory"
+      "has_control": true,
+      "control_reasons": [
+        "proof-metrics-gate.py --self-test"
+      ],
+      "declared_intent": "gate"
     },
     {
       "target": "noncomputable",
@@ -711,19 +717,17 @@
     }
   ],
   "matrix": {
-    "gate_with_control": 22,
-    "gate_without_control": 14,
+    "gate_with_control": 24,
+    "gate_without_control": 12,
     "advisory_with_control": 3,
     "advisory_without_control": 7,
     "recipe_unresolved": 0,
-    "syntactic_gate_that_cannot_fail": 12
+    "syntactic_gate_that_cannot_fail": 10
   },
   "syntactic_gate_that_cannot_fail": [
     "contagion",
     "csimp",
     "lint",
-    "imports",
-    "proof-metrics",
     "pillar-links",
     "degenerate-witness",
     "name-claim-lint",
@@ -749,10 +753,8 @@
     "deps",
     "sig-drift",
     "lint",
-    "imports",
     "axioms",
     "envcheck",
-    "proof-metrics",
     "doc-stale",
     "pillar-links",
     "nolint-audit",

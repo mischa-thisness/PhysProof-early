@@ -106,6 +106,17 @@ The atlas annotates itself rather than answering questions on demand:
 * `ui/callouts.js` — circled letters A–H on landmark declarations plus the
   bottom detail-plate strip, from `manifest.callouts` (optional). Callouts join
   by NAME through `atlas.byName`: indices do not survive a rebuild, names do.
+* `ui/book.js` — the Book (milestone B): the drawing's companion document in
+  the same viewport. One chapter per continent (authored `regions[].chapter`
+  intro + live schedule table computed from the bin + module sections from
+  `moduleDescs`/`moduleRefs` + landmark statements fetched from the region's
+  detail shard on first open) plus a routes section for `manifest.pathways`.
+  Scroll-sync is bidirectional and asymmetric: Book scroll *peeks* the camera
+  (`peekRegion` — mask + flight, no selection, no history); a map selection
+  does a full `reveal` in the Book. `?book=1`, the Book button, or `B`.
+  Desktop is a real grid split (the stage shrinks and the camera reprojects
+  via the stage ResizeObserver); compact viewports get a bottom sheet; print
+  hides the drawing and prints the open chapters.
 * `zones.js` — `zoneOf(r, theta) -> "<SECTOR>/<band>"`, `zoneCentre(zone)`.
   Sector = the region slug uppercased; band = the 1-based depth ring, 0 = the
   bedrock core (`BEDROCK/0`).

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T04:15:04.599463+00:00",
+  "generated": "2026-08-20T04:42:08.402380+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -852,7 +852,7 @@
     {
       "name": "couplingRecursion_increment_uniform_bound",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 541,
+      "line": 558,
       "unused": [
         "h\u03b3\u2080"
       ],
@@ -1438,6 +1438,18 @@
       "proof_preview": "by   unfold quantumMutualInfo; linarith"
     },
     {
+      "name": "rate_bounded_conclusion_still_gameable",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 384,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set b := betaCoefficient_SUN N with hbdef   have hb : 0 < b := betaCoefficient_SUN_pos N (by omega)   refine \u27e81, one_pos, fun g hg _ => ?_\u27e9   have hstart :"
+    },
+    {
       "name": "reluMLP_cybenko_eq",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 531,
@@ -1727,10 +1739,10 @@
     }
   ],
   "stats": {
-    "total_findings": 140,
+    "total_findings": 141,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 127,
+    "low_confidence": 128,
     "high_confidence_3plus": 3
   }
 }

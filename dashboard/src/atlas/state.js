@@ -3,10 +3,10 @@
 // {layout:'sun'|'strata', lens:'purity'|'kind'|'region'|'age'|'frontier',
 //  stage:'galaxy'|'blueprint', zone:'<SECTOR>/<band>'|null,
 //  focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null,
-//  v:'x,y,s', t:<session>|null, names:'plain'|'lean', debug, nogl}
+//  v:'x,y,s', t:<session>|null, names:'plain'|'lean', book:bool, debug, nogl}
 // pushState on focus change; debounced replaceState (250 ms) for the camera;
 // popstate restores focus + camera. Query keys: layout lens stage zone focus v
-// t names debug nogl.
+// t names book debug nogl.
 
 export const LAYOUTS = new Set(['sun', 'strata']);
 export const LENSES = new Set(['purity', 'kind', 'region', 'age', 'frontier']);
@@ -35,6 +35,7 @@ export function fromURL(search) {
     v: v && /^-?[\d.]+,-?[\d.]+,[\d.]+$/.test(v) ? v : null,
     t: t !== null && /^\d{1,5}$/.test(t) ? parseInt(t, 10) : null,
     names: NAMES.has(names) ? names : 'plain',
+    book: q.get('book') === '1',
     debug: q.get('debug') === '1',
     nogl: q.get('nogl') === '1',
   };
@@ -50,6 +51,7 @@ export function toQuery(state) {
   if (state.v) q.set('v', state.v);
   if (state.t !== null && state.t !== undefined) q.set('t', String(state.t));
   if (state.names && state.names !== 'plain') q.set('names', state.names);
+  if (state.book) q.set('book', '1');
   if (state.debug) q.set('debug', '1');
   if (state.nogl) q.set('nogl', '1');
   const s = q.toString();
@@ -74,7 +76,7 @@ export function createStore(initial) {
     } catch (e) { /* opaque origins refuse; harmless */ }
   }
   function snapshot() {
-    return { layout: state.layout, lens: state.lens, stage: state.stage, zone: state.zone, focus: state.focus, v: state.v, t: state.t, names: state.names, debug: state.debug, nogl: state.nogl };
+    return { layout: state.layout, lens: state.lens, stage: state.stage, zone: state.zone, focus: state.focus, v: state.v, t: state.t, names: state.names, book: state.book, debug: state.debug, nogl: state.nogl };
   }
   const store = {
     get: () => state,
@@ -107,11 +109,12 @@ export function createStore(initial) {
     window.addEventListener('popstate', (ev) => {
       const snap = (ev.state && ev.state.atlas) || fromURL(location.search);
       const patch = {};
-      for (const k of ['layout', 'lens', 'stage', 'zone', 'focus', 'v', 't', 'names']) patch[k] = snap[k] === undefined ? null : snap[k];
+      for (const k of ['layout', 'lens', 'stage', 'zone', 'focus', 'v', 't', 'names', 'book']) patch[k] = snap[k] === undefined ? null : snap[k];
       if (patch.layout === null) patch.layout = 'sun';
       if (patch.lens === null) patch.lens = 'purity';
       if (patch.stage === null) patch.stage = 'galaxy';
       if (patch.names === null) patch.names = 'plain';
+      if (patch.book === null) patch.book = false;
       store.restore(patch);
     });
   }

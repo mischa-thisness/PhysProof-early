@@ -413,6 +413,80 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
   #atlas-app.has-plates #atlas-guide, #atlas-app.has-plates #atlas-timeline { bottom: 12px; }
 }
 
+/* ---- the book: the drawing's companion document (milestone B). Desktop is a
+   true split view (grid, so the stage canvas genuinely shrinks and the camera
+   reprojects); compact viewports get a bottom sheet like every other panel. */
+#atlas-book { background: var(--a-mg-bg); border-left: 1px solid var(--a-mg-line); display: flex; flex-direction: column; min-height: 0; min-width: 0; color: var(--a-mg-fg); }
+#atlas-book[hidden] { display: none; }
+.a-bk-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--a-mg-line); flex: 0 0 auto; }
+.a-bk-head h2 { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-mg-strong); }
+.a-bk-hint { color: var(--a-mg-dim); font-size: 12px; margin-right: auto; }
+.a-bk-scroll { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 24px; font-size: 13px; line-height: 1.5; }
+.a-bk-scroll p { margin: 6px 0; }
+.a-bk-dim { color: var(--a-mg-dim); }
+.a-bk-intro h3, .a-bk-routes h3 { margin: 14px 0 4px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-mg-strong); }
+.a-bk-route { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-top: 1px solid var(--a-mg-line); }
+.a-bk-swatch { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; background: var(--text3); }
+.a-bk-route-body { flex: 1 1 auto; min-width: 0; }
+.a-bk-route-body p { margin: 2px 0 0; color: var(--a-mg-dim); font-size: 12px; }
+.a-bk-route .a-btn { flex: 0 0 auto; }
+.a-bk-ch { border-top: 1px solid var(--a-mg-line); margin-top: 8px; }
+.a-bk-ch > summary { display: flex; align-items: baseline; gap: 8px; cursor: pointer; list-style: none; padding: 8px 2px; min-height: 32px; }
+.a-bk-ch > summary::-webkit-details-marker { display: none; }
+.a-bk-ch > summary::after { content: '+'; margin-left: auto; color: var(--a-mg-dim); }
+.a-bk-ch[open] > summary::after { content: '\2212'; }
+.a-bk-num { font-variant-numeric: tabular-nums; color: var(--a-mg-dim); font-size: 12px; }
+.a-bk-name { font-weight: 700; color: var(--a-mg-strong); }
+.a-bk-meta { color: var(--a-mg-dim); font-size: 11px; white-space: nowrap; }
+.a-bk-chapter { color: var(--a-mg-fg); }
+.a-bk-tablewrap { overflow-x: auto; margin: 8px 0; }
+.a-bk-sched { border-collapse: collapse; width: 100%; font-size: 11px; font-variant-numeric: tabular-nums; }
+.a-bk-sched th { text-align: left; color: var(--a-mg-dim); font-weight: 400; letter-spacing: 0.06em; padding: 2px 8px 2px 0; border-bottom: 1px solid var(--a-mg-line); }
+.a-bk-sched td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--a-mg-line); color: var(--a-mg-fg); }
+.a-bk-sched tbody tr { cursor: pointer; }
+.a-bk-sched tbody tr:hover td, .a-bk-sched tbody tr:focus td { color: var(--a-mg-strong); background: rgba(128,128,128,0.08); }
+.a-bk-mod { margin: 12px 0; }
+.a-bk-mod h4 { margin: 0 0 2px; font-size: 13px; display: flex; align-items: baseline; gap: 8px; }
+.a-bk-link { background: none; border: 0; padding: 0; color: var(--heading-color); font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.a-bk-link:hover { text-decoration: underline; }
+.a-bk-file { display: block; color: var(--a-mg-dim); font-size: 11px; margin-bottom: 2px; word-break: break-all; }
+.a-bk-ref { color: var(--a-mg-dim); font-size: 12px; font-style: italic; }
+.a-bk-plain { color: var(--a-mg-fg); font-size: 12px; border-left: 2px solid var(--a-mg-line); padding-left: 8px; }
+.a-bk-phase { color: var(--a-mg-dim); font-size: 11px; font-weight: 400; }
+.a-bk-lmh { margin: 14px 0 2px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-mg-strong); }
+.a-bk-lm { margin: 8px 0; }
+.a-bk-status { color: var(--a-mg-dim); font-size: 11px; margin-left: 8px; }
+.a-bk-sig { margin: 4px 0 0; padding: 6px 8px; background: rgba(128,128,128,0.10); border-radius: var(--radius-sm); font-size: 11px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 130px; overflow-y: auto; }
+/* blueprint stage: same ink family as the margin cards */
+#atlas-app[data-stage="blueprint"] #atlas-book { background: var(--atlas-bp-panel); border-color: var(--atlas-bp-line-3); color: var(--atlas-bp-ink-2); }
+#atlas-app[data-stage="blueprint"] .a-bk-head { border-bottom-color: var(--atlas-bp-line-3); }
+#atlas-app[data-stage="blueprint"] .a-bk-head h2, #atlas-app[data-stage="blueprint"] .a-bk-name, #atlas-app[data-stage="blueprint"] .a-bk-intro h3, #atlas-app[data-stage="blueprint"] .a-bk-routes h3, #atlas-app[data-stage="blueprint"] .a-bk-lmh { color: var(--atlas-bp-ink-3); }
+#atlas-app[data-stage="blueprint"] .a-bk-ch, #atlas-app[data-stage="blueprint"] .a-bk-route, #atlas-app[data-stage="blueprint"] .a-bk-sched th, #atlas-app[data-stage="blueprint"] .a-bk-sched td { border-color: var(--atlas-bp-line-3); }
+#atlas-app[data-stage="blueprint"] .a-bk-link { color: var(--atlas-bp-ink); }
+#atlas-app[data-stage="blueprint"] .a-bk-sig { background: var(--atlas-bp-ground-2); color: var(--atlas-bp-ink); }
+/* desktop split: the stage column genuinely shrinks; the canvas resize
+   observer reprojects the camera, so nothing overlaps the drawing */
+@media (min-width: 1024px) and (min-height: 501px) {
+  #atlas-app.has-book { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) clamp(320px, 32vw, 440px); }
+  #atlas-app.has-book #atlas-bar { grid-column: 1 / -1; grid-row: 1; }
+  #atlas-app.has-book #atlas-stage { grid-row: 2; grid-column: 1; }
+  #atlas-app.has-book #atlas-book { grid-row: 2; grid-column: 2; }
+}
+/* compact: a bottom sheet, like the guide and the legend */
+@media (max-width: 1023px), (max-height: 500px) {
+  #atlas-book { position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 62%; z-index: 15; border-left: 0; border-top: 1px solid var(--a-mg-line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .a-bk-head .a-x { min-width: 44px; min-height: 44px; }
+  .a-bk-ch > summary { min-height: 44px; }
+}
+/* print: the book IS the printable artifact; the drawing does not scale */
+@media print {
+  #atlas-bar, #atlas-stage, #atlas-fabs { display: none !important; }
+  #atlas-app, #atlas-app.has-book { position: static; display: block; overflow: visible; }
+  #atlas-book { position: static; height: auto; border: 0; display: block; overflow: visible; background: #fff; color: #000; }
+  .a-bk-scroll { overflow: visible; }
+  .a-bk-head .a-x, .a-bk-head .a-btn { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
@@ -433,6 +507,7 @@ const BODY = String.raw`
       <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Colour the atlas by a different question">Lens</button></div>
       <button class="a-btn" id="atlas-btn-layout" aria-pressed="false" title="Toggle the polar sun and the flat cross-section">Layout</button>
       <button class="a-btn" id="atlas-btn-stage" aria-pressed="false" title="Draw the atlas as a blueprint sheet instead of a dark galaxy">Stage</button>
+      <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="The companion book: the atlas as chapters, scroll-linked to the drawing">Book</button>
       <button class="a-btn" id="atlas-btn-time" aria-pressed="false" title="Show the time-lapse scrubber">Time</button>
       <button class="a-btn" id="atlas-btn-guide" aria-pressed="true" title="What am I looking at?">Guide</button>
       <button class="a-btn" id="atlas-btn-legend" aria-pressed="false" title="What every colour and shape means">Legend</button>
@@ -466,6 +541,7 @@ const BODY = String.raw`
     <section id="atlas-timeline" class="a-panel" aria-label="Time-lapse" hidden></section>
     <section id="atlas-keys" class="a-panel" aria-label="Keyboard shortcuts" hidden></section>
   </main>
+  <aside id="atlas-book" aria-label="The companion book" hidden></aside>
   <div id="atlas-sr" class="sr-only" aria-live="polite"></div>
 </div>
 <noscript><p style="padding:16px">The Proof Atlas needs JavaScript: it draws every declaration of the Lean source on a GPU canvas. The rest of the dashboard is at <a href="/">/</a>.</p></noscript>

@@ -58,6 +58,7 @@ export function createLabels(canvas, atlas, opts) {
   let ringGrid = opts.rings || [];
   let frame = null;            // {sectors, bands, dimensions, cutMarks} from gl/frame.js
   let callouts = [];           // [{letter, idx, name, statement, status}] resolved by main.js
+  let route = null;            // {label, color, steps:[{sun:[x,y], strata:[x,y]}]} — an active Book route
   let stage = opts.stage === 'blueprint' ? 'blueprint' : 'galaxy';
   // The margin cards sit ON the stage, so the stage's usable area is smaller
   // than the canvas. Continent blocks are clamped into THIS box, not the
@@ -381,6 +382,46 @@ export function createLabels(canvas, atlas, opts) {
       }
     }
 
+    // ---- an active route (a Book pathway): a glowing polyline file-to-file,
+    // numbered at each step. Drawn under the callouts; the route is an explicit
+    // reader action, so its badges claim placer space and labels flow around it.
+    if (route && route.steps && route.steps.length > 1) {
+      const rc = route.color || (pal ? pal.css.pure : '#ffe9b0');
+      const pts = route.steps.map((sp) => {
+        const x = sp.sun[0] * (1 - t) + sp.strata[0] * t, y = sp.sun[1] * (1 - t) + sp.strata[1] * t;
+        return w2s(x, y);
+      });
+      ctx2d.save();
+      for (const pass of [[5, 0.16], [1.8, 0.85]]) {
+        ctx2d.beginPath();
+        ctx2d.moveTo(pts[0][0], pts[0][1]);
+        for (let k = 1; k < pts.length; k++) {
+          const [ax, ay] = pts[k - 1], [bx, by] = pts[k];
+          ctx2d.quadraticCurveTo((ax + bx) / 2 + (by - ay) * 0.08, (ay + by) / 2 - (bx - ax) * 0.08, bx, by);
+        }
+        ctx2d.strokeStyle = rc; ctx2d.globalAlpha = pass[1]; ctx2d.lineWidth = pass[0];
+        ctx2d.lineJoin = 'round'; ctx2d.lineCap = 'round';
+        ctx2d.stroke();
+      }
+      ctx2d.restore();
+      const Rb = 9;
+      pts.forEach(([sx, sy], k) => {
+        if (!onScreen(sx, sy, 20)) return;
+        placer.tryPlace(sx - Rb - 2, sy - Rb - 2, sx + Rb + 2, sy + Rb + 2);
+        circleLetter(sx, sy, String(k + 1), rc, Rb);
+        list.push({ text: String(k + 1), x: sx, y: sy, kind: 'route' });
+      });
+      if (route.label && onScreen(pts[0][0], pts[0][1], 60)) {
+        ctx2d.save();
+        ctx2d.font = '600 12px ' + FONT;
+        ctx2d.fillStyle = rc; ctx2d.globalAlpha = 0.95;
+        ctx2d.textAlign = 'left'; ctx2d.textBaseline = 'bottom';
+        ctx2d.fillText(route.label, pts[0][0] + 14, pts[0][1] - 12);
+        ctx2d.restore();
+        list.push({ text: route.label, x: pts[0][0] + 14, y: pts[0][1] - 12, kind: 'route' });
+      }
+    }
+
     // ---- detail callouts: circled letters on the landmarks, bent leaders
     if (callouts.length) {
       for (const c of callouts) {
@@ -697,6 +738,7 @@ export function createLabels(canvas, atlas, opts) {
     setRings(g) { ringGrid = g || []; },
     setFrame(f) { frame = f || null; },
     setCallouts(list) { callouts = Array.isArray(list) ? list : []; },
+    setRoute(r2) { route = r2 || null; },
     setStage(name) { stage = name === 'blueprint' ? 'blueprint' : 'galaxy'; },
     setSafeArea(s2) { safe = { l: s2.l || 6, t: s2.t || 6, r: s2.r || 6, b: s2.b || 6 }; },
     safeArea: () => safe,

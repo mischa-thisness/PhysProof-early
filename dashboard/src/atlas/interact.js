@@ -127,6 +127,7 @@ export function createInteract(o) {
       case '?': app.toggleKeys(); break;
       case 'l': case 'L': app.toggleLayout(); break;
       case 's': case 'S': if (app.toggleStage) app.toggleStage(); break;
+      case 'b': case 'B': if (app.toggleBook) app.toggleBook(); break;
       case 't': case 'T': app.toggleTime(); break;
       case 'g': case 'G': app.toggleGuide(); break;
       case 'n': case 'N': app.toggleNames(); break;

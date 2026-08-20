@@ -181,6 +181,12 @@ Clauser–Horne–Shimony–Holt: a classical bound on correlations between meas
 
 ## Graph and information theory
 
+### the Book (atlas companion) {#atlas-book}
+
+**In plain terms.** A museum guidebook wired to the building: turn to a chapter and the camera walks you to the right room; select a room on the map and the book turns to its page. One chapter per continent — an authored introduction, a live schedule table of its files, their descriptions and literature references, and the most leaned-on statements quoted in full.
+
+Opened with the Book button, `?book=1`, or `B`. Scrolling the Book *peeks* the camera (flight + highlight, no selection, no history entry); a map selection does a full reveal in the Book. Chapter intros and module descriptions ride in the manifest; landmark statements are fetched from the region's detail shard on first open; the named pathways appear as routes drawable onto the drawing. The document half of the leanblueprint pair, rendered into the same viewport as the graph.
+
 ### frontier (ready to be closed) {#atlas-frontier}
 
 **In plain terms.** The statements whose every prerequisite is already proved from the bedrock — nothing below them is missing, so any one of them could be closed today. Cyan under the atlas frontier lens; the title block keeps a live count. "Closable" means the logic is ready, not that the step is easy.

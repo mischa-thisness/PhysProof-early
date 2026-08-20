@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-20T04:14:32Z",
+  "generated_at": "2026-08-20T04:41:30Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -191,26 +191,28 @@
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 24,
+      "attempts": 25,
       "real_attempts": 23,
-      "distinct_families": 3,
+      "distinct_families": 4,
       "probes": 0,
       "mathlib_searches": 0,
       "counterexample_attempts": 4,
       "postmortem_written": true,
-      "ladder_max_step": 6,
+      "ladder_max_step": 8,
       "family_counts": {
         "legacy": 1,
         "decomposition": 2,
         "brute": 19,
-        "direct": 2
+        "direct": 2,
+        "verification": 1
       },
       "sessions_touched": [
         648,
         675,
         711,
         795,
-        852
+        852,
+        856
       ],
       "unmet": [
         "probes 0/3",
@@ -224,12 +226,13 @@
       "status": "open",
       "difficulty": "unknown",
       "tags": [
-        "honest-unconditional"
+        "honest-unconditional",
+        "statement-bug"
       ],
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 26,
+      "attempts": 27,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -239,7 +242,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 1,
+        "verification": 2,
         "brute": 20,
         "decomposition": 1,
         "direct": 2
@@ -251,7 +254,8 @@
         708,
         711,
         797,
-        855
+        855,
+        856
       ],
       "unmet": [
         "probes 0/3",

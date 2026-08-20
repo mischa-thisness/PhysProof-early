@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T04:15:13.603571+00:00",
+  "generated": "2026-08-20T04:42:19.265990+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
@@ -928,7 +928,7 @@
       "unconditional": {
         "name": "grand_unified_bootstrap_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 783,
+        "line": 793,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1003,7 +1003,7 @@
       "unconditional": {
         "name": "grand_unified_proof_spin10_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 667,
+        "line": 673,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1402,7 +1402,8 @@
         "line": 198,
         "status": "open",
         "tags": [
-          "honest-unconditional"
+          "honest-unconditional",
+          "statement-bug"
         ],
         "hypotheses": [
           "a",
@@ -1536,7 +1537,7 @@
       "unconditional": {
         "name": "mass_gap_universality_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 710,
+        "line": 717,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -2898,7 +2899,7 @@
       "conditional": {
         "name": "yang_mills_3d_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 657,
+        "line": 687,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2914,7 +2915,7 @@
       "unconditional": {
         "name": "yang_mills_3d_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 687,
+        "line": 717,
         "status": "done",
         "tags": [
           "capstone",
@@ -3008,7 +3009,7 @@
       "unconditional": {
         "name": "yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 491,
+        "line": 509,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -3019,15 +3020,18 @@
           "G",
           "H_space",
           "classicalAction",
-          "eulerLagrangeOp",
+          "hBoundedBelow",
+          "hMinimizer",
+          "hNontrivial",
           "qft",
           "\u0394",
           "\u2203"
         ],
-        "conclusion_preview": "\u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpa"
+        "conclusion_preview": "(MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d,\n        qft.hasClassicalLimit classicalAction eulerLagrangeOp"
       },
       "depth_gap": {
         "smuggled_hypotheses": [
+          "eulerLagrangeOp",
           "hcl",
           "hgap",
           "hnt",
@@ -3037,7 +3041,6 @@
           "G",
           "H_space",
           "classicalAction",
-          "eulerLagrangeOp",
           "qft",
           "\u0394",
           "\u2203"

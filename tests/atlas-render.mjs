@@ -427,6 +427,109 @@ if (hasData) {
   check('no console errors on the blueprint stage', real.length === 0, real.slice(0, 3).join(' | '));
   await browser.close();
 }
+// 4c. the book (milestone B): the drawing's companion document, scroll-linked
+// in both directions. The split view must genuinely shrink the stage (grid),
+// chapters must build lazily from the bin + manifest, landmark statements must
+// arrive from the region's detail shard, a route must draw on the drawing and
+// clear again, and the two sync directions must both move something real.
+if (hasData) {
+  const { browser, page, errors } = await launch(chosen.args);
+  await page.goto(ORIGIN + '/atlas?book=1', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  let ok = false;
+  try {
+    await page.waitForFunction(() => window.__atlas && window.__atlas.ready && (window.__atlas.__done = window.__atlas.__done || (window.__atlas.ready.then(() => { window.__atlas.__ok = true; }), true)) && window.__atlas.__ok === true, { timeout: 20000, polling: 100 });
+    ok = true;
+  } catch (e) { /* timeout */ }
+  await new Promise((r) => setTimeout(r, 500));
+  const bk0 = await page.evaluate(() => {
+    const a = window.__atlas;
+    const book = document.getElementById('atlas-book');
+    const rect = book ? book.getBoundingClientRect() : { width: 0 };
+    return {
+      info: a.debug.book ? a.debug.book() : null,
+      vis: !!book && !book.hidden && rect.width > 0,
+      split: document.getElementById('atlas-app').classList.contains('has-book'),
+      stageW: document.getElementById('atlas-stage').getBoundingClientRect().width,
+      chapters: book ? book.querySelectorAll('.a-bk-ch').length : 0,
+      routes: book ? book.querySelectorAll('.a-bk-route').length : 0,
+      authored: a.debug.book ? a.debug.book().authored : 0,
+    };
+  });
+  check('?book=1 opens the book as a real split view', ok && bk0.vis && bk0.split && bk0.info && bk0.info.open && bk0.stageW < 1400, JSON.stringify({ vis: bk0.vis, split: bk0.split, stageW: Math.round(bk0.stageW) }));
+  check('the book has one chapter per continent', bk0.chapters === manifest.counts.regions, `${bk0.chapters} chapters vs ${manifest.counts.regions} regions`);
+  const nAuthored = (manifest.regions || []).filter((r) => r && r.chapter).length;
+  if (nAuthored) check('authored chapter paragraphs are counted', bk0.authored === nAuthored, `${bk0.authored} vs ${nAuthored} in the manifest`);
+  if (Array.isArray(manifest.pathways) && manifest.pathways.length) {
+    check('the routes section lists every named pathway', bk0.routes === manifest.pathways.length, `${bk0.routes} vs ${manifest.pathways.length}`);
+  } else {
+    check('no manifest pathways → no routes section', bk0.routes === 0, `${bk0.routes}`);
+  }
+
+  // opening a chapter builds its schedule and fetches its shard's statements
+  const ch0 = await page.evaluate(async () => {
+    const book = document.getElementById('atlas-book');
+    const det = book.querySelector('.a-bk-ch');
+    det.open = true; // fires the toggle event → buildChapter → shard fetch
+    await new Promise((r) => setTimeout(r, 900));
+    const sigs = Array.from(det.querySelectorAll('.a-bk-sig'));
+    return {
+      rows: det.querySelectorAll('.a-bk-sched tbody tr').length,
+      mods: det.querySelectorAll('.a-bk-mod').length,
+      lms: det.querySelectorAll('.a-bk-lm').length,
+      filled: sigs.filter((p2) => p2.textContent && p2.textContent.length > 6).length,
+    };
+  });
+  check('a chapter opens with its schedule table and module sections', ch0.rows > 0 && ch0.mods === ch0.rows, JSON.stringify(ch0));
+  check('landmark statements arrive from the detail shard', ch0.lms > 0 && ch0.filled > 0, `${ch0.filled}/${ch0.lms} filled`);
+
+  if (Array.isArray(manifest.pathways) && manifest.pathways.length) {
+    const rt = await page.evaluate(async () => {
+      const a = window.__atlas;
+      a.debug.showRoute(0);
+      await new Promise((r) => setTimeout(r, 900)); // the route flight settles
+      await a.debug.frame();
+      const on = { badges: a.debug.labels(true).route || 0, active: a.debug.book().route };
+      a.debug.showRoute(null);
+      await a.debug.frame();
+      return { on, offBadges: a.debug.labels(true).route || 0 };
+    });
+    check('a route draws numbered steps on the drawing and clears again', rt.on.badges >= 2 && rt.on.active === 0 && rt.offBadges === 0, JSON.stringify(rt));
+  }
+
+  // book→camera: putting a later chapter's heading at the top of the panel
+  // peeks the camera at that continent (no selection, no history entry)
+  const sync = await page.evaluate(async () => {
+    const a = window.__atlas;
+    const scroll = document.querySelector('#atlas-book .a-bk-scroll');
+    const chs = document.querySelectorAll('#atlas-book .a-bk-ch');
+    const det = chs[Math.min(10, chs.length - 1)];
+    const before = { cx: a.camera.cx, cy: a.camera.cy, s: a.camera.scale, url: location.search };
+    scroll.scrollTop = det.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - 4;
+    await new Promise((r) => setTimeout(r, 1400));
+    const after = { cx: a.camera.cx, cy: a.camera.cy, s: a.camera.scale };
+    return { moved: Math.abs(after.cx - before.cx) + Math.abs(after.cy - before.cy) > 1 || Math.abs(after.s - before.s) > 0.01, focusInURL: /focus=/.test(location.search) && !/focus=/.test(before.url) };
+  });
+  check('scrolling the book flies the camera without touching history', sync.moved && !sync.focusInURL, JSON.stringify(sync));
+
+  // camera→book: a map selection turns the book to its page
+  const m2b = await page.evaluate(async () => {
+    const scroll = document.querySelector('#atlas-book .a-bk-scroll');
+    scroll.scrollTop = 0;
+    await new Promise((r) => setTimeout(r, 200));
+    const before = scroll.scrollTop;
+    window.__atlas.debug.focusRegion(7);
+    await new Promise((r) => setTimeout(r, 1000));
+    const det = document.querySelectorAll('#atlas-book .a-bk-ch')[7];
+    return { before, after: scroll.scrollTop, open: !!det && det.open };
+  });
+  check('selecting a continent on the map turns the book to its chapter', m2b.open && m2b.after > m2b.before + 40, JSON.stringify(m2b));
+
+  await page.screenshot({ path: path.join(OUT, 'atlas-book.png') });
+  const real = filterErrors(errors);
+  check('no console errors with the book open', real.length === 0, real.slice(0, 3).join(' | '));
+  await browser.close();
+}
+
 // 5. forced fallback: no WebGL
 {
   const { browser, page, errors } = await launch(chosen.args, ['--disable-webgl', '--disable-3d-apis']);

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T22:14:15.373641",
+  "generated": "2026-08-19T22:41:07.170230",
   "total_triaged": 7,
   "verdicts": {
     "FATIGUED": 6,
@@ -86,7 +86,7 @@
       "line": 198,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 26,
+      "attempts": 27,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -104,7 +104,7 @@
       "line": 403,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 25,
+      "attempts": 26,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -113,7 +113,9 @@
           "reason": "21 failed attempts. Reasons: Genuine decomposition: honest uv_stability = BalabanStructuralPackage \u2192 CouplingRecursion \u2192 (via coupling_control) \u2192 defined rg_steps construction (NOT the gameable g/2^k existential). Blocker: the 3 package fields (BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression) are OPAQUE placeholder Props carrying no content to extract a CouplingRecursion from \u2014 same statement-blocker class as the file NOTE documents (the chained existential is gameable, so sorry preserved until rg_steps is a defined construction). LANDED a genuine axiom-clean brick on its road this session: coupling_tendsto_zero (g_k\u21920, limiting asymptotic freedom) from the already-proved coupling_control. Named referent: give BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression real content (Balaban polymer expansion + oscillation bounds), multi-session charter Layer 11-14.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
         }
       ],
-      "good_patterns": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
       "blocks_count": 1
     },
     {
