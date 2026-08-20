@@ -276,3 +276,35 @@ theorem fixture_bound_named_two_levels :
   apply Measurement.consistentWith_Icc <;> norm_num [fixture_precise_ratio]
 
 end PhysProof.SlackFixture
+
+-- ============================================================
+-- UPPER half-line coverage (session 861)
+--
+-- Every half-line case above was a LOWER bound (`Set.Ioi`), so the upper arm
+-- of the interval parser never ran under `--self-test`. That arm is a bare
+-- unguarded fallthrough:
+--
+--     if head in ("Set.Ici", "Set.Ioi"):
+--         return Interval(vals[0], None, ...)   -- lower
+--     return Interval(None, vals[0], ...)       -- upper  <- never reached
+--
+-- while `Set.Iic` runs 8 times and `Set.Iio` 4 times in `Validation/`. Adding
+-- `Iic` to that first tuple by mistake would read every upper-bounded claim in
+-- the corpus as a lower bound and leave the self-test green. The two entries
+-- below assert the CLASS, which is what flips if the endpoint is transposed.
+-- ============================================================
+
+-- CORPUS-SLACK-NON-DISCRIMINATING
+/-- Upper ray with an unreachably distant ceiling — the mirror of
+    `fixture_unfalsifiable_positive_ray`. The only finite endpoint sits
+    fourteen orders of magnitude above the datum. -/
+theorem fixture_upper_ray_unreachable :
+    fixture_biosphere_rate.consistentWith (Set.Iio (10 ^ 40)) := by
+  trivial
+
+-- CORPUS-SLACK-CLEAN
+/-- Upper ray with a ceiling two sigma above the datum: a revision upward
+    would violate it, so the bound discriminates. -/
+theorem fixture_upper_ray_tight :
+    fixture_biosphere_rate.consistentWith (Set.Iic (12 * 10 ^ 25)) := by
+  trivial

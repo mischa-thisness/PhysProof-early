@@ -1483,6 +1483,10 @@ SELF_TEST_EXPECT_CLASS = {
     "fixture_falsify_hypothesis_binder": CLASS_HYPOTHESIS,
     "fixture_self_banded_tautology": CLASS_SELF_BANDED,
     "Fixture_Dedup_Pair": CLASS_NON_DISCRIMINATING,
+    # s861: the UPPER half-line arm is a bare fallthrough and had no fixture.
+    # The class is what a lo/hi transposition would flip, so assert the class.
+    "fixture_upper_ray_unreachable": CLASS_NON_DISCRIMINATING,
+    "fixture_upper_ray_tight": CLASS_DISCRIMINATING,
 }
 SELF_TEST_EXPECT_FINDING = {
     "fixture_slack_20_oom_gap",
@@ -1491,8 +1495,10 @@ SELF_TEST_EXPECT_FINDING = {
     "fixture_unfalsifiable_positive_ray",
     "fixture_self_banded_tautology",
     "Fixture_Dedup_Pair",
+    "fixture_upper_ray_unreachable",
 }
 SELF_TEST_EXPECT_NOT_FINDING = {
+    "fixture_upper_ray_tight",
     "fixture_tight_landauer_style",
     "fixture_touching_endpoint",
     "fixture_weak_three_decades",
