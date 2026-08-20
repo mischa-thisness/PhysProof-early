@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T13:41:40.352682",
+  "generated": "2026-08-20T14:43:18.076875",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -32707,7 +32707,7 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::LorentzianManifold": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 110,
+      "line": 112,
       "name": "LorentzianManifold",
       "kind": "structure",
       "signature": "structure LorentzianManifold where /",
@@ -32715,7 +32715,7 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::FaithfulEmbedding": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 134,
+      "line": 136,
       "name": "FaithfulEmbedding",
       "kind": "structure",
       "signature": "structure FaithfulEmbedding (C : Type*) [CausalSet C] (M : LorentzianManifold) where /",
@@ -32723,7 +32723,7 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::hauptvermutung": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 162,
+      "line": 164,
       "name": "hauptvermutung",
       "kind": "theorem",
       "signature": "theorem hauptvermutung (C : Type*) [CausalSet C] (M\u2081 M\u2082 : LorentzianManifold) (_e\u2081 : FaithfulEmbedding C M\u2081) (_e\u2082 : FaithfulEmbedding C M\u2082) : HauptvermutungHolds C M\u2081 M\u2082",
@@ -32731,7 +32731,7 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::malament_theorem": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 188,
+      "line": 190,
       "name": "malament_theorem",
       "kind": "theorem",
       "signature": "theorem malament_theorem (M\u2081 M\u2082 : LorentzianManifold) (f : M\u2081.carrier \u2192 M\u2082.carrier) (_hbij : Function.Bijective f) (_hord : \u2200 x y, M\u2081.causalOrder x y \u2194 M\u2082.causalOrder (f x) (f y)) : MalamentTheoremHolds M\u2081 M\u2082 f",
@@ -32739,7 +32739,7 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::kleitman_rothschild_statement": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 214,
+      "line": 216,
       "name": "kleitman_rothschild_statement",
       "kind": "theorem",
       "signature": "theorem kleitman_rothschild_statement {n : \u2115} (_hn : 0 < n) : KleitmanRothschildHolds n",
@@ -32747,7 +32747,7 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::faithful_order_preserving": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 222,
+      "line": 224,
       "name": "faithful_order_preserving",
       "kind": "theorem",
       "signature": "theorem faithful_order_preserving {C : Type*} [CausalSet C] {M : LorentzianManifold} (e : FaithfulEmbedding C M) {x y : C} (h : x \u2264 y) : M.causalOrder (e.map x) (e.map y)",
@@ -32755,11 +32755,115 @@
     },
     "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::faithful_order_reflecting": {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-      "line": 228,
+      "line": 230,
       "name": "faithful_order_reflecting",
       "kind": "theorem",
       "signature": "theorem faithful_order_reflecting {C : Type*} [CausalSet C] {M : LorentzianManifold} (e : FaithfulEmbedding C M) {x y : C} (h : M.causalOrder (e.map x) (e.map y)) : x \u2264 y",
       "hash": "2af72dc20025d0af"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::VolumeFaithfulEmbedding": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 274,
+      "name": "VolumeFaithfulEmbedding",
+      "kind": "structure",
+      "signature": "structure VolumeFaithfulEmbedding (C : Type*) [CausalSet C] (M : LorentzianManifold) extends FaithfulEmbedding C M where /",
+      "hash": "e68f8f76f90fb721"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::countingSpacetime": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 287,
+      "name": "countingSpacetime",
+      "kind": "def",
+      "signature": "noncomputable def countingSpacetime (C : Type) [CausalSet C] : LorentzianManifold where carrier",
+      "hash": "1f2a1d94fd7b126f"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::floorSpacetime": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 304,
+      "name": "floorSpacetime",
+      "kind": "def",
+      "signature": "def floorSpacetime (C : Type) [CausalSet C] : LorentzianManifold where carrier",
+      "hash": "59fba00aeb038946"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::floorEmbedding": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 316,
+      "name": "floorEmbedding",
+      "kind": "def",
+      "signature": "def floorEmbedding (C : Type) [CausalSet C] : FaithfulEmbedding C (floorSpacetime C) where map",
+      "hash": "22f5cc54208bca06"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::countingEmbedding": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 330,
+      "name": "countingEmbedding",
+      "kind": "def",
+      "signature": "noncomputable def countingEmbedding (C : Type) [CausalSet C] : VolumeFaithfulEmbedding C (countingSpacetime C) where map",
+      "hash": "1ca4e3e724381e61"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::zeroVolume_no_volumeFaithfulEmbedding": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 350,
+      "name": "zeroVolume_no_volumeFaithfulEmbedding",
+      "kind": "theorem",
+      "signature": "theorem zeroVolume_no_volumeFaithfulEmbedding {C : Type*} [CausalSet C] (x : C) (M : LorentzianManifold) (hzero : \u2200 S, M.volume S = 0) : IsEmpty (VolumeFaithfulEmbedding C M)",
+      "hash": "3d669512846bbcfb"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::floorSpacetime_no_volumeFaithfulEmbedding": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 363,
+      "name": "floorSpacetime_no_volumeFaithfulEmbedding",
+      "kind": "theorem",
+      "signature": "theorem floorSpacetime_no_volumeFaithfulEmbedding (C : Type) [CausalSet C] (x : C) : IsEmpty (VolumeFaithfulEmbedding C (floorSpacetime C))",
+      "hash": "d0124138239d72ca"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::spacelikePairSpacetime": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 373,
+      "name": "spacelikePairSpacetime",
+      "kind": "def",
+      "signature": "noncomputable def spacelikePairSpacetime : LorentzianManifold where carrier",
+      "hash": "ffe7cb097406afe7"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::pointSpacetime": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 385,
+      "name": "pointSpacetime",
+      "kind": "def",
+      "signature": "def pointSpacetime : LorentzianManifold.{0} where carrier",
+      "hash": "2f63bd7ec1bfb961"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::spacelikePairSpacetime_has_spacelike_pair": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 396,
+      "name": "spacelikePairSpacetime_has_spacelike_pair",
+      "kind": "theorem",
+      "signature": "theorem spacelikePairSpacetime_has_spacelike_pair : \u2203 x y : spacelikePairSpacetime.carrier, \u00ac spacelikePairSpacetime.causalOrder x y \u2227 \u00ac spacelikePairSpacetime.causalOrder y x",
+      "hash": "09207de76a346818"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::spacelikePairSpacetime_volume_pos": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 403,
+      "name": "spacelikePairSpacetime_volume_pos",
+      "kind": "theorem",
+      "signature": "theorem spacelikePairSpacetime_volume_pos : 0 < spacelikePairSpacetime.volume Set.univ",
+      "hash": "6d5cd9bcb7eabcae"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::pointSpacetime_no_spacelike_pair": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 412,
+      "name": "pointSpacetime_no_spacelike_pair",
+      "kind": "theorem",
+      "signature": "theorem pointSpacetime_no_spacelike_pair : \u00ac \u2203 x y : pointSpacetime.carrier, \u00ac pointSpacetime.causalOrder x y \u2227 \u00ac pointSpacetime.causalOrder y x",
+      "hash": "52c229ecb61f7e45"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::pointSpacetime_volume_zero": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 420,
+      "name": "pointSpacetime_volume_zero",
+      "kind": "theorem",
+      "signature": "theorem pointSpacetime_volume_zero : pointSpacetime.volume Set.univ = 0 := rfl",
+      "hash": "ed7e6132b378abfb"
     },
     "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean::SimplicialMesh": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
@@ -52643,7 +52747,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 133,
+      "line": 134,
       "name": "SymBilinForm",
       "kind": "structure",
       "signature": "structure SymBilinForm where /",
@@ -52651,7 +52755,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.eval": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 147,
+      "line": 148,
       "name": "SymBilinForm.eval",
       "kind": "def",
       "signature": "def SymBilinForm.eval (B : SymBilinForm) (v : Fin 4 \u2192 \u211d) : \u211d := B.toFun v v /",
@@ -52659,7 +52763,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::minkowskiMetric": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 155,
+      "line": 156,
       "name": "minkowskiMetric",
       "kind": "def",
       "signature": "noncomputable def minkowskiMetric : SymBilinForm where toFun u v",
@@ -52667,7 +52771,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::isNull": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 162,
+      "line": 163,
       "name": "isNull",
       "kind": "def",
       "signature": "def isNull (k : Fin 4 \u2192 \u211d) : Prop := minkowskiMetric.eval k = 0 /",
@@ -52675,7 +52779,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.smul": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 166,
+      "line": 167,
       "name": "SymBilinForm.smul",
       "kind": "def",
       "signature": "noncomputable def SymBilinForm.smul (c : \u211d) (B : SymBilinForm) : SymBilinForm where toFun u v",
@@ -52683,7 +52787,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.add": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 173,
+      "line": 174,
       "name": "SymBilinForm.add",
       "kind": "def",
       "signature": "noncomputable def SymBilinForm.add (B\u2081 B\u2082 : SymBilinForm) : SymBilinForm where toFun u v",
@@ -52691,7 +52795,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.sub": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 180,
+      "line": 181,
       "name": "SymBilinForm.sub",
       "kind": "def",
       "signature": "noncomputable def SymBilinForm.sub (B\u2081 B\u2082 : SymBilinForm) : SymBilinForm where toFun u v",
@@ -52699,7 +52803,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.add_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 197,
+      "line": 198,
       "name": "SymBilinForm.add_left",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.add_left (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun (u + v) w = B.toFun u w + B.toFun v w",
@@ -52707,7 +52811,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.add_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 204,
+      "line": 205,
       "name": "SymBilinForm.add_right",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.add_right (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun u (v + w) = B.toFun u v + B.toFun u w",
@@ -52715,7 +52819,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.zero_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 211,
+      "line": 212,
       "name": "SymBilinForm.zero_left",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.zero_left (B : SymBilinForm) (w : Fin 4 \u2192 \u211d) : B.toFun 0 w = 0",
@@ -52723,7 +52827,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.zero_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 222,
+      "line": 223,
       "name": "SymBilinForm.zero_right",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.zero_right (B : SymBilinForm) (u : Fin 4 \u2192 \u211d) : B.toFun u 0 = 0",
@@ -52731,7 +52835,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.smul_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 227,
+      "line": 228,
       "name": "SymBilinForm.smul_left",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.smul_left (B : SymBilinForm) (a : \u211d) (u w : Fin 4 \u2192 \u211d) : B.toFun (a \u2022 u) w = a * B.toFun u w",
@@ -52739,7 +52843,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.smul_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 235,
+      "line": 236,
       "name": "SymBilinForm.smul_right",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.smul_right (B : SymBilinForm) (a : \u211d) (u v : Fin 4 \u2192 \u211d) : B.toFun u (a \u2022 v) = a * B.toFun u v",
@@ -52747,7 +52851,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.sub_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 243,
+      "line": 244,
       "name": "SymBilinForm.sub_left",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.sub_left (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun (u - v) w = B.toFun u w - B.toFun v w",
@@ -52755,7 +52859,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.sub_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 250,
+      "line": 251,
       "name": "SymBilinForm.sub_right",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.sub_right (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun u (v - w) = B.toFun u v - B.toFun u w",
@@ -52763,7 +52867,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::SymBilinForm.polarization": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 258,
+      "line": 259,
       "name": "SymBilinForm.polarization",
       "kind": "theorem",
       "signature": "theorem SymBilinForm.polarization (B : SymBilinForm) (u v : Fin 4 \u2192 \u211d) : 4 * B.toFun u v = B.eval (u + v) - B.eval (u - v)",
@@ -52771,7 +52875,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::null_orthogonal_vanish": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 269,
+      "line": 270,
       "name": "null_orthogonal_vanish",
       "kind": "theorem",
       "signature": "theorem null_orthogonal_vanish (B : SymBilinForm) (hB : \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 B.eval k = 0) (u v : Fin 4 \u2192 \u211d) (hu : isNull u) (hv : isNull v) (horth : minkowskiMetric.toFun u v = 0) : B.toFun u v = 0",
@@ -52779,7 +52883,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::null_determines_tensor": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 304,
+      "line": 305,
       "name": "null_determines_tensor",
       "kind": "theorem",
       "signature": "theorem null_determines_tensor (B : SymBilinForm) (hB : \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 B.eval k = 0) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, B.toFun u v = f * minkowskiMetric.toFun u v",
@@ -52787,7 +52891,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::JacobsonData": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 564,
+      "line": 565,
       "name": "JacobsonData",
       "kind": "structure",
       "signature": "structure JacobsonData where /",
@@ -52795,7 +52899,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::ClausiusOnAllHorizons": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 586,
+      "line": 587,
       "name": "ClausiusOnAllHorizons",
       "kind": "def",
       "signature": "def ClausiusOnAllHorizons (data : JacobsonData) : Prop := \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 data.ricci.eval k = 8 * Real.pi * data.G_newton * data.stressEnergy.eval k",
@@ -52803,7 +52907,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::jacobson_einstein_from_thermodynamics": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 618,
+      "line": 619,
       "name": "jacobson_einstein_from_thermodynamics",
       "kind": "theorem",
       "signature": "theorem jacobson_einstein_from_thermodynamics (data : JacobsonData) (hClausius : ClausiusOnAllHorizons data) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = 8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v + f * minkowskiMetric.toFun u v",
@@ -52811,7 +52915,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::clausius_vacuum_implies_ricci_proportional": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 653,
+      "line": 654,
       "name": "clausius_vacuum_implies_ricci_proportional",
       "kind": "theorem",
       "signature": "theorem clausius_vacuum_implies_ricci_proportional (data : JacobsonData) (hVacuum : \u2200 u v, data.stressEnergy.toFun u v = 0) (hClausius : ClausiusOnAllHorizons data) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = f * minkowskiMetric.toFun u v",
@@ -52819,7 +52923,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::minkowski_symmetric": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 666,
+      "line": 667,
       "name": "minkowski_symmetric",
       "kind": "theorem",
       "signature": "theorem minkowski_symmetric (u v : Fin 4 \u2192 \u211d) : minkowskiMetric.toFun u v = minkowskiMetric.toFun v u",
@@ -52827,7 +52931,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::exists_null_vector": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 672,
+      "line": 673,
       "name": "exists_null_vector",
       "kind": "theorem",
       "signature": "theorem exists_null_vector : \u2203 k : Fin 4 \u2192 \u211d, isNull k \u2227 k \u2260 0",
@@ -52835,7 +52939,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::GravityIsEquationOfStateHolds": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 713,
+      "line": 714,
       "name": "GravityIsEquationOfStateHolds",
       "kind": "def",
       "signature": "def GravityIsEquationOfStateHolds : Prop := \u2200 data : JacobsonData, ClausiusOnAllHorizons data \u2192 \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = 8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v + f * minkowskiMetric.toFun u v theorem gravity_is_equation_of_state : GravityIsEquationOfStateHolds",
@@ -52843,7 +52947,7 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::gravity_is_equation_of_state": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 720,
+      "line": 721,
       "name": "gravity_is_equation_of_state",
       "kind": "theorem",
       "signature": "theorem gravity_is_equation_of_state : GravityIsEquationOfStateHolds := fun data hClausius => jacobson_einstein_from_thermodynamics data hClausius /",
@@ -52851,11 +52955,83 @@
     },
     "PhysProof/Physics/Quantum/JacobsonDerivation.lean::verlinde_entropic_gravity": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 742,
+      "line": 743,
       "name": "verlinde_entropic_gravity",
       "kind": "theorem",
       "signature": "theorem verlinde_entropic_gravity : VerlindeEntropicGravityHolds := VerlindeEntropicGravityHolds.placeholder",
       "hash": "15197fc850fc95c3"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::energyDensityForm": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 777,
+      "name": "energyDensityForm",
+      "kind": "def",
+      "signature": "noncomputable def energyDensityForm : SymBilinForm where toFun u v",
+      "hash": "e9da1e641b9cc39e"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::nullGenerator": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 786,
+      "name": "nullGenerator",
+      "kind": "def",
+      "signature": "def nullGenerator : Fin 4 \u2192 \u211d := ![1, 1, 0, 0] theorem nullGenerator_isNull : isNull nullGenerator",
+      "hash": "e80d4339dfc553f1"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::nullGenerator_isNull": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 788,
+      "name": "nullGenerator_isNull",
+      "kind": "theorem",
+      "signature": "theorem nullGenerator_isNull : isNull nullGenerator := by unfold isNull SymBilinForm.eval nullGenerator minkowskiMetric simp /",
+      "hash": "ae998e24506e53c0"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::zeroJacobsonData": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 793,
+      "name": "zeroJacobsonData",
+      "kind": "def",
+      "signature": "noncomputable def zeroJacobsonData : JacobsonData where ricci",
+      "hash": "2ebd0f03b1de388d"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::nullDustJacobsonData": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 806,
+      "name": "nullDustJacobsonData",
+      "kind": "def",
+      "signature": "noncomputable def nullDustJacobsonData : JacobsonData where ricci",
+      "hash": "6cc92e3ce3ae0f8a"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::nullDust_clausius": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 812,
+      "name": "nullDust_clausius",
+      "kind": "theorem",
+      "signature": "theorem nullDust_clausius : ClausiusOnAllHorizons nullDustJacobsonData := by intro k _ show energyDensityForm.eval k = 8 * Real.pi * 1 * (SymBilinForm.smul (1 / (8 * Real.pi)) energyDensityForm).eval k unfold SymBilinForm.eval SymBilinForm.smul have hpi : (8 : \u211d) * Real.pi \u2260 0",
+      "hash": "4c2ee86c5624b596"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::nullDust_nondegenerate": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 822,
+      "name": "nullDust_nondegenerate",
+      "kind": "theorem",
+      "signature": "theorem nullDust_nondegenerate : isNull nullGenerator \u2227 nullDustJacobsonData.ricci.eval nullGenerator \u2260 0 \u2227 nullDustJacobsonData.stressEnergy.eval nullGenerator \u2260 0",
+      "hash": "1e71af108c248b47"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::zeroJacobsonData_clausius_is_vacuous": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 837,
+      "name": "zeroJacobsonData_clausius_is_vacuous",
+      "kind": "theorem",
+      "signature": "theorem zeroJacobsonData_clausius_is_vacuous : ClausiusOnAllHorizons zeroJacobsonData \u2227 (\u2200 v, zeroJacobsonData.ricci.eval v = 0) \u2227 (\u2200 v, zeroJacobsonData.stressEnergy.eval v = 0)",
+      "hash": "85449397691d98fb"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::zeroJacobsonData_not_nondegenerate": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 856,
+      "name": "zeroJacobsonData_not_nondegenerate",
+      "kind": "theorem",
+      "signature": "theorem zeroJacobsonData_not_nondegenerate : \u00ac \u2203 k, isNull k \u2227 zeroJacobsonData.ricci.eval k \u2260 0 \u2227 zeroJacobsonData.stressEnergy.eval k \u2260 0",
+      "hash": "7ee0e441b5ff551b"
     },
     "PhysProof/Physics/Quantum/MandelstamTammConstant.lean::mtSaturationCoefficient": {
       "file": "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
@@ -56075,7 +56251,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::pregeometry_thesis": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 184,
+      "line": 185,
       "name": "pregeometry_thesis",
       "kind": "theorem",
       "signature": "theorem pregeometry_thesis : PregeometryThesisHolds := PregeometryThesisHolds.placeholder",
@@ -56083,7 +56259,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::bits_to_geometry": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 201,
+      "line": 202,
       "name": "bits_to_geometry",
       "kind": "theorem",
       "signature": "theorem bits_to_geometry : BitsToGeometryHolds := BitsToGeometryHolds.placeholder /",
@@ -56091,7 +56267,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::geometry_to_gravity": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 212,
+      "line": 213,
       "name": "geometry_to_gravity",
       "kind": "theorem",
       "signature": "theorem geometry_to_gravity : GeometryToGravityHolds := GeometryToGravityHolds.placeholder /",
@@ -56099,7 +56275,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::gravity_to_matter": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 223,
+      "line": 224,
       "name": "gravity_to_matter",
       "kind": "theorem",
       "signature": "theorem gravity_to_matter : GravityToMatterHolds := GravityToMatterHolds.placeholder /",
@@ -56107,7 +56283,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::the_bootstrap": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 240,
+      "line": 241,
       "name": "the_bootstrap",
       "kind": "theorem",
       "signature": "theorem the_bootstrap : BootstrapHolds := BootstrapHolds.placeholder",
@@ -56115,7 +56291,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::universe_bit_count_bound": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 260,
+      "line": 261,
       "name": "universe_bit_count_bound",
       "kind": "theorem",
       "signature": "theorem universe_bit_count_bound : UniverseBitCountBoundHolds := UniverseBitCountBoundHolds.placeholder",
@@ -56123,7 +56299,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::bits_to_geometry_unconditional": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 297,
+      "line": 306,
       "name": "bits_to_geometry_unconditional",
       "kind": "theorem",
       "signature": "theorem bits_to_geometry_unconditional (C : Type) [_h : PhysProof.Pregeometry.CausalSet C] : \u2203 (M : PhysProof.Pregeometry.LorentzianManifold.{0}), Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C M)",
@@ -56131,7 +56307,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::geometry_to_gravity_unconditional": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 349,
+      "line": 365,
       "name": "geometry_to_gravity_unconditional",
       "kind": "theorem",
       "signature": "theorem geometry_to_gravity_unconditional : \u2203 (data : PhysProof.Jacobson.JacobsonData), PhysProof.Jacobson.ClausiusOnAllHorizons data",
@@ -56139,7 +56315,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::gravity_to_matter_unconditional": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 393,
+      "line": 415,
       "name": "gravity_to_matter_unconditional",
       "kind": "theorem",
       "signature": "theorem gravity_to_matter_unconditional : \u2203 (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim",
@@ -56147,7 +56323,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::the_bootstrap_unconditional": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 433,
+      "line": 455,
       "name": "the_bootstrap_unconditional",
       "kind": "theorem",
       "signature": "theorem the_bootstrap_unconditional : \u2203 (kT_ln2 : \u211d), 0 < kT_ln2",
@@ -56155,7 +56331,7 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::universe_bit_count_bound_unconditional": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 460,
+      "line": 482,
       "name": "universe_bit_count_bound_unconditional",
       "kind": "theorem",
       "signature": "theorem universe_bit_count_bound_unconditional : \u2203 (R E G : \u211d), 0 < R \u2227 0 < E \u2227 0 < G \u2227 \u2203 (S A : \u211d), 0 \u2264 S \u2227 0 \u2264 A \u2227 S \u2264 A / (4 * G)",
@@ -56163,11 +56339,67 @@
     },
     "PhysProof/Targets/PregeometryTarget.lean::pregeometry_thesis_unconditional": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 493,
+      "line": 521,
       "name": "pregeometry_thesis_unconditional",
       "kind": "theorem",
       "signature": "theorem pregeometry_thesis_unconditional : /- bits \u2192 geometry: every causal set faithfully embeds somewhere -/ (\u2200 (C : Type) [PhysProof.Pregeometry.CausalSet C], \u2203 (M : PhysProof.Pregeometry.LorentzianManifold.{0}), Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C M)) \u2227 /- geometry \u2192 gravity: Jacobson data satisfying Clausius exists -/ (\u2203 (data : PhysProof.Jacobson.JacobsonData), PhysProof.Jacobson.ClausiusOnAllHorizons data) \u2227 /- gravity \u2192 matter: a positive-dimension Lorentzian target exist",
       "hash": "c93e398816b6a92b"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::bits_to_geometry_unconditional_strong": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 590,
+      "name": "bits_to_geometry_unconditional_strong",
+      "kind": "theorem",
+      "signature": "theorem bits_to_geometry_unconditional_strong (C : Type) [PhysProof.Pregeometry.CausalSet C] : \u2203 (M : PhysProof.Pregeometry.LorentzianManifold.{0}), Nonempty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C M)",
+      "hash": "473ec1ba8d47b467"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::bits_to_geometry_grade_separation": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 604,
+      "name": "bits_to_geometry_grade_separation",
+      "kind": "theorem",
+      "signature": "theorem bits_to_geometry_grade_separation (C : Type) [PhysProof.Pregeometry.CausalSet C] (x : C) : Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C (PhysProof.Pregeometry.floorSpacetime C)) \u2227 IsEmpty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C (PhysProof.Pregeometry.floorSpacetime C)) \u2227 Nonempty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C (PhysProof.Pregeometry.countingSpacetime C))",
+      "hash": "97b01ea9dc6abb33"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::geometry_to_gravity_unconditional_strong": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 625,
+      "name": "geometry_to_gravity_unconditional_strong",
+      "kind": "theorem",
+      "signature": "theorem geometry_to_gravity_unconditional_strong : \u2203 (data : PhysProof.Jacobson.JacobsonData), PhysProof.Jacobson.ClausiusOnAllHorizons data \u2227 \u2203 k, PhysProof.Jacobson.isNull k \u2227 data.ricci.eval k \u2260 0 \u2227 data.stressEnergy.eval k \u2260 0",
+      "hash": "3a38c1037fe026d0"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::geometry_to_gravity_grade_separation": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 643,
+      "name": "geometry_to_gravity_grade_separation",
+      "kind": "theorem",
+      "signature": "theorem geometry_to_gravity_grade_separation : PhysProof.Jacobson.ClausiusOnAllHorizons PhysProof.Jacobson.zeroJacobsonData \u2227 (\u00ac \u2203 k, PhysProof.Jacobson.isNull k \u2227 PhysProof.Jacobson.zeroJacobsonData.ricci.eval k \u2260 0 \u2227 PhysProof.Jacobson.zeroJacobsonData.stressEnergy.eval k \u2260 0) \u2227 PhysProof.Jacobson.ClausiusOnAllHorizons PhysProof.Jacobson.nullDustJacobsonData",
+      "hash": "7cb2713ec35c9f8d"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::gravity_to_matter_unconditional_strong": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 666,
+      "name": "gravity_to_matter_unconditional_strong",
+      "kind": "theorem",
+      "signature": "theorem gravity_to_matter_unconditional_strong : \u2203 (M : PhysProof.Pregeometry.LorentzianManifold.{0}), 0 < M.dim \u2227 0 < M.volume Set.univ \u2227 \u2203 x y : M.carrier, \u00ac M.causalOrder x y \u2227 \u00ac M.causalOrder y x",
+      "hash": "788a170bff5c9a89"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::gravity_to_matter_grade_separation": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 681,
+      "name": "gravity_to_matter_grade_separation",
+      "kind": "theorem",
+      "signature": "theorem gravity_to_matter_grade_separation : 0 < PhysProof.Pregeometry.pointSpacetime.dim \u2227 PhysProof.Pregeometry.pointSpacetime.volume Set.univ = 0 \u2227 (\u00ac \u2203 x y : PhysProof.Pregeometry.pointSpacetime.carrier, \u00ac PhysProof.Pregeometry.pointSpacetime.causalOrder x y \u2227 \u00ac PhysProof.Pregeometry.pointSpacetime.causalOrder y x)",
+      "hash": "830becede04cf17d"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean::pregeometry_thesis_unconditional_strong": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 705,
+      "name": "pregeometry_thesis_unconditional_strong",
+      "kind": "theorem",
+      "signature": "theorem pregeometry_thesis_unconditional_strong : (\u2200 (C : Type) [PhysProof.Pregeometry.CausalSet C], \u2203 (M : PhysProof.Pregeometry.LorentzianManifold.{0}), Nonempty (PhysProof.Pregeometry.VolumeFaithfulEmbedding C M)) \u2227 (\u2203 (data : PhysProof.Jacobson.JacobsonData), PhysProof.Jacobson.ClausiusOnAllHorizons data \u2227 \u2203 k, PhysProof.Jacobson.isNull k \u2227 data.ricci.eval k \u2260 0 \u2227 data.stressEnergy.eval k \u2260 0) \u2227 (\u2203 (M : PhysProof.Pregeometry.LorentzianManifold.{0}), 0 < M.dim \u2227 0 < M.volume Set.univ \u2227 \u2203 x y ",
+      "hash": "c0a899d883a59bae"
     },
     "PhysProof/Targets/RiemannHypothesis.lean::NontrivialZetaZero": {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",

@@ -104,9 +104,9 @@
  {
   "detector": "detect-empirical-slack",
   "executable": 691,
-  "covered": 576,
-  "pct": 83.4,
-  "unrun_analysis_lines": 57,
+  "covered": 577,
+  "pct": 83.5,
+  "unrun_analysis_lines": 56,
   "unrun_analysis_fns": [
    [
     "_p_atom",
@@ -114,7 +114,7 @@
    ],
    [
     "parse_bound",
-    11
+    10
    ],
    [
     "blank_comments",
@@ -199,14 +199,10 @@
  {
   "detector": "detect-unfalsifiable-prediction",
   "executable": 535,
-  "covered": 431,
-  "pct": 80.6,
-  "unrun_analysis_lines": 73,
+  "covered": 435,
+  "pct": 81.3,
+  "unrun_analysis_lines": 69,
   "unrun_analysis_fns": [
-   [
-    "parse_bound",
-    11
-   ],
    [
     "_balanced",
     9
@@ -214,6 +210,10 @@
    [
     "atom",
     8
+   ],
+   [
+    "parse_bound",
+    7
    ],
    [
     "resolve_measurement",

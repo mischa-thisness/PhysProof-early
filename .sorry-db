@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T14:43:16.841135",
+  "generated": "2026-08-20T15:07:20.598195",
   "stats": {
     "total": 8,
     "open": 7,
@@ -93,7 +93,8 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    }
+    },
+    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
     {
@@ -19839,8 +19840,7 @@
           "timestamp": "2026-08-20T14:51:11.671675"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 860
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -57687,5 +57687,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }
