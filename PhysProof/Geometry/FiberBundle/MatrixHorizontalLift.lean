@@ -995,6 +995,158 @@ example : ∀ t ∈ Icc (0 : ℝ) 1,
 
 end SUBridge
 
+/-! ## Time reversal — the inverse transport is itself a transport (session 855)
+
+s853 proved transport is right multiplication by ONE group element and s854
+proved that element acts bijectively (`mul_left_bijective_of_mem_unitary`).
+Both statements are about the map. Neither says the *inverse map is again a
+transport* — that the element `star (g T)` is realised by running some
+connection of the same kind, rather than merely existing in the group.
+
+That is what this section proves, and the mechanism is time reversal.
+
+**Why the grade matters.** The §Equivariance and §SpecialUnitary theorems
+take the velocity within `Ici t` — a RIGHT derivative, which is the natural
+grade for a forward-marching ODE and is exactly the wrong grade here:
+reflecting `Ici t` gives `Iic (T - t)`, and the hypothesis no longer has the
+shape the conclusion needs. The `Icc 0 T` grade used by
+`matrixLift_chained_exists` is symmetric under `σ ↦ T - σ`, so the reflection
+maps the hypothesis set onto itself and `HasDerivWithinAt.scomp` applies with
+no side conditions. The whole section is stated at that grade for that
+reason.
+
+**Honest scope — this is not yet a holonomy group.** Classically the
+holonomy group is the set of transports around CLOSED LOOPS in a base
+manifold, and its being a subgroup is the standing room for Ambrose–Singer.
+Here the base is an interval, not a manifold with loops, so what is proved
+below is the closure property itself — inverses — and not the group. Two
+further pieces are needed before the word "holonomy" is earned: a base with
+loops, and concatenation (which is `matrixLift_chained_exists` plus a
+seam, `hasDerivWithinAt_Icc_glue` in `HorizontalLiftPicard.lean`). Neither
+is claimed here. -/
+
+section Reversal
+
+omit [CompleteSpace 𝔸] in
+/-- **Reflecting a solution solves the reversed equation.** If `g` is a lift
+for the coefficient `A` on `[0, T]`, then `σ ↦ g (T - σ)` is a lift on the
+same interval for the reversed coefficient `Ã σ = -A (T - σ)`.
+
+The proof is one application of `HasDerivWithinAt.scomp` along the affine
+reflection `σ ↦ T - σ`, whose derivative is `-1`; the sign it contributes is
+precisely the sign that turns `A` into `-A`. `Icc 0 T` is mapped to itself by
+the reflection, which is the only side condition. -/
+theorem matrixLift_reverse
+    (A : ℝ → 𝔸) (T : ℝ) (g : ℝ → 𝔸)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ∀ s ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt (fun σ => g (T - σ))
+        (-((-(A (T - s))) * g (T - s))) (Icc (0 : ℝ) T) s := by
+  intro s hs
+  obtain ⟨hs0, hsT⟩ := hs
+  have hmem : T - s ∈ Icc (0 : ℝ) T := ⟨by linarith, by linarith⟩
+  have hmaps : MapsTo (fun σ : ℝ => T - σ) (Icc (0 : ℝ) T) (Icc (0 : ℝ) T) := by
+    rintro σ ⟨h0, h1⟩
+    exact ⟨by linarith, by linarith⟩
+  have haff : HasDerivWithinAt (fun σ : ℝ => T - σ) (-1) (Icc (0 : ℝ) T) s := by
+    simpa using (hasDerivWithinAt_id s (Icc (0 : ℝ) T)).const_sub T
+  have h := (hg (T - s) hmem).scomp s haff hmaps
+  simpa [Function.comp, neg_mul] using h
+
+omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **Reversal is an involution.** Reflecting twice is the identity — the way
+back of the way back is the way there. Stated on the curve; the same
+`sub_sub_cancel` gives it for the coefficient. -/
+theorem reverse_involutive (T : ℝ) (g : ℝ → 𝔸) :
+    (fun σ : ℝ => (fun τ : ℝ => g (T - τ)) (T - σ)) = g := by
+  funext σ
+  simp
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The reversed coefficient is still anti-Hermitian.** `u(n)` is closed
+under the reversal, so the reversed connection is a connection of the same
+kind — this is what makes the inverse transport an admissible transport
+rather than merely an element of the group. -/
+theorem reverse_star_eq_neg [StarAddMonoid 𝔸]
+    (A : ℝ → 𝔸) (T : ℝ)
+    (hA : ∀ t ∈ Icc (0 : ℝ) T, star (A t) = -A t) :
+    ∀ s ∈ Icc (0 : ℝ) T, star (-(A (T - s))) = -(-(A (T - s))) := by
+  intro s hs
+  obtain ⟨hs0, hsT⟩ := hs
+  have hmem : T - s ∈ Icc (0 : ℝ) T := ⟨by linarith, by linarith⟩
+  rw [star_neg, hA (T - s) hmem]
+
+omit [CompleteSpace 𝔸] in
+/-- **The inverse of a transport is itself a transport.**
+
+Let `g` be a lift for `A` on `[0, T]` starting at `1`, with unitary endpoint.
+Then there is a lift `h` for the REVERSED coefficient, also starting at `1`,
+whose endpoint is `star (g T)` — the inverse of the original transport.
+
+`h` is the reflected curve right-translated by `star (g T)`; right
+translation preserves solutions (the §Equivariance mechanism, here at the
+`Icc` grade) and the two endpoint values are the two unitarity equations.
+
+This is the closure-under-inverses half of "the transports form a group".
+The other two halves are the identity (take `A = 0`, `g = 1`) and products
+(concatenation — see the section header for why that is not claimed here). -/
+theorem matrixLift_reverse_star_transport [StarRing 𝔸]
+    (A : ℝ → 𝔸) (T : ℝ) (g : ℝ → 𝔸)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t)
+    (hg0 : g 0 = 1) (hu : g T ∈ unitary 𝔸) :
+    ∃ h : ℝ → 𝔸, h 0 = 1 ∧ h T = star (g T) ∧
+      ∀ s ∈ Icc (0 : ℝ) T,
+        HasDerivWithinAt h (-((-(A (T - s))) * h s)) (Icc (0 : ℝ) T) s := by
+  refine ⟨fun σ => g (T - σ) * star (g T), ?_, ?_, ?_⟩
+  · show g (T - 0) * star (g T) = 1
+    rw [sub_zero]
+    exact (Unitary.mem_iff.mp hu).2
+  · show g (T - T) * star (g T) = star (g T)
+    rw [sub_self, hg0, one_mul]
+  · intro s hs
+    have h := (matrixLift_reverse A T g hg s hs).mul_const (star (g T))
+    have heq : -((-(A (T - s))) * g (T - s)) * star (g T)
+        = -((-(A (T - s))) * (g (T - s) * star (g T))) := by
+      noncomm_ring
+    rwa [heq] at h
+
+-- Type-check verification (Core Principle 6)
+#check @matrixLift_reverse
+#check @reverse_involutive
+#check @reverse_star_eq_neg
+#check @matrixLift_reverse_star_transport
+
+-- Inline probe (Core Principle 6): the reversal theorem applied to a
+-- NON-CONSTANT solution, so the probe checks the mechanism and not just
+-- satisfiability. For a square-zero `N` the affine curve `g t = 1 - t • N`
+-- solves `g' = -(N · g)` exactly, because `N · (t • N) = t • N² = 0` kills
+-- the only term that would spoil it.
+example (N : 𝔸) (hN : N * N = 0) (T : ℝ) :
+    ∀ s ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt (fun σ : ℝ => (1 : 𝔸) - (T - σ) • N)
+        (-((-N) * ((1 : 𝔸) - (T - s) • N))) (Icc (0 : ℝ) T) s := by
+  refine matrixLift_reverse (fun _ => N) T (fun t => (1 : 𝔸) - t • N) ?_
+  intro t _
+  have h : HasDerivWithinAt (fun t : ℝ => (1 : 𝔸) - t • N) (-N) (Icc (0 : ℝ) T) t := by
+    simpa using (hasDerivWithinAt_const t (Icc (0 : ℝ) T) (1 : 𝔸)).sub
+      ((hasDerivWithinAt_id t (Icc (0 : ℝ) T)).smul_const N)
+  have heq : -(N * ((1 : 𝔸) - t • N)) = -N := by
+    rw [mul_sub, mul_one, mul_smul_comm, hN, smul_zero, sub_zero]
+  rwa [heq]
+
+-- Inline probe: the square-zero class is inhabited by a NONZERO element, so
+-- the probe above is not vacuous.
+example : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) * (!![0, 1; 0, 0]) = 0 := by
+  constructor
+  · intro h
+    have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) h
+    simp at this
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_succ]
+
+end Reversal
+
 end MatrixHorizontalLift
 
 end PhysProof
@@ -1023,6 +1175,10 @@ assert_no_sorry MatrixHorizontalLift.mul_left_bijective_of_mem_unitary
 assert_no_sorry MatrixHorizontalLift.transport_comp
 assert_no_sorry MatrixHorizontalLift.transport_mem_specialUnitaryGroup
 assert_no_sorry MatrixHorizontalLift.exists_matrixLift_mem_specialUnitaryGroup
+assert_no_sorry MatrixHorizontalLift.matrixLift_reverse
+assert_no_sorry MatrixHorizontalLift.reverse_involutive
+assert_no_sorry MatrixHorizontalLift.reverse_star_eq_neg
+assert_no_sorry MatrixHorizontalLift.matrixLift_reverse_star_transport
 end PhysProof
 -- ============================================================
 
@@ -1051,5 +1207,9 @@ assert_pure_kernel mul_left_bijective_of_mem_unitary
 assert_pure_kernel transport_comp
 assert_pure_kernel transport_mem_specialUnitaryGroup
 assert_pure_kernel exists_matrixLift_mem_specialUnitaryGroup
+assert_pure_kernel matrixLift_reverse
+assert_pure_kernel reverse_involutive
+assert_pure_kernel reverse_star_eq_neg
+assert_pure_kernel matrixLift_reverse_star_transport
 end PhysProof.MatrixHorizontalLift
 -- ============================================================
