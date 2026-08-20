@@ -16,6 +16,16 @@ import re
 import subprocess
 import sys
 
+try:
+    import numpy as _np  # optional; a pure-Python fallback follows
+except Exception:  # pragma: no cover - numpy absent
+    _np = None
+
+# `--no-numpy` forces the pure-Python path. A fallback nobody can run is a
+# fallback nobody has tested — the same lesson the s859 self-test audit
+# landed one layer up. Mirrors `scripts/build-proof-atlas.py`.
+_FORCE_PURE_PY = "--no-numpy" in sys.argv
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 SORRY_DB = os.path.join(PROJECT_ROOT, ".sorry-db")
@@ -378,6 +388,16 @@ def _build_adjacency(sorry_db_path):
     return adj, id_to_idx, nodes
 
 
+# An optimisation with no instrumentation cannot be known to work. Measured
+# s860: the cache below had gone SIXTEEN consecutive sessions without a hit —
+# 32 entries at 16 distinct matrix dimensions, two per session, node count
+# marching 370 -> 397 — because a session that adds a dashboard node changes
+# the matrix size, hence the key. It was a write-only cache costing eviction
+# bookkeeping and saving nothing, and nothing was counting. These stats are
+# printed on every run so the next reader does not have to reconstruct that
+# from the cache file's dimension histogram.
+_EIG_STATS = {"hits": 0, "misses": 0}
+
 _EIG_CACHE_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     ".universe-eig-cache.json")
@@ -418,7 +438,9 @@ def _eigenvalues_symmetric(matrix):
         cache = {}
     hit = cache.get(key)
     if hit is not None:
+        _EIG_STATS["hits"] += 1
         return hit
+    _EIG_STATS["misses"] += 1
     eigs = _eigenvalues_symmetric_uncached(matrix)
     cache[key] = eigs
     if len(cache) > 32:
@@ -434,6 +456,33 @@ def _eigenvalues_symmetric(matrix):
 
 
 def _eigenvalues_symmetric_uncached(matrix):
+    """Eigenvalues of a real symmetric matrix, ascending.
+
+    numpy's LAPACK path when available, the pure-Python Jacobi iteration
+    below otherwise (and under `--no-numpy`).
+
+    Measured s860 on the live 397x397 Laplacian: **28 ms** against roughly
+    seven minutes per matrix for the Jacobi routine, and `compute_spectral`
+    calls this twice. Agreement is not assumed — it was checked against the
+    cached Jacobi output for the same matrix: max |difference| over all 397
+    eigenvalues 2.9e-13, and both published numbers, the spectral gap
+    (0.055105112982) and the von Neumann entropy (7.715200308792), identical
+    to twelve decimal places.
+
+    The Jacobi routine stays as the fallback rather than being deleted: it is
+    the only path in a numpy-less environment, and `--no-numpy` keeps it
+    runnable so it does not rot unexercised.
+    """
+    if _np is not None and not _FORCE_PURE_PY:
+        if not matrix:
+            return []
+        return sorted(
+            float(x) for x in _np.linalg.eigvalsh(
+                _np.array(matrix, dtype=float)).tolist())
+    return _eigenvalues_symmetric_jacobi(matrix)
+
+
+def _eigenvalues_symmetric_jacobi(matrix):
     """Compute eigenvalues of a real symmetric matrix. Pure Python Jacobi iteration."""
     import math
     n = len(matrix)
@@ -848,6 +897,11 @@ def main():
     print(f"  Graph energy = {spectral['graph_energy']}", file=sys.stderr)
     print(f"  Darwinian redundancy avg = {darwinism['avg_redundancy']}", file=sys.stderr)
     print(f"  Bekenstein avg ratio = {bekenstein['avg_ratio']}", file=sys.stderr)
+    _eng = ("pure-python jacobi" if (_np is None or _FORCE_PURE_PY)
+            else "numpy eigvalsh")
+    print(f"  eigensolver = {_eng} · cache "
+          f"{_EIG_STATS['hits']} hit / {_EIG_STATS['misses']} miss",
+          file=sys.stderr)
 
     metrics = {
         "computed_at": datetime.datetime.now().isoformat(),

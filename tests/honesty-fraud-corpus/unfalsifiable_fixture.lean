@@ -337,3 +337,33 @@ def unfal_orphan_datum : Measurement where
 
 noncomputable def unfal_orphan_band : Set Real := Set.Icc 12 13
 END-C3A-SUBFIXTURE -/
+
+-- ============================================================
+-- C1b on the UPPER half-line (session 860)
+--
+-- Every half-line case above is a LOWER bound (`Set.Ici`, `Set.Ioi`), so
+-- `parse_bound`'s `Iic`/`Iio` arm -- a lo/hi mirror of the `Ici`/`Ioi`
+-- arm, exactly the shape a transposition hides in -- never executed under
+-- `--self-test`, while `Set.Iic` appears 8 times and `Set.Iio` 4 times in
+-- the live corpus (e.g. `QuantumSpeedLimitTest.lean:394`). Two-sided,
+-- mirroring the two lower-half-line entries. The arm turned out to be
+-- CORRECT: these entries lock in behaviour that was already right rather
+-- than fixing a defect.
+-- ============================================================
+
+-- CORPUS-UNFALSIFIABLE: an upper edge ~1e5 sigma above the datum. Mirror
+-- of `UnfalUnreachableTest`, on the other arm.
+inductive UnfalUnreachableUpperTest : Type
+
+noncomputable instance : TestablePrediction UnfalUnreachableUpperTest where
+  theoreticalBound := Set.Iic 100000
+  measurement := unfal_proton_lifetime_limit
+
+-- CORPUS-CLEAN: an upper half-line whose edge IS reachable -- a revised
+-- limit of 41 (in units of 1e33 yr) would violate it. Mirror of
+-- `UnfalCleanHalfLineTest`, on the other arm.
+inductive UnfalCleanUpperHalfLineTest : Type
+
+noncomputable instance : TestablePrediction UnfalCleanUpperHalfLineTest where
+  theoreticalBound := Set.Iio 40
+  measurement := unfal_proton_lifetime_limit

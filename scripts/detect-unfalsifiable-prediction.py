@@ -1339,6 +1339,11 @@ SELF_TEST_POSITIVE = {
     "unfal_self_sealing_consistency": "self-sealing-bound",
     "unfal_bound_rule_ties_to_sigma": "bound-edge-tied-to-own-measurement",
     "unfal_stub_refuted": "falsifier-consequent-vacuity",
+    # s860: the Iic/Iio arm of `parse_bound` had no fixture coverage while
+    # `Set.Iic` ran 8 times in the live corpus. Asserted, not merely
+    # exercised -- an entry nothing asserts on is a line of coverage, not
+    # a test.
+    "UnfalUnreachableUpperTest": "numeric-unreachable-bound",
     "untested_test_file_fixture.lean": "untested-test-file",
 }
 
@@ -1352,6 +1357,7 @@ C3A_FILENAME = "untested_test_file_fixture.lean"
 SELF_TEST_NEGATIVE = [
     "UnfalCleanTightBandTest",     # a real, refutable prediction
     "UnfalCleanHalfLineTest",      # half-line bound with reachable edge
+    "UnfalCleanUpperHalfLineTest",  # s860: the UPPER half-line, reachable edge
     "UnfalCleanSuppressedTest",    # suppressed with unfalsifiable-by-design
     "unfal_clean_real_falsifier",  # honest falsifier over a real Prop
     "unfal_clean_relative_agreement",   # relative-tolerance, not self-sealing
