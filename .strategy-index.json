@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T08:54:08.708423",
+  "generated": "2026-08-20T14:20:47.768788",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34827,6 +34827,100 @@
       "session": 858,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**(a)** Mathlib's `IsSymmetric.eigenvalues` being choice-ordered means",
+      "session": 858,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "IsSymmetric.eigenvalues"
+      ]
+    },
+    {
+      "description": "**(b)** The surprise is which direction the synergy witness cuts:",
+      "session": 858,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: leaving the flagged proofs alone.** The obvious tidy-up was to rewrite",
+      "session": 859,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: naming the floor witnesses.** s826's lesson is that an anonymous witness",
+      "session": 859,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: picking the Clausius source so the equation is not `0 = 0`.** The first",
+      "session": 859,
+      "heading": "What worked",
+      "sorry_refs": [
+        "0 = 0"
+      ]
+    },
+    {
+      "description": "**Didn't work: the first rule for the detector, refuted by its own founding case.**",
+      "session": 859,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: five successive versions of the detector.** Each fixed a",
+      "session": 859,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**WHEN A STRUCTURE DOCSTRING ENUMERATES CONDITIONS, THE CHECK IS LEXICAL FOOTPRINT, NOT ARITHMETIC.** Counting clauses against fields fails on the founding case (2 claimed, 3 fields, and the gap is re",
+      "session": 859,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "order",
+        "causal",
+        "preserv",
+        "order_preserving",
+        "M.causalOrder",
+        "density",
+        "volume"
+      ]
+    },
+    {
+      "description": "**A GREEN SELF-TEST OVER A FIXTURE THAT AVOIDS THE CODE PATH IS NOT A TEST OF THAT PATH.** The detector's cross-declaration index resolves a clause realised through a type rather than a field name. It",
+      "session": 859,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "LorentzianManifold"
+      ]
+    },
+    {
+      "description": "**PICK THE WITNESS THE CONSTRAINT CAN SEE.** A conserved-quantity condition quantified over a distinguished null set is blind to anything in that set's kernel. `ricci = T = \u03b7` is nonzero, satisfies Cl",
+      "session": 859,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "ricci = T = \u03b7",
+        "ricci = T = 0",
+        "\u03b7(k,k) = 0",
+        "dt\u2297dt",
+        "(1,1,0,0)"
+      ]
+    },
+    {
+      "description": "**NAME THE FLOOR WITNESS BEFORE TRYING TO SEPARATE FROM IT.** A separation theorem needs a subject. Witnesses inlined as record literals inside a proof term cannot be quantified over, so the vacuity n",
+      "session": 859,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "def"
+      ]
+    },
+    {
+      "description": "*an object is harder to name than to use*, and a project that only ever uses its",
+      "session": 859,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -38664,41 +38758,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "uv_stability",
-      "description": "And the repair is now SPECIFIC rather than hopeful. no_couplingRecursion_of_halving (pure kernel): no CouplingRecursion has the halving sequence as its coupling flow -- the recursion forces r_k = 3*4^k/g^2 - b0, unbounded, while remainder_bound plus g_k <= g plus exp(-p0) <= 1 caps |r_k| by a CONSTA"
-    },
-    {
-      "type": "strategy",
-      "context": "session_853",
-      "description": "session 853: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "853",
-      "description": "Objective (iteration 2): act on my own headline finding rather than the ranker. The briefing still names horizontalLift_unique #1 -- the verdict on that has stood since s846 and hb 560 already named the mechanism (verification entries do not feed the ranker), so it is rotation, not an instruction. I"
-    },
-    {
-      "type": "discovery",
-      "context": "axiom_contagion_false_positives",
-      "description": "THE GATE FOUND TWO BUGS IN THE THING IT GATES, ON ITS FIRST RUN. contagion-gate went red immediately on verdictByte (Soundness.lean:510) -- a def with NO sorry in it at all. Mechanism: axiom-contagion.py took body_start = content.find(\":=\", start_pos) over the WHOLE FILE, so a pattern-matching def ("
-    },
-    {
-      "type": "strategy",
-      "context": "session_854",
-      "description": "session 854: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "854",
-      "description": "Objective (iteration 3): reconcile, not build. Yesterday three reports were checked and three had errors -- and all three were reports that had never been gates, so nothing ever forced their numbers to be answered. The remaining never-gated checks (sorry-docs 79 percent coverage, imports 50 nuclear,"
-    },
-    {
-      "type": "discovery",
-      "context": "proof_metrics_vocabulary",
-      "description": "RECONCILIATION PASS COMPLETE: four never-gated reports checked, three had errors, one was clean -- and the clean one matters, because it means the pass is finding real defects rather than confirming a prior. imports: 380 files and 50 whole-Mathlib imports, both reproduced by independent grep, no err"
-    },
-    {
       "type": "strategy",
       "context": "session_855",
       "description": "session 855: briefing ingested; specific strategy events to follow as work begins"
@@ -38782,6 +38841,41 @@
       "type": "discovery",
       "context": "mode_b_triage_join",
       "description": "MODE-B TRIAGE DONE, and the finding is a JOIN rather than a list. Of the 24 gate-held degenerate-witness sites, 12 are classified GENUINE in the honest count and 12 are untracked in .sorry-db entirely. FOUR OF THE TWELVE HAVE DOCSTRINGS SAYING THEY CARRY NO CONTENT. Sharpest: yang_mills_continuum_li"
+    },
+    {
+      "type": "strategy",
+      "context": "session_859",
+      "description": "session 859: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_859",
+      "description": "Objective s859: briefing #1 is horizontalLift_unique (triage UNKNOWN, but 7+ consecutive journal declines with a standing type-gap verdict since s846). Treating the #1 slot as rotation per the narrative. Real work this iteration: the three PregeometryTarget capstones (named honest strengthenings, ch"
+    },
+    {
+      "type": "strategy",
+      "context": "session_859",
+      "description": "Objective s859: briefing #1 horizontalLift_unique is a 7-session-declined type-gap wall; treating the ranked slot as rotation per the narrative. Real work: the three PregeometryTarget capstones named as the cheapest genuine repairs (each has a named honest strengthening, none on the Clay road), plus"
+    },
+    {
+      "type": "strategy",
+      "context": "session_859",
+      "description": "Objective s859: treating the ranked #1 (horizontalLift_unique) as rotation per the narrative -- 7 consecutive journal declines, standing type-gap verdict. Real work: the three PregeometryTarget capstones (cheapest genuine repairs, named honest strengthenings, off the Clay road) + yang_mills_continuu"
+    },
+    {
+      "type": "discovery",
+      "context": "FaithfulEmbedding",
+      "description": "THE DOCSTRING PROMISED A FIELD THE STRUCTURE NEVER HAD. FaithfulEmbedding says in three places -- module header, @dashboard relevance, its own docstring clause 2 -- that a faithful embedding matches element density to spacetime volume. The structure carries map, injective, order_preserving and nothi"
+    },
+    {
+      "type": "pattern",
+      "context": "statement_ladder",
+      "description": "REUSABLE, and it is a way of reading a structure rather than a technique: WHEN A STRUCTURE DOCSTRING ENUMERATES CONDITIONS, COUNT THE FIELDS. FaithfulEmbedding's docstring lists two conditions and the structure has one; the module header lists the same two; the @dashboard relevance line lists them a"
+    },
+    {
+      "type": "discovery",
+      "context": "detect-kernel-trust-extension",
+      "description": "SECOND INSTANCE OF THE SHAPE, AND IT SITS UNDER A PUBLISHED NUMBER. The kernel-trust detector's self-test runs scan_file on ONE fixture and checks disclosure classification. It never builds the import graph, so shortest_path_to and transitive_closure -- two whole functions -- never execute under tes"
     }
   ],
   "effectiveness": [
@@ -44085,7 +44179,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4798,
+    "journal_insights": 4810,
     "successful_attempts": 326,
     "failed_attempts": 221,
     "activity_events": 24,

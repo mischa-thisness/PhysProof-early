@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T14:49:19.380490+00:00",
+  "generated": "2026-08-20T20:00:20.226773+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -249,7 +249,7 @@
     {
       "name": "bits_to_geometry_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 297,
+      "line": 306,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -258,7 +258,7 @@
     {
       "name": "geometry_to_gravity_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 349,
+      "line": 365,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ _ => 0` closing an \u2203/Nonempty conclusion",
@@ -267,7 +267,7 @@
     {
       "name": "gravity_to_matter_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 393,
+      "line": 415,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -276,8 +276,8 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 386,
-    "done_theorems_scanned": 6239,
+    "files_scanned": 387,
+    "done_theorems_scanned": 6270,
     "open_sorries_checked": 7,
     "registry_entries": 5,
     "registry_missing": false,

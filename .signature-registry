@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T22:14:11.728257",
+  "generated": "2026-08-20T13:41:40.352682",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -34323,7 +34323,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::Q2": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 116,
+      "line": 119,
       "name": "Q2",
       "kind": "abbrev",
       "signature": "abbrev Q2 : Type := EuclideanSpace \u2102 (Fin 2) /",
@@ -34331,7 +34331,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::E2": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 120,
+      "line": 123,
       "name": "E2",
       "kind": "abbrev",
       "signature": "abbrev E2 : Type := Q2 \u2297[\u2102] Q2 /",
@@ -34339,7 +34339,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::qubitBasis": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 124,
+      "line": 127,
       "name": "qubitBasis",
       "kind": "def",
       "signature": "noncomputable def qubitBasis : OrthonormalBasis (Fin 2) \u2102 Q2 := EuclideanSpace.basisFun (Fin 2) \u2102 /",
@@ -34347,7 +34347,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::qubitBasis_inner": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 128,
+      "line": 131,
       "name": "qubitBasis_inner",
       "kind": "theorem",
       "signature": "theorem qubitBasis_inner (i j : Fin 2) : inner \u2102 (qubitBasis i) (qubitBasis j) = if i = j then 1 else 0",
@@ -34355,7 +34355,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::envPair": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 136,
+      "line": 139,
       "name": "envPair",
       "kind": "def",
       "signature": "noncomputable def envPair (i : Fin 2) : E2 := qubitBasis i \u2297\u209c[\u2102] qubitBasis i /",
@@ -34363,7 +34363,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzBranch": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 141,
+      "line": 144,
       "name": "ghzBranch",
       "kind": "def",
       "signature": "noncomputable def ghzBranch (i : Fin 2) : Q2 \u2297[\u2102] E2 := qubitBasis i \u2297\u209c[\u2102] envPair i /",
@@ -34371,7 +34371,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzVec": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 149,
+      "line": 152,
       "name": "ghzVec",
       "kind": "def",
       "signature": "noncomputable def ghzVec : Q2 \u2297[\u2102] E2 := (((Real.sqrt 2)\u207b\u00b9 : \u211d) : \u2102) \u2022 (ghzBranch 0 + ghzBranch 1) /",
@@ -34379,7 +34379,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzVec_literal": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 155,
+      "line": 158,
       "name": "ghzVec_literal",
       "kind": "theorem",
       "signature": "theorem ghzVec_literal : ghzVec = (((Real.sqrt 2)\u207b\u00b9 : \u211d) : \u2102) \u2022 (qubitBasis 0 \u2297\u209c[\u2102] (qubitBasis 0 \u2297\u209c[\u2102] qubitBasis 0) + qubitBasis 1 \u2297\u209c[\u2102] (qubitBasis 1 \u2297\u209c[\u2102] qubitBasis 1))",
@@ -34387,7 +34387,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzBranch_inner": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 161,
+      "line": 164,
       "name": "ghzBranch_inner",
       "kind": "theorem",
       "signature": "theorem ghzBranch_inner (i j : Fin 2) : inner \u2102 (ghzBranch i) (ghzBranch j) = if i = j then 1 else 0",
@@ -34395,7 +34395,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzBranch_norm": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 167,
+      "line": 170,
       "name": "ghzBranch_norm",
       "kind": "theorem",
       "signature": "theorem ghzBranch_norm (i : Fin 2) : \u2016ghzBranch i\u2016 = 1 := by simp [ghzBranch, envPair, TensorProduct.norm_tmul, qubitBasis.orthonormal.1 i] /",
@@ -34403,7 +34403,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::envPair_norm": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 171,
+      "line": 174,
       "name": "envPair_norm",
       "kind": "theorem",
       "signature": "theorem envPair_norm (i : Fin 2) : \u2016envPair i\u2016 = 1 := by simp [envPair, TensorProduct.norm_tmul, qubitBasis.orthonormal.1 i] /",
@@ -34411,7 +34411,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzVec_norm": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 176,
+      "line": 179,
       "name": "ghzVec_norm",
       "kind": "theorem",
       "signature": "theorem ghzVec_norm : \u2016ghzVec\u2016 = 1 := by have h01 : inner \u2102 (ghzBranch 0) (ghzBranch 1) = 0",
@@ -34419,23 +34419,15 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzDensity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 211,
+      "line": 214,
       "name": "ghzDensity",
       "kind": "def",
-      "signature": "noncomputable def ghzDensity : DensityOperator (Q2 \u2297[\u2102] E2) := pureStateDensity ghzVec ghzVec_norm /",
-      "hash": "b29015622fd65926"
-    },
-    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::DensityOperator.op_injective": {
-      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 217,
-      "name": "DensityOperator.op_injective",
-      "kind": "theorem",
-      "signature": "theorem DensityOperator.op_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] {\u03c1 \u03c3 : DensityOperator H} (h : \u03c1.op = \u03c3.op) : \u03c1 = \u03c3",
-      "hash": "5e236a54b71d1dcf"
+      "signature": "noncomputable def ghzDensity : DensityOperator (Q2 \u2297[\u2102] E2) := pureStateDensity ghzVec ghzVec_norm",
+      "hash": "0ffdf17001e3fc15"
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::inner_ghz_partial": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 232,
+      "line": 228,
       "name": "inner_ghz_partial",
       "kind": "theorem",
       "signature": "theorem inner_ghz_partial (\u03c6 \u03c8 : Q2) : (\u2211 j : Fin (Module.finrank \u2102 E2), inner \u2102 (\u03c6 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 E2 j) (ghzDensity.op (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 E2 j))) = ((2\u207b\u00b9 : \u211d) : \u2102) * inner \u2102 \u03c6 \u03c8",
@@ -34443,7 +34435,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghz_reduced_system": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 299,
+      "line": 295,
       "name": "ghz_reduced_system",
       "kind": "theorem",
       "signature": "theorem ghz_reduced_system : ghzDensity.traceRight = mixedQubit := by apply DensityOperator.op_injective refine LinearMap.ext fun \u03c8 => ?_ refine ext_inner_left \u2102 fun \u03c6 => ?_ change inner \u2102 \u03c6 (partialTraceRight ghzDensity.op \u03c8) = inner \u2102 \u03c6 ((((2\u207b\u00b9 : \u211d) : \u2102)) \u2022 \u03c8) rw [inner_partialTraceRight_general, inner_smul_right, inner_ghz_partial] /",
@@ -34451,7 +34443,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghz_system_entropy_from_circuit": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 311,
+      "line": 307,
       "name": "ghz_system_entropy_from_circuit",
       "kind": "theorem",
       "signature": "theorem ghz_system_entropy_from_circuit : vonNeumannEntropy ghzDensity.traceRight = broadcastQubitSetup.system_entropy",
@@ -34459,7 +34451,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzEnvMixture": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 327,
+      "line": 323,
       "name": "ghzEnvMixture",
       "kind": "def",
       "signature": "noncomputable def ghzEnvMixture : DensityOperator E2 where op",
@@ -34467,7 +34459,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghz_reduced_environment": {
       "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
-      "line": 359,
+      "line": 355,
       "name": "ghz_reduced_environment",
       "kind": "theorem",
       "signature": "theorem ghz_reduced_environment : ghzDensity.traceLeft = ghzEnvMixture := by apply DensityOperator.op_injective refine LinearMap.ext fun \u03c8 => ?_ refine ext_inner_left \u2102 fun \u03c7 => ?_ change inner \u2102 \u03c7 (partialTraceLeft ghzDensity.op \u03c8) = inner \u2102 \u03c7 ((((2\u207b\u00b9 : \u211d) : \u2102)) \u2022 ((inner \u2102 (envPair 0) \u03c8 \u2022 envPair 0) + (inner \u2102 (envPair 1) \u03c8 \u2022 envPair 1))) rw [inner_partialTraceLeft_general] set bA",
@@ -34507,7 +34499,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcastSetup": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 172,
+      "line": 174,
       "name": "casBroadcastSetup",
       "kind": "def",
       "signature": "noncomputable def casBroadcastSetup (N : \u2115) : QDarwinismSetup N where H_S",
@@ -34515,7 +34507,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_plateau": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 197,
+      "line": 199,
       "name": "casBroadcast_plateau",
       "kind": "theorem",
       "signature": "theorem casBroadcast_plateau (N : \u2115) (F : Finset (Fin N)) (hFe : F \u2260 \u2205) : fragmentMutualInfo (casBroadcastSetup N) F = (casBroadcastSetup N).system_entropy",
@@ -34523,7 +34515,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_I_empty": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 208,
+      "line": 210,
       "name": "casBroadcast_I_empty",
       "kind": "theorem",
       "signature": "theorem casBroadcast_I_empty (N : \u2115) : fragmentMutualInfo (casBroadcastSetup N) (\u2205 : Finset (Fin N)) = 0",
@@ -34531,7 +34523,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_ceiling_eq_S": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 227,
+      "line": 229,
       "name": "casBroadcast_ceiling_eq_S",
       "kind": "theorem",
       "signature": "theorem casBroadcast_ceiling_eq_S (N : \u2115) (hN : 0 < N) : fragmentMutualInfo (casBroadcastSetup N) Finset.univ = (casBroadcastSetup N).system_entropy",
@@ -34539,7 +34531,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_not_pure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 246,
+      "line": 248,
       "name": "casBroadcast_not_pure",
       "kind": "theorem",
       "signature": "theorem casBroadcast_not_pure (N : \u2115) : IsEmpty (PureGlobalState (casBroadcastSetup N))",
@@ -34547,7 +34539,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_holevo_all": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 263,
+      "line": 265,
       "name": "casBroadcast_holevo_all",
       "kind": "theorem",
       "signature": "theorem casBroadcast_holevo_all (N : \u2115) (F : Finset (Fin N)) : fragmentMutualInfo (casBroadcastSetup N) F \u2264 (casBroadcastSetup N).S_fragment F",
@@ -34555,7 +34547,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_holevo": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 279,
+      "line": 281,
       "name": "casBroadcast_holevo",
       "kind": "theorem",
       "signature": "theorem casBroadcast_holevo (N : \u2115) (F : Finset (Fin N)) (_hF : F \u2260 Finset.univ) : fragmentMutualInfo (casBroadcastSetup N) F \u2264 (casBroadcastSetup N).S_fragment F",
@@ -34563,7 +34555,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_arakiLieb": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 288,
+      "line": 290,
       "name": "casBroadcast_arakiLieb",
       "kind": "theorem",
       "signature": "theorem casBroadcast_arakiLieb (N : \u2115) (F : Finset (Fin N)) : (casBroadcastSetup N).system_entropy - (casBroadcastSetup N).S_fragment F \u2264 (casBroadcastSetup N).S_system_fragment F",
@@ -34571,7 +34563,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_minSufficientFraction": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 320,
+      "line": 322,
       "name": "casBroadcast_minSufficientFraction",
       "kind": "theorem",
       "signature": "theorem casBroadcast_minSufficientFraction (N : \u2115) (hN : 1 \u2264 N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) : minSufficientFraction (casBroadcastSetup N) \u03b4 = 1 / N",
@@ -34579,7 +34571,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_redundancy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 371,
+      "line": 373,
       "name": "casBroadcast_redundancy",
       "kind": "theorem",
       "signature": "theorem casBroadcast_redundancy (N : \u2115) (hN : 1 \u2264 N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) : redundancy (casBroadcastSetup N) \u03b4 = N",
@@ -34593,9 +34585,17 @@
       "signature": "structure DensityOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] where /",
       "hash": "c0346103594c85cf"
     },
+    "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator.op_injective": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 198,
+      "name": "DensityOperator.op_injective",
+      "kind": "theorem",
+      "signature": "theorem DensityOperator.op_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] {\u03c1 \u03c3 : DensityOperator H} (h : \u03c1.op = \u03c3.op) : \u03c1 = \u03c3",
+      "hash": "5e236a54b71d1dcf"
+    },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator.IsPure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 197,
+      "line": 210,
       "name": "DensityOperator.IsPure",
       "kind": "def",
       "signature": "def DensityOperator.IsPure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) : Prop",
@@ -34603,7 +34603,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::pureStateDensity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 204,
+      "line": 217,
       "name": "pureStateDensity",
       "kind": "def",
       "signature": "noncomputable def pureStateDensity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c8 : H) (_h\u03c8 : \u2016\u03c8\u2016 = 1) : DensityOperator H where op",
@@ -34611,7 +34611,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::pureStateDensity_isPure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 235,
+      "line": 248,
       "name": "pureStateDensity_isPure",
       "kind": "theorem",
       "signature": "theorem pureStateDensity_isPure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c8 : H) (h\u03c8 : \u2016\u03c8\u2016 = 1) : (pureStateDensity \u03c8 h\u03c8).IsPure",
@@ -34619,7 +34619,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator.isSymmetric": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 252,
+      "line": 265,
       "name": "DensityOperator.isSymmetric",
       "kind": "theorem",
       "signature": "theorem DensityOperator.isSymmetric {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) : \u03c1.op.IsSymmetric",
@@ -34627,7 +34627,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator.isPositive": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 258,
+      "line": 271,
       "name": "DensityOperator.isPositive",
       "kind": "theorem",
       "signature": "theorem DensityOperator.isPositive {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) : \u03c1.op.IsPositive",
@@ -34635,7 +34635,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::vonNeumannEntropy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 270,
+      "line": 283,
       "name": "vonNeumannEntropy",
       "kind": "def",
       "signature": "noncomputable def vonNeumannEntropy {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) : \u211d",
@@ -34643,7 +34643,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::vonNeumannEntropy_nonneg": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 279,
+      "line": 292,
       "name": "vonNeumannEntropy_nonneg",
       "kind": "theorem",
       "signature": "theorem vonNeumannEntropy_nonneg {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) : 0 \u2264 vonNeumannEntropy \u03c1",
@@ -34651,7 +34651,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::vonNeumannEntropy_zero_iff_pure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 302,
+      "line": 315,
       "name": "vonNeumannEntropy_zero_iff_pure",
       "kind": "theorem",
       "signature": "theorem vonNeumannEntropy_zero_iff_pure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) : vonNeumannEntropy \u03c1 = 0 \u2194 \u03c1.IsPure",
@@ -34659,7 +34659,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::partialTraceRight": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 432,
+      "line": 445,
       "name": "partialTraceRight",
       "kind": "def",
       "signature": "noncomputable def partialTraceRight (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) : H_A \u2192\u2097[\u2102] H_A",
@@ -34667,7 +34667,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::inner_partialTraceRight": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 468,
+      "line": 481,
       "name": "inner_partialTraceRight",
       "kind": "theorem",
       "signature": "theorem inner_partialTraceRight (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c8 : H_A) : @inner \u2102 H_A _ \u03c8 (partialTraceRight T \u03c8) = \u2211 j : Fin (Module.finrank \u2102 H_B), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j) (T (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j))",
@@ -34675,7 +34675,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::inner_partialTraceRight_general": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 515,
+      "line": 528,
       "name": "inner_partialTraceRight_general",
       "kind": "theorem",
       "signature": "theorem inner_partialTraceRight_general (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c6 \u03c8 : H_A) : @inner \u2102 H_A _ \u03c6 (partialTraceRight T \u03c8) = \u2211 j : Fin (Module.finrank \u2102 H_B), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (\u03c6 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j) (T (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j))",
@@ -34683,7 +34683,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator.traceRight": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 559,
+      "line": 572,
       "name": "DensityOperator.traceRight",
       "kind": "def",
       "signature": "noncomputable def DensityOperator.traceRight (\u03c1 : DensityOperator (H_A \u2297[\u2102] H_B)) : DensityOperator H_A where op",
@@ -34691,7 +34691,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::partialTraceLeft": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 624,
+      "line": 637,
       "name": "partialTraceLeft",
       "kind": "def",
       "signature": "noncomputable def partialTraceLeft (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) : H_B \u2192\u2097[\u2102] H_B",
@@ -34699,7 +34699,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::inner_partialTraceLeft": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 657,
+      "line": 670,
       "name": "inner_partialTraceLeft",
       "kind": "theorem",
       "signature": "theorem inner_partialTraceLeft (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c7 : H_B) : @inner \u2102 H_B _ \u03c7 (partialTraceLeft T \u03c7) = \u2211 a : Fin (Module.finrank \u2102 H_A), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c7) (T (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c7))",
@@ -34707,7 +34707,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::inner_partialTraceLeft_general": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 696,
+      "line": 709,
       "name": "inner_partialTraceLeft_general",
       "kind": "theorem",
       "signature": "theorem inner_partialTraceLeft_general (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c7 \u03c8 : H_B) : @inner \u2102 H_B _ \u03c7 (partialTraceLeft T \u03c8) = \u2211 a : Fin (Module.finrank \u2102 H_A), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c7) (T (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c8))",
@@ -34715,7 +34715,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator.traceLeft": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 739,
+      "line": 752,
       "name": "DensityOperator.traceLeft",
       "kind": "def",
       "signature": "noncomputable def DensityOperator.traceLeft (\u03c1 : DensityOperator (H_A \u2297[\u2102] H_B)) : DensityOperator H_B where op",
@@ -34723,7 +34723,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::quantumMutualInfo": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 795,
+      "line": 808,
       "name": "quantumMutualInfo",
       "kind": "def",
       "signature": "def quantumMutualInfo (S_A S_B S_AB : \u211d) : \u211d := S_A + S_B - S_AB /",
@@ -34731,7 +34731,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::quantumMutualInfo_nonneg": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 799,
+      "line": 812,
       "name": "quantumMutualInfo_nonneg",
       "kind": "theorem",
       "signature": "theorem quantumMutualInfo_nonneg (S_A S_B S_AB : \u211d) (h_subadditive : S_AB \u2264 S_A + S_B) : 0 \u2264 quantumMutualInfo S_A S_B S_AB",
@@ -34739,7 +34739,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::vonNeumannEntropy_le_log_finrank": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 818,
+      "line": 831,
       "name": "vonNeumannEntropy_le_log_finrank",
       "kind": "theorem",
       "signature": "theorem vonNeumannEntropy_le_log_finrank {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] (\u03c1 : DensityOperator H) (hdim : 0 < Module.finrank \u2102 H) : vonNeumannEntropy \u03c1 \u2264 Real.log (Module.finrank \u2102 H)",
@@ -34747,7 +34747,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::TripartiteEntropy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 895,
+      "line": 908,
       "name": "TripartiteEntropy",
       "kind": "structure",
       "signature": "structure TripartiteEntropy (H_A H_B H_C : Type*) [NormedAddCommGroup H_A] [InnerProductSpace \u2102 H_A] [FiniteDimensional \u2102 H_A] [NormedAddCommGroup H_B] [InnerProductSpace \u2102 H_B] [FiniteDimensional \u2102 H_B] [NormedAddCommGroup H_C] [InnerProductSpace \u2102 H_C] [FiniteDimensional \u2102 H_C] where",
@@ -34755,7 +34755,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::conditionalEntropy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 953,
+      "line": 966,
       "name": "conditionalEntropy",
       "kind": "def",
       "signature": "def conditionalEntropy (S_AB S_B : \u211d) : \u211d := S_AB - S_B /",
@@ -34763,7 +34763,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::strongSubadditivity_iff_conditionalEntropy_mono": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 961,
+      "line": 974,
       "name": "strongSubadditivity_iff_conditionalEntropy_mono",
       "kind": "theorem",
       "signature": "theorem strongSubadditivity_iff_conditionalEntropy_mono (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC \u2194 conditionalEntropy (vonNeumannEntropy t.\u03c1_ABC) (vonNeumannEntropy t.\u03c1_BC) \u2264 conditionalEntropy (vonNeumannEntropy t.\u03c1_AB) (vonNeumannEntropy t.\u03c1_B)",
@@ -34771,7 +34771,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::subadditivity_from_strongSubadditivity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 979,
+      "line": 992,
       "name": "subadditivity_from_strongSubadditivity",
       "kind": "theorem",
       "signature": "theorem subadditivity_from_strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) (hSSA : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC) : vonNeumannEntropy t.\u03c1_ABC \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC - vonNeumannEntropy t.\u03c1_B",
@@ -34779,7 +34779,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::strongSubadditivity_MState": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1009,
+      "line": 1022,
       "name": "strongSubadditivity_MState",
       "kind": "theorem",
       "signature": "theorem strongSubadditivity_MState {d\u2081 d\u2082 d\u2083 : Type*} [Fintype d\u2081] [Fintype d\u2082] [Fintype d\u2083] [DecidableEq d\u2081] [DecidableEq d\u2082] [DecidableEq d\u2083] (\u03c1 : MState (d\u2081 \u00d7 d\u2082 \u00d7 d\u2083)) : S\u1d65\u2099 \u03c1 + S\u1d65\u2099 \u03c1.traceLeft.traceRight \u2264 S\u1d65\u2099 \u03c1.assoc'.traceRight + S\u1d65\u2099 \u03c1.traceLeft",
@@ -34787,7 +34787,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::strongSubadditivity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1108,
+      "line": 1121,
       "name": "strongSubadditivity",
       "kind": "theorem",
       "signature": "theorem strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC",
@@ -34795,7 +34795,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalOp": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 106,
+      "line": 112,
       "name": "diagonalOp",
       "kind": "def",
       "signature": "noncomputable def diagonalOp (p : FinDist (Fin n)) : EuclideanSpace \u2102 (Fin n) \u2192\u2097[\u2102] EuclideanSpace \u2102 (Fin n) where toFun x",
@@ -34803,7 +34803,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalOp_apply": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 117,
+      "line": 123,
       "name": "diagonalOp_apply",
       "kind": "lemma",
       "signature": "@[simp] lemma diagonalOp_apply (p : FinDist (Fin n)) (x : EuclideanSpace \u2102 (Fin n)) (i : Fin n) : diagonalOp p x i = (p.prob i : \u2102) * x i",
@@ -34811,7 +34811,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::toMatrix_diagonalOp": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 123,
+      "line": 129,
       "name": "toMatrix_diagonalOp",
       "kind": "lemma",
       "signature": "lemma toMatrix_diagonalOp (p : FinDist (Fin n)) : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin n) \u2102).toBasis (EuclideanSpace.basisFun (Fin n) \u2102).toBasis (diagonalOp p) = Matrix.diagonal fun i => ((p.prob i : \u211d) : \u2102)",
@@ -34819,7 +34819,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::charpoly_diagonalOp": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 136,
+      "line": 142,
       "name": "charpoly_diagonalOp",
       "kind": "lemma",
       "signature": "lemma charpoly_diagonalOp (p : FinDist (Fin n)) : (diagonalOp p).charpoly = \u220f i, (Polynomial.X - Polynomial.C ((p.prob i : \u211d) : \u2102))",
@@ -34827,7 +34827,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalDensityOperator": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 149,
+      "line": 155,
       "name": "diagonalDensityOperator",
       "kind": "def",
       "signature": "noncomputable def diagonalDensityOperator (p : FinDist (Fin n)) : DensityOperator (EuclideanSpace \u2102 (Fin n)) where op",
@@ -34835,7 +34835,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalDensityOperator_op": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 173,
+      "line": 179,
       "name": "diagonalDensityOperator_op",
       "kind": "lemma",
       "signature": "@[simp] lemma diagonalDensityOperator_op (p : FinDist (Fin n)) : (diagonalDensityOperator p).op = diagonalOp p",
@@ -34843,7 +34843,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::sum_negMulLog_congr": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 181,
+      "line": 187,
       "name": "sum_negMulLog_congr",
       "kind": "lemma",
       "signature": "private lemma sum_negMulLog_congr {m k : \u2115} (f : Fin m \u2192 \u211d) (g : Fin k \u2192 \u211d) (h : Multiset.map f Finset.univ.val = Multiset.map g Finset.univ.val) : \u2211 i, Real.negMulLog (f i) = \u2211 i, Real.negMulLog (g i)",
@@ -34851,7 +34851,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::vonNeumannEntropy_diagonal": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 200,
+      "line": 206,
       "name": "vonNeumannEntropy_diagonal",
       "kind": "theorem",
       "signature": "theorem vonNeumannEntropy_diagonal (p : FinDist (Fin n)) : vonNeumannEntropy (diagonalDensityOperator p) = H p",
@@ -34859,7 +34859,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::casBroadcastSetupH": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 243,
+      "line": 249,
       "name": "casBroadcastSetupH",
       "kind": "def",
       "signature": "noncomputable def casBroadcastSetupH (N : \u2115) (p : FinDist (Fin 2)) : QDarwinismSetup N where H_S",
@@ -34867,11 +34867,59 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::casBroadcastH_plateau": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
-      "line": 263,
+      "line": 269,
       "name": "casBroadcastH_plateau",
       "kind": "theorem",
       "signature": "theorem casBroadcastH_plateau (N : \u2115) (p : FinDist (Fin 2)) (F : Finset (Fin N)) (hFe : F \u2260 \u2205) : fragmentMutualInfo (casBroadcastSetupH N p) F = (casBroadcastSetupH N p).system_entropy",
       "hash": "1f5a3763c51c510c"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::uniformTwo": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 289,
+      "name": "uniformTwo",
+      "kind": "def",
+      "signature": "noncomputable def uniformTwo : FinDist (Fin 2) where prob",
+      "hash": "aaccd5c5c8d89808"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::uniformTwo_prob": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 294,
+      "name": "uniformTwo_prob",
+      "kind": "lemma",
+      "signature": "@[simp] lemma uniformTwo_prob (i : Fin 2) : uniformTwo.prob i = 1 / 2 := rfl /",
+      "hash": "2453698a9caad4db"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::H_uniformTwo": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 297,
+      "name": "H_uniformTwo",
+      "kind": "theorem",
+      "signature": "theorem H_uniformTwo : H uniformTwo = Real.log 2 := by unfold H rw [Fin.sum_univ_two] simp only [uniformTwo_prob, Real.negMulLog, one_div, Real.log_inv] ring /",
+      "hash": "f2c569b50d8d911d"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::mixedQubit_eq_diagonal": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 306,
+      "name": "mixedQubit_eq_diagonal",
+      "kind": "theorem",
+      "signature": "theorem mixedQubit_eq_diagonal : mixedQubit = diagonalDensityOperator uniformTwo",
+      "hash": "9d396329ba9f9867"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::vonNeumannEntropy_mixedQubit": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 318,
+      "name": "vonNeumannEntropy_mixedQubit",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_mixedQubit : vonNeumannEntropy mixedQubit = Real.log 2",
+      "hash": "d04322217215184c"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::broadcastQubitSetup_system_entropy": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 325,
+      "name": "broadcastQubitSetup_system_entropy",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubitSetup_system_entropy : broadcastQubitSetup.system_entropy = Real.log 2",
+      "hash": "eda14b805c7325c0"
     },
     "PhysProof/Foundations/QuantumDarwinism/Einselection.lean::PointerObservable": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
@@ -35387,7 +35435,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 415,
+      "line": 416,
       "name": "mixedQubit",
       "kind": "def",
       "signature": "noncomputable def mixedQubit : DensityOperator (EuclideanSpace \u2102 (Fin 2)) where op",
@@ -35395,7 +35443,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit_not_pure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 434,
+      "line": 435,
       "name": "mixedQubit_not_pure",
       "kind": "theorem",
       "signature": "theorem mixedQubit_not_pure : \u00ac mixedQubit.IsPure := by intro h have htr",
@@ -35403,7 +35451,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit_entropy_pos": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 447,
+      "line": 450,
       "name": "mixedQubit_entropy_pos",
       "kind": "theorem",
       "signature": "theorem mixedQubit_entropy_pos : 0 < vonNeumannEntropy mixedQubit := by rcases lt_or_eq_of_le (vonNeumannEntropy_nonneg mixedQubit) with h | h \u00b7 exact h \u00b7 exact absurd ((vonNeumannEntropy_zero_iff_pure mixedQubit).mp h.symm) mixedQubit_not_pure /",
@@ -35411,7 +35459,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubitSetup": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 456,
+      "line": 459,
       "name": "broadcastQubitSetup",
       "kind": "def",
       "signature": "noncomputable def broadcastQubitSetup : QDarwinismSetup 2 where H_S",
@@ -35419,7 +35467,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_plateau": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 481,
+      "line": 484,
       "name": "broadcastQubit_plateau",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_plateau : fragmentMutualInfo broadcastQubitSetup {0} = broadcastQubitSetup.system_entropy",
@@ -35427,7 +35475,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_I_empty": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 489,
+      "line": 492,
       "name": "broadcastQubit_I_empty",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_I_empty : fragmentMutualInfo broadcastQubitSetup \u2205 = 0",
@@ -35435,7 +35483,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubitPure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 499,
+      "line": 502,
       "name": "broadcastQubitPure",
       "kind": "def",
       "signature": "noncomputable def broadcastQubitPure : PureGlobalState broadcastQubitSetup where S_global_zero",
@@ -35443,7 +35491,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_full_env_ceiling": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 518,
+      "line": 521,
       "name": "broadcastQubit_full_env_ceiling",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_full_env_ceiling : fragmentMutualInfo broadcastQubitSetup Finset.univ = 2 * broadcastQubitSetup.system_entropy",
@@ -35451,7 +35499,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_mutualInfo_of_ne": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 530,
+      "line": 533,
       "name": "broadcastQubit_mutualInfo_of_ne",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_mutualInfo_of_ne (F : Finset (Fin 2)) (hFe : F \u2260 \u2205) (hFu : F \u2260 Finset.univ) : fragmentMutualInfo broadcastQubitSetup F = broadcastQubitSetup.system_entropy",
@@ -35459,7 +35507,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_minSufficientFraction": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 547,
+      "line": 550,
       "name": "broadcastQubit_minSufficientFraction",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_minSufficientFraction : minSufficientFraction broadcastQubitSetup (1/2) = 1/2",
@@ -35467,7 +35515,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_redundancy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 590,
+      "line": 593,
       "name": "broadcastQubit_redundancy",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_redundancy : redundancy broadcastQubitSetup (1/2) = 2",
@@ -35475,7 +35523,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_objectivity_bound": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 601,
+      "line": 604,
       "name": "broadcastQubit_objectivity_bound",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_objectivity_bound : redundancy broadcastQubitSetup (1/2) * ((1 - 1/2) * broadcastQubitSetup.system_entropy) \u2264 2 * (2 : \u211d) * vonNeumannEntropy mixedQubit",
@@ -35483,7 +35531,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_singleton_meets_half": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 667,
+      "line": 670,
       "name": "broadcastQubit_singleton_meets_half",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_singleton_meets_half (k : Fin 2) : fragmentMutualInfo broadcastQubitSetup {k} \u2265 (1 - 1/2) * broadcastQubitSetup.system_entropy",
@@ -35491,7 +35539,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_strongQD": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 696,
+      "line": 699,
       "name": "broadcastQubit_strongQD",
       "kind": "def",
       "signature": "def broadcastQubit_strongQD : StrongQuantumDarwinism broadcastQubitSetup (fun k => {k}) (1/2) (1/2) where high_mutual_info",
@@ -35800,6 +35848,86 @@
       "kind": "theorem",
       "signature": "theorem sbs_born_probabilities {d N : \u2115} (H_S : Type*) (H_E : Fin N \u2192 Type*) [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S] [\u2200 k, NormedAddCommGroup (H_E k)] [\u2200 k, InnerProductSpace \u2102 (H_E k)] [\u2200 k, FiniteDimensional \u2102 (H_E k)] (sbs : SpectrumBroadcastStructure d N H_S H_E) :",
       "hash": "a541cc0eadc876b7"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergyBroadcastSetup": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 117,
+      "name": "synergyBroadcastSetup",
+      "kind": "def",
+      "signature": "noncomputable def synergyBroadcastSetup (N : \u2115) : QDarwinismSetup N where H_S",
+      "hash": "11ccba8a62f807d8"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_I_proper": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 150,
+      "name": "synergy_I_proper",
+      "kind": "theorem",
+      "signature": "theorem synergy_I_proper {N : \u2115} (F : Finset (Fin N)) (hF : F \u2260 Finset.univ) : fragmentMutualInfo (synergyBroadcastSetup N) F = 0",
+      "hash": "21fc3f8a6ec5e3ee"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_I_univ": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 165,
+      "name": "synergy_I_univ",
+      "kind": "theorem",
+      "signature": "theorem synergy_I_univ (N : \u2115) (_hN : 0 < N) : fragmentMutualInfo (synergyBroadcastSetup N) Finset.univ = (synergyBroadcastSetup N).system_entropy",
+      "hash": "957b0edac4db3e26"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_no_plateau": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 180,
+      "name": "synergy_no_plateau",
+      "kind": "theorem",
+      "signature": "theorem synergy_no_plateau {N : \u2115} (F : Finset (Fin N)) (hF : F \u2260 Finset.univ) : fragmentMutualInfo (synergyBroadcastSetup N) F < (synergyBroadcastSetup N).system_entropy",
+      "hash": "063ad5aadcacc019"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_minSufficientFraction": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 194,
+      "name": "synergy_minSufficientFraction",
+      "kind": "theorem",
+      "signature": "theorem synergy_minSufficientFraction (N : \u2115) (hN : 1 \u2264 N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) : minSufficientFraction (synergyBroadcastSetup N) \u03b4 = 1",
+      "hash": "433234bff6177741"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_redundancy": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 235,
+      "name": "synergy_redundancy",
+      "kind": "theorem",
+      "signature": "theorem synergy_redundancy (N : \u2115) (hN : 1 \u2264 N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) : redundancy (synergyBroadcastSetup N) \u03b4 = 1",
+      "hash": "85bd7bd39845716b"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_not_pure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 246,
+      "name": "synergy_not_pure",
+      "kind": "theorem",
+      "signature": "theorem synergy_not_pure (N : \u2115) (hN : 0 < N) : IsEmpty (PureGlobalState (synergyBroadcastSetup N))",
+      "hash": "c1866f39008d8d31"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergyBroadcastZeroPure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 262,
+      "name": "synergyBroadcastZeroPure",
+      "kind": "def",
+      "signature": "noncomputable def synergyBroadcastZeroPure : PureGlobalState (synergyBroadcastSetup 0) where S_global_zero",
+      "hash": "d2630557913116d6"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_zero_violates_arakiLieb": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 300,
+      "name": "synergy_zero_violates_arakiLieb",
+      "kind": "theorem",
+      "signature": "theorem synergy_zero_violates_arakiLieb : \u00ac ((synergyBroadcastSetup 0).system_entropy - (synergyBroadcastSetup 0).S_fragment Finset.univ \u2264 (synergyBroadcastSetup 0).S_system_fragment Finset.univ)",
+      "hash": "89c1290d9deacf48"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean::synergy_arakiLieb": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 321,
+      "name": "synergy_arakiLieb",
+      "kind": "theorem",
+      "signature": "theorem synergy_arakiLieb (N : \u2115) (hN : 0 < N) (F : Finset (Fin N)) : (synergyBroadcastSetup N).system_entropy - (synergyBroadcastSetup N).S_fragment F \u2264 (synergyBroadcastSetup N).S_system_fragment F",
+      "hash": "cb8e57a8394c5bd3"
     },
     "PhysProof/Foundations/ReversibleComputation.lean::fredkinGate": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
@@ -40448,6 +40576,78 @@
       "kind": "theorem",
       "signature": "theorem exists_bundle_horizontalLift_unitary_from (LTB : LocallyTrivialPrincipalBundle (unitary \ud835\udd38) P M \u03b9) {\u03b3 : \u211d \u2192 M} (h\u03b3 : Continuous \u03b3) (A : \u03b9 \u2192 \u211d \u2192 \ud835\udd38) (Mb : \u03b9 \u2192 \u211d\u22650) (hA : \u2200 i t, \u2016A i t\u2016\u208a \u2264 Mb i) (hcont : \u2200 i, Continuous (A i)) (hanti : \u2200 i t, star (A i t) = -(A i t)) (p\u2080 : P) (hp\u2080 : LTB.proj p\u2080 = \u03b3 0) : \u2203 (t : \u2115 \u2192 \u211d) (idx : \u2115 \u2192 \u03b9) (c : \u2115 \u2192 \u211d \u2192 unitary \ud835\udd38) (p : \u211d \u2192 P), t 0 = 0 \u2227 Monotone t \u2227 (\u2203 N : \u2115, \u2200 m \u2265 N, t m = 1) \u2227 p 0 = p\u2080 \u2227 (\u2200 n, \u2200 s \u2208 Icc (t n) (t (n + 1)), \u03b3 s \u2208 LTB.baseSet (idx n)) ",
       "hash": "31e437455064cd5b"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::IsRestTransport": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 374,
+      "name": "IsRestTransport",
+      "kind": "def",
+      "signature": "def IsRestTransport (u : \ud835\udd38) : Prop := \u2203 (T \u03b5 : \u211d) (C : \u211d\u22650) (A : \u211d \u2192 \ud835\udd38) (g : \u211d \u2192 \ud835\udd38), 0 < T \u2227 0 < \u03b5 \u2227 (\u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) \u2227 (\u2200 t \u2208 Icc (0 : \u211d) T, star (A t) = -A t) \u2227 RestsAtEnds A T \u03b5 \u2227 g 0 = 1 \u2227 g T = u \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t /",
+      "hash": "9d54cfab55317a1c"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::restTransport_mem_unitary": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 389,
+      "name": "restTransport_mem_unitary",
+      "kind": "theorem",
+      "signature": "theorem restTransport_mem_unitary {u : \ud835\udd38} (hu : IsRestTransport u) : u \u2208 unitary \ud835\udd38",
+      "hash": "b7919f7342537ce6"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::one_mem_restTransport": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 402,
+      "name": "one_mem_restTransport",
+      "kind": "theorem",
+      "signature": "theorem one_mem_restTransport : IsRestTransport (1 : \ud835\udd38) := by refine \u27e81, 1, 0, fun _ => 0, fun _ => 1, one_pos, one_pos, ?_, ?_, ?_, rfl, rfl, ?_\u27e9 \u00b7 intro t _; simp \u00b7 intro t _; simp \u00b7 exact \u27e8fun _ _ _ => rfl, fun _ _ _ => rfl\u27e9 \u00b7 intro t _ simpa using hasDerivWithinAt_const t (Icc (0 : \u211d) 1) (1 : \ud835\udd38) open MatrixHorizontalLift in /",
+      "hash": "a184a9b8a8017d2c"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::star_mem_restTransport": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 418,
+      "name": "star_mem_restTransport",
+      "kind": "theorem",
+      "signature": "theorem star_mem_restTransport {u : \ud835\udd38} (hu : IsRestTransport u) : IsRestTransport (star u)",
+      "hash": "ed6187d9475bc0f2"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::mul_mem_restTransport": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 460,
+      "name": "mul_mem_restTransport",
+      "kind": "theorem",
+      "signature": "theorem mul_mem_restTransport {u v : \ud835\udd38} (hu : IsRestTransport u) (hv : IsRestTransport v) : IsRestTransport (v * u)",
+      "hash": "967d6989c3708cda"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::restTransportSubgroup": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 586,
+      "name": "restTransportSubgroup",
+      "kind": "def",
+      "signature": "def restTransportSubgroup : Subgroup (unitary \ud835\udd38) where carrier",
+      "hash": "0e4ec3f3f4d0dc30"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::mem_restTransportSubgroup": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 604,
+      "name": "mem_restTransportSubgroup",
+      "kind": "theorem",
+      "signature": "@[simp] theorem mem_restTransportSubgroup {u : unitary \ud835\udd38} : u \u2208 restTransportSubgroup \u2194 IsRestTransport (u : \ud835\udd38)",
+      "hash": "005d8bbb96dc4cbc"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::mem_restTransportSubgroup_iff_of_mem_unitary": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 611,
+      "name": "mem_restTransportSubgroup_iff_of_mem_unitary",
+      "kind": "theorem",
+      "signature": "theorem mem_restTransportSubgroup_iff_of_mem_unitary {u : \ud835\udd38} (hu : u \u2208 unitary \ud835\udd38) : (\u27e8u, hu\u27e9 : unitary \ud835\udd38) \u2208 restTransportSubgroup \u2194 IsRestTransport u",
+      "hash": "daba10b1f2e3d161"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::restTransport_mem_subgroup": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 617,
+      "name": "restTransport_mem_subgroup",
+      "kind": "theorem",
+      "signature": "theorem restTransport_mem_subgroup {u : \ud835\udd38} (hu : IsRestTransport u) : (\u27e8u, restTransport_mem_unitary hu\u27e9 : unitary \ud835\udd38) \u2208 restTransportSubgroup",
+      "hash": "dd44daa525189f3c"
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
@@ -47395,7 +47595,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::CouplingRecursion": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 463,
+      "line": 480,
       "name": "CouplingRecursion",
       "kind": "structure",
       "signature": "structure CouplingRecursion where /",
@@ -47403,7 +47603,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::couplingRecursion_invSq_growth_linear": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 518,
+      "line": 535,
       "name": "couplingRecursion_invSq_growth_linear",
       "kind": "theorem",
       "signature": "theorem couplingRecursion_invSq_growth_linear (rec : CouplingRecursion) (M : \u211d) (hM : \u2200 k, rec.b\u2080 + rec.r k \u2264 M) : \u2200 k, (rec.g k)\u207b\u00b9 ^ 2 \u2264 (rec.g 0)\u207b\u00b9 ^ 2 + k * M",
@@ -47411,7 +47611,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::couplingRecursion_increment_uniform_bound": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 541,
+      "line": 558,
       "name": "couplingRecursion_increment_uniform_bound",
       "kind": "theorem",
       "signature": "theorem couplingRecursion_increment_uniform_bound (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hbound : \u2200 k, rec.g k \u2264 \u03b3\u2080) : \u2200 k, rec.b\u2080 + rec.r k \u2264 rec.b\u2080 + rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf",
@@ -47419,7 +47619,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_control": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 577,
+      "line": 594,
       "name": "coupling_control",
       "kind": "theorem",
       "signature": "theorem coupling_control (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) /- Monotonicity: if g_k \u2264 \u03b3\u2080 then the remainder bound at g_k is at most the remainder bound at \u03b3\u2080. This holds when g \u21a6 C_sf\u00b7g\u00b2 + C_lf\u00b7exp(-p\u2080(g)) is monotone on (0, \u03b3\u2080], which is true for small \u03b3\u2080. -/ (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.",
@@ -47427,7 +47627,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_tendsto_zero": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 656,
+      "line": 673,
       "name": "coupling_tendsto_zero",
       "kind": "theorem",
       "signature": "theorem coupling_tendsto_zero (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : Filter.Tendsto rec.g Filter.atTop (nhds 0)",
@@ -47435,7 +47635,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_rate_explicit": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 717,
+      "line": 734,
       "name": "coupling_rate_explicit",
       "kind": "theorem",
       "signature": "theorem coupling_rate_explicit (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : \u2200 k : \u2115, 1 \u2264 k \u2192 rec.g k \u2264 Real.sqrt (2 / (rec.b\u2080 * (k : \u211d)))",
@@ -47443,7 +47643,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::coupling_isBigO_inv_sqrt": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 765,
+      "line": 782,
       "name": "coupling_isBigO_inv_sqrt",
       "kind": "theorem",
       "signature": "theorem coupling_isBigO_inv_sqrt (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080)) : (fun k : \u2115 => rec.g k) =O[Filter.atTop] (fun k : \u2115 => (Real.sqrt (k : \u211d))\u207b\u00b9)",
@@ -47451,7 +47651,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::latticeLinks_at_scale": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 829,
+      "line": 846,
       "name": "latticeLinks_at_scale",
       "kind": "def",
       "signature": "def latticeLinks_at_scale (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := 4 * vol ^ (d : \u211d) * (2 : \u211d) ^ ((d : \u2124) * (k : \u2124)) /",
@@ -47459,7 +47659,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 840,
+      "line": 857,
       "name": "linkDecayProduct",
       "kind": "def",
       "signature": "def linkDecayProduct (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := latticeLinks_at_scale d vol k * (2 : \u211d) ^ (-(d : \u2124) * (k : \u2124)) /",
@@ -47467,7 +47667,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::linkDecayProduct_independent_of_k": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 855,
+      "line": 872,
       "name": "linkDecayProduct_independent_of_k",
       "kind": "theorem",
       "signature": "theorem linkDecayProduct_independent_of_k (d : \u2115) (vol : \u211d) (k : \u2115) : linkDecayProduct d vol k = 4 * vol ^ (d : \u211d)",
@@ -47536,6 +47736,62 @@
       "kind": "theorem",
       "signature": "theorem no_couplingRecursion_of_halving (g : \u211d) (hg : 0 < g) : \u00ac \u2203 rec : CouplingRecursion, rec.g = fun k => g / 2 ^ k",
       "hash": "3fb52f53d56a031c"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::oneLoopBlockSpin": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 341,
+      "name": "oneLoopBlockSpin",
+      "kind": "def",
+      "signature": "noncomputable def oneLoopBlockSpin (b : \u211d) (hb : 0 < b) : BlockSpinTransformation 4 where blockFactor",
+      "hash": "daf44d87affc90cc"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::oneLoopSteps": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 352,
+      "name": "oneLoopSteps",
+      "kind": "def",
+      "signature": "noncomputable def oneLoopSteps (b g : \u211d) (hb : 0 < b) (hg : 0 < g) : \u2115 \u2192 RGStep 4 := fun k => { blocking",
+      "hash": "4976d714ffeb7e08"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::oneLoopSteps_coupling_in": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 364,
+      "name": "oneLoopSteps_coupling_in",
+      "kind": "theorem",
+      "signature": "@[simp] theorem oneLoopSteps_coupling_in (b g : \u211d) (hb : 0 < b) (hg : 0 < g) (k : \u2115) : (oneLoopSteps b g hb hg k).coupling_in = (Real.sqrt (g\u207b\u00b9 ^ 2 + k * b))\u207b\u00b9",
+      "hash": "83d8bd5fc26e85a2"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::oneLoopSteps_coupling_out": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 367,
+      "name": "oneLoopSteps_coupling_out",
+      "kind": "theorem",
+      "signature": "@[simp] theorem oneLoopSteps_coupling_out (b g : \u211d) (hb : 0 < b) (hg : 0 < g) (k : \u2115) : (oneLoopSteps b g hb hg k).coupling_out = (Real.sqrt (g\u207b\u00b9 ^ 2 + (k + 1) * b))\u207b\u00b9",
+      "hash": "8d8853b4fb6bb2d1"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::oneLoopSteps_invSq": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 373,
+      "name": "oneLoopSteps_invSq",
+      "kind": "theorem",
+      "signature": "theorem oneLoopSteps_invSq (b g : \u211d) (hb : 0 < b) (hg : 0 < g) (k : \u2115) : ((oneLoopSteps b g hb hg k).coupling_in)\u207b\u00b9 ^ 2 = g\u207b\u00b9 ^ 2 + k * b",
+      "hash": "88bbd77e8824c9d8"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::rate_bounded_conclusion_still_gameable": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 384,
+      "name": "rate_bounded_conclusion_still_gameable",
+      "kind": "theorem",
+      "signature": "theorem rate_bounded_conclusion_still_gameable (N : \u2115) (hN : 2 \u2264 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), (rg_steps 0).coupling_in = g \u2227 (\u2200 k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) \u2227 (\u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in) \u2227 (\u2200 k : \u2115, ((rg_steps 0).coupling_in)\u207b\u00b9 ^ 2 + k * (betaCoefficient_SUN N / 2) \u2264 ((rg_steps k).coupling_in)\u207b\u00b9 ^ 2) \u2227 (\u2203 M : \u211d, \u2200 k : \u2115, ((rg_steps k).coupling_in)\u207b\u00b9 ^ 2 \u2264 ((rg_steps 0).coupling",
+      "hash": "08e45962ba54c618"
+    },
+    "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean::oneLoop_flow_admits_couplingRecursion": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "line": 431,
+      "name": "oneLoop_flow_admits_couplingRecursion",
+      "kind": "theorem",
+      "signature": "theorem oneLoop_flow_admits_couplingRecursion (N : \u2115) (hN : 2 \u2264 N) (g : \u211d) (hg : 0 < g) : \u2203 rec : CouplingRecursion, rec.N = N \u2227 rec.g = fun k => (oneLoopSteps (betaCoefficient_SUN N) g (betaCoefficient_SUN_pos N (by omega)) hg k).coupling_in",
+      "hash": "36f6e22b32c8ed95"
     },
     "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean::LatticeSymmetryStatus": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -54371,7 +54627,7 @@
     },
     "PhysProof/Targets/GrandUnification.lean::grand_unified_proof_spin10_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 667,
+      "line": 673,
       "name": "grand_unified_proof_spin10_unconditional",
       "kind": "theorem",
       "signature": "theorem grand_unified_proof_spin10_unconditional : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation (held by the named build-queue axiom `Spin10SpinorAnomalyFreeHolds.placeholder` \u2014 see `AnomalyCancellation.lean`) -/ Spin10SpinorAnomalyFreeHolds \u2227 /- 4. Mass gap (Clay Millennium Prize) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102",
@@ -54379,7 +54635,7 @@
     },
     "PhysProof/Targets/GrandUnification.lean::mass_gap_universality_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 710,
+      "line": 717,
       "name": "mass_gap_universality_unconditional",
       "kind": "theorem",
       "signature": "theorem mass_gap_universality_unconditional : /- QCD mass gap -/ (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3) (_ : CompleteSpace H3) (qft3 : WightmanTheory (yangMillsFieldContent (Matrix.specialUnitaryGroup (Fin 3) \u2102)) H3), qft3.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft3.hasMassGap \u0394) \u2227 /- SU(5) GUT mass gap -/ (\u2203 (H5 : Type) (_ : NormedAddCommGroup H5) (_ : InnerProductSpace \u2102 H5) (_ : CompleteSpace H5) (qft5 : WightmanTheory (yangMillsFieldContent SU5) H5), qft5.isNontrivi",
@@ -54387,7 +54643,7 @@
     },
     "PhysProof/Targets/GrandUnification.lean::grand_unified_bootstrap_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 783,
+      "line": 793,
       "name": "grand_unified_bootstrap_unconditional",
       "kind": "theorem",
       "signature": "theorem grand_unified_bootstrap_unconditional : /- 1. QCD confinement: SU(3) Yang-Mills carries a nontrivial Wightman theory with a positive mass gap. -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent (\u21a5(Matrix.specialUnitaryGroup (Fin 3) \u2102))) H_space), qft.isNontrivial \u2227 \u2203 \u0394_qcd : \u211d, 0 < \u0394_qcd \u2227 qft.hasMassGap \u0394_qcd) \u2227 /- 2. GUT unification (anomaly cancellation) -/ (anomaly_antifund",
@@ -56435,15 +56691,15 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_existence_and_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 491,
+      "line": 509,
       "name": "yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
-      "signature": "theorem yang_mills_existence_and_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassicalLimit classicalAction",
-      "hash": "f50a387a7f40f97e"
+      "signature": "theorem yang_mills_existence_and_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (hBoundedBelow : \u2203 C : \u211d, \u2200 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6 \u2265 C) (hMinimizer : \u2203 \u03c6\u2080 : MinkowskiSpace \u2192 \u211d, \u2200 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6\u2080 \u2264 classicalAction \u03c6) (hNontrivial : \u2203 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6 \u2260 0) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_spa",
+      "hash": "7dfac3aeb4af728d"
     },
     "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_unbounded_action_yields_false": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 565,
+      "line": 595,
       "name": "constructive_yang_mills_existence_unbounded_action_yields_false",
       "kind": "theorem",
       "signature": "theorem constructive_yang_mills_existence_unbounded_action_yields_false {G : Type} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (h : \u2200 (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d), \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassical",
@@ -56451,7 +56707,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_lattice_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 619,
+      "line": 649,
       "name": "yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u0394 \u2264 1 / ((L : \u211d) + 1) \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394 \u2227 gap = \u03b2 + \u0394",
@@ -56459,7 +56715,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 657,
+      "line": 687,
       "name": "yang_mills_3d_mass_gap",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace \u2102 H_space] [hcs : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (hnt : qft.isNontrivial) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : qft.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFie",
@@ -56467,7 +56723,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_3d_mass_gap_unconditional": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 687,
+      "line": 717,
       "name": "yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap_unconditional (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
@@ -56475,7 +56731,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::free_scalar_has_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 756,
+      "line": 786,
       "name": "free_scalar_has_mass_gap",
       "kind": "theorem",
       "signature": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m)",
@@ -56483,7 +56739,7 @@
     },
     "PhysProof/Targets/YangMillsMassGap.lean::yang_mills_it_from_bit": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 797,
+      "line": 827,
       "name": "yang_mills_it_from_bit",
       "kind": "theorem",
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsS",

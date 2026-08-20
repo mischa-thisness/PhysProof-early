@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T14:54:56.152182+00:00",
+  "generated": "2026-08-20T20:21:31.516821+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -512,6 +512,19 @@
       "proof_preview": "by nlinarith                                                                                                                                                    "
     },
     {
+      "name": "synergy_minSufficientFraction",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "line": 194,
+      "unused": [
+        "h\u03b40",
+        "h\u03b41"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos   have hN0 : 0 < N := hN   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN0    "
+    },
+    {
       "name": "tooth_eq_right",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 1120,
@@ -756,7 +769,7 @@
     {
       "name": "casBroadcast_minSufficientFraction",
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
-      "line": 320,
+      "line": 322,
       "unused": [
         "h\u03b41"
       ],
@@ -1356,7 +1369,7 @@
     {
       "name": "null_orthogonal_vanish",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 269,
+      "line": 270,
       "unused": [
         "horth"
       ],
@@ -1428,7 +1441,7 @@
     {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 799,
+      "line": 812,
       "unused": [
         "h_subadditive"
       ],
@@ -1572,7 +1585,7 @@
     {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 979,
+      "line": 992,
       "unused": [
         "hSSA"
       ],
@@ -1739,10 +1752,10 @@
     }
   ],
   "stats": {
-    "total_findings": 141,
+    "total_findings": 142,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 128,
+    "low_confidence": 129,
     "high_confidence_3plus": 3
   }
 }

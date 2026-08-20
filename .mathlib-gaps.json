@@ -1,7 +1,7 @@
 {
-  "generated": "2026-08-19T15:01:41.481866",
+  "generated": "2026-08-20T13:41:40.672310",
   "stats": {
-    "active_gaps": 5,
+    "active_gaps": 6,
     "total_file_mentions": 14,
     "total_blocked_sorrys": 4
   },
@@ -38,6 +38,21 @@
         }
       ],
       "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "compact_operator_spectral": {
+      "id": "compact_operator_spectral",
+      "description": "Spectral theorem for compact operators (eigenvalues/eigenvectors)",
+      "mathlib_area": "Mathlib.Analysis.Normed.Operator.Compact",
+      "file_mentions": [],
+      "blocked_sorrys": [
+        {
+          "name": "latticeGapSurvivesContinuumLimit_unconditional",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+          "line": 198
+        }
+      ],
       "pr_references": [],
       "workaround": null
     },
@@ -138,11 +153,6 @@
           "name": "horizontalLift_unique",
           "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
           "line": 1608
-        },
-        {
-          "name": "latticeGapSurvivesContinuumLimit_unconditional",
-          "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-          "line": 198
         }
       ],
       "pr_references": [],

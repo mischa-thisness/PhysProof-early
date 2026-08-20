@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T08:55:10-06:00 -->
+<!-- Last updated: 2026-08-20T14:21:44-06:00 -->
 
 ## Current Project State
 
@@ -311,12 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       858 sessions
+       859 sessions
 
 ### Next Priority
-1. **`prop-2026-08-20-002`** — the `inhabitation-only` bucket. Blocked on
-   decision, not work.
-2. **Tag `yang_mills_continuum_limit_unconditional`** alongside its two
-   siblings, whichever way the taxonomy goes — the three are one class.
-3. **The three `PregeometryTarget` capstones** are the cheapest real repair
-   (each has a named honest strengthening, none is on the Clay road).
+1. **`prop-2026-08-20-003` — the `LocMorphism` isometry field.** Level 2, blocked on
+   a decision about whether to change a public type or go additive. The additive
+   route (`IsometricLocMorphism` + separation, mirroring today's work) is level 1
+   and could land without the decision; it is worth doing *only if* the decision is
+   to keep the weak type, otherwise it is throwaway.
+2. **`QuantumToClassicalChain` clause 4.** The objectivity field is the QD seat's
+   arc (`casBroadcast_redundancy`, `synergy_redundancy` — both bracket witnesses
+- …(truncated — see latest journal)

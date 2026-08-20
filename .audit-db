@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T15:01:45.416218",
+  "generated": "2026-08-20T13:41:44.742625",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 380,
+    "files_audited": 387,
     "files_with_findings": 8,
-    "files_clean": 372,
+    "files_clean": 379,
     "integrity_avg": 96
   },
   "findings": [
@@ -108,28 +108,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 829,
+      "line": 859,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 831,
+      "line": 861,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 833,
+      "line": 863,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 835,
+      "line": 865,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -1201,6 +1201,15 @@
       "auditDate": "2026-06-08"
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "id": "info_joint_distribution",
+      "label": "Joint Distributions & Mutual Information",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
       "id": "loss_uniqueness",
       "label": "Only Logarithms (Forced Loss)",
@@ -1704,6 +1713,14 @@
       "auditDate": "2026-07-26"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "id": "qd_broadcast_circuit",
+      "label": "GHZ Broadcast Circuit",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
       "id": "qd_causal_records",
       "label": "QD Causal Records",
@@ -1714,6 +1731,15 @@
       "auditDate": "2026-08-15"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "id": "classical_broadcast",
+      "label": "Classical Broadcast (CAS)",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "id": "qd_density_operator",
       "label": "Density Operators",
@@ -1722,6 +1748,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "id": "qd_diagonal_entropy",
+      "label": "Diagonal Entropy (Shannon Bridge)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
@@ -1811,6 +1846,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "id": "qd_synergy_broadcast",
+      "label": "Synergy Broadcast (CAS Counterexample)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
@@ -2527,6 +2571,16 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "id": "lattice_limit_statement_audit",
+      "label": "latticeGap statement ladder \u2014 executed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-19"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "id": "renormalization_group",
       "label": "Renormalization Group",
@@ -2804,7 +2858,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-19"
+      "auditDate": "2026-08-20"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2917,7 +2971,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-19"
+      "auditDate": "2026-08-20"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -2992,6 +3046,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-29"
+    },
+    {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "id": "collective_computation_test",
+      "label": "Collective Computation Test (CAS)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
