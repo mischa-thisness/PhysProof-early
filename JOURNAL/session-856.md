@@ -295,6 +295,77 @@ None. Open stays at 7 (+1 orphaned), permanent at 26.
 - `detect-degenerate-witness`: mode-b 9 → 19, 0 critical; the integrity suite
   runs the advisory form, so nothing is newly blocking.
 
+## Addendum (same session, later): the proposal queue, researched and answered
+
+Mischa's directive: *"research and answer the props."* Five resolved, three
+of them against my own earlier recommendation — the research flipped them.
+
+### `prop-2026-08-08-006` — APPROVED + executed: the Clay axiom repaired, both channels
+
+The three admissibility conditions are hypotheses now; the axiom says what
+Clay says. **The amendment the research forced:** literal Option 1 would have
+left the axiom mathematically false via the second binder — the s799 note in
+its own docstring concedes a junk `eulerLagrangeOp` makes the strengthened
+SD conjunct unsatisfiable — so `elOp` moved from universal binder to an
+existential in the conclusion, with the honest remainder (the action↔theory
+tie loosens to "SD for some operator" until the variational derivative is
+formalized) stated where it belongs. Six call sites switched from the zero
+action — **which was never admissible: it fails nontriviality** — to a
+constant-1 dummy with inline proofs. The s801 refutation theorem stands
+verbatim as the record of the pre-s856 form. Full build 10702 declarations.
+
+### `prop-2026-08-19-003` — REJECTED, kernel-checked: the rate clause lost to itself
+
+I had recommended approving this. Researching the execution produced
+`rate_bounded_conclusion_still_gameable` and
+`oneLoop_flow_admits_couplingRecursion` (pure kernel): the hand-written
+one-loop flow `g_k := (g⁻² + k·b₀)^{-1/2}` satisfies the exact proposed
+conclusion — both envelopes AND membership in `CouplingRecursion` with
+remainder ≡ 0 — with zero Balaban content. Because the *prediction* is
+explicit, exhibiting it costs nothing; the proposed restatement reaches rung
+2 of the s855 ladder, not rung 3. Tag stands; named remedy is a **defined**
+Wilson-action block-spin map (`effectiveCoupling` is a free function field
+today, so there is nothing to pin the flow to).
+
+### `prop-2026-08-20-001` — REJECTED in favour of its own alternative
+
+Rung 3 means quantifying over a defined eigenvalue pair, and for 4-D there is
+nothing to quantify over: the only spectral machinery is the Mercer debt
+axiom, and restating over its output would put the axiom in the statement
+**type** — the one configuration where an axiom is worse than a sorry. Tag
+applied (survives scan+classify, verified); the 2-D subclass already sits at
+rung 3; named remedy is the in-house 4-D transfer operator + top-two
+eigenvalue defs.
+
+### `prop-2026-08-19-004` — APPROVED + executed: three gates, one deliberate advisory
+
+`sorry-docs` gates on the convention decided first (`-- NOTE:` is the
+standard; 11-assertion self-test incl. both gate arms). `imports` gates on
+the nuclear ratchet — **its first live run was a true positive**: 52 files vs
+the s854-measured 50, the delta being the two QD-seat files landed between
+measurement and decision, anchored at decision-time truth with the delta
+named. `proof-metrics` gates on the s854 kernel-vs-source cross-check
+institutionalized (33 == 7+26, threshold-free); shrinkage deliberately not
+gated. `lint` is deliberate advisory with the reason recorded. Acceptance by
+`audit-the-audits`: all three cells read gate/can-fail/has-control/intent=gate.
+
+### `prop-2026-08-12-001` — APPROVED as the audit record it always was
+
+The direction was the user's own (2026-08-11); the work is landed;
+`docs-gate-selftest` verified green in both directions before approving.
+
+### What the answering taught
+
+Two of my three recommendations to Mischa did not survive their own
+execution research. The pattern that killed them is one sentence: **a
+numeric condition on existentially quantified data is discharged by
+exhibiting the predicted answer** — so a restatement only helps when there
+is a *defined object* to pin the quantifier to, and both rejected proposals
+lacked one. The honest resolution was not "restate" or "keep trying" but
+*name the missing object* — the same verdict the transport road reached
+about grades: a statement at the wrong quantifier is not harder, it is
+unfalsifiable.
+
 ## Files modified (mine)
 
 | File | Change |
@@ -306,6 +377,16 @@ None. Open stays at 7 (+1 orphaned), permanent at 26.
 | `scripts/push-dashboard.sh` | `HTTP 000` now names its curl cause |
 | `README.md` | fenced counts: aggregate removed, per-file corrected |
 | `heartbeats.md` | heartbeat 579 |
+| `PhysProof/Targets/YangMillsMassGap.lean` | Clay axiom repaired (hypotheses + ∃-elOp); refutation record kept |
+| `PhysProof/Targets/GrandUnification.lean` | six call sites → admissible constant-1 dummy |
+| `PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean` | +3 theorems: the rate clause executed against itself |
+| `PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean` | uv_stability NOTE records the s856 decision |
+| `PhysProof/Physics/QFT/Constructive/LatticeLimit.lean` | NOTE records the s856 decision; statement-bug tag applied |
+| `scripts/check-imports.sh`, `.imports-baseline` | nuclear-import ratchet gate + self-test |
+| `scripts/proof-metrics-gate.py` | kernel-vs-source reconciliation gate + self-test |
+| `scripts/sorry-doc-audit.py` | bare-sorry gate + gate arms (11 assertions) |
+| `.integrity-check-intent.json`, `Makefile` | three checks → gate, lint → deliberate advisory |
+| `.proposals.json` | five proposals resolved |
 
 ---
 
