@@ -113,6 +113,7 @@ not merely elsewhere — its types cannot host these parts at all.
 -/
 
 import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Star
@@ -1710,6 +1711,180 @@ theorem restsAtEnds_covers_of_lt (dφ : ℝ → 𝔸) (T ε : ℝ) (hlt : T < 2 
   · exact hlo t ht.1 hcase
   · exact hhi t (by linarith [not_lt.mp hcase]) ht.2
 
+/-! #### The witness, built (session 863)
+
+s862 left the existence of `φ` as the one named brick, with two candidate
+constructions. The bump-integral route needs interval integrals and FTC; the
+piecewise flat–smoothstep–flat route needs two corners where one-sided
+derivatives must agree, which is exactly the derivative-grade friction this
+road keeps paying.
+
+Mathlib's `Real.smoothTransition` removes both problems. It is globally
+`C^∞`, exactly `0` for `x ≤ 0` and exactly `1` for `1 ≤ x`, so
+
+    φ t = T · smoothTransition ((t - ε) / (T - 2ε))
+
+is a **single smooth expression with no case split at all**. The flat stretches
+are not glued on; they are where the transition already is constant.
+
+The `2ε < T` hypothesis — proved necessary in s862 by
+`restsAtEnds_covers_of_lt` — is what makes both rest windows land *strictly*
+outside `[0, 1]`: for `t < ε` the argument is negative, for `t > T - ε` it
+exceeds `1`, and strictness is what gives a neighbourhood on which
+`smoothTransition` is locally constant, hence a vanishing derivative rather
+than merely a vanishing value. -/
+
+/-- The **rest schedule**: traverse `[0, T]` at a speed that is zero on the
+first and last `ε`, built from Mathlib's smooth transition rather than glued
+from pieces. -/
+noncomputable def restSchedule (T ε : ℝ) : ℝ → ℝ :=
+  fun t => T * Real.smoothTransition ((t - ε) / (T - 2 * ε))
+
+/-- The schedule's speed. -/
+noncomputable def restScheduleDeriv (T ε : ℝ) : ℝ → ℝ :=
+  fun t => T * (deriv Real.smoothTransition ((t - ε) / (T - 2 * ε))
+                  * (1 / (T - 2 * ε)))
+
+theorem restSchedule_zero {T ε : ℝ} (hε : 0 < ε) (hT : 2 * ε < T) :
+    restSchedule T ε 0 = 0 := by
+  have hD : 0 < T - 2 * ε := by linarith
+  have h : (0 - ε) / (T - 2 * ε) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (by linarith) hD.le
+  show T * Real.smoothTransition ((0 - ε) / (T - 2 * ε)) = 0
+  rw [Real.smoothTransition.zero_of_nonpos h, mul_zero]
+
+theorem restSchedule_end {T ε : ℝ} (hε : 0 < ε) (hT : 2 * ε < T) :
+    restSchedule T ε T = T := by
+  have hD : 0 < T - 2 * ε := by linarith
+  have h : (1 : ℝ) ≤ (T - ε) / (T - 2 * ε) := by
+    rw [le_div_iff₀ hD]; linarith
+  show T * Real.smoothTransition ((T - ε) / (T - 2 * ε)) = T
+  rw [Real.smoothTransition.one_of_one_le h, mul_one]
+
+theorem restSchedule_mapsTo {T ε : ℝ} (hε : 0 < ε) (hT : 2 * ε < T) :
+    Set.MapsTo (restSchedule T ε) (Set.Icc 0 T) (Set.Icc 0 T) := by
+  have hT0 : (0 : ℝ) < T := by linarith
+  intro t _
+  refine ⟨?_, ?_⟩
+  · exact mul_nonneg hT0.le (Real.smoothTransition.nonneg _)
+  · calc restSchedule T ε t ≤ T * 1 :=
+          mul_le_mul_of_nonneg_left (Real.smoothTransition.le_one _) hT0.le
+      _ = T := mul_one T
+
+/-- The schedule is differentiable everywhere, with the stated speed. The
+chain rule over a single smooth expression — no seam, no one-sided cases. -/
+theorem restSchedule_hasDerivAt {T ε : ℝ} (hε : 0 < ε) (hT : 2 * ε < T) (t : ℝ) :
+    HasDerivAt (restSchedule T ε) (restScheduleDeriv T ε t) t := by
+  have hD : T - 2 * ε ≠ 0 := by intro h; linarith [sub_eq_zero.mp h]
+  have hinner : HasDerivAt (fun x : ℝ => (x - ε) / (T - 2 * ε))
+      (1 / (T - 2 * ε)) t := by
+    simpa using ((hasDerivAt_id t).sub_const ε).div_const (T - 2 * ε)
+  have houter : HasDerivAt Real.smoothTransition
+      (deriv Real.smoothTransition ((t - ε) / (T - 2 * ε)))
+      ((t - ε) / (T - 2 * ε)) :=
+    ((Real.smoothTransition.contDiff (n := 1)).differentiable
+      (by norm_num)).differentiableAt.hasDerivAt
+  exact (houter.comp t hinner).const_mul T
+
+omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The schedule comes to rest at both ends.**
+
+`2ε < T` puts the argument strictly below `0` on `[0, ε)` and strictly above
+`1` on `(T - ε, T]`. Strictly matters: `smoothTransition` takes the *value* `0`
+at `x = 0` too, but only on the open ray is it locally constant, and local
+constancy is what makes the *derivative* vanish. -/
+theorem restScheduleDeriv_restsAtEnds {T ε : ℝ} (_hε : 0 < ε) (hT : 2 * ε < T) :
+    RestsAtEnds (restScheduleDeriv T ε) T ε := by
+  have hD : 0 < T - 2 * ε := by linarith
+  have key : ∀ u : ℝ, (u < 0 ∨ 1 < u) → deriv Real.smoothTransition u = 0 := by
+    rintro u (hu | hu)
+    · have : Real.smoothTransition =ᶠ[nhds u] fun _ => (0 : ℝ) := by
+        filter_upwards [Iio_mem_nhds hu] with x hx
+        exact Real.smoothTransition.zero_of_nonpos hx.le
+      rw [this.deriv_eq, deriv_const]
+    · have : Real.smoothTransition =ᶠ[nhds u] fun _ => (1 : ℝ) := by
+        filter_upwards [Ioi_mem_nhds hu] with x hx
+        exact Real.smoothTransition.one_of_one_le hx.le
+      rw [this.deriv_eq, deriv_const]
+  constructor
+  · intro t _ htε
+    have : (t - ε) / (T - 2 * ε) < 0 := div_neg_of_neg_of_pos (by linarith) hD
+    simp [restScheduleDeriv, key _ (Or.inl this)]
+  · intro t htε _
+    have : (1 : ℝ) < (t - ε) / (T - 2 * ε) := by
+      rw [lt_div_iff₀ hD]; linarith
+    simp [restScheduleDeriv, key _ (Or.inr this)]
+
+/-- **The witness exists.** For every `0 < ε` with `2ε < T` there is a
+reparametrisation satisfying every hypothesis of
+`reparam_into_restingCoeffs` — fixing both endpoints, mapping `[0, T]` into
+itself, differentiable, and at rest near both ends.
+
+This retires `reparam_floor_witness` from being the only inhabitant: the
+conditional now has a non-degenerate instance at every admissible `(T, ε)`, and
+the `2ε < T` side condition is exactly the one s862 proved necessary. -/
+theorem exists_restSchedule {T ε : ℝ} (hε : 0 < ε) (hT : 2 * ε < T) :
+    ∃ φ dφ : ℝ → ℝ,
+      φ 0 = 0 ∧ φ T = T ∧
+      Set.MapsTo φ (Set.Icc 0 T) (Set.Icc 0 T) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) T, HasDerivWithinAt φ (dφ t) (Set.Icc 0 T) t) ∧
+      RestsAtEnds dφ T ε :=
+  ⟨restSchedule T ε, restScheduleDeriv T ε,
+   restSchedule_zero hε hT, restSchedule_end hε hT,
+   restSchedule_mapsTo hε hT,
+   fun t _ => (restSchedule_hasDerivAt hε hT t).hasDerivWithinAt,
+   restScheduleDeriv_restsAtEnds hε hT⟩
+
+/-- **Every connection can be put at rest without changing its transport.**
+
+The unconditional form of `reparam_into_restingCoeffs`: given only `0 < ε`,
+`2ε < T` and a lift `g` of `A`, there is a reparametrisation whose coefficient
+lies in `RestingCoeffs T ε`, whose composite still solves the ODE, and whose
+endpoint transport equals `g`'s.
+
+This closes the s856 item. With `restsAtEnds_concat` and
+`mapsTo_reverse_restingCoeffs` (s861) the rest class is closed under both
+transport laws, and with this it is *reachable* from an arbitrary connection —
+which is the analysis side of what a holonomy group needs. Ambrose–Singer, and
+the algebra that collects the transports, remain unbuilt. -/
+theorem exists_reparam_into_restingCoeffs (A g : ℝ → 𝔸) {T ε : ℝ}
+    (hε : 0 < ε) (hT : 2 * ε < T)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) :
+    ∃ φ dφ : ℝ → ℝ,
+      (fun t => dφ t • A (φ t)) ∈ RestingCoeffs T ε ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) T,
+        HasDerivWithinAt (g ∘ φ) (-((dφ t • A (φ t)) * (g ∘ φ) t))
+          (Set.Icc 0 T) t) ∧
+      (g ∘ φ) T = g T := by
+  obtain ⟨φ, dφ, h0, hTT, hmaps, hφ, hdφ⟩ := exists_restSchedule hε hT
+  exact ⟨φ, dφ, reparam_into_restingCoeffs A g φ dφ T ε h0 hTT hmaps hφ hdφ hg⟩
+
+omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The schedule genuinely climbs.** At `T = 3`, `ε = 1` it starts at `0`,
+ends at `3`, and sits strictly between at the midpoint — so `exists_restSchedule`
+is not satisfied by a constant map, and `reparam_floor_witness` (s862) is no
+longer the only inhabitant of the hypothesis set.
+
+This is the concrete answer to the open question s862 recorded: the conditional
+`reparam_into_restingCoeffs` now has a non-degenerate instance, and the
+`T = 0` floor is a footnote rather than the frontier. -/
+theorem restSchedule_climbs :
+    restSchedule 3 1 0 = 0 ∧ restSchedule 3 1 3 = 3 ∧
+    0 < restSchedule 3 1 (3 / 2) ∧ restSchedule 3 1 (3 / 2) < 3 := by
+  have hε : (0 : ℝ) < 1 := one_pos
+  have hT : 2 * (1 : ℝ) < 3 := by norm_num
+  refine ⟨restSchedule_zero hε hT, restSchedule_end hε hT, ?_, ?_⟩
+  · show 0 < 3 * Real.smoothTransition ((3 / 2 - 1) / (3 - 2 * 1))
+    have : (0 : ℝ) < (3 / 2 - 1) / (3 - 2 * 1) := by norm_num
+    exact mul_pos (by norm_num) (Real.smoothTransition.pos_of_pos this)
+  · show 3 * Real.smoothTransition ((3 / 2 - 1) / (3 - 2 * 1)) < 3
+    have hlt : Real.smoothTransition ((3 / 2 - 1) / (3 - 2 * 1)) < 1 :=
+      Real.smoothTransition.lt_one_of_lt_one (by norm_num)
+    calc 3 * Real.smoothTransition ((3 / 2 - 1) / (3 - 2 * 1)) < 3 * 1 :=
+          mul_lt_mul_of_pos_left hlt (by norm_num)
+      _ = 3 := mul_one 3
+
 end Reparametrisation
 
 -- Type-check verification (Core Principle 6)
@@ -1718,6 +1893,9 @@ end Reparametrisation
 #check @reparam_into_restingCoeffs
 #check @reparam_floor_witness
 #check @restsAtEnds_covers_of_lt
+#check @exists_restSchedule
+#check @exists_reparam_into_restingCoeffs
+#check @restSchedule_climbs
 #check @RestsAtEnds
 #check @restsAtEnds_reverse
 #check @restsAtEnds_concat
@@ -1798,6 +1976,15 @@ assert_pure_kernel MatrixHorizontalLift.reparam_endpoints
 assert_pure_kernel MatrixHorizontalLift.reparam_into_restingCoeffs
 assert_pure_kernel MatrixHorizontalLift.reparam_floor_witness
 assert_pure_kernel MatrixHorizontalLift.restsAtEnds_covers_of_lt
+-- s863: the witness, built.
+assert_pure_kernel MatrixHorizontalLift.restSchedule_zero
+assert_pure_kernel MatrixHorizontalLift.restSchedule_end
+assert_pure_kernel MatrixHorizontalLift.restSchedule_mapsTo
+assert_pure_kernel MatrixHorizontalLift.restSchedule_hasDerivAt
+assert_pure_kernel MatrixHorizontalLift.restScheduleDeriv_restsAtEnds
+assert_pure_kernel MatrixHorizontalLift.exists_restSchedule
+assert_pure_kernel MatrixHorizontalLift.exists_reparam_into_restingCoeffs
+assert_pure_kernel MatrixHorizontalLift.restSchedule_climbs
 assert_no_sorry MatrixHorizontalLift.lipschitzWith_conjugationField
 assert_no_sorry MatrixHorizontalLift.matrixLift_star_mul_conserved
 assert_no_sorry MatrixHorizontalLift.matrixLift_mul_star_conserved
