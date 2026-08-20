@@ -1,19 +1,27 @@
 // Proof Atlas — URL-backed store.
 //
-// {layout:'sun'|'strata', lens:'purity'|'kind'|'region'|'age',
+// {layout:'sun'|'strata', lens:'purity'|'kind'|'region'|'age'|'frontier',
+//  stage:'galaxy'|'blueprint', zone:'<SECTOR>/<band>'|null,
 //  focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null,
 //  v:'x,y,s', t:<session>|null, names:'plain'|'lean', debug, nogl}
 // pushState on focus change; debounced replaceState (250 ms) for the camera;
-// popstate restores focus + camera. Query keys: layout lens focus v t names debug nogl.
+// popstate restores focus + camera. Query keys: layout lens stage zone focus v
+// t names debug nogl.
 
-const LAYOUTS = new Set(['sun', 'strata']);
-const LENSES = new Set(['purity', 'kind', 'region', 'age']);
-const NAMES = new Set(['plain', 'lean']);
+export const LAYOUTS = new Set(['sun', 'strata']);
+export const LENSES = new Set(['purity', 'kind', 'region', 'age', 'frontier']);
+export const STAGES = new Set(['galaxy', 'blueprint']);
+export const NAMES = new Set(['plain', 'lean']);
+// Zone strings are "<SECTOR>/<band>": the region slug uppercased (letters,
+// digits and dashes) and a 1-based depth-band number (0 = the bedrock core).
+export const ZONE_RE = /^[A-Z0-9-]{1,24}\/\d{1,2}$/;
 
 export function fromURL(search) {
   const q = new URLSearchParams(search || (typeof location !== 'undefined' ? location.search : ''));
   const layout = q.get('layout');
   const lens = q.get('lens');
+  const stage = q.get('stage');
+  const zone = (q.get('zone') || '').toUpperCase();
   const names = q.get('names');
   const t = q.get('t');
   const focus = q.get('focus');
@@ -21,6 +29,8 @@ export function fromURL(search) {
   return {
     layout: LAYOUTS.has(layout) ? layout : 'sun',
     lens: LENSES.has(lens) ? lens : 'purity',
+    stage: STAGES.has(stage) ? stage : 'galaxy',
+    zone: ZONE_RE.test(zone) ? zone : null,
     focus: focus && /^[dmrb]:.+/.test(focus) ? focus : null,
     v: v && /^-?[\d.]+,-?[\d.]+,[\d.]+$/.test(v) ? v : null,
     t: t !== null && /^\d{1,5}$/.test(t) ? parseInt(t, 10) : null,
@@ -34,6 +44,8 @@ export function toQuery(state) {
   const q = new URLSearchParams();
   if (state.layout && state.layout !== 'sun') q.set('layout', state.layout);
   if (state.lens && state.lens !== 'purity') q.set('lens', state.lens);
+  if (state.stage && state.stage !== 'galaxy') q.set('stage', state.stage);
+  if (state.zone) q.set('zone', state.zone);
   if (state.focus) q.set('focus', state.focus);
   if (state.v) q.set('v', state.v);
   if (state.t !== null && state.t !== undefined) q.set('t', String(state.t));
@@ -62,7 +74,7 @@ export function createStore(initial) {
     } catch (e) { /* opaque origins refuse; harmless */ }
   }
   function snapshot() {
-    return { layout: state.layout, lens: state.lens, focus: state.focus, v: state.v, t: state.t, names: state.names, debug: state.debug, nogl: state.nogl };
+    return { layout: state.layout, lens: state.lens, stage: state.stage, zone: state.zone, focus: state.focus, v: state.v, t: state.t, names: state.names, debug: state.debug, nogl: state.nogl };
   }
   const store = {
     get: () => state,
@@ -95,9 +107,10 @@ export function createStore(initial) {
     window.addEventListener('popstate', (ev) => {
       const snap = (ev.state && ev.state.atlas) || fromURL(location.search);
       const patch = {};
-      for (const k of ['layout', 'lens', 'focus', 'v', 't', 'names']) patch[k] = snap[k] === undefined ? null : snap[k];
+      for (const k of ['layout', 'lens', 'stage', 'zone', 'focus', 'v', 't', 'names']) patch[k] = snap[k] === undefined ? null : snap[k];
       if (patch.layout === null) patch.layout = 'sun';
       if (patch.lens === null) patch.lens = 'purity';
+      if (patch.stage === null) patch.stage = 'galaxy';
       if (patch.names === null) patch.names = 'plain';
       store.restore(patch);
     });

@@ -236,6 +236,32 @@ export const THEME_CSS = `
   --atlas-region-10: light-dark(#8a4c7a, #b56ea3);  /* mauve         — information */
   --atlas-region-11: light-dark(#5b6b9a, #8a9ad0);  /* periwinkle    — mind */
   --atlas-region-12: light-dark(#6d6d6d, #8c8c8c);  /* neutral grey  — scaffolding */
+
+  /* === Proof Atlas — BLUEPRINT stage (?stage=blueprint) ===
+     A second stage style beside the dark galaxy: cyanotype ground, pale
+     linework, drafting ink. FLAT values, not light-dark() pairs — the
+     blueprint is one look in both page themes (a cyanotype has no light
+     mode). Read by dashboard/src/atlas/palette.js the same way the galaxy
+     tokens are; never hex in shaders. Historical basis: Prussian-blue
+     ground with white lines (Herschel's cyanotype process). */
+  --atlas-bp-ground:     #0B2B4A;   /* stage background */
+  --atlas-bp-ground-2:   #09223C;   /* vignette / outside the neatline */
+  --atlas-bp-grid-minor: rgba(232,241,248,0.06);  /* 24 px backdrop grid */
+  --atlas-bp-grid-major: rgba(232,241,248,0.11);  /* 120 px backdrop grid */
+  --atlas-bp-line:       #E8F1F8;   /* object lines, neatline, frame */
+  --atlas-bp-line-2:     rgba(232,241,248,0.55);  /* dimension / extension / leader */
+  --atlas-bp-line-3:     rgba(232,241,248,0.30);  /* hidden / ghost / hatching */
+  --atlas-bp-ink:        #F2F7FB;   /* primary type */
+  --atlas-bp-ink-2:      rgba(242,247,251,0.72);  /* secondary type, glosses */
+  --atlas-bp-ink-3:      rgba(242,247,251,0.45);  /* tertiary, counts, zone letters */
+  --atlas-bp-pure:       #FFE9A8;   /* kernel-pure — warm gold survives on blue */
+  --atlas-bp-amber:      #F5A93C;   /* carries-axiom (nudged off leanblueprint's orange) */
+  --atlas-bp-ember:      #FF7A4D;   /* sorry-open */
+  --atlas-bp-red:        #FF5C5C;   /* axiom / permanent sorry */
+  --atlas-bp-frontier:   #7FD8FF;   /* every prerequisite already proved */
+  --atlas-bp-bedrock:    rgba(232,241,248,0.85);  /* Mathlib stars / plates */
+  --atlas-bp-panel:      rgba(9,34,60,0.90);      /* margin chrome ground */
+  --atlas-bp-panel-2:    rgba(11,43,74,0.72);     /* margin chrome inner rows */
 }
 
 /* Manual override selectors */

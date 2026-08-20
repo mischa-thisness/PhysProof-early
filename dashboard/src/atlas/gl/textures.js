@@ -4,9 +4,15 @@
 //
 //   u_pos  RGBA32F  (sunX, sunY, strataX, strataY)      world units
 //   u_attr RGBA16UI (kind | status<<8, region | trust<<8, birth, proved)
-//   u_aux  RGBA8UI  (sizeLog = round(16*log2(1+fanIn)) clamped, depth, flags, hasSorryProv)
+//   u_aux  RGBA8UI  (sizeLog = round(16*log2(1+fanIn)) clamped, depth, flags, frontier)
 //   u_mask R8       highlight weight 0..255 (texSubImage2D on setMask)
+//
+// aux.a carries the frontier flag (1 = every prerequisite is already proved),
+// computed once at build time by graph/traverse.computeFrontier. It is static
+// data about the graph, not view state, so it rides in the node texture rather
+// than a per-frame uniform.
 import { NONE_U8 } from '../data/format.js';
+import { computeFrontier } from '../graph/traverse.js';
 
 export const TEX_W = 256;
 
@@ -31,6 +37,7 @@ export function buildNodeArrays(atlas) {
   const attr = new Uint16Array(W * H * 4);
   const aux = new Uint8Array(W * H * 4);
   const R_MAX = atlas.world.R_MAX, TWO_PI = Math.PI * 2;
+  const frontier = computeFrontier(atlas);
   let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
   for (let i = 0; i < N; i++) {
     const r = S.POLR[2 * i] / 65535 * R_MAX, th = S.POLR[2 * i + 1] / 65535 * TWO_PI;
@@ -50,9 +57,9 @@ export function buildNodeArrays(atlas) {
     aux[4 * i] = sizeLog;
     aux[4 * i + 1] = S.DPTH[i] === NONE_U8 ? 255 : S.DPTH[i];
     aux[4 * i + 2] = S.FLAG[i];
-    aux[4 * i + 3] = 0;
+    aux[4 * i + 3] = frontier[i] ? 1 : 0;
   }
-  return { N, W, H, pos, attr, aux, bounds: { minX, minY, maxX, maxY } };
+  return { N, W, H, pos, attr, aux, frontier, bounds: { minX, minY, maxX, maxY } };
 }
 
 export function createNodeTextures(gl, arrays) {

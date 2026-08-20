@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T20:05:21.272279",
+  "generated": "2026-08-19T22:14:15.289973",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -34695,6 +34695,70 @@
       "session": 855,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 executing a claim instead of reading it, four times out of four.**",
+      "session": 856,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 refusing to ship the first number.** The enumeration's 110 would",
+      "session": 856,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 grading the new detector class down.** `isAware_underdetermines`",
+      "session": 856,
+      "heading": "What worked",
+      "sorry_refs": [
+        "isAware_underdetermines"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 `&&` after a command that can fail.** Same evaluation-order",
+      "session": 856,
+      "heading": "What worked",
+      "sorry_refs": [
+        "&&"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 my own docstring, and the shape of how it failed.** I wrote a",
+      "session": 856,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A silent cap does not merely omit \u2014 downstream it manufactures findings.**",
+      "session": 856,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When a claim and a source disagree, check whether the claimant's *input*",
+      "session": 856,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A number that cannot be given a partner should not be restated.** Where a",
+      "session": 856,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a)** The oracle convention is not a weakness to hide but a seam to",
+      "session": 856,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b)** The quantum 2S ceiling is not extra information an observer could",
+      "session": 856,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -38590,6 +38654,46 @@
       "type": "pattern",
       "context": "name_it_at_the_source",
       "description": "REUSABLE, and it changes where a reconciliation fix goes: FIX THE NAME AT THE SOURCE, NOT AT EACH CONSUMER. Todays partner-check found the same off-by-one in two places -- the briefings Sorry-progress table and the dashboards open_sorrys token -- because both read .sorry-db stats.total, which is ope"
+    },
+    {
+      "type": "strategy",
+      "context": "broadcastQubitSetup",
+      "description": "s855+ interactive arc (user-directed): GHZ QDarwinism completion + CAS extension. 7 bricks: (A) prove the R_half=2 docstring claim via csInf, (B) BroadcastCircuit.lean \u2014 build (|000>+|111>)/sqrt2 in the kernel, partial-trace the environment, prove traceRight = mixedQubit (the oracle told the truth a"
+    },
+    {
+      "type": "strategy",
+      "context": "casBroadcastSetup",
+      "description": "First general-N QDarwinismSetup: classical CAS broadcast profile (one macro-bit perfectly copied into N agents). Oracles pre-flighted against the correlated classical ensemble: S_F = ln2 off empty, S_SF = ln2 CONSTANT (mixed everywhere, no purity). Targets: plateau at EVERY nonempty F including univ"
+    },
+    {
+      "type": "strategy",
+      "context": "session_856",
+      "description": "session 856: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "single_sourced_enumeration",
+      "description": "THE SINGLE-SOURCED-NUMBER ENUMERATION, RUN -- and its first three passes measured my own regex rather than the docs. Method: a numeric claim has a PARTNER if it sits inside an AUTO-STATE marker or is a kind check-doc-staleness.py knows how to reconcile; otherwise it is stated once and nothing can co"
+    },
+    {
+      "type": "strategy",
+      "context": "ghz_reduced_system",
+      "description": "Build GHZ (|000>+|111>)/sqrt2 in-kernel via EuclideanSpace.basisFun tensors, prove traceRight = mixedQubit by inner-product extensionality: inner_partialTraceRight_general turns the marginal into a sum over stdOrthonormalBasis of E, cross terms die by orthonormality (sum_inner_mul_inner), diagonal g"
+    },
+    {
+      "type": "strategy",
+      "context": "ghz_reduced_system",
+      "description": "Build GHZ (|000>+|111>)/sqrt2 in-kernel via EuclideanSpace.basisFun tensors; prove traceRight = mixedQubit by inner-product extensionality: inner_partialTraceRight_general turns the marginal into a sum over stdOrthonormalBasis of E, cross terms die by orthonormality, diagonal gives 1/2 || Like check"
+    },
+    {
+      "type": "discovery",
+      "context": "DensityOperator.op_injective",
+      "description": "DensityOperator equality reduces to op equality via anonymous-constructor destructuring + proof irrelevance (obtain rfl then rfl) \u2014 the ext principle the structure never had; candidate for promotion into DensityOperator.lean at merge || Two sealed report folders are the same report if page one match"
+    },
+    {
+      "type": "discovery",
+      "context": "casBroadcastSetupH",
+      "description": "ClassicalBroadcast non-claim 2's named future work landed: the Shannon-pinned broadcast setup with oracles computed from an explicit FinDist, hsystem_entropy discharged by the bridge theorem rather than declared on the mixedQubit stand-in || The town-broadcast model now carries a real, adjustable he"
     }
   ],
   "effectiveness": [
@@ -43893,10 +43997,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4777,
+    "journal_insights": 4787,
     "successful_attempts": 326,
     "failed_attempts": 221,
-    "activity_events": 12,
+    "activity_events": 20,
     "effectiveness_scored": 346
   },
   "by_module": {

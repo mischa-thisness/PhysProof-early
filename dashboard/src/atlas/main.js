@@ -17,12 +17,14 @@
 //   labels.js         Canvas2D label overlay (bands, caps, grid, hysteresis)
 //   graph/traverse.js BFS ancestry / descendants → masks
 //   interact.js       pointer + keyboard
-//   ui/*.js           legend, guide, timeline, inspect, search
+//   zones.js          the zone grid: (r, theta) -> "<SECTOR>/<band>" + centres
+//   gl/frame.js       neatline, zone ticks, dimension lines, SECTION A-A, grid
+//   ui/*.js           legend, guide, timeline, inspect, search, margin, callouts
 //   fallback.js       DOM outline when there is no WebGL2 or no data
 //   shell.js          buildAtlasHtml (Worker + harness) — not bundled here
 //
 // Boot: state.fromURL → getContext('webgl2') → loader.load() → renderer,
-// camera, labels, ui → camera.fitTo(world) → first frame. Every failure routes
+// camera, labels, ui → fitWorldSafe() → first frame. Every failure routes
 // to fallback.js. Exposes window.__atlas = { ready, camera, state, atlas,
 // renderer, debug: { sample, labels, inspect, stats, gl } } for the harness.
 import { fromURL, createStore } from './state.js';
@@ -32,10 +34,12 @@ import { createContext } from './gl/context.js';
 import { createRenderer } from './gl/renderer.js';
 import { createCamera } from './camera.js';
 import { createLabels, humanise, shortDeclName } from './labels.js';
-import { ancestry, descendants, moduleMask, regionMask, modulesTouched, sortedNeighbours } from './graph/traverse.js';
+import { ancestry, descendants, moduleMask, regionMask, modulesTouched, sortedNeighbours, frontierCount } from './graph/traverse.js';
 import { createInteract } from './interact.js';
 import { createLegend } from './ui/legend.js';
 import { createGuide } from './ui/guide.js';
+import { createMargin } from './ui/margin.js';
+import { createCallouts } from './ui/callouts.js';
 import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
@@ -53,8 +57,10 @@ function boot() {
     inspect: $('atlas-inspect'), guide: $('atlas-guide'), legend: $('atlas-legend'), timeline: $('atlas-timeline'), keys: $('atlas-keys'),
     sr: $('atlas-sr'), crumb: $('atlas-crumb'), search: $('atlas-search'), searchResults: $('atlas-search-results'), tooltip: $('atlas-tooltip'),
     btnLens: $('atlas-btn-lens'), btnLayout: $('atlas-btn-layout'), btnTime: $('atlas-btn-time'), btnGuide: $('atlas-btn-guide'),
-    btnLegend: $('atlas-btn-legend'), btnNames: $('atlas-btn-names'), btnKeys: $('atlas-btn-keys'),
-    fabGuide: $('atlas-fab-guide'), fabLegend: $('atlas-fab-legend'), fabTime: $('atlas-fab-time'),
+    btnLegend: $('atlas-btn-legend'), btnNames: $('atlas-btn-names'), btnKeys: $('atlas-btn-keys'), btnStage: $('atlas-btn-stage'),
+    fabGuide: $('atlas-fab-guide'), fabLegend: $('atlas-fab-legend'), fabTime: $('atlas-fab-time'), fabMargin: $('atlas-fab-margin'),
+    app: $('atlas-app'), margin: $('atlas-margin'), notes: $('atlas-notes'), revisions: $('atlas-revisions'),
+    titleBlock: $('atlas-title-block'), plates: $('atlas-plates'), mgRight: $('atlas-mg-right'),
   };
   let resolveReady; const ready = new Promise((r) => { resolveReady = r; });
   const debug = { gl: 'none', sample: () => ({ lit: 0 }), labels: () => 0, inspect: () => '', stats: () => ({}), errors: [] };
@@ -70,9 +76,9 @@ function boot() {
   if (ctx) debug.gl = 'webgl2';
   const fail = (reason, atlas, detail) => {
     if (els.labels) els.labels.hidden = true;
-    for (const k of ['guide', 'legend', 'timeline', 'keys', 'inspect', 'tooltip']) if (els[k]) els[k].hidden = true;
+    for (const k of ['guide', 'legend', 'timeline', 'keys', 'inspect', 'tooltip', 'margin']) if (els[k]) els[k].hidden = true;
     const fabs = $('atlas-fabs'); if (fabs) fabs.hidden = true;
-    for (const k of ['btnGuide', 'btnLegend', 'btnTime', 'btnLayout', 'btnLens', 'btnNames', 'btnKeys']) if (els[k]) els[k].disabled = true;
+    for (const k of ['btnGuide', 'btnLegend', 'btnTime', 'btnLayout', 'btnLens', 'btnNames', 'btnKeys', 'btnStage']) if (els[k]) els[k].disabled = true;
     renderFallback(els.fallback, reason, atlas || null, { detail, forced: initial.nogl });
     setStatus('');
     resolveReady();
@@ -93,17 +99,62 @@ function boot() {
 
   function start(atlas) {
     const S = atlas.S;
-    let palette = buildPalette();
+    let stageName = store.get().stage === 'blueprint' ? 'blueprint' : 'galaxy';
+    let palette = buildPalette(stageName);
+    if (els.app) els.app.setAttribute('data-stage', stageName);
     let started = false, labelsDirty = true, lastBand = -1, camTimer = 0;
     const renderer = createRenderer(ctx, atlas, { palette, motionOK });
     api.renderer = renderer;
     const camera = createCamera({ motionOK, onChange: () => { renderer.cameraChanged(); if (started) { scheduleCameraURL(); labelsDirty = true; onBand(); } } });
     api.camera = camera;
     camera.setViewport(ctx.cssW, ctx.cssH);
-    ctx.onResize(() => { camera.setViewport(ctx.cssW, ctx.cssH); labels.resize(); labelsDirty = true; });
+    ctx.onResize(() => { camera.setViewport(ctx.cssW, ctx.cssH); labels.resize(); updateSafeArea(); labelsDirty = true; });
+    // The margin cards occupy real stage area; measure it so the label overlay
+    // clamps continent blocks into what is actually visible rather than into
+    // the canvas rectangle (which is where the cards are).
+    function updateSafeArea() {
+      if (!els.stage || !labels.setSafeArea) return;
+      const sr = els.stage.getBoundingClientRect();
+      const box = { l: 8, t: 8, r: 8, b: 8 };
+      const claim = (el, side) => {
+        if (!el || el.hidden || !el.getBoundingClientRect) return;
+        const r2 = el.getBoundingClientRect();
+        if (!(r2.width > 0 && r2.height > 0)) return;
+        if (side === 'l') box.l = Math.max(box.l, r2.right - sr.left + 10);
+        else if (side === 'r') box.r = Math.max(box.r, sr.right - r2.left + 10);
+        else if (side === 'b') box.b = Math.max(box.b, sr.bottom - r2.top + 10);
+      };
+      if (window.innerWidth > 599) {
+        claim(els.notes, 'l');
+        claim(els.mgRight, 'r');
+        claim(els.plates, 'b');
+      }
+      // never eat more than a third of the stage from any one side
+      box.l = Math.min(box.l, sr.width / 3); box.r = Math.min(box.r, sr.width / 3);
+      box.b = Math.min(box.b, sr.height / 3);
+      labels.setSafeArea(box);
+      safeBox = box;
+      // The guide panel used to sit at a fixed left:12 and lived UNDER the
+      // notes rail at desktop widths; pin it just right of whatever the left
+      // margin actually claims so the two can never overlap.
+      if (els.guide && window.innerWidth > 599) els.guide.style.left = Math.round(box.l + 4) + 'px';
+    }
+    let safeBox = { l: 8, t: 8, r: 8, b: 8 };
+    // Fit the WORLD into the safe rectangle (the stage minus the margin cards),
+    // not into the raw canvas — otherwise the sun centres under the title block
+    // and the legend covers its right limb.
+    function fitWorldSafe() {
+      const w = world.maxX - world.minX, h = world.maxY - world.minY;
+      const availW = Math.max(64, ctx.cssW - safeBox.l - safeBox.r);
+      const availH = Math.max(64, ctx.cssH - safeBox.t - safeBox.b);
+      const s2 = Math.min(availW / w, availH / h) * 0.94;
+      const sx = safeBox.l + availW / 2, sy = safeBox.t + availH / 2;
+      camera.setView((world.minX + world.maxX) / 2 + (ctx.cssW / 2 - sx) / s2,
+                     (world.minY + world.maxY) / 2 + (ctx.cssH / 2 - sy) / s2, s2);
+    }
     renderer.setCamera(camera);
     const world = { minX: -atlas.world.R_MAX, minY: -atlas.world.R_MAX, maxX: atlas.world.R_MAX, maxY: atlas.world.R_MAX };
-    const labels = createLabels(els.labels, atlas, { palette, names: store.get().names, pos: null, rings: [] });
+    const labels = createLabels(els.labels, atlas, { palette, names: store.get().names, pos: null, rings: [], stage: stageName });
     // Plain module labels ride in the manifest (moduleLabels[m] = the file's
     // @dashboard label) so band 1 reads plainly without waiting for a shard.
     if (Array.isArray(atlas.manifest.moduleLabels)) {
@@ -114,6 +165,12 @@ function boot() {
     // positions for the label overlay come straight from the renderer's CPU arrays
     labels.setPositions(rendererPositions(renderer));
     labels.setRings(ringsOf(renderer));
+    // the drawing's frame: geometry lives in gl/frame.js, its figures in
+    // labels.js — handed over once so the two can never disagree
+    labels.setFrame(renderer.frame);
+    // the frontier pass ran once at texture-build time; the count is the number
+    // the title block, legend and guide all quote
+    const nFrontier = renderer.frontier ? frontierCount(renderer.frontier) : 0;
 
     // ---- selection state
     let sel = { kind: null, idx: -1 };
@@ -123,14 +180,40 @@ function boot() {
     let layoutT = store.get().layout === 'strata' ? 1 : 0;
     renderer.setLayoutT(layoutT);
     renderer.setLens(store.get().lens);
+    renderer.setStage(stageName);
     const sessionMax = atlas.manifest.sessionMax || renderer.sessionMax || 1;
     const sessionMin = Math.max(1, renderer.sessionMin || 1);
     if (store.get().t !== null) renderer.setSession(store.get().t);
 
     // ---- UI
-    const legend = createLegend(els.legend, atlas, { palette, names: store.get().names, onIsolate: (mode, kind) => { renderer.setIsolate(mode, kind); isolate = { mode, kind }; labelsDirty = true; say(mode ? 'Isolating one legend row; click it again to clear.' : 'Isolation cleared.'); }, onClose: () => togglePanel('legend', false) });
+    const legend = createLegend(els.legend, atlas, { palette, names: store.get().names, frontier: nFrontier, margin: true, onIsolate: (mode, kind) => { renderer.setIsolate(mode, kind); isolate = { mode, kind }; labelsDirty = true; say(mode ? 'Isolating one legend row; click it again to clear.' : 'Isolation cleared.'); }, onClose: () => togglePanel('legend', false) });
     let isolate = { mode: 0, kind: 0 };
     const guide = createGuide(els.guide, { names: store.get().names, onClose: () => togglePanel('guide', false), onFit: () => fit(), onTower: () => flyToTower(), onBedrock: () => flyToBedrock(), onNames: () => toggleNames() });
+    let zoneEcho = null;
+    // ---- the persistent margin (title block, notes, revisions, locator) and
+    // the detail callouts. Both degrade to nothing when their manifest fields
+    // are absent, so an atlas built before this pass still renders.
+    const margin = createMargin(els, atlas, {
+      palette: () => palette,
+      app: {
+        flyTo: (t2) => camera.flyTo(t2, 500),
+        setSession: (v) => { togglePanel('time', true); timeline.set(v); },
+        // The camera PUBLISHES its zone into the URL; the store subscription
+        // below CONSUMES an externally-set zone by flying there. Without a
+        // guard those two are a feedback loop that walks the camera into a
+        // cell and zooms it in (measured: the atlas booted at band 2).
+        // zoneEcho remembers what we just published so we never chase it.
+        onZone: (z) => { if (z && store.get().zone !== z) { zoneEcho = z; store.set({ zone: z }, { push: false }); } },
+      },
+    });
+    const callouts = createCallouts(els.plates, atlas, { names: store.get().names, app: { focusNode: (i) => focusNode(i) } });
+    labels.setCallouts(callouts.items());
+    if (callouts.count() && els.app) els.app.classList.add('has-plates');
+    // the legend belongs in the right margin column, above the title block —
+    // a drawing's key lives on the sheet, not behind a button
+    if (els.mgRight && els.legend && els.titleBlock) els.mgRight.insertBefore(els.legend, els.titleBlock);
+    els.legend.hidden = !(window.innerWidth >= 1024);
+    els.btnLegend.setAttribute('aria-pressed', els.legend.hidden ? 'false' : 'true');
     const timeline = createTimeline(els.timeline, { min: sessionMin, max: sessionMax, value: store.get().t, motionOK, onChange: (v) => { renderer.setSession(v >= sessionMax ? 65535 : v); store.set({ t: v >= sessionMax ? null : v }); labelsDirty = true; } , onClose: () => togglePanel('time', false) });
     const inspect = createInspect(els.inspect, atlas, { palette, names: store.get().names, app: {
       close: () => clearSelection(), focusRoot: () => { clearSelection(); fit(); }, focusRegion: (r) => focusRegion(r), focusModule: (m) => focusModule(m), focusNode: (i) => focusNode(i),
@@ -145,6 +228,7 @@ function boot() {
       fit, focusSearch: () => search.focus(), bandSnap, cycleLabel, enter: () => { if (hover >= 0) focusNode(hover); },
       jump: (dir) => jump(dir), stepSession: (dir, n) => { togglePanel('time', true); timeline.step(dir, n); },
       toggleKeys: () => togglePanel('keys'), toggleLayout, toggleTime: () => togglePanel('time'), toggleGuide: () => togglePanel('guide'), toggleNames, pulse: () => { if (sel.kind === 'd') pulse(sel.idx); },
+      toggleStage: () => setStage(stageName === 'blueprint' ? 'galaxy' : 'blueprint'),
     } });
     renderKeys();
 
@@ -166,6 +250,7 @@ function boot() {
       p.hidden = !show;
       if (panelBtn[name] && name !== 'keys') panelBtn[name].setAttribute('aria-pressed', show ? 'true' : 'false');
       if (name === 'guide') { if (show) guide.show(); else guide.hide(); }
+      updateSafeArea(); labelsDirty = true;
       // one sheet at a time where there is no room for two
       if (show && isCompactViewport()) for (const k of Object.keys(panels)) if (k !== name && k !== 'keys') { panels[k].hidden = true; if (panelBtn[k]) panelBtn[k].setAttribute('aria-pressed', 'false'); }
     }
@@ -176,33 +261,88 @@ function boot() {
     els.fabGuide.addEventListener('click', () => togglePanel('guide'));
     els.fabLegend.addEventListener('click', () => togglePanel('legend'));
     els.fabTime.addEventListener('click', () => togglePanel('time'));
-    if (isCompactViewport()) togglePanel('guide', false);
+    // Guide card: the GENERAL NOTES rail and the always-on legend now carry the
+    // conventions permanently, so the card auto-opens only on a first visit
+    // (it still teaches the analogy once); afterwards it lives behind its
+    // button. Compact viewports keep it closed as before.
+    let guideSeen = false; try { guideSeen = localStorage.getItem('atlasGuideSeen') === '1'; } catch (e) {}
+    if (isCompactViewport() || guideSeen) togglePanel('guide', false);
+    else try { localStorage.setItem('atlasGuideSeen', '1'); } catch (e) {}
     if (store.get().t !== null) togglePanel('time', true);
     els.btnLayout.addEventListener('click', toggleLayout);
     els.btnNames.addEventListener('click', toggleNames);
     els.btnNames.setAttribute('aria-pressed', store.get().names === 'lean' ? 'true' : 'false');
     els.btnLayout.setAttribute('aria-pressed', layoutT > 0.5 ? 'true' : 'false');
+    // stage: the galaxy is the awe stage, the blueprint is the reading stage.
+    // Same data, same geometry — only the look changes, and the title block
+    // says which one you are on.
+    if (els.btnStage) {
+      els.btnStage.setAttribute('aria-pressed', stageName === 'blueprint' ? 'true' : 'false');
+      els.btnStage.addEventListener('click', () => setStage(stageName === 'blueprint' ? 'galaxy' : 'blueprint'));
+    }
+    if (els.fabMargin) els.fabMargin.addEventListener('click', () => toggleMarginSheet());
+    function setStage(name) {
+      stageName = name === 'blueprint' ? 'blueprint' : 'galaxy';
+      store.set({ stage: stageName });
+      if (els.app) els.app.setAttribute('data-stage', stageName);
+      if (els.btnStage) els.btnStage.setAttribute('aria-pressed', stageName === 'blueprint' ? 'true' : 'false');
+      palette = buildPalette(stageName);
+      renderer.setPalette(palette); renderer.setStage(stageName);
+      labels.setPalette(palette); labels.setStage(stageName);
+      legend.setPalette(palette); inspect.setPalette(palette); margin.setStage(stageName); margin.setPalette();
+      labelsDirty = true; renderer.requestFrame();
+      say('Stage: ' + (stageName === 'blueprint' ? 'blueprint sheet' : 'dark galaxy'));
+    }
+    // phones have no margin column; the cards become one sheet off the FAB
+    function toggleMarginSheet(force) {
+      if (!els.margin) return;
+      const on = force === undefined ? !els.margin.classList.contains('is-sheet') : !!force;
+      els.margin.classList.toggle('is-sheet', on);
+      if (els.fabMargin) els.fabMargin.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && els.notes) els.notes.open = true;
+      updateSafeArea(); labelsDirty = true; renderer.requestFrame();
+    }
     // lens menu
     let lensMenu = null;
     els.btnLens.addEventListener('click', () => {
       if (lensMenu) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); return; }
       lensMenu = document.createElement('div'); lensMenu.className = 'a-menu'; lensMenu.setAttribute('role', 'menu');
-      const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born']];
-      for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
+      const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born'], ['frontier', 'Frontier — ready to be closed today']];
+      for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); margin.setLens(id); guide.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
       els.btnLens.parentElement.appendChild(lensMenu); els.btnLens.setAttribute('aria-expanded', 'true');
     });
     document.addEventListener('pointerdown', (ev) => { if (lensMenu && !lensMenu.contains(ev.target) && ev.target !== els.btnLens) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); } });
 
     // ---- theme
-    observeTheme(() => { palette = buildPalette(); renderer.setPalette(palette); labels.setPalette(palette); legend.setPalette(palette); inspect.setPalette(palette); labelsDirty = true; });
+    observeTheme(() => { palette = buildPalette(stageName); renderer.setPalette(palette); labels.setPalette(palette); legend.setPalette(palette); inspect.setPalette(palette); margin.setPalette(); labelsDirty = true; });
 
     // ---- camera URL sync
-    function scheduleCameraURL() { clearTimeout(camTimer); camTimer = setTimeout(() => store.set({ v: camera.toV() }), 250); }
-    function onBand() { const b = camera.band(); if (b !== lastBand) { lastBand = b; renderer.setBand(b); guide.setBand(b); labelsDirty = true; } }
+    function scheduleCameraURL() { clearTimeout(camTimer); camTimer = setTimeout(() => store.set({ v: camera.toV() }), 250); margin.refreshThrottled(); }
+    function onBand() { const b = camera.band(); if (b !== lastBand) { lastBand = b; renderer.setBand(b); guide.setBand(b); margin.setBand(b); labelsDirty = true; } }
 
     // ---- label overlay hook (after each rendered frame)
+    // labelsDirty was written in ten places and read in none (found in the
+    // blueprint recon): the overlay re-laid-out 9.7k projections on every GL
+    // frame, including pulse frames where no label input changed. Re-render
+    // only when an input the labels actually depend on moved.
+    let lastLabelKey = '';
+    // label-pass timing: the overlay is the one CPU cost that grows with every
+    // new drawn annotation (curved names, dimensions, callout leaders), so it
+    // carries its own budget line in the ?debug=1 HUD.
+    const labelMs = { last: 0, p50: 0, p95: 0, n: 0, _t: [] };
     renderer.onFrame((st) => {
-      labels.render({ cam: camera, band: camera.band(), t: st.t, session: st.session, sel: sel.kind === 'd' ? sel.idx : -1, hover, mask, hasSel: !!mask, isolate: isolate.mode, isolateKind: isolate.kind, selNeighbours, hoverModule });
+      const labelKey = camera.cx.toFixed(2) + ',' + camera.cy.toFixed(2) + ',' + camera.scale.toFixed(4)
+        + '|' + st.t + '|' + st.session + '|' + hover + '|' + (sel.kind === 'd' ? sel.idx : -1) + '|' + hoverModule;
+      if (labelsDirty || labelKey !== lastLabelKey) {
+        const lt0 = performance.now();
+        labels.render({ cam: camera, band: camera.band(), t: st.t, session: st.session, sel: sel.kind === 'd' ? sel.idx : -1, hover, mask, hasSel: !!mask, isolate: isolate.mode, isolateKind: isolate.kind, selNeighbours, hoverModule });
+        labelMs.last = performance.now() - lt0; labelMs.n++;
+        labelMs._t.push(labelMs.last); if (labelMs._t.length > 120) labelMs._t.shift();
+        const sorted = labelMs._t.slice().sort((a, b) => a - b);
+        labelMs.p50 = sorted[Math.floor(sorted.length * 0.5)] || 0;
+        labelMs.p95 = sorted[Math.floor(sorted.length * 0.95)] || 0;
+        lastLabelKey = labelKey;
+      }
       labelsDirty = false;
       if (debugHud) updateHud();
       if (!firstFrame) { firstFrame = true; resolveReady(); }
@@ -348,6 +488,7 @@ function boot() {
       const target = layoutT > 0.5 ? 0 : 1;
       store.set({ layout: target ? 'strata' : 'sun' });
       els.btnLayout.setAttribute('aria-pressed', target ? 'true' : 'false');
+      margin.setLayout(target ? 'strata' : 'sun');
       animateLayout(target);
       say(target ? 'Layout: cross-section — left to right is the angle around the sun, up is depth.' : 'Layout: sun.');
     }
@@ -373,7 +514,7 @@ function boot() {
     function toggleNames() {
       const m = store.get().names === 'lean' ? 'plain' : 'lean';
       store.set({ names: m });
-      labels.setNames(m); legend.setNames(m); guide.setNames(m); inspect.setNames(m);
+      labels.setNames(m); legend.setNames(m); guide.setNames(m); inspect.setNames(m); callouts.setNames(m);
       els.btnNames.setAttribute('aria-pressed', m === 'lean' ? 'true' : 'false');
       labelsDirty = true; renderer.requestFrame();
       say('Names: ' + (m === 'lean' ? 'Lean identifiers' : 'plain words'));
@@ -385,7 +526,7 @@ function boot() {
       const x = document.createElement('button'); x.className = 'a-x'; x.type = 'button'; x.innerHTML = '&times;'; x.setAttribute('aria-label', 'Close shortcuts'); x.addEventListener('click', () => togglePanel('keys', false));
       head.append(h, x);
       const body = document.createElement('div'); body.className = 'a-panel-body';
-      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], ['Tab', 'cycle labelled statements'], ['Enter', 'open the highlighted statement'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'sun ⇄ cross-section'], ['T', 'time-lapse'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
+      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], ['Tab', 'cycle labelled statements'], ['Enter', 'open the highlighted statement'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'sun ⇄ cross-section'], ['S', 'galaxy ⇄ blueprint stage'], ['T', 'time-lapse'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
       const table = document.createElement('table');
       for (const [k, v] of rows) { const tr = document.createElement('tr'); const td1 = document.createElement('td'); const kb = document.createElement('kbd'); kb.textContent = k; td1.appendChild(kb); const td2 = document.createElement('td'); td2.textContent = v; tr.append(td1, td2); table.appendChild(tr); }
       body.appendChild(table);
@@ -395,17 +536,43 @@ function boot() {
     // ---- debug HUD
     let debugHud = null;
     if (store.get().debug) { debugHud = document.createElement('div'); debugHud.id = 'atlas-hud'; els.stage.appendChild(debugHud); }
-    function updateHud() { const s = renderer.stats; debugHud.textContent = 'fps ' + s.fps + '  p50 ' + s.p50.toFixed(1) + 'ms  p95 ' + s.p95.toFixed(1) + 'ms  draws ' + s.draws + (s.gpuMs !== null ? '  gpu ' + s.gpuMs.toFixed(1) + 'ms' : '') + '\nband ' + camera.band() + '  scale ' + camera.scale.toFixed(3) + '  labels ' + labels.count() + '  N ' + atlas.N + '  E ' + atlas.S.ETGT.length + '  stars ' + atlas.S.STGT.length + '\n' + (ctx.info().renderer || ''); }
+    function updateHud() { const s = renderer.stats; debugHud.textContent = 'fps ' + s.fps + '  p50 ' + s.p50.toFixed(1) + 'ms  p95 ' + s.p95.toFixed(1) + 'ms  draws ' + s.draws + (s.gpuMs !== null ? '  gpu ' + s.gpuMs.toFixed(1) + 'ms' : '') + '\nband ' + camera.band() + '  scale ' + camera.scale.toFixed(3) + '  labels ' + labels.count() + '  N ' + atlas.N + '  E ' + atlas.S.ETGT.length + '  stars ' + atlas.S.STGT.length + '\nlabel-pass  last ' + labelMs.last.toFixed(2) + 'ms  p50 ' + labelMs.p50.toFixed(2) + 'ms  p95 ' + labelMs.p95.toFixed(2) + 'ms\n' + (ctx.info().renderer || ''); }
 
     // ---- initial view
+    // `initial` is the parsed URL, captured before anything ran; store.get()
+    // hands back the LIVE state object, which the margin has already written a
+    // zone into by now. Reading the deep link from the live object made the
+    // atlas boot inside whatever cell the fitted camera happened to sit in.
     const st0 = store.get();
-    if (!(st0.v && camera.fromV(st0.v))) camera.fitTo(world);
+    margin.setFrontier(nFrontier);
+    margin.setLens(initial.lens);
+    margin.setStage(stageName);
+    margin.setLayout(initial.layout);
+    guide.setLens(initial.lens);
+    if (!(initial.v && camera.fromV(initial.v))) { updateSafeArea(); fitWorldSafe(); }
+    // ?zone=QFT/4 is a citable address: it frames that cell of the drawing.
+    // An unknown zone is ignored rather than throwing the reader somewhere.
+    if (initial.zone && !initial.v) {
+      zoneEcho = initial.zone;
+      const z = margin.zones.zoneCentre(initial.zone, { width: camera.width, height: camera.height });
+      if (z) camera.setView(z.cx, z.cy, z.scale);
+    }
+    // the locator and the live rows only make sense once the view is settled
+    margin.setCamera(camera);
+    updateSafeArea();
     crumbs([{ text: 'Atlas', fn: () => fit() }]);
-    applyFocus(st0.focus, !st0.v);
+    applyFocus(initial.focus, !initial.v);
+    void st0;
     store.subscribe((s, keys) => {
       if (keys.includes('focus') && ((s.focus || null) !== currentFocusString())) applyFocus(s.focus, true);
       if (keys.includes('layout')) { const t = s.layout === 'strata' ? 1 : 0; if (t !== (layoutT > 0.5 ? 1 : 0)) { els.btnLayout.setAttribute('aria-pressed', t ? 'true' : 'false'); animateLayout(t); } }
-      if (keys.includes('lens')) renderer.setLens(s.lens);
+      if (keys.includes('lens')) { renderer.setLens(s.lens); margin.setLens(s.lens); guide.setLens(s.lens); }
+      if (keys.includes('stage') && s.stage !== stageName) setStage(s.stage);
+      if (keys.includes('zone') && s.zone && s.zone !== zoneEcho && !keys.includes('v')) {
+        zoneEcho = s.zone;
+        const z = margin.zones.zoneCentre(s.zone, { width: camera.width, height: camera.height });
+        if (z && margin.zone() !== s.zone) camera.flyTo({ cx: z.cx, cy: z.cy, scale: z.scale }, 500);
+      }
       if (keys.includes('t')) { renderer.setSession(s.t === null ? 65535 : s.t); }
       if (keys.includes('v') && s.v && s.v !== camera.toV()) camera.fromV(s.v);
     });
@@ -424,14 +591,29 @@ function boot() {
 
     // ---- debug API
     debug.sample = () => ({ lit: renderer.sampleLit() });
-    debug.labels = () => labels.count();
+    // the pixel the GPU actually paints in an empty corner of the stage
+    debug.ground = () => renderer.sampleLit({ detail: true }).corner;
+    debug.labels = (withKinds) => (withKinds ? labels.kinds() : labels.count());
+    debug.frontierCount = () => nFrontier;
+    debug.zoneOf = (x, y) => margin.zones.zoneOfXY(x, y);
+    debug.calloutCount = () => callouts.count();
+    debug.stage = () => stageName;
+    debug.setStage = setStage;
+    debug.titleBlock = () => (els.titleBlock ? els.titleBlock.textContent || '' : '');
+    debug.dimensions = () => (renderer.dimensions || []).length;
     debug.inspect = (i) => { inspect.render({ kind: 'd', idx: i }); return inspect.text(); };
-    debug.stats = () => Object.assign({}, renderer.stats, { band: camera.band(), scale: camera.scale, labels: labels.count(), N: atlas.N, E: S.ETGT.length, SE: S.STGT.length, gl: ctx.info() });
+    debug.stats = () => Object.assign({}, renderer.stats, { band: camera.band(), scale: camera.scale, labels: labels.count(), N: atlas.N, E: S.ETGT.length, SE: S.STGT.length, gl: ctx.info(), labelMs: { last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n } });
+    debug.labelMs = () => ({ last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n });
+    // Drop the warm-up samples. The first pass pays for font load and a cold
+    // advance cache and is 5-10x the steady state, and it never leaves a
+    // 120-sample rolling window on its own — so a harness that wants a budget
+    // number resets after warming rather than averaging the cold pass in.
+    debug.resetLabelMs = () => { labelMs._t.length = 0; labelMs.p50 = labelMs.p95 = labelMs.last = 0; labelMs.n = 0; };
     debug.focusNode = focusNode; debug.focusModule = focusModule; debug.focusRegion = focusRegion; debug.clear = clearSelection; debug.fit = fit;
     debug.setSession = (v) => { renderer.setSession(v); labelsDirty = true; };
-    debug.setLayout = (t) => { layoutT = t; renderer.setLayoutT(t); };
+    debug.setLayout = (t) => { layoutT = t; renderer.setLayoutT(t); margin.setLayout(t > 0.5 ? 'strata' : 'sun'); labelsDirty = true; };
     debug.frame = () => new Promise((r) => { renderer.invalidate(); const off = renderer.onFrame(() => { off(); r(); }); });
-    api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline;
+    api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline; api.margin = margin; api.callouts = callouts;
     // last-resort safety: if the first frame never fires (context lost at once), resolve anyway
     setTimeout(() => { if (!firstFrame) resolveReady(); }, 4000);
   }

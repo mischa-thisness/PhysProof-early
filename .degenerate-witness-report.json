@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T01:56:17.049912+00:00",
+  "generated": "2026-08-20T02:51:21.899980+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -58,6 +58,51 @@
   ],
   "mode_b_findings": [
     {
+      "name": "isAware_underdetermines",
+      "file": "PhysProof/Foundations/Awareness/Markers.lean",
+      "line": 140,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => true` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   refine \u27e8\u27e8physproofSystem, fun _ => true\u27e9, \u27e8physproofSystem, fun _ => false\u27e9,     rfl, physproof_isAware_unconditional, physproof_isAwar"
+    },
+    {
+      "name": "isAwareRich_underdetermines",
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 307,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => true` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   refine \u27e8\u27e8physproofRichSystem, fun _ => true\u27e9,     \u27e8physproofRichSystem, fun _ => false\u27e9,     rfl, physproof_isAwareRich, physproof_isAw"
+    },
+    {
+      "name": "selfRelated_not_selfRepresenting",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 385,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => True` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   refine \u27e8\u27e8Unit, fun _ => True, fun _ => True, fun _ => False\u27e9, ?_, ?_\u27e9   \u00b7 intro _ _; trivial   \u00b7 rintro \u27e8_, _, hmodel\u27e9     exact hmodel"
+    },
+    {
+      "name": "selfRepresenting_not_selfRelated",
+      "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+      "line": 399,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => True` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   refine \u27e8\u27e8Bool, fun _ => True, fun b => b = true, fun b => b = true\u27e9, \u27e8true, trivial, rfl\u27e9, ?_\u27e9   intro hrel   have := hrel false trivia"
+    },
+    {
+      "name": "polynomial_uniform_relu_approximable_via_yarotsky",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 5222,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => r` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by            revert \u03b5   induction p using MvPolynomial.induction_on with   | C r =>          intro \u03b5 h\u03b5     refine \u27e8fun _ => r, ?_\u27e9     int"
+    },
+    {
       "name": "it_from_bit_for_predictions",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
       "line": 386,
@@ -67,6 +112,15 @@
       "proof_preview": "by   refine \u27e8?_, fun steps T hT hs => landauerBound_pos steps hs T hT,           fun R E hR hE => bekensteinBound_pos R E hR hE\u27e9      let pr"
     },
     {
+      "name": "quantum_no_cloning_from_constructors",
+      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "line": 269,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => b` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by      refine \u27e8\u2102, inferInstance, inferInstance, \u27e81, one_ne_zero\u27e9, ?_, ?_\u27e9      \u00b7 intro A B _hA hB     obtain \u27e8b, hb\u27e9 := hB     exact \u27e8\u27e8fun "
+    },
+    {
       "name": "typeCheck_rm_simulable",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 424,
@@ -74,6 +128,24 @@
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
       "proof_preview": "by                                             refine \u27e8{ instructions := [.halt], numRegisters := 1 }, fun _ _ _ => ?_\u27e9   exact \u27e8\u27e80, fun _ ="
+    },
+    {
+      "name": "exists_solOde",
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "line": 122,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => a` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   by_cases hab : lo \u2264 hi   \u00b7 obtain \u27e8g, hg0, hgd\u27e9 := exists_horizontalLift_Icc_of_linear (A := A i) hab (Mb i)       (fun t _ => hA i t) "
+    },
+    {
+      "name": "trivial_Sol_still_satisfies",
+      "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+      "line": 559,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => a` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "LTB.exists_crossChart_pointCurve h\u03b3 (fun _ _ _ _ => True) c\u2080     (fun _ lo _ a => \u27e8fun _ => a, rfl, trivial\u27e9)"
     },
     {
       "name": "OS_massGap_existential_is_hypothesis_free",
@@ -103,6 +175,15 @@
       "proof_preview": "by      refine \u27e81, one_pos, fun _ => 1, fun _ _ => one_pos, ?_\u27e9   exact tendsto_const_nhds"
     },
     {
+      "name": "targetConclusion_iff_exists_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 125,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => x` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   constructor   \u00b7 rintro \u27e8gapBound, hpos, _\u27e9     exact \u27e8gapBound, hpos\u27e9   \u00b7 rintro \u27e8x, hx\u27e9     exact \u27e8x, hx, fun _ => x, fun _ _ => le_rf"
+    },
+    {
       "name": "timeOrderedProduct_causal_factorization_unconditional",
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
       "line": 330,
@@ -110,6 +191,15 @@
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
       "proof_preview": "by                     refine \u27e8fun f => f (fun _ => 0),           fun g => g (\u27e8fun _ => 0, fun _ => 0\u27e9),           \u27e8fun _ => 1, by norm_num\u27e9"
+    },
+    {
+      "name": "verified_digital_physics_bootstrap",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 1000,
+      "check": "constant-identifier-witness",
+      "severity": "medium",
+      "detail": "witness component `fun _ => none` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
+      "proof_preview": "by   constructor   \u00b7 obtain \u27e8prog, inp, bfFuel, output, hrun\u27e9 :=       h_tc_bf { constants := fun _ => none, defeqs := fun _ => False }"
     },
     {
       "name": "bits_to_geometry_unconditional",
@@ -142,7 +232,7 @@
   "registry_violations": [],
   "stats": {
     "files_scanned": 381,
-    "done_theorems_scanned": 6160,
+    "done_theorems_scanned": 6166,
     "open_sorries_checked": 7,
     "registry_entries": 5,
     "registry_missing": false,
@@ -154,7 +244,7 @@
       "trivialOSTheory": "OSTheory"
     },
     "mode_a_count": 5,
-    "mode_b_count": 9,
+    "mode_b_count": 19,
     "registry_violation_count": 0,
     "mode_b_critical": 0
   }

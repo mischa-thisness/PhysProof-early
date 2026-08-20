@@ -76,6 +76,9 @@ STATUS, KIND, TRUST, FLAG, WORLD = AF.STATUS, AF.KIND, AF.TRUST, AF.FLAG, AF.WOR
 NONE_U8, NONE_U16 = AF.NONE_U8, AF.NONE_U16
 R_MAX, R_CORE, R_PLATES, R_MIN = WORLD["R_MAX"], WORLD["R_CORE"], WORLD["R_PLATES"], WORLD["R_MIN"]
 
+CLIENT_APP_REL = "dashboard/src/html/client-app.js"
+HEARTBEATS_REL = "heartbeats.json"
+
 INPUT_FILES = {
     "declIndex": ".decl-index.json",
     "signatureRegistry": ".signature-registry",
@@ -88,6 +91,10 @@ INPUT_FILES = {
     "sessionNumber": ".session-number",
     "regions": "scripts/atlas-regions.json",
     "lakeManifest": "lake-manifest.json",
+    # blueprint manifest inputs: the revision table reads heartbeats.json, the
+    # curated pathways are parsed out of the SPA source (see extract_named_pathways)
+    "heartbeats": HEARTBEATS_REL,
+    "clientApp": CLIENT_APP_REL,
 }
 MIN_JS_RULES = 87
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
@@ -225,7 +232,7 @@ class Decl:
 
 class Module:
     __slots__ = ("name", "file", "mi", "decls", "region", "cluster", "topo", "phase", "tier", "birth", "last",
-                 "plain", "plain_conf", "plain_breaks", "label", "desc", "milestone", "prov", "r", "theta",
+                 "plain", "plain_conf", "plain_breaks", "label", "desc", "ref", "milestone", "prov", "r", "theta",
                  "fresh", "a0", "a1")
 
     def __init__(self, name, file):
@@ -245,6 +252,7 @@ class Module:
         self.plain_breaks = ""
         self.label = ""
         self.desc = ""
+        self.ref = ""
         self.milestone = False
         self.prov = None
         self.r = 0.0
@@ -1218,6 +1226,7 @@ def stage7_text(A):
         if nd:
             M.label = nd.get("label") or ""
             M.desc = nd.get("desc") or ""
+            M.ref = nd.get("ref") or ""
             M.milestone = bool(nd.get("milestone"))
             try:
                 M.phase = int(nd.get("phase")) if nd.get("phase") is not None else NONE_U8
@@ -1783,6 +1792,221 @@ def stage9_layout(A):
 
 
 # ================================================================ stage 10: write
+# ------------------------------------------------- blueprint manifest additions (s856)
+# The atlas reads like an engineering drawing: the drawing has to carry its own
+# text. These four builders lift prose the repo already owns — the SPA's curated
+# pathways, the session revision table, the module one-liners and their literature
+# lines, and up to eight detail callouts — into the manifest, where the client can
+# read them at band 0 without fetching a shard.
+
+_PW_HEAD_RE = re.compile(r"var\s+NAMED_PATHWAYS\s*=\s*\[")
+_PW_OBJ_RE = re.compile(r"\{(.*?)\}", re.S)
+_PW_STEPS_RE = re.compile(r"\bsteps\s*:\s*\[(.*?)\]", re.S)
+_PW_STR_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def extract_named_pathways(src):
+    """[{id,label,description,color,steps:[<@dashboard node id>]}] from the SPA's NAMED_PATHWAYS literal.
+
+    `dashboard/src/html/client-app.js` is the single source of truth for the seven
+    curated arcs; this pipeline only reads it (modelled on graph-audit's
+    extract_semantic_rules). scripts/graph-audit.py imports THIS function for its
+    drift check, so the reader and the auditor cannot disagree about what the
+    source says.
+    """
+    m = _PW_HEAD_RE.search(src or "")
+    if not m:
+        return []
+    i = src.index("[", m.end() - 1)
+    depth, end = 0, -1
+    for j in range(i, len(src)):
+        ch = src[j]
+        if ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+            if depth == 0:
+                end = j
+                break
+    if end < 0:
+        return []
+    block = src[i:end + 1]
+    out = []
+    for om in _PW_OBJ_RE.finditer(block):
+        body = om.group(1)
+
+        def field(key, _b=body):
+            fm = re.search(r'\b%s\s*:\s*"((?:[^"\\]|\\.)*)"' % key, _b)
+            return fm.group(1) if fm else ""
+        pid = field("id")
+        if not pid:
+            continue
+        sm = _PW_STEPS_RE.search(body)
+        steps = _PW_STR_RE.findall(sm.group(1)) if sm else []
+        out.append({"id": pid, "label": field("label"), "description": field("description"),
+                    "color": field("color"), "steps": steps})
+    return out
+
+
+def truncate_words(s, limit):
+    """Collapse whitespace and cut to `limit` characters at a word boundary (ellipsis included)."""
+    s = collapse_ws(s or "")
+    if len(s) <= limit:
+        return s
+    cut = s[:limit - 1]
+    sp = cut.rfind(" ")
+    if sp >= int(limit * 0.55):
+        cut = cut[:sp]
+    return cut.rstrip(" ,;:.-—") + "…"
+
+
+def build_pathways(A):
+    """The seven curated arcs, with each @dashboard step id resolved to its module FILE.
+
+    Ids that no longer resolve in .sorry-db are dropped (the arc keeps its order);
+    consecutive duplicates collapse, because two ids can name the same file.
+    """
+    try:
+        with open(os.path.join(ROOT, CLIENT_APP_REL), encoding="utf-8", errors="replace") as f:
+            src = f.read()
+    except OSError:
+        log("client-app.js unreadable — the manifest carries no pathways")
+        return [], {"pathways": 0, "stepsResolved": 0, "stepsDropped": 0, "sourceRead": False}
+    raw = extract_named_pathways(src)
+    id_to_file = {}
+    for nd in (A.sorry_db.get("nodes") or []):
+        if nd.get("id") and nd.get("file"):
+            id_to_file[nd["id"]] = nd["file"]
+    out, kept, dropped = [], 0, 0
+    for p in raw:
+        steps = []
+        for sid in p["steps"]:
+            f = id_to_file.get(sid)
+            if not f:
+                dropped += 1
+                continue
+            if steps and steps[-1] == f:
+                continue
+            steps.append(f)
+            kept += 1
+        out.append({"id": p["id"], "label": p["label"], "description": p["description"],
+                    "color": p["color"], "steps": steps})
+    return out, {"pathways": len(out), "stepsResolved": kept, "stepsDropped": dropped, "sourceRead": True}
+
+
+def _journal_revision(n):
+    """Fallback row for a session with no heartbeat: the journal's own first heading."""
+    try:
+        with open(os.path.join(ROOT, "JOURNAL", "session-%d.md" % n), encoding="utf-8", errors="replace") as f:
+            text = f.read(4000)
+    except OSError:
+        return None
+    m = re.search(r"^#\s+(.+)$", text, re.M)
+    if not m:
+        return None
+    head = collapse_ws(m.group(1))
+    head = re.sub(r"^Session\s+%d\s*[—–-]\s*" % n, "", head)
+    date = ""
+    dm = re.match(r"^(\d{4}-\d{2}-\d{2})\s*$", head)
+    if dm:
+        date, head = dm.group(1), ""
+    return {"n": n, "date": date, "title": truncate_words(head, 90)}
+
+
+def build_revisions(A, limit=10):
+    """The engineering-drawing revision table: the last `limit` sessions, newest first."""
+    hb = load_json(HEARTBEATS_REL) or {}
+    rows = {}
+    for e in (hb.get("entries") or []):
+        try:
+            n = int(str(e.get("session") or "").strip())
+        except ValueError:
+            continue
+        if n in rows:          # entries are newest-first: keep that session's latest heartbeat
+            continue
+        rows[n] = {"n": n, "date": (e.get("date") or "")[:10], "title": truncate_words(e.get("title") or "", 90)}
+    nums = set(rows)
+    if A.session_max:
+        nums.add(int(A.session_max))
+    out = []
+    for n in sorted(nums, reverse=True):
+        row = rows.get(n) or _journal_revision(n)
+        if row is None:
+            continue
+        out.append(row)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def label_rank(dc):
+    """The client's own label-rank formula (dashboard/src/atlas/labels.js:79-80), computed pipeline-side.
+
+    Reusing it means a callout letter lands on a declaration the label layer would also have
+    chosen to name: `capstone` = nothing depends on it and it sits deep above the bedrock, which
+    is what a summit looks like — fan-in alone picks helper lemmas, never the headline theorem.
+    """
+    fan = dc.fan_in
+    d = dc.depth if dc.depth != NONE_U8 else None
+    capstone = 1 if (fan == 0 and d is not None and d >= 20) else 0
+    milestone = 1 if (dc.flags & FLAG["MILESTONE_FILE"]) else 0
+    return (2.0 * math.log2(1 + fan) + 6.0 * milestone + 8.0 * capstone
+            + 5.0 * (1 if dc.status == STATUS["SORRY_OPEN"] else 0)
+            + 3.0 * (1 if dc.status == STATUS["AXIOM"] else 0)
+            + (1.0 if (d is not None and d >= 27) else 0))
+
+
+def build_callouts(A, decls_sorted, mods_sorted, pathways, inv_status, display, limit=8):
+    """Up to `limit` circled-letter detail callouts (A..H) for the drawing's landmarks.
+
+    Candidates: every milestone-flagged module, plus the module each curated pathway
+    ends in. Each contributes its top-ranked public theorem-like declaration under the
+    client's own label rank (any kind only if the module has no theorem); the picks are
+    then spread one-per-continent while that is possible and filled by rank. `name` is
+    the DISPLAY name written into the string table, so the client can resolve it through
+    atlas.byName.
+    """
+    by_file = {M.file: M for M in mods_sorted}
+    cand_mods = [M for M in mods_sorted if M.milestone]
+    seen = {M.mi for M in cand_mods}
+    for p in pathways:
+        if not p["steps"]:
+            continue
+        M = by_file.get(p["steps"][-1])
+        if M is not None and M.mi not in seen:
+            cand_mods.append(M)
+            seen.add(M.mi)
+    best = {}
+    for dc in decls_sorted:
+        if dc.mi not in seen or dc.private or is_check_name(dc.name):
+            continue
+        key = (1 if dc.kind in THEOREM_LIKE else 0, round(label_rank(dc), 4), dc.fan_in, -len(dc.name))
+        cur = best.get(dc.mi)
+        if cur is None or key > cur[0]:
+            best[dc.mi] = (key, dc)
+    ranked = sorted((v[1] for v in best.values()), key=lambda d: (-label_rank(d), -d.fan_in, d.name))
+    picked, used_regions = [], set()
+    for dc in ranked:
+        if len(picked) >= limit:
+            break
+        if dc.region in used_regions:
+            continue
+        picked.append(dc)
+        used_regions.add(dc.region)
+    if len(picked) < limit:
+        for dc in ranked:
+            if len(picked) >= limit:
+                break
+            if dc not in picked:
+                picked.append(dc)
+    picked.sort(key=lambda d: (-label_rank(d), -d.fan_in, d.name))
+    out = []
+    for k, dc in enumerate(picked[:limit]):
+        out.append({"letter": chr(ord("A") + k), "name": display.get(dc.idx, dc.name), "module": dc.module,
+                    "statement": truncate_words(dc.sig, 160), "status": inv_status[dc.status]})
+    return out
+
+
 def stage10_write(A, regions_json):
     args = A.args
     out = args.out
@@ -1975,7 +2199,9 @@ def stage10_write(A, regions_json):
         for i, dc in enumerate(decls_sorted):
             if dc.region != ri:
                 continue
-            e = {"sig": dc.sig, "trunc": bool(dc.trunc), "doc": dc.doc, "src": "%s:%d" % (dc.file, dc.line),
+            # (M0, blueprint pass) "src" dropped: ~430 KB across shards, zero
+            # client readers — inspect derives file:line from MFIL + LINE.
+            e = {"sig": dc.sig, "trunc": bool(dc.trunc), "doc": dc.doc,
                  "closure": list(dc.closure), "marks": list(dc.marks)}
             if dc.kind == "x":
                 cs = []
@@ -2000,7 +2226,7 @@ def stage10_write(A, regions_json):
         for M in mods_sorted:
             if M.region != ri:
                 continue
-            modules[str(M.mi)] = {"label": M.label, "desc": M.desc, "plain": M.plain, "plainConf": M.plain_conf,
+            modules[str(M.mi)] = {"label": M.label, "desc": M.desc, "ref": M.ref, "plain": M.plain, "plainConf": M.plain_conf,
                                   "plainBreaks": M.plain_breaks, "phase": (M.phase if M.phase != NONE_U8 else None),
                                   "tier": (M.tier if M.tier != NONE_U8 else None), "prov": M.prov,
                                   "milestone": M.milestone}
@@ -2013,6 +2239,14 @@ def stage10_write(A, regions_json):
         detail.append({"shard": "d%d" % ri, "url": "/api/atlas/detail/%s/d%d" % (h, ri), "bytes": len(data), "region": ri})
     st["detailBytes"] = shard_bytes
     st["detailBytesTotal"] = sum(shard_bytes)
+    # ---- blueprint text (s856): curated pathways, the revision table, detail callouts
+    pathways, pw_stats = build_pathways(A)
+    revisions = build_revisions(A)
+    callouts = build_callouts(A, decls_sorted, mods_sorted, pathways, inv_status, display)
+    st["pathwayStats"] = pw_stats
+    st["pathwayCount"] = len(pathways)
+    st["revisionCount"] = len(revisions)
+    st["calloutCount"] = len(callouts)
     # ---- report + manifest
     A.timer.stage("10-write")
     A.timer.total()
@@ -2025,6 +2259,9 @@ def stage10_write(A, regions_json):
         th_like = [dc for dc in decls_sorted if dc.region == ri and dc.kind in THEOREM_LIKE]
         pure = sum(1 for dc in th_like if dc.status == STATUS["KERNEL_PURE"])
         region_rows.append({"id": ri, "slug": reg["id"], "name": reg["name"], "gloss": reg.get("gloss", ""),
+                            # authored continent paragraph (scripts/atlas-regions.json) — the Book chapter
+                            # intro and the band-0 margin text; "" when the region file has none
+                            "chapter": collapse_ws(reg.get("chapter", "")),
                             "count": rcount.get(ri, 0), "theoremLike": len(th_like),
                             "pctKernelPure": round(100.0 * pure / len(th_like), 1) if th_like else 0.0,
                             "angle": [round(A.region_ang[ri][0], 5), round(A.region_ang[ri][1], 5)]})
@@ -2041,11 +2278,13 @@ def stage10_write(A, regions_json):
         "docstringCoverage": A.report["stage7"]["docstringCoverage"], "signatureCoverage": A.report["stage7"]["signatureCoverage"],
         "modulePlainCoverage": A.report["stage7"]["modulePlainCoverage"],
         "birthUnknown": A.report["stage8"]["birthUnknown"], "birthInterpolated": A.report["stage8"]["birthInterpolated"],
+        "pathwayCount": len(pathways), "calloutCount": len(callouts), "revisionCount": len(revisions),
         "staleIleans": A.stale, "missingIleans": A.missing, "numpy": A.numpy_used,
         "elapsedTotal": A.report["elapsed"].get("total"),
     }
     A.report["summary"] = summary
     census = A.report["stage6"]
+    bedrock_cfg = regions_json.get("bedrock", {})
     lake = load_json("lake-manifest.json") or {}
     mathlib_rev = None
     for pkg in lake.get("packages", []):
@@ -2061,6 +2300,17 @@ def stage10_write(A, regions_json):
         # plain-language module labels (the file's @dashboard label) in module-index
         # order, so band-1 labels can read plainly before any detail shard loads
         "moduleLabels": [(M.label or "") for M in mods_sorted],
+        # blueprint text, all module-index aligned with moduleLabels and all optional:
+        # a client reading an older manifest must simply draw nothing.
+        "moduleDescs": [truncate_words(M.desc, 90) for M in mods_sorted],
+        # the literature line, capped for the drawing; the shard carries every module's full
+        # citation list (some run to several hundred characters) for the long-form reader
+        "moduleRefs": [truncate_words(M.ref, 120) for M in mods_sorted],
+        "callouts": callouts,
+        "revisions": revisions,
+        "pathways": pathways,
+        "bedrock": {"name": bedrock_cfg.get("name", ""), "gloss": bedrock_cfg.get("gloss", ""),
+                    "chapter": collapse_ws(bedrock_cfg.get("chapter", ""))},
         "detail": detail,
         "sources": {"ileanMaxMtime": A.report["stage1"]["ileanMaxMtime"],
                     "declIndexGenerated": (A.decl_index or {}).get("generated"),
@@ -2073,6 +2323,8 @@ def stage10_write(A, regions_json):
     }
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1, sort_keys=True, ensure_ascii=False)
+    st["manifestBytes"] = os.path.getsize(os.path.join(out, "manifest.json"))
+    A.report["bytes"]["manifest"] = st["manifestBytes"]
     write_report(A)
     with open(os.path.join(out, "kv-manifest.txt"), "w") as f:
         f.write("%s\t%s\n" % ("atlas:bin:" + h, "atlas-%s.bin.gz" % h))
@@ -2135,8 +2387,16 @@ def print_summary(A):
     print("  joinRate %.4f (line %.4f) · orphanTargetRate %.5f · catchAllFiles %d · nodes/declIndex %.4f" %
           (s["joinRate"], s["joinRateLine"], s["orphanTargetRate"], len(s["catchAllFiles"]),
            r["stage3"]["nodeCountVsDeclIndex"]))
-    print("  bin %d B · gz %d B (budget %d) · detail %d B in %d shards" %
-          (r["bytes"]["bin"], r["bytes"]["binGz"], GZ_BUDGET, sum(r["bytes"]["detail"]), len(r["bytes"]["detail"])))
+    print("  bin %d B · gz %d B (budget %d) · manifest %d B · detail %d B in %d shards" %
+          (r["bytes"]["bin"], r["bytes"]["binGz"], GZ_BUDGET, r["bytes"].get("manifest", 0),
+           sum(r["bytes"]["detail"]), len(r["bytes"]["detail"])))
+    pw = r["stage10"].get("pathwayStats") or {}
+    print("  blueprint text: %d pathways (%d steps resolved, %d dropped) · %d callouts · %d revision rows · "
+          "%d module descs · %d module refs" %
+          (r["stage10"].get("pathwayCount", 0), pw.get("stepsResolved", 0), pw.get("stepsDropped", 0),
+           r["stage10"].get("calloutCount", 0), r["stage10"].get("revisionCount", 0),
+           sum(1 for d in (A.manifest.get("moduleDescs") or []) if d),
+           sum(1 for x in (A.manifest.get("moduleRefs") or []) if x)))
     print("  status:", " ".join("%s=%d" % kv for kv in s["statusHistogram"].items()))
     print("  trust:", " ".join("%s=%d" % kv for kv in s["trustHistogram"].items()))
     print("  kind:", " ".join("%s=%d" % kv for kv in s["kindHistogram"].items()))
@@ -2287,6 +2547,26 @@ def check_invariants(A):
         names.add(s)
     ok(len(names) == nD, "decl names unique (%d/%d)" % (len(names), nD))
     ok(len(gzip.compress(open(os.path.join(out, "atlas-%s.bin" % man["hash"]), "rb").read())) <= GZ_BUDGET, "gz budget")
+    # blueprint manifest text (s856) — every field optional for the client, but when the
+    # pipeline writes one it must be well-formed
+    nmod = man["counts"]["modules"]
+    ok(len(man.get("moduleDescs", [])) == nmod, "moduleDescs aligned with the module index")
+    ok(len(man.get("moduleRefs", [])) == nmod, "moduleRefs aligned with the module index")
+    ok(all(len(d) <= 90 for d in man.get("moduleDescs", [])), "module descs capped at 90 chars")
+    ok(all(len(x) <= 120 for x in man.get("moduleRefs", [])), "module refs capped at 120 chars")
+    cos = man.get("callouts", [])
+    ok(len(cos) <= 8, "at most 8 callouts")
+    ok(len({c["letter"] for c in cos}) == len(cos), "callout letters unique")
+    ok([c["letter"] for c in cos] == [chr(ord("A") + i) for i in range(len(cos))], "callout letters run A..")
+    ok(all(len(c["statement"]) <= 160 for c in cos), "callout statements capped at 160 chars")
+    ok(all(c["name"] in names for c in cos), "callout names resolve to declarations")
+    revs = man.get("revisions", [])
+    ok(len(revs) <= 10, "at most 10 revision rows")
+    ok(all(revs[i]["n"] > revs[i + 1]["n"] for i in range(len(revs) - 1)), "revision rows newest first")
+    pws = man.get("pathways", [])
+    ok(len({p["id"] for p in pws}) == len(pws), "pathway ids unique")
+    ok(all(isinstance(p.get("steps"), list) for p in pws), "pathway steps are lists")
+    ok(len(man.get("regions", [])) == man["counts"]["regions"], "region rows cover the regions")
     # kv-manifest ends with the manifest
     with open(os.path.join(out, "kv-manifest.txt")) as f:
         lines = [l for l in f.read().split("\n") if l]

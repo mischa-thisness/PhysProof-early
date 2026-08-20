@@ -63,6 +63,23 @@ ATLAS_DIR = ROOT / ".proof-atlas"                # Proof Atlas artefacts (gitign
 ATLAS_REGIONS = ROOT / "scripts" / "atlas-regions.json"
 
 IMPORT_COVERAGE_THRESHOLD = 0.95  # warn if < 95% of import edges map to nodes
+ATLAS_MANIFEST_WARN_BYTES = 120 * 1024  # the manifest is fetched before the first frame draws
+
+
+def _atlas_pathway_extractor():
+    """The pipeline's own NAMED_PATHWAYS parser, imported lazily.
+
+    scripts/build-proof-atlas.py writes manifest.pathways with this function; the audit
+    reads client-app.js with the SAME function, so a drift finding always means the
+    ARTEFACT is stale, never that two parsers disagree. Imported inside the check because
+    build-proof-atlas.py imports this module (for extract_semantic_rules) the other way.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "build_proof_atlas_pw", str(ROOT / "scripts" / "build-proof-atlas.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.extract_named_pathways
 
 
 def _load_json(path: Path) -> dict:
@@ -344,6 +361,37 @@ def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
             n_di = sum(len(o) for o in (di.get("o") or []))
             if n_di and abs(counts["decls"] - n_di) > 0.05 * n_di:
                 out.append(("warn", "atlas: %d decl nodes vs %d decl-index declarations (>5%% apart)" % (counts["decls"], n_di)))
+        # (b2) curated-pathway drift: client-app.js NAMED_PATHWAYS is the single source of
+        # truth; a manifest that disagrees is a stale artefact and the route overlays would
+        # draw arcs the SPA no longer has (or miss arcs it gained).
+        try:
+            extract = _atlas_pathway_extractor()
+        except Exception as e:  # pragma: no cover - the pipeline script must be importable
+            extract = None
+            out.append(("warn", "atlas: pathway extractor unavailable (%s) — drift unchecked" % e))
+        if extract is not None:
+            src_pw = [p["id"] for p in extract(client_src)]
+            man_pw = manifest.get("pathways")
+            if man_pw is None:
+                if src_pw:
+                    out.append(("warn", "atlas: manifest carries no `pathways` while client-app.js "
+                                        "defines %d — rebuild via scripts/build-proof-atlas.py" % len(src_pw)))
+            else:
+                got = [p.get("id") for p in man_pw]
+                if got != src_pw:
+                    out.append(("error", "atlas: NAMED_PATHWAYS drift — client-app.js has %d (%s), manifest has %d (%s); "
+                                         "rebuild via scripts/build-proof-atlas.py"
+                                % (len(src_pw), ", ".join(src_pw) or "-", len(got), ", ".join(x or "?" for x in got) or "-")))
+                elif src_pw:
+                    out.append(("info", "atlas: %d curated pathways match client-app.js NAMED_PATHWAYS" % len(src_pw)))
+        # (b3) manifest weight — it is fetched before the first frame draws
+        try:
+            mbytes = (atlas_dir / "manifest.json").stat().st_size
+            if mbytes > ATLAS_MANIFEST_WARN_BYTES:
+                out.append(("warn", "atlas: manifest.json is %d bytes (> %d) — it blocks the first frame; "
+                                    "move long prose into the detail shards" % (mbytes, ATLAS_MANIFEST_WARN_BYTES)))
+        except OSError:
+            pass
         if not any(l in ("error", "warn") and m.startswith("atlas:") and "bin.gz" not in m for l, m in out[1:]):
             out.append(("info", "atlas: artefact %s — %s decls, %s edges, %s star edges, gz %s bytes" % (
                 manifest.get("hash", "?"), counts.get("decls", "?"), counts.get("edges", "?"), counts.get("starEdges", "?"), gz)))
@@ -417,6 +465,40 @@ def self_test() -> int:
         rj.write_text(json.dumps({"regions": [{"id": "a", "clusters": ["something-else"]}], "extra_rules": []}))
         res = check_atlas_report(Path(td) / "nope", rj, fake_ok, Path(td) / "nodi.json")
         assert any(l == "error" and "analysis" in m for l, m in res), "unmapped atlas cluster not flagged: %r" % res
+        # atlas pathway drift: a source with two curated arcs against a manifest carrying one
+        # must be flagged; the matching pair must not be.
+        rj.write_text(json.dumps({"regions": [{"id": "a", "clusters": ["analysis", "other"]}], "extra_rules": []}))
+        ad = Path(td) / "atlas"
+        ad.mkdir()
+        (ad / "report.json").write_text(json.dumps({"joinRate": 0.99}))
+        pw_src = fake_ok + "\n" + (
+            'var NAMED_PATHWAYS = [\n'
+            '  { id: "one", label: "One", description: "first arc", color: "var(--coral)", steps: ["a", "b"] },\n'
+            '  { id: "two", label: "Two", description: "second arc", color: "var(--phase-9)", steps: ["c"] }\n'
+            '];\n')
+        parsed = _atlas_pathway_extractor()(pw_src)
+        assert [p["id"] for p in parsed] == ["one", "two"], "pathway extractor misread the source: %r" % parsed
+        assert parsed[0]["steps"] == ["a", "b"] and parsed[1]["label"] == "Two", "pathway fields lost: %r" % parsed
+        def _manifest(pathways):
+            (ad / "manifest.json").write_text(json.dumps(
+                {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "pathways": pathways}))
+        _manifest([{"id": "one", "steps": ["A.lean"]}])
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        assert any(l == "error" and "NAMED_PATHWAYS drift" in m for l, m in res), \
+            "stale manifest pathways not flagged: %r" % res
+        _manifest([{"id": "one", "steps": ["A.lean"]}, {"id": "two", "steps": ["B.lean"]}])
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        assert not any(l == "error" for l, _ in res), "false positive on matching pathways: %r" % res
+        assert any(l == "info" and "curated pathways match" in m for l, m in res), \
+            "matching pathways not reported: %r" % res
+        # manifest weight warning is two-sided
+        assert not any("blocks the first frame" in m for _, m in res), "size warning fired on a tiny manifest: %r" % res
+        (ad / "manifest.json").write_text(json.dumps(
+            {"counts": {"decls": 1}, "bin": {"gzBytes": 1},
+             "pathways": [{"id": "one"}, {"id": "two"}], "pad": "x" * (130 * 1024)}))
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        assert any(l == "warn" and "blocks the first frame" in m for l, m in res), \
+            "oversize manifest not flagged: %r" % res
     print("self-test: PASS")
     return 0
 

@@ -1,4 +1,5 @@
-// Proof Atlas — the frame loop. Pass order: hulls (density) → rings → edges →
+// Proof Atlas — the frame loop. Pass order: grid backdrop → hulls (density) →
+// frame (neatline / zone ticks / dimensions / cutting plane) → rings → edges →
 // points → pick FBO (only when a pick is pending and the scene changed).
 // rAF with dirty flags; idles when nothing is dirty and nothing animates.
 // stats {fps, p50, p95, draws, gpuMs} (+ EXT_disjoint_timer_query_webgl2
@@ -9,6 +10,7 @@ import { createPoints } from './points.js';
 import { createEdges } from './edges.js';
 import { createRings } from './rings.js';
 import { createHulls } from './hulls.js';
+import { createFrame } from './frame.js';
 import { createPick } from './pick.js';
 import { LUT } from '../palette.js';
 import { STATUS } from '../data/format.js';
@@ -21,13 +23,14 @@ export function createRenderer(ctx, atlas, opts) {
 
   // ---- GPU objects (rebuilt on context restore)
   const arrays = buildNodeArrays(atlas);
-  let textures, points, edges, rings, hulls, pick;
+  let textures, points, edges, rings, hulls, sheet, pick;
   function buildGpu() {
     textures = createNodeTextures(gl, arrays);
     points = createPoints(gl);
     edges = createEdges(gl, atlas);
     rings = createRings(gl, atlas);
     hulls = createHulls(gl, atlas);
+    sheet = createFrame(gl, atlas);
     pick = createPick(gl);
     if (state.mask) textures.setMask(state.mask);
     dirty.scene = dirty.hulls = true;
@@ -47,9 +50,9 @@ export function createRenderer(ctx, atlas, opts) {
     cam: null, mat: new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]), scale: 1, viewport: [1, 1],
     t: 0, session: 65535, lens: 0, mask: null, hasSel: false, sel: -1, hover: -1,
     pulseT0: 0, pulseOn: false, selDepth: 0, band: 0, isolate: 0, isolateKind: 0,
-    hoverModule: -1, maskCount: 0, hoverFan: 0,
+    hoverModule: -1, maskCount: 0, hoverFan: 0, stage: 0,
   };
-  const LENS_ID = { purity: 0, kind: 1, region: 2, age: 3 };
+  const LENS_ID = { purity: 0, kind: 1, region: 2, age: 3, frontier: 4 };
   const dirty = { scene: true, hulls: true };
   let pending = null; // {x, y, resolve}
   let raf = 0, running = false, destroyed = false;
@@ -99,21 +102,50 @@ export function createRenderer(ctx, atlas, opts) {
       hasSel: state.hasSel, sel: state.sel, hover: state.hover, time: now, pulseT0: state.pulseT0 / 1000, pulseOn: state.pulseOn,
       selDepth: state.selDepth, motion: motionOK, lens: state.lens, lut, sessionMin, sessionMax: manifestMax,
       nDecl: atlas.nDecl, isolate: state.isolate, isolateKind: state.isolateKind, aa: 0.75 / ctx.dpr,
+      stage: state.stage, ringPx: 1.2, ghost: state.session !== 65535,
     };
+    const bpStage = state.stage === 1;
     gl.viewport(0, 0, target.devW, target.devH);
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
     const st = pal.css && pal.css.stageRgb ? pal.css.stageRgb : [0.051, 0.051, 0.051];
     gl.clearColor(st[0], st[1], st[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
     let draws = 0;
+    const lineCol = lut.subarray(LUT.LINE * 3, LUT.LINE * 3 + 3);
+    const hatchCol = lut.subarray(LUT.HATCH * 3, LUT.HATCH * 3 + 3);
+    // blueprint backdrop: the subliminal 24 / 120 px drafting grid
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    if (bpStage) {
+      sheet.drawGrid({ cssW: target.cssW, cssH: target.cssH, dpr: target.isSample ? 1 : ctx.dpr, col: lineCol, minorA: 0.06, majorA: 0.11 });
+      draws++;
+    }
     // hulls
     if (dirty.hulls || target.isSample) {
       hulls.rebuild(textures, Object.assign({}, common, { devW: target.devW, devH: target.devH }));
       dirty.hulls = false;
-      // rebuild leaves viewport at the small FBO size
+      // hulls.rebuild binds its own FBOs and leaves the DEFAULT framebuffer
+      // bound. When drawScene is rendering into an offscreen target (sampleLit)
+      // that silently redirected every later pass to the canvas and left the
+      // sample buffer never written — so sampleLit read an all-zero texture and
+      // counted every pixel as "lit" because zero differs from the stage
+      // colour. Re-bind the caller's target, and restore the viewport the
+      // rebuild left at the hull FBO size.
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo || null);
       gl.viewport(0, 0, target.devW, target.devH);
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    hulls.composite({ devW: target.devW, devH: target.devH, k: bp.hullK }); draws++;
+    hulls.composite({
+      devW: target.devW, devH: target.devH, k: bp.hullK,
+      cam: state.cam ? [state.cam.cx, state.cam.cy] : [0, 0],
+      scale: target.scale, dpr: target.isSample ? 1 : ctx.dpr, t: state.t,
+      hatchA: bpStage ? 0.17 : 0.06, hatchCol,
+    }); draws++;
+    // the drawing's frame: neatline, zone ticks, dimensions, cutting plane
+    sheet.draw({
+      mat: target.mat, t: state.t, col: lineCol, dimCol: lineCol,
+      alpha: bpStage ? 0.55 : 0.26,
+      dimAlpha: (bpStage ? 0.60 : 0.32) * (1 - 0.55 * Math.min(1, Math.max(0, (Math.log(Math.max(1e-3, target.scale)) - Math.log(3.0) + 0.3) / 0.6))),
+      cutAlpha: (bpStage ? 0.50 : 0.24) * (1 - state.t),
+    }); draws++;
     // rings + core + towers
     const ringCol = lut.subarray(LUT.RING * 3, LUT.RING * 3 + 3);
     const pureCol = lut.subarray(LUT.PULSE * 3, LUT.PULSE * 3 + 3);
@@ -197,6 +229,12 @@ export function createRenderer(ctx, atlas, opts) {
   const renderer = {
     stats, atlas, get textures() { return textures; }, get palette() { return palette; }, bounds: arrays.bounds,
     positions: arrays.pos, get ringGrid() { return rings.grid; }, get towers() { return rings.towers; },
+    frontier: arrays.frontier,
+    get frame() { return sheet; },
+    get sectors() { return sheet.sectors; }, get bands() { return sheet.bands; },
+    get dimensions() { return sheet.dimensions; }, get cutMarks() { return sheet.cutMarks; },
+    setStage(name) { const v = name === 'blueprint' ? 1 : 0; if (v !== state.stage) { state.stage = v; dirty.scene = dirty.hulls = true; requestFrame(); } },
+    getStage() { return state.stage === 1 ? 'blueprint' : 'galaxy'; },
     setCamera(cam) { state.cam = cam; syncCamera(); requestFrame(); },
     cameraChanged() { if (!state.cam) return; syncCamera(); requestFrame(); },
     setLayoutT(t) { t = Math.min(1, Math.max(0, t)); if (t !== state.t) { state.t = t; dirty.scene = dirty.hulls = true; requestFrame(); } },
@@ -214,8 +252,11 @@ export function createRenderer(ctx, atlas, opts) {
     requestFrame, onFrame(fn) { frameHooks.add(fn); return () => frameHooks.delete(fn); },
     get state() { return state; },
     invalidate() { dirty.scene = dirty.hulls = true; requestFrame(); },
-    // Debug: one frame into a 256² FBO → count of non-background pixels.
-    sampleLit() {
+    // Debug: one frame into a 256² FBO → count of non-background pixels, plus
+    // the pixel actually painted in the corner. The corner is the ground the
+    // stage clears to — the only honest way to assert a stage really changed
+    // what the GPU paints rather than only what a CSS variable says.
+    sampleLit(opts2) {
       const W = 256, H = 256;
       const fbo = gl.createFramebuffer(), tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -224,6 +265,7 @@ export function createRenderer(ctx, atlas, opts) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
       let lit = 0;
+      let corner = [0, 0, 0];
       try {
         // same world centre; scale adjusted so the current css viewport maps onto 256²
         const cam = state.cam;
@@ -234,22 +276,23 @@ export function createRenderer(ctx, atlas, opts) {
         const sx = 2 * scale / W, sy = -2 * scale / H;
         const mat = new Float32Array([sx, 0, 0, 0, sy, 0, -cx * sx, -cy * sy, 1]);
         const savedHulls = dirty.hulls;
-        drawScene({ devW: W, devH: H, cssW: W, cssH: H, mat, scale, isSample: true });
+        drawScene({ devW: W, devH: H, cssW: W, cssH: H, mat, scale, isSample: true, fbo });
         dirty.hulls = true; // the sample overwrote the hull FBO at 64²; force rebuild
         const buf = new Uint8Array(W * H * 4);
         gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
         const st = palette.css && palette.css.stageRgb ? palette.css.stageRgb : [0.051, 0.051, 0.051];
         const br = Math.round(st[0] * 255), bg = Math.round(st[1] * 255), bb = Math.round(st[2] * 255);
         for (let i = 0; i < buf.length; i += 4) { if (Math.abs(buf[i] - br) > 6 || Math.abs(buf[i + 1] - bg) > 6 || Math.abs(buf[i + 2] - bb) > 6) lit++; }
+        corner = [buf[0], buf[1], buf[2]];
         void savedHulls;
       } finally {
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.deleteFramebuffer(fbo); gl.deleteTexture(tex);
         dirty.scene = true; requestFrame();
       }
-      return lit;
+      return (opts2 && opts2.detail) ? { lit, corner } : lit;
     },
-    destroy() { destroyed = true; if (raf) cancelAnimationFrame(raf); textures.destroy(); points.destroy(); edges.destroy(); rings.destroy(); hulls.destroy(); pick.destroy(); },
+    destroy() { destroyed = true; if (raf) cancelAnimationFrame(raf); textures.destroy(); points.destroy(); edges.destroy(); rings.destroy(); hulls.destroy(); sheet.destroy(); pick.destroy(); },
     emberCount, sessionMin, sessionMax: manifestMax,
   };
   return renderer;

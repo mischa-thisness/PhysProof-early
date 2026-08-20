@@ -132,7 +132,13 @@ export function createInspect(root, atlas, opts) {
     const kv = (k, v) => { dl.appendChild(el('dt', null, k)); const d = el('dd'); if (typeof v === 'string') d.textContent = v; else d.appendChild(v); dl.appendChild(d); };
     kv('status', (STATUS_PLAIN[STATUS_NAMES[st]] || '') + ' (' + (STATUS_NAMES[st] || '').toLowerCase().replace(/_/g, ' ') + ')');
     kv('trust', TRUST_LABEL[trust] || String(trust));
-    if (nd && nd.sorry) kv('proof kind', (nd.sorry.kind || nd.sorry.status || '—') + (nd.sorry.attempts ? ' · ' + nd.sorry.attempts + ' attempts' : ''));
+    if (nd && nd.sorry) {
+      // attempts is a list of [session, result] pairs (see build-proof-atlas.py
+      // shard writer); it used to be string-concatenated ("812,failed,813,ok")
+      // and an empty [] is truthy, so "0 attempts" showed as " ·  attempts".
+      const at = Array.isArray(nd.sorry.attempts) ? nd.sorry.attempts : [];
+      kv('proof kind', (nd.sorry.kind || nd.sorry.status || '—') + (at.length ? ' · ' + at.length + (at.length === 1 ? ' attempt' : ' attempts') : ''));
+    }
     const marks = [];
     if (flags & FLAG.CONDITIONAL_FORM) marks.push('cf'); if (flags & FLAG.AXIOM_DISCHARGED) marks.push('ad'); if (flags & FLAG.EXFALSO_VACUOUS) marks.push('ev'); if (flags & FLAG.UNUSED_HYP) marks.push('uh');
     if (nd && Array.isArray(nd.marks)) for (const mk of nd.marks) if (marks.indexOf(mk) < 0) marks.push(mk);
@@ -183,7 +189,9 @@ export function createInspect(root, atlas, opts) {
     vkv('born', S.BRTH[i] ? 'session ' + S.BRTH[i] + ' (file’s first commit)' : 'unknown');
     if (m !== NONE_U16) vkv('file last touched', 'session ' + S.MLST[m]);
     if (S.PROV[i]) vkv('sorry closed', 'session ' + S.PROV[i]);
-    if (nd && nd.sorry && Array.isArray(nd.sorry.attempts)) vkv('attempt sessions', nd.sorry.attempts.join(', '));
+    if (nd && nd.sorry && Array.isArray(nd.sorry.attempts) && nd.sorry.attempts.length) {
+      vkv('attempt sessions', nd.sorry.attempts.map((p2) => (Array.isArray(p2) ? 's' + p2[0] + (p2[1] ? ' (' + p2[1] + ')' : '') : String(p2))).join(', '));
+    }
     if (nd && nd.prov) vkv('last commit', String(nd.prov)); else if (md && md.prov) vkv('last commit', String(md.prov));
     s8.appendChild(vdl);
     body.appendChild(s8);

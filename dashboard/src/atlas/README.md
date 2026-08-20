@@ -55,7 +55,8 @@ renderer = createRenderer(gl, atlas, {palette})
 renderer.setCamera(cam)                 // mat3 + scale (px per world unit)
 renderer.setLayoutT(t)                  // 0 = sun, 1 = strata (animated by ui)
 renderer.setSession(s)                  // time-lapse: nodes with BRTH > s hidden; sorrys with PROV > s shown as SORRY_OPEN
-renderer.setLens(id)                    // 'purity' | 'kind' | 'region' | 'age' → LUT selection
+renderer.setLens(id)                    // 'purity' | 'kind' | 'region' | 'age' | 'frontier' → LUT selection
+renderer.setStage(name)                 // 'galaxy' (default) | 'blueprint' — re-uploads the LUT + u_stage
 renderer.setMask(u8: Uint8Array(N))     // highlight weights (0 = dim when a selection exists, 255 = lit)
 renderer.setSelection(idx | -1)          // drives edge emphasis + star edges
 renderer.setPulse(t0Ms | 0)              // ancestry pulse start time (uniform)
@@ -63,8 +64,19 @@ renderer.setBand(b)                     // 0/1/2 → per-band alpha/size uniform
 renderer.pick(x, y) -> Promise<idx|-1>  // ≤ 1 readPixels per frame
 renderer.requestFrame(); renderer.stats -> {fps, p50, p95, draws}
 renderer.sampleLit() -> number          // FBO 256² render + count (debug)
+renderer.sampleLit({detail:true})       // -> {lit, corner:[r,g,b]} — corner = the ground the GPU painted
+renderer.frontier -> Uint8Array(N)      // 1 = every prerequisite is already proved
+renderer.frame                          // gl/frame.js instance: {sectors, bands, dimensions, cutMarks, F}
 ```
-Pass order per frame: hulls (density) → rings → edges → points → pick FBO (only if a pick is pending and the scene changed).
+Pass order per frame: grid backdrop (blueprint only) → hulls (density) → frame
+(neatline / zone ticks / dimension lines / cutting plane) → rings → edges →
+points → pick FBO (only if a pick is pending and the scene changed).
+
+**FBO trap.** `hulls.rebuild()` binds its own framebuffers and leaves the
+DEFAULT one bound. Any `drawScene` into an offscreen target must pass
+`target.fbo` so the pass re-binds it; without that every pass after the hull
+rebuild silently drew to the canvas and `sampleLit` read an untouched texture
+(fixed 2026-08-20 — the symptom was `lit` ≈ the whole 256² buffer).
 
 ## Camera (`camera.js`)
 `{cx, cy, scale}` world→screen; `band()` from scale: `< 0.55` → 0,
@@ -74,9 +86,44 @@ double-tap; `fitTo(bounds)`; `flyTo({cx,cy,scale}, ms)`. Reduced motion →
 no inertia, `flyTo` snaps.
 
 ## State + URL (`state.js`)
-`{layout:'sun'|'strata', lens, focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null, v:'x,y,s', t:<session>|null, names:'plain'|'lean', debug}`.
+`{layout:'sun'|'strata', lens, stage:'galaxy'|'blueprint', zone:'<SECTOR>/<band>'|null, focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null, v:'x,y,s', t:<session>|null, names:'plain'|'lean', debug}`.
 `pushState` on focus change; debounced `replaceState` (250 ms) for camera;
-`popstate` restores focus + camera. Query keys: `layout lens focus v t names debug nogl`.
+`popstate` restores focus + camera. Query keys: `layout lens stage zone focus v t names debug nogl`.
+
+**Deep-link trap.** `store.get()` returns the LIVE state object, not a copy.
+Read boot-time URL values from the `initial` object `fromURL()` returned, or a
+value something else wrote during boot (the margin publishes the camera's zone)
+will be read back as if the user had asked for it.
+
+## The drawing layer (the "blueprint" pass)
+The atlas annotates itself rather than answering questions on demand:
+* `ui/margin.js` — title block (drawing number, live scale in px per step of
+  reasoning, sheet/lens, band, stage, zone, frontier count, build date,
+  revision), six numbered GENERAL NOTES + the DO-NOT-SCALE stamp, the revision
+  table (`manifest.revisions`, optional), and the locator inset.
+* `ui/legend.js` — an always-on margin card, now with the ring-channel rows and
+  the note disambiguating our amber from leanblueprint's `not_ready` orange.
+* `ui/callouts.js` — circled letters A–H on landmark declarations plus the
+  bottom detail-plate strip, from `manifest.callouts` (optional). Callouts join
+  by NAME through `atlas.byName`: indices do not survive a rebuild, names do.
+* `zones.js` — `zoneOf(r, theta) -> "<SECTOR>/<band>"`, `zoneCentre(zone)`.
+  Sector = the region slug uppercased; band = the 1-based depth ring, 0 = the
+  bedrock core (`BEDROCK/0`).
+* `gl/frame.js` — neatline, sector ticks, stacked radial dimension lines on the
+  sparsest 20° window, the SECTION A–A cutting plane, and the blueprint grid
+  backdrop. It exposes the descriptors `labels.js` letters, so geometry and
+  figures cannot drift apart.
+* `gl/points.js` — a second channel: the glyph fill is honesty, a ring around it
+  is the census/statement record (none / faint / dashed = uncensused / broken =
+  conditional-form or vacuous / heavy pale = bedrock). Time-lapse nodes that do
+  not exist yet are drawn as dashed hidden-line ghosts rather than dropped.
+* `graph/traverse.computeFrontier` — leanblueprint's `can_prove`: not yet proved
+  from the bedrock, but every prerequisite already is.
+
+**Every manifest field this layer reads is optional.** `callouts`, `revisions`,
+`moduleDescs`, `moduleRefs`, `pathways` and `regions[].chapter` are absent in a
+manifest built before them; each feature must render nothing at all rather than
+throw, and `tests/atlas-render.mjs` asserts both directions.
 
 ## Bands, labels, palette, UI — see the plan (`~/.claude/plans/...`) for the
 authored copy of the guide card, the status→colour/glyph table, label caps
@@ -107,8 +154,14 @@ fixture under `tests/fixtures/atlas/`. It probes BOTH headless flag sets
 asserts: `__atlas.ready`, `debug.gl === 'webgl2'` (soft unless
 `--require-gl`), `sample().lit > 0`, label counts per band, `inspect(i)` over
 300 random declarations, time-lapse + strata renders, no console/page errors,
-and finally relaunches with `--disable-webgl --disable-3d-apis` to assert the
-DOM fallback. Screenshots `atlas-band0/1/2.png`, `atlas-strata.png`,
+the title block's live values, the legend and general notes being on the sheet
+without interaction, `frontier > 0`, at least one dimension figure, the zone
+grid naming the bedrock core, callouts/plates and the revision table (present
+when the manifest carries them, silently absent when it does not), and
+`?stage=blueprint` painting a genuinely different ground (read back from the
+pixels, not from a CSS variable). Then it relaunches with `--disable-webgl
+--disable-3d-apis` to assert the DOM fallback. Screenshots `atlas-band0/1/2.png`,
+`atlas-galaxy-band0.png`, `atlas-blueprint-band0.png`, `atlas-strata.png`,
 `atlas-fallback.png` land in `--out` (default `.atlas-render-out/`).
 
 **Environment trap (measured 2026-08-17).** A shell exporting
@@ -123,7 +176,13 @@ do the same.
 
 ## Debug surface
 `?debug=1` shows a HUD (fps / p50 / p95 / draws / GPU ms when
-`EXT_disjoint_timer_query_webgl2` exists / band / scale / labels / N / E).
+`EXT_disjoint_timer_query_webgl2` exists / band / scale / labels / N / E, plus
+the label-pass last/p50/p95 — the overlay is the one CPU cost that grows with
+every annotation drawn, so it carries its own budget line).
 `?nogl=1` forces the DOM fallback. `window.__atlas.debug` also exposes
 `focusNode / focusModule / focusRegion / clear / fit / setSession / setLayout /
-frame()` for scripted drives.
+setStage / frame()` for scripted drives, and the readouts
+`labels(true) -> {kind: count}`, `labelMs()`, `frontierCount()`,
+`zoneOf(x, y)`, `calloutCount()`, `stage()`, `ground()`, `titleBlock()`.
+Quote a label-pass budget only after warming it: the first pass pays for font
+load and a cold curved-text advance cache.

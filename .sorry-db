@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T20:05:20.386816",
+  "generated": "2026-08-19T22:14:14.455280",
   "stats": {
     "total": 8,
     "open": 7,
@@ -18463,7 +18463,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] def implemented",
-      "line": 244,
+      "line": 252,
       "missing_typeclasses": [],
       "name": "def fragmentMutualInfo",
       "reference": "Zurek (2009), Eq. (1)",
@@ -18499,7 +18499,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.713628",
       "last_attempt_notes": "session 105: sInf bounds + 3 physical hypotheses, ~60 lines",
-      "line": 333,
+      "line": 341,
       "missing_typeclasses": [],
       "name": "theorem redundancy_scales_linearly",
       "reference": "Blume-Kohout & Zurek (2006), Theorem 1",
@@ -18515,7 +18515,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 500,
+      "line": 508,
       "name": "theorem generic_quantum_darwinism",
       "kind": "theorem",
       "decl_name": "generic_quantum_darwinism",
@@ -18581,7 +18581,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 641,
+      "line": 649,
       "missing_typeclasses": [],
       "name": "theorem complementary_redundancy",
       "reference": "Zurek (2009), \u00a72, Eq. (3)",
@@ -44288,6 +44288,50 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "id": "info_joint_distribution",
+      "label": "Joint Distributions & Mutual Information",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "qd_diagonal_entropy"
+      ],
+      "blockedBy": [
+        "shannon_entropy",
+        "cross_entropy_kl"
+      ],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "Joint finite distributions \u2014 marginals, independent products, and classical mutual information I(X;Y) = H(X) + H(Y) - H(X,Y). Proves I \u2265 0 (via an absolute-continuity strengthening of the discrete Gibbs inequality, no support hypothesis), I \u2264 H(X) and I \u2264 H(Y) (conditioning reduces entropy, hypothesis-free termwise proof), the identity I = D_KL(joint \u2016 product-of-marginals), entropy additivity H(p\u2297q) = H(p) + H(q), and I(p\u2297q) = 0 for independent products.",
+      "relevance": "The classical joint-information layer between Shannon entropy and the quantum Darwinism modules. Mutual information is the quantity every fragment-redundancy statement in QuantumDarwinism/ is ABOUT (fragmentMutualInfo mirrors I(S:F) at the oracle level); this module gives the honest classical ground truth those oracles are modeled on, and feeds the diagonal-density Shannon bridge (qd_diagonal_entropy).",
+      "diffRationale": "Medium. The marginal-collapse sums and the KL identity are careful but elementary Fintype.sum_prod_type bookkeeping; the content is the absolute-continuity Gibbs variant (the product of marginals vanishes only where the joint does, so no full-support hypothesis is needed anywhere in the headline theorems) and the termwise log-monotonicity proof of subadditivity. Zero axioms, zero sorry.",
+      "ref": "Shannon, Bell Syst. Tech. J. 27 (1948); Cover & Thomas, Elements of Information Theory (2006), Ch. 2",
+      "url": "https://en.wikipedia.org/wiki/Mutual_information",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Mutual information (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Mutual_information",
+          "type": "wiki"
+        },
+        {
+          "title": "Shannon 1948",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "type": "paper"
+        },
+        {
+          "title": "Cover & Thomas, Elements of Information Theory (2006)",
+          "url": "https://doi.org/10.1002/047174882X",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
       "id": "loss_uniqueness",
       "label": "Only Logarithms (Forced Loss)",
@@ -46788,6 +46832,49 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "body": "# The GHZ Broadcast Circuit: the oracle's \u03c1_S, computed\n\n`broadcastQubitSetup : QDarwinismSetup 2` declares that the GHZ branching\nstate (|000\u27e9+|111\u27e9)/\u221a2 has system marginal I/2 \u2014 but the state itself\nappeared only in docstrings. This module builds the state in the kernel:\n\n  ghzVec        : \u2102\u00b2 \u2297 (\u2102\u00b2 \u2297 \u2102\u00b2)          (the vector, norm 1)\n  ghzDensity    : |GHZ\u27e9\u27e8GHZ|               (pure density operator)\n  traceRight    : Tr_E |GHZ\u27e9\u27e8GHZ| = I/2    (the HEADLINE, ghz_reduced_system)\n  traceLeft     : Tr_S |GHZ\u27e9\u27e8GHZ| = (|00\u27e9\u27e800| + |11\u27e9\u27e811|)/2   (stretch)\n\n## What this is NOT (non-claims)\n\n1. This verifies the SYSTEM marginal (and, via the stretch theorem, the\n   joint environment marginal) only. The full entropy-oracle derivation \u2014\n   S(\u03c1_SF) for proper fragments F and the per-fragment splits of the\n   two-qubit environment \u2014 needs indexed tensor products over `Fin N`,\n   the deferred upgrade documented in `Redundancy.lean` and\n   `SpectrumBroadcast.lean`. The oracle entries for proper fragments\n   remain oracle entries.\n2. No entropy VALUE is computed here. `ghz_system_entropy_from_circuit`\n   transfers the symbolic equality S(Tr_E |GHZ\u27e9\u27e8GHZ|) =\n   `broadcastQubitSetup.system_entropy` by rewriting along the headline;\n   the number ln 2 is neither computed nor needed (the setup itself\n   proves positivity via non-purity, never by eigenvalue computation).\n3. Tracing over the environment JOINTLY is the bipartite S|(E\u2081E\u2082) split.\n   It does not produce per-fragment marginals \u03c1_{E\u2081}, \u03c1_{E\u2082}; those are\n   again blocked on the indexed-tensor-product upgrade of non-claim 1.",
+      "id": "qd_broadcast_circuit",
+      "label": "GHZ Broadcast Circuit",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "qd_density_operator",
+        "qd_objectivity_bound"
+      ],
+      "desc": "The GHZ branching state (|000\u27e9+|111\u27e9)/\u221a2 built in the kernel \u2014 an actual vector in \u2102\u00b2 \u2297 (\u2102\u00b2 \u2297 \u2102\u00b2), not an oracle entry \u2014 with the partial trace over the two-qubit environment COMPUTED and proved equal to the maximally mixed qubit I/2 that broadcastQubitSetup declares as its system state. The oracle's \u03c1_S assignment stops being a stipulation and becomes a kernel-checked consequence of the broadcast state itself.",
+      "relevance": "broadcastQubitSetup (ObjectivityBound, Part V) carries the GHZ profile at the ORACLE level \u2014 its entropy table is asserted, and the state (|000\u27e9+|111\u27e9)/\u221a2 lived only in prose. This module closes the system-marginal leg of that gap. ghzVec is the state, ghzDensity = |GHZ\u27e9\u27e8GHZ| its pure density operator, and ghz_reduced_system proves traceRight ghzDensity = mixedQubit \u2014 so the setup's system-entropy oracle transfers by rewriting (ghz_system_entropy_from_circuit). The stretch theorem ghz_reduced_environment computes the other marginal too: the environment decoheres to the classical mixture (|00\u27e9\u27e800| + |11\u27e9\u27e811|)/2, the broadcast record itself. \"Simulation\" here means kernel computation, not numerics.",
+      "diffRationale": "Medium. The state construction and norm are routine once the tensor inner-product API (TensorProduct.inner_tmul, s2025 Mathlib) is located; the marginal computation is a finite double sum where the only content is bookkeeping \u2014 expanding matrix elements of |GHZ\u27e9\u27e8GHZ| against an abstract stdOrthonormalBasis of the environment and killing cross terms with OrthonormalBasis.sum_inner_mul_inner.",
+      "ref": "Zurek (2009), Nature Physics 5, 181",
+      "url": "https://doi.org/10.1038/nphys1202",
+      "links": [
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        },
+        {
+          "title": "GHZ state (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Greenberger%E2%80%93Horne%E2%80%93Zeilinger_state",
+          "type": "wiki"
+        },
+        {
+          "title": "Blume-Kohout & Zurek, QD entanglement (2006)",
+          "url": "https://arxiv.org/abs/quant-ph/0505031",
+          "type": "paper"
+        },
+        {
+          "title": "Nielsen & Chuang, Quantum Computation (2000)",
+          "url": "https://doi.org/10.1017/CBO9780511976667",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
       "body": "# Causal Records: objectivity lives in the causal future\n\nQuantum Darwinism's observers read records from environment fragments;\nin a causal-set spacetime, a record of event e can only sit at a site\nthat e can influence \u2014 the causal future. Two consequences, both\ngenuine:\n\n1. **Counting**: any set of record-holding sites injects into\n   `causalFuture e`, so a finite causal future admits finitely many\n   record-holders \u2014 the discrete twin of the Bekenstein cap in\n   `ObjectivityBound.lean`.\n2. **Common cause**: two INCOMPARABLE (spacelike) record-holders of\n   the same event force the event STRICTLY below both \u2014 causally\n   disconnected witnesses agree because a common cause precedes them,\n   never by conspiracy.\n\n## What this is NOT (non-claims)\n\n1. `HoldsRecordOf` is a modeling DEFINITION \u2014 \"records require causal\n   contact\" (no superluminal records) is the physical premise it\n   encodes; the module states it openly rather than deriving it.\n2. No Lorentzian-manifold claim: this is order theory on the discrete\n   `CausalSet` API. The continuum embedding question is the\n   Hauptvermutung (`FaithfulEmbedding.lean`), untouched here.\n3. This module does NOT touch the opaque axiom\n   `bekenstein_constrains_causet_size` (`CausalSet.lean`), whose\n   docstring names the same missing region-(R,E) glue the continuum\n   bound's `hBek` premise makes explicit. The two bounds meet only at\n   the interpretation layer.",
       "id": "qd_causal_records",
@@ -46819,6 +46906,57 @@
         {
           "title": "Zurek, Quantum Darwinism (2009)",
           "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "body": "# Classical Broadcast: the plateau without the ceiling\n\nThe GHZ instance (`broadcastQubitSetup`) shows the QUANTUM branching\nprofile: a plateau I(S:F) = S on proper fragments that jumps to 2S at\nthe full environment, forced by global purity. This module builds its\nclassical mirror: a macro-bit perfectly copied into N agents \u2014 the\ncoarse-grained, complex-adaptive-systems (CAS) reading of redundancy \u2014\nwhose global state is a MIXED classical ensemble. The profile is\n\n  I(S:\u2205) = 0 \u00b7 I(S:F) = S for EVERY nonempty F **including univ**.\n\nNo purity, no antisymmetric rise, no quantum ceiling. The pair\n\n  casBroadcast_ceiling_eq_S  (classical: I(S:univ) = S)\n  broadcastQubit_full_env_ceiling  (quantum: I(S:univ) = 2S)\n\nis Zurek's quantum/classical divide as a theorem pair, and\n\n  casBroadcast_not_pure  \u00b7  broadcastQubitPure\n\nwitnesses the purity divide from both sides. The redundancy is exactly\nextensive: R_\u03b4 = N for every 0 \u2264 \u03b4 < 1 \u2014 the first general-N redundancy\ncomputation in the tree, and the first witness family for\n`redundancy_scales_linearly`.\n\n## What this is NOT (non-claims)\n\n1. **A NEW proposed instantiation, not an application of established\n   results.** No peer-reviewed work applies quantum-Darwinist redundancy\n   QUANTITATIVELY to classical complex-adaptive systems. The CAS reading\n   (Flack/Krakauer coarse-graining: a collectively-computed macro-variable\n   carried redundantly by agents) is this module's proposal, stated at the\n   oracle level so it can be checked, contested, or falsified.\n2. **Oracle-level witness depth.** The entropies are DECLARED profile\n   data: `S_fragment` and `S_system_fragment` are assigned the values the\n   perfectly-correlated classical ensemble p(0) = p(1) = \u00bd would have, and\n   `\u03c1_S = mixedQubit` is a stand-in anchoring the von Neumann tie\n   symbolically. Nothing here is computed from a measured joint\n   distribution \u2014 the Shannon-pinned upgrade (a diagonal-density/FinDist\n   bridge computing these oracles from an explicit distribution) is\n   future work.\n3. **Only the `*_classical` capacity-factor-1 family applies.** The\n   `PureGlobalState` / `complementary_redundancy` bookkeeping (the 2S\n   ceiling) is quantum-only, and `casBroadcast_not_pure` PROVES this\n   instance is outside it, for every N including N = 0.\n4. **Where the CAS reading breaks.** It fails where emergence is\n   synergy-dominated (Rosas et al. 2020, PLoS Comput Biol 16:e1008289 \u2014\n   macro-variables carried jointly, invisible to every small fragment,\n   i.e. exactly NOT this profile), and where agents interact and adapt so\n   records decay (Ciampini et al. 2018, PRA 98:020101). A plain\n   mutual-information plateau is also the WEAKEST of the three roads to\n   objectivity (Korbicz 2021, Quantum 5, 571): it does not by itself\n   certify spectrum-broadcast structure or strong quantum Darwinism.\n5. **Single-time entropy profile.** One snapshot of the record structure;\n   no dynamics, no claim that the macro-bit is a slow variable, no claim\n   about how the broadcast was produced.",
+      "id": "classical_broadcast",
+      "label": "Classical Broadcast (CAS)",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "qd_redundancy",
+        "qd_objectivity_sharpness"
+      ],
+      "desc": "The first general-N QDarwinismSetup instance \u2014 a classical coarse-graining / complex-adaptive-systems (CAS) reading of redundancy, where one macro-bit is perfectly copied into N agents. Proves the classical mutual-information profile is a plateau WITHOUT the quantum ceiling (I(S:F) = S for EVERY nonempty fragment, including the full environment, vs. the GHZ instance's 2S at univ), that the global state is provably outside the PureGlobalState regime, that the Holevo classicality premise holds at every fragment (not just proper ones), and that redundancy is exactly extensive, R_\u03b4 = N for all 0 \u2264 \u03b4 < 1.",
+      "relevance": "Zurek's quantum/classical divide as a machine-checked theorem pair \u2014 casBroadcast_ceiling_eq_S (= S) against broadcastQubit_full_env_ceiling (= 2S), and casBroadcast_not_pure against broadcastQubitPure witnessing the purity divide from both sides. Gives redundancy_scales_linearly its first witness family (R_\u03b4 = N exactly, at every environment size) and formalizes EXTENSIVE redundancy as the CAS notion of a maximally objective collectively-computed macro-variable (Flack/Krakauer).",
+      "diffRationale": "Medium. The oracle assignment and plateau/ceiling/purity theorems are short case splits, but the general-N two-sided csInf characterization of minSufficientFraction (= 1/N) needs the singleton-membership + threshold-rejects-empty argument with general-N cast arithmetic, and the \u03b4-corner analysis (\u03b4 = 1 makes \u2205 qualify and collapses the sInf to 0) has to be gotten exactly right rather than papered over.",
+      "ref": "Zurek (2009) Nature Physics 5, 181; Flack (2017) Phil. Trans. R. Soc. A 375:20160338; Korbicz (2021) Quantum 5, 571",
+      "url": "https://doi.org/10.1038/nphys1202",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        },
+        {
+          "title": "Flack, Coarse-graining as a downward causation mechanism (2017)",
+          "url": "https://doi.org/10.1098/rsta.2016.0338",
+          "type": "paper"
+        },
+        {
+          "title": "Korbicz, Roads to objectivity \u2014 a review (2021)",
+          "url": "https://doi.org/10.22331/q-2021-11-08-571",
+          "type": "paper"
+        },
+        {
+          "title": "Rosas et al., Reconciling emergences (2020)",
+          "url": "https://doi.org/10.1371/journal.pcbi.1008289",
+          "type": "paper"
+        },
+        {
+          "title": "Ciampini et al., Experimental signature of quantum Darwinism (2018)",
+          "url": "https://doi.org/10.1103/PhysRevA.98.020101",
           "type": "paper"
         }
       ],
@@ -46888,6 +47026,50 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "id": "qd_diagonal_entropy",
+      "label": "Diagonal Entropy (Shannon Bridge)",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "qd_density_operator",
+        "shannon_entropy",
+        "classical_broadcast",
+        "info_joint_distribution"
+      ],
+      "domain": "quantum_darwinism",
+      "witness_level": "intended",
+      "desc": "The Shannon\u2013von Neumann bridge \u2014 the diagonal density operator diag(p\u2081,\u2026,p\u2099) built from a finite probability distribution, and the theorem that its von Neumann entropy IS the Shannon entropy of the distribution, S(diag p) = H(p). Proved by connecting Mathlib's choice-ordered LinearMap.IsSymmetric.eigenvalues to the diagonal entries through the characteristic polynomial: both index the same root multiset of charpoly, and the negMulLog sum is permutation-invariant. Also lands casBroadcastSetupH, the Shannon-pinned classical-broadcast setup whose entropy oracles are computed from an explicit distribution rather than declared.",
+      "relevance": "Closes the declared/computed gap that ClassicalBroadcast.lean's non-claim 2 named as future work \u2014 the classical-broadcast oracles were profile data anchored by a symbolic mixedQubit stand-in; casBroadcastSetupH computes them from p via vonNeumannEntropy_diagonal, so hsystem_entropy is a THEOREM tie, not an rfl on a stand-in. The bridge itself is the standard \"classical states are diagonal quantum states\" identification, machine-checked at the operator (not matrix) level.",
+      "diffRationale": "Hard. The statement is textbook but Mathlib's eigenvalues function is an unordered choice sorted in decreasing order; equating the eigenvalue multiset with the diagonal-entry multiset requires the charpoly detour (toMatrix in the coordinate basis = diagonal, charpoly_diagonal, roots_prod, roots_charpoly_eq_eigenvalues, then Multiset injectivity through \u211d \u2192 \u2102). Zero axioms, zero sorry.",
+      "ref": "von Neumann (1932), Ch. V; Nielsen & Chuang (2000), \u00a711.3.1 (\"the entropy of a classical-quantum state\")",
+      "url": "https://en.wikipedia.org/wiki/Von_Neumann_entropy",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Von Neumann entropy (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Von_Neumann_entropy",
+          "type": "wiki"
+        },
+        {
+          "title": "Entropy (information theory) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)",
+          "type": "wiki"
+        },
+        {
+          "title": "Nielsen & Chuang, Quantum Computation (2000)",
+          "url": "https://doi.org/10.1017/CBO9780511976667",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -51387,7 +51569,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
-      "body": "# The `latticeGap` statement ladder, executed\n\n`LatticeLimit.lean`'s proof-body NOTE and `.refused-escapes.json` between them\nrecord two claims about `latticeGapSurvivesContinuumLimit_unconditional`:\n\n1. \"Constant-witness escape (e.g. `latticeGap a := 1`) is REFUSED here\" \u2014 the\n   reason the `sorry` is preserved;\n2. \"s573 finding shows tying `latticeGap` to the `LatticeMassGap` formula does\n   NOT remove the escape (`exp(-a)/exp(-2a)` game)\" \u2014 the reason the obvious\n   repair is not the repair.\n\nBoth are true. Neither had been run. This module runs them, and then asks the\nquestion neither had asked: *at which rung does the statement start to have\ncontent?*\n\n## The ladder\n\n| Rung | What is quantified | Verdict |\n|------|--------------------|---------|\n| 1 \u2014 as written | `\u2203 latticeGap : \u211d \u2192 \u211d` free | `\u2194 \u2203 x : \u211d, 0 < x`. No content. |\n| 2 \u2014 formula-pinned | `\u2203 ev\u2080 ev\u2081 : \u211d \u2192 \u211d` free | still gameable (gap \u2261 1). No content. |\n| 3 \u2014 pair defined | `ev\u2080 ev\u2081` given | **falsifiable**, and satisfied by the 2-D SU(N) pair. |\n\nRung 3 is where the statement becomes a claim about lattice gauge theory, and\nit is the rung `latticeGapSurvives_2D_SUN_export` already occupies for the\nexactly-solvable 2-D subclass. The named remedy for the open target is\ntherefore not \"attack it harder\" but \"restate it at rung 3\", which is the\n`transferEv`-parameterised form; what stays open is the 4-D construction of\nthat pair, exactly as `TransferMatrix.lean`'s own docstring says.\n\n## What is NOT done here\n\n`latticeGapSurvivesContinuumLimit_unconditional` is **not closed**. Rung 1's\nproof is one `exact` away from closing it, and that is precisely the escape\nthe s468 NOTE refuses and `.refused-escapes.json` has registered since s579.\nProving the escape exists is the finding; taking it would be the fraud.\n\n## A blind spot this module walked into, disclosed rather than left to be found\n\n`targetConclusion_holds` IS a degenerate-witness closure of an existential \u2014\nby design, that is its whole point \u2014 and `detect-degenerate-witness.py` does\n**not** flag it, while it does flag the structurally identical\n`OS_massGap_existential_is_hypothesis_free` in `Reconstruction.lean`. The\ndifference is not the mathematics: the scanner reads the proof *head*, and\nhere the constant lambda `fun _ => x` lives inside the `mpr` branch of\n`targetConclusion_iff_exists_pos`, whose conclusion is an `Iff` and therefore\nnever matches the \u2203/`Nonempty` shape the detector looks for.\n\nSo an `iff` indirection is an evasion path for that scanner. Nothing here\nexploits it \u2014 the module is named for what it does and this paragraph exists\n\u2014 but a reader who trusts a clean degenerate-witness report should know the\nreport cannot see one hop past the proof head. Recorded as a finding in\nsession 855; not repaired here, because a scanner change belongs with the\nscanner and its own two-sided self-test, not with a statement audit.",
+      "body": "# The `latticeGap` statement ladder, executed\n\n`LatticeLimit.lean`'s proof-body NOTE and `.refused-escapes.json` between them\nrecord two claims about `latticeGapSurvivesContinuumLimit_unconditional`:\n\n1. \"Constant-witness escape (e.g. `latticeGap a := 1`) is REFUSED here\" \u2014 the\n   reason the `sorry` is preserved;\n2. \"s573 finding shows tying `latticeGap` to the `LatticeMassGap` formula does\n   NOT remove the escape (`exp(-a)/exp(-2a)` game)\" \u2014 the reason the obvious\n   repair is not the repair.\n\nBoth are true. Neither had been run. This module runs them, and then asks the\nquestion neither had asked: *at which rung does the statement start to have\ncontent?*\n\n## The ladder\n\n| Rung | What is quantified | Verdict |\n|------|--------------------|---------|\n| 1 \u2014 as written | `\u2203 latticeGap : \u211d \u2192 \u211d` free | `\u2194 \u2203 x : \u211d, 0 < x`. No content. |\n| 2 \u2014 formula-pinned | `\u2203 ev\u2080 ev\u2081 : \u211d \u2192 \u211d` free | still gameable (gap \u2261 1). No content. |\n| 3 \u2014 pair defined | `ev\u2080 ev\u2081` given | **falsifiable**, and satisfied by the 2-D SU(N) pair. |\n\nRung 3 is where the statement becomes a claim about lattice gauge theory, and\nit is the rung `latticeGapSurvives_2D_SUN_export` already occupies for the\nexactly-solvable 2-D subclass. The named remedy for the open target is\ntherefore not \"attack it harder\" but \"restate it at rung 3\", which is the\n`transferEv`-parameterised form; what stays open is the 4-D construction of\nthat pair, exactly as `TransferMatrix.lean`'s own docstring says.\n\n## What is NOT done here\n\n`latticeGapSurvivesContinuumLimit_unconditional` is **not closed**. Rung 1's\nproof is one `exact` away from closing it, and that is precisely the escape\nthe s468 NOTE refuses and `.refused-escapes.json` has registered since s579.\nProving the escape exists is the finding; taking it would be the fraud.\n\n## A blind spot this module walked into \u2014 and the correction (s855 \u2192 s856)\n\n`targetConclusion_iff_exists_pos` closes an \u2203-bearing goal with the constant\nwitness `fun _ => x`, and `detect-degenerate-witness.py` did not flag it.\n\n**Session 855 recorded the wrong reason for that, and session 856 falsified\nit.** The s855 note blamed an indirection: the constant lambda sits inside the\n`mpr` branch of an `Iff`, so \u2014 the argument went \u2014 the scanner's proof-head\nmatching could not see one hop past it. Tested directly in s856, that is\nfalse. The scanner is textual and does not care about hops: a witness of the\nform `foo.mpr \u27e8fun _ => 0, h\u27e9` **is** flagged. What actually blocked it was\nmuch simpler and entirely local \u2014 `CONST_LAMBDA_RE` recognised only *literal*\nconstants (`fun _ => 0`, `trivial`, `default`, \u2026) and `fun _ => x` returns a\nbound *variable*, which discards its argument just as completely but did not\nmatch the pattern.\n\nThe gap is now closed at the scanner (s856,\n`constant-identifier-witness`), deliberately as a **separate and weaker**\nclass: a first run returned 21 raw hits, of which 10 were `fun _ => rfl` \u2014 a\nproof term, not a witness \u2014 and among the remainder\n`isAware_underdetermines` uses `fun _ => true` as its *intended* witness,\nsince the theorem's content is that two systems differing only in that\nconstant flag are both aware. Constant is sometimes exactly right. So the\ncheck is rated `medium`, is named for the syntax it matches rather than for a\nverdict, and says so in its own detail line.\n\nThe episode is left written down because it is the more useful half: a\nmechanism asserted from a plausible story survived a commit, and only\nexecution killed it. Four probes, one of which was a false red from an\nunrelated import error.",
       "id": "lattice_limit_statement_audit",
       "label": "latticeGap statement ladder \u2014 executed",
       "phase": 4,
@@ -54136,6 +54318,56 @@
           "title": "Landauer's principle",
           "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
           "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "body": "# Collective Computation: the sparse-code-of-conflict test\n\nDaniels, Krakauer & Flack (PNAS 2012) measured, in a macaque society of\n84 individuals (47 socially mature members carried the signal), that\nSPARSE subsets of 1\u20133 individuals reconstruct the collective-conflict\nmacro-variable: sparse-model predictive accuracy 72\u00b18% versus 30\u00b113%\nfor the dense shuffled null, model KL divergence 0.04 versus 0.21 bits.\n\"A small fragment of agents suffices to read the macro-variable\" is the\ninformation plateau; this file records the numbers and ties them to the\nin-tree classical broadcast model.\n\n## Honesty notes\n1. The KL divergences (0.04 vs 0.21 bits) are stated WITHOUT\n   uncertainties in the source, so they are recorded as \u211a defs with an\n   exact-arithmetic ratio theorem, NOT as Measurements \u2014 the\n   LanguageOfThoughtTest / GlobalWorkspace precedent for published\n   point estimates. Same for Puchalla et al.'s \"approximately 10-fold\"\n   retinal redundancy (no stated \u00b1): it enters only as the N = 10\n   cross-reference scale. The Dubuis et al. 2013 gap-gene \u22484.2 bits is\n   deliberately OMITTED: its exact uncertainty could not be verified\n   against the primary full text at authoring time (fabricating an\n   error bar would violate Core Principle 5).\n2. The TestablePrediction bound for the sparse-code accuracy is derived\n   from the dense-null MEASUREMENT (its upper uncertainty edge,\n   0.30 + 0.13 = 0.43), not from first principles. The \"theory\" under\n   test is the plateau/decomposability reading, whose quantitative\n   content here is exactly \"sparse fragments beat the shuffled null\".\n3. Predictive accuracy and model KL are NOT literally\n   `fragmentMutualInfo`; the mapping accuracy \u2192 plateau is the proposed\n   CAS reading (a NEW instantiation \u2014 no peer-reviewed work applies QD\n   redundancy quantitatively to classical CAS). The cross-reference\n   theorems connect to the in-tree model, not to the data pipeline.\n4. `casBroadcastSetup` is the idealized perfect-broadcast limit; real\n   macaque agents interact and strategize, which degrades plateaus\n   (Ciampini et al. 2018) and can make records encode conformity rather\n   than objectivity. The instance is the reference model the data are\n   compared against, not a fitted model of the society.",
+      "id": "collective_computation_test",
+      "label": "Collective Computation Test (CAS)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "testable_prediction",
+        "qd_redundancy"
+      ],
+      "domain": "complex_systems",
+      "desc": "The repo's first classical complex-adaptive-systems benchmark \u2014 the Daniels\u2013Krakauer\u2013Flack 2012 \"sparse code of conflict\" (PNAS 109:14259): sparse subsets of 1\u20133 macaques out of 47 socially mature group members reconstruct the collective-conflict macro-variable at 72\u00b18% predictive accuracy versus 30\u00b113% for the dense shuffled null, with model KL divergence 0.04 vs 0.21 bits. Tested against the redundancy/plateau reading of the quantum-Darwinism framework via its classical broadcast instance (casBroadcastSetup), whose plateau ratio 1 and extensive redundancy R = N are exact theorems.",
+      "relevance": "minSufficientFraction asks \"how small a fragment suffices to reconstruct the macro-variable\" \u2014 exactly the quantity the collective-computation literature measures. This file anchors the CAS reading of the QD framework (a NEW proposed instantiation, see META/qd-cas-coarse-graining-2026-08-19.md) with the one primary study that states its headline numbers WITH uncertainties, carries the Popper falsifier (a no-sparse-code theory is refuted by interval separation), and cross-references casBroadcastSetup at N = 47 (the study population) and N = 10 (the Puchalla retinal redundancy scale).",
+      "diffRationale": "Two Measurement records with stated uncertainties, two \u211a defs for the KL point values (stated without error bars \u2014 LanguageOfThoughtTest precedent), norm_num interval-separation falsifier, and four cross-reference theorems that rewrite by the ClassicalBroadcast plateau/redundancy theorems. Zero sorrys, zero axioms expected.",
+      "ref": "Daniels, Krakauer & Flack (2012), Puchalla et al. (2005), Flack (2017), Zurek (2009)",
+      "url": "https://en.wikipedia.org/wiki/Collective_intelligence",
+      "links": [
+        {
+          "title": "Daniels, Krakauer & Flack, Sparse code of conflict in a primate society",
+          "url": "https://doi.org/10.1073/pnas.1203021109",
+          "type": "paper"
+        },
+        {
+          "title": "Puchalla et al., Redundancy in the population code of the retina",
+          "url": "https://doi.org/10.1016/j.neuron.2005.03.026",
+          "type": "paper"
+        },
+        {
+          "title": "Flack, Coarse-graining as a downward causation mechanism",
+          "url": "https://doi.org/10.1098/rsta.2016.0338",
+          "type": "paper"
+        },
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        },
+        {
+          "title": "QD-as-CAS research memo",
+          "url": "/META/qd-cas-coarse-graining-2026-08-19.md",
+          "type": "doc"
         }
       ],
       "axiom_count": 0,

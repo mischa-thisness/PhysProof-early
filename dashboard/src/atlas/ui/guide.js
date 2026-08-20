@@ -16,6 +16,16 @@ export const GUIDE_COPY = {
   },
 };
 export const TIMELAPSE_CAPTION = 'Session {t} · files appear at their first commit; statements share their file’s birth.';
+// One line per lens, shown under the band paragraph so the card always says
+// what the current colouring is answering. The frontier line is the one this
+// atlas exists to motivate: it names the work that is genuinely next.
+export const LENS_COPY = {
+  purity: 'Colour is honesty: warm white-gold is proved from the bedrock alone; amber and red rest on assumptions the project chose.',
+  kind: 'Colour is what kind of declaration it is — a theorem, a definition, an instance, an axiom.',
+  region: 'Colour is the continent: which part of physics the statement belongs to.',
+  age: 'Colour is age: the session the file it lives in was first committed.',
+  frontier: 'Cyan = every prerequisite is already proved; this statement is ready to be closed today.',
+};
 
 // plain-word swaps used by the names toggle (plain | lean)
 export const PLAIN_WORDS = {
@@ -27,7 +37,7 @@ export function word(term, mode) { return mode === 'lean' ? term : (PLAIN_WORDS[
 
 export function createGuide(el, opts) {
   opts = opts || {};
-  let band = -1, names = opts.names || 'plain', hidden = false;
+  let band = -1, names = opts.names || 'plain', hidden = false, lens = opts.lens || 'purity';
   function render(b) {
     if (b !== undefined) band = b;
     const c = GUIDE_COPY[Math.max(0, Math.min(2, band))] || GUIDE_COPY[0];
@@ -40,6 +50,8 @@ export function createGuide(el, opts) {
     const body = document.createElement('div'); body.className = 'a-panel-body';
     const p = document.createElement('p'); p.style.margin = '0'; p.textContent = c.text;
     const br = document.createElement('p'); br.className = 'a-break'; br.style.margin = '6px 0 0'; br.textContent = c.breaks;
+    const ln = document.createElement('p'); ln.style.margin = '6px 0 0'; ln.textContent = LENS_COPY[lens] || LENS_COPY.purity;
+    if (lens === 'frontier') ln.style.color = 'var(--cyan)';
     const tools = document.createElement('div'); tools.className = 'a-guide-tools';
     const mk = (label, title, fn) => { const bt = document.createElement('button'); bt.className = 'a-btn a-small'; bt.type = 'button'; bt.textContent = label; bt.title = title; bt.addEventListener('click', fn); return bt; };
     tools.appendChild(mk('Fit', 'Fit the whole atlas (0)', () => opts.onFit && opts.onFit()));
@@ -48,12 +60,13 @@ export function createGuide(el, opts) {
     tools.appendChild(mk(names === 'lean' ? 'Names: Lean' : 'Names: plain', 'Toggle plain words and Lean names (N)', () => opts.onNames && opts.onNames()));
     const zoom = document.createElement('p'); zoom.className = 'a-break'; zoom.style.margin = '8px 0 0';
     zoom.innerHTML = 'Scroll or pinch to zoom, drag to pan, click a dot to inspect. Press <kbd>?</kbd> for every shortcut, or read the <a href="/glossary#proof-atlas" target="_blank" rel="noopener">glossary entry</a>.';
-    body.append(p, br, tools, zoom);
+    body.append(p, br, ln, tools, zoom);
     el.append(head, body);
   }
   render(0);
   return {
     setBand(b) { if (b !== band) render(b); },
+    setLens(l) { if (l !== lens) { lens = l; render(); } },
     setNames(m) { names = m; render(); },
     show() { hidden = false; el.hidden = false; },
     hide() { hidden = true; el.hidden = true; },

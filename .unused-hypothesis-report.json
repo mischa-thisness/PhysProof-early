@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T02:06:04.863851+00:00",
+  "generated": "2026-08-20T04:15:04.599463+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -462,7 +462,7 @@
     {
       "name": "redundancy_le_of_capacity",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 274,
+      "line": 275,
       "unused": [
         "h\u03b41",
         "hL"
@@ -475,7 +475,7 @@
     {
       "name": "redundancy_scales_linearly",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 333,
+      "line": 341,
       "unused": [
         "h\u03b4",
         "h\u03b41"
@@ -754,6 +754,18 @@
       "proof_preview": "by   have hH : 0 < vonNeumannEntropy mixedTwoQubit := mixedTwoQubit_entropy_pos   rw [bellPair_saturates_capacity]   intro h   nlinarith"
     },
     {
+      "name": "casBroadcast_minSufficientFraction",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 320,
+      "unused": [
+        "h\u03b41"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos   have hN0 : 0 < N := hN   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN0    "
+    },
+    {
       "name": "cluster_expansion_exponentialDecay",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
       "line": 414,
@@ -788,6 +800,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by         refine \u27e8H.toFiniteSpectrum scale, rfl, ?_, ?_\u27e9   \u00b7      simp [RatHermitian.toFiniteSpectrum]   \u00b7      intro i     have hlen : (H.toFiniteSpectrum sca"
+    },
+    {
+      "name": "concatLift_end",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1210,
+      "unused": [
+        "hT\u2082"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h : \u00ac (T\u2081 + T\u2082 \u2264 T\u2081) := by linarith   simp only [concatLift, if_neg h]   congr 1   ring_nf  omit [CompleteSpace \ud835\udd38] in"
     },
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
@@ -1008,7 +1032,7 @@
     {
       "name": "generic_quantum_darwinism",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 500,
+      "line": 508,
       "unused": [
         "hsys"
       ],
@@ -1210,9 +1234,21 @@
       "proof_preview": "by      rcases lt_or_eq_of_le hr_ge with hr_strict | hr_eq   \u00b7      set \u03b5 := (r - \u0394) / 2 with h\u03b5_def     have h\u03b5_pos : 0 < \u03b5 := by       simp only [h\u03b5_def]; lin"
     },
     {
+      "name": "matrixLift_concat_Icc",
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1411,
+      "unused": [
+        "hT\u2082"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hcoeff := concatCoeff_eqOn_left A\u2081 A\u2082 T\u2081 hseam      have hL : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2081,       HasDerivWithinAt g\u2081 (-(concatCoeff A\u2081 A\u2082 T\u2081 t * g\u2081 t))  "
+    },
+    {
       "name": "minSufficientFraction_ge_inv_card",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 149,
+      "line": 150,
       "unused": [
         "h\u03b41"
       ],
@@ -1691,10 +1727,10 @@
     }
   ],
   "stats": {
-    "total_findings": 137,
+    "total_findings": 140,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 124,
+    "low_confidence": 127,
     "high_confidence_3plus": 3
   }
 }

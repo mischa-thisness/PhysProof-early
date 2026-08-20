@@ -12,6 +12,20 @@
 // gaussian glow skirt (~3× radius); colour from the 64-entry LUT; mask →
 // brightness + travelling pulse; premultiplied output for ONE, ONE_MINUS_SRC_ALPHA.
 // Pick mode: id+1 in RGB, no glow, +3 px slop.
+//
+// TWO CHANNELS. The glyph fill answers "how honestly was this earned"; a thin
+// ring drawn around it answers the orthogonal question "is the record of it
+// complete and well-formed" — leanblueprint's border/fill idiom, in our
+// vocabulary. Channel per node (v_chan): 0 none (definitions), 1 faint
+// (censused and well-formed), 2 dashed (UNCENSUSED — newer than the axiom
+// census), 3 broken/3-gap (CONDITIONAL_FORM or VACUOUS — the statement itself
+// is malformed), 4 heavy pale (bedrock). ~1.2 px screen-space, DPR-aware, faded
+// out below a ~3 px glyph radius where a ring would only be noise.
+//
+// FRONTIER LENS (u_lens == 4): aux.a carries the precomputed "every
+// prerequisite is already proved" flag; frontier nodes take u_lut[28], the rest
+// go dim. u_stage (0 galaxy / 1 blueprint) trims the glow so the blueprint
+// stage reads as linework rather than light.
 import { createProgram, GLSL_HEADER, GLSL_TEXEL } from './program.js';
 import { STATUS } from '../data/format.js';
 
@@ -25,6 +39,7 @@ uniform float u_sizeMul; uniform float u_alphaMul; uniform float u_glowMul;
 uniform int u_lens; uniform vec3 u_lut[64];
 uniform float u_sessionMin; uniform float u_sessionMax;
 uniform int u_pickMode; uniform int u_nDecl; uniform int u_isolate; uniform int u_isolateKind;
+uniform int u_stage; uniform float u_ringPx; uniform int u_ghost;
 out vec2 v_p;            // px offset from centre (css px)
 flat out float v_r;      // core radius px
 flat out float v_q;      // quad half-size px
@@ -34,6 +49,10 @@ flat out float v_glow;
 flat out int v_id;
 flat out float v_ring;   // 0 none, 1 hover, 2 selected
 flat out float v_ember;  // ember pulse phase strength
+flat out float v_chan;   // census channel: 0 none, 1 faint, 2 dashed, 3 broken, 4 bedrock
+flat out vec3 v_chanCol; // that channel's colour
+flat out float v_chanA;  // channel alpha (fades out on tiny glyphs)
+flat out float v_ghost;  // 1 = not yet born at u_session: hidden-line outline
 
 void main() {
   int i = gl_InstanceID;
@@ -47,14 +66,22 @@ void main() {
   float birth = float(a.b); float proved = float(a.a);
   float fanLog = float(x.r) / 16.0; int depth = int(x.g); int flags = int(x.b);
   bool bedrock = i >= u_nDecl;
-  bool alive = bedrock || birth <= u_session;
+  bool born = bedrock || birth <= u_session;
   int statusAt = status;
   if ((flags & 32) != 0 && proved > 0.0 && proved > u_session) statusAt = 1;
   // isolate (legend click): 0 none, 1 by status, 2 by kind, 3 by region
-  if (u_isolate == 1 && statusAt != u_isolateKind && !(u_isolateKind == 7 && statusAt == 7)) alive = false;
-  if (u_isolate == 2 && kind != u_isolateKind) alive = false;
-  if (u_isolate == 3 && region != u_isolateKind) alive = false;
-  if (!alive) { gl_Position = vec4(4.0, 4.0, 4.0, 1.0); v_p = vec2(0.0); v_r = 0.0; v_q = 0.0; v_glyph = 0; v_col = vec4(0.0); v_glow = 0.0; v_id = -1; v_ring = 0.0; v_ember = 0.0; return; }
+  bool isolatedOut = false;
+  if (u_isolate == 1 && statusAt != u_isolateKind && !(u_isolateKind == 7 && statusAt == 7)) isolatedOut = true;
+  if (u_isolate == 2 && kind != u_isolateKind) isolatedOut = true;
+  if (u_isolate == 3 && region != u_isolateKind) isolatedOut = true;
+  // Time-lapse: a statement that does not exist yet at u_session used to be
+  // absent. Absence reads as "there is nothing here"; the drawing convention
+  // for a feature that exists but is not in this view is a HIDDEN LINE — so
+  // draw it as a faint dashed outline instead of dropping it.
+  float ghost = 0.0;
+  if (!born) { if (u_ghost == 1 && u_pickMode == 0 && !isolatedOut) ghost = 1.0; }
+  bool alive = (born || ghost > 0.5) && !isolatedOut;
+  if (!alive) { gl_Position = vec4(4.0, 4.0, 4.0, 1.0); v_p = vec2(0.0); v_r = 0.0; v_q = 0.0; v_glyph = 0; v_col = vec4(0.0); v_glow = 0.0; v_id = -1; v_ring = 0.0; v_ember = 0.0; v_chan = 0.0; v_chanCol = vec3(0.0); v_chanA = 0.0; v_ghost = 0.0; return; }
 
   vec2 p = mix(pos4.xy, pos4.zw, smoothstep(0.0, 1.0, u_t));
   float rwu = clamp(1.0 + 0.9 * fanLog, 1.0, 9.0);
@@ -90,6 +117,9 @@ void main() {
     col = u_lut[32 + min(kind, 12)];
   } else if (u_lens == 2) {
     col = bedrock ? u_lut[15] : u_lut[48 + min(region, 12)];
+  } else if (u_lens == 4) {
+    // frontier: cyan where every prerequisite is already proved, dim elsewhere
+    col = (x.a > 0u && !bedrock) ? u_lut[28] : u_lut[63];
   } else {
     float u = clamp((birth - u_sessionMin) / max(1.0, u_sessionMax - u_sessionMin), 0.0, 1.0);
     col = bedrock ? u_lut[15] : mix(u_lut[61], u_lut[62], u);
@@ -99,6 +129,9 @@ void main() {
 
   float alpha = u_alphaMul * defDim;
   float glow = u_glowMul * defDim;
+  if (u_stage == 1) glow *= 0.45;   // blueprint: linework, not light
+  if (ghost > 0.5) { alpha = 0.15; glow = 0.0; }
+  if (u_lens == 4 && !(x.a > 0u)) { alpha *= 0.30; glow *= 0.15; }
   float ring = 0.0;
   if (u_hasSel == 1) {
     if (m <= 0.0) { col = mix(col, u_lut[63], 0.7); alpha *= 0.32; glow *= 0.25; }
@@ -129,7 +162,23 @@ void main() {
     glow *= 1.5 + ember;
   }
 
+  // ---- second channel: census / statement health, as a ring around the glyph
+  float chan = 0.0;
+  if (bedrock) chan = 4.0;
+  else if (statusAt == 17) chan = 2.0;                       // UNCENSUSED
+  else if (statusAt == 6 || statusAt == 4) chan = 3.0;       // CONDITIONAL_FORM / VACUOUS
+  else if (statusAt <= 9) chan = 1.0;                        // proof-carrying and censused
+  vec3 chanCol = u_lut[29];
+  if (chan > 3.5) chanCol = u_lut[31];
+  else if (chan > 2.5) chanCol = u_lut[45];
+  else if (chan > 1.5) chanCol = u_lut[30];
+  float chanA = smoothstep(2.2, 3.6, rpx) * (chan > 0.5 ? 1.0 : 0.0);
+  if (ghost > 0.5) chanA = 0.0;
+  if (chan < 1.5) chanA *= (u_stage == 1) ? 0.45 : 0.30;     // "well-formed" whispers
+  if (u_pickMode == 1) chanA = 0.0;
+
   float q = rpx * ((u_pickMode == 1) ? 1.0 : 3.2) + ((u_pickMode == 1) ? 3.0 : 2.0);
+  if (chanA > 0.0) q = max(q, rpx + u_ringPx * 2.0 + 5.0);
   if (ring > 0.0) q = max(q, rpx + 8.0);
   vec2 corner = vec2(((gl_VertexID & 1) == 0) ? -1.0 : 1.0, ((gl_VertexID & 2) == 0) ? -1.0 : 1.0);
   vec3 clip = u_mat * vec3(p, 1.0);
@@ -142,12 +191,15 @@ void main() {
   v_id = i;
   v_ring = ring;
   v_ember = ember;
+  v_chan = chan; v_chanCol = chanCol; v_chanA = chanA;
+  v_ghost = ghost;
 }
 `;
 
 export const POINT_FS = GLSL_HEADER + `
 in vec2 v_p; flat in float v_r; flat in float v_q; flat in int v_glyph; flat in vec4 v_col; flat in float v_glow; flat in int v_id; flat in float v_ring; flat in float v_ember;
-uniform int u_pickMode; uniform float u_aa; uniform float u_time; uniform vec3 u_lut[64];
+flat in float v_chan; flat in vec3 v_chanCol; flat in float v_chanA; flat in float v_ghost;
+uniform int u_pickMode; uniform float u_aa; uniform float u_time; uniform vec3 u_lut[64]; uniform float u_ringPx;
 out vec4 o;
 
 float sdStar(vec2 p, float r, float rays, float inner) {
@@ -168,6 +220,16 @@ void main() {
   float aa = max(0.6, u_aa);
   float d;
   vec2 p = v_p;
+  if (v_ghost > 0.5) {
+    // hidden-line convention: a dashed outline where the statement will be
+    float gd = abs(len - max(r, 2.0)) - 0.7;
+    float gk = 1.0 - smoothstep(-aa, aa, gd);
+    float gang = atan(p.y, p.x);
+    gk *= step(0.0, sin(gang * 9.0));
+    float ga = gk * v_col.a;
+    o = vec4(v_col.rgb * ga, ga);
+    return;
+  }
   float ringMul = 1.0;
   if (v_glyph == 1) { d = abs(len - r * 0.72) - r * 0.28; }
   else if (v_glyph == 2) { d = max(abs(p.x), abs(p.y)) - r * 0.85; }
@@ -190,6 +252,27 @@ void main() {
   if (v_glyph == 5 && core > 0.0) rgb = mix(rgb, vec3(1.0), 0.5 * core);
   if (v_glyph == 8) { float outerMask = 1.0 - smoothstep(-aa, aa, abs(len - r * 1.35) - max(0.6, r * 0.12)); rgb = mix(rgb, u_lut[21], outerMask); }
   float a = clamp(cover, 0.0, 1.0) * v_col.a;
+  // ---- census channel ring (drafting linework, not glow)
+  if (v_chanA > 0.0) {
+    float rr = r + u_ringPx * 1.6 + 1.6;
+    float hw = max(0.5, u_ringPx * 0.5);   // 'half' is reserved in GLSL
+    float cd = abs(len - rr) - hw;
+    float ck = 1.0 - smoothstep(-aa, aa, cd);
+    if (ck > 0.0) {
+      float ang = atan(p.y, p.x);
+      float gate = 1.0;
+      if (v_chan > 1.5 && v_chan < 2.5) {
+        // dashed: an even tick pattern around the circumference
+        gate = step(0.0, sin(ang * 14.0));
+      } else if (v_chan > 2.5 && v_chan < 3.5) {
+        // broken: exactly three gaps — the drawing convention for "incomplete"
+        gate = 1.0 - step(0.80, abs(sin(ang * 1.5)));
+      }
+      float ca = ck * gate * v_chanA;
+      rgb = mix(rgb, v_chanCol, clamp(ca / max(a + ca, 1e-3), 0.0, 1.0));
+      a = max(a, ca * 0.9);
+    }
+  }
   // hover / selection ring
   if (v_ring > 0.0) {
     float rr = r + (v_ring > 1.5 ? 4.0 : 3.0);
@@ -209,7 +292,8 @@ export function createPoints(gl) {
   return {
     prog, vao,
     // u: {mat, viewport:[w,h], scale, t, session, hasSel, sel, hover, time, pulseT0, pulseOn, selDepth, motion,
-    //     sizeMul, alphaMul, glowMul, lens, lut, sessionMin, sessionMax, pickMode, nDecl, isolate, isolateKind, aa}
+    //     sizeMul, alphaMul, glowMul, lens, lut, sessionMin, sessionMax, pickMode, nDecl, isolate, isolateKind,
+    //     aa, stage (0 galaxy / 1 blueprint), ringPx (css px, DPR-aware)}
     draw(textures, N, u) {
       prog.use();
       gl.bindVertexArray(vao);
@@ -239,6 +323,9 @@ export function createPoints(gl) {
       prog.i('u_isolate', u.isolate | 0);
       prog.i('u_isolateKind', u.isolateKind | 0);
       prog.f('u_aa', u.aa);
+      prog.i('u_stage', u.stage | 0);
+      prog.f('u_ringPx', u.ringPx === undefined ? 1.2 : u.ringPx);
+      prog.i('u_ghost', u.ghost ? 1 : 0);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
       gl.bindVertexArray(null);
     },

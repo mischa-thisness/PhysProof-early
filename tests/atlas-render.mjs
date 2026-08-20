@@ -1,6 +1,15 @@
 #!/usr/bin/env node
 // Offline render harness for the Proof Atlas (/atlas).
 //
+// Beyond the render floors (labels, lit pixels, inspect, fallback) this also
+// asserts the BLUEPRINT layer added in the "atlas as blueprint" pass: the
+// title block carries live values, the legend is on the sheet without being
+// asked for, the frontier pass found work, dimension figures are drawn, and
+// the second stage renders on a different ground. Fields the pipeline supplies
+// optionally (callouts, revisions) are asserted PRESENT when the manifest has
+// them and asserted ABSENT-AND-SILENT when it does not, so an older manifest
+// is a passing case rather than a broken one.
+//
 // Modelled on tests/render-lean-viewer.mjs: bundle the client with esbuild
 // into a temp dir, build the HTML with buildAtlasHtml({scriptSrc}), launch
 // puppeteer on a fake origin (https://physproof.test) and serve everything
@@ -152,6 +161,24 @@ async function launch(args, extra) {
 }
 const filterErrors = (errs) => errs.filter((e) => !/Failed to load resource|net::ERR|cdn\.jsdelivr\.net|fetchData error|font/i.test(e));
 
+// Drive n label passes, then bring the camera to rest. Every caller needs the
+// "then rest" half: panBy seeds inertia, and a still-animating renderer starves
+// the CDP screenshot that follows.
+async function warmLabels(page, n) {
+  await page.evaluate(async (count) => {
+    const a = window.__atlas;
+    for (let k = 0; k < count; k++) { a.camera.panBy(k % 2 ? 1.2 : -1.2, k % 2 ? 0.8 : -0.8); await a.debug.frame(); }
+    // discard the cold samples, then take a few clean ones
+    if (a.debug.resetLabelMs) a.debug.resetLabelMs();
+    for (let k = 0; k < Math.max(4, Math.min(count, 8)); k++) { a.camera.panBy(k % 2 ? 1.2 : -1.2, k % 2 ? 0.8 : -0.8); await a.debug.frame(); }
+    a.camera.stop();
+    await a.debug.frame();
+  }, n);
+  await new Promise((r) => setTimeout(r, 250));
+}
+
+let galaxyPx = null;
+
 // 3. GL tier probe under both flag sets
 let chosen = null;
 const tiers = {};
@@ -204,6 +231,7 @@ console.log('using flag set: ' + chosen.name);
     await page.evaluate(() => window.__atlas.debug.frame && window.__atlas.debug.frame());
     const sample = await page.evaluate(() => window.__atlas.debug.sample());
     check('sample().lit > 0', sample && sample.lit > 0, `lit=${sample && sample.lit}`);
+    galaxyPx = await page.evaluate(() => window.__atlas.debug.ground());
     const stats = await page.evaluate(() => window.__atlas.debug.stats());
     console.log('  stats: ' + JSON.stringify({ fps: stats.fps, p50: stats.p50, p95: stats.p95, draws: stats.draws, band: stats.band, scale: +stats.scale.toFixed(3), labels: stats.labels, N: stats.N, E: stats.E, SE: stats.SE, renderer: stats.gl && stats.gl.renderer }));
     const nLabels = await page.evaluate(() => window.__atlas.debug.labels());
@@ -211,12 +239,72 @@ console.log('using flag set: ' + chosen.name);
     const minLabels = manifest.counts.decls >= 100 ? 8 : 2;
     check(`labels() >= ${minLabels} (band ${stats.band})`, nLabels >= minLabels, `${nLabels} labels`);
     await page.screenshot({ path: path.join(OUT, 'atlas-band0.png') });
+    await page.screenshot({ path: path.join(OUT, 'atlas-galaxy-band0.png') });
+
+    // Warm the label pass before quoting a budget: the first pass pays for font
+    // load, the first measureText of every string, and a cold curved-text
+    // advance cache. A one-sample p50 is a cold-start number, not a budget.
+    //
+    // camera.stop() at the end is load-bearing: panBy() seeds the inertia
+    // velocity, so a warm-up that just returns leaves the renderer animating
+    // forever, the compositor saturated, and the next page.screenshot() dies on
+    // the CDP protocol timeout (seen 2026-08-20 at band 2).
+    await warmLabels(page, 10);
+
+    // ---- the blueprint layer -------------------------------------------------
+    const bp = await page.evaluate(() => {
+      const a = window.__atlas;
+      const tb = document.getElementById('atlas-title-block');
+      const rows = tb ? Array.from(tb.querySelectorAll('.a-tb-rows dd')).map((d) => d.textContent.trim()) : [];
+      const dwg = tb ? (tb.querySelector('.a-tb-dwg') || {}).textContent || '' : '';
+      const leg = document.getElementById('atlas-legend');
+      const notes = document.getElementById('atlas-notes');
+      const plates = document.getElementById('atlas-plates');
+      const revs = document.getElementById('atlas-revisions');
+      const vis = (el) => !!el && !el.hidden && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+      return {
+        dwg: dwg.trim(),
+        scale: rows[0] || '', sheet: rows[1] || '', rev: rows[7] || '', zone: rows[4] || '',
+        rowsNonEmpty: rows.filter((r) => r && r !== '\u2014').length,
+        legendVisible: vis(leg), legendText: (leg && leg.textContent || '').length,
+        notesVisible: vis(notes), notesText: (notes && notes.textContent || '').length,
+        platesVisible: vis(plates), plateCount: plates ? plates.querySelectorAll('.a-plate').length : 0,
+        revsVisible: vis(revs), revRows: revs ? revs.querySelectorAll('tr.a-rev-row').length : 0,
+        frontier: a.debug.frontierCount(), callouts: a.debug.calloutCount(),
+        kinds: a.debug.labels(true), stage: a.debug.stage(),
+        zoneOfOrigin: a.debug.zoneOf(0, 0),
+        labelMs: a.debug.labelMs ? a.debug.labelMs() : null,
+      };
+    });
+    check('title block: DWG + SCALE + REV are live, non-empty',
+      /^DWG PP-[0-9a-f]{4,}/.test(bp.dwg) && /\d/.test(bp.scale) && /\S/.test(bp.rev) && bp.rowsNonEmpty >= 6,
+      `dwg=${JSON.stringify(bp.dwg)} scale=${JSON.stringify(bp.scale)} rev=${JSON.stringify(bp.rev)} rows=${bp.rowsNonEmpty}`);
+    check('legend is on the sheet without interaction', bp.legendVisible && bp.legendText > 200, `visible=${bp.legendVisible} chars=${bp.legendText}`);
+    check('general notes are on the sheet', bp.notesVisible && bp.notesText > 200, `visible=${bp.notesVisible} chars=${bp.notesText}`);
+    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} statements closable today`);
+    check('at least one dimension figure drawn', (bp.kinds.dim || 0) >= 1, JSON.stringify(bp.kinds));
+    check('zone grid names the bedrock core', bp.zoneOfOrigin === 'BEDROCK/0', String(bp.zoneOfOrigin));
+    if (Array.isArray(manifest.callouts) && manifest.callouts.length) {
+      check('callouts + detail plates render from the manifest',
+        bp.callouts > 0 && bp.platesVisible && bp.plateCount === bp.callouts && (bp.kinds.callout || 0) > 0,
+        `resolved=${bp.callouts} plates=${bp.plateCount} circled=${bp.kinds.callout || 0}`);
+    } else {
+      check('no manifest callouts → plate strip stays hidden', bp.callouts === 0 && !bp.platesVisible, `callouts=${bp.callouts} platesVisible=${bp.platesVisible}`);
+    }
+    if (Array.isArray(manifest.revisions) && manifest.revisions.length) {
+      check('revision table renders from the manifest', bp.revsVisible && bp.revRows > 0, `rows=${bp.revRows}`);
+    } else {
+      check('no manifest revisions → revision table stays hidden', !bp.revsVisible, `visible=${bp.revsVisible}`);
+    }
+    if (bp.labelMs) console.log(`  label pass (band ${stats.band}): last ${bp.labelMs.last.toFixed(2)} ms  p50 ${bp.labelMs.p50.toFixed(2)} ms  p95 ${bp.labelMs.p95.toFixed(2)} ms over ${bp.labelMs.n} passes`);
 
     // band 1: fly to a module-scale view
     await page.evaluate(async () => { const a = window.__atlas; await a.camera.flyTo({ cx: a.camera.cx, cy: a.camera.cy, scale: 1.4 }, 0); await a.debug.frame(); });
     await new Promise((r) => setTimeout(r, 300));
-    const b1 = await page.evaluate(() => ({ band: window.__atlas.camera.band(), labels: window.__atlas.debug.labels(), lit: window.__atlas.debug.sample().lit }));
-    check('band 1 renders', b1.band === 1 && b1.lit > 0, JSON.stringify(b1));
+    await warmLabels(page, 8);
+    const b1 = await page.evaluate(() => ({ band: window.__atlas.camera.band(), labels: window.__atlas.debug.labels(), lit: window.__atlas.debug.sample().lit, labelMs: window.__atlas.debug.labelMs() }));
+    check('band 1 renders', b1.band === 1 && b1.lit > 0, JSON.stringify({ band: b1.band, labels: b1.labels, lit: b1.lit }));
+    console.log(`  label pass (band 1): p50 ${b1.labelMs.p50.toFixed(2)} ms  p95 ${b1.labelMs.p95.toFixed(2)} ms`);
     await page.screenshot({ path: path.join(OUT, 'atlas-band1.png') });
 
     // band 2: pick a high fan-in decl and fly close
@@ -232,6 +320,17 @@ console.log('using flag set: ' + chosen.name);
     const b2 = await page.evaluate(() => ({ band: window.__atlas.camera.band(), labels: window.__atlas.debug.labels(), lit: window.__atlas.debug.sample().lit, inspect: (document.getElementById('atlas-inspect').textContent || '').length }));
     check('band 2 renders with a selection', b2.band === 2 && b2.lit > 0 && b2.inspect > 50, JSON.stringify(b2));
     await page.screenshot({ path: path.join(OUT, 'atlas-band2.png') });
+    // Band 2 is by far the expensive band under SwiftShader — 52k star edges
+    // lit by the selection, seconds per frame — so warm it with two passes, not
+    // twenty. Two is enough to leave the cold first pass behind; a longer warm
+    // here buys a smoother number at the price of minutes on every lifecycle
+    // run, which is not a trade a gate should make.
+    await warmLabels(page, 2);
+    const b2ms = await page.evaluate(() => window.__atlas.debug.labelMs());
+    console.log(`  label pass (band 2): p50 ${b2ms.p50.toFixed(2)} ms  p95 ${b2ms.p95.toFixed(2)} ms`);
+    // the selection dimension is a measurement, drawn only when one is selected
+    const seldim = await page.evaluate(() => window.__atlas.debug.labels(true));
+    check('selection draws a radial dimension to the bedrock', (seldim.seldim || 0) >= 1, JSON.stringify(seldim));
 
     // inspect 300 random decl indices
     const insp = await page.evaluate(() => {
@@ -280,6 +379,54 @@ console.log('using flag set: ' + chosen.name);
   await browser.close();
 }
 
+// 4b. the blueprint stage: same data, different ground. The check is a PIXEL
+// one — a stage that only changed a CSS variable but never reached the GL clear
+// colour would still look like the galaxy where it matters.
+if (hasData) {
+  const { browser, page, errors } = await launch(chosen.args);
+  await page.goto(ORIGIN + '/atlas?stage=blueprint', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  let ok = false;
+  try {
+    await page.waitForFunction(() => window.__atlas && window.__atlas.ready && (window.__atlas.__done = window.__atlas.__done || (window.__atlas.ready.then(() => { window.__atlas.__ok = true; }), true)) && window.__atlas.__ok === true, { timeout: 20000, polling: 100 });
+    ok = true;
+  } catch (e) { /* timeout */ }
+  await new Promise((r) => setTimeout(r, 700));
+  const isGL2 = await page.evaluate(() => window.__atlas && window.__atlas.debug.gl === 'webgl2');
+  const info = await page.evaluate(async () => {
+    const a = window.__atlas;
+    if (a.debug.frame) await a.debug.frame();
+    const app = document.getElementById('atlas-app');
+    const stageEl = document.getElementById('atlas-stage');
+    return {
+      stage: a.debug.stage(),
+      dataStage: app ? app.getAttribute('data-stage') : null,
+      ground: getComputedStyle(stageEl).backgroundColor,
+      lit: a.debug.sample ? a.debug.sample().lit : 0,
+      labels: a.debug.labels(),
+      kinds: a.debug.labels(true),
+      titleBlock: (document.getElementById('atlas-title-block') || {}).textContent || '',
+    };
+  });
+  check('?stage=blueprint boots on the blueprint stage', ok && info.stage === 'blueprint' && info.dataStage === 'blueprint', JSON.stringify({ stage: info.stage, dataStage: info.dataStage }));
+  check('blueprint title block says STAGE: BLUEPRINT', /BLUEPRINT/.test(info.titleBlock), info.titleBlock.replace(/\s+/g, ' ').slice(0, 90));
+
+  // What the GPU actually painted, not what a CSS variable claims: render one
+  // frame into the sample FBO and read an empty corner.
+  const px = isGL2 ? await page.evaluate(() => window.__atlas.debug.ground()) : null;
+  if (px && galaxyPx) {
+    const differs = Math.abs(px[0] - galaxyPx[0]) + Math.abs(px[1] - galaxyPx[1]) + Math.abs(px[2] - galaxyPx[2]) > 20;
+    const blueish = px[2] > px[0] + 20 && px[2] > 40;
+    check('blueprint stage paints a different ground than the galaxy', differs && blueish,
+      'blueprint rgb(' + px.join(',') + ') vs galaxy rgb(' + galaxyPx.join(',') + ')');
+  } else {
+    check('blueprint stage paints a different ground than the galaxy', /rgb/.test(String(info.ground)), String(info.ground), true);
+  }
+  check('blueprint stage still renders the drawing', info.lit > 0 && info.labels >= (manifest.counts.decls >= 100 ? 8 : 2), JSON.stringify({ lit: info.lit, labels: info.labels }));
+  await page.screenshot({ path: path.join(OUT, 'atlas-blueprint-band0.png') });
+  const real = filterErrors(errors);
+  check('no console errors on the blueprint stage', real.length === 0, real.slice(0, 3).join(' | '));
+  await browser.close();
+}
 // 5. forced fallback: no WebGL
 {
   const { browser, page, errors } = await launch(chosen.args, ['--disable-webgl', '--disable-3d-apis']);

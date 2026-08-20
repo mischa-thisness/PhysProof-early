@@ -5,7 +5,7 @@
 // long-press (phone) → tooltip. Keyboard: arrows pan, +/- zoom, 0 fit, Esc
 // clear, / search, 1 2 3 band snap, Tab cycle labelled nodes, Enter open,
 // ↓/↑ jump to highest-fan-in dep / dependent, [ ] session step, ? shortcuts,
-// L layout, T time-lapse, G guide, N names.
+// L layout, S stage (galaxy/blueprint), T time-lapse, G guide, N names.
 export function createInteract(o) {
   const { canvas, camera, renderer, app } = o;
   const motionOK = o.motionOK !== false;
@@ -126,6 +126,7 @@ export function createInteract(o) {
       case ']': app.stepSession(1, ev.shiftKey ? 10 : 1); break;
       case '?': app.toggleKeys(); break;
       case 'l': case 'L': app.toggleLayout(); break;
+      case 's': case 'S': if (app.toggleStage) app.toggleStage(); break;
       case 't': case 'T': app.toggleTime(); break;
       case 'g': case 'G': app.toggleGuide(); break;
       case 'n': case 'N': app.toggleNames(); break;

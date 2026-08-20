@@ -2,26 +2,44 @@
 //
 // Every colour the shaders use comes from a token in ../styles/theme.js,
 // resolved through getComputedStyle on a probe element pinned to
-// color-scheme:dark (the stage is always dark; light-dark() pairs must
+// color-scheme:dark (the galaxy stage is always dark; light-dark() pairs must
 // resolve to their dark half regardless of the page theme). Never hex in
 // shaders. Red / amber are STATUS colours only; continents use
 // --atlas-region-0..12.
+//
+// TWO STAGES. buildPalette(stage) reads either the galaxy family (default) or
+// the --atlas-bp-* blueprint family: cyanotype ground, pale linework, warm
+// gold for kernel-pure. The blueprint tokens are flat values, not light-dark()
+// pairs — a cyanotype has no light mode — so the same probe resolves both.
+// The stage is a look, never a claim: identical data, identical geometry.
 //
 // LUT layout (64 × RGB, uniform vec3 u_lut[64]):
 //   [0..17]  STATUS enum (format.js) — purity lens
 //   [18]     bedrock star hover tint (--trust-mathlib)
 //   [19]     pulse / highlight (--atlas-pure)
 //   [20..24] CARRIES_AXIOM by trust: 20 generic, 21 L2, 22 L3, 23 L4, 24 L5
-//   [25]     hull tint fallback, [26] edge base, [27] ring grid, [28..31] spare
+//   [25]     hull tint fallback, [26] edge base, [27] ring grid
+//   [28]     frontier ("every prerequisite is already proved")
+//   [29]     node ring: faint (censused, well-formed)
+//   [30]     node ring: warn (uncensused)
+//   [31]     node ring: bedrock (heavy pale)
 //   [32..44] KIND enum (13) — kind lens
+//   [45]     node ring: broken (conditional-form / vacuous)
+//   [46]     drafting linework (neatline, dimension lines, frame)
+//   [47]     hatching
 //   [48..60] region 0..12 — region lens + hulls
 //   [61]     age: oldest, [62] age: newest, [63] dim (unmasked)
 import { STATUS, KIND, TRUST } from './data/format.js';
 
 export const LUT_SIZE = 64;
-export const LUT = { STATUS0: 0, STAR_HOVER: 18, PULSE: 19, CARRIES0: 20, HULL: 25, EDGE: 26, RING: 27, KIND0: 32, REGION0: 48, AGE_OLD: 61, AGE_NEW: 62, DIM: 63 };
+export const LUT = {
+  STATUS0: 0, STAR_HOVER: 18, PULSE: 19, CARRIES0: 20, HULL: 25, EDGE: 26, RING: 27,
+  FRONTIER: 28, RING_FAINT: 29, RING_WARN: 30, RING_BEDROCK: 31,
+  KIND0: 32, RING_BROKEN: 45, LINE: 46, HATCH: 47,
+  REGION0: 48, AGE_OLD: 61, AGE_NEW: 62, DIM: 63,
+};
 
-// status → token (dark stage). Glyphs are decided in the shader from status.
+// status → token, per stage. Glyphs are decided in the shader from status.
 const STATUS_TOKEN = {
   AXIOM: '--red',
   SORRY_OPEN: '--red',
@@ -42,11 +60,35 @@ const STATUS_TOKEN = {
   BEDROCK_PLATE: '--trust-mathlib',
   UNCENSUSED: '--status-open',
 };
+// Blueprint overrides. Anything absent falls back to the galaxy token, so the
+// two stages never disagree about which statuses are distinct.
+const STATUS_TOKEN_BP = {
+  AXIOM: '--atlas-bp-red',
+  SORRY_OPEN: '--atlas-bp-ember',
+  SORRY_PERMANENT: '--atlas-bp-line-3',
+  SORRY_TAINTED: '--atlas-bp-amber',
+  VACUOUS: '--atlas-bp-red',
+  AXIOM_DISCHARGED: '--atlas-bp-amber',
+  CONDITIONAL_FORM: '--atlas-bp-amber',
+  CARRIES_AXIOM: '--atlas-bp-amber',
+  COMPILER_TRUSTED: '--atlas-bp-line-2',
+  KERNEL_PURE: '--atlas-bp-pure',
+  BEDROCK_STAR: '--atlas-bp-bedrock',
+  BEDROCK_PLATE: '--atlas-bp-bedrock',
+  UNCENSUSED: '--atlas-bp-line-3',
+};
 const CARRIES_TOKEN = ['--trust-sorry', '--trust-sorry', '--coral', '--trust-unplanned', '--trust-poisoned'];
+const CARRIES_TOKEN_BP = ['--atlas-bp-amber', '--atlas-bp-amber', '--atlas-bp-ember', '--atlas-bp-ember', '--atlas-bp-red'];
 const KIND_TOKEN = {
   theorem: '--atlas-pure', lemma: '--atlas-pure', def: '--cyan', abbrev: '--cyan', structure: '--cyan',
   class: '--cyan', instance: '--purple', axiom: '--red', inductive: '--cyan', opaque: '--cyan', other: '--text3',
   star: '--text-bright', plate: '--trust-mathlib',
+};
+const KIND_TOKEN_BP = {
+  theorem: '--atlas-bp-pure', lemma: '--atlas-bp-pure', def: '--atlas-bp-line-2', abbrev: '--atlas-bp-line-2',
+  structure: '--atlas-bp-line-2', class: '--atlas-bp-line-2', instance: '--atlas-bp-frontier', axiom: '--atlas-bp-red',
+  inductive: '--atlas-bp-line-2', opaque: '--atlas-bp-line-2', other: '--atlas-bp-line-3',
+  star: '--atlas-bp-bedrock', plate: '--atlas-bp-bedrock',
 };
 export const STATUS_PLAIN = {
   AXIOM: 'an assumption the project chose',
@@ -67,6 +109,18 @@ export const STATUS_PLAIN = {
   BEDROCK_STAR: 'bedrock: a Mathlib or Lean constant',
   BEDROCK_PLATE: 'bedrock: a whole library namespace',
   UNCENSUSED: 'newer than the axiom census',
+};
+
+// The second (census / statement-health) channel drawn as a ring around each
+// glyph. Kept beside the status table so the two channels stay legible as one
+// vocabulary: fill answers "how honestly was this earned", ring answers "is the
+// record of it complete".
+export const RING_CHANNEL = {
+  0: { id: 'none', label: 'no ring — measured and well-formed' },
+  1: { id: 'faint', label: 'faint ring — counted in the axiom census' },
+  2: { id: 'dashed', label: 'dashed ring — newer than the axiom census, not yet counted' },
+  3: { id: 'broken', label: 'broken ring — the statement itself is malformed (a specification, or vacuous)' },
+  4: { id: 'heavy', label: 'heavy pale ring — bedrock: Mathlib and Lean core' },
 };
 
 let probe = null;
@@ -109,42 +163,62 @@ export function readTokenCss(name, fallback) {
   return 'rgb(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ')';
 }
 
-export function buildPalette() {
+export const STAGES = ['galaxy', 'blueprint'];
+
+export function buildPalette(stage) {
+  const bp = stage === 'blueprint';
+  const tok = (galaxy, blue) => (bp && blue ? blue : galaxy);
   const lut = new Float32Array(LUT_SIZE * 3);
   const put = (i, c) => { lut[i * 3] = c[0]; lut[i * 3 + 1] = c[1]; lut[i * 3 + 2] = c[2]; };
   const status = {};
   for (const [name, idx] of Object.entries(STATUS)) {
-    const c = readToken(STATUS_TOKEN[name] || '--text3', '#909090');
+    const c = readToken(tok(STATUS_TOKEN[name] || '--text3', STATUS_TOKEN_BP[name]), '#909090');
     status[name] = c; put(idx, c);
   }
-  put(LUT.STAR_HOVER, readToken('--trust-mathlib', '#2aa198'));
-  put(LUT.PULSE, readToken('--atlas-pure', '#ffe9b0'));
+  put(LUT.STAR_HOVER, readToken(tok('--trust-mathlib', '--atlas-bp-frontier'), '#2aa198'));
+  put(LUT.PULSE, readToken(tok('--atlas-pure', '--atlas-bp-pure'), '#ffe9b0'));
   const carries = [];
-  for (let t = 0; t < 5; t++) { const c = readToken(CARRIES_TOKEN[t], '#daa520'); carries.push(c); put(LUT.CARRIES0 + t, c); }
-  put(LUT.HULL, readToken('--atlas-region-12', '#8c8c8c'));
-  put(LUT.EDGE, readToken('--text3', '#909090'));
-  put(LUT.RING, readToken('--text3', '#909090'));
+  for (let t = 0; t < 5; t++) { const c = readToken(bp ? CARRIES_TOKEN_BP[t] : CARRIES_TOKEN[t], '#daa520'); carries.push(c); put(LUT.CARRIES0 + t, c); }
+  put(LUT.HULL, readToken(tok('--atlas-region-12', '--atlas-bp-line-3'), '#8c8c8c'));
+  put(LUT.EDGE, readToken(tok('--text3', '--atlas-bp-line-2'), '#909090'));
+  put(LUT.RING, readToken(tok('--text3', '--atlas-bp-line-2'), '#909090'));
+  const frontier = readToken(tok('--cyan', '--atlas-bp-frontier'), '#7FD8FF');
+  put(LUT.FRONTIER, frontier);
+  put(LUT.RING_FAINT, readToken(tok('--text3', '--atlas-bp-line-3'), '#909090'));
+  // The census ring is amber in BOTH stages: the legend row draws it amber, so
+  // the shader must too. (UNCENSUSED's FILL stays the muted --status-open grey —
+  // fill and ring are different channels answering different questions.)
+  put(LUT.RING_WARN, readToken(tok('--amber', '--atlas-bp-amber'), '#F5A93C'));
+  put(LUT.RING_BEDROCK, readToken(tok('--text-bright', '--atlas-bp-bedrock'), '#dddddd'));
+  put(LUT.RING_BROKEN, readToken(tok('--trust-poisoned', '--atlas-bp-red'), '#FF5C5C'));
+  put(LUT.LINE, readToken(tok('--text2', '--atlas-bp-line'), '#9a9a9a'));
+  put(LUT.HATCH, readToken(tok('--text3', '--atlas-bp-line-3'), '#909090'));
   const kind = {};
-  for (const [name, idx] of Object.entries(KIND)) { const c = readToken(KIND_TOKEN[name] || '--text3', '#909090'); kind[name] = c; put(LUT.KIND0 + idx, c); }
+  for (const [name, idx] of Object.entries(KIND)) { const c = readToken(bp ? (KIND_TOKEN_BP[name] || KIND_TOKEN[name] || '--text3') : (KIND_TOKEN[name] || '--text3'), '#909090'); kind[name] = c; put(LUT.KIND0 + idx, c); }
   const region = [];
   for (let r = 0; r < 13; r++) { const c = readToken('--atlas-region-' + r, '#8c8c8c'); region.push(c); put(LUT.REGION0 + r, c); }
-  put(LUT.AGE_OLD, readToken('--trust-kernel', '#5c5cb8'));
-  put(LUT.AGE_NEW, readToken('--atlas-pure', '#ffe9b0'));
-  put(LUT.DIM, [0.22, 0.22, 0.24]);
+  put(LUT.AGE_OLD, readToken(tok('--trust-kernel', '--atlas-bp-line-3'), '#5c5cb8'));
+  put(LUT.AGE_NEW, readToken(tok('--atlas-pure', '--atlas-bp-pure'), '#ffe9b0'));
+  put(LUT.DIM, bp ? [0.16, 0.28, 0.40] : [0.22, 0.22, 0.24]);
   const css = {
-    stage: readTokenCss('--atlas-stage', '#0d0d0d'),
-    stageRgb: readToken('--atlas-stage', '#0d0d0d'),
-    text: readTokenCss('--text-bright', '#ddd'),
-    text2: readTokenCss('--text2', '#9a9a9a'),
-    text3: readTokenCss('--text3', '#909090'),
-    heading: readTokenCss('--heading-color', '#eee'),
-    amber: readTokenCss('--amber', '#BA7517'),
-    pure: readTokenCss('--atlas-pure', '#ffe9b0'),
-    red: readTokenCss('--red', '#EA5C5B'),
-    mathlib: readTokenCss('--trust-mathlib', '#2aa198'),
+    stage: readTokenCss(tok('--atlas-stage', '--atlas-bp-ground'), bp ? '#0B2B4A' : '#0d0d0d'),
+    stageRgb: readToken(tok('--atlas-stage', '--atlas-bp-ground'), bp ? '#0B2B4A' : '#0d0d0d'),
+    // The label halo used to be a hardcoded rgba(13,13,13,0.85): on a cyanotype
+    // ground that reads as a dark smudge. It is the stage colour, tokenised.
+    halo: bp ? 'rgba(11,43,74,0.88)' : 'rgba(13,13,13,0.85)',
+    text: readTokenCss(tok('--text-bright', '--atlas-bp-ink'), '#ddd'),
+    text2: readTokenCss(tok('--text2', '--atlas-bp-ink-2'), '#9a9a9a'),
+    text3: readTokenCss(tok('--text3', '--atlas-bp-ink-3'), '#909090'),
+    heading: readTokenCss(tok('--heading-color', '--atlas-bp-ink'), '#eee'),
+    amber: readTokenCss(tok('--amber', '--atlas-bp-amber'), '#BA7517'),
+    pure: readTokenCss(tok('--atlas-pure', '--atlas-bp-pure'), '#ffe9b0'),
+    red: readTokenCss(tok('--red', '--atlas-bp-red'), '#EA5C5B'),
+    mathlib: readTokenCss(tok('--trust-mathlib', '--atlas-bp-bedrock'), '#2aa198'),
+    line: readTokenCss(tok('--text2', '--atlas-bp-line'), '#9a9a9a'),
+    frontier: 'rgb(' + Math.round(frontier[0] * 255) + ',' + Math.round(frontier[1] * 255) + ',' + Math.round(frontier[2] * 255) + ')',
     regionCss: region.map((c) => 'rgb(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ')'),
   };
-  return { lut, status, carries, kind, region, css };
+  return { lut, status, carries, kind, region, css, stage: bp ? 'blueprint' : 'galaxy' };
 }
 
 // Colour for a node under the purity lens, as CSS (legend / inspect chips).

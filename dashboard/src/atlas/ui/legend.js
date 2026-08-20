@@ -3,6 +3,13 @@
 // isolate that status / kind / continent (click again to clear). Footer:
 // "axiom census as of session N" from manifest.sources.
 //
+// The legend is a MARGIN CARD, not a popover: a drawing's key belongs on the
+// sheet. It carries three groups now — the honesty channel (glyph fill), the
+// census channel (the ring drawn around each glyph), and the continents —
+// plus the frontier row, and one line disambiguating our amber from
+// leanblueprint's `not_ready` orange, because the collision is real and a
+// reader who knows that vocabulary will otherwise misread this drawing.
+//
 // Glossary slugs used here (must exist in html/glossary.js — coverage gate):
 //   glossary#proof-atlas glossary#bedrock glossary#dependency-depth
 //   glossary#fan-in glossary#kernel-pure glossary#axiom-closure
@@ -11,7 +18,7 @@
 //   glossary#honest-count glossary#trust-level glossary#axiom-discharge
 //   glossary#module-dag
 import { STATUS, KIND, TRUST } from '../data/format.js';
-import { STATUS_PLAIN, statusCss } from '../palette.js';
+import { STATUS_PLAIN, statusCss, RING_CHANNEL } from '../palette.js';
 
 const STATUS_ORDER = ['KERNEL_PURE', 'CARRIES_AXIOM', 'COMPILER_TRUSTED', 'AXIOM', 'SORRY_OPEN', 'SORRY_PERMANENT', 'SORRY_TAINTED', 'VACUOUS', 'AXIOM_DISCHARGED', 'CONDITIONAL_FORM', 'DEF', 'STRUCTURE', 'INSTANCE', 'OPAQUE', 'OTHER', 'UNCENSUSED', 'BEDROCK_STAR', 'BEDROCK_PLATE'];
 const STATUS_LEAN = {
@@ -22,6 +29,15 @@ const STATUS_LEAN = {
 };
 const TRUST_LABEL = { 1: 'L2 Mathlib debt', 2: 'L3 physics standard', 3: 'L4 physics extended', 4: 'L5 placeholder' };
 const GLYPH = { AXIOM: 'star4', SORRY_OPEN: 'ember', SORRY_PERMANENT: 'ring', SORRY_TAINTED: 'dashed', VACUOUS: 'crossed', AXIOM_DISCHARGED: 'ringed', CONDITIONAL_FORM: 'notch', DEF: 'square', STRUCTURE: 'square', OPAQUE: 'square', INSTANCE: 'diamond', BEDROCK_STAR: 'star6', BEDROCK_PLATE: 'ring' };
+// The four ring styles the shader draws around each glyph, in the order they
+// appear on the drawing.
+const RING_ROWS = [
+  { chan: 1, shape: 'chan-faint', tokenKey: 'ringFaint' },
+  { chan: 2, shape: 'chan-dashed', tokenKey: 'ringWarn' },
+  { chan: 3, shape: 'chan-broken', tokenKey: 'ringBroken' },
+  { chan: 4, shape: 'chan-heavy', tokenKey: 'ringBedrock' },
+];
+const AMBER_NOTE = 'Our amber means a statement carries an assumption the project chose. It is NOT leanblueprint\u2019s orange, which marks work that is not ready to start.';
 
 export function drawGlyph(cv, shape, color) {
   const c = cv.getContext('2d'); const w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.3;
@@ -41,6 +57,19 @@ export function drawGlyph(cv, shape, color) {
     case 'crossed': c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(cx - r * 0.7, cy - r * 0.7); c.lineTo(cx + r * 0.7, cy + r * 0.7); c.moveTo(cx + r * 0.7, cy - r * 0.7); c.lineTo(cx - r * 0.7, cy + r * 0.7); c.stroke(); break;
     case 'ringed': c.arc(cx, cy, r * 0.7, 0, Math.PI * 2); c.fill(); c.beginPath(); c.lineWidth = 1.2; c.arc(cx, cy, r * 1.25, 0, Math.PI * 2); c.stroke(); break;
     case 'notch': c.arc(cx, cy, r, 0.5, Math.PI * 2 - 0.5); c.lineTo(cx, cy); c.closePath(); c.fill(); break;
+    // the second channel, drawn the way the shader draws it: a small disc with
+    // a ring around it
+    case 'chan-faint': case 'chan-dashed': case 'chan-broken': case 'chan-heavy': {
+      c.globalAlpha = 0.45; c.arc(cx, cy, r * 0.55, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+      c.beginPath();
+      c.lineWidth = shape === 'chan-heavy' ? Math.max(2, r * 0.42) : Math.max(1.2, r * 0.24);
+      if (shape === 'chan-dashed') c.setLineDash([2.2, 2.2]);
+      if (shape === 'chan-broken') c.setLineDash([r * 1.5, r * 0.85]);
+      if (shape === 'chan-faint') c.globalAlpha = 0.5;
+      c.arc(cx, cy, r * 1.25, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]); c.globalAlpha = 1;
+      break;
+    }
     case 'ember': { const g = c.createRadialGradient(cx, cy, 0, cx, cy, r * 1.6); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.arc(cx, cy, r * 1.6, 0, Math.PI * 2); c.fill(); break; }
     default: c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
   }
@@ -55,6 +84,8 @@ export function createLegend(el, atlas, opts) {
   const enums = manifest.enums || {};
   let isolate = { mode: 0, kind: 0 };
   let names = opts.names || 'plain';
+  let frontierN = opts.frontier || 0;
+  const marginMode = opts.margin !== false;
 
   // counts
   const statusCount = new Uint32Array(32), kindCount = new Uint32Array(16), regionCount = new Uint32Array(64), carriesByTrust = new Uint32Array(8);
@@ -69,6 +100,18 @@ export function createLegend(el, atlas, opts) {
     if (sess) return 'axiom census as of session ' + sess;
     if (src.censusGenerated) return 'axiom census as of ' + String(src.censusGenerated).slice(0, 10);
     return 'axiom census as of session ' + (manifest.sessionMax || '?');
+  }
+  // A non-isolating row: the second channel and the frontier are read-outs,
+  // not filters — clicking them would promise a view that does not exist.
+  function staticRow(glyph, color, label, n) {
+    const d = document.createElement('div');
+    d.className = 'a-leg-row' + (n === 0 ? ' is-zero' : '');
+    const cv = document.createElement('canvas'); cv.className = 'a-leg-glyph'; cv.width = 36; cv.height = 36; cv.style.width = '18px'; cv.style.height = '18px';
+    drawGlyph(cv, glyph, color);
+    const nm = document.createElement('span'); nm.className = 'a-leg-name'; nm.textContent = label;
+    d.append(cv, nm);
+    if (n !== undefined && n !== null) { const cnt = document.createElement('span'); cnt.className = 'a-leg-n'; cnt.textContent = String(n); d.appendChild(cnt); }
+    return d;
   }
   function row(mode, kind, glyph, color, label, sub, n) {
     const b = document.createElement('button');
@@ -114,6 +157,26 @@ export function createLegend(el, atlas, opts) {
       }
       body.appendChild(row(1, idx, GLYPH[name] || 'disc', statusCss(pal, idx, 0), label, STATUS_LEAN[name], n));
     }
+    // ---- the second channel: what the ring around each dot records
+    const gR = document.createElement('div'); gR.className = 'a-leg-group'; gR.textContent = 'What the ring means (the record)';
+    body.appendChild(gR);
+    const ringCols = {
+      ringFaint: pal.css.text3, ringWarn: pal.css.amber,
+      ringBroken: pal.css.red, ringBedrock: pal.css.mathlib,
+    };
+    for (const rr of RING_ROWS) {
+      const info = RING_CHANNEL[rr.chan];
+      if (!info) continue;
+      body.appendChild(staticRow(rr.shape, ringCols[rr.tokenKey] || pal.css.text3, info.label, null));
+    }
+    const amber = document.createElement('div'); amber.className = 'a-leg-note'; amber.textContent = AMBER_NOTE;
+    body.appendChild(amber);
+
+    // ---- frontier: the lens the drawing exists to motivate
+    const gF = document.createElement('div'); gF.className = 'a-leg-group'; gF.textContent = 'Ready to be closed';
+    body.appendChild(gF);
+    body.appendChild(staticRow('disc', pal.css.frontier || pal.css.text2, 'every prerequisite is already proved — closable today', frontierN));
+
     const g2 = document.createElement('div'); g2.className = 'a-leg-group'; g2.textContent = 'Continents';
     body.appendChild(g2);
     for (let r = 0; r < atlas.R; r++) {
@@ -125,15 +188,17 @@ export function createLegend(el, atlas, opts) {
     sz.innerHTML = 'Bigger = more statements lean on it (<a href="/glossary#fan-in" target="_blank" rel="noopener">fan-in</a>), never importance. Distance from the centre = <a href="/glossary#dependency-depth" target="_blank" rel="noopener">steps of reasoning</a> above the <a href="/glossary#bedrock" target="_blank" rel="noopener">bedrock</a>.';
     body.appendChild(sz);
     const foot = document.createElement('div'); foot.className = 'a-leg-foot';
-    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" target="_blank" rel="noopener">trust levels</a>';
+    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" target="_blank" rel="noopener">trust levels</a> · <a href="/glossary#atlas-frontier" target="_blank" rel="noopener">frontier</a> · <a href="/glossary#blueprint-stage" target="_blank" rel="noopener">blueprint stage</a>';
     body.appendChild(foot);
     el.append(head, body);
   }
+  if (marginMode) el.classList.add('a-mg-legend');
   render();
   return {
     render,
     setPalette(p) { pal = p; render(); },
     setNames(m) { names = m; render(); },
+    setFrontier(n) { frontierN = n | 0; render(); },
     isolate: () => isolate,
     clear() { if (isolate.mode) { isolate = { mode: 0, kind: 0 }; onIsolate(0, 0); render(); } },
     counts: { status: statusCount, kind: kindCount, region: regionCount, carriesByTrust },

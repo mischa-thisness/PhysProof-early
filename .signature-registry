@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T15:01:41.371845",
+  "generated": "2026-08-19T22:14:11.728257",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -25497,6 +25497,222 @@
       "signature": "theorem klDivD_not_symmetric : \u2203 p q : FinDist (Fin 2), klDivD p q \u2260 klDivD q p",
       "hash": "492bd92b94f845a5"
     },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::fst": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 109,
+      "name": "fst",
+      "kind": "def",
+      "signature": "noncomputable def fst (d : FinDist (\u03b1 \u00d7 \u03b2)) : FinDist \u03b1 where prob",
+      "hash": "50df1b1c7c26771b"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::snd": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 116,
+      "name": "snd",
+      "kind": "def",
+      "signature": "noncomputable def snd (d : FinDist (\u03b1 \u00d7 \u03b2)) : FinDist \u03b2 where prob",
+      "hash": "c837edf958cc08dc"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::fst_prob": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 121,
+      "name": "fst_prob",
+      "kind": "lemma",
+      "signature": "@[simp] lemma fst_prob (d : FinDist (\u03b1 \u00d7 \u03b2)) (a : \u03b1) : d.fst.prob a = \u2211 b, d.prob (a, b)",
+      "hash": "1cf0c3a4dcfbc42e"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::snd_prob": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 124,
+      "name": "snd_prob",
+      "kind": "lemma",
+      "signature": "@[simp] lemma snd_prob (d : FinDist (\u03b1 \u00d7 \u03b2)) (b : \u03b2) : d.snd.prob b = \u2211 a, d.prob (a, b)",
+      "hash": "2844fb4db7cbedea"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::prob_le_fst": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 128,
+      "name": "prob_le_fst",
+      "kind": "lemma",
+      "signature": "lemma prob_le_fst (d : FinDist (\u03b1 \u00d7 \u03b2)) (a : \u03b1) (b : \u03b2) : d.prob (a, b) \u2264 d.fst.prob a",
+      "hash": "b983802f32f1c87c"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::prob_le_snd": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 134,
+      "name": "prob_le_snd",
+      "kind": "lemma",
+      "signature": "lemma prob_le_snd (d : FinDist (\u03b1 \u00d7 \u03b2)) (a : \u03b1) (b : \u03b2) : d.prob (a, b) \u2264 d.snd.prob b",
+      "hash": "15a89a88d4a6a697"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::prod": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 141,
+      "name": "prod",
+      "kind": "def",
+      "signature": "noncomputable def prod (p : FinDist \u03b1) (q : FinDist \u03b2) : FinDist (\u03b1 \u00d7 \u03b2) where prob",
+      "hash": "06c3d7989db3d021"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::prod_prob": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 149,
+      "name": "prod_prob",
+      "kind": "lemma",
+      "signature": "@[simp] lemma prod_prob (p : FinDist \u03b1) (q : FinDist \u03b2) (x : \u03b1 \u00d7 \u03b2) : (p.prod q).prob x = p.prob x.1 * q.prob x.2",
+      "hash": "237da82cbf01f9fd"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::fst_prod": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 153,
+      "name": "fst_prod",
+      "kind": "theorem",
+      "signature": "@[simp] theorem fst_prod (p : FinDist \u03b1) (q : FinDist \u03b2) : (p.prod q).fst = p := by refine FinDist.ext fun a => ?_ show \u2211 b, p.prob a * q.prob b = p.prob a rw [\u2190 Finset.mul_sum, q.sum_one, mul_one] /",
+      "hash": "93792fed647d6ad1"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::snd_prod": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 159,
+      "name": "snd_prod",
+      "kind": "theorem",
+      "signature": "@[simp] theorem snd_prod (p : FinDist \u03b1) (q : FinDist \u03b2) : (p.prod q).snd = q := by refine FinDist.ext fun b => ?_ show \u2211 a, p.prob a * q.prob b = q.prob b rw [\u2190 Finset.sum_mul, p.sum_one, one_mul]",
+      "hash": "ef0ceced93c2da04"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::sum_prob_mul_fst": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 172,
+      "name": "sum_prob_mul_fst",
+      "kind": "lemma",
+      "signature": "lemma sum_prob_mul_fst (d : FinDist (\u03b1 \u00d7 \u03b2)) (g : \u03b1 \u2192 \u211d) : \u2211 x : \u03b1 \u00d7 \u03b2, d.prob x * g x.1 = \u2211 a, d.fst.prob a * g a",
+      "hash": "08a684e9a5a25a53"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::sum_prob_mul_snd": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 180,
+      "name": "sum_prob_mul_snd",
+      "kind": "lemma",
+      "signature": "lemma sum_prob_mul_snd (d : FinDist (\u03b1 \u00d7 \u03b2)) (g : \u03b2 \u2192 \u211d) : \u2211 x : \u03b1 \u00d7 \u03b2, d.prob x * g x.2 = \u2211 b, d.snd.prob b * g b",
+      "hash": "a5cf406cb839c567"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::H_fst_eq_neg_sum": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 188,
+      "name": "H_fst_eq_neg_sum",
+      "kind": "lemma",
+      "signature": "lemma H_fst_eq_neg_sum (d : FinDist (\u03b1 \u00d7 \u03b2)) : H d.fst = -\u2211 x : \u03b1 \u00d7 \u03b2, d.prob x * Real.log (d.fst.prob x.1)",
+      "hash": "752f6d709c57fda6"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::H_snd_eq_neg_sum": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 196,
+      "name": "H_snd_eq_neg_sum",
+      "kind": "lemma",
+      "signature": "lemma H_snd_eq_neg_sum (d : FinDist (\u03b1 \u00d7 \u03b2)) : H d.snd = -\u2211 x : \u03b1 \u00d7 \u03b2, d.prob x * Real.log (d.snd.prob x.2)",
+      "hash": "e0a9e18951c93842"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::H_eq_neg_sum": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 204,
+      "name": "H_eq_neg_sum",
+      "kind": "lemma",
+      "signature": "lemma H_eq_neg_sum {\u03b3 : Type*} [Fintype \u03b3] (d : FinDist \u03b3) : H d = -\u2211 i, d.prob i * Real.log (d.prob i)",
+      "hash": "aef1ffbe43d7819b"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::mutualInfo": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 215,
+      "name": "mutualInfo",
+      "kind": "def",
+      "signature": "noncomputable def mutualInfo (d : FinDist (\u03b1 \u00d7 \u03b2)) : \u211d := H d.fst + H d.snd - H d /",
+      "hash": "df131786ed86627c"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::klDivD_nonneg_of_absolutelyContinuous": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 224,
+      "name": "klDivD_nonneg_of_absolutelyContinuous",
+      "kind": "theorem",
+      "signature": "theorem klDivD_nonneg_of_absolutelyContinuous (p q : FinDist \u03b1) (hac : \u2200 i, q.prob i = 0 \u2192 p.prob i = 0) : 0 \u2264 klDivD p q",
+      "hash": "4b878e638fd13c9e"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::mutualInfo_eq_klDivD_prod": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 244,
+      "name": "mutualInfo_eq_klDivD_prod",
+      "kind": "theorem",
+      "signature": "theorem mutualInfo_eq_klDivD_prod (d : FinDist (\u03b1 \u00d7 \u03b2)) : mutualInfo d = klDivD d (d.fst.prod d.snd)",
+      "hash": "6c528742176cebad"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::mutualInfo_nonneg": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 270,
+      "name": "mutualInfo_nonneg",
+      "kind": "theorem",
+      "signature": "theorem mutualInfo_nonneg (d : FinDist (\u03b1 \u00d7 \u03b2)) : 0 \u2264 mutualInfo d := by rw [mutualInfo_eq_klDivD_prod] refine klDivD_nonneg_of_absolutelyContinuous d _ fun x hx => ?_ have hx' : d.fst.prob x.1 * d.snd.prob x.2 = 0",
+      "hash": "ee03efd4befdba56"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::H_fst_le_H": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 285,
+      "name": "H_fst_le_H",
+      "kind": "theorem",
+      "signature": "theorem H_fst_le_H (d : FinDist (\u03b1 \u00d7 \u03b2)) : H d.fst \u2264 H d := by rw [H_fst_eq_neg_sum, H_eq_neg_sum, neg_le_neg_iff] refine Finset.sum_le_sum fun x _ => ?_ rcases (d.nonneg x).eq_or_lt with h0 | hpos \u00b7 rw [\u2190 h0]; simp \u00b7 exact mul_le_mul_of_nonneg_left (Real.log_le_log hpos (d.prob_le_fst x.1 x.2)) hpos.le /",
+      "hash": "8263839072522b38"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::H_snd_le_H": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 294,
+      "name": "H_snd_le_H",
+      "kind": "theorem",
+      "signature": "theorem H_snd_le_H (d : FinDist (\u03b1 \u00d7 \u03b2)) : H d.snd \u2264 H d := by rw [H_snd_eq_neg_sum, H_eq_neg_sum, neg_le_neg_iff] refine Finset.sum_le_sum fun x _ => ?_ rcases (d.nonneg x).eq_or_lt with h0 | hpos \u00b7 rw [\u2190 h0]; simp \u00b7 exact mul_le_mul_of_nonneg_left (Real.log_le_log hpos (d.prob_le_snd x.1 x.2)) hpos.le /",
+      "hash": "eb78481ac13aa78a"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::mutualInfo_le_H_left": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 304,
+      "name": "mutualInfo_le_H_left",
+      "kind": "theorem",
+      "signature": "theorem mutualInfo_le_H_left (d : FinDist (\u03b1 \u00d7 \u03b2)) : mutualInfo d \u2264 H d.fst",
+      "hash": "b4baea8d240673b1"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::mutualInfo_le_H_right": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 311,
+      "name": "mutualInfo_le_H_right",
+      "kind": "theorem",
+      "signature": "theorem mutualInfo_le_H_right (d : FinDist (\u03b1 \u00d7 \u03b2)) : mutualInfo d \u2264 H d.snd",
+      "hash": "8b4ed3a273b2f454"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::crossEntropy_prod_marginals": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 323,
+      "name": "crossEntropy_prod_marginals",
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_prod_marginals (d : FinDist (\u03b1 \u00d7 \u03b2)) : crossEntropy d (d.fst.prod d.snd) = H d.fst + H d.snd",
+      "hash": "8ad0fd61366441fd"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::H_prod": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 341,
+      "name": "H_prod",
+      "kind": "theorem",
+      "signature": "theorem H_prod (p : FinDist \u03b1) (q : FinDist \u03b2) : H (p.prod q) = H p + H q",
+      "hash": "2fac2c5670cc7c71"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::mutualInfo_prod": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 360,
+      "name": "mutualInfo_prod",
+      "kind": "theorem",
+      "signature": "theorem mutualInfo_prod (p : FinDist \u03b1) (q : FinDist \u03b2) : mutualInfo (p.prod q) = 0",
+      "hash": "ec4dfcc938efe035"
+    },
+    "PhysProof/Foundations/InformationTheory/JointDistribution.lean::uniformPair": {
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "line": 370,
+      "name": "uniformPair",
+      "kind": "def",
+      "signature": "noncomputable def uniformPair : FinDist (Fin 2 \u00d7 Fin 2) := (uniformDist (Fin 2)).prod (uniformDist (Fin 2)) example : mutualInfo uniformPair = 0",
+      "hash": "04eb18899a6b9696"
+    },
     "PhysProof/Foundations/InformationTheory/LossUniqueness.lean::ChordMinAtTruth": {
       "file": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
       "line": 132,
@@ -34105,6 +34321,158 @@
       "signature": "theorem taoNet_le_verification (gen ver expo pub canon dig : \u211d) : (taoNet gen ver expo pub canon dig).capacity \u2264 ver",
       "hash": "157f547e858b74d8"
     },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::Q2": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 116,
+      "name": "Q2",
+      "kind": "abbrev",
+      "signature": "abbrev Q2 : Type := EuclideanSpace \u2102 (Fin 2) /",
+      "hash": "b6e80912ca5aaa3d"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::E2": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 120,
+      "name": "E2",
+      "kind": "abbrev",
+      "signature": "abbrev E2 : Type := Q2 \u2297[\u2102] Q2 /",
+      "hash": "b73d0c278034e4f0"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::qubitBasis": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 124,
+      "name": "qubitBasis",
+      "kind": "def",
+      "signature": "noncomputable def qubitBasis : OrthonormalBasis (Fin 2) \u2102 Q2 := EuclideanSpace.basisFun (Fin 2) \u2102 /",
+      "hash": "9726e70f20bbf742"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::qubitBasis_inner": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 128,
+      "name": "qubitBasis_inner",
+      "kind": "theorem",
+      "signature": "theorem qubitBasis_inner (i j : Fin 2) : inner \u2102 (qubitBasis i) (qubitBasis j) = if i = j then 1 else 0",
+      "hash": "7756bba52ddb217a"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::envPair": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 136,
+      "name": "envPair",
+      "kind": "def",
+      "signature": "noncomputable def envPair (i : Fin 2) : E2 := qubitBasis i \u2297\u209c[\u2102] qubitBasis i /",
+      "hash": "efcb58b4de0f10fa"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzBranch": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 141,
+      "name": "ghzBranch",
+      "kind": "def",
+      "signature": "noncomputable def ghzBranch (i : Fin 2) : Q2 \u2297[\u2102] E2 := qubitBasis i \u2297\u209c[\u2102] envPair i /",
+      "hash": "88f528948ab05ab7"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzVec": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 149,
+      "name": "ghzVec",
+      "kind": "def",
+      "signature": "noncomputable def ghzVec : Q2 \u2297[\u2102] E2 := (((Real.sqrt 2)\u207b\u00b9 : \u211d) : \u2102) \u2022 (ghzBranch 0 + ghzBranch 1) /",
+      "hash": "3f456b6ee510a7ba"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzVec_literal": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 155,
+      "name": "ghzVec_literal",
+      "kind": "theorem",
+      "signature": "theorem ghzVec_literal : ghzVec = (((Real.sqrt 2)\u207b\u00b9 : \u211d) : \u2102) \u2022 (qubitBasis 0 \u2297\u209c[\u2102] (qubitBasis 0 \u2297\u209c[\u2102] qubitBasis 0) + qubitBasis 1 \u2297\u209c[\u2102] (qubitBasis 1 \u2297\u209c[\u2102] qubitBasis 1))",
+      "hash": "8560b27361f43c09"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzBranch_inner": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 161,
+      "name": "ghzBranch_inner",
+      "kind": "theorem",
+      "signature": "theorem ghzBranch_inner (i j : Fin 2) : inner \u2102 (ghzBranch i) (ghzBranch j) = if i = j then 1 else 0",
+      "hash": "ff55b799d8d28b64"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzBranch_norm": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 167,
+      "name": "ghzBranch_norm",
+      "kind": "theorem",
+      "signature": "theorem ghzBranch_norm (i : Fin 2) : \u2016ghzBranch i\u2016 = 1 := by simp [ghzBranch, envPair, TensorProduct.norm_tmul, qubitBasis.orthonormal.1 i] /",
+      "hash": "b5f85747bde9a3b4"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::envPair_norm": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 171,
+      "name": "envPair_norm",
+      "kind": "theorem",
+      "signature": "theorem envPair_norm (i : Fin 2) : \u2016envPair i\u2016 = 1 := by simp [envPair, TensorProduct.norm_tmul, qubitBasis.orthonormal.1 i] /",
+      "hash": "34d4e7379cc59612"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzVec_norm": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 176,
+      "name": "ghzVec_norm",
+      "kind": "theorem",
+      "signature": "theorem ghzVec_norm : \u2016ghzVec\u2016 = 1 := by have h01 : inner \u2102 (ghzBranch 0) (ghzBranch 1) = 0",
+      "hash": "73eb70ee4dfec8ce"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzDensity": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 211,
+      "name": "ghzDensity",
+      "kind": "def",
+      "signature": "noncomputable def ghzDensity : DensityOperator (Q2 \u2297[\u2102] E2) := pureStateDensity ghzVec ghzVec_norm /",
+      "hash": "b29015622fd65926"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::DensityOperator.op_injective": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 217,
+      "name": "DensityOperator.op_injective",
+      "kind": "theorem",
+      "signature": "theorem DensityOperator.op_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [FiniteDimensional \u2102 H] {\u03c1 \u03c3 : DensityOperator H} (h : \u03c1.op = \u03c3.op) : \u03c1 = \u03c3",
+      "hash": "5e236a54b71d1dcf"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::inner_ghz_partial": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 232,
+      "name": "inner_ghz_partial",
+      "kind": "theorem",
+      "signature": "theorem inner_ghz_partial (\u03c6 \u03c8 : Q2) : (\u2211 j : Fin (Module.finrank \u2102 E2), inner \u2102 (\u03c6 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 E2 j) (ghzDensity.op (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 E2 j))) = ((2\u207b\u00b9 : \u211d) : \u2102) * inner \u2102 \u03c6 \u03c8",
+      "hash": "56d099edf94763cc"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghz_reduced_system": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 299,
+      "name": "ghz_reduced_system",
+      "kind": "theorem",
+      "signature": "theorem ghz_reduced_system : ghzDensity.traceRight = mixedQubit := by apply DensityOperator.op_injective refine LinearMap.ext fun \u03c8 => ?_ refine ext_inner_left \u2102 fun \u03c6 => ?_ change inner \u2102 \u03c6 (partialTraceRight ghzDensity.op \u03c8) = inner \u2102 \u03c6 ((((2\u207b\u00b9 : \u211d) : \u2102)) \u2022 \u03c8) rw [inner_partialTraceRight_general, inner_smul_right, inner_ghz_partial] /",
+      "hash": "7c78f31c7aec6049"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghz_system_entropy_from_circuit": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 311,
+      "name": "ghz_system_entropy_from_circuit",
+      "kind": "theorem",
+      "signature": "theorem ghz_system_entropy_from_circuit : vonNeumannEntropy ghzDensity.traceRight = broadcastQubitSetup.system_entropy",
+      "hash": "3d36e15eee22a403"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghzEnvMixture": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 327,
+      "name": "ghzEnvMixture",
+      "kind": "def",
+      "signature": "noncomputable def ghzEnvMixture : DensityOperator E2 where op",
+      "hash": "d38277c3d5fadc6c"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean::ghz_reduced_environment": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "line": 359,
+      "name": "ghz_reduced_environment",
+      "kind": "theorem",
+      "signature": "theorem ghz_reduced_environment : ghzDensity.traceLeft = ghzEnvMixture := by apply DensityOperator.op_injective refine LinearMap.ext fun \u03c8 => ?_ refine ext_inner_left \u2102 fun \u03c7 => ?_ change inner \u2102 \u03c7 (partialTraceLeft ghzDensity.op \u03c8) = inner \u2102 \u03c7 ((((2\u207b\u00b9 : \u211d) : \u2102)) \u2022 ((inner \u2102 (envPair 0) \u03c8 \u2022 envPair 0) + (inner \u2102 (envPair 1) \u03c8 \u2022 envPair 1))) rw [inner_partialTraceLeft_general] set bA",
+      "hash": "2847a10506c85dfc"
+    },
     "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean::HoldsRecordOf": {
       "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
       "line": 98,
@@ -34136,6 +34504,86 @@
       "kind": "theorem",
       "signature": "theorem spacelike_records_strict_common_cause {C : Type*} [CausalSet C] {e s t : C} (hst : \u00ac s \u2264 t) (hts : \u00ac t \u2264 s) (hs : HoldsRecordOf s e) (ht : HoldsRecordOf t e) : e < s \u2227 e < t",
       "hash": "30c42881f507d4d3"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcastSetup": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 172,
+      "name": "casBroadcastSetup",
+      "kind": "def",
+      "signature": "noncomputable def casBroadcastSetup (N : \u2115) : QDarwinismSetup N where H_S",
+      "hash": "fac9d30026bcca60"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_plateau": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 197,
+      "name": "casBroadcast_plateau",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_plateau (N : \u2115) (F : Finset (Fin N)) (hFe : F \u2260 \u2205) : fragmentMutualInfo (casBroadcastSetup N) F = (casBroadcastSetup N).system_entropy",
+      "hash": "d49e2d50fa815a23"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_I_empty": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 208,
+      "name": "casBroadcast_I_empty",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_I_empty (N : \u2115) : fragmentMutualInfo (casBroadcastSetup N) (\u2205 : Finset (Fin N)) = 0",
+      "hash": "0b758dab2805af87"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_ceiling_eq_S": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 227,
+      "name": "casBroadcast_ceiling_eq_S",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_ceiling_eq_S (N : \u2115) (hN : 0 < N) : fragmentMutualInfo (casBroadcastSetup N) Finset.univ = (casBroadcastSetup N).system_entropy",
+      "hash": "8a0cb954c7de3e07"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_not_pure": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 246,
+      "name": "casBroadcast_not_pure",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_not_pure (N : \u2115) : IsEmpty (PureGlobalState (casBroadcastSetup N))",
+      "hash": "fe36f37ca992b634"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_holevo_all": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 263,
+      "name": "casBroadcast_holevo_all",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_holevo_all (N : \u2115) (F : Finset (Fin N)) : fragmentMutualInfo (casBroadcastSetup N) F \u2264 (casBroadcastSetup N).S_fragment F",
+      "hash": "6846274410364766"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_holevo": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 279,
+      "name": "casBroadcast_holevo",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_holevo (N : \u2115) (F : Finset (Fin N)) (_hF : F \u2260 Finset.univ) : fragmentMutualInfo (casBroadcastSetup N) F \u2264 (casBroadcastSetup N).S_fragment F",
+      "hash": "9e3b3998d71ad233"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_arakiLieb": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 288,
+      "name": "casBroadcast_arakiLieb",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_arakiLieb (N : \u2115) (F : Finset (Fin N)) : (casBroadcastSetup N).system_entropy - (casBroadcastSetup N).S_fragment F \u2264 (casBroadcastSetup N).S_system_fragment F",
+      "hash": "54693b432a5317ec"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_minSufficientFraction": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 320,
+      "name": "casBroadcast_minSufficientFraction",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_minSufficientFraction (N : \u2115) (hN : 1 \u2264 N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) : minSufficientFraction (casBroadcastSetup N) \u03b4 = 1 / N",
+      "hash": "e31acd12acfaae79"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean::casBroadcast_redundancy": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "line": 371,
+      "name": "casBroadcast_redundancy",
+      "kind": "theorem",
+      "signature": "theorem casBroadcast_redundancy (N : \u2115) (hN : 1 \u2264 N) (\u03b4 : \u211d) (h\u03b40 : 0 \u2264 \u03b4) (h\u03b41 : \u03b4 < 1) : redundancy (casBroadcastSetup N) \u03b4 = N",
+      "hash": "b2cfc29d1f68fa46"
     },
     "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean::DensityOperator": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -34344,6 +34792,86 @@
       "kind": "theorem",
       "signature": "theorem strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC",
       "hash": "df672372d32fe3ec"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalOp": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 106,
+      "name": "diagonalOp",
+      "kind": "def",
+      "signature": "noncomputable def diagonalOp (p : FinDist (Fin n)) : EuclideanSpace \u2102 (Fin n) \u2192\u2097[\u2102] EuclideanSpace \u2102 (Fin n) where toFun x",
+      "hash": "78e1a870e193fd21"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalOp_apply": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 117,
+      "name": "diagonalOp_apply",
+      "kind": "lemma",
+      "signature": "@[simp] lemma diagonalOp_apply (p : FinDist (Fin n)) (x : EuclideanSpace \u2102 (Fin n)) (i : Fin n) : diagonalOp p x i = (p.prob i : \u2102) * x i",
+      "hash": "58a570618c7d7a4e"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::toMatrix_diagonalOp": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 123,
+      "name": "toMatrix_diagonalOp",
+      "kind": "lemma",
+      "signature": "lemma toMatrix_diagonalOp (p : FinDist (Fin n)) : LinearMap.toMatrix (EuclideanSpace.basisFun (Fin n) \u2102).toBasis (EuclideanSpace.basisFun (Fin n) \u2102).toBasis (diagonalOp p) = Matrix.diagonal fun i => ((p.prob i : \u211d) : \u2102)",
+      "hash": "9a6a69c695397d74"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::charpoly_diagonalOp": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 136,
+      "name": "charpoly_diagonalOp",
+      "kind": "lemma",
+      "signature": "lemma charpoly_diagonalOp (p : FinDist (Fin n)) : (diagonalOp p).charpoly = \u220f i, (Polynomial.X - Polynomial.C ((p.prob i : \u211d) : \u2102))",
+      "hash": "eeddfde9689ed332"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalDensityOperator": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 149,
+      "name": "diagonalDensityOperator",
+      "kind": "def",
+      "signature": "noncomputable def diagonalDensityOperator (p : FinDist (Fin n)) : DensityOperator (EuclideanSpace \u2102 (Fin n)) where op",
+      "hash": "0657db163429496a"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::diagonalDensityOperator_op": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 173,
+      "name": "diagonalDensityOperator_op",
+      "kind": "lemma",
+      "signature": "@[simp] lemma diagonalDensityOperator_op (p : FinDist (Fin n)) : (diagonalDensityOperator p).op = diagonalOp p",
+      "hash": "6764ee414ca053dd"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::sum_negMulLog_congr": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 181,
+      "name": "sum_negMulLog_congr",
+      "kind": "lemma",
+      "signature": "private lemma sum_negMulLog_congr {m k : \u2115} (f : Fin m \u2192 \u211d) (g : Fin k \u2192 \u211d) (h : Multiset.map f Finset.univ.val = Multiset.map g Finset.univ.val) : \u2211 i, Real.negMulLog (f i) = \u2211 i, Real.negMulLog (g i)",
+      "hash": "542086d6df0590ed"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::vonNeumannEntropy_diagonal": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 200,
+      "name": "vonNeumannEntropy_diagonal",
+      "kind": "theorem",
+      "signature": "theorem vonNeumannEntropy_diagonal (p : FinDist (Fin n)) : vonNeumannEntropy (diagonalDensityOperator p) = H p",
+      "hash": "6c80dd1442f2b4c3"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::casBroadcastSetupH": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 243,
+      "name": "casBroadcastSetupH",
+      "kind": "def",
+      "signature": "noncomputable def casBroadcastSetupH (N : \u2115) (p : FinDist (Fin 2)) : QDarwinismSetup N where H_S",
+      "hash": "947c5e6383a97c76"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean::casBroadcastH_plateau": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 263,
+      "name": "casBroadcastH_plateau",
+      "kind": "theorem",
+      "signature": "theorem casBroadcastH_plateau (N : \u2115) (p : FinDist (Fin 2)) (F : Finset (Fin N)) (hFe : F \u2260 \u2205) : fragmentMutualInfo (casBroadcastSetupH N p) F = (casBroadcastSetupH N p).system_entropy",
+      "hash": "1f5a3763c51c510c"
     },
     "PhysProof/Foundations/QuantumDarwinism/Einselection.lean::PointerObservable": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
@@ -34795,7 +35323,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::system_entropy_le_bekenstein": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 124,
+      "line": 125,
       "name": "system_entropy_le_bekenstein",
       "kind": "theorem",
       "signature": "theorem system_entropy_le_bekenstein {N : \u2115} (setup : QDarwinismSetup N) (R E : \u211d) (hdim : 0 < Module.finrank \u2102 setup.H_S) (hcapS : (Module.finrank \u2102 setup.H_S : \u211d) \u2264 bekensteinMaxStates R E) : setup.system_entropy \u2264 bekensteinBound R E",
@@ -34803,7 +35331,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::minSufficientFraction_ge_inv_card": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 149,
+      "line": 150,
       "name": "minSufficientFraction_ge_inv_card",
       "kind": "theorem",
       "signature": "theorem minSufficientFraction_ge_inv_card {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1)",
@@ -34811,7 +35339,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::minSufficientFraction_pos": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 183,
+      "line": 184,
       "name": "minSufficientFraction_pos",
       "kind": "theorem",
       "signature": "theorem minSufficientFraction_pos {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (hI_empty : fragmentMutualInfo setup \u2205 = 0) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) : 0 < minSufficientFraction setup \u03b4",
@@ -34819,7 +35347,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::redundancy_le_card_env": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 199,
+      "line": 200,
       "name": "redundancy_le_card_env",
       "kind": "theorem",
       "signature": "theorem redundancy_le_card_env {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (hI_empty : fragmentMutualInfo setup \u2205 = 0) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) : redundancy setup \u03b4 \u2264 (N : \u211d)",
@@ -34827,7 +35355,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::sufficient_fragment_card_lower_bound": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 240,
+      "line": 241,
       "name": "sufficient_fragment_card_lower_bound",
       "kind": "theorem",
       "signature": "theorem sufficient_fragment_card_lower_bound {N : \u2115} (setup : QDarwinismSetup N) (\u03b4 : \u211d) (L : \u211d)",
@@ -34835,7 +35363,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::redundancy_le_of_capacity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 274,
+      "line": 275,
       "name": "redundancy_le_of_capacity",
       "kind": "theorem",
       "signature": "theorem redundancy_le_of_capacity {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1)",
@@ -34843,7 +35371,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::objectivity_geometrically_bounded": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 339,
+      "line": 340,
       "name": "objectivity_geometrically_bounded",
       "kind": "theorem",
       "signature": "theorem objectivity_geometrically_bounded {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (L : \u211d) (hL : 0 < L) (hAL : \u2200 F : Finset (Fin N), setup.system_entropy - setup.S_fragment F \u2264 setup.S_system_fragment F) (hcap : \u2200 F : Finset (Fin N), setup.S_fragment F \u2264 (F.card : \u211d) * L) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) (R E : \u211d)",
@@ -34851,7 +35379,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::objectivity_finite_in_bounded_region": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 369,
+      "line": 370,
       "name": "objectivity_finite_in_bounded_region",
       "kind": "theorem",
       "signature": "theorem objectivity_finite_in_bounded_region {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b41 : \u03b4 < 1) (hsys : 0 < setup.system_entropy) (L : \u211d) (hL : 0 < L) (hAL : \u2200 F : Finset (Fin N), setup.system_entropy - setup.S_fragment F \u2264 setup.S_system_fragment F) (hcap : \u2200 F : Finset (Fin N), setup.S_fragment F \u2264 (F.card : \u211d) * L) (hne : \u2203 F : Finset (Fin N), fragmentMutualInfo setup F \u2265 (1 - \u03b4) * setup.system_entropy) (R E : \u211d) (hBek : (N : \u211d) * L \u2264 bekensteinBound R E) : redundancy setu",
@@ -34859,7 +35387,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 414,
+      "line": 415,
       "name": "mixedQubit",
       "kind": "def",
       "signature": "noncomputable def mixedQubit : DensityOperator (EuclideanSpace \u2102 (Fin 2)) where op",
@@ -34867,7 +35395,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit_not_pure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 433,
+      "line": 434,
       "name": "mixedQubit_not_pure",
       "kind": "theorem",
       "signature": "theorem mixedQubit_not_pure : \u00ac mixedQubit.IsPure := by intro h have htr",
@@ -34875,7 +35403,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::mixedQubit_entropy_pos": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 446,
+      "line": 447,
       "name": "mixedQubit_entropy_pos",
       "kind": "theorem",
       "signature": "theorem mixedQubit_entropy_pos : 0 < vonNeumannEntropy mixedQubit := by rcases lt_or_eq_of_le (vonNeumannEntropy_nonneg mixedQubit) with h | h \u00b7 exact h \u00b7 exact absurd ((vonNeumannEntropy_zero_iff_pure mixedQubit).mp h.symm) mixedQubit_not_pure /",
@@ -34883,7 +35411,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubitSetup": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 455,
+      "line": 456,
       "name": "broadcastQubitSetup",
       "kind": "def",
       "signature": "noncomputable def broadcastQubitSetup : QDarwinismSetup 2 where H_S",
@@ -34891,7 +35419,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_plateau": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 480,
+      "line": 481,
       "name": "broadcastQubit_plateau",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_plateau : fragmentMutualInfo broadcastQubitSetup {0} = broadcastQubitSetup.system_entropy",
@@ -34899,7 +35427,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_I_empty": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 488,
+      "line": 489,
       "name": "broadcastQubit_I_empty",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_I_empty : fragmentMutualInfo broadcastQubitSetup \u2205 = 0",
@@ -34907,7 +35435,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubitPure": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 498,
+      "line": 499,
       "name": "broadcastQubitPure",
       "kind": "def",
       "signature": "noncomputable def broadcastQubitPure : PureGlobalState broadcastQubitSetup where S_global_zero",
@@ -34915,19 +35443,59 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_full_env_ceiling": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 517,
+      "line": 518,
       "name": "broadcastQubit_full_env_ceiling",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_full_env_ceiling : fragmentMutualInfo broadcastQubitSetup Finset.univ = 2 * broadcastQubitSetup.system_entropy",
       "hash": "de71a1d07826f987"
     },
-    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_objectivity_bound": {
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_mutualInfo_of_ne": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
       "line": 530,
+      "name": "broadcastQubit_mutualInfo_of_ne",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_mutualInfo_of_ne (F : Finset (Fin 2)) (hFe : F \u2260 \u2205) (hFu : F \u2260 Finset.univ) : fragmentMutualInfo broadcastQubitSetup F = broadcastQubitSetup.system_entropy",
+      "hash": "8cea597ec823d82c"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_minSufficientFraction": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 547,
+      "name": "broadcastQubit_minSufficientFraction",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_minSufficientFraction : minSufficientFraction broadcastQubitSetup (1/2) = 1/2",
+      "hash": "cf80d380fddedf57"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_redundancy": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 590,
+      "name": "broadcastQubit_redundancy",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_redundancy : redundancy broadcastQubitSetup (1/2) = 2",
+      "hash": "f3fdbb3cac6b6c1a"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_objectivity_bound": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 601,
       "name": "broadcastQubit_objectivity_bound",
       "kind": "theorem",
       "signature": "theorem broadcastQubit_objectivity_bound : redundancy broadcastQubitSetup (1/2) * ((1 - 1/2) * broadcastQubitSetup.system_entropy) \u2264 2 * (2 : \u211d) * vonNeumannEntropy mixedQubit",
       "hash": "31149b616a85b744"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_singleton_meets_half": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 667,
+      "name": "broadcastQubit_singleton_meets_half",
+      "kind": "theorem",
+      "signature": "theorem broadcastQubit_singleton_meets_half (k : Fin 2) : fragmentMutualInfo broadcastQubitSetup {k} \u2265 (1 - 1/2) * broadcastQubitSetup.system_entropy",
+      "hash": "35ea853e42c2e7f0"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean::broadcastQubit_strongQD": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+      "line": 696,
+      "name": "broadcastQubit_strongQD",
+      "kind": "def",
+      "signature": "def broadcastQubit_strongQD : StrongQuantumDarwinism broadcastQubitSetup (fun k => {k}) (1/2) (1/2) where high_mutual_info",
+      "hash": "f22741932e3acc55"
     },
     "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean::redundancy_le_of_capacity_classical": {
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
@@ -35083,7 +35651,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::QDarwinismSetup": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 194,
+      "line": 202,
       "name": "QDarwinismSetup",
       "kind": "structure",
       "signature": "structure QDarwinismSetup (N : \u2115) where /",
@@ -35091,7 +35659,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::fragmentMutualInfo": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 244,
+      "line": 252,
       "name": "fragmentMutualInfo",
       "kind": "def",
       "signature": "def fragmentMutualInfo {N : \u2115} (setup : QDarwinismSetup N) (F : Finset (Fin N)) : \u211d",
@@ -35099,7 +35667,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::fragmentMutualInfo_nonneg": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 251,
+      "line": 259,
       "name": "fragmentMutualInfo_nonneg",
       "kind": "theorem",
       "signature": "theorem fragmentMutualInfo_nonneg {N : \u2115} (setup : QDarwinismSetup N) (F : Finset (Fin N)) : 0 \u2264 fragmentMutualInfo setup F",
@@ -35107,7 +35675,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::minSufficientFraction": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 265,
+      "line": 273,
       "name": "minSufficientFraction",
       "kind": "def",
       "signature": "noncomputable def minSufficientFraction {N : \u2115} (setup : QDarwinismSetup N) (\u03b4 : \u211d) : \u211d",
@@ -35115,7 +35683,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::redundancy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 280,
+      "line": 288,
       "name": "redundancy",
       "kind": "def",
       "signature": "noncomputable def redundancy {N : \u2115} (setup : QDarwinismSetup N) (\u03b4 : \u211d) : \u211d",
@@ -35123,7 +35691,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::HasQuantumDarwinism": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 294,
+      "line": 302,
       "name": "HasQuantumDarwinism",
       "kind": "def",
       "signature": "def HasQuantumDarwinism {N : \u2115} (setup : QDarwinismSetup N) (\u03b4 : \u211d) (R\u2080 : \u211d) : Prop",
@@ -35131,7 +35699,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::redundancy_scales_linearly": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 333,
+      "line": 341,
       "name": "redundancy_scales_linearly",
       "kind": "theorem",
       "signature": "theorem redundancy_scales_linearly {N : \u2115} (hN : 0 < N) (setup : QDarwinismSetup N) (\u03b4 : \u211d) (h\u03b4 : 0 < \u03b4) (h\u03b41 : \u03b4 < 1)",
@@ -35139,7 +35707,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::generic_quantum_darwinism": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 500,
+      "line": 508,
       "name": "generic_quantum_darwinism",
       "kind": "theorem",
       "signature": "theorem generic_quantum_darwinism {N : \u2115} (hN : 2 \u2264 N) (setup : QDarwinismSetup N) (_hdim : \u2200 k, (Module.finrank \u2102 (setup.H_E k)) \u2265 (Module.finrank \u2102 setup.H_S) ^ 2)",
@@ -35147,7 +35715,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::PureGlobalState": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 608,
+      "line": 616,
       "name": "PureGlobalState",
       "kind": "structure",
       "signature": "structure PureGlobalState {N : \u2115} (setup : QDarwinismSetup N) where /",
@@ -35155,7 +35723,7 @@
     },
     "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean::complementary_redundancy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 641,
+      "line": 649,
       "name": "complementary_redundancy",
       "kind": "theorem",
       "signature": "theorem complementary_redundancy {N : \u2115} (setup : QDarwinismSetup N) (F : Finset (Fin N)) (hpure : PureGlobalState setup) : fragmentMutualInfo setup F + fragmentMutualInfo setup F\u1d9c = 2 * setup.system_entropy",
@@ -38603,7 +39171,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::TrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 163,
+      "line": 164,
       "name": "TrivConnectionData",
       "kind": "structure",
       "signature": "structure TrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -38611,7 +39179,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 336,
+      "line": 337,
       "name": "liftField",
       "kind": "def",
       "signature": "noncomputable def liftField (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => -(D.drift t) /",
@@ -38619,7 +39187,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 343,
+      "line": 344,
       "name": "connFormApply",
       "kind": "def",
       "signature": "noncomputable def connFormApply (D : AbelianTrivConnectionData B E) (b : B) (vb : B) (vg : E) : E",
@@ -38627,7 +39195,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_liftField": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 353,
+      "line": 354,
       "name": "connFormApply_liftField",
       "kind": "theorem",
       "signature": "theorem connFormApply_liftField (D : AbelianTrivConnectionData B E) (t : \u211d) : D.connFormApply (D.basePath t) (D.baseVel t) (D.liftField t) = 0",
@@ -38635,7 +39203,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::connFormApply_eq_zero_iff": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 360,
+      "line": 361,
       "name": "connFormApply_eq_zero_iff",
       "kind": "theorem",
       "signature": "theorem connFormApply_eq_zero_iff (D : AbelianTrivConnectionData B E) (t : \u211d) (v : E) : D.connFormApply (D.basePath t) (D.baseVel t) v = 0 \u2194 v = D.liftField t",
@@ -38643,7 +39211,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_chartLocal_of_picardLindelof": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 240,
+      "line": 241,
       "name": "horizontalLift_chartLocal_of_picardLindelof",
       "kind": "theorem",
       "signature": "theorem horizontalLift_chartLocal_of_picardLindelof [CompleteSpace E] (D : TrivConnectionData B E) (g\u2080 : E) (a L K : \u211d\u22650) (hPL : IsPicardLindelof D.liftField (\u27e8(0 : \u211d), by norm_num\u27e9 : Set.Icc (0 : \u211d) 1) g\u2080 a 0 L K) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t (g t)) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (g t) (D.baseVel t) v = 0)",
@@ -38651,7 +39219,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::flatHorizontalLift_constDrift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 278,
+      "line": 279,
       "name": "flatHorizontalLift_constDrift_exists",
       "kind": "theorem",
       "signature": "theorem flatHorizontalLift_constDrift_exists [CompleteSpace E] (g\u2080 v : E) (hv : \u2016v\u2016 \u2264 1) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
@@ -38659,7 +39227,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::AbelianTrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 318,
+      "line": 319,
       "name": "AbelianTrivConnectionData",
       "kind": "structure",
       "signature": "structure AbelianTrivConnectionData (B E : Type*) [NormedAddCommGroup B] [NormedSpace \u211d B] [NormedAddCommGroup E] [NormedSpace \u211d E] where /",
@@ -38667,7 +39235,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::drift": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 331,
+      "line": 332,
       "name": "drift",
       "kind": "def",
       "signature": "noncomputable def drift (D : AbelianTrivConnectionData B E) : \u211d \u2192 E := fun t => D.gaugePotential (D.basePath t) (D.baseVel t) /",
@@ -38675,7 +39243,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 395,
+      "line": 396,
       "name": "abelianHorizontalLift_exists",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_exists [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t \u2192 D.connFormApply (D.basePath t) (D.baseVel t) v = 0)",
@@ -38683,7 +39251,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 443,
+      "line": 444,
       "name": "abelianHorizontalLift_unique",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_unique (D : AbelianTrivConnectionData B E) (f g : \u211d \u2192 E) (hf : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt f (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) (h0 : f 0 = g 0) : Set.EqOn f g (Set.Icc (0 : \u211d) 1)",
@@ -38691,7 +39259,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::liftField_continuous": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 501,
+      "line": 502,
       "name": "liftField_continuous",
       "kind": "theorem",
       "signature": "theorem liftField_continuous (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) : Continuous D.liftField",
@@ -38699,7 +39267,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 508,
+      "line": 509,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy (D : AbelianTrivConnectionData B E) (s t : \u211d) : E := \u222b x in s..t, D.liftField x @[simp]",
@@ -38707,7 +39275,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy_self": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 512,
+      "line": 513,
       "name": "holonomy_self",
       "kind": "theorem",
       "signature": "theorem holonomy_self (D : AbelianTrivConnectionData B E) (t : \u211d) : D.holonomy t t = 0",
@@ -38715,7 +39283,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::holonomy_add_adjacent": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 520,
+      "line": 521,
       "name": "holonomy_add_adjacent",
       "kind": "theorem",
       "signature": "theorem holonomy_add_adjacent (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (a b c : \u211d) : D.holonomy a b + D.holonomy b c = D.holonomy a c",
@@ -38723,7 +39291,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_eq_holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 533,
+      "line": 534,
       "name": "abelianHorizontalLift_eq_holonomy",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_eq_holonomy [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (g : \u211d \u2192 E) (hg : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (D.liftField t) (Set.Icc (0 : \u211d) 1) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, g t = g 0 + D.holonomy 0 t",
@@ -38731,7 +39299,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::transitionHolonomy": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 560,
+      "line": 561,
       "name": "transitionHolonomy",
       "kind": "def",
       "signature": "noncomputable def transitionHolonomy (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (s t : \u211d) : E",
@@ -38739,7 +39307,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::transitionHolonomy_cocycle": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 568,
+      "line": 569,
       "name": "transitionHolonomy_cocycle",
       "kind": "theorem",
       "signature": "theorem transitionHolonomy_cocycle (D\u2081 D\u2082 D\u2083 : AbelianTrivConnectionData B E) (s t : \u211d) : transitionHolonomy D\u2081 D\u2082 s t + transitionHolonomy D\u2082 D\u2083 s t = transitionHolonomy D\u2081 D\u2083 s t",
@@ -38747,7 +39315,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianLift_transition_law": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 580,
+      "line": 581,
       "name": "abelianLift_transition_law",
       "kind": "theorem",
       "signature": "theorem abelianLift_transition_law [CompleteSpace E] (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (hcont\u2081 : Continuous D\u2081.drift) (hcont\u2082 : Continuous D\u2082.drift) (g\u2081 g\u2082 : \u211d \u2192 E) (hg\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g\u2081 (D\u2081.liftField t) (Set.Icc (0 : \u211d) 1) t) (hg\u2082 : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g\u2082 (D\u2082.liftField t) (Set.Icc (0 : \u211d) 1) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, g\u2082 t - g\u2081 t = (g\u2082 0 - g\u2081 0) + transitionHolonomy D\u2081 D\u2082 0 t",
@@ -38755,7 +39323,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_vacuous_of_gt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 649,
+      "line": 650,
       "name": "hasDerivWithinAt_Icc_vacuous_of_gt",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_vacuous_of_gt {f : \u211d \u2192 E} {v : E} {a b t : \u211d} (h : b < t) : HasDerivWithinAt f v (Set.Icc a b) t",
@@ -38763,7 +39331,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_vacuous_of_lt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 657,
+      "line": 658,
       "name": "hasDerivWithinAt_Icc_vacuous_of_lt",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_vacuous_of_lt {f : \u211d \u2192 E} {v : E} {a b t : \u211d} (h : t < a) : HasDerivWithinAt f v (Set.Icc a b) t",
@@ -38771,7 +39339,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_glue_gen": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 692,
+      "line": 696,
       "name": "hasDerivWithinAt_Icc_glue_gen",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_glue_gen {f : \u211d \u2192 E \u2192 E} {g\u2081 g\u2082 : \u211d \u2192 E} {a b c : \u211d} (hab : a \u2264 b) (hbc : b \u2264 c) (h\u2081 : \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g\u2081 (f t (g\u2081 t)) (Set.Icc a b) t) (h\u2082 : \u2200 t \u2208 Set.Icc b c, HasDerivWithinAt g\u2082 (f t (g\u2082 t)) (Set.Icc b c) t) (hseam : g\u2081 b = g\u2082 b) : \u2200 t \u2208 Set.Icc a c, HasDerivWithinAt (fun u => if u \u2264 b then g\u2081 u else g\u2082 u) (f t ((fun u => if u \u2264 b then g\u2081 u else g\u2082 u) t)) (Set.Icc a c) t",
@@ -38779,15 +39347,23 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_Icc_glue": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 738,
+      "line": 742,
       "name": "hasDerivWithinAt_Icc_glue",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_Icc_glue {f : \u211d \u2192 E \u2192 E} {g\u2081 g\u2082 : \u211d \u2192 E} {tStar : \u211d} (ht0 : 0 \u2264 tStar) (ht1 : tStar \u2264 1) (h\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) tStar, HasDerivWithinAt g\u2081 (f t (g\u2081 t)) (Set.Icc (0 : \u211d) tStar) t) (h\u2082 : \u2200 t \u2208 Set.Icc tStar (1 : \u211d), HasDerivWithinAt g\u2082 (f t (g\u2082 t)) (Set.Icc tStar (1 : \u211d)) t) (hseam : g\u2081 tStar = g\u2082 tStar) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt (fun u => if u \u2264 tStar then g\u2081 u else g\u2082 u) (f t ((fun u => if u \u2264 tStar then g\u2081 u else g\u2082 u) t)) (Set.Icc (0 : \u211d) 1) t",
       "hash": "b6879e4143c4bcd0"
     },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::no_hasDerivWithinAt_of_seam_velocity_mismatch": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "line": 782,
+      "name": "no_hasDerivWithinAt_of_seam_velocity_mismatch",
+      "kind": "theorem",
+      "signature": "theorem no_hasDerivWithinAt_of_seam_velocity_mismatch {g\u2081 g\u2082 : \u211d \u2192 E} {v\u2081 v\u2082 : E} {a b c : \u211d} (hab : a < b) (hbc : b < c) (h\u2081 : HasDerivWithinAt g\u2081 v\u2081 (Set.Icc a b) b) (h\u2082 : HasDerivWithinAt g\u2082 v\u2082 (Set.Icc b c) b) (hseam : g\u2081 b = g\u2082 b) (hne : v\u2081 \u2260 v\u2082) : \u00ac \u2203 v : E, HasDerivWithinAt (fun u => if u \u2264 b then g\u2081 u else g\u2082 u) v (Set.Icc a c) b",
+      "hash": "827df095b0bde959"
+    },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianLift_shiftedFTC_hasDerivWithinAt": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 756,
+      "line": 852,
       "name": "abelianLift_shiftedFTC_hasDerivWithinAt",
       "kind": "theorem",
       "signature": "theorem abelianLift_shiftedFTC_hasDerivWithinAt [CompleteSpace E] (D : AbelianTrivConnectionData B E) (hcont : Continuous D.drift) (c : E) (s t : \u211d) (S : Set \u211d) : HasDerivWithinAt (fun u => c + \u222b x in s..u, D.liftField x) (D.liftField t) S t",
@@ -38795,7 +39371,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_concat": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 785,
+      "line": 884,
       "name": "abelianHorizontalLift_concat",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_concat (D\u2081 D\u2082 : AbelianTrivConnectionData B E) {tStar : \u211d} (ht0 : 0 \u2264 tStar) (ht1 : tStar \u2264 1) (hfield : D\u2081.liftField tStar = D\u2082.liftField tStar) (g\u2081 g\u2082 : \u211d \u2192 E) (hg\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) tStar, HasDerivWithinAt g\u2081 (D\u2081.liftField t) (Set.Icc (0 : \u211d) tStar) t) (hg\u2082 : \u2200 t \u2208 Set.Icc tStar (1 : \u211d), HasDerivWithinAt g\u2082 (D\u2082.liftField t) (Set.Icc tStar (1 : \u211d)) t) (hstate : g\u2081 tStar = g\u2082 tStar) : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt (fun u => if u \u2264 tStar then g\u2081 u ",
@@ -38803,7 +39379,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::abelianHorizontalLift_concat_exists": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 856,
+      "line": 955,
       "name": "abelianHorizontalLift_concat_exists",
       "kind": "theorem",
       "signature": "theorem abelianHorizontalLift_concat_exists [CompleteSpace E] (D\u2081 D\u2082 : AbelianTrivConnectionData B E) (hcont\u2081 : Continuous D\u2081.drift) (hcont\u2082 : Continuous D\u2082.drift) {tStar : \u211d} (ht0 : 0 \u2264 tStar) (ht1 : tStar \u2264 1) (hfield : D\u2081.liftField tStar = D\u2082.liftField tStar) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (if t \u2264 tStar then D\u2081.liftField t else D\u2082.liftField t) (Set.Icc (0 : \u211d) 1) t) \u2227 (\u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2200 v : E, HasDerivWithinAt g v (Set.Icc (0 : \u211d) 1) t",
@@ -38811,7 +39387,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::hasDerivWithinAt_singleton_any": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 955,
+      "line": 1054,
       "name": "hasDerivWithinAt_singleton_any",
       "kind": "theorem",
       "signature": "theorem hasDerivWithinAt_singleton_any (g : \u211d \u2192 E) (v : E) (x : \u211d) : HasDerivWithinAt g v {x} x",
@@ -38819,7 +39395,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_of_windows_gen": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 980,
+      "line": 1079,
       "name": "exists_hasDerivWithinAt_Icc_of_windows_gen",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_of_windows_gen {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} {a : \u211d} (hTmono : Monotone T) (hT0 : T 0 = a) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2200 N : \u2115, \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 \u2200 t \u2208 Set.Icc a (T N), HasDerivWithinAt g (f t (g t)) (Set.Icc a (T N)) t",
@@ -38827,7 +39403,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_of_windows": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1011,
+      "line": 1110,
       "name": "exists_hasDerivWithinAt_Icc_of_windows",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_of_windows {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} (hTmono : Monotone T) (hT0 : T 0 = 0) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2200 N : \u2115, \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) (T N), HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : \u211d) (T N)) t",
@@ -38835,7 +39411,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_zero_one_of_windows": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1025,
+      "line": 1124,
       "name": "exists_hasDerivWithinAt_Icc_zero_one_of_windows",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_zero_one_of_windows {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} {N : \u2115} (hTmono : Monotone T) (hT0 : T 0 = 0) (hTN : T N = 1) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (f t (g t)) (Set.Icc (0 : \u211d) 1) t",
@@ -38843,7 +39419,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_isPicardLindelof_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1070,
+      "line": 1169,
       "name": "exists_isPicardLindelof_of_linear",
       "kind": "theorem",
       "signature": "theorem exists_isPicardLindelof_of_linear {A : \u211d \u2192 (E \u2192L[\u211d] E)} {tmin tmax : \u211d} (t\u2080 : Set.Icc tmin tmax) (x\u2080 : E) (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc tmin tmax, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc tmin tmax)) (hsmall : (M : \u211d) * (tmax - tmin) \u2264 1 / 2) : \u2203 a L : \u211d\u22650, IsPicardLindelof (fun t x => -(A t x)) t\u2080 x\u2080 a 0 L M",
@@ -38851,7 +39427,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_horizontalLift_Icc_zero_one_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1146,
+      "line": 1245,
       "name": "exists_horizontalLift_Icc_zero_one_of_linear",
       "kind": "theorem",
       "signature": "theorem exists_horizontalLift_Icc_zero_one_of_linear [CompleteSpace E] {A : \u211d \u2192 (E \u2192L[\u211d] E)} (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc (0 : \u211d) 1, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc (0 : \u211d) 1)) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g 0 = g\u2080 \u2227 \u2200 t \u2208 Set.Icc (0 : \u211d) 1, HasDerivWithinAt g (-(A t (g t))) (Set.Icc (0 : \u211d) 1) t",
@@ -38859,7 +39435,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_hasDerivWithinAt_Icc_ab_of_windows": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1210,
+      "line": 1309,
       "name": "exists_hasDerivWithinAt_Icc_ab_of_windows",
       "kind": "theorem",
       "signature": "theorem exists_hasDerivWithinAt_Icc_ab_of_windows {f : \u211d \u2192 E \u2192 E} {T : \u2115 \u2192 \u211d} {N : \u2115} {a b : \u211d} (hTmono : Monotone T) (hT0 : T 0 = a) (hTN : T N = b) (g\u2080 : E) (hstep : \u2200 (n : \u2115) (x : E), \u2203 g : \u211d \u2192 E, g (T n) = x \u2227 \u2200 t \u2208 Set.Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Set.Icc (T n) (T (n + 1))) t) : \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g (f t (g t)) (Set.Icc a b) t",
@@ -38867,7 +39443,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::exists_horizontalLift_Icc_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1239,
+      "line": 1338,
       "name": "exists_horizontalLift_Icc_of_linear",
       "kind": "theorem",
       "signature": "theorem exists_horizontalLift_Icc_of_linear [CompleteSpace E] {A : \u211d \u2192 (E \u2192L[\u211d] E)} {a b : \u211d} (hab : a \u2264 b) (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc a b, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc a b)) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t",
@@ -38875,7 +39451,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_Icc_unique_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1335,
+      "line": 1434,
       "name": "horizontalLift_Icc_unique_of_linear",
       "kind": "theorem",
       "signature": "theorem horizontalLift_Icc_unique_of_linear {A : \u211d \u2192 (E \u2192L[\u211d] E)} {a b : \u211d} (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Ico a b, \u2016A t\u2016 \u2264 (M : \u211d)) {g\u2081 g\u2082 : \u211d \u2192 E} (hg\u2081 : \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g\u2081 (-(A t (g\u2081 t))) (Set.Icc a b) t) (hg\u2082 : \u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g\u2082 (-(A t (g\u2082 t))) (Set.Icc a b) t) (h0 : g\u2081 a = g\u2082 a) : Set.EqOn g\u2081 g\u2082 (Set.Icc a b)",
@@ -38883,7 +39459,7 @@
     },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::horizontalLift_Icc_existsUnique_of_linear": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
-      "line": 1367,
+      "line": 1466,
       "name": "horizontalLift_Icc_existsUnique_of_linear",
       "kind": "theorem",
       "signature": "theorem horizontalLift_Icc_existsUnique_of_linear [CompleteSpace E] {A : \u211d \u2192 (E \u2192L[\u211d] E)} {a b : \u211d} (hab : a \u2264 b) (M : \u211d\u22650) (hA : \u2200 t \u2208 Set.Icc a b, \u2016A t\u2016 \u2264 (M : \u211d)) (hcont : \u2200 x : E, ContinuousOn (fun t => -(A t x)) (Set.Icc a b)) (g\u2080 : E) : \u2203 g : \u211d \u2192 E, g a = g\u2080 \u2227 (\u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g (-(A t (g t))) (Set.Icc a b) t) \u2227 \u2200 g' : \u211d \u2192 E, g' a = g\u2080 \u2192 (\u2200 t \u2208 Set.Icc a b, HasDerivWithinAt g' (-(A t (g' t))) (Set.Icc a b) t) \u2192 Set.EqOn g' g (Set.Icc a b)",
@@ -39520,6 +40096,118 @@
       "kind": "theorem",
       "signature": "theorem exists_matrixLift_mem_specialUnitaryGroup (A : \u211d \u2192 Matrix m m \u2102) (T : \u211d) (hT0 : 0 \u2264 T) (g\u2080 : Matrix m m \u2102) (C : \u211d\u22650) (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016\u208a \u2264 C) (hanti : \u2200 t \u2208 Icc (0 : \u211d) T, star (A t) = -(A t)) (htrace : \u2200 t \u2208 Icc (0 : \u211d) T, Matrix.trace (A t) = 0) (h0 : g\u2080 \u2208 Matrix.specialUnitaryGroup m \u2102) : \u2203 g : \u211d \u2192 Matrix m m \u2102, g 0 = g\u2080 \u2227 (\u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) \u2227 \u2200 t \u2208 Icc (0 : \u211d) T, g t \u2208 Matrix.specia",
       "hash": "a1e65087fe2c5db8"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1039,
+      "name": "matrixLift_reverse",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_reverse (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2200 s \u2208 Icc (0 : \u211d) T, HasDerivWithinAt (fun \u03c3 => g (T - \u03c3)) (-((-(A (T - s))) * g (T - s))) (Icc (0 : \u211d) T) s",
+      "hash": "bb6413c743e83124"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::reverse_involutive": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1060,
+      "name": "reverse_involutive",
+      "kind": "theorem",
+      "signature": "theorem reverse_involutive (T : \u211d) (g : \u211d \u2192 \ud835\udd38) : (fun \u03c3 : \u211d => (fun \u03c4 : \u211d => g (T - \u03c4)) (T - \u03c3)) = g",
+      "hash": "f70c21e647eab39c"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::reverse_star_eq_neg": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1070,
+      "name": "reverse_star_eq_neg",
+      "kind": "theorem",
+      "signature": "theorem reverse_star_eq_neg [StarAddMonoid \ud835\udd38] (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (hA : \u2200 t \u2208 Icc (0 : \u211d) T, star (A t) = -A t) : \u2200 s \u2208 Icc (0 : \u211d) T, star (-(A (T - s))) = -(-(A (T - s)))",
+      "hash": "0a99afeaf29cdeb3"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_reverse_star_transport": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1093,
+      "name": "matrixLift_reverse_star_transport",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_reverse_star_transport [StarRing \ud835\udd38] (A : \u211d \u2192 \ud835\udd38) (T : \u211d) (g : \u211d \u2192 \ud835\udd38) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) (hg0 : g 0 = 1) (hu : g T \u2208 unitary \ud835\udd38) : \u2203 h : \u211d \u2192 \ud835\udd38, h 0 = 1 \u2227 h T = star (g T) \u2227 \u2200 s \u2208 Icc (0 : \u211d) T, HasDerivWithinAt h (-((-(A (T - s))) * h s)) (Icc (0 : \u211d) T) s",
+      "hash": "ebaf96d27ab2d98b"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concatCoeff": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1184,
+      "name": "concatCoeff",
+      "kind": "def",
+      "signature": "noncomputable def concatCoeff (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 : \u211d) : \u211d \u2192 \ud835\udd38 := fun t => if t < T\u2081 then A\u2081 t else A\u2082 (t - T\u2081) /",
+      "hash": "2ba0687bff182b26"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concatLift": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1191,
+      "name": "concatLift",
+      "kind": "def",
+      "signature": "noncomputable def concatLift (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 : \u211d) : \u211d \u2192 \ud835\udd38 := fun t => if t \u2264 T\u2081 then g\u2081 t else g\u2082 (t - T\u2081) * g\u2081 T\u2081 omit [NormedAlgebra \u211d \ud835\udd38] [CompleteSpace \ud835\udd38] in /",
+      "hash": "48a35bee1e0a6389"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concatLift_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1196,
+      "name": "concatLift_zero",
+      "kind": "theorem",
+      "signature": "theorem concatLift_zero (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 : \u211d) (hT\u2081 : 0 \u2264 T\u2081) : concatLift g\u2081 g\u2082 T\u2081 0 = g\u2081 0",
+      "hash": "da79d5bc8a1aa3cd"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concatLift_end": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1210,
+      "name": "concatLift_end",
+      "kind": "theorem",
+      "signature": "theorem concatLift_end (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 T\u2082 : \u211d) (hT\u2082 : 0 < T\u2082) : concatLift g\u2081 g\u2082 T\u2081 (T\u2081 + T\u2082) = g\u2082 T\u2082 * g\u2081 T\u2081",
+      "hash": "2c0fcf6829d13077"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_concat": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1235,
+      "name": "matrixLift_concat",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_concat (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 T\u2082 : \u211d) (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (hg\u20820 : g\u2082 0 = 1) (h\u2081 : \u2200 t \u2208 Ico (0 : \u211d) T\u2081, HasDerivWithinAt g\u2081 (-(A\u2081 t * g\u2081 t)) (Ici t) t) (h\u2082 : \u2200 t \u2208 Ico (0 : \u211d) T\u2082, HasDerivWithinAt g\u2082 (-(A\u2082 t * g\u2082 t)) (Ici t) t) : \u2200 t \u2208 Ico (0 : \u211d) (T\u2081 + T\u2082), HasDerivWithinAt (concatLift g\u2081 g\u2082 T\u2081) (-(concatCoeff A\u2081 A\u2082 T\u2081 t * concatLift g\u2081 g\u2082 T\u2081 t)) (Ici t) t",
+      "hash": "7a33366170c7a150"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::RestsAtEnds": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1350,
+      "name": "RestsAtEnds",
+      "kind": "def",
+      "signature": "def RestsAtEnds (A : \u211d \u2192 \ud835\udd38) (T \u03b5 : \u211d) : Prop := (\u2200 t, 0 \u2264 t \u2192 t < \u03b5 \u2192 A t = 0) \u2227 (\u2200 t, T - \u03b5 < t \u2192 t \u2264 T \u2192 A t = 0) omit [NormedAlgebra \u211d \ud835\udd38] [CompleteSpace \ud835\udd38] in /",
+      "hash": "251f9edba8527e6b"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::restsAtEnds_reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1358,
+      "name": "restsAtEnds_reverse",
+      "kind": "theorem",
+      "signature": "theorem restsAtEnds_reverse (A : \u211d \u2192 \ud835\udd38) (T \u03b5 : \u211d) (h : RestsAtEnds A T \u03b5) : RestsAtEnds (fun \u03c3 => -A (T - \u03c3)) T \u03b5",
+      "hash": "438cf8205bdd9ac7"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::concatCoeff_eqOn_left": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1379,
+      "name": "concatCoeff_eqOn_left",
+      "kind": "theorem",
+      "signature": "theorem concatCoeff_eqOn_left (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 : \u211d) (hseam : A\u2081 T\u2081 = A\u2082 0) : Set.EqOn (concatCoeff A\u2081 A\u2082 T\u2081) A\u2081 (Set.Icc 0 T\u2081)",
+      "hash": "bf4b45bec9ae65c3"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::seam_agree_of_restsAtEnds": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1392,
+      "name": "seam_agree_of_restsAtEnds",
+      "kind": "theorem",
+      "signature": "theorem seam_agree_of_restsAtEnds (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 T\u2082 \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (h\u2081 : RestsAtEnds A\u2081 T\u2081 \u03b5) (h\u2082 : RestsAtEnds A\u2082 T\u2082 \u03b5) : A\u2081 T\u2081 = A\u2082 0",
+      "hash": "c7db6bb45b637256"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean::matrixLift_concat_Icc": {
+      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+      "line": 1411,
+      "name": "matrixLift_concat_Icc",
+      "kind": "theorem",
+      "signature": "theorem matrixLift_concat_Icc (A\u2081 A\u2082 : \u211d \u2192 \ud835\udd38) (T\u2081 T\u2082 : \u211d) (hT\u2081 : 0 \u2264 T\u2081) (hT\u2082 : 0 \u2264 T\u2082) (g\u2081 g\u2082 : \u211d \u2192 \ud835\udd38) (hg\u20820 : g\u2082 0 = 1) (hseam : A\u2081 T\u2081 = A\u2082 0) (h\u2081 : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2081, HasDerivWithinAt g\u2081 (-(A\u2081 t * g\u2081 t)) (Set.Icc (0 : \u211d) T\u2081) t) (h\u2082 : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2082, HasDerivWithinAt g\u2082 (-(A\u2082 t * g\u2082 t)) (Set.Icc (0 : \u211d) T\u2082) t) : \u2200 t \u2208 Set.Icc (0 : \u211d) (T\u2081 + T\u2082), HasDerivWithinAt (concatLift g\u2081 g\u2082 T\u2081) (-(concatCoeff A\u2081 A\u2082 T\u2081 t * concatLift g\u2081 g\u2082 T\u2081 t)) (Set.Icc (0 : \u211d) (T\u2081 + T\u2082)) t",
+      "hash": "18d9b899217eee09"
     },
     "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean::IsSubdivision": {
       "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
@@ -46584,6 +47272,70 @@
       "kind": "theorem",
       "signature": "theorem latticeGapSurvivesContinuumLimit_unconditional (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] : \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2203 (latticeGap : \u211d \u2192 \u211d), (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227 (\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a)",
       "hash": "245c46fad2c1578c"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::TargetConclusion": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 118,
+      "name": "TargetConclusion",
+      "kind": "def",
+      "signature": "def TargetConclusion : Prop := \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2203 (latticeGap : \u211d \u2192 \u211d), (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227 (\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a) /",
+      "hash": "f939dac9446381cc"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::targetConclusion_iff_exists_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 137,
+      "name": "targetConclusion_iff_exists_pos",
+      "kind": "theorem",
+      "signature": "theorem targetConclusion_iff_exists_pos : TargetConclusion \u2194 \u2203 x : \u211d, 0 < x",
+      "hash": "29a1da1c70df3fb4"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::targetConclusion_holds": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 147,
+      "name": "targetConclusion_holds",
+      "kind": "theorem",
+      "signature": "theorem targetConclusion_holds : TargetConclusion := targetConclusion_iff_exists_pos.mpr \u27e81, one_pos\u27e9 /-! ## Rung 2 \u2014 pinning the gap to the formula, eigenvalues still free -/ /",
+      "hash": "5939feb22ee64842"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::PinnedGap": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 156,
+      "name": "PinnedGap",
+      "kind": "def",
+      "signature": "def PinnedGap (ev\u2080 ev\u2081 : \u211d \u2192 \u211d) : Prop := \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 LatticeMassGap (ev\u2080 a) (ev\u2081 a) a /",
+      "hash": "91fccd463a816135"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::formulaPinned_existential_is_gameable": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 173,
+      "name": "formulaPinned_existential_is_gameable",
+      "kind": "theorem",
+      "signature": "theorem formulaPinned_existential_is_gameable : \u2203 (ev\u2080 ev\u2081 : \u211d \u2192 \u211d), PinnedGap ev\u2080 ev\u2081 \u2227 \u2200 a : \u211d, 0 < a \u2192 LatticeMassGap (ev\u2080 a) (ev\u2081 a) a = 1",
+      "hash": "cf4030d1e63eb3f3"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::definedPair_can_fail": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 201,
+      "name": "definedPair_can_fail",
+      "kind": "theorem",
+      "signature": "theorem definedPair_can_fail : \u00ac PinnedGap (fun _ => 1) (fun a => Real.exp (-(a ^ 2)))",
+      "hash": "77d752bab4c55868"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::definedPair_can_hold": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 226,
+      "name": "definedPair_can_hold",
+      "kind": "theorem",
+      "signature": "theorem definedPair_can_hold (g : \u211d) (N : \u2115) (hg : 0 < g) (hN : 0 < N) : PinnedGap (fun a => transferEv0 g a) (fun a => transferEv1 g N a)",
+      "hash": "dec5e17715f22744"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean::statement_ladder_summary": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "line": 234,
+      "name": "statement_ladder_summary",
+      "kind": "theorem",
+      "signature": "theorem statement_ladder_summary : TargetConclusion \u2227 (\u00ac PinnedGap (fun _ => 1) (fun a => Real.exp (-(a ^ 2)))) \u2227 PinnedGap (fun a => transferEv0 1 a) (fun a => transferEv1 1 2 a)",
+      "hash": "d2915e65d75ead85"
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::BlockSpinTransformation": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -56328,6 +57080,94 @@
       "kind": "theorem",
       "signature": "theorem cmc_preference_falsifier : (1 : \u211a) / 2 < mixedCMC_exceedance_family.value",
       "hash": "37c1108aa876af0b"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::dkfSparseCodeAccuracy": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 169,
+      "name": "dkfSparseCodeAccuracy",
+      "kind": "def",
+      "signature": "def dkfSparseCodeAccuracy : Measurement where experimentName",
+      "hash": "472839bdf532bd7a"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::dkfDenseNullAccuracy": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 181,
+      "name": "dkfDenseNullAccuracy",
+      "kind": "def",
+      "signature": "def dkfDenseNullAccuracy : Measurement where experimentName",
+      "hash": "1b6ff50cce0e9875"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::dkfSparseKL": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 199,
+      "name": "dkfSparseKL",
+      "kind": "def",
+      "signature": "def dkfSparseKL : \u211a := 4/100 /",
+      "hash": "3905607405a2b5f9"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::dkfDenseKL": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 202,
+      "name": "dkfDenseKL",
+      "kind": "def",
+      "signature": "def dkfDenseKL : \u211a := 21/100 /",
+      "hash": "b263c5c30b642f6e"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::dkf_sparse_kl_ratio": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 206,
+      "name": "dkf_sparse_kl_ratio",
+      "kind": "theorem",
+      "signature": "theorem dkf_sparse_kl_ratio : dkfDenseKL / dkfSparseKL > 5 := by norm_num [dkfSparseKL, dkfDenseKL] /-! ## Part III: Testable prediction The plateau/decomposability reading predicts sparse-fragment reconstruction beats the dense shuffled null. Quantitatively: the sparse-code accuracy interval must clear the null's upper uncertainty edge 0.30 + 0.13 = 0.43 (honesty note 2: a data-derived bound, not a first-principles one). Measured: [0.64, 0.80] \u2286 [0.43, 1]. -/ /",
+      "hash": "fe3b17b783d01dff"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::collectiveSparseCodeTest_consistent": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 227,
+      "name": "collectiveSparseCodeTest_consistent",
+      "kind": "theorem",
+      "signature": "theorem collectiveSparseCodeTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "de74c757163740dd"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::dkf_falsifies_no_sparse_code": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 243,
+      "name": "dkf_falsifies_no_sparse_code",
+      "kind": "theorem",
+      "signature": "theorem dkf_falsifies_no_sparse_code (T : Prop) (hT : T \u2192 (dkfSparseCodeAccuracy.value : \u211d) - dkfSparseCodeAccuracy.uncertainty \u2264 (dkfDenseNullAccuracy.value : \u211d) + dkfDenseNullAccuracy.uncertainty) : \u00ac T",
+      "hash": "48fbf3c989915827"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::cas_model_singleton_plateau_ratio_one": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 265,
+      "name": "cas_model_singleton_plateau_ratio_one",
+      "kind": "theorem",
+      "signature": "theorem cas_model_singleton_plateau_ratio_one : QuantumDarwinism.fragmentMutualInfo (QuantumDarwinism.casBroadcastSetup 47) {0} / (QuantumDarwinism.casBroadcastSetup 47).system_entropy = 1",
+      "hash": "8a6033b2eb1924b8"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::cas_model_full_env_ratio_one": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 277,
+      "name": "cas_model_full_env_ratio_one",
+      "kind": "theorem",
+      "signature": "theorem cas_model_full_env_ratio_one : QuantumDarwinism.fragmentMutualInfo (QuantumDarwinism.casBroadcastSetup 47) Finset.univ / (QuantumDarwinism.casBroadcastSetup 47).system_entropy = 1",
+      "hash": "7608acf1e3e92f5e"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::cas_model_redundancy_47": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 287,
+      "name": "cas_model_redundancy_47",
+      "kind": "theorem",
+      "signature": "theorem cas_model_redundancy_47 : QuantumDarwinism.redundancy (QuantumDarwinism.casBroadcastSetup 47) (1/2) = 47",
+      "hash": "f91816ce365df785"
+    },
+    "PhysProof/Validation/CollectiveComputationTest.lean::cas_model_redundancy_puchalla_scale": {
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "line": 298,
+      "name": "cas_model_redundancy_puchalla_scale",
+      "kind": "theorem",
+      "signature": "theorem cas_model_redundancy_puchalla_scale : QuantumDarwinism.redundancy (QuantumDarwinism.casBroadcastSetup 10) (1/2) = 10",
+      "hash": "5f480a71451878f3"
     },
     "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean::casimir_force_lamoreaux": {
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",

@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-19T20:06:17-06:00 -->
+<!-- Last updated: 2026-08-19T22:15:18-06:00 -->
 
 ## Current Project State
 
@@ -311,16 +311,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       855 sessions
+       856 sessions
 
 ### Next Priority
-1. **Concatenation at the forward grade**, with the endpoint-rest condition,
-   completing the three closure laws. The obstruction is proved; the remaining
-   work is the time-rescaling lemma plus `hasDerivWithinAt_Icc_glue`.
-2. **`prop-2026-08-20-001`** — restate the `latticeGap` target at rung 3, or
-   accept the `statement-bug` tag. Awaiting Mischa; the evidence is landed
-   either way.
-3. **The single-sourced-number enumeration.** Cheap from
-   `.audit-the-audits.json` plus the AUTO-STATE registry, and it would give
-   the reconciliation pass its denominator for the first time.
+1. **The endpoint-rest condition**, unifying the two grades. Bounded: a cutoff
+   reparametrisation lemma plus closure of the rest condition under reversal
+   and concatenation. The obstruction is already proved, so the work knows its
+   own shape.
+2. **`prop-2026-08-08-006` — 11 days old and the highest-stakes item in the
+   queue.** The Clay axiom's admissibility conditions sit in its conclusion,
+   which makes it FALSE as written. A restatement, not a proof. Awaiting
+   Mischa.
+3. **The other three L3 decisions** (`-012-001` docs contract, `-019-003`
 - …(truncated — see latest journal)

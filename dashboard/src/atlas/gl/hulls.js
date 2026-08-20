@@ -6,6 +6,17 @@
 // framebuffer, under points): colour = rgb/ρ, alpha = smoothstep(lo,hi,ρ)·k,
 // fading out in band 2. Rebuilt only when dirty (camera / layout / session /
 // theme / isolate); composited every frame (one full-screen quad).
+//
+// HATCHING. A continent must stay identifiable when the lens recolours the
+// map, and to a reader who cannot separate the hues at all — so the composite
+// also lays world-space stripes over each hull, one direction per continent,
+// the section-hatching idiom of an engineering drawing. The region index does
+// not survive the blur, so the composite recovers it from the fragment's world
+// ANGLE (continents ARE angular sectors): screen px → world → theta → the
+// sector whose seam run contains it. The scan is 13 comparisons and runs only
+// where the hull is actually dense; empty pixels return before it. Pitch is
+// world-space with a screen-space clamp, so hatch belongs to the ground but
+// never becomes moire.
 import { createProgram, GLSL_HEADER, GLSL_TEXEL } from './program.js';
 
 const SPLAT_VS = GLSL_HEADER + GLSL_TEXEL + `
@@ -63,7 +74,12 @@ void main() {
 }
 `;
 const COMP_FS = GLSL_HEADER + `
-in vec2 v_uv; uniform sampler2D u_tex; uniform float u_lo; uniform float u_hi; uniform float u_k; out vec4 o;
+in vec2 v_uv; uniform sampler2D u_tex; uniform float u_lo; uniform float u_hi; uniform float u_k;
+uniform vec2 u_viewport; uniform vec2 u_cam; uniform float u_scale; uniform float u_t; uniform float u_rmax;
+uniform float u_seam[13]; uniform float u_hang[13]; uniform int u_nReg;
+uniform float u_hatchA; uniform vec3 u_hatchCol; uniform float u_seam0;
+out vec4 o;
+const float TAU = 6.283185307179586;
 void main() {
   vec4 s = texture(u_tex, v_uv);
   float rho = s.a;
@@ -72,6 +88,28 @@ void main() {
   // rim: brighter near the threshold
   float rim = smoothstep(u_lo, u_lo + 0.05, rho) * (1.0 - smoothstep(u_lo + 0.05, u_hi, rho));
   col = mix(col, col * 1.6 + 0.08, rim * 0.6);
+  if (a > 0.002 && u_hatchA > 0.002) {
+    // fragment -> world (the composite quad covers the whole viewport)
+    vec2 px = v_uv * u_viewport;
+    vec2 p = (px - u_viewport * 0.5) / max(u_scale, 1e-5) + u_cam;
+    // world angle: polar in the sun, linear in x across the skyline
+    float thSun = atan(p.y, p.x);
+    float thStr = (p.x / (2.0 * u_rmax) + 0.5) * TAU - 1.5707963;
+    float th = mix(thSun, thStr, smoothstep(0.0, 1.0, u_t));
+    float rel = mod(th - u_seam0, TAU);
+    int reg = 0;
+    for (int i = 0; i < 13; i++) { if (i < u_nReg && rel >= u_seam[i]) reg = i; }
+    float ang = u_hang[reg];
+    vec2 dir = vec2(cos(ang), sin(ang));
+    float pitch = clamp(9.0 / max(u_scale, 1e-5), 5.0, 240.0);
+    float ph = dot(p, dir) / pitch;
+    float d = abs(fract(ph) - 0.5);
+    float w = max(fwidth(ph), 0.001);
+    float hatch = 1.0 - smoothstep(0.13 - w, 0.13 + w, d);
+    float ha = hatch * u_hatchA * smoothstep(u_lo * 0.5, u_lo, rho);
+    col = mix(col, u_hatchCol, clamp(ha * 1.4, 0.0, 0.85));
+    a = clamp(a + ha * 0.55, 0.0, 1.0);
+  }
   o = vec4(col * a, a);
 }
 `;
@@ -81,6 +119,18 @@ export function createHulls(gl, atlas) {
   const blur = createProgram(gl, QUAD_VS, BLUR_FS, 'hull-blur');
   const comp = createProgram(gl, QUAD_VS, COMP_FS, 'hull-comp');
   const vao = gl.createVertexArray();
+  // sector seams (relative to the first, ascending) + one hatch direction per
+  // continent, spread so no two neighbours share an angle
+  const TAU = Math.PI * 2;
+  const nReg = Math.min(13, atlas.R);
+  const seam0 = atlas.S.RANG[0] || 0;
+  const seam = new Float32Array(13), hang = new Float32Array(13);
+  for (let r = 0; r < 13; r++) {
+    seam[r] = r < nReg ? ((atlas.S.RANG[2 * r] - seam0) % TAU + TAU) % TAU : 1e9;
+    // 5 distinct directions cycled with an offset: neighbours never match
+    hang[r] = ((r * 5) % 7) * (Math.PI / 7) + (r % 2 ? Math.PI / 14 : 0);
+  }
+  if (nReg > 0) seam[0] = 0;
   let w = 0, h = 0;
   const fbo = [null, null], tex = [null, null];
   function ensure(fw, fh) {
@@ -139,7 +189,8 @@ export function createHulls(gl, atlas) {
       gl.bindVertexArray(null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     },
-    // composite(u): u = {devW, devH, k (0..1 strength)}
+    // composite(u): u = {devW, devH, k (0..1 strength), cam:[cx,cy], scale, t,
+    //                     hatchA, hatchCol:[r,g,b]}
     composite(u) {
       if (!fbo[0] || u.k <= 0.001) return;
       gl.viewport(0, 0, u.devW, u.devH);
@@ -148,6 +199,20 @@ export function createHulls(gl, atlas) {
       gl.bindVertexArray(vao);
       comp.tex('u_tex', 0, tex[0]);
       comp.f('u_lo', 0.06); comp.f('u_hi', 0.45); comp.f('u_k', 0.34 * u.k);
+      comp.v2('u_viewport', u.devW, u.devH);
+      const cam = u.cam || [0, 0];
+      comp.v2('u_cam', cam[0], cam[1]);
+      // the composite runs at device resolution: world->device scale
+      comp.f('u_scale', (u.scale || 1) * (u.dpr || 1));
+      comp.f('u_t', u.t || 0);
+      comp.f('u_rmax', atlas.world.R_MAX);
+      comp.fv1('u_seam', seam);
+      comp.fv1('u_hang', hang);
+      comp.i('u_nReg', nReg);
+      comp.f('u_seam0', seam0);
+      comp.f('u_hatchA', u.hatchA === undefined ? 0 : u.hatchA);
+      const hc = u.hatchCol || [1, 1, 1];
+      comp.v3('u_hatchCol', hc[0], hc[1], hc[2]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.bindVertexArray(null);
     },

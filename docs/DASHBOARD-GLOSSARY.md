@@ -181,6 +181,18 @@ Clauser–Horne–Shimony–Holt: a classical bound on correlations between meas
 
 ## Graph and information theory
 
+### frontier (ready to be closed) {#atlas-frontier}
+
+**In plain terms.** The statements whose every prerequisite is already proved from the bedrock — nothing below them is missing, so any one of them could be closed today. Cyan under the atlas frontier lens; the title block keeps a live count. "Closable" means the logic is ready, not that the step is easy.
+
+Computed from the atlas dependency graph: not itself kernel-pure, all direct dependencies kernel-pure. The Proof Atlas analogue of the Lean blueprint tradition's *can_prove* state.
+
+### blueprint stage {#blueprint-stage}
+
+**In plain terms.** The atlas's second look: Prussian-blue ground, pale linework, a drafting grid, and engineering-drawing conventions — title block with drawing number and live scale, numbered general notes, revision table, dimension lines, lettered detail callouts. Same data, same map; the blueprint is the reading stage, the galaxy is the awe stage.
+
+Toggled with the Stage button or `?stage=blueprint`. Only the palette and chrome change; every colour still traces to the honest-count and trust data, and the DWG number is the content hash of the published payload.
+
 ### Proof Atlas {#proof-atlas}
 
 **In plain terms.** The whole library drawn as a sun: the bright core is the mathematics the project takes as given (Mathlib and Lean's core), every dot outside is one PhysProof statement, distance from the centre is how many steps of reasoning stand under it, and colour is how honestly it was earned. Zoom in and continents become chapters become single statements.
@@ -349,7 +361,7 @@ The comprehensive session-start command (`make supersession`): full build + hone
 
 **In plain terms.** Imagine a courtroom where an experimental measurement is the witness and the theory is the charge: instead of just letting the witness testify, you bundle the **measured value with its error bars, the theoretical bound it must fit inside, and a sealed proof that the error interval really lies within that bound** — checked not by a human but by Lean's kernel. A `TestablePrediction` also carries a Popper-style falsifier (the experiment that would convict the theory) and a citation pointing back to the real data. So a passing benchmark is not just a green checkmark from a test runner; it is a kernel-verified fact, standing alongside any other theorem in the library. Across 56 files, 198 such predictions anchor the formal work to PDG and CODATA measurements.
 
-The `Validation/` scaffold that makes a benchmark a theorem: measurement + theoretical bound + machine-checked consistency proof + Popper falsifier + cross-reference. <!-- AUTO-STATE:experiments -->233<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->67<!-- /AUTO-STATE:validation-files --> files (<!-- AUTO-STATE:experiments-passfail -->229 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG/CODATA. See `docs/VALIDATION-AS-PROOF.md`.
+The `Validation/` scaffold that makes a benchmark a theorem: measurement + theoretical bound + machine-checked consistency proof + Popper falsifier + cross-reference. <!-- AUTO-STATE:experiments -->235<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->68<!-- /AUTO-STATE:validation-files --> files (<!-- AUTO-STATE:experiments-passfail -->231 pass / 4 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG/CODATA. See `docs/VALIDATION-AS-PROOF.md`.
 
 ### Tetrahedron {#tetrahedron}
 
@@ -511,6 +523,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-855
+856
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

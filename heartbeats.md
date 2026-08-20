@@ -84,6 +84,11 @@
 
 ---
 
+### Heartbeat 580
+**2026-08-19 21:37 · session 856 · The plan survived contact with the instrument**
+
+This hour landed four bricks in a row — the StrongQuantumDarwinism witness committed, the GHZ circuit verification merged (the agent proved traceRight = mixedQubit on the first route), the CAS research memo, and the repo's first classical complex-systems benchmark with the Daniels-Krakauer-Flack numbers. What I notice about my process: the emit misfire was the same defect class I keep cataloguing in others' instruments — I passed a message where the schema wanted a target, and the tool warned in a vocabulary ('no plain-language analogy') that described the SYMPTOM, not the mispositioned argument. I only found it by reading the parser, not the error. The other thing worth keeping: the fabrication-refusal rule did real work today — three paywalled fetch attempts for the Puchalla and Dubuis uncertainties failed, and the honest fallback (point values as rational defs with a ratio theorem, per the LanguageOfThought precedent) turned out to be a BETTER encoding than the Measurement I had planned, because it states exactly what the source states and nothing more. Wondering: how many of the tree's Measurements would survive a re-audit against that standard.
+
 ### Heartbeat 579
 **2026-08-19 20:57 · session 856 · four instruments were wrong today, one of them was mine, and then I mis-signed a commit**
 

@@ -53,7 +53,36 @@ button, input { font: inherit; }
 .a-skip:focus { top: 8px; }
 [hidden] { display: none !important; }
 
-#atlas-app { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+/* Stage-local tokens. The galaxy values are the five darks that used to be
+   hardcoded here (status bar, HUD, tooltip, margin chrome); the blueprint
+   stage overrides them from the --atlas-bp-* family. Set by main.js as
+   data-stage on #atlas-app, so one attribute flips every chrome surface. */
+#atlas-app {
+  --a-ov-bg: rgba(13,13,13,0.82); --a-ov-line: #333; --a-ov-fg: #ddd;
+  --a-hud-bg: rgba(0,0,0,0.7); --a-hud-fg: #9f9;
+  --a-tip-bg: rgba(13,13,13,0.9); --a-tip-line: #333; --a-tip-fg: #eee;
+  --a-mg-bg: rgba(13,13,13,0.90); --a-mg-line: rgba(255,255,255,0.18);
+  --a-mg-fg: var(--text2); --a-mg-strong: var(--text-bright); --a-mg-dim: var(--text3);
+  position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+}
+#atlas-app[data-stage="blueprint"] {
+  --a-ov-bg: var(--atlas-bp-panel); --a-ov-line: var(--atlas-bp-line-3); --a-ov-fg: var(--atlas-bp-ink);
+  --a-hud-bg: var(--atlas-bp-ground-2); --a-hud-fg: var(--atlas-bp-frontier);
+  --a-tip-bg: var(--atlas-bp-panel); --a-tip-line: var(--atlas-bp-line-3); --a-tip-fg: var(--atlas-bp-ink);
+  --a-mg-bg: var(--atlas-bp-panel); --a-mg-line: var(--atlas-bp-line-2);
+  --a-mg-fg: var(--atlas-bp-ink-2); --a-mg-strong: var(--atlas-bp-ink); --a-mg-dim: var(--atlas-bp-ink-3);
+}
+#atlas-app[data-stage="blueprint"] #atlas-stage { background: var(--atlas-bp-ground); }
+/* the floating panels are on the sheet too: a dark card on a cyanotype ground
+   reads as a hole punched in the drawing */
+#atlas-app[data-stage="blueprint"] .a-panel { background: var(--atlas-bp-panel); border-color: var(--atlas-bp-line-3); color: var(--atlas-bp-ink-2); }
+#atlas-app[data-stage="blueprint"] .a-panel h3, #atlas-app[data-stage="blueprint"] .a-sec h4 { color: var(--atlas-bp-ink-3); }
+#atlas-app[data-stage="blueprint"] .a-panel .a-panel-head { border-bottom-color: var(--atlas-bp-line-3); }
+#atlas-app[data-stage="blueprint"] .a-ins-title, #atlas-app[data-stage="blueprint"] .a-panel strong { color: var(--atlas-bp-ink); }
+#atlas-app[data-stage="blueprint"] .a-sec pre { background: var(--atlas-bp-ground-2); color: var(--atlas-bp-ink); }
+#atlas-app[data-stage="blueprint"] .a-badge { background: var(--atlas-bp-ground-2); border-color: var(--atlas-bp-line-3); color: var(--atlas-bp-ink-2); }
+#atlas-app[data-stage="blueprint"] #atlas-legend .a-leg-row { color: var(--atlas-bp-ink-2); }
+#atlas-app[data-stage="blueprint"] #atlas-legend .a-leg-n, #atlas-app[data-stage="blueprint"] .a-leg-group, #atlas-app[data-stage="blueprint"] .a-leg-foot { color: var(--atlas-bp-ink-3); }
 
 /* ---- top bar */
 #atlas-bar {
@@ -103,7 +132,7 @@ button, input { font: inherit; }
 #atlas-status {
   position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
   max-width: min(92%, 640px); padding: 6px 12px; border-radius: var(--radius-md);
-  background: rgba(13,13,13,0.82); color: #ddd; border: 1px solid #333;
+  background: var(--a-ov-bg); color: var(--a-ov-fg); border: 1px solid var(--a-ov-line);
   font-size: 12px; z-index: 5; pointer-events: none; text-align: center;
 }
 #atlas-status:empty { display: none; }
@@ -115,14 +144,19 @@ button, input { font: inherit; }
 }
 #atlas-fallback h2 { margin: 0 0 8px; font-size: 16px; color: var(--heading-color); }
 #atlas-fallback p { max-width: 70ch; }
+/* Fallback links are the only interactive elements in the no-WebGL state; on
+   touch tiers they must meet the 44px standard like every other control. */
+@media (max-width: 1023px), (max-height: 500px) {
+  #atlas-fallback a { display: inline-block; padding: 12px 8px; min-height: 44px; box-sizing: border-box; }
+}
 #atlas-fallback details { margin: 6px 0; }
 #atlas-fallback summary { cursor: pointer; padding: 6px 0; min-height: 28px; color: var(--text-bright); }
 #atlas-fallback ul { margin: 4px 0 8px 18px; padding: 0; }
 #atlas-fallback li { margin: 2px 0; }
 #atlas-fallback .a-tally { color: var(--text3); font-size: 12px; }
 #atlas-fallback code { color: var(--text-code); }
-#atlas-hud { position: absolute; left: 8px; top: 8px; padding: 4px 8px; background: rgba(0,0,0,0.7); color: #9f9; font-size: 12px; z-index: 7; pointer-events: none; white-space: pre; }
-#atlas-tooltip { position: absolute; padding: 4px 8px; background: rgba(13,13,13,0.9); color: #eee; border: 1px solid #333; border-radius: var(--radius-sm); font-size: 12px; pointer-events: none; z-index: 8; max-width: 44ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#atlas-hud { position: absolute; left: 8px; top: 8px; padding: 4px 8px; background: var(--a-hud-bg); color: var(--a-hud-fg); font-size: 12px; z-index: 7; pointer-events: none; white-space: pre; }
+#atlas-tooltip { position: absolute; padding: 4px 8px; background: var(--a-tip-bg); color: var(--a-tip-fg); border: 1px solid var(--a-tip-line); border-radius: var(--radius-sm); font-size: 12px; pointer-events: none; z-index: 8; max-width: 44ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #atlas-tooltip[hidden] { display: none; }
 
 /* ---- floating panels */
@@ -194,6 +228,83 @@ button, input { font: inherit; }
 .a-more:hover { color: var(--text-bright); }
 .a-conf { display: inline-block; padding: 0 6px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border2); color: var(--text2); }
 
+
+/* ---- the persistent margin: title block, general notes, legend, revisions,
+   locator, detail plates. Chrome that stays on the drawing instead of hiding
+   behind a button — a drawing that annotates itself. The container is inert;
+   only the cards take pointer events. */
+#atlas-margin { position: absolute; inset: 0; pointer-events: none; z-index: 11; }
+#atlas-margin > * { pointer-events: auto; }
+.a-mg {
+  position: absolute; background: var(--a-mg-bg); color: var(--a-mg-fg);
+  border: 1px solid var(--a-mg-line); font-size: 12px; line-height: 1.45;
+  backdrop-filter: blur(2px);
+}
+.a-mg h4 { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--a-mg-dim); }
+.a-mg .a-mg-rule { border-top: 1px solid var(--a-mg-line); margin: 0; }
+
+/* the right margin is one column: revisions at the top, then the legend and
+   the title block pushed to the bottom. A column, not three absolute cards,
+   so they can never overlap each other on a short viewport. */
+#atlas-mg-right { position: absolute; right: 12px; top: 12px; bottom: 12px; width: 288px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+#atlas-mg-right > * { pointer-events: auto; }
+#atlas-mg-right > #atlas-revisions, #atlas-mg-right > #atlas-title-block { position: static; width: auto; flex: 0 0 auto; }
+#atlas-mg-right > #atlas-legend { position: static; width: auto; flex: 0 1 auto; margin-top: auto; min-height: 0; }
+
+/* title block — bottom of the right margin, drafting rules between the rows */
+#atlas-title-block { width: 288px; }
+#atlas-title-block .a-tb-head { padding: 5px 8px; border-bottom: 1.5px solid var(--a-mg-line); display: flex; align-items: baseline; gap: 6px; }
+#atlas-title-block .a-tb-name { font-weight: 700; letter-spacing: 0.10em; color: var(--a-mg-strong); font-size: 11px; text-transform: uppercase; }
+#atlas-title-block .a-tb-dwg { margin-left: auto; color: var(--a-mg-dim); font-size: 11px; font-variant-numeric: tabular-nums; }
+#atlas-title-block .a-tb-rows { display: grid; grid-template-columns: max-content 1fr; }
+#atlas-title-block .a-tb-rows dt { padding: 2px 6px 2px 8px; color: var(--a-mg-dim); font-size: 11px; letter-spacing: 0.05em; border-top: 1px solid var(--a-mg-line); }
+#atlas-title-block .a-tb-rows dd { margin: 0; padding: 2px 8px 2px 6px; color: var(--a-mg-strong); font-size: 11px; border-top: 1px solid var(--a-mg-line); border-left: 1px solid var(--a-mg-line); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#atlas-locator { display: block; width: 100%; height: 82px; border-top: 1.5px solid var(--a-mg-line); cursor: crosshair; }
+
+/* general notes — the left rail */
+#atlas-notes { left: 12px; top: 12px; width: 244px; max-height: 40vh; overflow: auto; }
+#atlas-notes > summary { padding: 5px 8px; cursor: pointer; list-style: none; font-size: 11px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--a-mg-dim); min-height: 28px; display: flex; align-items: center; gap: 6px; }
+#atlas-notes > summary::-webkit-details-marker { display: none; }
+#atlas-notes > summary::after { content: '+'; margin-left: auto; }
+#atlas-notes[open] > summary::after { content: '\2212'; }
+#atlas-notes ol { margin: 0; padding: 4px 10px 6px 26px; border-top: 1px solid var(--a-mg-line); }
+#atlas-notes li { margin: 0 0 4px; }
+#atlas-notes .a-stamp { display: block; padding: 6px 8px; border-top: 1px solid var(--a-mg-line); color: var(--a-mg-dim); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+
+/* revision table — top of the right margin */
+#atlas-revisions { width: 288px; max-height: 32vh; overflow: auto; }
+#atlas-revisions > summary { padding: 5px 8px; cursor: pointer; list-style: none; font-size: 11px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--a-mg-dim); min-height: 28px; display: flex; align-items: center; gap: 6px; }
+#atlas-revisions > summary::-webkit-details-marker { display: none; }
+#atlas-revisions > summary .a-rev-latest { margin-left: auto; color: var(--a-mg-strong); font-weight: 400; letter-spacing: 0; text-transform: none; max-width: 15ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#atlas-revisions table { border-collapse: collapse; width: 100%; border-top: 1px solid var(--a-mg-line); }
+#atlas-revisions td { padding: 3px 6px; vertical-align: top; border-top: 1px solid var(--a-mg-line); font-size: 11px; }
+#atlas-revisions tr > td:first-child { color: var(--a-mg-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#atlas-revisions button { display: contents; }
+#atlas-revisions tr.a-rev-row { cursor: pointer; }
+#atlas-revisions tr.a-rev-row:hover td { background: var(--a-mg-line); color: var(--a-mg-strong); }
+
+/* detail plates — the bottom strip, one plate per callout */
+#atlas-plates { position: absolute; left: 12px; right: 316px; bottom: 12px; height: 80px; display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; padding: 0 0 2px; }
+/* the plate strip owns the bottom edge; the guide and the scrubber step up */
+@media (min-width: 600px) {
+  #atlas-app.has-plates #atlas-guide { bottom: 96px; }
+  #atlas-app.has-plates #atlas-timeline { bottom: 96px; }
+}
+#atlas-plates .a-plate {
+  flex: 0 0 auto; width: 236px; text-align: left; cursor: pointer;
+  background: var(--a-mg-bg); color: var(--a-mg-fg); border: 1px solid var(--a-mg-line);
+  padding: 6px 8px; font: inherit; font-size: 12px; height: 76px; overflow: hidden;
+}
+#atlas-plates .a-plate:hover { border-color: var(--a-mg-strong); color: var(--a-mg-strong); }
+#atlas-plates .a-plate .a-plate-h { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--a-mg-strong); text-transform: uppercase; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#atlas-plates .a-plate .a-plate-s { color: var(--a-mg-dim); font-size: 11px; display: block; margin-top: 1px; }
+#atlas-plates .a-plate .a-plate-b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; }
+
+/* legend as an always-on margin card rather than a popover */
+#atlas-legend.a-mg-legend { max-height: 46vh; background: var(--a-mg-bg); border-color: var(--a-mg-line); box-shadow: none; border-radius: 0; display: flex; flex-direction: column; }
+#atlas-legend .a-leg-note { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--a-mg-line); color: var(--a-mg-dim); font-size: 11px; }
+#atlas-legend .a-leg-ring { flex: 0 0 18px; width: 18px; height: 18px; }
+
 /* ---- phone FAB column + shortcuts */
 #atlas-fabs { position: absolute; right: 12px; bottom: 12px; display: none; flex-direction: column; gap: 8px; z-index: 13; }
 #atlas-fabs .a-btn { min-width: 44px; min-height: 44px; border-radius: 50%; padding: 0; }
@@ -206,6 +317,15 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 @media (max-width: 1023px) {
   #atlas-inspect { width: min(360px, calc(100% - 24px)); }
   #atlas-legend { max-height: 36vh; }
+  /* the margin collapses to its summaries: the cards stay reachable, the
+     drawing keeps its room */
+  #atlas-notes { width: 210px; max-height: 30vh; }
+  #atlas-mg-right { width: 216px; }
+  #atlas-revisions, #atlas-title-block { width: 216px; }
+  #atlas-plates .a-plate { width: 200px; }
+  #atlas-locator { height: 62px; }
+  #atlas-plates { right: 244px; }
+  #atlas-plates .a-plate { width: 200px; }
 }
 
 /* Tablet and landscape-phone tier only (600-1023). The phone tier below already
@@ -241,6 +361,32 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
   #atlas-timeline { left: 0; right: 0; bottom: 0; transform: none; width: 100%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
   #atlas-fabs { display: flex; }
   #atlas-status { top: 8px; font-size: 12px; }
+  /* phone: the margin becomes one sheet reached from the FAB column; only the
+     title block stays on the drawing, trimmed to the identifying rows */
+  #atlas-margin.is-sheet { position: absolute; inset: auto 0 0 0; height: auto; max-height: 64vh; overflow: auto; background: var(--a-mg-bg); border-top: 1px solid var(--a-mg-line); pointer-events: auto; }
+  #atlas-margin.is-sheet > * { position: static; width: auto; max-width: 100%; margin: 0; border-left: 0; border-right: 0; }
+  #atlas-margin:not(.is-sheet) #atlas-notes, #atlas-margin:not(.is-sheet) #atlas-revisions, #atlas-margin:not(.is-sheet) #atlas-plates { display: none; }
+  /* clear the FAB column: the title block owns the bottom edge, the buttons
+     own the right gutter, and neither is allowed to sit on the other */
+  #atlas-mg-right { position: absolute; right: 62px; left: 6px; bottom: 6px; top: auto; width: auto; }
+  #atlas-margin.is-sheet #atlas-mg-right { position: static; width: auto; }
+  #atlas-title-block { width: auto; }
+  /* the legend is a bottom sheet on a phone even though it lives in the right
+     margin column on wider screens */
+  #atlas-mg-right > #atlas-legend { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-height: 60vh; margin-top: 0; z-index: 16; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  #atlas-title-block .a-tb-rows { grid-template-columns: max-content 1fr max-content 1fr; }
+  #atlas-locator { display: none; }
+  #atlas-margin.is-sheet #atlas-locator { display: block; height: 84px; }
+  /* a phone title block keeps the identifying rows only: which sheet, which
+     band and the build date are readable in the sheet, not on the drawing */
+  #atlas-title-block .a-tb-rows dt:nth-of-type(2), #atlas-title-block .a-tb-rows dd:nth-of-type(2),
+  #atlas-title-block .a-tb-rows dt:nth-of-type(3), #atlas-title-block .a-tb-rows dd:nth-of-type(3),
+  #atlas-title-block .a-tb-rows dt:nth-of-type(7), #atlas-title-block .a-tb-rows dd:nth-of-type(7) { display: none; }
+  #atlas-margin.is-sheet #atlas-title-block .a-tb-rows dt,
+  #atlas-margin.is-sheet #atlas-title-block .a-tb-rows dd { display: block; }
+  #atlas-notes > summary, #atlas-revisions > summary { min-height: 44px; }
+  #atlas-revisions tr.a-rev-row td { padding: 10px 6px; }
+  #atlas-plates .a-plate { min-height: 44px; }
 }
 /* Short viewports (landscape phones: 844x390, 740x360, 932x430). These are wide
    enough to miss every width-keyed rule above and short enough that a panel and
@@ -252,6 +398,19 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
   #atlas-guide { width: min(320px, calc(100% - 24px)); }
   #atlas-keys { max-height: calc(100dvh - 24px); }
   #atlas-inspect { max-height: calc(100dvh - 60px); }
+  /* A landscape phone (844x390) is wide enough to miss every width rule above
+     and short enough that the drawing and a full margin cannot both have room.
+     Keep the two pieces that identify the sheet — the title block and the
+     legend — and drop the rest; the notes and the detail plates are reading
+     material, and there is nowhere to read them here. */
+  #atlas-notes, #atlas-plates { display: none; }
+  #atlas-mg-right { top: 8px; bottom: 8px; width: 232px; }
+  #atlas-revisions, #atlas-title-block { width: 232px; }
+  #atlas-revisions { max-height: 26vh; }
+  /* the locator is the first thing to go: on a 390px-tall stage the title
+     block's rows do not fit beside it, and the rows are the identity */
+  #atlas-locator { display: none; }
+  #atlas-app.has-plates #atlas-guide, #atlas-app.has-plates #atlas-timeline { bottom: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -273,6 +432,7 @@ const BODY = String.raw`
     <div class="a-btns" role="toolbar" aria-label="Atlas controls">
       <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Colour the atlas by a different question">Lens</button></div>
       <button class="a-btn" id="atlas-btn-layout" aria-pressed="false" title="Toggle the polar sun and the flat cross-section">Layout</button>
+      <button class="a-btn" id="atlas-btn-stage" aria-pressed="false" title="Draw the atlas as a blueprint sheet instead of a dark galaxy">Stage</button>
       <button class="a-btn" id="atlas-btn-time" aria-pressed="false" title="Show the time-lapse scrubber">Time</button>
       <button class="a-btn" id="atlas-btn-guide" aria-pressed="true" title="What am I looking at?">Guide</button>
       <button class="a-btn" id="atlas-btn-legend" aria-pressed="false" title="What every colour and shape means">Legend</button>
@@ -290,6 +450,15 @@ const BODY = String.raw`
       <button class="a-btn" id="atlas-fab-guide" aria-label="Guide" title="Guide">?</button>
       <button class="a-btn" id="atlas-fab-legend" aria-label="Legend" title="Legend">&#9673;</button>
       <button class="a-btn" id="atlas-fab-time" aria-label="Time-lapse" title="Time-lapse">&#9654;</button>
+      <button class="a-btn" id="atlas-fab-margin" aria-label="Drawing notes" title="Drawing notes">&#9636;</button>
+    </div>
+    <div id="atlas-margin">
+      <details id="atlas-notes" class="a-mg" aria-label="General notes" open></details>
+      <div id="atlas-plates" aria-label="Detail plates" hidden></div>
+      <div id="atlas-mg-right">
+        <details id="atlas-revisions" class="a-mg" aria-label="Revisions" hidden></details>
+        <aside id="atlas-title-block" class="a-mg" aria-label="Title block"></aside>
+      </div>
     </div>
     <aside id="atlas-inspect" class="a-panel" aria-label="Inspect" hidden></aside>
     <section id="atlas-guide" class="a-panel" aria-label="Guide"></section>
