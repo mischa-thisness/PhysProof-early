@@ -230,6 +230,7 @@ import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
 import PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
+import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit
 -- Physics: QFT 2D Exact Solutions
 import PhysProof.Physics.QFT.TwoDimensional.YangMills2D
 -- Foundations: It from Bit / Computation
