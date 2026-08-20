@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-19T22:14:14.455280",
+  "generated": "2026-08-19T22:26:45.084223",
   "stats": {
     "total": 8,
     "open": 7,
@@ -28335,11 +28335,12 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 26,
-      "last_attempt": "2026-08-19T19:57:59.093842",
-      "last_attempt_notes": "[partial] direct:statement-ladder-executed-three-rungs: GENUINE ATTEMPT, and the verdict is a corroborated statement finding rather than a difficulty report. Built PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean (6 theorems, all pure kernel) executing the two claims the target's own NOTE and the .refused-escapes.json entry had carried as prose since s468/s579 and never run. RUNG 1 (as written, gap function free): targetConclusion_iff_exists_pos proves the conclusion is EQUIVALENT to 'exists x : R, 0 < x' -- an iff, not merely a witness -- so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. RUNG 2 (pinned to the LatticeMassGap formula, eigenvalue functions still existential): still gameable, s573's exp(-a)/exp(-2a) witness now exhibited with its value pinned at gap identically 1. RUNG 3 (eigenvalue pair DEFINED): the statement finally separates inputs, proved BOTH ways -- definedPair_can_fail (ev0=1, ev1=exp(-a^2) gives gap = a, no uniform positive floor) and definedPair_can_hold (the 2-D SU(N) transferEv0/transferEv1 pair, gapBound = g^2 N/2 via latticeGapSurvives_2D_SUN_export). VERDICT: the target is not an unproved hard theorem at rung 1; it is unfalsifiable at rung 1. The remedy is restatement at rung 3 over defined transfer eigenvalues, exactly the form the 2-D export already occupies; what stays genuinely open is the 4-D construction of that pair (spectral theorem/Mercer + Balaban RG + cluster expansion). Target deliberately NOT closed -- registered refused escape, and the module says so. Also disclosed: targetConclusion_holds is a degenerate witness that detect-degenerate-witness.py does not flag, because the constant lambda sits one hop past the proof head inside an Iff's mpr branch.",
+      "attempts": 27,
+      "last_attempt": "2026-08-19T22:27:37.731783",
+      "last_attempt_notes": "[partial] verification:prop-2026-08-20-001-resolved-tag-stands: Resolved the pending restatement decision (user-directed research-and-answer). REJECTED the rung-3 restatement in favour of the proposal's own stated alternative: statement-bug tag applied and the sorry stands as the honest holding pattern. Reason: rung 3 requires a DEFINED 4-D eigenvalue pair; none exists -- the 4-D construction needs spectral/Mercer machinery living only in the Mathlib-debt axiom transferMatrix_spectral_square_root_exists, and quantifying the statement over that axiom's output would inject the axiom into the statement TYPE (contagion), strictly worse than the sorry. 2-D already sits at rung 3 via latticeGapSurvives_2D_SUN_export. Named referent: in-house 4-D Wilson transfer operator + top-two eigenvalue defs (charter Layers 11/14 + Mercer debt item), then restate over those defs. No proof effort on the target itself; staleness clock NOT reset.",
       "tags": [
-        "honest-unconditional"
+        "honest-unconditional",
+        "statement-bug"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -28532,9 +28533,17 @@
           "result": "partial",
           "reason": "GENUINE ATTEMPT, and the verdict is a corroborated statement finding rather than a difficulty report. Built PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean (6 theorems, all pure kernel) executing the two claims the target's own NOTE and the .refused-escapes.json entry had carried as prose since s468/s579 and never run. RUNG 1 (as written, gap function free): targetConclusion_iff_exists_pos proves the conclusion is EQUIVALENT to 'exists x : R, 0 < x' -- an iff, not merely a witness -- so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. RUNG 2 (pinned to the LatticeMassGap formula, eigenvalue functions still existential): still gameable, s573's exp(-a)/exp(-2a) witness now exhibited with its value pinned at gap identically 1. RUNG 3 (eigenvalue pair DEFINED): the statement finally separates inputs, proved BOTH ways -- definedPair_can_fail (ev0=1, ev1=exp(-a^2) gives gap = a, no uniform positive floor) and definedPair_can_hold (the 2-D SU(N) transferEv0/transferEv1 pair, gapBound = g^2 N/2 via latticeGapSurvives_2D_SUN_export). VERDICT: the target is not an unproved hard theorem at rung 1; it is unfalsifiable at rung 1. The remedy is restatement at rung 3 over defined transfer eigenvalues, exactly the form the 2-D export already occupies; what stays genuinely open is the 4-D construction of that pair (spectral theorem/Mercer + Balaban RG + cluster expansion). Target deliberately NOT closed -- registered refused escape, and the module says so. Also disclosed: targetConclusion_holds is a degenerate witness that detect-degenerate-witness.py does not flag, because the constant lambda sits one hop past the proof head inside an Iff's mpr branch.",
           "timestamp": "2026-08-19T19:57:59.093842"
+        },
+        {
+          "session": 856,
+          "strategy": "verification:prop-2026-08-20-001-resolved-tag-stands",
+          "result": "partial",
+          "reason": "Resolved the pending restatement decision (user-directed research-and-answer). REJECTED the rung-3 restatement in favour of the proposal's own stated alternative: statement-bug tag applied and the sorry stands as the honest holding pattern. Reason: rung 3 requires a DEFINED 4-D eigenvalue pair; none exists -- the 4-D construction needs spectral/Mercer machinery living only in the Mathlib-debt axiom transferMatrix_spectral_square_root_exists, and quantifying the statement over that axiom's output would inject the axiom into the statement TYPE (contagion), strictly worse than the sorry. 2-D already sits at rung 3 via latticeGapSurvives_2D_SUN_export. Named referent: in-house 4-D Wilson transfer operator + top-two eigenvalue defs (charter Layers 11/14 + Mercer debt item), then restate over those defs. No proof effort on the target itself; staleness clock NOT reset.",
+          "timestamp": "2026-08-19T22:27:37.731783"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 856
     },
     {
       "attempt_history": [
@@ -28802,8 +28811,7 @@
           "timestamp": "2026-08-19T22:25:50.693833"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 856
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -57612,8 +57620,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

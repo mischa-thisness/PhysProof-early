@@ -202,6 +202,23 @@ theorem latticeGapSurvivesContinuumLimit_unconditional
         (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧
         (∀ (a : ℝ), 0 < a → 0 < latticeGap a) := by
   sorry
+  -- NOTE (s856, DECISION): prop-2026-08-20-001 (restate at rung 3 over defined
+  --   transfer eigenvalues) is RESOLVED REJECTED in favour of its own stated
+  --   alternative: the statement-bug tag STANDS (applied to .sorry-db s856)
+  --   and this sorry remains the honest holding pattern. Reason: rung 3
+  --   requires a DEFINED 4-D eigenvalue pair and none exists — constructing
+  --   ev₀/ev₁ for the 4-D Wilson transfer operator needs the spectral
+  --   theorem / Mercer machinery that today lives only in the Mathlib-debt
+  --   axiom `transferMatrix_spectral_square_root_exists`, and quantifying
+  --   this statement over that axiom's output would inject the axiom into
+  --   the STATEMENT (type-level contagion), which is worse than the sorry.
+  --   The 2-D subclass is already at rung 3 (`latticeGapSurvives_2D_SUN_export`,
+  --   s797, closed-form spectrum, genuine theorem). Named referent for the
+  --   4-D restatement: define the Wilson transfer operator and its top two
+  --   eigenvalues in-house (charter Layers 11/14 + the Mercer debt item),
+  --   then restate this target over those defs, exactly as 2-D is stated.
+  --   Full evidence: LatticeLimitStatementAudit.lean (s855, rungs 1–3
+  --   measured, both arms at rung 3).
   -- NOTE: honest companion added session 468 (witness-depth fix per s247 template).
   -- Closure requires: (a) Wilson-action transfer-matrix spectrum
   --   construction, (b) Balaban UV stability (~1500 pages), (c) cluster
