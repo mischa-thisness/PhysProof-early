@@ -99,7 +99,8 @@ velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
   handover time, and the spliced lift's endpoint is the **concatenated Wilson line**
   `g₀ + hol₁(0,t*) + hol₂(t*,1)`. The seam hypothesis is load-bearing, not bookkeeping:
   without it the splice has a corner and no two-sided within-`[0,1]` derivative exists
-  there at all. Unconditional (FTC witnesses only), with genuine horizontality on
+  there at all — **proved since s855**, not asserted, by
+  `no_hasDerivWithinAt_of_seam_velocity_mismatch`. Unconditional (FTC witnesses only), with genuine horizontality on
   whichever chart owns each time.
 * It does **NOT** close `horizontalLift_exists_unconditional` (different,
   non-smooth types — bare `B × E` chart, no bundle; the holonomy patching is chart-level
@@ -678,7 +679,10 @@ theorem hasDerivWithinAt_Icc_vacuous_of_lt {f : ℝ → E} {v : E} {a b t : ℝ}
     and `hseam` makes those the same vector. A two-field version of this statement is
     **false** in general — the splice acquires a corner — which is why
     `abelianHorizontalLift_concat_exists` below must hypothesise seam compatibility of
-    the two chart fields explicitly.
+    the two chart fields explicitly. That falseness is itself a theorem since s855:
+    `no_hasDerivWithinAt_of_seam_velocity_mismatch` shows that when the two one-sided
+    velocities differ, the splice has **no** within-`[a,c]` derivative at the seam for
+    any value — so no restatement recovers the conclusion.
 
     This is the brick that lets Picard-Lindelöf's smallness clause be defeated by
     subdivision: apply the existence theorem on each of finitely many short windows, then
@@ -747,6 +751,98 @@ theorem hasDerivWithinAt_Icc_glue {f : ℝ → E → E} {g₁ g₂ : ℝ → E} 
         (f t ((fun u => if u ≤ tStar then g₁ u else g₂ u) t)) (Set.Icc (0 : ℝ) 1) t :=
   hasDerivWithinAt_Icc_glue_gen ht0 ht1 h₁ h₂ hseam
 
+/-- **The seam hypothesis is load-bearing — proved, not asserted (session 855).**
+
+The header of this file, the docstring of `hasDerivWithinAt_Icc_glue_gen`, and
+the docstring of `abelianHorizontalLift_concat` all state the same thing three
+different ways: drop the seam compatibility and *"the spliced path has a
+genuine corner at `t*`, where the two-sided within-`[0,1]` derivative does not
+exist for **any** value"*. Nothing in the build checks a docstring, and that
+sentence is a proposition. Here it is as a theorem.
+
+Hypotheses: two curves whose one-sided velocities at the seam are `v₁` and
+`v₂`, whose **states agree** there (so the splice is continuous and the naive
+reading "the pieces match up" holds), and whose **velocities differ**. Then
+the splice has no derivative within `[a, c]` at `b`, for any value at all —
+not merely "not the expected one".
+
+Why it is exactly the claim: at the abelian, `g`-independent grade the field
+mismatch `liftField₁ b ≠ liftField₂ b` IS the velocity mismatch `v₁ ≠ v₂`, so
+`abelianHorizontalLift_concat`'s `hfield` premise cannot be dropped or
+weakened by any restatement. At the state-dependent grade the correspondence
+is `f₁ b (g₁ b) ≠ f₂ b (g₂ b)`, which `hseam` turns into a statement about the
+two fields at one point.
+
+Proof: restrict the assumed derivative to each closed half. `Icc a b` and
+`Icc b c` are nontrivial intervals with `b` in them, so each is a
+unique-differentiability set at `b` (`uniqueDiffOn_Icc`); on the left half the
+splice IS `g₁`, on the right half it IS `g₂` — at the seam only through
+`hseam`, the same place the positive theorem uses it — so uniqueness forces
+`v = v₁` and `v = v₂` at once. -/
+theorem no_hasDerivWithinAt_of_seam_velocity_mismatch
+    {g₁ g₂ : ℝ → E} {v₁ v₂ : E} {a b c : ℝ} (hab : a < b) (hbc : b < c)
+    (h₁ : HasDerivWithinAt g₁ v₁ (Set.Icc a b) b)
+    (h₂ : HasDerivWithinAt g₂ v₂ (Set.Icc b c) b)
+    (hseam : g₁ b = g₂ b) (hne : v₁ ≠ v₂) :
+    ¬ ∃ v : E, HasDerivWithinAt (fun u => if u ≤ b then g₁ u else g₂ u) v
+        (Set.Icc a c) b := by
+  rintro ⟨v, hv⟩
+  set g : ℝ → E := fun u => if u ≤ b then g₁ u else g₂ u with hgdef
+  -- On the left half the splice IS `g₁` (the `if` fires positively, seam included).
+  have hEq₁ : Set.EqOn g g₁ (Set.Icc a b) := by
+    intro s hs
+    simp only [hgdef, if_pos hs.2]
+  -- On the right half the splice IS `g₂` — at the seam only via `hseam`.
+  have hEq₂ : Set.EqOn g g₂ (Set.Icc b c) := by
+    intro s hs
+    simp only [hgdef]
+    by_cases hle : s ≤ b
+    · rw [if_pos hle]
+      have hs' : s = b := le_antisymm hle hs.1
+      rw [hs', hseam]
+    · rw [if_neg hle]
+  have hbL : b ∈ Set.Icc a b := ⟨le_of_lt hab, le_rfl⟩
+  have hbR : b ∈ Set.Icc b c := ⟨le_rfl, le_of_lt hbc⟩
+  -- the assumed derivative, restricted to each half
+  have hvL : HasDerivWithinAt g v (Set.Icc a b) b :=
+    hv.mono (Set.Icc_subset_Icc le_rfl (le_of_lt hbc))
+  have hvR : HasDerivWithinAt g v (Set.Icc b c) b :=
+    hv.mono (Set.Icc_subset_Icc (le_of_lt hab) le_rfl)
+  -- each half's own velocity, transported onto the splice
+  have hgL : HasDerivWithinAt g v₁ (Set.Icc a b) b :=
+    h₁.congr (fun s hs => hEq₁ hs) (hEq₁ hbL)
+  have hgR : HasDerivWithinAt g v₂ (Set.Icc b c) b :=
+    h₂.congr (fun s hs => hEq₂ hs) (hEq₂ hbR)
+  -- both halves are unique-differentiability sets at the seam
+  have hudL : UniqueDiffWithinAt ℝ (Set.Icc a b) b := uniqueDiffOn_Icc hab b hbL
+  have hudR : UniqueDiffWithinAt ℝ (Set.Icc b c) b := uniqueDiffOn_Icc hbc b hbR
+  exact hne (((hudL.eq_deriv _ hvL hgL).symm.trans (hudR.eq_deriv _ hvR hgR)))
+
+-- Type-check verification (Core Principle 6)
+#check @no_hasDerivWithinAt_of_seam_velocity_mismatch
+
+-- Inline probe (Core Principle 6): the hypothesis set is inhabited, and by
+-- the SIMPLEST possible mismatch — a curve at rest handed over to a curve
+-- moving at unit speed, states agreeing at the seam. This is what the
+-- abelian two-chart splice looks like when chart 1 has zero drift and
+-- chart 2 has drift 1: continuous, and with no velocity at the handover.
+example : ¬ ∃ v : ℝ, HasDerivWithinAt
+    (fun u : ℝ => if u ≤ (1/2 : ℝ) then (0 : ℝ) else u - 1/2) v
+    (Set.Icc (0 : ℝ) 1) (1/2 : ℝ) := by
+  refine no_hasDerivWithinAt_of_seam_velocity_mismatch (a := 0) (b := 1/2) (c := 1)
+    (g₁ := fun _ => (0 : ℝ)) (g₂ := fun u => u - 1/2) (v₁ := 0) (v₂ := 1)
+    (by norm_num) (by norm_num)
+    (hasDerivWithinAt_const _ _ _) ?_ (by norm_num) (by norm_num)
+  simpa using (hasDerivWithinAt_id ((1 : ℝ)/2) (Set.Icc ((1:ℝ)/2) 1)).sub_const (1/2 : ℝ)
+
+-- Inline probe: the positive theorem and this one meet exactly at the seam
+-- condition — with the SAME velocity on both sides the splice does have a
+-- derivative, so the obstruction is the mismatch and not the `if`.
+example : HasDerivWithinAt
+    (fun u : ℝ => if u ≤ (1/2 : ℝ) then u else u) (1 : ℝ)
+    (Set.Icc (0 : ℝ) 1) (1/2 : ℝ) := by
+  simpa using hasDerivWithinAt_id ((1 : ℝ)/2) (Set.Icc (0:ℝ) 1)
+
 /-- **Shifted FTC witness for the abelian lift.** For a continuous drift, the primitive
     `u ↦ c + ∫ₛᵘ liftField` solves the abelian horizontal-lift ODE `ġ = liftField t` at
     every time, within every set. Both the base point `s` and the offset `c` are free, and
@@ -771,10 +867,13 @@ theorem abelianLift_shiftedFTC_hasDerivWithinAt [CompleteSpace E]
     `u ↦ if u ≤ t* then g₁ u else g₂ u` is a horizontal lift on all of `[0,1]` of the
     **concatenated field** `t ↦ if t ≤ t* then liftField₁ t else liftField₂ t`.
 
-    **The seam hypothesis is load-bearing.** `hfield : D₁.liftField t* = D₂.liftField t*`
-    cannot be dropped or weakened: without it the spliced path has a genuine corner at
-    `t*`, where the two-sided within-`[0,1]` derivative does not exist for *any* value, so
-    no restatement recovers the conclusion. It is automatic whenever the two data share a
+    **The seam hypothesis is load-bearing — and that is now a theorem (s855).**
+    `hfield : D₁.liftField t* = D₂.liftField t*` cannot be dropped or weakened: without it
+    the spliced path has a genuine corner at `t*`, where the two-sided within-`[0,1]`
+    derivative does not exist for *any* value, so no restatement recovers the conclusion.
+    See `no_hasDerivWithinAt_of_seam_velocity_mismatch`. At this abelian, `g`-independent
+    grade the field mismatch IS the velocity mismatch, so that theorem's hypothesis and
+    this premise are the same condition. It is automatic whenever the two data share a
     field (subdivision of a single chart — the Stage-3 case, see the inline probe), and it
     is exactly the abelian condition that the two chart potentials pull back to the same
     drift at the handover time.
@@ -1386,6 +1485,7 @@ assert_no_sorry abelianHorizontalLift_unique
 assert_no_sorry hasDerivWithinAt_Icc_vacuous_of_gt
 assert_no_sorry hasDerivWithinAt_Icc_vacuous_of_lt
 assert_no_sorry hasDerivWithinAt_Icc_glue
+assert_no_sorry no_hasDerivWithinAt_of_seam_velocity_mismatch
 assert_no_sorry abelianLift_shiftedFTC_hasDerivWithinAt
 assert_no_sorry abelianHorizontalLift_concat
 assert_no_sorry abelianHorizontalLift_concat_exists
@@ -1595,5 +1695,6 @@ namespace PhysProof
 assert_pure_kernel exists_horizontalLift_Icc_of_linear
 assert_pure_kernel horizontalLift_Icc_unique_of_linear
 assert_pure_kernel horizontalLift_Icc_existsUnique_of_linear
+assert_pure_kernel no_hasDerivWithinAt_of_seam_velocity_mismatch
 end PhysProof
 -- ============================================================
