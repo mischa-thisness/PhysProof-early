@@ -324,6 +324,20 @@ def check_text_layout(text, vb):
 _UNSAFE_RE = re.compile(r'<script\b|<foreignobject\b|<iframe\b|<embed\b|<object\b|javascript:', re.I)
 _ON_HANDLER_RE = re.compile(r'\son[a-z]+\s*=', re.I)
 _TEXT_EL_RE = re.compile(r'<text\b([^>]*)>(.*?)</text>', re.S)
+_XML_COMMENT_RE = re.compile(r'<!--.*?-->', re.S)
+
+
+def _strip_xml_comments(text):
+    """Comments are not markup the sanitizer can execute.
+
+    s860: `<!-- ===== the predicate: folding to one ===== -->` tripped
+    `_ON_HANDLER_RE` — whitespace, `on`, `e`, whitespace, `=` — and
+    UNSAFE-ANIMATION is the one ALWAYS-blocking finding, so an ordinary
+    English word before a separator was a hard block on honest art. Any
+    hand-authored SVG whose comment ends in a word followed by `=` hits it.
+    The scan below runs on markup only; an `onclick=` inside a real tag is
+    unaffected."""
+    return _XML_COMMENT_RE.sub(' ', text)
 
 
 def check_animation_safety(text):
@@ -332,12 +346,13 @@ def check_animation_safety(text):
     on*= handler renders the art broken, or is a security hole). The perf cap is
     advisory — the deprecated 050-era token-stream/orbit-swarm profile."""
     findings = []
-    m = _UNSAFE_RE.search(text)
+    markup = _strip_xml_comments(text)
+    m = _UNSAFE_RE.search(markup)
     if m:
         findings.append(
             f'  UNSAFE-ANIMATION: contains "{m.group(0)}" — the dashboard sanitizer '
             f'strips this (art renders broken / is unsafe)')
-    if _ON_HANDLER_RE.search(text):
+    if _ON_HANDLER_RE.search(markup):
         findings.append('  UNSAFE-ANIMATION: inline on*= event handler — '
                         'declarative <animate>/<animateTransform>/@keyframes only')
     # Embedded Lean-source links: the dashboard sanitizer neuters any href that

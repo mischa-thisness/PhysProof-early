@@ -1,0 +1,134 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 860: the Yang-Mills continuum predicate collapses to positivity, beside the dependency-graph Laplacian spectrum it took fourteen minutes to compute">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 300, 16, "Session 860 · a claim that was a half-line")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 440, 10, "ContinuumMassGap D iff 0 lt D - the Millennium-road predicate, collapsed")
+  (40, 74, 72, 10, "THE PREDICATE")
+  (54, 98, 44, 11, "0 lt D")
+  (54, 118, 92, 11, "exists gap : R -> R")
+  (54, 138, 128, 11, "gap -> D as a -> 0+")
+  (392, 74, 72, 10, "IS POSITIVITY")
+  (398, 105, 6, 10, "0")
+  (554, 105, 7, 11, "D")
+  (392, 138, 132, 10, "every D > 0 satisfies it")
+  (620, 98, 119, 9, "constant witness  gap = D")
+  (40, 160, 99, 10, "THE GRAPH SPECTRUM")
+  (56, 202, 96, 9, "0  (x27 components)")
+  (196, 202, 66, 9, "L2 = 0.0551")
+  (700, 202, 74, 9, "Lmax = 90.03")
+  (40, 222, 375, 11, "the apparatus was three conditions; the content was a half-line")
+  (40, 256, 470, 11, "continuumMassGap_iff_pos : ContinuumMassGap D iff 0 lt D")
+  (620, 256, 143, 10, "ContinuumLimit.lean:333")
+  (40, 294, 366, 9, "s860 - 397 eigenvalues in 28 ms; the same two took 14 minutes yesterday")
+-->
+  <defs>
+    <linearGradient id="s860bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121a2c"/>
+    </linearGradient>
+    <linearGradient id="s860ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee7b7" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#6ee7b7" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="s860ar" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6ee7b7"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s860bg)"/>
+
+  <!-- ===== title ===== -->
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 860 · a claim that was a half-line</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">ContinuumMassGap Δ ↔ 0 &lt; Δ — the Millennium-road predicate, collapsed</text>
+
+  <!-- ===== the predicate: three clauses folding to one ===== -->
+  <text x="40" y="74" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE PREDICATE</text>
+  <rect x="40" y="84" width="300" height="70" rx="4" fill="none"
+        stroke="#3d4c66" stroke-width="1"/>
+  <text x="54" y="98" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">0 &lt; Δ</text>
+  <text x="54" y="118" font-family="Georgia,serif" font-size="11" fill="#8fa3c0">∃ gap : ℝ → ℝ</text>
+  <text x="54" y="138" font-family="Georgia,serif" font-size="11" fill="#8fa3c0">gap → Δ  as  a → 0⁺</text>
+  <!-- the two lower clauses are the ones the constant witness eats -->
+  <line x1="150" y1="114" x2="196" y2="114" stroke="#5b6b86" stroke-width="1" stroke-opacity="0.5"/>
+  <line x1="188" y1="134" x2="196" y2="134" stroke="#5b6b86" stroke-width="1" stroke-opacity="0.5"/>
+  <path d="M196 114 Q214 114 214 124 Q214 134 196 134" fill="none"
+        stroke="#5b6b86" stroke-width="1" stroke-opacity="0.5"/>
+  <!-- constant witness: a flat gap(a) over a -> 0 -->
+  <g stroke="#5b6b86" stroke-width="1">
+    <line x1="242" y1="130" x2="242" y2="96"/>
+    <line x1="242" y1="130" x2="318" y2="130"/>
+  </g>
+  <line x1="246" y1="108" x2="316" y2="108" stroke="#6ee7b7" stroke-width="1.8"/>
+  <text x="620" y="98" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5b6b86">constant witness  gap ≡ Δ</text>
+
+  <path d="M344 119 L384 119" stroke="#6ee7b7" stroke-width="1.6"
+        marker-end="url(#s860ar)"/>
+
+  <!-- ===== is positivity: the half-line ===== -->
+  <text x="392" y="74" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">IS POSITIVITY</text>
+  <rect x="404" y="106" width="416" height="14" fill="url(#s860ray)"/>
+  <line x1="392" y1="120" x2="836" y2="120" stroke="#8fa3c0" stroke-width="1.2"/>
+  <line x1="404" y1="112" x2="404" y2="128" stroke="#8fa3c0" stroke-width="1.4"/>
+  <text x="398" y="105" font-family="Georgia,serif" font-size="10" fill="#8fa3c0">0</text>
+  <circle cx="404" cy="120" r="3.2" fill="none" stroke="#8fa3c0" stroke-width="1.3"/>
+  <circle cx="560" cy="120" r="4" fill="#6ee7b7"/>
+  <text x="554" y="105" font-family="Georgia,serif" font-size="11" fill="#6ee7b7">Δ</text>
+  <text x="392" y="138" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">every Δ &gt; 0 satisfies it</text>
+
+  <!-- ===== the graph spectrum ===== -->
+  <text x="40" y="160" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE GRAPH SPECTRUM</text>
+  <line x1="56" y1="192" x2="620" y2="192" stroke="#3d4c66" stroke-width="1"/>
+  <line x1="676" y1="192" x2="800" y2="192" stroke="#3d4c66" stroke-width="1"/>
+  <!-- axis break: the spectrum is dense to ~8 and then jumps to 90 -->
+  <path d="M620 199 L636 185 M640 199 L656 185" stroke="#3d4c66" stroke-width="1" fill="none"/>
+  <!-- 27 zero eigenvalues = 27 connected components -->
+  <line x1="56" y1="192" x2="56" y2="168" stroke="#8fa3c0" stroke-width="2.6"/>
+  <!-- lambda2, essentially on top of zero: the gap is 0.055 -->
+  <line x1="60" y1="192" x2="60" y2="174" stroke="#6ee7b7" stroke-width="2.2"/>
+  <!-- the dense low cluster, at the measured deciles 0.36 .. 7.70 -->
+  <g stroke="#8fa3c0" stroke-width="1.2" stroke-opacity="0.8">
+    <line x1="82" y1="192" x2="82" y2="180"/>
+    <line x1="120" y1="192" x2="120" y2="177"/>
+    <line x1="146" y1="192" x2="146" y2="181"/>
+    <line x1="196" y1="192" x2="196" y2="176"/>
+    <line x1="255" y1="192" x2="255" y2="182"/>
+    <line x1="312" y1="192" x2="312" y2="179"/>
+    <line x1="356" y1="192" x2="356" y2="183"/>
+    <line x1="430" y1="192" x2="430" y2="180"/>
+    <line x1="560" y1="192" x2="560" y2="184"/>
+  </g>
+  <line x1="740" y1="192" x2="740" y2="164" stroke="#e0b88a" stroke-width="2.4"/>
+  <text x="56" y="202" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">0  (×27 components)</text>
+  <text x="196" y="202" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">λ₂ = 0.0551</text>
+  <text x="700" y="202" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">λmax = 90.03</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="222" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">the apparatus was three conditions; the content was a half-line</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="236" x2="860" y2="236" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="256" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">continuumMassGap_iff_pos : ContinuumMassGap Δ ↔ 0 &lt; Δ</text>
+  <text x="620" y="256" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean"
+        data-lean-line="333">ContinuumLimit.lean:333 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s860 · 397 eigenvalues in 28 ms; the same two took 14 minutes yesterday</text>
+</svg>

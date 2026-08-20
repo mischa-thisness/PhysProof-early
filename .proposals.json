@@ -1392,6 +1392,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-20-004",
+      "created_at": "2026-08-20T20:58:55Z",
+      "expires_at": "2026-09-19T20:58:55Z",
+      "session": 860,
+      "level": 2,
+      "title": "QuantumToClassicalChain advertises four stages and carries fields for two",
+      "rationale": "Found by detect-unrealized-clause (s859) and read against source. PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean:180 documents 'The chain from quantum to classical goes through four stages': 1 Einselection, 2 Decoherence, 3 Redundancy, 4 Objectivity. Fields: decoherence_model, has_decoherence, schmidt, probabilities, born_rule_axiom, no_hidden_variables. Stages 1-2 are carried (via PureDecoherenceModel and HasDecoherence) and stage 3 resolves through PureDecoherenceModel's own fields; stage 4 -- Objectivity, 'multiple observers agree' -- has NO field. The structure's docstring also claims 'each field now carries mathematical content that cannot be satisfied by True', which is true and orthogonal: the fields are contentful, two of the four advertised stages simply have none. Same shape as FaithfulEmbedding (s859) and LocMorphism (prop-2026-08-20-003). NOT touched, deliberately: this is the QD seat's live arc (quantum-darwinism-coarse-graining-cas), and adding a field changes a public type. Concrete repair, both halves already landed by that seat: add a redundancy/objectivity field pinned to R_delta, and prove the separation with synergy_redundancy = 1 (s859) against casBroadcast_redundancy = N (s856) -- the two bracket witnesses that make 'decoherence does not imply objectivity' a theorem rather than a docstring stage. Suppression alternative if the four-stage framing is meant as narrative rather than as the type's contract: an unrealized-clause-by-design comment naming that.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
