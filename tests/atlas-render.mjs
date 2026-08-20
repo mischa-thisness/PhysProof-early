@@ -545,6 +545,80 @@ if (hasData) {
   await browser.close();
 }
 
+// 4d. guided tours: a pathway played one stop at a time. The card must narrate
+// from manifest `stops`, the active badge must grow (kind route-here), arrows
+// must advance, the URL must carry ?tour&stop, and Esc must put it all back.
+if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
+  const { browser, page, errors } = await launch(chosen.args);
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  const pw0 = manifest.pathways[0];
+  await page.goto(ORIGIN + '/atlas?tour=' + pw0.id, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  let ok = false;
+  try {
+    await page.waitForFunction(() => window.__atlas && window.__atlas.ready && (window.__atlas.__done = window.__atlas.__done || (window.__atlas.ready.then(() => { window.__atlas.__ok = true; }), true)) && window.__atlas.__ok === true, { timeout: 20000, polling: 100 });
+    ok = true;
+  } catch (e) { /* timeout */ }
+  await new Promise((r) => setTimeout(r, 600));
+  const t0 = await page.evaluate(async () => {
+    const a = window.__atlas;
+    if (a.debug.frame) await a.debug.frame();
+    const card = document.getElementById('atlas-tour');
+    return {
+      cur: a.debug.tour ? a.debug.tour() : null,
+      vis: !!card && !card.hidden && card.getBoundingClientRect().height > 0,
+      count: (card.querySelector('.a-tour-count') || {}).textContent || '',
+      title: (card.querySelector('.a-tour-stop') || {}).textContent || '',
+      prose: ((card.querySelector('.a-tour-prose') || {}).textContent || '').length,
+      dots: card.querySelectorAll('.a-tour-dot').length,
+      kinds: a.debug.labels(true),
+    };
+  });
+  const nStops = (pw0.stops || pw0.steps || []).length;
+  check('?tour=<id> boots into the tour with the card narrating', ok && t0.vis && t0.cur && t0.cur.id === pw0.id && t0.cur.stop === 0 && /1 of /.test(t0.count) && t0.title.length > 0, JSON.stringify({ count: t0.count, title: t0.title.slice(0, 40) }));
+  check('one progress dot per stop', t0.dots === nStops, t0.dots + ' vs ' + nStops);
+  check('the active stop badge reads as here', (t0.kinds['route-here'] || 0) === 1 && (t0.kinds.route || 0) >= 1, JSON.stringify({ here: t0.kinds['route-here'] || 0, route: t0.kinds.route || 0 }));
+  check('stops carry narration from the manifest', t0.prose > 0 || !(pw0.stops && pw0.stops[0] && pw0.stops[0].d), t0.prose + ' chars');
+  const t1 = await page.evaluate(async () => {
+    const a = window.__atlas;
+    const before = { cx: a.camera.cx, cy: a.camera.cy, s: a.camera.scale };
+    a.debug.tourNext();
+    let moved = false;
+    for (let k = 0; k < 25 && !moved; k++) {
+      await new Promise((r) => setTimeout(r, 200));
+      moved = Math.abs(a.camera.cx - before.cx) + Math.abs(a.camera.cy - before.cy) > 0.5 || Math.abs(a.camera.scale - before.s) > 0.005;
+    }
+    await new Promise((r) => setTimeout(r, 400)); // the replaceState debounce
+    return { cur: a.debug.tour(), moved, url: location.search };
+  });
+  check('next advances the stop and frames its module', t1.cur && t1.cur.stop === 1 && t1.moved, JSON.stringify({ stop: t1.cur && t1.cur.stop, moved: t1.moved }));
+  check('the URL carries the tour address', new RegExp('tour=' + pw0.id).test(t1.url) && /stop=1/.test(t1.url), t1.url.slice(0, 70));
+  await page.screenshot({ path: path.join(OUT, 'atlas-tour.png') });
+  const t2 = await page.evaluate(async () => {
+    const a = window.__atlas;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 500));
+    if (a.debug.frame) await a.debug.frame();
+    const card = document.getElementById('atlas-tour');
+    return { cur: a.debug.tour(), vis: !!card && !card.hidden, kinds: a.debug.labels(true), url: location.search };
+  });
+  check('Escape leaves the tour and clears the route', !t2.cur && !t2.vis && !(t2.kinds.route || t2.kinds['route-here']) && !/tour=/.test(t2.url), JSON.stringify({ vis: t2.vis, url: t2.url.slice(0, 50) }));
+  // the Book's route rows offer the walk
+  const t3 = await page.evaluate(async () => {
+    window.__atlas.debug.toggleBook(true);
+    await new Promise((r) => setTimeout(r, 300));
+    const row = document.querySelector('#atlas-book .a-bk-route');
+    const btns = row ? Array.from(row.querySelectorAll('button')).map((b) => b.textContent) : [];
+    const tourBtn = row ? Array.from(row.querySelectorAll('button')).find((b) => b.textContent === 'Tour') : null;
+    if (tourBtn) tourBtn.click();
+    await new Promise((r) => setTimeout(r, 500));
+    return { btns, active: !!window.__atlas.debug.tour() };
+  });
+  check('the Book starts a tour from its route row', t3.btns.includes('Tour') && t3.active, JSON.stringify(t3.btns));
+  const real = filterErrors(errors);
+  check('no console errors across the tour', real.length === 0, real.slice(0, 3).join(' | '));
+  await browser.close();
+}
+
 // 5. forced fallback: no WebGL
 {
   const { browser, page, errors } = await launch(chosen.args, ['--disable-webgl', '--disable-3d-apis']);

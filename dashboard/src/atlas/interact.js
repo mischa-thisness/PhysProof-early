@@ -108,8 +108,8 @@ export function createInteract(o) {
     if (editable(document.activeElement)) { if (ev.key === 'Escape') { document.activeElement.blur(); app.escape(); } return; }
     const step = 60;
     switch (ev.key) {
-      case 'ArrowLeft': if (ev.altKey) { app.jump('dep'); } else camera.panBy(step, 0); break;
-      case 'ArrowRight': if (ev.altKey) { app.jump('dependent'); } else camera.panBy(-step, 0); break;
+      case 'ArrowLeft': if (app.tourActive && app.tourActive()) { app.tourStep(-1); } else if (ev.altKey) { app.jump('dep'); } else camera.panBy(step, 0); break;
+      case 'ArrowRight': if (app.tourActive && app.tourActive()) { app.tourStep(1); } else if (ev.altKey) { app.jump('dependent'); } else camera.panBy(-step, 0); break;
       case 'ArrowUp': if (app.hasSelection()) app.jump('dependent'); else camera.panBy(0, step); break;
       case 'ArrowDown': if (app.hasSelection()) app.jump('dep'); else camera.panBy(0, -step); break;
       case '+': case '=': camera.zoomAt(camera.width / 2, camera.height / 2, 1.25); break;

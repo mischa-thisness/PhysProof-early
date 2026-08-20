@@ -117,6 +117,12 @@ The atlas annotates itself rather than answering questions on demand:
   Desktop is a real grid split (the stage shrinks and the camera reprojects
   via the stage ResizeObserver); compact viewports get a bottom sheet; print
   hides the drawing and prints the open chapters.
+* `ui/tour.js` — guided tours: a pathway played one stop at a time, from the
+  manifest's `pathways[].stops` (`{f,l,d}` per proof-chain step id; narration
+  extracted at build time from the sorry-db records). User-paced card
+  (Prev/Next/dots, ← → while active, Esc exits), per-stop module framing +
+  `route-here` badge halo; `?tour=<id>&stop=<n>` deep links. Degrades to
+  file-name stops on an older manifest without `stops`.
 * `zones.js` — `zoneOf(r, theta) -> "<SECTOR>/<band>"`, `zoneCentre(zone)`.
   Sector = the region slug uppercased; band = the 1-based depth ring, 0 = the
   bedrock core (`BEDROCK/0`).

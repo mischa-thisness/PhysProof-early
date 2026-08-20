@@ -187,6 +187,12 @@ Clauser–Horne–Shimony–Holt: a classical bound on correlations between meas
 
 Opened with the Book button, `?book=1`, or `B`. Scrolling the Book *peeks* the camera (flight + highlight, no selection, no history entry); a map selection does a full reveal in the Book. Chapter intros and module descriptions ride in the manifest; landmark statements are fetched from the region's detail shard on first open; the named pathways appear as routes drawable onto the drawing. The document half of the leanblueprint pair, rendered into the same viewport as the graph.
 
+### guided tours (atlas) {#atlas-tours}
+
+**In plain terms.** A walking tour of the proof: pick a route and the atlas walks you along it stop by stop — the camera frames each file, a card narrates, the way-marker you stand on grows a halo. Arrows step, Escape leaves. The guide reads fixed narration compiled from the proof-chain records; it will not improvise.
+
+Started from a route row in the Book or `?tour=<route-id>&stop=<n>` (shareable mid-tour). Stop labels and narration ship in the manifest, extracted at build time from the same proof-chain records the pathways come from. Consecutive stops can share a file — the camera holds, only the story advances. User-paced, no autoplay, every advance announced to screen readers.
+
 ### frontier (ready to be closed) {#atlas-frontier}
 
 **In plain terms.** The statements whose every prerequisite is already proved from the bedrock — nothing below them is missing, so any one of them could be closed today. Cyan under the atlas frontier lens; the title block keeps a live count. "Closable" means the logic is ready, not that the step is easy.
@@ -529,6 +535,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-858
+859
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

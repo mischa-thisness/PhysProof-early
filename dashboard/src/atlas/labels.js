@@ -404,12 +404,16 @@ export function createLabels(canvas, atlas, opts) {
         ctx2d.stroke();
       }
       ctx2d.restore();
-      const Rb = 9;
       pts.forEach(([sx, sy], k) => {
         if (!onScreen(sx, sy, 20)) return;
+        // the active tour stop reads as "you are here": a larger badge with a
+        // halo ring; other badges stay quiet way-markers
+        const here = route.active === k;
+        const Rb = here ? 13 : 9;
         placer.tryPlace(sx - Rb - 2, sy - Rb - 2, sx + Rb + 2, sy + Rb + 2);
+        if (here) { ctx2d.save(); ctx2d.beginPath(); ctx2d.arc(sx, sy, Rb + 4, 0, Math.PI * 2); ctx2d.strokeStyle = rc; ctx2d.globalAlpha = 0.45; ctx2d.lineWidth = 2; ctx2d.stroke(); ctx2d.restore(); }
         circleLetter(sx, sy, String(k + 1), rc, Rb);
-        list.push({ text: String(k + 1), x: sx, y: sy, kind: 'route' });
+        list.push({ text: String(k + 1), x: sx, y: sy, kind: here ? 'route-here' : 'route' });
       });
       if (route.label && onScreen(pts[0][0], pts[0][1], 60)) {
         ctx2d.save();

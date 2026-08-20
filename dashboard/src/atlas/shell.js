@@ -472,6 +472,36 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 #atlas-app[data-stage="blueprint"] .a-bk-ch, #atlas-app[data-stage="blueprint"] .a-bk-route, #atlas-app[data-stage="blueprint"] .a-bk-sched th, #atlas-app[data-stage="blueprint"] .a-bk-sched td { border-color: var(--atlas-bp-line-3); }
 #atlas-app[data-stage="blueprint"] .a-bk-link { color: var(--atlas-bp-ink); }
 #atlas-app[data-stage="blueprint"] .a-bk-sig { background: var(--atlas-bp-ground-2); color: var(--atlas-bp-ink); }
+/* ---- guided tours: the narrated walkthrough card. Bottom-centre, above the
+   plate strip; the drawing stays the protagonist and the card is a caption. */
+#atlas-tour { position: absolute; left: 50%; transform: translateX(-50%); bottom: 104px; width: min(520px, calc(100% - 24px)); z-index: 13; background: var(--a-mg-bg); border: 1px solid var(--a-mg-line); border-radius: var(--radius-lg); padding: 10px 12px; color: var(--a-mg-fg); }
+#atlas-tour[hidden] { display: none; }
+#atlas-app:not(.has-plates) #atlas-tour { bottom: 16px; }
+.a-tour-head { display: flex; align-items: center; gap: 8px; }
+.a-tour-swatch { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--text3); }
+.a-tour-route { color: var(--a-mg-strong); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.a-tour-count { color: var(--a-mg-dim); font-size: 11px; margin-right: auto; font-variant-numeric: tabular-nums; }
+.a-tour-stop { margin: 6px 0 2px; font-size: 14px; color: var(--heading-color); }
+.a-tour-prose { margin: 2px 0 4px; font-size: 12px; line-height: 1.5; }
+.a-tour-file { display: block; color: var(--a-mg-dim); font-size: 10.5px; word-break: break-all; margin-bottom: 6px; }
+.a-tour-nav { display: flex; align-items: center; gap: 8px; }
+.a-tour-dots { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; justify-content: center; flex-wrap: wrap; }
+.a-tour-dot { width: 8px; height: 8px; min-width: 8px; padding: 0; border-radius: 50%; border: 1px solid var(--a-mg-dim); background: transparent; cursor: pointer; }
+.a-tour-dot.is-here { background: var(--heading-color); border-color: var(--heading-color); }
+#atlas-app[data-stage="blueprint"] #atlas-tour { background: var(--atlas-bp-panel); border-color: var(--atlas-bp-line-3); color: var(--atlas-bp-ink-2); }
+#atlas-app[data-stage="blueprint"] .a-tour-stop { color: var(--atlas-bp-ink); }
+#atlas-app[data-stage="blueprint"] .a-tour-route { color: var(--atlas-bp-ink-3); }
+#atlas-app[data-stage="blueprint"] .a-tour-dot.is-here { background: var(--atlas-bp-ink); border-color: var(--atlas-bp-ink); }
+.a-bk-route-btns { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; }
+@media (max-width: 1023px), (max-height: 500px) {
+  #atlas-tour { bottom: 12px; }
+  #atlas-app.has-plates #atlas-tour { bottom: 12px; }
+  .a-tour-dot { min-width: 14px; width: 14px; height: 14px; }
+  #atlas-tour .a-x, #atlas-tour .a-btn { min-height: 44px; }
+}
+/* while a tour is running the plate strip yields the bottom edge */
+#atlas-app.has-tour #atlas-plates { display: none; }
+
 /* desktop split: the stage column genuinely shrinks; the canvas resize
    observer reprojects the camera, so nothing overlaps the drawing */
 @media (min-width: 1024px) and (min-height: 501px) {
@@ -535,6 +565,7 @@ const BODY = String.raw`
       <button class="a-btn" id="atlas-fab-time" aria-label="Time-lapse" title="Time-lapse">&#9654;</button>
       <button class="a-btn" id="atlas-fab-margin" aria-label="Drawing notes" title="Drawing notes">&#9636;</button>
     </div>
+    <div id="atlas-tour" class="a-tour" hidden></div>
     <div id="atlas-margin">
       <details id="atlas-notes" class="a-mg" aria-label="General notes" open></details>
       <div id="atlas-plates" aria-label="Detail plates" hidden></div>

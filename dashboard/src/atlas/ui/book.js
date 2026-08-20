@@ -95,7 +95,13 @@ export function createBook(el, atlas, opts) {
         setActiveRoute(on ? k : -1);
       });
       routeBtns.push(btn);
-      row.append(sw, body, btn);
+      const tourBtn = document.createElement('button'); tourBtn.type = 'button'; tourBtn.className = 'a-btn a-small';
+      tourBtn.textContent = 'Tour';
+      tourBtn.title = 'Walk this route stop by stop, with the story';
+      tourBtn.addEventListener('click', () => { if (app.startTour) app.startTour(k); });
+      const btns = document.createElement('div'); btns.className = 'a-bk-route-btns';
+      btns.append(btn, tourBtn);
+      row.append(sw, body, btns);
       sec.appendChild(row);
     });
     scroll.appendChild(sec);

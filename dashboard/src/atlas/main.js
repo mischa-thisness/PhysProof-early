@@ -41,6 +41,7 @@ import { createGuide } from './ui/guide.js';
 import { createMargin } from './ui/margin.js';
 import { createCallouts } from './ui/callouts.js';
 import { createBook } from './ui/book.js';
+import { createTour } from './ui/tour.js';
 import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
@@ -61,7 +62,7 @@ function boot() {
     btnLegend: $('atlas-btn-legend'), btnNames: $('atlas-btn-names'), btnKeys: $('atlas-btn-keys'), btnStage: $('atlas-btn-stage'),
     fabGuide: $('atlas-fab-guide'), fabLegend: $('atlas-fab-legend'), fabTime: $('atlas-fab-time'), fabMargin: $('atlas-fab-margin'),
     app: $('atlas-app'), margin: $('atlas-margin'), notes: $('atlas-notes'), revisions: $('atlas-revisions'),
-    book: $('atlas-book'), btnBook: $('atlas-btn-book'),
+    book: $('atlas-book'), btnBook: $('atlas-btn-book'), tour: $('atlas-tour'),
     titleBlock: $('atlas-title-block'), plates: $('atlas-plates'), mgRight: $('atlas-mg-right'),
   };
   let resolveReady; const ready = new Promise((r) => { resolveReady = r; });
@@ -78,7 +79,7 @@ function boot() {
   if (ctx) debug.gl = 'webgl2';
   const fail = (reason, atlas, detail) => {
     if (els.labels) els.labels.hidden = true;
-    for (const k of ['guide', 'legend', 'timeline', 'keys', 'inspect', 'tooltip', 'margin', 'book']) if (els[k]) els[k].hidden = true;
+    for (const k of ['guide', 'legend', 'timeline', 'keys', 'inspect', 'tooltip', 'margin', 'book', 'tour']) if (els[k]) els[k].hidden = true;
     const fabs = $('atlas-fabs'); if (fabs) fabs.hidden = true;
     for (const k of ['btnGuide', 'btnLegend', 'btnTime', 'btnLayout', 'btnLens', 'btnNames', 'btnKeys', 'btnStage', 'btnBook']) if (els[k]) els[k].disabled = true;
     renderFallback(els.fallback, reason, atlas || null, { detail, forced: initial.nogl });
@@ -222,6 +223,7 @@ function boot() {
       focusNode: (i) => focusNode(i),
       peekRegion: (r) => peekRegion(r),
       showRoute: (k) => showRoute(k),
+      startTour: (k) => tour.start(k),
     } });
     function peekRegion(r) {
       if (r < 0 || r >= atlas.R) return;
@@ -230,9 +232,10 @@ function boot() {
       say('Reading ' + atlas.regionName(r) + '.');
     }
     let activeRoute = null;
-    function showRoute(k) {
+    let routeObj = null;
+    function showRoute(k, o) {
       if (k === null || k === undefined || k < 0) {
-        activeRoute = null; labels.setRoute(null); book.setActiveRoute(-1);
+        activeRoute = null; routeObj = null; labels.setRoute(null); book.setActiveRoute(-1);
         labelsDirty = true; renderer.requestFrame(); return;
       }
       const pw = (atlas.manifest.pathways || [])[k];
@@ -249,17 +252,20 @@ function boot() {
       }
       if (steps.length < 2) { say('That route resolves to too few files in this atlas.'); return; }
       activeRoute = k;
-      labels.setRoute({ label: pw.label, color: pw.color, steps });
+      routeObj = { label: pw.label, color: pw.color, steps, active: -1 };
+      labels.setRoute(routeObj);
       book.setActiveRoute(k);
-      let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-      for (const sp of steps) {
-        const pxy = layoutT > 0.5 ? sp.strata : sp.sun;
-        if (pxy[0] < minX) minX = pxy[0]; if (pxy[0] > maxX) maxX = pxy[0];
-        if (pxy[1] < minY) minY = pxy[1]; if (pxy[1] > maxY) maxY = pxy[1];
+      if (!(o && o.fly === false)) {
+        let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+        for (const sp of steps) {
+          const pxy = layoutT > 0.5 ? sp.strata : sp.sun;
+          if (pxy[0] < minX) minX = pxy[0]; if (pxy[0] > maxX) maxX = pxy[0];
+          if (pxy[1] < minY) minY = pxy[1]; if (pxy[1] > maxY) maxY = pxy[1];
+        }
+        camera.flyTo({ cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, scale: Math.min(camera.width / Math.max(60, (maxX - minX) * 1.3), camera.height / Math.max(60, (maxY - minY) * 1.3)) }, 700);
+        say('Route: ' + (pw.label || 'pathway') + ', drawn on the atlas.');
       }
-      camera.flyTo({ cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, scale: Math.min(camera.width / Math.max(60, (maxX - minX) * 1.3), camera.height / Math.max(60, (maxY - minY) * 1.3)) }, 700);
       labelsDirty = true; renderer.requestFrame();
-      say('Route: ' + (pw.label || 'pathway') + ', drawn on the atlas.');
     }
     function toggleBook(force) {
       if (!els.book) return;
@@ -276,6 +282,35 @@ function boot() {
       say(show ? 'The book is open. Scroll it and the camera follows; select on the map and the book turns to the page.' : 'Book closed.');
     }
     if (els.btnBook) els.btnBook.addEventListener('click', () => toggleBook());
+    // ---- guided tours: a pathway played one stop at a time. The route stays
+    // drawn (fly suppressed — each stop frames its own module), the active
+    // badge grows a halo, and the card narrates. URL: ?tour=<id>&stop=<n>.
+    const tour = createTour(els.tour, atlas, { app: {
+      say,
+      onStart: (k) => {
+        showRoute(k, { fly: false });
+        if (els.app) els.app.classList.add('has-tour');
+      },
+      onStop: (st2) => {
+        const pw = (atlas.manifest.pathways || [])[st2.pathway] || {};
+        if (routeObj) { routeObj.active = (pw.steps || []).indexOf(st2.file); }
+        const m = fileToModule.get(st2.file);
+        if (m !== undefined) {
+          lightModule(m);
+          fitNodes(S.MOFF[m], S.MOFF[m + 1], 1.35, 1.5);
+          if (book.isOpen()) book.reveal('m', m);
+        }
+        store.set({ tour: pw.id || null, stop: st2.stop }, { push: false });
+        labelsDirty = true; renderer.requestFrame();
+      },
+      onExit: () => {
+        showRoute(null);
+        if (els.app) els.app.classList.remove('has-tour');
+        if (!sel.kind) setMask(null);
+        store.set({ tour: null, stop: null }, { push: false });
+        labelsDirty = true; renderer.requestFrame();
+      },
+    } });
     // the legend belongs in the right margin column, above the title block —
     // a drawing's key lives on the sheet, not behind a button
     if (els.mgRight && els.legend && els.titleBlock) els.mgRight.insertBefore(els.legend, els.titleBlock);
@@ -291,12 +326,13 @@ function boot() {
       hover: (idx, x, y, sticky) => { setHover(idx, x, y, sticky); },
       select: (idx) => { if (idx >= 0) focusNode(idx, { fly: false }); else clearSelection(); },
       hasSelection: () => sel.kind === 'd' && sel.idx >= 0,
-      escape: () => { if (!els.keys.hidden) togglePanel('keys', false); else if (isolate.mode) legend.clear(); else clearSelection(); },
+      escape: () => { if (tour.isActive()) tour.exit(); else if (!els.keys.hidden) togglePanel('keys', false); else if (isolate.mode) legend.clear(); else clearSelection(); },
       fit, focusSearch: () => search.focus(), bandSnap, cycleLabel, enter: () => { if (hover >= 0) focusNode(hover); },
       jump: (dir) => jump(dir), stepSession: (dir, n) => { togglePanel('time', true); timeline.step(dir, n); },
       toggleKeys: () => togglePanel('keys'), toggleLayout, toggleTime: () => togglePanel('time'), toggleGuide: () => togglePanel('guide'), toggleNames, pulse: () => { if (sel.kind === 'd') pulse(sel.idx); },
       toggleStage: () => setStage(stageName === 'blueprint' ? 'galaxy' : 'blueprint'),
       toggleBook: () => toggleBook(),
+      tourActive: () => tour.isActive(), tourStep: (d) => { if (d > 0) tour.next(); else tour.prev(); },
     } });
     renderKeys();
 
@@ -597,7 +633,7 @@ function boot() {
       const x = document.createElement('button'); x.className = 'a-x'; x.type = 'button'; x.innerHTML = '&times;'; x.setAttribute('aria-label', 'Close shortcuts'); x.addEventListener('click', () => togglePanel('keys', false));
       head.append(h, x);
       const body = document.createElement('div'); body.className = 'a-panel-body';
-      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], ['Tab', 'cycle labelled statements'], ['Enter', 'open the highlighted statement'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'sun ⇄ cross-section'], ['S', 'galaxy ⇄ blueprint stage'], ['B', 'the companion book'], ['T', 'time-lapse'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
+      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], ['Tab', 'cycle labelled statements'], ['Enter', 'open the highlighted statement'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'sun ⇄ cross-section'], ['S', 'galaxy ⇄ blueprint stage'], ['B', 'the companion book'], ['← → (in a tour)', 'previous / next stop'], ['T', 'time-lapse'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
       const table = document.createElement('table');
       for (const [k, v] of rows) { const tr = document.createElement('tr'); const td1 = document.createElement('td'); const kb = document.createElement('kbd'); kb.textContent = k; td1.appendChild(kb); const td2 = document.createElement('td'); td2.textContent = v; tr.append(td1, td2); table.appendChild(tr); }
       body.appendChild(table);
@@ -634,6 +670,7 @@ function boot() {
     crumbs([{ text: 'Atlas', fn: () => fit() }]);
     if (initial.book) toggleBook(true);
     applyFocus(initial.focus, !initial.v);
+    if (initial.tour) { const ti = tour.byId(initial.tour); if (ti >= 0) tour.start(ti, initial.stop || 0); }
     void st0;
     store.subscribe((s, keys) => {
       if (keys.includes('focus') && ((s.focus || null) !== currentFocusString())) applyFocus(s.focus, true);
@@ -648,6 +685,12 @@ function boot() {
       if (keys.includes('t')) { renderer.setSession(s.t === null ? 65535 : s.t); }
       if (keys.includes('v') && s.v && s.v !== camera.toV()) camera.fromV(s.v);
       if (keys.includes('book') && s.book !== !els.book.hidden) toggleBook(s.book);
+      if (keys.includes('tour') || keys.includes('stop')) {
+        const cur = tour.current();
+        if (!s.tour) { if (cur) tour.exit(); }
+        else if (!cur || cur.id !== s.tour) { const ti = tour.byId(s.tour); if (ti >= 0) tour.start(ti, s.stop || 0); }
+        else if (s.stop !== null && s.stop !== undefined && s.stop !== cur.stop) tour.goto(s.stop);
+      }
     });
     function currentFocusString() { if (sel.kind === 'd') return (sel.idx >= atlas.nDecl ? 'b:' : 'd:') + atlas.name(sel.idx); if (sel.kind === 'm') return 'm:' + atlas.moduleName(sel.idx); if (sel.kind === 'r') return 'r:' + atlas.regionSlug(sel.idx); return null; }
     function applyFocus(f, fly) {
@@ -687,8 +730,10 @@ function boot() {
     debug.setLayout = (t) => { layoutT = t; renderer.setLayoutT(t); margin.setLayout(t > 0.5 ? 'strata' : 'sun'); labelsDirty = true; };
     debug.frame = () => new Promise((r) => { renderer.invalidate(); const off = renderer.onFrame(() => { off(); r(); }); });
     debug.book = () => ({ open: book.isOpen(), chapters: book.chapterCount(), authored: book.authoredCount(), route: activeRoute });
+    debug.tour = () => tour.current();
+    debug.startTour = (k, st2) => tour.start(k, st2 || 0); debug.tourNext = () => tour.next(); debug.tourExit = () => tour.exit();
     debug.toggleBook = toggleBook; debug.showRoute = showRoute; debug.peekRegion = peekRegion;
-    api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline; api.margin = margin; api.callouts = callouts; api.book = book;
+    api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline; api.margin = margin; api.callouts = callouts; api.book = book; api.tour = tour;
     // last-resort safety: if the first frame never fires (context lost at once), resolve anyway
     setTimeout(() => { if (!firstFrame) resolveReady(); }, 4000);
   }

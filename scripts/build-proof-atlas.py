@@ -1873,24 +1873,33 @@ def build_pathways(A):
         log("client-app.js unreadable — the manifest carries no pathways")
         return [], {"pathways": 0, "stepsResolved": 0, "stepsDropped": 0, "sourceRead": False}
     raw = extract_named_pathways(src)
-    id_to_file = {}
+    id_to_node = {}
     for nd in (A.sorry_db.get("nodes") or []):
         if nd.get("id") and nd.get("file"):
-            id_to_file[nd["id"]] = nd["file"]
+            id_to_node[nd["id"]] = nd
     out, kept, dropped = [], 0, 0
     for p in raw:
         steps = []
+        # stops carry the guided-tour narration: one entry PER RESOLVED STEP ID
+        # (consecutive same-file ids stay separate stops — two chapters of prose
+        # can live in one file), while `steps` keeps the deduplicated file list
+        # the route polyline draws. Keys are compact (f/l/d) because the
+        # manifest is fetched before the first frame (graph-audit b3 budget).
+        stops = []
         for sid in p["steps"]:
-            f = id_to_file.get(sid)
+            nd = id_to_node.get(sid)
+            f = nd.get("file") if nd else None
             if not f:
                 dropped += 1
                 continue
+            stops.append({"f": f, "l": collapse_ws(nd.get("label") or "") or sid,
+                          "d": truncate_words(nd.get("desc") or "", 160)})
             if steps and steps[-1] == f:
                 continue
             steps.append(f)
             kept += 1
         out.append({"id": p["id"], "label": p["label"], "description": p["description"],
-                    "color": p["color"], "steps": steps})
+                    "color": p["color"], "steps": steps, "stops": stops})
     return out, {"pathways": len(out), "stepsResolved": kept, "stepsDropped": dropped, "sourceRead": True}
 
 
