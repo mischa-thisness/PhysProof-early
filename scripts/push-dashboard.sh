@@ -1172,6 +1172,25 @@ entries.sort(key=lambda e: e['session_id'])
 # while flooring sync time at ~3-8s for the same 32 chunks.
 import tempfile, math
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+# `HTTP 000` means curl never got a response, which is FOUR different
+# situations wearing one number. s856: 782/782 chunks reported `HTTP 000`
+# while the dashboard was serving fine and the credentials were valid — the
+# local stub resolver had gone deaf for this zone — and it took four probes
+# to tell that apart from "the server is down". curl's own exit code already
+# separates them, so report it.
+CURL_CAUSES = {
+    6: 'DNS: could not resolve host (local resolver, not the server)',
+    7: 'could not connect to host',
+    28: 'operation timed out',
+    35: 'TLS handshake failed',
+    60: 'certificate verification failed',
+}
+
+
+def _curl_cause(rc):
+    return CURL_CAUSES.get(rc, 'curl exit %d' % rc)
+
 CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
 # PARALLEL_WORKERS MUST be 1 (s576). The /api/session handler does a
 # read-modify-write on ONE shared KV key ("sessions"): get -> merge -> put.
@@ -1213,6 +1232,9 @@ def _push_one_chunk(ci_chunk):
             code = lines[-1] if lines else '?'
             if code == '200':
                 return (ci, len(chunk), True, None)
+            if code == '000':
+                return (ci, len(chunk), False,
+                        'HTTP 000 — ' + _curl_cause(r.returncode))
             return (ci, len(chunk), False, f'HTTP {code}')
         except Exception as e:
             return (ci, len(chunk), False, str(e))
