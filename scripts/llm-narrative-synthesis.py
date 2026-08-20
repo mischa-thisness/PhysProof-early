@@ -353,9 +353,16 @@ def priority_fatigue_snapshot(top: int = 6) -> str:
     if fatigued:
         lines.append("- FATIGUED (do NOT propose as a fresh swing; redirect to the "
                      "charter build-queue):")
+        # s856: this cap sits exactly at the current FATIGUED population, so a
+        # seventh target would vanish without a trace. Disclose the total —
+        # a capped list read as complete is how the proposal snapshot
+        # manufactured a false contradiction this session.
         for name in fatigued[:6]:
             hint = _attempt_suggest(name)
             lines.append(f"    - {name}" + (f" — {hint}" if hint else ""))
+        if len(fatigued) > 6:
+            lines.append(f"    - (+{len(fatigued) - 6} more FATIGUED, not listed "
+                         f"— {len(fatigued)} in total)")
 
     return "\n".join(lines).strip()
 
@@ -405,21 +412,45 @@ def detector_findings_snapshot() -> str:
     if nc:
         highs = [f for f in nc.get("findings", []) if f.get("severity") == "high"]
         if highs:
+            more = (f" (+{len(highs) - 5} more, {len(highs)} total)"
+                    if len(highs) > 5 else "")
             parts.append("name-claim HIGH (near-certain compiled false identifiers): "
-                         + ", ".join(f.get("decl_name", "?") for f in highs[:5]))
+                         + ", ".join(f.get("decl_name", "?") for f in highs[:5]) + more)
     return "\n".join(parts)
+
+
+# The governance queue is small and its NEWEST entries are the ones a session
+# needs; a cap that keeps the oldest is the wrong cap. s856: with 20 open, the
+# previous `rows[:16]` silently dropped exactly `prop-2026-08-19-002/-003/-004`
+# and `prop-2026-08-20-001` — the four filed in the preceding two sessions —
+# and the narrative, reading its truncated input faithfully, reported a
+# "cross-source contradiction" against the briefing's own governance section
+# (which was correct and listed all 20) and told the reader to distrust it. A
+# silent cap does not merely omit; downstream it manufactures findings.
+PROPOSAL_ROWS_CAP = 24
 
 
 def open_proposals_snapshot() -> str:
     """s711 v3: the governance queue — proposals awaiting Mischa are standing
     context the narrative should track across sessions (what is blocked on a
-    decision vs on work)."""
+    decision vs on work).
+
+    Newest first, and any truncation is DISCLOSED (s856)."""
     q = _read_json(".proposals.json")
     if not q:
         return ""
-    rows = [f"- {p.get('id')}: {p.get('title')}"
-            for p in q.get("proposals", []) if p.get("status") == "open"]
-    return "\n".join(rows[:16])
+    opens = [p for p in q.get("proposals", []) if p.get("status") == "open"]
+    # newest first — `.proposals.json` is append-only, so file order is
+    # creation order and reversing it puts the live decisions at the top.
+    opens = list(reversed(opens))
+    rows = [f"- {p.get('id')}: {p.get('title')}" for p in opens]
+    shown = rows[:PROPOSAL_ROWS_CAP]
+    dropped = len(rows) - len(shown)
+    if dropped > 0:
+        shown.append(f"- (+{dropped} further open proposal(s) not shown here — "
+                     f"{len(rows)} open in total; this list is capped, so do "
+                     f"NOT infer that an id absent here is unfiled)")
+    return "\n".join(shown)
 
 
 def process_experiments_snapshot() -> str:

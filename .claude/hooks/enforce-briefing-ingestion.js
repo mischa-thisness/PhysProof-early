@@ -61,8 +61,22 @@ process.stdin.on('end', () => {
     const verifier = path.join(projectRoot, 'scripts', 'verify-docs-read.py');
     let verdict = null;
     if (fs.existsSync(verifier)) {
+      // Measure the SUBJECT, not the neighbour (s856). The hook input names
+      // the CALLING session's transcript (data.transcript_path). Without it
+      // the verifier falls back to newest-mtime in the shared project
+      // transcript dir — in a multi-seat tree (33 live sessions measured
+      // s856, one a busy autonomous loop writing continuously) that samples
+      // whichever peer wrote last: a fully-compliant dispatcher read 0/40
+      // twice in one hour, and a non-compliant one could equally free-ride
+      // on a compliant peer's transcript. Same instrument class as the
+      // header-budget probe that measured absent chrome (s851): assert the
+      // subject exists before trusting the measurement.
+      const vArgs = [verifier, '--json'];
+      if (typeof data.transcript_path === 'string' && data.transcript_path) {
+        vArgs.push('--transcript', data.transcript_path);
+      }
       const r = require('child_process').spawnSync(
-        'python3', [verifier, '--json'],
+        'python3', vArgs,
         { cwd: projectRoot, encoding: 'utf8', timeout: 10000 });
       try { verdict = JSON.parse(r.stdout); } catch (e) { verdict = null; }
     }

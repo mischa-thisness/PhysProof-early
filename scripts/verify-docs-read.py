@@ -249,7 +249,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tier", choices=["session", "agent"], default="session")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--transcript", help="explicit transcript path (testing)")
+    ap.add_argument("--transcript",
+                    help="explicit transcript path — the PreToolUse hook "
+                         "passes the calling session's transcript_path here "
+                         "(s856: newest-mtime fallback races across peer "
+                         "sessions in a multi-seat tree); also used by tests")
     ap.add_argument("--self-test", action="store_true",
                     help="run both-direction fixtures and exit")
     args = ap.parse_args()
