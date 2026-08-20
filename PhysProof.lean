@@ -474,6 +474,7 @@ import PhysProof.Foundations.Cognition.A2Constraint
 import PhysProof.Foundations.Cognition.BisimUndecidable
 import PhysProof.Foundations.Cognition.AppraisalSurprisal
 import PhysProof.Validation.CognitiveArchitectureTest
+import PhysProof.Validation.CollectiveComputationTest
 import PhysProof.Foundations.Metatheory.CommonModelCompiled
 import PhysProof.Interactive.Explore
 

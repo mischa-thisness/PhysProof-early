@@ -149,10 +149,11 @@ emptiness exclusion and a 1/N lower bound. The complementary redundancy identity
 for pure global states is also fully proved via Schmidt complement symmetry in three
 lines. These results connect directly to experiments: the mutual information plateau has
 been confirmed in photonic systems and, as recently as 2025, in superconducting circuits.
-The single remaining sorry is generic_quantum_darwinism (Brandao, Piani and Horodecki
-2015), which requires Haar measure concentration and Levy's lemma on high-dimensional
-spheres -- infrastructure well beyond current Mathlib -- making it a long-term target
-rather than a near-term gap.
+The module is sorry-free, but generic_quantum_darwinism (Brandao, Piani and Horodecki
+2015) is conditional-form: the Haar-concentration plateau (Levy's lemma on
+high-dimensional spheres -- infrastructure well beyond current Mathlib) enters as the
+explicit hplateau hypothesis rather than being derived, so its unconditional form is a
+long-term target rather than a near-term gap.
 -/
 
 set_option autoImplicit false
@@ -188,6 +189,13 @@ The entropy oracles `S_fragment` and `S_system_fragment` provide the
 von Neumann entropies of the reduced states on fragment subsets and
 system-fragment composites, respectively. These are the physical
 observables that determine the mutual information plateau.
+
+Note on generality: the oracle fields constrain only nonnegativity and
+subadditivity, so the structure accepts ANY entropy functional
+satisfying those axioms — Shannon entropy of a classical joint
+distribution included (see `ClassicalBroadcast.lean` for a classical
+instance). The von Neumann reading above is the intended physical
+interpretation, and `hsystem_entropy` pins the system entropy to it.
 
 Reference: Zurek (2009), §1, Fig. 1. -/
 @[nolint checkUnivs] -- H_S and H_E universes only appear together in max
