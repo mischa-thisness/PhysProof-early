@@ -522,11 +522,81 @@ theorem broadcastQubit_full_env_ceiling :
   rw [Finset.compl_univ, broadcastQubit_I_empty] at h
   linarith
 
+/-- The GHZ mutual-information profile on every nonempty proper fragment:
+I(S:F) = S(ρ_S). Generalizes `broadcastQubit_plateau` from `{0}` to any
+fragment strictly between ∅ and the full environment — the whole plateau,
+not one point of it. -/
+theorem broadcastQubit_mutualInfo_of_ne (F : Finset (Fin 2)) (hFe : F ≠ ∅)
+    (hFu : F ≠ Finset.univ) :
+    fragmentMutualInfo broadcastQubitSetup F =
+      broadcastQubitSetup.system_entropy := by
+  show vonNeumannEntropy mixedQubit +
+      (if F = ∅ then 0 else vonNeumannEntropy mixedQubit) -
+      (if F = Finset.univ then 0 else vonNeumannEntropy mixedQubit) =
+    vonNeumannEntropy mixedQubit
+  rw [if_neg hFe, if_neg hFu]
+  ring
+
+/-- **At δ = ½ the GHZ minimum sufficient fraction is exactly ½**: one
+environment qubit is needed and suffices to meet the half-information
+threshold I(S:F) ≥ ½·S(ρ_S). Membership via the plateau at `{0}`; the
+lower bound because the threshold rejects ∅ (I(S:∅) = 0 < ½·S, as
+S(ρ_S) > 0 by `mixedQubit_entropy_pos`). Proof shape follows
+`bellPair_minSufficientFraction` (ObjectivitySharpness, s845). -/
+theorem broadcastQubit_minSufficientFraction :
+    minSufficientFraction broadcastQubitSetup (1/2) = 1/2 := by
+  have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos
+  have hmem : fragmentMutualInfo broadcastQubitSetup {0} ≥
+      (1 - 1/2) * broadcastQubitSetup.system_entropy := by
+    rw [broadcastQubit_plateau]
+    show vonNeumannEntropy mixedQubit ≥
+      (1 - 1/2) * vonNeumannEntropy mixedQubit
+    linarith
+  unfold minSufficientFraction
+  apply le_antisymm
+  · -- sInf ≤ ½ via the member {0}.
+    apply csInf_le
+    · refine ⟨0, ?_⟩
+      rintro y ⟨F, hF, rfl⟩
+      positivity
+    · exact ⟨{0}, hmem, by norm_num⟩
+  · -- ½ ≤ every member: the threshold rejects ∅.
+    apply le_csInf
+    · exact ⟨(({0} : Finset (Fin 2)).card : ℝ) / 2, {0}, hmem, rfl⟩
+    · rintro y ⟨F, hF, rfl⟩
+      have hFe : F ≠ ∅ := by
+        rintro rfl
+        rw [broadcastQubit_I_empty] at hF
+        have hrw : (1 - 1/2 : ℝ) * broadcastQubitSetup.system_entropy =
+            (1/2) * vonNeumannEntropy mixedQubit := by
+          show (1 - 1/2 : ℝ) * vonNeumannEntropy mixedQubit = _
+          ring
+        rw [hrw] at hF
+        nlinarith
+      have hone : (1 : ℝ) ≤ (F.card : ℝ) := by
+        have h1 : 1 ≤ F.card :=
+          Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hFe)
+        exact_mod_cast h1
+      show (1 : ℝ) / 2 ≤ (F.card : ℝ) / (2 : ℕ)
+      push_cast
+      linarith
+
+/-- **The GHZ redundancy at δ = ½ is exactly 2** — both single-qubit
+fragments independently carry the system's full classical information.
+This is the theorem behind `broadcastQubit_objectivity_bound`'s docstring
+claim (which asserted R_½ = 2 in prose for four sessions before this
+proof existed — the s844 narrative-overclaim class, closed here). -/
+theorem broadcastQubit_redundancy :
+    redundancy broadcastQubitSetup (1/2) = 2 := by
+  unfold redundancy
+  rw [broadcastQubit_minSufficientFraction]
+  norm_num
+
 /-- **The probe: every hypothesis of the objectivity bound is jointly
 satisfiable** — exercised nondegenerately on the GHZ instance at
 δ = ½, L = S(ρ_S). The bound reads R_½ · ½·S ≤ 4·S, and the GHZ
-redundancy is R_½ = 2 (both single-qubit fragments suffice), so the
-inequality is honest: 2 · ½·S = S ≤ 4S. -/
+redundancy is R_½ = 2 — a theorem, `broadcastQubit_redundancy` above,
+not a prose claim — so the inequality is honest: 2 · ½·S = S ≤ 4S. -/
 theorem broadcastQubit_objectivity_bound :
     redundancy broadcastQubitSetup (1/2) *
       ((1 - 1/2) * broadcastQubitSetup.system_entropy) ≤
@@ -600,6 +670,9 @@ example : broadcastQubitSetup.system_entropy ≤ bekensteinBound 1 1 := by
 #check @objectivity_finite_in_bounded_region
 #check @broadcastQubitSetup
 #check @broadcastQubit_objectivity_bound
+#check @broadcastQubit_mutualInfo_of_ne
+#check @broadcastQubit_minSufficientFraction
+#check @broadcastQubit_redundancy
 
 end QuantumDarwinism
 
@@ -622,6 +695,9 @@ assert_no_sorry QuantumDarwinism.broadcastQubit_objectivity_bound
 assert_no_sorry QuantumDarwinism.broadcastQubit_plateau
 assert_no_sorry QuantumDarwinism.broadcastQubit_I_empty
 assert_no_sorry QuantumDarwinism.broadcastQubit_full_env_ceiling
+assert_no_sorry QuantumDarwinism.broadcastQubit_mutualInfo_of_ne
+assert_no_sorry QuantumDarwinism.broadcastQubit_minSufficientFraction
+assert_no_sorry QuantumDarwinism.broadcastQubit_redundancy
 end PhysProof
 -- ============================================================
 
@@ -641,5 +717,7 @@ assert_pure_kernel redundancy_le_of_capacity
 assert_pure_kernel objectivity_geometrically_bounded
 assert_pure_kernel objectivity_finite_in_bounded_region
 assert_pure_kernel broadcastQubit_objectivity_bound
+assert_pure_kernel broadcastQubit_minSufficientFraction
+assert_pure_kernel broadcastQubit_redundancy
 end PhysProof.QuantumDarwinism
 -- ============================================================
