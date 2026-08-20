@@ -6116,6 +6116,7 @@ var PP_MORE_ROUTES = [
   { href: '/glossary', action: 'glossary', label: 'Glossary' },
   { href: '/atlas', label: 'Proof Atlas (every declaration, GPU map)', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true },
+  { href: '/darwinism', label: 'Quantum Darwinism explorer', external: true },
   { href: '/feed.xml', label: 'RSS feed', external: true },
 ];
 // Milestone essays + project docs (formerly the phone-only hamburger menu).

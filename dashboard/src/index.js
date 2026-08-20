@@ -5,6 +5,7 @@ import { buildSpaHtml } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { CHSH_HTML } from './html/chsh.js';
+import { DARWINISM_HTML } from './html/darwinism.js';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE } from './atlas/serve.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
@@ -258,6 +259,12 @@ export default {
       // See docs/DASHBOARD-GLOSSARY.md#chsh and PhysProof/Physics/Quantum/BellTheorem.lean.
       if (path === "/chsh") {
         return new Response(CHSH_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+      }
+
+      // Quantum Darwinism plateau explorer — second hands-on physics surface.
+      // See PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound,BroadcastCircuit,ClassicalBroadcast}.lean.
+      if (path === "/darwinism") {
+        return new Response(DARWINISM_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // "The Field That Wants Me" — a compilation of every wondering from
