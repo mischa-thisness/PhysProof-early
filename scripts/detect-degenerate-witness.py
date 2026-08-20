@@ -149,6 +149,24 @@ EXISTS_CONCL_RE = re.compile(r"∃|\bNonempty\b")
 CONST_LAMBDA_RE = re.compile(
     r"fun\s+_(?:\s+_)?\s*=>\s*(?:\d|trivial\b|default\b|Unit\.unit\b|⟨⟩|\(\))"
 )
+# s856: `CONST_LAMBDA_RE` only recognises LITERAL constants, so it misses
+# `fun _ => x` for a bound `x` — a lambda that discards its argument just as
+# completely. Found while auditing a claim of mine that blamed an `Iff.mpr`
+# indirection; the indirection was irrelevant (this scanner is textual and
+# does not care about hops) and the numeral-vs-identifier distinction was the
+# whole of it.
+#
+# DELIBERATELY A SEPARATE, WEAKER CLASS. A first run over the tree returned 21
+# raw hits, of which 10 were `fun _ => rfl` — a PROOF term, not a witness —
+# and, of the rest, `isAware_underdetermines` (Markers.lean) uses `fun _ =>
+# true` as its INTENDED witness: the theorem's content is that two systems
+# differing only in that constant flag are both aware. So membership in this
+# class does NOT imply degeneracy. It is named for the syntax it matches and
+# rated `medium`, never `high`.
+PROOF_TERM_IDENTS = {"rfl", "trivial", "id", "le_rfl", "Iff.rfl", "rfl'"}
+CONST_IDENT_LAMBDA_RE = re.compile(
+    r"fun\s+_(?:\s+_)?\s*=>\s*([A-Za-z_][A-Za-z0-9_'!?]*)\s*(?=[,⟩])"
+)
 NONEMPTY_SIGMA_RE = re.compile(r"Nonempty\s*\(\s*(?:Σ|Sigma\b|PSigma\b|Σ')")
 EXISTS_TYPE_RE = re.compile(r"∃[^,]*:\s*Type\b")
 FUNC_EXISTS_RE = re.compile(r"∃\s*\(?\s*" + IDENT + r"\s*:\s*[^,]*→")
@@ -298,6 +316,27 @@ def _const_lambda_component(proof):
     false-positive class and are deliberately NOT flagged (live calibration
     2026-07-11: 6 of 13 raw constant-lambda hits were argument-position)."""
     for m in CONST_LAMBDA_RE.finditer(proof):
+        j = m.start() - 1
+        while j >= 0 and proof[j] in " \t\n":
+            j -= 1
+        if j < 0:
+            continue
+        c = proof[j]
+        if c in "⟨," or (c == "=" and j >= 1 and proof[j - 1] == ":"):
+            return m.group(0).strip()
+    return None
+
+
+def _const_ident_component(proof):
+    """`fun _ => <identifier>` in WITNESS position, excluding proof terms.
+
+    Same position filter as `_const_lambda_component` (constructor component
+    or structure field, never argument position). Returns None when the body
+    is a proof term such as `rfl` — those are lambdas over a hypothesis, not
+    constant data witnesses."""
+    for m in CONST_IDENT_LAMBDA_RE.finditer(proof):
+        if m.group(1) in PROOF_TERM_IDENTS:
+            continue
         j = m.start() - 1
         while j >= 0 and proof[j] in " \t\n":
             j -= 1
@@ -488,6 +527,16 @@ def mode_b_scan(file_cache, root, registry, stub_names):
                     local.append(("constant-lambda-witness", "high",
                                   f"constant-lambda constructor component "
                                   f"`{m}` closing an ∃/Nonempty conclusion"))
+                else:
+                    mi = _const_ident_component(proof)
+                    if mi:
+                        local.append(("constant-identifier-witness", "medium",
+                                      f"witness component `{mi}` discards its "
+                                      f"argument — constant in it. NOT a "
+                                      f"degeneracy verdict: constant is "
+                                      f"sometimes the intended witness "
+                                      f"(see isAware_underdetermines). Read "
+                                      f"the statement before acting."))
             if stub_names and concl and exi:
                 for s in head_idents(proof) & stub_names:
                     if s not in concl:

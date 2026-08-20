@@ -60,24 +60,36 @@ proof is one `exact` away from closing it, and that is precisely the escape
 the s468 NOTE refuses and `.refused-escapes.json` has registered since s579.
 Proving the escape exists is the finding; taking it would be the fraud.
 
-## A blind spot this module walked into, disclosed rather than left to be found
+## A blind spot this module walked into — and the correction (s855 → s856)
 
-`targetConclusion_holds` IS a degenerate-witness closure of an existential —
-by design, that is its whole point — and `detect-degenerate-witness.py` does
-**not** flag it, while it does flag the structurally identical
-`OS_massGap_existential_is_hypothesis_free` in `Reconstruction.lean`. The
-difference is not the mathematics: the scanner reads the proof *head*, and
-here the constant lambda `fun _ => x` lives inside the `mpr` branch of
-`targetConclusion_iff_exists_pos`, whose conclusion is an `Iff` and therefore
-never matches the ∃/`Nonempty` shape the detector looks for.
+`targetConclusion_iff_exists_pos` closes an ∃-bearing goal with the constant
+witness `fun _ => x`, and `detect-degenerate-witness.py` did not flag it.
 
-So an `iff` indirection is an evasion path for that scanner. Nothing here
-exploits it — the module is named for what it does and this paragraph exists
-— but a reader who trusts a clean degenerate-witness report should know the
-report cannot see one hop past the proof head. Recorded as a finding in
-session 855; not repaired here, because a scanner change belongs with the
-scanner and its own two-sided self-test, not with a statement audit.
--/
+**Session 855 recorded the wrong reason for that, and session 856 falsified
+it.** The s855 note blamed an indirection: the constant lambda sits inside the
+`mpr` branch of an `Iff`, so — the argument went — the scanner's proof-head
+matching could not see one hop past it. Tested directly in s856, that is
+false. The scanner is textual and does not care about hops: a witness of the
+form `foo.mpr ⟨fun _ => 0, h⟩` **is** flagged. What actually blocked it was
+much simpler and entirely local — `CONST_LAMBDA_RE` recognised only *literal*
+constants (`fun _ => 0`, `trivial`, `default`, …) and `fun _ => x` returns a
+bound *variable*, which discards its argument just as completely but did not
+match the pattern.
+
+The gap is now closed at the scanner (s856,
+`constant-identifier-witness`), deliberately as a **separate and weaker**
+class: a first run returned 21 raw hits, of which 10 were `fun _ => rfl` — a
+proof term, not a witness — and among the remainder
+`isAware_underdetermines` uses `fun _ => true` as its *intended* witness,
+since the theorem's content is that two systems differing only in that
+constant flag are both aware. Constant is sometimes exactly right. So the
+check is rated `medium`, is named for the syntax it matches rather than for a
+verdict, and says so in its own detail line.
+
+The episode is left written down because it is the more useful half: a
+mechanism asserted from a plausible story survived a commit, and only
+execution killed it. Four probes, one of which was a false red from an
+unrelated import error. -/
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
