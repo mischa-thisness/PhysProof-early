@@ -125,8 +125,8 @@ deliberately ignores; and the quantum side of the contrast (the double
 payout) lives in a different module, not in this town.
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness
+import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false

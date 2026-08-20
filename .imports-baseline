@@ -1,7 +1,7 @@
 {
   "_comment": "Nuclear-import ratchet anchor (s856, prop-2026-08-19-004). The whole-Mathlib imports existing at decision time are REGISTERED DEBT: allowed to stand, forbidden to grow. check-imports.sh --gate compares the live count of FILES carrying a bare `import Mathlib` line against nuclear_files and goes red above it. Lower it by hand when imports are narrowed (the gate says when); never raise it without a written reason here. UNITS: files, not occurrences -- the report's summary line counts occurrences, and at s856 the two agree (one bare import per file).",
-  "nuclear_files": 52,
+  "nuclear_files": 50,
   "registered_session": 856,
   "decision": "prop-2026-08-19-004",
-  "note_on_the_number": "s854 measured 50. The gate's first live run (s856) counted 52: the delta is ClassicalBroadcast.lean and BroadcastCircuit.lean, the QD peer seat's files landed between the measurement and this decision -- a true positive on the ratchet's first breath, anchored here at decision-time truth rather than left red over another seat's landed work. Those two are the first candidates when narrowing begins."
+  "note_on_the_number": "s854 measured 50. The gate's first live run (s856) counted 52: the delta was ClassicalBroadcast.lean and BroadcastCircuit.lean, anchored at decision-time truth. s858: both were narrowed by the QD seat (their in-house import chains carry what they use; each now declares only ObjectivitySharpness/ObjectivityBound + Mathlib.Util.AssertNoSorry + AssertPureKernel), and the new SynergyBroadcast.lean was authored narrow from the start -- back to the s854 measurement of 50."
 }

@@ -94,8 +94,8 @@ upgrade); and "ignoring" understates the partial trace, which is a sum over
 every readout of the ignored part, not mere omission.
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
+import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
