@@ -599,14 +599,21 @@ deps:
 sig-drift:
 	@python3 scripts/signature-registry.py
 
+# GATE since s856 (prop-2026-08-19-004): report, then the bare-sorry gate.
+# The convention decision behind it: `-- NOTE:` is the enforced standard
+# (CLAUDE.md's own prescription; all 7 live non-exempt sorrys comply);
+# the SORRY STATUS block still counts; HONEST_OPEN_GAP exempts.
 sorry-docs:
 	@python3 scripts/sorry-doc-audit.py
+	@python3 scripts/sorry-doc-audit.py --gate
 
-# sorry-docs is a REPORT and stays one (its intent is recorded in
-# .integrity-check-intent.json as of s854, with the measurement behind it).
-# Its self-test pins both documentation conventions so the s854 headline bug
-# -- reporting the EXEMPT fraction as "documented" -- cannot come back.
+# sorry-docs was a report through s855; since s856 (prop-2026-08-19-004) its
+# recipe also runs the bare-sorry gate. The self-tests below pin both
+# documentation conventions (so the s854 headline bug -- the EXEMPT fraction
+# wearing the word "documented" -- cannot come back) and both gate arms.
 sorry-docs-selftest: ; @python3 scripts/sorry-doc-audit.py --self-test
+imports-selftest: ; @bash scripts/check-imports.sh --self-test
+proof-metrics-gate-selftest: ; @python3 scripts/proof-metrics-gate.py --self-test
 
 csimp:
 	@bash scripts/csimp-scan.sh
@@ -619,8 +626,11 @@ csimp:
 csimp-gate: ; @python3 scripts/compiler-trust-scan.py --gate
 csimp-selftest: ; @python3 scripts/compiler-trust-scan.py --self-test
 
+# GATE since s856 (prop-2026-08-19-004): the full report (heavyweight, Lean
+# env), then the nuclear-import ratchet (pure grep vs .imports-baseline).
 imports:
 	@bash scripts/check-imports.sh
+	@bash scripts/check-imports.sh --gate
 
 axioms:
 	@bash scripts/axiom-audit.sh
@@ -634,8 +644,13 @@ envcheck:
 envcheck-force:
 	@bash scripts/envcheck.sh --force
 
+# GATE since s856 (prop-2026-08-19-004): the metrics run appends a fresh
+# .proof-metrics-db entry; the gate then reconciles its kernel-side
+# theorems_with_sorry against .sorry-db's source-side open+permanent.
+# Freshness is structural: the gate always compares the entry just written.
 proof-metrics:
 	@bash scripts/proof-metrics.sh
+	@python3 scripts/proof-metrics-gate.py
 
 noncomputable:
 	@python3 scripts/noncomputable-audit.py || true

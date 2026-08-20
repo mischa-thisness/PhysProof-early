@@ -10,6 +10,81 @@ shopt -s globstar  # Required for PhysProof/**/*.lean to recurse
 SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
 
+# ── --gate: the nuclear-import ratchet (s856, prop-2026-08-19-004) ──────────
+# The 50 whole-Mathlib imports existing at decision time are REGISTERED DEBT:
+# recorded in .imports-baseline, allowed to stand, forbidden to grow. A new
+# `import Mathlib` line turns this red. Lowering the baseline when imports
+# are narrowed is an explicit human edit of the baseline file (a ratchet is
+# lowered by hand, never raised by hand). Pure grep — none of the heavyweight
+# Lean machinery below runs in gate mode. Fail-closed (exit 2) when the
+# baseline file is missing or the count reads zero (a zero here means the
+# grep broke, not that the tree cleaned itself: 50 are permanent fixtures
+# until narrowed).
+count_nuclear() {
+    # single grep -c over the tree; `|| true` then default — the house idiom
+    # for grep's print-AND-exit-1 behaviour on zero matches (s854).
+    local n
+    n=$(grep -rl '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null | wc -l || true)
+    echo "${n:-0}"
+}
+
+if [ "${1:-}" = "--gate" ]; then
+    BASELINE_FILE=".imports-baseline"
+    if [ ! -f "$BASELINE_FILE" ]; then
+        echo "imports GATE: FAIL-CLOSED — $BASELINE_FILE missing (the ratchet has no anchor)"
+        exit 2
+    fi
+    BASELINE=$(grep -oE '"nuclear_files"[[:space:]]*:[[:space:]]*[0-9]+' "$BASELINE_FILE" | grep -oE '[0-9]+' || true)
+    BASELINE=${BASELINE:-}
+    if [ -z "$BASELINE" ]; then
+        echo "imports GATE: FAIL-CLOSED — no \"nuclear\" key in $BASELINE_FILE"
+        exit 2
+    fi
+    CURRENT=$(count_nuclear)
+    if [ "$CURRENT" -eq 0 ]; then
+        echo "imports GATE: FAIL-CLOSED — nuclear count reads 0; the grep broke (50 were permanent fixtures at s856)"
+        exit 2
+    fi
+    if [ "$CURRENT" -gt "$BASELINE" ]; then
+        echo "imports GATE: RED — $CURRENT files with 'import Mathlib' vs baseline $BASELINE."
+        echo "  Narrow the new import(s) to the specific Mathlib modules used, or"
+        echo "  (deliberately, with a reason) raise the baseline in $BASELINE_FILE."
+        grep -rl '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null | sed 's/^/    /'
+        exit 1
+    fi
+    if [ "$CURRENT" -lt "$BASELINE" ]; then
+        echo "imports GATE: green — $CURRENT nuclear vs baseline $BASELINE. Imports were narrowed: lower the baseline in $BASELINE_FILE to lock the gain in."
+    else
+        echo "imports GATE: green — $CURRENT nuclear imports, at baseline."
+    fi
+    exit 0
+fi
+
+if [ "${1:-}" = "--self-test" ]; then
+    # Two-sided: the counting function and the comparison must both flip.
+    TDIR=$(mktemp -d /tmp/imports-selftest-XXXXXX)
+    trap 'rm -rf "$TDIR"' EXIT
+    mkdir -p "$TDIR/PhysProof"
+    printf 'import Mathlib\ndef a := 1\n' > "$TDIR/PhysProof/Nuke.lean"
+    printf 'import Mathlib.Data.Real.Basic\ndef b := 2\n' > "$TDIR/PhysProof/Narrow.lean"
+    FAILS=0
+    N=$(cd "$TDIR" && grep -rl '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null | wc -l || true)
+    if [ "${N:-0}" -ne 1 ]; then
+        echo "  ✗ POSITIVE ARM: expected 1 nuclear import in fixture, counted ${N:-0}"; FAILS=1
+    fi
+    # the narrow import must NOT count — the pattern is anchored both ends
+    printf 'import Mathlib\n' >> "$TDIR/PhysProof/Narrow.lean"
+    N2=$(cd "$TDIR" && grep -rl '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null | wc -l || true)
+    if [ "${N2:-0}" -ne 2 ]; then
+        echo "  ✗ ARMS DID NOT SEPARATE: adding a nuclear line did not move the count (${N:-0} -> ${N2:-0})"; FAILS=1
+    fi
+    if [ "$FAILS" -eq 0 ]; then
+        echo "imports self-test PASSED (3 assertions: anchored pattern counts the nuclear file, skips the narrowed one, and moves when a nuclear line is added)"
+        exit 0
+    fi
+    exit 1
+fi
+
 # Collect all PhysProof module names
 MODULES=$(find PhysProof -name '*.lean' -not -path '*/Test/*' | \
     sed 's|/|.|g' | sed 's|\.lean$||' | sort)

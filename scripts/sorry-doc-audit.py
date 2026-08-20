@@ -160,7 +160,8 @@ def audit_sorry_docs(lean_dir):
             # colon, and the narrow pattern missed exactly one of seven on
             # its first run (Connection.lean:1617). Checked against source
             # rather than believed.
-            if re.search(r'--\s*NOTE\b[^:\n]*:', context, re.IGNORECASE):
+            has_note = bool(re.search(r'--\s*NOTE\b[^:\n]*:', context, re.IGNORECASE))
+            if has_note:
                 stats['note_style'] += 1
 
             if has_required and len(has_recommended) >= 2:
@@ -186,6 +187,24 @@ def audit_sorry_docs(lean_dir):
                     'line': line_num,
                 })
 
+            # GATE bucket (s856, prop-2026-08-19-004): a sorry is
+            # gate-compliant iff it is exempt (handled above), carries the
+            # structured SORRY STATUS block, OR carries the `-- NOTE:`
+            # standard CLAUDE.md § Core Principles actually prescribes.
+            # The decision that NOTE is the enforced standard (and SORRY
+            # STATUS a historical alternative that still counts) was taken
+            # in resolving prop-2026-08-19-004; before that decision this
+            # scanner correctly refused to gate (s854 counter-rule).
+            if not has_required and not has_note:
+                stats['bare'] = stats.get('bare', 0) + 1
+                findings.append({
+                    'type': 'bare_sorry',
+                    'severity': 'high',
+                    'file': rel,
+                    'line': line_num,
+                })
+
+    stats.setdefault('bare', 0)
     return findings, stats
 
 
@@ -332,6 +351,23 @@ def _self_test() -> int:
             fails.append("ARMS DID NOT SEPARATE: removing every documentation "
                          "comment left undocumented at "
                          f"{st['undocumented']}")
+        # GATE arms (s856): with Bare.lean present the gate bucket must be
+        # nonempty; on the corpus WITHOUT Bare.lean it must be empty — a
+        # NOTE-only sorry is gate-compliant even though the legacy
+        # `undocumented` counter counts it.
+        if st.get('bare', 0) != 1:
+            fails.append(f"GATE bucket: expected exactly 1 bare sorry "
+                         f"(Bare.lean), got {st.get('bare', 0)}")
+        import os as _os
+        _os.remove(_os.path.join(root, 'Bare.lean'))
+        _f3, st3 = audit_sorry_docs(root)
+        if st3.get('bare', 0) != 0:
+            fails.append(f"GATE NEGATIVE ARM: with Bare.lean removed the "
+                         f"bare bucket should be 0, got {st3.get('bare', 0)} "
+                         f"— a NOTE-only sorry is being gated")
+        if st3['total_sorrys'] != 4:
+            fails.append("GATE NEGATIVE ARM lost its subject: expected 4 "
+                         f"sorrys after removing Bare.lean, got {st3['total_sorrys']}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if fails:
@@ -339,10 +375,11 @@ def _self_test() -> int:
         for f_ in fails:
             print(f"  \u2717 {f_}")
         return 1
-    print("sorry-doc self-test PASSED (8 assertions: subject-exists, both "
+    print("sorry-doc self-test PASSED (11 assertions: subject-exists, both "
           "documentation conventions, the exempt bucket, the undocumented "
-          "count, that exempt is not counted as documented, and a two-arm "
-          "separation check that the verdict moves when the docs are stripped)")
+          "count, that exempt is not counted as documented, a two-arm "
+          "separation check that the verdict moves when the docs are "
+          "stripped, and both gate arms: bare fires, NOTE-only does not)")
     return 0
 
 
@@ -352,12 +389,41 @@ def main():
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--self-test', action='store_true',
                         help='pin both documentation conventions (s854)')
+    parser.add_argument('--gate', action='store_true',
+                        help='exit 1 on a BARE sorry: one that is neither '
+                             'exempt (HONEST_OPEN_GAP) nor documented by '
+                             'either convention (-- NOTE: per CLAUDE.md, or '
+                             'the historical SORRY STATUS block). Decided in '
+                             'prop-2026-08-19-004 (s856); exit 2 fail-closed '
+                             'when the scan sees zero sorrys.')
     args = parser.parse_args()
 
     if args.self_test:
         sys.exit(_self_test())
 
     doc_findings, doc_stats = audit_sorry_docs(LEAN_DIR)
+
+    if args.gate:
+        if doc_stats['total_sorrys'] == 0:
+            print('sorry-docs GATE: FAIL-CLOSED — the scan saw zero sorrys, '
+                  'which means the scanner is broken, not that the tree is '
+                  'clean (33 sorry tokens are permanent fixtures).')
+            sys.exit(2)
+        bare = [f for f in doc_findings if f['type'] == 'bare_sorry']
+        if bare:
+            print(f'sorry-docs GATE: RED — {len(bare)} bare sorry(s): '
+                  'no -- NOTE:, no SORRY STATUS block, no HONEST_OPEN_GAP '
+                  'exemption. Document each with a -- NOTE: comment '
+                  '(CLAUDE.md § Core Principles #4).')
+            for f_ in bare:
+                print(f"  {f_['file']}:{f_['line']}")
+            sys.exit(1)
+        print(f"sorry-docs GATE: green — {doc_stats['total_sorrys']} sorrys, "
+              f"{doc_stats.get('permanent_admission', 0)} exempt, "
+              f"{doc_stats['note_style']} NOTE-documented, "
+              f"{doc_stats['fully_documented'] + doc_stats['partial']} "
+              f"STATUS-documented, 0 bare.")
+        sys.exit(0)
     nc_findings, nc_stats = audit_noncomputable(LEAN_DIR)
 
     all_findings = doc_findings + nc_findings
