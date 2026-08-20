@@ -336,6 +336,213 @@ example (c : ℝ → unitary ℂ) (hc0 : c 0 = 1)
   solOdeUnitary_unique_on_window (ι := Unit) (fun _ _ => Complex.I) (fun _ => 1)
     (fun _ _ => by simp) () hc hc' (by rw [hc0, hc'0])
 
+/-! ## The transport set — the three laws, collected (session 857)
+
+Identity (`A = 0`), inverses (s855 §Reversal) and products (s856
+§EndpointRest) are each proved, at one common grade, for connections at rest
+near their endpoints. What the tree still lacked was an OBJECT: nothing
+*collected* the transports, so "the transports form a subgroup" was three
+sentences standing near each other rather than one. This section defines the
+set, proves the three membership laws against it, and proves the membership
+transfer into the unitary group.
+
+**Honest scope, three ways.** (1) The base is a time interval, not a manifold
+with loops: this is the transport structure of time-dependent `u(n)`-valued
+connections — the algebraic skeleton Ambrose–Singer sits on — and NOT bundle
+holonomy; no loop space, no base point, no curvature statement is made.
+(2) Membership quantifies over all durations `T > 0`: a fixed-duration
+version would not be closed under products, because durations add — which is
+exactly why the classical construction reparametrises loops to `[0,1]`, a
+rescaling this section does not need and does not build. (3) The set is
+DEFINED and the laws are PROVED, but no `Subgroup (unitary 𝔸)` instance is
+constructed: that packaging needs the subtype plumbing on top of
+`restTransport_mem_unitary` below, and is the named next brick rather than a
+casualty of rushing. -/
+
+section TransportSet
+
+open MatrixHorizontalLift in
+/-- **The rest-transport predicate.** `u` is the endpoint of a lift of some
+admissible coefficient — anti-Hermitian (`u(n)`-valued), norm-bounded, at
+rest near both ends — starting at `1`, with two-sided (`Icc`-grade)
+derivatives at every time of a positive duration.
+
+The norm bound is part of admissibility on purpose: a continuous coefficient
+on a compact window is bounded, so the physical inputs all qualify, and the
+bound is what lets membership TRANSFER into the unitary group
+(`restTransport_mem_unitary`) rather than being assumed there. -/
+def IsRestTransport (u : 𝔸) : Prop :=
+  ∃ (T ε : ℝ) (C : ℝ≥0) (A : ℝ → 𝔸) (g : ℝ → 𝔸),
+    0 < T ∧ 0 < ε ∧
+    (∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C) ∧
+    (∀ t ∈ Icc (0 : ℝ) T, star (A t) = -A t) ∧
+    RestsAtEnds A T ε ∧
+    g 0 = 1 ∧ g T = u ∧
+    ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t
+
+/-- **The membership transfer: every rest transport is unitary.** The window
+conservation law (`matrixLift_mem_unitary_Icc`) applied to the defining data,
+from `g 0 = 1 ∈ unitary 𝔸`. This is what earns `star u` the name `u⁻¹` in
+the inverse law below, and it is the bridge the future
+`Subgroup (unitary 𝔸)` packaging will ride. -/
+theorem restTransport_mem_unitary {u : 𝔸} (hu : IsRestTransport u) :
+    u ∈ unitary 𝔸 := by
+  obtain ⟨T, ε, C, A, g, hT, hε, hC, hanti, hrest, hg0, hgT, hg⟩ := hu
+  have h0 : g 0 ∈ unitary 𝔸 := by rw [hg0]; exact one_mem _
+  have key := matrixLift_mem_unitary_Icc A g C hC hanti hg h0
+  rw [← hgT]
+  exact key T ⟨hT.le, le_rfl⟩
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+open MatrixHorizontalLift in
+/-- **Law 1: the identity is a rest transport.** The zero coefficient — at
+rest everywhere, anti-Hermitian and bounded trivially — lifts to the
+constant curve `1`. -/
+theorem one_mem_restTransport : IsRestTransport (1 : 𝔸) := by
+  refine ⟨1, 1, 0, fun _ => 0, fun _ => 1, one_pos, one_pos, ?_, ?_, ?_, rfl, rfl, ?_⟩
+  · intro t _; simp
+  · intro t _; simp
+  · exact ⟨fun _ _ _ => rfl, fun _ _ _ => rfl⟩
+  · intro t _
+    simpa using hasDerivWithinAt_const t (Icc (0 : ℝ) 1) (1 : 𝔸)
+
+open MatrixHorizontalLift in
+/-- **Law 2: closure under `star`, which IS the inverse.** If `g` lifts `A`
+from `1` to `u`, then `σ ↦ g (T − σ) * star u` lifts the reversed coefficient
+`σ ↦ −A (T − σ)` from `1` to `star u` — the s855 reversal at the `Icc` grade,
+right-translated by the endpoint. The reversed coefficient is anti-Hermitian
+(the `u(n)` closure of s855), same-bounded, and at rest by
+`restsAtEnds_reverse`. No unitarity premise: `restTransport_mem_unitary`
+supplies both endpoint equations from the membership itself. -/
+theorem star_mem_restTransport {u : 𝔸} (hu : IsRestTransport u) :
+    IsRestTransport (star u) := by
+  have huU : u ∈ unitary 𝔸 := restTransport_mem_unitary hu
+  obtain ⟨T, ε, C, A, g, hT, hε, hC, hanti, hrest, hg0, hgT, hg⟩ := hu
+  refine ⟨T, ε, C, fun σ => -A (T - σ), fun σ => g (T - σ) * star u,
+    hT, hε, ?_, ?_, restsAtEnds_reverse A T ε hrest, ?_, ?_, ?_⟩
+  · -- the bound survives reversal
+    intro t ht
+    obtain ⟨ht0, htT⟩ := ht
+    have hmem : T - t ∈ Icc (0 : ℝ) T := ⟨by linarith, by linarith⟩
+    show ‖-A (T - t)‖₊ ≤ C
+    rw [nnnorm_neg]
+    exact hC (T - t) hmem
+  · -- anti-Hermitian survives reversal
+    intro t ht
+    obtain ⟨ht0, htT⟩ := ht
+    have hmem : T - t ∈ Icc (0 : ℝ) T := ⟨by linarith, by linarith⟩
+    show star (-A (T - t)) = -(-A (T - t))
+    rw [star_neg, hanti (T - t) hmem]
+  · -- starts at 1: g (T − 0) · u⁻¹ = u · star u = 1
+    show g (T - 0) * star u = 1
+    rw [sub_zero, hgT]
+    exact (Unitary.mem_iff.mp huU).2
+  · -- ends at star u
+    show g (T - T) * star u = star u
+    rw [sub_self, hg0, one_mul]
+  · -- the reversed, right-translated curve solves the reversed equation
+    intro s hs
+    have h := (matrixLift_reverse A T g hg s hs).mul_const (star u)
+    have heq : -(-A (T - s) * g (T - s)) * star u
+        = -(-A (T - s) * (g (T - s) * star u)) := by noncomm_ring
+    rw [heq] at h
+    exact h
+
+omit [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+open MatrixHorizontalLift in
+/-- **Law 3: closure under multiplication.** The s856 concatenation realises
+`v * u` — the product in `transport_comp`'s order (first `u`, then `v`) —
+over the summed duration. The seam agreement is NOT a premise: both
+coefficients vanish at the handover by their own rest conditions
+(`seam_agree_of_restsAtEnds`), which is the entire point of endpoint rest.
+Bound `max C₁ C₂`; rest window `min ε₁ ε₂`. -/
+theorem mul_mem_restTransport {u v : 𝔸}
+    (hu : IsRestTransport u) (hv : IsRestTransport v) :
+    IsRestTransport (v * u) := by
+  obtain ⟨T₁, ε₁, C₁, A₁, g₁, hT₁, hε₁, hC₁, hanti₁, hrest₁, hg₁0, hg₁T, hg₁⟩ := hu
+  obtain ⟨T₂, ε₂, C₂, A₂, g₂, hT₂, hε₂, hC₂, hanti₂, hrest₂, hg₂0, hg₂T, hg₂⟩ := hv
+  have hseam : A₁ T₁ = A₂ 0 := by
+    rw [hrest₁.2 T₁ (by linarith) le_rfl, hrest₂.1 0 le_rfl hε₂]
+  refine ⟨T₁ + T₂, min ε₁ ε₂, max C₁ C₂, concatCoeff A₁ A₂ T₁,
+    concatLift g₁ g₂ T₁, by linarith, lt_min hε₁ hε₂, ?_, ?_, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  · -- the bound: whichever branch, ≤ its own constant ≤ the max
+    intro t ht
+    obtain ⟨ht0, htT⟩ := ht
+    by_cases hlt : t < T₁
+    · have : concatCoeff A₁ A₂ T₁ t = A₁ t := by simp [concatCoeff, hlt]
+      rw [this]
+      exact le_trans (hC₁ t ⟨ht0, hlt.le⟩) (le_max_left _ _)
+    · have : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by simp [concatCoeff, hlt]
+      rw [this]
+      replace hlt : T₁ ≤ t := not_lt.mp hlt
+      exact le_trans (hC₂ (t - T₁) ⟨by linarith, by linarith⟩) (le_max_right _ _)
+  · -- anti-Hermitian: branchwise
+    intro t ht
+    obtain ⟨ht0, htT⟩ := ht
+    by_cases hlt : t < T₁
+    · have h : concatCoeff A₁ A₂ T₁ t = A₁ t := by simp [concatCoeff, hlt]
+      rw [h]
+      exact hanti₁ t ⟨ht0, hlt.le⟩
+    · have h : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by simp [concatCoeff, hlt]
+      rw [h]
+      replace hlt : T₁ ≤ t := not_lt.mp hlt
+      exact hanti₂ (t - T₁) ⟨by linarith, by linarith⟩
+  · -- rest at the low end: below min ε₁ ε₂, whichever branch owns t vanishes
+    intro t ht0 htε
+    by_cases hlt : t < T₁
+    · have h : concatCoeff A₁ A₂ T₁ t = A₁ t := by simp [concatCoeff, hlt]
+      rw [h]
+      exact hrest₁.1 t ht0 (lt_of_lt_of_le htε (min_le_left _ _))
+    · have h : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by simp [concatCoeff, hlt]
+      rw [h]
+      replace hlt : T₁ ≤ t := not_lt.mp hlt
+      have hε₂' : t - T₁ < ε₂ := by
+        have := lt_of_lt_of_le htε (min_le_right ε₁ ε₂)
+        linarith
+      exact hrest₂.1 (t - T₁) (by linarith) hε₂'
+  · -- rest at the high end
+    intro t htlo hthi
+    by_cases hlt : t < T₁
+    · have h : concatCoeff A₁ A₂ T₁ t = A₁ t := by simp [concatCoeff, hlt]
+      rw [h]
+      have hεle : min ε₁ ε₂ ≤ ε₁ := min_le_left _ _
+      exact hrest₁.2 t (by linarith) hlt.le
+    · have h : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by simp [concatCoeff, hlt]
+      rw [h]
+      replace hlt : T₁ ≤ t := not_lt.mp hlt
+      have hεle : min ε₁ ε₂ ≤ ε₂ := min_le_right _ _
+      exact hrest₂.2 (t - T₁) (by linarith) (by linarith)
+  · -- starts at 1
+    rw [concatLift_zero g₁ g₂ T₁ hT₁.le, hg₁0]
+  · -- ends at v * u
+    rw [concatLift_end g₁ g₂ T₁ T₂ hT₂, hg₂T, hg₁T]
+  · -- the splice solves the concatenated equation, two-sided
+    exact matrixLift_concat_Icc A₁ A₂ T₁ T₂ hT₁.le hT₂.le g₁ g₂ hg₂0 hseam hg₁ hg₂
+
+-- Type-check verification (Core Principle 6)
+#check @IsRestTransport
+#check @restTransport_mem_unitary
+#check @one_mem_restTransport
+#check @star_mem_restTransport
+#check @mul_mem_restTransport
+
+-- Inline probe (Core Principle 6): the three laws COMPOSE — the set is
+-- closed under the compound star (v · u), with the unitarity that the
+-- inverse law needs supplied by the transfer, not assumed. This is the
+-- shape the future Subgroup packaging will use.
+example {u v : 𝔸} (hu : IsRestTransport u) (hv : IsRestTransport v) :
+    IsRestTransport (star (v * u)) :=
+  star_mem_restTransport (mul_mem_restTransport hu hv)
+
+-- Inline probe: the transfer is consistent with the laws — the product of
+-- two members is unitary via the SET, without touching either lift.
+example {u v : 𝔸} (hu : IsRestTransport u) (hv : IsRestTransport v) :
+    v * u ∈ unitary 𝔸 :=
+  restTransport_mem_unitary (mul_mem_restTransport hu hv)
+
+end TransportSet
+
 end UnitaryBundleLift
 end PhysProof
 
@@ -347,6 +554,10 @@ assert_no_sorry UnitaryBundleLift.exists_solOdeUnitary
 assert_no_sorry UnitaryBundleLift.solOdeUnitary_unique_on_window
 assert_no_sorry UnitaryBundleLift.exists_bundle_horizontalLift_unitary
 assert_no_sorry UnitaryBundleLift.exists_bundle_horizontalLift_unitary_from
+assert_no_sorry UnitaryBundleLift.restTransport_mem_unitary
+assert_no_sorry UnitaryBundleLift.one_mem_restTransport
+assert_no_sorry UnitaryBundleLift.star_mem_restTransport
+assert_no_sorry UnitaryBundleLift.mul_mem_restTransport
 end PhysProof
 -- ============================================================
 
@@ -360,5 +571,9 @@ assert_pure_kernel exists_solOdeUnitary
 assert_pure_kernel solOdeUnitary_unique_on_window
 assert_pure_kernel exists_bundle_horizontalLift_unitary
 assert_pure_kernel exists_bundle_horizontalLift_unitary_from
+assert_pure_kernel restTransport_mem_unitary
+assert_pure_kernel one_mem_restTransport
+assert_pure_kernel star_mem_restTransport
+assert_pure_kernel mul_mem_restTransport
 end PhysProof.UnitaryBundleLift
 -- ============================================================
