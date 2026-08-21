@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T20:54:51-06:00 -->
+<!-- Last updated: 2026-08-20T21:10:11-06:00 -->
 
 ## Current Project State
 
@@ -311,16 +311,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       870 sessions
+       871 sessions
 
 ### Next Priority
-1. **The `O(ε²)` expansion** — unchanged, and now the only remaining brick
-   between this development and a statement relating `holonomySet` to
-   curvature.
-2. **Multiplicativity under shared edges** — the interior-edge cancellation
-   that makes two adjacent rectangle holonomies multiply, which is what would
-   make `holonomySet` closer to a group in its own right.
-3. **A lower bound on `closure (holonomySet P)`** for a concrete `P` — the
-   quaternion `constPlanar quatI quatJ` already contains `−1` (s865), so its
-   holonomy group contains `{±1}`; whether it is all of `SU(2)` is open and
-- …(truncated — see latest journal)
+1. **The `O(ε²)` expansion** — unchanged from s868, s869 and s870, and now the
+   single remaining brick before curvature and holonomy can be related.
+2. **Compute `closure (holonomySet (constPlanar quatI quatJ …))`** — `{±1}` or
+   all of `SU(2)`? The first Ambrose–Singer-shaped question this development
+   can state.
+3. **Multiplicativity under shared edges** — still the structural gap that
+   would make `holonomySet` closer to a group in its own right.

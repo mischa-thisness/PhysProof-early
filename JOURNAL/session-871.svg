@@ -1,0 +1,88 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 871: last session put a ceiling on the holonomy group; this session puts an element under it, the minus one computed six sessions earlier over the quaternions">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 871 - a ceiling is only news if something is under it")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "closure(holonomySet P) inside restTransportSubgroup")
+  (40, 78, 190, 10, "s870: THE UPPER BOUND")
+  (182, 180, 8, 11, "1")
+  (542, 180, 8, 11, "1")
+  (546, 140, 16, 12, "minus 1")
+  (44, 194, 230, 9, "true even if the group were trivial")
+  (330, 130, 12, 14, "so")
+  (400, 78, 200, 10, "s871: AN ELEMENT UNDER IT")
+  (404, 194, 240, 9, "rectHolonomy is a MEMBER, and it is -1")
+  (676, 108, 190, 10, "the SU(2) central element")
+  (676, 130, 190, 9, "the spinor 2 pi sign,")
+  (676, 144, 190, 9, "computed in s865")
+  (40, 220, 490, 11, "s865 convention, s868 derived, s870 named, s871 witnessed non-identity")
+  (40, 258, 430, 11, "quaternion_holonomySet_ne_one, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2253")
+  (40, 294, 430, 9, "s871 - one element, one connection; no lower bound on the group")
+-->
+  <defs>
+    <linearGradient id="s871bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121826"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s871bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 871 · a ceiling is only news if something is under it</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">closure(holonomySet P) ≤ restTransportSubgroup</text>
+
+  <!-- ===== left: the ceiling alone ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">s870: THE UPPER BOUND</text>
+  <line x1="72" y1="106" x2="272" y2="106" stroke="#5b6b86" stroke-width="2.4"/>
+  <line x1="72" y1="176" x2="272" y2="176" stroke="#22304a" stroke-width="1"/>
+  <circle cx="172" cy="176" r="4" fill="#5b6b86"/>
+  <text x="182" y="180" font-family="Georgia,serif" font-size="11" fill="#5b6b86">1</text>
+  <text x="44" y="194" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">true even if the group were trivial</text>
+
+  <text x="330" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">so</text>
+
+  <!-- ===== right: an element under it ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">s871: AN ELEMENT UNDER IT</text>
+  <line x1="432" y1="106" x2="632" y2="106" stroke="#5b6b86" stroke-width="2.4"/>
+  <line x1="432" y1="176" x2="632" y2="176" stroke="#22304a" stroke-width="1"/>
+  <circle cx="532" cy="176" r="4" fill="#5b6b86"/>
+  <text x="542" y="180" font-family="Georgia,serif" font-size="11" fill="#5b6b86">1</text>
+  <circle cx="532" cy="136" r="6" fill="#6ee7b7"/>
+  <line x1="532" y1="170" x2="532" y2="144" stroke="#6ee7b7" stroke-width="1.6"/>
+  <text x="546" y="140" font-family="Georgia,serif" font-size="12" fill="#6ee7b7">−1</text>
+  <text x="404" y="194" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#c9d8f0">rectHolonomy is a MEMBER, and it is −1</text>
+
+  <line x1="656" y1="94" x2="656" y2="188" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="108" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">the SU(2) central element</text>
+  <text x="676" y="130" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the spinor 2π sign,</text>
+  <text x="676" y="144" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">computed in s865</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="220" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">s865 convention, s868 derived, s870 named, s871 witnessed non-identity</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">quaternion_holonomySet_ne_one, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2253">UnitaryBundleLift.lean:2253 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s871 · one element, one connection; no lower bound on the group</text>
+</svg>

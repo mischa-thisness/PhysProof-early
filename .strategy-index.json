@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T20:53:53.482888",
+  "generated": "2026-08-20T21:09:11.470560",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35942,6 +35942,84 @@
       "sorry_refs": [
         "def"
       ]
+    },
+    {
+      "description": "**Extracting the `hexp` step from `transport_const_eq_exp`** \u2014 it had been an internal `have`; as `hasDerivWithinAt_exp_neg_smul` it is what a witness needs, and no new proof was written.",
+      "session": 871,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hexp",
+        "transport_const_eq_exp",
+        "have",
+        "hasDerivWithinAt_exp_neg_smul"
+      ]
+    },
+    {
+      "description": "**The witness needed only two curves for four edges** \u2014 `constPlanar`'s opposite sides carry the same coefficient, so `gb = gt` and `gr = gl` literally, and the membership existential is satisfied by ",
+      "session": 871,
+      "heading": "What worked",
+      "sorry_refs": [
+        "constPlanar",
+        "gb = gt",
+        "gr = gl"
+      ]
+    },
+    {
+      "description": "**Closing a four-session chain by exhibiting a member** \u2014 the honest way to make an upper bound informative is a lower bound, and the cheapest lower bound is one element that is not `1`.",
+      "session": 871,
+      "heading": "What worked",
+      "sorry_refs": [
+        "1"
+      ]
+    },
+    {
+      "description": "**All three declarations compiled on the first attempt** \u2014 eighth consecutive session; unchanged diagnosis from s868.",
+      "session": 871,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An upper bound is not information until something is under it** \u2014 `closure_holonomySet_le` and `quaternion_holonomySet_ne_one` are the pair; either alone permits the trivial reading.",
+      "session": 871,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "closure_holonomySet_le",
+        "quaternion_holonomySet_ne_one"
+      ]
+    },
+    {
+      "description": "**Extract the internal `have` when a witness needs it** \u2014 `hasDerivWithinAt_exp_neg_smul` existed inside `transport_const_eq_exp` for four sessions; promoting it cost nothing and made the membership p",
+      "session": 871,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "have",
+        "hasDerivWithinAt_exp_neg_smul",
+        "transport_const_eq_exp"
+      ]
+    },
+    {
+      "description": "**Reuse the computed value, not a re-derivation** \u2014 `quaternion_holonomySet_ne_one` closes on s865's `rectHolonomy_quatI_quatJ_ne_one` rather than recomputing `(ji)\u00b2 = \u22121`.",
+      "session": 871,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "quaternion_holonomySet_ne_one",
+        "rectHolonomy_quatI_quatJ_ne_one",
+        "(ji)\u00b2 = \u22121"
+      ]
+    },
+    {
+      "description": "**A long existential is cheap to satisfy when its components are theorems.**",
+      "session": 871,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`star_exp_of_skew` is the whole content of \"the return edges\".** Twice now",
+      "session": 871,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "star_exp_of_skew"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39941,6 +40019,11 @@
       "type": "strategy",
       "context": "session_870",
       "description": "session 870: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_871",
+      "description": "session 871: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45274,10 +45357,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4933,
+    "journal_insights": 4942,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 30,
+    "activity_events": 31,
     "effectiveness_scored": 348
   },
   "by_module": {

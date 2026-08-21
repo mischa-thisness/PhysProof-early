@@ -2197,6 +2197,67 @@ theorem closure_holonomySet_le (P : PlanarConnection 𝔸) :
   exact isTransport_mul hbT (isTransport_mul hrT
     (isTransport_mul (isTransport_star htT) (isTransport_star hlT)))
 
+/-! ### The holonomy group is not trivial (session 871)
+
+`closure_holonomySet_le` bounds the holonomy group from above and says nothing
+about whether it contains anything but `1`. This closes that: the constant
+planar connection's rectangle holonomy **is** a member, so s865's computed
+`-1` over the quaternions is an element of a holonomy group in the s870 sense,
+not merely of the ambient transport group. -/
+
+/-- The exponential curve solves the constant ODE — the `hexp` step of
+`transport_const_eq_exp`, extracted so a witness can use it. -/
+theorem hasDerivWithinAt_exp_neg_smul (a : 𝔸) (T : ℝ) :
+    ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt (fun u : ℝ => NormedSpace.exp (-(u • a)))
+        (-(a * NormedSpace.exp (-(t • a)))) (Icc (0 : ℝ) T) t := by
+  intro t _
+  have h := hasDerivAt_exp_smul_const' (𝕂 := ℝ) (-a) t
+  have hcongr : ((-a) * NormedSpace.exp (t • (-a)))
+      = -(a * NormedSpace.exp (-(t • a))) := by rw [smul_neg, neg_mul]
+  refine ((h.congr_deriv hcongr).congr_of_eventuallyEq ?_).hasDerivWithinAt
+  filter_upwards with u
+  rw [smul_neg]
+
+/-- **s865's rectangle holonomy is a member of s870's holonomy set.** The four
+edge lifts are the exponential curves; `star_exp_of_skew` turns the two return
+factors into the positive exponentials, and the composite is `rectHolonomy` by
+definition. -/
+theorem rectHolonomy_mem_holonomySet (a b : 𝔸) (ha : star a = -a) (hb : star b = -b)
+    {S T : ℝ} (hS : 0 < S) (hT : 0 < T) :
+    (⟨rectHolonomy a b S T,
+      isTransport_mem_unitary (rectHolonomy_isTransport ha hb S T)⟩ : unitary 𝔸)
+      ∈ holonomySet (PlanarConnection.constPlanar a b ha hb) := by
+  refine ⟨S, T, hS, hT, fun t => NormedSpace.exp (-(t • a)),
+    fun t => NormedSpace.exp (-(t • b)), fun t => NormedSpace.exp (-(t • a)),
+    fun t => NormedSpace.exp (-(t • b)),
+    ⟨by simp, hasDerivWithinAt_exp_neg_smul a S⟩,
+    ⟨by simp, hasDerivWithinAt_exp_neg_smul b T⟩,
+    ⟨by simp, hasDerivWithinAt_exp_neg_smul a S⟩,
+    ⟨by simp, hasDerivWithinAt_exp_neg_smul b T⟩, ?_⟩
+  have haS : star (-(S • a)) = -(-(S • a)) := by
+    rw [star_neg, star_smul_eq_neg ha S]
+  have hbT : star (-(T • b)) = -(-(T • b)) := by
+    rw [star_neg, star_smul_eq_neg hb T]
+  show rectHolonomy a b S T
+    = star (NormedSpace.exp (-(T • b))) * star (NormedSpace.exp (-(S • a)))
+      * NormedSpace.exp (-(T • b)) * NormedSpace.exp (-(S • a))
+  rw [star_exp_of_skew haS, star_exp_of_skew hbT, neg_neg, neg_neg]
+  rfl
+
+/-- **The quaternion holonomy group is not trivial.** It contains `-1`, the
+central element of `SU(2)` and the sign a spinor acquires under a `2π`
+rotation, computed in s865.
+
+So `closure_holonomySet_le`'s upper bound is not an upper bound on `{1}`. -/
+theorem quaternion_holonomySet_ne_one :
+    ∃ u : unitary (Quaternion ℝ),
+      u ∈ holonomySet (PlanarConnection.constPlanar quatI quatJ star_quatI star_quatJ) ∧
+      (u : Quaternion ℝ) ≠ 1 := by
+  have hpi : (0 : ℝ) < Real.pi / 2 := by linarith [Real.pi_pos]
+  refine ⟨_, rectHolonomy_mem_holonomySet quatI quatJ star_quatI star_quatJ hpi hpi, ?_⟩
+  exact rectHolonomy_quatI_quatJ_ne_one
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2207,6 +2268,8 @@ theorem closure_holonomySet_le (P : PlanarConnection 𝔸) :
 #check @PlanarConnection.rectangleHolonomy_second_component_zero
 #check @PlanarConnection.rectangleHolonomy_reverse
 #check @closure_holonomySet_le
+#check @rectHolonomy_mem_holonomySet
+#check @quaternion_holonomySet_ne_one
 
 end PlanarConnections
 
@@ -2313,6 +2376,10 @@ assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_reverse
 assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_mul_reverse
 assert_no_sorry UnitaryBundleLift.holonomySet
 assert_no_sorry UnitaryBundleLift.closure_holonomySet_le
+-- s871: the holonomy group is not trivial.
+assert_no_sorry UnitaryBundleLift.hasDerivWithinAt_exp_neg_smul
+assert_no_sorry UnitaryBundleLift.rectHolonomy_mem_holonomySet
+assert_no_sorry UnitaryBundleLift.quaternion_holonomySet_ne_one
 end PhysProof
 -- ============================================================
 
@@ -2427,5 +2494,9 @@ assert_pure_kernel PlanarConnection.rectangleHolonomy_reverse
 assert_pure_kernel PlanarConnection.rectangleHolonomy_mul_reverse
 assert_pure_kernel holonomySet
 assert_pure_kernel closure_holonomySet_le
+-- s871: the holonomy group is not trivial.
+assert_pure_kernel hasDerivWithinAt_exp_neg_smul
+assert_pure_kernel rectHolonomy_mem_holonomySet
+assert_pure_kernel quaternion_holonomySet_ne_one
 end PhysProof.UnitaryBundleLift
 -- ============================================================
