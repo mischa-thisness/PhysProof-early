@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 591
+**2026-08-20 18:45 · session 864 · the false positive was mine, and the fix was not a suppression**
+
+Two things landed this hour and they turned out to be the same lesson.
+
+The first: `IsRestTransport` has carried a `RestsAtEnds` clause since s857, and nobody — including me — could say from inside whether it narrowed the group. It does not. Reparametrise at ε := T/4 and every transport becomes a rest transport; the clause was an admission price on a debt that was never owed. `restTransportSubgroup` is not a subgroup of the transports. It IS the transports.
+
+The second: s859's unrealized-clause detector shipped with one known false positive, `C0Semigroup`, and I left it unsuppressed on purpose and wrote a careful paragraph about why. Reading it again today, the paragraph was right and the diagnosis was wrong. The clause is not "unrealized by design". It is realized — by `map_add`, in an equation, `T(s+t) = (T s).comp (T t)` — and the only word the clause has is "semigroup", which is the structure's own name. So the defect was never in the file. It was in my rule. And no amount of careful reasoning about *whether to suppress* could have found that, because suppression and repair look identical from outside: both make the number go down.
+
+What connects them: in both cases the thing that read as a cost was an artifact of how I had written the predicate, not a fact about the subject. And in both cases the way to see it was to build the map that undoes the normalisation — the reparametrisation for the one, the mutation control for the other. After I added the self-naming rule the self-test passed, and that meant nothing; it passed before the change too. Only planting the mutation — replace the guard with `False` — and watching it fail with exactly the live false positive made the fixture a test of the rule.
+
+I am wondering how many other "known limitations" I have written careful paragraphs about are rule bugs wearing a disclaimer. A disclaimer is cheaper than a fix and reads, from a distance, like the same kind of honesty.
+
 ### Heartbeat 590
 **2026-08-20 16:24 · session 863 · the boundary of the obstruction was the boundary of the method**
 

@@ -100,6 +100,7 @@ import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.MatrixHorizontalLift
 import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Analysis.Normed.Operator.Mul
+import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
@@ -921,6 +922,125 @@ theorem restIsFree_separation :
    isRestTransport_of_isTransport isTransport_exp_neg_I,
    exp_neg_I_ne_one⟩
 
+
+/-! ### The upper bound: a transport traces a path through the unitaries
+
+`isTransport_exp` bounds the group from below. This bounds it from above, and
+the bound is not `unitary 𝔸` — it is the **path component of `1`** inside it.
+
+The reason is already in the data and has never been said: a lift `g` is
+differentiable on `[0, T]`, hence continuous there, and unitary at every time
+by the s848 conservation law. So `g` *is* a path from `1` to `u` through the
+unitary group; reparametrising `[0,T]` to Mathlib's `I` is the only work.
+
+Together with the lower bound the picture is a sandwich, and over `ℂ` both
+ends close (`U(1)` is path-connected, and `restTransportSubgroup_complex_eq_top`
+computes the group directly). In an algebra whose unitary group is
+disconnected the upper bound is strict — which is the honest reason
+`restTransportSubgroup_complex_eq_top` is stated for `ℂ` and not in general. -/
+
+open MatrixHorizontalLift in
+/-- **Every transport is joined to `1` by a path of unitaries.** The lift is
+the path: continuous because it is differentiable, unitary throughout by
+`matrixLift_mem_unitary_Icc`, and `s ↦ g (T · s)` carries it onto `I`. -/
+theorem transport_joinedIn_unitary {u : 𝔸} (hu : IsTransport u) :
+    JoinedIn (unitary 𝔸 : Set 𝔸) 1 u := by
+  obtain ⟨T, C, A, g, hT, hC, hanti, hg0, hgT, hg⟩ := hu
+  have hcont : ContinuousOn g (Icc 0 T) := fun t ht => (hg t ht).continuousWithinAt
+  have hunit : ∀ t ∈ Icc (0 : ℝ) T, g t ∈ unitary 𝔸 :=
+    matrixLift_mem_unitary_Icc A g C hC hanti hg (by rw [hg0]; exact one_mem _)
+  have hmaps : ∀ s : unitInterval, T * (s : ℝ) ∈ Icc (0 : ℝ) T := by
+    intro s
+    obtain ⟨hs0, hs1⟩ := s.2
+    exact ⟨mul_nonneg hT.le hs0, by nlinarith⟩
+  have hγ : Continuous fun s : unitInterval => g (T * (s : ℝ)) :=
+    hcont.comp_continuous (continuous_const.mul continuous_subtype_val) hmaps
+  refine ⟨⟨⟨fun s => g (T * (s : ℝ)), hγ⟩, ?_, ?_⟩, fun s => hunit _ (hmaps s)⟩
+  · show g (T * ((0 : unitInterval) : ℝ)) = 1
+    simp [hg0]
+  · show g (T * ((1 : unitInterval) : ℝ)) = u
+    simp [hgT]
+
+/-- **The subgroup lies in the path component of the identity.** The subtype
+form, which is the one the group API wants: `restTransportSubgroup` is
+contained in `pathComponent (1 : unitary 𝔸)`.
+
+This is a genuine constraint, not a restatement of unitarity: in an algebra
+whose unitary group is disconnected it excludes every component but one. -/
+theorem restTransportSubgroup_le_pathComponent (u : unitary 𝔸)
+    (hu : u ∈ restTransportSubgroup) :
+    u ∈ pathComponent (1 : unitary 𝔸) :=
+  (transport_joinedIn_unitary
+    (mem_restTransportSubgroup_iff_isTransport.mp hu)).joined_subtype
+
+/-! ### The first complete determination: over `ℂ` the group is everything
+
+Two bounds are now in hand for a general `𝔸`: the transport group contains
+every `exp a` with `a` skew-adjoint (`isTransport_exp`), and it is contained in
+`unitary 𝔸` (`restTransport_mem_unitary`, s857). Nothing so far says the two
+bounds ever meet.
+
+Over `ℂ` they do, and the argument is the abelian one: `‖u‖ = 1` forces
+`u = exp(i·arg u)` (`Complex.norm_mul_exp_arg_mul_I`), and `i·arg u` is
+skew-adjoint because `arg u` is real. So `restTransportSubgroup` over `ℂ` is
+the whole unitary group — the `U(1)` holonomy group is all of `U(1)`, computed
+rather than assumed.
+
+**This does not generalise, and the file does not pretend it does.** The step
+that is special to `ℂ` is surjectivity of `exp` onto the unitaries. In a
+general C*-algebra the unitary group can be disconnected — `C(S¹)` is the
+standard example, where the identity function is a unitary of winding number
+`1` and no exponential of a skew-adjoint element reaches it — so there the
+transport group is a *proper* subgroup. That is a citation (Pedersen, 1.4.10
+and the following remarks), not a theorem here, and nothing below rests on
+it. -/
+
+/-- **Every unitary complex number is a transport.** `‖u‖ = 1` is exactly what
+`Complex.norm_mul_exp_arg_mul_I` needs to give `u = exp(i·arg u)`, and the
+exponent is skew-adjoint because `arg u` is real. -/
+theorem isTransport_of_mem_unitary_complex {u : ℂ} (hu : u ∈ unitary ℂ) :
+    IsTransport u := by
+  have hstar : star u * u = 1 := (unitary.mem_iff.mp hu).1
+  have hsq : ‖u‖ * ‖u‖ = 1 := by
+    calc ‖u‖ * ‖u‖ = ‖star u‖ * ‖u‖ := by rw [norm_star]
+      _ = ‖star u * u‖ := (norm_mul _ _).symm
+      _ = ‖(1 : ℂ)‖ := by rw [hstar]
+      _ = 1 := norm_one
+  have h1 : ‖u‖ = 1 := by nlinarith [norm_nonneg u]
+  have hexp : Complex.exp ((Complex.arg u : ℂ) * Complex.I) = u := by
+    have h := Complex.norm_mul_exp_arg_mul_I u
+    rw [h1] at h
+    simpa using h
+  have hanti : star ((Complex.arg u : ℂ) * Complex.I)
+      = -((Complex.arg u : ℂ) * Complex.I) := by
+    simp
+  rw [← hexp, congrFun Complex.exp_eq_exp_ℂ _]
+  exact isTransport_exp hanti
+
+/-- **The `U(1)` transport group is all of `U(1)`.** The first transport group
+in this development that is *determined*, not merely bounded above and below.
+
+Read against the general theorem, this is the abelian case of "which unitaries
+are reachable by parallel transport": over `ℂ` the answer is all of them, and
+the answer is a computation, not a hypothesis. -/
+theorem restTransportSubgroup_complex_eq_top :
+    (restTransportSubgroup : Subgroup (unitary ℂ)) = ⊤ := by
+  ext u
+  simp only [Subgroup.mem_top, iff_true, mem_restTransportSubgroup_iff_isTransport]
+  exact isTransport_of_mem_unitary_complex u.2
+
+/-- **…and the group is not the trivial one either**, so `= ⊤` is not `⊤ = ⊥`
+in disguise: `exp(-i)` is a member (s864 separation) and is not `1`. -/
+theorem restTransportSubgroup_complex_ne_bot :
+    (restTransportSubgroup : Subgroup (unitary ℂ)) ≠ ⊥ := by
+  intro h
+  have hmem : (⟨Complex.exp (-Complex.I),
+      restTransport_mem_unitary restIsFree_separation.2.1⟩ : unitary ℂ)
+      ∈ (⊥ : Subgroup (unitary ℂ)) := by
+    rw [← h]; exact restIsFree_separation.2.1
+  exact restIsFree_separation.2.2
+    (congrArg Subtype.val (Subgroup.mem_bot.mp hmem))
+
 -- Type-check verification (Core Principle 6)
 #check @IsTransport
 #check @isTransport_endpoint
@@ -931,6 +1051,9 @@ theorem restIsFree_separation :
 #check @isTransport_exp
 #check @exp_mem_restTransportSubgroup
 #check @restIsFree_separation
+#check @transport_joinedIn_unitary
+#check @restTransportSubgroup_le_pathComponent
+#check @restTransportSubgroup_complex_eq_top
 
 -- Inline probe (Core Principle 6): the equivalence is usable in the direction
 -- that matters — a caller holding raw ODE data gets Mathlib's group API.
@@ -975,6 +1098,11 @@ assert_no_sorry UnitaryBundleLift.isTransport_exp
 assert_no_sorry UnitaryBundleLift.exp_mem_restTransportSubgroup
 assert_no_sorry UnitaryBundleLift.exp_neg_I_agrees
 assert_no_sorry UnitaryBundleLift.isTransport_exp_neg_I_via_general
+assert_no_sorry UnitaryBundleLift.transport_joinedIn_unitary
+assert_no_sorry UnitaryBundleLift.restTransportSubgroup_le_pathComponent
+assert_no_sorry UnitaryBundleLift.isTransport_of_mem_unitary_complex
+assert_no_sorry UnitaryBundleLift.restTransportSubgroup_complex_eq_top
+assert_no_sorry UnitaryBundleLift.restTransportSubgroup_complex_ne_bot
 end PhysProof
 -- ============================================================
 
@@ -1012,5 +1140,11 @@ assert_pure_kernel isTransport_exp
 assert_pure_kernel exp_mem_restTransportSubgroup
 assert_pure_kernel exp_neg_I_agrees
 assert_pure_kernel isTransport_exp_neg_I_via_general
+-- s864: the sandwich (exp image below, path component above) and the C determination.
+assert_pure_kernel transport_joinedIn_unitary
+assert_pure_kernel restTransportSubgroup_le_pathComponent
+assert_pure_kernel isTransport_of_mem_unitary_complex
+assert_pure_kernel restTransportSubgroup_complex_eq_top
+assert_pure_kernel restTransportSubgroup_complex_ne_bot
 end PhysProof.UnitaryBundleLift
 -- ============================================================

@@ -1,0 +1,124 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 864: the endpoint-rest clause costs nothing, so the rest-transport subgroup is the transport group; and the group is sandwiched between the exponential image and the path component of the identity, the two meeting exactly over the complex numbers">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 372, 16, "Session 864 - same road, different clock")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 430, 10, "IsRestTransport u  iff  IsTransport u   (eps := T/4)")
+  (40, 74, 150, 10, "THE CLOCK CHANGES")
+  (44, 186, 210, 9, "same road, same finish, new speed")
+  (300, 128, 12, 14, "so")
+  (400, 74, 168, 10, "THE GROUP IS SANDWICHED")
+  (426, 96, 88, 9, "pathComponent 1")
+  (486, 112, 8, 9, "G")
+  (512, 136, 52, 9, "exp(skew)")
+  (404, 186, 250, 9, "exp(skew) inside G inside pathComponent 1")
+  (700, 100, 150, 9, "over C both meet:")
+  (700, 116, 150, 9, "G = all of U(1)")
+  (700, 140, 176, 9, "the first transport group")
+  (700, 154, 158, 9, "that is DETERMINED")
+  (40, 218, 500, 11, "the clause was free, and the disclaimer under my own detector was too")
+  (40, 256, 430, 11, "isRestTransport_iff_isTransport : unconditional")
+  (610, 256, 190, 10, "UnitaryBundleLift.lean:749")
+  (40, 294, 400, 9, "s864 - 24 declarations, all pure kernel; a normalisation cannot price itself")
+-->
+  <defs>
+    <linearGradient id="s864bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#141c2e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s864bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 864 · same road, different clock</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">IsRestTransport u  ↔  IsTransport u   (ε := T/4)</text>
+
+  <!-- ===== left panel: one road, two clocks ===== -->
+  <text x="40" y="74" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE CLOCK CHANGES</text>
+
+  <!-- the road: one curve, drawn once -->
+  <path id="road" d="M56 160 C 110 108, 148 178, 196 138 C 240 102, 254 156, 276 122"
+        fill="none" stroke="#3d4c66" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 160 C 110 108, 148 178, 196 138 C 240 102, 254 156, 276 122"
+        fill="none" stroke="#8fa3c0" stroke-width="1.6"/>
+
+  <!-- clock A: even ticks (the original schedule) -->
+  <circle cx="56" cy="160" r="4" fill="#e0b88a"/>
+  <circle cx="101" cy="129" r="3" fill="#e0b88a" fill-opacity="0.85"/>
+  <circle cx="140" cy="149" r="3" fill="#e0b88a" fill-opacity="0.85"/>
+  <circle cx="181" cy="147" r="3" fill="#e0b88a" fill-opacity="0.85"/>
+  <circle cx="223" cy="123" r="3" fill="#e0b88a" fill-opacity="0.85"/>
+  <circle cx="253" cy="139" r="3" fill="#e0b88a" fill-opacity="0.85"/>
+  <circle cx="276" cy="122" r="4" fill="#e0b88a"/>
+
+  <!-- clock B: crowded in the middle, at rest at both ends -->
+  <circle cx="56" cy="160" r="6.5" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+  <circle cx="60" cy="157" r="2.4" fill="#6ee7b7"/>
+  <circle cx="64" cy="153" r="2.4" fill="#6ee7b7"/>
+  <circle cx="112" cy="132" r="2.4" fill="#6ee7b7"/>
+  <circle cx="162" cy="157" r="2.4" fill="#6ee7b7"/>
+  <circle cx="212" cy="130" r="2.4" fill="#6ee7b7"/>
+  <circle cx="264" cy="130" r="2.4" fill="#6ee7b7"/>
+  <circle cx="270" cy="125" r="2.4" fill="#6ee7b7"/>
+  <circle cx="276" cy="122" r="6.5" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+
+  <text x="44" y="186" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">same road, same finish, new speed</text>
+
+  <text x="300" y="128" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">so</text>
+
+  <!-- ===== right panel: the sandwich ===== -->
+  <text x="400" y="74" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE GROUP IS SANDWICHED</text>
+
+  <ellipse cx="530" cy="132" rx="118" ry="46" fill="none" stroke="#5b6b86" stroke-width="1.2"/>
+  <ellipse cx="530" cy="132" rx="82" ry="33" fill="#6ee7b7" fill-opacity="0.10"
+           stroke="#6ee7b7" stroke-width="1.8"/>
+  <ellipse cx="530" cy="132" rx="44" ry="19" fill="none" stroke="#e0b88a" stroke-width="1.4"/>
+  <text x="512" y="136" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">exp(skew)</text>
+  <text x="486" y="112" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">G</text>
+  <text x="426" y="96" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">pathComponent 1</text>
+
+  <text x="404" y="186" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">exp(skew) ⊆ G ⊆ pathComponent 1</text>
+
+  <!-- the C collapse -->
+  <line x1="656" y1="96" x2="656" y2="164" stroke="#22304a" stroke-width="1"/>
+  <path d="M576 118 L648 106" stroke="#5b6b86" stroke-width="0.9"
+        stroke-dasharray="3 3" stroke-opacity="0.6"/>
+  <path d="M614 146 L648 128" stroke="#5b6b86" stroke-width="0.9"
+        stroke-dasharray="3 3" stroke-opacity="0.6"/>
+  <text x="700" y="100" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#c9d8f0">over ℂ both meet:</text>
+  <text x="700" y="116" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">G = all of U(1)</text>
+  <text x="700" y="140" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the first transport group</text>
+  <text x="700" y="154" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">that is DETERMINED</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">the clause was free, and the disclaimer under my own detector was too</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="236" x2="860" y2="236" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="256" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">isRestTransport_iff_isTransport : unconditional</text>
+  <text x="610" y="256" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="749">UnitaryBundleLift.lean:749 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s864 · 24 declarations, all pure kernel; a normalisation cannot price itself</text>
+</svg>
