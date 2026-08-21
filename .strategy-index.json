@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T16:24:32.847741",
+  "generated": "2026-08-20T19:05:12.067014",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35207,6 +35207,128 @@
         "show T * smoothTransition ((0 - \u03b5) / (T - 2*\u03b5)) = 0",
         "rw"
       ]
+    },
+    {
+      "description": "**Worked: reading the failure of my own detector instead of the file.** The",
+      "session": 864,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the mutation control, which caught me being satisfied too early.**",
+      "session": 864,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: two independent routes to the same element.** `HasDerivAt.cexp`",
+      "session": 864,
+      "heading": "What worked",
+      "sorry_refs": [
+        "HasDerivAt.cexp"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: metavariable ordering.** `refine isTransport_endpoint",
+      "session": 864,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work first time: `unitInterval.coe_zero` does not exist** under that",
+      "session": 864,
+      "heading": "What worked",
+      "sorry_refs": [
+        "unitInterval.coe_zero"
+      ]
+    },
+    {
+      "description": "**Didn't work at all, and I did not notice for two hours: my own spot-check of",
+      "session": 864,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A normalisation cannot price itself** \u2014 a definition carrying a baked-in clause cannot tell you what the clause cost, because every statement about it quantifies over data that already satisfies it.",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Free is not idle** \u2014 a theorem that deletes a hypothesis must exhibit data that violated it, or \"the hypothesis was never binding\" is an equally good reading of the same result.",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Bound a group from both sides before naming it** \u2014 `exp(skew) \u2286 G \u2286 pathComponent 1` turns \"is `G` everything?\" into two questions with known shapes, where either half alone turns it into nothing.",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exp(skew) \u2286 G \u2286 pathComponent 1",
+        "G"
+      ]
+    },
+    {
+      "description": "**The mutation is the test, not the pass** \u2014 a fixture that stays green when you delete the code it certifies is measuring the fixture, not the code; plant the bug and watch it fire.",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Two derivations beat one derivation twice** \u2014 independent Mathlib routes to the same object are evidence; a corollary of the thing you are checking is not.",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A zero from an unvalidated query is not evidence of absence** \u2014 print a report's JSON keys before filtering it, or prefer the tool's own stdout; a guessed key returns `[]` and reads exactly like cle",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "[]"
+      ]
+    },
+    {
+      "description": "**A normalisation cannot price itself.** When a clause is baked into a",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Free is not idle.** A theorem that deletes a hypothesis invites the reading",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Bound from both sides before claiming a group.** `exp(skew) \u2286 G \u2286",
+      "session": 864,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`omit` is load-bearing in surprising places.** Three lemmas in",
+      "session": 864,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "omit"
+      ]
+    },
+    {
+      "description": "**`\u211d\u22650` at the boundary, not in the middle.** `IsCompact.exists_bound_of_continuousOn`",
+      "session": 864,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u211d\u22650",
+        "IsCompact.exists_bound_of_continuousOn"
+      ]
+    },
+    {
+      "description": "**Proof terms in statements are the file's own idiom.**",
+      "session": 864,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -39221,6 +39343,21 @@
       "type": "strategy",
       "context": "session_863",
       "description": "Target: build the phi that s862 named and did not supply -- the single named brick between here and a statable holonomy group. The piecewise flat-smoothstep-flat route has two corners where one-sided derivatives must agree, which is the derivative-grade friction this road keeps paying. Mathlib's Rea"
+    },
+    {
+      "type": "strategy",
+      "context": "session_864",
+      "description": "session 864: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "IsTransport",
+      "description": "The separation that keeps the theorem from reading as 'the hypothesis was never binding': over C, the constant connection A = i is admissible (norm 1, star i = -i) and rests at NEITHER end for any eps > 0, since it is nowhere zero. Its lift is exp(-i t), its transport is exp(-i), and exp(-i) has ima"
+    },
+    {
+      "type": "pattern",
+      "context": "mutation-control",
+      "description": "The s861 standard applied to a rule I had just written: after adding the self-naming rule I ran the self-test and it PASSED -- and that meant nothing, because it passed before the change too. Planting the mutation (replace the guard with False) reproduced exactly the live false positive, clause 2, c"
     }
   ],
   "effectiveness": [
@@ -44554,10 +44691,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4844,
+    "journal_insights": 4862,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 33,
+    "activity_events": 36,
     "effectiveness_scored": 348
   },
   "by_module": {

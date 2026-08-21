@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T16:25:30-06:00 -->
+<!-- Last updated: 2026-08-20T19:06:10-06:00 -->
 
 ## Current Project State
 
@@ -311,14 +311,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       863 sessions
+       864 sessions
 
 ### Next Priority
-1. **Collect the transports over the rest class into a group.** The analysis is
-   now complete for it: closure under both laws (s861), reachability (s863), and
-   `restTransportSubgroup` (s857/s858) is the algebra pattern to follow. This is
-   the first point at which "the holonomy of an `su(n)`-valued connection is a
-   subgroup of `SU(n)`" becomes statable without softening.
-2. **Ambrose–Singer** is the destination and remains unbuilt. It needs curvature
-   connected to holonomy, and nothing in this arc has touched curvature.
+1. **A connection on a square, and the holonomy of a rectangle.** This is the
+   first object in the arc that has a curvature. `matrixLift_concat` and
+   `matrixLift_reverse` already compose the four sides; what is missing is the
+   two-parameter family and the `O(ε²)` expansion. This is the real next step
+   and it is not small.
+2. **Is the exponential lower bound tight?** `closure_expSkew ≤ G ≤
+   pathComponent 1` are now both groups. For a C\*-algebra the classical
+   statement is that the two coincide; proving it here means showing every
 - …(truncated — see latest journal)

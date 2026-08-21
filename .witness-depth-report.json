@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T22:25:25.680598+00:00",
+  "generated": "2026-08-21T01:06:05.242390+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
@@ -9,7 +9,7 @@
       "specification": 12,
       "no-conditional": 15
     },
-    "orphan_specified_count": 4
+    "orphan_specified_count": 5
   },
   "pairs": [
     {
@@ -3067,6 +3067,13 @@
       "line": 210,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "common_optimum_of_faithfulProxy_unconditional"
+    },
+    {
+      "conditional_name": "isTransport_endpoint",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 699,
+      "classification": "CONDITIONAL-FORM",
+      "expected_companion": "isTransport_endpoint_unconditional"
     },
     {
       "conditional_name": "OSReconstructionWithMassGapProperty.exists_pos_gap",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T22:24:53.766702+00:00",
+  "generated": "2026-08-21T01:05:32.929199+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -43,6 +43,15 @@
       "line": 210,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/3 elements from hypotheses: x, hx, hf x hx hmax",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
+      "name": "isTransport_endpoint",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 699,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 9/10 elements from hypotheses: T, C, A, g, hT, hC, ...",
       "self_annotated": true,
       "counted_as_done": false
     },
@@ -222,8 +231,8 @@
     }
   ],
   "stats": {
-    "total_theorems": 6335,
-    "conditional_count": 23,
+    "total_theorems": 6363,
+    "conditional_count": 24,
     "tautological_count": 1,
     "done_counted": 21,
     "done_counted_undisclosed": 0,

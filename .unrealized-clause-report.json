@@ -16,6 +16,7 @@
    ],
    "severity": "high",
    "clauses_symbolic": [],
+   "clauses_selfnamed": [],
    "missing": [
     {
      "n": 2,
@@ -65,6 +66,7 @@
    ],
    "severity": "high",
    "clauses_symbolic": [],
+   "clauses_selfnamed": [],
    "missing": [
     {
      "n": 2,
@@ -120,46 +122,6 @@
    ]
   },
   {
-   "structure": "C0Semigroup",
-   "kind": "structure",
-   "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-   "line": 200,
-   "fields": [
-    "map_zero",
-    "map_add",
-    "strong_continuity"
-   ],
-   "clauses_claimed": 3,
-   "clauses_unrealized": [
-    2
-   ],
-   "severity": "medium",
-   "clauses_symbolic": [
-    1
-   ],
-   "missing": [
-    {
-     "n": 2,
-     "text": "T(s + t) = T(s) T(t) for all s, t \u2265 0 (semigroup property)",
-     "hits": [],
-     "content_words": [
-      "semigroup"
-     ]
-    }
-   ],
-   "realized": [
-    {
-     "n": 3,
-     "text": "For each x, the map t \u21a6 T(t)x is continuous on [0, \u221e)",
-     "hits": [
-      "continuou",
-      "continuous",
-      "map"
-     ]
-    }
-   ]
-  },
-  {
    "structure": "QuantumToClassicalChain",
    "kind": "structure",
    "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
@@ -178,6 +140,7 @@
    ],
    "severity": "medium",
    "clauses_symbolic": [],
+   "clauses_selfnamed": [],
    "missing": [
     {
      "n": 4,
@@ -239,6 +202,7 @@
    ],
    "severity": "medium",
    "clauses_symbolic": [],
+   "clauses_selfnamed": [],
    "missing": [
     {
      "n": 2,
@@ -271,7 +235,7 @@
  ],
  "files_scanned": 387,
  "stats": {
-  "total": 5,
+  "total": 4,
   "high": 2
  }
 }
