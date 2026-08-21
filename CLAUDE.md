@@ -278,12 +278,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T20:05:08-06:00 -->
+<!-- Last updated: 2026-08-20T20:23:37-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -311,13 +311,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       867 sessions
+       868 sessions
 
 ### Next Priority
-1. **`PlanarConnection`** — `A₁, A₂ : ℝ → ℝ → 𝔸` with bounds, continuity and
-   anti-Hermitian-ness, and the four edges as four *distinct* restrictions. The
-   existence/uniqueness lemmas landed here are exactly its input; the work is
-   structural.
-2. **The `O(ε²)` expansion** on that object — still the Ambrose–Singer entry.
-3. **The bundle grade** — `exists_bundle_horizontalLift_unitary` should inherit
-   uniqueness now that the algebra grade has it.
+1. **Differentiability, and the `O(ε²)` expansion.** Add the field to
+   `PlanarConnection` at the moment the expansion consumes it, and prove
+   `rectangleHolonomy = 1 − ST·F + o(ST)` with `F = ∂₁A₂ − ∂₂A₁ + ⁅A₁, A₂⁆`,
+   which for `constPlanar a b` degenerates to `⁅a, b⁆` and recovers
+   `rectHolonomy_eq_one_of_curvature_zero`.
+   This is the Ambrose–Singer entry and it is a real analysis job.
+2. **The plaquette bridge.** Connect `exists_rectangleHolonomy` to the lattice
+   modules' plaquette so the discrete and continuum objects are related by a
+   theorem rather than by a name.
+- …(truncated — see latest journal)

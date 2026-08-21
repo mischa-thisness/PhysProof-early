@@ -1768,6 +1768,237 @@ theorem rectHolonomy_eq_edge_composite {a b : 𝔸} (ha : star a = -a) (hb : sta
 
 end ExistenceUniqueness
 
+/-! ## The two-parameter connection (session 868)
+
+Every rectangle statement so far has been about a connection whose components
+are **constants**, where opposite sides carry literally the same coefficient and
+two lifts suffice for four edges. That is the case where "rectangle" is doing
+more work in the prose than in the types.
+
+`PlanarConnection` is the object that fixes it: two component fields on the
+plane, bounded, continuous and anti-Hermitian, with the four edges of `[0,S] ×
+[0,T]` as four **distinct** restrictions. s867's existence and uniqueness are
+exactly its input — each edge coefficient inherits admissibility from the
+structure's fields, so each edge has a transport and has only one, and the
+composite is therefore an object rather than a choice.
+
+What this does **not** yet do is compute anything. The `O(ε²)` expansion that
+makes curvature the generator of holonomy needs derivatives of `A₁`, `A₂` in
+the *other* coordinate, and this structure deliberately does not assume them:
+adding differentiability to the fields before there is a theorem that needs it
+would be an unrealized clause. -/
+
+section PlanarConnections
+
+variable (𝔸) in
+/-- **A connection on the coordinate plane**, given by its two components.
+
+Bounded by a single constant and continuous jointly, which is what the edge
+restrictions need in order to be admissible coefficients in the sense of
+`exists_transport_of_coefficient`. Anti-Hermitian pointwise, which is what
+keeps the transports unitary. -/
+structure PlanarConnection where
+  /-- Component along the first coordinate. -/
+  A₁ : ℝ → ℝ → 𝔸
+  /-- Component along the second coordinate. -/
+  A₂ : ℝ → ℝ → 𝔸
+  /-- A single bound for both components, over the whole plane. -/
+  bd : ℝ≥0
+  /-- `A₁` is bounded by `bd`. -/
+  bd₁ : ∀ s t, ‖A₁ s t‖₊ ≤ bd
+  /-- `A₂` is bounded by `bd`. -/
+  bd₂ : ∀ s t, ‖A₂ s t‖₊ ≤ bd
+  /-- `A₁` is jointly continuous. -/
+  cont₁ : Continuous (Function.uncurry A₁)
+  /-- `A₂` is jointly continuous. -/
+  cont₂ : Continuous (Function.uncurry A₂)
+  /-- `A₁` is anti-Hermitian. -/
+  anti₁ : ∀ s t, star (A₁ s t) = -A₁ s t
+  /-- `A₂` is anti-Hermitian. -/
+  anti₂ : ∀ s t, star (A₂ s t) = -A₂ s t
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- The bottom edge of `[0,S] × [0,T]`: `A₁` at height `0`. -/
+def bottom : ℝ → 𝔸 := fun σ => P.A₁ σ 0
+
+/-- The right edge: `A₂` at abscissa `S`. -/
+def right (S : ℝ) : ℝ → 𝔸 := fun τ => P.A₂ S τ
+
+/-- The top edge: `A₁` at height `T`. -/
+def top (T : ℝ) : ℝ → 𝔸 := fun σ => P.A₁ σ T
+
+/-- The left edge: `A₂` at abscissa `0`. -/
+def left : ℝ → 𝔸 := fun τ => P.A₂ 0 τ
+
+/-- **Every edge is an admissible coefficient.** Boundedness and
+anti-Hermitian-ness are pointwise, so they restrict for free; continuity needs
+the *joint* continuity of the field composed with the affine inclusion of the
+edge into the plane, which is why the structure asks for `Continuous
+(Function.uncurry ·)` rather than continuity in each variable. -/
+theorem bottom_admissible :
+    (∀ σ, ‖P.bottom σ‖₊ ≤ P.bd) ∧ Continuous P.bottom ∧
+      (∀ σ, star (P.bottom σ) = -P.bottom σ) :=
+  ⟨fun σ => P.bd₁ σ 0,
+   P.cont₁.comp (continuous_id.prodMk continuous_const),
+   fun σ => P.anti₁ σ 0⟩
+
+theorem right_admissible (S : ℝ) :
+    (∀ τ, ‖P.right S τ‖₊ ≤ P.bd) ∧ Continuous (P.right S) ∧
+      (∀ τ, star (P.right S τ) = -P.right S τ) :=
+  ⟨fun τ => P.bd₂ S τ,
+   P.cont₂.comp (continuous_const.prodMk continuous_id),
+   fun τ => P.anti₂ S τ⟩
+
+theorem top_admissible (T : ℝ) :
+    (∀ σ, ‖P.top T σ‖₊ ≤ P.bd) ∧ Continuous (P.top T) ∧
+      (∀ σ, star (P.top T σ) = -P.top T σ) :=
+  ⟨fun σ => P.bd₁ σ T,
+   P.cont₁.comp (continuous_id.prodMk continuous_const),
+   fun σ => P.anti₁ σ T⟩
+
+theorem left_admissible :
+    (∀ τ, ‖P.left τ‖₊ ≤ P.bd) ∧ Continuous P.left ∧
+      (∀ τ, star (P.left τ) = -P.left τ) :=
+  ⟨fun τ => P.bd₂ 0 τ,
+   P.cont₂.comp (continuous_const.prodMk continuous_id),
+   fun τ => P.anti₂ 0 τ⟩
+
+/-- **The four edges all have lifts, and their composite is a transport.**
+
+Bottom → right → top backwards → left backwards, composed in the s854 order
+(first-then-second becomes second-times-first), so the two return edges
+contribute the `star`s of their forward transports. Existence is
+`exists_transport_of_coefficient` four times; membership is the three group
+laws at the physical grade. -/
+theorem exists_rectangleHolonomy (P : PlanarConnection 𝔸) {S T : ℝ}
+    (hS : 0 < S) (hT : 0 < T) :
+    ∃ gb gr gt gl : ℝ → 𝔸,
+      (gb 0 = 1 ∧ ∀ σ ∈ Icc (0 : ℝ) S,
+        HasDerivWithinAt gb (-(P.bottom σ * gb σ)) (Icc (0 : ℝ) S) σ) ∧
+      (gr 0 = 1 ∧ ∀ τ ∈ Icc (0 : ℝ) T,
+        HasDerivWithinAt gr (-(P.right S τ * gr τ)) (Icc (0 : ℝ) T) τ) ∧
+      (gt 0 = 1 ∧ ∀ σ ∈ Icc (0 : ℝ) S,
+        HasDerivWithinAt gt (-(P.top T σ * gt σ)) (Icc (0 : ℝ) S) σ) ∧
+      (gl 0 = 1 ∧ ∀ τ ∈ Icc (0 : ℝ) T,
+        HasDerivWithinAt gl (-(P.left τ * gl τ)) (Icc (0 : ℝ) T) τ) ∧
+      IsTransport (star (gl T) * star (gt S) * gr T * gb S) := by
+  obtain ⟨hbB, hbC, hbA⟩ := P.bottom_admissible
+  obtain ⟨hrB, hrC, hrA⟩ := P.right_admissible S
+  obtain ⟨htB, htC, htA⟩ := P.top_admissible T
+  obtain ⟨hlB, hlC, hlA⟩ := P.left_admissible
+  obtain ⟨gb, hgb0, hgbd, hgbT⟩ := exists_transport_of_coefficient hS hbB hbC hbA
+  obtain ⟨gr, hgr0, hgrd, hgrT⟩ := exists_transport_of_coefficient hT hrB hrC hrA
+  obtain ⟨gt, hgt0, hgtd, hgtT⟩ := exists_transport_of_coefficient hS htB htC htA
+  obtain ⟨gl, hgl0, hgld, hglT⟩ := exists_transport_of_coefficient hT hlB hlC hlA
+  exact ⟨gb, gr, gt, gl, ⟨hgb0, hgbd⟩, ⟨hgr0, hgrd⟩, ⟨hgt0, hgtd⟩, ⟨hgl0, hgld⟩,
+    isTransport_mul hgbT (isTransport_mul hgrT
+      (isTransport_mul (isTransport_star hgtT) (isTransport_star hglT)))⟩
+
+/-- **The composite does not depend on which lifts were chosen.** Four
+applications of `transport_unique`, one per edge — which is what turns "the
+composite of four transports" from a construction into an object.
+
+Stated over two arbitrary families rather than over a `Classical.choose`d one,
+so no caller has to unfold a choice to use it. -/
+theorem rectangleHolonomy_well_defined (P : PlanarConnection 𝔸) {S T : ℝ}
+    (hS : 0 ≤ S) (hT : 0 ≤ T)
+    {gb gr gt gl gb' gr' gt' gl' : ℝ → 𝔸}
+    (hgb0 : gb 0 = 1) (hgb : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gb (-(P.bottom σ * gb σ)) (Icc (0 : ℝ) S) σ)
+    (hgr0 : gr 0 = 1) (hgr : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr (-(P.right S τ * gr τ)) (Icc (0 : ℝ) T) τ)
+    (hgt0 : gt 0 = 1) (hgt : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gt (-(P.top T σ * gt σ)) (Icc (0 : ℝ) S) σ)
+    (hgl0 : gl 0 = 1) (hgl : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gl (-(P.left τ * gl τ)) (Icc (0 : ℝ) T) τ)
+    (hgb0' : gb' 0 = 1) (hgb' : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gb' (-(P.bottom σ * gb' σ)) (Icc (0 : ℝ) S) σ)
+    (hgr0' : gr' 0 = 1) (hgr' : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr' (-(P.right S τ * gr' τ)) (Icc (0 : ℝ) T) τ)
+    (hgt0' : gt' 0 = 1) (hgt' : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gt' (-(P.top T σ * gt' σ)) (Icc (0 : ℝ) S) σ)
+    (hgl0' : gl' 0 = 1) (hgl' : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gl' (-(P.left τ * gl' τ)) (Icc (0 : ℝ) T) τ) :
+    star (gl T) * star (gt S) * gr T * gb S
+      = star (gl' T) * star (gt' S) * gr' T * gb' S := by
+  have eb : gb S = gb' S :=
+    transport_unique (C := P.bd) (fun σ _ => (P.bottom_admissible).1 σ) hgb hgb'
+      (hgb0.trans hgb0'.symm) ⟨hS, le_rfl⟩
+  have er : gr T = gr' T :=
+    transport_unique (C := P.bd) (fun τ _ => (P.right_admissible S).1 τ) hgr hgr'
+      (hgr0.trans hgr0'.symm) ⟨hT, le_rfl⟩
+  have et : gt S = gt' S :=
+    transport_unique (C := P.bd) (fun σ _ => (P.top_admissible T).1 σ) hgt hgt'
+      (hgt0.trans hgt0'.symm) ⟨hS, le_rfl⟩
+  have el : gl T = gl' T :=
+    transport_unique (C := P.bd) (fun τ _ => (P.left_admissible).1 τ) hgl hgl'
+      (hgl0.trans hgl0'.symm) ⟨hT, le_rfl⟩
+  rw [eb, er, et, el]
+
+/-- **The constant planar connection**, whose four edges are the two constants
+`a` and `b`. This is the object s865's `rectHolonomy` was written for, and it
+is now an instance of a general definition rather than the only case. -/
+def constPlanar (a b : 𝔸) (ha : star a = -a) (hb : star b = -b) :
+    PlanarConnection 𝔸 where
+  A₁ := fun _ _ => a
+  A₂ := fun _ _ => b
+  bd := max ‖a‖₊ ‖b‖₊
+  bd₁ := fun _ _ => le_max_left _ _
+  bd₂ := fun _ _ => le_max_right _ _
+  cont₁ := continuous_const
+  cont₂ := continuous_const
+  anti₁ := fun _ _ => ha
+  anti₂ := fun _ _ => hb
+
+/-- **The two-parameter holonomy of a constant connection is `rectHolonomy`.**
+
+The last step of the s865 → s867 → s868 chain: `rectHolonomy` was a product of
+four exponentials (s865, by convention), then the composite of two edge
+transports for a constant coefficient (s867, forced by uniqueness), and is now
+the four-edge composite of a genuine planar connection. The opposite sides
+carry the same coefficient, so uniqueness collapses `gt S` onto `gb S` and
+`gl T` onto `gr T`, and `rectHolonomy_eq_edge_composite` finishes. -/
+theorem constPlanar_rectangleHolonomy (a b : 𝔸) (ha : star a = -a) (hb : star b = -b)
+    {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T) {gb gr gt gl : ℝ → 𝔸}
+    (hgb0 : gb 0 = 1) (hgb : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gb (-((constPlanar a b ha hb).bottom σ * gb σ)) (Icc (0 : ℝ) S) σ)
+    (hgr0 : gr 0 = 1) (hgr : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr (-((constPlanar a b ha hb).right S τ * gr τ)) (Icc (0 : ℝ) T) τ)
+    (hgt0 : gt 0 = 1) (hgt : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gt (-((constPlanar a b ha hb).top T σ * gt σ)) (Icc (0 : ℝ) S) σ)
+    (hgl0 : gl 0 = 1) (hgl : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gl (-((constPlanar a b ha hb).left τ * gl τ)) (Icc (0 : ℝ) T) τ) :
+    star (gl T) * star (gt S) * gr T * gb S = rectHolonomy a b S T := by
+  have hgb' : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gb (-(a * gb σ)) (Icc (0 : ℝ) S) σ := hgb
+  have hgt' : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gt (-(a * gt σ)) (Icc (0 : ℝ) S) σ := hgt
+  have hgr' : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr (-(b * gr τ)) (Icc (0 : ℝ) T) τ := hgr
+  have hgl' : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gl (-(b * gl τ)) (Icc (0 : ℝ) T) τ := hgl
+  have et : gt S = gb S :=
+    transport_unique (C := ‖a‖₊) (fun _ _ => le_rfl) hgt' hgb'
+      (hgt0.trans hgb0.symm) ⟨hS, le_rfl⟩
+  have el : gl T = gr T :=
+    transport_unique (C := ‖b‖₊) (fun _ _ => le_rfl) hgl' hgr'
+      (hgl0.trans hgr0.symm) ⟨hT, le_rfl⟩
+  rw [et, el]
+  exact rectHolonomy_eq_edge_composite ha hb hS hT hgb0 hgb' hgr0 hgr'
+
+end PlanarConnection
+
+-- Type-check verification (Core Principle 6)
+#check @PlanarConnection
+#check @PlanarConnection.exists_rectangleHolonomy
+#check @PlanarConnection.rectangleHolonomy_well_defined
+#check @PlanarConnection.constPlanar_rectangleHolonomy
+
+end PlanarConnections
+
 end UnitaryBundleLift
 end PhysProof
 
@@ -1845,6 +2076,20 @@ assert_no_sorry UnitaryBundleLift.transport_unique
 assert_no_sorry UnitaryBundleLift.transport_const_eq_exp
 assert_no_sorry UnitaryBundleLift.star_exp_of_skew
 assert_no_sorry UnitaryBundleLift.rectHolonomy_eq_edge_composite
+-- s868: the two-parameter connection and its rectangle holonomy.
+assert_no_sorry UnitaryBundleLift.PlanarConnection
+assert_no_sorry UnitaryBundleLift.PlanarConnection.bottom
+assert_no_sorry UnitaryBundleLift.PlanarConnection.right
+assert_no_sorry UnitaryBundleLift.PlanarConnection.top
+assert_no_sorry UnitaryBundleLift.PlanarConnection.left
+assert_no_sorry UnitaryBundleLift.PlanarConnection.bottom_admissible
+assert_no_sorry UnitaryBundleLift.PlanarConnection.right_admissible
+assert_no_sorry UnitaryBundleLift.PlanarConnection.top_admissible
+assert_no_sorry UnitaryBundleLift.PlanarConnection.left_admissible
+assert_no_sorry UnitaryBundleLift.PlanarConnection.exists_rectangleHolonomy
+assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_well_defined
+assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar
+assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_rectangleHolonomy
 end PhysProof
 -- ============================================================
 
@@ -1933,5 +2178,19 @@ assert_pure_kernel transport_unique
 assert_pure_kernel transport_const_eq_exp
 assert_pure_kernel star_exp_of_skew
 assert_pure_kernel rectHolonomy_eq_edge_composite
+-- s868: the two-parameter connection and its rectangle holonomy.
+assert_pure_kernel PlanarConnection
+assert_pure_kernel PlanarConnection.bottom
+assert_pure_kernel PlanarConnection.right
+assert_pure_kernel PlanarConnection.top
+assert_pure_kernel PlanarConnection.left
+assert_pure_kernel PlanarConnection.bottom_admissible
+assert_pure_kernel PlanarConnection.right_admissible
+assert_pure_kernel PlanarConnection.top_admissible
+assert_pure_kernel PlanarConnection.left_admissible
+assert_pure_kernel PlanarConnection.exists_rectangleHolonomy
+assert_pure_kernel PlanarConnection.rectangleHolonomy_well_defined
+assert_pure_kernel PlanarConnection.constPlanar
+assert_pure_kernel PlanarConnection.constPlanar_rectangleHolonomy
 end PhysProof.UnitaryBundleLift
 -- ============================================================

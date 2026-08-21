@@ -1,0 +1,115 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 868: the two-parameter connection. Previously opposite sides of the rectangle carried the same coefficient, so it was two walls counted twice; now the four sides are four distinct restrictions of a field on the plane, each with a unique transport, and the composite is well defined">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 380, 16, "Session 868 - four walls, not two counted twice")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "PlanarConnection: A1, A2 : R -> R -> A, jointly continuous")
+  (40, 78, 170, 10, "BEFORE: CONSTANT")
+  (44, 208, 190, 9, "opposite sides identical")
+  (300, 136, 12, 14, "vs")
+  (400, 78, 200, 10, "NOW: FOUR RESTRICTIONS")
+  (404, 208, 220, 9, "bottom, right, top, left all differ")
+  (676, 104, 190, 10, "each edge: one lift")
+  (676, 126, 190, 10, "and only one")
+  (676, 154, 190, 9, "so the composite is an")
+  (676, 168, 190, 9, "OBJECT, not a choice")
+  (150, 182, 8, 9, "a")
+  (150, 102, 8, 9, "a")
+  (262, 152, 8, 9, "b")
+  (51, 152, 8, 9, "b")
+  (505, 182, 36, 9, "A1(.,0)")
+  (505, 102, 36, 9, "A1(.,T)")
+  (620, 152, 36, 9, "A2(S,.)")
+  (389, 152, 36, 9, "A2(0,.)")
+  (40, 222, 500, 11, "a recipe is only a recipe if two cooks following it get the same dish")
+  (40, 262, 430, 11, "exists_rectangleHolonomy + well_defined, pure kernel")
+  (620, 262, 190, 10, "UnitaryBundleLift.lean:1876")
+  (40, 294, 420, 9, "s868 - the continuum antecedent of the lattice plaquette")
+-->
+  <defs>
+    <linearGradient id="s868bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121a2b"/>
+    </linearGradient>
+    <linearGradient id="s868field" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#8fb4ff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#e0b88a" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s868bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 868 · four walls, not two counted twice</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">PlanarConnection: A₁, A₂ : ℝ → ℝ → 𝔸, jointly continuous</text>
+
+  <!-- ===== left: the constant rectangle ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">BEFORE: CONSTANT</text>
+  <path d="M72 190 L252 190" stroke="#6ee7b7" stroke-width="3"/>
+  <path d="M252 190 L252 108" stroke="#e0b88a" stroke-width="3"/>
+  <path d="M252 108 L72 108" stroke="#6ee7b7" stroke-width="3"/>
+  <path d="M72 108 L72 190" stroke="#e0b88a" stroke-width="3"/>
+  <text x="152" y="182" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7" text-anchor="middle">a</text>
+  <text x="152" y="102" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7" text-anchor="middle">a</text>
+  <text x="262" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">b</text>
+  <text x="56" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a" text-anchor="end">b</text>
+  <text x="44" y="208" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">opposite sides identical</text>
+
+  <text x="300" y="136" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <!-- ===== right: the varying field ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">NOW: FOUR RESTRICTIONS</text>
+  <rect x="416" y="96" width="212" height="106" fill="url(#s868field)"/>
+  <path d="M432 190 L612 190" stroke="#6ee7b7" stroke-width="3"/>
+  <path d="M612 190 L612 108" stroke="#e0b88a" stroke-width="3"/>
+  <path d="M612 108 L432 108" stroke="#8fb4ff" stroke-width="3"/>
+  <path d="M432 108 L432 190" stroke="#e08a8a" stroke-width="3"/>
+  <text x="522" y="182" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7" text-anchor="middle">A₁(·,0)</text>
+  <text x="522" y="102" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fb4ff" text-anchor="middle">A₁(·,T)</text>
+  <text x="620" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">A₂(S,·)</text>
+  <text x="424" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e08a8a" text-anchor="end">A₂(0,·)</text>
+  <text x="404" y="208" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">bottom, right, top, left all differ</text>
+
+  <line x1="656" y1="92" x2="656" y2="204" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="104" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">each edge: one lift</text>
+  <text x="676" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">and only one</text>
+  <text x="676" y="154" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">so the composite is an</text>
+  <text x="676" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">OBJECT, not a choice</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="222" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">a recipe is only a recipe if two cooks following it get the same dish</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="244" x2="860" y2="244" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="262" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">exists_rectangleHolonomy + well_defined, pure kernel</text>
+  <text x="620" y="262" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="1876">UnitaryBundleLift.lean:1876 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s868 · the continuum antecedent of the lattice plaquette</text>
+</svg>

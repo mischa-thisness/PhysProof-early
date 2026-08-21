@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T20:04:09.719040",
+  "generated": "2026-08-20T20:22:40.285883",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35673,6 +35673,104 @@
       "sorry_refs": [
         "congr_of_eventuallyEq"
       ]
+    },
+    {
+      "description": "**Joint continuity (`Continuous (Function.uncurry A\u2081)`) is the field the edges actually need** \u2014 continuity in each variable separately does not restrict along an affine line, and getting that right a",
+      "session": 868,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Continuous (Function.uncurry A\u2081)",
+        "_admissible",
+        "Continuous.comp"
+      ]
+    },
+    {
+      "description": "**Well-definedness stated over two arbitrary families** \u2014 quantifying over both instead of comparing against a chosen one keeps `Classical.choose` out of every downstream proof.",
+      "session": 868,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Classical.choose"
+      ]
+    },
+    {
+      "description": "**The constant reduction reused uniqueness rather than recomputing** \u2014 `gt S = gb S` because the top and bottom edges of `constPlanar` are the *same coefficient*, so `transport_unique` collapses them ",
+      "session": 868,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gt S = gb S",
+        "constPlanar",
+        "transport_unique"
+      ]
+    },
+    {
+      "description": "**All thirteen declarations compiled on the first attempt** (`PlanarConnection`, four edge `def`s, four `_admissible` lemmas, `exists_rectangleHolonomy`, `rectangleHolonomy_well_defined`, `constPlanar",
+      "session": 868,
+      "heading": "What worked",
+      "sorry_refs": [
+        "PlanarConnection",
+        "def",
+        "_admissible",
+        "exists_rectangleHolonomy",
+        "rectangleHolonomy_well_defined",
+        "constPlanar",
+        "constPlanar_rectangleHolonomy"
+      ]
+    },
+    {
+      "description": "**The detectors were run against the new structure before writing the journal** \u2014 `detect-unrealized-clause` stayed at 4 findings and `detect-conditional-form` at 24 with only the disclosed `isTranspo",
+      "session": 868,
+      "heading": "What worked",
+      "sorry_refs": [
+        "detect-unrealized-clause",
+        "detect-conditional-form",
+        "isTransport_endpoint"
+      ]
+    },
+    {
+      "description": "**A structure's continuity hypothesis should be stated in the form its restrictions need** (`Continuous (Function.uncurry \u00b7)`, not `\u2200 t, Continuous (\u00b7 t)`) \u2014 joint, not separate, when the consumers ar",
+      "session": 868,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Continuous (Function.uncurry \u00b7)",
+        "\u2200 t, Continuous (\u00b7 t)"
+      ]
+    },
+    {
+      "description": "**Well-definedness over two arbitrary witnesses beats a `Classical.choose`n one** \u2014 it is the same theorem, but the version with `Classical.choose` forces every downstream proof to unfold the choice.",
+      "session": 868,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Classical.choose",
+        "Classical.choose"
+      ]
+    },
+    {
+      "description": "**Do not add a field until a theorem consumes it** (`PlanarConnection` carries no `deriv\u2081`/`deriv\u2082`) \u2014 the differentiability that the next brick needs is deliberately absent, because a structure carry",
+      "session": 868,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "PlanarConnection",
+        "deriv\u2081",
+        "deriv\u2082"
+      ]
+    },
+    {
+      "description": "**A three-session chain is a legitimate shape** \u2014 define by convention with the convention marked, force it by uniqueness, then generalise the definition so the original is an instance. Each step is s",
+      "session": 868,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Restriction to a line needs joint continuity, and this is easy to get wrong",
+      "session": 868,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Sixteen hypotheses is the honest cost of \"well-defined\".** The alternative \u2014",
+      "session": 868,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -39652,6 +39750,11 @@
       "type": "strategy",
       "context": "session_867",
       "description": "session 867: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_868",
+      "description": "session 868: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -44985,10 +45088,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4902,
+    "journal_insights": 4913,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 26,
+    "activity_events": 27,
     "effectiveness_scored": 348
   },
   "by_module": {
