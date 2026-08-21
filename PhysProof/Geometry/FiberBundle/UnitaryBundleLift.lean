@@ -101,6 +101,7 @@ import PhysProof.Geometry.FiberBundle.MatrixHorizontalLift
 import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Topology.Connected.PathConnected
+import Mathlib.Analysis.Normed.Algebra.QuaternionExponential
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
@@ -1189,6 +1190,283 @@ example {a b : unitary 𝔸} (ha : IsTransport (a : 𝔸)) (hb : IsTransport (b 
 
 end RestIsFree
 
+/-! ## The rectangle holonomy: where curvature first meets holonomy (session 865)
+
+Everything in the `RestIsFree` section above lives on an *interval*, where
+there is no curvature to compute. The first object with one is a rectangle,
+and this section builds the smallest honest version of it: a connection whose
+two components are the **constants** `a` and `b`.
+
+For constant components the four edge transports are exactly four
+exponentials — `isTransport_exp` supplies each — and `rectHolonomy` is their
+composite in the order the s854 composition law prescribes (first-then-second
+becomes second-times-first). Two things are worth stating plainly about what
+that does and does not establish:
+
+* The identification of `rectHolonomy` with *the holonomy of a rectangle* is
+  **by construction**, not by theorem. There is no two-parameter connection
+  object in this development yet, so there is nothing to derive the four edges
+  from; the definition records the convention. What *is* proved is that each
+  factor is a transport (`isTransport_exp`) and that the composite is one
+  (`rectHolonomy_isTransport`).
+* The flatness result below is the **trivial half** of Ambrose–Singer. For
+  constant components the field strength `∂₁A₂ − ∂₂A₁ + [A₁, A₂]` loses its
+  derivative terms, so flatness *is* `Commute a b`, and the holonomy collapses
+  because commuting exponentials cancel in pairs. The hard direction — that
+  curvature *generates* the holonomy algebra — needs the `O(ε²)` expansion of
+  a non-constant rectangle and is not attempted here. -/
+
+section RectangleHolonomy
+
+/-- **Composition at the physical grade.** The s857 laws, restated over
+`IsTransport` now that the two predicates are known to agree — so a caller
+composing transports never has to mention the rest normalisation. Note the
+order: `transport_comp` (s854) composes *first `u`, then `v`* into `v * u`. -/
+theorem isTransport_mul {u v : 𝔸} (hu : IsTransport u) (hv : IsTransport v) :
+    IsTransport (v * u) :=
+  isTransport_of_isRestTransport
+    (mul_mem_restTransport (isRestTransport_of_isTransport hu)
+      (isRestTransport_of_isTransport hv))
+
+/-- **The identity at the physical grade.** -/
+theorem isTransport_one : IsTransport (1 : 𝔸) :=
+  isTransport_of_isRestTransport one_mem_restTransport
+
+/-- **Reversal at the physical grade.** -/
+theorem isTransport_star {u : 𝔸} (hu : IsTransport u) : IsTransport (star u) :=
+  isTransport_of_isRestTransport
+    (star_mem_restTransport (isRestTransport_of_isTransport hu))
+
+/-- **Skew-adjointness survives real scaling.** `star` is trivial on the
+scalar, so the sign passes straight through. Used four times below and once in
+`isRestTransport_of_isTransport`, where it is inlined. -/
+theorem star_smul_eq_neg {a : 𝔸} (ha : star a = -a) (r : ℝ) :
+    star (r • a) = -(r • a) := by
+  rw [star_smul, star_trivial, ha, smul_neg]
+
+/-- **`exp` and its inverse.** Stated without `exp_neg`, which wants an `Inv`
+the ambient algebra need not have: `x` commutes with `-x`, so
+`exp_add_of_commute` and `exp_zero` do it directly. -/
+theorem exp_mul_exp_neg (x : 𝔸) :
+    NormedSpace.exp x * NormedSpace.exp (-x) = 1 := by
+  -- `exp_add_of_commute` is stated over `ℚ` (it needs `CharZero`); restricting
+  -- the ℝ-algebra structure supplies that, the same way Mathlib's own
+  -- quaternion file does.
+  letI : NormedAlgebra ℚ 𝔸 := NormedAlgebra.restrictScalars ℚ ℝ 𝔸
+  rw [← NormedSpace.exp_add_of_commute ((Commute.refl x).neg_right),
+    add_neg_cancel, NormedSpace.exp_zero]
+
+/-- **The holonomy of a coordinate rectangle with constant components.**
+
+The four edges of the `S × T` rectangle, traversed bottom → right → top
+backwards → left backwards, transport by `exp(-(S•a))`, `exp(-(T•b))`,
+`exp(S•a)`, `exp(T•b)` respectively; composing in the s854 order gives the
+group commutator below. -/
+noncomputable def rectHolonomy (a b : 𝔸) (S T : ℝ) : 𝔸 :=
+  NormedSpace.exp (T • b) * NormedSpace.exp (S • a)
+    * NormedSpace.exp (-(T • b)) * NormedSpace.exp (-(S • a))
+
+/-- **The rectangle holonomy is a transport.** Each of the four factors is
+`exp` of a skew-adjoint element, hence a transport (`isTransport_exp`), and the
+group law does the rest. So the object below is a member of
+`restTransportSubgroup`, not merely a product of unitaries. -/
+theorem rectHolonomy_isTransport {a b : 𝔸} (ha : star a = -a) (hb : star b = -b)
+    (S T : ℝ) : IsTransport (rectHolonomy a b S T) := by
+  have h1 : IsTransport (NormedSpace.exp (T • b)) :=
+    isTransport_exp (star_smul_eq_neg hb T)
+  have h2 : IsTransport (NormedSpace.exp (S • a)) :=
+    isTransport_exp (star_smul_eq_neg ha S)
+  have h3 : IsTransport (NormedSpace.exp (-(T • b))) :=
+    isTransport_exp (by rw [star_neg, star_smul_eq_neg hb T])
+  have h4 : IsTransport (NormedSpace.exp (-(S • a))) :=
+    isTransport_exp (by rw [star_neg, star_smul_eq_neg ha S])
+  exact isTransport_mul h4 (isTransport_mul h3 (isTransport_mul h2 h1))
+
+/-- **Flat ⟹ trivial: commuting components give holonomy `1`.**
+
+With `a` and `b` commuting, all four exponentials commute pairwise, so the
+middle pair can be swapped and the product falls into two cancelling halves.
+This is the trivial half of Ambrose–Singer, at the only grade this development
+currently reaches: for *constant* components the field strength
+`∂₁A₂ − ∂₂A₁ + [A₁, A₂]` is just `[a, b]`, so the hypothesis is flatness. -/
+theorem rectHolonomy_eq_one_of_commute {a b : 𝔸} (h : Commute a b) (S T : ℝ) :
+    rectHolonomy a b S T = 1 := by
+  have hc : Commute (S • a) (-(T • b)) := ((h.smul_left S).smul_right T).neg_right
+  have h23 : NormedSpace.exp (S • a) * NormedSpace.exp (-(T • b))
+      = NormedSpace.exp (-(T • b)) * NormedSpace.exp (S • a) := hc.exp
+  calc rectHolonomy a b S T
+      = NormedSpace.exp (T • b) * NormedSpace.exp (S • a)
+        * NormedSpace.exp (-(T • b)) * NormedSpace.exp (-(S • a)) := rfl
+    _ = NormedSpace.exp (T • b) * (NormedSpace.exp (S • a)
+          * NormedSpace.exp (-(T • b))) * NormedSpace.exp (-(S • a)) := by
+        rw [mul_assoc (NormedSpace.exp (T • b))]
+    _ = NormedSpace.exp (T • b) * (NormedSpace.exp (-(T • b))
+          * NormedSpace.exp (S • a)) * NormedSpace.exp (-(S • a)) := by rw [h23]
+    _ = (NormedSpace.exp (T • b) * NormedSpace.exp (-(T • b)))
+          * (NormedSpace.exp (S • a) * NormedSpace.exp (-(S • a))) := by
+        rw [← mul_assoc (NormedSpace.exp (T • b)), mul_assoc]
+    _ = 1 := by rw [exp_mul_exp_neg, exp_mul_exp_neg, mul_one]
+
+/-- **The same statement with the curvature written out.** For constant
+components the field strength is the commutator, and `⁅a, b⁆ = 0` is exactly
+the hypothesis above. Stated separately so the flatness reading is on the page
+rather than in a docstring. -/
+theorem rectHolonomy_eq_one_of_curvature_zero {a b : 𝔸} (hF : a * b - b * a = 0)
+    (S T : ℝ) : rectHolonomy a b S T = 1 :=
+  rectHolonomy_eq_one_of_commute ((commute_iff_eq a b).mpr (sub_eq_zero.mp hF)) S T
+
+/-! ### The non-flat witness: quaternions, and the SU(2) sign
+
+`rectHolonomy_eq_one_of_commute` deletes the holonomy under a hypothesis, and
+by this development's own standard (s864, "free is not idle") that invites the
+reading "the holonomy is always `1`". It is not.
+
+Quaternions are the smallest algebra here with a non-commuting pair of
+skew-adjoint elements: `i` and `j`, both purely imaginary, with `ij = k` and
+`ji = -k`. Over a quarter-turn window the four edge exponentials are exactly
+`±i` and `±j` — `Quaternion.exp_of_re_eq_zero` is the closed form — and the
+composite is
+
+  `j · i · (-j) · (-i) = (ji)(ji)ᶜʸᶜ = -1`.
+
+The value is not an accident of the window: `-1` is the sign a spinor picks up
+under a `2π` rotation, and this rectangle is exactly the `SU(2)` commutator
+that produces it. It is also, concretely, an element of the transport group
+that is not `1`, which is what makes the flatness theorem a theorem about
+flatness rather than about everything. -/
+
+/-- **`StarModule ℝ ℍ`, which Mathlib proves but does not package.**
+`Quaternion.star_smul` is the fact (`star (s • a) = s • star a`); the
+`StarModule` class is what `IsRestTransport`'s variable block asks for, and no
+instance carries it. Declared here rather than worked around, and flagged as an
+upstream candidate — if Mathlib ever adds one this declaration should go, since
+two instances of the same class on the same type is a diamond waiting to
+happen. -/
+instance : StarModule ℝ (Quaternion ℝ) where
+  star_smul r a := by rw [Quaternion.star_smul, star_trivial r]
+
+/-- `i`, as a quaternion. Mathlib carries no such constant — quaternions are a
+four-field structure — so the two units used here are named locally. -/
+def quatI : Quaternion ℝ := ⟨0, 1, 0, 0⟩
+
+/-- `j`, as a quaternion. -/
+def quatJ : Quaternion ℝ := ⟨0, 0, 1, 0⟩
+
+@[simp] theorem quatI_re : quatI.re = 0 := rfl
+@[simp] theorem quatJ_re : quatJ.re = 0 := rfl
+
+/-- **Both units are skew-adjoint**, so both are admissible connection
+components. -/
+theorem star_quatI : star quatI = -quatI := by
+  ext <;> simp [quatI]
+
+theorem star_quatJ : star quatJ = -quatJ := by
+  ext <;> simp [quatJ]
+
+/-- **They do not commute** — so the flatness hypothesis of
+`rectHolonomy_eq_one_of_commute` is a genuine restriction on admissible
+connections, not a condition every pair satisfies. -/
+theorem quatI_not_commute_quatJ : ¬ Commute quatI quatJ := by
+  intro h
+  have h2 := congrArg (fun q : Quaternion ℝ => q.imK) h
+  norm_num [quatI, quatJ] at h2
+
+/-- **The curvature of the `(i, j)` connection is nonzero**, written as the
+commutator that `rectHolonomy_eq_one_of_curvature_zero` asks to vanish. -/
+theorem quat_curvature_ne_zero : quatI * quatJ - quatJ * quatI ≠ 0 := by
+  intro h
+  exact quatI_not_commute_quatJ ((commute_iff_eq _ _).mpr (sub_eq_zero.mp h))
+
+theorem norm_quatI : ‖quatI‖ = 1 := by
+  have h : ‖quatI‖ * ‖quatI‖ = 1 := by
+    rw [← Quaternion.normSq_eq_norm_mul_self]
+    simp [quatI, Quaternion.normSq_def']
+  nlinarith [norm_nonneg quatI]
+
+theorem norm_quatJ : ‖quatJ‖ = 1 := by
+  have h : ‖quatJ‖ * ‖quatJ‖ = 1 := by
+    rw [← Quaternion.normSq_eq_norm_mul_self]
+    simp [quatJ, Quaternion.normSq_def']
+  nlinarith [norm_nonneg quatJ]
+
+/-- **A quarter turn about a unit imaginary axis exponentiates to the axis.**
+`Quaternion.exp_of_re_eq_zero` is the closed form `cos‖q‖ + (sin‖q‖/‖q‖)·q`; at
+`‖q‖ = π/2` the cosine dies and the sine is `1`, so the scale factor is exactly
+the one that undoes the `π/2`. -/
+theorem exp_quarter_turn (q : Quaternion ℝ) (hre : q.re = 0) (hn : ‖q‖ = 1) :
+    NormedSpace.exp ((Real.pi / 2) • q) = q := by
+  have hpos : (0 : ℝ) < Real.pi / 2 := by linarith [Real.pi_pos]
+  have hnorm : ‖(Real.pi / 2) • q‖ = Real.pi / 2 := by
+    rw [norm_smul, hn, mul_one, Real.norm_eq_abs, abs_of_pos hpos]
+  have hre' : ((Real.pi / 2) • q).re = 0 := by simp [hre]
+  rw [Quaternion.exp_of_re_eq_zero _ hre', hnorm, Real.cos_pi_div_two,
+    Real.sin_pi_div_two, smul_smul, one_div, inv_mul_cancel₀ (ne_of_gt hpos),
+    one_smul, Quaternion.coe_zero, zero_add]
+
+/-- **…and the reverse quarter turn to the opposite axis.** The same lemma at
+`-q`, which is what `-((π/2) • q)` is. -/
+theorem exp_neg_quarter_turn (q : Quaternion ℝ) (hre : q.re = 0) (hn : ‖q‖ = 1) :
+    NormedSpace.exp (-((Real.pi / 2) • q)) = -q := by
+  rw [← smul_neg]
+  exact exp_quarter_turn (-q) (by simp [hre]) (by simpa using hn)
+
+/-- **The non-flat rectangle holonomy is `-1`.**
+
+The four edge transports of the `(i, j)` connection over a quarter-turn window
+are `j`, `i`, `-j`, `-i`; composing gives `ji · ji` with the middle signs
+cancelling, and `(ji)² = (-k)² = -1`.
+
+So the flatness hypothesis of `rectHolonomy_eq_one_of_commute` is doing work:
+drop it and the holonomy is not `1`. And the value is the one the physics
+predicts — `-1` is the sign a spinor acquires under a `2π` rotation, and this
+rectangle is the `SU(2)` commutator that produces it. -/
+theorem rectHolonomy_quatI_quatJ :
+    rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2) = -1 := by
+  simp only [rectHolonomy, exp_quarter_turn quatI rfl norm_quatI,
+    exp_quarter_turn quatJ rfl norm_quatJ,
+    exp_neg_quarter_turn quatI rfl norm_quatI,
+    exp_neg_quarter_turn quatJ rfl norm_quatJ]
+  ext <;> norm_num [quatI, quatJ, Quaternion.re_one, Quaternion.imI_one,
+    Quaternion.imJ_one, Quaternion.imK_one]
+
+/-- **…and `-1 ≠ 1`, so this is a genuinely nontrivial element of the transport
+group.** Together with `rectHolonomy_isTransport` and `quat_curvature_ne_zero`:
+a curvature that does not vanish, a holonomy that is not the identity, and both
+inside `restTransportSubgroup`. -/
+theorem rectHolonomy_quatI_quatJ_ne_one :
+    rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2) ≠ 1 := by
+  rw [rectHolonomy_quatI_quatJ]
+  intro h
+  have h2 := congrArg (fun q : Quaternion ℝ => q.re) h
+  norm_num [Quaternion.re_one] at h2
+
+/-- **The whole picture at one point.** A connection whose curvature does not
+vanish, whose rectangle holonomy is a member of the transport group, and whose
+value there is `-1` rather than `1`.
+
+Read against `rectHolonomy_eq_one_of_curvature_zero`, this is the pair that
+makes the flatness result a statement about flatness: same construction, same
+grade, curvature on versus curvature off, and the answers differ. -/
+theorem quat_nonflat_separation :
+    quatI * quatJ - quatJ * quatI ≠ 0 ∧
+    IsTransport (rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2)) ∧
+    rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2) = -1 ∧
+    rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2) ≠ 1 :=
+  ⟨quat_curvature_ne_zero,
+   rectHolonomy_isTransport star_quatI star_quatJ _ _,
+   rectHolonomy_quatI_quatJ,
+   rectHolonomy_quatI_quatJ_ne_one⟩
+
+-- Type-check verification (Core Principle 6)
+#check @rectHolonomy
+#check @rectHolonomy_isTransport
+#check @rectHolonomy_eq_one_of_commute
+#check @rectHolonomy_eq_one_of_curvature_zero
+#check @rectHolonomy_quatI_quatJ
+#check @quat_nonflat_separation
+
+end RectangleHolonomy
+
 end UnitaryBundleLift
 end PhysProof
 
@@ -1232,6 +1510,26 @@ assert_no_sorry UnitaryBundleLift.isTransport_iff_exists_isTransportOn
 assert_no_sorry UnitaryBundleLift.isTransportOn_rescale
 assert_no_sorry UnitaryBundleLift.isTransport_iff_isTransportOn_one
 assert_no_sorry UnitaryBundleLift.mem_restTransportSubgroup_iff_isTransportOn_one
+-- s865: the rectangle holonomy and the non-flat quaternion witness.
+assert_no_sorry UnitaryBundleLift.isTransport_mul
+assert_no_sorry UnitaryBundleLift.isTransport_one
+assert_no_sorry UnitaryBundleLift.isTransport_star
+assert_no_sorry UnitaryBundleLift.star_smul_eq_neg
+assert_no_sorry UnitaryBundleLift.exp_mul_exp_neg
+assert_no_sorry UnitaryBundleLift.rectHolonomy_isTransport
+assert_no_sorry UnitaryBundleLift.rectHolonomy_eq_one_of_commute
+assert_no_sorry UnitaryBundleLift.rectHolonomy_eq_one_of_curvature_zero
+assert_no_sorry UnitaryBundleLift.star_quatI
+assert_no_sorry UnitaryBundleLift.star_quatJ
+assert_no_sorry UnitaryBundleLift.quatI_not_commute_quatJ
+assert_no_sorry UnitaryBundleLift.quat_curvature_ne_zero
+assert_no_sorry UnitaryBundleLift.norm_quatI
+assert_no_sorry UnitaryBundleLift.norm_quatJ
+assert_no_sorry UnitaryBundleLift.exp_quarter_turn
+assert_no_sorry UnitaryBundleLift.exp_neg_quarter_turn
+assert_no_sorry UnitaryBundleLift.rectHolonomy_quatI_quatJ
+assert_no_sorry UnitaryBundleLift.rectHolonomy_quatI_quatJ_ne_one
+assert_no_sorry UnitaryBundleLift.quat_nonflat_separation
 end PhysProof
 -- ============================================================
 
@@ -1283,5 +1581,28 @@ assert_pure_kernel isTransport_iff_exists_isTransportOn
 assert_pure_kernel isTransportOn_rescale
 assert_pure_kernel isTransport_iff_isTransportOn_one
 assert_pure_kernel mem_restTransportSubgroup_iff_isTransportOn_one
+-- s865: the rectangle holonomy and the non-flat quaternion witness.
+assert_pure_kernel isTransport_mul
+assert_pure_kernel isTransport_one
+assert_pure_kernel isTransport_star
+assert_pure_kernel star_smul_eq_neg
+assert_pure_kernel exp_mul_exp_neg
+assert_pure_kernel rectHolonomy
+assert_pure_kernel rectHolonomy_isTransport
+assert_pure_kernel rectHolonomy_eq_one_of_commute
+assert_pure_kernel rectHolonomy_eq_one_of_curvature_zero
+assert_pure_kernel quatI
+assert_pure_kernel quatJ
+assert_pure_kernel star_quatI
+assert_pure_kernel star_quatJ
+assert_pure_kernel quatI_not_commute_quatJ
+assert_pure_kernel quat_curvature_ne_zero
+assert_pure_kernel norm_quatI
+assert_pure_kernel norm_quatJ
+assert_pure_kernel exp_quarter_turn
+assert_pure_kernel exp_neg_quarter_turn
+assert_pure_kernel rectHolonomy_quatI_quatJ
+assert_pure_kernel rectHolonomy_quatI_quatJ_ne_one
+assert_pure_kernel quat_nonflat_separation
 end PhysProof.UnitaryBundleLift
 -- ============================================================

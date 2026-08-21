@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T19:05:12.067014",
+  "generated": "2026-08-20T19:26:53.353966",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35329,6 +35329,143 @@
       "session": 864,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Picking the algebra to fit the computation, not the other way round** \u2014 matrices would have needed `Matrix.exp` of a rotation generator; quaternions have a closed form for `exp` on the imaginary par",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Matrix.exp",
+        "exp"
+      ]
+    },
+    {
+      "description": "**The quarter-turn window is what makes the closed form collapse** \u2014 at `\u2016q\u2016 = \u03c0/2`, `cos` vanishes and the scale factor `sin\u2016q\u2016/\u2016q\u2016` is exactly `1/(\u03c0/2)`, which cancels the `\u03c0/2` in `(\u03c0/2) \u2022 q`; no o",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2016q\u2016 = \u03c0/2",
+        "cos",
+        "sin\u2016q\u2016/\u2016q\u2016",
+        "1/(\u03c0/2)",
+        "\u03c0/2",
+        "(\u03c0/2) \u2022 q"
+      ]
+    },
+    {
+      "description": "**Deriving the negative case from the positive one** \u2014 `\u2212((\u03c0/2) \u2022 q)` is `(\u03c0/2) \u2022 (\u2212q)`, and `\u2212q` is imaginary of the same norm, so `exp_neg_quarter_turn` is `exp_quarter_turn` at `\u2212q` plus one `smul_",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2212((\u03c0/2) \u2022 q)",
+        "(\u03c0/2) \u2022 (\u2212q)",
+        "\u2212q",
+        "exp_neg_quarter_turn",
+        "exp_quarter_turn",
+        "\u2212q",
+        "smul_neg"
+      ]
+    },
+    {
+      "description": "**The separation was written before the flatness theorem was committed** \u2014 s864's \"free is not idle\" standard applied one session later to its own successor, so `rectHolonomy_eq_one_of_commute` never ",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rectHolonomy_eq_one_of_commute"
+      ]
+    },
+    {
+      "description": "**`exp_add_of_commute` is stated over `\u211a`** \u2014 it needs `CharZero`, and `NormedAlgebra.restrictScalars \u211a \u211d \ud835\udd38` supplies the instance, exactly as Mathlib's own quaternion file does. The first build faile",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "exp_add_of_commute",
+        "\u211a",
+        "CharZero",
+        "NormedAlgebra.restrictScalars \u211a \u211d \ud835\udd38",
+        "NormedAlgebra \u211a \ud835\udd38"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: `\u210d` is scoped notation** and `Quaternion.imK` is not a",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u210d",
+        "Quaternion.imK"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: the `1`-component simp lemmas are `@[scoped simp]`.**",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "1",
+        "@[scoped simp]"
+      ]
+    },
+    {
+      "description": "**Mathlib gap found: `StarModule \u211d \u210d` is proved but not packaged.**",
+      "session": 865,
+      "heading": "What worked",
+      "sorry_refs": [
+        "StarModule \u211d \u210d"
+      ]
+    },
+    {
+      "description": "**Constants first, then derivatives** \u2014 the smallest object with a curvature is not a general connection on a square but a *constant* one, where the field strength is just the commutator and every edg",
+      "session": 865,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A computed number beats an inequality** \u2014 `\u2260 1` would have sufficed to make the flatness theorem non-vacuous; `= \u22121` also connects the construction to a fact of physics, and costs one extra `ext`.",
+      "session": 865,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2260 1",
+        "= \u22121",
+        "ext"
+      ]
+    },
+    {
+      "description": "**Choose the witness algebra by its `exp`** \u2014 the non-degeneracy witness has to survive an exponential, so pick the algebra where Mathlib already closed the form, not the one that looks most canonical",
+      "session": 865,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exp"
+      ]
+    },
+    {
+      "description": "**State the flatness reading as its own theorem** \u2014 `rectHolonomy_eq_one_of_curvature_zero` adds no content over the `Commute` version, but it puts \"curvature zero\" in a type rather than in prose, whe",
+      "session": 865,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rectHolonomy_eq_one_of_curvature_zero",
+        "Commute"
+      ]
+    },
+    {
+      "description": "**A local instance for a foreign type is a debt, and should be labelled one** \u2014 the `StarModule \u211d \u210d` declaration carries its own deletion condition in its docstring.",
+      "session": 865,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "StarModule \u211d \u210d"
+      ]
+    },
+    {
+      "description": "**Scoped simp attributes are invisible to `norm_num` from outside.**",
+      "session": 865,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "norm_num"
+      ]
+    },
+    {
+      "description": "**A closed form is worth more than a decision procedure.** The temptation was",
+      "session": 865,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -39181,81 +39318,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_855",
-      "description": "session 855: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "holonomy-brick",
-      "description": "Play: the holonomy brick. Transport is now an isomorphism of fibres (s854) and SU(n)-valued (s852); the missing closure property is INVERSES. Route: time reversal at the Icc 0 T grade -- Icc 0 T is symmetric under sigma to T-sigma, so HasDerivWithinAt.scomp with the affine map carries a lift for A t"
-    },
-    {
-      "type": "discovery",
-      "context": "latticeGap_statement_ladder",
-      "description": "STATEMENT LADDER EXECUTED on the trees most neglected attackable target (55 sessions since a real attempt, 22 real attempts). latticeGapSurvivesContinuumLimit_unconditional is NOT an unproved hard theorem -- it is UNFALSIFIABLE as typed, and the file plus the refused-escape registry had both suspect"
-    },
-    {
-      "type": "pattern",
-      "context": "transport_grade_rule",
-      "description": "REUSABLE, and it is a choice-of-grade rule rather than a technique: THE TWO CLOSURE LAWS OF PARALLEL TRANSPORT LIVE AT DIFFERENT DERIVATIVE GRADES, and no single grade gives both for free. Inverses want the SYMMETRIC grade -- HasDerivWithinAt within Icc 0 T -- because Icc 0 T is its own image under "
-    },
-    {
-      "type": "pattern",
-      "context": "name_it_at_the_source",
-      "description": "REUSABLE, and it changes where a reconciliation fix goes: FIX THE NAME AT THE SOURCE, NOT AT EACH CONSUMER. Todays partner-check found the same off-by-one in two places -- the briefings Sorry-progress table and the dashboards open_sorrys token -- because both read .sorry-db stats.total, which is ope"
-    },
-    {
-      "type": "strategy",
-      "context": "broadcastQubitSetup",
-      "description": "s855+ interactive arc (user-directed): GHZ QDarwinism completion + CAS extension. 7 bricks: (A) prove the R_half=2 docstring claim via csInf, (B) BroadcastCircuit.lean \u2014 build (|000>+|111>)/sqrt2 in the kernel, partial-trace the environment, prove traceRight = mixedQubit (the oracle told the truth a"
-    },
-    {
-      "type": "strategy",
-      "context": "casBroadcastSetup",
-      "description": "First general-N QDarwinismSetup: classical CAS broadcast profile (one macro-bit perfectly copied into N agents). Oracles pre-flighted against the correlated classical ensemble: S_F = ln2 off empty, S_SF = ln2 CONSTANT (mixed everywhere, no purity). Targets: plateau at EVERY nonempty F including univ"
-    },
-    {
-      "type": "strategy",
-      "context": "session_856",
-      "description": "session 856: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "single_sourced_enumeration",
-      "description": "THE SINGLE-SOURCED-NUMBER ENUMERATION, RUN -- and its first three passes measured my own regex rather than the docs. Method: a numeric claim has a PARTNER if it sits inside an AUTO-STATE marker or is a kind check-doc-staleness.py knows how to reconcile; otherwise it is stated once and nothing can co"
-    },
-    {
-      "type": "strategy",
-      "context": "ghz_reduced_system",
-      "description": "Build GHZ (|000>+|111>)/sqrt2 in-kernel via EuclideanSpace.basisFun tensors, prove traceRight = mixedQubit by inner-product extensionality: inner_partialTraceRight_general turns the marginal into a sum over stdOrthonormalBasis of E, cross terms die by orthonormality (sum_inner_mul_inner), diagonal g"
-    },
-    {
-      "type": "strategy",
-      "context": "ghz_reduced_system",
-      "description": "Build GHZ (|000>+|111>)/sqrt2 in-kernel via EuclideanSpace.basisFun tensors; prove traceRight = mixedQubit by inner-product extensionality: inner_partialTraceRight_general turns the marginal into a sum over stdOrthonormalBasis of E, cross terms die by orthonormality, diagonal gives 1/2 || Like check"
-    },
-    {
-      "type": "discovery",
-      "context": "DensityOperator.op_injective",
-      "description": "DensityOperator equality reduces to op equality via anonymous-constructor destructuring + proof irrelevance (obtain rfl then rfl) \u2014 the ext principle the structure never had; candidate for promotion into DensityOperator.lean at merge || Two sealed report folders are the same report if page one match"
-    },
-    {
-      "type": "discovery",
-      "context": "casBroadcastSetupH",
-      "description": "ClassicalBroadcast non-claim 2's named future work landed: the Shannon-pinned broadcast setup with oracles computed from an explicit FinDist, hsystem_entropy discharged by the bridge theorem rather than declared on the mixedQubit stand-in || The town-broadcast model now carries a real, adjustable he"
-    },
-    {
-      "type": "discovery",
-      "context": "rate_clause_executed_against_itself",
-      "description": "THE PROPOSED REPAIR WAS EXECUTED AGAINST ITSELF AND LOST, which is why prop-2026-08-19-003 is rejected rather than approved. The rate-bound clause (both linear envelopes, equivalently the-flow-is-a-CouplingRecursion) does exclude the halving witness -- no_couplingRecursion_of_halving, s852. This ses"
-    },
-    {
-      "type": "strategy",
-      "context": "session_857",
-      "description": "session 857: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
       "context": "session_858",
       "description": "session 858: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -39358,6 +39420,21 @@
       "type": "pattern",
       "context": "mutation-control",
       "description": "The s861 standard applied to a rule I had just written: after adding the self-naming rule I ran the self-test and it PASSED -- and that meant nothing, because it passed before the change too. Planting the mutation (replace the guard with False) reproduced exactly the live false positive, clause 2, c"
+    },
+    {
+      "type": "strategy",
+      "context": "session_865",
+      "description": "session 865: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "rectHolonomy",
+      "description": "s865: everything in the s864 arc lives on an INTERVAL, where there is no curvature. The first object with one is a rectangle. Smallest honest version: a connection whose two components are the CONSTANTS a and b -- the four edge transports are then four exponentials, isTransport_exp supplies each, an"
+    },
+    {
+      "type": "discovery",
+      "context": "quat_nonflat_separation",
+      "description": "Same construction, same grade, curvature on versus curvature off, and the answers differ: quat_curvature_ne_zero (the commutator is nonzero), rectHolonomy_isTransport (the holonomy is a member of the transport group), rectHolonomy_quatI_quatJ (its value is -1), rectHolonomy_quatI_quatJ_ne_one (which"
     }
   ],
   "effectiveness": [
@@ -44691,10 +44768,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4862,
+    "journal_insights": 4877,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 36,
+    "activity_events": 24,
     "effectiveness_scored": 348
   },
   "by_module": {

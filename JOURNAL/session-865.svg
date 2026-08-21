@@ -1,0 +1,114 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 865: the holonomy of a coordinate rectangle. With commuting components the arrow returns unchanged; with the quaternion units i and j over a quarter-turn window it returns reversed, and the value is minus one, the sign a spinor acquires under a full rotation">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 390, 16, "Session 865 - the first rectangle, and the sign it comes back with")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "rectHolonomy a b S T = exp(Tb) exp(Sa) exp(-Tb) exp(-Sa)")
+  (40, 78, 130, 10, "FLAT: [a, b] = 0")
+  (48, 202, 210, 9, "the arrow comes home unchanged")
+  (330, 130, 12, 14, "vs")
+  (400, 78, 170, 10, "NOT FLAT: i j is not j i")
+  (408, 202, 220, 9, "the arrow comes home reversed")
+  (676, 104, 180, 10, "j . i . (-j) . (-i)")
+  (676, 126, 180, 10, "= (j i) squared")
+  (676, 148, 180, 10, "= (-k) squared = -1")
+  (676, 176, 190, 9, "the sign a spinor picks up")
+  (676, 190, 190, 9, "under a 2 pi rotation")
+  (486, 148, 88, 9, "i . j - j . i is not 0")
+  (40, 220, 470, 11, "flat kills the holonomy; the witness shows that is a theorem about flatness")
+  (40, 258, 420, 11, "rectHolonomy_quatI_quatJ : = -1, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:1423")
+  (40, 294, 420, 9, "s865 - the trivial half of Ambrose-Singer, labelled as such")
+-->
+  <defs>
+    <linearGradient id="s865bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131a2c"/>
+    </linearGradient>
+    <marker id="ar865" markerWidth="7" markerHeight="7" refX="6" refY="3.2"
+            orient="auto"><path d="M0 0 L7 3.2 L0 6.4 z" fill="#6ee7b7"/></marker>
+    <marker id="ar865b" markerWidth="7" markerHeight="7" refX="6" refY="3.2"
+            orient="auto"><path d="M0 0 L7 3.2 L0 6.4 z" fill="#e08a8a"/></marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s865bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 865 · the first rectangle, and the sign it comes back with</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">rectHolonomy a b S T = exp(T·b) · exp(S·a) · exp(−T·b) · exp(−S·a)</text>
+
+  <!-- ===== left: flat ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">FLAT: ⁅a, b⁆ = 0</text>
+  <rect x="72" y="102" width="180" height="82" fill="none" stroke="#3d4c66"
+        stroke-width="1.4"/>
+  <path d="M72 184 L252 184" fill="none" stroke="#6ee7b7" stroke-width="2"
+        marker-end="url(#ar865)" stroke-opacity="0.55"/>
+  <path d="M252 184 L252 102" fill="none" stroke="#6ee7b7" stroke-width="2"
+        marker-end="url(#ar865)" stroke-opacity="0.55"/>
+  <path d="M252 102 L72 102" fill="none" stroke="#6ee7b7" stroke-width="2"
+        marker-end="url(#ar865)" stroke-opacity="0.55"/>
+  <path d="M72 102 L72 184" fill="none" stroke="#6ee7b7" stroke-width="2"
+        marker-end="url(#ar865)" stroke-opacity="0.55"/>
+  <!-- start arrow and returned arrow: same direction -->
+  <path d="M56 196 L84 196" stroke="#c9d8f0" stroke-width="2.4" marker-end="url(#ar865)"/>
+  <path d="M240 196 L268 196" stroke="#c9d8f0" stroke-width="2.4" marker-end="url(#ar865)"/>
+  <text x="48" y="202" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the arrow comes home unchanged</text>
+
+  <text x="330" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <!-- ===== right: not flat ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">NOT FLAT: i j ≠ j i</text>
+  <rect x="432" y="102" width="180" height="82" fill="#e08a8a" fill-opacity="0.07"
+        stroke="#e08a8a" stroke-width="1.4"/>
+  <path d="M432 184 L612 184" fill="none" stroke="#e0b88a" stroke-width="2"
+        marker-end="url(#ar865b)" stroke-opacity="0.6"/>
+  <path d="M612 184 L612 102" fill="none" stroke="#e0b88a" stroke-width="2"
+        marker-end="url(#ar865b)" stroke-opacity="0.6"/>
+  <path d="M612 102 L432 102" fill="none" stroke="#e0b88a" stroke-width="2"
+        marker-end="url(#ar865b)" stroke-opacity="0.6"/>
+  <path d="M432 102 L432 184" fill="none" stroke="#e0b88a" stroke-width="2"
+        marker-end="url(#ar865b)" stroke-opacity="0.6"/>
+  <text x="486" y="148" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">i · j − j · i ≠ 0</text>
+  <!-- start arrow, and the returned arrow pointing the other way -->
+  <path d="M416 196 L444 196" stroke="#c9d8f0" stroke-width="2.4" marker-end="url(#ar865)"/>
+  <path d="M628 196 L600 196" stroke="#e08a8a" stroke-width="2.4" marker-end="url(#ar865b)"/>
+  <text x="408" y="202" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e08a8a">the arrow comes home reversed</text>
+
+  <!-- the computation -->
+  <line x1="660" y1="96" x2="660" y2="196" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="104" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">j · i · (−j) · (−i)</text>
+  <text x="676" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">= (j i)²</text>
+  <text x="676" y="148" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">= (−k)² = −1</text>
+  <text x="676" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the sign a spinor picks up</text>
+  <text x="676" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">under a 2π rotation</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="220" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">flat kills the holonomy; the witness shows that is a theorem about flatness</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">rectHolonomy_quatI_quatJ : = −1, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="1423">UnitaryBundleLift.lean:1423 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s865 · the trivial half of Ambrose-Singer, labelled as such</text>
+</svg>

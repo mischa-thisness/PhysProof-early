@@ -1,0 +1,93 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 865 portrait: the holonomy of a coordinate rectangle returns the arrow unchanged when the components commute, and reversed when they are the quaternion units i and j, the value being minus one">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 865")
+  (28, 72, 380, 15, "the first rectangle, and its sign")
+  (28, 100, 400, 14, "rectHolonomy a b S T =")
+  (28, 122, 420, 14, "exp(Tb) exp(Sa) exp(-Tb) exp(-Sa)")
+  (28, 176, 150, 13, "FLAT: [a, b] = 0")
+  (28, 342, 380, 13, "the arrow comes home unchanged")
+  (28, 400, 210, 13, "NOT FLAT: i j is not j i")
+  (28, 566, 380, 13, "the arrow comes home reversed")
+  (28, 618, 400, 14, "j . i . (-j) . (-i) = (j i) squared")
+  (28, 640, 400, 14, "= (-k) squared = -1")
+  (28, 676, 400, 13, "the sign a spinor picks up under 2 pi")
+  (28, 724, 400, 14, "flat kills the holonomy; the witness")
+  (28, 746, 400, 14, "shows that is a theorem about flatness")
+  (28, 800, 380, 11, "s865 - the trivial half of Ambrose-Singer, labelled")
+-->
+  <defs>
+    <linearGradient id="m865bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131a2c"/>
+    </linearGradient>
+    <marker id="m865a" markerWidth="8" markerHeight="8" refX="7" refY="3.6"
+            orient="auto"><path d="M0 0 L8 3.6 L0 7.2 z" fill="#6ee7b7"/></marker>
+    <marker id="m865b" markerWidth="8" markerHeight="8" refX="7" refY="3.6"
+            orient="auto"><path d="M0 0 L8 3.6 L0 7.2 z" fill="#e08a8a"/></marker>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m865bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 865</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">the first rectangle, and its sign</text>
+  <text x="28" y="100" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">rectHolonomy a b S T =</text>
+  <text x="28" y="122" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">exp(T·b)·exp(S·a)·exp(−T·b)·exp(−S·a)</text>
+
+  <text x="28" y="176" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">FLAT: ⁅a, b⁆ = 0</text>
+  <rect x="76" y="200" width="290" height="112" fill="none" stroke="#3d4c66" stroke-width="1.6"/>
+  <path d="M76 312 L366 312" fill="none" stroke="#6ee7b7" stroke-width="2.4"
+        marker-end="url(#m865a)" stroke-opacity="0.55"/>
+  <path d="M366 312 L366 200" fill="none" stroke="#6ee7b7" stroke-width="2.4"
+        marker-end="url(#m865a)" stroke-opacity="0.55"/>
+  <path d="M366 200 L76 200" fill="none" stroke="#6ee7b7" stroke-width="2.4"
+        marker-end="url(#m865a)" stroke-opacity="0.55"/>
+  <path d="M76 200 L76 312" fill="none" stroke="#6ee7b7" stroke-width="2.4"
+        marker-end="url(#m865a)" stroke-opacity="0.55"/>
+  <path d="M34 326 L70 326" stroke="#c9d8f0" stroke-width="3" marker-end="url(#m865a)"/>
+  <path d="M382 326 L418 326" stroke="#c9d8f0" stroke-width="3" marker-end="url(#m865a)"/>
+  <text x="28" y="342" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">the arrow comes home unchanged</text>
+
+  <text x="28" y="400" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">NOT FLAT: i j ≠ j i</text>
+  <rect x="76" y="424" width="290" height="112" fill="#e08a8a" fill-opacity="0.07"
+        stroke="#e08a8a" stroke-width="1.6"/>
+  <path d="M76 536 L366 536" fill="none" stroke="#e0b88a" stroke-width="2.4"
+        marker-end="url(#m865b)" stroke-opacity="0.6"/>
+  <path d="M366 536 L366 424" fill="none" stroke="#e0b88a" stroke-width="2.4"
+        marker-end="url(#m865b)" stroke-opacity="0.6"/>
+  <path d="M366 424 L76 424" fill="none" stroke="#e0b88a" stroke-width="2.4"
+        marker-end="url(#m865b)" stroke-opacity="0.6"/>
+  <path d="M76 424 L76 536" fill="none" stroke="#e0b88a" stroke-width="2.4"
+        marker-end="url(#m865b)" stroke-opacity="0.6"/>
+  <path d="M34 550 L70 550" stroke="#c9d8f0" stroke-width="3" marker-end="url(#m865a)"/>
+  <path d="M418 550 L382 550" stroke="#e08a8a" stroke-width="3" marker-end="url(#m865b)"/>
+  <text x="28" y="566" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#e08a8a">the arrow comes home reversed</text>
+
+  <text x="28" y="618" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">j · i · (−j) · (−i) = (j i)²</text>
+  <text x="28" y="640" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6ee7b7">= (−k)² = −1</text>
+  <text x="28" y="676" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">the sign a spinor picks up under 2π</text>
+
+  <line x1="28" y1="698" x2="432" y2="698" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="724" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">flat kills the holonomy; the witness</text>
+  <text x="28" y="746" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">shows that is a theorem about flatness</text>
+
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s865 · the trivial half of Ambrose-Singer, labelled</text>
+</svg>
