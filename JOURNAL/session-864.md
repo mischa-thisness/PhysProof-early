@@ -64,6 +64,28 @@ skew-adjoint. The first transport group in this development that is
 `U(1)`, computed. And `restTransportSubgroup_complex_ne_bot` rules out
 `⊤ = ⊥` in disguise.
 
+**The duration is free too.** `IsTransportOn T u` is `IsTransport` with the
+window supplied rather than quantified, and `isTransportOn_rescale` re-times by
+the linear `φ s = (T/S)·s`: the coefficient picks up the constant factor `T/S`
+and nothing else changes. So the transport group does not depend on the window
+length and `T = 1` is canonical
+(`isTransport_iff_isTransportOn_one`). Third normalisation shown free this
+session.
+
+That needed `matrixLift_reparam_cross`, the two-window chain rule — which
+turned out to be the same-window one all along. `HasDerivWithinAt.scomp` takes
+a `MapsTo` between two sets; nothing in the argument ever compared the two
+endpoints. `matrixLift_reparam` is now one line on top of it rather than a
+second copy of the proof.
+
+**The lower bound is a group, not a set.** `exp_mem_restTransportSubgroup`
+places each exponential inside; `closure_expSkew_le_restTransportSubgroup`
+places the whole subgroup they *generate* inside, via `Subgroup.closure_le`.
+The exponential image is not closed under multiplication in a noncommutative
+algebra, so the set-level statement leaves the reader to take the closure
+themselves — and that is where an inclusion quietly stops being the statement
+you wanted.
+
 ## What we advanced but didn't complete
 
 **Ambrose–Singer** is still unbuilt, and this session made the gap *sharper*
@@ -75,11 +97,11 @@ curvature, because the connections in this file live on an interval, where
 curvature is not defined. A two-parameter family — a connection on a square,
 and the holonomy of a small rectangle — is the next real object.
 
-**Duration normalisation** was scoped and not built: `IsTransport` still
-existentially quantifies `T`, and the natural canonical form fixes `T = 1` by
-the linear rescaling `φ s = (T/S)·s`. That needs a two-window generalisation
-of `matrixLift_reparam` (its `MapsTo` is single-window). Cheap, and left
-deliberately — the session's four bricks are one story and this is a fifth.
+**The bundle grade** did not move. Everything this session proves lives at the
+algebra grade (`𝔸` a normed star-algebra); `exists_bundle_horizontalLift_unitary`
+and the `P → M` machinery in `UnitaryBundleLift`'s `Bundle` section should
+inherit the path statement and the duration normalisation verbatim — nothing in
+either argument is algebra-specific — but that lift was not made.
 
 ## What worked / what didn't
 
@@ -121,6 +143,22 @@ fixed it. Cost: one build cycle.
 **Didn't work first time: `unitInterval.coe_zero` does not exist** under that
 name. `simp` discharges the coercion without it.
 
+**Didn't work at all, and I did not notice for two hours: my own spot-check of
+the conditional-form report.** I ran the detector, then queried its JSON with
+`d.get('findings', d.get('theorems', []))` and printed "hits in my files: 0".
+The real key is `conditional_form`. The query read an empty list and the zero
+looked like a clean result. There *was* a hit the whole time —
+`isTransport_endpoint`, whose body projects nine of its ten binders into an
+existential.
+
+The hit turns out to be the legitimate case (`IsTransport` is a `def`, and
+this is its constructor; `counted_as_done: false`, so no public number moved),
+and it is now disclosed in the docstring so the next reader of the report does
+not have to re-derive that judgement. But the check that told me it was fine
+was blind, not right, and the detector's own stdout would have shown it. Same
+family as the s789 "guards green because blind" finding, except the blind
+guard here was a throwaway script I wrote thirty seconds earlier.
+
 ## Proof patterns discovered
 
 - **A normalisation cannot price itself** — a definition carrying a baked-in clause cannot tell you what the clause cost, because every statement about it quantifies over data that already satisfies it.
@@ -128,6 +166,7 @@ name. `simp` discharges the coercion without it.
 - **Bound a group from both sides before naming it** — `exp(skew) ⊆ G ⊆ pathComponent 1` turns "is `G` everything?" into two questions with known shapes, where either half alone turns it into nothing.
 - **The mutation is the test, not the pass** — a fixture that stays green when you delete the code it certifies is measuring the fixture, not the code; plant the bug and watch it fire.
 - **Two derivations beat one derivation twice** — independent Mathlib routes to the same object are evidence; a corollary of the thing you are checking is not.
+- **A zero from an unvalidated query is not evidence of absence** — print a report's JSON keys before filtering it, or prefer the tool's own stdout; a guessed key returns `[]` and reads exactly like clean.
 
 **A normalisation cannot price itself.** When a clause is baked into a
 definition, the definition cannot tell you what the clause cost — every
@@ -158,6 +197,7 @@ and cites `C(S¹)` as the standard counterexample rather than proving it.
 - `isTransport_exp`: rated MEDIUM, actual EASY — landed first try; Mathlib's `hasDerivAt_exp_smul_const'` is a better fit than I had assumed it would be.
 - `transport_joinedIn_unitary`: rated MEDIUM, actual MEDIUM — the `Path` plumbing and the `unitInterval` coercions cost more than the mathematics did.
 - `restTransportSubgroup_complex_eq_top`: rated MEDIUM, actual EASY — `Complex.norm_mul_exp_arg_mul_I` did the whole job, first try, no search.
+- `isTransportOn_rescale`: rated MEDIUM, actual EASY — once `matrixLift_reparam_cross` existed the whole proof was four `show`s and a `calc`.
 
 Four of five bricks compiled on the first attempt. The systematic bias this
 session was **over**-estimating: I priced Mathlib's exponential and argument
@@ -266,8 +306,11 @@ one-parameter grade, and the two-parameter grade has not been started.
    `matrixLift_reverse` already compose the four sides; what is missing is the
    two-parameter family and the `O(ε²)` expansion. This is the real next step
    and it is not small.
-2. **Duration normalisation** (`IsTransport u ↔ IsTransportOn 1 u`), via a
-   two-window `matrixLift_reparam`. Cheap, and makes the predicate canonical.
+2. **Is the exponential lower bound tight?** `closure_expSkew ≤ G ≤
+   pathComponent 1` are now both groups. For a C\*-algebra the classical
+   statement is that the two coincide; proving it here means showing every
+   transport is a *finite product* of exponentials, which is a statement about
+   subdividing the window and is not obviously out of reach.
 3. **`transport_joinedIn_unitary` at the bundle grade.** The
    `exists_bundle_horizontalLift_unitary` machinery should inherit the path
    statement; nothing about the argument is algebra-specific.
@@ -289,7 +332,7 @@ one-parameter grade, and the two-parameter grade has not been started.
 
 ## Sorry status changes
 
-None. Open 8 (7 + 1 orphaned), permanent 26, done 677. Twenty-four sorry-free
+None. Open 8 (7 + 1 orphaned), permanent 26, done 677. Thirty-two sorry-free
 declarations added, all `assert_no_sorry` and `assert_pure_kernel` guarded.
 
 ## Session audit (22 dimensions)
@@ -300,9 +343,11 @@ Manual observations:
 - Every new declaration carries both guards; no `sorry`, no project axiom, no
   `native_decide` anywhere in the new closure.
 - One new Mathlib import (`Topology.Connected.PathConnected`).
-- Honest-count detectors: `detect-conditional-form` reports **0** hits in
-  either touched file; `detect-unrealized-clause` 5 → 4 findings, the removed
-  one demonstrated a false positive against source.
+- Honest-count detectors: `detect-conditional-form` reports **one** hit in the
+  touched files — `isTransport_endpoint`, the introduction rule for a `def`,
+  now `[self-annotated]` and `counted_as_done: false`, so the gate's
+  `undisclosed` count stays at 0. `detect-unrealized-clause` 5 → 4 findings,
+  the removed one demonstrated a false positive against source.
 - Translation fidelity: `IsTransport` is Kobayashi–Nomizu's parallel-transport
   endpoint without their unstated reparametrisation convenience; the
   convenience is now a theorem rather than a convention.
@@ -314,8 +359,8 @@ Manual observations:
 ## Files modified
 
 ```
- PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean |  71 ++++
- PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean    | 400 +++++++++++++++
+ PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean |  95 ++++
+ PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean    | 530 +++++++++++++++
  scripts/detect-unrealized-clause.py                      |  80 ++-
  docs/RIGOR-DETECTORS.md                                  |  18 +-
 ```
@@ -328,4 +373,5 @@ Manual observations:
 - `proved transport_joinedIn_unitary` — the lift is the path (upper bound)
 - `proved restTransportSubgroup_complex_eq_top` — first determined transport group
 - `counterexample detect-unrealized-clause` — the false positive was a rule bug
+- `proved isTransport_iff_isTransportOn_one` — the duration is a normalisation too
 - `pattern mutation-control` — a passing self-test that would pass anyway is not a test

@@ -1574,13 +1574,37 @@ smuggled in as a hypothesis-free claim. -/
 
 section Reparametrisation
 
-/-- **Reparametrisation transports the ODE.** If `g` solves `g' = -(A t) g` on
-`[0, T]` and `φ` maps `[0, T]` into itself with derivative `dφ`, then `g ∘ φ`
-solves the same equation with coefficient `dφ • (A ∘ φ)`.
+/-- **Reparametrisation transports the ODE, across windows.** If `g` solves
+`g' = -(A t) g` on `[0, T]` and `φ` maps `[0, S]` into `[0, T]` with derivative
+`dφ`, then `g ∘ φ` solves the same equation on `[0, S]` with coefficient
+`dφ • (A ∘ φ)`.
 
-The chain rule gives the `dφ t •` factor on the derivative; `smul_mul_assoc`
+The chain rule gives the `dφ s •` factor on the derivative; `smul_mul_assoc`
 moves it onto the coefficient, which is what makes the result an ODE of the
-same *shape* rather than merely a differentiated composite. -/
+same *shape* rather than merely a differentiated composite.
+
+The two windows are why this is stated separately from the same-window
+`matrixLift_reparam` below: re-timing within `[0, T]` (the rest class) and
+re-timing `[0, S]` onto `[0, T]` (duration change) are the same chain rule,
+and nothing in the argument ever compared the two endpoints. -/
+theorem matrixLift_reparam_cross (A g : ℝ → 𝔸) (φ dφ : ℝ → ℝ) (S T : ℝ)
+    (hmaps : Set.MapsTo φ (Set.Icc 0 S) (Set.Icc 0 T))
+    (hφ : ∀ s ∈ Set.Icc (0 : ℝ) S, HasDerivWithinAt φ (dφ s) (Set.Icc 0 S) s)
+    (hg : ∀ t ∈ Set.Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) :
+    ∀ s ∈ Set.Icc (0 : ℝ) S,
+      HasDerivWithinAt (g ∘ φ) (-((dφ s • A (φ s)) * (g ∘ φ) s))
+        (Set.Icc 0 S) s := by
+  intro s hs
+  have hchain := (hg (φ s) (hmaps hs)).scomp s (hφ s hs) hmaps
+  have hre : dφ s • -(A (φ s) * g (φ s)) = -((dφ s • A (φ s)) * g (φ s)) := by
+    rw [smul_neg, smul_mul_assoc]
+  rwa [hre] at hchain
+
+/-- **The same-window case**, which is what the rest-class construction uses:
+`φ` re-times `[0, T]` without leaving it. Kept as its own name because every
+caller in the rest-class section works on one window and would otherwise have
+to say `T` twice. -/
 theorem matrixLift_reparam (A g : ℝ → 𝔸) (φ dφ : ℝ → ℝ) (T : ℝ)
     (hmaps : Set.MapsTo φ (Set.Icc 0 T) (Set.Icc 0 T))
     (hφ : ∀ t ∈ Set.Icc (0 : ℝ) T, HasDerivWithinAt φ (dφ t) (Set.Icc 0 T) t)
@@ -1588,12 +1612,8 @@ theorem matrixLift_reparam (A g : ℝ → 𝔸) (φ dφ : ℝ → ℝ) (T : ℝ)
       HasDerivWithinAt g (-(A t * g t)) (Set.Icc 0 T) t) :
     ∀ t ∈ Set.Icc (0 : ℝ) T,
       HasDerivWithinAt (g ∘ φ) (-((dφ t • A (φ t)) * (g ∘ φ) t))
-        (Set.Icc 0 T) t := by
-  intro t ht
-  have hchain := (hg (φ t) (hmaps ht)).scomp t (hφ t ht) hmaps
-  have hre : dφ t • -(A (φ t) * g (φ t)) = -((dφ t • A (φ t)) * g (φ t)) := by
-    rw [smul_neg, smul_mul_assoc]
-  rwa [hre] at hchain
+        (Set.Icc 0 T) t :=
+  matrixLift_reparam_cross A g φ dφ T T hmaps hφ hg
 
 -- `NormedAlgebra ℝ 𝔸` is NOT omittable here: the statement's `dφ t • A (φ t)`
 -- is the ℝ-action on 𝔸, so it is referenced by the type, not just the proof.
@@ -1950,6 +1970,7 @@ end Reparametrisation
 
 -- Type-check verification (Core Principle 6)
 #check @matrixLift_reparam
+#check @matrixLift_reparam_cross
 #check @reparam_mem_restingCoeffs
 #check @reparam_into_restingCoeffs
 #check @reparam_floor_witness
@@ -2080,6 +2101,7 @@ assert_no_sorry MatrixHorizontalLift.restsAtEnds_reverse
 assert_no_sorry MatrixHorizontalLift.concatCoeff_eqOn_left
 assert_no_sorry MatrixHorizontalLift.seam_agree_of_restsAtEnds
 assert_no_sorry MatrixHorizontalLift.matrixLift_concat_Icc
+assert_no_sorry MatrixHorizontalLift.matrixLift_reparam_cross
 assert_no_sorry MatrixHorizontalLift.restScheduleDeriv_continuous
 assert_no_sorry MatrixHorizontalLift.exists_restScheduleDeriv_nnbound
 assert_no_sorry MatrixHorizontalLift.exists_restSchedule_bounded
@@ -2126,6 +2148,7 @@ assert_pure_kernel concatCoeff_eqOn_left
 assert_pure_kernel seam_agree_of_restsAtEnds
 assert_pure_kernel matrixLift_concat_Icc
 -- s864: the traversal speed is bounded on the window (extreme value on a compact).
+assert_pure_kernel matrixLift_reparam_cross
 assert_pure_kernel restScheduleDeriv_continuous
 assert_pure_kernel exists_restScheduleDeriv_nnbound
 assert_pure_kernel exists_restSchedule_bounded
