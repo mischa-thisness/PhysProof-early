@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T20:22:40.285883",
+  "generated": "2026-08-20T20:38:48.081553",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35771,6 +35771,99 @@
       "session": 868,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**`P.right 0 = P.left` is `rfl`** \u2014 the edge definitions were written as restrictions of the same field, so the degenerate coincidence is definitional rather than something to prove, and `transport_un",
+      "session": 869,
+      "heading": "What worked",
+      "sorry_refs": [
+        "P.right 0 = P.left",
+        "rfl",
+        "transport_unique"
+      ]
+    },
+    {
+      "description": "**Testing a convention by degenerating it** \u2014 the orientation could not be checked directly, but it *can* be checked by a case where the answer is forced: a loop with no width must return to its start",
+      "session": 869,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The `0 \u2264 T` vs `0 < T` boundary** \u2014 `isTransport_endpoint` wants a positive duration, and the whole point of a degenerate rectangle is that one side is zero; `edge_lift_mem_unitary` goes through the",
+      "session": 869,
+      "heading": "What worked",
+      "sorry_refs": [
+        "0 \u2264 T",
+        "0 < T",
+        "isTransport_endpoint",
+        "edge_lift_mem_unitary",
+        "matrixLift_mem_unitary_Icc",
+        "[0,0]"
+      ]
+    },
+    {
+      "description": "**The one-component case was more interesting than expected** \u2014 I wrote it as a third sanity check and it turned out to be the arc's first separation of the derivative and commutator halves of the fie",
+      "session": 869,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work first time: `P.edge_lift_mem_unitary`** \u2014 the lemma does not mention `P`, so dot notation has no parameter to substitute into. Called unqualified instead. The same class of slip as s864'",
+      "session": 869,
+      "heading": "What worked",
+      "sorry_refs": [
+        "P.edge_lift_mem_unitary",
+        "P",
+        "omit",
+        "(\ud835\udd38 := \ud835\udd38)"
+      ]
+    },
+    {
+      "description": "**A convention that cannot be checked directly can be checked at a degeneracy** \u2014 pick the case where the answer is forced by something other than the convention, and see whether the convention gives ",
+      "session": 869,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Boundary conditions are worth proving before the expansion they constrain** \u2014 they are cheap, they are independent of the hard theorem, and they will refute a wrong version of it.",
+      "session": 869,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Definitional coincidences are free leverage** \u2014 `P.right 0` and `P.left` are the same function *by construction*, which is what makes the width-zero case a two-line uniqueness argument rather than a",
+      "session": 869,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "P.right 0",
+        "P.left"
+      ]
+    },
+    {
+      "description": "**A \"third sanity check\" is where the unexpected result lives** \u2014 the two degenerate cases were the point; the one-component case was filler, and it is the one that separated `\u2202\u2082A\u2081` from `\u2045A\u2081, A\u2082\u2046`.",
+      "session": 869,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2202\u2082A\u2081",
+        "\u2045A\u2081, A\u2082\u2046"
+      ]
+    },
+    {
+      "description": "**`0 \u2264 T` and `0 < T` are different theorems, and the degenerate cases are",
+      "session": 869,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "0 \u2264 T",
+        "0 < T"
+      ]
+    },
+    {
+      "description": "**Dot notation needs the variable in the signature.** `edge_lift_mem_unitary`",
+      "session": 869,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "edge_lift_mem_unitary"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39755,6 +39848,16 @@
       "type": "strategy",
       "context": "session_868",
       "description": "session 868: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_869",
+      "description": "session 869: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "PlanarConnection.rectangleHolonomy_second_component_zero",
+      "description": "s869: with only ONE nonzero component the holonomy is star(gt S) * gb S -- the discrepancy between the two parallel edges -- and it is NOT automatically 1. A connection can have a single nonzero component and still be curved, because that component may vary in the OTHER coordinate: the commutator te"
     }
   ],
   "effectiveness": [
@@ -45088,10 +45191,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4913,
+    "journal_insights": 4924,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 27,
+    "activity_events": 29,
     "effectiveness_scored": 348
   },
   "by_module": {

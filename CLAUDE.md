@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T20:23:37-06:00 -->
+<!-- Last updated: 2026-08-20T20:39:45-06:00 -->
 
 ## Current Project State
 
@@ -311,16 +311,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       868 sessions
+       869 sessions
 
 ### Next Priority
-1. **Differentiability, and the `O(ε²)` expansion.** Add the field to
-   `PlanarConnection` at the moment the expansion consumes it, and prove
-   `rectangleHolonomy = 1 − ST·F + o(ST)` with `F = ∂₁A₂ − ∂₂A₁ + ⁅A₁, A₂⁆`,
-   which for `constPlanar a b` degenerates to `⁅a, b⁆` and recovers
-   `rectHolonomy_eq_one_of_curvature_zero`.
-   This is the Ambrose–Singer entry and it is a real analysis job.
-2. **The plaquette bridge.** Connect `exists_rectangleHolonomy` to the lattice
-   modules' plaquette so the discrete and continuum objects are related by a
-   theorem rather than by a name.
-- …(truncated — see latest journal)
+1. **The `O(ε²)` expansion.** Add differentiability to `PlanarConnection` at the
+   moment it is consumed, and prove `rectangleHolonomy = 1 − S·T·F + o(ST)`.
+   The two degenerate theorems are its boundary conditions.
+2. **The `A₂ ≡ 0` case, expanded.** `star (gt S) · gb S` with `A₁` differentiable
+   in the second coordinate should already give `1 − S·T·∂₂A₁ + o(ST)` — the
+   abelian half of the expansion, with no commutator to handle. A useful
+   rehearsal for the full statement.
+3. **Multiplicativity under subdivision** — the interior-edge cancellation that
+   makes lattice refinement work.

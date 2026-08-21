@@ -1991,11 +1991,126 @@ theorem constPlanar_rectangleHolonomy (a b : 𝔸) (ha : star a = -a) (hb : star
 
 end PlanarConnection
 
+/-! ### Boundary cases: what the composite does when the rectangle degenerates
+
+Three checks that the orientation convention in `exists_rectangleHolonomy` is
+the right one. None is deep; all would fail loudly if the four factors were
+composed in the wrong order or with the wrong two starred, and between them
+they pin the convention without appeal to a picture.
+
+They are also the boundary conditions any `O(ε²)` expansion must respect: a
+rectangle with a zero side has trivial holonomy, and a connection with only one
+nonzero component has holonomy equal to the discrepancy between its two
+parallel edges. -/
+
+/-- A lift of the identically-zero coefficient from `1` is constantly `1`.
+`transport_const_eq_exp` at `a = 0`. -/
+theorem transport_zero_eq_one {T : ℝ} (hT : 0 ≤ T) {g : ℝ → 𝔸} (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-((0 : 𝔸) * g t)) (Icc (0 : ℝ) T) t) :
+    ∀ t ∈ Icc (0 : ℝ) T, g t = 1 := by
+  intro t ht
+  simpa using transport_const_eq_exp (a := (0 : 𝔸)) hT hg0 hg ht
+
+/-- Every transport is unitary, at the physical grade. -/
+theorem isTransport_mem_unitary {u : 𝔸} (hu : IsTransport u) : u ∈ unitary 𝔸 :=
+  restTransport_mem_unitary (isRestTransport_of_isTransport hu)
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- Any lift of an edge from `1` is unitary at the far end. Stated for `0 ≤ T`,
+which `isTransport_endpoint` cannot serve (it wants `0 < T`), so the s848
+window law is used directly. -/
+theorem edge_lift_mem_unitary {T : ℝ} (hT : 0 ≤ T) {A g : ℝ → 𝔸} {C : ℝ≥0}
+    (hC : ∀ t, ‖A t‖₊ ≤ C) (hanti : ∀ t, star (A t) = -A t)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    g T ∈ unitary 𝔸 :=
+  matrixLift_mem_unitary_Icc A g C (fun t _ => hC t) (fun t _ => hanti t) hg
+    (by rw [hg0]; exact one_mem _) T ⟨hT, le_rfl⟩
+
+/-- **A rectangle of zero width has trivial holonomy.** With `S = 0` the two
+`A₁`-edges are traversed over `[0,0]` and contribute `1`, while the right edge
+`A₂ 0 ·` is *literally the left edge*, so uniqueness makes the two `A₂`-factors
+inverse to one another and they cancel.
+
+This is where the composition order earns its keep: had the `star`s been on the
+forward pair rather than the return pair, this would be `gr T · gr T`. -/
+theorem rectangleHolonomy_width_zero {T : ℝ} (hT : 0 ≤ T) {gb gr gt gl : ℝ → 𝔸}
+    (hgb0 : gb 0 = 1) (hgr0 : gr 0 = 1) (hgt0 : gt 0 = 1) (hgl0 : gl 0 = 1)
+    (hgr : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr (-(P.right 0 τ * gr τ)) (Icc (0 : ℝ) T) τ)
+    (hgl : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gl (-(P.left τ * gl τ)) (Icc (0 : ℝ) T) τ) :
+    star (gl T) * star (gt 0) * gr T * gb 0 = 1 := by
+  have hgr' : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr (-(P.left τ * gr τ)) (Icc (0 : ℝ) T) τ := hgr
+  have el : gl T = gr T :=
+    transport_unique (C := P.bd) (fun τ _ => (P.left_admissible).1 τ) hgl hgr'
+      (hgl0.trans hgr0.symm) ⟨hT, le_rfl⟩
+  have hunit : gr T ∈ unitary 𝔸 :=
+    edge_lift_mem_unitary hT (P.left_admissible).1 (P.left_admissible).2.2 hgr0 hgr'
+  rw [el, hgt0, hgb0, star_one, mul_one, mul_one]
+  exact (Unitary.mem_iff.mp hunit).1
+
+/-- **A rectangle of zero height has trivial holonomy.** The mirror statement:
+at `T = 0` the two `A₂`-edges contribute `1` and the top edge `A₁ · 0` is
+literally the bottom edge. -/
+theorem rectangleHolonomy_height_zero {S : ℝ} (hS : 0 ≤ S) {gb gr gt gl : ℝ → 𝔸}
+    (hgb0 : gb 0 = 1) (hgr0 : gr 0 = 1) (hgt0 : gt 0 = 1) (hgl0 : gl 0 = 1)
+    (hgb : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gb (-(P.bottom σ * gb σ)) (Icc (0 : ℝ) S) σ)
+    (hgt : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gt (-(P.top 0 σ * gt σ)) (Icc (0 : ℝ) S) σ) :
+    star (gl 0) * star (gt S) * gr 0 * gb S = 1 := by
+  have hgt' : ∀ σ ∈ Icc (0 : ℝ) S,
+      HasDerivWithinAt gt (-(P.bottom σ * gt σ)) (Icc (0 : ℝ) S) σ := hgt
+  have et : gt S = gb S :=
+    transport_unique (C := P.bd) (fun σ _ => (P.bottom_admissible).1 σ) hgt' hgb
+      (hgt0.trans hgb0.symm) ⟨hS, le_rfl⟩
+  have hunit : gb S ∈ unitary 𝔸 :=
+    edge_lift_mem_unitary hS (P.bottom_admissible).1 (P.bottom_admissible).2.2
+      hgb0 hgb
+  rw [et, hgl0, hgr0, star_one, mul_one, one_mul]
+  exact (Unitary.mem_iff.mp hunit).1
+
+/-- **With only one component, the holonomy is the discrepancy between the two
+parallel edges.** If `A₂ ≡ 0` the two vertical lifts are constantly `1`, so the
+composite collapses to `star (gt S) · gb S` — which is `1` exactly when the top
+and bottom edges transport the same way.
+
+The point is that this is *not* automatically `1`: a connection can have a
+single nonzero component and still be curved, because that component may vary
+in the *other* coordinate. `⁅A₁, A₂⁆` vanishes here and `∂₂A₁` need not. -/
+theorem rectangleHolonomy_second_component_zero (hA₂ : ∀ s t, P.A₂ s t = 0)
+    {S T : ℝ} (hT : 0 ≤ T) {gb gr gt gl : ℝ → 𝔸}
+    (hgr0 : gr 0 = 1) (hgl0 : gl 0 = 1)
+    (hgr : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gr (-(P.right S τ * gr τ)) (Icc (0 : ℝ) T) τ)
+    (hgl : ∀ τ ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt gl (-(P.left τ * gl τ)) (Icc (0 : ℝ) T) τ) :
+    star (gl T) * star (gt S) * gr T * gb S = star (gt S) * gb S := by
+  have hr0 : P.right S = fun _ => (0 : 𝔸) := funext fun τ => hA₂ S τ
+  have hl0 : P.left = fun _ => (0 : 𝔸) := funext fun τ => hA₂ 0 τ
+  have hgrT : gr T = 1 :=
+    transport_zero_eq_one hT hgr0 (by simpa [hr0] using hgr) T ⟨hT, le_rfl⟩
+  have hglT : gl T = 1 :=
+    transport_zero_eq_one hT hgl0 (by simpa [hl0] using hgl) T ⟨hT, le_rfl⟩
+  rw [hgrT, hglT, star_one, one_mul, mul_one]
+
+end PlanarConnection
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
 #check @PlanarConnection.rectangleHolonomy_well_defined
 #check @PlanarConnection.constPlanar_rectangleHolonomy
+#check @PlanarConnection.rectangleHolonomy_width_zero
+#check @PlanarConnection.rectangleHolonomy_height_zero
+#check @PlanarConnection.rectangleHolonomy_second_component_zero
 
 end PlanarConnections
 
@@ -2090,6 +2205,13 @@ assert_no_sorry UnitaryBundleLift.PlanarConnection.exists_rectangleHolonomy
 assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_well_defined
 assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar
 assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_rectangleHolonomy
+-- s869: the degenerate-rectangle boundary cases.
+assert_no_sorry UnitaryBundleLift.transport_zero_eq_one
+assert_no_sorry UnitaryBundleLift.isTransport_mem_unitary
+assert_no_sorry UnitaryBundleLift.PlanarConnection.edge_lift_mem_unitary
+assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_width_zero
+assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_height_zero
+assert_no_sorry UnitaryBundleLift.PlanarConnection.rectangleHolonomy_second_component_zero
 end PhysProof
 -- ============================================================
 
@@ -2192,5 +2314,12 @@ assert_pure_kernel PlanarConnection.exists_rectangleHolonomy
 assert_pure_kernel PlanarConnection.rectangleHolonomy_well_defined
 assert_pure_kernel PlanarConnection.constPlanar
 assert_pure_kernel PlanarConnection.constPlanar_rectangleHolonomy
+-- s869: the degenerate-rectangle boundary cases.
+assert_pure_kernel transport_zero_eq_one
+assert_pure_kernel isTransport_mem_unitary
+assert_pure_kernel PlanarConnection.edge_lift_mem_unitary
+assert_pure_kernel PlanarConnection.rectangleHolonomy_width_zero
+assert_pure_kernel PlanarConnection.rectangleHolonomy_height_zero
+assert_pure_kernel PlanarConnection.rectangleHolonomy_second_component_zero
 end PhysProof.UnitaryBundleLift
 -- ============================================================
