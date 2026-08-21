@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T19:26:53.353966",
+  "generated": "2026-08-20T19:45:54.467573",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35466,6 +35466,123 @@
       "session": 865,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Answering the previous session's open question directly** \u2014 the s865 journal asked whether the quaternion group was everything and sketched why the `\u2102` proof would not transfer verbatim; that sketch",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2102"
+      ]
+    },
+    {
+      "description": "**Factoring the shared step out first** \u2014 `exp_axis_angle` was written before either use, so `exp_quarter_turn` (s865) is visibly its `\u03b8 = \u03c0/2` case rather than a coincidence, and the completeness pro",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "exp_axis_angle",
+        "exp_quarter_turn",
+        "\u03b8 = \u03c0/2"
+      ]
+    },
+    {
+      "description": "**`Quaternion.star_eq_neg` is exactly the skew-adjointness predicate** \u2014 `star a = -a \u2194 a.re = 0` turns every \"this exponent is admissible\" obligation into a one-line `simp` about a real part.",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Quaternion.star_eq_neg",
+        "star a = -a \u2194 a.re = 0",
+        "simp"
+      ]
+    },
+    {
+      "description": "**The degenerate branch was the fiddly one** \u2014 `im u = 0` needed `(re u)\u00b2 = 1` factored as `(re u \u2212 1)(re u + 1) = 0`, because the monoid lemma I reached for first does not exist for `\u211d` under that na",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "im u = 0",
+        "(re u)\u00b2 = 1",
+        "(re u \u2212 1)(re u + 1) = 0",
+        "\u211d"
+      ]
+    },
+    {
+      "description": "**The non-abelian witness cost three lines once the group was known to be `\u22a4`** \u2014 membership came free from `Subgroup.mem_top`, and `quatI_not_commute_quatJ` was already on the shelf from s865.",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u22a4",
+        "Subgroup.mem_top",
+        "quatI_not_commute_quatJ"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: `simp` left a re-association goal** in `normSq_split`",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp",
+        "normSq_split"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: `unitary.mem_iff` is deprecated** in favour of",
+      "session": 866,
+      "heading": "What worked",
+      "sorry_refs": [
+        "unitary.mem_iff"
+      ]
+    },
+    {
+      "description": "**Extract the shared closed form before the second use, not after** \u2014 `exp_axis_angle` makes `exp_quarter_turn` a special case on the page, which is worth more than two independent proofs that happen ",
+      "session": 866,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exp_axis_angle",
+        "exp_quarter_turn"
+      ]
+    },
+    {
+      "description": "**A determination is only as informative as the algebra it is over** \u2014 `= \u22a4` over `\u2102` and `= \u22a4` over `\u210d` look like the same theorem and are not: the first is compatible with a blind development, the s",
+      "session": 866,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "= \u22a4",
+        "\u2102",
+        "= \u22a4",
+        "\u210d"
+      ]
+    },
+    {
+      "description": "**Then prove the thing the determination was supposed to buy** \u2014 `= \u22a4` does not by itself say the group is non-abelian; that needs two members and an inequality, and it is three lines once membership ",
+      "session": 866,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "= \u22a4"
+      ]
+    },
+    {
+      "description": "**`arg` and `arccos` are the same move at different ranks** \u2014 the abelian case hides the axis, and the axis is where the non-commutativity lives; noticing that made the quaternion proof a transcriptio",
+      "session": 866,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "arg",
+        "arccos"
+      ]
+    },
+    {
+      "description": "**A deprecation that moves a namespace is a silent dot-notation break.**",
+      "session": 866,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`Quaternion.star_eq_neg` is the right shape for an admissibility predicate.**",
+      "session": 866,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Quaternion.star_eq_neg"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39435,6 +39552,11 @@
       "type": "discovery",
       "context": "quat_nonflat_separation",
       "description": "Same construction, same grade, curvature on versus curvature off, and the answers differ: quat_curvature_ne_zero (the commutator is nonzero), rectHolonomy_isTransport (the holonomy is a member of the transport group), rectHolonomy_quatI_quatJ (its value is -1), rectHolonomy_quatI_quatJ_ne_one (which"
+    },
+    {
+      "type": "strategy",
+      "context": "session_866",
+      "description": "session 866: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -44768,10 +44890,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4877,
+    "journal_insights": 4890,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 24,
+    "activity_events": 25,
     "effectiveness_scored": 348
   },
   "by_module": {

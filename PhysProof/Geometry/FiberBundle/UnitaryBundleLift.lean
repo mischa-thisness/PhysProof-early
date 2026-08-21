@@ -1032,7 +1032,7 @@ it. -/
 exponent is skew-adjoint because `arg u` is real. -/
 theorem isTransport_of_mem_unitary_complex {u : ℂ} (hu : u ∈ unitary ℂ) :
     IsTransport u := by
-  have hstar : star u * u = 1 := (unitary.mem_iff.mp hu).1
+  have hstar : star u * u = 1 := (Unitary.mem_iff.mp hu).1
   have hsq : ‖u‖ * ‖u‖ = 1 := by
     calc ‖u‖ * ‖u‖ = ‖star u‖ * ‖u‖ := by rw [norm_star]
       _ = ‖star u * u‖ := (norm_mul _ _).symm
@@ -1457,6 +1457,150 @@ theorem quat_nonflat_separation :
    rectHolonomy_quatI_quatJ,
    rectHolonomy_quatI_quatJ_ne_one⟩
 
+/-! ### The second complete determination: over `ℍ` the group is all of `SU(2)`
+
+`restTransportSubgroup_complex_eq_top` (s864) determined the group over `ℂ`,
+and that is the abelian case — the answer `U(1)` was compatible with the whole
+development being blind to non-commutativity.
+
+The unit quaternions **are** `SU(2)`, and the same answer holds there: every
+unit quaternion is `exp` of an imaginary one, by the axis–angle decomposition.
+Where `ℂ` used `arg` (a branch choice on a circle), this uses `arccos` on the
+real part and normalises the imaginary part to an axis — the two are the same
+argument at different ranks, and the quaternion one is the first *non-abelian*
+determination in this development.
+
+`rectHolonomy_quatI_quatJ` sits inside this group: `-1` is `SU(2)`'s central
+element, so the `s865` witness is not an outlier of the construction but an
+ordinary member with a name in physics. -/
+
+/-- **The axis–angle exponential.** For a unit imaginary `n` and `θ > 0`,
+`exp(θ·n) = cos θ + sin θ · n`. The `sin‖q‖/‖q‖` factor of
+`Quaternion.exp_of_re_eq_zero` cancels the `θ` exactly. -/
+theorem exp_axis_angle (n : Quaternion ℝ) (hre : n.re = 0) (hn : ‖n‖ = 1)
+    (θ : ℝ) (hθ : 0 < θ) :
+    NormedSpace.exp (θ • n) = ↑(Real.cos θ) + Real.sin θ • n := by
+  have hnorm : ‖θ • n‖ = θ := by
+    rw [norm_smul, hn, mul_one, Real.norm_eq_abs, abs_of_pos hθ]
+  have hre' : (θ • n).re = 0 := by simp [hre]
+  rw [Quaternion.exp_of_re_eq_zero _ hre', hnorm, smul_smul,
+    div_mul_cancel₀ _ (ne_of_gt hθ)]
+
+/-- **The real part and the imaginary part split the norm.** -/
+theorem normSq_split (u : Quaternion ℝ) :
+    Quaternion.normSq u = u.re ^ 2 + Quaternion.normSq u.im := by
+  simp [Quaternion.normSq_def', Quaternion.im]
+  ring
+
+/-- **Every unit quaternion is a transport.** Axis–angle: write `u` as
+`cos θ + sin θ · n` with `θ = arccos (re u)` and `n` the normalised imaginary
+part; then `u = exp(θ·n)` and `θ·n` is skew-adjoint because it is imaginary.
+
+The degenerate case `im u = 0` is `u = ±1`, and `-1 = exp(π·i)`. -/
+theorem isTransport_of_mem_unitary_quaternion {u : Quaternion ℝ}
+    (hu : u ∈ unitary (Quaternion ℝ)) : IsTransport u := by
+  have hstar : star u * u = 1 := (Unitary.mem_iff.mp hu).1
+  have hsq : ‖u‖ * ‖u‖ = 1 := by
+    calc ‖u‖ * ‖u‖ = ‖star u‖ * ‖u‖ := by rw [Quaternion.norm_star]
+      _ = ‖star u * u‖ := (norm_mul _ _).symm
+      _ = ‖(1 : Quaternion ℝ)‖ := by rw [hstar]
+      _ = 1 := norm_one
+  have hns : Quaternion.normSq u = 1 := by
+    rw [Quaternion.normSq_eq_norm_mul_self, hsq]
+  have hsplit := normSq_split u
+  by_cases him : u.im = 0
+  · -- `u = ↑(re u)` with `(re u)² = 1`
+    have hre2 : u.re ^ 2 = 1 := by
+      rw [him] at hsplit; simpa [hns] using hsplit.symm
+    have hu' : (↑u.re : Quaternion ℝ) = u := by
+      conv_rhs => rw [← Quaternion.re_add_im u]
+      rw [him, add_zero]
+    have hfac : (u.re - 1) * (u.re + 1) = 0 := by nlinarith
+    rcases mul_eq_zero.mp hfac with h | h
+    · have h1 : u.re = 1 := by linarith
+      rw [← hu', h1]
+      simpa using isTransport_one
+    · have h1 : u.re = -1 := by linarith
+      -- `u = -1 = exp(π · i)`
+      have hpi := exp_axis_angle quatI rfl norm_quatI Real.pi Real.pi_pos
+      rw [Real.cos_pi, Real.sin_pi, zero_smul, add_zero] at hpi
+      rw [← hu', h1, ← hpi]
+      exact isTransport_exp (Quaternion.star_eq_neg.mpr (by simp [quatI]))
+  · -- the generic case
+    set m : ℝ := ‖u.im‖ with hmdef
+    have hmpos : 0 < m := norm_pos_iff.mpr him
+    set n : Quaternion ℝ := m⁻¹ • u.im with hndef
+    have hnre : n.re = 0 := by simp [hndef]
+    have hnn : ‖n‖ = 1 := by
+      rw [hndef, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hmpos),
+        ← hmdef, inv_mul_cancel₀ (ne_of_gt hmpos)]
+    have hm2 : m ^ 2 = 1 - u.re ^ 2 := by
+      have : Quaternion.normSq u.im = m * m := Quaternion.normSq_eq_norm_mul_self u.im
+      rw [this] at hsplit
+      nlinarith [hns, hsplit]
+    have hre_lt : u.re < 1 := by nlinarith [hmpos]
+    have hre_le : u.re ≤ 1 := le_of_lt hre_lt
+    have hre_ge : -1 ≤ u.re := by nlinarith [hmpos]
+    set θ : ℝ := Real.arccos u.re with hθdef
+    have hθpos : 0 < θ := Real.arccos_pos.mpr hre_lt
+    have hcos : Real.cos θ = u.re := Real.cos_arccos hre_ge hre_le
+    have hsin : Real.sin θ = m := by
+      rw [hθdef, Real.sin_arccos, ← hm2]
+      exact Real.sqrt_sq hmpos.le
+    have hexp : NormedSpace.exp (θ • n) = u := by
+      rw [exp_axis_angle n hnre hnn θ hθpos, hcos, hsin, hndef, smul_smul,
+        mul_inv_cancel₀ (ne_of_gt hmpos), one_smul, Quaternion.re_add_im]
+    rw [← hexp]
+    exact isTransport_exp (Quaternion.star_eq_neg.mpr (by simp [hnre]))
+
+/-- **The `SU(2)` transport group is all of `SU(2)`.** The first *non-abelian*
+transport group in this development that is determined rather than bounded.
+
+`rectHolonomy_quatI_quatJ`'s `-1` is a member of this group by construction;
+what this adds is that so is everything else. -/
+theorem restTransportSubgroup_quaternion_eq_top :
+    (restTransportSubgroup : Subgroup (unitary (Quaternion ℝ))) = ⊤ := by
+  ext u
+  simp only [Subgroup.mem_top, iff_true, mem_restTransportSubgroup_iff_isTransport]
+  exact isTransport_of_mem_unitary_quaternion u.2
+
+/-- **`i` is a unit quaternion.** `star i · i = -i · i = -(i²) = 1`. -/
+theorem quatI_mem_unitary : quatI ∈ unitary (Quaternion ℝ) := by
+  refine Unitary.mem_iff.mpr ⟨?_, ?_⟩ <;>
+    · rw [star_quatI]
+      ext <;> norm_num [quatI, Quaternion.re_one, Quaternion.imI_one,
+        Quaternion.imJ_one, Quaternion.imK_one]
+
+/-- **`j` is a unit quaternion.** -/
+theorem quatJ_mem_unitary : quatJ ∈ unitary (Quaternion ℝ) := by
+  refine Unitary.mem_iff.mpr ⟨?_, ?_⟩ <;>
+    · rw [star_quatJ]
+      ext <;> norm_num [quatJ, Quaternion.re_one, Quaternion.imI_one,
+        Quaternion.imJ_one, Quaternion.imK_one]
+
+/-- **The transport group over `ℍ` is genuinely non-abelian.**
+
+Everything proved before s865 was compatible with the whole development being
+blind to non-commutativity: `restTransportSubgroup_complex_eq_top` determined an
+abelian group, and no statement anywhere forced two transports to fail to
+commute. This is the witness that they do — `i` and `j` are both unit
+quaternions, hence both members by
+`restTransportSubgroup_quaternion_eq_top`, and `ij ≠ ji`.
+
+It is also where the s865 rectangle comes from: `rectHolonomy quatI quatJ` is
+the group commutator of exactly these two members, and its value `-1` is the
+extent to which they fail to commute. -/
+theorem restTransportSubgroup_quaternion_noncommutative :
+    ∃ a b : unitary (Quaternion ℝ),
+      a ∈ (restTransportSubgroup : Subgroup (unitary (Quaternion ℝ))) ∧
+      b ∈ (restTransportSubgroup : Subgroup (unitary (Quaternion ℝ))) ∧
+      a * b ≠ b * a := by
+  refine ⟨⟨quatI, quatI_mem_unitary⟩, ⟨quatJ, quatJ_mem_unitary⟩,
+    restTransportSubgroup_quaternion_eq_top ▸ Subgroup.mem_top _,
+    restTransportSubgroup_quaternion_eq_top ▸ Subgroup.mem_top _, ?_⟩
+  intro h
+  exact quatI_not_commute_quatJ ((commute_iff_eq _ _).mpr (congrArg Subtype.val h))
+
 -- Type-check verification (Core Principle 6)
 #check @rectHolonomy
 #check @rectHolonomy_isTransport
@@ -1464,6 +1608,9 @@ theorem quat_nonflat_separation :
 #check @rectHolonomy_eq_one_of_curvature_zero
 #check @rectHolonomy_quatI_quatJ
 #check @quat_nonflat_separation
+#check @exp_axis_angle
+#check @restTransportSubgroup_quaternion_eq_top
+#check @restTransportSubgroup_quaternion_noncommutative
 
 end RectangleHolonomy
 
@@ -1530,6 +1677,14 @@ assert_no_sorry UnitaryBundleLift.exp_neg_quarter_turn
 assert_no_sorry UnitaryBundleLift.rectHolonomy_quatI_quatJ
 assert_no_sorry UnitaryBundleLift.rectHolonomy_quatI_quatJ_ne_one
 assert_no_sorry UnitaryBundleLift.quat_nonflat_separation
+-- s866: the axis-angle determination of the SU(2) transport group.
+assert_no_sorry UnitaryBundleLift.exp_axis_angle
+assert_no_sorry UnitaryBundleLift.normSq_split
+assert_no_sorry UnitaryBundleLift.isTransport_of_mem_unitary_quaternion
+assert_no_sorry UnitaryBundleLift.restTransportSubgroup_quaternion_eq_top
+assert_no_sorry UnitaryBundleLift.quatI_mem_unitary
+assert_no_sorry UnitaryBundleLift.quatJ_mem_unitary
+assert_no_sorry UnitaryBundleLift.restTransportSubgroup_quaternion_noncommutative
 end PhysProof
 -- ============================================================
 
@@ -1604,5 +1759,13 @@ assert_pure_kernel exp_neg_quarter_turn
 assert_pure_kernel rectHolonomy_quatI_quatJ
 assert_pure_kernel rectHolonomy_quatI_quatJ_ne_one
 assert_pure_kernel quat_nonflat_separation
+-- s866: the axis-angle determination of the SU(2) transport group.
+assert_pure_kernel exp_axis_angle
+assert_pure_kernel normSq_split
+assert_pure_kernel isTransport_of_mem_unitary_quaternion
+assert_pure_kernel restTransportSubgroup_quaternion_eq_top
+assert_pure_kernel quatI_mem_unitary
+assert_pure_kernel quatJ_mem_unitary
+assert_pure_kernel restTransportSubgroup_quaternion_noncommutative
 end PhysProof.UnitaryBundleLift
 -- ============================================================

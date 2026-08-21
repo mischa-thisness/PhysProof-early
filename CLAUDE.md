@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T19:27:51-06:00 -->
+<!-- Last updated: 2026-08-20T19:46:52-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       865 sessions
+       866 sessions
 
 ### Next Priority
-1. **The two-parameter connection object.** `A : ℝ → ℝ → 𝔸 × 𝔸` (or two component
-   fields), with the four edge transports *derived* rather than posited. This is
-   what turns `rectHolonomy` from a definition into a theorem, and it is the
-   prerequisite for everything below.
-2. **The `O(ε²)` expansion.** `rectHolonomy ≈ 1 − ε²·F + O(ε³)` for the general
-   (non-constant) case — the statement that makes curvature the *generator* of
-   holonomy rather than merely its obstruction. This is the real Ambrose–Singer
-   entry point and it is a genuine analysis job.
-- …(truncated — see latest journal)
+1. **The two-parameter connection object.** Unchanged from s865 and still the
+   blocking brick: the four edges of `rectHolonomy` should be *derived* from a
+   connection on a square, not posited.
+2. **`SU(N)` beyond `N = 2`.** The quaternion argument used the axis–angle
+   decomposition, which is special to `ℍ`. The general statement — every
+   element of a compact connected matrix group is an exponential — needs the
+   maximal-torus theorem, and that is a real build.
+3. **The `O(ε²)` expansion**, still the Ambrose–Singer entry point.
