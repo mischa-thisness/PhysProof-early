@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T20:38:48.081553",
+  "generated": "2026-08-20T20:53:53.482888",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35864,6 +35864,84 @@
       "sorry_refs": [
         "edge_lift_mem_unitary"
       ]
+    },
+    {
+      "description": "**Naming the object before computing it** \u2014 `holonomySet` and `closure_holonomySet_le` cost one definition and one `Subgroup.closure_le`, and they turn \"the holonomy group\" from prose into a term that",
+      "session": 870,
+      "heading": "What worked",
+      "sorry_refs": [
+        "holonomySet",
+        "closure_holonomySet_le",
+        "Subgroup.closure_le"
+      ]
+    },
+    {
+      "description": "**Reversal as a second check on the convention** \u2014 `rectangleHolonomy_reverse` is `star_mul` and two `mul_assoc`s, but it is false under the wrong orientation, so it is a real (if cheap) test of s868'",
+      "session": 870,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rectangleHolonomy_reverse",
+        "star_mul",
+        "mul_assoc"
+      ]
+    },
+    {
+      "description": "**Using the closure, not the set** \u2014 the raw `holonomySet` is genuinely not closed under multiplication, and saying so in the docstring is more useful than a stronger-looking statement that would be w",
+      "session": 870,
+      "heading": "What worked",
+      "sorry_refs": [
+        "holonomySet"
+      ]
+    },
+    {
+      "description": "**All four declarations compiled on the first attempt.** Seventh consecutive session; the pattern is by now a property of the repository's state, not of the work.",
+      "session": 870,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Name the group before you can compute it** \u2014 `holonomySet` and `closure_holonomySet_le` (via `Subgroup.closure_le`) make the Ambrose\u2013Singer question *statable*, which is a prerequisite for attacking",
+      "session": 870,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "holonomySet",
+        "closure_holonomySet_le",
+        "Subgroup.closure_le"
+      ]
+    },
+    {
+      "description": "**Compare groups to groups** \u2014 the raw-set-versus-subgroup inclusion is the same smell s864 found in `exp_mem_restTransportSubgroup`; the repair is `Subgroup.closure_le` both times.",
+      "session": 870,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exp_mem_restTransportSubgroup",
+        "Subgroup.closure_le"
+      ]
+    },
+    {
+      "description": "**A convention deserves two independent checks** \u2014 degeneracy (s869) and reversal (s870) fail under different wrong choices, so passing both is worth more than passing either twice (`rectangleHolonomy",
+      "session": 870,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rectangleHolonomy_width_zero",
+        "rectangleHolonomy_reverse"
+      ]
+    },
+    {
+      "description": "**`Subgroup.closure_le` is the shape of \"a set of generators is inside a",
+      "session": 870,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Subgroup.closure_le"
+      ]
+    },
+    {
+      "description": "**A long existential in a `def` is fine if it is the honest content.**",
+      "session": 870,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "def"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39858,6 +39936,11 @@
       "type": "discovery",
       "context": "PlanarConnection.rectangleHolonomy_second_component_zero",
       "description": "s869: with only ONE nonzero component the holonomy is star(gt S) * gb S -- the discrepancy between the two parallel edges -- and it is NOT automatically 1. A connection can have a single nonzero component and still be curved, because that component may vary in the OTHER coordinate: the commutator te"
+    },
+    {
+      "type": "strategy",
+      "context": "session_870",
+      "description": "session 870: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45191,10 +45274,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4924,
+    "journal_insights": 4933,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 29,
+    "activity_events": 30,
     "effectiveness_scored": 348
   },
   "by_module": {

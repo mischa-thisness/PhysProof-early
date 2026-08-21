@@ -1,0 +1,86 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 870 portrait: reversing the loop gives the star and hence the inverse, and the rectangle holonomies generate a subgroup of the transport group, the object the Ambrose-Singer theorem is about">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 870")
+  (28, 72, 400, 15, "naming the group A-S is about")
+  (28, 100, 420, 14, "star(gl T) star(gt S) gr T gb S")
+  (28, 158, 200, 13, "REVERSE = STAR")
+  (150, 268, 90, 14, "u inv = u star")
+  (28, 366, 400, 13, "retracing undoes the trip")
+  (28, 424, 260, 13, "THE RECTANGLES GENERATE")
+  (152, 502, 50, 13, "closure")
+  (60, 464, 150, 13, "restTransportSubgroup")
+  (28, 610, 400, 13, "closure(holonomySet P) inside it")
+  (28, 654, 400, 14, "the raw set is NOT a group: two")
+  (28, 676, 400, 14, "holonomies multiply only if the")
+  (28, 698, 400, 14, "rectangles share an edge")
+  (28, 748, 400, 14, "compare groups to groups")
+  (28, 800, 380, 11, "s870 - the easy direction; A-S is the other one")
+-->
+  <defs>
+    <linearGradient id="m870bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121828"/>
+    </linearGradient>
+    <marker id="mf870" markerWidth="9" markerHeight="9" refX="8" refY="4"
+            orient="auto"><path d="M0 0 L9 4 L0 8 z" fill="#6ee7b7"/></marker>
+    <marker id="mr870" markerWidth="9" markerHeight="9" refX="8" refY="4"
+            orient="auto"><path d="M0 0 L9 4 L0 8 z" fill="#e0b88a"/></marker>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m870bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 870</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">naming the group A–S is about</text>
+  <text x="28" y="100" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">star(gl T)·star(gt S)·gr T·gb S</text>
+
+  <text x="28" y="158" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">REVERSE = STAR</text>
+  <rect x="84" y="192" width="240" height="120" fill="none" stroke="#22304a" stroke-width="1.4"/>
+  <path d="M90 320 L318 320" stroke="#6ee7b7" stroke-width="3" marker-end="url(#mf870)"/>
+  <path d="M332 314 L332 198" stroke="#6ee7b7" stroke-width="3" marker-end="url(#mf870)"/>
+  <path d="M318 184 L90 184" stroke="#e0b88a" stroke-width="3" marker-end="url(#mr870)"/>
+  <path d="M76 192 L76 308" stroke="#e0b88a" stroke-width="3" marker-end="url(#mr870)"/>
+  <text x="150" y="268" font-family="Georgia,serif" font-size="14" fill="#c9d8f0">u⁻¹ = u*</text>
+  <text x="28" y="366" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">retracing undoes the trip</text>
+
+  <line x1="28" y1="392" x2="432" y2="392" stroke="#22304a" stroke-width="1"/>
+
+  <text x="28" y="424" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">THE RECTANGLES GENERATE</text>
+  <ellipse cx="230" cy="530" rx="186" ry="62" fill="none" stroke="#5b6b86" stroke-width="1.4"/>
+  <ellipse cx="230" cy="530" rx="120" ry="42" fill="#6ee7b7" fill-opacity="0.10"
+           stroke="#6ee7b7" stroke-width="2.2"/>
+  <circle cx="182" cy="524" r="4.5" fill="#e0b88a"/>
+  <circle cx="216" cy="546" r="4.5" fill="#e0b88a"/>
+  <circle cx="256" cy="518" r="4.5" fill="#e0b88a"/>
+  <circle cx="284" cy="542" r="4.5" fill="#e0b88a"/>
+  <text x="152" y="502" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#6ee7b7">closure</text>
+  <text x="60" y="464" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">restTransportSubgroup</text>
+  <text x="28" y="610" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">closure(holonomySet P) inside it</text>
+
+  <text x="28" y="654" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e08a8a">the raw set is NOT a group: two</text>
+  <text x="28" y="676" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">holonomies multiply only if the</text>
+  <text x="28" y="698" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">rectangles share an edge</text>
+
+  <line x1="28" y1="722" x2="432" y2="722" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="748" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">compare groups to groups</text>
+
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s870 · the easy direction; A–S is the other one</text>
+</svg>

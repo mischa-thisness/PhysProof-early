@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T20:39:45-06:00 -->
+<!-- Last updated: 2026-08-20T20:54:51-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       869 sessions
+       870 sessions
 
 ### Next Priority
-1. **The `O(ε²)` expansion.** Add differentiability to `PlanarConnection` at the
-   moment it is consumed, and prove `rectangleHolonomy = 1 − S·T·F + o(ST)`.
-   The two degenerate theorems are its boundary conditions.
-2. **The `A₂ ≡ 0` case, expanded.** `star (gt S) · gb S` with `A₁` differentiable
-   in the second coordinate should already give `1 − S·T·∂₂A₁ + o(ST)` — the
-   abelian half of the expansion, with no commutator to handle. A useful
-   rehearsal for the full statement.
-3. **Multiplicativity under subdivision** — the interior-edge cancellation that
-   makes lattice refinement work.
+1. **The `O(ε²)` expansion** — unchanged, and now the only remaining brick
+   between this development and a statement relating `holonomySet` to
+   curvature.
+2. **Multiplicativity under shared edges** — the interior-edge cancellation
+   that makes two adjacent rectangle holonomies multiply, which is what would
+   make `holonomySet` closer to a group in its own right.
+3. **A lower bound on `closure (holonomySet P)`** for a concrete `P` — the
+   quaternion `constPlanar quatI quatJ` already contains `−1` (s865), so its
+   holonomy group contains `{±1}`; whether it is all of `SU(2)` is open and
+- …(truncated — see latest journal)

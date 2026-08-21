@@ -1,0 +1,103 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 870: reversing the loop gives the star and hence the inverse, and the rectangle holonomies generate a subgroup of the transport group, which is the object the Ambrose-Singer theorem is a statement about">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 390, 16, "Session 870 - naming the group Ambrose-Singer is about")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "star(gl T) star(gt S) gr T gb S  and its reverse")
+  (40, 78, 160, 10, "REVERSE = STAR")
+  (120, 138, 8, 13, "u")
+  (136, 138, 50, 13, "inv = u star")
+  (470, 110, 40, 9, "closure")
+  (418, 98, 110, 9, "restTransportSubgroup")
+  (44, 190, 220, 9, "retracing undoes the trip")
+  (310, 130, 12, 14, "and")
+  (400, 78, 220, 10, "THE RECTANGLES GENERATE")
+  (404, 190, 240, 9, "closure(holonomySet P) inside the group")
+  (676, 106, 190, 10, "the raw set is NOT")
+  (676, 120, 190, 10, "a group: two holonomies")
+  (676, 134, 190, 10, "multiply only if the")
+  (676, 148, 190, 10, "rectangles share an edge")
+  (40, 218, 490, 11, "compare groups to groups; a set of generators is not the thing generated")
+  (40, 258, 430, 11, "closure_holonomySet_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2178")
+  (40, 294, 430, 9, "s870 - the easy direction; Ambrose-Singer is the other one")
+-->
+  <defs>
+    <linearGradient id="s870bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121828"/>
+    </linearGradient>
+    <marker id="f870" markerWidth="7" markerHeight="7" refX="6" refY="3.2"
+            orient="auto"><path d="M0 0 L7 3.2 L0 6.4 z" fill="#6ee7b7"/></marker>
+    <marker id="r870" markerWidth="7" markerHeight="7" refX="6" refY="3.2"
+            orient="auto"><path d="M0 0 L7 3.2 L0 6.4 z" fill="#e0b88a"/></marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s870bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 870 · naming the group Ambrose-Singer is about</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">star(gl T)·star(gt S)·gr T·gb S   and its reverse</text>
+
+  <!-- ===== left: reversal ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">REVERSE = STAR</text>
+  <rect x="72" y="104" width="150" height="62" fill="none" stroke="#22304a" stroke-width="1"/>
+  <path d="M76 170 L214 170" stroke="#6ee7b7" stroke-width="2" marker-end="url(#f870)"/>
+  <path d="M222 166 L222 108" stroke="#6ee7b7" stroke-width="2" marker-end="url(#f870)"/>
+  <path d="M218 100 L80 100" stroke="#e0b88a" stroke-width="2" marker-end="url(#r870)"/>
+  <path d="M72 104 L72 162" stroke="#e0b88a" stroke-width="2" marker-end="url(#r870)"/>
+  <text x="120" y="138" font-family="Georgia,serif" font-size="13" fill="#c9d8f0">u</text>
+  <text x="136" y="138" font-family="Georgia,serif" font-size="13" fill="#e0b88a">⁻¹ = u*</text>
+  <text x="44" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">retracing undoes the trip</text>
+
+  <text x="310" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">and</text>
+
+  <!-- ===== right: the generated group ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE RECTANGLES GENERATE</text>
+  <ellipse cx="524" cy="136" rx="112" ry="44" fill="none" stroke="#5b6b86" stroke-width="1.2"/>
+  <ellipse cx="524" cy="136" rx="74" ry="30" fill="#6ee7b7" fill-opacity="0.10"
+           stroke="#6ee7b7" stroke-width="1.8"/>
+  <circle cx="492" cy="130" r="3" fill="#e0b88a"/>
+  <circle cx="514" cy="146" r="3" fill="#e0b88a"/>
+  <circle cx="540" cy="126" r="3" fill="#e0b88a"/>
+  <circle cx="556" cy="142" r="3" fill="#e0b88a"/>
+  <text x="470" y="110" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">closure</text>
+  <text x="418" y="98" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">restTransportSubgroup</text>
+  <text x="404" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">closure(holonomySet P) inside the group</text>
+
+  <line x1="656" y1="92" x2="656" y2="184" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="106" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e08a8a">the raw set is NOT</text>
+  <text x="676" y="120" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">a group: two holonomies</text>
+  <text x="676" y="134" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">multiply only if the</text>
+  <text x="676" y="148" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">rectangles share an edge</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">compare groups to groups; a set of generators is not the thing generated</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">closure_holonomySet_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2178">UnitaryBundleLift.lean:2178 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s870 · the easy direction; Ambrose-Singer is the other one</text>
+</svg>
