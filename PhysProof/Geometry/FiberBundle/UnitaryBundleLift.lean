@@ -640,6 +640,308 @@ example (S : Set (unitary 𝔸))
 
 end SubgroupPackaging
 
+/-! ## Does the rest condition cost anything? (session 864)
+
+`IsRestTransport` (s857) carries five clauses on the defining data, and one of
+them — `RestsAtEnds A T ε` — is not a physical requirement. It is a
+*normalisation*: it was put there so that concatenation could glue two lifts
+without a seam condition (s854/s861), and it has been carried ever since as an
+admission price. The honest question the subgroup packaging (s858) left open is
+whether that price is real: is `restTransportSubgroup` the group of *all*
+transports, or only of the ones that happen to start and stop at rest?
+
+This section answers it. `IsTransport` is the same predicate with the rest
+clause deleted, and `isRestTransport_iff_isTransport` says the two agree. The
+proof is s863's reparametrisation: re-time the path so it starts and stops at
+rest, which changes the coefficient (`A ↝ dφ • (A ∘ φ)`) but not the endpoint
+(`φ` fixes `0` and `T`). Every hypothesis `IsRestTransport` asks for survives
+that substitution — anti-Hermitian-ness because `star` is trivial on the real
+scalar, boundedness because `φ` maps the window into itself and the schedule's
+speed is bounded (s864, `exists_restSchedule_bounded`).
+
+So the answer is that the rest clause costs nothing, and
+`restTransportSubgroup` is THE transport group. What it does *not* say is that
+the rest clause is idle: the witnesses at the end of the section exhibit an
+admissible connection that never rests, whose transport is a genuinely
+non-identity rest transport. The normalisation is doing work; it just is not
+narrowing the group. -/
+
+section RestIsFree
+
+/-- **Transport without the normalisation.** `u` is the endpoint of a lift of
+an admissible coefficient — anti-Hermitian, norm-bounded — starting at `1`,
+over a positive duration, with two-sided (`Icc`-grade) derivatives.
+
+Exactly `IsRestTransport` minus `0 < ε` and `RestsAtEnds A T ε`. This is the
+predicate a physicist would write; the rest clause is a device of the
+construction, and the point of this section is that writing it down changes
+nothing. -/
+def IsTransport (u : 𝔸) : Prop :=
+  ∃ (T : ℝ) (C : ℝ≥0) (A : ℝ → 𝔸) (g : ℝ → 𝔸),
+    0 < T ∧
+    (∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C) ∧
+    (∀ t ∈ Icc (0 : ℝ) T, star (A t) = -A t) ∧
+    g 0 = 1 ∧ g T = u ∧
+    ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t
+
+/-- **The introduction rule**, so callers never have to spell the existential. -/
+theorem isTransport_endpoint {T : ℝ} {C : ℝ≥0} {A g : ℝ → 𝔸} (hT : 0 < T)
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (hanti : ∀ t ∈ Icc (0 : ℝ) T, star (A t) = -A t)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    IsTransport (g T) :=
+  ⟨T, C, A, g, hT, hC, hanti, hg0, rfl, hg⟩
+
+/-- **The easy direction: a rest transport is a transport.** Forgetting the two
+clauses `IsTransport` does not carry. Stated for completeness — the content is
+entirely in the converse. -/
+theorem isTransport_of_isRestTransport {u : 𝔸} (hu : IsRestTransport u) :
+    IsTransport u := by
+  obtain ⟨T, _, C, A, g, hT, _, hC, hanti, _, hg0, hgT, hg⟩ := hu
+  exact ⟨T, C, A, g, hT, hC, hanti, hg0, hgT, hg⟩
+
+open MatrixHorizontalLift in
+/-- **The rest clause is free: every transport is a rest transport.**
+
+Given admissible data `(A, g)` on `[0, T]`, take `ε := T/4` — so `2ε < T`, the
+condition s862 proved necessary and s863 proved sufficient — and reparametrise
+by the rest schedule. The four things `IsRestTransport` asks about the new data
+are each inherited:
+
+* **at rest** — `reparam_mem_restingCoeffs`: `dφ • (A ∘ φ)` vanishes wherever
+  `dφ` does, whatever `A` is. This is the clause being bought.
+* **anti-Hermitian** — `star` is trivial on the real scalar `dφ t`, so the
+  scalar passes through and `smul_neg` closes it.
+* **bounded** — the `A`-factor is bounded because `φ` maps `[0, T]` into
+  itself; the `dφ`-factor because the schedule's speed is continuous on a
+  compact window (`exists_restSchedule_bounded`, s864).
+* **endpoints** — `φ 0 = 0` and `φ T = T`, so `g ∘ φ` starts at `1` and ends
+  where `g` ended. The transport is untouched; only the clock changed. -/
+theorem isRestTransport_of_isTransport {u : 𝔸} (hu : IsTransport u) :
+    IsRestTransport u := by
+  obtain ⟨T, C, A, g, hT, hC, hanti, hg0, hgT, hg⟩ := hu
+  have hε : (0 : ℝ) < T / 4 := by linarith
+  have hTε : 2 * (T / 4) < T := by linarith
+  obtain ⟨φ, dφ, D, h0, hTT, hmaps, hφ, hdφ, hDb⟩ :=
+    exists_restSchedule_bounded hε hTε
+  refine ⟨T, T / 4, D * C, fun t => dφ t • A (φ t), g ∘ φ,
+    hT, hε, ?_, ?_, reparam_mem_restingCoeffs A φ dφ T (T / 4) hdφ,
+    ?_, ?_, matrixLift_reparam A g φ dφ T hmaps hφ hg⟩
+  · intro t ht
+    show ‖dφ t • A (φ t)‖₊ ≤ D * C
+    calc ‖dφ t • A (φ t)‖₊ ≤ ‖dφ t‖₊ * ‖A (φ t)‖₊ := nnnorm_smul_le _ _
+      _ ≤ D * C := mul_le_mul' (hDb t ht) (hC _ (hmaps ht))
+  · intro t ht
+    show star (dφ t • A (φ t)) = -(dφ t • A (φ t))
+    rw [star_smul, star_trivial, hanti _ (hmaps ht), smul_neg]
+  · show g (φ 0) = 1
+    rw [h0, hg0]
+  · show g (φ T) = u
+    rw [hTT, hgT]
+
+/-- **The two predicates agree.** The headline of the session: the
+normalisation in `IsRestTransport` is not a restriction on which unitaries are
+reachable. -/
+theorem isRestTransport_iff_isTransport {u : 𝔸} :
+    IsRestTransport u ↔ IsTransport u :=
+  ⟨isTransport_of_isRestTransport, isRestTransport_of_isTransport⟩
+
+/-- **`restTransportSubgroup` is the transport group.** The subgroup built in
+s858 out of the three rest-transport laws has, as its carrier, exactly the
+unitaries reachable by *any* admissible connection.
+
+This is what makes it worth calling a holonomy-type object: a group whose
+membership test quantified over rest-normalised connections only would be a
+sub-object of the physical one, and there would be no way to see from inside
+whether the inclusion were proper. -/
+@[simp] theorem mem_restTransportSubgroup_iff_isTransport {u : unitary 𝔸} :
+    u ∈ restTransportSubgroup ↔ IsTransport (u : 𝔸) :=
+  isRestTransport_iff_isTransport
+
+/-- **Every transport lands in the subgroup**, from the raw ODE data. The
+practical entry point: no `ε`, no rest condition, no existential to build. -/
+theorem transport_mem_restTransportSubgroup {T : ℝ} {C : ℝ≥0} {A g : ℝ → 𝔸}
+    (hT : 0 < T)
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (hanti : ∀ t ∈ Icc (0 : ℝ) T, star (A t) = -A t)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    (⟨g T, restTransport_mem_unitary (isRestTransport_of_isTransport
+        (isTransport_endpoint hT hC hanti hg0 hg))⟩ : unitary 𝔸)
+      ∈ restTransportSubgroup :=
+  isRestTransport_of_isTransport (isTransport_endpoint hT hC hanti hg0 hg)
+
+/-! ### The group is large: skew-adjoint elements exponentiate into it
+
+`isRestTransport_iff_isTransport` says the group is not smaller than the
+physical transports. It says nothing about how big that is, and a group can
+be honestly characterised and still be `{1}`.
+
+It is not. Every one-parameter subgroup `t ↦ exp(t a)` generated by a
+skew-adjoint `a` is a lift of the *constant* connection `-a`, which is
+admissible for free — bounded by `‖a‖₊`, anti-Hermitian because
+`star (-a) = a`. So `exp a` is a transport for every `a` with `star a = -a`,
+and by the section's main theorem, a rest transport.
+
+This is the infinitesimal-to-global direction, and it is the side of the
+holonomy story that Ambrose–Singer sharpens: there, the Lie algebra generated
+by the *curvature* is what the holonomy group's identity component
+exponentiates from. Nothing here computes a curvature — the connections in
+this file live on an interval, where curvature is not yet defined — so this
+brick is the trivial half of that statement, honestly labelled. -/
+
+/-- **Every exponential of a skew-adjoint element is a transport.**
+
+Witnessed by the constant connection `A ≡ -a` and its one-parameter lift
+`g t = exp(t a)`, whose derivative `a * exp(t a)` is exactly `-((-a) * g t)`.
+Mathlib's `hasDerivAt_exp_smul_const'` supplies the derivative; the rest is
+`star_neg` and `exp_zero`. -/
+theorem isTransport_exp {a : 𝔸} (ha : star a = -a) :
+    IsTransport (NormedSpace.exp a) := by
+  have hgT : (fun t : ℝ => NormedSpace.exp (t • a)) 1 = NormedSpace.exp a := by
+    simp
+  rw [← hgT]
+  refine isTransport_endpoint (C := ‖a‖₊) (A := fun _ : ℝ => -a)
+    (g := fun t : ℝ => NormedSpace.exp (t • a))
+    one_pos (fun t _ => ?_) (fun t _ => ?_) ?_ (fun t _ => ?_)
+  · show ‖-a‖₊ ≤ ‖a‖₊
+    rw [nnnorm_neg]
+  · show star (-a) = -(-a)
+    rw [star_neg, ha, neg_neg]
+  · show NormedSpace.exp ((0 : ℝ) • a) = 1
+    rw [zero_smul, NormedSpace.exp_zero]
+  · have h := hasDerivAt_exp_smul_const' (𝕂 := ℝ) a t
+    refine (h.congr_deriv ?_).hasDerivWithinAt
+    show a * NormedSpace.exp (t • a) = -(-a * NormedSpace.exp (t • a))
+    rw [neg_mul, neg_neg]
+
+/-- **…and therefore a rest transport, and a member of the subgroup.** The
+group contains the whole exponential image of the skew-adjoint elements.
+
+How much of the unitary group that is depends on `𝔸` and is NOT settled
+here: for a C*-algebra the classical statement is that the exponentials
+generate the identity component (Pedersen, *C\*-Algebras and their Automorphism
+Groups*, 1.4.10), but that is a citation, not a theorem of this file, and
+nothing below depends on it. -/
+theorem exp_mem_restTransportSubgroup {a : 𝔸} (ha : star a = -a) :
+    (⟨NormedSpace.exp a,
+      restTransport_mem_unitary
+        (isRestTransport_of_isTransport (isTransport_exp ha))⟩ : unitary 𝔸)
+      ∈ restTransportSubgroup :=
+  isRestTransport_of_isTransport (isTransport_exp ha)
+
+/-! ### The clause is free, not idle (session 864)
+
+A theorem that removes a hypothesis invites the reading "the hypothesis was
+never binding". These three witnesses refute that reading over `ℂ`, where
+anti-Hermitian means purely imaginary.
+
+`A ≡ i` on `[0, 1]` is admissible — norm `1`, `star i = -i` — and rests at
+*neither* end, for any `ε > 0`: it is nowhere zero. Its lift is
+`g t = exp(-i t)`, and its transport `exp(-i)` is not `1`. So
+`isRestTransport_of_isTransport` is applied to data that genuinely violates
+the clause it establishes, and returns a genuinely non-identity element. -/
+
+/-- **The constant connection `A ≡ i` never rests.** For every window and
+every `ε > 0`: `RestsAtEnds` demands the coefficient vanish near `0`, and
+`i ≠ 0`. -/
+theorem constI_not_restsAtEnds {T ε : ℝ} (hε : 0 < ε) :
+    ¬ MatrixHorizontalLift.RestsAtEnds (fun _ : ℝ => Complex.I) T ε := by
+  rintro ⟨hlo, -⟩
+  exact Complex.I_ne_zero (hlo 0 le_rfl hε)
+
+/-- **`A ≡ i` is nonetheless admissible**, and its lift `t ↦ exp(-i t)` solves
+the transport ODE on `[0, 1]` from `1`. -/
+theorem isTransport_exp_neg_I :
+    IsTransport (Complex.exp (-Complex.I)) := by
+  have hgT : (fun t : ℝ => Complex.exp (-Complex.I * t)) 1
+      = Complex.exp (-Complex.I) := by norm_num
+  rw [← hgT]
+  refine isTransport_endpoint (C := 1) (A := fun _ : ℝ => Complex.I)
+    (g := fun t : ℝ => Complex.exp (-Complex.I * t))
+    one_pos (fun t _ => ?_) (fun t _ => ?_) ?_ (fun t _ => ?_)
+  · simp
+  · simp
+  · show Complex.exp (-Complex.I * ((0 : ℝ) : ℂ)) = 1
+    norm_num
+  · have hlin : HasDerivAt (fun t : ℝ => -Complex.I * (t : ℂ))
+        (-Complex.I * 1) t :=
+      (Complex.ofRealCLM.hasDerivAt (x := t)).const_mul (-Complex.I)
+    have := hlin.cexp
+    refine (this.congr_deriv ?_).hasDerivWithinAt
+    show Complex.exp (-Complex.I * t) * (-Complex.I * 1)
+      = -(Complex.I * Complex.exp (-Complex.I * t))
+    ring
+
+/-- **The transport produced is not the identity.** `exp(-i)` has imaginary
+part `-sin 1 < 0`, and `1` has imaginary part `0`. Without this the previous
+two witnesses would be compatible with the theorem only ever returning `1`. -/
+theorem exp_neg_I_ne_one : Complex.exp (-Complex.I) ≠ 1 := by
+  have hIm : (Complex.exp (-Complex.I)).im = Real.sin (-1) := by
+    have : -Complex.I = ((-1 : ℝ) : ℂ) * Complex.I := by push_cast; ring
+    rw [this, Complex.exp_ofReal_mul_I_im]
+  intro h
+  rw [h] at hIm
+  have hpos : 0 < Real.sin 1 :=
+    Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])
+  rw [Real.sin_neg] at hIm
+  simp only [Complex.one_im] at hIm
+  linarith
+
+/-- **The two constructions agree.** The hand-built `ℂ` lift and the general
+one-parameter lift reach the same element. The proofs are independent —
+`HasDerivAt.cexp` versus `hasDerivAt_exp_smul_const'`, two different Mathlib
+derivations of two different exponentials — so this is a cross-check on
+`isTransport_exp`, not a restatement of it. -/
+theorem exp_neg_I_agrees :
+    Complex.exp (-Complex.I) = NormedSpace.exp (-Complex.I) :=
+  congrFun Complex.exp_eq_exp_ℂ _
+
+/-- **The general theorem reaches the concrete witness.** `-i` is skew-adjoint,
+so `isTransport_exp` alone already delivers `exp(-i)` — which
+`exp_neg_I_agrees` identifies with `isTransport_exp_neg_I`'s endpoint. -/
+theorem isTransport_exp_neg_I_via_general :
+    IsTransport (Complex.exp (-Complex.I)) := by
+  rw [exp_neg_I_agrees]
+  exact isTransport_exp (by simp)
+
+/-- **The separation, assembled.** An admissible connection that rests at
+neither end, whose transport is a non-identity element of the rest-transport
+subgroup. The rest clause is free; it is not idle. -/
+theorem restIsFree_separation :
+    (∀ ε : ℝ, 0 < ε →
+      ¬ MatrixHorizontalLift.RestsAtEnds (fun _ : ℝ => Complex.I) 1 ε) ∧
+    IsRestTransport (Complex.exp (-Complex.I)) ∧
+    Complex.exp (-Complex.I) ≠ 1 :=
+  ⟨fun _ hε => constI_not_restsAtEnds hε,
+   isRestTransport_of_isTransport isTransport_exp_neg_I,
+   exp_neg_I_ne_one⟩
+
+-- Type-check verification (Core Principle 6)
+#check @IsTransport
+#check @isTransport_endpoint
+#check @isRestTransport_of_isTransport
+#check @isRestTransport_iff_isTransport
+#check @mem_restTransportSubgroup_iff_isTransport
+#check @transport_mem_restTransportSubgroup
+#check @isTransport_exp
+#check @exp_mem_restTransportSubgroup
+#check @restIsFree_separation
+
+-- Inline probe (Core Principle 6): the equivalence is usable in the direction
+-- that matters — a caller holding raw ODE data gets Mathlib's group API.
+example {a b : unitary 𝔸} (ha : IsTransport (a : 𝔸)) (hb : IsTransport (b : 𝔸)) :
+    IsTransport ((a * b⁻¹ : unitary 𝔸) : 𝔸) :=
+  mem_restTransportSubgroup_iff_isTransport.mp
+    (mul_mem (mem_restTransportSubgroup_iff_isTransport.mpr ha)
+      (inv_mem (mem_restTransportSubgroup_iff_isTransport.mpr hb)))
+
+end RestIsFree
+
 end UnitaryBundleLift
 end PhysProof
 
@@ -659,6 +961,20 @@ assert_no_sorry UnitaryBundleLift.restTransportSubgroup
 assert_no_sorry UnitaryBundleLift.mem_restTransportSubgroup
 assert_no_sorry UnitaryBundleLift.mem_restTransportSubgroup_iff_of_mem_unitary
 assert_no_sorry UnitaryBundleLift.restTransport_mem_subgroup
+assert_no_sorry UnitaryBundleLift.isTransport_endpoint
+assert_no_sorry UnitaryBundleLift.isTransport_of_isRestTransport
+assert_no_sorry UnitaryBundleLift.isRestTransport_of_isTransport
+assert_no_sorry UnitaryBundleLift.isRestTransport_iff_isTransport
+assert_no_sorry UnitaryBundleLift.mem_restTransportSubgroup_iff_isTransport
+assert_no_sorry UnitaryBundleLift.transport_mem_restTransportSubgroup
+assert_no_sorry UnitaryBundleLift.constI_not_restsAtEnds
+assert_no_sorry UnitaryBundleLift.isTransport_exp_neg_I
+assert_no_sorry UnitaryBundleLift.exp_neg_I_ne_one
+assert_no_sorry UnitaryBundleLift.restIsFree_separation
+assert_no_sorry UnitaryBundleLift.isTransport_exp
+assert_no_sorry UnitaryBundleLift.exp_mem_restTransportSubgroup
+assert_no_sorry UnitaryBundleLift.exp_neg_I_agrees
+assert_no_sorry UnitaryBundleLift.isTransport_exp_neg_I_via_general
 end PhysProof
 -- ============================================================
 
@@ -680,5 +996,21 @@ assert_pure_kernel restTransportSubgroup
 assert_pure_kernel mem_restTransportSubgroup
 assert_pure_kernel mem_restTransportSubgroup_iff_of_mem_unitary
 assert_pure_kernel restTransport_mem_subgroup
+-- s864: the rest clause is free -- the equivalence and its concrete separation.
+assert_pure_kernel IsTransport
+assert_pure_kernel isTransport_endpoint
+assert_pure_kernel isTransport_of_isRestTransport
+assert_pure_kernel isRestTransport_of_isTransport
+assert_pure_kernel isRestTransport_iff_isTransport
+assert_pure_kernel mem_restTransportSubgroup_iff_isTransport
+assert_pure_kernel transport_mem_restTransportSubgroup
+assert_pure_kernel constI_not_restsAtEnds
+assert_pure_kernel isTransport_exp_neg_I
+assert_pure_kernel exp_neg_I_ne_one
+assert_pure_kernel restIsFree_separation
+assert_pure_kernel isTransport_exp
+assert_pure_kernel exp_mem_restTransportSubgroup
+assert_pure_kernel exp_neg_I_agrees
+assert_pure_kernel isTransport_exp_neg_I_via_general
 end PhysProof.UnitaryBundleLift
 -- ============================================================

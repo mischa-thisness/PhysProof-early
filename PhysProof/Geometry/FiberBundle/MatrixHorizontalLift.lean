@@ -1885,6 +1885,67 @@ theorem restSchedule_climbs :
           mul_lt_mul_of_pos_left hlt (by norm_num)
       _ = 3 := mul_one 3
 
+/-! ### The speed is bounded (session 864)
+
+`IsRestTransport` (`UnitaryBundleLift.lean`, s857) demands a *norm bound* on
+the coefficient, not merely anti-Hermitian-ness. So a reparametrisation whose
+output is to be fed back into that predicate has to produce a bounded
+coefficient, and `dφ • (A ∘ φ)` inherits only half of that for free: the
+`A`-factor is bounded because `φ` maps `[0, T]` into itself, but the
+`dφ`-factor needs a bound of its own.
+
+The bound below is not computed. `restScheduleDeriv` is continuous, `[0, T]`
+is compact, and the extreme-value theorem supplies a bound without naming it.
+That is the honest form: the downstream theorem needs *some* bound, and
+claiming a sharp constant would be arithmetic this file has not done. -/
+
+omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The schedule's speed is continuous.** `deriv Real.smoothTransition` is
+continuous because `smoothTransition` is `C^∞` (`ContDiff.continuous_deriv`);
+the rest of `restScheduleDeriv` is an affine reparametrisation and two scalar
+factors. No hypothesis on `T`, `ε` is needed — where `T = 2ε` the inner
+division is by zero, which Lean makes `0`, and a constant is continuous. -/
+theorem restScheduleDeriv_continuous (T ε : ℝ) :
+    Continuous (restScheduleDeriv T ε) := by
+  have hd : Continuous (deriv Real.smoothTransition) :=
+    (Real.smoothTransition.contDiff (n := 1)).continuous_deriv (by norm_num)
+  have hinner : Continuous fun t : ℝ => (t - ε) / (T - 2 * ε) :=
+    (continuous_id.sub continuous_const).div_const _
+  exact continuous_const.mul ((hd.comp hinner).mul continuous_const)
+
+omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+/-- **The speed is bounded on the traversal window**, in `ℝ≥0` — the grade the
+rest-transport predicate asks for. Continuity plus compactness of `[0, T]`;
+the `Real.toNNReal` is where the sign bookkeeping is paid, once, so that no
+caller has to. -/
+theorem exists_restScheduleDeriv_nnbound (T ε : ℝ) :
+    ∃ D : ℝ≥0, ∀ t ∈ Set.Icc (0 : ℝ) T, ‖restScheduleDeriv T ε t‖₊ ≤ D := by
+  obtain ⟨D, hD⟩ := isCompact_Icc.exists_bound_of_continuousOn
+    (restScheduleDeriv_continuous T ε).continuousOn
+  refine ⟨Real.toNNReal D, fun t ht => ?_⟩
+  rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+  exact le_max_of_le_left (hD t ht)
+
+/-- **The witness exists, with a speed bound.** `exists_restSchedule` (s863)
+plus the one extra fact `IsRestTransport` needs about the traversal.
+
+Stated as a single theorem on purpose: a caller who has to re-derive the
+bound from `restScheduleDeriv`'s definition is a caller who has to know that
+definition, and the point of this section is that it does not. -/
+theorem exists_restSchedule_bounded {T ε : ℝ} (hε : 0 < ε) (hT : 2 * ε < T) :
+    ∃ (φ dφ : ℝ → ℝ) (D : ℝ≥0),
+      φ 0 = 0 ∧ φ T = T ∧
+      Set.MapsTo φ (Set.Icc 0 T) (Set.Icc 0 T) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) T, HasDerivWithinAt φ (dφ t) (Set.Icc 0 T) t) ∧
+      RestsAtEnds dφ T ε ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) T, ‖dφ t‖₊ ≤ D) := by
+  obtain ⟨D, hD⟩ := exists_restScheduleDeriv_nnbound T ε
+  exact ⟨restSchedule T ε, restScheduleDeriv T ε, D,
+    restSchedule_zero hε hT, restSchedule_end hε hT,
+    restSchedule_mapsTo hε hT,
+    fun t _ => (restSchedule_hasDerivAt hε hT t).hasDerivWithinAt,
+    restScheduleDeriv_restsAtEnds hε hT, hD⟩
+
 end Reparametrisation
 
 -- Type-check verification (Core Principle 6)
@@ -1896,6 +1957,9 @@ end Reparametrisation
 #check @exists_restSchedule
 #check @exists_reparam_into_restingCoeffs
 #check @restSchedule_climbs
+#check @restScheduleDeriv_continuous
+#check @exists_restScheduleDeriv_nnbound
+#check @exists_restSchedule_bounded
 #check @RestsAtEnds
 #check @restsAtEnds_reverse
 #check @restsAtEnds_concat
@@ -2016,6 +2080,9 @@ assert_no_sorry MatrixHorizontalLift.restsAtEnds_reverse
 assert_no_sorry MatrixHorizontalLift.concatCoeff_eqOn_left
 assert_no_sorry MatrixHorizontalLift.seam_agree_of_restsAtEnds
 assert_no_sorry MatrixHorizontalLift.matrixLift_concat_Icc
+assert_no_sorry MatrixHorizontalLift.restScheduleDeriv_continuous
+assert_no_sorry MatrixHorizontalLift.exists_restScheduleDeriv_nnbound
+assert_no_sorry MatrixHorizontalLift.exists_restSchedule_bounded
 end PhysProof
 -- ============================================================
 
@@ -2058,5 +2125,9 @@ assert_pure_kernel restsAtEnds_reverse
 assert_pure_kernel concatCoeff_eqOn_left
 assert_pure_kernel seam_agree_of_restsAtEnds
 assert_pure_kernel matrixLift_concat_Icc
+-- s864: the traversal speed is bounded on the window (extreme value on a compact).
+assert_pure_kernel restScheduleDeriv_continuous
+assert_pure_kernel exists_restScheduleDeriv_nnbound
+assert_pure_kernel exists_restSchedule_bounded
 end PhysProof.MatrixHorizontalLift
 -- ============================================================

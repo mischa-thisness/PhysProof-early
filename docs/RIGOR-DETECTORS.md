@@ -423,8 +423,24 @@ into the haystack dropped the detector's own founding instance while the
 **self-test stayed green**, because the fixture never defined the type
 the index needed and so the index path was never exercised. A green
 self-test over a fixture that avoids the code path is not a test of that
-path. Full arc, and the read of every surviving hit (4 of 5 genuine), in
+path. Full arc, and the read of every first-run hit (4 of 5 genuine), in
 the script docstring.
+
+**Session 864 — bug 6, and the false positive retired.** s859 left the
+one false positive (`C0Semigroup`) unsuppressed on purpose: suppressing
+a finding in a file that session had no other business in is how a
+reading list becomes a list of things someone already agreed with. The
+right repair was a rule fix, not a suppression — the clause is not
+"unrealized by design", it is realized, in an *equation*
+(`map_add : T(s+t) = (T s).comp (T t)`), and the only word it has is
+`semigroup`, the structure's own name. A clause whose discriminating
+vocabulary is entirely the structure's name is now **unjudgeable**
+rather than missing (`clauses_selfnamed`), alongside pure-symbol
+clauses. 5 → 4 findings, all four read as genuine. The self-test carries
+a **mutation control**: `fixture_selfnamed` is silent only because of
+the rule, and neutralising the rule reproduces exactly the live false
+positive — the s861 standard that a fixture must fail when the code it
+certifies is removed.
 
 ---
 

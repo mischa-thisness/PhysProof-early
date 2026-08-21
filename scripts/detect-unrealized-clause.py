@@ -76,7 +76,7 @@ of that path. The fixture now carries the index, and only INSTANCE
 binders (`[PolymerType g]`, which supply laws) are folded in, never
 parameter binders (which merely index).
 
-Residual precision, every hit read against source: **4 of 5 genuine**.
+First-run precision, every hit read against source: **4 of 5 genuine**.
 
   FaithfulEmbedding          TRUE   no density field (founding instance)
   BlockSpinTransformation    TRUE   docstring: 4 RG steps; type: 2 numbers
@@ -86,12 +86,30 @@ Residual precision, every hit read against source: **4 of 5 genuine**.
   QuantumToClassicalChain    TRUE   clause 4 (Objectivity) has no field
   C0Semigroup                FALSE  the semigroup law IS `map_add`; the
                                     only content word is the structure's
-                                    own name
+                                    own name  [FIXED s864, see below]
 
-The one false positive is left unsuppressed on purpose: suppressing a
-finding in a file this session had no other business in, on a
-report-only detector's first run, is how a reading list quietly becomes
-a list of things someone already agreed with.
+SECOND RUN (s864): the false positive was a RULE bug, and is fixed
+-----------------------------------------------------------------
+s859 left `C0Semigroup` unsuppressed on purpose — suppressing a finding
+in a file that session had no other business in is how a reading list
+quietly becomes a list of things someone already agreed with. The right
+repair was never a suppression comment; the clause is not "unrealized by
+design", it is *realized*, in an equation.
+
+Bug 6, then: a clause whose only discriminating content word is the
+STRUCTURE's own name is naming the structure, not promising a field.
+`semigroup` in `C0Semigroup`, with `map_add : T(s+t) = (T s).comp (T t)`
+carrying the law where no lexical footprint reaches. Such clauses now
+join the pure-symbol ones as **unjudgeable**, reported as
+`clauses_selfnamed` rather than counted as missing. 5 -> 4 findings.
+
+The self-test carries a mutation control for this: `fixture_selfnamed`
+is silent only because of the rule, and replacing the rule's guard with
+`False` makes the self-test fail with exactly the live false positive.
+A green fixture that would stay green without the code it certifies is
+not a test of that code (s861).
+
+Residual precision, every hit read against source: **4 of 4 genuine**.
 
 Usage:
     python3 scripts/detect-unrealized-clause.py [--json OUT] [--self-test]
@@ -323,7 +341,8 @@ def analyse(path: Path, text: str, index: dict[str, set[str]] | None = None):
         if index:
             hay = expand(hay, index, body + "\n" + ext)
         all_words = [words(t) for _, t in cls]
-        realized, missing, symbolic = [], [], []
+        name_words = haystack_words(name)
+        realized, missing, symbolic, selfnamed = [], [], [], []
         for i, (n, t) in enumerate(cls):
             shared: set[str] = set()
             for j, w in enumerate(all_words):
@@ -338,6 +357,17 @@ def analyse(path: Path, text: str, index: dict[str, set[str]] | None = None):
                 # No lexical signal either way — first-run false positives on
                 # C0Semigroup, StronglyContUnitaryGroup, SpectrumBroadcast.
                 symbolic.append({"n": n, "text": t})
+                continue
+            if match(cw, name_words) == cw:
+                # Self-naming clause: every discriminating word is already in
+                # the STRUCTURE's own name, so the clause is saying what the
+                # structure is called, not promising a separate field.
+                # `C0Semigroup` clause 2 is `T(s+t) = T(s)T(t) (semigroup
+                # property)` — all symbols but the word `semigroup`, and
+                # `map_add` realises it in the equation, where no lexical
+                # footprint can see it. Flagging that was a live false
+                # positive (s864). Unjudgeable, not unrealized.
+                selfnamed.append({"n": n, "text": t, "content_words": sorted(cw)})
                 continue
             hits = sorted(match(cw, hay))
             (realized if hits else missing).append(
@@ -354,6 +384,7 @@ def analyse(path: Path, text: str, index: dict[str, set[str]] | None = None):
                 "clauses_unrealized": [m["n"] for m in missing],
                 "severity": "high" if len(missing) * 2 >= len(cls) else "medium",
                 "clauses_symbolic": [c["n"] for c in symbolic],
+                "clauses_selfnamed": [c["n"] for c in selfnamed],
                 "missing": missing,
                 "realized": [
                     {"n": r["n"], "text": r["text"], "hits": r["hits"]}
@@ -430,6 +461,9 @@ def self_test() -> int:
     CONTROL   the arithmetic rule must be shown insufficient: the founding
               instance claims fewer clauses than it has fields.
     CONTROL   a structure whose every clause has a field must be silent.
+    CONTROL   the suppression idiom must silence a finding.
+    MUTATION  a self-naming clause must be silent, and must NOT be silent
+              if the s864 rule is removed — see `fixture_selfnamed`.
     """
     ok = True
 
@@ -475,6 +509,23 @@ structure Gadget where
 
 end Foo
 '''
+    fixture_selfnamed = """
+/-- A strongly continuous one-parameter semigroup:
+1. T(0) = I
+2. T(s + t) = T(s) T(t) for all s, t >= 0 (semigroup property)
+3. For each x, the map t -> T(t)x is continuous -/
+structure C0Semigroup (H : Type*) where
+  /-- family -/
+  T : Nonneg -> H
+  /-- initial -/
+  map_zero : Prop
+  /-- law -/
+  map_add : Prop
+  /-- strong -/
+  strong_continuity : Prop
+
+end Foo
+"""
     tmp = ROOT / ".unrealized-clause-selftest.lean"
 
     # An index that DOES know the parameter's type, so the founding
@@ -515,6 +566,19 @@ end Foo
 
     if run(fixture_suppressed):
         print("FAIL control: suppression idiom must silence the finding")
+        ok = False
+
+    # MUTATION CONTROL (s864). This fixture is silent only because of the
+    # self-naming rule: clause 2's sole content word is `semigroup`, which is
+    # the structure's own name, and `map_add` realises the clause in an
+    # EQUATION that no lexical footprint can see. Delete the rule in
+    # `analyse()` and this assertion fires — which is the point: a green
+    # fixture that would stay green without the code it certifies is not a
+    # test of that code.
+    fn = run(fixture_selfnamed)
+    if fn:
+        print("FAIL control: self-naming clause must not be flagged "
+              f"(the `semigroup` false positive is back): {fn}")
         ok = False
 
     print("self-test: PASS" if ok else "self-test: FAIL")
