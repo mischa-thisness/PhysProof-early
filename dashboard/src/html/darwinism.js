@@ -204,6 +204,25 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   .tier.meas { background: rgba(122, 215, 240, 0.14); color: var(--accent2); }
   .tier.calc { background: rgba(226, 108, 122, 0.14); color: var(--bad); }
 
+  /* plain-language explainers */
+  .plain-card {
+    background: var(--bg2); border-left: 3px solid var(--ok);
+    padding: 1rem 1.2rem; margin: 0 0 2rem; border-radius: 0 4px 4px 0;
+    font-size: 13px; line-height: 1.7; color: var(--fg);
+  }
+  .plain-card .fidelity { display: block; margin-top: 0.6rem; font-size: 11px; color: var(--fg-mute); font-style: italic; }
+  .plain-tag {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ok);
+    background: rgba(109, 213, 140, 0.12); padding: 1px 7px;
+    border-radius: 3px; margin-right: 0.5rem; white-space: nowrap;
+  }
+  .plain-note {
+    font-size: 12px; color: var(--fg-dim); line-height: 1.6;
+    padding: 0.15rem 0 0.55rem 0.8rem; border-left: 2px solid rgba(109, 213, 140, 0.35);
+    margin: 0 0 0.3rem;
+  }
+
   .footer-note { margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--fg-mute); font-size: 11px; font-style: italic; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -235,12 +254,31 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   kernel-checked theorems.
 </p>
 
+<div class="plain-card">
+  <span class="plain-tag">In plain words</span>
+  A tiny system whispers its one-bit secret to <strong>N</strong> messengers. This page asks:
+  if you stop <strong>m</strong> of them on the road, how much of the secret do you learn?
+  The famous answer — the reason the everyday world looks <em>objective</em> — is a shelf:
+  almost any few messengers already tell you the whole classical story (height 1 on the
+  chart), and everyone you ask agrees. The only thing beyond the shelf is a purely quantum
+  echo (height 2) that no observer can hear without capturing <em>every</em> messenger at
+  once. Flip the model to “classical broadcast” and the echo vanishes — that missing echo
+  <em>is</em> quantum discord. Redundancy R just counts how many separate audiences could
+  each learn the story from their own messengers, independently.
+  <span class="fidelity">Analogy fidelity 85/100 — where it leaks: “whispering” is entangling unitary
+  dynamics, not speech; and the “echo” is mutual information exceeding the secret’s size
+  through discord — correlations, not a second copy of the message.</span>
+</div>
+
 <h2>Model</h2>
 <div class="model-row" role="radiogroup" aria-label="Model">
   <label><input type="radio" name="mode" value="both" checked> overlay both</label>
   <label><input type="radio" name="mode" value="quantum"> quantum (branching state)</label>
   <label><input type="radio" name="mode" value="classical"> classical broadcast (CAS)</label>
 </div>
+<div class="plain-note"><strong>quantum</strong> = entangled whispers — the far-right echo up to 2 is real.
+<strong>classical broadcast</strong> = a photocopied flyer handed to every agent — same shelf, no echo.
+<strong>overlay</strong> shows both, so the gap between the curves at f = 1 is the discord, drawn.</div>
 
 <h2>Controls</h2>
 <div class="slider-row">
@@ -248,16 +286,25 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   <input type="range" id="dw-N" min="2" max="60" step="1" value="8" aria-label="Number of environment qubits">
   <span class="val" id="dw-N-val"></span>
 </div>
+<div class="plain-note">How many messengers hear the whisper. More messengers = a longer,
+flatter shelf: the story spreads wider, and any small handful still carries all of it.</div>
 <div class="slider-row">
   <span class="lbl">s — record overlap ⟨E₀|E₁⟩</span>
   <input type="range" id="dw-s" min="0" max="1" step="0.01" value="0.30" aria-label="Record overlap s">
   <span class="val" id="dw-s-val"></span>
 </div>
+<div class="plain-note">How smudged each messenger’s copy is. At s = 0 the two possible
+messages leave crisp, perfectly distinguishable records; as s grows the records blur into
+each other; at s = 1 every record is identical — nothing was actually written down, and
+there is no secret left to learn.</div>
 <div class="slider-row">
   <span class="lbl">δ — information deficit</span>
   <input type="range" id="dw-d" min="0" max="0.95" step="0.05" value="0.5" aria-label="Information deficit delta">
   <span class="val" id="dw-d-val"></span>
 </div>
+<div class="plain-note">How much of the story an observer may miss and still count as
+“knowing it.” δ = 0.5 means knowing at least half. Stricter (smaller δ) demands bigger
+fragments, so redundancy drops; the dashed gray threshold line on the chart moves with it.</div>
 <div class="btn-row">
   <button class="action primary" id="btn-lean" type="button">snap to the Lean instance (N=2, s=0, δ=½)</button>
   <button class="action" id="btn-decohered" type="button">good records (s=0.05)</button>
@@ -265,6 +312,12 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
 </div>
 
 <h2>The plateau — I(S:F) / S(ρ_S) vs fragment fraction</h2>
+<div class="plain-note">Reading the chart: moving <strong>right</strong> = interviewing more
+messengers (the fraction f of all N you have captured). <strong>Height</strong> = how much of
+the secret they jointly reveal, in units of the whole secret. The green dashed shelf at
+<strong>1</strong> is objectivity: everyone tells you the same complete story. The amber line at
+<strong>2</strong> is the quantum ceiling that only the full environment reaches — and where the
+curve crosses the gray threshold line is what sets the redundancy readout below.</div>
 <div class="chart-card" id="chart-card">
   <div class="legend" id="dw-legend" aria-hidden="true">
     <span class="chip"><span class="swatch q"></span>quantum I(S:F)/S</span>
@@ -278,7 +331,7 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
 </div>
 <div class="read-grid">
   <div class="read-card">
-    <div class="k">system entropy S(ρ_S)</div>
+    <div class="k">system entropy S(ρ_S) — how much there is to know</div>
     <div class="v" id="ro-S">–</div>
     <div class="sub" id="ro-S-sub"></div>
   </div>
@@ -290,7 +343,7 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   <div class="read-card">
     <div class="k">redundancy R<sub>δ</sub> (quantum)</div>
     <div class="v q" id="ro-R-q">–</div>
-    <div class="sub">how many observers can read it</div>
+    <div class="sub">how many separate audiences could each learn the story independently</div>
   </div>
   <div class="read-card">
     <div class="k">redundancy R<sub>δ</sub> (classical)</div>
@@ -305,9 +358,13 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
 
 <h2>Self-check against the kernel</h2>
 <div class="check-card">
-  These formulas are trusted here only because, at <strong>N = 2, s = 0</strong>, they reproduce
-  the kernel-checked oracle of <code>broadcastQubitSetup</code> and <code>casBroadcastSetup</code>
-  exactly. Computed live on this page, not hard-coded:
+  <span class="plain-tag">In plain words</span> the page grades its own homework against
+  the proof assistant. The curves above come from four little formulas in this page&#39;s
+  JavaScript — which nobody has formally verified. But at <strong>N = 2, s = 0</strong> those formulas
+  must land EXACTLY on values the Lean kernel has proved as theorems
+  (<code>broadcastQubitSetup</code>, <code>casBroadcastSetup</code>). Each line below is computed
+  live at page load and compared — if the JavaScript ever drifts from the kernel, you see a
+  red ✗, not a quiet lie:
   <ul id="dw-checks"></ul>
 </div>
 
@@ -319,6 +376,9 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
 </div>
 
 <h2>Experimental anchors</h2>
+<div class="plain-note">Real experiments and datasets that measured pieces of this picture.
+Each row says exactly <em>what</em> was measured — because a state fidelity is not a plateau
+point, a retina is not a qubit, and honesty about the mapping is the whole game here.</div>
 <div class="tbl-wrap">
 <table class="data" aria-label="Experimental anchors">
   <thead><tr><th>source</th><th>quantity</th><th>value</th><th>reading</th></tr></thead>
@@ -613,7 +673,7 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
       msfqSub.textContent = "the sInf junk corner the Lean hypotheses exclude";
     } else {
       msfq.textContent = rq.mMin + "/" + p.N + " = " + rq.msf.toFixed(3);
-      msfqSub.textContent = "smallest fragment meeting I ≥ (1−δ)·S";
+      msfqSub.textContent = "the smallest gang of messengers that suffices (I ≥ (1−δ)·S)";
       Rq.textContent = fmtR(rq.R);
     }
     if (!rc) {
@@ -621,7 +681,7 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
       RcSub.textContent = "degenerate (s = 1): casBroadcast_minSufficientFraction requires S > 0";
     } else {
       Rc.textContent = fmtR(rc.R);
-      RcSub.textContent = (p.s === 0) ? "extensive: R = N exactly (casBroadcast_redundancy)" : "smallest fragment meeting χ ≥ (1−δ)·S";
+      RcSub.textContent = (p.s === 0) ? "one audience per agent: R = N exactly (casBroadcast_redundancy)" : "from the smallest fragment with χ ≥ (1−δ)·S";
     }
   }
 
