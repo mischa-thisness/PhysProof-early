@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T01:46:39.055246+00:00",
+  "generated": "2026-08-21T02:04:55.037841+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1756,6 +1756,18 @@
       "proof_preview": "by   have h_pow_pos : (0 : \u211d) < 2 ^ K := by positivity   have h_pow_pred_pos : (0 : \u211d) < (2 : \u211d) ^ (K - 1) := by positivity   have h_pow_succ : (2 : \u211d) ^ K = 2 "
     },
     {
+      "name": "transport_const_eq_exp",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 1702,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hexp : \u2200 t \u2208 Icc (0 : \u211d) T,       HasDerivWithinAt (fun u : \u211d => NormedSpace.exp (-(u \u2022 a)))         (-(a * NormedSpace.exp (-(t \u2022 a)))) (Icc (0 : \u211d) "
+    },
+    {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 3334,
@@ -1841,10 +1853,10 @@
     }
   ],
   "stats": {
-    "total_findings": 149,
+    "total_findings": 150,
     "findings_with_3plus": 9,
     "high_confidence": 13,
-    "low_confidence": 136,
+    "low_confidence": 137,
     "high_confidence_3plus": 3
   }
 }

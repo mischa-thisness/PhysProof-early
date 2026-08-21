@@ -1203,12 +1203,15 @@ composite in the order the s854 composition law prescribes (first-then-second
 becomes second-times-first). Two things are worth stating plainly about what
 that does and does not establish:
 
-* The identification of `rectHolonomy` with *the holonomy of a rectangle* is
-  **by construction**, not by theorem. There is no two-parameter connection
-  object in this development yet, so there is nothing to derive the four edges
-  from; the definition records the convention. What *is* proved is that each
-  factor is a transport (`isTransport_exp`) and that the composite is one
-  (`rectHolonomy_isTransport`).
+* **(s865, since superseded.)** The identification of `rectHolonomy` with *the
+  holonomy of a rectangle* was by construction, not by theorem: there was no
+  two-parameter connection object, so nothing to derive the four edges from,
+  and the definition recorded the convention. **s867 closed this**:
+  `transport_const_eq_exp` shows the constant-coefficient transport *is* the
+  exponential (uniqueness, not just existence), and
+  `rectHolonomy_eq_edge_composite` shows that for *arbitrary* lifts of the two
+  edge ODEs from `1`, the composite of the four edge transports equals
+  `rectHolonomy a b S T`. The convention is now forced.
 * The flatness result below is the **trivial half** of Ambrose–Singer. For
   constant components the field strength `∂₁A₂ − ∂₂A₁ + [A₁, A₂]` loses its
   derivative terms, so flatness *is* `Commute a b`, and the holonomy collapses
@@ -1614,6 +1617,157 @@ theorem restTransportSubgroup_quaternion_noncommutative :
 
 end RectangleHolonomy
 
+/-! ## Existence and uniqueness at the physical grade (session 867)
+
+Everything above takes a lift `g` as given. That is honest but incomplete: a
+group whose members are "endpoints of lifts" says nothing until lifts are known
+to exist, and says nothing *well-defined* until they are known to be unique.
+
+Both are available — `exists_horizontalLift_Icc_of_linear` and
+`horizontalLift_Icc_unique_of_linear` (s850, Picard–Lindelöf and Grönwall at
+the general-linear Banach grade) — and this section carries them across to
+`IsTransport` by reading `a ↦ A t · a` as a bounded operator.
+
+The consequence worth naming: **a connection has a transport, and it has only
+one**. `transport_const_eq_exp` then identifies it in the constant case, which
+is what turns s865's `rectHolonomy` from a definition recording a convention
+into the composite of four objects that exist and are determined. -/
+
+section ExistenceUniqueness
+
+/-- The multiplication operator `a ↦ A t · a`, bounded by `‖A t‖`. This is the
+whole translation between the algebra-valued ODE and the Banach-space one. -/
+private theorem opNorm_mulOp_le {C : ℝ≥0} {A : ℝ → 𝔸} {S : Set ℝ}
+    (hC : ∀ t ∈ S, ‖A t‖₊ ≤ C) :
+    ∀ t ∈ S, ‖ContinuousLinearMap.mul ℝ 𝔸 (A t)‖ ≤ (C : ℝ) :=
+  fun t ht => (ContinuousLinearMap.opNorm_mul_apply_le ℝ 𝔸 (A t)).trans
+    (by exact_mod_cast hC t ht)
+
+/-- **Every admissible connection has a transport.** Picard–Lindelöf at the
+general-linear grade, read through the multiplication operator: a continuous,
+norm-bounded, anti-Hermitian coefficient on `[0, T]` has a lift from `1`, and
+its endpoint is a member of the transport group.
+
+Before this, `IsTransport` could in principle have been satisfied by nothing
+but the objects other theorems handed it. -/
+theorem exists_transport_of_coefficient {T : ℝ} (hT : 0 < T) {C : ℝ≥0} {A : ℝ → 𝔸}
+    (hC : ∀ t, ‖A t‖₊ ≤ C) (hcont : Continuous A)
+    (hanti : ∀ t, star (A t) = -A t) :
+    ∃ g : ℝ → 𝔸, g 0 = 1 ∧
+      (∀ t ∈ Icc (0 : ℝ) T,
+        HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) ∧
+      IsTransport (g T) := by
+  have hA' := opNorm_mulOp_le (S := Icc (0 : ℝ) T) (fun t _ => hC t)
+  have hcont' : ∀ x : 𝔸,
+      ContinuousOn (fun t => -(ContinuousLinearMap.mul ℝ 𝔸 (A t) x)) (Icc 0 T) := by
+    intro x
+    simp only [ContinuousLinearMap.mul_apply']
+    exact ((hcont.mul continuous_const).neg).continuousOn
+  obtain ⟨g, hg0, hgd⟩ := exists_horizontalLift_Icc_of_linear (E := 𝔸)
+    (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (A t)) hT.le C hA' hcont' (1 : 𝔸)
+  have hgd' : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc 0 T) t :=
+    fun t ht => by simpa [ContinuousLinearMap.mul_apply'] using hgd t ht
+  exact ⟨g, hg0, hgd',
+    isTransport_endpoint hT (fun t _ => hC t) (fun t _ => hanti t) hg0 hgd'⟩
+
+/-- **And only one.** Grönwall at the general-linear grade: two lifts of the
+same coefficient that agree at `0` agree on the whole window, so the endpoint
+`g T` is a function of the coefficient and not of the choice of lift. -/
+theorem transport_unique {T : ℝ} {C : ℝ≥0} {A g₁ g₂ : ℝ → 𝔸}
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (hg₁ : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g₁ (-(A t * g₁ t)) (Icc (0 : ℝ) T) t)
+    (hg₂ : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g₂ (-(A t * g₂ t)) (Icc (0 : ℝ) T) t)
+    (h0 : g₁ 0 = g₂ 0) :
+    Set.EqOn g₁ g₂ (Icc (0 : ℝ) T) := by
+  refine horizontalLift_Icc_unique_of_linear (E := 𝔸)
+    (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (A t)) C
+    (fun t ht => opNorm_mulOp_le (S := Icc (0 : ℝ) T) hC t (Set.mem_Icc_of_Ico ht))
+    (fun t ht => ?_) (fun t ht => ?_) h0
+  · simpa [ContinuousLinearMap.mul_apply'] using hg₁ t ht
+  · simpa [ContinuousLinearMap.mul_apply'] using hg₂ t ht
+
+/-- **The constant-coefficient transport IS the exponential.**
+
+`isTransport_exp` (s864) showed `exp a` is *a* transport. This shows it is *the*
+one: every lift of the constant connection `A ≡ a` from `1` equals
+`t ↦ exp(−t·a)` on the window, because that curve solves the same ODE from the
+same start and `transport_unique` leaves no room.
+
+This is what justifies s865's `rectHolonomy`: for a connection with constant
+components the four edge transports are not *posited* to be exponentials, they
+*are* exponentials. -/
+theorem transport_const_eq_exp {a : 𝔸} {T : ℝ} (hT : 0 ≤ T) {g : ℝ → 𝔸}
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(a * g t)) (Icc (0 : ℝ) T) t) :
+    Set.EqOn g (fun t => NormedSpace.exp (-(t • a))) (Icc (0 : ℝ) T) := by
+  have hexp : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt (fun u : ℝ => NormedSpace.exp (-(u • a)))
+        (-(a * NormedSpace.exp (-(t • a)))) (Icc (0 : ℝ) T) t := by
+    intro t _
+    have h := hasDerivAt_exp_smul_const' (𝕂 := ℝ) (-a) t
+    have hcongr : ((-a) * NormedSpace.exp (t • (-a)))
+        = -(a * NormedSpace.exp (-(t • a))) := by
+      rw [smul_neg, neg_mul]
+    refine ((h.congr_deriv hcongr).congr_of_eventuallyEq ?_).hasDerivWithinAt
+    filter_upwards with u
+    rw [smul_neg]
+  exact transport_unique (C := ‖a‖₊) (fun _ _ => le_rfl) hg hexp
+    (by simpa [hg0] using (NormedSpace.exp_zero (𝔸 := 𝔸)).symm)
+
+/-- **`star` of a skew exponential is the exponential of the negative.** The
+reverse traversal of an edge, in one lemma. -/
+theorem star_exp_of_skew {x : 𝔸} (hx : star x = -x) :
+    star (NormedSpace.exp x) = NormedSpace.exp (-x) := by
+  rw [NormedSpace.star_exp, hx]
+
+/-- **s865's `rectHolonomy` is the composite of four genuine edge transports.**
+
+For a connection whose components are the constants `a` (first coordinate) and
+`b` (second), the bottom and top edges carry the same coefficient `a`, and the
+left and right edges the same `b`. So two lifts suffice: `gb` along the first
+coordinate and `gr` along the second. Going bottom → right → top backwards →
+left backwards and composing in the s854 order (first-then-second becomes
+second-times-first) gives
+
+  `star (gr T) · star (gb S) · gr T · gb S`
+
+and `transport_const_eq_exp` identifies each factor, leaving exactly
+`rectHolonomy a b S T`.
+
+This is what s865 could not say. There, the four factors were written down and
+the docstring recorded that their identification with a rectangle was *by
+construction*. Here the lifts are arbitrary — any solutions of the two edge
+ODEs from `1` — and the identification is forced. -/
+theorem rectHolonomy_eq_edge_composite {a b : 𝔸} (ha : star a = -a) (hb : star b = -b)
+    {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T) {gb gr : ℝ → 𝔸}
+    (hgb0 : gb 0 = 1)
+    (hgb : ∀ σ ∈ Icc (0 : ℝ) S, HasDerivWithinAt gb (-(a * gb σ)) (Icc (0 : ℝ) S) σ)
+    (hgr0 : gr 0 = 1)
+    (hgr : ∀ τ ∈ Icc (0 : ℝ) T, HasDerivWithinAt gr (-(b * gr τ)) (Icc (0 : ℝ) T) τ) :
+    star (gr T) * star (gb S) * gr T * gb S = rectHolonomy a b S T := by
+  have hbS : gb S = NormedSpace.exp (-(S • a)) :=
+    transport_const_eq_exp hS hgb0 hgb ⟨hS, le_rfl⟩
+  have hrT : gr T = NormedSpace.exp (-(T • b)) :=
+    transport_const_eq_exp hT hgr0 hgr ⟨hT, le_rfl⟩
+  have haS : star (-(S • a)) = -(-(S • a)) := by
+    rw [star_neg, star_smul_eq_neg ha S]
+  have hbT : star (-(T • b)) = -(-(T • b)) := by
+    rw [star_neg, star_smul_eq_neg hb T]
+  rw [hbS, hrT, star_exp_of_skew haS, star_exp_of_skew hbT, neg_neg, neg_neg]
+  rfl
+
+-- Type-check verification (Core Principle 6)
+#check @exists_transport_of_coefficient
+#check @transport_unique
+#check @transport_const_eq_exp
+#check @rectHolonomy_eq_edge_composite
+
+end ExistenceUniqueness
+
 end UnitaryBundleLift
 end PhysProof
 
@@ -1685,6 +1839,12 @@ assert_no_sorry UnitaryBundleLift.restTransportSubgroup_quaternion_eq_top
 assert_no_sorry UnitaryBundleLift.quatI_mem_unitary
 assert_no_sorry UnitaryBundleLift.quatJ_mem_unitary
 assert_no_sorry UnitaryBundleLift.restTransportSubgroup_quaternion_noncommutative
+-- s867: existence + uniqueness of the transport, and rectHolonomy derived.
+assert_no_sorry UnitaryBundleLift.exists_transport_of_coefficient
+assert_no_sorry UnitaryBundleLift.transport_unique
+assert_no_sorry UnitaryBundleLift.transport_const_eq_exp
+assert_no_sorry UnitaryBundleLift.star_exp_of_skew
+assert_no_sorry UnitaryBundleLift.rectHolonomy_eq_edge_composite
 end PhysProof
 -- ============================================================
 
@@ -1767,5 +1927,11 @@ assert_pure_kernel restTransportSubgroup_quaternion_eq_top
 assert_pure_kernel quatI_mem_unitary
 assert_pure_kernel quatJ_mem_unitary
 assert_pure_kernel restTransportSubgroup_quaternion_noncommutative
+-- s867: existence + uniqueness of the transport, and rectHolonomy derived.
+assert_pure_kernel exists_transport_of_coefficient
+assert_pure_kernel transport_unique
+assert_pure_kernel transport_const_eq_exp
+assert_pure_kernel star_exp_of_skew
+assert_pure_kernel rectHolonomy_eq_edge_composite
 end PhysProof.UnitaryBundleLift
 -- ============================================================

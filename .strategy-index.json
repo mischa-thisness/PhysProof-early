@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T19:45:54.467573",
+  "generated": "2026-08-20T20:04:09.719040",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -35583,6 +35583,96 @@
       "sorry_refs": [
         "Quaternion.star_eq_neg"
       ]
+    },
+    {
+      "description": "**Translating once, at the operator level** \u2014 `opNorm_mulOp_le` is the whole bridge between the algebra-valued ODE and the Banach-space one, and factoring it out meant existence and uniqueness were ea",
+      "session": 867,
+      "heading": "What worked",
+      "sorry_refs": [
+        "opNorm_mulOp_le"
+      ]
+    },
+    {
+      "description": "**Closing existence and uniqueness in the same session** \u2014 either alone is misleading: existence without uniqueness leaves \"the\" transport undefined, and uniqueness without existence is vacuous.",
+      "session": 867,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The uniqueness theorem was what upgraded the previous session's definition** \u2014 `rectHolonomy_eq_edge_composite` is not new analysis, it is s865's definition re-derived from arbitrary lifts, and it o",
+      "session": 867,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rectHolonomy_eq_edge_composite",
+        "transport_const_eq_exp"
+      ]
+    },
+    {
+      "description": "**Amending the stale docstring in place** \u2014 s865's claim that the identification was \"by construction, not by theorem\" became false the moment `rectHolonomy_eq_edge_composite` landed; nothing in the b",
+      "session": 867,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rectHolonomy_eq_edge_composite"
+      ]
+    },
+    {
+      "description": "**`hasDerivAt_exp_smul_const'` needed a `congr_of_eventuallyEq`** \u2014 Mathlib gives the derivative of `u \u21a6 exp(u \u2022 x)`, and the target was `u \u21a6 exp(\u2212(u \u2022 a))`; `smul_neg` under a `filter_upwards` reconc",
+      "session": 867,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hasDerivAt_exp_smul_const'",
+        "congr_of_eventuallyEq",
+        "u \u21a6 exp(u \u2022 x)",
+        "u \u21a6 exp(\u2212(u \u2022 a))",
+        "smul_neg",
+        "filter_upwards"
+      ]
+    },
+    {
+      "description": "**All five declarations compiled on the first attempt.** The one build failure",
+      "session": 867,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Existence and uniqueness are one brick, not two** \u2014 shipping either alone leaves the object it is about either undefined or vacuous, and the second is usually cheap once the first has done the trans",
+      "session": 867,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A uniqueness theorem is how a previous session's definition becomes a theorem** \u2014 the pattern is: define by convention, then later prove that *any* object satisfying the specification agrees with th",
+      "session": 867,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Take the hypotheses as arbitrary, not as the ones you built** \u2014 `rectHolonomy_eq_edge_composite` quantifies over any lifts of the edge ODEs, which is what makes it a statement about rectangles rathe",
+      "session": 867,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rectHolonomy_eq_edge_composite"
+      ]
+    },
+    {
+      "description": "**A docstring that a later theorem falsifies is a defect** \u2014 nothing in the build checks it, so amend it in the same session that supersedes it, with the supersession marked rather than silently erase",
+      "session": 867,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reading an algebra as its own multiplication operators is the whole",
+      "session": 867,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`congr_of_eventuallyEq` beats fighting the normal form.** Mathlib's",
+      "session": 867,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "congr_of_eventuallyEq"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39557,6 +39647,11 @@
       "type": "strategy",
       "context": "session_866",
       "description": "session 866: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_867",
+      "description": "session 867: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -44890,10 +44985,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4890,
+    "journal_insights": 4902,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 25,
+    "activity_events": 26,
     "effectiveness_scored": 348
   },
   "by_module": {

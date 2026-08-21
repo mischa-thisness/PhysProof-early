@@ -278,12 +278,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T19:46:52-06:00 -->
+<!-- Last updated: 2026-08-20T20:05:08-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -311,14 +311,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       866 sessions
+       867 sessions
 
 ### Next Priority
-1. **The two-parameter connection object.** Unchanged from s865 and still the
-   blocking brick: the four edges of `rectHolonomy` should be *derived* from a
-   connection on a square, not posited.
-2. **`SU(N)` beyond `N = 2`.** The quaternion argument used the axis–angle
-   decomposition, which is special to `ℍ`. The general statement — every
-   element of a compact connected matrix group is an exponential — needs the
-   maximal-torus theorem, and that is a real build.
-3. **The `O(ε²)` expansion**, still the Ambrose–Singer entry point.
+1. **`PlanarConnection`** — `A₁, A₂ : ℝ → ℝ → 𝔸` with bounds, continuity and
+   anti-Hermitian-ness, and the four edges as four *distinct* restrictions. The
+   existence/uniqueness lemmas landed here are exactly its input; the work is
+   structural.
+2. **The `O(ε²)` expansion** on that object — still the Ambrose–Singer entry.
+3. **The bundle grade** — `exists_bundle_horizontalLift_unitary` should inherit
+   uniqueness now that the algebra grade has it.

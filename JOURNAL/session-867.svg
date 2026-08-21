@@ -1,0 +1,90 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 867: Picard gives a lift from the identity and Gronwall collapses every candidate onto it, so the transport of a connection exists and is unique; the four edges of last session's rectangle are therefore derived rather than posited">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 867 - the lift exists, and there is only one")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 460, 10, "g 0 = 1,  g' = -(A t) g  on [0, T]")
+  (40, 78, 160, 10, "PICARD: ONE EXISTS")
+  (300, 78, 200, 10, "GRONWALL: ONLY ONE DOES")
+  (56, 196, 8, 10, "1")
+  (520, 152, 40, 10, "g T")
+  (40, 214, 300, 9, "every candidate collapses onto it")
+  (600, 78, 200, 10, "SO THE RECTANGLE IS DERIVED")
+  (654, 150, 120, 9, "= rectHolonomy a b S T")
+  (600, 216, 260, 9, "for ARBITRARY lifts of the two edge ODEs")
+  (40, 240, 470, 11, "a uniqueness theorem is how last session's convention becomes a fact")
+  (40, 268, 420, 11, "transport_unique + transport_const_eq_exp, pure kernel")
+  (620, 268, 190, 10, "UnitaryBundleLift.lean:1677")
+  (40, 294, 400, 9, "s867 - Kobayashi-Nomizu II.3.1 and II.3.2 at the algebra grade")
+-->
+  <defs>
+    <linearGradient id="s867bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101828"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s867bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 867 · the lift exists, and there is only one</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">g 0 = 1,   g′ = −(A t)·g   on [0, T]</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">PICARD: ONE EXISTS</text>
+  <text x="300" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">GRÖNWALL: ONLY ONE DOES</text>
+
+  <!-- the window -->
+  <line x1="60" y1="190" x2="540" y2="190" stroke="#3d4c66" stroke-width="1"/>
+  <line x1="60" y1="96" x2="60" y2="192" stroke="#3d4c66" stroke-width="1"/>
+
+  <!-- ghost candidates, fanning out then collapsing -->
+  <path d="M60 190 C 150 128, 250 210, 360 156 C 430 122, 480 162, 528 152"
+        fill="none" stroke="#5b6b86" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+  <path d="M60 190 C 140 168, 236 108, 344 150 C 428 182, 484 138, 528 152"
+        fill="none" stroke="#5b6b86" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+  <path d="M60 190 C 158 104, 258 176, 352 122 C 436 76, 490 172, 528 152"
+        fill="none" stroke="#5b6b86" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+  <path d="M60 190 C 132 196, 244 132, 350 178 C 432 214, 488 128, 528 152"
+        fill="none" stroke="#5b6b86" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+  <!-- the solution -->
+  <path d="M60 190 C 146 150, 246 156, 348 148 C 432 142, 486 150, 528 152"
+        fill="none" stroke="#6ee7b7" stroke-width="2.6"/>
+  <circle cx="60" cy="190" r="4.2" fill="#6ee7b7"/>
+  <circle cx="528" cy="152" r="4.2" fill="#6ee7b7"/>
+  <text x="56" y="196" font-family="Georgia,serif" font-size="10" fill="#c9d8f0" text-anchor="end">1</text>
+  <text x="520" y="152" font-family="Georgia,serif" font-size="10" fill="#c9d8f0"
+        text-anchor="end" dy="-8">g T</text>
+  <text x="40" y="214" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">every candidate collapses onto it</text>
+
+  <!-- ===== right: the rectangle, now derived ===== -->
+  <line x1="576" y1="90" x2="576" y2="222" stroke="#22304a" stroke-width="1"/>
+  <text x="600" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">SO THE RECTANGLE IS DERIVED</text>
+  <rect x="620" y="104" width="180" height="84" fill="none" stroke="#6ee7b7" stroke-width="2.4"/>
+  <text x="654" y="150" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#c9d8f0">= rectHolonomy a b S T</text>
+  <text x="600" y="216" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">for ARBITRARY lifts of the two edge ODEs</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="240" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">a uniqueness theorem is how last session's convention becomes a fact</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="250" x2="860" y2="250" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="268" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">transport_unique + transport_const_eq_exp, pure kernel</text>
+  <text x="620" y="268" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="1677">UnitaryBundleLift.lean:1677 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s867 · Kobayashi-Nomizu II.3.1 and II.3.2 at the algebra grade</text>
+</svg>
