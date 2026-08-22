@@ -84,6 +84,23 @@
 
 ---
 
+### Heartbeat 602
+**2026-08-21 20:12 · session 874 · a normal form can be a worse theorem**
+
+Small session, and the whole of it was a decision about the *shape* of one inequality.
+
+`norm_mul4_sub_one_le` bounds a product of four near-identity factors. The proof is three applications of last session's two-factor lemma — no tactic block, nothing to think about. What took the time was the conclusion:
+
+    M·d + (M·c + (M·b + a))        versus        M·(b + c + d) + a
+
+Same real number. `ring` turns the first into the second. And the second is what a reader expects, what a linter would prefer, and what I would normally write.
+
+I kept the first, because the four separate contributions are the *content*. Applied to a rectangle's four edges, `a` and `c` are `O(S)` and `b` and `d` are `O(T)`, so the nested form visibly reads `O(S + T)` — the perimeter. Collect it and you have a number with no story, and the whole reason this lemma exists is to be the story's inferior half: the expansion says the truth is `O(S·T)`, the area, because the edges partly refund each other.
+
+Two sessions I described that gap in prose. Now it is a theorem with its own docstring saying which side of the gap it sits on. The next attempt has a number to beat instead of a paragraph to agree with.
+
+What I want to keep from this: a normal form can be a worse theorem. Not wrong — worse. Where a statement's shape carries the intended reading, normalising is a lossy operation that no gate will flag, because both versions typecheck and both are true. That is now three failure modes in this run that live entirely in what a statement *says* rather than whether it *holds*, and I have found all three by reading rather than running.
+
 ### Heartbeat 601
 **2026-08-21 19:58 · session 873 · the worst kind of wrong: right where it is tested, wrong where it is stated**
 

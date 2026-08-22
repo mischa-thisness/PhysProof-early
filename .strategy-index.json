@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T19:57:59.649068",
+  "generated": "2026-08-21T20:12:21.158319",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36193,6 +36193,76 @@
         "NormOneClass",
         "NormedRing"
       ]
+    },
+    {
+      "description": "**Writing the bound you are *not* going to claim** \u2014 two sessions of \"the expansion needs a cancellation an additive bound cannot see\" was prose; `norm_mul4_sub_one_le` is that sentence as a theorem, ",
+      "session": 874,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_mul4_sub_one_le"
+      ]
+    },
+    {
+      "description": "**Refusing to collect the sum** \u2014 `M\u00b7(b+c+d) + a` is the same number and hides the four-edge structure that makes `O(S+T)` visible; the nested form is uglier and says more.",
+      "session": 874,
+      "heading": "What worked",
+      "sorry_refs": [
+        "M\u00b7(b+c+d) + a",
+        "O(S+T)"
+      ]
+    },
+    {
+      "description": "**Composability paid off immediately** \u2014 s872's `norm_mul_sub_one_le` was written \"composable: the four-factor bound is three applications\", and `norm_mul4_sub_one_le` is literally `norm_mul_sub_one_l",
+      "session": 874,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_mul_sub_one_le",
+        "norm_mul4_sub_one_le",
+        "norm_mul_sub_one_le (norm_mul_sub_one_le (norm_mul_sub_one_le hx hy hxM hMnn) hz hxyM hMnn) hw hxyzM hMnn"
+      ]
+    },
+    {
+      "description": "**One declaration, first attempt.** The only design decision was the shape of the conclusion, and it was a decision about honesty rather than about proof.",
+      "session": 874,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**State the bound you are declining to claim** (`norm_mul4_sub_one_le` and its docstring) \u2014 a gap described in prose for two sessions became a comparable quantity the moment it was written as a theore",
+      "session": 874,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_mul4_sub_one_le"
+      ]
+    },
+    {
+      "description": "**Do not normalise away the structure that carries the meaning** (`M\u00b7d + (M\u00b7c + (M\u00b7b + a))`, not `M\u00b7(b+c+d) + a`) \u2014 collecting `M\u00b7b + M\u00b7c + M\u00b7d` into `M\u00b7(b+c+d)` loses nothing numerically and loses th",
+      "session": 874,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "M\u00b7d + (M\u00b7c + (M\u00b7b + a))",
+        "M\u00b7(b+c+d) + a",
+        "M\u00b7b + M\u00b7c + M\u00b7d",
+        "M\u00b7(b+c+d)"
+      ]
+    },
+    {
+      "description": "**A lemma advertised as composable should be composed in the next session that needs it** (`norm_mul_sub_one_le` \u2192 `norm_mul4_sub_one_le`) \u2014 otherwise \"composable\" is a claim about a proof nobody has ",
+      "session": 874,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_mul_sub_one_le",
+        "norm_mul4_sub_one_le"
+      ]
+    },
+    {
+      "description": "**A normal form can destroy the reading (`ring` versus the nested sum).** `M\u00b7d + (M\u00b7c + (M\u00b7b + a))` and",
+      "session": 874,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ring",
+        "M\u00b7d + (M\u00b7c + (M\u00b7b + a))"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40047,6 +40117,11 @@
       "type": "strategy",
       "context": "session_873",
       "description": "session 873: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_874",
+      "description": "session 874: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45380,10 +45455,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4961,
+    "journal_insights": 4969,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 1,
+    "activity_events": 2,
     "effectiveness_scored": 348
   },
   "by_module": {

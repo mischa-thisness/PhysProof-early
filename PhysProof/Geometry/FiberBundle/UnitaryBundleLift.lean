@@ -2388,6 +2388,29 @@ theorem norm_transport_sub_one_le_of_coefficient {T C : ℝ} (hT : 0 ≤ T)
   exact norm_transport_sub_one_le' hT
     (mul_nonneg (norm_nonneg _) (Real.exp_pos _).le) hC hM hg0 hg
 
+/-- **Four factors near `1` give a product near `1` — additively.** Three
+applications of `norm_mul_sub_one_le`, with the partial products bounded by the
+same `M`.
+
+The conclusion is deliberately left in its nested additive form
+`M·d + (M·c + (M·b + a))` rather than collected: **the additivity is the
+point**. Applied to the four edges of a rectangle with `a, c = O(S)` and
+`b, d = O(T)`, this gives an `O(S + T)` bound — proportional to the
+*perimeter*. The `O(ε²)` expansion says the truth is `O(S·T)`, proportional to
+the *area*, because the four edges partly refund each other.
+
+So this lemma is the sharpest bound obtainable **without** the cancellation,
+and stating it in a form where the four contributions are visibly separate is
+what keeps the gap to the expansion a quantity rather than an absence. -/
+theorem norm_mul4_sub_one_le {x y z w : 𝔸} {a b c d M : ℝ}
+    (hx : ‖x - 1‖ ≤ a) (hy : ‖y - 1‖ ≤ b) (hz : ‖z - 1‖ ≤ c) (hw : ‖w - 1‖ ≤ d)
+    (hxM : ‖x‖ ≤ M) (hxyM : ‖x * y‖ ≤ M) (hxyzM : ‖x * y * z‖ ≤ M)
+    (hMnn : 0 ≤ M) :
+    ‖x * y * z * w - 1‖ ≤ M * d + (M * c + (M * b + a)) :=
+  norm_mul_sub_one_le
+    (norm_mul_sub_one_le (norm_mul_sub_one_le hx hy hxM hMnn) hz hxyM hMnn)
+    hw hxyzM hMnn
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2404,6 +2427,7 @@ theorem norm_transport_sub_one_le_of_coefficient {T C : ℝ} (hT : 0 ≤ T)
 #check @norm_mul_sub_one_le
 #check @norm_transport_le_exp
 #check @norm_transport_sub_one_le_of_coefficient
+#check @norm_mul4_sub_one_le
 
 end PlanarConnections
 
@@ -2522,6 +2546,8 @@ assert_no_sorry UnitaryBundleLift.transport_zero_window
 -- s873: Gronwall at the algebra grade.
 assert_no_sorry UnitaryBundleLift.norm_transport_le_exp
 assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le_of_coefficient
+-- s874: the four-factor perimeter bound.
+assert_no_sorry UnitaryBundleLift.norm_mul4_sub_one_le
 end PhysProof
 -- ============================================================
 
@@ -2648,5 +2674,7 @@ assert_pure_kernel transport_zero_window
 -- s873: Gronwall at the algebra grade.
 assert_pure_kernel norm_transport_le_exp
 assert_pure_kernel norm_transport_sub_one_le_of_coefficient
+-- s874: the four-factor perimeter bound.
+assert_pure_kernel norm_mul4_sub_one_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================

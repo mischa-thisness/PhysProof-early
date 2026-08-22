@@ -1,0 +1,96 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 874: the four-factor bound adds four edge errors and so is proportional to the perimeter; the expansion the arc wants is proportional to the area, and writing the inferior bound down turns the shortfall into a number the next attempt has to beat">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 874 - make the gap a quantity, not an absence")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "||x y z w - 1|| <= M d + (M c + (M b + a))")
+  (40, 78, 200, 10, "WHAT THIS BOUND SEES")
+  (81, 132, 8, 9, "a")
+  (133, 132, 8, 9, "b")
+  (185, 132, 8, 9, "c")
+  (237, 132, 8, 9, "d")
+  (44, 190, 220, 9, "four errors, added: O(S + T)")
+  (300, 132, 12, 14, "vs")
+  (400, 78, 200, 10, "WHAT THE EXPANSION SAYS")
+  (404, 190, 240, 9, "one error, O(S T)")
+  (676, 106, 190, 10, "left UNCOLLECTED")
+  (676, 128, 190, 9, "M(b+c+d)+a is the same")
+  (676, 142, 190, 9, "number and hides the")
+  (676, 156, 190, 9, "four-edge reading")
+  (40, 218, 490, 11, "a shortfall you can quote beats a shortfall you can only describe")
+  (40, 258, 430, 11, "norm_mul4_sub_one_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2405")
+  (40, 294, 430, 9, "s874 - the inferior bound, labelled as the one to beat")
+-->
+  <defs>
+    <linearGradient id="s874bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121928"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s874bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 874 · make the gap a quantity, not an absence</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">‖x·y·z·w − 1‖ ≤ M·d + (M·c + (M·b + a))</text>
+
+  <!-- ===== left: four separate error bars ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHAT THIS BOUND SEES</text>
+  <rect x="60" y="140" width="46" height="26" fill="#e0b88a" fill-opacity="0.5"/>
+  <rect x="112" y="140" width="46" height="26" fill="#e0b88a" fill-opacity="0.5"/>
+  <rect x="164" y="140" width="46" height="26" fill="#e0b88a" fill-opacity="0.5"/>
+  <rect x="216" y="140" width="46" height="26" fill="#e0b88a" fill-opacity="0.5"/>
+  <text x="83" y="132" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0" text-anchor="middle">a</text>
+  <text x="135" y="132" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0" text-anchor="middle">b</text>
+  <text x="187" y="132" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0" text-anchor="middle">c</text>
+  <text x="239" y="132" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0" text-anchor="middle">d</text>
+  <text x="44" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">four errors, added: O(S + T)</text>
+
+  <text x="300" y="132" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <!-- ===== right: one small area ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHAT THE EXPANSION SAYS</text>
+  <rect x="420" y="140" width="202" height="26" fill="none" stroke="#3d4c66"
+        stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="420" y="140" width="34" height="26" fill="#6ee7b7" fill-opacity="0.55"/>
+  <text x="404" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">one error, O(S·T)</text>
+
+  <line x1="656" y1="92" x2="656" y2="182" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="106" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">left UNCOLLECTED</text>
+  <text x="676" y="128" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">M(b+c+d)+a is the same</text>
+  <text x="676" y="142" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">number and hides the</text>
+  <text x="676" y="156" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">four-edge reading</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">a shortfall you can quote beats a shortfall you can only describe</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">norm_mul4_sub_one_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2405">UnitaryBundleLift.lean:2405 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s874 · the inferior bound, labelled as the one to beat</text>
+</svg>

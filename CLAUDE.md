@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T19:59:00-06:00 -->
+<!-- Last updated: 2026-08-21T20:13:18-06:00 -->
 
 ## Current Project State
 
@@ -311,14 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       873 sessions
+       874 sessions
 
 ### Next Priority
-1. **Banach-valued FTC for the lift** — `g t = 1 − ∫₀ᵗ A·g`. Every second-order
-   estimate goes through it, and it is now the only missing ingredient that is
-   *ordinary* analysis rather than a genuinely new argument.
-2. **The `O(ST)` cancellation** — still the real content of the expansion.
-3. **The rectangle corollary** — with `norm_transport_sub_one_le_of_coefficient`
-   and `norm_mul_sub_one_le`, an explicit `O(S+T)` bound on the rectangle
-   holonomy is now three lines. Worth landing *as an `O(S+T)` bound*, clearly
-- …(truncated — see latest journal)
+1. **Banach-valued FTC for the lift** — `g t = 1 − ∫₀ᵗ A·g`. Unchanged as item
+   1 for three sessions; it is the ordinary-analysis prerequisite.
+2. **The `O(S·T)` cancellation** — the real content, and now with an explicit
+   `O(S+T)` competitor (`norm_mul4_sub_one_le`) to beat.
+3. **Instantiate `norm_mul4_sub_one_le` at the four edges** with
+   `norm_transport_sub_one_le_of_coefficient` supplying `a, b, c, d` and
+   `norm_transport_le_exp` supplying `M` — the concrete rectangle corollary,
+   which is now assembly rather than proof.
