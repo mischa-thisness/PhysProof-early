@@ -640,17 +640,23 @@ if os.path.isfile('.axiom-stratification.json'):
             _m = re.search(r'def ' + _name + r' : List String :=\s*\n', _ml_src)
             if not _m:
                 return ''
-            _i = _m.end(); _depth = 0; _started = False; _j = _i
-            while _j < len(_ml_src):
-                _ch = _ml_src[_j]
-                if _ch == '[':
-                    _depth += 1; _started = True
-                elif _ch == ']':
-                    _depth -= 1
-                    if _started and _depth == 0:
-                        return _ml_src[_i:_j]
-                _j += 1
-            return ''
+            # Line-based walk, counting brackets only OUTSIDE `--` comments:
+            # the registry's comment prose contains unbalanced brackets
+            # (arXiv refs, interval notation), and a char-level walk ran off
+            # the end of the file on mathlibDebtItems — which is why the
+            # first shipped join carried 0 retirement plans.
+            _out, _depth, _started = [], 0, False
+            for _ln in _ml_src[_m.end():].split('\n'):
+                _code = _ln.split('--', 1)[0]
+                for _ch in _code:
+                    if _ch == '[':
+                        _depth += 1; _started = True
+                    elif _ch == ']':
+                        _depth -= 1
+                _out.append(_ln)
+                if _started and _depth <= 0:
+                    break
+            return '\n'.join(_out)
         _plans = {}
         for _reg in ('mathlibDebtItems', 'frontierResearchItems'):
             _body = _reg_body(_reg)
