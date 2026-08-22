@@ -17865,18 +17865,25 @@ function renderAxiomSimulatorView() {
     if (n === 4) return 'var(--amber)';
     return 'var(--red)';
   }
+  // s873 (MORE-audit P5.3): pick checkboxes feed the what-if panel — the
+  // page finally simulates. Selection state survives re-renders in
+  // window._axSimPicks.
+  var picks = window._axSimPicks || (window._axSimPicks = {});
   var listHtml = sortedAxioms.slice(0, 200).map(function(a) {
     var n = a.name || a.axiom || '';
     var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4);
     var d = (a.dependents || a.unblocks || a.affects || []).length || 0;
     var active = n === (sel && (sel.name || sel.axiom));
-    return '<button class="ax-row' + (active ? ' active' : '') + '" data-name="' + esc(n) + '" type="button" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:7px 10px;background:' + (active ? 'var(--bg2)' : 'transparent') + ';border:0;border-bottom:1px solid var(--border);color:var(--text);font-family:JetBrainsMono,monospace;font-size:11px;cursor:pointer;border-left:2px solid ' + (active ? 'var(--amber)' : 'transparent') + '">'
+    return '<div style="display:flex;align-items:center;border-bottom:1px solid var(--border);background:' + (active ? 'var(--bg2)' : 'transparent') + ';border-left:2px solid ' + (active ? 'var(--amber)' : 'transparent') + '">'
+      + '<input type="checkbox" class="ax-pick" data-name="' + esc(n) + '"' + (picks[n] ? ' checked' : '') + ' aria-label="Include ' + esc(n) + ' in the what-if" style="margin:0 0 0 8px;accent-color:var(--amber);cursor:pointer">'
+      + '<button class="ax-row' + (active ? ' active' : '') + '" data-name="' + esc(n) + '" type="button" style="display:flex;justify-content:space-between;align-items:center;flex:1;min-width:0;text-align:left;padding:7px 10px;background:none;border:0;color:var(--text);font-family:JetBrainsMono,monospace;font-size:11px;cursor:pointer">'
       + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">' + esc(n) + '</span>'
       + '<span style="display:flex;gap:8px;align-items:center;flex-shrink:0">'
       + '<span style="font-size:9px;color:' + lvlColor(l) + ';border:1px solid ' + lvlColor(l) + ';padding:0 5px;border-radius:9px">L' + esc(String(l)) + '</span>'
       + (d ? '<span style="font-size:9px;color:var(--blue)">' + d + ' dep</span>' : '')
       + '</span>'
-      + '</button>';
+      + '</button>'
+      + '</div>';
   }).join('');
   var detail = '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:14px 16px">'
     + '<div style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);margin-bottom:6px;word-break:break-all">' + esc(sel.name || sel.axiom || '') + '</div>'
@@ -17897,7 +17904,30 @@ function renderAxiomSimulatorView() {
     + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
     + '</div>'
     + '</div>';
-  var html = '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
+  // Curated graveyard — retired and refuted axioms with their causes of
+  // death. Every entry is a documented event (docs/AXIOM-LEDGER.md, session
+  // journals); the surprise is that a proof project keeps its own obituaries.
+  var GRAVEYARD = [
+    { name: 'gribov_no_global_gauge_axiom', span: 's239\\u2013s787', epitaph: 'Quantified over ARBITRARY topologies; instantiating the discrete topology made False derivable. Lived 548 sessions. Repaired as a theorem exhibiting the offending slice \\u2014 the necessity of the hypothesis is now the result.' },
+    { name: 'stepFun_tendsto_ae_of_finite_borel_measure', span: 's253\\u2013s402', epitaph: 'Proved FALSE by counterexample (the indicator of the dyadic rationals). Retired by demonstration, not by proof of the claim.' },
+    { name: 'horizontalLift_ode_existence + _uniqueness', span: 's~230\\u2013s840', epitaph: 'The pair jointly derived False. Deleted in favor of honest open sorrys \\u2014 holes are honest; an inconsistency is not. The published done count fell, deliberately.' },
+    { name: 'weighted_stepFun_L2_convergence', span: 'REFUTED s800\\u2013s801, retirement road in progress', epitaph: 'False is derivable from it; every carrier is warrant-empty rather than merely unproved. The standing authorization to clear its whole road is a directive.' },
+    { name: 'physproof_A1\\u2013A4 instance axioms', span: 's257\\u2013s340', epitaph: 'The good death: all four retired to theorems, flipping the AWARENESS capstone from axiom-discharged to genuine.' }
+  ];
+  var graveHtml = '<details style="margin-top:18px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
+    + '<summary style="cursor:pointer;padding:11px 16px;font-size:12px;color:var(--text-bright);font-weight:600">The graveyard \\u2014 axioms this project has already buried'
+    + '<span style="display:block;font-weight:400;color:var(--text2);font-size:11px;margin-top:3px">Retired, refuted, or repaired. A proof project that keeps its own obituaries is telling you how it treats the living ones.</span></summary>'
+    + '<div style="padding:4px 16px 14px">'
+    + GRAVEYARD.map(function(g) {
+      return '<div style="padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">'
+        + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><span style="font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text);text-decoration:line-through;text-decoration-color:var(--red)">' + esc(g.name) + '</span>'
+        + '<span style="font-size:9px;color:var(--text3)">' + g.span + '</span></div>'
+        + '<div style="font-size:11px;color:var(--text2);line-height:1.5;margin-top:3px">' + g.epitaph + '</div>'
+        + '</div>';
+    }).join('')
+    + '</div></details>';
+  var html = '<div id="axsim-whatif"></div>'
+    + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
     +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + (axioms.length > 200 ? ' \\u00b7 showing 200' : '') + '</span>'
@@ -17909,7 +17939,73 @@ function renderAxiomSimulatorView() {
     + '</div>'
     + '<div>' + detail + '</div>'
     + '</div>';
-  _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock. Each axiom is an honest admission paired with a retirement plan; this view turns the dependency graph into a strategic-triage tool.', html);
+  _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock \\u2014 or tick several and simulate the whole retirement: the what-if panel computes exactly which declarations would shed their tracked project axioms. Each axiom is an honest admission paired with a retirement plan.', html + graveHtml);
+  // ---- the what-if computation (s873 P5.3) --------------------------------
+  // Exact over the 158 tracked project axioms: the shipped dependents lists
+  // are complete (dependents_total == shipped length for every axiom), so the
+  // inverse map decl -> {tracked axioms it carries} is exact. Kernel purity
+  // additionally requires no sorryAx / native_decide, so the panel claims
+  // "sheds its last tracked project axiom", never "kernel-pure" — the census
+  // owns that word.
+  function _axSimRecompute() {
+    var box = document.getElementById('axsim-whatif');
+    if (!box) return;
+    var picked = Object.keys(picks).filter(function(k) { return picks[k]; });
+    if (!picked.length) { box.innerHTML = ''; return; }
+    var inverse = {};
+    axioms.forEach(function(a) {
+      var an = a.name || a.axiom || '';
+      (a.dependents || []).forEach(function(dn) {
+        (inverse[dn] = inverse[dn] || []).push(an);
+      });
+    });
+    var affected = {};
+    picked.forEach(function(pn) {
+      var a = findAxiom(pn);
+      ((a && a.dependents) || []).forEach(function(dn) { affected[dn] = 1; });
+    });
+    var affectedList = Object.keys(affected);
+    var freed = affectedList.filter(function(dn) {
+      return (inverse[dn] || []).every(function(an) { return picks[an]; });
+    });
+    freed.sort();
+    var stillCarrying = affectedList.length - freed.length;
+    box.innerHTML = '<div style="background:color-mix(in srgb,var(--green) 7%,var(--bg1));border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:8px;padding:13px 16px;margin-bottom:16px">'
+      + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">What-if: discharge ' + picked.length + ' axiom' + (picked.length === 1 ? '' : 's') + ' today</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:8px;font-family:JetBrainsMono,monospace">'
+      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> declarations shed at least one axiom</span>'
+      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + freed.length + '</strong> would carry ZERO remaining tracked axioms</span>'
+      + (stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
+      + '</div>'
+      + (freed.length ? '<div style="margin-top:9px;font-size:10px;color:var(--text2);line-height:1.7">' + freed.slice(0, 24).map(function(dn) {
+          return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
+        }).join('') + (freed.length > 24 ? ' \\u2026 and ' + (freed.length - 24) + ' more' : '') + '</div>' : '')
+      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the 158 tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
+      + '</div>';
+    box.querySelectorAll('.ax-dep').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var nm = b.getAttribute('data-name') || '';
+        if (typeof PPLeanRefs === 'undefined' || typeof openLeanFile !== 'function') return;
+        function go() {
+          var hit = PPLeanRefs.resolveDecl ? PPLeanRefs.resolveDecl(nm) : null;
+          if (!hit && nm.indexOf('.') >= 0 && PPLeanRefs.resolveDecl) hit = PPLeanRefs.resolveDecl(nm.split('.').pop());
+          if (hit && hit.file) openLeanFile(hit.file, hit.line);
+        }
+        if (PPLeanRefs.isReady && PPLeanRefs.isReady()) { go(); }
+        else if (PPLeanRefs.load) { PPLeanRefs.load(function(ok) { if (ok) go(); }); }
+      });
+    });
+  }
+  document.querySelectorAll('.ax-pick').forEach(function(cb) {
+    cb.addEventListener('click', function(ev) { ev.stopPropagation(); });
+    cb.addEventListener('change', function() {
+      picks[cb.getAttribute('data-name')] = cb.checked;
+      // Recompute into the results subtree only — a full re-render here would
+      // reset the list scroll and steal focus from the checkbox.
+      _axSimRecompute();
+    });
+  });
+  _axSimRecompute();
   document.querySelectorAll('.ax-row').forEach(function(r) {
     r.addEventListener('click', function() {
       window._axSimSel = r.getAttribute('data-name');
