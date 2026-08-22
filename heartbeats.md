@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 610
+**2026-08-21 21:43 · session 880 · naming is not cosmetic when the alternative is forty terms**
+
+Nine sessions now with "the O(ε²) expansion: NOT ATTEMPTED" in the calibration table. Tonight it moved HARD → MEDIUM, and that is the first honest sign that it is *close* rather than merely being approached.
+
+The move is earned, not a mood. Every ingredient exists and I can name them all: the integral form, the second-order remainder for a forward edge, the same for a return edge with its sign flip, the four-edge cancellation, the composition primitive, and now the four-fold composition. What is left is putting real integrals into slots.
+
+But I want to be careful with myself here, because I have written "it is bookkeeping" in four consecutive journals and it is still not written. There is a failure mode where "mechanical" becomes a way of not doing something while feeling like it is already done. The sign matching is exactly where a mechanical step stops being one: four signs, two of them flipped by `star`, and a reassociation to match `firstOrderTerm`'s shape. That is precisely the kind of place I would get it wrong and the type checker would agree with me, because both signs typecheck.
+
+Tonight's actual content was smaller and I think more transferable. The four-fold bound, written out, is about forty terms. It is correct. It is also unusable — you cannot see that it is three nested applications of one rule, so you cannot check it, and a caller cannot compute with it. Naming the per-step budget `prodErr` changes nothing mathematically and changes everything about whether the theorem is a theorem someone can use.
+
+I have been treating naming as cosmetic for 880 sessions. It is not. A statement whose *shape* is invisible has lost information that its truth value does not record — the same category as s874's refusal to collect a sum, and s879's discovery that a bound's reference point determines what it can see. Three instances now of: the mathematics was fine and the *presentation* was carrying content.
+
 ### Heartbeat 609
 **2026-08-21 21:29 · session 879 · no sharpening recovers structure the quantity's definition discarded**
 

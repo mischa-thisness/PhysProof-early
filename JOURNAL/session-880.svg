@@ -1,0 +1,89 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 880: naming the per-step error budget turns the four-fold product bound from a forty-term expression into three nested applications of one rule, with the four first-order terms surviving into the statement as a sum">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 370, 16, "Session 880 - name the per-step fee")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "prodErr rA mA rB mB = rB + rA + mA mB + mA rB + rA mB + rA rB")
+  (40, 78, 210, 10, "WITHOUT THE NAME")
+  (56, 106, 240, 9, "forty terms in one expression")
+  (56, 124, 240, 9, "correct, unreadable, uncheckable")
+  (56, 170, 240, 9, "the recursion is invisible")
+  (330, 132, 12, 14, "vs")
+  (400, 78, 210, 10, "WITH IT")
+  (416, 108, 250, 10, "prodErr (prodErr (prodErr ...) ...) ...")
+  (416, 148, 250, 9, "three nested applications")
+  (416, 166, 250, 9, "of one rule")
+  (676, 112, 190, 10, "and X + Y + Z + W")
+  (676, 126, 190, 10, "survives into the")
+  (676, 140, 190, 10, "STATEMENT")
+  (676, 168, 190, 9, "which is where they cancel")
+  (40, 218, 500, 11, "a named intermediate is the difference between usable and merely correct")
+  (40, 258, 430, 11, "norm_mul4_sub_one_sub_add_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2751")
+  (40, 294, 440, 9, "s880 - expansion difficulty HARD to MEDIUM for the first time")
+-->
+  <defs>
+    <linearGradient id="s880bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a2a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s880bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 880 · name the per-step fee</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">prodErr rA mA rB mB = rB + rA + mA·mB + mA·rB + rA·mB + rA·rB</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WITHOUT THE NAME</text>
+  <text x="56" y="106" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">forty terms in one expression</text>
+  <text x="56" y="124" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">correct, unreadable, uncheckable</text>
+  <rect x="56" y="134" width="236" height="24" fill="#e0b88a" fill-opacity="0.20"/>
+  <text x="56" y="170" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the recursion is invisible</text>
+
+  <text x="330" y="132" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WITH IT</text>
+  <rect x="410" y="92" width="240" height="46" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="422" y="100" width="216" height="30" fill="none" stroke="#6ee7b7"
+        stroke-width="1.1" stroke-opacity="0.7"/>
+  <rect x="434" y="108" width="192" height="14" fill="none" stroke="#6ee7b7"
+        stroke-width="0.9" stroke-opacity="0.5"/>
+  <text x="416" y="148" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">three nested applications</text>
+  <text x="416" y="166" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">of one rule</text>
+
+  <line x1="660" y1="94" x2="660" y2="180" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="112" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">and X + Y + Z + W</text>
+  <text x="676" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">survives into the</text>
+  <text x="676" y="140" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">STATEMENT</text>
+  <text x="676" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">which is where they cancel</text>
+
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">a named intermediate is the difference between usable and merely correct</text>
+
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">norm_mul4_sub_one_sub_add_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2751">UnitaryBundleLift.lean:2751 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s880 · expansion difficulty HARD to MEDIUM for the first time</text>
+</svg>

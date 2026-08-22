@@ -278,12 +278,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T21:31:00-06:00 -->
+<!-- Last updated: 2026-08-21T21:44:36-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -311,13 +311,11 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       879 sessions
+       880 sessions
 
 ### Next Priority
-1. **Compose it four times** and identify the carried first-order part with
-   `PlanarConnection.firstOrderTerm` — the assembly, with the two `star` sign
-   flips from s878 and one reassociation.
-2. **Combine with `norm_firstOrderTerm_le`** to get
-   `‖rectangleHolonomy − 1‖ = O(S·T) + O(S²) + O(T²)`, which for a square of
-   side `ε` is the `O(ε²)` headline.
-3. **Extract the commutator** from the `X·Y` terms — the step that produces `F`.
+1. **Instantiate at the four edges.** Every ingredient exists; the work is four
+   sign choices and one reassociation.
+2. **State the headline**: for a square of side `ε`,
+   `‖rectangleHolonomy − 1‖ ≤ K·ε²`.
+3. **Extract the commutator** from the `mA·mB` slots.

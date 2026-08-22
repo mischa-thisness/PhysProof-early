@@ -2722,6 +2722,50 @@ theorem norm_mul_sub_one_sub_add_le {x y X Y : 𝔸} {rx ry mx my : ℝ}
                 (mul_le_mul hunn hvnn (norm_nonneg _) (le_trans (norm_nonneg _) hunn))
     _ = ry + rx + mx * my + mx * ry + rx * my + rx * ry := by ring
 
+/-- **The error budget of one product step.** Named so the four-fold
+composition below is readable: without it the bound is a forty-term expression
+and nobody can see that it is three nested applications of the same rule. -/
+def prodErr (rA mA rB mB : ℝ) : ℝ :=
+  rB + rA + mA * mB + mA * rB + rA * mB + rA * rB
+
+/-- `norm_mul_sub_one_sub_add_le` with the bound named. -/
+theorem norm_mul_sub_one_sub_add_le' {x y X Y : 𝔸} {rx ry mx my : ℝ}
+    (hx : ‖x - (1 + X)‖ ≤ rx) (hy : ‖y - (1 + Y)‖ ≤ ry)
+    (hX : ‖X‖ ≤ mx) (hY : ‖Y‖ ≤ my) :
+    ‖x * y - (1 + (X + Y))‖ ≤ prodErr rx mx ry my :=
+  norm_mul_sub_one_sub_add_le hx hy hX hY
+
+/-- **Four factors, first-order terms carried.**
+
+Three nested applications of `norm_mul_sub_one_sub_add_le'`, each step folding
+the accumulated first-order term into the next product's `X`. The conclusion
+compares `x·y·z·w` against `1 + (X + Y + Z + W)` — so the four first-order
+terms survive into the statement as a *sum*, which is where a cancellation
+between them becomes visible.
+
+Instantiated at a rectangle's four edges, that sum is
+`PlanarConnection.firstOrderTerm` (up to the two `star` sign flips of s878),
+which `norm_firstOrderTerm_le` (s877) bounds by `O(S·T)` — while every term
+inside `prodErr` is a product of two first-order quantities. Both halves are
+second order, which is the `O(ε²)` expansion. -/
+theorem norm_mul4_sub_one_sub_add_le {x y z w X Y Z W : 𝔸}
+    {rx ry rz rw mx my mz mw : ℝ}
+    (hx : ‖x - (1 + X)‖ ≤ rx) (hy : ‖y - (1 + Y)‖ ≤ ry)
+    (hz : ‖z - (1 + Z)‖ ≤ rz) (hw : ‖w - (1 + W)‖ ≤ rw)
+    (hX : ‖X‖ ≤ mx) (hY : ‖Y‖ ≤ my) (hZ : ‖Z‖ ≤ mz) (hW : ‖W‖ ≤ mw) :
+    ‖x * y * z * w - (1 + (X + Y + Z + W))‖
+      ≤ prodErr (prodErr (prodErr rx mx ry my) (mx + my) rz mz)
+          (mx + my + mz) rw mw := by
+  have hXY : ‖X + Y‖ ≤ mx + my := (norm_add_le _ _).trans (add_le_add hX hY)
+  have hXYZ : ‖X + Y + Z‖ ≤ mx + my + mz :=
+    (norm_add_le _ _).trans (add_le_add hXY hZ)
+  have h1 : ‖x * y - (1 + (X + Y))‖ ≤ prodErr rx mx ry my :=
+    norm_mul_sub_one_sub_add_le' hx hy hX hY
+  have h2 : ‖x * y * z - (1 + (X + Y + Z))‖
+      ≤ prodErr (prodErr rx mx ry my) (mx + my) rz mz :=
+    norm_mul_sub_one_sub_add_le' h1 hz hXY hZ
+  exact norm_mul_sub_one_sub_add_le' h2 hw hXYZ hW
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2746,6 +2790,8 @@ theorem norm_mul_sub_one_sub_add_le {x y X Y : 𝔸} {rx ry mx my : ℝ}
 #check @star_intervalIntegral
 #check @norm_star_transport_sub_first_order_le
 #check @norm_mul_sub_one_sub_add_le
+#check @prodErr
+#check @norm_mul4_sub_one_sub_add_le
 
 end PlanarConnections
 
@@ -2879,6 +2925,9 @@ assert_no_sorry UnitaryBundleLift.star_intervalIntegral
 assert_no_sorry UnitaryBundleLift.norm_star_transport_sub_first_order_le
 -- s879: the assembly primitive (products carry first-order terms).
 assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_sub_add_le
+-- s880: the four-fold assembly.
+assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_sub_add_le'
+assert_no_sorry UnitaryBundleLift.norm_mul4_sub_one_sub_add_le
 end PhysProof
 -- ============================================================
 
@@ -3020,5 +3069,9 @@ assert_pure_kernel star_intervalIntegral
 assert_pure_kernel norm_star_transport_sub_first_order_le
 -- s879: the assembly primitive (products carry first-order terms).
 assert_pure_kernel norm_mul_sub_one_sub_add_le
+-- s880: the four-fold assembly.
+assert_pure_kernel prodErr
+assert_pure_kernel norm_mul_sub_one_sub_add_le'
+assert_pure_kernel norm_mul4_sub_one_sub_add_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T21:29:19.857459",
+  "generated": "2026-08-21T21:43:40.331408",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36683,6 +36683,78 @@
         "first | \u2026 | \u2026",
         "calc"
       ]
+    },
+    {
+      "description": "**Naming the step budget before composing** \u2014 `prodErr rA mA rB mB` turns an unreadable conclusion into a legible one, and the proof of the four-fold version is five lines because each step's bound is",
+      "session": 880,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prodErr rA mA rB mB"
+      ]
+    },
+    {
+      "description": "**Folding the accumulated first-order term into the next `X`** \u2014 the composition works because the primitive is stated with *arbitrary* `X`, so `X+Y` can play that role at the second step. That was no",
+      "session": 880,
+      "heading": "What worked",
+      "sorry_refs": [
+        "X",
+        "X",
+        "X+Y"
+      ]
+    },
+    {
+      "description": "**`norm_add_le` for the accumulated `m`s** \u2014 `\u2016X+Y\u2016 \u2264 mx+my` and `\u2016X+Y+Z\u2016 \u2264 mx+my+mz` are the only extra ingredients `norm_mul4_sub_one_sub_add_le` needs.",
+      "session": 880,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_add_le",
+        "m",
+        "\u2016X+Y\u2016 \u2264 mx+my",
+        "\u2016X+Y+Z\u2016 \u2264 mx+my+mz",
+        "norm_mul4_sub_one_sub_add_le"
+      ]
+    },
+    {
+      "description": "**First attempt, no build cycle.** Seventeenth session in a row where the work was upstream of the proof.",
+      "session": 880,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Name the per-step quantity before composing steps** (`prodErr`, not the expanded sum) \u2014 the alternative is a conclusion whose *shape* (three nested applications) is invisible, which makes it unusabl",
+      "session": 880,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "prodErr"
+      ]
+    },
+    {
+      "description": "**State a primitive with arbitrary parameters and composition comes free** \u2014 `norm_mul_sub_one_sub_add_le`'s `X` was never meant to be an accumulator, and `X + Y` works as one at the second step becau",
+      "session": 880,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_mul_sub_one_sub_add_le",
+        "X",
+        "X + Y"
+      ]
+    },
+    {
+      "description": "**\"It is bookkeeping\" is a claim, not a completion** \u2014 four sessions have now described the instantiation as mechanical. It is still not written, and the sign matching is exactly where a mechanical st",
+      "session": 880,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A named intermediate quantity can be the difference between a usable theorem",
+      "session": 880,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Generality in a primitive buys composition for free.**",
+      "session": 880,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -40572,6 +40644,11 @@
       "type": "strategy",
       "context": "session_879",
       "description": "session 879: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_880",
+      "description": "session 880: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45905,10 +45982,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5015,
+    "journal_insights": 5024,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 8,
+    "activity_events": 9,
     "effectiveness_scored": 348
   },
   "by_module": {
