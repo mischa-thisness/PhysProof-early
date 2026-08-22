@@ -65,8 +65,8 @@ equations, and — since April 2026 — an auditable honest-count framework
 that distinguishes genuine proofs from conditional-form, axiom-discharged,
 or vacuous "done" work.
 
-**Companion papers.** Eleven of them, from *The In-Verse Elephant, Compiled*
-(s306) through *Objectivity Costs Geometry* (V1.1, s841–845) — full index in
+**Companion papers.** Twelve of them, from *The In-Verse Elephant, Compiled*
+(s306) through *Einselection, Coarse-Grained* (V1.0, s859) — full index in
 the `papers-index` skill; invoke it when the papers are in scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
