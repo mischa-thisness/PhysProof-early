@@ -17426,6 +17426,13 @@ function renderHonestHistoryView() {
       return { session: r.session, timestamp: r.date, done: r.raw,
                trust: (typeof r.trust_weighted === 'number' ? r.trust_weighted : null) };
     });
+  } else if (typeof loadIntelData === 'function') {
+    // On a direct page load the intelligence payload arrives after first
+    // render; without this hook the page kept the date-keyed fallback chart
+    // (and no bucket bar) forever.
+    loadIntelData().then(function(data) {
+      if (data && data.proof_kind && currentView === 'honest-history') renderHonestHistoryView();
+    });
   }
   if (!history.length) {
     _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');

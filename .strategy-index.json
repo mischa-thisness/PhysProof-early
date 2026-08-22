@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T20:57:55.743357",
+  "generated": "2026-08-21T21:13:27.213489",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36529,6 +36529,83 @@
       "sorry_refs": [
         "star"
       ]
+    },
+    {
+      "description": "**Looking for `star` as a linear map rather than a lemma about integrals** \u2014 `grep integral_star` in `MeasureTheory/` returns nothing; `starL'` in `Topology/Algebra/Module/Star.lean` is the packaging,",
+      "session": 878,
+      "heading": "What worked",
+      "sorry_refs": [
+        "star",
+        "grep integral_star",
+        "MeasureTheory/",
+        "starL'",
+        "Topology/Algebra/Module/Star.lean"
+      ]
+    },
+    {
+      "description": "**Requesting the class on the theorem, not the section** \u2014 `[NormedStarGroup \ud835\udd38]` sits in `norm_star_transport_sub_first_order_le`'s binders. The alternative narrows every earlier theorem in the file f",
+      "session": 878,
+      "heading": "What worked",
+      "sorry_refs": [
+        "[NormedStarGroup \ud835\udd38]",
+        "norm_star_transport_sub_first_order_le"
+      ]
+    },
+    {
+      "description": "**Deriving the return-edge bound from the forward one, not re-proving it** \u2014 `star y \u2212 star z = star (y \u2212 z)` and `\u2016star w\u2016 = \u2016w\u2016`, so the s876 estimate transfers with two rewrites once `hflip` is in ",
+      "session": 878,
+      "heading": "What worked",
+      "sorry_refs": [
+        "star y \u2212 star z = star (y \u2212 z)",
+        "\u2016star w\u2016 = \u2016w\u2016",
+        "hflip"
+      ]
+    },
+    {
+      "description": "**Both declarations first attempt.** The session's work was locating `starL'`.",
+      "session": 878,
+      "heading": "What worked",
+      "sorry_refs": [
+        "starL'"
+      ]
+    },
+    {
+      "description": "**When a commutation lemma is missing, look for the operation as a bundled morphism** \u2014 no `integral_star`, but `starL'` plus `ContinuousLinearMap.intervalIntegral_comp_comm` gives it in three lines.",
+      "session": 878,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "integral_star",
+        "starL'",
+        "ContinuousLinearMap.intervalIntegral_comp_comm"
+      ]
+    },
+    {
+      "description": "**Request a class on the theorem that needs it** \u2014 a class in the variable block is a hypothesis on everything above and below it, and `NormedStarGroup` would have been paid by 24 sessions of results ",
+      "session": 878,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "NormedStarGroup"
+      ]
+    },
+    {
+      "description": "**A sign is a structural fact, not a detail** \u2014 `star (1 \u2212 X) = 1 + X` is one rewrite and it is the entire reason the four edges pair rather than accumulate.",
+      "session": 878,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "star (1 \u2212 X) = 1 + X"
+      ]
+    },
+    {
+      "description": "**Mathlib packages operations as morphisms more often than as commutation",
+      "session": 878,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Instance binders on a theorem, not the section, are the cheap way to widen a",
+      "session": 878,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -40408,6 +40485,11 @@
       "type": "discovery",
       "context": "PlanarConnection.constPlanar_firstOrderTerm",
       "description": "The constant connection's first-order term is IDENTICALLY ZERO -- both transverse differences vanish. So for constPlanar the estimate reads 0 <= 0, and s865's -1 over the quaternions comes ENTIRELY from the second-order term. That is the cleanest possible confirmation that the first-order part is no"
+    },
+    {
+      "type": "strategy",
+      "context": "session_878",
+      "description": "session 878: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45741,10 +45823,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4997,
+    "journal_insights": 5006,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 6,
+    "activity_events": 7,
     "effectiveness_scored": 348
   },
   "by_module": {

@@ -2601,6 +2601,58 @@ theorem constPlanar_firstOrderTerm (a b : 𝔸) (ha : star a = -a) (hb : star b 
 
 end PlanarConnection
 
+/-! ### The return edges (session 878)
+
+The assembly of the expansion needs the *return* edges expanded too, and those
+contribute `star` of a forward transport. Two facts are needed and neither was
+in the file:
+
+* `star` commutes with the interval integral — via `starL'`, which packages
+  `star` as a continuous `ℝ`-linear equivalence exactly when the section's
+  existing `StarModule ℝ 𝔸` and `ContinuousStar 𝔸` hold;
+* `star` is an isometry, which is `NormedStarGroup 𝔸` — a class this file does
+  **not** carry in its variable block, and which is therefore requested per
+  theorem rather than imposed on the whole development. -/
+
+/-- **`star` passes through an interval integral.** `starL'` is `star` as a
+continuous `ℝ`-linear equivalence (available from `StarModule ℝ 𝔸` and
+`ContinuousStar 𝔸`), and continuous linear maps commute with the Bochner
+integral. -/
+theorem star_intervalIntegral (f : ℝ → 𝔸) {a b : ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b) :
+    star (∫ t in a..b, f t) = ∫ t in a..b, star (f t) := by
+  have h := ContinuousLinearMap.intervalIntegral_comp_comm
+    ((starL' ℝ : 𝔸 ≃L[ℝ] 𝔸) : 𝔸 →L[ℝ] 𝔸) hf
+  simpa using h.symm
+
+/-- **The first-order form of a return edge.**
+
+`star (g T)` is within `O(T²)` of `1 + ∫₀ᵀ A` — the **plus** sign is the whole
+point, and it is where the four-edge pairing of s877 comes from: for
+anti-Hermitian `A`, `star (1 − ∫A) = 1 + ∫A`.
+
+`NormedStarGroup 𝔸` is requested here rather than in the section's variable
+block, because every result before this one holds without it. -/
+theorem norm_star_transport_sub_first_order_le [NormedStarGroup 𝔸]
+    {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 ≤ C) {A g : ℝ → 𝔸}
+    (hAc : ContinuousOn A (Icc 0 T))
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hanti : ∀ t, star (A t) = -A t)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖star (g T) - (1 + ∫ t in (0 : ℝ)..T, A t)‖
+      ≤ C * (C * (‖(1 : 𝔸)‖ * Real.exp (C * T)) * T) * T := by
+  have hAint : IntervalIntegrable A MeasureTheory.volume 0 T := by
+    apply ContinuousOn.intervalIntegrable; rwa [Set.uIcc_of_le hT]
+  have hflip : star (1 - ∫ t in (0 : ℝ)..T, A t)
+      = 1 + ∫ t in (0 : ℝ)..T, A t := by
+    rw [star_sub, star_one, star_intervalIntegral A hAint]
+    simp only [hanti]
+    rw [intervalIntegral.integral_neg, sub_neg_eq_add]
+  rw [← hflip, ← star_sub, norm_star]
+  exact norm_transport_sub_first_order_le hT hCnn hAc hC hg0 hg
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2622,6 +2674,8 @@ end PlanarConnection
 #check @norm_transport_sub_first_order_le
 #check @PlanarConnection.firstOrderTerm
 #check @PlanarConnection.norm_firstOrderTerm_le
+#check @star_intervalIntegral
+#check @norm_star_transport_sub_first_order_le
 
 end PlanarConnections
 
@@ -2750,6 +2804,9 @@ assert_no_sorry UnitaryBundleLift.norm_transport_sub_first_order_le
 assert_no_sorry UnitaryBundleLift.PlanarConnection.firstOrderTerm
 assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_firstOrderTerm_le
 assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_firstOrderTerm
+-- s878: the return edges.
+assert_no_sorry UnitaryBundleLift.star_intervalIntegral
+assert_no_sorry UnitaryBundleLift.norm_star_transport_sub_first_order_le
 end PhysProof
 -- ============================================================
 
@@ -2886,5 +2943,8 @@ assert_pure_kernel norm_transport_sub_first_order_le
 assert_pure_kernel PlanarConnection.firstOrderTerm
 assert_pure_kernel PlanarConnection.norm_firstOrderTerm_le
 assert_pure_kernel PlanarConnection.constPlanar_firstOrderTerm
+-- s878: the return edges.
+assert_pure_kernel star_intervalIntegral
+assert_pure_kernel norm_star_transport_sub_first_order_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================

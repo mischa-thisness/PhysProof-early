@@ -137,6 +137,10 @@ const GHOST_FN = (route) => {
     if (m && parseInt(m[1], 10) < 5) bad.push('only ' + m[1] + ' lesson(s) — rolling-window decay');
   } else if (route === '/honest-history') {
     if (!document.querySelector('.honest-chart path')) bad.push('no trajectory path rendered');
+    // The session-indexed proof-kind series is the page's content; the
+    // date-keyed /api/history fallback rendering alone means the intelligence
+    // payload never reached the chart (the legend only exists on the real path).
+    else if (!/trust-weighted honest count/i.test(text)) bad.push('fallback chart only — proof-kind history not rendered');
   } else if (route === '/falsifiers') {
     const n = (text.match(/would be wrong if/gi) || []).length;
     if (n < 5) bad.push('only ' + n + ' falsifier card(s)');
@@ -697,7 +701,22 @@ const OVERLAP_FN = () => {
           await new Promise(r => setTimeout(r, 4500)); // client-side render + data fetch
           measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN, chromeDecl);
           scroll = await page.evaluate(SCROLL_FN);
-          vitality = await page.evaluate(GHOST_FN, route).catch(() => null);
+          // Ghost probe ONLY where a real data source exists: --local-shell
+          // (live production data) or an explicit --url. The default mode
+          // spins up wrangler dev with EMPTY KV, where every data-driven view
+          // is legitimately empty — a ghost verdict there measures the
+          // harness, not the page (this exact confusion cost an hour on
+          // 2026-08-21: three "production" ghost findings were localhost).
+          if (localShell || urlFlagIdx !== -1) {
+            // Data views can render their loading shell for a while on a cold
+            // ~10 MB fetch; retry before declaring a page dead. A genuinely
+            // empty page stays failed through every retry.
+            vitality = await page.evaluate(GHOST_FN, route).catch(() => null);
+            for (let vr = 0; vr < 2 && vitality && vitality.fail; vr++) {
+              await new Promise(r => setTimeout(r, 6000));
+              vitality = await page.evaluate(GHOST_FN, route).catch(() => vitality);
+            }
+          }
           const file = `${slug(route)}__${vpLabel}.png`;
           shot = path.join(outDir, file);
           await page.screenshot({ path: shot, fullPage: true }).catch(async () => {
