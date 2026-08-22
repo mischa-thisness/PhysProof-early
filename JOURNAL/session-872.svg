@@ -1,0 +1,85 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 872: the first-order transport bound gives each rectangle edge an error proportional to its length, so adding the four gives an error proportional to the perimeter; the expansion the arc wants is proportional to the area, and the gap is the cancellation an additive bound cannot see">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 872 - how far a transport can get in a short time")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "||g T - 1|| <= K T  (mean value on a convex window)")
+  (40, 78, 190, 10, "WHAT AN ADDITIVE BOUND SEES")
+  (44, 200, 220, 9, "four edges, four O(length) errors")
+  (44, 214, 220, 9, "sum: O(perimeter)")
+  (310, 134, 12, 14, "vs")
+  (400, 78, 190, 10, "WHAT IS TRUE")
+  (404, 200, 240, 9, "the edges partly refund each other")
+  (404, 214, 240, 9, "true error: O(area) = O(S T)")
+  (676, 112, 190, 10, "the gap is CANCELLATION")
+  (676, 136, 190, 9, "not attempted this session,")
+  (676, 150, 190, 9, "and not papered over")
+  (40, 240, 480, 11, "an additive bound over four edges can never see the refund")
+  (40, 268, 430, 11, "norm_transport_sub_one_le, pure kernel")
+  (620, 268, 190, 10, "UnitaryBundleLift.lean:2281")
+  (40, 294, 430, 9, "s872 - first-order half; the O(eps^2) expansion is NOT claimed")
+-->
+  <defs>
+    <linearGradient id="s872bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#12192a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s872bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 872 · how far a transport can get in a short time</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">‖g T − 1‖ ≤ K · T   (mean value on a convex window)</text>
+
+  <!-- ===== left: perimeter ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHAT AN ADDITIVE BOUND SEES</text>
+  <rect x="72" y="106" width="180" height="76" fill="none" stroke="#e0b88a" stroke-width="6"
+        stroke-opacity="0.55"/>
+  <rect x="72" y="106" width="180" height="76" fill="none" stroke="#3d4c66" stroke-width="1.2"/>
+  <text x="44" y="200" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">four edges, four O(length) errors</text>
+  <text x="44" y="214" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">sum: O(perimeter)</text>
+
+  <text x="310" y="134" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <!-- ===== right: area ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHAT IS TRUE</text>
+  <rect x="432" y="106" width="180" height="76" fill="#6ee7b7" fill-opacity="0.14"
+        stroke="#3d4c66" stroke-width="1.2"/>
+  <text x="404" y="200" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the edges partly refund each other</text>
+  <text x="404" y="214" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">true error: O(area) = O(S·T)</text>
+
+  <line x1="656" y1="96" x2="656" y2="192" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="112" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e08a8a">the gap is CANCELLATION</text>
+  <text x="676" y="136" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">not attempted this session,</text>
+  <text x="676" y="150" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">and not papered over</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="240" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">an additive bound over four edges can never see the refund</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="252" x2="860" y2="252" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="268" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">norm_transport_sub_one_le, pure kernel</text>
+  <text x="620" y="268" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2281">UnitaryBundleLift.lean:2281 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s872 · first-order half; the O(ε²) expansion is NOT claimed</text>
+</svg>

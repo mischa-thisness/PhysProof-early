@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-20T21:10:11-06:00 -->
+<!-- Last updated: 2026-08-21T19:44:38-06:00 -->
 
 ## Current Project State
 
@@ -311,13 +311,12 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       871 sessions
+       872 sessions
 
 ### Next Priority
-1. **The `O(ε²)` expansion** — unchanged from s868, s869 and s870, and now the
-   single remaining brick before curvature and holonomy can be related.
-2. **Compute `closure (holonomySet (constPlanar quatI quatJ …))`** — `{±1}` or
-   all of `SU(2)`? The first Ambrose–Singer-shaped question this development
-   can state.
-3. **Multiplicativity under shared edges** — still the structural gap that
-   would make `holonomySet` closer to a group in its own right.
+1. **Banach-valued FTC for the lift** — `g t = 1 − ∫₀ᵗ A·g`, which is the form
+   every second-order estimate goes through.
+2. **The `O(ST)` cancellation** on `norm_mul_sub_one_le`'s four factors — the
+   step that turns a perimeter bound into an area bound.
+3. **A uniform `M`** via Grönwall, so `norm_transport_sub_one_le'` can be
+   applied without carrying a bound on the lift as a hypothesis.

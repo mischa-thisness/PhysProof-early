@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T03:09:57.185370+00:00",
+  "generated": "2026-08-22T01:44:06.908968+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -128,6 +128,18 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
+    },
+    {
+      "name": "norm_transport_sub_one_le'",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2297,
+      "unused": [
+        "hMnn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "norm_transport_sub_one_le hT     (fun t ht => (norm_mul_le _ _).trans       (mul_le_mul (hC t ht) (hM t ht) (norm_nonneg _)         (le_trans (norm_nonneg _) (h"
     },
     {
       "name": "polyEvalBound_pointwise",
@@ -1853,9 +1865,9 @@
     }
   ],
   "stats": {
-    "total_findings": 150,
+    "total_findings": 151,
     "findings_with_3plus": 9,
-    "high_confidence": 13,
+    "high_confidence": 14,
     "low_confidence": 137,
     "high_confidence_3plus": 3
   }

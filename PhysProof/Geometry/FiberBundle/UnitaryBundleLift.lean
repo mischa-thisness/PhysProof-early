@@ -2258,6 +2258,83 @@ theorem quaternion_holonomySet_ne_one :
   refine ⟨_, rectHolonomy_mem_holonomySet quatI quatJ star_quatI star_quatJ hpi hpi, ?_⟩
   exact rectHolonomy_quatI_quatJ_ne_one
 
+/-! ### How far a transport can get in a short time (session 872)
+
+The `O(ε²)` expansion needs, before anything else, a *quantitative* handle on
+how far `g T` can be from `1`. This is the first-order half of that, and it is
+the mean value inequality: the derivative of a lift is `−A(t)·g(t)`, so a bound
+on that bounds the whole excursion linearly in `T`.
+
+Stated with the derivative bound as the hypothesis rather than derived from
+bounds on `A` and `g` separately, because that is exactly what
+`Convex.norm_image_sub_le_of_norm_hasDerivWithin_le` consumes and a caller may
+have the product bounded more sharply than the factors. The convenience form
+with separate bounds is the corollary below.
+
+This does **not** give the expansion. It gives `‖g T − 1‖ = O(T)`; the
+expansion needs the `O(T²)` remainder after subtracting `∫A`, which needs the
+integral form of the ODE and is not attempted here. -/
+
+/-- **A lift cannot travel faster than its derivative bound.** The mean value
+inequality on `[0, T]`, which is convex; `g 0 = 1` turns the displacement into
+a distance from `1`. -/
+theorem norm_transport_sub_one_le {T : ℝ} (hT : 0 ≤ T) {K : ℝ} {A g : ℝ → 𝔸}
+    (hK : ∀ t ∈ Icc (0 : ℝ) T, ‖A t * g t‖ ≤ K)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖g T - 1‖ ≤ K * T := by
+  have hconv : Convex ℝ (Icc (0 : ℝ) T) := convex_Icc 0 T
+  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, hT⟩
+  have hTmem : T ∈ Icc (0 : ℝ) T := ⟨hT, le_rfl⟩
+  have hbound : ∀ t ∈ Icc (0 : ℝ) T, ‖-(A t * g t)‖ ≤ K := by
+    intro t ht; rw [norm_neg]; exact hK t ht
+  have := hconv.norm_image_sub_le_of_norm_hasDerivWithin_le hg hbound h0 hTmem
+  rwa [hg0, sub_zero, Real.norm_eq_abs, abs_of_nonneg hT] at this
+
+/-- **The convenience form**, with the coefficient and the lift bounded
+separately. `‖A t · g t‖ ≤ ‖A t‖ · ‖g t‖ ≤ C · M` is the whole step. -/
+theorem norm_transport_sub_one_le' {T : ℝ} (hT : 0 ≤ T) {C M : ℝ} {A g : ℝ → 𝔸}
+    (hMnn : 0 ≤ M)
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hM : ∀ t ∈ Icc (0 : ℝ) T, ‖g t‖ ≤ M)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖g T - 1‖ ≤ C * M * T :=
+  norm_transport_sub_one_le hT
+    (fun t ht => (norm_mul_le _ _).trans
+      (mul_le_mul (hC t ht) (hM t ht) (norm_nonneg _)
+        (le_trans (norm_nonneg _) (hC 0 ⟨le_rfl, hT⟩))))
+    hg0 hg
+
+/-- **Products stay near `1` if the factors do.** `x·y − 1 = x·(y−1) + (x−1)`,
+so the errors add with the left factor's norm as the weight. Composable: the
+four-factor rectangle bound is three applications.
+
+This is the shape the expansion will need — the holonomy is a product of four
+edge transports, each within `O(S)` or `O(T)` of `1` by
+`norm_transport_sub_one_le`, and the *cancellation* that turns the sum of four
+`O(S+T)` errors into a single `O(ST)` is exactly what is not proved here. -/
+theorem norm_mul_sub_one_le {x y : 𝔸} {a b M : ℝ}
+    (hx : ‖x - 1‖ ≤ a) (hy : ‖y - 1‖ ≤ b) (hxM : ‖x‖ ≤ M) (hMnn : 0 ≤ M) :
+    ‖x * y - 1‖ ≤ M * b + a := by
+  have hsplit : x * y - 1 = x * (y - 1) + (x - 1) := by
+    rw [mul_sub, mul_one]; abel
+  have h1 : ‖x * (y - 1)‖ ≤ M * b :=
+    (norm_mul_le _ _).trans (mul_le_mul hxM hy (norm_nonneg _) hMnn)
+  calc ‖x * y - 1‖ = ‖x * (y - 1) + (x - 1)‖ := by rw [hsplit]
+    _ ≤ ‖x * (y - 1)‖ + ‖x - 1‖ := norm_add_le _ _
+    _ ≤ M * b + a := add_le_add h1 hx
+
+omit [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸]
+  [ContinuousStar 𝔸] in
+/-- **Over the zero window a transport is exactly `1`.** The degenerate case of
+the bound, and the sanity check that the estimate is not vacuous at the one
+point where the answer is known. -/
+theorem transport_zero_window {A g : ℝ → 𝔸} (hg0 : g 0 = 1) :
+    ‖g 0 - 1‖ = 0 := by rw [hg0, sub_self, norm_zero]
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2270,6 +2347,8 @@ theorem quaternion_holonomySet_ne_one :
 #check @closure_holonomySet_le
 #check @rectHolonomy_mem_holonomySet
 #check @quaternion_holonomySet_ne_one
+#check @norm_transport_sub_one_le
+#check @norm_mul_sub_one_le
 
 end PlanarConnections
 
@@ -2380,6 +2459,11 @@ assert_no_sorry UnitaryBundleLift.closure_holonomySet_le
 assert_no_sorry UnitaryBundleLift.hasDerivWithinAt_exp_neg_smul
 assert_no_sorry UnitaryBundleLift.rectHolonomy_mem_holonomySet
 assert_no_sorry UnitaryBundleLift.quaternion_holonomySet_ne_one
+-- s872: the first-order transport bound.
+assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le
+assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le'
+assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_le
+assert_no_sorry UnitaryBundleLift.transport_zero_window
 end PhysProof
 -- ============================================================
 
@@ -2498,5 +2582,10 @@ assert_pure_kernel closure_holonomySet_le
 assert_pure_kernel hasDerivWithinAt_exp_neg_smul
 assert_pure_kernel rectHolonomy_mem_holonomySet
 assert_pure_kernel quaternion_holonomySet_ne_one
+-- s872: the first-order transport bound.
+assert_pure_kernel norm_transport_sub_one_le
+assert_pure_kernel norm_transport_sub_one_le'
+assert_pure_kernel norm_mul_sub_one_le
+assert_pure_kernel transport_zero_window
 end PhysProof.UnitaryBundleLift
 -- ============================================================

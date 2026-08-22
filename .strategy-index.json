@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-20T21:09:11.470560",
+  "generated": "2026-08-21T19:42:41.337013",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36020,6 +36020,98 @@
       "sorry_refs": [
         "star_exp_of_skew"
       ]
+    },
+    {
+      "description": "**Hypothesising the derivative bound, not the factor bounds** \u2014 the mean value inequality wants `\u2016f' x\u2016 \u2264 K`, so taking that as the hypothesis made the main proof four lines and left the factor-splitt",
+      "session": 872,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2016f' x\u2016 \u2264 K"
+      ]
+    },
+    {
+      "description": "**Naming the missing cancellation in the docstring of the lemma that would hide it** \u2014 `norm_mul_sub_one_le` is exactly the tool that would let someone write an `O(S+T)` bound and call it the expansio",
+      "session": 872,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_mul_sub_one_le",
+        "O(S+T)"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: `ring` on a noncommutative identity.** `x\u00b7y \u2212 1 = x\u00b7(y\u22121) + (x\u22121)` is true in any ring, but `ring` normalises for commutative ones; `rw [mul_sub, mul_one]; abel` is the fix.",
+      "session": 872,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ring",
+        "x\u00b7y \u2212 1 = x\u00b7(y\u22121) + (x\u22121)",
+        "ring",
+        "rw [mul_sub, mul_one]; abel"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: an unused-section-variable lint** on `transport_zero_window`, which mentions no algebra structure beyond the norm. One `omit`.",
+      "session": 872,
+      "heading": "What worked",
+      "sorry_refs": [
+        "transport_zero_window",
+        "omit"
+      ]
+    },
+    {
+      "description": "**The failed tactic left a `sorry`, and `assert_pure_kernel` caught it** \u2014 the guard fired on `sorryAx` in the same build that reported the tactic failure, which is the guard doing exactly its job on ",
+      "session": 872,
+      "heading": "What worked",
+      "sorry_refs": [
+        "sorry",
+        "assert_pure_kernel",
+        "sorryAx"
+      ]
+    },
+    {
+      "description": "**State an estimate in the form its tool consumes** \u2014 `norm_transport_sub_one_le` takes `\u2016A t \u00b7 g t\u2016 \u2264 K` because that is `Convex.norm_image_sub_le_of_norm_hasDerivWithin_le`'s hypothesis; the split v",
+      "session": 872,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_transport_sub_one_le",
+        "\u2016A t \u00b7 g t\u2016 \u2264 K",
+        "Convex.norm_image_sub_le_of_norm_hasDerivWithin_le"
+      ]
+    },
+    {
+      "description": "**Document the gap in the lemma that could be mistaken for closing it** \u2014 an additive product bound is where an `O(S+T)` result would masquerade as an `O(ST)` one.",
+      "session": 872,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "O(S+T)",
+        "O(ST)"
+      ]
+    },
+    {
+      "description": "**`ring` is for commutative rings; `abel` plus `mul_sub` does noncommutative linear identities** \u2014 a distinction that only shows up when the algebra is genuinely noncommutative, which this arc's is.",
+      "session": 872,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "ring",
+        "abel",
+        "mul_sub"
+      ]
+    },
+    {
+      "description": "**`ring` silently assumes commutativity, and the failure is a `ring_nf made no",
+      "session": 872,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ring"
+      ]
+    },
+    {
+      "description": "**A tactic failure leaves a `sorry`, and the pure-kernel guard sees it.** The",
+      "session": 872,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "sorry"
+      ]
     }
   ],
   "successful_strategies": [
@@ -45357,7 +45449,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4942,
+    "journal_insights": 4952,
     "successful_attempts": 327,
     "failed_attempts": 222,
     "activity_events": 31,
