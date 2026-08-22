@@ -51,7 +51,7 @@ a kernel-checked composition</p>
 CausalRecords, EmergenceChain}.lean</code>,
 <code>PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean</code></p>
 
-<h2>Abstract</h2>
+<h2 id="sec-abstract">Abstract</h2>
 <p>
 Quantum Darwinism explains why some quantum facts become <em>objective</em>:
 the environment broadcasts redundant records, and the redundancy
@@ -94,7 +94,7 @@ at most 4πRE/((1−δ)·S), and at most half that when the records are
 classical — the only kind that actually makes facts public. Bigger
 facts admit fewer knowers, and the ceiling is set by geometry.</div>
 
-<h2>1. Why objectivity needs explaining</h2>
+<h2 id="sec-why-objectivity-needs-explaining">1. Why objectivity needs explaining</h2>
 <p>
 Textbook quantum mechanics hands its probabilities to a single measuring
 observer. It does not, by itself, say why there is a world of
@@ -153,7 +153,7 @@ set by geometry: a region of spacetime can underwrite only finitely
 many independent copies of any fact, and the bigger the fact, the
 fewer the copies.</div>
 
-<h2>2. What is proved (and at what grade)</h2>
+<h2 id="sec-what-is-proved-and-at-what-grade">2. What is proved (and at what grade)</h2>
 <p>
 Each row names a Lean declaration in the anchor modules above.
 "Genuine" is the project's honest-count grade: the statement is proved
@@ -221,7 +221,7 @@ equality on proper fragments); the saturating witness violates it at {0}</td>
 <td>genuine · <em>composition, not derivation</em> (§4)</td></tr>
 </table>
 
-<h2>3. The inequality chain</h2>
+<h2 id="sec-the-inequality-chain">3. The inequality chain</h2>
 <p>
 Fix a system S with entropy S(ρ<sub>S</sub>) monitored by N environment
 subsystems. An observer "knows" the pointer state at retention 1−δ when
@@ -262,7 +262,7 @@ fragment can hold at most twice its own entropy's worth of correlation
 the region's Bekenstein budget. Budget divided by cost-per-knower
 gives the headcount ceiling.</div>
 
-<h2>4. The constant is sharp, and it is the quantum/classical divide</h2>
+<h2 id="sec-the-constant-is-sharp-and-it-is-the-quan">4. The constant is sharp, and it is the quantum/classical divide</h2>
 <p>
 V0.2 left exactly one item in its queue: is the factor 2 tight? Session
 845 (<code>ObjectivitySharpness.lean</code> — fourteen theorems, all
@@ -340,7 +340,7 @@ share, so nothing about it is objective. Copyable, classical records
 pay 1. The gap between 1 and 2 <em>is</em> the quantum/classical
 divide, and both sides of it are theorems, not readings.</div>
 
-<h2>5. The first witness, and why it matters</h2>
+<h2 id="sec-the-first-witness-and-why-it-matters">5. The first witness, and why it matters</h2>
 <p>
 Before this work, <code>QDarwinismSetup</code> — the repository's
 quantum-Darwinism ambient structure, in the tree for 600+ sessions —
@@ -365,7 +365,7 @@ exposed that the first candidate numbers described a state no quantum
 system can have; the corrected instance is now machine-checked. A
 definition without a witness can hide an impossibility indefinitely.</div>
 
-<h2>6. What this is NOT (non-claims)</h2>
+<h2 id="sec-what-this-is-not-nonclaims">6. What this is NOT (non-claims)</h2>
 <ol>
 <li>This does <strong>not</strong> solve quantum gravity, and the
 repository's roadmap answer (<code>docs/QUANTUM-GRAVITY-ROADMAP.md</code>
@@ -422,7 +422,7 @@ formalized or Bekenstein-composed version of the two-sided constant
 appears there.</li>
 </ol>
 
-<h2>7. Figures</h2>
+<h2 id="sec-figures">7. Figures</h2>
 <figure>
 <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mutual information plateau and the bounded region">
   <rect width="760" height="240" fill="#0d1117"/>
@@ -521,7 +521,7 @@ redundant). Right: the two regimes and their machine-checked ceilings;
 the factor 2 between them is a theorem pair, not an interpretation.</figcaption>
 </figure>
 
-<h2>8. Experimental anchors</h2>
+<h2 id="sec-experimental-anchors">8. Experimental anchors</h2>
 <p>
 Quantum Darwinism is measured physics, not interpretation: redundant
 proliferation has now been observed on four platforms — photonic
@@ -549,7 +549,7 @@ is what the project's honesty rules exist to prevent. The model
 counterparts are exact theorems: plateau ratio = 1, ceiling ratio = 2.
 </p>
 
-<h2>9. The bound in numbers</h2>
+<h2 id="sec-the-bound-in-numbers">9. The bound in numbers</h2>
 <p>
 Nothing in this section is Lean-anchored — it is dimensional arithmetic
 on the closed form, restoring units (2πRE in nats is 2πRE/ℏc), included
@@ -583,7 +583,7 @@ independent witnesses of a capacity-filling horizon-scale fact at
 one.</li>
 </ul>
 
-<h2>10. The physical reading</h2>
+<h2 id="sec-the-physical-reading">10. The physical reading</h2>
 <p>
 Classical objective reality is a <em>resource</em> with a geometric
 budget. In any bounded region, the number of observers who can
@@ -599,7 +599,7 @@ Wheeler's "many observers agreeing" priced in the same units as the
 information bounds his it-from-bit program runs on.
 </p>
 
-<h2>Version</h2>
+<h2 id="sec-version">Version</h2>
 <p><strong>V1.1 — 2026-08-16 (readability &amp; significance revision, on
 Mischa's request, post-s848).</strong> No mathematical content changed:
 every theorem row, grade, premise, and non-claim of V1.0 is untouched.

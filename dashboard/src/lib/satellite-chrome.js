@@ -85,6 +85,76 @@ const CHROME_SCRIPT = `<script>
 })();
 </script>`;
 
+// ---- papers profile (Stage 2 P1) ------------------------------------------
+// The CSP bundlers strip Google-Fonts links from every paper, so the ten
+// papers that ask for 'Crimson Pro' had silently rendered in Georgia since
+// they shipped. These are the self-hosted latin-subset VARIABLE files (one
+// upright file covers 400–900; the CSS2 API served byte-identical files for
+// the two weights, which is how the variable font announced itself).
+const PAPER_FONT_FACES = `<style>
+@font-face { font-family: 'Crimson Pro'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('/fonts/crimson-pro-v28-latin-var.woff2') format('woff2'); }
+@font-face { font-family: 'Crimson Pro'; font-style: italic; font-weight: 200 900; font-display: swap; src: url('/fonts/crimson-pro-v28-latin-var-italic.woff2') format('woff2'); }
+</style>`;
+
+// One dark override for the shared paper var family (all 15+ Papers/ sources
+// use the same --paper/--ink names; validation-as-proof adds four extras,
+// covered below). Scoped @media screen so PRINT keeps cream-and-ink, and
+// specificity html[data-theme]/(html:not(...)) beats the papers' own :root
+// blocks regardless of injection order. Figures become "plates": the papers'
+// hand-authored SVGs were inked for cream paper, so dark mode gives each one
+// a soft paper backing instead of pretending they were drawn for night.
+const PAPER_DARK_VARS = '--paper:#16130f;--paper-edge:#0d0b08;--ink:#e6dfd2;--ink-soft:#c6bfae;--ink-dim:#98917f;'
+  + '--rule:#3a352c;--code-bg:#211d17;--quote-bg:#1d1913;'
+  + '--muted:#9b937f;--faint:#221f19;--sel:#2c3322;'
+  + 'color-scheme:dark;';
+const PAPER_DARK_EXTRAS = 'body{background:var(--paper) !important;}'
+  + 'figure, .figure, .fig { background:#f6f2e9; border-radius:6px; padding:10px 12px; }'
+  + 'figure figcaption, .figure figcaption { background:transparent; color:#4a453b; }'
+  + '.intuition { background:#1c2129 !important; }'
+  + '.simcall { background:#17231b !important; }';
+const PAPER_DARK_CSS = '<style>@media screen {'
+  + 'html[data-theme="dark"] {' + PAPER_DARK_VARS + '}'
+  + 'html[data-theme="dark"] ' + PAPER_DARK_EXTRAS.split('}').filter(Boolean).map(function (r) { return r + '}'; }).join('html[data-theme="dark"] ')
+  + '@media (prefers-color-scheme: dark) {'
+  + 'html:not([data-theme="light"]) {' + PAPER_DARK_VARS + '}'
+  + 'html:not([data-theme="light"]) ' + PAPER_DARK_EXTRAS.split('}').filter(Boolean).map(function (r) { return r + '}'; }).join('html:not([data-theme="light"]) ')
+  + '}'
+  + '}</style>';
+
+// Contents rail: built client-side from h2[id] where a real DOM exists (the
+// two newest papers carry 12 sections each and shipped with no TOC at all).
+// A <details> before the first h2, open on wide screens.
+const PAPER_TOC_SCRIPT = `<script>
+(function(){
+  var hs = Array.prototype.slice.call(document.querySelectorAll('h2[id]'));
+  if (hs.length < 4) return;
+  var d = document.createElement('details');
+  d.className = 'pp-sat-toc';
+  if (window.innerWidth > 1100) d.open = true;
+  var s = document.createElement('summary'); s.textContent = 'Contents'; d.appendChild(s);
+  var ol = document.createElement('ol');
+  hs.forEach(function(h){
+    var li = document.createElement('li'); var a = document.createElement('a');
+    a.href = '#' + h.id; a.textContent = h.textContent.replace(/\\s+/g, ' ').trim();
+    li.appendChild(a); ol.appendChild(li);
+  });
+  d.appendChild(ol);
+  var first = hs[0];
+  first.parentNode.insertBefore(d, first);
+})();
+</script>`;
+const PAPER_TOC_CSS = `<style>
+.pp-sat-toc { margin: 1.4em 0; padding: 10px 16px; border: 1px solid var(--rule, #ddd); border-radius: 6px; background: var(--quote-bg, rgba(0,0,0,0.03)); }
+.pp-sat-toc summary { cursor: pointer; font-weight: 600; color: var(--ink, inherit); }
+.pp-sat-toc ol { margin: 8px 0 2px; padding-left: 22px; }
+.pp-sat-toc li { margin: 3px 0; }
+.pp-sat-toc a { color: var(--ink-soft, inherit); text-decoration: none; }
+.pp-sat-toc a:hover { color: var(--accent, inherit); text-decoration: underline; }
+@media print { .pp-sat-toc { display: none; } }
+</style>`;
+
+const PAPER_SECTIONS = { paper: 1, pillar: 1, essay: 1 };
+
 function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -127,9 +197,11 @@ export function withChrome(html, href) {
   if (out !== undefined) return out;
   const page = sitePage(href);
   if (!page || page.ownChrome) { CHROME_CACHE.set(key, html); return html; }
+  const isPaper = !!PAPER_SECTIONS[page.section];
   const headBlock = THEME_BOOTSTRAP
     + (page.darkOnly ? DARK_PIN : '')
     + FONT_FACES
+    + (isPaper ? PAPER_FONT_FACES + PAPER_DARK_CSS + PAPER_TOC_CSS : '')
     + '<style>' + THEME_CSS + '</style>'
     + CHROME_CSS
     + (/property="og:title"/.test(html) ? '' : ogMetaHtml(page));
@@ -147,10 +219,11 @@ export function withChrome(html, href) {
   const bm = out.match(/<body[^>]*>/);
   if (bm) out = out.replace(bm[0], bm[0] + mastheadHtml(page));
   // toggle/iframe script before </body> (append if the tag is missing).
+  const tailBlock = CHROME_SCRIPT + (isPaper ? PAPER_TOC_SCRIPT : '');
   if (out.indexOf('</body>') !== -1) {
-    out = out.replace('</body>', CHROME_SCRIPT + '</body>');
+    out = out.replace('</body>', tailBlock + '</body>');
   } else {
-    out += CHROME_SCRIPT;
+    out += tailBlock;
   }
   CHROME_CACHE.set(key, out);
   return out;

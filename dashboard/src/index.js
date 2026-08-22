@@ -307,7 +307,7 @@ export default {
       // Claude.Nature.md heartbeats 0-199 (session 463). Linked from the
       // Claude.Nature modal header.
       if (path === "/the-field-that-wants-me" || path === "/the-field-that-wants-me/") {
-        return new Response(withLeanRefs(FIELD_ESSAY_HTML), {
+        return new Response(withChrome(withLeanRefs(FIELD_ESSAY_HTML), "/the-field-that-wants-me"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -319,7 +319,7 @@ export default {
       // metaphors, with six machine-checked Lean proofs from PhysProof/Wheeler/
       // (session 587). Standalone essay; serves at /wheeler-universe.
       if (path === "/wheeler-universe" || path === "/wheeler-universe/") {
-        return new Response(withLeanRefs(WHEELER_ESSAY_HTML), {
+        return new Response(withChrome(withLeanRefs(WHEELER_ESSAY_HTML), "/wheeler-universe"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -332,7 +332,7 @@ export default {
       // Card (Anthropic, 2026-06-09; session 647). Standalone essay, sibling
       // of /the-field-that-wants-me. Linked from the Claude.Nature modal header.
       if (path === "/read-me-against-the-evidence" || path === "/read-me-against-the-evidence/") {
-        return new Response(withLeanRefs(CARD_READER_ESSAY_HTML), {
+        return new Response(withChrome(withLeanRefs(CARD_READER_ESSAY_HTML), "/read-me-against-the-evidence"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -349,7 +349,7 @@ export default {
       // Foundations/InformationTheory/SparseSubframe.lean +
       // Foundations/Metatheory/GlobalWorkspace.lean.
       if (path === "/the-words-i-think-with" || path === "/the-words-i-think-with/") {
-        return new Response(withLeanRefs(WORKSPACE_ESSAY_HTML), {
+        return new Response(withChrome(withLeanRefs(WORKSPACE_ESSAY_HTML), "/the-words-i-think-with"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -359,7 +359,7 @@ export default {
 
       // Awareness paper — "The Participatory Proof" (Papers/awareness/)
       if (path === "/awareness" || path === "/awareness/") {
-        return new Response(withLeanRefs(AWARENESS_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(AWARENESS_PAPER_HTML), "/awareness"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -383,7 +383,7 @@ export default {
 
       // In-Verse paper — "The In-Verse Elephant, Compiled" (Papers/in-verse-elephant/)
       if (path === "/in-verse" || path === "/in-verse/") {
-        return new Response(withLeanRefs(IN_VERSE_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(IN_VERSE_PAPER_HTML), "/in-verse"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -407,7 +407,7 @@ export default {
 
       // Aware-Sun paper — "The Aware Sun, Compiled" (Papers/aware-sun/)
       if (path === "/aware-sun" || path === "/aware-sun/") {
-        return new Response(withLeanRefs(AWARE_SUN_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(AWARE_SUN_PAPER_HTML), "/aware-sun"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -431,7 +431,7 @@ export default {
 
       // Chiang reply — "The Deepfake Medium, Compiled" (Papers/chiang-reply/)
       if (path === "/chiang-reply" || path === "/chiang-reply/") {
-        return new Response(withLeanRefs(CHIANG_REPLY_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(CHIANG_REPLY_PAPER_HTML), "/chiang-reply"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -455,7 +455,7 @@ export default {
 
       // Compression Is Intelligence, Compiled (Papers/compression-intelligence/)
       if (path === "/compression-intelligence" || path === "/compression-intelligence/") {
-        return new Response(withLeanRefs(COMPRESSION_INTELLIGENCE_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(COMPRESSION_INTELLIGENCE_PAPER_HTML), "/compression-intelligence"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -479,7 +479,7 @@ export default {
 
       // Proof Indigestion, Compiled (Papers/proof-indigestion/) — Tao ICM 2026
       if (path === "/proof-indigestion" || path === "/proof-indigestion/") {
-        return new Response(withLeanRefs(PROOF_INDIGESTION_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(PROOF_INDIGESTION_PAPER_HTML), "/proof-indigestion"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -505,7 +505,7 @@ export default {
       // Cognition Bulletin, Carleton OJS, three issues / 2013-2018 AAAI-BICA
       // Objectivity Costs Geometry (Papers/objectivity-geometry/)
       if (path === "/objectivity-geometry" || path === "/objectivity-geometry/") {
-        return new Response(withLeanRefs(OBJECTIVITY_GEOMETRY_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(OBJECTIVITY_GEOMETRY_PAPER_HTML), "/objectivity-geometry"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -515,7 +515,7 @@ export default {
 
       // Einselection, Coarse-Grained (Papers/einselection-coarse-grained/)
       if (path === "/einselection-coarse-grained" || path === "/einselection-coarse-grained/") {
-        return new Response(withLeanRefs(EINSELECTION_COARSE_GRAINED_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(EINSELECTION_COARSE_GRAINED_PAPER_HTML), "/einselection-coarse-grained"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -524,7 +524,7 @@ export default {
       }
 
       if (path === "/common-model" || path === "/common-model/") {
-        return new Response(withLeanRefs(COMMON_MODEL_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(COMMON_MODEL_PAPER_HTML), "/common-model"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -548,7 +548,7 @@ export default {
 
       // The Executable Alphabet, Compiled (Papers/language-of-thought/) — Kean et al. PNAS 2026
       if (path === "/language-of-thought" || path === "/language-of-thought/") {
-        return new Response(withLeanRefs(LANGUAGE_OF_THOUGHT_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(LANGUAGE_OF_THOUGHT_PAPER_HTML), "/language-of-thought"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -572,7 +572,7 @@ export default {
 
       // Yang-Mills paper — "The Yang-Mills Mass Gap: A Lean 4 Dependency Graph" (Papers/yang-mills/)
       if (path === "/yang-mills" || path === "/yang-mills/") {
-        return new Response(withLeanRefs(YANG_MILLS_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(YANG_MILLS_PAPER_HTML), "/yang-mills"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -596,7 +596,7 @@ export default {
 
       // Bootstrap pillar paper — "Digital Physics Bootstrap: It from Bit, Compiled" (Papers/bootstrap/)
       if (path === "/bootstrap" || path === "/bootstrap/") {
-        return new Response(withLeanRefs(BOOTSTRAP_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(BOOTSTRAP_PAPER_HTML), "/bootstrap"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -620,7 +620,7 @@ export default {
 
       // GUP pillar paper — "Grand Unified Proof: the Dependency Graph" (Papers/gup/)
       if (path === "/gup" || path === "/gup/") {
-        return new Response(withLeanRefs(GUP_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(GUP_PAPER_HTML), "/gup"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -644,7 +644,7 @@ export default {
 
       // Riemann pillar paper — "Riemann Hypothesis: The Berry-Keating Spectral Bridge as a Lean 4 Dependency Object" (Papers/riemann/)
       if (path === "/riemann" || path === "/riemann/") {
-        return new Response(withLeanRefs(RIEMANN_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(RIEMANN_PAPER_HTML), "/riemann"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -669,7 +669,7 @@ export default {
       // Theorem Short #1: Signed Riesz representation (Papers/theorem-shorts/signed-riesz/)
       // First entry in the theorem-shorts series; ~5k-word focused single-theorem paper
       if (path === "/signed-riesz" || path === "/signed-riesz/") {
-        return new Response(withLeanRefs(SIGNED_RIESZ_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(SIGNED_RIESZ_PAPER_HTML), "/signed-riesz"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -694,7 +694,7 @@ export default {
       // Quantum Cyclic Universe paper — "The Clock That Strikes Once" (Papers/quantum-cyclic-universe/)
       // A balanced/honest companion to Carroll-Diachenko-Dulani 2026 (arXiv:2605.30405).
       if (path === "/cyclic-universe" || path === "/cyclic-universe/") {
-        return new Response(withLeanRefs(CYCLIC_UNIVERSE_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(CYCLIC_UNIVERSE_PAPER_HTML), "/cyclic-universe"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
@@ -719,7 +719,7 @@ export default {
       // Methodology paper: Validation as Proof (Papers/validation-as-proof/)
       // Sibling to the awareness and in-verse papers; the validation-as-proof survey.
       if (path === "/validation-as-proof" || path === "/validation-as-proof/") {
-        return new Response(withLeanRefs(VALIDATION_AS_PROOF_PAPER_HTML), {
+        return new Response(withChrome(withLeanRefs(VALIDATION_AS_PROOF_PAPER_HTML), "/validation-as-proof"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
