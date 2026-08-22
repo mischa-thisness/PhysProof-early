@@ -17176,10 +17176,74 @@ function renderSorrysView() {
     + '.sorry-card-cascade{margin-left:auto;font-size:10px;color:var(--text3)}'
     + '.sorry-card-cascade strong{color:var(--blue)}'
     + '</style>';
-  var grid = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">';
+  // s873 (MORE-audit P5.2): the dossier wall. With seven open sorrys, a
+  // 280px masonry grid built for hundreds was the wrong form — each open
+  // problem now gets a CAMPAIGN FILE: the attempt-history timeline (one tick
+  // per logged attempt, colored by outcome, hover for session + strategy +
+  // reason), the strategy families already tried, and the latest field note.
+  // The grid form returns automatically if the pool ever grows past 24.
+  var DOSSIER_MAX = 24;
+  var asDossiers = filtered.length > 0 && filtered.length <= DOSSIER_MAX;
+  function resultColor(res) {
+    if (res === 'success' || res === 'proved') return 'var(--green)';
+    if (res === 'partial') return 'var(--amber)';
+    if (res === 'counterexample') return 'var(--purple)';
+    return 'var(--red)';
+  }
+  function dossierHtml(e) {
+    var s = e.s;
+    var fileShort = (s.file || '').replace(/^PhysProof\\//, '').replace(/^Mathlib\\//, '').replace(/\\.lean$/, '');
+    var ah = s.attempt_history || [];
+    var families = {};
+    ah.forEach(function(a) { var f = (a.strategy || '').split(':')[0]; if (f) families[f] = (families[f] || 0) + 1; });
+    var famChips = Object.keys(families).map(function(f) {
+      return '<span style="font-size:9px;color:var(--text3);background:var(--bg2);padding:1px 6px;border-radius:8px">' + esc(f) + ' \\u00d7' + families[f] + '</span>';
+    }).join(' ');
+    var ticks = ah.map(function(a) {
+      var ttl = 's' + (a.session || '?') + ' \\u00b7 ' + (a.strategy || '') + (a.reason ? ' \\u2014 ' + String(a.reason).slice(0, 220) : '');
+      return '<span title="' + esc(ttl) + '" style="display:inline-block;width:9px;height:16px;border-radius:2px;background:' + resultColor(a.result) + ';opacity:0.85"></span>';
+    }).join('');
+    var last = ah.length ? ah[ah.length - 1] : null;
+    var lastNote = '';
+    if (last && last.reason) {
+      lastNote = '<div style="margin-top:8px;font-size:11px;color:var(--text2);line-height:1.5;border-left:2px solid var(--border2);padding-left:10px">'
+        + '<span style="color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:0.5px">latest field note \\u00b7 s' + (last.session || '?') + ' \\u00b7 ' + esc((last.strategy || '').split(':')[0]) + '</span><br>'
+        + esc(String(last.reason).slice(0, 300)) + (String(last.reason).length > 300 ? '\\u2026' : '')
+        + '</div>';
+    }
+    var badges = '';
+    if (s.difficulty) badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,' + diffColor(s.difficulty) + ' 18%,transparent);color:' + diffColor(s.difficulty) + '">' + esc(s.difficulty) + '</span>';
+    if (e.verdict) badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,' + triageColor(e.verdict) + ' 18%,transparent);color:' + triageColor(e.verdict) + '">' + esc(e.verdict) + '</span>';
+    if (s.status === 'stuck') badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)">stuck</span>';
+    if (e.goodFirst) badges += '<span class="sorry-card-badge" style="background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)">good first</span>';
+    if (e.sketchPct > 0) badges += '<span class="sorry-card-badge" style="background:var(--bg2);color:var(--text2)">sketch ' + e.sketchPct + '%</span>';
+    return '<div class="sorry-dossier" style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + pillarColor(e.pillar) + ';border-radius:8px;padding:13px 16px">'
+      + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline">'
+      + '<span class="sorry-card" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" title="Open in the graph / source viewer">' + esc(_twBareName(s.name || '')) + '</span>'
+      + '<span style="font-size:10px;color:var(--text3);font-family:JetBrainsMono,monospace">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
+      + '<span style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">' + badges + '</span>'
+      + '</div>'
+      + (s.description ? '<div style="margin-top:6px;font-size:11px;color:var(--text2);line-height:1.5">' + esc(String(s.description).slice(0, 260)) + '</div>' : '')
+      + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:9px">'
+      + '<span style="display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap;max-width:420px">' + (ticks || '<span style="font-size:10px;color:var(--text3);font-style:italic">no logged attempts yet</span>') + '</span>'
+      + '<span style="font-size:10px;color:var(--text3)">' + ah.length + ' attempt' + (ah.length === 1 ? '' : 's')
+      + (ah.length ? ' \\u00b7 s' + (ah[0].session || '?') + '\\u2192s' + (ah[ah.length-1].session || '?') : '') + '</span>'
+      + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '')
+      + '</div>'
+      + (famChips ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">' + famChips + '</div>' : '')
+      + lastNote
+      + '</div>';
+  }
+  var grid;
   if (!filtered.length) {
-    grid += '</div><div class="state-empty"><div class="state-icon">\\u2205</div><div class="state-headline">No sorrys match these filters</div><div>Try removing the difficulty or pillar filter.</div></div>';
+    grid = '<div class="state-empty"><div class="state-icon">\\u2205</div><div class="state-headline">No sorrys match these filters</div><div>Try removing the difficulty or pillar filter.</div></div>';
+  } else if (asDossiers) {
+    grid = '<div style="display:flex;flex-direction:column;gap:10px">'
+      + filtered.map(dossierHtml).join('')
+      + '</div>'
+      + '<div style="margin-top:10px;font-size:10px;color:var(--text3)">Timeline ticks: <span style="color:var(--green)">success</span> \\u00b7 <span style="color:var(--amber)">partial</span> \\u00b7 <span style="color:var(--purple)">counterexample</span> \\u00b7 <span style="color:var(--red)">fail</span> \\u2014 hover any tick for the session, strategy, and what it hit. The campaign log is the product: 24 attempts on a wall is not failure, it is a map of the wall.</div>';
   } else {
+    grid = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">';
     filtered.slice(0, 600).forEach(function(e) {
       var s = e.s;
       var fileShort = (s.file || '').replace(/^PhysProof\\//, '').replace(/^Mathlib\\//, '').replace(/\\.lean$/, '');
