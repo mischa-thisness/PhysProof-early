@@ -1,0 +1,89 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 879: the older product lemma measures the deviation from one and so cannot see first-order terms cancel; the new one measures the deviation from one plus the sum of the first-order terms, carrying them through the product where they are free to cancel">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 879 - itemise the discounts instead of rolling them in")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "x y - (1 + (X + Y)) = v + u + XY + Xv + uY + uv")
+  (40, 78, 210, 10, "s874: MEASURE FROM 1")
+  (60, 116, 220, 12, "||x y - 1||")
+  (60, 158, 230, 9, "charges ||X|| + ||Y|| : first order")
+  (60, 176, 230, 9, "X and Y never appear")
+  (330, 132, 12, 14, "vs")
+  (400, 78, 230, 10, "s879: MEASURE FROM 1 + (X + Y)")
+  (420, 116, 220, 12, "||x y - (1 + (X + Y))||")
+  (420, 158, 240, 9, "every term is a product of two")
+  (420, 176, 240, 9, "small things : second order")
+  (676, 112, 190, 10, "X and Y are CARRIED,")
+  (676, 126, 190, 10, "so they can cancel")
+  (676, 154, 190, 9, "s877 says they do")
+  (40, 218, 500, 11, "a bound's reference point determines what it can see")
+  (40, 258, 430, 11, "norm_mul_sub_one_sub_add_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2685")
+  (40, 294, 440, 9, "s879 - the assembly primitive; four-fold composition next")
+-->
+  <defs>
+    <linearGradient id="s879bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121a29"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s879bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 879 · itemise the discounts instead of rolling them in</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">x·y − (1 + (X + Y)) = v + u + X·Y + X·v + u·Y + u·v</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">s874: MEASURE FROM 1</text>
+  <line x1="60" y1="98" x2="290" y2="98" stroke="#3d4c66" stroke-width="1"/>
+  <circle cx="60" cy="98" r="4" fill="#5b6b86"/>
+  <rect x="60" y="128" width="150" height="14" fill="#e0b88a" fill-opacity="0.5"/>
+  <text x="60" y="116" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#c9d8f0">‖x·y − 1‖</text>
+  <text x="60" y="158" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">charges ‖X‖ + ‖Y‖ : first order</text>
+  <text x="60" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">X and Y never appear</text>
+
+  <text x="330" y="132" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">s879: MEASURE FROM 1 + (X + Y)</text>
+  <line x1="420" y1="98" x2="650" y2="98" stroke="#3d4c66" stroke-width="1"/>
+  <circle cx="420" cy="98" r="4" fill="#5b6b86"/>
+  <circle cx="500" cy="98" r="4" fill="#6ee7b7"/>
+  <rect x="500" y="128" width="26" height="14" fill="#6ee7b7" fill-opacity="0.55"/>
+  <text x="420" y="116" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        fill="#c9d8f0">‖x·y − (1 + (X + Y))‖</text>
+  <text x="420" y="158" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">every term is a product of two</text>
+  <text x="420" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">small things : second order</text>
+
+  <line x1="662" y1="92" x2="662" y2="184" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="112" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">X and Y are CARRIED,</text>
+  <text x="676" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">so they can cancel</text>
+  <text x="676" y="154" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">s877 says they do</text>
+
+  <text x="40" y="218" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">a bound's reference point determines what it can see</text>
+
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">norm_mul_sub_one_sub_add_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2685">UnitaryBundleLift.lean:2685 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s879 · the assembly primitive; four-fold composition next</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T19:32:13.787051",
+  "generated": "2026-08-21T21:19:12.171317",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -41712,6 +41712,118 @@
       "kind": "theorem",
       "signature": "theorem quaternion_holonomySet_ne_one : \u2203 u : unitary (Quaternion \u211d), u \u2208 holonomySet (PlanarConnection.constPlanar quatI quatJ star_quatI star_quatJ) \u2227 (u : Quaternion \u211d) \u2260 1",
       "hash": "cef616c179b23246"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_transport_sub_one_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2281,
+      "name": "norm_transport_sub_one_le",
+      "kind": "theorem",
+      "signature": "theorem norm_transport_sub_one_le {T : \u211d} (hT : 0 \u2264 T) {K : \u211d} {A g : \u211d \u2192 \ud835\udd38} (hK : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t * g t\u2016 \u2264 K) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016g T - 1\u2016 \u2264 K * T",
+      "hash": "1e2ffc6973dfaaca"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_transport_sub_one_le'": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2297,
+      "name": "norm_transport_sub_one_le'",
+      "kind": "theorem",
+      "signature": "theorem norm_transport_sub_one_le' {T : \u211d} (hT : 0 \u2264 T) {C M : \u211d} {A g : \u211d \u2192 \ud835\udd38} (hMnn : 0 \u2264 M) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hM : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016g t\u2016 \u2264 M) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016g T - 1\u2016 \u2264 C * M * T",
+      "hash": "b4a8dfd177edd8eb"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_mul_sub_one_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2319,
+      "name": "norm_mul_sub_one_le",
+      "kind": "theorem",
+      "signature": "theorem norm_mul_sub_one_le {x y : \ud835\udd38} {a b M : \u211d} (hx : \u2016x - 1\u2016 \u2264 a) (hy : \u2016y - 1\u2016 \u2264 b) (hxM : \u2016x\u2016 \u2264 M) (hMnn : 0 \u2264 M) : \u2016x * y - 1\u2016 \u2264 M * b + a",
+      "hash": "1d39f352233169e8"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::transport_zero_window": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2335,
+      "name": "transport_zero_window",
+      "kind": "theorem",
+      "signature": "theorem transport_zero_window {A g : \u211d \u2192 \ud835\udd38} (hg0 : g 0 = 1) : \u2016g 0 - 1\u2016 = 0",
+      "hash": "1932dbf721fbcc53"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_transport_le_exp": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2351,
+      "name": "norm_transport_le_exp",
+      "kind": "theorem",
+      "signature": "theorem norm_transport_le_exp {T C : \u211d} {A g : \u211d \u2192 \ud835\udd38} (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016g t\u2016 \u2264 \u2016g 0\u2016 * Real.exp (C * t)",
+      "hash": "d24e008eb73f318e"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_transport_sub_one_le_of_coefficient": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2375,
+      "name": "norm_transport_sub_one_le_of_coefficient",
+      "kind": "theorem",
+      "signature": "theorem norm_transport_sub_one_le_of_coefficient {T C : \u211d} (hT : 0 \u2264 T) (hCnn : 0 \u2264 C) {A g : \u211d \u2192 \ud835\udd38} (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016g T - 1\u2016 \u2264 C * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp (C * T)) * T",
+      "hash": "5a4d53852f8a5b68"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_mul4_sub_one_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2405,
+      "name": "norm_mul4_sub_one_le",
+      "kind": "theorem",
+      "signature": "theorem norm_mul4_sub_one_le {x y z w : \ud835\udd38} {a b c d M : \u211d} (hx : \u2016x - 1\u2016 \u2264 a) (hy : \u2016y - 1\u2016 \u2264 b) (hz : \u2016z - 1\u2016 \u2264 c) (hw : \u2016w - 1\u2016 \u2264 d) (hxM : \u2016x\u2016 \u2264 M) (hxyM : \u2016x * y\u2016 \u2264 M) (hxyzM : \u2016x * y * z\u2016 \u2264 M) (hMnn : 0 \u2264 M) : \u2016x * y * z * w - 1\u2016 \u2264 M * d + (M * c + (M * b + a))",
+      "hash": "8e0c177a273e1bb5"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::transport_integral_form": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2429,
+      "name": "transport_integral_form",
+      "kind": "theorem",
+      "signature": "theorem transport_integral_form {T : \u211d} (hT : 0 \u2264 T) {A g : \u211d \u2192 \ud835\udd38} (hAc : ContinuousOn A (Icc 0 T)) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : g T = 1 - \u222b t in (0 : \u211d)..T, A t * g t",
+      "hash": "9e4067ce9d56aaa1"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_transport_sub_first_order_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2466,
+      "name": "norm_transport_sub_first_order_le",
+      "kind": "theorem",
+      "signature": "theorem norm_transport_sub_first_order_le {T C : \u211d} (hT : 0 \u2264 T) (hCnn : 0 \u2264 C) {A g : \u211d \u2192 \ud835\udd38} (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016g T - (1 - \u222b t in (0 : \u211d)..T, A t)\u2016 \u2264 C * (C * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp (C * T)) * T) * T",
+      "hash": "eedf35dc39e2978a"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::firstOrderTerm": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2558,
+      "name": "firstOrderTerm",
+      "kind": "def",
+      "signature": "noncomputable def firstOrderTerm (S T : \u211d) : \ud835\udd38 := (\u222b \u03c3 in (0 : \u211d)..S, (P.A\u2081 \u03c3 T - P.A\u2081 \u03c3 0)) - \u222b \u03c4 in (0 : \u211d)..T, (P.A\u2082 S \u03c4 - P.A\u2082 0 \u03c4) /",
+      "hash": "fc29473a134b0ae0"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_firstOrderTerm_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2574,
+      "name": "norm_firstOrderTerm_le",
+      "kind": "theorem",
+      "signature": "theorem norm_firstOrderTerm_le {L : \u211d} (hL\u2081 : \u2200 \u03c3 t t' : \u211d, \u2016P.A\u2081 \u03c3 t - P.A\u2081 \u03c3 t'\u2016 \u2264 L * |t - t'|) (hL\u2082 : \u2200 s s' \u03c4 : \u211d, \u2016P.A\u2082 s \u03c4 - P.A\u2082 s' \u03c4\u2016 \u2264 L * |s - s'|) {S T : \u211d} (hS : 0 \u2264 S) (hT : 0 \u2264 T) : \u2016P.firstOrderTerm S T\u2016 \u2264 L * T * S + L * S * T",
+      "hash": "e3bb2fc018cb5d86"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::constPlanar_firstOrderTerm": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2598,
+      "name": "constPlanar_firstOrderTerm",
+      "kind": "theorem",
+      "signature": "theorem constPlanar_firstOrderTerm (a b : \ud835\udd38) (ha : star a = -a) (hb : star b = -b) (S T : \u211d) : (constPlanar a b ha hb).firstOrderTerm S T = 0",
+      "hash": "2eeb7f6e86a98d3e"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::star_intervalIntegral": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2621,
+      "name": "star_intervalIntegral",
+      "kind": "theorem",
+      "signature": "theorem star_intervalIntegral (f : \u211d \u2192 \ud835\udd38) {a b : \u211d} (hf : IntervalIntegrable f MeasureTheory.volume a b) : star (\u222b t in a..b, f t) = \u222b t in a..b, star (f t)",
+      "hash": "2276761c0fcda622"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_star_transport_sub_first_order_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2636,
+      "name": "norm_star_transport_sub_first_order_le",
+      "kind": "theorem",
+      "signature": "theorem norm_star_transport_sub_first_order_le [NormedStarGroup \ud835\udd38] {T C : \u211d} (hT : 0 \u2264 T) (hCnn : 0 \u2264 C) {A g : \u211d \u2192 \ud835\udd38} (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hanti : \u2200 t, star (A t) = -A t) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016star (g T) - (1 + \u222b t in (0 : \u211d)..T, A t)\u2016 \u2264 C * (C * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp (C * T)) * T) * T",
+      "hash": "a3f75c38825993f9"
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",

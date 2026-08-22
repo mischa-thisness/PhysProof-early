@@ -2653,6 +2653,75 @@ theorem norm_star_transport_sub_first_order_le [NormedStarGroup 𝔸]
   rw [← hflip, ← star_sub, norm_star]
   exact norm_transport_sub_first_order_le hT hCnn hAc hC hg0 hg
 
+/-! ### The assembly primitive (session 879)
+
+s874's `norm_mul_sub_one_le` composes deviations *from `1`*, and that is why it
+gives a perimeter bound: it never sees the first-order terms, so it cannot see
+them cancel.
+
+This is the same lemma one order up. Each factor is given as `1 + X + (small)`,
+and the conclusion tracks `1 + (X + Y)` — so the first-order terms are carried
+*through* the product rather than absorbed into its error, and every term in
+the bound is a product of two small things.
+
+Composed four times over the rectangle's edges, the carried first-order part is
+`PlanarConnection.firstOrderTerm`, which s877 bounds by `O(S·T)`; every other
+term is a product of two `O(S)`-or-`O(T)` quantities. That is the shape of the
+`O(ε²)` expansion, and this lemma is the step that makes it expressible. -/
+
+/-- **Products carry first-order terms.** With `x = 1 + X + u`, `y = 1 + Y + v`,
+
+```
+x·y − (1 + (X + Y))  =  v + u + X·Y + X·v + u·Y + u·v
+```
+
+so the deviation from the *first-order model* `1 + (X + Y)` is bounded by the
+two remainders plus every pairwise product. When `X, Y, u, v` are all first
+order in the window, every term on the right is second order.
+
+Contrast `norm_mul_sub_one_le` (s872), which bounds the deviation from `1` and
+therefore charges `‖X‖ + ‖Y‖` — first order — with no way for `X` and `Y` to
+cancel. -/
+theorem norm_mul_sub_one_sub_add_le {x y X Y : 𝔸} {rx ry mx my : ℝ}
+    (hx : ‖x - (1 + X)‖ ≤ rx) (hy : ‖y - (1 + Y)‖ ≤ ry)
+    (hX : ‖X‖ ≤ mx) (hY : ‖Y‖ ≤ my) :
+    ‖x * y - (1 + (X + Y))‖
+      ≤ ry + rx + mx * my + mx * ry + rx * my + rx * ry := by
+  set u : 𝔸 := x - (1 + X) with hu
+  set v : 𝔸 := y - (1 + Y) with hv
+  have hxe : x = 1 + X + u := by rw [hu]; abel
+  have hye : y = 1 + Y + v := by rw [hv]; abel
+  have hexp : x * y - (1 + (X + Y))
+      = v + u + X * Y + X * v + u * Y + u * v := by
+    rw [hxe, hye]; noncomm_ring
+  rw [hexp]
+  have hunn : ‖u‖ ≤ rx := hx
+  have hvnn : ‖v‖ ≤ ry := hy
+  calc ‖v + u + X * Y + X * v + u * Y + u * v‖
+      ≤ ‖v + u + X * Y + X * v + u * Y‖ + ‖u * v‖ := norm_add_le _ _
+    _ ≤ (‖v + u + X * Y + X * v‖ + ‖u * Y‖) + ‖u * v‖ := by
+        gcongr; exact norm_add_le _ _
+    _ ≤ ((‖v + u + X * Y‖ + ‖X * v‖) + ‖u * Y‖) + ‖u * v‖ := by
+        gcongr; exact norm_add_le _ _
+    _ ≤ (((‖v + u‖ + ‖X * Y‖) + ‖X * v‖) + ‖u * Y‖) + ‖u * v‖ := by
+        gcongr; exact norm_add_le _ _
+    _ ≤ ((((‖v‖ + ‖u‖) + ‖X * Y‖) + ‖X * v‖) + ‖u * Y‖) + ‖u * v‖ := by
+        gcongr; exact norm_add_le _ _
+    _ ≤ ((((ry + rx) + mx * my) + mx * ry) + rx * my) + rx * ry := by
+        gcongr <;>
+          first
+            | exact hvnn
+            | exact hunn
+            | exact (norm_mul_le _ _).trans
+                (mul_le_mul hX hY (norm_nonneg _) (le_trans (norm_nonneg _) hX))
+            | exact (norm_mul_le _ _).trans
+                (mul_le_mul hX hvnn (norm_nonneg _) (le_trans (norm_nonneg _) hX))
+            | exact (norm_mul_le _ _).trans
+                (mul_le_mul hunn hY (norm_nonneg _) (le_trans (norm_nonneg _) hunn))
+            | exact (norm_mul_le _ _).trans
+                (mul_le_mul hunn hvnn (norm_nonneg _) (le_trans (norm_nonneg _) hunn))
+    _ = ry + rx + mx * my + mx * ry + rx * my + rx * ry := by ring
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2676,6 +2745,7 @@ theorem norm_star_transport_sub_first_order_le [NormedStarGroup 𝔸]
 #check @PlanarConnection.norm_firstOrderTerm_le
 #check @star_intervalIntegral
 #check @norm_star_transport_sub_first_order_le
+#check @norm_mul_sub_one_sub_add_le
 
 end PlanarConnections
 
@@ -2807,6 +2877,8 @@ assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_firstOrderTerm
 -- s878: the return edges.
 assert_no_sorry UnitaryBundleLift.star_intervalIntegral
 assert_no_sorry UnitaryBundleLift.norm_star_transport_sub_first_order_le
+-- s879: the assembly primitive (products carry first-order terms).
+assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_sub_add_le
 end PhysProof
 -- ============================================================
 
@@ -2946,5 +3018,7 @@ assert_pure_kernel PlanarConnection.constPlanar_firstOrderTerm
 -- s878: the return edges.
 assert_pure_kernel star_intervalIntegral
 assert_pure_kernel norm_star_transport_sub_first_order_le
+-- s879: the assembly primitive (products carry first-order terms).
+assert_pure_kernel norm_mul_sub_one_sub_add_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T21:13:27.213489",
+  "generated": "2026-08-21T21:29:19.857459",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36606,6 +36606,83 @@
       "session": 878,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Starting the assembly and letting it fail** \u2014 the four-fold `norm_mul4_sub_one_le` telescope gives `O(S+T)` no matter how sharp the edge bounds are, and seeing *that* is what made the shape of the m",
+      "session": 879,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_mul4_sub_one_le",
+        "O(S+T)"
+      ]
+    },
+    {
+      "description": "**`noncomm_ring` for the expansion identity** \u2014 `(1+X+u)(1+Y+v) \u2212 (1 + (X+Y)) = v + u + XY + Xv + uY + uv` is exactly the kind of identity `ring` cannot do here (s872's lesson) and `noncomm_ring` does",
+      "session": 879,
+      "heading": "What worked",
+      "sorry_refs": [
+        "noncomm_ring",
+        "(1+X+u)(1+Y+v) \u2212 (1 + (X+Y)) = v + u + XY + Xv + uY + uv",
+        "ring",
+        "noncomm_ring"
+      ]
+    },
+    {
+      "description": "**`gcongr` with a `first | \u2026 | \u2026` alternation for the six terms** \u2014 each of the six summands is bounded by a different one of six hypotheses, and listing them as alternatives let one tactic block disc",
+      "session": 879,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gcongr",
+        "first | \u2026 | \u2026"
+      ]
+    },
+    {
+      "description": "**First attempt, no build cycle.** The design took the session; the proof did not.",
+      "session": 879,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A bound's *reference point* determines what it can see** \u2014 `\u2016x\u00b7y \u2212 1\u2016` cannot express cancellation between first-order terms because they do not appear in it. `\u2016x\u00b7y \u2212 (1 + (X+Y))\u2016` can. Same product",
+      "session": 879,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2016x\u00b7y \u2212 1\u2016",
+        "\u2016x\u00b7y \u2212 (1 + (X+Y))\u2016"
+      ]
+    },
+    {
+      "description": "**When a composition lemma gives the wrong order, check whether it is throwing away the terms that cancel** \u2014 s874's lemma is not weak, it is *asking about the wrong thing*, and no sharpening of its h",
+      "session": 879,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Let the assembly fail before designing the primitive** \u2014 the shape of `norm_mul_sub_one_sub_add_le` was read off a failed telescope rather than derived in advance.",
+      "session": 879,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_mul_sub_one_sub_add_le"
+      ]
+    },
+    {
+      "description": "**`noncomm_ring` is the `ring` of a noncommutative algebra, and this file needs",
+      "session": 879,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "noncomm_ring",
+        "ring"
+      ]
+    },
+    {
+      "description": "**`gcongr` plus `first | \u2026 | \u2026` discharges a many-term `calc` step.** Six",
+      "session": 879,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "gcongr",
+        "first | \u2026 | \u2026",
+        "calc"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40490,6 +40567,11 @@
       "type": "strategy",
       "context": "session_878",
       "description": "session 878: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_879",
+      "description": "session 879: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45823,10 +45905,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5006,
+    "journal_insights": 5015,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 7,
+    "activity_events": 8,
     "effectiveness_scored": 348
   },
   "by_module": {

@@ -168,7 +168,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->46<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->47<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T21:14:28-06:00 -->
+<!-- Last updated: 2026-08-21T21:31:00-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       878 sessions
+       879 sessions
 
 ### Next Priority
-1. **Assemble.** Every ingredient now exists: `transport_integral_form` (s875),
-   `norm_transport_sub_first_order_le` (s876), this session's `star` version,
-   `norm_mul4_sub_one_le` (s874) for the telescoping, and
-   `PlanarConnection.firstOrderTerm` + `norm_firstOrderTerm_le` (s877) for the
-   collected first-order part.
-2. **Identify the second-order term as the commutator** — the step that
-   produces `F` and closes the loop with `rectHolonomy_eq_one_of_commute`.
-3. **Consider whether `NormedStarGroup` should move to the variable block**
-   once more than one theorem needs it.
+1. **Compose it four times** and identify the carried first-order part with
+   `PlanarConnection.firstOrderTerm` — the assembly, with the two `star` sign
+   flips from s878 and one reassociation.
+2. **Combine with `norm_firstOrderTerm_le`** to get
+   `‖rectangleHolonomy − 1‖ = O(S·T) + O(S²) + O(T²)`, which for a square of
+   side `ε` is the `O(ε²)` headline.
+3. **Extract the commutator** from the `X·Y` terms — the step that produces `F`.
