@@ -17364,6 +17364,18 @@ function renderHonestHistoryView() {
   var sessions = (appData && appData.sessions) || [];
   var history = (appData && appData.history) || [];
   var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
+  // Prefer the session-indexed proof-kind history (raw + trust-weighted honest
+  // count per session) over /api/history's date-keyed sorry-scan snapshots:
+  // it is the series this page's own question is about, and it carries the
+  // session axis the inflection annotations need. Fall back to /api/history
+  // when the intelligence payload has not arrived.
+  var pkHist = (pk && pk.history && pk.history.length > 1) ? pk.history : null;
+  if (pkHist) {
+    history = pkHist.map(function(r) {
+      return { session: r.session, timestamp: r.date, done: r.raw,
+               trust: (typeof r.trust_weighted === 'number' ? r.trust_weighted : null) };
+    });
+  }
   if (!history.length) {
     _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');
     return;
@@ -17377,8 +17389,9 @@ function renderHonestHistoryView() {
   function val(r) { return r.done != null ? r.done : (r.proved || 0); }
   var hasSession = history.some(function(r) { return r.session != null; });
   var vals = history.map(val);
+  var trustVals = history.map(function(r) { return r.trust; }).filter(function(v) { return v != null; });
   var maxN = Math.max.apply(null, vals.concat([1]));
-  var minN = Math.min.apply(null, vals);
+  var minN = Math.min.apply(null, vals.concat(trustVals.length ? [Math.min.apply(null, trustVals)] : []));
   // Zoom the y-domain to the data range (the recent window is a near-plateau:
   // a 0-anchored axis would hide all motion). Real endpoint values are printed
   // on the axis so the slope is never misread.
@@ -17390,14 +17403,15 @@ function renderHonestHistoryView() {
   function shortDate(ts) { if (!ts) return ''; var d = new Date(ts); return isNaN(d.getTime()) ? '' : ((d.getMonth()+1) + '/' + d.getDate()); }
   var firstDate = shortDate(history[0].timestamp);
   var lastDate = shortDate(history[history.length-1].timestamp);
-  // Framework-inflection annotations are session-indexed; only render them when
-  // the records actually carry session numbers (the recent rolling window does
-  // not — those sessions predate it).
+  // Descent-inflection annotations, session-indexed. These are the sessions
+  // where the recorded raw count actually FELL — each drop is an honesty event
+  // (measured from .proof-kind-history.jsonl deltas, 2026-08-21), which is the
+  // whole point of this page: the graph goes down when the detectors win.
   var ANNOT = [
-    { s: 247, label: 'honest-count framework' },
-    { s: 273, label: 'silent findings -> 0' },
-    { s: 308, label: 'regime detection live' },
-    { s: 392, label: 'longest single-target arc' }
+    { s: 648, label: 'degenerate-witness proof removed' },
+    { s: 665, label: 'provenance recount: 142 stale done excluded (\\u2212135)' },
+    { s: 798, label: 'refuted-axiom retirements' },
+    { s: 839, label: 'published count corrected; false axiom pair deleted' }
   ];
   var annotMarks = '';
   if (hasSession) {
@@ -17406,9 +17420,23 @@ function renderHonestHistoryView() {
       for (var k = 0; k < history.length; k++) { if (history[k].session === a.s) { idx = k; break; } }
       if (idx < 0) return '';
       var ax = x(idx);
-      return '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
-        + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text>';
+      return '<g><title>s' + a.s + ' \\u2014 ' + esc(a.label) + '</title>'
+        + '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
+        + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text></g>';
     }).join('');
+  }
+  var annotLedger = '';
+  if (hasSession) {
+    var present = ANNOT.filter(function(a) {
+      return history.some(function(r) { return r.session === a.s; });
+    });
+    if (present.length) {
+      annotLedger = '<div style="display:flex;flex-direction:column;gap:3px;margin-top:10px">'
+        + present.map(function(a) {
+          return '<div style="font-size:10px;color:var(--text2)"><span style="color:var(--amber);font-family:JetBrainsMono,monospace">s' + a.s + '</span> \\u2014 ' + esc(a.label) + '</div>';
+        }).join('')
+        + '</div>';
+    }
   }
   var bucketHtml = '';
   if (pk) {
@@ -17448,11 +17476,22 @@ function renderHonestHistoryView() {
     for (var _xi = 0; _xi < NX; _xi++) {
       var _idx = Math.round(_xi / (NX - 1) * (history.length - 1));
       var _xx = x(_idx);
-      var _dt = shortDate(history[_idx].timestamp);
+      // Session numbers when the series carries them (the proof-kind history
+      // does); dates only as the fallback axis.
+      var _dt = history[_idx].session != null ? ('s' + history[_idx].session) : shortDate(history[_idx].timestamp);
       if (!_dt) continue;
       xTicks += '<line x1="' + _xx.toFixed(1) + '" y1="' + (h-padY) + '" x2="' + _xx.toFixed(1) + '" y2="' + (h-padY+4) + '" stroke="var(--text3)" stroke-width="0.5"/>'
         + '<text x="' + _xx.toFixed(1) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="middle">' + _dt + '</text>';
     }
+  }
+  var trustPath = '';
+  if (trustVals.length > 1) {
+    var tp = [];
+    history.forEach(function(r, i) {
+      if (r.trust == null) return;
+      tp.push((tp.length ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(r.trust).toFixed(1));
+    });
+    trustPath = '<path d="' + tp.join(' ') + '" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" opacity="0.85"/>';
   }
   var chart =
     '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
@@ -17460,9 +17499,22 @@ function renderHonestHistoryView() {
     + xTicks
     + annotMarks
     + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+    + trustPath
     + '</svg>'
-    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">Proved (done) declarations over the last ' + history.length + ' recorded snapshots' + (firstDate && lastDate ? ' (' + firstDate + '\\u2013' + lastDate + ')' : '') + ', sourced from <code>/api/history</code>. Range ' + domLo + '\\u2013' + maxN + '.</div>';
-  _surfaceShell('Honest-Count Trajectory', 'Watching the honest count over the recorded window. Are we proving more <em>genuinely</em>, or just shuffling buckets?', chart + bucketHtml);
+    + (pkHist
+      ? '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10px;color:var(--text2)">'
+        + '<span><span style="display:inline-block;width:14px;height:2px;background:var(--green);margin-right:5px;vertical-align:middle"></span>headline done (raw)</span>'
+        + (trustPath ? '<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--blue);margin-right:5px;vertical-align:middle"></span>trust-weighted honest count</span>' : '')
+        + '<span style="color:var(--amber)">\\u2502 amber lines: sessions where the count FELL \\u2014 honesty events, hover for what happened</span>'
+        + '</div>'
+      : '')
+    + annotLedger
+    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">'
+    + (pkHist
+      ? 'Per-session honest count over ' + history.length + ' recorded sessions (s' + history[0].session + '\\u2013s' + history[history.length-1].session + '), from the proof-kind classifier history. Range ' + Math.round(domLo) + '\\u2013' + Math.round(maxN) + ' \\u2014 the descent is deliberate: each drop is a correction the honesty detectors forced.'
+      : 'Proved (done) declarations over the last ' + history.length + ' recorded snapshots' + (firstDate && lastDate ? ' (' + firstDate + '\\u2013' + lastDate + ')' : '') + ', sourced from <code>/api/history</code>. Range ' + domLo + '\\u2013' + maxN + '.')
+    + '</div>';
+  _surfaceShell('Honest-Count Trajectory', 'The graph that is allowed to go down. Watching the honest count over the recorded window: are we proving more <em>genuinely</em>, or just shuffling buckets? When a detector catches an inflated count, this line falls \\u2014 and that is the feature.', chart + bucketHtml);
 }
 
 // ---- F7: Axiom-discharge simulator ---------------------------------------

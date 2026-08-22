@@ -828,7 +828,10 @@ if os.path.isfile('.file-confidence.json'):
 # Honest-count history — a per-session trust-ratio series so the modal can show
 # a trend sparkline (session 576). We append the CURRENT snapshot (deduped by
 # session number) to .proof-kind-history.jsonl every push, then ship the last
-# 60 rows. This builds history forward from now; no backfill.
+# 400 rows (raised from 60 in the s873 MORE-audit: /honest-history now renders
+# this series as its primary chart, and the whole file is ~60 KB — the full
+# 811 -> 677 descent is the page's content). This builds history forward; no
+# backfill.
 try:
     _pk = intelligence.get('proof_kind') or {}
     _tw = intelligence.get('trust_weighted') or {}
@@ -869,7 +872,7 @@ try:
         for _r in _hist:
             _hf.write(json.dumps(_r) + '\n')
     if 'proof_kind' in intelligence:
-        intelligence['proof_kind']['history'] = _hist[-60:]
+        intelligence['proof_kind']['history'] = _hist[-400:]
 except Exception:
     pass
 
