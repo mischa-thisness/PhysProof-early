@@ -333,6 +333,7 @@ import PhysProof.Foundations.Metatheory.GlobalWorkspace
 -- Foundations: ProofEconomy + Metatheory (Phase 10 — Proof Indigestion,
 -- Papers/proof-indigestion/, Tao ICM 2026)
 import PhysProof.Foundations.ProofEconomy.Pipeline
+import PhysProof.Foundations.ProofEconomy.LiveRoad
 import PhysProof.Foundations.ProofEconomy.Goodhart
 import PhysProof.Foundations.ProofEconomy.ExpositionChannel
 import PhysProof.Foundations.Metatheory.TaoICM
