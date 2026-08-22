@@ -17599,7 +17599,7 @@ function renderAxiomSimulatorView() {
     + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
     + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
     + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">If discharged today, this would unblock:</div>'
-    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:JetBrainsMono,monospace;font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { return '<li style="margin-bottom:2px">' + esc(typeof d === 'string' ? d : (d.name || d.id || '')) + '</li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
+    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:JetBrainsMono,monospace;font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
     + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
     + '</div>'
     + '</div>';
@@ -17626,6 +17626,25 @@ function renderAxiomSimulatorView() {
     b.addEventListener('click', function() {
       window._axSimSort = b.getAttribute('data-sort');
       renderAxiomSimulatorView();
+    });
+  });
+  // Dependents open in the Lean source viewer. Names arrive fully qualified
+  // (PhysProof.Foo.bar); the declaration index keys resolve them lazily —
+  // kick a load on first use, then re-dispatch the click's intent.
+  document.querySelectorAll('.ax-dep').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var nm = b.getAttribute('data-name') || '';
+      if (typeof PPLeanRefs === 'undefined' || typeof openLeanFile !== 'function') return;
+      function go() {
+        var hit = PPLeanRefs.resolveDecl ? PPLeanRefs.resolveDecl(nm) : null;
+        if (!hit && nm.indexOf('.') >= 0 && PPLeanRefs.resolveDecl) {
+          // fall back to the unqualified tail (index keys are often bare)
+          hit = PPLeanRefs.resolveDecl(nm.split('.').pop());
+        }
+        if (hit && hit.file) openLeanFile(hit.file, hit.line);
+      }
+      if (PPLeanRefs.isReady && PPLeanRefs.isReady()) { go(); }
+      else if (PPLeanRefs.load) { PPLeanRefs.load(function(ok) { if (ok) go(); }); }
     });
   });
 }

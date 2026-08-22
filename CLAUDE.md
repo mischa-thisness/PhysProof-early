@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T20:28:22-06:00 -->
+<!-- Last updated: 2026-08-21T20:43:47-06:00 -->
 
 ## Current Project State
 
@@ -311,16 +311,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       875 sessions
+       876 sessions
 
 ### Next Priority
-1. **The `O(S·T)` cancellation** — now the sole blocker. Concretely: iterate
-   `transport_integral_form` once to get `g T = 1 − ∫A + ∫∫A·A`, then show the
-   four edge contributions to the rectangle cancel at first order, leaving the
-   commutator at second.
-2. **A first-order Dyson step** as its own lemma —
-   `‖g T − (1 − ∫₀ᵀ A)‖ ≤ C²·M·T²/2` — which is the one-parameter version of
-   the same idea and a good rehearsal.
-3. **Instantiate `norm_mul4_sub_one_le` at the four edges** — unchanged, still
-   assembly, still needs `‖star x‖ = ‖x‖` (a `NormedStarGroup` hypothesis this
+1. **The four-edge cancellation** — sole blocker. Concretely: write each of the
+   four edge transports via `transport_integral_form`, expand the product with
+   `norm_transport_sub_first_order_le`'s remainder on each factor, and show the
+   four first-order integrals cancel in pairs up to `O(S·T)`.
+2. **The sharp constant** — integrating `C²·M·t` rather than bounding it by
+   `C²·M·T` gives the classical `T²/2`; worth doing if any downstream statement
+   needs the factor.
+3. **A `t`-indexed integral form** — `∀ t ∈ Icc 0 T, g t = 1 − ∫₀ᵗ A·g`, which
 - …(truncated — see latest journal)

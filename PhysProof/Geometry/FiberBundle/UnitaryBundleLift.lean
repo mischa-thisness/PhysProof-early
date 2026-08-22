@@ -2446,6 +2446,77 @@ theorem transport_integral_form {T : ℝ} (hT : 0 ≤ T) {A g : ℝ → 𝔸}
   rw [intervalIntegral.integral_neg, hg0] at hftc
   linear_combination (norm := module) -hftc
 
+/-- **The first Dyson step: the remainder after subtracting `∫A` is second
+order.**
+
+`transport_integral_form` gives `g T = 1 − ∫A·g`, and `g` is within `O(T)` of
+`1` (s872/s873), so replacing `g` by `1` inside the integral costs
+`∫ A·(g − 1)`, which is `O(T)·O(T) = O(T²)`:
+
+```
+‖g T − (1 − ∫₀ᵀ A)‖ ≤ C · (C · M · T) · T ,   M = ‖(1 : 𝔸)‖ · exp(C·T)
+```
+
+This is the one-parameter rehearsal for the `O(ε²)` expansion, and it is the
+first statement in this arc whose conclusion is genuinely **second** order.
+What it is not: the rectangle statement. There the four edges each contribute
+an `O(S)` or `O(T)` first-order term and those terms must *cancel* against one
+another; here there is one edge and the first-order term `∫A` is simply
+subtracted by hand. The cancellation remains the open step. -/
+theorem norm_transport_sub_first_order_le {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 ≤ C)
+    {A g : ℝ → 𝔸} (hAc : ContinuousOn A (Icc 0 T))
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖g T - (1 - ∫ t in (0 : ℝ)..T, A t)‖
+      ≤ C * (C * (‖(1 : 𝔸)‖ * Real.exp (C * T)) * T) * T := by
+  set M : ℝ := ‖(1 : 𝔸)‖ * Real.exp (C * T) with hMdef
+  have hMnn : 0 ≤ M := mul_nonneg (norm_norm (1 : 𝔸) ▸ norm_nonneg _)
+    (Real.exp_pos _).le
+  have hcont : ContinuousOn g (Icc 0 T) := HasDerivWithinAt.continuousOn hg
+  -- each initial segment is a window of its own
+  have hseg : ∀ t ∈ Icc (0 : ℝ) T, ‖g t - 1‖ ≤ C * M * t := by
+    intro t ht
+    have hsub : Icc (0 : ℝ) t ⊆ Icc (0 : ℝ) T :=
+      Set.Icc_subset_Icc le_rfl ht.2
+    have hgt : ∀ s ∈ Icc (0 : ℝ) t,
+        HasDerivWithinAt g (-(A s * g s)) (Icc (0 : ℝ) t) s :=
+      fun s hs => (hg s (hsub hs)).mono hsub
+    have hMt : ∀ s ∈ Icc (0 : ℝ) t, ‖g s‖ ≤ M := by
+      intro s hs
+      refine (norm_transport_le_exp (fun r hr => hC r (hsub hr)) hgt s hs).trans ?_
+      rw [hg0, hMdef]
+      exact mul_le_mul_of_nonneg_left
+        (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left
+          ((hs.2).trans ht.2) hCnn)) (norm_nonneg _)
+    exact norm_transport_sub_one_le' ht.1 hMnn
+      (fun s hs => hC s (hsub hs)) hMt hg0 hgt
+  -- the integrands
+  have hAint : IntervalIntegrable A MeasureTheory.volume 0 T := by
+    apply ContinuousOn.intervalIntegrable; rwa [Set.uIcc_of_le hT]
+  have hAgint : IntervalIntegrable (fun t => A t * g t) MeasureTheory.volume 0 T := by
+    apply ContinuousOn.intervalIntegrable
+    rw [Set.uIcc_of_le hT]; exact hAc.mul hcont
+  have hkey : g T - (1 - ∫ t in (0 : ℝ)..T, A t)
+      = -∫ t in (0 : ℝ)..T, (A t * g t - A t) := by
+    rw [transport_integral_form hT hAc hg0 hg, intervalIntegral.integral_sub hAgint hAint]
+    abel
+  rw [hkey, norm_neg]
+  have hbound : ∀ t ∈ Set.uIoc (0 : ℝ) T,
+      ‖A t * g t - A t‖ ≤ C * (C * M * T) := by
+    intro t ht
+    have htIcc : t ∈ Icc (0 : ℝ) T := by
+      rw [Set.uIoc_of_le hT] at ht
+      exact ⟨ht.1.le, ht.2⟩
+    have hfac : A t * g t - A t = A t * (g t - 1) := by rw [mul_sub, mul_one]
+    rw [hfac]
+    refine (norm_mul_le _ _).trans (mul_le_mul (hC t htIcc) ?_ (norm_nonneg _) hCnn)
+    exact (hseg t htIcc).trans
+      (mul_le_mul_of_nonneg_left htIcc.2 (mul_nonneg hCnn hMnn))
+  have := intervalIntegral.norm_integral_le_of_norm_le_const hbound
+  rwa [sub_zero, abs_of_nonneg hT] at this
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2464,6 +2535,7 @@ theorem transport_integral_form {T : ℝ} (hT : 0 ≤ T) {A g : ℝ → 𝔸}
 #check @norm_transport_sub_one_le_of_coefficient
 #check @norm_mul4_sub_one_le
 #check @transport_integral_form
+#check @norm_transport_sub_first_order_le
 
 end PlanarConnections
 
@@ -2586,6 +2658,8 @@ assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le_of_coefficient
 assert_no_sorry UnitaryBundleLift.norm_mul4_sub_one_le
 -- s875: the integral form of the transport equation.
 assert_no_sorry UnitaryBundleLift.transport_integral_form
+-- s876: the first Dyson step (second-order remainder, one parameter).
+assert_no_sorry UnitaryBundleLift.norm_transport_sub_first_order_le
 end PhysProof
 -- ============================================================
 
@@ -2716,5 +2790,7 @@ assert_pure_kernel norm_transport_sub_one_le_of_coefficient
 assert_pure_kernel norm_mul4_sub_one_le
 -- s875: the integral form of the transport equation.
 assert_pure_kernel transport_integral_form
+-- s876: the first Dyson step (second-order remainder, one parameter).
+assert_pure_kernel norm_transport_sub_first_order_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================

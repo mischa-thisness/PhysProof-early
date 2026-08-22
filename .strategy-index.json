@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T20:27:24.844562",
+  "generated": "2026-08-21T20:42:46.826446",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36347,6 +36347,95 @@
         "uIcc",
         "Icc"
       ]
+    },
+    {
+      "description": "**Applying the first-order bound on every initial segment, not just the window** \u2014 `hseg : \u2200 t \u2208 Icc 0 T, \u2016g t \u2212 1\u2016 \u2264 C\u00b7M\u00b7t` is what makes the integrand's bound `O(T)` rather than `O(1)`, and it costs",
+      "session": 876,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hseg : \u2200 t \u2208 Icc 0 T, \u2016g t \u2212 1\u2016 \u2264 C\u00b7M\u00b7t",
+        "O(T)",
+        "O(1)",
+        "Set.Icc_subset_Icc",
+        "HasDerivWithinAt.mono"
+      ]
+    },
+    {
+      "description": "**The constant bound was enough** \u2014 `\u2016A t \u00b7 (g t \u2212 1)\u2016 \u2264 C\u00b7(C\u00b7M\u00b7T)` uniformly, then `norm_integral_le_of_norm_le_const`. Integrating the sharper `C\u00b2\u00b7M\u00b7t` would give the factor `1/2` and needs `interva",
+      "session": 876,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2016A t \u00b7 (g t \u2212 1)\u2016 \u2264 C\u00b7(C\u00b7M\u00b7T)",
+        "norm_integral_le_of_norm_le_const",
+        "C\u00b2\u00b7M\u00b7t",
+        "1/2",
+        "intervalIntegral.integral_id",
+        "T\u00b2"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: `rw [transport_integral_form hT hAc hg0, \u2026]`** left the `hg` argument as an open goal, because `rw` with a partially applied lemma defers the remaining hypotheses. Supplying ",
+      "session": 876,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [transport_integral_form hT hAc hg0, \u2026]",
+        "hg",
+        "rw",
+        "hg"
+      ]
+    },
+    {
+      "description": "**Three sessions of lemmas composed with no glue** \u2014 s872's `norm_transport_sub_one_le'`, s873's `norm_transport_le_exp`, s875's `transport_integral_form`, each used exactly as stated.",
+      "session": 876,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_transport_sub_one_le'",
+        "norm_transport_le_exp",
+        "transport_integral_form"
+      ]
+    },
+    {
+      "description": "**Bound the error on every initial segment, then integrate** \u2014 a first-order bound at the *endpoint* gives an `O(1)` integrand and an `O(T)` conclusion; the same bound at every `t` gives an `O(T)` int",
+      "session": 876,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "O(1)",
+        "O(T)",
+        "t",
+        "O(T)",
+        "O(T\u00b2)"
+      ]
+    },
+    {
+      "description": "**Subtracting by hand is not cancellation** \u2014 this session's second-order result comes from *choosing* the first-order term to subtract. The rectangle's comes from four terms cancelling without anyone",
+      "session": 876,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`rw` with a partially applied lemma defers its remaining hypotheses as goals** \u2014 cheap to fix, easy to misread as a unification failure.",
+      "session": 876,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rw"
+      ]
+    },
+    {
+      "description": "**`rw` with a partially applied lemma defers the rest as goals.**",
+      "session": 876,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rw"
+      ]
+    },
+    {
+      "description": "**`Set.uIoc` versus `Icc` at the integral boundary.**",
+      "session": 876,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Set.uIoc",
+        "Icc"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40211,6 +40300,11 @@
       "type": "strategy",
       "context": "session_875",
       "description": "session 875: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_876",
+      "description": "session 876: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45544,10 +45638,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4978,
+    "journal_insights": 4987,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 3,
+    "activity_events": 4,
     "effectiveness_scored": 348
   },
   "by_module": {

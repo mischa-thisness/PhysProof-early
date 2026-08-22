@@ -1,0 +1,80 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 876 portrait: subtracting the first-order guess from a single edge transport leaves an error proportional to the square of the window; the rectangle still needs four such terms to cancel rather than be subtracted by hand">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 876")
+  (28, 72, 400, 15, "small squared, not small")
+  (28, 110, 420, 14, "||g T - (1 - integral of A)||")
+  (28, 132, 420, 14, "<= C (C M T) T")
+  (28, 192, 280, 13, "ONE EDGE: SUBTRACT BY HAND")
+  (28, 268, 400, 14, "guess: 1 - integral of A")
+  (28, 306, 400, 14, "error: O(T squared)")
+  (28, 348, 400, 13, "you choose what to subtract")
+  (28, 410, 300, 13, "FOUR EDGES: THEY MUST CANCEL")
+  (120, 528, 200, 13, "four first-order terms")
+  (28, 600, 400, 13, "nobody chooses; they cancel or not")
+  (28, 646, 400, 14, "still the open step, but the")
+  (28, 668, 400, 14, "machinery to express it exists")
+  (28, 722, 400, 14, "subtracting by hand is a rehearsal;")
+  (28, 744, 400, 14, "cancellation is the performance")
+  (28, 800, 380, 11, "s876 - first second-order bound; rectangle still open")
+-->
+  <defs>
+    <linearGradient id="m876bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a27"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m876bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 876</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">small squared, not small</text>
+  <text x="28" y="110" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">‖g T − (1 − ∫₀ᵀ A)‖</text>
+  <text x="28" y="132" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">≤ C · (C·M·T) · T</text>
+
+  <text x="28" y="192" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">ONE EDGE: SUBTRACT BY HAND</text>
+  <line x1="48" y1="232" x2="412" y2="232" stroke="#6ee7b7" stroke-width="5"/>
+  <text x="28" y="268" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">guess: 1 − ∫₀ᵀ A</text>
+  <rect x="48" y="284" width="42" height="14" fill="#6ee7b7" fill-opacity="0.55"/>
+  <text x="28" y="306" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6ee7b7">error: O(T²)</text>
+  <text x="28" y="348" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">you choose what to subtract</text>
+
+  <line x1="28" y1="376" x2="432" y2="376" stroke="#22304a" stroke-width="1"/>
+
+  <text x="28" y="410" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">FOUR EDGES: THEY MUST CANCEL</text>
+  <path d="M96 566 L364 566" stroke="#6ee7b7" stroke-width="5"/>
+  <path d="M364 566 L364 446" stroke="#e0b88a" stroke-width="5"/>
+  <path d="M364 446 L96 446" stroke="#8fb4ff" stroke-width="5"/>
+  <path d="M96 446 L96 566" stroke="#e08a8a" stroke-width="5"/>
+  <text x="120" y="528" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#5b6b86">four first-order terms</text>
+  <text x="28" y="600" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">nobody chooses; they cancel or not</text>
+
+  <text x="28" y="646" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e08a8a">still the open step, but the</text>
+  <text x="28" y="668" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">machinery to express it exists</text>
+
+  <line x1="28" y1="694" x2="432" y2="694" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="722" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">subtracting by hand is a rehearsal;</text>
+  <text x="28" y="744" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">cancellation is the performance</text>
+
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s876 · first second-order bound; rectangle still open</text>
+</svg>

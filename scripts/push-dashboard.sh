@@ -568,6 +568,66 @@ if os.path.isfile('.axiom-stratification.json'):
         except (OSError, json.JSONDecodeError, KeyError):
             pass
 
+    # s873 (MORE-audit F): join per-axiom retirement plans / justifications out
+    # of the two MathLibDebt.lean registries. The simulator's lede has promised
+    # "paired with a retirement plan" since it shipped, and its render slots for
+    # retirement_plan/justification existed — but no pipeline ever populated
+    # them (0 of 158 shipped axioms carried either). The registries hold the
+    # plans as comment blocks after each quoted identifier; identifiers match
+    # stratification names exactly (58/58 at introduction). Exact-name join
+    # only — ship nothing rather than a wrong plan.
+    try:
+        _ml_src = ''
+        if os.path.isfile('PhysProof/Axioms/MathLibDebt.lean'):
+            with open('PhysProof/Axioms/MathLibDebt.lean') as _mf:
+                _ml_src = _mf.read()
+        def _reg_body(_name):
+            _m = re.search(r'def ' + _name + r' : List String :=\s*\n', _ml_src)
+            if not _m:
+                return ''
+            _i = _m.end(); _depth = 0; _started = False; _j = _i
+            while _j < len(_ml_src):
+                _ch = _ml_src[_j]
+                if _ch == '[':
+                    _depth += 1; _started = True
+                elif _ch == ']':
+                    _depth -= 1
+                    if _started and _depth == 0:
+                        return _ml_src[_i:_j]
+                _j += 1
+            return ''
+        _plans = {}
+        for _reg in ('mathlibDebtItems', 'frontierResearchItems'):
+            _body = _reg_body(_reg)
+            _parts = re.split(r'"([A-Za-z0-9_.\']+)"', _body)
+            for _k in range(1, len(_parts) - 1, 2):
+                _nm2, _tail = _parts[_k], _parts[_k + 1]
+                _com = [re.sub(r'^--\s?', '', _l.strip())
+                        for _l in _tail.split('\n') if _l.strip().startswith('--')]
+                _text = re.sub(r'\s+', ' ', ' '.join(_com)).strip()
+                _mm = re.search(r'retirement plan:?\s*(.*)', _text, re.I)
+                if _mm and _mm.group(1).strip():
+                    _text = _mm.group(1).strip()
+                _text = _text[:700]
+                if _text and _nm2 not in _plans:
+                    _plans[_nm2] = (_reg, _text)
+        _joined = 0
+        for a in intelligence['axioms']:
+            _hit = _plans.get(a.get('name', ''))
+            if not _hit:
+                continue
+            # Debt-queue entries carry a build plan; frontier entries carry the
+            # citation for why the physics is deliberately deferred.
+            if _hit[0] == 'mathlibDebtItems':
+                a['retirement_plan'] = _hit[1]
+            else:
+                a['justification'] = _hit[1]
+            a['plan_source'] = 'MathLibDebt.lean'
+            _joined += 1
+        print(f"  axiom retirement plans joined: {_joined}/{len(_plans)} registry entries")
+    except Exception as _pe:
+        print(f"  WARNING: retirement-plan join failed: {_pe}", file=sys.stderr)
+
 # Conditional form report — tautological/conditional theorems
 if os.path.isfile('.conditional-form-report.json'):
     with open('.conditional-form-report.json') as f:

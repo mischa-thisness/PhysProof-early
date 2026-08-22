@@ -1,0 +1,89 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 876: the first second-order statement in the arc. Subtracting the obvious first-order guess from the transport leaves an error proportional to the square of the window, and the rectangle case still needs four such terms to cancel rather than be subtracted by hand">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 380, 16, "Session 876 - small squared, not small")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "||g T - (1 - integral of A)|| <= C (C M T) T")
+  (40, 78, 200, 10, "ONE EDGE: SUBTRACT BY HAND")
+  (56, 128, 220, 10, "guess: 1 - integral of A")
+  (56, 152, 220, 10, "error: O(T squared)")
+  (56, 190, 230, 9, "you choose what to subtract")
+  (320, 130, 12, 14, "vs")
+  (400, 78, 210, 10, "FOUR EDGES: THEY MUST CANCEL")
+  (482, 142, 110, 9, "four first-order terms")
+  (416, 190, 240, 9, "nobody chooses; they cancel or they do not")
+  (676, 112, 190, 10, "still the open step")
+  (676, 136, 190, 9, "but the machinery to")
+  (676, 150, 190, 9, "express it now exists")
+  (40, 220, 500, 11, "subtracting by hand is a rehearsal; cancellation is the performance")
+  (40, 258, 430, 11, "norm_transport_sub_first_order_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2466")
+  (40, 294, 430, 9, "s876 - first second-order bound; the rectangle still open")
+-->
+  <defs>
+    <linearGradient id="s876bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a27"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s876bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 876 · small squared, not small</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">‖g T − (1 − ∫₀ᵀ A)‖ ≤ C · (C·M·T) · T</text>
+
+  <!-- ===== left: one edge ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">ONE EDGE: SUBTRACT BY HAND</text>
+  <line x1="56" y1="106" x2="276" y2="106" stroke="#6ee7b7" stroke-width="3.4"/>
+  <text x="56" y="128" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">guess: 1 − ∫₀ᵀ A</text>
+  <rect x="56" y="160" width="26" height="10" fill="#6ee7b7" fill-opacity="0.55"/>
+  <text x="56" y="152" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">error: O(T²)</text>
+  <text x="56" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">you choose what to subtract</text>
+
+  <text x="320" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">vs</text>
+
+  <!-- ===== right: four edges ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">FOUR EDGES: THEY MUST CANCEL</text>
+  <path d="M432 168 L612 168" stroke="#6ee7b7" stroke-width="3.4"/>
+  <path d="M612 168 L612 108" stroke="#e0b88a" stroke-width="3.4"/>
+  <path d="M612 108 L432 108" stroke="#8fb4ff" stroke-width="3.4"/>
+  <path d="M432 108 L432 168" stroke="#e08a8a" stroke-width="3.4"/>
+  <text x="482" y="142" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#5b6b86">four first-order terms</text>
+  <text x="416" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">nobody chooses; they cancel or they do not</text>
+
+  <line x1="656" y1="96" x2="656" y2="180" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="112" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e08a8a">still the open step</text>
+  <text x="676" y="136" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">but the machinery to</text>
+  <text x="676" y="150" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">express it now exists</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="220" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">subtracting by hand is a rehearsal; cancellation is the performance</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">norm_transport_sub_first_order_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2466">UnitaryBundleLift.lean:2466 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s876 · first second-order bound; the rectangle still open</text>
+</svg>
