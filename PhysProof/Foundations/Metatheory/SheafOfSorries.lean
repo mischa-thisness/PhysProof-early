@@ -22,7 +22,7 @@ auditDate: 2026-04-23
 -/
 
 /- NARRATIVE
-This module asks a strange and beautiful question: if you treat a proof library's own honesty record as a geometric object, what is its "shape"? It compiles sections 5-6 of the companion paper The In-Verse Elephant, Compiled, which reads the module-level import graph as an Alexandrov site, the proof-kind classifier as a presheaf over it, and the cohomology groups H0, H1, H2 as global sections, Blocked obstructions, and Cornucopia (incompatible gluings) respectively. The Lean scaffolding lands concretely: Module, the ModuleDAG structure (vertices, import edges, direct acyclicity), the ImportLE preorder via Relation.ReflTransGen, the ClassifierRestriction abbreviation, and the SheafOfSorriesAgenda record. Session 711 delivered the promotion four sessions of postmortems had named: the three cohomological propositions are no longer opaque axiom-schemas but definitional Props delegating to the in-house set-level Cech module (CategoryTheory/CechSetCohomology.lean). H0GlobalSections is the genuine sheaf condition on the principal down-set cover — proved for every DAG and every classifier via a choice-based gluing construction — while H1CechBlocked and H2CechCornucopia state the paper's correspondence as an iff between nerve-cohomology nontriviality and nonemptiness of the specified / axiomDischarged buckets. The restated H1 companion is proved by a kernel-checked witness: a six-vertex hollow-triangle DAG whose genuine-to-specified swap cocycle provably cannot be untwisted by any 0-cochain. The H2 companion, scoped on paper in session 711, was proved in session 713: an eight-vertex hollow-tetrahedron DAG (four tops, four leaves, one per 3-element subset) whose nerve is the boundary of the 3-simplex carries a kernel-checked 2-cocycle — the swap on one face — that provably is not a 2-coboundary, the four face constraints eliminating any candidate 1-cochain to force the swap to be the identity. A clearly-labeled degenerate satisfiability theorem on the empty DAG stands alongside it. The two scientific falsifiers from paper section 6 remain deliberately unproved axioms with their s647-corrected undischargeable companions untouched — the correspondence is supposed to be able to FAIL under their hypotheses, and proving them would falsify the paper's honest disclaimer. Whether the LIVE project import graph has nontrivial H1 remains, by design, conjectural and open; the GUT embedding choice (SU(5)/Spin(10)/Pati-Salam) is still the canonical intended H2 obstruction.
+This module asks a strange and beautiful question: if you treat a proof library's own honesty record as a geometric object, what is its "shape"? It compiles sections 5-6 of the companion paper The In-Verse Elephant, Compiled, which reads the module-level import graph as an Alexandrov site, the proof-kind classifier as a presheaf over it, and the cohomology groups H0, H1, H2 as global sections, Blocked obstructions, and Cornucopia (incompatible gluings) respectively. The Lean scaffolding lands concretely: Module, the ModuleDAG structure (vertices, import edges, direct acyclicity), the ImportLE preorder via Relation.ReflTransGen, the ClassifierRestriction abbreviation, and the SheafOfSorriesAgenda record. Session 711 delivered the promotion four sessions of postmortems had named: the three cohomological propositions are no longer opaque axiom-schemas but definitional Props delegating to the in-house set-level Cech module (CategoryTheory/CechSetCohomology.lean). H0GlobalSections is the genuine sheaf condition on the principal down-set cover — proved for every DAG and every classifier via a choice-based gluing construction — while H1CechBlocked and H2CechCornucopia state the paper's correspondence as an iff between nerve-cohomology nontriviality and nonemptiness of the specified / axiomDischarged buckets. The restated H1 companion is proved by a kernel-checked witness: a six-vertex hollow-triangle DAG whose genuine-to-specified swap cocycle provably cannot be untwisted by any 0-cochain. The H2 companion, scoped on paper in session 711, was proved in session 713: an eight-vertex hollow-tetrahedron DAG (four tops, four leaves, one per 3-element subset) whose nerve is the boundary of the 3-simplex carries a kernel-checked 2-cocycle — the swap on one face — that provably is not a 2-coboundary, the four face constraints eliminating any candidate 1-cochain to force the swap to be the identity. A clearly-labeled degenerate satisfiability theorem on the empty DAG stands alongside it. The two scientific falsifiers from paper section 6 remain deliberately unproved axioms with their s647-corrected undischargeable companions untouched — the correspondence is supposed to be able to FAIL under their hypotheses, and proving them would falsify the paper's honest disclaimer. The live-graph H1 question, left open here since s306, was answered in session 879 in two registers: computed globally — the swap-coefficient (F2) H1 of the full 387-module import nerve is trivial, with no cone point, yet the nerve carries 3018 hollow triangles, so the local obstruction motif is real — and kernel-checked locally, in LiveImportHollow.lean, where the smallest live motif (three roots whose down-sets pairwise meet at the Linter, the pure-kernel guard, and Brainfuck, with empty triple intersection) carries a proved not-a-coboundary swap cocycle. A full-scale kernel certificate of the global computation remains open, as does the full-Perm-coefficient question; the GUT embedding choice (SU(5)/Spin(10)/Pati-Salam) is still the canonical intended H2 obstruction.
 -/
 
 /- PLAIN
@@ -88,8 +88,12 @@ discharge-against-itself.
   the empty DAG.
 - The two paper-§6 falsifier axioms and their s647-marked companions
   are **untouched, deliberately**: the correspondence is supposed to
-  be able to FAIL under their hypotheses (see below). Whether the
-  LIVE project import graph has nontrivial Ĥ¹ remains open.
+  be able to FAIL under their hypotheses (see below). The LIVE-graph
+  Ĥ¹ question was resolved in s879 at two levels — computed globally
+  trivial over the swap (F₂) coefficients yet locally motif-bearing
+  (3018 hollow triangles), with the smallest live motif kernel-checked
+  in `Foundations/Metatheory/LiveImportHollow.lean`; a full-scale
+  kernel certificate stays open.
 
 ## What lands (unchanged scaffolding)
 
@@ -223,10 +227,15 @@ theorem H0_global_sections_unconditional
     Honesty note: this is the *coarse* (nontrivial-iff-nonempty)
     shadow of the paper's element-level claim ("non-trivial elements
     are precisely the `.specified`-form theorems whose companions
-    carry sorry"). The element-level bijection, and whether the LIVE
-    project import graph satisfies this Prop, both remain open — the
-    latter is exactly what falsifier axiom 1 below deliberately
-    leaves undecided. -/
+    carry sorry"). The element-level bijection remains open. Whether
+    the LIVE project import graph satisfies this Prop is still not
+    kernel-decided, but s879 computed the left side's abelian shadow:
+    over the swap (F₂) coefficients the full 387-module nerve has
+    TRIVIAL Ĥ¹ while the `.specified` bucket is nonempty — the
+    antecedent of falsifier axiom 1 below, modulo the F₂-vs-full-Perm
+    gap and the computed-not-kernel-checked status. What IS
+    kernel-checked on live data is the smallest hollow-triangle motif
+    (`Foundations/Metatheory/LiveImportHollow.lean`). -/
 def H1CechBlocked (G : ModuleDAG) (classify : ClassifierRestriction) : Prop :=
   CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind) ↔
     ∃ m ∈ G.modules, ∃ t ∈ classify m, t.2 = ProofKind.specified
@@ -294,9 +303,13 @@ def tetrahedronDAG : ModuleDAG where
     by any 0-cochain (`CechSet.TriangleWitness`), paired with a
     classifier that grades a theorem `.specified`.
 
-    What this does NOT prove: that the live PhysProof import graph
-    has nontrivial Ĥ¹ — that question stays with falsifier axiom 1
-    below, deliberately unproved. -/
+    What this does NOT prove: anything about the live PhysProof
+    import graph. That question was answered in s879 at motif level —
+    `Foundations/Metatheory/LiveImportHollow.lean` kernel-checks the
+    smallest live hollow triangle — and computed globally (swap-
+    coefficient Ĥ¹ trivial; NOT kernel-checked); the correspondence-
+    level question stays with falsifier axiom 1 below, deliberately
+    unproved. -/
 theorem H1_cech_blocked_unconditional :
     ∃ (G : ModuleDAG) (classify : ClassifierRestriction),
       H1CechBlocked G classify ∧

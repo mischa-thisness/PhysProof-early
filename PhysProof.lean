@@ -323,6 +323,9 @@ import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
 import PhysProof.Foundations.Metatheory.SheafOfSorries
 import PhysProof.CategoryTheory.CechSetCohomology
+-- s879: the live-import hollow-triangle motif (SheafOfSorries' open
+-- live-graph question, resolved at motif level on measured data)
+import PhysProof.Foundations.Metatheory.LiveImportHollow
 import PhysProof.Foundations.Metatheory.ChiangTest
 import PhysProof.Foundations.Metatheory.CompressionIntelligence
 -- Foundations: Metatheory (Phase 10 — Global Workspace / J-lens paper, s713)
