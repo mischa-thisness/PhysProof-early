@@ -169,3 +169,132 @@ Manual observations:
 ## Activity log highlights
 
 - `proved norm_mul4_sub_one_sub_add_le` — name the per-step fee and the four-step total becomes readable
+
+---
+
+# Part 2 — Seat 2: the graph-data arc (six deliverables on Mischa's order)
+
+## Goal
+
+"What else can we do with this graph data?" answered by doing all of it:
+four instruments, two Lean bricks, three dashboard surfaces — over the
+397-node curated DAG, the 387-module import graph, and the atlas layer.
+
+**Outcome:** all six landed. The In-Verse Elephant's 573-session open
+question is answered in two registers; the proof-economy algebra now runs
+on the project's own critical path; four new instruments each shipped
+with two-sided self-tests; three new public surfaces are live.
+
+## What we proved
+
+- **`live_import_hollow_h1`** (`LiveImportHollow.lean`, agent brick) —
+  the smallest live hollow-triangle motif, kernel-checked: eleven real
+  modules whose three cover sets (`Cylindrical`, `InformationMedium`,
+  `Wheeler.Discreteness`) glue pairwise through exactly the Linter, the
+  pure-kernel guard, and Brainfuck, with empty triple core; the swap
+  cocycle is proved not a coboundary over the in-house Čech brick. Pure
+  kernel. The agent independently recomputed every nerve statistic
+  before encoding (36086 cycle dims, 2447773 filled, 3018 hollow — all
+  confirmed) and quotes the single number it could not recompute.
+- **The global answer, computed (not kernel-checked, and labeled so):**
+  β₁ = 0 over the paper's own swap (𝔽₂) coefficients on the full
+  387-module nerve — with NO cone point and 3018 live hollow triangles,
+  all bounding through filled chains. Locally motif-bearing, globally
+  trivial. Four stale "stays open" sentences in `SheafOfSorries.lean` +
+  the CLAUDE.md In-Verse paragraph amended to the two-register answer;
+  the full-scale kernel certificate is the one thing still honestly open.
+- **`LiveRoad.lean`** (agent brick) — the Proof Indigestion capacity
+  algebra instantiated on the real 11-stage critical path to
+  `ym_mass_gap` (each consecutive pair a verified curated edge;
+  `road_remaining_count = 7` by decide). Capacities SYMBOLIC by design —
+  no rate data exists and fabricating it would violate Core Principle 5;
+  `liveRoadNet_isChain`, capacity = 10-deep min nest by `rfl`,
+  bottleneck/saturation/Amdahl corollaries at the `pvm_integration`
+  seam. Zero sorrys, pure kernel, first build.
+
+## Instruments (each with a two-sided self-test)
+
+- `edge-provenance-diff.py` — the story vs the structure: 206 of 835
+  curated edges (25%) have no underlying import path; 413 undocumented
+  couplings. Report-form (first run measures the detector).
+- `graph-capacity.py` — the honest road to the mass gap: 98 nodes, 20
+  remaining (18 at axiom grade), 7-node critical path,
+  `pvm_integration`/`analytic_vector` top through-weights, an 11-node
+  workable frontier.
+- `closure-check.py` — the s828/s839 deletion-boundary question
+  mechanized from `.ilean` references (usages carry enclosing decls);
+  live probe: `mixedQubit` alone has 29 outside consumers, closure 50.
+- `check-architecture-layers.py` + `make architecture-layers` — import
+  direction between top-level dirs ratcheted; 15 upward edges anchored
+  as edge-level registered debt; Validation exempt by design.
+
+## Surfaces (live)
+
+`/paper-manifests` (per-paper transitive honest debt — awareness rests
+on 65 modules/15 axioms; cyclic-universe and validation-as-proof are
+debt-free), `/growth` (90 snapshots of `.sorry-db` across its whole git
+history, the 819 → 677 provenance recount visible and named), and
+"The Open Road" — the first COMPUTED atlas pathway (the live critical
+path), joining the seven curated ones. Atlas rebuilt; graph-audit 0/0.
+
+## What worked / what didn't
+
+**Worked — salvage-first dispatch as standing policy.** Both agents
+validated with targeted builds and put exact closing proofs in their
+reports before the full build; both worktrees survived this time, but
+the reports would have replayed either way.
+
+**Worked — the audit chain going both directions.** I audited the tree's
+graph; the hollow agent audited MY numbers before trusting them.
+
+**Didn't work — merging under a shared dirty index.** The first merge
+attempt bounced off the peer's staged in-flight files; resolved by
+asking the peer to land and merging after — the coordination cost of
+one message. A rider deletion (`tests/_tmp_probe2.js`, peer scratch)
+went through my surfaces commit; flagged, harmless.
+
+## Difficulty calibration
+
+- `live_import_hollow_h1`: rated HARD, actually MEDIUM — decide closed
+  the down-set layer; the cocycle layer followed the s711 shape verbatim.
+- `liveRoadNet_isChain`: rated MEDIUM, actually EASY — `stageCaps`
+  reduced definitionally; zero Pipeline API friction.
+- The Ĥ¹ computation: unrated; the surprise was the ANSWER's shape —
+  trivial-but-not-boringly (no cone point, 3018 live motifs).
+
+## Sorry status changes
+
+None. All new theorems sorry-free; open stays 7 (+1 orphaned).
+
+## Files modified (seat 2)
+
+Instruments: `scripts/{edge-provenance-diff, graph-capacity,
+closure-check, check-architecture-layers, paper-manifests,
+extract-growth-history}.py` + baselines/reports + Makefile gate. Lean:
+`Foundations/Metatheory/LiveImportHollow.lean` (NEW),
+`Foundations/ProofEconomy/LiveRoad.lean` (NEW), `SheafOfSorries.lean` +
+`CLAUDE.md` (stale-open-question amendments), `PhysProof.lean`.
+Dashboard: `html/{manifests,growth}.js` (NEW), assets, `index.js`
+routes, `client-app.js` (More entries + The Open Road), atlas rebuild.
+
+## In plain language
+
+The project drew three maps of itself today and then acted on them. One
+map showed that a question its own published paper had left open for
+half a thousand sessions — does the library's web of imports contain an
+untwistable loop? — has the answer "every loop untwists, but not for
+any lazy reason": there are three thousand places where the loop-shape
+locally appears, and the smallest one, glued together by the linter,
+the purity guard, and a Brainfuck interpreter of all things, is now
+certified by the proof checker itself. Another map priced the road to
+the million-dollar problem honestly: twenty stops still unpaid-for, in
+a specific order, with one tollbooth (PVM integration) on more routes
+than any other. The third map lets every published paper show exactly
+what it stands on — two of the twelve stand on nothing unproven at all.
+
+Analogy confidence: 86/100
+Breaks down where: "untwistable loop" compresses Čech 1-cocycles over
+swap coefficients; "certified by the proof checker" applies to the
+smallest motif only — the global answer is computed outside the kernel
+and labeled so; and "unpaid-for" means axiom-grade or sorry-carrying,
+not absent.
