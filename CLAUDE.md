@@ -282,12 +282,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T21:44:36-06:00 -->
+<!-- Last updated: 2026-08-21T22:01:11-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -315,11 +315,14 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       880 sessions
+       881 sessions
 
 ### Next Priority
-1. **Instantiate at the four edges.** Every ingredient exists; the work is four
-   sign choices and one reassociation.
-2. **State the headline**: for a square of side `ε`,
-   `‖rectangleHolonomy − 1‖ ≤ K·ε²`.
-3. **Extract the commutator** from the `mA·mB` slots.
+1. **Identify the second-order term as `−S·T·F`** — extract the commutator from
+   the `mA·mB` slots and the derivative terms from the transverse differences.
+   This is the step that produces the field strength, and it is where
+   Ambrose–Singer becomes statable.
+2. **A convenience wrapper** instantiating `r` and `m` from `P.bd` and the
+   window lengths, so a caller gets the `O(ε²)` bound from the connection alone.
+3. **Multiplicativity under subdivision** — the interior-edge cancellation that
+   makes lattice refinement work, still untouched.

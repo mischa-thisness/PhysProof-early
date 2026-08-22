@@ -1,0 +1,89 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 881: the O epsilon squared expansion. The four edges' first-order effects cancel, so the rectangle holonomy's deviation from the identity is second order in the side lengths, which is why the lattice action starts at a squared">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 881 - the a-to-the-1 term is not small, it is absent")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "||H - 1|| <= (L T S + L S T) + prodErr tower")
+  (40, 78, 200, 10, "THE NAIVE ORDER")
+  (56, 116, 220, 10, "four edges, each O(side)")
+  (56, 140, 220, 10, "sum: O(perimeter)")
+  (56, 176, 230, 9, "true, and the wrong order")
+  (320, 130, 12, 14, "but")
+  (400, 78, 220, 10, "WHAT ACTUALLY HAPPENS")
+  (416, 116, 240, 10, "opposite edges cancel to first order")
+  (416, 140, 240, 10, "what survives: O(area)")
+  (416, 176, 240, 9, "for a square of side eps : O(eps squared)")
+  (676, 110, 190, 10, "that absence is why")
+  (676, 124, 190, 10, "the lattice action")
+  (676, 138, 190, 10, "starts at a squared")
+  (676, 166, 190, 9, "bounded, NOT identified")
+  (40, 220, 500, 11, "nine sessions of NOT ATTEMPTED; five of them not knowing what to prove")
+  (40, 258, 430, 11, "norm_rectangleHolonomy_sub_one_le', pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2891")
+  (40, 294, 440, 9, "s881 - the expansion is in; F is not")
+-->
+  <defs>
+    <linearGradient id="s881bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131c30"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s881bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 881 · the a¹ term is not small, it is absent</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">‖H − 1‖ ≤ (L·T·S + L·S·T) + prodErr tower</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE NAIVE ORDER</text>
+  <rect x="56" y="92" width="200" height="66" fill="none" stroke="#e0b88a" stroke-width="7"
+        stroke-opacity="0.45"/>
+  <text x="56" y="116" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">four edges, each O(side)</text>
+  <text x="56" y="140" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e0b88a">sum: O(perimeter)</text>
+  <text x="56" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">true, and the wrong order</text>
+
+  <text x="320" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">but</text>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHAT ACTUALLY HAPPENS</text>
+  <rect x="416" y="92" width="200" height="66" fill="#6ee7b7" fill-opacity="0.20"
+        stroke="#3d4c66" stroke-width="1"/>
+  <text x="416" y="116" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">opposite edges cancel to first order</text>
+  <text x="416" y="140" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">what survives: O(area)</text>
+  <text x="416" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">for a square of side ε : O(ε²)</text>
+
+  <line x1="656" y1="92" x2="656" y2="184" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="110" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">that absence is why</text>
+  <text x="676" y="124" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">the lattice action</text>
+  <text x="676" y="138" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">starts at a²</text>
+  <text x="676" y="166" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">bounded, NOT identified</text>
+
+  <text x="40" y="220" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">nine sessions of NOT ATTEMPTED; five of them not knowing what to prove</text>
+
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">norm_rectangleHolonomy_sub_one_le', pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2891">UnitaryBundleLift.lean:2891 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s881 · the expansion is in; F is not</text>
+</svg>

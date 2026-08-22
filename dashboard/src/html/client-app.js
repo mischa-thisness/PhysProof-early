@@ -17426,7 +17426,92 @@ function renderFalsifiersView() {
         : '')
     + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
     + '</div>';
-  _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. Every claim below is paired with the measurement that would prove it false.', rows + benchHtml);
+  // ---- s873 (MORE-audit P5.4): currently-in-tension strip -------------------
+  // The four failing rows are three different kinds of honesty, told apart:
+  // an open physical tension, a refuted prediction kept on the books, and the
+  // deliberate mutants the error detectors exist to catch.
+  var tensionHtml = '';
+  if (bench && bench.experiments) {
+    var fails = bench.experiments.filter(function(e) { return e.pass === false; });
+    if (fails.length) {
+      function tensionKind(e) {
+        var n = (e.name || '');
+        if (/mutant/i.test(n)) return ['deliberate mutant \\u2014 error-detector control', 'var(--text3)'];
+        if (/hogan/i.test(n)) return ['refuted prediction, kept on the books', 'var(--purple)'];
+        return ['open physical tension', 'var(--amber)'];
+      }
+      tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Currently in tension \\u00b7 ' + fails.length + '</h2>'
+        + '<div style="display:flex;flex-direction:column;gap:6px">'
+        + fails.map(function(e) {
+          var tk = tensionKind(e);
+          return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--amber) 6%,var(--bg1));border:1px solid var(--border);border-left:3px solid ' + tk[1] + ';border-radius:6px;padding:8px 12px">'
+            + '<span style="font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
+            + '<span style="font-size:10px;color:' + tk[1] + '">' + tk[0] + '</span>'
+            + (e.domain ? '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(e.domain) + '</span>' : '')
+            + '</div>';
+        }).join('')
+        + '</div>';
+    }
+  }
+  // ---- s873 (MORE-audit P5.4): the risk board -------------------------------
+  // Every validation claim ranked by how close it stands to falsification:
+  // approach margin in decades from the empirical-slack detector. Negative
+  // margin = the datum sits within one measurement-width of the bound (the
+  // razor tests); huge margin = a test that could hardly have failed.
+  var slack = (typeof intelData !== 'undefined' && intelData && intelData.empirical_slack) || null;
+  var boardHtml = '';
+  if (slack && slack.claims && slack.claims.length) {
+    var RISK_KLASSES = { DISCRIMINATING: 1, WEAK: 1, NON_DISCRIMINATING: 1, UNFALSIFIABLE_BY_WIDTH: 1 };
+    var showAll = !!window._falsShowAll;
+    var claims = slack.claims.filter(function(c) {
+      return typeof c.approach_margin === 'number' && (showAll || RISK_KLASSES[c.klass]);
+    });
+    claims.sort(function(a, b) { return a.approach_margin - b.approach_margin; });
+    var CAP = 60;
+    function marginColor(m) { return m < 0.5 ? 'var(--red)' : m < 2 ? 'var(--amber)' : 'var(--green)'; }
+    function marginBar(m) {
+      // map [-1.5 .. 12] decades onto [4 .. 100] % width
+      var pct = Math.max(4, Math.min(100, ((m + 1.5) / 13.5) * 100));
+      return '<span style="display:inline-block;width:90px;height:7px;background:var(--bg2);border-radius:4px;vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:' + pct.toFixed(0) + '%;background:' + marginColor(m) + ';border-radius:4px"></span></span>';
+    }
+    var shown = claims.slice(0, CAP);
+    boardHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 4px">The risk board \\u2014 every claim, ranked by distance from death</h2>'
+      + '<div style="font-size:11px;color:var(--text2);margin:0 0 10px;line-height:1.5">Approach margin in <strong>decades</strong>: how many factors of ten of room the measurement had before the bound would have broken. Narrow margins are the claims doing real falsification work; a huge margin is a test that could hardly have failed. From the empirical-slack detector (<code>make empirical-slack</code>).</div>'
+      + '<div style="background:color-mix(in srgb,var(--blue) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:6px;padding:9px 12px;margin:0 0 10px;font-size:11px;color:var(--text2);line-height:1.5"><strong style="color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:0.5px">In plain words</strong> \\u2014 think of each claim as a tightrope walker and the bound as the edge of the canyon: the margin is how far from the edge they walked. The walkers nearest the edge are the ones actually being tested by gravity. <span style="color:var(--text3)">(Analogy confidence 72/100 \\u2014 it leaks where a wide margin can be the honest shape of a one-sided bound rather than a timid test.)</span></div>'
+      + '<div style="display:flex;flex-direction:column;gap:3px">'
+      + shown.map(function(c) {
+        var m = c.approach_margin;
+        return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">'
+          + marginBar(m)
+          + '<span style="font-family:JetBrainsMono,monospace;font-size:10px;color:' + marginColor(m) + ';min-width:74px">' + (m >= 0 ? '+' : '') + m.toFixed(2) + ' dec</span>'
+          + '<button type="button" class="fals-claim" data-file="' + esc(c.file || '') + '" data-line="' + esc(String(c.line || '')) + '" style="background:none;border:0;padding:0;font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px" title="Open in the Lean source viewer">' + esc(c.name || '') + '</button>'
+          + '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(c.klass || '') + '</span>'
+          + (c.measurement ? '<span style="font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">vs ' + esc(c.measurement) + '</span>' : '')
+          + '</div>';
+      }).join('')
+      + '</div>'
+      + '<div style="display:flex;gap:14px;align-items:baseline;margin-top:8px;font-size:10px;color:var(--text3)">'
+      + '<span>Showing ' + shown.length + ' of ' + claims.length + (showAll ? ' (all classes)' : ' falsifiability-relevant claims') + '</span>'
+      + '<button type="button" id="fals-showall" style="background:none;border:1px solid var(--border);color:var(--text2);border-radius:9px;padding:2px 9px;cursor:pointer;font-family:inherit;font-size:10px">' + (showAll ? 'Show the core classes only' : 'Include every class (negated, hypothesis-position, zero-width\\u2026)') + '</button>'
+      + '</div>';
+  } else if (!slack) {
+    boardHtml = '<div style="margin-top:24px;font-size:11px;color:var(--text3)">Risk board loading \\u2014 the empirical-slack profile arrives with the intelligence payload\\u2026</div>';
+  }
+  _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. The headline claims below are paired with the measurements that would prove them false \\u2014 and under them, <strong>every</strong> validation claim in the tree, ranked by how close it actually stands to falsification.', rows + tensionHtml + boardHtml + benchHtml);
+  document.querySelectorAll('.fals-claim').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var f = b.getAttribute('data-file');
+      var ln = parseInt(b.getAttribute('data-line') || '0', 10) || 0;
+      if (f && typeof openLeanFile === 'function') openLeanFile(f, ln);
+    });
+  });
+  var showAllBtn = document.getElementById('fals-showall');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', function() {
+      window._falsShowAll = !window._falsShowAll;
+      renderFalsifiersView();
+    });
+  }
 }
 
 // ---- F10: Lessons learned ------------------------------------------------

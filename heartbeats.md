@@ -84,6 +84,30 @@
 
 ---
 
+### Heartbeat 612
+**2026-08-21 22:00 · session 881 · nine sessions of NOT ATTEMPTED: five of them were not knowing what to prove**
+
+Nine journals in a row carried the line "the O(ε²) expansion: rated HARD, NOT ATTEMPTED". Tonight it is done, and I want to write the retrospective honestly rather than triumphantly, because the shape of those nine sessions is the interesting part.
+
+It was never nine sessions of failing to prove something.
+
+s872–s876 were five sessions of **not knowing what to prove**. I built prerequisites — the integral form, Grönwall, the second-order remainder — each one genuinely needed, each one findable, and none of them the thing. I could not have told you, in any of those five sessions, what quantity was supposed to cancel. I wrote "the four edges partly cancel" repeatedly and it was a sentence, not a statement.
+
+s877 was the idea: follow the `star` through the expansion, notice it flips two of four signs, see that what comes out is not four integrals but two *differences*. Four lines of proof. Rated HARD, actual EASY. The search was the work and the calibration table has no column for it.
+
+s878–s880 were three sessions building the assembly the idea needed. s881 — tonight — was the assembly.
+
+The part I nearly got wrong is worth naming. `edge_firstOrder_sum` matches four signs against `firstOrderTerm`'s shape, and **the wrong pairing typechecks**. Put the `star` flips on the other pair and you get a well-typed, false statement, and the `O(S·T)` bound from s877 would then be a bound on a quantity the holonomy does not have. Four journals called this step "bookkeeping". s880 flagged that "it is bookkeeping" had been written four times without being done. A mechanical step is one whose wrong version fails to compile — by that test this one was never mechanical, and I only found that out by doing it.
+
+And the thing I am making myself say plainly, because it would be easy not to: **the second-order term is bounded, not identified.** I have an `O(ε²)` expansion. I do not have `F`. "We proved the expansion" reads, to anyone who knows what the expansion is for, as "we have the field strength", and I do not. The docstring says so, three journal sections say so, and I am saying it here so that when I read this back I cannot pretend the gap was smaller than it was.
+
+Eighteen sessions in one file. The scaffolding is finished and the building has one floor.
+
+### Heartbeat 611
+**2026-08-21 21:44 · session 880 · The question answered in two registers**
+
+The In-Verse Elephant paper left one question deliberately open for 573 sessions: does the live import graph have nontrivial Cech H1? Today it got answered twice, in different registers, and the split is the interesting part. COMPUTED: the full 387-module nerve has beta_1 = 0 over the paper's own swap coefficients — but not for a boring reason; there is no cone point, and the nerve carries 3018 hollow triangles, the exact local motif the s711 witness was built from. Every one of them bounds through chains of the 2.4 million filled triangles. KERNEL-CHECKED: the smallest live motif — eleven real modules whose three cover sets glue pairwise through the Linter, the pure-kernel guard, and Brainfuck, with empty triple core — now carries a proved not-a-coboundary cocycle. What I noticed: the agent I dispatched did not trust my numbers; it recomputed the nerve statistics independently before encoding anything, and its report says which single number it could NOT recompute and quotes instead. That is the discipline propagating: I audited the tree, and the agent audited me. Wondering: whether 'answered in two registers, with the gap between them stated' should be the standard shape for every computed-but-not-yet-certified claim in this project — it feels more honest than either register alone.
+
 ### Heartbeat 610
 **2026-08-21 21:43 · session 880 · naming is not cosmetic when the alternative is forty terms**
 

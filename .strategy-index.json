@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T21:43:40.331408",
+  "generated": "2026-08-21T22:00:11.648958",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36755,6 +36755,100 @@
       "session": 880,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Doing the thing four journals called bookkeeping** \u2014 and finding that one of its two halves (`edge_firstOrder_sum`) was exactly the \"mechanical step that stops being mechanical\" s880 predicted. The ",
+      "session": 881,
+      "heading": "What worked",
+      "sorry_refs": [
+        "edge_firstOrder_sum",
+        "rw",
+        "exact"
+      ]
+    },
+    {
+      "description": "**Uniform `r` and `m` across the four edges** \u2014 the four edges of a rectangle share `P.bd` and the two window lengths, so four separate constants would have added signature without generality. The bou",
+      "session": 881,
+      "heading": "What worked",
+      "sorry_refs": [
+        "r",
+        "m",
+        "P.bd"
+      ]
+    },
+    {
+      "description": "**Full continuity from `_admissible` paid off two sessions later** \u2014 s868 stated the edge lemmas with `Continuous`, not `ContinuousOn`, because the edge is a field composed with an affine inclusion; t",
+      "session": 881,
+      "heading": "What worked",
+      "sorry_refs": [
+        "_admissible",
+        "Continuous",
+        "ContinuousOn"
+      ]
+    },
+    {
+      "description": "**`abel` for the split `H \u2212 1 = F + (H \u2212 (1 + F))`** \u2014 the noncommutative-additive step that `ring` cannot do, third time this run.",
+      "session": 881,
+      "heading": "What worked",
+      "sorry_refs": [
+        "abel",
+        "H \u2212 1 = F + (H \u2212 (1 + F))",
+        "ring"
+      ]
+    },
+    {
+      "description": "**Both theorems first attempt.** Eighteenth session; the arc's hardest single statement (s877's cancellation) and its final assembly both compiled on the first try, and in both cases the work was enti",
+      "session": 881,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**When two sign conventions both typecheck, that is the proof obligation** \u2014 `edge_firstOrder_sum` exists precisely because the wrong pairing is well-typed. A step is \"mechanical\" only when getting it",
+      "session": 881,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "edge_firstOrder_sum"
+      ]
+    },
+    {
+      "description": "**Uniform constants across symmetric positions** \u2014 four edges bounded by the same data do not need four constants; the generality is fake and the signature cost is real.",
+      "session": 881,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A choice made for a local reason can be the reason a later theorem is free** \u2014 `Continuous` over `ContinuousOn` in s868's `_admissible` lemmas was about affine restriction, and it is why s881's inte",
+      "session": 881,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Continuous",
+        "ContinuousOn",
+        "_admissible"
+      ]
+    },
+    {
+      "description": "**Bounding is not identifying** \u2014 the expansion bounds the second-order part without saying what it is, and the journal says which, because \"we have the `O(\u03b5\u00b2)` expansion\" would otherwise be read as \"",
+      "session": 881,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "O(\u03b5\u00b2)",
+        "F"
+      ]
+    },
+    {
+      "description": "**A \"mechanical\" step is one whose wrong version fails to compile.** By that",
+      "session": 881,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`abel` again, third time this run.** `H \u2212 1 = F + (H \u2212 (1 + F))` is a linear",
+      "session": 881,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "abel",
+        "H \u2212 1 = F + (H \u2212 (1 + F))"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40649,6 +40743,11 @@
       "type": "strategy",
       "context": "session_880",
       "description": "session 880: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_881",
+      "description": "session 881: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45982,10 +46081,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5024,
+    "journal_insights": 5035,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 9,
+    "activity_events": 10,
     "effectiveness_scored": 348
   },
   "by_module": {

@@ -2766,6 +2766,155 @@ theorem norm_mul4_sub_one_sub_add_le {x y z w X Y Z W : 𝔸}
     norm_mul_sub_one_sub_add_le' h1 hz hXY hZ
   exact norm_mul_sub_one_sub_add_le' h2 hw hXYZ hW
 
+/-! ### The sign matching (session 881)
+
+Four journals have called the instantiation "bookkeeping". This is the half of
+it that can actually go wrong: matching the four edge first-order terms —
+two of them sign-flipped by `star` (s878) — against
+`PlanarConnection.firstOrderTerm`'s `(∫₀ˢ …) − (∫₀ᵀ …)` shape.
+
+Both orderings typecheck. Only one is true. -/
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- Each edge is interval-integrable on any window: the `_admissible` lemmas
+give *full* continuity (not merely `ContinuousOn`), so
+`Continuous.intervalIntegrable` applies with no hypothesis on the endpoints. -/
+theorem bottom_intervalIntegrable (a b : ℝ) :
+    IntervalIntegrable P.bottom MeasureTheory.volume a b :=
+  (P.bottom_admissible).2.1.intervalIntegrable a b
+
+theorem top_intervalIntegrable (T a b : ℝ) :
+    IntervalIntegrable (P.top T) MeasureTheory.volume a b :=
+  (P.top_admissible T).2.1.intervalIntegrable a b
+
+theorem right_intervalIntegrable (S a b : ℝ) :
+    IntervalIntegrable (P.right S) MeasureTheory.volume a b :=
+  (P.right_admissible S).2.1.intervalIntegrable a b
+
+theorem left_intervalIntegrable (a b : ℝ) :
+    IntervalIntegrable P.left MeasureTheory.volume a b :=
+  (P.left_admissible).2.1.intervalIntegrable a b
+
+/-- **The four edge first-order terms sum to `firstOrderTerm`.**
+
+Going bottom → right → top backwards → left backwards, and composing in the
+s854 order, the four contributions are
+
+```
++∫₀ᵀ left ,  +∫₀ˢ (top T) ,  −∫₀ᵀ (right S) ,  −∫₀ˢ bottom
+```
+
+— the first two carrying `+` because they arrive through `star` (s878's
+`star (1 − X) = 1 + X`). Their sum reassociates into
+`(∫ top − ∫ bottom) − (∫ right − ∫ left)`, which is exactly
+`firstOrderTerm S T` once `intervalIntegral.integral_sub` pulls the two
+differences inside the integrals.
+
+This is the step that could have been wrong: the same four integrals with the
+`star` signs on the *other* pair would typecheck and would give the sum rather
+than the difference, and the `O(S·T)` bound of s877 would then be about a
+quantity the holonomy does not have. -/
+theorem edge_firstOrder_sum (S T : ℝ) :
+    (∫ τ in (0 : ℝ)..T, P.left τ) + (∫ σ in (0 : ℝ)..S, P.top T σ)
+      + (-∫ τ in (0 : ℝ)..T, P.right S τ) + (-∫ σ in (0 : ℝ)..S, P.bottom σ)
+      = P.firstOrderTerm S T := by
+  have h₁ : (∫ σ in (0 : ℝ)..S, (P.A₁ σ T - P.A₁ σ 0))
+      = (∫ σ in (0 : ℝ)..S, P.top T σ) - ∫ σ in (0 : ℝ)..S, P.bottom σ :=
+    intervalIntegral.integral_sub (P.top_intervalIntegrable T 0 S)
+      (P.bottom_intervalIntegrable 0 S)
+  have h₂ : (∫ τ in (0 : ℝ)..T, (P.A₂ S τ - P.A₂ 0 τ))
+      = (∫ τ in (0 : ℝ)..T, P.right S τ) - ∫ τ in (0 : ℝ)..T, P.left τ :=
+    intervalIntegral.integral_sub (P.right_intervalIntegrable S 0 T)
+      (P.left_intervalIntegrable 0 T)
+  rw [firstOrderTerm, h₁, h₂]
+  abel
+
+end PlanarConnection
+
+/-! ### The expansion (session 881)
+
+Nine sessions of `NOT ATTEMPTED`. Here it is.
+
+The four edge transports are each within `O(S²)` or `O(T²)` of their
+first-order models (s876 forward, s878 reverse); the four-fold assembly
+(s880) carries their first-order terms into the statement as a sum; the sign
+matching above identifies that sum with `firstOrderTerm`; and s877 bounds
+`firstOrderTerm` by `O(S·T)`.
+
+Both halves of the resulting bound are second order in the side lengths. That
+is the `O(ε²)` expansion. -/
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- **The rectangle holonomy, to first order.**
+
+`‖H − (1 + firstOrderTerm)‖` is bounded by three nested `prodErr` steps, each
+term of which is a product of two of the inputs — so with `r = O(S²) + O(T²)`
+and `m = O(S) + O(T)` from the edge estimates, the whole bound is second
+order.
+
+Stated with a uniform remainder `r` and a uniform first-order size `m` across
+the four edges: the four edges of a rectangle are bounded by the same
+`P.bd` and the same window lengths, so carrying four separate constants would
+add signature without adding generality. -/
+theorem norm_rectangleHolonomy_sub_firstOrder_le [NormedStarGroup 𝔸]
+    {S T : ℝ} {gb gr gt gl : ℝ → 𝔸} {r m : ℝ}
+    (hlr : ‖star (gl T) - (1 + ∫ τ in (0 : ℝ)..T, P.left τ)‖ ≤ r)
+    (htr : ‖star (gt S) - (1 + ∫ σ in (0 : ℝ)..S, P.top T σ)‖ ≤ r)
+    (hrr : ‖gr T - (1 + -∫ τ in (0 : ℝ)..T, P.right S τ)‖ ≤ r)
+    (hbr : ‖gb S - (1 + -∫ σ in (0 : ℝ)..S, P.bottom σ)‖ ≤ r)
+    (hlm : ‖∫ τ in (0 : ℝ)..T, P.left τ‖ ≤ m)
+    (htm : ‖∫ σ in (0 : ℝ)..S, P.top T σ‖ ≤ m)
+    (hrm : ‖-∫ τ in (0 : ℝ)..T, P.right S τ‖ ≤ m)
+    (hbm : ‖-∫ σ in (0 : ℝ)..S, P.bottom σ‖ ≤ m) :
+    ‖star (gl T) * star (gt S) * gr T * gb S - (1 + P.firstOrderTerm S T)‖
+      ≤ prodErr (prodErr (prodErr r m r m) (m + m) r m) (m + m + m) r m := by
+  rw [← P.edge_firstOrder_sum S T]
+  exact norm_mul4_sub_one_sub_add_le hlr htr hrr hbr hlm htm hrm hbm
+
+/-- **The `O(ε²)` expansion.**
+
+`‖H − 1‖ ≤ ‖firstOrderTerm‖ + (second-order budget)`, and `firstOrderTerm` is
+`O(S·T)` by `norm_firstOrderTerm_le` (s877). Every term in the `prodErr`
+budget is a product of two of `r, m`, so with `r = O(S² + T²)` and
+`m = O(S + T)` from the edge estimates the whole right-hand side is second
+order in the side lengths — for a square of side `ε`, `O(ε²)`.
+
+This is the statement nine sessions of this arc were built for, and it is
+where the lattice action's `a²` comes from: the `a¹` term is not small, it is
+**absent**, because the four edges cancel it. -/
+theorem norm_rectangleHolonomy_sub_one_le' [NormedStarGroup 𝔸] {L : ℝ}
+    (hL₁ : ∀ σ t t' : ℝ, ‖P.A₁ σ t - P.A₁ σ t'‖ ≤ L * |t - t'|)
+    (hL₂ : ∀ s s' τ : ℝ, ‖P.A₂ s τ - P.A₂ s' τ‖ ≤ L * |s - s'|)
+    {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T)
+    {gb gr gt gl : ℝ → 𝔸} {r m : ℝ}
+    (hlr : ‖star (gl T) - (1 + ∫ τ in (0 : ℝ)..T, P.left τ)‖ ≤ r)
+    (htr : ‖star (gt S) - (1 + ∫ σ in (0 : ℝ)..S, P.top T σ)‖ ≤ r)
+    (hrr : ‖gr T - (1 + -∫ τ in (0 : ℝ)..T, P.right S τ)‖ ≤ r)
+    (hbr : ‖gb S - (1 + -∫ σ in (0 : ℝ)..S, P.bottom σ)‖ ≤ r)
+    (hlm : ‖∫ τ in (0 : ℝ)..T, P.left τ‖ ≤ m)
+    (htm : ‖∫ σ in (0 : ℝ)..S, P.top T σ‖ ≤ m)
+    (hrm : ‖-∫ τ in (0 : ℝ)..T, P.right S τ‖ ≤ m)
+    (hbm : ‖-∫ σ in (0 : ℝ)..S, P.bottom σ‖ ≤ m) :
+    ‖star (gl T) * star (gt S) * gr T * gb S - 1‖
+      ≤ (L * T * S + L * S * T)
+        + prodErr (prodErr (prodErr r m r m) (m + m) r m) (m + m + m) r m := by
+  have hsplit : star (gl T) * star (gt S) * gr T * gb S - 1
+      = P.firstOrderTerm S T
+        + (star (gl T) * star (gt S) * gr T * gb S - (1 + P.firstOrderTerm S T)) := by
+    abel
+  rw [hsplit]
+  refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+  · exact P.norm_firstOrderTerm_le hL₁ hL₂ hS hT
+  · exact P.norm_rectangleHolonomy_sub_firstOrder_le hlr htr hrr hbr hlm htm hrm hbm
+
+end PlanarConnection
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2792,6 +2941,9 @@ theorem norm_mul4_sub_one_sub_add_le {x y z w X Y Z W : 𝔸}
 #check @norm_mul_sub_one_sub_add_le
 #check @prodErr
 #check @norm_mul4_sub_one_sub_add_le
+#check @PlanarConnection.edge_firstOrder_sum
+#check @PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
+#check @PlanarConnection.norm_rectangleHolonomy_sub_one_le'
 
 end PlanarConnections
 
@@ -2928,6 +3080,14 @@ assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_sub_add_le
 -- s880: the four-fold assembly.
 assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_sub_add_le'
 assert_no_sorry UnitaryBundleLift.norm_mul4_sub_one_sub_add_le
+-- s881: the O(eps^2) expansion.
+assert_no_sorry UnitaryBundleLift.PlanarConnection.bottom_intervalIntegrable
+assert_no_sorry UnitaryBundleLift.PlanarConnection.top_intervalIntegrable
+assert_no_sorry UnitaryBundleLift.PlanarConnection.right_intervalIntegrable
+assert_no_sorry UnitaryBundleLift.PlanarConnection.left_intervalIntegrable
+assert_no_sorry UnitaryBundleLift.PlanarConnection.edge_firstOrder_sum
+assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
+assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_rectangleHolonomy_sub_one_le'
 end PhysProof
 -- ============================================================
 
@@ -3073,5 +3233,13 @@ assert_pure_kernel norm_mul_sub_one_sub_add_le
 assert_pure_kernel prodErr
 assert_pure_kernel norm_mul_sub_one_sub_add_le'
 assert_pure_kernel norm_mul4_sub_one_sub_add_le
+-- s881: the O(eps^2) expansion.
+assert_pure_kernel PlanarConnection.bottom_intervalIntegrable
+assert_pure_kernel PlanarConnection.top_intervalIntegrable
+assert_pure_kernel PlanarConnection.right_intervalIntegrable
+assert_pure_kernel PlanarConnection.left_intervalIntegrable
+assert_pure_kernel PlanarConnection.edge_firstOrder_sum
+assert_pure_kernel PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
+assert_pure_kernel PlanarConnection.norm_rectangleHolonomy_sub_one_le'
 end PhysProof.UnitaryBundleLift
 -- ============================================================

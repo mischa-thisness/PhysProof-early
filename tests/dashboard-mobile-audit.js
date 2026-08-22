@@ -144,6 +144,12 @@ const GHOST_FN = (route) => {
   } else if (route === '/falsifiers') {
     const n = (text.match(/would be wrong if/gi) || []).length;
     if (n < 5) bad.push('only ' + n + ' falsifier card(s)');
+    try {
+      // When the slack profile shipped, the risk board must render from it.
+      if (window.intelData && window.intelData.empirical_slack && !/risk board/i.test(text)) {
+        bad.push('empirical-slack data present but no risk board rendered');
+      }
+    } catch (_) {}
   } else if (route === '/axiom-simulator') {
     if (document.querySelectorAll('.ax-row').length < 20) bad.push('axiom list under 20 rows');
   }

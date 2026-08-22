@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T21:43:39.458842",
+  "generated": "2026-08-21T22:00:10.799448",
   "stats": {
     "total": 8,
     "open": 7,
@@ -14933,7 +14933,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 206,
+      "line": 210,
       "name": "theorem H0_global_sections_unconditional",
       "kind": "theorem",
       "decl_name": "H0_global_sections_unconditional",
@@ -14948,7 +14948,9 @@
         "awareness_core",
         "revelephant_taxonomy"
       ],
-      "blocks": [],
+      "blocks": [
+        "live_import_hollow"
+      ],
       "attempts": 5,
       "last_attempt": "2026-07-11T15:46:01.297376",
       "last_attempt_notes": "[success] decomposition:cech-definitional-prop-promotion: s711 fleet: built PhysProof/CategoryTheory/CechSetCohomology.lean (647 LOC, zero axioms, zero sorries \u2014 set-level Cech machinery over the principal down-set cover: gluing theorem, phantom-family non-gluability, triangle 1-cocycle-not-coboundary with 27-case verification). Promoted the opaque axiom-schema H0_global_sections_axiom to the definitional Prop H0GlobalSections per the docstring's own s647 resolution path; companion RESTATED against it and PROVED for every DAG and classifier. The undischargeable-as-typed wall (4 attempts, s469/s677/s682/s707) fell to the named charter Tier-4 build, exactly as every postmortem predicted.",
@@ -15008,7 +15010,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 300,
+      "line": 313,
       "name": "theorem H1_cech_blocked_unconditional",
       "kind": "theorem",
       "decl_name": "H1_cech_blocked_unconditional",
@@ -15023,7 +15025,9 @@
         "awareness_core",
         "revelephant_taxonomy"
       ],
-      "blocks": [],
+      "blocks": [
+        "live_import_hollow"
+      ],
       "attempts": 4,
       "last_attempt": "2026-07-11T15:46:01.384083",
       "last_attempt_notes": "[success] decomposition:cech-definitional-prop-promotion: s711 fleet: same CechSetCohomology.lean brick \u2014 H1_cech_blocked_axiom promoted to definitional H1CechBlocked; companion restated and PROVED NONDEGENERATELY (existential with explicit H1Nontrivial conjunct via the six-vertex hollow-triangle witness: a genuine-to-specified swap 1-cocycle provably not a coboundary).",
@@ -15076,7 +15080,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 354,
+      "line": 367,
       "name": "theorem H2_cech_cornucopia_unconditional",
       "kind": "theorem",
       "decl_name": "H2_cech_cornucopia_unconditional",
@@ -15091,7 +15095,9 @@
         "awareness_core",
         "revelephant_taxonomy"
       ],
-      "blocks": [],
+      "blocks": [
+        "live_import_hollow"
+      ],
       "attempts": 7,
       "last_attempt": "2026-07-12T19:39:16.757025",
       "last_attempt_notes": "[success] decomposition:tetrahedron-witness-build: PROVED s713. Built the s711-scoped referent: TetrahedronWitness (~330 LOC) in CechSetCohomology.lean \u2014 8 vertices, 12 edges, 4 reachability characterizations (induction + 12-way case bash), no_common_abcd quadruple-emptiness, wT 2-cocycle (256-quadruple bash: 24 distinct-orderings vacuous by emptiness, 232 degenerate cases collapse via swap involution parity), wT_not_isTwoCoboundary (4 face constraints eliminate nonabelian-safely to sigma=1). Closed H2_cech_cornucopia_unconditional via iff_of_true + axiomDischarged exhibit, mirroring the H1 close. #print axioms: propext, Classical.choice, Quot.sound only \u2014 no project axioms, no sorryAx. One fix during build: onFace needed an explicit Decidable instance (unfold; infer_instance) for the ite.",
@@ -15165,7 +15171,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 408,
+      "line": 421,
       "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_specified_to_H1_unconditional",
@@ -15180,7 +15186,9 @@
         "awareness_core",
         "revelephant_taxonomy"
       ],
-      "blocks": [],
+      "blocks": [
+        "live_import_hollow"
+      ],
       "attempts": 22,
       "last_attempt": "2026-07-05T11:08:48.073956",
       "last_attempt_notes": "[fail] brute:19-tactic-sweep-summary: s705 genuine attempt (new strategy family for this target \u2014 prior: s469 POSTMORTEM structural, s679 direct:constructor). Full brute-prove.py sweep: 19 closing tactics (rfl/trivial/decide/simp/simp_all/norm_num/omega/tauto/assumption/constructor/ring/field_simp/positivity/linarith/nlinarith/aesop/...), each its own lake build \u2014 ALL failed, as the s469/s679 diagnosis predicts: the goal is Nonempty(correspondence_falsifier_specified_to_H1_axiom G classify) where the parent is an OPAQUE axiom-schema (axiom ... : Prop, no body, no intro rule); no tactic inhabits an uninterpreted Prop without a new axiom (s579 AVOID). Honest closure unchanged: replace the axiom-schema with a definitional Prop from the charter Tier-4 build (CechSetCohomology.lean ~1200 LOC / AlexandrovSheaf.lean ~800 LOC), in tension with the paper-\u00a76 falsifier deliberately-not-proved design. Target stays open by design until that build lands.",
@@ -15358,7 +15366,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 448,
+      "line": 461,
       "name": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "kind": "theorem",
       "decl_name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
@@ -15373,7 +15381,9 @@
         "awareness_core",
         "revelephant_taxonomy"
       ],
-      "blocks": [],
+      "blocks": [
+        "live_import_hollow"
+      ],
       "attempts": 4,
       "last_attempt": "2026-06-21T07:26:39.344502",
       "last_attempt_notes": "[fail] direct:constructor-on-Nonempty-of-opaque-axiom-schema: Genuine s685 attempt: constructor \u2192 opaque axiom-schema goal \u2192 unsolved goals. Undischargeable-as-typed; honest closure = definitional Prop (charter Tier 4). Reverted; marker preserved.",
@@ -45749,6 +45759,49 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "body": "# The live import hollow \u2014 the s711 obstruction motif on measured data\n\n`SheafOfSorries.lean` proved the \u0124\u00b9 obstruction on an invented six-vertex\ngraph and said so honestly: \"Whether the LIVE project import graph has\nnontrivial \u0124\u00b9 remains open.\" The s879 computation over the regenerated\n`.module-import-graph.json` answered the global question and this file\nkernel-checks the local one: the smallest hollow-triangle motif the live\nnerve actually contains.\n\n## What this is NOT\n\n1. **Not a kernel-checked statement about the whole 387-module graph.**\n   The global answer \u2014 \u03b2\u2081 over F\u2082 = 0, no cone point, 3018 hollow\n   triangles all bounding through filled chains \u2014 is COMPUTED (s879,\n   re-verified at encoding time), not kernel-checked. A full-scale\n   certificate (36463 nerve edges, 2447773 filled triangles) is\n   infeasible today; only the 11-vertex fragment is in the kernel.\n2. **Not a claim about full `Equiv.Perm ProofKind` cohomology of the\n   live graph.** The global \u03b2\u2081 computation uses F\u2082 coefficients \u2014 the\n   swap subgroup {1, genuine\u2194specified} \u2014 an abelian shadow of the\n   nonabelian coefficient group the kernel witness uses. Global\n   triviality over F\u2082 does not decide the full-Perm question.\n3. **Not decl-level.** The nerve is over the module-level import graph,\n   project-internal edges only (Mathlib/Lean imports excluded by the\n   exporter). Declaration-level structure is invisible here.\n4. **Not a global obstruction.** A hollow triangle whose swap cocycle is\n   not a coboundary OVER ITS OWN THREE-SET COVER is fully consistent\n   with globally trivial \u0124\u00b9: in the full nerve the same loop bounds\n   through chains of filled triangles passing outside these three\n   down-sets. Local motif and global class are different claims; this\n   file proves only the former.\n5. **Not immune to staleness.** The encoded edges are a Measurement of\n   the tree at s879. If the source tree's imports change, this file can\n   go stale silently \u2014 regenerate with\n   `python3 scripts/export-module-import-graph.py` and re-verify the\n   fragment (three BFS down-sets over `edges`) before citing it.",
+      "id": "live_import_hollow",
+      "label": "Live Import Hollow (\u0124\u00b9 motif on real data)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "sheaf_of_sorries"
+      ],
+      "domain": "metatheory",
+      "witness_level": "intended",
+      "desc": "The smallest hollow-triangle motif of the LIVE PhysProof import graph, kernel-checked. An 11-module fragment of the s879 export (.module-import-graph.json, 387 modules, 893 internal edges) \u2014 the union of the full down-sets of Analysis.Measure.Cylindrical, Foundations.ConstructorTheory.InformationMedium, and Wheeler.Discreteness \u2014 whose three down-sets pairwise overlap (at the Linter, the pure-kernel guard, and Brainfuck) with empty triple intersection. The genuine-to-specified swap 1-cocycle on that nerve is proved to be a cocycle and provably not a coboundary. Answers, at motif level, the question SheafOfSorries left open since s306.",
+      "relevance": "SheafOfSorries proved the hollow-triangle obstruction on a TOY six-vertex graph (s711) and left \"whether the LIVE project import graph has nontrivial \u0124\u00b9\" explicitly open. The s879 computation answered the global question (\u03b2\u2081 over F\u2082 is 0 \u2014 every one of the 3018 hollow triangles bounds through filled chains elsewhere) while confirming the local motif is real. This file moves the kernel-checked layer from invented data to measured data: the smallest live motif, with fragment-internal reasoning provably equal to whole-graph reasoning for these three roots.",
+      "diffRationale": "Medium. The mathematics mirrors the s711 TriangleWitness proof shape verbatim; the new work is the data-tied encoding (a Fintype vertex type with a decidable edge relation), a full decidability layer for down-set membership (closure lemma + 27 exhibited paths) so that overlaps, the empty triple intersection, and the down-set characterizations are closed by decide, and the honest provenance framing of measured-versus-kernel-checked claims.",
+      "ref": ".module-import-graph.json (s879, schema module-import-graph-v1); scripts/export-module-import-graph.py; Mischa & Claude, \"The In-Verse Elephant, Compiled\", \u00a75-\u00a76; \u010cech (1932)",
+      "url": "https://physproof.thisness.us",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-22",
+      "links": [
+        {
+          "title": "The In-Verse Elephant, Compiled (paper) \u00a76",
+          "url": "Papers/in-verse-elephant/index.html#sec6",
+          "type": "paper"
+        },
+        {
+          "title": "Abramsky & Brandenburger (2011) arXiv:1101.2026",
+          "url": "https://arxiv.org/abs/1101.2026",
+          "type": "paper"
+        },
+        {
+          "title": "Nerve of a cover (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Nerve_complex",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
       "id": "revelephant_taxonomy",
       "label": "RevElephant Taxonomy (\u00a75 correspondence)",
@@ -46814,6 +46867,44 @@
         {
           "title": "Strathern 1997, 'Improving ratings': audit in the British University system",
           "url": "https://doi.org/10.1017/S1062798700002660",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "body": "# The Live Road\n\n`Pipeline.lean` proved the capacity algebra of series-parallel proof\npipelines in the abstract, on Tao's slide-43 network with symbolic\ncapacities. This module points the same algebra at the project itself:\nthe s879 graph-capacity analysis found the dependency chain to\n`ym_mass_gap` carrying the most remaining honest-count work, and this\nfile encodes that chain and instantiates every chain theorem of the\npaper on it.\n\n## What this is NOT (non-claims, AWARENESS-\u00a74 style)\n\n1. **The capacities are SYMBOLIC.** No session-rate data exists for\n   these eleven stages, and fabricating rates would violate Core\n   Principle 5. Every theorem here quantifies over an arbitrary\n   `r : RoadStage \u2192 \u211d`. The real datum is the chain STRUCTURE and the\n   remaining-classification \u2014 nothing in this file predicts a\n   completion date or measures a throughput.\n2. **The chain is the CURATED road, not the import DAG.** Every\n   consecutive pair is a curated `blocks:`/`blockedBy:` adjacency in\n   `.sorry-db` (verified 2026-08-21) \u2014 CONCEPTUAL dependency curation.\n   `scripts/edge-provenance-diff.py` (s879) found 206 of 835 curated\n   edges lack a module-import path; this module claims nothing about\n   which Lean file imports which.\n3. **The metadata is a dated snapshot.** Status / axiom-grade / sorry\n   flags are literals from `.graph-capacity.json` + `.sorry-db` (s879,\n   re-verified against `.sorry-db` on 2026-08-21). Re-running\n   `scripts/graph-capacity.py` re-verifies; when the road changes\n   (a sorry closes, an axiom is discharged), the literals here must be\n   updated like any `Validation/` measurement.\n4. **Applying the algebra proves nothing new about Yang-Mills.** The\n   theorems are Pipeline.lean's, instantiated. The contribution is the\n   data-tied encoding and the self-application, stated honestly.",
+      "id": "live_road",
+      "label": "The Live Road (capacity algebra on our own critical path)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "proof_pipeline"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The Proof Indigestion capacity algebra (Pipeline.lean), instantiated on PhysProof's OWN critical path to ym_mass_gap. scripts/graph-capacity.py (s879) computed, from the curated proof DAG, the dependency chain maximizing remaining honest-count work \u2014 11 stages from pvm_integration to ym_mass_gap, of which 7 remain (axiom-grade, sorry-carrying, or not done). This module encodes that chain as an inductive RoadStage with data-tied stage metadata, proves the remaining-count (7 of 11, by decide), and runs the paper's theorems on the chain with SYMBOLIC capacities \u2014 min-cut (the road's throughput IS one stage's rate and is below all eleven), saturation (no upstream acceleration lifts the road above the downstream ten), non-bottleneck invariance (speeding a non-binding stage changes capacity by exactly zero), and the Amdahl ceiling.",
+      "relevance": "The paper proved the algebra abstractly on Tao's slide-43 network; this is the project applying the algebra to itself \u2014 the self-referential move the AWARENESS capstone made structural. The real datum is the chain STRUCTURE and the remaining-classification, both verified against .sorry-db / .graph-capacity.json (s879); every theorem then holds for ANY rate assignment, which is exactly as much as the evidence supports.",
+      "diffRationale": "Easy. All algebra is already proved in Pipeline.lean (chain_capacity_isLeast, saturation, nonbottleneck_speedup_useless, speedup_le_amdahl); the work here is the data-tied encoding, decide-proofs on the remaining classification, and rfl/instantiation glue. Zero sorrys, zero axioms.",
+      "ref": "scripts/graph-capacity.py + .graph-capacity.json (s879); .sorry-db curated nodes; scripts/edge-provenance-diff.py (s879); PhysProof/Foundations/ProofEconomy/Pipeline.lean; Tao, ICM 2026 public lecture",
+      "url": "https://physproof.thisness.us/proof-indigestion",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-21",
+      "links": [
+        {
+          "title": "Proof Indigestion, Compiled (paper)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        },
+        {
+          "title": "Tao, Mathematics in the age of AI (ICM 2026 slides)",
+          "url": "https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf",
           "type": "paper"
         }
       ],
