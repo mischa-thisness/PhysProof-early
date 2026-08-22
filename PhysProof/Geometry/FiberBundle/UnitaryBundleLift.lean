@@ -2335,6 +2335,59 @@ point where the answer is known. -/
 theorem transport_zero_window {A g : ℝ → 𝔸} (hg0 : g 0 = 1) :
     ‖g 0 - 1‖ = 0 := by rw [hg0, sub_self, norm_zero]
 
+/-- **A lift cannot grow faster than the exponential of its coefficient
+bound.** Grönwall at the algebra grade: `‖g′ t‖ = ‖A t · g t‖ ≤ C‖g t‖`, so
+`‖g t‖ ≤ ‖g 0‖ · exp(C·t)` on the window.
+
+This is what removes the `M` hypothesis from `norm_transport_sub_one_le'`: a
+caller no longer has to supply a bound on the lift, only on the coefficient.
+The `‖g 0‖` rather than `1` is honest bookkeeping — a `NormedRing` need not be
+a `NormOneClass`, so `‖(1 : 𝔸)‖` is not `1` in general, and every lift in this
+arc starts at `1`.
+
+The `Ico`-indexed right-derivative hypothesis Mathlib's Grönwall wants is
+supplied by `mono_of_mem_nhdsWithin`: a within-`[0,T]` derivative at a point of
+`[0,T)` is a right derivative there, because `Icc 0 T ∈ 𝓝[≥] t`. -/
+theorem norm_transport_le_exp {T C : ℝ} {A g : ℝ → 𝔸}
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ∀ t ∈ Icc (0 : ℝ) T, ‖g t‖ ≤ ‖g 0‖ * Real.exp (C * t) := by
+  intro t ht
+  have hcont : ContinuousOn g (Icc 0 T) := HasDerivWithinAt.continuousOn hg
+  have hright : ∀ x ∈ Ico (0 : ℝ) T,
+      HasDerivWithinAt g (-(A x * g x)) (Ici x) x := fun x hx =>
+    (hg x (Set.Ico_subset_Icc_self hx)).mono_of_mem_nhdsWithin
+      (Icc_mem_nhdsGE_of_mem hx)
+  have hbound : ∀ x ∈ Ico (0 : ℝ) T, ‖-(A x * g x)‖ ≤ C * ‖g x‖ + 0 := by
+    intro x hx
+    rw [norm_neg, add_zero]
+    exact (norm_mul_le _ _).trans
+      (mul_le_mul_of_nonneg_right (hC x (Set.Ico_subset_Icc_self hx)) (norm_nonneg _))
+  have := norm_le_gronwallBound_of_norm_deriv_right_le hcont hright
+    (le_refl ‖g 0‖) hbound t ht
+  rwa [gronwallBound_ε0, sub_zero] at this
+
+/-- **The first-order bound with no hypothesis on the lift.**
+`norm_transport_sub_one_le'` with the `M` supplied by `norm_transport_le_exp`:
+a coefficient bounded by `C` on `[0, T]` gives
+`‖g T − 1‖ ≤ C · (‖(1 : 𝔸)‖ · exp(C·T)) · T`. -/
+theorem norm_transport_sub_one_le_of_coefficient {T C : ℝ} (hT : 0 ≤ T)
+    (hCnn : 0 ≤ C) {A g : ℝ → 𝔸}
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖g T - 1‖ ≤ C * (‖(1 : 𝔸)‖ * Real.exp (C * T)) * T := by
+  have hM : ∀ t ∈ Icc (0 : ℝ) T, ‖g t‖ ≤ ‖(1 : 𝔸)‖ * Real.exp (C * T) := by
+    intro t ht
+    refine (norm_transport_le_exp hC hg t ht).trans ?_
+    rw [hg0]
+    exact mul_le_mul_of_nonneg_left
+      (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 hCnn)) (norm_nonneg _)
+  exact norm_transport_sub_one_le' hT
+    (mul_nonneg (norm_nonneg _) (Real.exp_pos _).le) hC hM hg0 hg
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2349,6 +2402,8 @@ theorem transport_zero_window {A g : ℝ → 𝔸} (hg0 : g 0 = 1) :
 #check @quaternion_holonomySet_ne_one
 #check @norm_transport_sub_one_le
 #check @norm_mul_sub_one_le
+#check @norm_transport_le_exp
+#check @norm_transport_sub_one_le_of_coefficient
 
 end PlanarConnections
 
@@ -2464,6 +2519,9 @@ assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le
 assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le'
 assert_no_sorry UnitaryBundleLift.norm_mul_sub_one_le
 assert_no_sorry UnitaryBundleLift.transport_zero_window
+-- s873: Gronwall at the algebra grade.
+assert_no_sorry UnitaryBundleLift.norm_transport_le_exp
+assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le_of_coefficient
 end PhysProof
 -- ============================================================
 
@@ -2587,5 +2645,8 @@ assert_pure_kernel norm_transport_sub_one_le
 assert_pure_kernel norm_transport_sub_one_le'
 assert_pure_kernel norm_mul_sub_one_le
 assert_pure_kernel transport_zero_window
+-- s873: Gronwall at the algebra grade.
+assert_pure_kernel norm_transport_le_exp
+assert_pure_kernel norm_transport_sub_one_le_of_coefficient
 end PhysProof.UnitaryBundleLift
 -- ============================================================

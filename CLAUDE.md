@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T19:44:38-06:00 -->
+<!-- Last updated: 2026-08-21T19:59:00-06:00 -->
 
 ## Current Project State
 
@@ -311,12 +311,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       872 sessions
+       873 sessions
 
 ### Next Priority
-1. **Banach-valued FTC for the lift** — `g t = 1 − ∫₀ᵗ A·g`, which is the form
-   every second-order estimate goes through.
-2. **The `O(ST)` cancellation** on `norm_mul_sub_one_le`'s four factors — the
-   step that turns a perimeter bound into an area bound.
-3. **A uniform `M`** via Grönwall, so `norm_transport_sub_one_le'` can be
-   applied without carrying a bound on the lift as a hypothesis.
+1. **Banach-valued FTC for the lift** — `g t = 1 − ∫₀ᵗ A·g`. Every second-order
+   estimate goes through it, and it is now the only missing ingredient that is
+   *ordinary* analysis rather than a genuinely new argument.
+2. **The `O(ST)` cancellation** — still the real content of the expansion.
+3. **The rectangle corollary** — with `norm_transport_sub_one_le_of_coefficient`
+   and `norm_mul_sub_one_le`, an explicit `O(S+T)` bound on the rectangle
+   holonomy is now three lines. Worth landing *as an `O(S+T)` bound*, clearly
+- …(truncated — see latest journal)

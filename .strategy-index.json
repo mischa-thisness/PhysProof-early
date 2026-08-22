@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T19:42:41.337013",
+  "generated": "2026-08-21T19:57:59.649068",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36112,6 +36112,87 @@
       "sorry_refs": [
         "sorry"
       ]
+    },
+    {
+      "description": "**Reading the hypothesis Mathlib's lemma actually wants** \u2014 `Ico`-indexed *right* derivatives, not within-`Icc` ones; the conversion was already in `HorizontalLiftPicard`'s uniqueness proof, so the te",
+      "session": 873,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Ico",
+        "Icc",
+        "HorizontalLiftPicard"
+      ]
+    },
+    {
+      "description": "**Refusing to write `1` for `\u2016(1 : \ud835\udd38)\u2016`** \u2014 the statement would have been shorter, wrong in general, and right in every case this arc uses, which is the worst combination.",
+      "session": 873,
+      "heading": "What worked",
+      "sorry_refs": [
+        "1",
+        "\u2016(1 : \ud835\udd38)\u2016"
+      ]
+    },
+    {
+      "description": "**Landing an ingredient rather than the theorem** \u2014 `norm_transport_sub_one_le_of_coefficient` is the s872 bound with a hypothesis discharged; that is a real improvement to a usable lemma and is not p",
+      "session": 873,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_transport_sub_one_le_of_coefficient"
+      ]
+    },
+    {
+      "description": "**Both declarations compiled on the first attempt.** The `mul_le_mul_of_nonneg_left` chain on `exp(C\u00b7t) \u2264 exp(C\u00b7T)` needed `0 \u2264 C` as an explicit hypothesis \u2014 which is honest: for negative `C` the bou",
+      "session": 873,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mul_le_mul_of_nonneg_left",
+        "exp(C\u00b7t) \u2264 exp(C\u00b7T)",
+        "0 \u2264 C",
+        "C",
+        "t"
+      ]
+    },
+    {
+      "description": "**Discharge the hypothesis the caller cannot supply** \u2014 a bound on the *lift* is not something a `PlanarConnection` carries; a bound on the coefficient is. Gr\u00f6nwall converts one into the other, and th",
+      "session": 873,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "PlanarConnection"
+      ]
+    },
+    {
+      "description": "**Match the derivative's *set* to the lemma's, not just its value** \u2014 `Icc`, `Ici`, `Ico` are three different hypotheses about the same derivative, and Mathlib's ODE lemmas are indexed by which one th",
+      "session": 873,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Icc",
+        "Ici",
+        "Ico"
+      ]
+    },
+    {
+      "description": "**A shorter statement that is true in every use and false in general is worse than the honest one** \u2014 `\u2016(1 : \ud835\udd38)\u2016` costs one symbol and removes a `NormOneClass` assumption nobody would have noticed was",
+      "session": 873,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2016(1 : \ud835\udd38)\u2016",
+        "NormOneClass"
+      ]
+    },
+    {
+      "description": "**Mathlib's ODE lemmas are indexed by the derivative's *set*.**",
+      "session": 873,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`NormOneClass` is not implied by `NormedRing`, and it is easy to forget.**",
+      "session": 873,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "NormOneClass",
+        "NormedRing"
+      ]
     }
   ],
   "successful_strategies": [
@@ -39964,158 +40045,8 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_858",
-      "description": "session 858: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "mode_b_triage_join",
-      "description": "MODE-B TRIAGE DONE, and the finding is a JOIN rather than a list. Of the 24 gate-held degenerate-witness sites, 12 are classified GENUINE in the honest count and 12 are untracked in .sorry-db entirely. FOUR OF THE TWELVE HAVE DOCSTRINGS SAYING THEY CARRY NO CONTENT. Sharpest: yang_mills_continuum_li"
-    },
-    {
-      "type": "strategy",
-      "context": "session_859",
-      "description": "session 859: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_859",
-      "description": "Objective s859: briefing #1 is horizontalLift_unique (triage UNKNOWN, but 7+ consecutive journal declines with a standing type-gap verdict since s846). Treating the #1 slot as rotation per the narrative. Real work this iteration: the three PregeometryTarget capstones (named honest strengthenings, ch"
-    },
-    {
-      "type": "strategy",
-      "context": "session_859",
-      "description": "Objective s859: briefing #1 horizontalLift_unique is a 7-session-declined type-gap wall; treating the ranked slot as rotation per the narrative. Real work: the three PregeometryTarget capstones named as the cheapest genuine repairs (each has a named honest strengthening, none on the Clay road), plus"
-    },
-    {
-      "type": "strategy",
-      "context": "session_859",
-      "description": "Objective s859: treating the ranked #1 (horizontalLift_unique) as rotation per the narrative -- 7 consecutive journal declines, standing type-gap verdict. Real work: the three PregeometryTarget capstones (cheapest genuine repairs, named honest strengthenings, off the Clay road) + yang_mills_continuu"
-    },
-    {
-      "type": "discovery",
-      "context": "FaithfulEmbedding",
-      "description": "THE DOCSTRING PROMISED A FIELD THE STRUCTURE NEVER HAD. FaithfulEmbedding says in three places -- module header, @dashboard relevance, its own docstring clause 2 -- that a faithful embedding matches element density to spacetime volume. The structure carries map, injective, order_preserving and nothi"
-    },
-    {
-      "type": "pattern",
-      "context": "statement_ladder",
-      "description": "REUSABLE, and it is a way of reading a structure rather than a technique: WHEN A STRUCTURE DOCSTRING ENUMERATES CONDITIONS, COUNT THE FIELDS. FaithfulEmbedding's docstring lists two conditions and the structure has one; the module header lists the same two; the @dashboard relevance line lists them a"
-    },
-    {
-      "type": "discovery",
-      "context": "detect-kernel-trust-extension",
-      "description": "SECOND INSTANCE OF THE SHAPE, AND IT SITS UNDER A PUBLISHED NUMBER. The kernel-trust detector's self-test runs scan_file on ONE fixture and checks disclosure classification. It never builds the import graph, so shortest_path_to and transitive_closure -- two whole functions -- never execute under tes"
-    },
-    {
-      "type": "discovery",
-      "context": "detect-unfalsifiable-prediction",
-      "description": "THIRD INSTANCE, AND IT CROSSES MY OWN FALSIFIER'S THRESHOLD. parse_bound handles nine interval kinds in four arms. The fixture (unfalsifiable_fixture.lean) contains Icc x10, Ici x2, Ioi x1, univ x2 -- and ZERO Iic or Iio. That arm is a lo/hi mirror of the Ici/Ioi arm, exactly the shape where a trans"
-    },
-    {
-      "type": "discovery",
-      "context": "compute-universe-metrics",
-      "description": "A CACHE THAT HAS NEVER HAD A HIT, AND NOTHING WAS COUNTING. s750 found the pure-Python Jacobi eigensolver was ~10 minutes of every make end and added a content-keyed cache, reasoning that 'the dependency graph changes rarely, so nearly every cycle is a hit.' The cache file right now holds 32 entries"
-    },
-    {
-      "type": "strategy",
-      "context": "session_860",
-      "description": "session 860: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_861",
-      "description": "session 861: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_861",
-      "description": "Register switch, deliberately: two iterations of instrument work is enough of one shape. Target is restsAtEnds_concat on the transport road -- s856 named closure of the rest condition under reversal AND concatenation as the missing ingredient for a holonomy GROUP, landed the reversal half (restsAtEn"
-    },
-    {
-      "type": "pattern",
-      "context": "mutation_beats_coverage",
-      "description": "REUSABLE, and it is a standard rather than a technique: PROVE A FIXTURE ENTRY IS LOAD-BEARING BY PLANTING THE BUG IT EXISTS FOR. Coverage said detect-empirical-slack was at 83 percent and rose to 84 after the fix -- a number that would have looked the same if the entry asserted nothing. What actuall"
-    },
-    {
-      "type": "strategy",
-      "context": "session_862",
-      "description": "session 862: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_863",
-      "description": "session 863: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_863",
-      "description": "Target: build the phi that s862 named and did not supply -- the single named brick between here and a statable holonomy group. The piecewise flat-smoothstep-flat route has two corners where one-sided derivatives must agree, which is the derivative-grade friction this road keeps paying. Mathlib's Rea"
-    },
-    {
-      "type": "strategy",
-      "context": "session_864",
-      "description": "session 864: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "IsTransport",
-      "description": "The separation that keeps the theorem from reading as 'the hypothesis was never binding': over C, the constant connection A = i is admissible (norm 1, star i = -i) and rests at NEITHER end for any eps > 0, since it is nowhere zero. Its lift is exp(-i t), its transport is exp(-i), and exp(-i) has ima"
-    },
-    {
-      "type": "pattern",
-      "context": "mutation-control",
-      "description": "The s861 standard applied to a rule I had just written: after adding the self-naming rule I ran the self-test and it PASSED -- and that meant nothing, because it passed before the change too. Planting the mutation (replace the guard with False) reproduced exactly the live false positive, clause 2, c"
-    },
-    {
-      "type": "strategy",
-      "context": "session_865",
-      "description": "session 865: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "rectHolonomy",
-      "description": "s865: everything in the s864 arc lives on an INTERVAL, where there is no curvature. The first object with one is a rectangle. Smallest honest version: a connection whose two components are the CONSTANTS a and b -- the four edge transports are then four exponentials, isTransport_exp supplies each, an"
-    },
-    {
-      "type": "discovery",
-      "context": "quat_nonflat_separation",
-      "description": "Same construction, same grade, curvature on versus curvature off, and the answers differ: quat_curvature_ne_zero (the commutator is nonzero), rectHolonomy_isTransport (the holonomy is a member of the transport group), rectHolonomy_quatI_quatJ (its value is -1), rectHolonomy_quatI_quatJ_ne_one (which"
-    },
-    {
-      "type": "strategy",
-      "context": "session_866",
-      "description": "session 866: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_867",
-      "description": "session 867: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_868",
-      "description": "session 868: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_869",
-      "description": "session 869: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "PlanarConnection.rectangleHolonomy_second_component_zero",
-      "description": "s869: with only ONE nonzero component the holonomy is star(gt S) * gb S -- the discrepancy between the two parallel edges -- and it is NOT automatically 1. A connection can have a single nonzero component and still be curved, because that component may vary in the OTHER coordinate: the commutator te"
-    },
-    {
-      "type": "strategy",
-      "context": "session_870",
-      "description": "session 870: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_871",
-      "description": "session 871: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_873",
+      "description": "session 873: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45449,10 +45380,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4952,
+    "journal_insights": 4961,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 31,
+    "activity_events": 1,
     "effectiveness_scored": 348
   },
   "by_module": {
