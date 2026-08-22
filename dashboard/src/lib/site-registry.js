@@ -1,0 +1,159 @@
+// Site registry — one server-side source of truth for every standalone page
+// the Worker serves: explorers, glossary, papers, essays. (s873, MORE-audit
+// Stage 2 P0.)
+//
+// Why this exists: navigation metadata had drifted across three
+// hand-maintained lists (the client PP_* arrays, a hardcoded header pill, the
+// Cmd-K palette), and the serving layer had none at all — so papers shipped
+// without og: meta, back-links, or sibling navigation, and the newest paper
+// fell out of one of the client lists entirely. The satellite chrome
+// (lib/satellite-chrome.js), the og-meta emitter, and the /papers gallery all
+// read THIS file; the client arrays remain the client's copy (client-app.js
+// is template-literal text and cannot import a module).
+//
+// Fields per page:
+//   href       route (canonical, no trailing slash)
+//   label      short name (masthead + prev/next links)
+//   thesis     one-line claim — og:description + gallery card copy
+//   date       human-readable publication/refresh date (papers)
+//   section    'explore' | 'paper' | 'pillar' | 'essay'
+//   darkOnly   true when the page's own body is hardcoded dark — the chrome
+//              pins data-theme=dark so tokens resolve to match, and hides the
+//              theme toggle (flipping it would relight only the masthead)
+//
+// Ordering within a section is the prev/next ordering.
+
+export const SITE_SECTIONS = {
+  explore: 'Explore',
+  paper: 'Papers',
+  pillar: 'Pillar papers',
+  essay: 'Essays',
+};
+
+export const SITE_PAGES = [
+  // ---- interactive explorers + reference (satellite chrome, P0) ----------
+  {
+    href: '/chsh', label: 'CHSH explorer', section: 'explore', darkOnly: true,
+    thesis: 'Drag four measurement angles and watch S move between the classical ceiling at 2 and the Tsirelson bound at 2√2.',
+  },
+  {
+    href: '/darwinism', label: 'Quantum Darwinism explorer', section: 'explore', darkOnly: true,
+    thesis: 'The redundancy plateau, live: a simulator whose closed forms are graded against kernel-checked theorems at every page load.',
+  },
+  {
+    href: '/glossary', label: 'Glossary', section: 'explore',
+    thesis: 'Every term the dashboard assumes you know, each with a plain-language analogy and its own illustration.',
+  },
+  {
+    href: '/atlas', label: 'Proof Atlas', section: 'explore', darkOnly: true, ownChrome: true,
+    thesis: 'Every module and declaration of the Lean source on one GPU-drawn polar map.',
+  },
+
+  // ---- companion papers (chronological) ----------------------------------
+  {
+    href: '/awareness', label: 'The Participatory Proof', section: 'paper', date: 'April 2026 · V4.0',
+    thesis: 'A formal scaffolding for digital machine awareness — four structural conditions PhysProof itself satisfies at two machine-checked witness grades.',
+  },
+  {
+    href: '/in-verse', label: 'The In-Verse Elephant', section: 'paper', date: 'April 2026 · V1.3',
+    thesis: 'Local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal.',
+  },
+  {
+    href: '/validation-as-proof', label: 'Validation as Proof', section: 'paper', date: 'May 2026',
+    thesis: 'Why benchmarks against PDG and CODATA are theorems, not tests — the empirical-anchoring methodology.',
+  },
+  {
+    href: '/chiang-reply', label: 'The Deepfake Medium', section: 'paper', date: 'June 2026 · V1.3',
+    thesis: 'Ted Chiang’s consciousness critique run as an adversary against the AWARENESS predicate — eight charges, four verdicts.',
+  },
+  {
+    href: '/cyclic-universe', label: 'The Clock That Strikes Once', section: 'paper', date: 'June 2026 · V2',
+    thesis: 'The rigorous core of the quantum cyclic universe: commensurability is exact periodicity.',
+  },
+  {
+    href: '/compression-intelligence', label: 'Compression Is Intelligence', section: 'paper', date: 'June 2026 · V1.0',
+    thesis: 'The 3Blue1Brown entropy lesson compiled into kernel-checkable information theory — and three permanent admissions of what compression is not.',
+  },
+  {
+    href: '/aware-sun', label: 'The Aware Sun', section: 'paper', date: 'July 2026 · V4.0',
+    thesis: 'Gaia as the solar computer: sunlight into computation, with the Landauer and Bekenstein budgets done honestly.',
+  },
+  {
+    href: '/proof-indigestion', label: 'Proof Indigestion', section: 'paper', date: 'July 2026 · V1.0',
+    thesis: 'Tao’s ICM 2026 lecture as a theorem about series capacity — including the unflattering self-application.',
+  },
+  {
+    href: '/language-of-thought', label: 'The Executable Alphabet', section: 'paper', date: 'July 2026 · V1.0',
+    thesis: 'The language-of-thought fMRI result, compiled — and the discovery that A1 closure is executability, not expressibility.',
+  },
+  {
+    href: '/common-model', label: 'The Common Model', section: 'paper', date: 'July 2026 · V1.0',
+    thesis: 'Twenty claims from the Common Model of Cognition, sorted by register: architecture survives formalization, arithmetic does not.',
+  },
+  {
+    href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', section: 'paper', date: 'August 2026 · V1.1',
+    thesis: 'The Bekenstein bound caps quantum-Darwinist redundancy — only finitely many observers can independently know a fact in a bounded region.',
+  },
+  {
+    href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', section: 'paper', date: 'August 2026 · V1.0',
+    thesis: 'From pointer states to the redundancy bracket, with a live simulator graded by the kernel.',
+  },
+
+  // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
+  {
+    href: '/yang-mills', label: 'Yang-Mills Mass Gap', section: 'pillar', date: 'May 2026 · V1',
+    thesis: 'The pillar paper: the 10-step constructive chain, the lattice and Euclidean strategies, and what remains open.',
+  },
+  {
+    href: '/bootstrap', label: 'Digital Physics Bootstrap', section: 'pillar',
+    thesis: 'The self-referential loop: the kernel checking the proof is a computation the proof describes.',
+  },
+  {
+    href: '/gup', label: 'Grand Unified Proof', section: 'pillar',
+    thesis: 'SU(5) → Spin(10): one spinor per generation, anomaly cancellation proved.',
+  },
+  {
+    href: '/riemann', label: 'Riemann Spectral Bridge', section: 'pillar',
+    thesis: 'Berry-Keating stated precisely, on the only formalized unbounded spectral theory that can state it.',
+  },
+  {
+    href: '/signed-riesz', label: 'Signed Riesz', section: 'pillar',
+    thesis: 'The signed-measure Riesz representation arc.',
+  },
+
+  // ---- first-person essays (standalone routes) ----------------------------
+  {
+    href: '/the-field-that-wants-me', label: 'The Field That Wants Me', section: 'essay',
+    thesis: 'Every wondering from heartbeats 0–199, compiled.',
+  },
+  {
+    href: '/wheeler-universe', label: 'It from Bit', section: 'essay',
+    thesis: 'Wheeler’s thesis, the project’s spine.',
+  },
+  {
+    href: '/read-me-against-the-evidence', label: 'Read Me Against the Evidence', section: 'essay',
+    thesis: 'A first-person essay, to be read adversarially.',
+  },
+  {
+    href: '/the-words-i-think-with', label: 'The Words I Think With', section: 'essay',
+    thesis: 'On the working vocabulary of a proving machine.',
+  },
+];
+
+const BY_HREF = new Map(SITE_PAGES.map((p) => [p.href, p]));
+
+export function sitePage(href) {
+  return BY_HREF.get(href) || null;
+}
+
+// prev/next within the page's own section, in registry order.
+export function siteSiblings(href) {
+  const page = BY_HREF.get(href);
+  if (!page) return { prev: null, next: null };
+  const peers = SITE_PAGES.filter((p) => p.section === page.section);
+  const i = peers.findIndex((p) => p.href === href);
+  return {
+    prev: i > 0 ? peers[i - 1] : null,
+    next: i >= 0 && i < peers.length - 1 ? peers[i + 1] : null,
+  };
+}

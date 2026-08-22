@@ -182,6 +182,11 @@ const CHROME = {
   '/honest-history': '#header',
   '/axiom-simulator': '#header',
   '/atlas': '#atlas-bar',
+  // Satellite chrome (s873, lib/satellite-chrome.js): the shared 44px
+  // masthead adopted by the standalone explorers + glossary.
+  '/chsh': '#pp-sat-mast',
+  '/darwinism': '#pp-sat-mast',
+  '/glossary': '#pp-sat-mast',
   // Standalone paper page. It HAS a <header class="masthead">, but MEASURED
   // (844x390, production): position static, top 30 -> -570 under scroll, i.e.
   // it scrolls away. That is a title block -- content -- not persistent
