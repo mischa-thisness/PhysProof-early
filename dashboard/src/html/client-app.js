@@ -6090,6 +6090,7 @@ var PP_PAPERS = [
   { href: '/language-of-thought', label: 'The Executable Alphabet', tip: 'A1 closure is executability, not expressibility' },
   { href: '/common-model', label: 'The Common Model', tip: 'Twenty claims from the Common Model of Cognition Bulletin, sorted by register' },
   { href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', tip: 'The Bekenstein bound caps quantum-Darwinist redundancy' },
+  { href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', tip: 'From pointer states to the redundancy bracket, with a kernel-graded live simulator' },
 ];
 // SPA routes reachable from More. Those with a view id navigate in-SPA.
 // Proof Atlas mark (s851b). The logo IS the view: a bright core (the Mathlib

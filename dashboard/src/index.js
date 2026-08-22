@@ -19,6 +19,7 @@ import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES }
 import { PROOF_INDIGESTION_PAPER_HTML, PROOF_INDIGESTION_FIGURES } from './assets/proof-indigestion-paper.js';
 import { COMMON_MODEL_PAPER_HTML, COMMON_MODEL_FIGURES } from './assets/common-model-paper.js';
 import { OBJECTIVITY_GEOMETRY_PAPER_HTML } from './assets/objectivity-geometry-paper.js';
+import { EINSELECTION_COARSE_GRAINED_PAPER_HTML } from './assets/einselection-coarse-grained-paper.js';
 import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
@@ -470,6 +471,16 @@ export default {
       // Objectivity Costs Geometry (Papers/objectivity-geometry/)
       if (path === "/objectivity-geometry" || path === "/objectivity-geometry/") {
         return new Response(withLeanRefs(OBJECTIVITY_GEOMETRY_PAPER_HTML), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // Einselection, Coarse-Grained (Papers/einselection-coarse-grained/)
+      if (path === "/einselection-coarse-grained" || path === "/einselection-coarse-grained/") {
+        return new Response(withLeanRefs(EINSELECTION_COARSE_GRAINED_PAPER_HTML), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"

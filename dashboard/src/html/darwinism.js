@@ -251,7 +251,8 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   independent observers can read the record. Toggle to the <strong>classical broadcast</strong>
   (the complex-adaptive-systems reading) and the ceiling vanishes — that missing
   factor of 2 <em>is</em> the quantum discord, and the divide is a pair of
-  kernel-checked theorems.
+  kernel-checked theorems. This page is the live figure of the companion paper
+  <a href="/einselection-coarse-grained">Einselection, Coarse-Grained</a>.
 </p>
 
 <div class="plain-card">
