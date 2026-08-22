@@ -117,6 +117,35 @@ const DEFAULT_ROUTES = [
 ];
 const ROUTES = flag('--routes', DEFAULT_ROUTES.join(',')).split(',');
 
+// ---- ghost-page vitality probe (s873, MORE-audit tripwire) ----------------
+// The data-wired More pages have twice decayed into ghosts while every layout
+// gate stayed green: /lessons fell to one row when its length filter fought
+// the emitter's cap, and two pages read "235 experiments across 0 domains"
+// for a season because a payload key moved. Layout probes cannot see that —
+// a page can be perfectly responsive and empty. This probe asserts each
+// route's CONTENT is alive against the live data the audit already loads,
+// and its findings join the --gate verdict (deduped to one per route).
+const GHOST_FN = (route) => {
+  const text = (document.body && document.body.innerText) || '';
+  const bad = [];
+  if (/across\s+0\s+domains/.test(text)) bad.push('says "0 domains" (benchmark stats wiring broken)');
+  if (route === '/sorrys') {
+    if (!document.querySelector('.sorry-card')) bad.push('no sorry cards rendered');
+    if (!/Permanent admissions/i.test(text)) bad.push('permanent-admissions section missing');
+  } else if (route === '/lessons') {
+    const m = text.match(/Showing\s+(\d+)\s+of/i);
+    if (m && parseInt(m[1], 10) < 5) bad.push('only ' + m[1] + ' lesson(s) — rolling-window decay');
+  } else if (route === '/honest-history') {
+    if (!document.querySelector('.honest-chart path')) bad.push('no trajectory path rendered');
+  } else if (route === '/falsifiers') {
+    const n = (text.match(/would be wrong if/gi) || []).length;
+    if (n < 5) bad.push('only ' + n + ' falsifier card(s)');
+  } else if (route === '/axiom-simulator') {
+    if (document.querySelectorAll('.ax-row').length < 20) bad.push('axiom list under 20 rows');
+  }
+  return { fail: bad.length > 0, detail: bad.join('; ') };
+};
+
 const TAP_MIN = 44;       // px — minimum comfortable tap target
 const FONT_MIN = 12;      // px — below this body text is hard to read on phones
 
@@ -659,7 +688,7 @@ const OVERLAP_FN = () => {
         page.on('pageerror', e => pageErrors.push(e.message.slice(0, 120)));
 
         const url = `${baseUrl}${route}`;
-        let measure = null, shot = null, err = null, scroll = null, subviews = [], menus = null;
+        let measure = null, shot = null, err = null, scroll = null, subviews = [], menus = null, vitality = null;
         try {
           await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(async () => {
             // networkidle2 can hang on long-poll feeds; fall back to domcontentloaded
@@ -668,6 +697,7 @@ const OVERLAP_FN = () => {
           await new Promise(r => setTimeout(r, 4500)); // client-side render + data fetch
           measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN, chromeDecl);
           scroll = await page.evaluate(SCROLL_FN);
+          vitality = await page.evaluate(GHOST_FN, route).catch(() => null);
           const file = `${slug(route)}__${vpLabel}.png`;
           shot = path.join(outDir, file);
           await page.screenshot({ path: shot, fullPage: true }).catch(async () => {
@@ -770,6 +800,7 @@ const OVERLAP_FN = () => {
           scroll,
           subviews,
           menus,
+          vitality,
         };
         report.results.push(entry);
         const trapNote = scroll && scroll.trapped
@@ -822,10 +853,17 @@ const OVERLAP_FN = () => {
     // ---- gate verdict (opt-in via --gate) ----
     // Thresholds are the acceptance numbers from the responsive-tier plan.
     const failures = [];
+    const ghostSeen = new Set();
     for (const r of report.results) {
       if (r.error) { failures.push(`${r.route}@${r.viewport || r.width}: ${r.error}`); continue; }
       const where = `${r.route}@${r.viewport || r.width}`;
       if (r.blank) failures.push(`${where}: BLANK`);
+      // Ghost-page tripwire: content vitality against live data, one finding
+      // per route (the emptiness does not vary by viewport).
+      if (r.vitality && r.vitality.fail && !ghostSeen.has(r.route)) {
+        ghostSeen.add(r.route);
+        failures.push(`${r.route}: GHOST-PAGE — ${r.vitality.detail}`);
+      }
       if ((r.overflowPx || 0) > 1) failures.push(`${where}: horizontal overflow ${r.overflowPx}px`);
       if (r.scroll && r.scroll.trapped) failures.push(`${where}: scroll trap`);
       if ((r.subviews || []).some(sv => sv.trapped)) failures.push(`${where}: sub-view scroll trap`);

@@ -17304,6 +17304,13 @@ function renderFalsifiersView() {
   var domains = fStats.domains || (bench && (bench.by_domain || bench.domains)) || {};
   var total = fStats.total_experiments || (bench && bench.experiments ? bench.experiments.length : 0) || 235;
   var passCount = fStats.pass_count, failCount = fStats.fail_count;
+  // The intelligence payload loads lazily; without this hook the page kept its
+  // first render forever and the benchmark line showed fallback zeros.
+  if (!bench && typeof loadIntelData === 'function') {
+    loadIntelData().then(function(data) {
+      if (data && data.experiment_benchmark && currentView === 'falsifiers') renderFalsifiersView();
+    });
+  }
   var SEED = [
     { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/ParticlePhysics/QCDTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
     { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/ParticlePhysics/GlueballTest.lean'] },
@@ -17328,7 +17335,10 @@ function renderFalsifiersView() {
       + '</div>';
   }).join('');
   var benchHtml = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:11px;color:var(--text2)">'
-    + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> ' + total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
+    + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> '
+    + (bench
+      ? total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
+      : total + ' experiments (domain breakdown loading\\u2026)')
     + (typeof passCount === 'number' && typeof failCount === 'number'
         ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
           + (failCount > 0 ? ' <span style="color:var(--text3)">(open tensions, told honestly)</span>' : '')
