@@ -258,8 +258,21 @@ export const RESPONSIVE_CSS = `
   background: none; border: 0; font-family: inherit; cursor: pointer;
 }
 .more-item:hover, .more-item:focus-visible { background: var(--bg2); color: var(--amber); outline: none; }
+/* s873 (MORE-audit P2): rich two-line items — name + live stat chip on the
+   first line, one-line desc under it. The desc is the information scent the
+   menu never had (paper theses lived in title= tooltips). */
+.more-item-rich { padding-top: 6px; padding-bottom: 6px; }
+.more-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.more-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more-stat { flex: 0 0 auto; font-size: 9px; font-weight: 400; color: var(--cyan); font-family: JetBrainsMono, monospace; white-space: nowrap; }
+.more-desc { display: block; margin-top: 1px; font-size: 10px; font-weight: 400; line-height: 1.35; color: var(--text3); white-space: normal; }
+.more-item:hover .more-desc, .more-item:focus-visible .more-desc { color: var(--text2); }
+.more-popover { min-width: 300px; }
 @media (max-width: 1023px) {
   .more-item { font-size: 13px; min-height: 44px; display: flex; align-items: center; }
+  .more-item-rich { display: block; }
+  .more-desc { font-size: 11px; }
+  .more-stat { font-size: 10px; }
   .more-label { font-size: 10px; padding: 8px 14px 4px; }
   /* The caret is a glyph rather than text, so it does not carry the type floor,
      but at 8px beside 11px labels it reads as a speck on a touch screen. */

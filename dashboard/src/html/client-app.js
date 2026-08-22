@@ -6114,20 +6114,29 @@ var ATLAS_NAV_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height=
   + '<circle cx="5.75" cy="17.36" r="1.2" fill="currentColor" stroke="none"/>'
   + '</svg>';
 
+// s873 (MORE-audit P2): every Explore entry carries a one-line desc (the
+// menu had been a bare 40-item name list — all information scent lived in
+// title= tooltips nobody hovers) and a semantic group. Micro-stats are
+// resolved live in _moreStat() from data already client-side.
+var PP_MORE_GROUPS = [
+  { key: 'honesty', label: 'The Honest Ledger' },
+  { key: 'physics', label: 'Interactive Physics' },
+  { key: 'pulse', label: 'Live & Reference' }
+];
 var PP_MORE_ROUTES = [
-  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys' },
-  { href: '/awareness/live', view: 'awareness-live', label: 'AWARENESS live (A1-A4)' },
-  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?' },
-  { href: '/lessons', view: 'lessons', label: 'Lessons learned' },
-  { href: '/honest-history', view: 'honest-history', label: 'Honest-count history' },
-  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator' },
-  { href: '/glossary', action: 'glossary', label: 'Glossary' },
-  { href: '/atlas', label: 'Proof Atlas (every declaration, GPU map)', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
-  { href: '/chsh', label: 'CHSH explorer', external: true },
-  { href: '/darwinism', label: 'Quantum Darwinism explorer', external: true },
-  { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true },
-  { href: '/growth', label: 'The growing proof (time-lapse)', external: true },
-  { href: '/feed.xml', label: 'RSS feed', external: true },
+  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
+  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
+  { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
+  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Every axiom, its trust level, what discharge unlocks' },
+  { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true, group: 'honesty', desc: 'Per-paper honest-debt manifests' },
+  { href: '/atlas', label: 'Proof Atlas', group: 'physics', desc: 'Every declaration of the Lean source on one GPU map', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
+  { href: '/chsh', label: 'CHSH explorer', external: true, group: 'physics', desc: 'Drag the angles past the classical bound' },
+  { href: '/darwinism', label: 'Quantum Darwinism explorer', external: true, group: 'physics', desc: 'The kernel-graded redundancy simulator' },
+  { href: '/growth', label: 'The growing proof (time-lapse)', external: true, group: 'physics', desc: 'The library growing, session by session' },
+  { href: '/awareness/live', view: 'awareness-live', label: 'AWARENESS live (A1-A4)', group: 'pulse', desc: 'Four conditions checked against live project data' },
+  { href: '/lessons', view: 'lessons', label: 'Lessons learned', group: 'pulse', desc: 'What worked, from the session record' },
+  { href: '/glossary', action: 'glossary', label: 'Glossary', group: 'pulse', desc: 'Every term, with a plain-language analogy' },
+  { href: '/feed.xml', label: 'RSS feed', external: true, group: 'pulse', desc: 'Session journals as a feed' },
 ];
 // Milestone essays + project docs (formerly the phone-only hamburger menu).
 var PP_ESSAYS = [
@@ -6150,14 +6159,45 @@ var PP_DOCS = [
   { key: 'privacy', label: 'Privacy' },
 ];
 
+// Live micro-stats per Explore entry, from data already client-side. Every
+// read is guarded — a missing store renders no chip, never a zero.
+function _moreStat(href) {
+  try {
+    var sb = appData && appData.state && appData.state.sorry_db;
+    var intel = (typeof intelData !== 'undefined' && intelData) || null;
+    if (href === '/sorrys' && sb && sb.stats && sb.stats.open != null) {
+      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent || 0) + ' permanent';
+    }
+    if (href === '/honest-history' && intel && intel.proof_kind && intel.proof_kind.history && intel.proof_kind.history.length) {
+      var hh = intel.proof_kind.history;
+      return 'raw ' + hh[hh.length-1].raw + ' \\u00b7 trust ' + Math.round(hh[hh.length-1].trust_weighted);
+    }
+    if (href === '/axiom-simulator' && intel && intel.axioms && intel.axioms.length) {
+      return intel.axioms.length + ' axioms';
+    }
+    if (href === '/falsifiers' && intel && intel.experiment_benchmark && intel.experiment_benchmark.stats && intel.experiment_benchmark.stats.pass_count != null) {
+      var bs = intel.experiment_benchmark.stats;
+      return bs.pass_count + ' pass / ' + bs.fail_count + ' fail';
+    }
+    if (href === '/chsh') return 'S = 2\\u221a2 > 2';
+    if (href === '/darwinism') return 'R\\u2081 \\u2026 R\\u2099';
+  } catch (_) {}
+  return '';
+}
+
 function _moreItemHtml(it) {
-  var attrs = ' role="menuitem" class="more-item"';
-  if (it.key) return '<button type="button"' + attrs + ' data-essay="' + it.key + '">' + esc(it.label) + '</button>';
-  if (it.action) return '<button type="button"' + attrs + ' data-more-action="' + it.action + '">' + esc(it.label) + '</button>';
+  var attrs = ' role="menuitem" class="more-item' + (it.desc ? ' more-item-rich' : '') + '"';
+  var stat = it.href ? _moreStat(it.href) : '';
+  var inner = '<span class="more-line"><span class="more-name">' + esc(it.label) + '</span>'
+    + (stat ? '<span class="more-stat">' + stat + '</span>' : '')
+    + '</span>'
+    + (it.desc ? '<span class="more-desc">' + esc(it.desc) + '</span>' : '');
+  if (it.key) return '<button type="button"' + attrs + ' data-essay="' + it.key + '">' + inner + '</button>';
+  if (it.action) return '<button type="button"' + attrs + ' data-more-action="' + it.action + '">' + inner + '</button>';
   var extra = it.external ? ' target="_blank" rel="noopener noreferrer"' : '';
   var nav = it.view ? ' data-nav="' + it.view + '"' : '';
   var tip = it.tip ? ' title="' + esc(it.tip) + '"' : '';
-  return '<a href="' + it.href + '"' + extra + nav + tip + attrs + '>' + esc(it.label) + '</a>';
+  return '<a href="' + it.href + '"' + extra + nav + tip + attrs + '>' + inner + '</a>';
 }
 
 // includeActions: the phone sheet needs Search / Toggle theme (there is no
@@ -6170,10 +6210,24 @@ function renderMoreMenuHtml(includeActions) {
       + '<button type="button" role="menuitem" class="more-item" data-more-action="theme">Toggle theme</button>'
       + '</div>';
   }
-  out += '<div class="more-section"><span class="more-label">Explore</span>'
-    + PP_MORE_ROUTES.map(_moreItemHtml).join('') + '</div>';
+  // Explore renders as its semantic groups; anything with an unknown group
+  // key (a future add) falls through to the last group rather than vanishing.
+  PP_MORE_GROUPS.forEach(function(g, gi) {
+    var items = PP_MORE_ROUTES.filter(function(it) {
+      var key = it.group && PP_MORE_GROUPS.some(function(x) { return x.key === it.group; }) ? it.group : PP_MORE_GROUPS[PP_MORE_GROUPS.length - 1].key;
+      return key === g.key;
+    });
+    if (items.length) {
+      out += '<div class="more-section"><span class="more-label">' + esc(g.label) + '</span>'
+        + items.map(_moreItemHtml).join('') + '</div>';
+    }
+  });
   out += '<div class="more-section"><span class="more-label">Papers</span>'
-    + PP_PAPERS.map(_moreItemHtml).join('') + '</div>';
+    + PP_PAPERS.map(function(it) {
+        // Promote each paper's one-line thesis (previously buried in title=)
+        // to a visible desc line.
+        return _moreItemHtml(Object.assign({}, it, { desc: it.desc || it.tip }));
+      }).join('') + '</div>';
   out += '<div class="more-section"><span class="more-label">Proof Stories</span>'
     + PP_ESSAYS.map(_moreItemHtml).join('') + '</div>';
   out += '<div class="more-section"><span class="more-label">Docs</span>'
@@ -7073,26 +7127,30 @@ function renderHeader() {
     tabMoreBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       var existing = document.getElementById('tab-more-menu');
-      if (existing) { existing.remove(); tabMoreBtn.setAttribute('aria-expanded', 'false'); return; }
+      if (existing) {
+        existing.remove();
+        var oldScrim = document.getElementById('tab-more-scrim');
+        if (oldScrim) oldScrim.remove();
+        tabMoreBtn.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      // s873 (MORE-audit P2): a real bottom sheet — full width, rounded top,
+      // drag-handle affordance, scrim behind it. The old version was a small
+      // bottom-right popover cramming ~615px of items into a ~600px well.
+      var scrim = document.createElement('div');
+      scrim.id = 'tab-more-scrim';
+      scrim.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.45)';
+      document.body.appendChild(scrim);
       var menu = document.createElement('div');
       menu.id = 'tab-more-menu';
       menu.setAttribute('role', 'menu');
-      // max-height + scroll so all 15 items stay reachable on short phones —
-      // the menu is ~615px tall and the top entries previously overflowed above
-      // the viewport with no way to scroll to them. (mobile-audit P2)
-      menu.style.cssText = 'position:fixed;bottom:calc(var(--tabbar-h, 56px) + 4px);right:8px;z-index:101;background:var(--bg1);border:1px solid var(--border);border-radius:8px;box-shadow:var(--modal-shadow);padding:6px 0;min-width:180px;max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--tabbar-h, 56px) - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch';
-      // Inject CSS for menu items once (avoids the inline onmouseover apostrophe trap)
-      if (!document.getElementById('more-menu-style')) {
-        var ms = document.createElement('style');
-        ms.id = 'more-menu-style';
-        ms.textContent = '.more-menu-item{display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border:0;border-bottom:1px solid var(--border);background:none;font-family:inherit;cursor:pointer}.more-menu-item:last-child{border-bottom:0}.more-menu-item:hover,.more-menu-item:focus{background:var(--bg2);outline:none}';
-        document.head.appendChild(ms);
-      }
+      menu.style.cssText = 'position:fixed;left:0;right:0;bottom:var(--tabbar-h, 56px);z-index:101;background:var(--bg1);border:1px solid var(--border);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:var(--modal-shadow);padding:4px 0 10px;max-height:calc(85dvh - var(--tabbar-h, 56px));overflow-y:auto;-webkit-overflow-scrolling:touch';
+      menu.innerHTML = '<div aria-hidden="true" style="width:36px;height:4px;border-radius:2px;background:var(--border2);margin:6px auto 2px"></div>';
       // (s851) The sheet body is now rendered from the shared navigation model
       // (PP_MORE_ROUTES / PP_PAPERS / PP_ESSAYS / PP_DOCS) so the phone can
       // never again drift from what desktop offers: it used to hardcode its
       // own list, which had 6 of 11 papers and none of the milestone essays.
-      menu.innerHTML = renderMoreMenuHtml(true);
+      menu.innerHTML += renderMoreMenuHtml(true);
       document.body.appendChild(menu);
       bindMoreMenu(menu, function() { dismiss(); });
       tabMoreBtn.setAttribute('aria-expanded', 'true');
@@ -7100,6 +7158,7 @@ function renderHeader() {
       function dismiss(ev) {
         if (ev && (ev.target === tabMoreBtn || tabMoreBtn.contains(ev.target))) return;
         menu.remove();
+        scrim.remove();
         tabMoreBtn.setAttribute('aria-expanded', 'false');
         document.removeEventListener('click', dismiss);
         document.removeEventListener('keydown', escDismiss);
@@ -12898,31 +12957,24 @@ function renderCommandPaletteResults(query) {
   var q = (query || '').trim().toLowerCase();
   var ROUTES = [
     { kind: 'route', label: 'Graph', sub: 'Dependency graph of all proof targets', href: '/' },
-    { kind: 'route', label: 'Live', sub: 'Real-time session activity feed', href: '/live' },
-    { kind: 'route', label: 'Proof Atlas', sub: 'GPU map of every declaration in the Lean source', href: '/atlas' },
-    { kind: 'route', label: 'Wall of Sorrys', sub: 'Browse all open proof obligations', href: '/sorrys' },
-    { kind: 'route', label: 'Awareness paper', sub: 'The Participatory Proof (April 2026)', href: '/awareness' },
-    { kind: 'route', label: 'AWARENESS live (A1–A4)', sub: 'Live evaluation of the four conditions', href: '/awareness/live' },
-    { kind: 'route', label: 'How would PhysProof be wrong?', sub: 'Falsifiability page', href: '/falsifiers' },
-    { kind: 'route', label: 'In-Verse Elephant', sub: 'Reply to the Reverse Elephant plenary', href: '/in-verse' },
-    { kind: 'route', label: 'The Deepfake Medium', sub: 'Reply to Ted Chiang (June 2026)', href: '/chiang-reply' },
-    { kind: 'route', label: 'The Clock That Strikes Once', sub: 'Quantum cyclic universe (June 2026)', href: '/cyclic-universe' },
-    { kind: 'route', label: 'The Common Model, Compiled', sub: 'Common Model of Cognition Bulletin (July 2026)', href: '/common-model' },
-    { kind: 'route', label: 'Validation as Proof', sub: 'Empirical-anchoring methodology survey (May 2026)', href: '/validation-as-proof' },
-    { kind: 'route', label: 'Lessons learned', sub: 'Hard-won truths from the session record', href: '/lessons' },
-    { kind: 'route', label: 'Honest-count trajectory', sub: 'The proved count over time, told honestly', href: '/honest-history' },
-    { kind: 'route', label: 'Axiom-discharge simulator', sub: 'Every axiom, its trust level, and what discharging it unlocks', href: '/axiom-simulator' },
-    { kind: 'route', label: 'CHSH explorer', sub: 'Drag the angles between the classical and Tsirelson ceilings', href: '/chsh' },
-    { kind: 'route', label: 'Quantum Darwinism explorer', sub: 'The kernel-graded redundancy-plateau simulator', href: '/darwinism' },
-    { kind: 'route', label: 'The Aware Sun', sub: 'Gaia as the solar computer (July 2026)', href: '/aware-sun' },
-    { kind: 'route', label: 'Compression Is Intelligence', sub: 'The 3Blue1Brown entropy lesson, compiled (June 2026)', href: '/compression-intelligence' },
-    { kind: 'route', label: 'Proof Indigestion', sub: 'The Tao ICM 2026 lecture as a capacity theorem', href: '/proof-indigestion' },
-    { kind: 'route', label: 'The Executable Alphabet', sub: 'Language-of-thought reply (July 2026)', href: '/language-of-thought' },
-    { kind: 'route', label: 'Objectivity Costs Geometry', sub: 'The Bekenstein bound caps quantum-Darwinist redundancy', href: '/objectivity-geometry' },
-    { kind: 'route', label: 'Einselection, Coarse-Grained', sub: 'Pointer states to the redundancy bracket (August 2026)', href: '/einselection-coarse-grained' },
-    { kind: 'route', label: 'Glossary', sub: 'Terminology reference', href: '/glossary' },
-    { kind: 'route', label: 'RSS feed', sub: 'Subscribe to live events', href: '/feed.xml' }
+    { kind: 'route', label: 'Live', sub: 'Real-time session activity feed', href: '/live' }
   ];
+  // s873 (MORE-audit P2): the rest of the palette DERIVES from the shared
+  // navigation model (PP_MORE_ROUTES / PP_PAPERS / PP_DOCS). The old static
+  // list had drifted to miss 10+ routes including the newest papers; deriving
+  // kills the drift class the same way s851 killed it for the phone menu.
+  try {
+    PP_MORE_ROUTES.forEach(function(it) {
+      if (it.href && it.href !== '/feed.xml') ROUTES.push({ kind: 'route', label: it.label, sub: it.desc || it.tip || '', href: it.href });
+    });
+    PP_PAPERS.forEach(function(it) {
+      ROUTES.push({ kind: 'route', label: it.label, sub: it.tip || '', href: it.href });
+    });
+    PP_DOCS.forEach(function(it) {
+      if (it.href && it.external) ROUTES.push({ kind: 'route', label: it.label, sub: '', href: it.href });
+    });
+    ROUTES.push({ kind: 'route', label: 'RSS feed', sub: 'Session journals as a feed', href: '/feed.xml' });
+  } catch (_) { /* a malformed nav array must not kill the palette */ }
   var items = ROUTES.slice();
   // Add nodes
   if (typeof NODES !== 'undefined' && NODES && NODES.length) {
