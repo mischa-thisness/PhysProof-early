@@ -77,6 +77,20 @@ if os.path.isfile('.sorry-db'):
     with open('.sorry-db') as f:
         sorry_db = json.load(f)
 
+# Fail CLOSED on an empty/degenerate sorry_db (s873 incident): a push that ran
+# while the session loop's sorry-scan was mid-rewrite shipped {} and blanked
+# the live dashboard (0/0 proved, empty wall) for several minutes, with the
+# poisoned copy then held per-colo by the CDN. An empty DB here is never a
+# legitimate project state — 856 rows is the working size — so refuse to ship
+# rather than overwrite good production data with nothing.
+if not sorry_db.get('sorrys') or not (sorry_db.get('stats') or {}).get('done'):
+    print('  ERROR: .sorry-db is empty or degenerate '
+          f"(rows={len(sorry_db.get('sorrys') or [])}, "
+          f"stats.done={(sorry_db.get('stats') or {}).get('done')}). "
+          'Refusing to sync — a concurrent sorry-scan may be rewriting it; retry in a moment.',
+          file=sys.stderr)
+    sys.exit(1)
+
 # Inject the live session number into sorry_db so the client's Recency color
 # mode has a real "now" reference. It used to fall back to a hardcoded 253,
 # which (with the real session now in the 600s) clamped every node's age to 0
