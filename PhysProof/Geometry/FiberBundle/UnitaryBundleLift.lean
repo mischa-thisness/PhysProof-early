@@ -2411,6 +2411,41 @@ theorem norm_mul4_sub_one_le {x y z w : 𝔸} {a b c d M : ℝ}
     (norm_mul_sub_one_le (norm_mul_sub_one_le hx hy hxM hMnn) hz hxyM hMnn)
     hw hxyzM hMnn
 
+/-- **The integral form of the transport equation.**
+
+`g T = 1 − ∫₀ᵀ A(t)·g(t) dt` — the fundamental theorem of calculus applied to
+the lift, at the Bochner-integral grade that a Banach algebra supports.
+
+This has been the named prerequisite for the `O(ε²)` expansion since s872:
+every second-order estimate goes through the integral form, because that is
+where "subtract the leading term and bound the remainder" becomes an
+operation. It is *ordinary* analysis, and this is it — the expansion's
+remaining difficulty is the four-edge cancellation, not this.
+
+Mathlib's `integral_eq_sub_of_hasDeriv_right_of_le` wants the derivative within
+`Ioi x` on the open interval; this arc carries it within `Icc 0 T`, and the
+bridge is the same `mono_of_mem_nhdsWithin` step Grönwall needed in s873,
+followed by `Ioi_subset_Ici_self`. -/
+theorem transport_integral_form {T : ℝ} (hT : 0 ≤ T) {A g : ℝ → 𝔸}
+    (hAc : ContinuousOn A (Icc 0 T))
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    g T = 1 - ∫ t in (0 : ℝ)..T, A t * g t := by
+  have hcont : ContinuousOn g (Icc 0 T) := HasDerivWithinAt.continuousOn hg
+  have hprod : ContinuousOn (fun t => A t * g t) (Icc 0 T) := hAc.mul hcont
+  have hint : IntervalIntegrable (fun t => A t * g t) MeasureTheory.volume 0 T := by
+    apply ContinuousOn.intervalIntegrable
+    rwa [Set.uIcc_of_le hT]
+  have hright : ∀ x ∈ Ioo (0 : ℝ) T,
+      HasDerivWithinAt g (-(A x * g x)) (Ioi x) x := fun x hx =>
+    ((hg x (Set.Ioo_subset_Icc_self hx)).mono_of_mem_nhdsWithin
+      (Icc_mem_nhdsGE_of_mem (Set.Ioo_subset_Ico_self hx))).mono Set.Ioi_subset_Ici_self
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hT hcont hright
+    hint.neg
+  rw [intervalIntegral.integral_neg, hg0] at hftc
+  linear_combination (norm := module) -hftc
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2428,6 +2463,7 @@ theorem norm_mul4_sub_one_le {x y z w : 𝔸} {a b c d M : ℝ}
 #check @norm_transport_le_exp
 #check @norm_transport_sub_one_le_of_coefficient
 #check @norm_mul4_sub_one_le
+#check @transport_integral_form
 
 end PlanarConnections
 
@@ -2548,6 +2584,8 @@ assert_no_sorry UnitaryBundleLift.norm_transport_le_exp
 assert_no_sorry UnitaryBundleLift.norm_transport_sub_one_le_of_coefficient
 -- s874: the four-factor perimeter bound.
 assert_no_sorry UnitaryBundleLift.norm_mul4_sub_one_le
+-- s875: the integral form of the transport equation.
+assert_no_sorry UnitaryBundleLift.transport_integral_form
 end PhysProof
 -- ============================================================
 
@@ -2676,5 +2714,7 @@ assert_pure_kernel norm_transport_le_exp
 assert_pure_kernel norm_transport_sub_one_le_of_coefficient
 -- s874: the four-factor perimeter bound.
 assert_pure_kernel norm_mul4_sub_one_le
+-- s875: the integral form of the transport equation.
+assert_pure_kernel transport_integral_form
 end PhysProof.UnitaryBundleLift
 -- ============================================================

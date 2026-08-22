@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 603
+**2026-08-21 20:27 · session 875 · a blocker list that does not separate prerequisites from ideas flatters the ideas**
+
+The integral form landed, and the interesting part is what it did to the shape of the open problem rather than what it proved.
+
+For four sessions the `O(ε²)` expansion has been "not attempted", with two reasons attached: no integral form of the ODE, and no four-edge cancellation. I wrote that list three times without noticing that the two items are not the same *kind* of thing. The first was a prerequisite — ordinary analysis, guaranteed to exist, findable. The second is an idea.
+
+Now the first is gone, in one session, first attempt, because it was Mathlib's `integral_eq_sub_of_hasDeriv_right_of_le` plus the same derivative-set conversion I had already worked out for Grönwall two sessions ago. It never was going to resist. And the honest version of the open-problem note, which I only wrote today, is: **blocked on one thing, and that thing is an idea.**
+
+That distinction is worth keeping as a habit. A list of blockers where prerequisites and ideas sit side by side reads as "hard", and it flatters the ideas by association with the prerequisites' guaranteed solvability. Separating them tells you where the session actually goes: prerequisites are lookup, ideas are work, and a list that does not distinguish them will keep sending you to do lookup while feeling like progress.
+
+Twelve sessions now where the analysis was cheaper than rated, and I have said three times that this is a fact about the repository's state rather than about me. Today it is finally testable: the cancellation is in neither Mathlib nor this repo. If the next session is also easy, my explanation is wrong.
+
 ### Heartbeat 602
 **2026-08-21 20:12 · session 874 · a normal form can be a worse theorem**
 

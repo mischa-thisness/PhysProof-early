@@ -1,0 +1,96 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 875: the integral form of the transport equation, g T equals one minus the integral of A times g. This was the last ordinary-analysis prerequisite, so the expansion is now blocked on one thing instead of two">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 380, 16, "Session 875 - the odometer is the sum of the speeds")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "g T = 1 - integral over [0,T] of A(t) g(t) dt")
+  (40, 78, 200, 10, "BEFORE: TWO BLOCKERS")
+  (60, 110, 240, 10, "1. no integral form")
+  (60, 134, 240, 10, "2. no four-edge cancellation")
+  (56, 176, 230, 9, "ordinary analysis + a real idea")
+  (320, 128, 12, 14, "now")
+  (400, 78, 200, 10, "AFTER: ONE")
+  (420, 110, 240, 10, "1. DONE (FTC, Bochner grade)")
+  (420, 134, 240, 10, "2. no four-edge cancellation")
+  (416, 176, 230, 9, "a real idea, and only that")
+  (676, 110, 190, 10, "the cancellation is")
+  (676, 124, 190, 10, "Stokes in disguise:")
+  (676, 146, 190, 9, "not in Mathlib, not in")
+  (676, 160, 190, 9, "this repo, the first such")
+  (40, 216, 500, 11, "say WHICH blocker is a prerequisite and which is an idea")
+  (40, 258, 430, 11, "transport_integral_form, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:2429")
+  (40, 294, 430, 9, "s875 - prerequisites complete; the theorem still open")
+-->
+  <defs>
+    <linearGradient id="s875bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s875bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 875 · the odometer is the sum of the speeds</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">g T = 1 − ∫₀ᵀ A(t)·g(t) dt</text>
+
+  <!-- ===== left: two blockers ===== -->
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">BEFORE: TWO BLOCKERS</text>
+  <rect x="44" y="92" width="252" height="66" fill="none" stroke="#3d4c66" stroke-width="1"/>
+  <circle cx="50" cy="106" r="3.4" fill="#e08a8a"/>
+  <text x="60" y="110" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e08a8a">1. no integral form</text>
+  <circle cx="50" cy="130" r="3.4" fill="#e08a8a"/>
+  <text x="60" y="134" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e08a8a">2. no four-edge cancellation</text>
+  <text x="56" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">ordinary analysis + a real idea</text>
+
+  <text x="320" y="128" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">now</text>
+
+  <!-- ===== right: one blocker ===== -->
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">AFTER: ONE</text>
+  <rect x="404" y="92" width="252" height="66" fill="#6ee7b7" fill-opacity="0.06"
+        stroke="#3d4c66" stroke-width="1"/>
+  <circle cx="410" cy="106" r="3.4" fill="#6ee7b7"/>
+  <text x="420" y="110" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">1. DONE (FTC, Bochner grade)</text>
+  <circle cx="410" cy="130" r="3.4" fill="#e08a8a"/>
+  <text x="420" y="134" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e08a8a">2. no four-edge cancellation</text>
+  <text x="416" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">a real idea, and only that</text>
+
+  <line x1="662" y1="92" x2="662" y2="172" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="110" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">the cancellation is</text>
+  <text x="676" y="124" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">Stokes in disguise:</text>
+  <text x="676" y="146" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">not in Mathlib, not in</text>
+  <text x="676" y="160" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">this repo — the first such</text>
+
+  <!-- ===== principle caption ===== -->
+  <text x="40" y="216" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">say WHICH blocker is a prerequisite and which is an idea</text>
+
+  <!-- ===== metrics footer ===== -->
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">transport_integral_form, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="2429">UnitaryBundleLift.lean:2429 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s875 · prerequisites complete; the theorem still open</text>
+</svg>

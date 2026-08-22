@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T20:12:21.158319",
+  "generated": "2026-08-21T20:27:24.844562",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36263,6 +36263,90 @@
         "ring",
         "M\u00b7d + (M\u00b7c + (M\u00b7b + a))"
       ]
+    },
+    {
+      "description": "**Reusing s873's derivative-set bridge** \u2014 `mono_of_mem_nhdsWithin` + `Icc_mem_nhdsGE_of_mem` was written for Gr\u00f6nwall's `Ici` hypothesis; FTC wants `Ioi`, which is one `mono Set.Ioi_subset_Ici_self` ",
+      "session": 875,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mono_of_mem_nhdsWithin",
+        "Icc_mem_nhdsGE_of_mem",
+        "Ici",
+        "Ioi",
+        "mono Set.Ioi_subset_Ici_self"
+      ]
+    },
+    {
+      "description": "**`linear_combination (norm := module)` for the additive rearrangement** \u2014 `g T \u2212 1 = \u2212\u222b` to `g T = 1 \u2212 \u222b` is trivial arithmetic in a module and `ring` does not apply there; the `module` normaliser do",
+      "session": 875,
+      "heading": "What worked",
+      "sorry_refs": [
+        "linear_combination (norm := module)",
+        "g T \u2212 1 = \u2212\u222b",
+        "g T = 1 \u2212 \u222b",
+        "ring",
+        "module"
+      ]
+    },
+    {
+      "description": "**Continuity came free from differentiability** \u2014 `HasDerivWithinAt.continuousOn hg` supplies `ContinuousOn g (Icc 0 T)` with no extra hypothesis, so `transport_integral_form` asks only for continuity",
+      "session": 875,
+      "heading": "What worked",
+      "sorry_refs": [
+        "HasDerivWithinAt.continuousOn hg",
+        "ContinuousOn g (Icc 0 T)",
+        "transport_integral_form",
+        "A"
+      ]
+    },
+    {
+      "description": "**First attempt, no build cycle lost.** Twelfth session; the structural/analytic split from s868 held again, and this was *available* analysis rather than new analysis.",
+      "session": 875,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A technique found for one lemma is worth checking against the next lemma's hypotheses** \u2014 Gr\u00f6nwall wanted `Ici`, FTC wants `Ioi`, and the same `mono_of_mem_nhdsWithin` step served both with one extr",
+      "session": 875,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Ici",
+        "Ioi",
+        "mono_of_mem_nhdsWithin",
+        "mono"
+      ]
+    },
+    {
+      "description": "**Distinguish \"prerequisite missing\" from \"idea missing\" in the open-problem note** \u2014 for three sessions the expansion had two blockers of different kinds; saying which one is which is what makes the ",
+      "session": 875,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`ring` is for rings, `module` is for modules, and the additive step in a Banach algebra is the latter** \u2014 the same distinction that bit in s872 (`ring` on a noncommutative identity), in a different ",
+      "session": 875,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "ring",
+        "module",
+        "ring"
+      ]
+    },
+    {
+      "description": "**Mathlib's FTC family is indexed by the derivative's set, like its ODE",
+      "session": 875,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`ContinuousOn.intervalIntegrable` needs `uIcc`, not `Icc`.** One",
+      "session": 875,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ContinuousOn.intervalIntegrable",
+        "uIcc",
+        "Icc"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40122,6 +40206,11 @@
       "type": "strategy",
       "context": "session_874",
       "description": "session 874: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_875",
+      "description": "session 875: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -45455,10 +45544,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4969,
+    "journal_insights": 4978,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 2,
+    "activity_events": 3,
     "effectiveness_scored": 348
   },
   "by_module": {
