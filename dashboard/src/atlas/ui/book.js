@@ -21,7 +21,7 @@
 import { STATUS_NAMES, STATUS, NONE_U8 } from '../data/format.js';
 import { STATUS_PLAIN } from '../palette.js';
 import { humanise, shortDeclName } from '../labels.js';
-import { gloss, STATUS_GLOSS } from './gloss.js';
+import { gloss as glossTerm, STATUS_GLOSS } from './gloss.js';
 
 const SORRY_SET = new Set([STATUS.SORRY_OPEN, STATUS.SORRY_PERMANENT, STATUS.SORRY_TAINTED]);
 
@@ -175,7 +175,7 @@ export function createBook(el, atlas, opts) {
       const table = document.createElement('table'); table.className = 'a-bk-sched';
       const thead = document.createElement('thead'); const hr = document.createElement('tr');
       for (const [txt, title, gid] of [['#', '', null], ['FILE', 'the Lean source file', null], ['DECLS', 'declarations in the file', null], ['PURE', 'proved from the bedrock alone', 'kernel-pure'], ['SORRY', 'gaps, open or permanent', 'sorry-db'], ['AXIOM', 'assumptions the project chose', 'axiom-closure']]) {
-        const th = document.createElement('th'); th.textContent = txt; if (title) th.title = title; if (gid) gloss(th, gid); hr.appendChild(th);
+        const th = document.createElement('th'); th.textContent = txt; if (title) th.title = title; if (gid) glossTerm(th, gid); hr.appendChild(th);
       }
       thead.appendChild(hr); table.appendChild(thead);
       const tbody = document.createElement('tbody');
@@ -225,7 +225,7 @@ export function createBook(el, atlas, opts) {
         nb.addEventListener('click', () => { mute(1100); if (app.focusNode) app.focusNode(i); });
         const stName = STATUS_NAMES[S.STAT[i]];
         const badge = document.createElement('span'); badge.className = 'a-bk-status'; badge.textContent = STATUS_PLAIN[stName] || stName;
-        gloss(badge, STATUS_GLOSS[stName]);
+        glossTerm(badge, STATUS_GLOSS[stName]);
         const pre = document.createElement('pre'); pre.className = 'a-bk-sig'; pre.textContent = '…';
         lm.append(nb, badge, pre);
         list.appendChild(lm);

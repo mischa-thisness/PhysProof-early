@@ -456,6 +456,12 @@ if (hasData) {
   const isGL2 = await page.evaluate(() => window.__atlas && window.__atlas.debug.gl === 'webgl2');
   const info = await page.evaluate(async () => {
     const a = window.__atlas;
+    // a boot that died routes through fail(): report that as a FAILING check
+    // (with the page's own errors), never as a harness crash that hides
+    // every later check
+    if (!a || !a.debug || typeof a.debug.stage !== 'function') {
+      return { bootFailed: true, errors: (a && a.debug && a.debug.errors || []).slice(0, 3) };
+    }
     if (a.debug.frame) await a.debug.frame();
     const app = document.getElementById('atlas-app');
     const stageEl = document.getElementById('atlas-stage');
@@ -469,6 +475,9 @@ if (hasData) {
       titleBlock: (document.getElementById('atlas-title-block') || {}).textContent || '',
     };
   });
+  if (info.bootFailed) {
+    check('?stage=blueprint boots on the blueprint stage', false, 'BOOT FAILED: ' + (info.errors || []).join(' | '));
+  } else {
   check('?stage=blueprint boots on the blueprint stage', ok && info.stage === 'blueprint' && info.dataStage === 'blueprint', JSON.stringify({ stage: info.stage, dataStage: info.dataStage }));
   check('blueprint title block says STAGE: BLUEPRINT', /BLUEPRINT/.test(info.titleBlock), info.titleBlock.replace(/\s+/g, ' ').slice(0, 90));
 
@@ -485,6 +494,7 @@ if (hasData) {
   }
   check('blueprint stage still renders the drawing', info.lit > 0 && info.labels >= (manifest.counts.decls >= 100 ? 8 : 2), JSON.stringify({ lit: info.lit, labels: info.labels }));
   await page.screenshot({ path: path.join(OUT, 'atlas-blueprint-band0.png') });
+  }
   const real = filterErrors(errors);
   check('no console errors on the blueprint stage', real.length === 0, real.slice(0, 3).join(' | '));
   await browser.close();
