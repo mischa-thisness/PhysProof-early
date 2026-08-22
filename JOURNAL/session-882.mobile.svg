@@ -1,0 +1,90 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 882 portrait: the previous theorem left two constants for the reader to compute; this one derives both from the connection's own bound and specialises to a square, the shape the lattice uses">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 882")
+  (28, 72, 400, 15, "ship it with the batteries in")
+  (28, 110, 420, 14, "m = P.bd eps")
+  (28, 132, 420, 14, "r = P.bd^2 ||1|| exp(P.bd eps) eps^2")
+  (28, 192, 260, 13, "s881: TWO OPEN SLOTS")
+  (76, 244, 340, 14, "r : supplied by the caller")
+  (76, 280, 340, 14, "m : supplied by the caller")
+  (28, 324, 400, 13, "correct, and half-shipped")
+  (28, 386, 300, 13, "s882: BOTH FROM THE CONNECTION")
+  (76, 438, 340, 14, "r, m from P.bd and eps")
+  (76, 474, 340, 14, "caller brings four lifts only")
+  (28, 518, 400, 13, "every term visibly O(eps squared)")
+  (28, 572, 400, 14, "squares, not rectangles: the lattice")
+  (28, 594, 400, 14, "uses squares, and s881 covers the rest")
+  (28, 656, 400, 14, "a theorem whose constants the caller")
+  (28, 678, 400, 14, "cannot supply is half-shipped")
+  (28, 740, 400, 14, "still bounded, still not identified")
+  (28, 800, 380, 11, "s882 - no F yet")
+-->
+  <defs>
+    <linearGradient id="m882bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121a2b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m882bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 882</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">ship it with the batteries in</text>
+  <text x="28" y="110" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">m = P.bd·ε</text>
+  <text x="28" y="132" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">r = P.bd²·‖1‖·exp(P.bd·ε)·ε²</text>
+
+  <text x="28" y="192" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">s881: TWO OPEN SLOTS</text>
+  <rect x="36" y="214" width="392" height="88" fill="none" stroke="#3d4c66" stroke-width="1.4"/>
+  <rect x="52" y="232" width="18" height="18" fill="none" stroke="#e0b88a"
+        stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="76" y="244" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e0b88a">r : supplied by the caller</text>
+  <rect x="52" y="268" width="18" height="18" fill="none" stroke="#e0b88a"
+        stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="76" y="280" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e0b88a">m : supplied by the caller</text>
+  <text x="28" y="324" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">correct, and half-shipped</text>
+
+  <line x1="28" y1="352" x2="432" y2="352" stroke="#22304a" stroke-width="1"/>
+
+  <text x="28" y="386" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">s882: BOTH FROM THE CONNECTION</text>
+  <rect x="36" y="408" width="392" height="88" fill="#6ee7b7" fill-opacity="0.08"
+        stroke="#6ee7b7" stroke-width="1.8"/>
+  <rect x="52" y="426" width="18" height="18" fill="#6ee7b7" fill-opacity="0.6"/>
+  <text x="76" y="438" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">r, m from P.bd and ε</text>
+  <rect x="52" y="462" width="18" height="18" fill="#6ee7b7" fill-opacity="0.6"/>
+  <text x="76" y="474" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">caller brings four lifts only</text>
+  <text x="28" y="518" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#6ee7b7">every term visibly O(ε²)</text>
+
+  <text x="28" y="572" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">squares, not rectangles: the lattice</text>
+  <text x="28" y="594" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#8fa3c0">uses squares, and s881 covers the rest</text>
+
+  <line x1="28" y1="624" x2="432" y2="624" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="656" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">a theorem whose constants the caller</text>
+  <text x="28" y="678" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">cannot supply is half-shipped</text>
+
+  <text x="28" y="740" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e0b88a">still bounded, still not identified</text>
+
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s882 · no F yet</text>
+</svg>

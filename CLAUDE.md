@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T22:01:11-06:00 -->
+<!-- Last updated: 2026-08-21T22:16:49-06:00 -->
 
 ## Current Project State
 
@@ -315,14 +315,13 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       881 sessions
+       882 sessions
 
 ### Next Priority
-1. **Identify the second-order term as `−S·T·F`** — extract the commutator from
-   the `mA·mB` slots and the derivative terms from the transverse differences.
-   This is the step that produces the field strength, and it is where
-   Ambrose–Singer becomes statable.
-2. **A convenience wrapper** instantiating `r` and `m` from `P.bd` and the
-   window lengths, so a caller gets the `O(ε²)` bound from the connection alone.
-3. **Multiplicativity under subdivision** — the interior-edge cancellation that
-   makes lattice refinement work, still untouched.
+1. **Identify the second-order term** — the new arc, rated HARD.
+2. **Multiplicativity under subdivision** — the interior-edge cancellation that
+   would let many small squares compose into a large one, which is what a
+   continuum limit needs.
+3. **Instantiate at `constPlanar quatI quatJ`** with `ε = π/2` and compare the
+   bound against the exact answer `−1` (s865) — a numeric sanity check that the
+   budget is not absurdly loose.

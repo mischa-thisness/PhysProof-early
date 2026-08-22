@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T22:00:11.648958",
+  "generated": "2026-08-21T22:15:50.526730",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36849,6 +36849,83 @@
         "abel",
         "H \u2212 1 = F + (H \u2212 (1 + F))"
       ]
+    },
+    {
+      "description": "**`exact_mod_cast` for the `\u211d\u22650`-to-`\u211d` coefficient bounds** \u2014 the `_admissible` lemmas give `\u2016\u00b7\u2016\u208a \u2264 P.bd` in `\u211d\u22650` and the integral bound wants `\u2016\u00b7\u2016 \u2264 (P.bd : \u211d)`; one cast per edge.",
+      "session": 882,
+      "heading": "What worked",
+      "sorry_refs": [
+        "exact_mod_cast",
+        "\u211d\u22650",
+        "\u211d",
+        "_admissible",
+        "\u2016\u00b7\u2016\u208a \u2264 P.bd",
+        "\u211d\u22650",
+        "\u2016\u00b7\u2016 \u2264 (P.bd : \u211d)"
+      ]
+    },
+    {
+      "description": "**`rw [norm_neg]` for the two return-edge sizes** \u2014 `m` bounds `\u2016\u2212\u222b P.right \u03b5\u2016`, which is `\u2016\u222b P.right \u03b5\u2016`.",
+      "session": 882,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [norm_neg]",
+        "m",
+        "\u2016\u2212\u222b P.right \u03b5\u2016",
+        "\u2016\u222b P.right \u03b5\u2016"
+      ]
+    },
+    {
+      "description": "**Writing the constants out in the signature rather than hiding them in a `let`** \u2014 the statement is long and the length is honest: a reader can see that `r` is `C\u00b2\u20161\u2016e^{C\u03b5}\u03b5\u00b2` and `m` is `C\u03b5` without",
+      "session": 882,
+      "heading": "What worked",
+      "sorry_refs": [
+        "let",
+        "r",
+        "C\u00b2\u20161\u2016e^{C\u03b5}\u03b5\u00b2",
+        "m",
+        "C\u03b5"
+      ]
+    },
+    {
+      "description": "**First attempt.** Twentieth session; the work was choosing squares over rectangles.",
+      "session": 882,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A theorem whose constants the caller cannot supply is half-shipped** \u2014 the same category as s880's forty-term expression: correct, and not yet usable. The wrapper is not a convenience, it is the oth",
+      "session": 882,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Specialise to the case the headline is about** \u2014 `S = T = \u03b5` costs no generality that anyone wanted (s881 covers rectangles) and removes six `max S T` occurrences.",
+      "session": 882,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "S = T = \u03b5",
+        "max S T"
+      ]
+    },
+    {
+      "description": "**Long signatures are honest when the length is the constants** \u2014 hiding `C\u00b2\u20161\u2016e^{C\u03b5}\u03b5\u00b2` behind a `let` would make the statement shorter and its order invisible.",
+      "session": 882,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "C\u00b2\u20161\u2016e^{C\u03b5}\u03b5\u00b2",
+        "let"
+      ]
+    },
+    {
+      "description": "**`\u211d\u22650` bounds and `\u211d` bounds are one `exact_mod_cast` apart, and the cast has",
+      "session": 882,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u211d\u22650",
+        "\u211d",
+        "exact_mod_cast"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40748,6 +40825,11 @@
       "type": "strategy",
       "context": "session_881",
       "description": "session 881: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_882",
+      "description": "session 882: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -46081,10 +46163,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5035,
+    "journal_insights": 5043,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 10,
+    "activity_events": 11,
     "effectiveness_scored": 348
   },
   "by_module": {

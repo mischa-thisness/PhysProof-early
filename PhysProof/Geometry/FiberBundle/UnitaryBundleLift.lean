@@ -2915,6 +2915,88 @@ theorem norm_rectangleHolonomy_sub_one_le' [NormedStarGroup 𝔸] {L : ℝ}
 
 end PlanarConnection
 
+/-! ### The square (session 882)
+
+s881's expansion takes the four edge remainders `r` and first-order sizes `m`
+as hypotheses. That is the right factoring for the theorem and the wrong one
+for a *caller*, who has a `PlanarConnection` and four lifts and no reason to
+have computed either constant.
+
+This closes that gap for the case the headline is actually about: a **square**
+of side `ε`. Both constants are then derivable from `P.bd` and `ε` alone, and
+every term of the resulting bound is visibly `O(ε²)`.
+
+Squares rather than general rectangles because uniformising `r` and `m` across
+two different side lengths means carrying `max S T` through six places for no
+gain — the `O(ε²)` statement is about squares, and the general-rectangle
+version is s881's, with the constants supplied by hand. -/
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- Each edge's first-order term is bounded by `P.bd · ε` on a window of length
+`ε` — the pointwise coefficient bound integrated over the window. -/
+theorem norm_edge_integral_le {ε : ℝ} (hε : 0 ≤ ε) (f : ℝ → 𝔸)
+    (hf : ∀ t, ‖f t‖ ≤ (P.bd : ℝ)) :
+    ‖∫ t in (0 : ℝ)..ε, f t‖ ≤ (P.bd : ℝ) * ε := by
+  simpa [abs_of_nonneg hε] using
+    intervalIntegral.norm_integral_le_of_norm_le_const
+      (fun t _ => hf t) (a := (0 : ℝ)) (b := ε)
+
+/-- **The `O(ε²)` bound on a square, from the connection alone.**
+
+`m = P.bd · ε` bounds each edge's first-order term and `r` is the s876/s878
+second-order remainder at window `ε`; both are `O(ε)` and `O(ε²)`
+respectively, so every term of the `prodErr` tower — each a product of two of
+them — is `O(ε²)` or smaller, and `norm_firstOrderTerm_le`'s `2·L·ε²` is
+second order by construction.
+
+The caller supplies four lifts and their ODEs; the constants come from
+`P.bd`. -/
+theorem norm_squareHolonomy_sub_one_le [NormedStarGroup 𝔸] {L ε : ℝ}
+    (hL₁ : ∀ σ t t' : ℝ, ‖P.A₁ σ t - P.A₁ σ t'‖ ≤ L * |t - t'|)
+    (hL₂ : ∀ s s' τ : ℝ, ‖P.A₂ s τ - P.A₂ s' τ‖ ≤ L * |s - s'|)
+    (hε : 0 ≤ ε) {gb gr gt gl : ℝ → 𝔸}
+    (hlr : ‖star (gl ε) - (1 + ∫ τ in (0 : ℝ)..ε, P.left τ)‖
+      ≤ (P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+    (htr : ‖star (gt ε) - (1 + ∫ σ in (0 : ℝ)..ε, P.top ε σ)‖
+      ≤ (P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+    (hrr : ‖gr ε - (1 + -∫ τ in (0 : ℝ)..ε, P.right ε τ)‖
+      ≤ (P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+    (hbr : ‖gb ε - (1 + -∫ σ in (0 : ℝ)..ε, P.bottom σ)‖
+      ≤ (P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε) :
+    ‖star (gl ε) * star (gt ε) * gr ε * gb ε - 1‖
+      ≤ (L * ε * ε + L * ε * ε)
+        + prodErr
+            (prodErr
+              (prodErr
+                ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+                ((P.bd : ℝ) * ε)
+                ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+                ((P.bd : ℝ) * ε))
+              ((P.bd : ℝ) * ε + (P.bd : ℝ) * ε)
+              ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+              ((P.bd : ℝ) * ε))
+            ((P.bd : ℝ) * ε + (P.bd : ℝ) * ε + (P.bd : ℝ) * ε)
+            ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+            ((P.bd : ℝ) * ε) := by
+  have hbdb : ∀ f : ℝ → 𝔸, (∀ t, ‖f t‖ ≤ (P.bd : ℝ)) →
+      ‖∫ t in (0 : ℝ)..ε, f t‖ ≤ (P.bd : ℝ) * ε := fun f hf => P.norm_edge_integral_le hε f hf
+  have hb : ∀ σ, ‖P.bottom σ‖ ≤ (P.bd : ℝ) := fun σ => by
+    exact_mod_cast (P.bottom_admissible).1 σ
+  have ht : ∀ σ, ‖P.top ε σ‖ ≤ (P.bd : ℝ) := fun σ => by
+    exact_mod_cast (P.top_admissible ε).1 σ
+  have hr : ∀ τ, ‖P.right ε τ‖ ≤ (P.bd : ℝ) := fun τ => by
+    exact_mod_cast (P.right_admissible ε).1 τ
+  have hl : ∀ τ, ‖P.left τ‖ ≤ (P.bd : ℝ) := fun τ => by
+    exact_mod_cast (P.left_admissible).1 τ
+  exact P.norm_rectangleHolonomy_sub_one_le' hL₁ hL₂ hε hε hlr htr hrr hbr
+    (hbdb _ hl) (hbdb _ ht) (by rw [norm_neg]; exact hbdb _ hr)
+    (by rw [norm_neg]; exact hbdb _ hb)
+
+end PlanarConnection
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2944,6 +3026,7 @@ end PlanarConnection
 #check @PlanarConnection.edge_firstOrder_sum
 #check @PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
 #check @PlanarConnection.norm_rectangleHolonomy_sub_one_le'
+#check @PlanarConnection.norm_squareHolonomy_sub_one_le
 
 end PlanarConnections
 
@@ -3088,6 +3171,9 @@ assert_no_sorry UnitaryBundleLift.PlanarConnection.left_intervalIntegrable
 assert_no_sorry UnitaryBundleLift.PlanarConnection.edge_firstOrder_sum
 assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
 assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_rectangleHolonomy_sub_one_le'
+-- s882: the square, with constants from the connection alone.
+assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_edge_integral_le
+assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_squareHolonomy_sub_one_le
 end PhysProof
 -- ============================================================
 
@@ -3241,5 +3327,8 @@ assert_pure_kernel PlanarConnection.left_intervalIntegrable
 assert_pure_kernel PlanarConnection.edge_firstOrder_sum
 assert_pure_kernel PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
 assert_pure_kernel PlanarConnection.norm_rectangleHolonomy_sub_one_le'
+-- s882: the square, with constants from the connection alone.
+assert_pure_kernel PlanarConnection.norm_edge_integral_le
+assert_pure_kernel PlanarConnection.norm_squareHolonomy_sub_one_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================
