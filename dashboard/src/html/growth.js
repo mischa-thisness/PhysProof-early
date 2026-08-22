@@ -66,8 +66,10 @@ export const GROWTH_HTML = `<!DOCTYPE html>
 <h1>The growing proof</h1>
 <p class="hook">Ninety snapshots of <code>.sorry-db</code>, sampled evenly
 across its whole git history: the honest done count and the dashboard
-node count, from zero to today. The lines draw themselves in — watching
-them is watching 880+ sessions of work at about a season per second.</p>
+node count, from zero to today. The lines draw themselves in over five
+seconds — roughly six weeks of work per second. The dip at the far right
+is real and deliberate: the 2026-06-16 provenance recount retired 142
+stale done entries (819 → 677) — honesty visible as a step down.</p>
 <div class="chart-card" id="gr-card">
   <div class="legend" aria-hidden="true">
     <span><span class="sw" style="background:var(--q)"></span> honest done count</span>
@@ -104,14 +106,19 @@ them is watching 880+ sessions of work at about a season per second.</p>
     svg.appendChild(el("line", { x1: M.l, y1: y(g), x2: W - M.r, y2: y(g), stroke: "#22242e", "stroke-width": 1 }));
     svg.appendChild(el("text", { x: M.l - 8, y: y(g) + 4, "text-anchor": "end", "font-size": 11, fill: "#777", "font-family": "inherit" }, String(g)));
   }
-  var years = {};
+  // Ticks: months when the span is under two years, else years.
+  var MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var spanYears = (t1 - t0) / (365.25 * 86400);
+  var marks = {};
   S.forEach(function(s) {
-    var yr = new Date(s.ts * 1000).getFullYear();
-    if (!(yr in years)) years[yr] = s.ts;
+    var d = new Date(s.ts * 1000);
+    var key = spanYears < 2 ? d.getFullYear() + "-" + d.getMonth() : String(d.getFullYear());
+    if (!(key in marks)) marks[key] = { ts: s.ts, label: spanYears < 2 ? MO[d.getMonth()] : String(d.getFullYear()) };
   });
-  Object.keys(years).forEach(function(yr) {
-    svg.appendChild(el("line", { x1: x(years[yr]), y1: H - M.b, x2: x(years[yr]), y2: H - M.b + 5, stroke: "#555" }));
-    svg.appendChild(el("text", { x: x(years[yr]), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "#777" }, yr));
+  Object.keys(marks).forEach(function(k) {
+    var m = marks[k];
+    svg.appendChild(el("line", { x1: x(m.ts), y1: H - M.b, x2: x(m.ts), y2: H - M.b + 5, stroke: "#555" }));
+    svg.appendChild(el("text", { x: x(m.ts), y: H - M.b + 18, "text-anchor": "middle", "font-size": 10.5, fill: "#777" }, m.label));
   });
   function poly(key, color) {
     var pts = S.map(function(s) { return x(s.ts).toFixed(1) + "," + y(s[key]).toFixed(1); }).join(" ");
