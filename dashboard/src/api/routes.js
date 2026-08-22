@@ -432,6 +432,28 @@ export async function handleApiRequest(request, env, path, url) {
         return new Response(hbBody, { headers: hbHeaders });
       }
 
+      if (path === "/api/lessons") {
+        // s873 (MORE-audit H): the durable lessons index — per-session journal
+        // insights ("What worked" / "Formalization insights" / "Proof patterns
+        // discovered"), written by /api/sync from .strategy-index.json. Same
+        // serve-stored-text-verbatim + ETag shape as /api/heartbeats above:
+        // the store changes once per session, so real caching is safe.
+        const lsText = await env.PHYSPROOF.get("lessons-index", "text");
+        const lsBody = lsText || JSON.stringify({ entries: [], count: 0, generated: "" });
+        const lsEtag = '"ls' + lsBody.length + '-' + Math.abs(hashString(lsBody)).toString(16) + '"';
+        const lsHeaders = {
+          ...corsHeaders,
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+          "Vary": "Accept-Encoding",
+          "ETag": lsEtag,
+          "Content-Type": "application/json",
+        };
+        if (request.headers.get('If-None-Match') === lsEtag) {
+          return new Response(null, { status: 304, headers: lsHeaders });
+        }
+        return new Response(lsBody, { headers: lsHeaders });
+      }
+
       if (path === "/api/annotations" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
@@ -554,6 +576,9 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
         if (body.lean_file_index) kvWrites.push(env.PHYSPROOF.put("lean-file-index", JSON.stringify(body.lean_file_index)));
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
+        // s873 (MORE-audit H): durable lessons store — journal insights from
+        // .strategy-index.json, its own key so /api/intelligence stays lean.
+        if (body.lessons_index) kvWrites.push(env.PHYSPROOF.put("lessons-index", JSON.stringify(body.lessons_index)));
         if (body.briefing) {
           kvWrites.push(env.PHYSPROOF.put("session-briefing", body.briefing));
           kvWrites.push(env.PHYSPROOF.put("session-briefing-meta", JSON.stringify({

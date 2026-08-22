@@ -482,6 +482,61 @@ if os.path.isfile('.strategy-index.json'):
         'stats': si.get('stats', {}),
     }
 
+# s873 (MORE-audit H): lessons index — the durable store /lessons was always
+# meant to read. journal_insights holds every "What worked" / "Formalization
+# insights" / "Proof patterns discovered" section of every session journal
+# (~4,900 entries); the live-event window the page reads instead decays in
+# ~2 days. Ships as its OWN KV key (payload field lessons_index -> KV
+# "lessons-index", served at /api/lessons) — deliberately NOT inside
+# `intelligence`, which every intel-consuming view fetches whole.
+lessons_index = None
+try:
+    _ji = si.get('journal_insights', []) if os.path.isfile('.strategy-index.json') else []
+    _keep = {'What worked', 'Formalization insights', 'Proof patterns discovered'}
+    _li = []
+    for _e in _ji:
+        if _e.get('heading') not in _keep:
+            continue
+        _li.append({
+            'session': _e.get('session'),
+            'heading': _e.get('heading'),
+            'description': (_e.get('description') or '')[:400],
+            'sorry_refs': _e.get('sorry_refs', [])[:6],
+        })
+    if _li:
+        lessons_index = {'generated': datetime.now().isoformat(), 'count': len(_li), 'entries': _li}
+        print(f"  lessons index: {len(_li)} journal insights")
+except Exception as _le:
+    print(f"  WARNING: lessons index build failed: {_le}", file=sys.stderr)
+
+# s873 (MORE-audit H): empirical-slack discrimination profile — how many
+# decades of room each validation claim had before it would have failed.
+# Powers the /falsifiers risk board (distance-from-death per claim). Trimmed
+# to the fields the board needs; ships inside intelligence (~150 KB).
+if os.path.isfile('.empirical-slack-report.json'):
+    try:
+        with open('.empirical-slack-report.json') as f:
+            _es = json.load(f)
+        _SLACK_FIELDS = ('name', 'file', 'line', 'site_kind', 'klass',
+                         'approach_margin', 'slack_decades', 'binding_side',
+                         'measurement', 'measurement_value',
+                         'measurement_uncertainty', 'bound_raw', 'contained',
+                         'negated', 'hypothesis')
+        _rows = []
+        for _c in _es.get('claims', []):
+            if _c.get('suppressed'):
+                continue
+            _rows.append({k: _c.get(k) for k in _SLACK_FIELDS if _c.get(k) is not None})
+        intelligence['empirical_slack'] = {
+            'generated': _es.get('generated'),
+            'stats': _es.get('stats', {}),
+            'profile': (_es.get('profile') or {}).get('counts', {}),
+            'claims': _rows,
+        }
+        print(f"  empirical slack: {len(_rows)} claims shipped")
+    except (OSError, json.JSONDecodeError) as _ee:
+        print(f"  WARNING: empirical-slack ship failed: {_ee}", file=sys.stderr)
+
 # Axiom stratification — trust levels per node
 if os.path.isfile('.axiom-stratification.json'):
     with open('.axiom-stratification.json') as f:
@@ -1035,6 +1090,7 @@ payload = {
     'heartbeats': heartbeats,
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,
+    'lessons_index': lessons_index,
     'briefing': briefing,
     'briefing_session_id': briefing_session_id,
 }
