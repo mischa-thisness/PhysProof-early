@@ -17123,7 +17123,48 @@ function renderSorrysView() {
     }
   }
   var lede = 'Every <code style="background:var(--bg2);padding:1px 4px;border-radius:3px">sorry</code> is open work \\u2014 explicitly admitted, not hidden. Filter to find one to work on, or jump straight to the <strong style="color:var(--green)">Good-First lane</strong> (' + goodFirstCount + ' candidates: trivial/easy, sketched, not poisoned, not vacuous).';
-  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid, 'min(96vw,1800px)');
+  // The 26 permanent-by-design admissions are deliberately OUTSIDE the open
+  // wall (project policy forbids discharging them — the sorry IS the content
+  // of a published paper admission), but hiding them entirely made the page
+  // under-report what a sorry can be. Rendered as a native <details> so the
+  // toggle costs no re-render and cannot disturb the filter inputs above.
+  var permanent = sorrys.filter(function(s) { return s.status === 'permanent'; });
+  var permHtml = '';
+  if (permanent.length) {
+    var GENERIC_TAGS = { 'honest-open-gap': 1, 'paper-admission': 1, 'permanent-by-design': 1, 'HONEST_OPEN_GAP': 1 };
+    var groups = {};
+    permanent.forEach(function(s) {
+      var src = 'other admissions';
+      (s.tags || []).forEach(function(t) { if (!GENERIC_TAGS[t] && src === 'other admissions') src = t; });
+      (groups[src] = groups[src] || []).push(s);
+    });
+    var groupNames = Object.keys(groups).sort();
+    permHtml = '<details style="margin-top:28px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
+      + '<summary style="cursor:pointer;padding:12px 16px;font-size:12px;color:var(--text-bright);font-weight:600">Permanent admissions (' + permanent.length + ') \\u2014 the sorrys that ARE the content'
+      + '<span style="display:block;font-weight:400;color:var(--text2);font-size:11px;margin-top:3px">Published-paper admissions preserved by policy: each one is a claim the framework refuses to fake. Discharging one without a paper revision would falsify the framework. They are deliberately not in the wall above.</span></summary>'
+      + '<div style="padding:4px 16px 14px">'
+      + groupNames.map(function(g) {
+        return '<div style="margin-top:10px"><div style="font-size:10px;color:var(--purple);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">' + esc(g) + ' \\u00b7 ' + groups[g].length + '</div>'
+          + groups[g].map(function(s) {
+            var fileShort = (s.file || '').replace(/^PhysProof\\//, '');
+            return '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">'
+              + '<button type="button" class="perm-sorry" data-file="' + esc(s.file || '') + '" data-line="' + esc(String(s.line || '')) + '" style="background:none;border:0;padding:0;color:var(--text);font-family:JetBrainsMono,monospace;font-size:11px;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:2px" title="Open the admission in the Lean source viewer">' + esc(_twBareName(s.name || '')) + '</button>'
+              + '<span style="font-size:9px;color:var(--text3);font-family:JetBrainsMono,monospace">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
+              + (s.description ? '<span style="flex-basis:100%;font-size:10px;color:var(--text2);line-height:1.45">' + esc(s.description) + '</span>' : '')
+              + '</div>';
+          }).join('')
+          + '</div>';
+      }).join('')
+      + '</div></details>';
+  }
+  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid + permHtml, 'min(96vw,1800px)');
+  document.querySelectorAll('.perm-sorry').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var f = b.getAttribute('data-file');
+      var ln = parseInt(b.getAttribute('data-line') || '0', 10) || 0;
+      if (f && typeof openLeanFile === 'function') openLeanFile(f, ln);
+    });
+  });
   var qInput = document.getElementById('sorry-q');
   if (qInput) {
     var deb = null;
