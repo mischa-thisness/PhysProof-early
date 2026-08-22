@@ -384,7 +384,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
+INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports architecture-layers axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -634,6 +634,12 @@ csimp-selftest: ; @python3 scripts/compiler-trust-scan.py --self-test
 imports:
 	@bash scripts/check-imports.sh
 	@bash scripts/check-imports.sh --gate
+
+# GATE since s879: import direction between top-level directories must go
+# down the layer model (registered-debt ratchet vs .architecture-layers-
+# baseline.json; Validation exempt by design — empirical crosscut).
+architecture-layers:
+	@python3 scripts/check-architecture-layers.py --gate
 
 axioms:
 	@bash scripts/axiom-audit.sh

@@ -1,0 +1,66 @@
+{
+ "_comment": "Architecture-layering ratchet anchor (s879). The upward imports existing at adoption are REGISTERED DEBT: allowed to stand, forbidden to grow. The gate compares the live upward-edge SET against this list \u2014 any upward edge not listed here is red. Remove entries when edges heal (the report says which); never add without a written reason here. Validation is exempt by design (empirical crosscut). Layer map lives in scripts/check-architecture-layers.py.",
+ "registered_session": 879,
+ "upward_edges": [
+  [
+   "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "PhysProof.Targets.RiemannHypothesis"
+  ],
+  [
+   "PhysProof.CategoryTheory.CechSetCohomology",
+   "PhysProof.Foundations.Awareness.Core"
+  ],
+  [
+   "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
+   "PhysProof.Targets.NeuralVerification"
+  ],
+  [
+   "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "PhysProof.Targets.NeuralVerification"
+  ],
+  [
+   "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "PhysProof.Physics.Quantum.BekensteinBound"
+  ],
+  [
+   "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "PhysProof.Targets.DigitalPhysicsBootstrap"
+  ],
+  [
+   "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "PhysProof.Targets.ItFromBitBridge"
+  ],
+  [
+   "PhysProof.Foundations.Probability.BornRuleFromBits",
+   "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  ],
+  [
+   "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+   "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  ],
+  [
+   "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+   "PhysProof.Physics.Quantum.JacobsonDerivation"
+  ],
+  [
+   "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
+   "PhysProof.Physics.Quantum.BellTheorem"
+  ],
+  [
+   "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+   "PhysProof.Physics.Quantum.BekensteinBound"
+  ],
+  [
+   "PhysProof.Physics.CondensedMatter.BandGap",
+   "PhysProof.Targets.ItFromBitBridge"
+  ],
+  [
+   "PhysProof.Physics.GUT.Spin10Model",
+   "PhysProof.Targets.YangMillsMassGap"
+  ],
+  [
+   "PhysProof.Physics.Quantum.BekensteinBound",
+   "PhysProof.Targets.DigitalPhysicsBootstrap"
+  ]
+ ]
+}

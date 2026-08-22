@@ -1,0 +1,276 @@
+{
+ "target": "ym_mass_gap",
+ "road_size": 98,
+ "remaining_count": 20,
+ "remaining_by_class": {
+  "axiom-grade": 18,
+  "ready": 4,
+  "sorry": 4
+ },
+ "critical_path_remaining_length": 7,
+ "critical_path": [
+  {
+   "id": "pvm_integration",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "stones_thm",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "ovd",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "wick_rotation",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "os_recon",
+   "classes": [
+    "ready",
+    "sorry",
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "lattice_limit",
+   "classes": [
+    "ready",
+    "sorry"
+   ]
+  },
+  {
+   "id": "ym_mass_gap",
+   "classes": [
+    "axiom-grade"
+   ]
+  }
+ ],
+ "top_through_weights": [
+  {
+   "id": "pvm_integration",
+   "weight": 7,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "analytic_vector",
+   "weight": 7,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "stones_thm",
+   "weight": 6,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "ovd",
+   "weight": 5,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "transfer",
+   "weight": 4,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "compact_simple",
+   "weight": 4,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "refl_pos",
+   "weight": 4,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "so_connectivity",
+   "weight": 3,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "wick_rotation",
+   "weight": 3,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "thermo_limit",
+   "weight": 3,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "connection",
+   "weight": 2,
+   "classes": [
+    "ready",
+    "sorry",
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "os_recon",
+   "weight": 2,
+   "classes": [
+    "ready",
+    "sorry",
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "symmetry_recovery",
+   "weight": 2,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "curvature",
+   "weight": 2,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "renormalization_group",
+   "weight": 2,
+   "classes": [
+    "ready",
+    "sorry"
+   ]
+  },
+  {
+   "id": "haag_kastler",
+   "weight": 1,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "lattice_limit",
+   "weight": 1,
+   "classes": [
+    "ready",
+    "sorry"
+   ]
+  },
+  {
+   "id": "finite_mass",
+   "weight": 1,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "bf_bridge",
+   "weight": 1,
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "ym_mass_gap",
+   "weight": 0,
+   "classes": [
+    "axiom-grade"
+   ]
+  }
+ ],
+ "frontier": [
+  {
+   "id": "analytic_vector",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "bf_bridge",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "compact_simple",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "connection",
+   "classes": [
+    "ready",
+    "sorry",
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "finite_mass",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "haag_kastler",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "pvm_integration",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "refl_pos",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "symmetry_recovery",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "transfer",
+   "classes": [
+    "axiom-grade"
+   ]
+  },
+  {
+   "id": "wick_rotation",
+   "classes": [
+    "axiom-grade"
+   ]
+  }
+ ]
+}

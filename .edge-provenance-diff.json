@@ -1,0 +1,5677 @@
+{
+ "curated_edges": 835,
+ "curated_with_import_path": 622,
+ "story_without_structure": [
+  {
+   "dependent": "principal_bundle",
+   "dependency": "compact_simple",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+   "dependency_module": "PhysProof.Algebra.LieGroup.CompactSimple"
+  },
+  {
+   "dependent": "principal_bundle",
+   "dependency": "so_connectivity",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+   "dependency_module": "PhysProof.Algebra.LieGroup.SOConnectivity"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "so_connectivity",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Algebra.LieGroup.SOConnectivity"
+  },
+  {
+   "dependent": "ovd",
+   "dependency": "stones_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+  },
+  {
+   "dependent": "os_axioms",
+   "dependency": "refl_pos",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "dependency_module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity"
+  },
+  {
+   "dependent": "hilbert_schmidt",
+   "dependency": "spectral_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Analysis.HilbertSchmidt",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+  },
+  {
+   "dependent": "mermin_ghz_operator",
+   "dependency": "kronecker_mulvec",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.Quantum.MerminGHZ",
+   "dependency_module": "PhysProof.Analysis.Matrix.KroneckerMulVec"
+  },
+  {
+   "dependent": "lattice_gap",
+   "dependency": "perron_frobenius",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "dependency_module": "PhysProof.Analysis.PerronFrobenius"
+  },
+  {
+   "dependent": "lattice_gap",
+   "dependency": "corr_decay",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "dependency_module": "PhysProof.Analysis.SpectralGap.CorrelationDecay"
+  },
+  {
+   "dependent": "stones_thm",
+   "dependency": "analytic_vector",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector"
+  },
+  {
+   "dependent": "pvm_bridge",
+   "dependency": "pvm_integration",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration"
+  },
+  {
+   "dependent": "kolmogorov_complexity",
+   "dependency": "bf_turing_complete",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.TuringComplete"
+  },
+  {
+   "dependent": "cellular_automata",
+   "dependency": "bf_it_from_bit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.CellularAutomata",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.ItFromBit"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "cellular_automata",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.CellularAutomata"
+  },
+  {
+   "dependent": "sigma_appraisal_surprisal",
+   "dependency": "cmc_awareness_bridge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Cognition.AppraisalSurprisal",
+   "dependency_module": "PhysProof.Foundations.Cognition.AwarenessBridge"
+  },
+  {
+   "dependent": "cmc_awareness_bridge",
+   "dependency": "common_model_graph",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Cognition.AwarenessBridge",
+   "dependency_module": "PhysProof.Foundations.Cognition.CommonModel"
+  },
+  {
+   "dependent": "cmc_awareness_bridge",
+   "dependency": "cmc_cognitive_cycle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Cognition.AwarenessBridge",
+   "dependency_module": "PhysProof.Foundations.Cognition.CognitiveCycle"
+  },
+  {
+   "dependent": "cmc_awareness_bridge",
+   "dependency": "holographic_memory",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Cognition.AwarenessBridge",
+   "dependency_module": "PhysProof.Foundations.Cognition.HolographicMemory"
+  },
+  {
+   "dependent": "cogarch_bisim_undecidable",
+   "dependency": "cmc_awareness_bridge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Cognition.BisimUndecidable",
+   "dependency_module": "PhysProof.Foundations.Cognition.AwarenessBridge"
+  },
+  {
+   "dependent": "computable_real",
+   "dependency": "bf_it_from_bit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ComputableAnalysis.ComputableReal",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.ItFromBit"
+  },
+  {
+   "dependent": "finite_dim_spectral",
+   "dependency": "band_gap",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "dependency_module": "PhysProof.Physics.CondensedMatter.BandGap"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "prediction_equiv",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence"
+  },
+  {
+   "dependent": "mass_gap_impossible",
+   "dependency": "constructor_info_medium",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "dependency_module": "PhysProof.Foundations.ConstructorTheory.InformationMedium"
+  },
+  {
+   "dependent": "mass_gap_impossible",
+   "dependency": "wightman",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "mass_gap_impossible",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility"
+  },
+  {
+   "dependent": "constructor_task",
+   "dependency": "bf_it_from_bit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ConstructorTheory.Task",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.ItFromBit"
+  },
+  {
+   "dependent": "hawking_area_theorem_gw250114",
+   "dependency": "hawking_area_theorem",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Holography.AreaTheoremGW250114",
+   "dependency_module": "PhysProof.Foundations.Holography.AreaTheorem"
+  },
+  {
+   "dependent": "qd_diagonal_entropy",
+   "dependency": "info_joint_distribution",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
+   "dependency_module": "PhysProof.Foundations.InformationTheory.JointDistribution"
+  },
+  {
+   "dependent": "gaia_simulation",
+   "dependency": "awareness_core",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
+   "dependency_module": "PhysProof.Foundations.Awareness.Core"
+  },
+  {
+   "dependent": "ultimate_laptop",
+   "dependency": "margolus_levitin_foundations",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
+   "dependency_module": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin"
+  },
+  {
+   "dependent": "solar_compute_substrate",
+   "dependency": "ultimate_laptop",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
+   "dependency_module": "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop"
+  },
+  {
+   "dependent": "solar_compute_substrate",
+   "dependency": "awareness_core",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
+   "dependency_module": "PhysProof.Foundations.Awareness.Core"
+  },
+  {
+   "dependent": "solar_compute_substrate",
+   "dependency": "bekenstein_bound",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
+   "dependency_module": "PhysProof.Physics.Quantum.BekensteinBound"
+  },
+  {
+   "dependent": "ultimate_laptop",
+   "dependency": "bekenstein_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
+   "dependency_module": "PhysProof.Validation.QuantumGravity.BekensteinTest"
+  },
+  {
+   "dependent": "hardware_in_the_loop",
+   "dependency": "bf_turing_complete",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.TuringComplete"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "hardware_in_the_loop",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.HardwareInTheLoop"
+  },
+  {
+   "dependent": "common_model_compiled",
+   "dependency": "honest_gaps",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Foundations.Metatheory.HonestGaps"
+  },
+  {
+   "dependent": "language_of_thought_compiled",
+   "dependency": "language_of_thought_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
+   "dependency_module": "PhysProof.Validation.LanguageOfThoughtTest"
+  },
+  {
+   "dependent": "tensor_network",
+   "dependency": "qd_density_operator",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Pregeometry.TensorNetwork",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+  },
+  {
+   "dependent": "born_rule_from_bits",
+   "dependency": "martin_lof_randomness",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Probability.BornRuleFromBits",
+   "dependency_module": "PhysProof.Foundations.Probability.MartinLofRandomness"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "born_rule_from_bits",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.Probability.BornRuleFromBits"
+  },
+  {
+   "dependent": "exposition_channel",
+   "dependency": "proof_pipeline",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.Pipeline"
+  },
+  {
+   "dependent": "goodhart_divergence",
+   "dependency": "proof_pipeline",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ProofEconomy.Goodhart",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.Pipeline"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "qd_causal_records",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.CausalRecords"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "qd_emergence_chain",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain"
+  },
+  {
+   "dependent": "born_rule_from_bits",
+   "dependency": "qd_envariance",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Probability.BornRuleFromBits",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.Envariance"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "nonlocal_realism",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "qd_objectivity_bound",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound"
+  },
+  {
+   "dependent": "qd_density_operator",
+   "dependency": "qd_quantum_info_bridge",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "qd_spectrum_broadcast",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast"
+  },
+  {
+   "dependent": "reversible_computation",
+   "dependency": "bf_it_from_bit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ReversibleComputation",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.ItFromBit"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "reversible_computation",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.ReversibleComputation"
+  },
+  {
+   "dependent": "triangle_pattern_meta",
+   "dependency": "information_thermodynamic_triangle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.TrianglePattern",
+   "dependency_module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle"
+  },
+  {
+   "dependent": "triangle_pattern_meta",
+   "dependency": "bekenstein_bousso_triangle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.TrianglePattern",
+   "dependency_module": "PhysProof.Foundations.Holography.BekensteinBousso"
+  },
+  {
+   "dependent": "triangle_pattern_meta",
+   "dependency": "pregeometry_discrete_minimum_triangle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.TrianglePattern",
+   "dependency_module": "PhysProof.Foundations.Pregeometry.Triangle"
+  },
+  {
+   "dependent": "triangle_pattern_meta",
+   "dependency": "constructor_impossibility_triangle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.TrianglePattern",
+   "dependency_module": "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle"
+  },
+  {
+   "dependent": "ym_action",
+   "dependency": "units",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "dependency_module": "PhysProof.Foundations.Units"
+  },
+  {
+   "dependent": "ym_action",
+   "dependency": "curvature",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.Curvature"
+  },
+  {
+   "dependent": "curvature",
+   "dependency": "exterior_derivative",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.ExteriorDerivative"
+  },
+  {
+   "dependent": "horizontal_lift_picard",
+   "dependency": "connection",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.Connection"
+  },
+  {
+   "dependent": "matrix_horizontal_lift",
+   "dependency": "connection",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.Connection"
+  },
+  {
+   "dependent": "unitary_bundle_lift",
+   "dependency": "bundle_horizontal_lift",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.BundleHorizontalLift"
+  },
+  {
+   "dependent": "ym_action",
+   "dependency": "hodge",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "dependency_module": "PhysProof.Geometry.Riemannian.HodgeStar"
+  },
+  {
+   "dependent": "cyclic_universe_spectrum",
+   "dependency": "stones_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+  },
+  {
+   "dependent": "cyclic_universe_spectrum",
+   "dependency": "finite_dim_spectral",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum",
+   "dependency_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral"
+  },
+  {
+   "dependent": "gut_coupling",
+   "dependency": "renormalization_group",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.GUT.CouplingUnification",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup"
+  },
+  {
+   "dependent": "lcqft",
+   "dependency": "causal_mixin",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.CausalMixin"
+  },
+  {
+   "dependent": "haag_kastler",
+   "dependency": "causal_structure",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.CausalStructure"
+  },
+  {
+   "dependent": "lcqft",
+   "dependency": "causal_structure",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.CausalStructure"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "haag_kastler",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.HaagKastler"
+  },
+  {
+   "dependent": "jacobson_derivation",
+   "dependency": "lcqft",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.Quantum.JacobsonDerivation",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.LCQFT"
+  },
+  {
+   "dependent": "causal_structure",
+   "dependency": "minkowski_causal",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.CausalStructure",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal"
+  },
+  {
+   "dependent": "continuum",
+   "dependency": "os_recon",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.Reconstruction"
+  },
+  {
+   "dependent": "lattice_gap",
+   "dependency": "cluster_expansion",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion"
+  },
+  {
+   "dependent": "clustering",
+   "dependency": "cluster_expansion",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "continuum",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit"
+  },
+  {
+   "dependent": "lattice_gap",
+   "dependency": "transfer",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+  },
+  {
+   "dependent": "lattice_limit",
+   "dependency": "thermo_limit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "lattice_limit",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.LatticeLimit"
+  },
+  {
+   "dependent": "lattice_limit_statement_audit",
+   "dependency": "lattice_limit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.LatticeLimit"
+  },
+  {
+   "dependent": "renormalization_group",
+   "dependency": "thermo_limit",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit"
+  },
+  {
+   "dependent": "renormalization_group",
+   "dependency": "cluster_expansion",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion"
+  },
+  {
+   "dependent": "continuum",
+   "dependency": "renormalization_group",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup"
+  },
+  {
+   "dependent": "continuum",
+   "dependency": "symmetry_recovery",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.SymmetryRecovery"
+  },
+  {
+   "dependent": "thermo_limit",
+   "dependency": "transfer",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+  },
+  {
+   "dependent": "continuum",
+   "dependency": "thermo_limit",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit"
+  },
+  {
+   "dependent": "os_recon",
+   "dependency": "wick_rotation",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.WickRotation"
+  },
+  {
+   "dependent": "epstein_glaser",
+   "dependency": "tempered_dist",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+   "dependency_module": "PhysProof.Analysis.Distribution.TemperedDistribution"
+  },
+  {
+   "dependent": "epstein_glaser",
+   "dependency": "wightman",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "epstein_glaser",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser"
+  },
+  {
+   "dependent": "lattice_gap",
+   "dependency": "yangmills_2d",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "dependency_module": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "bekenstein_bound",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Quantum.BekensteinBound"
+  },
+  {
+   "dependent": "bell_theorem",
+   "dependency": "hilbert_qm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.Quantum.BellTheorem",
+   "dependency_module": "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  },
+  {
+   "dependent": "born_rule_from_bits",
+   "dependency": "bell_theorem",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Probability.BornRuleFromBits",
+   "dependency_module": "PhysProof.Physics.Quantum.BellTheorem"
+  },
+  {
+   "dependent": "quantum_cloning_test",
+   "dependency": "cloning_optimality_substrate",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Validation.QuantumCloningTest",
+   "dependency_module": "PhysProof.Physics.Quantum.CloningOptimality"
+  },
+  {
+   "dependent": "tsirelson_operator_bound",
+   "dependency": "pauli_algebra",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Physics.Quantum.TsirelsonBound",
+   "dependency_module": "PhysProof.Physics.Quantum.Pauli"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "constructive_proof_chain",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Targets.ConstructiveProofChain"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "associated_bundle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.AssociatedBundle"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "band_gap",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.CondensedMatter.BandGap"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "bf_bridge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.ItFromBitBridge"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "bloch_theory",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.CondensedMatter.BlochTheory"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "compact_simple",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Algebra.LieGroup.CompactSimple"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "connection",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.Connection"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "continuum",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "convention",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Foundations.Convention"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "corr_decay",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.SpectralGap.CorrelationDecay"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "crystal_lattice",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.CondensedMatter.CrystalLattice"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "curvature",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.Curvature"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "epstein_glaser",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "fock",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.FreeField.FockSpace"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "free_field",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.FreeField.ScalarField"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "gap_undecidability",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.SpectralGapUndecidability"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "gauge_transform",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.GaugeTransformation"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "gaussian",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "haag_kastler",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.HaagKastler"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "hamiltonian",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Classical.Hamiltonian"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "harmonic_osc",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Quantum.HarmonicOscillator"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "hilbert_qm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "hodge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Geometry.Riemannian.HodgeStar"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "lagrangian",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Classical.Lagrangian"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "lattice",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "lattice_gap",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "mass_gap_def",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "mass_gap_lattice",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.MassGapFromLattice"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "mass_gap_os",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.MassGapFromOS"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "matrix_lie",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "maxwell",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Classical.Maxwell"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "noether",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Classical.Noether"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "os_axioms",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "os_recon",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.Reconstruction"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "ovd",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "poincare",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.PoincareGroup"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "principal_bundle",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Geometry.FiberBundle.PrincipalBundle"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "pvm_bridge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.SpectralTheory.PVMBridge"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "refl_pos",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "representations",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Algebra.LieGroup.Representations"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "schrodinger",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Quantum.SchrodingerEquation"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "schwartz",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.Distribution.SchwartzSpace"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "semigroup",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.Semigroup"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "spectral_hierarchy",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.SpectralGapHierarchy"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "spectral_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "stones_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "tempered_dist",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Analysis.Distribution.TemperedDistribution"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "tight_binding",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.CondensedMatter.TightBinding"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "transfer",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "wightman",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "wilson",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "ym_action",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Classical.YangMillsClassical"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "ym_equations",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Physics.Classical.YangMillsClassical"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "ym_mass_gap",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.YangMillsMassGap"
+  },
+  {
+   "dependent": "holographic_entropy",
+   "dependency": "qd_density_operator",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.HolographicEntropy",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+  },
+  {
+   "dependent": "holographic_entropy_cone",
+   "dependency": "holographic_entropy",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.HolographicEntropyCone",
+   "dependency_module": "PhysProof.Targets.HolographicEntropy"
+  },
+  {
+   "dependent": "holographic_entropy_cone",
+   "dependency": "qd_density_operator",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.HolographicEntropyCone",
+   "dependency_module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "uat_it_from_bit",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Targets.ItFromBitUAT"
+  },
+  {
+   "dependent": "born_rule_from_bits",
+   "dependency": "uat_it_from_bit",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Probability.BornRuleFromBits",
+   "dependency_module": "PhysProof.Targets.ItFromBitUAT"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "mass_gap_lattice",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Targets.MassGapFromLattice"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "mass_gap_os",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Targets.MassGapFromOS"
+  },
+  {
+   "dependent": "riemann_hypothesis",
+   "dependency": "stones_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.RiemannHypothesis",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+  },
+  {
+   "dependent": "cognitive_architecture_test",
+   "dependency": "cmc_awareness_bridge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.CognitiveArchitectureTest",
+   "dependency_module": "PhysProof.Foundations.Cognition.AwarenessBridge"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "casimir_qhe_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.CondensedMatter.CasimirQHETest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "josephson_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.CondensedMatter.JosephsonTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "superconductor_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest"
+  },
+  {
+   "dependent": "bbn_deuterium_test",
+   "dependency": "cmb_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.CMBTest"
+  },
+  {
+   "dependent": "pregeometry_target",
+   "dependency": "bbn_deuterium_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.PregeometryTarget",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest"
+  },
+  {
+   "dependent": "pregeometry_target",
+   "dependency": "black_hole_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.PregeometryTarget",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.BlackHoleTest"
+  },
+  {
+   "dependent": "cmb_test",
+   "dependency": "bekenstein_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.CosmologyGravity.CMBTest",
+   "dependency_module": "PhysProof.Validation.QuantumGravity.BekensteinTest"
+  },
+  {
+   "dependent": "pregeometry_target",
+   "dependency": "cmb_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.PregeometryTarget",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.CMBTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "gravitational_wave_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest"
+  },
+  {
+   "dependent": "pregeometry_target",
+   "dependency": "gravitational_wave_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.PregeometryTarget",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest"
+  },
+  {
+   "dependent": "cross_validation",
+   "dependency": "cmb_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.CrossValidation",
+   "dependency_module": "PhysProof.Validation.CosmologyGravity.CMBTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "cross_validation",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.CrossValidation"
+  },
+  {
+   "dependent": "pregeometry_target",
+   "dependency": "digital_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.PregeometryTarget",
+   "dependency_module": "PhysProof.Validation.DigitalTest"
+  },
+  {
+   "dependent": "exposition_channel_test",
+   "dependency": "exposition_channel",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.ExpositionChannelTest",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel"
+  },
+  {
+   "dependent": "exposition_channel_test",
+   "dependency": "tao_icm_compiled",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.ExpositionChannelTest",
+   "dependency_module": "PhysProof.Foundations.Metatheory.TaoICM"
+  },
+  {
+   "dependent": "phys_constants",
+   "dependency": "fundamental_constants_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.PhysicalConstants",
+   "dependency_module": "PhysProof.Validation.FundamentalConstantsTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "landauer_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.LandauerTest"
+  },
+  {
+   "dependent": "constructive_qft_test",
+   "dependency": "measurement",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest",
+   "dependency_module": "PhysProof.Validation.Measurement"
+  },
+  {
+   "dependent": "asymptotic_freedom_test",
+   "dependency": "qcd_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.QCDTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "asymptotic_freedom_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "bell_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.BellTest"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "cp_violation_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.CPViolationTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "constructive_qft_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest"
+  },
+  {
+   "dependent": "spectral_hierarchy",
+   "dependency": "electron_gminus2_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.SpectralGapHierarchy",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "gut_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.GUTTest"
+  },
+  {
+   "dependent": "glueball_test",
+   "dependency": "qcd_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.ParticlePhysics.GlueballTest",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.QCDTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "glueball_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.GlueballTest"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "higgs_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.HiggsTest"
+  },
+  {
+   "dependent": "spectral_hierarchy",
+   "dependency": "lamb_shift_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.SpectralGapHierarchy",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.LambShiftTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "muon_gminus2_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test"
+  },
+  {
+   "dependent": "neutrino_test",
+   "dependency": "gut_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.ParticlePhysics.NeutrinoTest",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.GUTTest"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "neutrino_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.NeutrinoTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "qcd_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.QCDTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "quark_mass_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.QuarkMassTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "spectral_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.SpectralTest"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "top_quark_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.TopQuarkTest"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "wboson_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticlePhysics.WBosonTest"
+  },
+  {
+   "dependent": "ym_mass_gap",
+   "dependency": "particle_zoo_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.YangMillsMassGap",
+   "dependency_module": "PhysProof.Validation.ParticleZooTest"
+  },
+  {
+   "dependent": "grand_unification",
+   "dependency": "particle_zoo_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.GrandUnification",
+   "dependency_module": "PhysProof.Validation.ParticleZooTest"
+  },
+  {
+   "dependent": "proof_economy_test",
+   "dependency": "tao_icm_compiled",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.ProofEconomyTest",
+   "dependency_module": "PhysProof.Foundations.Metatheory.TaoICM"
+  },
+  {
+   "dependent": "pregeometry_target",
+   "dependency": "bekenstein_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.PregeometryTarget",
+   "dependency_module": "PhysProof.Validation.QuantumGravity.BekensteinTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "bekenstein_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.QuantumGravity.BekensteinTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "hom_dip_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.QuantumInfo.HOMDipTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "mermin_ghz_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.QuantumInfo.MerminGHZTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "qd_darwinism_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest"
+  },
+  {
+   "dependent": "digital_physics",
+   "dependency": "teleportation_test",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "dependency_module": "PhysProof.Validation.QuantumInfo.TeleportationTest"
+  },
+  {
+   "dependent": "constructive_qft_test",
+   "dependency": "testable_prediction",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest",
+   "dependency_module": "PhysProof.Validation.TestablePrediction"
+  }
+ ],
+ "story_without_structure_count": 206,
+ "structure_without_story_count": 413,
+ "structure_without_story": [
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "compact_simple"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "to_module": "PhysProof.Geometry.FiberBundle.Connection",
+   "from_nodes": [
+    "compact_simple"
+   ],
+   "to_nodes": [
+    "connection"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "compact_simple"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "compact_simple"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.Representations",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "representations"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.Representations",
+   "to_module": "PhysProof.Geometry.FiberBundle.Connection",
+   "from_nodes": [
+    "representations"
+   ],
+   "to_nodes": [
+    "connection"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.Representations",
+   "to_module": "PhysProof.Algebra.LieGroup.SOConnectivity",
+   "from_nodes": [
+    "representations"
+   ],
+   "to_nodes": [
+    "so_connectivity"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.Representations",
+   "to_module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "from_nodes": [
+    "representations"
+   ],
+   "to_nodes": [
+    "compact_simple"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "su2_irreps"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "su2_irreps"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.Basic",
+   "from_nodes": [
+    "ovd"
+   ],
+   "to_nodes": [
+    "unbounded_basic"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gaussian"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "refl_pos"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.Matrix.DeterminantDerivative",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "matrix_determinant_derivative"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.Measure.Cylindrical",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "cylindrical_measure"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.Measure.Cylindrical",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "cylindrical_measure"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "corr_decay"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "corr_decay"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+   "to_module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+   "from_nodes": [
+    "borel_spectral_measure"
+   ],
+   "to_nodes": [
+    "spectral_measure_uniqueness"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "from_nodes": [
+    "bounded_transform_lift"
+   ],
+   "to_nodes": [
+    "spectral_thm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "pvm_bridge"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
+   "to_module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+   "from_nodes": [
+    "rmk_spectral_construction"
+   ],
+   "to_nodes": [
+    "pvm_bridge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+   "from_nodes": [
+    "spectral_measure_uniqueness"
+   ],
+   "to_nodes": [
+    "bounded_transform_lift"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "from_nodes": [
+    "spectral_measure_uniqueness"
+   ],
+   "to_nodes": [
+    "diagonal_mass_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "spectral_measure_uniqueness"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "from_nodes": [
+    "antiunitary_borel_conjugation"
+   ],
+   "to_nodes": [
+    "stones_thm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation",
+   "from_nodes": [
+    "antiunitary_borel_conjugation"
+   ],
+   "to_nodes": [
+    "antiunitary_conjugation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "from_nodes": [
+    "antiunitary_conjugation"
+   ],
+   "to_nodes": [
+    "spectral_measure"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation",
+   "from_nodes": [
+    "antiunitary_functional_calculus"
+   ],
+   "to_nodes": [
+    "antiunitary_conjugation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "antiunitary_functional_calculus"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "antiunitary_functional_calculus"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "clamped_integral"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "clamped_integral"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "from_nodes": [
+    "diagonal_cpt_instance"
+   ],
+   "to_nodes": [
+    "diagonal_mass_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalEigenstatesOnHilbertBasis",
+   "from_nodes": [
+    "diagonal_cpt_instance"
+   ],
+   "to_nodes": [
+    "diagonal_eigenstates_hb"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
+   "from_nodes": [
+    "diagonal_cpt_instance"
+   ],
+   "to_nodes": [
+    "antiunitary_functional_calculus"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "diagonal_functional_calculus"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+   "from_nodes": [
+    "diagonal_functional_calculus"
+   ],
+   "to_nodes": [
+    "diagonal_pvm_hb"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "diagonal_mass_gap"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+   "from_nodes": [
+    "diagonal_mass_gap"
+   ],
+   "to_nodes": [
+    "diagonal_pvm_hb"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+   "from_nodes": [
+    "diagonal_mass_gap"
+   ],
+   "to_nodes": [
+    "diagonal_functional_calculus"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.Adjoint",
+   "from_nodes": [
+    "diagonal_mass_gap"
+   ],
+   "to_nodes": [
+    "adjoint"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "diagonal_mass_gap"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "from_nodes": [
+    "diagonal_pvm_hb"
+   ],
+   "to_nodes": [
+    "spectral_measure"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
+   "from_nodes": [
+    "diagonal_pvm_hb"
+   ],
+   "to_nodes": [
+    "diagonal_adjoint_hb"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis",
+   "from_nodes": [
+    "diagonal_pvm_hb"
+   ],
+   "to_nodes": [
+    "diagonal_on_hb"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum",
+   "from_nodes": [
+    "diagonal_point_spectrum"
+   ],
+   "to_nodes": [
+    "diagonal_operator_spectrum"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal",
+   "from_nodes": [
+    "diagonal_represents"
+   ],
+   "to_nodes": [
+    "diagonal_operator_maximal"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "from_nodes": [
+    "diagonal_represents"
+   ],
+   "to_nodes": [
+    "spectral_thm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "diagonal_represents"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "from_nodes": [
+    "diagonal_represents"
+   ],
+   "to_nodes": [
+    "diagonal_mass_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+   "from_nodes": [
+    "diagonal_represents"
+   ],
+   "to_nodes": [
+    "diagonal_functional_calculus"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "pvm_integration"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "pvm_integration"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "pvm_continuous_axiom_audit"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "from_nodes": [
+    "pvm_continuous_axiom_audit"
+   ],
+   "to_nodes": [
+    "stones_thm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "to_module": "PhysProof.Targets.RiemannHypothesis",
+   "from_nodes": [
+    "pvm_continuous_axiom_audit"
+   ],
+   "to_nodes": [
+    "riemann_hypothesis"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "pvm_continuous_axiom_audit"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "from_nodes": [
+    "pvm_continuous_axiom_audit"
+   ],
+   "to_nodes": [
+    "diagonal_represents"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "pvm_continuous_axiom_audit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.Spectrum",
+   "from_nodes": [
+    "semigroup"
+   ],
+   "to_nodes": [
+    "spectrum"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "spectral_thm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "spectral_measure_uniqueness"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "pvm_bridge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "bounded_transform_lift"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+   "to_module": "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
+   "from_nodes": [
+    "spectral_general_case_audit"
+   ],
+   "to_nodes": [
+    "rmk_spectral_construction"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "spectral_thm"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
+   "from_nodes": [
+    "spectral_thm"
+   ],
+   "to_nodes": [
+    "pvm_measure_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "spectral_thm"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "spectral_thm"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "spectral_thm"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "stones_thm"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+   "from_nodes": [
+    "stones_thm"
+   ],
+   "to_nodes": [
+    "bounded_borel_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Axioms.MathLibDebt",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "mathlib_debt"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Combinatorics.MoserSpindle",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "moser_spindle"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "algorithmic_probability"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+   "to_module": "PhysProof.Foundations.ItFromBit.Brainfuck",
+   "from_nodes": [
+    "kolmogorov_complexity"
+   ],
+   "to_nodes": [
+    "bf_syntax"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "kolmogorov_complexity"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.A4Invariance",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_a4_invariance"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.AlphabetRelativity",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_alphabet_relativity"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Empirical",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_capstone_empirical"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Empirical",
+   "to_module": "PhysProof.Validation.ParticleZooTest",
+   "from_nodes": [
+    "awareness_capstone_empirical"
+   ],
+   "to_nodes": [
+    "particle_zoo_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Empirical",
+   "to_module": "PhysProof.Validation.ParticlePhysics.SpectralTest",
+   "from_nodes": [
+    "awareness_capstone_empirical"
+   ],
+   "to_nodes": [
+    "spectral_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Empirical",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "awareness_capstone_empirical"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Empirical",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_capstone_empirical"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.FixedPoint",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_kleene_fixed_point"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.FixedPoint",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_kleene_fixed_point"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Independence",
+   "to_module": "PhysProof.Foundations.Awareness.A4Invariance",
+   "from_nodes": [
+    "awareness_independence"
+   ],
+   "to_nodes": [
+    "awareness_a4_invariance"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Independence",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_independence"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Markers",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_markers"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Markers",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_markers"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.PhysProof",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_capstone"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Rich",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_rich"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Rich",
+   "to_module": "PhysProof.Foundations.Awareness.PhysProof",
+   "from_nodes": [
+    "awareness_rich"
+   ],
+   "to_nodes": [
+    "awareness_capstone"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Rich",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_rich"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.RichBenchmark",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_rich_benchmark"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.RichBenchmark",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_rich_benchmark"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.RichClassifier",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_rich_classifier"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.RichClassifier",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_rich_classifier"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.RichWitness",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_rich_witness"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.RichWitness",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_rich_witness"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Separation",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_separation"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Separation",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_separation"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Sun",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_sun"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Thermo",
+   "to_module": "PhysProof.Foundations.Awareness.Core",
+   "from_nodes": [
+    "awareness_thermo"
+   ],
+   "to_nodes": [
+    "awareness_core"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Awareness.Thermo",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "awareness_thermo"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.CellularAutomata",
+   "to_module": "PhysProof.Foundations.ItFromBit.Brainfuck",
+   "from_nodes": [
+    "cellular_automata"
+   ],
+   "to_nodes": [
+    "bf_syntax"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Cognition.AppraisalSurprisal",
+   "to_module": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+   "from_nodes": [
+    "sigma_appraisal_surprisal"
+   ],
+   "to_nodes": [
+    "shannon_entropy"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Cognition.AwarenessBridge",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "cmc_awareness_bridge"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Cognition.CognitiveCycle",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "cmc_cognitive_cycle"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Cognition.CommonModel",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "common_model_graph"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Cognition.HolographicMemory",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "holographic_memory"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Cognition.SuperTuring",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "super_turing_bands"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "finite_dim_spectral"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "finite_dim_spectral"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "finite_dim_spectral"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "to_module": "PhysProof.Analysis.Hermitian.CourantFischerMinMax",
+   "from_nodes": [
+    "finite_dim_spectral"
+   ],
+   "to_nodes": [
+    "courant_fischer_min_max"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "to_module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "from_nodes": [
+    "neural_approx"
+   ],
+   "to_nodes": [
+    "finite_dim_spectral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "neural_gap_axiom_audit"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "to_module": "PhysProof.Targets.ItFromBitBridge",
+   "from_nodes": [
+    "prediction_equiv"
+   ],
+   "to_nodes": [
+    "bf_bridge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "to_module": "PhysProof.Physics.Quantum.BekensteinBound",
+   "from_nodes": [
+    "prediction_equiv"
+   ],
+   "to_nodes": [
+    "bekenstein_bound"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ConstructorTheory.InformationMedium",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "constructor_info_medium"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ConstructorTheory.InformationMedium",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "constructor_info_medium"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "mass_gap_impossible"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "mass_gap_impossible"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ConstructorTheory.Task",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "constructor_task"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Holography.AreaTheorem",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "hawking_area_theorem"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Holography.AreaTheorem",
+   "to_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+   "from_nodes": [
+    "hawking_area_theorem"
+   ],
+   "to_nodes": [
+    "bekenstein_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Holography.BekensteinBousso",
+   "to_module": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest",
+   "from_nodes": [
+    "bekenstein_bousso_triangle"
+   ],
+   "to_nodes": [
+    "gravitational_wave_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Holography.BekensteinBousso",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "bekenstein_bousso_triangle"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "cross_entropy_kl"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationTheory.JointDistribution",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "info_joint_distribution"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationTheory.LossUniqueness",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "loss_uniqueness"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "shannon_entropy"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationTheory.SourceCoding",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "source_coding"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationTheory.SparseSubframe",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "sparse_subframe"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
+   "to_module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+   "from_nodes": [
+    "solar_compute_substrate"
+   ],
+   "to_nodes": [
+    "information_thermodynamic_triangle"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+   "to_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+   "from_nodes": [
+    "information_thermodynamic_triangle"
+   ],
+   "to_nodes": [
+    "page_wootters_time_emergence_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "information_thermodynamic_triangle"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+   "from_nodes": [
+    "bf_gap_correctness"
+   ],
+   "to_nodes": [
+    "gap_corr_computation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+   "from_nodes": [
+    "bf_gap_correctness"
+   ],
+   "to_nodes": [
+    "gap_corr_frames"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "gap_corr_computation"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "to_module": "PhysProof.Foundations.ItFromBit.Brainfuck",
+   "from_nodes": [
+    "bf_gap_detector"
+   ],
+   "to_nodes": [
+    "bf_syntax"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "bf_it_from_bit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ItFromBit.RegisterMachine",
+   "to_module": "PhysProof.Foundations.ItFromBit.Interpreter",
+   "from_nodes": [
+    "register_machine"
+   ],
+   "to_nodes": [
+    "bf_interpreter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "revelephant_bridge"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.ChiangTest",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "chiang_test"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "common_model_compiled"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "compression_intelligence"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.GlobalWorkspace",
+   "to_module": "PhysProof.Foundations.Awareness.Separation",
+   "from_nodes": [
+    "global_workspace"
+   ],
+   "to_nodes": [
+    "awareness_separation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.GlobalWorkspace",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "global_workspace"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "language_of_thought_compiled"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
+   "to_module": "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
+   "from_nodes": [
+    "language_of_thought_compiled"
+   ],
+   "to_nodes": [
+    "cross_entropy_kl"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "revelephant_taxonomy"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.Soundness",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "metatheory_soundness"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.TaoICM",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "tao_icm_compiled"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Metatheory.VExpr",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "metatheory_vexpr"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "benincasa_dowker"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "cdt"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.CausalSet",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "causal_set"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "classical_sequential_growth"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.DimensionalEmergence",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "dimensional_emergence"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "causal_embedding"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "causal_embedding"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "regge_calculus"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.SpinNetwork",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "spin_network"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "spinfoam_model"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.Sprinkling",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "sprinkling"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.TensorNetwork",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "tensor_network"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Pregeometry.Triangle",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "pregeometry_discrete_minimum_triangle"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Probability.MartinLofRandomness",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "martin_lof_randomness"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.Probability.MartinLofRandomness",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "martin_lof_randomness"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "exposition_channel"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ProofEconomy.Goodhart",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "goodhart_divergence"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.ProofEconomy.Pipeline",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "proof_pipeline"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.BroadcastCircuit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_broadcast_circuit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
+   "to_module": "PhysProof.Foundations.Pregeometry.CausalSet",
+   "from_nodes": [
+    "qd_causal_records"
+   ],
+   "to_nodes": [
+    "causal_set"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_causal_records"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "classical_broadcast"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_diagonal_entropy"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_emergence_chain"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+   "to_module": "PhysProof.Foundations.QuantumDarwinism.Einselection",
+   "from_nodes": [
+    "qd_envariance"
+   ],
+   "to_nodes": [
+    "qd_einselection"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+   "to_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
+   "from_nodes": [
+    "qd_objectivity_bound"
+   ],
+   "to_nodes": [
+    "qd_spectrum_broadcast"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_objectivity_bound"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_objectivity_sharpness"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "qd_quantum_info_bridge"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "qd_synergy_broadcast"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.AssociatedBundle",
+   "to_module": "PhysProof.Geometry.FiberBundle.Connection",
+   "from_nodes": [
+    "associated_bundle"
+   ],
+   "to_nodes": [
+    "connection"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.BundleHorizontalLift",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "bundle_horizontal_lift"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.BundleHorizontalLift",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "bundle_horizontal_lift"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.Connection",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "connection"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.ConnectionKernelAudit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "connection_kernel_audit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "to_module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+   "from_nodes": [
+    "curvature"
+   ],
+   "to_nodes": [
+    "principal_bundle"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "curvature"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+   "to_module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+   "from_nodes": [
+    "gauge_transform"
+   ],
+   "to_nodes": [
+    "principal_bundle"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+   "to_module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "from_nodes": [
+    "gauge_transform"
+   ],
+   "to_nodes": [
+    "curvature"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gauge_transform"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "horizontal_lift_picard"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "horizontal_lift_picard"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.HorizontalVelocity",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "horizontal_velocity"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.HorizontalVelocity",
+   "to_module": "PhysProof.Util.AssertNotAxiom",
+   "from_nodes": [
+    "horizontal_velocity"
+   ],
+   "to_nodes": [
+    "assert_not_axiom"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+   "to_module": "PhysProof.Analysis.Matrix.DeterminantDerivative",
+   "from_nodes": [
+    "matrix_horizontal_lift"
+   ],
+   "to_nodes": [
+    "matrix_determinant_derivative"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+   "to_module": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+   "from_nodes": [
+    "matrix_horizontal_lift"
+   ],
+   "to_nodes": [
+    "horizontal_lift_picard"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "matrix_horizontal_lift"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "to_module": "PhysProof.Geometry.FiberBundle.CrossChartLift",
+   "from_nodes": [
+    "unitary_bundle_lift"
+   ],
+   "to_nodes": [
+    "cross_chart_lift"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "unitary_bundle_lift"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "to_module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+   "from_nodes": [
+    "unitary_bundle_lift"
+   ],
+   "to_nodes": [
+    "matrix_horizontal_lift"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Validation.ParticleZooTest",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "particle_zoo_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Foundations.ReversibleComputation",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "reversible_computation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "bell_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Foundations.CellularAutomata",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "cellular_automata"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Targets.YangMillsMassGap",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "finite_mass",
+    "ym_mass_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Foundations.ItFromBit.Interpreter",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "bf_interpreter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Physics.Classical.Noether",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "noether"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Interactive.Explore",
+   "to_module": "PhysProof.Foundations.ConstructorTheory.Task",
+   "from_nodes": [
+    "interactive_explore"
+   ],
+   "to_nodes": [
+    "constructor_task"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Classical.Lagrangian",
+   "to_module": "PhysProof.Foundations.Units",
+   "from_nodes": [
+    "lagrangian"
+   ],
+   "to_nodes": [
+    "units"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Classical.Maxwell",
+   "to_module": "PhysProof.Foundations.Convention",
+   "from_nodes": [
+    "maxwell"
+   ],
+   "to_nodes": [
+    "convention"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Classical.Noether",
+   "to_module": "PhysProof.Physics.Classical.Hamiltonian",
+   "from_nodes": [
+    "noether"
+   ],
+   "to_nodes": [
+    "hamiltonian"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.CondensedMatter.BandGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "band_gap"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.CondensedMatter.BandGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalMassGap",
+   "from_nodes": [
+    "band_gap"
+   ],
+   "to_nodes": [
+    "diagonal_mass_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.CondensedMatter.BandGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "band_gap"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.CondensedMatter.TightBinding",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.Spectrum",
+   "from_nodes": [
+    "tight_binding"
+   ],
+   "to_nodes": [
+    "spectrum"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.CondensedMatter.TightBinding",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+   "from_nodes": [
+    "tight_binding"
+   ],
+   "to_nodes": [
+    "analytic_vector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.AnomalyCancellation",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gut_anomaly"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.CouplingUnification",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gut_coupling"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.GeorgiGlashow",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "gut_georgi_glashow"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.GeorgiGlashow",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gut_georgi_glashow"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.PatiSalam",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gut_pati_salam"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.Spin10Model",
+   "to_module": "PhysProof.Targets.YangMillsMassGap",
+   "from_nodes": [
+    "gut_spin10"
+   ],
+   "to_nodes": [
+    "finite_mass",
+    "ym_mass_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.Spin10Model",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gut_spin10"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.StandardModelGroup",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "sm_gauge_group"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.StandardModelGroup",
+   "to_module": "PhysProof.Algebra.LieGroup.Representations",
+   "from_nodes": [
+    "sm_gauge_group"
+   ],
+   "to_nodes": [
+    "representations"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.GUT.SymmetryBreaking",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "gut_symmetry_breaking"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation",
+   "from_nodes": [
+    "cpt_theorem"
+   ],
+   "to_nodes": [
+    "antiunitary_conjugation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.CausalMixin",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "causal_mixin"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.CausalStructure",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "causal_structure"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "lcqft"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
+   "to_module": "PhysProof.Foundations.Convention",
+   "from_nodes": [
+    "minkowski_causal"
+   ],
+   "to_nodes": [
+    "convention"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "minkowski_causal"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "to_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "from_nodes": [
+    "os_axioms"
+   ],
+   "to_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+   "to_module": "PhysProof.Foundations.Convention",
+   "from_nodes": [
+    "poincare"
+   ],
+   "to_nodes": [
+    "convention"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+   "from_nodes": [
+    "os_recon"
+   ],
+   "to_nodes": [
+    "semigroup"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "to_module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+   "from_nodes": [
+    "os_recon"
+   ],
+   "to_nodes": [
+    "refl_pos"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "to_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "from_nodes": [
+    "os_recon"
+   ],
+   "to_nodes": [
+    "free_field"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "os_recon"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "stones_thm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "borel_spectral_measure"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "hilbert_qm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "cluster_expansion"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "to_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "from_nodes": [
+    "continuum"
+   ],
+   "to_nodes": [
+    "transfer"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "continuum"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "lattice",
+    "wilson",
+    "lattice_gap"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+   "to_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "from_nodes": [
+    "lattice_limit_statement_audit"
+   ],
+   "to_nodes": [
+    "transfer"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "lattice_limit_statement_audit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+   "to_module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "from_nodes": [
+    "lattice_limit_statement_audit"
+   ],
+   "to_nodes": [
+    "lattice",
+    "wilson",
+    "lattice_gap"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "renormalization_group"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "renormalization_group_statement_audit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "symmetry_recovery"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "thermo_limit"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "to_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "from_nodes": [
+    "thermo_limit"
+   ],
+   "to_nodes": [
+    "os_axioms"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "thermo_limit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "to_module": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+   "from_nodes": [
+    "transfer"
+   ],
+   "to_nodes": [
+    "yangmills_2d"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "transfer_matrix_kernel_audit"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "wick_rotation"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+   "from_nodes": [
+    "wick_rotation"
+   ],
+   "to_nodes": [
+    "bounded_borel_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "wick_rotation"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wick_rotation"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.FreeField.FockSpace",
+   "to_module": "PhysProof.Mathlib.PermanentPosSemidef",
+   "from_nodes": [
+    "fock"
+   ],
+   "to_nodes": [
+    "permanent_pos_semidef"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
+   "to_module": "PhysProof.Mathlib.HilbertTensorProduct",
+   "from_nodes": [
+    "fockspace_continuity_harness"
+   ],
+   "to_nodes": [
+    "hilbert_tensor_product"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "free_field"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+   "from_nodes": [
+    "free_field"
+   ],
+   "to_nodes": [
+    "borel_spectral_measure"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "to_module": "PhysProof.Foundations.PhysicalConstants",
+   "from_nodes": [
+    "free_field"
+   ],
+   "to_nodes": [
+    "phys_constants"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "free_field"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "epstein_glaser"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.BekensteinBound",
+   "to_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "from_nodes": [
+    "bekenstein_bound"
+   ],
+   "to_nodes": [
+    "bf_gap_detector"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.JacobsonDerivation",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "jacobson_derivation"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.JacobsonDerivation",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "jacobson_derivation"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.MerminGHZ",
+   "to_module": "PhysProof.Physics.Quantum.TsirelsonBound",
+   "from_nodes": [
+    "mermin_ghz_operator"
+   ],
+   "to_nodes": [
+    "tsirelson_operator_bound"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+   "to_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "from_nodes": [
+    "schrodinger"
+   ],
+   "to_nodes": [
+    "free_field"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+   "to_module": "PhysProof.Foundations.PhysicalConstants",
+   "from_nodes": [
+    "schrodinger"
+   ],
+   "to_nodes": [
+    "phys_constants"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.Adjoint",
+   "from_nodes": [
+    "schrodinger"
+   ],
+   "to_nodes": [
+    "adjoint"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Physics.Quantum.WheelerDeWitt",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "wheeler_dewitt"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.CapstoneVacuityAudit",
+   "to_module": "PhysProof.Targets.NeuralVerification",
+   "from_nodes": [
+    "capstone_vacuity_audit"
+   ],
+   "to_nodes": [
+    "neural_verification"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.CapstoneVacuityAudit",
+   "to_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "from_nodes": [
+    "capstone_vacuity_audit"
+   ],
+   "to_nodes": [
+    "digital_physics"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.CapstoneVacuityAudit",
+   "to_module": "PhysProof.Targets.MassGapFromLattice",
+   "from_nodes": [
+    "capstone_vacuity_audit"
+   ],
+   "to_nodes": [
+    "mass_gap_lattice"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.CapstoneVacuityAudit",
+   "to_module": "PhysProof.Foundations.Awareness.PhysProof",
+   "from_nodes": [
+    "capstone_vacuity_audit"
+   ],
+   "to_nodes": [
+    "awareness_capstone"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.CapstoneVacuityAudit",
+   "to_module": "PhysProof.Foundations.Awareness.Rich",
+   "from_nodes": [
+    "capstone_vacuity_audit"
+   ],
+   "to_nodes": [
+    "awareness_rich"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.ConstructiveProofChain",
+   "to_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "from_nodes": [
+    "constructive_proof_chain"
+   ],
+   "to_nodes": [
+    "transfer"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "to_module": "PhysProof.Physics.Quantum.BellTheorem",
+   "from_nodes": [
+    "digital_physics"
+   ],
+   "to_nodes": [
+    "bell_theorem"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "digital_physics"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.GrandUnification",
+   "to_module": "PhysProof.Algebra.LieGroup.SOConnectivity",
+   "from_nodes": [
+    "grand_unification"
+   ],
+   "to_nodes": [
+    "so_connectivity"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.GrandUnification",
+   "to_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "from_nodes": [
+    "grand_unification"
+   ],
+   "to_nodes": [
+    "digital_physics"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.GrandUnification",
+   "to_module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "from_nodes": [
+    "grand_unification"
+   ],
+   "to_nodes": [
+    "compact_simple"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.GrandUnification",
+   "to_module": "PhysProof.Targets.ItFromBitBridge",
+   "from_nodes": [
+    "grand_unification"
+   ],
+   "to_nodes": [
+    "bf_bridge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.HolographicEntropy",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "holographic_entropy"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.HolographicEntropyCone",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "holographic_entropy_cone"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.ItFromBitBridge",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "bf_bridge"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.ItFromBitBridge",
+   "to_module": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+   "from_nodes": [
+    "bf_bridge"
+   ],
+   "to_nodes": [
+    "borel_spectral_measure"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.ItFromBitBridge",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "bf_bridge"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromLattice",
+   "to_module": "PhysProof.Targets.MassGapFromOS",
+   "from_nodes": [
+    "mass_gap_lattice"
+   ],
+   "to_nodes": [
+    "mass_gap_os"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromLattice",
+   "to_module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "from_nodes": [
+    "mass_gap_lattice"
+   ],
+   "to_nodes": [
+    "ym_action",
+    "ym_equations"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromLattice",
+   "to_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "from_nodes": [
+    "mass_gap_lattice"
+   ],
+   "to_nodes": [
+    "os_axioms"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromLattice",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "mass_gap_lattice"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromLattice",
+   "to_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "from_nodes": [
+    "mass_gap_lattice"
+   ],
+   "to_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromLattice",
+   "to_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "from_nodes": [
+    "mass_gap_lattice"
+   ],
+   "to_nodes": [
+    "os_recon"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromOS",
+   "to_module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "from_nodes": [
+    "mass_gap_os"
+   ],
+   "to_nodes": [
+    "ym_action",
+    "ym_equations"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromOS",
+   "to_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "from_nodes": [
+    "mass_gap_os"
+   ],
+   "to_nodes": [
+    "os_axioms"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromOS",
+   "to_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "from_nodes": [
+    "mass_gap_os"
+   ],
+   "to_nodes": [
+    "ope",
+    "short_distance",
+    "local_op_assign",
+    "stress_tensor"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.MassGapFromOS",
+   "to_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "from_nodes": [
+    "mass_gap_os"
+   ],
+   "to_nodes": [
+    "os_recon"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.NeuralVerification",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "neural_verification"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.NeuralVerification",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "from_nodes": [
+    "neural_verification"
+   ],
+   "to_nodes": [
+    "pvm_integration"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.PregeometryTarget",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "pregeometry_target"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.PregeometryTarget",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "pregeometry_target"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.RiemannHypothesis",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "riemann_hypothesis"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.RiemannHypothesis",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+   "from_nodes": [
+    "riemann_hypothesis"
+   ],
+   "to_nodes": [
+    "diagonal_represents"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.RiemannHypothesis",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum",
+   "from_nodes": [
+    "riemann_hypothesis"
+   ],
+   "to_nodes": [
+    "diagonal_point_spectrum"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.RiemannHypothesis",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "riemann_hypothesis"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.SpectralGapHierarchy",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "spectral_hierarchy"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.SpectralGapUndecidability",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "from_nodes": [
+    "gap_undecidability"
+   ],
+   "to_nodes": [
+    "spectral_measure"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.YangMillsMassGap",
+   "to_module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+   "from_nodes": [
+    "finite_mass",
+    "ym_mass_gap"
+   ],
+   "to_nodes": [
+    "clamped_integral"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.YangMillsMassGap",
+   "to_module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "from_nodes": [
+    "finite_mass",
+    "ym_mass_gap"
+   ],
+   "to_nodes": [
+    "os_axioms"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.YangMillsMassGap",
+   "to_module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "from_nodes": [
+    "finite_mass",
+    "ym_mass_gap"
+   ],
+   "to_nodes": [
+    "free_field"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Targets.YangMillsMassGap",
+   "to_module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "from_nodes": [
+    "finite_mass",
+    "ym_mass_gap"
+   ],
+   "to_nodes": [
+    "os_recon"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CognitiveArchitectureTest",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "cognitive_architecture_test"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CollectiveComputationTest",
+   "to_module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+   "from_nodes": [
+    "collective_computation_test"
+   ],
+   "to_nodes": [
+    "classical_broadcast"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "casimir_qhe_test"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
+   "to_module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
+   "from_nodes": [
+    "condensed_matter_benchmarks_test"
+   ],
+   "to_nodes": [
+    "josephson_relation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
+   "to_module": "PhysProof.Physics.CondensedMatter.BCSGapRatio",
+   "from_nodes": [
+    "condensed_matter_benchmarks_test"
+   ],
+   "to_nodes": [
+    "bcs_gap_ratio"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
+   "to_module": "PhysProof.Validation.CondensedMatter.GrapheneQHETest",
+   "from_nodes": [
+    "condensed_matter_benchmarks_test"
+   ],
+   "to_nodes": [
+    "graphene_qhe_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "condensed_matter_classics_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.JosephsonTest",
+   "to_module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
+   "from_nodes": [
+    "josephson_test"
+   ],
+   "to_nodes": [
+    "josephson_relation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
+   "to_module": "PhysProof.Physics.CondensedMatter.BCSGapRatio",
+   "from_nodes": [
+    "superconductor_test"
+   ],
+   "to_nodes": [
+    "bcs_gap_ratio"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "bbn_deuterium_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest",
+   "to_module": "PhysProof.Validation.CosmologyGravity.BlackHoleTest",
+   "from_nodes": [
+    "black_hole_shadow_test"
+   ],
+   "to_nodes": [
+    "black_hole_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.CMBTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "cmb_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+   "to_module": "PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints",
+   "from_nodes": [
+    "cyclic_universe_test"
+   ],
+   "to_nodes": [
+    "cyclic_universe_desitter_constraints"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "cyclic_universe_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+   "to_module": "PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin",
+   "from_nodes": [
+    "cyclic_universe_test"
+   ],
+   "to_nodes": [
+    "cyclic_universe_commensurability_origin"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+   "to_module": "PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning",
+   "from_nodes": [
+    "cyclic_universe_test"
+   ],
+   "to_nodes": [
+    "cyclic_universe_fine_tuning"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+   "to_module": "PhysProof.Validation.CosmologyGravity.CMBTest",
+   "from_nodes": [
+    "cyclic_universe_test"
+   ],
+   "to_nodes": [
+    "cmb_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.CrossValidation",
+   "to_module": "PhysProof.Validation.ParticlePhysics.HiggsTest",
+   "from_nodes": [
+    "cross_validation"
+   ],
+   "to_nodes": [
+    "higgs_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.EmpiricalDischarge",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "empirical_discharge"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ExpositionChannelTest",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "exposition_channel_test"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "to_module": "PhysProof.Validation.ParticleZooTest",
+   "from_nodes": [
+    "fundamental_constants_test"
+   ],
+   "to_nodes": [
+    "particle_zoo_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "to_module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest",
+   "from_nodes": [
+    "fundamental_constants_test"
+   ],
+   "to_nodes": [
+    "asymptotic_freedom_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "to_module": "PhysProof.Validation.ParticlePhysics.WBosonTest",
+   "from_nodes": [
+    "fundamental_constants_test"
+   ],
+   "to_nodes": [
+    "wboson_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "to_module": "PhysProof.Physics.GUT.CouplingUnification",
+   "from_nodes": [
+    "fundamental_constants_test"
+   ],
+   "to_nodes": [
+    "gut_coupling"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.HeisenbergMetrologyTest",
+   "to_module": "PhysProof.Validation.EmpiricalDischarge",
+   "from_nodes": [
+    "heisenberg_metrology_test"
+   ],
+   "to_nodes": [
+    "empirical_discharge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.LandauerTest",
+   "to_module": "PhysProof.Validation.EmpiricalDischarge",
+   "from_nodes": [
+    "landauer_test"
+   ],
+   "to_nodes": [
+    "empirical_discharge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.LanguageOfThoughtTest",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "language_of_thought_test"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.Measurement",
+   "to_module": "PhysProof.Foundations.Units",
+   "from_nodes": [
+    "measurement"
+   ],
+   "to_nodes": [
+    "units"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.MutationTest",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "mutation_test"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+   "to_module": "PhysProof.Physics.Quantum.BellTheorem",
+   "from_nodes": [
+    "page_wootters_time_emergence_test"
+   ],
+   "to_nodes": [
+    "bell_theorem"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "asymptotic_freedom_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest",
+   "to_module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+   "from_nodes": [
+    "asymptotic_freedom_test"
+   ],
+   "to_nodes": [
+    "renormalization_group"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+   "to_module": "PhysProof.Physics.Quantum.PauliCHSH",
+   "from_nodes": [
+    "bell_test"
+   ],
+   "to_nodes": [
+    "pauli_chsh"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+   "to_module": "PhysProof.Physics.Quantum.MerminGHZ",
+   "from_nodes": [
+    "bell_test"
+   ],
+   "to_nodes": [
+    "mermin_ghz_operator"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+   "to_module": "PhysProof.Validation.TestablePrediction",
+   "from_nodes": [
+    "bell_test"
+   ],
+   "to_nodes": [
+    "testable_prediction"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+   "to_module": "PhysProof.Physics.Quantum.BellTheorem",
+   "from_nodes": [
+    "chsh_loophole_free_test"
+   ],
+   "to_nodes": [
+    "bell_theorem"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "electron_gminus2_test"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
+   "to_module": "PhysProof.Physics.GUT.CouplingUnification",
+   "from_nodes": [
+    "gut_test"
+   ],
+   "to_nodes": [
+    "gut_coupling"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.GlueballTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "glueball_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.HiggsTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "higgs_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
+   "to_module": "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test",
+   "from_nodes": [
+    "muon_gminus2_test"
+   ],
+   "to_nodes": [
+    "electron_gminus2_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.NeutrinoTest",
+   "to_module": "PhysProof.Validation.EmpiricalDischarge",
+   "from_nodes": [
+    "neutrino_test"
+   ],
+   "to_nodes": [
+    "empirical_discharge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.QCDTest",
+   "to_module": "PhysProof.Validation.ParticleZooTest",
+   "from_nodes": [
+    "qcd_test"
+   ],
+   "to_nodes": [
+    "particle_zoo_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.QuarkMassTest",
+   "to_module": "PhysProof.Validation.ParticleZooTest",
+   "from_nodes": [
+    "quark_mass_test"
+   ],
+   "to_nodes": [
+    "particle_zoo_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.SpectralTest",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "spectral_test"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.SpectralTest",
+   "to_module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
+   "from_nodes": [
+    "spectral_test"
+   ],
+   "to_nodes": [
+    "josephson_relation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.SpectralTest",
+   "to_module": "PhysProof.Validation.TestablePrediction",
+   "from_nodes": [
+    "spectral_test"
+   ],
+   "to_nodes": [
+    "testable_prediction"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.TopQuarkTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "top_quark_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.TopQuarkTest",
+   "to_module": "PhysProof.Validation.ParticlePhysics.HiggsTest",
+   "from_nodes": [
+    "top_quark_test"
+   ],
+   "to_nodes": [
+    "higgs_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.WBosonTest",
+   "to_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
+   "from_nodes": [
+    "wboson_test"
+   ],
+   "to_nodes": [
+    "gut_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.WBosonTest",
+   "to_module": "PhysProof.Validation.EmpiricalDischarge",
+   "from_nodes": [
+    "wboson_test"
+   ],
+   "to_nodes": [
+    "empirical_discharge"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.WBosonTest",
+   "to_module": "PhysProof.Validation.ParticleZooTest",
+   "from_nodes": [
+    "wboson_test"
+   ],
+   "to_nodes": [
+    "particle_zoo_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticlePhysics.WBosonTest",
+   "to_module": "PhysProof.Validation.Falsifiability",
+   "from_nodes": [
+    "wboson_test"
+   ],
+   "to_nodes": [
+    "falsifiability"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ParticleZooTest",
+   "to_module": "PhysProof.Validation.ParticlePhysics.HiggsTest",
+   "from_nodes": [
+    "particle_zoo_test"
+   ],
+   "to_nodes": [
+    "higgs_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.ProofEconomyTest",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "proof_economy_test"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumCloningTest",
+   "to_module": "PhysProof.Physics.Quantum.MerminGHZ",
+   "from_nodes": [
+    "quantum_cloning_test"
+   ],
+   "to_nodes": [
+    "mermin_ghz_operator"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+   "to_module": "PhysProof.Validation.TestablePrediction",
+   "from_nodes": [
+    "bekenstein_test"
+   ],
+   "to_nodes": [
+    "testable_prediction"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.BoussoBoundTest",
+   "to_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+   "from_nodes": [
+    "bousso_bound_test"
+   ],
+   "to_nodes": [
+    "cyclic_universe_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.BoussoBoundTest",
+   "to_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+   "from_nodes": [
+    "bousso_bound_test"
+   ],
+   "to_nodes": [
+    "bekenstein_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.GravEntanglementTest",
+   "to_module": "PhysProof.Validation.FundamentalConstantsTest",
+   "from_nodes": [
+    "grav_entanglement_test"
+   ],
+   "to_nodes": [
+    "fundamental_constants_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.GravEntanglementTest",
+   "to_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+   "from_nodes": [
+    "grav_entanglement_test"
+   ],
+   "to_nodes": [
+    "bekenstein_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.GravitonDispersionTest",
+   "to_module": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest",
+   "from_nodes": [
+    "graviton_dispersion_test"
+   ],
+   "to_nodes": [
+    "gravitational_wave_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.GravitonDispersionTest",
+   "to_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+   "from_nodes": [
+    "graviton_dispersion_test"
+   ],
+   "to_nodes": [
+    "bekenstein_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest",
+   "to_module": "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest",
+   "from_nodes": [
+    "loop_quantum_cosmology_bounce_test"
+   ],
+   "to_nodes": [
+    "immirzi_barbero_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
+   "to_module": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest",
+   "from_nodes": [
+    "lorentz_violation_grb_test"
+   ],
+   "to_nodes": [
+    "gravitational_wave_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
+   "to_module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest",
+   "from_nodes": [
+    "myrheim_meyer_high_dim_test"
+   ],
+   "to_nodes": [
+    "myrheim_meyer_test"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
+   "to_module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
+   "from_nodes": [
+    "aharonov_bohm_test"
+   ],
+   "to_nodes": [
+    "josephson_relation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
+   "to_module": "PhysProof.Physics.Quantum.PauliCHSH",
+   "from_nodes": [
+    "mermin_ghz_test"
+   ],
+   "to_nodes": [
+    "pauli_chsh"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
+   "to_module": "PhysProof.Physics.Quantum.MerminGHZ",
+   "from_nodes": [
+    "mermin_ghz_test"
+   ],
+   "to_nodes": [
+    "mermin_ghz_operator"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
+   "to_module": "PhysProof.Physics.Quantum.MerminGHZ",
+   "from_nodes": [
+    "super_dense_coding_test"
+   ],
+   "to_nodes": [
+    "mermin_ghz_operator"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumSpeedLimitTest",
+   "to_module": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+   "from_nodes": [
+    "quantum_speed_limit_test"
+   ],
+   "to_nodes": [
+    "hilbert_qm"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.QuantumSpeedLimitTest",
+   "to_module": "PhysProof.Physics.Quantum.MandelstamTammConstant",
+   "from_nodes": [
+    "quantum_speed_limit_test"
+   ],
+   "to_nodes": [
+    "mandelstam_tamm_constant"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.SolarComputeTest",
+   "to_module": "PhysProof.Foundations.Awareness.Thermo",
+   "from_nodes": [
+    "solar_compute_test"
+   ],
+   "to_nodes": [
+    "awareness_thermo"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.TestablePrediction",
+   "to_module": "PhysProof.Linter",
+   "from_nodes": [
+    "testable_prediction"
+   ],
+   "to_nodes": [
+    "linter"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Validation.UltimateLaptopTest",
+   "to_module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
+   "from_nodes": [
+    "ultimate_laptop_test"
+   ],
+   "to_nodes": [
+    "gaia_simulation"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.Architecture",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wheeler_architecture"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.Catalogue",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wheeler_catalogue"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.Discreteness",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wheeler_discreteness"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.InformationReduction",
+   "to_module": "PhysProof.Wheeler.Architecture",
+   "from_nodes": [
+    "wheeler_inforeduction"
+   ],
+   "to_nodes": [
+    "wheeler_architecture"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.InformationReduction",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wheeler_inforeduction"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.Reversibility",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wheeler_reversibility"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  },
+  {
+   "from_module": "PhysProof.Wheeler.Simulation",
+   "to_module": "PhysProof.Util.AssertPureKernel",
+   "from_nodes": [
+    "wheeler_simulation"
+   ],
+   "to_nodes": [
+    "assert_pure_kernel"
+   ]
+  }
+ ],
+ "unmappable_count": 7,
+ "unmappable": [
+  {
+   "edge": [
+    "qd_causal_records",
+    "causal_sets"
+   ],
+   "why": "node id not in .sorry-db"
+  },
+  {
+   "edge": [
+    "ope",
+    "leandojo_audit"
+   ],
+   "why": "node id not in .sorry-db"
+  },
+  {
+   "edge": [
+    "short_distance",
+    "leandojo_audit"
+   ],
+   "why": "node id not in .sorry-db"
+  },
+  {
+   "edge": [
+    "local_op_assign",
+    "leandojo_audit"
+   ],
+   "why": "node id not in .sorry-db"
+  },
+  {
+   "edge": [
+    "stress_tensor",
+    "leandojo_audit"
+   ],
+   "why": "node id not in .sorry-db"
+  },
+  {
+   "edge": [
+    "clustering",
+    "leandojo_audit"
+   ],
+   "why": "node id not in .sorry-db"
+  },
+  {
+   "edge": [
+    "finite_mass",
+    "leandojo_audit"
+   ],
+   "why": "node id not in .sorry-db"
+  }
+ ],
+ "note": "REPORT-FORM. First-run findings measure the detector (new_detector_first_run); audit before gating."
+}
