@@ -12900,7 +12900,17 @@ function renderCommandPaletteResults(query) {
     { kind: 'route', label: 'The Clock That Strikes Once', sub: 'Quantum cyclic universe (June 2026)', href: '/cyclic-universe' },
     { kind: 'route', label: 'The Common Model, Compiled', sub: 'Common Model of Cognition Bulletin (July 2026)', href: '/common-model' },
     { kind: 'route', label: 'Validation as Proof', sub: 'Empirical-anchoring methodology survey (May 2026)', href: '/validation-as-proof' },
-    { kind: 'route', label: 'Lessons learned', sub: 'Hard-won truths from 396+ sessions', href: '/lessons' },
+    { kind: 'route', label: 'Lessons learned', sub: 'Hard-won truths from the session record', href: '/lessons' },
+    { kind: 'route', label: 'Honest-count trajectory', sub: 'The proved count over time, told honestly', href: '/honest-history' },
+    { kind: 'route', label: 'Axiom-discharge simulator', sub: 'Every axiom, its trust level, and what discharging it unlocks', href: '/axiom-simulator' },
+    { kind: 'route', label: 'CHSH explorer', sub: 'Drag the angles between the classical and Tsirelson ceilings', href: '/chsh' },
+    { kind: 'route', label: 'Quantum Darwinism explorer', sub: 'The kernel-graded redundancy-plateau simulator', href: '/darwinism' },
+    { kind: 'route', label: 'The Aware Sun', sub: 'Gaia as the solar computer (July 2026)', href: '/aware-sun' },
+    { kind: 'route', label: 'Compression Is Intelligence', sub: 'The 3Blue1Brown entropy lesson, compiled (June 2026)', href: '/compression-intelligence' },
+    { kind: 'route', label: 'Proof Indigestion', sub: 'The Tao ICM 2026 lecture as a capacity theorem', href: '/proof-indigestion' },
+    { kind: 'route', label: 'The Executable Alphabet', sub: 'Language-of-thought reply (July 2026)', href: '/language-of-thought' },
+    { kind: 'route', label: 'Objectivity Costs Geometry', sub: 'The Bekenstein bound caps quantum-Darwinist redundancy', href: '/objectivity-geometry' },
+    { kind: 'route', label: 'Einselection, Coarse-Grained', sub: 'Pointer states to the redundancy bracket (August 2026)', href: '/einselection-coarse-grained' },
     { kind: 'route', label: 'Glossary', sub: 'Terminology reference', href: '/glossary' },
     { kind: 'route', label: 'RSS feed', sub: 'Subscribe to live events', href: '/feed.xml' }
   ];
@@ -16960,9 +16970,20 @@ function renderSorrysView() {
   var open = sorrys.filter(function(s) { return s.status === 'open' || s.status === 'stuck'; });
   var triage = (typeof intelData !== 'undefined' && intelData && intelData.triage) || {};
   var priority = (typeof intelData !== 'undefined' && intelData && intelData.priority) || {};
-  var sketch = (typeof intelData !== 'undefined' && intelData && intelData.sketch) || {};
+  // Payload key is "sketches" (push-dashboard.sh); the old read of
+  // intelData.sketch was always undefined, killing every sketch badge.
+  var sketch = (typeof intelData !== 'undefined' && intelData && (intelData.sketches || intelData.sketch)) || {};
+  // sorry_db names carry a declaration-kind prefix ("theorem foo") while the
+  // priority/triage/sketch maps key on the bare name ("foo"); look up both so
+  // enrichment survives either keying convention.
+  function _sorryJoin(map, name) {
+    return map[_twBareName(name)] || map[name] || null;
+  }
   function inferPillar(file) {
     if (!file) return 'other';
+    // sorry_db paths start with "PhysProof/"; these prefixes are repo-root
+    // relative, so strip it or every file lands in "other".
+    file = file.replace(/^PhysProof\\//, '');
     if (/^Targets\\/RiemannHypothesis/.test(file)) return 'riemann';
     if (/^Algebra\\/LieGroup\\/|^Physics\\/GUT\\//.test(file)) return 'gut';
     if (/^(Foundations\\/(ItFromBit|CellularAutomata|Metatheory|ComputableAnalysis|Pregeometry|Awareness)|Computable\\/|Validation\\/(Bell|CHSH|InformationTheory|BenincasaDowker|SpinNetwork|ImmirziBarbero|MyrheimMeyer|Consistency|Falsifiability|Measurement|MutationTest)|Interactive\\/|Linter\\.lean|Audit\\/)/.test(file)) return 'bootstrap';
@@ -16996,22 +17017,23 @@ function renderSorrysView() {
   function isGoodFirst(s) {
     var d = (s.difficulty || '').toLowerCase();
     if (d !== 'trivial' && d !== 'easy') return false;
-    var t = triage[s.name] || {};
+    var t = _sorryJoin(triage, s.name) || {};
     if (t.verdict && /LIKELY_FALSE|POISONED|SUSPICIOUS/i.test(t.verdict)) return false;
     if ((s.tags || []).some(function(x) { return /vacuous|conditional-form|honest-open-gap|permanent-by-design/.test(x); })) return false;
-    var sk = sketch[s.name];
+    var sk = _sorryJoin(sketch, s.name);
     if (sk && typeof sk.completion === 'number' && sk.completion < 30) return false;
     return true;
   }
   var enriched = open.map(function(s) {
-    var p = priority[s.name] || {};
-    var t = triage[s.name] || {};
-    var sk = sketch[s.name] || {};
+    var p = _sorryJoin(priority, s.name) || {};
+    var t = _sorryJoin(triage, s.name) || {};
+    var sk = _sorryJoin(sketch, s.name) || {};
     return {
       s: s,
       pillar: inferPillar(s.file),
       priority: p.score || 0,
-      cascade: p.cascade || (s.unblocks ? s.unblocks.length : 0),
+      // sorry_db calls the downstream list "blocks" (there is no "unblocks").
+      cascade: p.cascade || ((s.blocks || []).length),
       verdict: t.verdict || '',
       sketchPct: typeof sk.completion === 'number' ? sk.completion : (sk.proved && sk.steps ? Math.round(100 * sk.proved / sk.steps) : 0),
       attempts: (s.attempt_history || []).length,
@@ -17161,7 +17183,10 @@ function renderAwarenessLiveView() {
   var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
   var st = (appData && appData.state) || {};
   var sb = st.sorry_db || {};
-  var a1Total = (sb.stats && (sb.stats.done + (sb.stats.total || 0))) || 0;
+  // The classifier's reach is the full declaration census, not done+open
+  // sorry counts (which summed two unrelated numbers to 685).
+  var a1Total = (pk && pk.total_declarations)
+    || (sb.stats && (sb.stats.done + (sb.stats.total || 0))) || 0;
   var sysMetrics = appData && appData.sysmetrics;
   var lastVitals = appData && appData.sessionVitals;
   var a3 = pk ? {
@@ -17172,10 +17197,13 @@ function renderAwarenessLiveView() {
     stuck: (pk.counts && pk.counts.stuck) || pk.stuck || 0
   } : null;
   var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
+  // Shipped shape is { stats: { total_experiments, domains: {name: count}, ... }, experiments }.
+  var benchStats = (bench && bench.stats) || {};
   var benchSummary = bench ? {
-    total: bench.total_experiments || (bench.experiments ? bench.experiments.length : 0),
-    domains: bench.domains_count || (bench.by_domain ? Object.keys(bench.by_domain).length : 0)
-  } : { total: 190, domains: 7 };
+    total: benchStats.total_experiments || (bench.experiments ? bench.experiments.length : 0),
+    domains: benchStats.domains ? Object.keys(benchStats.domains).length
+      : (bench.by_domain ? Object.keys(bench.by_domain).length : 0)
+  } : { total: 235, domains: 7 };
   function panel(key, name, status, body, color) {
     var dot = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + color + ';margin-right:6px;vertical-align:middle"></span>';
     return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + color + ';border-radius:8px;padding:14px 16px;margin-bottom:12px">'
@@ -17230,14 +17258,17 @@ function renderAwarenessLiveView() {
 // ---- F5: Falsifiers ------------------------------------------------------
 function renderFalsifiersView() {
   var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
-  var domains = bench && (bench.by_domain || bench.domains) || {};
-  var total = (bench && (bench.total_experiments || (bench.experiments ? bench.experiments.length : 0))) || 199;
+  // Shipped shape nests counts under stats (see push-dashboard.sh).
+  var fStats = (bench && bench.stats) || {};
+  var domains = fStats.domains || (bench && (bench.by_domain || bench.domains)) || {};
+  var total = fStats.total_experiments || (bench && bench.experiments ? bench.experiments.length : 0) || 235;
+  var passCount = fStats.pass_count, failCount = fStats.fail_count;
   var SEED = [
-    { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/QCDLatticeTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
-    { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/GlueballSpectrumTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: "Experimentally verified probability assignment that violates Gleason's theorem in dim >= 3", status: 'unfalsified', anchors: ['Validation/BellTest.lean','Validation/CHSHLoopholeFreeTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Holography/BekensteinBousso.lean','Holography/AreaTheorem.lean'] },
-    { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Holography/AreaTheorem.lean'] },
+    { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/ParticlePhysics/QCDTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
+    { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/ParticlePhysics/GlueballTest.lean'] },
+    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: "Experimentally verified probability assignment that violates Gleason's theorem in dim >= 3", status: 'unfalsified', anchors: ['Validation/ParticlePhysics/BellTest.lean','Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean'] },
+    { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Foundations/Holography/BekensteinBousso.lean','Foundations/Holography/AreaTheorem.lean'] },
+    { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Foundations/Holography/AreaTheorem.lean'] },
     { pillar: 'awareness', claim: 'A4 (empirical coupling): predictions agree with PDG/CODATA within epsilon', falsifier: 'Any single Validation experiment falling outside its declared epsilon on a verified-precision measurement', status: 'unfalsified', anchors: ['Validation/FundamentalConstantsTest.lean','Validation/ParticleZooTest.lean'] },
     { pillar: 'gut', claim: 'GUT scale unification ~ 10^16 GeV (Spin(10))', falsifier: 'Proton decay observed at a rate inconsistent with all SU(5)/SO(10) embeddings', status: 'unfalsified', anchors: ['Physics/GUT/'] }
   ];
@@ -17257,6 +17288,10 @@ function renderFalsifiersView() {
   }).join('');
   var benchHtml = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:11px;color:var(--text2)">'
     + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> ' + total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
+    + (typeof passCount === 'number' && typeof failCount === 'number'
+        ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
+          + (failCount > 0 ? ' <span style="color:var(--text3)">(open tensions, told honestly)</span>' : '')
+        : '')
     + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
     + '</div>';
   _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. Every claim below is paired with the measurement that would prove it false.', rows + benchHtml);
@@ -17270,7 +17305,10 @@ function renderLessonsView() {
   events.forEach(function(ev) {
     if (!COGNITIVE_TYPES[ev.type]) return;
     var msg = ev.message || '';
-    if (msg.length < 30 || msg.length > 400) return;
+    // Upper cap tracks the emitter's own message cap (scripts/emit.sh:541,
+    // 600 chars) as a matched pair; the old 400 rejected nearly every live
+    // cognitive event and left this page empty.
+    if (msg.length < 30 || msg.length > 600) return;
     if (msg.indexOf('[auto]') >= 0 || (ev.target || '').indexOf('retro:') === 0) return;
     lessons.push({ type: ev.type, target: ev.target || '', message: msg, session: ev.session_id || ev.session || '?', timestamp: ev.timestamp || ev.received_at || '' });
   });
