@@ -1513,6 +1513,13 @@ var NAMED_PATHWAYS = [
     description: "Hilbert-Pólya — RH zeros as eigenvalues of a self-adjoint operator.",
     color: "var(--coral)",
     steps: ["unbounded_basic", "adjoint", "spectral_thm", "stones_thm", "riemann_hypothesis"]
+  },
+  {
+    id: "open-road",
+    label: "The Open Road",
+    description: "COMPUTED, not curated: the dependency chain to the mass gap carrying the most remaining honest work (7 of these 11 rest on axioms or sorrys) — scripts/graph-capacity.py, s879.",
+    color: "var(--amber)",
+    steps: ["pvm_integration", "pvm_bridge", "spectral_thm", "stones_thm", "ovd", "wightman", "wick_rotation", "os_recon", "continuum", "lattice_limit", "ym_mass_gap"]
   }
 ];
 
@@ -6118,6 +6125,8 @@ var PP_MORE_ROUTES = [
   { href: '/atlas', label: 'Proof Atlas (every declaration, GPU map)', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true },
   { href: '/darwinism', label: 'Quantum Darwinism explorer', external: true },
+  { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true },
+  { href: '/growth', label: 'The growing proof (time-lapse)', external: true },
   { href: '/feed.xml', label: 'RSS feed', external: true },
 ];
 // Milestone essays + project docs (formerly the phone-only hamburger menu).

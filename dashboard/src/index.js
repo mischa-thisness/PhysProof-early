@@ -7,6 +7,8 @@ import { injectLeanRefs } from './lib/lean-refs.js';
 import { withChrome } from './lib/satellite-chrome.js';
 import { CHSH_HTML } from './html/chsh.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
+import { MANIFESTS_HTML } from './html/manifests.js';
+import { GROWTH_HTML } from './html/growth.js';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
@@ -287,6 +289,18 @@ export default {
       // See PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound,BroadcastCircuit,ClassicalBroadcast}.lean.
       if (path === "/darwinism") {
         return new Response(withChrome(withLeanRefs(DARWINISM_HTML), "/darwinism"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+      }
+
+      // Paper dependency manifests — what each companion paper transitively
+      // rests on (scripts/paper-manifests.py, s879 graph-data arc).
+      if (path === "/paper-manifests") {
+        return new Response(withChrome(withLeanRefs(MANIFESTS_HTML), "/paper-manifests"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+      }
+
+      // The growing proof — .sorry-db sampled across its whole git history
+      // (scripts/extract-growth-history.py, s879 graph-data arc).
+      if (path === "/growth") {
+        return new Response(withChrome(GROWTH_HTML, "/growth"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // "The Field That Wants Me" — a compilation of every wondering from
