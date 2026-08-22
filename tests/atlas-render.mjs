@@ -48,8 +48,14 @@ function check(name, ok, detail, soft) {
   console.log(`${ok ? '  PASS' : (soft ? '  SOFT' : '  FAIL')}  ${name}${detail ? '  — ' + detail : ''}`);
 }
 
+// data facts first — the emitted HTML's bin preload needs the artifact hash
+const manifestPath = path.join(DATA, 'manifest.json');
+const hasData = fs.existsSync(manifestPath);
+const manifest = hasData ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { published: false };
+
 // 1. bundle the client + emit the HTML
 const t0 = Date.now();
+execFileSync('node', [path.join(ROOT, 'scripts/atlas-gloss-gen.mjs')], { stdio: 'inherit' });
 execFileSync('npx', ['esbuild', path.join(ROOT, 'dashboard/src/atlas/main.js'), '--bundle', '--format=iife', '--minify',
   '--charset=ascii', '--target=es2022', '--outfile=' + path.join(OUT, 'atlas.dev.js')],
   { cwd: path.join(ROOT, 'dashboard'), stdio: 'inherit' });
@@ -57,7 +63,7 @@ const entry = path.join(OUT, '_entry.mjs');
 fs.writeFileSync(entry, `
 import { buildAtlasHtml } from ${JSON.stringify(path.join(ROOT, 'dashboard/src/atlas/shell.js'))};
 import fs from 'node:fs';
-fs.writeFileSync(${JSON.stringify(path.join(OUT, 'atlas.html'))}, buildAtlasHtml({ scriptSrc: '/atlas/atlas.dev.js' }));
+fs.writeFileSync(${JSON.stringify(path.join(OUT, 'atlas.html'))}, buildAtlasHtml({ scriptSrc: '/atlas/atlas.dev.js', binHash: ${JSON.stringify(hasData ? manifest.hash : '')} }));
 `);
 execFileSync('npx', ['esbuild', entry, '--bundle', '--platform=node', '--outfile=' + path.join(OUT, '_emit.cjs')], { cwd: path.join(ROOT, 'dashboard'), stdio: 'inherit' });
 execFileSync('node', [path.join(OUT, '_emit.cjs')], { stdio: 'inherit' });
@@ -74,11 +80,13 @@ const html = fs.readFileSync(path.join(OUT, 'atlas.html'), 'utf8');
 const js = fs.readFileSync(path.join(OUT, 'atlas.dev.js'), 'utf8');
 console.log(`bundled in ${Date.now() - t0} ms: ${js.length} chars js, ${html.length} chars html`);
 check('html has doctype + script tag', html.startsWith('<!DOCTYPE html>') && html.includes('src="/atlas/atlas.dev.js"'));
+check('html preloads the boot chain (script + manifest' + (hasData ? ' + bin' : '') + ')',
+  html.includes('rel="preload" href="/atlas/atlas.dev.js" as="script"')
+  && html.includes('rel="preload" href="/api/atlas/manifest" as="fetch"')
+  && (!hasData || html.includes('rel="preload" href="/api/atlas/bin/' + manifest.hash + '" as="fetch"')),
+  (html.match(/rel="preload"[^>]*/g) || []).length + ' preload links');
 
-// 2. data
-const manifestPath = path.join(DATA, 'manifest.json');
-const hasData = fs.existsSync(manifestPath);
-const manifest = hasData ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { published: false };
+// 2. data (manifest read hoisted above the bundle step — the HTML needs it)
 const declIndexPath = path.join(ROOT, '.decl-index.json');
 const declIndex = fs.existsSync(declIndexPath) ? fs.readFileSync(declIndexPath, 'utf8') : '{}';
 console.log(hasData ? `manifest hash ${manifest.hash}: ${manifest.counts.nodes} nodes, ${manifest.counts.edges} edges, ${manifest.counts.starEdges} star edges, ${manifest.counts.regions} regions` : 'no manifest — testing the unpublished path');
@@ -250,6 +258,60 @@ console.log('using flag set: ' + chosen.name);
     // forever, the compositor saturated, and the next page.screenshot() dies on
     // the CDP protocol timeout (seen 2026-08-20 at band 2).
     await warmLabels(page, 10);
+
+    // ---- glyphs in the details, rollovers, kind lens, load marks ---------
+    const gx = await page.evaluate(async () => {
+      const a = window.__atlas;
+      const S = a.atlas.S;
+      const findStat = (want) => { for (let i = 0; i < a.atlas.nDecl; i++) if (S.STAT[i] === want) return i; return -1; };
+      const glyphInfo = (i) => {
+        a.debug.focusNode(i, { fly: false });
+        const cv = document.querySelector('#atlas-inspect .a-ins-glyph');
+        if (!cv) return null;
+        const c2 = cv.getContext('2d');
+        const px = c2.getImageData(0, 0, cv.width, cv.height).data;
+        let ink = 0; for (let k = 3; k < px.length; k += 4) if (px[k] > 8) ink++;
+        return { ink, word: cv.getAttribute('aria-label') || '' };
+      };
+      const gPerm = findStat(2) >= 0 ? glyphInfo(findStat(2)) : null;      // SORRY_PERMANENT → hollow ring
+      const gAx = findStat(0) >= 0 ? glyphInfo(findStat(0)) : null;        // AXIOM → four-pointed star
+      a.debug.clear();
+      // load marks: the boot waterfall must be attributed, in order
+      const lt = a.debug.loadTimings ? a.debug.loadTimings() : null;
+      // rollover: focus a glossable term → the shared popover narrates
+      const term = document.querySelector('[data-gloss]');
+      let glossed = null;
+      if (term) {
+        term.focus();
+        await new Promise((r) => setTimeout(r, 80));
+        const pop = document.getElementById('atlas-glosspop');
+        glossed = { open: !!pop && !pop.hidden, chars: pop ? (pop.textContent || '').length : 0, id: term.dataset.gloss };
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await new Promise((r) => setTimeout(r, 30));
+        glossed.closed = !!pop && pop.hidden;
+      }
+      // kind lens: the legend swaps to the shapes group
+      a.state.set({ lens: 'kind' });
+      await new Promise((r) => setTimeout(r, 120));
+      const leg = document.getElementById('atlas-legend');
+      const firstGroup = leg ? (leg.querySelector('.a-leg-group') || {}).textContent || '' : '';
+      const kindRows = leg ? leg.querySelectorAll('.a-leg-row').length : 0;
+      a.state.set({ lens: 'purity' });
+      await new Promise((r) => setTimeout(r, 60));
+      return { gPerm, gAx, lt, glossed, firstGroup, kindRows, terms: document.querySelectorAll('[data-gloss]').length };
+    });
+    check('inspect header carries the node\u2019s map glyph (hollow ring for a permanent gap)',
+      !!gx.gPerm && gx.gPerm.ink > 40 && /hollow ring/.test(gx.gPerm.word), JSON.stringify(gx.gPerm));
+    check('inspect glyph follows the shared shape table (star for an axiom)',
+      !!gx.gAx && gx.gAx.ink > 40 && /four-pointed star/.test(gx.gAx.word), JSON.stringify(gx.gAx));
+    check('load waterfall is attributed by performance marks',
+      !!gx.lt && gx.lt.manifestMs !== null && gx.lt.binMs !== null && gx.lt.parseMs !== null && gx.lt.gpuBuildMs !== null && gx.lt.firstFrameAt > 0,
+      JSON.stringify(gx.lt));
+    check('a glossable term opens the PLAIN popover on focus and Esc closes it',
+      !!gx.glossed && gx.glossed.open && gx.glossed.chars > 60 && gx.glossed.closed,
+      JSON.stringify(gx.glossed) + ' of ' + gx.terms + ' terms');
+    check('kind lens swaps the legend to the shapes group',
+      /shape/i.test(gx.firstGroup) && gx.kindRows >= 5, JSON.stringify({ firstGroup: gx.firstGroup, rows: gx.kindRows }));
 
     // ---- the blueprint layer -------------------------------------------------
     const bp = await page.evaluate(() => {

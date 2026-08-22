@@ -278,7 +278,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T20:43:47-06:00 -->
+<!-- Last updated: 2026-08-21T20:59:12-06:00 -->
 
 ## Current Project State
 
@@ -311,15 +311,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       876 sessions
+       877 sessions
 
 ### Next Priority
-1. **The four-edge cancellation** — sole blocker. Concretely: write each of the
-   four edge transports via `transport_integral_form`, expand the product with
-   `norm_transport_sub_first_order_le`'s remainder on each factor, and show the
-   four first-order integrals cancel in pairs up to `O(S·T)`.
-2. **The sharp constant** — integrating `C²·M·t` rather than bounding it by
-   `C²·M·T` gives the classical `T²/2`; worth doing if any downstream statement
-   needs the factor.
-3. **A `t`-indexed integral form** — `∀ t ∈ Icc 0 T, g t = 1 − ∫₀ᵗ A·g`, which
+1. **Assemble the expansion.** Expand each of the four edge transports via
+   `transport_integral_form`, bound each remainder with
+   `norm_transport_sub_first_order_le`, multiply out with
+   `norm_mul4_sub_one_le`'s telescoping, and collect the first-order parts into
+   `firstOrderTerm`. Bookkeeping, and it needs `‖star x‖ = ‖x‖`.
+2. **Identify the second-order term** as the commutator — the step that
+   actually produces `F` and connects to `rectHolonomy_eq_one_of_commute`.
+3. **The `NormedStarGroup` question** — the assembly needs `‖star x‖ = ‖x‖`,
 - …(truncated — see latest journal)

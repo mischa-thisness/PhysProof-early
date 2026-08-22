@@ -124,18 +124,32 @@ export function buildAtlas(manifest, buffer, opts) {
   };
 }
 
+// Load-path attribution: every stage stamps performance.mark()s so the boot
+// waterfall can be read from debug.stats().load instead of guessed. mark() is
+// a no-op where the Performance API is missing (tests, workers).
+export const mark = (n) => { try { performance.mark(n); } catch (e) { /* absent API */ } };
+
 // load({fetchManifest, fetchBin, fetchDetail}) — injectable for tests.
 export async function load(opts) {
   opts = opts || {};
   let manifest;
+  mark('atlas:manifest:start');
   try {
-    manifest = opts.fetchManifest ? await opts.fetchManifest() : await fetchJson(ROUTES.manifest, { cache: 'no-cache' });
+    // Default cache mode, deliberately: (1) it lets the <link rel=preload>
+    // the Worker injects be REUSED (a cache-mode mismatch silently double-
+    // fetches); (2) worst-case staleness is the API's max-age=300, and the
+    // deploy keeps superseded bin/detail blobs alive for 180 days, so a
+    // ≤5-minute-old manifest still resolves; (3) a genuinely torn read hits
+    // the AtlasFormatError → "reload to fetch the matching client" path.
+    manifest = opts.fetchManifest ? await opts.fetchManifest() : await fetchJson(ROUTES.manifest);
   } catch (e) {
     if (e instanceof AtlasDataUnavailable || e instanceof AtlasFormatError) throw e;
     throw new AtlasDataUnavailable('manifest fetch failed: ' + (e && e.message), 'network');
   }
+  mark('atlas:manifest:end');
   validateManifest(manifest);
   let buffer;
+  mark('atlas:bin:start');
   try {
     if (opts.fetchBin) buffer = await opts.fetchBin(manifest.bin.url, manifest);
     else {
@@ -147,5 +161,9 @@ export async function load(opts) {
     if (e instanceof AtlasDataUnavailable) throw e;
     throw new AtlasDataUnavailable('bin fetch failed: ' + (e && e.message), 'network');
   }
-  return buildAtlas(manifest, buffer, opts);
+  mark('atlas:bin:end');
+  mark('atlas:parse:start');
+  const atlas = buildAtlas(manifest, buffer, opts);
+  mark('atlas:parse:end');
+  return atlas;
 }

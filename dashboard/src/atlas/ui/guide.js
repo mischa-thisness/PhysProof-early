@@ -20,7 +20,7 @@ export const TIMELAPSE_CAPTION = 'Session {t} · files appear at their first com
 // what the current colouring is answering. The frontier line is the one this
 // atlas exists to motivate: it names the work that is genuinely next.
 export const LENS_COPY = {
-  purity: 'Colour is honesty: warm white-gold is proved from the bedrock alone; amber and red rest on assumptions the project chose.',
+  purity: 'Colour is honesty: warm white-gold is proved from the bedrock alone; amber and red rest on assumptions the project chose. Shapes carry the special cases — a hollow ring is a gap left open on purpose, a four-pointed star is an axiom; the inspect panel shows each node\u2019s own mark.',
   kind: 'Colour is what kind of declaration it is — a theorem, a definition, an instance, an axiom.',
   region: 'Colour is the continent: which part of physics the statement belongs to.',
   age: 'Colour is age: the session the file it lives in was first committed.',

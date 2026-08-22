@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T20:42:46.826446",
+  "generated": "2026-08-21T20:57:55.743357",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36436,6 +36436,99 @@
         "Set.uIoc",
         "Icc"
       ]
+    },
+    {
+      "description": "**Following the `star` through the first-order expansion** \u2014 the whole cancellation is visible once you notice `star (1 \u2212 X) = 1 + X` for anti-Hermitian `X` (the same fact `star_exp_of_skew` uses), wh",
+      "session": 877,
+      "heading": "What worked",
+      "sorry_refs": [
+        "star",
+        "star (1 \u2212 X) = 1 + X",
+        "X",
+        "star_exp_of_skew",
+        "P.bottom",
+        "P.top T",
+        "P.left",
+        "P.right S",
+        "intervalIntegral.norm_integral_le_of_norm_le_const",
+        "norm_sub_le"
+      ]
+    },
+    {
+      "description": "**Isolating the first-order term as its own definition** \u2014 `firstOrderTerm` makes the estimate statable without dragging the four lifts and their hypotheses along, and makes `constPlanar_firstOrderTer",
+      "session": 877,
+      "heading": "What worked",
+      "sorry_refs": [
+        "firstOrderTerm",
+        "constPlanar_firstOrderTerm",
+        "simp"
+      ]
+    },
+    {
+      "description": "**Answering s876's open question in the affirmative** \u2014 it asked whether the cancellation needs differentiability of `P.A\u2081`/`P.A\u2082` or only uniform continuity; the answer is *transverse Lipschitz* (`hL",
+      "session": 877,
+      "heading": "What worked",
+      "sorry_refs": [
+        "P.A\u2081",
+        "P.A\u2082",
+        "hL\u2081",
+        "hL\u2082",
+        "norm_firstOrderTerm_le"
+      ]
+    },
+    {
+      "description": "**First attempt, no build cycle.** The proof is four lines per integral; the session's work was entirely in seeing the pairing.",
+      "session": 877,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Look for the pairing before bounding the pieces** (`firstOrderTerm`'s shape, not `norm_firstOrderTerm_le`'s proof) \u2014 s874 bounded four edge errors and got the perimeter; the same four quantities, pa",
+      "session": 877,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "firstOrderTerm",
+        "norm_firstOrderTerm_le",
+        "star"
+      ]
+    },
+    {
+      "description": "**A definition can be the discovery** \u2014 writing `PlanarConnection.firstOrderTerm` as a difference of two transverse differences *is* the cancellation; the theorem after it is routine.",
+      "session": 877,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "PlanarConnection.firstOrderTerm"
+      ]
+    },
+    {
+      "description": "**Check the hypothesis you actually consume, not the one the textbook states** \u2014 the classical account differentiates; the proof needs only Lipschitz differences, and stating the weaker hypothesis is ",
+      "session": 877,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The degenerate instance is the sharpest confirmation** \u2014 `PlanarConnection.constPlanar_firstOrderTerm = 0` says the arc's one interesting computed holonomy has *no* first-order content, which is str",
+      "session": 877,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "PlanarConnection.constPlanar_firstOrderTerm = 0"
+      ]
+    },
+    {
+      "description": "**`intervalIntegral.norm_integral_le_of_norm_le_const` needs no integrability.**",
+      "session": 877,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "intervalIntegral.norm_integral_le_of_norm_le_const"
+      ]
+    },
+    {
+      "description": "**The `star` is where the sign structure lives.** Three sessions (s867, s868, s871) used",
+      "session": 877,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "star"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40305,6 +40398,16 @@
       "type": "strategy",
       "context": "session_876",
       "description": "session 876: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_877",
+      "description": "session 877: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "PlanarConnection.constPlanar_firstOrderTerm",
+      "description": "The constant connection's first-order term is IDENTICALLY ZERO -- both transverse differences vanish. So for constPlanar the estimate reads 0 <= 0, and s865's -1 over the quaternions comes ENTIRELY from the second-order term. That is the cleanest possible confirmation that the first-order part is no"
     }
   ],
   "effectiveness": [
@@ -45638,10 +45741,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 4987,
+    "journal_insights": 4997,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 4,
+    "activity_events": 6,
     "effectiveness_scored": 348
   },
   "by_module": {

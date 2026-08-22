@@ -24,6 +24,7 @@
 // the note numbers 1-6. Everything else arrives from the manifest or is
 // measured from the live camera.
 import { createZones } from '../zones.js';
+import { gloss } from './gloss.js';
 
 // The six notes. Each says how to read the drawing — a convention, not a
 // measurement — so none of them goes stale when the library grows.
@@ -95,7 +96,24 @@ export function createMargin(els, atlas, opts) {
     el.innerHTML = '';
     const sum = document.createElement('summary'); sum.textContent = 'General notes';
     const ol = document.createElement('ol');
-    for (const n of GENERAL_NOTES) { const li = document.createElement('li'); li.textContent = n; ol.appendChild(li); }
+    // one curated glossable phrase per note where a term has a glossary
+    // entry (explicit pairs, never auto-linking); the split is on the FIRST
+    // occurrence so authoring stays plain strings
+    const NOTE_TERMS = [['bedrock', 'bedrock'], ['continents', 'atlas-continent'], ['honestly', 'honest-count'], ['lean on it', 'fan-in'], ['measured depth', 'dependency-depth'], ['axiom census', 'honest-count']];
+    GENERAL_NOTES.forEach((n, k) => {
+      const li = document.createElement('li');
+      const pair = NOTE_TERMS[k];
+      const at = pair ? n.indexOf(pair[0]) : -1;
+      if (at < 0) li.textContent = n;
+      else {
+        li.appendChild(document.createTextNode(n.slice(0, at)));
+        const sp = document.createElement('span'); sp.textContent = pair[0];
+        gloss(sp, pair[1]);
+        li.appendChild(sp);
+        li.appendChild(document.createTextNode(n.slice(at + pair[0].length)));
+      }
+      ol.appendChild(li);
+    });
     const stamp = document.createElement('strong'); stamp.className = 'a-stamp'; stamp.textContent = DO_NOT_SCALE;
     el.append(sum, ol, stamp);
     // wide screens read the notes; narrow ones get the summary and open on demand

@@ -29,6 +29,24 @@ const STATUS_LEAN = {
 };
 const TRUST_LABEL = { 1: 'L2 Mathlib debt', 2: 'L3 physics standard', 3: 'L4 physics extended', 4: 'L5 placeholder' };
 const GLYPH = { AXIOM: 'star4', SORRY_OPEN: 'ember', SORRY_PERMANENT: 'ring', SORRY_TAINTED: 'dashed', VACUOUS: 'crossed', AXIOM_DISCHARGED: 'ringed', CONDITIONAL_FORM: 'notch', DEF: 'square', STRUCTURE: 'square', OPAQUE: 'square', INSTANCE: 'diamond', BEDROCK_STAR: 'star6', BEDROCK_PLATE: 'ring' };
+// The ONE JavaScript source for "which mark does this node carry on the
+// drawing". Mirrors the GPU vertex-shader branch in gl/points.js (its glyph
+// block points back here); the legend rows, the inspect header and the hover
+// tooltip all read THIS, so the panel can never disagree with the key — only
+// a shader edit without a matching edit here can drift, and both sides carry
+// the pointer.
+const GLYPH_BY_STATUS = {};
+for (const k in GLYPH) if (STATUS[k] !== undefined) GLYPH_BY_STATUS[STATUS[k]] = GLYPH[k];
+export function shapeForNode(statusIdx, kindIdx) {
+  let shape = GLYPH_BY_STATUS[statusIdx] || 'disc';
+  if (shape === 'disc') {
+    // kind fallback, exactly as the VS: definition-like kinds are scaffolding
+    if (kindIdx === KIND.def || kindIdx === KIND.abbrev || kindIdx === KIND.structure || kindIdx === KIND.class || kindIdx === KIND.inductive || kindIdx === KIND.opaque) shape = 'square';
+    else if (kindIdx === KIND.instance) shape = 'diamond';
+  }
+  return shape;
+}
+export const SHAPE_WORD = { disc: 'disc', ring: 'hollow ring', dashed: 'dashed ring', square: 'square', diamond: 'diamond', spoke4: 'four-spoke disc', star4: 'four-pointed star', star6: 'six-pointed star', ember: 'ember', crossed: 'barred disc', ringed: 'ringed disc', notch: 'notched disc' };
 // The four ring styles the shader draws around each glyph, in the order they
 // appear on the drawing.
 const RING_ROWS = [
@@ -49,6 +67,7 @@ export function drawGlyph(cv, shape, color) {
     case 'dashed': c.setLineDash([2.5, 2.5]); c.arc(cx, cy, r * 0.85, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); break;
     case 'square': c.rect(cx - r * 0.85, cy - r * 0.85, r * 1.7, r * 1.7); c.fill(); break;
     case 'diamond': c.moveTo(cx, cy - r * 1.05); c.lineTo(cx + r * 1.05, cy); c.lineTo(cx, cy + r * 1.05); c.lineTo(cx - r * 1.05, cy); c.closePath(); c.fill(); break;
+    case 'spoke4': c.arc(cx, cy, r * 0.5, 0, Math.PI * 2); c.fill(); c.lineWidth = Math.max(1.5, r * 0.3); c.beginPath(); c.moveTo(cx - r * 1.15, cy); c.lineTo(cx + r * 1.15, cy); c.moveTo(cx, cy - r * 1.15); c.lineTo(cx, cy + r * 1.15); c.stroke(); break;
     case 'star4': case 'star6': {
       const n = shape === 'star4' ? 4 : 6;
       for (let k = 0; k < n * 2; k++) { const a = k * Math.PI / n - Math.PI / 2; const rr = (k % 2 === 0) ? r * 1.35 : r * 0.4; const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a); if (k === 0) c.moveTo(x, y); else c.lineTo(x, y); }
@@ -130,6 +149,10 @@ export function createLegend(el, atlas, opts) {
     });
     return b;
   }
+  let lens = opts.lens || 'purity';
+  // shape per KIND under the Kind lens — mirrors the u_lens==1 branch in
+  // gl/points.js exactly (same both-say-kind double encoding)
+  const KIND_SHAPE = { theorem: 'disc', lemma: 'disc', def: 'square', abbrev: 'square', structure: 'diamond', class: 'diamond', instance: 'spoke4', axiom: 'star4', inductive: 'star6', opaque: 'notch', other: 'disc' };
   function render() {
     el.innerHTML = '';
     const head = document.createElement('div'); head.className = 'a-panel-head';
@@ -139,10 +162,24 @@ export function createLegend(el, atlas, opts) {
     x.addEventListener('click', () => { if (opts.onClose) opts.onClose(); });
     head.append(h, hint, x);
     const body = document.createElement('div'); body.className = 'a-panel-body';
+    if (lens === 'kind') {
+      // Kind lens: colour AND shape both say kind; the honesty rows would
+      // describe colours that are not on screen, so the key swaps groups.
+      const gK = document.createElement('div'); gK.className = 'a-leg-group'; gK.textContent = 'What each shape means (kind)';
+      body.appendChild(gK);
+      for (const [name, k] of Object.entries(KIND)) {
+        if (name === 'star' || name === 'plate') continue;
+        const n = kindCount[k] || 0;
+        if (!n) continue;
+        body.appendChild(row(2, k, KIND_SHAPE[name] || 'disc', (pal.kind && pal.kind[name]) || pal.css.text2, name, null, n));
+      }
+      const kn = document.createElement('div'); kn.className = 'a-leg-note'; kn.textContent = 'Shapes repeat the colours, so the kinds stay readable without them. Zoom in for the shapes to resolve.';
+      body.appendChild(kn);
+    }
     const g1 = document.createElement('div'); g1.className = 'a-leg-group'; g1.textContent = 'What each dot means (honesty)';
-    body.appendChild(g1);
+    if (lens !== 'kind') body.appendChild(g1);
     const statusEnum = enums.status || STATUS;
-    for (const name of STATUS_ORDER) {
+    for (const name of lens === 'kind' ? [] : STATUS_ORDER) {
       if (statusEnum[name] === undefined) continue;
       const idx = statusEnum[name];
       const n = statusCount[idx] || 0;
@@ -185,10 +222,10 @@ export function createLegend(el, atlas, opts) {
     const g3 = document.createElement('div'); g3.className = 'a-leg-group'; g3.textContent = 'Size';
     body.appendChild(g3);
     const sz = document.createElement('div'); sz.style.cssText = 'color:var(--text2);padding:2px 4px;';
-    sz.innerHTML = 'Bigger = more statements lean on it (<a href="/glossary#fan-in" target="_blank" rel="noopener">fan-in</a>), never importance. Distance from the centre = <a href="/glossary#dependency-depth" target="_blank" rel="noopener">steps of reasoning</a> above the <a href="/glossary#bedrock" target="_blank" rel="noopener">bedrock</a>.';
+    sz.innerHTML = 'Bigger = more statements lean on it (<a href="/glossary#fan-in" data-gloss="fan-in" class="a-glossable" target="_blank" rel="noopener">fan-in</a>), never importance. Distance from the centre = <a href="/glossary#dependency-depth" data-gloss="dependency-depth" class="a-glossable" target="_blank" rel="noopener">steps of reasoning</a> above the <a href="/glossary#bedrock" data-gloss="bedrock" class="a-glossable" target="_blank" rel="noopener">bedrock</a>.';
     body.appendChild(sz);
     const foot = document.createElement('div'); foot.className = 'a-leg-foot';
-    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" target="_blank" rel="noopener">trust levels</a> · <a href="/glossary#atlas-frontier" target="_blank" rel="noopener">frontier</a> · <a href="/glossary#blueprint-stage" target="_blank" rel="noopener">blueprint stage</a>';
+    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" data-gloss="proof-atlas" class="a-glossable" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" data-gloss="kernel-pure" class="a-glossable" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" data-gloss="axiom-closure" class="a-glossable" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" data-gloss="honest-count" class="a-glossable" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" data-gloss="trust-level" class="a-glossable" target="_blank" rel="noopener">trust levels</a> · <a href="/glossary#atlas-frontier" data-gloss="atlas-frontier" class="a-glossable" target="_blank" rel="noopener">frontier</a> · <a href="/glossary#blueprint-stage" data-gloss="blueprint-stage" class="a-glossable" target="_blank" rel="noopener">blueprint stage</a>';
     body.appendChild(foot);
     el.append(head, body);
   }
@@ -199,6 +236,7 @@ export function createLegend(el, atlas, opts) {
     setPalette(p) { pal = p; render(); },
     setNames(m) { names = m; render(); },
     setFrontier(n) { frontierN = n | 0; render(); },
+    setLens(l) { if (l !== lens) { lens = l; render(); } },
     isolate: () => isolate,
     clear() { if (isolate.mode) { isolate = { mode: 0, kind: 0 }; onIsolate(0, 0); render(); } },
     counts: { status: statusCount, kind: kindCount, region: regionCount, carriesByTrust },

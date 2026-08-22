@@ -1,0 +1,83 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 877 portrait: opposite edges of the rectangle carry the same connection component at two values of the transverse coordinate, so they pair into differences and the first-order term is proportional to the area rather than the perimeter">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 877")
+  (28, 72, 400, 15, "opposite fences are nearly")
+  (28, 94, 400, 15, "the same fence")
+  (28, 132, 420, 14, "the star turns 1 - X into 1 + X,")
+  (28, 154, 420, 14, "so the edges PAIR")
+  (28, 210, 260, 13, "THE FIRST-ORDER TERM")
+  (28, 388, 400, 13, "bottom pairs with top, left with right")
+  (28, 446, 300, 13, "A DIFFERENCE OF DIFFERENCES")
+  (28, 490, 400, 14, "integral of (A1 at T minus A1 at 0)")
+  (28, 514, 400, 14, "minus integral of (A2 at S minus A2 at 0)")
+  (28, 566, 400, 13, "each pair is O(transverse gap)")
+  (28, 616, 400, 14, "so the bound is 2 L S T : the AREA")
+  (28, 638, 400, 14, "s874 gave only O(S + T)")
+  (28, 700, 400, 14, "look for the pairing before")
+  (28, 722, 400, 14, "bounding the pieces")
+  (28, 800, 380, 11, "s877 - the idea is in; the expansion is bookkeeping")
+-->
+  <defs>
+    <linearGradient id="m877bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101a2c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m877bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 877</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">opposite fences are nearly</text>
+  <text x="28" y="94" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">the same fence</text>
+  <text x="28" y="132" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">the star turns 1 − X into 1 + X,</text>
+  <text x="28" y="154" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">so the edges PAIR</text>
+
+  <text x="28" y="210" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">THE FIRST-ORDER TERM</text>
+  <rect x="76" y="248" width="290" height="110" fill="#6ee7b7" fill-opacity="0.10"
+        stroke="none"/>
+  <path d="M76 358 L366 358" stroke="#6ee7b7" stroke-width="6"/>
+  <path d="M76 248 L366 248" stroke="#6ee7b7" stroke-width="6" stroke-dasharray="9 5"/>
+  <path d="M366 248 L366 358" stroke="#e0b88a" stroke-width="6"/>
+  <path d="M76 248 L76 358" stroke="#e0b88a" stroke-width="6" stroke-dasharray="9 5"/>
+  <path d="M221 350 L221 256" stroke="#8fb4ff" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <path d="M84 303 L358 303" stroke="#8fb4ff" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <text x="28" y="388" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">bottom pairs with top, left with right</text>
+
+  <line x1="28" y1="412" x2="432" y2="412" stroke="#22304a" stroke-width="1"/>
+
+  <text x="28" y="446" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">A DIFFERENCE OF DIFFERENCES</text>
+  <text x="28" y="490" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">∫₀ˢ (A₁(σ,T) − A₁(σ,0))</text>
+  <text x="28" y="514" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">− ∫₀ᵀ (A₂(S,τ) − A₂(0,τ))</text>
+  <rect x="28" y="530" width="380" height="18" fill="#6ee7b7" fill-opacity="0.16"/>
+  <text x="28" y="566" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">each pair is O(transverse gap)</text>
+
+  <text x="28" y="616" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6ee7b7">so the bound is 2·L·S·T : the AREA</text>
+  <text x="28" y="638" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e0b88a">s874 gave only O(S + T)</text>
+
+  <line x1="28" y1="668" x2="432" y2="668" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="700" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">look for the pairing before</text>
+  <text x="28" y="722" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">bounding the pieces</text>
+
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s877 · the idea is in; the expansion is bookkeeping</text>
+</svg>

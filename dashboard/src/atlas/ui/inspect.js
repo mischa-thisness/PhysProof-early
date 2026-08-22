@@ -13,6 +13,8 @@
 // Module / continent / bedrock focus render their own summaries.
 import { STATUS, KIND, KIND_NAMES, STATUS_NAMES, FLAG, TRUST, NONE_U8, NONE_U16 } from '../data/format.js';
 import { STATUS_PLAIN, statusCss } from '../palette.js';
+import { drawGlyph, shapeForNode, SHAPE_WORD } from './legend.js';
+import { gloss, STATUS_GLOSS } from './gloss.js';
 import { sortedNeighbours } from '../graph/traverse.js';
 import { humanise, shortDeclName } from '../labels.js';
 import { word } from './guide.js';
@@ -57,13 +59,31 @@ export function createInspect(root, atlas, opts) {
     if (items.length > n) { const li = el('li'); const more = el('button', 'a-more', 'show all ' + items.length); more.type = 'button'; more.addEventListener('click', () => { listExpanded[key] = true; render(current); }); li.appendChild(more); ul.appendChild(li); }
     return ul;
   }
-  function head(title, kindLabel, statusIdx, trust, plainWord) {
+  function head(title, kindLabel, statusIdx, trust, plainWord, kindIdx) {
     const h = el('div', 'a-panel-head');
     const box = el('div'); box.style.cssText = 'flex:1 1 auto;min-width:0';
-    box.appendChild(el('div', 'a-ins-title', title));
+    if (statusIdx !== undefined && statusIdx !== null) {
+      // the node's own mark from the drawing, so the shape language is
+      // learnable exactly where a reader asks "what is this thing?"
+      const trow = el('div'); trow.style.cssText = 'display:flex;align-items:flex-start;gap:8px';
+      const cv = document.createElement('canvas'); cv.className = 'a-ins-glyph';
+      cv.width = 44; cv.height = 44; cv.style.cssText = 'width:22px;height:22px;flex:0 0 auto;margin-top:1px';
+      const shape = shapeForNode(statusIdx, kindIdx);
+      drawGlyph(cv, shape, statusCss(pal, statusIdx, trust));
+      const wordTxt = SHAPE_WORD[shape] || shape;
+      cv.title = wordTxt + ' — the mark this node carries on the drawing';
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Map glyph: ' + wordTxt);
+      const t = el('div', 'a-ins-title', title); t.style.cssText = 'flex:1 1 auto;min-width:0';
+      trow.append(cv, t);
+      box.appendChild(trow);
+    } else box.appendChild(el('div', 'a-ins-title', title));
     const badges = el('div', 'a-badges');
     if (kindLabel) badges.appendChild(pill(kindLabel));
-    if (statusIdx !== undefined && statusIdx !== null) badges.appendChild(pill((names === 'lean' ? (STATUS_NAMES[statusIdx] || '').toLowerCase().replace(/_/g, ' ') : (STATUS_PLAIN[STATUS_NAMES[statusIdx]] || '')), statusCss(pal, statusIdx, trust), STATUS_NAMES[statusIdx] + (statusIdx === STATUS.CARRIES_AXIOM ? ' · ' + (TRUST_LABEL[trust] || '') : '')));
+    if (statusIdx !== undefined && statusIdx !== null) {
+      const stPill = pill((names === 'lean' ? (STATUS_NAMES[statusIdx] || '').toLowerCase().replace(/_/g, ' ') : (STATUS_PLAIN[STATUS_NAMES[statusIdx]] || '')), statusCss(pal, statusIdx, trust), STATUS_NAMES[statusIdx] + (statusIdx === STATUS.CARRIES_AXIOM ? ' · ' + (TRUST_LABEL[trust] || '') : ''));
+      gloss(stPill, STATUS_GLOSS[STATUS_NAMES[statusIdx]]);
+      badges.appendChild(stPill);
+    }
     if (plainWord) badges.appendChild(pill(plainWord));
     box.appendChild(badges);
     const x = el('button', 'a-x'); x.type = 'button'; x.innerHTML = '&times;'; x.setAttribute('aria-label', 'Close inspect'); x.addEventListener('click', () => app.close && app.close());
@@ -97,7 +117,7 @@ export function createInspect(root, atlas, opts) {
     const full = atlas.name(i);
     const st = statusOf(i), trust = S.TRST[i], flags = S.FLAG[i];
     const kindLbl = word(kindName(i), names);
-    root.appendChild(head(names === 'lean' ? full : humanise(shortDeclName(full)), kindLbl, st, trust, (names !== 'lean' && kindLbl !== (KIND_NAMES[S.KIND[i]] || '')) ? (KIND_NAMES[S.KIND[i]] || '') : null));
+    root.appendChild(head(names === 'lean' ? full : humanise(shortDeclName(full)), kindLbl, st, trust, (names !== 'lean' && kindLbl !== (KIND_NAMES[S.KIND[i]] || '')) ? (KIND_NAMES[S.KIND[i]] || '') : null, S.KIND[i]));
     body.appendChild(crumbs([
       { text: 'Atlas', fn: () => app.focusRoot && app.focusRoot() },
       { text: atlas.regionName(r), fn: () => app.focusRegion && app.focusRegion(r), title: atlas.regionGloss(r) },
@@ -289,7 +309,7 @@ export function createInspect(root, atlas, opts) {
   function renderStar(i) {
     const body = el('div', 'a-panel-body');
     const isPlate = atlas.isPlate(i);
-    root.appendChild(head(atlas.name(i), isPlate ? word('plate', names) : word('star', names), S.STAT[i], 0, null));
+    root.appendChild(head(atlas.name(i), isPlate ? word('plate', names) : word('star', names), S.STAT[i], 0, null, S.KIND[i]));
     body.appendChild(crumbs([{ text: 'Atlas', fn: () => app.focusRoot && app.focusRoot() }, { text: 'Mathematical Bedrock', fn: () => {} }, { text: atlas.name(i), fn: () => {} }]));
     const citers = []; for (let j = atlas.srev.off[i]; j < atlas.srev.off[i + 1]; j++) citers.push(atlas.srev.tgt[j]);
     citers.sort((a, b) => S.FANI[b] - S.FANI[a]);

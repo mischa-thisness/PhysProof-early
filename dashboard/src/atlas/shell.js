@@ -156,7 +156,7 @@ button, input { font: inherit; }
 #atlas-fallback .a-tally { color: var(--text3); font-size: 12px; }
 #atlas-fallback code { color: var(--text-code); }
 #atlas-hud { position: absolute; left: 8px; top: 8px; padding: 4px 8px; background: var(--a-hud-bg); color: var(--a-hud-fg); font-size: 12px; z-index: 7; pointer-events: none; white-space: pre; }
-#atlas-tooltip { position: absolute; padding: 4px 8px; background: var(--a-tip-bg); color: var(--a-tip-fg); border: 1px solid var(--a-tip-line); border-radius: var(--radius-sm); font-size: 12px; pointer-events: none; z-index: 8; max-width: 44ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#atlas-tooltip { position: absolute; padding: 4px 8px; background: var(--a-tip-bg); color: var(--a-tip-fg); border: 1px solid var(--a-tip-line); border-radius: var(--radius-sm); font-size: 12px; pointer-events: none; z-index: 8; max-width: 44ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;  white-space: pre-line; }
 #atlas-tooltip[hidden] { display: none; }
 
 /* ---- floating panels */
@@ -472,6 +472,21 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 #atlas-app[data-stage="blueprint"] .a-bk-ch, #atlas-app[data-stage="blueprint"] .a-bk-route, #atlas-app[data-stage="blueprint"] .a-bk-sched th, #atlas-app[data-stage="blueprint"] .a-bk-sched td { border-color: var(--atlas-bp-line-3); }
 #atlas-app[data-stage="blueprint"] .a-bk-link { color: var(--atlas-bp-ink); }
 #atlas-app[data-stage="blueprint"] .a-bk-sig { background: var(--atlas-bp-ground-2); color: var(--atlas-bp-ink); }
+/* ---- glossary rollovers: dotted terms; one shared popover with the PLAIN
+   excerpt. The underline invites, the popover explains, the link commits. */
+.a-glossable { text-decoration: underline dotted 1px; text-underline-offset: 2px; cursor: help; }
+#atlas-glosspop { position: absolute; z-index: 40; max-width: 300px; background: var(--a-mg-bg); border: 1px solid var(--a-mg-line); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--a-mg-fg); box-shadow: 0 6px 24px rgba(0,0,0,0.45); pointer-events: auto; }
+#atlas-glosspop[hidden] { display: none; }
+#atlas-glosspop strong { display: block; color: var(--a-mg-strong); margin-bottom: 2px; font-size: 12px; }
+#atlas-glosspop p { margin: 0 0 4px; }
+#atlas-glosspop a { color: var(--heading-color); font-size: 11px; }
+#atlas-app[data-stage="blueprint"] #atlas-glosspop { background: var(--atlas-bp-panel); border-color: var(--atlas-bp-line-3); color: var(--atlas-bp-ink-2); }
+#atlas-app[data-stage="blueprint"] #atlas-glosspop strong { color: var(--atlas-bp-ink); }
+@media (max-width: 1023px), (max-height: 500px) {
+  #atlas-glosspop { max-width: min(300px, calc(100vw - 24px)); }
+  #atlas-glosspop a { display: inline-block; min-height: 32px; }
+}
+
 /* ---- guided tours: the narrated walkthrough card. Bottom-centre, above the
    plate strip; the drawing stays the protagonist and the card is a caption. */
 #atlas-tour { position: absolute; left: 50%; transform: translateX(-50%); bottom: 104px; width: min(520px, calc(100% - 24px)); z-index: 13; background: var(--a-mg-bg); border: 1px solid var(--a-mg-line); border-radius: var(--radius-lg); padding: 10px 12px; color: var(--a-mg-fg); }
@@ -589,9 +604,22 @@ const BODY = String.raw`
 export function buildAtlasHtml(opts) {
   opts = opts || {};
   const scriptSrc = opts.scriptSrc || '/atlas/atlas.js';
+  // Boot-chain preloads. Without them the chain is fully serial (HTML →
+  // bundle → manifest → bin, each gated on the previous): the bundle is a
+  // classic iife script at the END of body, and the data URLs are only
+  // discovered inside it. The script and manifest URLs are static; the
+  // content-addressed bin URL is known only to a caller that has read the
+  // KV manifest (index.js passes binHash from a memoised KV read; the
+  // offline harness passes its fixture hash). NO crossorigin attribute on
+  // the fetch preloads: these are same-origin fetch() reuses, and a
+  // credentials-mode mismatch makes the browser silently fetch twice.
+  const preloads = '<link rel="preload" href="' + scriptSrc + '" as="script">\n'
+    + '<link rel="preload" href="/api/atlas/manifest" as="fetch">\n'
+    + (opts.binHash ? '<link rel="preload" href="/api/atlas/bin/' + opts.binHash + '" as="fetch">\n' : '');
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
     + '<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+    + preloads
     + THEME_BOOTSTRAP + '\n'
     + FAVICON + '\n'
     + '<title>PhysProof — Proof Atlas</title>\n'

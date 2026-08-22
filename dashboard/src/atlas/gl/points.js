@@ -87,9 +87,13 @@ void main() {
   float rwu = clamp(1.0 + 0.9 * fanLog, 1.0, 9.0);
   float rpx = clamp(rwu * u_scale, 1.5, 28.0);
   if (bedrock) rpx = clamp((1.5 + 0.35 * fanLog) * max(1.0, sqrt(u_scale)), 1.5, 14.0);
+  // shapes need ~3px to resolve; floor only under the Kind lens where the
+  // shape IS the message (costs a little clutter, buys legibility)
+  if (u_lens == 1 && !bedrock) rpx = max(rpx, 3.0);
   rpx *= u_sizeMul;
 
-  // glyph
+  // glyph — MIRRORED by shapeForNode() in ui/legend.js (the JS single
+  // source the legend/inspect/tooltip read); change BOTH or the key lies
   int g = 0;
   if (statusAt == 2) g = 1;
   else if (statusAt == 10 || statusAt == 11 || statusAt == 13) g = 2;
@@ -104,6 +108,17 @@ void main() {
   else if (statusAt == 6) g = 11;
   if (kind == 2 || kind == 3 || kind == 4 || kind == 5 || kind == 8 || kind == 9) { if (g == 0) g = 2; }
   if (kind == 6 && g == 0) g = 3;
+  // Kind lens: shape and colour BOTH say kind (double encoding, readable
+  // without colour). Other lenses keep the status-first shapes above.
+  if (u_lens == 1 && !bedrock) {
+    if (kind == 2 || kind == 3) g = 2;
+    else if (kind == 4 || kind == 5) g = 3;
+    else if (kind == 6) g = 12;
+    else if (kind == 7) g = 4;
+    else if (kind == 8) g = 5;
+    else if (kind == 9) g = 11;
+    else g = 0;
+  }
   // definitions / instances are the scaffolding, not the honesty story: a touch quieter than theorems
   float defDim = (g == 2 || g == 3) ? 0.78 : 1.0;
 
@@ -241,6 +256,7 @@ void main() {
   else if (v_glyph == 8) { d = len - r * 0.8; float outer = abs(len - r * 1.35) - max(0.6, r * 0.12); d = min(d, outer); }
   else if (v_glyph == 9) { d = abs(len - r * 0.8) - r * 0.2; }
   else if (v_glyph == 11) { d = len - r; float notch = length(p - vec2(r * 0.9, 0.0)) - r * 0.45; d = max(d, -notch); }
+  else if (v_glyph == 12) { d = len - r * 0.55; float spokes = min(abs(p.x), abs(p.y)) - max(0.6, r * 0.16); d = min(d, max(spokes, len - r * 1.3)); }
   else { d = len - r; }
   float core = 1.0 - smoothstep(-aa, aa, d);
   float glow = exp(-(len * len) / (2.0 * pow(r * 1.05 + 0.5, 2.0))) * 0.42 * v_glow;

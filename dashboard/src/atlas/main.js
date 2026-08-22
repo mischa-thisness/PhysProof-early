@@ -28,7 +28,7 @@
 // to fallback.js. Exposes window.__atlas = { ready, camera, state, atlas,
 // renderer, debug: { sample, labels, inspect, stats, gl } } for the harness.
 import { fromURL, createStore } from './state.js';
-import { load, AtlasDataUnavailable, AtlasFormatError } from './data/loader.js';
+import { load, mark, AtlasDataUnavailable, AtlasFormatError } from './data/loader.js';
 import { buildPalette, observeTheme, STATUS_PLAIN } from './palette.js';
 import { createContext } from './gl/context.js';
 import { createRenderer } from './gl/renderer.js';
@@ -36,17 +36,18 @@ import { createCamera } from './camera.js';
 import { createLabels, humanise, shortDeclName } from './labels.js';
 import { ancestry, descendants, moduleMask, regionMask, modulesTouched, sortedNeighbours, frontierCount } from './graph/traverse.js';
 import { createInteract } from './interact.js';
-import { createLegend } from './ui/legend.js';
+import { createLegend, shapeForNode, SHAPE_WORD } from './ui/legend.js';
 import { createGuide } from './ui/guide.js';
 import { createMargin } from './ui/margin.js';
 import { createCallouts } from './ui/callouts.js';
 import { createBook } from './ui/book.js';
+import { createGloss } from './ui/gloss.js';
 import { createTour } from './ui/tour.js';
 import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
 import { renderFallback } from './fallback.js';
-import { STATUS, STATUS_NAMES, NONE_U8, NONE_U16 } from './data/format.js';
+import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16 } from './data/format.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -106,7 +107,9 @@ function boot() {
     let palette = buildPalette(stageName);
     if (els.app) els.app.setAttribute('data-stage', stageName);
     let started = false, labelsDirty = true, lastBand = -1, camTimer = 0;
+    mark('atlas:gpu:start');
     const renderer = createRenderer(ctx, atlas, { palette, motionOK });
+    mark('atlas:gpu:end');
     api.renderer = renderer;
     const camera = createCamera({ motionOK, onChange: () => { renderer.cameraChanged(); if (started) { scheduleCameraURL(); labelsDirty = true; onBand(); } } });
     api.camera = camera;
@@ -210,6 +213,8 @@ function boot() {
       },
     });
     const callouts = createCallouts(els.plates, atlas, { names: store.get().names, app: { focusNode: (i) => focusNode(i) } });
+    // glossary rollovers: one delegated popover for every [data-gloss] term
+    createGloss(els.stage);
     labels.setCallouts(callouts.items());
     if (callouts.count() && els.app) els.app.classList.add('has-plates');
     // ---- the Book (milestone B): the drawing's companion document.
@@ -412,7 +417,7 @@ function boot() {
       if (lensMenu) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); return; }
       lensMenu = document.createElement('div'); lensMenu.className = 'a-menu'; lensMenu.setAttribute('role', 'menu');
       const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born'], ['frontier', 'Frontier — ready to be closed today']];
-      for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); margin.setLens(id); guide.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
+      for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); margin.setLens(id); guide.setLens(id); legend.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
       els.btnLens.parentElement.appendChild(lensMenu); els.btnLens.setAttribute('aria-expanded', 'true');
     });
     document.addEventListener('pointerdown', (ev) => { if (lensMenu && !lensMenu.contains(ev.target) && ev.target !== els.btnLens) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); } });
@@ -449,7 +454,7 @@ function boot() {
       }
       labelsDirty = false;
       if (debugHud) updateHud();
-      if (!firstFrame) { firstFrame = true; resolveReady(); }
+      if (!firstFrame) { firstFrame = true; mark('atlas:first-frame'); resolveReady(); }
     });
     let firstFrame = false;
 
@@ -555,7 +560,13 @@ function boot() {
       if (idx >= 0 && x !== undefined) {
         const bedrock = idx >= atlas.nDecl;
         const stName = STATUS_NAMES[S.STAT[idx]];
-        els.tooltip.textContent = bedrock ? (S.FANI[idx] + ' statements rest on ' + atlas.name(idx)) : (humanise(shortDeclName(atlas.name(idx))) + ' · ' + (STATUS_PLAIN[stName] || '') + ' · ' + S.DPTH[idx] + ' steps');
+        // two lines (pre-line CSS): what it is, then the mark it carries —
+        // the shape language becomes learnable by pointing at things
+        const shapeWord = SHAPE_WORD[shapeForNode(S.STAT[idx], S.KIND[idx])] || '';
+        els.tooltip.textContent = bedrock
+          ? (S.FANI[idx] + ' statements rest on ' + atlas.name(idx))
+          : (humanise(shortDeclName(atlas.name(idx))) + ' · ' + (STATUS_PLAIN[stName] || '') + '\n'
+             + shapeWord + ' · ' + (KIND_NAMES[S.KIND[idx]] || '') + ' · ' + S.DPTH[idx] + ' steps up');
         els.tooltip.hidden = false;
         const rect = els.stage.getBoundingClientRect();
         els.tooltip.style.left = Math.min(rect.width - 240, x + 14) + 'px'; els.tooltip.style.top = Math.max(4, y - 30) + 'px';
@@ -653,6 +664,7 @@ function boot() {
     const st0 = store.get();
     margin.setFrontier(nFrontier);
     margin.setLens(initial.lens);
+    legend.setLens(initial.lens);
     margin.setStage(stageName);
     margin.setLayout(initial.layout);
     guide.setLens(initial.lens);
@@ -675,7 +687,7 @@ function boot() {
     store.subscribe((s, keys) => {
       if (keys.includes('focus') && ((s.focus || null) !== currentFocusString())) applyFocus(s.focus, true);
       if (keys.includes('layout')) { const t = s.layout === 'strata' ? 1 : 0; if (t !== (layoutT > 0.5 ? 1 : 0)) { els.btnLayout.setAttribute('aria-pressed', t ? 'true' : 'false'); animateLayout(t); } }
-      if (keys.includes('lens')) { renderer.setLens(s.lens); margin.setLens(s.lens); guide.setLens(s.lens); }
+      if (keys.includes('lens')) { renderer.setLens(s.lens); margin.setLens(s.lens); guide.setLens(s.lens); legend.setLens(s.lens); }
       if (keys.includes('stage') && s.stage !== stageName) setStage(s.stage);
       if (keys.includes('zone') && s.zone && s.zone !== zoneEcho && !keys.includes('v')) {
         zoneEcho = s.zone;
@@ -706,6 +718,23 @@ function boot() {
     renderer.requestFrame();
 
     // ---- debug API
+    // The boot waterfall, read back from the loader's performance.mark()s —
+    // measured attribution for the load path, not guesswork. Null-safe where
+    // a stage never ran (fixture loads, absent Performance API).
+    function loadTimings() {
+      try {
+        const at = (n) => { const e = performance.getEntriesByName(n, 'mark'); return e.length ? e[e.length - 1].startTime : null; };
+        const dur = (a, b) => { const x = at(a), y = at(b); return (x !== null && y !== null) ? Math.round(y - x) : null; };
+        return {
+          manifestMs: dur('atlas:manifest:start', 'atlas:manifest:end'),
+          binMs: dur('atlas:bin:start', 'atlas:bin:end'),
+          parseMs: dur('atlas:parse:start', 'atlas:parse:end'),
+          gpuBuildMs: dur('atlas:gpu:start', 'atlas:gpu:end'),
+          firstFrameAt: at('atlas:first-frame') === null ? null : Math.round(at('atlas:first-frame')),
+        };
+      } catch (e) { return null; }
+    }
+    debug.loadTimings = loadTimings;
     debug.sample = () => ({ lit: renderer.sampleLit() });
     // the pixel the GPU actually paints in an empty corner of the stage
     debug.ground = () => renderer.sampleLit({ detail: true }).corner;
@@ -718,7 +747,7 @@ function boot() {
     debug.titleBlock = () => (els.titleBlock ? els.titleBlock.textContent || '' : '');
     debug.dimensions = () => (renderer.dimensions || []).length;
     debug.inspect = (i) => { inspect.render({ kind: 'd', idx: i }); return inspect.text(); };
-    debug.stats = () => Object.assign({}, renderer.stats, { band: camera.band(), scale: camera.scale, labels: labels.count(), N: atlas.N, E: S.ETGT.length, SE: S.STGT.length, gl: ctx.info(), labelMs: { last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n } });
+    debug.stats = () => Object.assign({}, renderer.stats, { band: camera.band(), scale: camera.scale, labels: labels.count(), N: atlas.N, E: S.ETGT.length, SE: S.STGT.length, gl: ctx.info(), labelMs: { last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n }, load: loadTimings() });
     debug.labelMs = () => ({ last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n });
     // Drop the warm-up samples. The first pass pays for font load and a cold
     // advance cache and is 5-10x the steady state, and it never leaves a

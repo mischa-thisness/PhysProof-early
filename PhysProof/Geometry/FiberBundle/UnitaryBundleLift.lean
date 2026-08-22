@@ -2517,6 +2517,90 @@ theorem norm_transport_sub_first_order_le {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 �
   have := intervalIntegral.norm_integral_le_of_norm_le_const hbound
   rwa [sub_zero, abs_of_nonneg hT] at this
 
+/-! ### The four-edge cancellation (session 877)
+
+This is the step every session since s872 has named as the blocker, and it is
+the reason the rectangle holonomy is `O(area)` rather than `O(perimeter)`.
+
+Expand the four edge transports to first order (s875's integral form, with
+s876's `O(T²)` remainder). The two return edges contribute the `star` of their
+forward transports, and `star (1 − X) = 1 + X` for anti-Hermitian `X`, so the
+first-order part of the product is a **difference of differences**:
+
+```
+∫₀ˢ (A₁(σ,T) − A₁(σ,0)) dσ  −  ∫₀ᵀ (A₂(S,τ) − A₂(0,τ)) dτ
+```
+
+Each of the four integrals separately is `O(S)` or `O(T)` — that is the
+perimeter bound of s874. But they do not appear separately: they appear in
+*pairs*, each pair a difference of the same component at two values of the
+transverse coordinate. A transverse Lipschitz bound makes each difference
+`O(T)` or `O(S)` pointwise, and integrating over a window of the other length
+gives `O(S·T)`.
+
+**That is the whole cancellation.** It needs no differentiability of `A` — only
+Lipschitz continuity in the transverse variable — and it needs no integrability
+hypothesis, because `norm_integral_le_of_norm_le_const` bounds the integral
+whether or not it converges.
+
+What this is *not*: the full expansion. It bounds the first-order **term**, not
+the holonomy; assembling it with s876's remainders into a statement about
+`rectangleHolonomy` itself is the next step, and it is bookkeeping rather than
+idea. -/
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- **The first-order term of the rectangle holonomy.** The signed sum of the
+four edge integrals, written as the two transverse differences it collapses
+into. -/
+noncomputable def firstOrderTerm (S T : ℝ) : 𝔸 :=
+  (∫ σ in (0 : ℝ)..S, (P.A₁ σ T - P.A₁ σ 0))
+    - ∫ τ in (0 : ℝ)..T, (P.A₂ S τ - P.A₂ 0 τ)
+
+/-- **The four-edge cancellation: the first-order term is `O(area)`.**
+
+With `L` a Lipschitz constant for each component in its *transverse* variable,
+
+```
+‖firstOrderTerm S T‖ ≤ L·T·S + L·S·T
+```
+
+— proportional to `S·T`, the area, where s874's perimeter bound gives only
+`O(S + T)`. This is the estimate the `O(ε²)` expansion is named after, and it
+is why a rectangle holonomy is second order in the side lengths while each of
+its four edges is only first order. -/
+theorem norm_firstOrderTerm_le {L : ℝ}
+    (hL₁ : ∀ σ t t' : ℝ, ‖P.A₁ σ t - P.A₁ σ t'‖ ≤ L * |t - t'|)
+    (hL₂ : ∀ s s' τ : ℝ, ‖P.A₂ s τ - P.A₂ s' τ‖ ≤ L * |s - s'|)
+    {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T) :
+    ‖P.firstOrderTerm S T‖ ≤ L * T * S + L * S * T := by
+  have h₁ : ‖∫ σ in (0 : ℝ)..S, (P.A₁ σ T - P.A₁ σ 0)‖ ≤ L * T * S := by
+    have hb : ∀ σ ∈ Set.uIoc (0 : ℝ) S, ‖P.A₁ σ T - P.A₁ σ 0‖ ≤ L * T := by
+      intro σ _
+      simpa [abs_of_nonneg hT] using hL₁ σ T 0
+    simpa [abs_of_nonneg hS] using
+      intervalIntegral.norm_integral_le_of_norm_le_const hb
+  have h₂ : ‖∫ τ in (0 : ℝ)..T, (P.A₂ S τ - P.A₂ 0 τ)‖ ≤ L * S * T := by
+    have hb : ∀ τ ∈ Set.uIoc (0 : ℝ) T, ‖P.A₂ S τ - P.A₂ 0 τ‖ ≤ L * S := by
+      intro τ _
+      simpa [abs_of_nonneg hS] using hL₂ S 0 τ
+    simpa [abs_of_nonneg hT] using
+      intervalIntegral.norm_integral_le_of_norm_le_const hb
+  exact (norm_sub_le _ _).trans (add_le_add h₁ h₂)
+
+/-- **The constant connection has no first-order term at all.** Both transverse
+differences vanish identically, so the estimate above is `0 ≤ 0` — consistent
+with s865's `rectHolonomy_eq_one_of_commute`, where a constant *commuting*
+connection has holonomy exactly `1`, and with the fact that a constant
+*non-commuting* one has holonomy `−1` purely from the second-order term. -/
+theorem constPlanar_firstOrderTerm (a b : 𝔸) (ha : star a = -a) (hb : star b = -b)
+    (S T : ℝ) : (constPlanar a b ha hb).firstOrderTerm S T = 0 := by
+  simp [firstOrderTerm, constPlanar]
+
+end PlanarConnection
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -2536,6 +2620,8 @@ theorem norm_transport_sub_first_order_le {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 �
 #check @norm_mul4_sub_one_le
 #check @transport_integral_form
 #check @norm_transport_sub_first_order_le
+#check @PlanarConnection.firstOrderTerm
+#check @PlanarConnection.norm_firstOrderTerm_le
 
 end PlanarConnections
 
@@ -2660,6 +2746,10 @@ assert_no_sorry UnitaryBundleLift.norm_mul4_sub_one_le
 assert_no_sorry UnitaryBundleLift.transport_integral_form
 -- s876: the first Dyson step (second-order remainder, one parameter).
 assert_no_sorry UnitaryBundleLift.norm_transport_sub_first_order_le
+-- s877: the four-edge cancellation.
+assert_no_sorry UnitaryBundleLift.PlanarConnection.firstOrderTerm
+assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_firstOrderTerm_le
+assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_firstOrderTerm
 end PhysProof
 -- ============================================================
 
@@ -2792,5 +2882,9 @@ assert_pure_kernel norm_mul4_sub_one_le
 assert_pure_kernel transport_integral_form
 -- s876: the first Dyson step (second-order remainder, one parameter).
 assert_pure_kernel norm_transport_sub_first_order_le
+-- s877: the four-edge cancellation.
+assert_pure_kernel PlanarConnection.firstOrderTerm
+assert_pure_kernel PlanarConnection.norm_firstOrderTerm_le
+assert_pure_kernel PlanarConnection.constPlanar_firstOrderTerm
 end PhysProof.UnitaryBundleLift
 -- ============================================================

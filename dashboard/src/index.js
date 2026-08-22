@@ -6,7 +6,8 @@ import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { CHSH_HTML } from './html/chsh.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
-import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE } from './atlas/serve.js';
+import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
+import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
@@ -127,6 +128,11 @@ function etagMatches(ifNoneMatch, etag) {
   });
 }
 
+// /atlas preload memo: the page body depends on the CURRENT bin hash (from
+// the KV manifest) so its preload hint stays truthful; one KV read per isolate
+// per 60 s, and any KV failure serves the hint-less page — never an error.
+var atlasPageMemo = { at: 0, binHash: "", body: null };
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -229,8 +235,20 @@ export default {
       // immutable; the HTML carries a short public cache + ETag. withLeanRefs
       // gives it the shared source overlay (PPLeanRefs.open) for free.
       if (path === "/atlas" || path === "/atlas/") {
-        var atlasBody = withLeanRefs(ATLAS_HTML);
-        var atlasEtag = '"' + atlasBody.length.toString(16) + '-' + fnv1aHex(atlasBody) + '-' + ATLAS_HASH + '"';
+        var atlasNow = Date.now();
+        if (!(atlasPageMemo.body && atlasNow - atlasPageMemo.at < 60000)) {
+          var atlasBinHash = "";
+          try {
+            var atlasMfText = await env.PHYSPROOF.get(ATLAS_KV_KEYS.manifest, "text");
+            if (atlasMfText) {
+              var atlasBinM = String((JSON.parse(atlasMfText).bin || {}).url || "").match(/\/api\/atlas\/bin\/([0-9a-f]{12})/);
+              if (atlasBinM) atlasBinHash = atlasBinM[1];
+            }
+          } catch (e) { atlasBinHash = ""; }
+          atlasPageMemo = { at: atlasNow, binHash: atlasBinHash, body: withLeanRefs(atlasHtmlWithBin(atlasBinHash)) };
+        }
+        var atlasBody = atlasPageMemo.body;
+        var atlasEtag = '"' + atlasBody.length.toString(16) + '-' + fnv1aHex(atlasBody) + '-' + ATLAS_HASH + '-' + (atlasPageMemo.binHash || 'nobin') + '"';
         var atlasHeaders = withSecurityHeaders({
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=60, stale-while-revalidate=3600",

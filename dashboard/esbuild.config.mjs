@@ -1,6 +1,14 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+// The atlas client imports data/gloss.gen.js (glossary rollover excerpts).
+// Regenerate it from src/html/glossary.js before every build so the popovers
+// can never lag a glossary edit; the generator exits 1 on a missing
+// whitelisted id, which fails this build loudly (the fail-closed convention).
+execFileSync('node', [fileURLToPath(new URL('../scripts/atlas-gloss-gen.mjs', import.meta.url))], { stdio: 'inherit' });
 
 // ---------------------------------------------------------------------------
 // Stage 1 — Proof Atlas client (dashboard/src/atlas/main.js): real ES modules
