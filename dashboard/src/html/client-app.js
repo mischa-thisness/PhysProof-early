@@ -17175,6 +17175,12 @@ function renderSorrysView() {
     + '.sorry-card-badge{font-size:10px;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:0.4px}'
     + '.sorry-card-cascade{margin-left:auto;font-size:10px;color:var(--text3)}'
     + '.sorry-card-cascade strong{color:var(--blue)}'
+    + '.sd-micro{font-size:10px;color:var(--text3)}'
+    + '.sd-chip{font-size:9px;color:var(--text3);background:var(--bg2);padding:1px 6px;border-radius:8px}'
+    + '.sd-eyebrow{color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:0.5px}'
+    // Compact tiers carry an 11px type floor (styles/responsive.js); the
+    // dossier micro-labels honor it instead of shipping the old 9-10px debt.
+    + '@media (max-width:1023px){.sd-micro,.sorry-card-badge{font-size:11px}.sd-chip,.sd-eyebrow{font-size:11px}.sorry-card-file{font-size:11px}.sorry-card-cascade{font-size:11px}}'
     + '</style>';
   // s873 (MORE-audit P5.2): the dossier wall. With seven open sorrys, a
   // 280px masonry grid built for hundreds was the wrong form — each open
@@ -17197,7 +17203,7 @@ function renderSorrysView() {
     var families = {};
     ah.forEach(function(a) { var f = (a.strategy || '').split(':')[0]; if (f) families[f] = (families[f] || 0) + 1; });
     var famChips = Object.keys(families).map(function(f) {
-      return '<span style="font-size:9px;color:var(--text3);background:var(--bg2);padding:1px 6px;border-radius:8px">' + esc(f) + ' \\u00d7' + families[f] + '</span>';
+      return '<span class="sd-chip">' + esc(f) + ' \\u00d7' + families[f] + '</span>';
     }).join(' ');
     var ticks = ah.map(function(a) {
       var ttl = 's' + (a.session || '?') + ' \\u00b7 ' + (a.strategy || '') + (a.reason ? ' \\u2014 ' + String(a.reason).slice(0, 220) : '');
@@ -17207,7 +17213,7 @@ function renderSorrysView() {
     var lastNote = '';
     if (last && last.reason) {
       lastNote = '<div style="margin-top:8px;font-size:11px;color:var(--text2);line-height:1.5;border-left:2px solid var(--border2);padding-left:10px">'
-        + '<span style="color:var(--text3);font-size:9px;text-transform:uppercase;letter-spacing:0.5px">latest field note \\u00b7 s' + (last.session || '?') + ' \\u00b7 ' + esc((last.strategy || '').split(':')[0]) + '</span><br>'
+        + '<span class="sd-eyebrow">latest field note \\u00b7 s' + (last.session || '?') + ' \\u00b7 ' + esc((last.strategy || '').split(':')[0]) + '</span><br>'
         + esc(String(last.reason).slice(0, 300)) + (String(last.reason).length > 300 ? '\\u2026' : '')
         + '</div>';
     }
@@ -17220,13 +17226,13 @@ function renderSorrysView() {
     return '<div class="sorry-dossier" style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + pillarColor(e.pillar) + ';border-radius:8px;padding:13px 16px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline">'
       + '<span class="sorry-card" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" title="Open in the graph / source viewer">' + esc(_twBareName(s.name || '')) + '</span>'
-      + '<span style="font-size:10px;color:var(--text3);font-family:JetBrainsMono,monospace">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
+      + '<span class="sd-micro" style="font-family:JetBrainsMono,monospace">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
       + '<span style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">' + badges + '</span>'
       + '</div>'
       + (s.description ? '<div style="margin-top:6px;font-size:11px;color:var(--text2);line-height:1.5">' + esc(String(s.description).slice(0, 260)) + '</div>' : '')
       + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:9px">'
-      + '<span style="display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap;max-width:420px">' + (ticks || '<span style="font-size:10px;color:var(--text3);font-style:italic">no logged attempts yet</span>') + '</span>'
-      + '<span style="font-size:10px;color:var(--text3)">' + ah.length + ' attempt' + (ah.length === 1 ? '' : 's')
+      + '<span style="display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap;max-width:420px">' + (ticks || '<span class="sd-micro" style="font-style:italic">no logged attempts yet</span>') + '</span>'
+      + '<span class="sd-micro">' + ah.length + ' attempt' + (ah.length === 1 ? '' : 's')
       + (ah.length ? ' \\u00b7 s' + (ah[0].session || '?') + '\\u2192s' + (ah[ah.length-1].session || '?') : '') + '</span>'
       + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '')
       + '</div>'
