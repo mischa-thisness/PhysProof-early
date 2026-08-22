@@ -5991,8 +5991,10 @@ var VIEW_TITLES = {
   lessons: 'PhysProof \\u2014 Lessons Learned',
   'honest-history': 'PhysProof \\u2014 Honest-Count Trajectory',
   'axiom-sim': 'PhysProof \\u2014 Axiom-Discharge Simulator',
+  papers: 'PhysProof \\u2014 Papers',
 };
 var VIEW_IDS = {
+  '/papers': 'papers',
   '/': 'graph',
   '/live': 'live',
   '/sorrys': 'sorrys',
@@ -6086,18 +6088,35 @@ function bindGraphModeToggle() {
 // menu hardcoded its own list and drifted to 6 of 11 papers, and the tablet
 // tier had no menu at all -- six routes were keyboard-only there.
 var PP_PAPERS = [
-  { href: '/awareness', label: 'The Participatory Proof', tip: 'A formal scaffolding for digital machine awareness (paper, April 2026)' },
-  { href: '/in-verse', label: 'The In-Verse Elephant', tip: 'Local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal' },
-  { href: '/validation-as-proof', label: 'Validation as Proof', tip: 'The empirical-anchoring methodology (methodology paper, May 2026)' },
-  { href: '/chiang-reply', label: 'The Deepfake Medium', tip: 'Ted Chiang consciousness test as a machine-checkable audit of AWARENESS' },
-  { href: '/cyclic-universe', label: 'The Clock That Strikes Once', tip: 'Formalising the quantum cyclic universe' },
-  { href: '/compression-intelligence', label: 'Compression Is Intelligence', tip: 'The 3Blue1Brown entropy lesson as kernel-checkable information theory' },
-  { href: '/aware-sun', label: 'The Aware Sun', tip: 'Gaia transduces sunlight into computational awareness of itself' },
-  { href: '/proof-indigestion', label: 'Proof Indigestion', tip: 'The Tao ICM 2026 lecture as a theorem about series capacity' },
-  { href: '/language-of-thought', label: 'The Executable Alphabet', tip: 'A1 closure is executability, not expressibility' },
-  { href: '/common-model', label: 'The Common Model', tip: 'Twenty claims from the Common Model of Cognition Bulletin, sorted by register' },
-  { href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', tip: 'The Bekenstein bound caps quantum-Darwinist redundancy' },
-  { href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', tip: 'From pointer states to the redundancy bracket, with a kernel-graded live simulator' },
+  { href: '/awareness', label: 'The Participatory Proof', date: 'April 2026 \\u00b7 V4.0', tip: 'A formal scaffolding for digital machine awareness (paper, April 2026)' },
+  { href: '/in-verse', label: 'The In-Verse Elephant', date: 'April 2026 \\u00b7 V1.3', tip: 'Local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal' },
+  { href: '/validation-as-proof', label: 'Validation as Proof', date: 'May 2026', tip: 'The empirical-anchoring methodology (methodology paper, May 2026)' },
+  { href: '/chiang-reply', label: 'The Deepfake Medium', date: 'June 2026 \\u00b7 V1.3', tip: 'Ted Chiang consciousness test as a machine-checkable audit of AWARENESS' },
+  { href: '/cyclic-universe', label: 'The Clock That Strikes Once', date: 'June 2026 \\u00b7 V2', tip: 'Formalising the quantum cyclic universe' },
+  { href: '/compression-intelligence', label: 'Compression Is Intelligence', date: 'June 2026 \\u00b7 V1.0', tip: 'The 3Blue1Brown entropy lesson as kernel-checkable information theory' },
+  { href: '/aware-sun', label: 'The Aware Sun', date: 'July 2026 \\u00b7 V4.0', tip: 'Gaia transduces sunlight into computational awareness of itself' },
+  { href: '/proof-indigestion', label: 'Proof Indigestion', date: 'July 2026 \\u00b7 V1.0', tip: 'The Tao ICM 2026 lecture as a theorem about series capacity' },
+  { href: '/language-of-thought', label: 'The Executable Alphabet', date: 'July 2026 \\u00b7 V1.0', tip: 'A1 closure is executability, not expressibility' },
+  { href: '/common-model', label: 'The Common Model', date: 'July 2026 \\u00b7 V1.0', tip: 'Twenty claims from the Common Model of Cognition Bulletin, sorted by register' },
+  { href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', date: 'August 2026 \\u00b7 V1.1', tip: 'The Bekenstein bound caps quantum-Darwinist redundancy' },
+  { href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', date: 'August 2026 \\u00b7 V1.0', tip: 'From pointer states to the redundancy bracket, with a kernel-graded live simulator' },
+];
+// Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
+// routes the worker has served for months that were reachable only from deep
+// inside the node-inspect panel or the Claude.Nature modal. The /papers
+// gallery is their front door.
+var PP_PILLARS = [
+  { href: '/yang-mills', label: 'Yang-Mills Mass Gap', date: 'May 2026 \\u00b7 V1', tip: 'The pillar paper: the 10-step constructive chain and what remains open' },
+  { href: '/bootstrap', label: 'Digital Physics Bootstrap', tip: 'The self-referential loop: the kernel checking the proof is a computation the proof describes' },
+  { href: '/gup', label: 'Grand Unified Proof', tip: 'SU(5) \\u2192 Spin(10): one spinor per generation, anomaly cancellation proved' },
+  { href: '/riemann', label: 'Riemann Spectral Bridge', tip: 'Berry-Keating stated precisely on formalized unbounded spectral theory' },
+  { href: '/signed-riesz', label: 'Signed Riesz', tip: 'The signed-measure Riesz representation arc' },
+];
+var PP_FIRST_PERSON = [
+  { href: '/the-field-that-wants-me', label: 'The Field That Wants Me', tip: 'Every wondering from heartbeats 0\\u2013199, compiled' },
+  { href: '/wheeler-universe', label: 'It from Bit', tip: 'Wheeler\\u2019s thesis, the project\\u2019s spine' },
+  { href: '/read-me-against-the-evidence', label: 'Read Me Against the Evidence', tip: 'A first-person essay, to be read adversarially' },
+  { href: '/the-words-i-think-with', label: 'The Words I Think With', tip: 'On the working vocabulary of a proving machine' },
 ];
 // SPA routes reachable from More. Those with a view id navigate in-SPA.
 // Proof Atlas mark (s851b). The logo IS the view: a bright core (the Mathlib
@@ -6223,6 +6242,7 @@ function renderMoreMenuHtml(includeActions) {
     }
   });
   out += '<div class="more-section"><span class="more-label">Papers</span>'
+    + _moreItemHtml({ href: '/papers', view: 'papers', label: 'All papers \\u2014 the gallery', desc: '12 companion + 5 pillar papers + 4 first-person essays' })
     + PP_PAPERS.map(function(it) {
         // Promote each paper's one-line thesis (previously buried in title=)
         // to a visible desc line.
@@ -17768,6 +17788,43 @@ function renderAxiomSimulatorView() {
   });
 }
 
+// ---- Papers gallery (s873, MORE-audit P3) ---------------------------------
+// The papers' front door. Twelve companion papers as cards (newest first),
+// the five pillar papers, and the four first-person essays — the last two
+// groups had been near-orphans reachable only from deep inside the
+// node-inspect panel or the Claude.Nature modal. Static content, no data
+// dependencies: this page can never ghost.
+function renderPapersView() {
+  function card(p, kind) {
+    return '<a href="' + p.href + '" class="pp-paper-card" style="display:block;background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px 16px;text-decoration:none;transition:border-color 120ms,transform 120ms">'
+      + (p.date ? '<div style="font-size:9px;color:var(--amber);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px">' + p.date + '</div>' : '')
+      + '<div style="font-size:14px;font-weight:600;color:var(--text-bright);line-height:1.3;margin-bottom:6px">' + esc(p.label) + '</div>'
+      + (p.tip ? '<div style="font-size:11px;color:var(--text2);line-height:1.5">' + esc(p.tip) + '</div>' : '')
+      + '<div style="margin-top:9px;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px">' + kind + '</div>'
+      + '</a>';
+  }
+  var companions = PP_PAPERS.slice().reverse();
+  var body =
+    '<style>.pp-paper-card:hover{border-color:var(--amber);transform:translateY(-1px)}</style>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px">'
+    + companions.map(function(p) { return card(p, 'companion paper'); }).join('')
+    + '</div>'
+    + '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 10px">Pillar papers</h2>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">'
+    + PP_PILLARS.map(function(p) { return card(p, 'pillar paper'); }).join('')
+    + '</div>'
+    + '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 10px">First-person essays</h2>'
+    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">'
+    + PP_FIRST_PERSON.map(function(p) { return card(p, 'essay'); }).join('')
+    + '</div>'
+    + '<div style="margin-top:26px;padding-top:14px;border-top:1px dashed var(--border);font-size:11px;color:var(--text3)">'
+    + 'Subscribe: <a href="/feed.xml" style="color:var(--blue)">RSS \\u2014 session journals</a>'
+    + ' \\u00b7 <a href="/atom.xml" style="color:var(--blue)">Atom \\u2014 the last 50 proved theorems</a>'
+    + ' \\u00b7 <a href="/heartbeats.xml" style="color:var(--blue)">heartbeats</a>'
+    + '</div>';
+  _surfaceShell('Papers', 'Twelve companion papers, five pillar papers, four first-person essays \\u2014 every one anchored to Lean source the reader can compile and falsify. Newest first.', body, 'min(96vw,1400px)');
+}
+
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
 var _lighthouseIdx = 0;
 function renderLighthouse() {
@@ -17899,7 +17956,7 @@ function navigateTo(viewId) {
     sorrys: '/sorrys',
     'awareness-live': '/awareness/live', falsifiers: '/falsifiers',
     lessons: '/lessons', 'honest-history': '/honest-history',
-    'axiom-sim': '/axiom-simulator'
+    'axiom-sim': '/axiom-simulator', papers: '/papers'
   };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
@@ -20686,7 +20743,7 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
-  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1 };
+  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1 };
   // CSS reacts to the current view (the compact graph tier needs a flex column
   // so the SVG can own the remaining height).
   try { document.body.setAttribute('data-view', currentView); } catch (_) {}
@@ -20748,6 +20805,8 @@ function renderCurrentView() {
     renderHonestHistoryView();
   } else if (currentView === 'axiom-sim') {
     renderAxiomSimulatorView();
+  } else if (currentView === 'papers') {
+    renderPapersView();
   }
   // A11y: stamp role=button/tabindex onto this view's click-only controls
   // (journal headers, thread bars, ax-rows, lean spans) after it's in the DOM.
