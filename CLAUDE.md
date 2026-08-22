@@ -260,7 +260,11 @@ compiling the paper *The In-Verse Elephant, Compiled*
   in-house per the charter). The two paper-§6 falsifier axioms and
   their honest-sorry companions remain deliberately untouched — the
   correspondence must be able to FAIL under their hypotheses — and
-  whether the LIVE project import graph has nontrivial Ĥ¹ stays open.
+  the LIVE-graph Ĥ¹ question is now answered at two levels (s879):
+  computed globally trivial over the swap (F₂) coefficients yet
+  motif-bearing (3018 hollow triangles), with the smallest live motif
+  kernel-checked in `Foundations/Metatheory/LiveImportHollow.lean`;
+  the full-scale kernel certificate stays open.
 
 - **`HonestGaps.lean`** — paper §8's three admitted gaps as
   permanent sorrys: `is_implies_ought_gap`, `predicate_extension_gap`,
