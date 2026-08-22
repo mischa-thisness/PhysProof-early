@@ -153,7 +153,7 @@ const PAPER_TOC_CSS = `<style>
 @media print { .pp-sat-toc { display: none; } }
 </style>`;
 
-const PAPER_SECTIONS = { paper: 1, pillar: 1, essay: 1 };
+const PAPER_SECTIONS = { paper: 1, pillar: 1, essay: 1, story: 1 };
 
 function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -5,6 +5,8 @@ import { buildSpaHtml } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { withChrome } from './lib/satellite-chrome.js';
+import { renderMd } from './lib/render-md.js';
+import { sitePage } from './lib/site-registry.js';
 import { CHSH_HTML } from './html/chsh.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
 import { MANIFESTS_HTML } from './html/manifests.js';
@@ -130,6 +132,37 @@ function etagMatches(ifNoneMatch, etag) {
     return t === etag;
   });
 }
+
+// Milestone-story SSR memo + stylesheet (s873, P4). The stylesheet rides the
+// shared --paper/--ink var family so the satellite chrome's paper dark-mode
+// override applies to stories unchanged.
+const STORY_PAGE_CACHE = new Map();
+const STORY_CSS = [
+  ':root{--paper:#fbf9f3;--paper-edge:#f0ede1;--ink:#221a10;--ink-soft:#4a4238;--ink-dim:#8a8272;--rule:#ddd6c5;--accent:#8a4b2a;--code-bg:#f2eee2;--quote-bg:#f5f1e5;}',
+  'body{margin:0;background:var(--paper-edge);color:var(--ink);font-family:\'Crimson Pro\',Georgia,\'Times New Roman\',serif;font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%;}',
+  '.story-sheet{max-width:780px;margin:0 auto;padding:36px 30px 90px;background:var(--paper);min-height:100vh;box-shadow:0 0 26px rgba(0,0,0,0.08);}',
+  '.story-eyebrow{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px;}',
+  '.story-title{font-size:36px;line-height:1.15;margin:0 0 10px;color:var(--ink);}',
+  '.story-lede{font-size:19px;font-style:italic;color:var(--ink-soft);margin:0 0 26px;border-bottom:1px solid var(--rule);padding-bottom:20px;}',
+  '.story-sheet h1{font-size:28px;margin:1.3em 0 0.4em;}',
+  '.story-sheet h2{font-size:23px;margin:1.3em 0 0.4em;}',
+  '.story-sheet h3{font-size:19px;margin:1.1em 0 0.3em;}',
+  '.story-sheet p{margin:0.55em 0;}',
+  '.story-sheet a{color:var(--accent);}',
+  '.story-sheet code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.78em;background:var(--code-bg);padding:1px 5px;border-radius:3px;}',
+  '.story-sheet pre.code-block{background:var(--code-bg);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;}',
+  '.story-sheet pre.code-block code{background:none;padding:0;font-size:inherit;}',
+  '.story-sheet blockquote{border-left:3px solid var(--rule);background:var(--quote-bg);margin:0.8em 0;padding:8px 16px;color:var(--ink-soft);}',
+  '.story-sheet ul,.story-sheet ol{margin:0.5em 0 0.5em 1.4em;padding:0;}',
+  '.story-sheet li{margin:0.25em 0;}',
+  '.story-sheet img{max-width:100%;height:auto;border-radius:4px;}',
+  '.story-sheet .table-wrap{overflow-x:auto;margin:0.8em 0;}',
+  '.story-sheet table{border-collapse:collapse;font-size:14px;width:100%;}',
+  '.story-sheet th,.story-sheet td{border:1px solid var(--rule);padding:5px 9px;}',
+  '.story-sheet th{background:var(--quote-bg);}',
+  '.story-sheet hr{border:none;border-top:1px solid var(--rule);margin:1.4em 0;}',
+  '@media (max-width:640px){.story-sheet{padding:24px 16px 70px;}.story-title{font-size:29px;}body{font-size:16px;}}',
+].join('');
 
 // /atlas preload memo: the page body depends on the CURRENT bin hash (from
 // the KV manifest) so its preload hint stays truthful; one KV read per isolate
@@ -728,6 +761,54 @@ export default {
       }
 
       // SPA — serve for all dashboard routes (client-side router reads location.pathname)
+      // Milestone proof stories (s873, MORE-audit P4): SSR from the KV
+      // markdown /api/sync already stores. Real reading pages — 17px serif
+      // at a 760px measure through the satellite chrome — replacing the 11px
+      // modal these 40+ KB essays had been squeezed into. The client
+      // renderMd is untouched; lib/render-md.js is a separate worker-side
+      // port with image support.
+      if (path.startsWith('/story/')) {
+        const storyKey = path.slice('/story/'.length).replace(/\/$/, '');
+        if (storyKey === 'wheeler') {
+          return Response.redirect(url.origin + '/wheeler-universe', 302);
+        }
+        const storyPage = sitePage('/story/' + storyKey);
+        if (!storyPage || !storyPage.kvKey) {
+          return new Response('story not found', { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
+        }
+        const storyMd = await env.PHYSPROOF.get(storyPage.kvKey, 'text');
+        if (!storyMd) {
+          return new Response('story not synced yet', { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
+        }
+        const storyMemoKey = storyKey + '|' + storyMd.length + '|' + fnv1aHex(storyMd.slice(0, 512));
+        let storyBody = STORY_PAGE_CACHE.get(storyMemoKey);
+        if (!storyBody) {
+          const inner = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            + '<title>' + escapeHtml(storyPage.label) + ' — PhysProof</title>'
+            + '<style>' + STORY_CSS + '</style></head><body>'
+            + '<div class="story-sheet">'
+            + '<div class="story-eyebrow">Proof story · the project told in 100-proof eras</div>'
+            + '<h1 class="story-title">' + escapeHtml(storyPage.label) + '</h1>'
+            + (storyPage.thesis ? '<p class="story-lede">' + escapeHtml(storyPage.thesis) + '</p>' : '')
+            + renderMd(storyMd)
+            + '</div></body></html>';
+          storyBody = withChrome(withLeanRefs(inner), storyPage.href);
+          if (STORY_PAGE_CACHE.size > 24) STORY_PAGE_CACHE.clear();
+          STORY_PAGE_CACHE.set(storyMemoKey, storyBody);
+        }
+        const storyEtag = '"st' + storyBody.length.toString(16) + '-' + fnv1aHex(storyBody) + '"';
+        const storyHeaders = withSecurityHeaders({
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+          "ETag": storyEtag,
+        });
+        if (etagMatches(request.headers.get("If-None-Match"), storyEtag)) {
+          return new Response(null, { status: 304, headers: storyHeaders });
+        }
+        return new Response(storyBody, { headers: storyHeaders });
+      }
+
       const SPA_ROUTES = new Set([
         "/", "/index.html", "/live",
         "/sorrys",

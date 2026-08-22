@@ -28,6 +28,7 @@ export const SITE_SECTIONS = {
   paper: 'Papers',
   pillar: 'Pillar papers',
   essay: 'Essays',
+  story: 'Proof Stories',
 };
 
 export const SITE_PAGES = [
@@ -119,6 +120,41 @@ export const SITE_PAGES = [
   {
     href: '/signed-riesz', label: 'Signed Riesz', section: 'pillar',
     thesis: 'The signed-measure Riesz representation arc.',
+  },
+
+  // ---- milestone proof stories (SSR from KV markdown, s873 P4) ------------
+  // kvKey names the KV entry /api/sync writes from docs/milestones/*.md.
+  {
+    href: '/story/fun100', label: 'Fun-100-Done', section: 'story', kvKey: 'fun100-done',
+    thesis: 'The first hundred proofs — the era when everything was new.',
+  },
+  {
+    href: '/story/crazy200', label: 'Crazy-200-Done', section: 'story', kvKey: 'crazy200-done',
+    thesis: 'Proofs 101–200 — the era of overreach and correction.',
+  },
+  {
+    href: '/story/curious300', label: 'Curious-300-Done', section: 'story', kvKey: 'curious300-done',
+    thesis: 'Proofs 201–300 — the era of questions that changed the roadmap.',
+  },
+  {
+    href: '/story/deep400', label: 'Deep-400-Done', section: 'story', kvKey: 'deep400-done',
+    thesis: 'Proofs 301–400 — the descent into the unbounded-operator core.',
+  },
+  {
+    href: '/story/honest500', label: 'Honest-500-Done', section: 'story', kvKey: 'honest500-done',
+    thesis: 'Proofs 401–500 — the era the honest-count framework was born.',
+  },
+  {
+    href: '/story/patient600', label: 'Patient-600-Done', section: 'story', kvKey: 'patient600-done',
+    thesis: 'Proofs 501–600 — the era of walls, and of learning to wait at them.',
+  },
+  {
+    href: '/story/lucid700', label: 'Lucid-700-Done', section: 'story', kvKey: 'lucid700-done',
+    thesis: 'Proofs 601–700 — the era the project learned to see itself.',
+  },
+  {
+    href: '/story/building800', label: 'Building-800-Done', section: 'story', kvKey: 'building800-done',
+    thesis: 'Proofs 701–800 — the era of building the mathematics in-house.',
   },
 
   // ---- first-person essays (standalone routes) ----------------------------

@@ -6158,16 +6158,20 @@ var PP_MORE_ROUTES = [
   { href: '/feed.xml', label: 'RSS feed', external: true, group: 'pulse', desc: 'Session journals as a feed' },
 ];
 // Milestone essays + project docs (formerly the phone-only hamburger menu).
+// s873 (MORE-audit P4): the milestone stories are real reading pages now
+// (/story/<key>, SSR at 17px serif) instead of 11px modals. The modal
+// machinery + /api/<key> endpoints stay for one release as a fallback, but
+// nothing in the menu reaches them.
 var PP_ESSAYS = [
-  { key: 'fun100', label: 'Fun-100-Done' },
-  { key: 'crazy200', label: 'Crazy-200-Done' },
-  { key: 'curious300', label: 'Curious-300-Done' },
-  { key: 'deep400', label: 'Deep-400-Done' },
-  { key: 'honest500', label: 'Honest-500-Done' },
-  { key: 'patient600', label: 'Patient-600-Done' },
-  { key: 'lucid700', label: 'Lucid-700-Done' },
-  { key: 'building800', label: 'Building-800-Done' },
-  { key: 'wheeler', label: 'It from Bit' },
+  { href: '/story/building800', label: 'Building-800-Done', desc: 'Proofs 701\\u2013800 \\u2014 building the mathematics in-house' },
+  { href: '/story/lucid700', label: 'Lucid-700-Done', desc: 'Proofs 601\\u2013700 \\u2014 the project learned to see itself' },
+  { href: '/story/patient600', label: 'Patient-600-Done', desc: 'Proofs 501\\u2013600 \\u2014 walls, and learning to wait at them' },
+  { href: '/story/honest500', label: 'Honest-500-Done', desc: 'Proofs 401\\u2013500 \\u2014 the honest-count framework is born' },
+  { href: '/story/deep400', label: 'Deep-400-Done', desc: 'Proofs 301\\u2013400 \\u2014 into the unbounded-operator core' },
+  { href: '/story/curious300', label: 'Curious-300-Done', desc: 'Proofs 201\\u2013300 \\u2014 questions that changed the roadmap' },
+  { href: '/story/crazy200', label: 'Crazy-200-Done', desc: 'Proofs 101\\u2013200 \\u2014 overreach and correction' },
+  { href: '/story/fun100', label: 'Fun-100-Done', desc: 'The first hundred proofs \\u2014 when everything was new' },
+  { href: '/wheeler-universe', label: 'It from Bit', desc: 'Wheeler\\u2019s thesis, the project\\u2019s spine' },
 ];
 var PP_DOCS = [
   { key: 'claudemd', label: 'CLAUDE.md' },
