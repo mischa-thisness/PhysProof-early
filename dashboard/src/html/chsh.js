@@ -216,6 +216,14 @@ export const CHSH_HTML = `<!DOCTYPE html>
     .gauge-fill, .s-big, input[type="range"]::-webkit-slider-thumb { transition: none; }
   }
 
+  /* compact-type floor: no HTML text below 11px on phone/tablet widths
+     (mobile-audit hard gate; same rule as the /sorrys dossier, P5.2b) */
+  @media (max-width: 1023px) {
+    .tchip { font-size: 11px; }
+    .slider-row .chip { font-size: 11px; }
+    .gauge-ticks { font-size: 11px; }
+  }
+
   /* mobile tightening */
   @media (max-width: 520px) {
     body { padding: 1.6rem 0.9rem 4rem; }
