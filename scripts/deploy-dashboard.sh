@@ -592,10 +592,23 @@ if python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --allo
     tail -3 /tmp/atlas-build.log | sed 's/^/   /'
     if [ -s "$ATLAS_DIR/kv-manifest.txt" ] && [ -s "$ATLAS_DIR/manifest.json" ]; then
         ATLAS_PUTS=0
+        # Gate the manifest on the blobs actually landing (2026-08-24, heartbeat
+        # 615): writing blobs-first only protects against dying EARLY — it does
+        # nothing when a blob put fails transiently and the manifest put then
+        # succeeds, which produced exactly the dangling atlas:bin pointer the
+        # ordering was designed to prevent (hash a9a882f1050a, ~1 h outage).
+        # If any blob put failed, keep the PREVIOUS manifest: clients stay on
+        # the old, complete atlas, and the next deploy re-puts everything.
+        ATLAS_FAILS_BEFORE=$KV_FAIL
         while IFS=$'\t' read -r akey afile; do
             [ -z "$akey" ] && continue
             case "$akey" in
-                atlas:manifest) kv_put "$akey" "$ATLAS_DIR/$afile" ;;
+                atlas:manifest)
+                    if [ "$KV_FAIL" -gt "$ATLAS_FAILS_BEFORE" ]; then
+                        echo "   ⚠ atlas manifest NOT updated — $((KV_FAIL - ATLAS_FAILS_BEFORE)) blob put(s) failed; keeping the previous manifest so no client sees a dangling pointer (blobs retry next deploy)"
+                    else
+                        kv_put "$akey" "$ATLAS_DIR/$afile"
+                    fi ;;
                 *)              kv_put "$akey" "$ATLAS_DIR/$afile" 15552000 ;;
             esac
             ATLAS_PUTS=$((ATLAS_PUTS + 1))
