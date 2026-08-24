@@ -1,0 +1,85 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 885: the second-order coefficient of a product step is the same expression applied to the coefficients, so the three-deep tower's constant is the same three-deep tower evaluated at the constants">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 380, 16, "Session 885 - the constant is the same tower")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "prodErr rA mA rB mB <= prodErr KA1 KA2 KB1 KB2 times eps sq")
+  (40, 78, 210, 10, "THE QUANTITIES")
+  (60, 106, 240, 10, "prodErr (prodErr (prodErr r m ...")
+  (60, 130, 240, 10, "r = O(eps sq),  m = O(eps)")
+  (60, 168, 240, 9, "three nested steps")
+  (330, 130, 12, 14, "so")
+  (400, 78, 210, 10, "THE CONSTANTS")
+  (420, 106, 250, 10, "prodErr (prodErr (prodErr K1 K2 ...")
+  (420, 130, 250, 10, "K1 = C sq nrm e^C,  K2 = C")
+  (420, 168, 250, 9, "the same three nested steps")
+  (676, 96, 190, 9, "prodErr is bilinear in")
+  (676, 110, 190, 9, "exactly the way the")
+  (676, 124, 190, 9, "estimate is")
+  (40, 202, 490, 11, "let the bound's shape mirror the object's")
+  (40, 258, 430, 11, "squareBound_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:3210")
+  (40, 294, 440, 9, "s885 - the arc is complete as an ESTIMATE; no F yet")
+-->
+  <defs>
+    <linearGradient id="s885bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#121b2c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s885bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 885 · the constant is the same tower</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">prodErr rA mA rB mB ≤ prodErr KA₁ KA₂ KB₁ KB₂ · ε²</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE QUANTITIES</text>
+  <rect x="52" y="90" width="260" height="66" fill="none" stroke="#8fb4ff" stroke-width="1.4"/>
+  <rect x="66" y="100" width="232" height="46" fill="none" stroke="#8fb4ff"
+        stroke-width="1.1" stroke-opacity="0.7"/>
+  <rect x="80" y="110" width="204" height="26" fill="none" stroke="#8fb4ff"
+        stroke-width="0.9" stroke-opacity="0.5"/>
+  <text x="60" y="106" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9d8f0">prodErr (prodErr (prodErr r m …</text>
+  <text x="60" y="130" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#8fa3c0">r = O(ε²),  m = O(ε)</text>
+  <text x="60" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#8fa3c0">three nested steps</text>
+
+  <text x="330" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">so</text>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE CONSTANTS</text>
+  <rect x="412" y="90" width="260" height="66" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+  <rect x="426" y="100" width="232" height="46" fill="none" stroke="#6ee7b7"
+        stroke-width="1.1" stroke-opacity="0.7"/>
+  <rect x="440" y="110" width="204" height="26" fill="none" stroke="#6ee7b7"
+        stroke-width="0.9" stroke-opacity="0.5"/>
+  <text x="420" y="106" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9d8f0">prodErr (prodErr (prodErr K₁ K₂ …</text>
+  <text x="420" y="130" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6ee7b7">K₁ = C²·nrm·e^C,  K₂ = C</text>
+  <text x="420" y="168" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#6ee7b7">the same three nested steps</text>
+
+  <text x="676" y="96" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">prodErr is bilinear in</text>
+  <text x="676" y="110" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">exactly the way the</text>
+  <text x="676" y="124" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">estimate is</text>
+
+  <text x="40" y="202" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">let the bound's shape mirror the object's</text>
+
+  <line x1="40" y1="244" x2="640" y2="244" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">squareBound_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="3210">UnitaryBundleLift.lean:3210 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s885 · the arc is complete as an ESTIMATE; no F yet</text>
+</svg>

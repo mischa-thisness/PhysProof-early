@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-24T11:57:44.596888",
+  "generated": "2026-08-24T12:39:50.258929",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37124,6 +37124,94 @@
       "session": 884,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Generalising rather than patching** \u2014 s884's lemma failed to compose, and the fix was four independent constants rather than a `max` over two. The `max` version would have worked and would have hidd",
+      "session": 885,
+      "heading": "What worked",
+      "sorry_refs": [
+        "max",
+        "max"
+      ]
+    },
+    {
+      "description": "**Letting the conclusion find its own shape** \u2014 I wrote the six-term bound out, noticed it was `KB\u2081 + KA\u2081 + KA\u2082KB\u2082 + KA\u2082KB\u2081 + KA\u2081KB\u2082 + KA\u2081KB\u2081`, and recognised `prodErr`'s own definition. Stating it th",
+      "session": 885,
+      "heading": "What worked",
+      "sorry_refs": [
+        "KB\u2081 + KA\u2081 + KA\u2082KB\u2082 + KA\u2082KB\u2081 + KA\u2081KB\u2082 + KA\u2081KB\u2081",
+        "prodErr"
+      ]
+    },
+    {
+      "description": "**`le_of_eq (by ring)` for the accumulated sizes** \u2014 `C\u00b7\u03b5 + C\u00b7\u03b5 \u2264 (C+C)\u00b7\u03b5` is an equality; no monotonicity needed.",
+      "session": 885,
+      "heading": "What worked",
+      "sorry_refs": [
+        "le_of_eq (by ring)",
+        "C\u00b7\u03b5 + C\u00b7\u03b5 \u2264 (C+C)\u00b7\u03b5"
+      ]
+    },
+    {
+      "description": "**Hand-built `mul_nonneg` chains where `positivity` could not help** \u2014 `positivity` does not read hypotheses, so `0 \u2264 C\u00b7(C\u00b7(nrm\u00b7e^{C\u03b5})\u00b7\u03b5)\u00b7\u03b5` needed the nesting written out by hand from `hC`, `hnrm`, ",
+      "session": 885,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mul_nonneg",
+        "positivity",
+        "positivity",
+        "0 \u2264 C\u00b7(C\u00b7(nrm\u00b7e^{C\u03b5})\u00b7\u03b5)\u00b7\u03b5",
+        "hC",
+        "hnrm",
+        "h\u03b50"
+      ]
+    },
+    {
+      "description": "**Both theorems first attempt.** The session was arithmetic and the arithmetic was clean once the shape was seen.",
+      "session": 885,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A lemma that cannot compose is under-generalised, not wrong** \u2014 s884's same-constant form is true and useless one level up; four constants cost nothing and make the nesting exact.",
+      "session": 885,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Let the bound's shape mirror the object's** \u2014 `prodErr` bounding `prodErr` is not decoration: it makes a three-deep instantiation readable and it is *why* the constants nest correctly.",
+      "session": 885,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "prodErr",
+        "prodErr"
+      ]
+    },
+    {
+      "description": "**`positivity` cannot use hypotheses** \u2014 for `0 \u2264 x` where `x` is a product of variables known nonneg only from context, write the `mul_nonneg` nesting by hand.",
+      "session": 885,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "positivity",
+        "0 \u2264 x",
+        "x",
+        "mul_nonneg"
+      ]
+    },
+    {
+      "description": "**Recognising your own definition in a bound's right-hand side.** The six terms",
+      "session": 885,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`positivity` is syntactic and hypothesis-blind.** It proves `0 \u2264 x\u00b2` and",
+      "session": 885,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "positivity",
+        "0 \u2264 x\u00b2"
+      ]
     }
   ],
   "successful_strategies": [
@@ -46316,7 +46404,7 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5065,
+    "journal_insights": 5075,
     "successful_attempts": 327,
     "failed_attempts": 222,
     "activity_events": 2,

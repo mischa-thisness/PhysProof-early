@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-24T17:58:34.172028+00:00",
+  "generated": "2026-08-24T18:41:06.753187+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -208,6 +208,21 @@
       "proof_preview": "by   have hm1 : (0 : \u211d) < m1 := by linarith   have hm2 : (0 : \u211d) < m2 := by linarith   have hsum : (0 : \u211d) < m1 + m2 := by linarith   have hlow : m1 + m2 \u2264 (m1 "
     },
     {
+      "name": "prodErr_nonneg",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3191,
+      "unused": [
+        "hrA",
+        "hmA",
+        "hrB",
+        "hmB"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold prodErr; positivity"
+    },
+    {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 1022,
@@ -262,6 +277,20 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h\u03b52 : (0 : \u211d) \u2264 \u03b5 ^ 2 := sq_nonneg \u03b5   have hcube : \u03b5 ^ 3 \u2264 \u03b5 ^ 2 := by nlinarith   have hquart : \u03b5 ^ 4 \u2264 \u03b5 ^ 2 := by nlinarith   have hKe : (0 : \u211d) \u2264"
+    },
+    {
+      "name": "prodErr_le_of_le'",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3156,
+      "unused": [
+        "h\u03b51",
+        "hrA0",
+        "hmA0"
+      ],
+      "total_hypotheses": 14,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03b52 : (0 : \u211d) \u2264 \u03b5 ^ 2 := sq_nonneg \u03b5   have hcube : \u03b5 ^ 3 \u2264 \u03b5 ^ 2 := by nlinarith   have hquart : \u03b5 ^ 4 \u2264 \u03b5 ^ 2 := by nlinarith   have hA2e : (0 : \u211d) "
     },
     {
       "name": "redundancy_le_of_capacity_classical",
@@ -1698,6 +1727,18 @@
       "proof_preview": "by   unfold truncGram   have hpos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)) :=     Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_rig"
     },
     {
+      "name": "squareBound_le",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3210,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set K\u2081 : \u211d := C ^ 2 * nrm * Real.exp C with hK\u2081   set R : \u211d := C * (C * (nrm * Real.exp (C * \u03b5)) * \u03b5) * \u03b5 with hR   have h\u03b52 : (0 : \u211d) \u2264 \u03b5 ^ 2 := sq_nonneg"
+    },
+    {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 992,
@@ -1879,10 +1920,10 @@
     }
   ],
   "stats": {
-    "total_findings": 152,
-    "findings_with_3plus": 10,
+    "total_findings": 155,
+    "findings_with_3plus": 12,
     "high_confidence": 14,
-    "low_confidence": 138,
+    "low_confidence": 141,
     "high_confidence_3plus": 3
   }
 }

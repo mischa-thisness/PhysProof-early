@@ -3133,6 +3133,136 @@ theorem prodErr_le_of_le {rA mA rB mB K₁ K₂ ε : ℝ}
   unfold prodErr
   nlinarith
 
+/-! ### The rate, instantiated (session 885)
+
+s884 proved that one product step preserves second order and left the constants
+as "arithmetic, named not claimed". Doing that arithmetic turned up something
+better than a constant: **the bounding constant is `prodErr` of the bounding
+constants**.
+
+That is not a coincidence. `prodErr` is bilinear in exactly the way the
+estimate is, so the second-order coefficient of a product step is the same
+expression applied to the coefficients. The three-deep tower's coefficient is
+therefore the same three-deep tower, evaluated at `K₁ = C²·nrm·e^C` and
+`K₂ = C` — the shape of `squareBound` reproduced one level up. -/
+
+/-- **One product step, with independent constants — and the bound is `prodErr`
+of them.**
+
+The s884 version required the same `K₁, K₂` on both sides, which does not
+compose: the accumulated first-order size grows at each step. This takes four
+constants and returns `prodErr KA₁ KA₂ KB₁ KB₂ · ε²`, so the constants nest
+exactly as the quantities do. -/
+theorem prodErr_le_of_le' {rA mA rB mB KA₁ KA₂ KB₁ KB₂ ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
+    (hrA0 : 0 ≤ rA) (hrB0 : 0 ≤ rB) (hmB0 : 0 ≤ mB)
+    (hKA1 : 0 ≤ KA₁) (hKA2 : 0 ≤ KA₂) (hKB1 : 0 ≤ KB₁) (hKB2 : 0 ≤ KB₂)
+    (hrA : rA ≤ KA₁ * ε ^ 2) (hrB : rB ≤ KB₁ * ε ^ 2)
+    (hmA : mA ≤ KA₂ * ε) (hmB : mB ≤ KB₂ * ε) (hmA0 : 0 ≤ mA) :
+    prodErr rA mA rB mB ≤ prodErr KA₁ KA₂ KB₁ KB₂ * ε ^ 2 := by
+  have hε2 : (0 : ℝ) ≤ ε ^ 2 := sq_nonneg ε
+  have hcube : ε ^ 3 ≤ ε ^ 2 := by nlinarith
+  have hquart : ε ^ 4 ≤ ε ^ 2 := by nlinarith
+  have hA2e : (0 : ℝ) ≤ KA₂ * ε := mul_nonneg hKA2 hε0
+  have hA1e : (0 : ℝ) ≤ KA₁ * ε ^ 2 := mul_nonneg hKA1 hε2
+  have h1 : mA * mB ≤ KA₂ * KB₂ * ε ^ 2 :=
+    calc mA * mB ≤ (KA₂ * ε) * (KB₂ * ε) := mul_le_mul hmA hmB hmB0 hA2e
+      _ = KA₂ * KB₂ * ε ^ 2 := by ring
+  have h2 : mA * rB ≤ KA₂ * KB₁ * ε ^ 2 :=
+    calc mA * rB ≤ (KA₂ * ε) * (KB₁ * ε ^ 2) := mul_le_mul hmA hrB hrB0 hA2e
+      _ = (KA₂ * KB₁) * ε ^ 3 := by ring
+      _ ≤ (KA₂ * KB₁) * ε ^ 2 :=
+          mul_le_mul_of_nonneg_left hcube (mul_nonneg hKA2 hKB1)
+  have h3 : rA * mB ≤ KA₁ * KB₂ * ε ^ 2 :=
+    calc rA * mB ≤ (KA₁ * ε ^ 2) * (KB₂ * ε) := mul_le_mul hrA hmB hmB0 hA1e
+      _ = (KA₁ * KB₂) * ε ^ 3 := by ring
+      _ ≤ (KA₁ * KB₂) * ε ^ 2 :=
+          mul_le_mul_of_nonneg_left hcube (mul_nonneg hKA1 hKB2)
+  have h4 : rA * rB ≤ KA₁ * KB₁ * ε ^ 2 :=
+    calc rA * rB ≤ (KA₁ * ε ^ 2) * (KB₁ * ε ^ 2) := mul_le_mul hrA hrB hrB0 hA1e
+      _ = (KA₁ * KB₁) * ε ^ 4 := by ring
+      _ ≤ (KA₁ * KB₁) * ε ^ 2 :=
+          mul_le_mul_of_nonneg_left hquart (mul_nonneg hKA1 hKB1)
+  unfold prodErr
+  nlinarith
+
+/-- `prodErr` of nonnegatives is nonnegative — needed to feed one step's output
+into the next as a remainder. -/
+theorem prodErr_nonneg {rA mA rB mB : ℝ} (hrA : 0 ≤ rA) (hmA : 0 ≤ mA)
+    (hrB : 0 ≤ rB) (hmB : 0 ≤ mB) : 0 ≤ prodErr rA mA rB mB := by
+  unfold prodErr; positivity
+
+/-- **The rate, instantiated: `squareBound` is `O(ε²)` with an explicit
+constant, and the constant is the same tower.**
+
+With `K₁ = C²·nrm·e^C` bounding each edge remainder and `K₂ = C` each
+first-order size, three applications of `prodErr_le_of_le'` give
+
+```
+squareBound C nrm L ε ≤ (2L + prodErr (prodErr (prodErr K₁ K₂ K₁ K₂) 2K₂ K₁ K₂) 3K₂ K₁ K₂) · ε²
+```
+
+on `ε ∈ [0, 1]` — the coefficient is `squareBound`'s own shape evaluated at the
+coefficients, because `prodErr` is bilinear in exactly the way the estimate is.
+
+This closes what s883 named: the `O(ε²)` claim made in the s881 and s882
+journals is now a theorem rather than an observation about a formula. -/
+theorem squareBound_le {C nrm L ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
+    (hC : 0 ≤ C) (hnrm : 0 ≤ nrm) (hL : 0 ≤ L) :
+    squareBound C nrm L ε
+      ≤ (2 * L
+          + prodErr
+              (prodErr (prodErr (C ^ 2 * nrm * Real.exp C) C
+                  (C ^ 2 * nrm * Real.exp C) C)
+                (C + C) (C ^ 2 * nrm * Real.exp C) C)
+              (C + C + C) (C ^ 2 * nrm * Real.exp C) C) * ε ^ 2 := by
+  set K₁ : ℝ := C ^ 2 * nrm * Real.exp C with hK₁
+  set R : ℝ := C * (C * (nrm * Real.exp (C * ε)) * ε) * ε with hR
+  have hε2 : (0 : ℝ) ≤ ε ^ 2 := sq_nonneg ε
+  have hCe : (0 : ℝ) ≤ C * ε := mul_nonneg hC hε0
+  have hK₁0 : (0 : ℝ) ≤ K₁ := by
+    rw [hK₁]; exact mul_nonneg (mul_nonneg (sq_nonneg C) hnrm) (Real.exp_pos _).le
+  have hR0 : (0 : ℝ) ≤ R := by
+    rw [hR]
+    exact mul_nonneg (mul_nonneg hC
+      (mul_nonneg (mul_nonneg hC (mul_nonneg hnrm (Real.exp_pos _).le)) hε0)) hε0
+  have hRle : R ≤ K₁ * ε ^ 2 := by
+    have hexp : Real.exp (C * ε) ≤ Real.exp C := Real.exp_le_exp.mpr (by nlinarith)
+    have hshape : R = (C ^ 2 * nrm * ε ^ 2) * Real.exp (C * ε) := by rw [hR]; ring
+    have hnn : (0 : ℝ) ≤ C ^ 2 * nrm * ε ^ 2 :=
+      mul_nonneg (mul_nonneg (sq_nonneg C) hnrm) hε2
+    rw [hshape, hK₁]
+    calc (C ^ 2 * nrm * ε ^ 2) * Real.exp (C * ε)
+        ≤ (C ^ 2 * nrm * ε ^ 2) * Real.exp C := mul_le_mul_of_nonneg_left hexp hnn
+      _ = C ^ 2 * nrm * Real.exp C * ε ^ 2 := by ring
+  -- step 1
+  have s1 : prodErr R (C * ε) R (C * ε) ≤ prodErr K₁ C K₁ C * ε ^ 2 :=
+    prodErr_le_of_le' hε0 hε1 hR0 hR0 hCe hK₁0 hC hK₁0 hC hRle hRle le_rfl le_rfl hCe
+  have s10 : (0 : ℝ) ≤ prodErr R (C * ε) R (C * ε) := prodErr_nonneg hR0 hCe hR0 hCe
+  have hK1P : (0 : ℝ) ≤ prodErr K₁ C K₁ C := prodErr_nonneg hK₁0 hC hK₁0 hC
+  -- step 2
+  have hm2 : C * ε + C * ε ≤ (C + C) * ε := le_of_eq (by ring)
+  have hm20 : (0 : ℝ) ≤ C * ε + C * ε := add_nonneg hCe hCe
+  have s2 : prodErr (prodErr R (C * ε) R (C * ε)) (C * ε + C * ε) R (C * ε)
+      ≤ prodErr (prodErr K₁ C K₁ C) (C + C) K₁ C * ε ^ 2 :=
+    prodErr_le_of_le' hε0 hε1 s10 hR0 hCe hK1P (add_nonneg hC hC) hK₁0 hC s1 hRle hm2 le_rfl hm20
+  have s20 : (0 : ℝ) ≤ prodErr (prodErr R (C * ε) R (C * ε)) (C * ε + C * ε) R (C * ε) :=
+    prodErr_nonneg s10 hm20 hR0 hCe
+  have hK2P : (0 : ℝ) ≤ prodErr (prodErr K₁ C K₁ C) (C + C) K₁ C :=
+    prodErr_nonneg hK1P (add_nonneg hC hC) hK₁0 hC
+  -- step 3
+  have hm3 : C * ε + C * ε + C * ε ≤ (C + C + C) * ε := le_of_eq (by ring)
+  have hm30 : (0 : ℝ) ≤ C * ε + C * ε + C * ε := add_nonneg hm20 hCe
+  have s3 : prodErr (prodErr (prodErr R (C * ε) R (C * ε)) (C * ε + C * ε) R (C * ε))
+        (C * ε + C * ε + C * ε) R (C * ε)
+      ≤ prodErr (prodErr (prodErr K₁ C K₁ C) (C + C) K₁ C) (C + C + C) K₁ C * ε ^ 2 :=
+    prodErr_le_of_le' hε0 hε1 s20 hR0 hCe hK2P (add_nonneg (add_nonneg hC hC) hC) hK₁0 hC
+      s2 hRle hm3 le_rfl hm30
+  have hfirst : L * ε * ε + L * ε * ε = 2 * L * ε ^ 2 := by ring
+  unfold squareBound
+  rw [← hR, hfirst]
+  nlinarith [s3]
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -3166,6 +3296,8 @@ theorem prodErr_le_of_le {rA mA rB mB K₁ K₂ ε : ℝ}
 #check @squareBound
 #check @tendsto_squareBound_zero
 #check @prodErr_le_of_le
+#check @prodErr_le_of_le'
+#check @squareBound_le
 
 end PlanarConnections
 
@@ -3319,6 +3451,10 @@ assert_no_sorry UnitaryBundleLift.continuous_squareBound
 assert_no_sorry UnitaryBundleLift.tendsto_squareBound_zero
 -- s884: the rate -- prodErr preserves second order.
 assert_no_sorry UnitaryBundleLift.prodErr_le_of_le
+-- s885: the rate, instantiated.
+assert_no_sorry UnitaryBundleLift.prodErr_le_of_le'
+assert_no_sorry UnitaryBundleLift.prodErr_nonneg
+assert_no_sorry UnitaryBundleLift.squareBound_le
 assert_no_sorry UnitaryBundleLift.PlanarConnection.squareHolonomy_bound_eq
 end PhysProof
 -- ============================================================
@@ -3483,6 +3619,10 @@ assert_pure_kernel continuous_squareBound
 assert_pure_kernel tendsto_squareBound_zero
 -- s884: the rate -- prodErr preserves second order.
 assert_pure_kernel prodErr_le_of_le
+-- s885: the rate, instantiated.
+assert_pure_kernel prodErr_le_of_le'
+assert_pure_kernel prodErr_nonneg
+assert_pure_kernel squareBound_le
 assert_pure_kernel PlanarConnection.squareHolonomy_bound_eq
 end PhysProof.UnitaryBundleLift
 -- ============================================================
