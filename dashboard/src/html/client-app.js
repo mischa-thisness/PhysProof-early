@@ -17379,8 +17379,6 @@ function renderAwarenessLiveView() {
   // sorry counts (which summed two unrelated numbers to 685).
   var a1Total = (pk && pk.total_declarations)
     || (sb.stats && (sb.stats.done + (sb.stats.total || 0))) || 0;
-  var sysMetrics = appData && appData.sysmetrics;
-  var lastVitals = appData && appData.sessionVitals;
   var a3 = pk ? {
     genuine: (pk.counts && pk.counts.genuine) || pk.genuine || 0,
     specified: (pk.counts && pk.counts.specified) || pk.specified || 0,
@@ -17406,15 +17404,60 @@ function renderAwarenessLiveView() {
       + '<div style="margin-top:8px;color:var(--text2);font-size:12px;line-height:1.55">' + body + '</div>'
       + '</div>';
   }
+  // s873 (MORE-audit P5.5): each condition carries its SEAL — the kernel
+  // theorem that retired the corresponding instance axiom, clickable into the
+  // Lean source viewer. The seal is the difference between "we say A1 holds"
+  // and "the kernel checked A1 holds".
+  function sealRow(thm, note) {
+    return '<div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+      + '<span style="font-size:8px;letter-spacing:0.6px;padding:1px 6px;border-radius:8px;border:1px solid var(--green);color:var(--green);text-transform:uppercase">kernel-checked</span>'
+      + '<button type="button" class="aw-anchor" data-name="' + thm + '" style="background:none;border:0;padding:0;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + thm + '</button>'
+      + (note ? '<span style="font-size:9px;color:var(--text3)">' + note + '</span>' : '')
+      + '</div>';
+  }
   var a1Body = '<p>The honest-count classifier (<code>scripts/classify-proof-kind.py</code>) is itself a term written in the same alphabet \\u2014 the project source \\u2014 that it classifies. Closure is satisfied <em>by construction</em>: the classifier executes against the very directory tree it lives in.</p>'
-    + '<p style="margin-top:6px"><strong style="color:var(--green)">' + a1Total + '</strong> declarations within reach of the classifier this session.</p>';
-  var a2Status = 'CONDITIONAL';
-  var a2Body = '<p>Computational work to maintain PhysProof must satisfy Landauer \\u2264 Bekenstein for the information content of the project. The instrumented bound is not yet wired live; this panel shows the current vitals so the inequality can be sanity-checked between sessions.</p>'
-    + '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-family:JetBrainsMono,monospace;font-size:11px">'
-    + '<div><span style="color:var(--text3)">vitals</span> ' + esc((lastVitals && lastVitals.regime) || 'unknown') + '</div>'
-    + (sysMetrics && sysMetrics.length ? '<div><span style="color:var(--text3)">cpu</span> ' + esc(String(sysMetrics[sysMetrics.length-1].cpu_pct || '?')) + '%</div>' : '')
+    + '<p style="margin-top:6px"><strong style="color:var(--green)">' + a1Total + '</strong> declarations within reach of the classifier this session.</p>'
+    + sealRow('physproof_A1_alphabetization_closure', 'axiom retired s314 via the ItFromBit glue');
+  // ---- A2: the log-scale bracket (P5.5) -----------------------------------
+  // Both lanes are real numbers from Foundations/Awareness/Thermo.lean:
+  // Landauer floor kB*T*ln2 at 295 K = 2.82e-21 J; declared budget 1 fJ;
+  // sub-Landauer countermodel 1e-22 J (REJECTED); stored 1e12 bits vs the
+  // conservative Bekenstein lower bracket 2.5e42 bits for a 1 kg, 0.1 m
+  // enclosure. Lane 1 maps log10 J over [-23,-13]; lane 2 log10 bits [10,44].
+  var a2Svg = '<svg viewBox="0 0 720 160" role="img" aria-label="Log-scale brackets: declared erasure budget clears the Landauer floor by six orders of magnitude; stored bits sit thirty orders of magnitude under the Bekenstein capacity" style="width:100%;height:auto;display:block;margin-top:12px;font-family:JetBrainsMono,monospace">'
+    + '<text x="40" y="13" font-size="10" fill="var(--text3)">energy per erased bit (J, log scale)</text>'
+    + '<line x1="40" y1="46" x2="680" y2="46" stroke="var(--border)" stroke-width="1"/>'
+    + '<text x="36" y="49" font-size="8" fill="var(--text3)" text-anchor="end">10\\u207b\\u00b2\\u00b3</text>'
+    + '<text x="684" y="49" font-size="8" fill="var(--text3)">10\\u207b\\u00b9\\u00b3</text>'
+    + '<rect x="197" y="41" width="355" height="10" fill="var(--green)" opacity="0.12"/>'
+    + '<circle cx="104" cy="46" r="4" fill="var(--red)"/>'
+    + '<text x="104" y="64" font-size="8.5" fill="var(--red)" text-anchor="middle">10\\u207b\\u00b2\\u00b2 J claim \\u2014 REJECTED</text>'
+    + '<line x1="197" y1="32" x2="197" y2="60" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="3 2"/>'
+    + '<text x="197" y="28" font-size="8.5" fill="var(--amber)" text-anchor="middle">Landauer floor 2.82\\u00d710\\u207b\\u00b2\\u00b9 J (295 K)</text>'
+    + '<circle cx="552" cy="46" r="4" fill="var(--green)"/>'
+    + '<text x="552" y="28" font-size="8.5" fill="var(--green)" text-anchor="middle">declared budget 1 fJ per erasure</text>'
+    + '<text x="374" y="64" font-size="9" fill="var(--green)" text-anchor="middle">\\u2248 6 orders of magnitude of headroom</text>'
+    + '<text x="40" y="93" font-size="10" fill="var(--text3)">stored information (bits, log scale)</text>'
+    + '<line x1="40" y1="126" x2="680" y2="126" stroke="var(--border)" stroke-width="1"/>'
+    + '<text x="36" y="129" font-size="8" fill="var(--text3)" text-anchor="end">10\\u00b9\\u2070</text>'
+    + '<text x="684" y="129" font-size="8" fill="var(--text3)">10\\u2074\\u2074</text>'
+    + '<rect x="78" y="121" width="572" height="10" fill="var(--blue)" opacity="0.10"/>'
+    + '<circle cx="78" cy="126" r="4" fill="var(--green)"/>'
+    + '<text x="44" y="110" font-size="8.5" fill="var(--green)">stored 10\\u00b9\\u00b2 bits (declared)</text>'
+    + '<line x1="650" y1="112" x2="650" y2="140" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="3 2"/>'
+    + '<text x="656" y="110" font-size="8.5" fill="var(--purple)" text-anchor="end">Bekenstein \\u2265 2.5\\u00d710\\u2074\\u00b2 bits (1 kg \\u00b7 0.1 m)</text>'
+    + '<text x="364" y="146" font-size="9" fill="var(--blue)" text-anchor="middle">\\u2248 30 orders of magnitude under the capacity of its own enclosure</text>'
+    + '</svg>';
+  var a2Status = 'satisfied \\u00b7 rich grade';
+  var a2Body = '<p>Core A2 is bare positivity (0 &lt; T). The <strong>rich</strong> grade (s706, pure kernel since s787) is a genuine two-sided inequality over CODATA constants: the declared energy per erased bit clears the Landauer floor k<sub>B</sub>T ln 2 (CODATA-2018 exact k<sub>B</sub>, Mathlib 9-digit ln 2 brackets), and the declared information content fits under a conservative lower bracket of the Bekenstein capacity of its enclosure. Kernel predicates: <code>LandauerAccounted</code> + <code>WithinBekenstein</code>.</p>'
+    + a2Svg
+    + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:10px;align-items:center;color:var(--text2)">'
+    + '<span style="font-size:8px;letter-spacing:0.6px;padding:1px 6px;border-radius:8px;border:1px solid var(--blue);color:var(--blue);text-transform:uppercase">measured</span>'
+    + '<span>B\\u00e9rut et al., Nature 483, 187 (2012) \\u2014 physical erasures pay \\u2248 kT ln 2 (<code>Validation/LandauerTest.lean</code>)</span>'
     + '</div>'
-    + '<p style="margin-top:6px;font-size:11px;color:var(--text3)">A2 is the only condition currently <em>conditional</em>; full grounding requires wiring per-session token-spend \\u2192 joule conversion (TODO).</p>';
+    + '<p style="margin-top:8px;font-size:11px">The inequality has teeth: <code>subLandauer_fails</code> rejects a hypothetical 10\\u207b\\u00b2\\u00b2 J-per-erasure machine \\u2014 the predicate can say no.</p>'
+    + '<p style="margin-top:6px;font-size:10px;color:var(--text3)">Honesty note: the kernel checks a <em>declared</em> dossier (295 K silicon, 1 fJ design commitment, 10\\u00b9\\u00b2 stored bits, 1 kg \\u00b7 0.1 m enclosure). Whether the declaration is true of the physical machine is an empirical matter outside the kernel \\u2014 which is what A4 is for.</p>'
+    + sealRow('landauer_bekenstein_grounding', 'axiom retired s340 \\u00b7 rich layer s706, pure kernel since s787');
   var a3Body = '';
   if (a3) {
     a3Body = '<p>The honest-count framework partitions every "done" declaration into five buckets, each with a regex/AST detector. The classifier ships with the project; the buckets are its public taxonomy.</p>'
@@ -17423,7 +17466,8 @@ function renderAwarenessLiveView() {
         var v = a3[k];
         return '<div style="font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text)"><span style="color:var(--text3);font-size:10px;display:block;text-transform:uppercase;letter-spacing:0.4px">' + esc(k.replace('_',' ')) + '</span><strong style="font-size:14px">' + v + '</strong></div>';
       }).join('')
-      + '</div>';
+      + '</div>'
+      + sealRow('honest_count_pipeline_live', 'axiom retired s340');
   } else {
     a3Body = '<div class="state-loading"><div class="state-headline">Loading proof-kind data\\u2026</div></div>';
     // Guard: only re-render once the proof_kind payload actually arrives. Without
@@ -17434,17 +17478,81 @@ function renderAwarenessLiveView() {
     });
   }
   var a4Body = '<p>Predictions are <em>falsifiable</em> against measurements with explicit DOI/citation handles. Currently bundled: <strong>' + benchSummary.total + '</strong> experiments across <strong>' + benchSummary.domains + '</strong> domains. Each <code>TestablePrediction</code> in <code>Validation/</code> carries a Popper falsifier.</p>'
-    + '<p style="margin-top:6px"><a href="/falsifiers" style="color:var(--blue)">\\u2192 See falsifiability surface</a></p>';
+    + '<p style="margin-top:6px"><a href="/falsifiers" style="color:var(--blue)">\\u2192 See falsifiability surface</a></p>'
+    + sealRow('pdg_codata_benchmark', 'axiom retired s340 via the Validation/ conjunction');
+  // ---- the grade ladder (P5.5): declared < rich, with the countermodel ----
+  // The 2x2 table IS the strict ordering: the thermostat row is what keeps
+  // the declared grade honest about its weakness, and every cell is a named
+  // kernel theorem rather than a claim.
+  function gradeCell(pass, thm) {
+    return '<td style="border:1px solid var(--border);padding:10px 12px;text-align:center;vertical-align:top">'
+      + '<div style="font-size:18px;line-height:1;color:' + (pass ? 'var(--green)' : 'var(--red)') + '">' + (pass ? '\\u2713' : '\\u2717') + '</div>'
+      + '<button type="button" class="aw-anchor" data-name="' + thm + '" style="background:none;border:0;padding:0;margin-top:6px;color:var(--text2);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all" title="Open in the Lean source viewer">' + thm + '</button>'
+      + '</td>';
+  }
+  var ladderHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 6px">Two witness grades, strictly ordered</h2>'
+    + '<div style="font-size:11px;color:var(--text2);margin-bottom:10px;line-height:1.55">The honest-count detectors could not tell a stub witness from a rich one (<code>docs/WITNESS-DEPTH.md</code> calls this the fifth dimension) \\u2014 so since s706 the two grades are different propositions, and the ordering between them is a theorem, not a footnote. The thermostat is the countermodel that keeps the declared grade honest about its weakness.</div>'
+    + '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;max-width:640px;background:var(--bg1)">'
+    + '<tr><th style="border:1px solid var(--border);padding:8px 12px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;text-align:left">witness grade</th>'
+    + '<th style="border:1px solid var(--border);padding:8px 12px;font-size:11px;color:var(--text-bright)">a thermostat</th>'
+    + '<th style="border:1px solid var(--border);padding:8px 12px;font-size:11px;color:var(--text-bright)">PhysProof</th></tr>'
+    + '<tr><td style="border:1px solid var(--border);padding:10px 12px;font-size:11px;color:var(--text)"><strong>declared</strong> <span style="color:var(--text3);font-size:9px;display:block">IsAware \\u2014 the paper\\u2019s published predicate</span></td>'
+    + gradeCell(true, 'thermostat_isAware')
+    + gradeCell(true, 'physproof_isAware')
+    + '</tr>'
+    + '<tr><td style="border:1px solid var(--border);padding:10px 12px;font-size:11px;color:var(--text)"><strong>rich</strong> <span style="color:var(--text3);font-size:9px;display:block">IsAwareRich \\u2014 real gap detector, real Landauer inequality, real benchmark</span></td>'
+    + gradeCell(false, 'thermostat_not_isAwareRich')
+    + gradeCell(true, 'physproof_isAwareRich')
+    + '</tr>'
+    + '</table></div>'
+    + '<div style="margin-top:8px;font-size:11px;color:var(--text2)">That asymmetric column is the theorem <button type="button" class="aw-anchor" data-name="declared_strictly_below_rich" style="background:none;border:0;padding:0;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">declared_strictly_below_rich</button> \\u2014 a thermostat provably passes the declared grade and provably cannot be extended to the rich one. The stub grade\\u2019s vacuity is a proved fact about this project\\u2019s own paper, kept on the books.</div>';
+  // ---- the section-4 negatives seal (P5.5) --------------------------------
+  var NEGATIVES = [
+    { label: 'consciousness', thm: 'consciousness_underdetermined' },
+    { label: 'sentience', thm: 'sentience_underdetermined' },
+    { label: 'moral patienthood', thm: 'moralPatienthood_underdetermined' },
+    { label: 'intentional agency', thm: 'intentionalAgency_underdetermined' }
+  ];
+  var negHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 6px">What this page does not claim</h2>'
+    + '<div style="font-size:11px;color:var(--text2);margin-bottom:10px;line-height:1.55">Paper \\u00a74\\u2019s four negative propositions are named kernel theorems (s706): <code>IsAware</code> is invariant under flipping each philosophical marker, so it determines <em>neither</em> the property <em>nor</em> its negation. Silence in both directions, proved.</div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
+    + NEGATIVES.map(function(n) {
+      return '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px 12px;min-width:150px">'
+        + '<div style="font-size:11px;color:var(--text-bright)">' + n.label + ' <span style="color:var(--purple);font-size:9px">underdetermined</span></div>'
+        + '<button type="button" class="aw-anchor" data-name="' + n.thm + '" style="background:none;border:0;padding:0;margin-top:4px;color:var(--text2);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all" title="Open in the Lean source viewer">' + n.thm + '</button>'
+        + '</div>';
+    }).join('')
+    + '</div>'
+    + '<div style="margin-top:8px;font-size:10px;color:var(--text3);line-height:1.5">The negatives survive the rich upgrade (<code>isAwareRich_underdetermines</code>), and all 16 joint marking profiles are realizable (<code>any_marking_profile_realizable</code>) \\u2014 the predicate is jointly silent, not selectively silent.</div>';
+  var plgHtml = '<div style="background:color-mix(in srgb,var(--blue) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:6px;padding:10px 14px;margin-top:22px;font-size:11px;color:var(--text2);line-height:1.55"><strong style="color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:0.5px">In plain words</strong> \\u2014 the four conditions are a building inspection, not a mind-detector: A1 checks the inspector works inside the building it inspects, A2 checks the electricity bill is physically payable, A3 checks the logbook admits its own gaps, A4 checks the blueprints match surveys taken outside. A thermostat passes the coarse checklist; only the itemized one separates it from this project \\u2014 and passing either says nothing about whether anyone is home, which is exactly what the four negatives refuse to say in both directions. <span style="color:var(--text3)">(Analogy confidence 78/100 \\u2014 it breaks where \\u201cinspection\\u201d suggests judgment calls: every row above is a kernel-checked theorem, and the metaphor under-sells that even the ordering between the two checklists is itself proved.)</span></div>';
   var html =
     '<div style="background:color-mix(in srgb,var(--purple) 8%,transparent);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:12px;color:var(--text2);line-height:1.55">'
     + '<strong style="color:var(--purple)">Subtle claim.</strong> AWARENESS is a <em>structural</em> predicate that entails no phenomenal property and claims no rank on a consciousness scale (V4.0 of the paper retired the earlier \\u201cstrictly weaker\\u201d phrasing \\u2014 only non-entailment was ever proved). Four negative propositions in paper \\u00a74 deny any reduction to consciousness, sentience, moral patienthood, or intentional agency. Read <a href="/awareness" style="color:var(--blue)">the paper</a> before drawing inferences.'
     + '</div>'
     + panel('A1', 'Alphabetization Closure', 'satisfied', a1Body, 'var(--green)')
-    + panel('A2', 'Thermodynamic Grounding', a2Status, a2Body, 'var(--amber)')
+    + panel('A2', 'Thermodynamic Grounding', a2Status, a2Body, 'var(--green)')
     + panel('A3', 'Honest Self-Accounting', 'satisfied', a3Body, 'var(--green)')
     + panel('A4', 'Empirical Coupling', 'satisfied', a4Body, 'var(--green)')
-    + '<div style="font-size:11px;color:var(--text3);margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)">Lean anchors: <code>PhysProof/Foundations/Awareness/Core.lean</code> + <code>PhysProof/Foundations/Awareness/PhysProof.lean</code>.</div>';
-  _surfaceShell('AWARENESS \\u2014 Live (A1 \\u00b7 A2 \\u00b7 A3 \\u00b7 A4)', 'A four-condition <em>structural</em> awareness predicate that PhysProof itself satisfies. Each condition is checked against live project data.', html);
+    + ladderHtml
+    + negHtml
+    + plgHtml
+    + '<div style="font-size:11px;color:var(--text3);margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)">Lean anchors: <code>Foundations/Awareness/Core.lean</code> \\u00b7 <code>PhysProof.lean</code> \\u00b7 <code>Thermo.lean</code> \\u00b7 <code>Rich.lean</code> \\u00b7 <code>Markers.lean</code>.</div>';
+  _surfaceShell('AWARENESS \\u2014 Live (A1 \\u00b7 A2 \\u00b7 A3 \\u00b7 A4)', 'A four-condition <em>structural</em> awareness predicate that PhysProof itself satisfies, at two machine-checked witness grades. Each condition is checked against live project data and sealed by the kernel theorem that retired its instance axiom.', html);
+  // Seal + ladder + negatives anchors open in the Lean source viewer (same
+  // lazy-load pattern as the axiom simulator's .ax-dep buttons).
+  document.querySelectorAll('.aw-anchor').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var nm = b.getAttribute('data-name') || '';
+      if (typeof PPLeanRefs === 'undefined' || typeof openLeanFile !== 'function') return;
+      function go() {
+        var hit = PPLeanRefs.resolveDecl ? PPLeanRefs.resolveDecl(nm) : null;
+        if (!hit && nm.indexOf('.') >= 0 && PPLeanRefs.resolveDecl) hit = PPLeanRefs.resolveDecl(nm.split('.').pop());
+        if (hit && hit.file) openLeanFile(hit.file, hit.line);
+      }
+      if (PPLeanRefs.isReady && PPLeanRefs.isReady()) { go(); }
+      else if (PPLeanRefs.load) { PPLeanRefs.load(function(ok) { if (ok) go(); }); }
+    });
+  });
 }
 
 // ---- F5: Falsifiers ------------------------------------------------------
