@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-24T10:13:34.571842",
+  "generated": "2026-08-24T11:57:44.596888",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37012,6 +37012,118 @@
       "sorry_refs": [
         "rfl"
       ]
+    },
+    {
+      "description": "**Bounding each of `prodErr`'s six terms separately before the final `nlinarith`** \u2014 the whole-thing-at-once version failed on `mA\u00b7rB` and `rA\u00b7mB`, which need a degree-3 product *and* a degree reducti",
+      "session": 884,
+      "heading": "What worked",
+      "sorry_refs": [
+        "prodErr",
+        "nlinarith",
+        "mA\u00b7rB",
+        "rA\u00b7mB",
+        "nlinarith"
+      ]
+    },
+    {
+      "description": "**Hoisting the nonnegativity side conditions** \u2014 `hKe : 0 \u2264 K\u2082\u00b7\u03b5` and `hKe2 : 0 \u2264 K\u2081\u00b7\u03b5\u00b2` are each used twice, and naming them made the four `calc` blocks uniform.",
+      "session": 884,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hKe : 0 \u2264 K\u2082\u00b7\u03b5",
+        "hKe2 : 0 \u2264 K\u2081\u00b7\u03b5\u00b2",
+        "calc"
+      ]
+    },
+    {
+      "description": "**Didn't work: `nlinarith` on `mA * rB \u2264 K\u2081 * K\u2082 * \u03b5\u00b2`.** It has `mA \u2264 K\u2082\u03b5`, `rB \u2264 K\u2081\u03b5\u00b2` and `\u03b5 \u2264 1` and still will not chain them; three explicit `calc` steps each.",
+      "session": 884,
+      "heading": "What worked",
+      "sorry_refs": [
+        "nlinarith",
+        "mA * rB \u2264 K\u2081 * K\u2082 * \u03b5\u00b2",
+        "mA \u2264 K\u2082\u03b5",
+        "rB \u2264 K\u2081\u03b5\u00b2",
+        "\u03b5 \u2264 1",
+        "calc"
+      ]
+    },
+    {
+      "description": "**An edit that reported success and did not land.** A compound `pkill \u2026; python3 - <<'PYEOF' \u2026; lake-build \u2026` exited 144 with the heredoc having printed `ok` and the file unchanged; two build cycles w",
+      "session": 884,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pkill \u2026; python3 - <<'PYEOF' \u2026; lake-build \u2026",
+        "ok",
+        "grep -c"
+      ]
+    },
+    {
+      "description": "**`emit.sh` blocked this journal from being written at all** \u2014 the s883 queue-flush hazard (`prop-2026-08-24-002`) hung a `proved` emit that preceded the journal write in the same command, so the whol",
+      "session": 884,
+      "heading": "What worked",
+      "sorry_refs": [
+        "emit.sh",
+        "prop-2026-08-24-002",
+        "proved",
+        "timeout"
+      ]
+    },
+    {
+      "description": "**Supply the degree reduction, don't hope for it** \u2014 `nlinarith` will multiply hypotheses but will not additionally notice `\u03b5\u00b3 \u2264 \u03b5\u00b2` on `[0,1]`; giving it `hcube` and `hquart` as named `have`s is the ",
+      "session": 884,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "nlinarith",
+        "\u03b5\u00b3 \u2264 \u03b5\u00b2",
+        "[0,1]",
+        "hcube",
+        "hquart",
+        "have"
+      ]
+    },
+    {
+      "description": "**Prove the closure property, not the instance** \u2014 \"one step preserves second order\" is reusable, is the actual content, and makes the tower's order a corollary rather than a computation.",
+      "session": 884,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Verify an edit landed before rebuilding** \u2014 `grep -c` on a token from the new text costs nothing and would have saved two cycles.",
+      "session": 884,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "grep -c"
+      ]
+    },
+    {
+      "description": "**Never put a network call before the work in the same command** \u2014 the emit that hung was a *notification*; the journal behind it was the deliverable, and ordering them that way made a cosmetic outage",
+      "session": 884,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`nlinarith` multiplies hypotheses but does not search for monotonicity",
+      "session": 884,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "nlinarith"
+      ]
+    },
+    {
+      "description": "*not* also notice `\u03b5\u00b3 \u2264 \u03b5\u00b2`. Supply the reduction as a named `have`; the",
+      "session": 884,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u03b5\u00b3 \u2264 \u03b5\u00b2",
+        "have"
+      ]
+    },
+    {
+      "description": "**An edit inside a compound command can report success and not persist.**",
+      "session": 884,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -40864,63 +40976,13 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_873",
-      "description": "session 873: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_874",
-      "description": "session 874: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_875",
-      "description": "session 875: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_876",
-      "description": "session 876: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_877",
-      "description": "session 877: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "PlanarConnection.constPlanar_firstOrderTerm",
-      "description": "The constant connection's first-order term is IDENTICALLY ZERO -- both transverse differences vanish. So for constPlanar the estimate reads 0 <= 0, and s865's -1 over the quaternions comes ENTIRELY from the second-order term. That is the cleanest possible confirmation that the first-order part is no"
-    },
-    {
-      "type": "strategy",
-      "context": "session_878",
-      "description": "session 878: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_879",
-      "description": "session 879: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_880",
-      "description": "session 880: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_881",
-      "description": "session 881: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_882",
-      "description": "session 882: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
       "context": "session_883",
       "description": "session 883: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_884",
+      "description": "session 884: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -46254,10 +46316,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5053,
+    "journal_insights": 5065,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 12,
+    "activity_events": 2,
     "effectiveness_scored": 348
   },
   "by_module": {

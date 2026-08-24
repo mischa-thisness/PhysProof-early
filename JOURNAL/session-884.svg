@@ -1,0 +1,92 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 884: one product step preserves second order, so the three-deep tower cannot degrade it; four of the six terms are better than needed and are simply absorbed">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 380, 16, "Session 884 - one step cannot degrade the order")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "prodErr rA mA rB mB <= (2K1 + K2 sq + 2K1K2 + K1 sq) eps sq")
+  (40, 78, 210, 10, "THE SIX TERMS")
+  (60, 104, 120, 10, "rB, rA")
+  (200, 104, 130, 10, "already eps sq")
+  (60, 126, 120, 10, "mA mB")
+  (200, 126, 130, 10, "eps times eps")
+  (60, 148, 120, 10, "mA rB, rA mB")
+  (200, 148, 130, 10, "eps cubed")
+  (60, 170, 120, 10, "rA rB")
+  (200, 170, 130, 10, "eps to the 4")
+  (60, 198, 250, 9, "the last three are BETTER than needed")
+  (400, 78, 210, 10, "SO THE TOWER IS SAFE")
+  (416, 104, 250, 10, "step 1 : second order in, second order out")
+  (416, 126, 250, 10, "step 2 : same rule")
+  (416, 148, 250, 10, "step 3 : same rule")
+  (416, 198, 250, 9, "structure done; constants remain")
+  (676, 184, 190, 9, "eps <= 1 is where the")
+  (676, 198, 190, 9, "absorption happens")
+  (40, 222, 490, 11, "prove the closure property, not the instance")
+  (40, 258, 430, 11, "prodErr_le_of_le, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:3104")
+  (40, 294, 440, 9, "s884 - o(1) became O(eps sq), structurally")
+-->
+  <defs>
+    <linearGradient id="s884bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a29"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s884bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 884 · one step cannot degrade the order</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">prodErr rA mA rB mB ≤ (2K₁ + K₂² + 2K₁K₂ + K₁²)·ε²</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">THE SIX TERMS</text>
+  <text x="60" y="104" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9d8f0">rB, rA</text>
+  <text x="200" y="104" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6ee7b7">already ε²</text>
+  <text x="60" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9d8f0">mA·mB</text>
+  <text x="200" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#6ee7b7">ε · ε</text>
+  <text x="60" y="148" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9d8f0">mA·rB, rA·mB</text>
+  <text x="200" y="148" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#8fa3c0">ε³</text>
+  <text x="60" y="170" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#c9d8f0">rA·rB</text>
+  <text x="200" y="170" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#8fa3c0">ε⁴</text>
+  <rect x="196" y="138" width="130" height="38" fill="#5b6b86" fill-opacity="0.16"/>
+  <text x="60" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">the last three are BETTER than needed</text>
+
+  <line x1="356" y1="70" x2="356" y2="206" stroke="#22304a" stroke-width="1"/>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">SO THE TOWER IS SAFE</text>
+  <text x="416" y="104" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">step 1 : ε² in, ε² out</text>
+  <text x="416" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">step 2 : same rule</text>
+  <text x="416" y="148" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">step 3 : same rule</text>
+  <rect x="410" y="90" width="250" height="76" fill="none" stroke="#6ee7b7"
+        stroke-width="1.2" stroke-opacity="0.55"/>
+  <text x="416" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">structure done; constants remain</text>
+
+  <text x="676" y="184" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">ε ≤ 1 is where the</text>
+  <text x="676" y="198" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e0b88a">absorption happens</text>
+
+  <text x="40" y="222" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">prove the closure property, not the instance</text>
+
+  <line x1="40" y1="244" x2="640" y2="244" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">prodErr_le_of_le, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="3104">UnitaryBundleLift.lean:3104 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s884 · o(1) became O(ε²), structurally</text>
+</svg>

@@ -2998,3 +2998,166 @@
 [10:32:30] queue_flush | 494 sent, 134 remain
 [10:32:34] pipeline_step | phase_a | end: scan complete — 8 open, 677 done (+0), 7 ready
 [10:32:39] emit_queued | pipeline_step | dashboard unreachable
+[10:32:43] pipeline_step | staged_index_guard | foreign pre-staged entries excluded from session commit: .heartbeat-signals.json
+[10:33:50] context |  | 844964/1000000
+[10:35:12] context |  | 845618/1000000
+[10:37:01] context |  | 144564/1000000
+[10:37:02] emit_queued | context | dashboard unreachable
+[10:37:13] limits |  | 5h:17/100/15766,7d:48/100/192166,ts:1787589433
+[10:37:18] emit_queued | limits | dashboard unreachable
+[10:38:57] context |  | 147490/1000000
+[10:39:02] emit_queued | context | dashboard unreachable
+[10:40:49] context |  | 165636/1000000
+[10:42:11] context |  | 165636/1000000
+[10:42:16] emit_queued | context | dashboard unreachable
+[10:42:19] limits |  | 5h:17/100/15461,7d:48/100/191861,ts:1787589739
+[10:43:29] context |  | 175311/1000000
+[10:43:29] emit_queued | context | dashboard unreachable
+[10:43:31] limits |  | 5h:17/100/15389,7d:48/100/191789,ts:1787589811
+[10:44:48] context |  | 847523/1000000
+[10:46:09] context |  | 194289/1000000
+[10:47:12] pipeline_step | phase_d | end: pushed f21983169 to Forgejo
+[10:47:12] session_end | 883 | s881 and s882 delivered the `O(ε²)` expansion and filled in its constants. Both. 8 open, 677 done
+[10:47:12] context |  | 198872/1000000
+[10:47:15] emit_queued | context | dashboard unreachable
+[10:47:21] limits |  | 5h:17/100/15159,7d:48/100/191559,ts:1787590041
+[10:47:27] context |  | 200494/1000000
+[10:48:19] queue_flush | 38 sent, 6 remain
+[10:48:19] vitals |  | {   "active_agents": 0,   "total_agents": 5,   "session_proofs": 1,   "sorrys_open": 8,   "sorrys_done": 677,   "build_status": "clean",   "build_age_s": 2325,   "tokens_per_proof": 996137,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 17,   "max_agent_name": "af126982238d",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [],   "session_elapsed_min": 3777,   "ts": "2026-08-24T10:48:19" }
+[10:48:20] emit_queued | vitals | dashboard unreachable
+[10:48:47] context |  | 207372/1000000
+[10:50:05] context |  | 210759/1000000
+[10:51:23] context |  | 216106/1000000
+[10:52:49] context |  | 217947/1000000
+[10:52:54] emit_queued | context | dashboard unreachable
+[10:52:55] limits |  | 5h:17/100/14824,7d:48/100/191224,ts:1787590375
+[10:54:11] context |  | 218995/1000000
+[10:54:16] emit_queued | context | dashboard unreachable
+[10:54:18] limits |  | 5h:17/100/14742,7d:48/100/191142,ts:1787590458
+[10:55:28] context |  | 220956/1000000
+[10:55:28] emit_queued | context | dashboard unreachable
+[10:55:30] limits |  | 5h:17/100/14670,7d:48/100/191070,ts:1787590530
+[10:57:38] pipeline_step | complete | session 883 complete: +0 proofs, 677 done, 2648s
+[10:58:35] context |  | 854880/1000000
+[10:59:54] context |  | 856809/1000000
+[11:01:16] context |  | 225450/1000000
+[11:02:34] context |  | 225450/1000000
+[11:03:52] context |  | 232178/1000000
+[11:04:15] queue_flush | 251 sent, 41 remain
+[11:05:09] context |  | 232178/1000000
+[11:06:28] context |  | 234108/1000000
+[11:07:46] context |  | 234108/1000000
+[11:09:05] context |  | 237537/1000000
+[11:10:27] context |  | 240219/1000000
+[11:10:58] pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann
+[11:11:45] context |  | 861593/1000000
+[11:13:03] context |  | 245022/1000000
+[11:14:25] context |  | 249214/1000000
+[11:14:31] emit_queued | context | dashboard unreachable
+[11:15:43] context |  | 869734/1000000
+[11:16:20] queue_flush | 222 sent, 12 remain
+[11:16:20] session_start | session_884 | session 884 starting
+[11:17:05] context |  | 874509/1000000
+[11:17:10] emit_queued | context | dashboard unreachable
+[11:17:19] limits |  | 5h:17/100/13360,7d:48/100/189760,ts:1787591839
+[11:17:24] emit_queued | limits | dashboard unreachable
+[11:18:26] context |  | 254860/1000000
+[11:18:47] queue_flush | 94 sent, 7 remain
+[11:18:47] pipeline_step | axle:session/884 | AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)
+[11:19:02] strategy | session_884 | session 884: briefing ingested; specific strategy events to follow as work begins
+[11:19:45] context |  | 256416/1000000
+[11:21:09] context |  | 258834/1000000
+[11:22:27] context |  | 259469/1000000
+[11:23:45] context |  | 263616/1000000
+[11:24:17] queue_flush | 227 sent, 47 remain
+[11:24:17] session_start | session_884 | briefing ingested — session 884 active
+[11:24:18] emit_queued | session_start | dashboard unreachable
+[11:24:18] figure | session_884_briefing | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field"><defs><linearGradient id="pn8b93fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16203f"/><stop offset="1" stop-color="#0a0f1f"/></linearGradient><linearGradient id="br8b93fa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b93fa"/><stop offset="1" stop-color="#fabc8b"/></linearGradient><radialGradient id="gl8b93fa" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fabc8b" stop-opacity="0.32"/><stop offset="1" stop-color="#fabc8b" stop-opacity="0"/></radialGradient></defs><rect width="900" height="122" rx="4" fill="url(#pn8b93fa)"/><ellipse cx="745" cy="58" rx="154" ry="54" fill="url(#gl8b93fa)"/><rect width="900" height="4" rx="2" fill="url(#br8b93fa)"/><g opacity="0.95"><circle cx="743" cy="64" r="32.2" fill="#ffffff" opacity="0.16"/><circle cx="743" cy="64" r="36" fill="none" stroke="#8b93fa" stroke-width="2" opacity="0.7"/><polyline points="749,25 754,29 749,32" fill="none" stroke="#8b93fa" stroke-width="1.1" opacity="0.7"/><circle cx="779" cy="64" r="2.4" fill="#8b93fa" opacity="0.9"/><line x1="779" y1="64" x2="805" y2="64" stroke="#8b93fa" stroke-width="1.5" opacity="0.85"/><polyline points="801,67 805,64 801,61" fill="none" stroke="#8b93fa" stroke-width="1.5" opacity="0.85"/><line x1="779" y1="64" x2="799" y2="47" stroke="#fabc8b" stroke-width="1.7" opacity="0.95"/><polyline points="798,51 799,47 794,47" fill="none" stroke="#fabc8b" stroke-width="1.7" opacity="0.95"/><path d="M805 64 A26 26 0 0 0 799 47" fill="none" stroke="#fabc8b" stroke-width="1" opacity="0.6"/><text x="711" y="69" fill="#8b93fa" font-size="8" opacity="0.7">C</text><text x="807" y="54" fill="#fabc8b" font-size="9" opacity="0.95">θ</text></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">NEXT GAP</text></g><text x="80" y="19" fill="#5b6aa0" font-size="8.5">session 884 · build CLEAN · 99% proved</text><text x="14" y="40" fill="#e8edff" font-size="14" font-weight="600">horizontalLift_exists_unconditional</text><text x="14" y="79" fill="#ffffff" font-size="10" font-style="italic" opacity="0.95">carrying a frame around a loop rotates it — that twist is the field</text><text x="14" y="101" font-size="9" data-lean-file="PhysProof/Geometry/FiberBundle/Connection.lean" data-lean-line="1586" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">Connection.lean:1586 ↗</text></svg>
+[11:24:18] emit_queued | figure | dashboard unreachable
+[11:24:39] queue_flush | 234 sent, 41 remain
+[11:24:42] lakebuild | Geometry.FiberBundle.UnitaryBundleLift | FAIL 24s · 4 errors · error: UnitaryBundleLift.lean:3115:44: linarith failed to find a contradiction error: UnitaryBundleLift.lean:3116:44: linarith failed to find a contradiction 
+[11:25:08] context |  | 266457/1000000
+[11:25:10] pipeline_step | build | session 884: 4 build errors
+[11:25:43] pipeline_step | honesty | counts: 577g / 21s / 79a / 3v (+0 silent-axd, 0 stuck)
+[11:26:30] context |  | 270678/1000000
+[11:27:14] queue_flush | 86 sent, 19 remain
+[11:27:48] context |  | 275913/1000000
+[11:29:05] context |  | 875835/1000000
+[11:29:21] queue_flush | 159 sent, 19 remain
+[11:29:21] pipeline_step | integrity | session 884: all checks complete (0 failures)
+[11:29:21] briefing | session_884 | warming helpers in parallel (QW-12)
+[11:29:21] briefing | session_884 | compose start
+[11:29:22] briefing | session_884 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[11:30:22] context |  | 284362/1000000
+[11:30:26] queue_flush | 44 sent, 4 remain
+[11:30:50] queue_flush | 58 sent, 6 remain
+[11:31:01] queue_flush | 66 sent, 5 remain
+[11:31:01] queue_flush | 67 sent, 6 remain
+[11:31:15] briefing | session_884 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[11:31:15] briefing | session_884 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[11:31:15] briefing | session_884 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[11:31:19] briefing | session_884 | tier: SELF-AUDIT (blind spots · instructions)
+[11:31:19] briefing | session_884 | REFERENCE tier → .session-briefing.reference.md (69KB, lazy)
+[11:31:19] briefing | session_884 | SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)
+[11:31:19] briefing | session_884 | compose complete · 115KB · 41 sections
+[11:31:19] pipeline_step | briefing | session 884: briefing written (115KB)
+[11:31:25] queue_flush | 9 sent, 0 remain
+[11:31:28] queue_flush | 14 sent, 0 remain
+[11:31:28] context |  | 0/1000000
+[11:31:40] context |  | 288019/1000000
+[11:31:43] queue_flush | 21 sent, 1 remain
+[11:31:45] queue_flush | 23 sent, 1 remain
+[11:31:51] queue_flush | 17 sent, 0 remain
+[11:31:51] context |  | 288019/1000000
+[11:31:53] queue_flush | 9 sent, 0 remain
+[11:31:55] limits |  | 5h:17/100/12485,7d:48/100/188885,ts:1787592715
+[11:31:55] queue_flush | 32 sent, 0 remain
+[11:32:01] queue_flush | 31 sent, 1 remain
+[11:32:05] queue_flush | 7 sent, 1 remain
+[11:32:07] limits |  | 5h:24/100/12473,7d:49/100/188873,ts:1787592727
+[11:32:53] queue_flush | 54 sent, 0 remain
+[11:32:53] vitals |  | {   "active_agents": 0,   "total_agents": 5,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 677,   "build_status": "clean",   "build_age_s": 4999,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 17,   "max_agent_name": "af126982238d",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [],   "session_elapsed_min": 3822,   "ts": "2026-08-24T11:32:53" }
+[11:33:01] context |  | 288019/1000000
+[11:33:26] queue_flush | 114 sent, 4 remain
+[11:34:19] context |  | 299667/1000000
+[11:34:54] queue_flush | 98 sent, 2 remain
+[11:34:55] build | 884 | session start: 4 build errors: error: PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:3115:44: linarith failed to find a contradiction error: PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:3116:44: linarith failed to find a contradiction error: Lean exited with code 1 
+[11:35:16] queue_flush | 96 sent, 5 remain
+[11:35:40] context |  | 301848/1000000
+[11:36:52] queue_flush | 99 sent, 2 remain
+[11:36:57] context |  | 302367/1000000
+[11:38:16] context |  | 305762/1000000
+[11:39:37] context |  | 883672/1000000
+[11:39:43] lakebuild | Geometry.FiberBundle.UnitaryBundleLift | FAIL 14s · 4 errors · error: UnitaryBundleLift.lean:3115:44: linarith failed to find a contradiction error: UnitaryBundleLift.lean:3116:44: linarith failed to find a contradiction 
+[11:40:54] context |  | 313697/1000000
+[11:40:54] emit_queued | context | dashboard unreachable
+[11:40:55] limits |  | 5h:24/100/11944,7d:49/100/188344,ts:1787593255
+[11:41:37] queue_flush | 99 sent, 1 remain
+[11:42:12] context |  | 315817/1000000
+[11:42:42] lakebuild | Geometry.FiberBundle.UnitaryBundleLift | PASS 14s · 10691 lines · 149 warn · 0 sorry
+[11:43:30] context |  | 318684/1000000
+[11:44:30] queue_flush | 96 sent, 4 remain
+[11:44:48] context |  | 887139/1000000
+[11:46:03] lakebuild | full | PASS 76s · 37391 lines · 4245 warn · 0 sorry
+[11:46:06] context |  | 322968/1000000
+[11:47:24] context |  | 327443/1000000
+[11:47:54] queue_flush | 98 sent, 2 remain
+[11:48:49] context |  | 329187/1000000
+[11:48:54] proved | prodErr_le_of_le | s884: the RATE, structural half. s883 proved squareBound vanishes and said plainly that the rate -- that it vanishes like eps^2 rather than merely vanishing -- was still prose. prodErr_le_of_le is that: given remainders <= K1 eps^2 and first-order sizes <= K2 eps, one product step is <= (2K1 + K2^2 + 2K1K2 + K1^2) eps^2 on eps in [0,1]. Two of the six terms are already second order; the other four are eps^3 or eps^4 and are simply absorbed, which is where the eps <= 1 hypothesis earns its place. So a product step CANNOT degrade the order, and the three-deep tower therefore cannot either. What  || Showing that one step of the recipe never makes the dish worse, so no number of steps can. (plg 91/100)
+[11:50:12] context |  | 332230/1000000
+[11:50:57] queue_flush | 95 sent, 5 remain
+[11:50:57] figure | celebration_prodErr_le_of_le | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-family="ui-monospace,Menlo,monospace" role="img" aria-label="RECORDED: prodErr_le_of_le. this pushes the boundary of what has been rigorously proved"><defs><linearGradient id="pn939bfd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16203f"/><stop offset="1" stop-color="#0a0f1f"/></linearGradient><linearGradient id="br939bfd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#939bfd"/><stop offset="1" stop-color="#fdc793"/></linearGradient><radialGradient id="gl939bfd" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fdc793" stop-opacity="0.32"/><stop offset="1" stop-color="#fdc793" stop-opacity="0"/></radialGradient></defs><rect width="900" height="122" rx="4" fill="url(#pn939bfd)"/><ellipse cx="745" cy="58" rx="154" ry="54" fill="url(#gl939bfd)"/><rect width="900" height="4" rx="2" fill="url(#br939bfd)"/><g opacity="0.95"><circle cx="634" cy="61" r="5.0" fill="#ffffff" opacity="0.3"/><circle cx="634" cy="61" r="2.6" fill="#939bfd" opacity="0.9"/><path d="M634 38 A23 23 0 0 1 634 84" fill="none" stroke="#939bfd" stroke-width="1" opacity="0.55"/><path d="M634 23 A38 38 0 0 1 634 99" fill="none" stroke="#939bfd" stroke-width="1" opacity="0.43"/><path d="M634 8 A53 53 0 0 1 634 114" fill="none" stroke="#939bfd" stroke-width="1" opacity="0.31"/><path d="M634 -4 A65 65 0 0 1 634 126" fill="none" stroke="#fdc793" stroke-width="2" opacity="0.85"><animate attributeName="opacity" values="0.4;0.9;0.4" dur="3.4s" repeatCount="indefinite"/></path><line x1="634" y1="61" x2="864" y2="61" stroke="#939bfd" stroke-width="0.8" opacity="0.35" stroke-dasharray="2 3"/><text x="622" y="55" fill="#939bfd" font-size="8" opacity="0.7">S</text><text x="868" y="64" fill="#939bfd" font-size="8" opacity="0.6">r</text></g><g><rect x="14" y="9" width="58" height="17" rx="8" fill="#7f93c8" opacity="0.16"/><text x="21" y="19" fill="#7f93c8" font-size="9" font-weight="700" letter-spacing="0.04em">RECORDED</text></g><text x="80" y="19" fill="#5b6aa0" font-size="8.5">result</text><text x="14" y="40" fill="#e8edff" font-size="14" font-weight="600">prodErr_le_of_le</text><text x="14" y="79" fill="#ffffff" font-size="10" font-style="italic" opacity="0.95">this pushes the boundary of what has been rigorously proved</text><text x="14" y="101" font-size="9" fill="#8b9bd4">Lean source</text></svg> [EXPLAIN]prodErr_le_of_le — Lean source||prodErr_le_of_le  (Lean declaration)[/EXPLAIN]
+[11:51:30] context |  | 892461/1000000
+[11:52:48] context |  | 894546/1000000
+[11:53:37] proved | prodErr_le_of_le | s884: the RATE, structural half. s883 proved squareBound vanishes and recorded that the rate -- that it vanishes LIKE eps^2 rather than merely vanishing -- was still prose. prodErr_le_of_le is that: given remainders <= K1 eps^2 and first-order sizes <= K2 eps, one product step is <= (2K1 + K2^2 + 2K1K2 + K1^2) eps^2 on eps in [0,1]. Two of the six terms are already second order, mA mB is the only genuinely second-order PRODUCT, and the other three are eps^3 or eps^4 -- better than needed, simply absorbed, which is where the eps <= 1 hypothesis earns its place. So a product step CANNOT degrade  || Showing that one step of the recipe never makes the dish worse, so no number of steps can. (plg 91/100)
+[11:54:11] context |  | 898671/1000000
+[11:55:30] context |  | 336919/1000000
+[11:55:48] lakebuild | full | PASS 2s · 37391 lines · 4245 warn · 0 sorry
+[11:56:52] context |  | 906780/1000000
+[11:57:55] queue_flush | 97 sent, 5 remain
+[11:58:11] context |  | 908133/1000000
+[11:58:43] pipeline_step | honesty | counts: 577g / 21s / 79a / 3v (+0 silent-axd, 0 stuck)
+[11:59:29] context |  | 908133/1000000
+[12:00:51] context |  | 908133/1000000
+[12:01:15] queue_flush | 97 sent, 7 remain
+[12:01:19] pipeline_step | phase_a | end: scan complete — 8 open, 677 done (+0), 7 ready

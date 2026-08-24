@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-24T10:32:36-06:00 -->
+<!-- Last updated: 2026-08-24T12:01:20-06:00 -->
 
 ## Current Project State
 
@@ -315,10 +315,10 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       883 sessions
+       884 sessions
 
 ### Next Priority
-1. **The rate** — `squareBound C nrm L ε / ε²` is bounded as `ε → 0`. Every
-   term carries two factors of `ε`; the argument is division and a limit.
-2. **Identify the second-order term as `−ε²·F`** — the next arc, HARD.
+1. **Instantiate the rate** — three applications of `prodErr_le_of_le` with the
+   growing `K₂`, giving `squareBound C nrm L ε ≤ K·ε²` explicitly.
+2. **Identify the second-order term as `−ε²·F`** — the next arc.
 3. **Multiplicativity under subdivision** — untouched.

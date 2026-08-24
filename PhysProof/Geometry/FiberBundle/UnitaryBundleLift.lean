@@ -3078,6 +3078,61 @@ theorem squareHolonomy_bound_eq (L ε : ℝ) :
 
 end PlanarConnection
 
+/-! ### The rate (session 884)
+
+s883 proved `squareBound → 0` and said plainly that the **rate** — that it
+vanishes like `ε²` rather than merely vanishing — was still prose. This is the
+structural half of that: `prodErr` *preserves* second order.
+
+Given inputs that are `O(ε²)` (the remainders) and `O(ε)` (the first-order
+sizes), every one of `prodErr`'s six terms is `O(ε²)` on `ε ∈ [0,1]` — two are
+already, and the other four are `ε³` or `ε⁴` which are smaller. So one product
+step cannot degrade the order, and the three-deep tower therefore cannot
+either.
+
+What remains after this is arithmetic, not structure: instantiating the
+constants through three nested applications, where the accumulated first-order
+size grows `K₂ → 2K₂ → 3K₂`. Named in the journal rather than claimed. -/
+
+/-- **One product step preserves second order.**
+
+If both remainders are `≤ K₁·ε²` and both first-order sizes are `≤ K₂·ε`, then
+`prodErr` of them is `≤ (2K₁ + K₂² + 2K₁K₂ + K₁²)·ε²` for `ε ∈ [0,1]`.
+
+The `ε ≤ 1` hypothesis is where `ε³ ≤ ε²` and `ε⁴ ≤ ε²` come from — the four
+mixed terms are *better* than second order and are simply absorbed. -/
+theorem prodErr_le_of_le {rA mA rB mB K₁ K₂ ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
+    (hrA0 : 0 ≤ rA) (hrB0 : 0 ≤ rB) (hmA0 : 0 ≤ mA) (hmB0 : 0 ≤ mB)
+    (hK1 : 0 ≤ K₁) (hK2 : 0 ≤ K₂)
+    (hrA : rA ≤ K₁ * ε ^ 2) (hrB : rB ≤ K₁ * ε ^ 2)
+    (hmA : mA ≤ K₂ * ε) (hmB : mB ≤ K₂ * ε) :
+    prodErr rA mA rB mB ≤ (2 * K₁ + K₂ ^ 2 + 2 * K₁ * K₂ + K₁ ^ 2) * ε ^ 2 := by
+  have hε2 : (0 : ℝ) ≤ ε ^ 2 := sq_nonneg ε
+  have hcube : ε ^ 3 ≤ ε ^ 2 := by nlinarith
+  have hquart : ε ^ 4 ≤ ε ^ 2 := by nlinarith
+  have hKe : (0 : ℝ) ≤ K₂ * ε := mul_nonneg hK2 hε0
+  have hKe2 : (0 : ℝ) ≤ K₁ * ε ^ 2 := mul_nonneg hK1 hε2
+  have h1 : mA * mB ≤ K₂ ^ 2 * ε ^ 2 :=
+    calc mA * mB ≤ (K₂ * ε) * (K₂ * ε) := mul_le_mul hmA hmB hmB0 hKe
+      _ = K₂ ^ 2 * ε ^ 2 := by ring
+  have h2 : mA * rB ≤ K₁ * K₂ * ε ^ 2 :=
+    calc mA * rB ≤ (K₂ * ε) * (K₁ * ε ^ 2) := mul_le_mul hmA hrB hrB0 hKe
+      _ = (K₁ * K₂) * ε ^ 3 := by ring
+      _ ≤ (K₁ * K₂) * ε ^ 2 :=
+          mul_le_mul_of_nonneg_left hcube (mul_nonneg hK1 hK2)
+  have h3 : rA * mB ≤ K₁ * K₂ * ε ^ 2 :=
+    calc rA * mB ≤ (K₁ * ε ^ 2) * (K₂ * ε) := mul_le_mul hrA hmB hmB0 hKe2
+      _ = (K₁ * K₂) * ε ^ 3 := by ring
+      _ ≤ (K₁ * K₂) * ε ^ 2 :=
+          mul_le_mul_of_nonneg_left hcube (mul_nonneg hK1 hK2)
+  have h4 : rA * rB ≤ K₁ ^ 2 * ε ^ 2 :=
+    calc rA * rB ≤ (K₁ * ε ^ 2) * (K₁ * ε ^ 2) := mul_le_mul hrA hrB hrB0 hKe2
+      _ = K₁ ^ 2 * ε ^ 4 := by ring
+      _ ≤ K₁ ^ 2 * ε ^ 2 := mul_le_mul_of_nonneg_left hquart (sq_nonneg K₁)
+  unfold prodErr
+  nlinarith
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -3110,6 +3165,7 @@ end PlanarConnection
 #check @PlanarConnection.norm_squareHolonomy_sub_one_le
 #check @squareBound
 #check @tendsto_squareBound_zero
+#check @prodErr_le_of_le
 
 end PlanarConnections
 
@@ -3261,6 +3317,8 @@ assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_squareHolonomy_sub_one_l
 assert_no_sorry UnitaryBundleLift.squareBound_zero
 assert_no_sorry UnitaryBundleLift.continuous_squareBound
 assert_no_sorry UnitaryBundleLift.tendsto_squareBound_zero
+-- s884: the rate -- prodErr preserves second order.
+assert_no_sorry UnitaryBundleLift.prodErr_le_of_le
 assert_no_sorry UnitaryBundleLift.PlanarConnection.squareHolonomy_bound_eq
 end PhysProof
 -- ============================================================
@@ -3423,6 +3481,8 @@ assert_pure_kernel squareBound
 assert_pure_kernel squareBound_zero
 assert_pure_kernel continuous_squareBound
 assert_pure_kernel tendsto_squareBound_zero
+-- s884: the rate -- prodErr preserves second order.
+assert_pure_kernel prodErr_le_of_le
 assert_pure_kernel PlanarConnection.squareHolonomy_bound_eq
 end PhysProof.UnitaryBundleLift
 -- ============================================================

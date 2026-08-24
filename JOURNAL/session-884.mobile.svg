@@ -1,0 +1,96 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 884 portrait: one product step preserves second order, so the three-deep tower cannot degrade it; four of the six terms are better than needed and are absorbed">
+<!-- LAYOUT viewport=mobile canvas=460x820  scale 360/460 = 0.78
+     body 14 units or more, fine print 11 units or more
+  (28, 44, 220, 20, "Session 884")
+  (28, 72, 400, 15, "one step cannot degrade")
+  (28, 94, 400, 15, "the order")
+  (28, 132, 420, 14, "prodErr <= (2K1 + K2 sq")
+  (28, 154, 420, 14, "+ 2K1K2 + K1 sq) eps sq")
+  (28, 212, 220, 13, "THE SIX TERMS")
+  (48, 252, 180, 14, "rB, rA")
+  (250, 252, 180, 14, "already eps sq")
+  (48, 288, 180, 14, "mA mB")
+  (250, 288, 180, 14, "eps times eps")
+  (48, 324, 180, 14, "mA rB, rA mB")
+  (250, 324, 180, 14, "eps cubed")
+  (48, 360, 180, 14, "rA rB")
+  (250, 360, 180, 14, "eps to the 4")
+  (28, 402, 400, 13, "the last three are BETTER than needed")
+  (28, 460, 260, 13, "SO THE TOWER IS SAFE")
+  (48, 500, 380, 14, "step 1 : eps sq in, eps sq out")
+  (48, 526, 380, 14, "step 2 : same rule")
+  (48, 552, 380, 14, "step 3 : same rule")
+  (28, 604, 400, 13, "structure done; constants remain")
+  (28, 650, 400, 14, "eps <= 1 is where the absorption")
+  (28, 672, 400, 14, "happens")
+  (28, 730, 400, 14, "prove the closure property,")
+  (28, 752, 400, 14, "not the instance")
+  (28, 800, 380, 11, "s884 - o(1) became O(eps sq), structurally")
+-->
+  <defs>
+    <linearGradient id="m884bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a29"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="460" height="820" fill="url(#m884bg)"/>
+
+  <text x="28" y="44" font-family="Georgia,serif" font-style="italic"
+        font-size="20" fill="#e7eefc">Session 884</text>
+  <rect x="330" y="30" width="98" height="20" rx="10" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="343" y="44" font-family="Helvetica,Arial,sans-serif" font-size="12"
+        letter-spacing="1.6" fill="#6ee7b7">PROVED</text>
+  <text x="28" y="72" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">one step cannot degrade</text>
+  <text x="28" y="94" font-family="Georgia,serif" font-size="15"
+        fill="#9fb4d4">the order</text>
+  <text x="28" y="132" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">prodErr ≤ (2K₁ + K₂²</text>
+  <text x="28" y="154" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#c9d8f0">+ 2K₁K₂ + K₁²)·ε²</text>
+
+  <text x="28" y="212" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">THE SIX TERMS</text>
+  <text x="48" y="252" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#c9d8f0">rB, rA</text>
+  <text x="250" y="252" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#6ee7b7">already ε²</text>
+  <text x="48" y="288" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#c9d8f0">mA·mB</text>
+  <text x="250" y="288" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#6ee7b7">ε · ε</text>
+  <rect x="240" y="308" width="190" height="66" fill="#5b6b86" fill-opacity="0.16"/>
+  <text x="48" y="324" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#c9d8f0">mA·rB, rA·mB</text>
+  <text x="250" y="324" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#8fa3c0">ε³</text>
+  <text x="48" y="360" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#c9d8f0">rA·rB</text>
+  <text x="250" y="360" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#8fa3c0">ε⁴</text>
+  <text x="28" y="402" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">the last three are BETTER than needed</text>
+
+  <line x1="28" y1="428" x2="432" y2="428" stroke="#22304a" stroke-width="1"/>
+
+  <text x="28" y="460" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        letter-spacing="1.4" fill="#5b6b86">SO THE TOWER IS SAFE</text>
+  <rect x="38" y="478" width="390" height="96" fill="none" stroke="#6ee7b7"
+        stroke-width="1.8" stroke-opacity="0.55"/>
+  <text x="48" y="500" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6ee7b7">step 1 : ε² in, ε² out</text>
+  <text x="48" y="526" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6ee7b7">step 2 : same rule</text>
+  <text x="48" y="552" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#6ee7b7">step 3 : same rule</text>
+  <text x="28" y="604" font-family="Helvetica,Arial,sans-serif" font-size="13"
+        fill="#8fa3c0">structure done; constants remain</text>
+
+  <text x="28" y="650" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e0b88a">ε ≤ 1 is where the absorption</text>
+  <text x="28" y="672" font-family="Helvetica,Arial,sans-serif" font-size="14"
+        fill="#e0b88a">happens</text>
+
+  <line x1="28" y1="702" x2="432" y2="702" stroke="#22304a" stroke-width="1"/>
+  <text x="28" y="730" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">prove the closure property,</text>
+  <text x="28" y="752" font-family="Georgia,serif" font-style="italic" font-size="14"
+        fill="#9fb4d4">not the instance</text>
+
+  <text x="28" y="800" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#5b6b86">s884 · o(1) became O(ε²), structurally</text>
+</svg>

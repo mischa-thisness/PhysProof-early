@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-22T05:54:55.844654",
+  "generated": "2026-08-24T11:25:15.281437",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -42368,6 +42368,54 @@
       "kind": "theorem",
       "signature": "theorem norm_squareHolonomy_sub_one_le [NormedStarGroup \ud835\udd38] {L \u03b5 : \u211d} (hL\u2081 : \u2200 \u03c3 t t' : \u211d, \u2016P.A\u2081 \u03c3 t - P.A\u2081 \u03c3 t'\u2016 \u2264 L * |t - t'|) (hL\u2082 : \u2200 s s' \u03c4 : \u211d, \u2016P.A\u2082 s \u03c4 - P.A\u2082 s' \u03c4\u2016 \u2264 L * |s - s'|) (h\u03b5 : 0 \u2264 \u03b5) {gb gr gt gl : \u211d \u2192 \ud835\udd38} (hlr : \u2016star (gl \u03b5) - (1 + \u222b \u03c4 in (0 : \u211d)..\u03b5, P.left \u03c4)\u2016 \u2264 (P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) (htr : \u2016star (gt \u03b5) - (1 + \u222b \u03c3 in (0 : \u211d)..\u03b5, P.top \u03b5 \u03c3)\u2016 \u2264 (P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) (hr",
       "hash": "29d5d692e384df59"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::squareBound": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3020,
+      "name": "squareBound",
+      "kind": "def",
+      "signature": "noncomputable def squareBound (C nrm L \u03b5 : \u211d) : \u211d := (L * \u03b5 * \u03b5 + L * \u03b5 * \u03b5) + prodErr (prodErr (prodErr (C * (C * (nrm * Real.exp (C * \u03b5)) * \u03b5) * \u03b5) (C * \u03b5) (C * (C * (nrm * Real.exp (C * \u03b5)) * \u03b5) * \u03b5) (C * \u03b5)) (C * \u03b5 + C * \u03b5) (C * (C * (nrm * Real.exp (C * \u03b5)) * \u03b5) * \u03b5) (C * \u03b5)) (C * \u03b5 + C * \u03b5 + C * \u03b5) (C * (C * (nrm * Real.exp (C * \u03b5)) * \u03b5) * \u03b5) (C * \u03b5) /",
+      "hash": "5eb36135bab4897f"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::squareBound_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3033,
+      "name": "squareBound_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem squareBound_zero (C nrm L : \u211d) : squareBound C nrm L 0 = 0 := by simp [squareBound, prodErr] /",
+      "hash": "15607d6ca4376c51"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::continuous_squareBound": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3038,
+      "name": "continuous_squareBound",
+      "kind": "theorem",
+      "signature": "theorem continuous_squareBound (C nrm L : \u211d) : Continuous (squareBound C nrm L)",
+      "hash": "68f595cbee82ba89"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::tendsto_squareBound_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3050,
+      "name": "tendsto_squareBound_zero",
+      "kind": "theorem",
+      "signature": "theorem tendsto_squareBound_zero (C nrm L : \u211d) : Filter.Tendsto (squareBound C nrm L) (nhds 0) (nhds 0)",
+      "hash": "d72f7b15d363fb6a"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::squareHolonomy_bound_eq": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3062,
+      "name": "squareHolonomy_bound_eq",
+      "kind": "theorem",
+      "signature": "theorem squareHolonomy_bound_eq (L \u03b5 : \u211d) : (L * \u03b5 * \u03b5 + L * \u03b5 * \u03b5) + prodErr (prodErr (prodErr ((P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) ((P.bd : \u211d) * \u03b5) ((P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) ((P.bd : \u211d) * \u03b5)) ((P.bd : \u211d) * \u03b5 + (P.bd : \u211d) * \u03b5) ((P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) ((P.bd : \u211d) * \u03b5)) ((P.bd : \u211d) * \u03b5 + (P.bd : \u211d) * \u03b5 + (P.bd : \u211d) * \u03b5) ((P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1",
+      "hash": "a2760b6a21a5ee03"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::prodErr_le_of_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3104,
+      "name": "prodErr_le_of_le",
+      "kind": "theorem",
+      "signature": "theorem prodErr_le_of_le {rA mA rB mB K\u2081 K\u2082 \u03b5 : \u211d} (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) (hrA0 : 0 \u2264 rA) (hrB0 : 0 \u2264 rB) (hmA0 : 0 \u2264 mA) (hmB0 : 0 \u2264 mB) (hK1 : 0 \u2264 K\u2081) (hK2 : 0 \u2264 K\u2082) (hrA : rA \u2264 K\u2081 * \u03b5 ^ 2) (hrB : rB \u2264 K\u2081 * \u03b5 ^ 2) (hmA : mA \u2264 K\u2082 * \u03b5) (hmB : mB \u2264 K\u2082 * \u03b5) : prodErr rA mA rB mB \u2264 (2 * K\u2081 + K\u2082 ^ 2 + 2 * K\u2081 * K\u2082 + K\u2081 ^ 2) * \u03b5 ^ 2",
+      "hash": "487d694800f42a80"
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
