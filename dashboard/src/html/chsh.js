@@ -21,14 +21,19 @@ export const CHSH_HTML = `<!DOCTYPE html>
 <title>CHSH — a Bell inequality you can break — PhysProof</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 <style>
+  /* Palette derives from the site THEME_CSS tokens injected by the satellite
+     chrome (satellite-chrome.js); the hex fallbacks reproduce the page's
+     original dark palette when the chrome is absent (tests, iframes). The
+     sat- prefix avoids colliding with the injected token names (--bg2 here
+     would otherwise shadow the theme's own --bg2 for the whole document). */
   :root {
-    --bg: #0c0d12; --bg2: #15161d; --bg3: #1b1d27;
-    --fg: #e6e6e6; --fg-dim: #aaa; --fg-mute: #777;
-    --accent: #a28de8; --accent2: #7ad7f0;
-    --rule: #2a2b35;
-    --ok: #6dd58c; --warn: #e2b06c; --bad: #e26c7a;
+    --sat-bg2: var(--bg1, #15161d); --sat-bg3: var(--bg2, #1b1d27);
+    --fg: var(--text, #e6e6e6); --fg-dim: var(--text-dim, #aaa); --fg-mute: var(--text-muted, #777);
+    --accent: var(--purple, #a28de8); --accent2: var(--cyan, #7ad7f0);
+    --rule: var(--border, #2a2b35);
+    --ok: var(--green, #6dd58c); --warn: var(--amber, #e2b06c); --bad: var(--red, #e26c7a);
   }
-  html { background: var(--bg); color: var(--fg); }
+  html { background: var(--bg, #0c0d12); color: var(--fg); }
   body {
     font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
     max-width: 760px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem;
@@ -38,7 +43,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
   a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
   .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
   .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: #fff; }
+  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: var(--text-bright, #fff); }
   .hook { color: var(--fg-dim); font-size: 13px; max-width: 680px; margin: 0 0 2rem; line-height: 1.65; }
   .hook strong { color: var(--fg); font-weight: 600; }
   h2 {
@@ -46,7 +51,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
     text-transform: uppercase; margin: 2rem 0 0.6rem; padding-bottom: 0.3rem;
     border-bottom: 1px solid var(--rule);
   }
-  code { font-family: inherit; background: var(--bg3); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
+  code { font-family: inherit; background: var(--sat-bg3); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
   .katex { font-size: 1em !important; }
 
   /* model toggle */
@@ -79,14 +84,14 @@ export const CHSH_HTML = `<!DOCTYPE html>
   .slider-row .deg { color: var(--fg-mute); font-variant-numeric: tabular-nums; text-align: right; }
   .slider-row .chip {
     font-size: 10px; padding: 2px 6px; border-radius: 3px;
-    background: rgba(109, 213, 140, 0.14); color: var(--ok); text-align: center;
+    background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); text-align: center;
     letter-spacing: 0.04em; text-transform: lowercase;
     opacity: 0; transition: opacity 0.12s;
   }
   .slider-row .chip.on { opacity: 1; }
   input[type="range"] {
     appearance: none; -webkit-appearance: none;
-    width: 100%; height: 4px; background: var(--bg3); border-radius: 2px;
+    width: 100%; height: 4px; background: var(--sat-bg3); border-radius: 2px;
     outline: none; cursor: ew-resize;
   }
   input[type="range"]::-webkit-slider-thumb {
@@ -108,18 +113,18 @@ export const CHSH_HTML = `<!DOCTYPE html>
   .btn-row { margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
   button.action {
     font-family: inherit; font-size: 11px; letter-spacing: 0.04em;
-    background: var(--bg2); color: var(--fg-dim);
+    background: var(--sat-bg2); color: var(--fg-dim);
     border: 1px solid var(--rule); border-radius: 3px;
     padding: 6px 12px; cursor: pointer; transition: all 0.12s;
   }
   button.action:hover { color: var(--fg); border-color: var(--accent); }
   button.action:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
   button.action.primary { border-color: var(--accent); color: var(--accent); }
-  button.action.primary:hover { background: rgba(162, 141, 232, 0.08); color: var(--fg); }
+  button.action.primary:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--fg); }
 
   /* S readout */
   .s-card {
-    background: var(--bg2); border-radius: 4px;
+    background: var(--sat-bg2); border-radius: 4px;
     padding: 1.1rem 1.2rem; margin-top: 0.4rem;
   }
   .s-big {
@@ -130,7 +135,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
   }
   .s-label { font-size: 12px; color: var(--fg-dim); margin-top: 2px; min-height: 1.2em; }
   .gauge-wrap { margin: 1rem 0 0.3rem; position: relative; }
-  .gauge-track { position: relative; height: 10px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+  .gauge-track { position: relative; height: 10px; background: var(--sat-bg3); border-radius: 2px; overflow: hidden; }
   .gauge-fill {
     position: absolute; top: 0; left: 0; height: 100%;
     background: var(--ok); border-radius: 2px;
@@ -157,11 +162,11 @@ export const CHSH_HTML = `<!DOCTYPE html>
   table.corr th, table.corr td {
     padding: 0.45rem 0.9rem; border: 1px solid var(--rule); text-align: center; min-width: 78px;
   }
-  table.corr th { color: var(--accent2); font-weight: 700; background: var(--bg2); }
-  table.corr td { background: var(--bg3); color: var(--fg); }
+  table.corr th { color: var(--accent2); font-weight: 700; background: var(--sat-bg2); }
+  table.corr td { background: var(--sat-bg3); color: var(--fg); }
   .s-formula {
     font-size: 13px; color: var(--fg-dim); margin-top: 0.6rem;
-    padding: 0.5rem 0.8rem; background: var(--bg3); border-radius: 3px;
+    padding: 0.5rem 0.8rem; background: var(--sat-bg3); border-radius: 3px;
     overflow-x: auto; white-space: nowrap;
   }
   .s-formula strong { color: var(--fg); font-weight: 600; }
@@ -172,7 +177,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
 
   /* what-is-this card */
   .what-card {
-    background: var(--bg2); border-left: 3px solid var(--accent);
+    background: var(--sat-bg2); border-left: 3px solid var(--accent);
     padding: 1rem 1.2rem; margin-top: 1rem; border-radius: 0 4px 4px 0;
   }
   .what-card p { margin: 0.4rem 0 0.7rem; color: var(--fg); font-size: 12.5px; line-height: 1.65; }
@@ -180,6 +185,29 @@ export const CHSH_HTML = `<!DOCTYPE html>
   .what-card li { margin: 0.28rem 0; color: var(--fg-dim); }
   .what-card li a { color: var(--accent2); border-bottom-color: var(--accent2); }
   .what-card code { font-size: 0.88em; }
+
+  /* analyzer dial */
+  .dial-flex { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; margin-top: 1.2rem; }
+  .dial-flex svg { flex: 0 0 auto; }
+  .dial-note { flex: 1 1 260px; font-size: 12px; color: var(--fg-dim); margin: 0; line-height: 1.6; }
+
+  /* S-vs-theta curve */
+  .curve-card { background: var(--sat-bg2); border-radius: 4px; padding: 1rem 1.2rem; margin-top: 0.4rem; }
+  .curve-card svg { width: 100%; height: auto; display: block; }
+  .curve-note { font-size: 12px; color: var(--fg-dim); margin: 0.7rem 0 0; line-height: 1.6; }
+
+  /* provenance chips */
+  .trust-row { display: flex; flex-direction: column; gap: 0.35rem; margin: 0 0 1.8rem; font-size: 11.5px; color: var(--fg-dim); }
+  .trust-row > div { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+  .tchip { font-size: 9px; letter-spacing: 0.07em; padding: 1px 7px; border-radius: 8px; border: 1px solid; white-space: nowrap; flex-shrink: 0; }
+  .tchip.kernel { color: var(--ok); border-color: var(--ok); }
+  .tchip.closed { color: var(--accent2); border-color: var(--accent2); }
+  .tchip.measured { color: var(--accent); border-color: var(--accent); }
+
+  /* plain-language gloss */
+  .plg { background: color-mix(in srgb, var(--accent2) 6%, var(--sat-bg2)); border: 1px solid color-mix(in srgb, var(--accent2) 25%, transparent); border-radius: 4px; padding: 0.8rem 1.1rem; margin-top: 2rem; font-size: 12px; color: var(--fg-dim); line-height: 1.65; }
+  .plg strong { color: var(--accent2); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .plg .conf { color: var(--fg-mute); }
 
   .footer-note { margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--fg-mute); font-size: 11px; font-style: italic; }
 
@@ -224,6 +252,12 @@ export const CHSH_HTML = `<!DOCTYPE html>
   reaches <strong>2√2 ≈ 2.828</strong> — <a href="https://en.wikipedia.org/wiki/Tsirelson%27s_bound" target="_blank" rel="noopener">Tsirelson’s ceiling</a>.
   Drag the sliders below to feel it.
 </p>
+
+<div class="trust-row" aria-label="Provenance of everything on this page">
+  <div><span class="tchip kernel">KERNEL-CHECKED</span><span>the three bounds — <code>chsh_inequality</code>, <code>tsirelson_bound</code>, <code>quantum_violates_chsh</code> — sorry-free in <code>PhysProof/Physics/Quantum/BellTheorem.lean</code></span></div>
+  <div><span class="tchip closed">CLOSED FORM</span><span>everything the sliders show — two textbook correlation formulas evaluated live, no simulation, no fit</span></div>
+  <div><span class="tchip measured">MEASURED</span><span>Storz 2023, S = 2.0747 ± 0.0033 (Nature 617, 265) — encoded in <code>PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code></span></div>
+</div>
 
 <h2>Model</h2>
 <div class="model-row" role="radiogroup" aria-label="Correlation model">
@@ -270,6 +304,25 @@ export const CHSH_HTML = `<!DOCTYPE html>
   <button class="action" id="btn-randomize" type="button">randomize</button>
 </div>
 
+<div class="dial-flex">
+  <svg id="dial" width="220" height="190" viewBox="0 0 220 190" role="img" aria-label="All four analyzer angles drawn as needles on one dial">
+    <circle cx="100" cy="95" r="70" fill="none" stroke="var(--rule)" stroke-width="1"/>
+    <line x1="30" y1="95" x2="170" y2="95" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <line x1="100" y1="25" x2="100" y2="165" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <text x="174" y="98" font-size="9" fill="var(--fg-mute)">0</text>
+    <text x="93" y="20" font-size="9" fill="var(--fg-mute)">π/2</text>
+    <line id="ndl-a0" x1="100" y1="95" x2="170" y2="95" stroke="var(--accent2)" stroke-width="2"/>
+    <line id="ndl-a1" x1="100" y1="95" x2="170" y2="95" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="5 3"/>
+    <line id="ndl-b0" x1="100" y1="95" x2="170" y2="95" stroke="var(--warn)" stroke-width="2"/>
+    <line id="ndl-b1" x1="100" y1="95" x2="170" y2="95" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3"/>
+    <text id="lblndl-a0" font-size="10" fill="var(--accent2)">a₀</text>
+    <text id="lblndl-a1" font-size="10" fill="var(--accent2)">a₁</text>
+    <text id="lblndl-b0" font-size="10" fill="var(--warn)">b₀</text>
+    <text id="lblndl-b1" font-size="10" fill="var(--warn)">b₁</text>
+  </svg>
+  <p class="dial-note">All four analyzer directions on one dial — Alice cyan, Bob amber, solid vs dashed telling the 0-setting from the 1-setting. The correlations depend only on the <em>gaps</em> between needles: at the optimum the four directions fan out in equal π/4 steps, and no relabeling of a hidden ledger can match all four gaps at once.</p>
+</div>
+
 <h2>S</h2>
 <div class="s-card">
   <div class="s-big" id="chsh-S">2.828</div>
@@ -305,6 +358,12 @@ export const CHSH_HTML = `<!DOCTYPE html>
 </div>
 <div class="s-calc" id="s-calc"></div>
 
+<h2>The curve behind the game</h2>
+<div class="curve-card">
+  <svg id="scurve" viewBox="0 0 640 300" role="img" aria-label="S versus sweep angle theta for the quantum and best classical models, with the Storz 2023 measured point"></svg>
+  <p class="curve-note">Sweep one knob instead of four: the family <em>a₀ = 0, a₁ = 2θ, b₀ = θ, b₁ = −θ</em>. The quantum curve arcs through the shaded window and touches 2√2 exactly at θ = π/4; the best local-hidden-variable strategy pegs flat at S = 2 and never enters. The measured point is <strong>Storz 2023</strong> (loophole-free, superconducting circuits, ~1.07 million trials): S = 2.0747 ± 0.0033 — the error bar is smaller than the marker, 22σ above the classical ceiling. Both curves are computed with the same two formulas the sliders use. Set <em>a₀ = 0, a₁ = 2·b₀, b₁ = −b₀</em> and drag b₀ to ride the curve; anywhere else your S shows as the dotted line.</p>
+</div>
+
 <h2>What is this?</h2>
 <div class="what-card">
   <p>
@@ -323,8 +382,13 @@ export const CHSH_HTML = `<!DOCTYPE html>
   <ul>
     <li>Lean source ·
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Physics/Quantum/BellTheorem.lean" target="_blank" rel="noopener"><code>BellTheorem.lean</code></a>
-      — <code>chsh_inequality</code> (L224), <code>quantumCorrelation_singlet</code> (L291),
-      <code>quantum_violates_chsh</code> (L299), <code>tsirelson_bound</code> (L328)
+      — <code>chsh_inequality</code>, <code>quantumCorrelation_singlet</code>,
+      <code>quantum_violates_chsh</code>, <code>tsirelson_bound</code>
+      (each name resolves live in the source viewer — line numbers drift, the resolver does not)
+    </li>
+    <li>Experiments in Lean ·
+      <code>PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code>
+      — Hensen, Shalm, Giustina 2015 + Storz 2023 as TestablePredictions, with all four 1σ upper edges proved below 2√2
     </li>
     <li>Glossary ·
       <a href="/glossary#chsh" target="_blank">CHSH</a> ·
@@ -339,6 +403,8 @@ export const CHSH_HTML = `<!DOCTYPE html>
     </li>
   </ul>
 </div>
+
+<div class="plg"><strong>In plain words</strong> — Alice and Bob play a cooperative game against a bookkeeper: if the world kept a hidden ledger fixing every answer in advance, no strategy on Earth scores above 2. The entangled pair scores 2.828 — not by signaling, but because the ledger never existed. The sliders are an open invitation to find a better classical strategy; the kernel-checked theorem is that you will not. <span class="conf">(Analogy confidence 84/100 — it leaks where “score” hides that S is a sum of four correlations, each estimated over many trials, and where “ledger” compresses the whole space of local hidden-variable models into a single book.)</span></div>
 
 <p class="footer-note">Pure client-side computation from closed-form expressions — no simulation, no RNG except when you press <em>randomize</em>. The quantum correlation $-\\cos(\\theta_a - \\theta_b)$ and the triangle-wave LHV $-1 + (2/\\pi)\\,|\\theta_a - \\theta_b|$ are the only formulas used.</p>
 
@@ -382,6 +448,73 @@ export const CHSH_HTML = `<!DOCTYPE html>
       S: Math.abs(E00 + E01 + E10 - E11),
       signed: E00 + E01 + E10 - E11
     };
+  }
+
+  // ---- S(θ) curve: the one-parameter family a0=0, a1=2θ, b0=θ, b1=-θ ------
+  // Both curves are computed with the SAME correlation functions the sliders
+  // use — the plot is the widget, marginalized to one knob. The Storz 2023
+  // point is placed at θ = π/4 because the experiment ran the optimal family.
+  var CURVE = { W: 640, H: 300, padL: 46, padR: 14, padT: 16, padB: 34 };
+  function curveX(theta) { return CURVE.padL + (theta / (PI / 2)) * (CURVE.W - CURVE.padL - CURVE.padR); }
+  function curveY(S) { return CURVE.padT + (1 - S / 3) * (CURVE.H - CURVE.padT - CURVE.padB); }
+  function familyAngles(theta) { return { a0: 0, a1: 2 * theta, b0: theta, b1: -theta }; }
+  var liveLine = null, liveDot = null, liveLbl = null;
+  function buildCurve() {
+    var svg = document.getElementById("scurve");
+    if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, txt) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (txt) e.textContent = txt;
+      svg.appendChild(e);
+      return e;
+    }
+    var right = CURVE.W - CURVE.padR;
+    // the quantum window: the band classical strategies cannot enter
+    el("rect", { x: CURVE.padL, y: curveY(TSIRELSON), width: right - CURVE.padL, height: curveY(2) - curveY(TSIRELSON), fill: "var(--accent)", opacity: "0.07" });
+    // axes
+    el("line", { x1: CURVE.padL, y1: curveY(0), x2: right, y2: curveY(0), stroke: "var(--rule)" });
+    el("line", { x1: CURVE.padL, y1: CURVE.padT, x2: CURVE.padL, y2: curveY(0), stroke: "var(--rule)" });
+    [0, 1, 2, 3].forEach(function(s) {
+      el("line", { x1: CURVE.padL - 4, y1: curveY(s), x2: CURVE.padL, y2: curveY(s), stroke: "var(--fg-mute)" });
+      el("text", { x: CURVE.padL - 8, y: curveY(s) + 3, "font-size": "10", fill: "var(--fg-mute)", "text-anchor": "end" }, String(s));
+    });
+    [[0, "0"], [PI / 4, "π/4"], [PI / 2, "π/2"]].forEach(function(t) {
+      el("line", { x1: curveX(t[0]), y1: curveY(0), x2: curveX(t[0]), y2: curveY(0) + 4, stroke: "var(--fg-mute)" });
+      el("text", { x: curveX(t[0]), y: curveY(0) + 16, "font-size": "10", fill: "var(--fg-mute)", "text-anchor": "middle" }, t[1]);
+    });
+    el("text", { x: (CURVE.padL + right) / 2, y: CURVE.H - 4, "font-size": "10", fill: "var(--fg-mute)", "text-anchor": "middle" }, "θ  (family a₀=0, a₁=2θ, b₀=θ, b₁=−θ)");
+    el("text", { x: 12, y: CURVE.padT + 8, "font-size": "10", fill: "var(--fg-mute)" }, "S");
+    // the two bounds
+    el("line", { x1: CURVE.padL, y1: curveY(2), x2: right, y2: curveY(2), stroke: "var(--ok)", "stroke-dasharray": "5 4", "stroke-width": "1" });
+    el("text", { x: right, y: curveY(2) + 12, "font-size": "10", fill: "var(--ok)", "text-anchor": "end" }, "classical |S| ≤ 2");
+    el("line", { x1: CURVE.padL, y1: curveY(TSIRELSON), x2: right, y2: curveY(TSIRELSON), stroke: "var(--warn)", "stroke-dasharray": "5 4", "stroke-width": "1" });
+    el("text", { x: right, y: curveY(TSIRELSON) - 5, "font-size": "10", fill: "var(--warn)", "text-anchor": "end" }, "Tsirelson 2√2");
+    // the curves themselves
+    function pathFor(corrFn) {
+      var pts = [];
+      for (var i = 0; i <= 120; i++) {
+        var th = (i / 120) * (PI / 2);
+        var r = computeS(familyAngles(th), corrFn);
+        pts.push(curveX(th).toFixed(1) + "," + curveY(r.S).toFixed(1));
+      }
+      return pts.join(" ");
+    }
+    el("polyline", { points: pathFor(lhvCorr), fill: "none", stroke: "var(--ok)", "stroke-width": "1.6" });
+    el("polyline", { points: pathFor(qmCorr), fill: "none", stroke: "var(--accent)", "stroke-width": "2" });
+    el("text", { x: curveX(0.34), y: curveY(2.58), "font-size": "10", fill: "var(--accent)" }, "quantum");
+    el("text", { x: curveX(0.16), y: curveY(1.78), "font-size": "10", fill: "var(--ok)" }, "best LHV");
+    // Storz 2023 (Nature 617, 265) — loophole-free, superconducting circuits
+    var sx = curveX(PI / 4), sy = curveY(2.0747);
+    el("line", { x1: sx, y1: curveY(2.0747 - 0.0033), x2: sx, y2: curveY(2.0747 + 0.0033), stroke: "var(--accent2)", "stroke-width": "2" });
+    el("circle", { cx: sx, cy: sy, r: "4", fill: "var(--accent2)" });
+    el("text", { x: sx + 8, y: sy + 4, "font-size": "10", fill: "var(--accent2)" }, "Storz 2023: S = 2.0747 ± 0.0033");
+    // live marker: your-S dotted line, plus an on-curve dot when the sliders
+    // sit inside the one-parameter family
+    liveLine = el("line", { x1: CURVE.padL, y1: curveY(TSIRELSON), x2: right, y2: curveY(TSIRELSON), stroke: "var(--fg-dim)", "stroke-dasharray": "2 4", "stroke-width": "1" });
+    liveDot = el("circle", { cx: sx, cy: curveY(TSIRELSON), r: "4.5", fill: "none", stroke: "var(--fg)", "stroke-width": "1.5" });
+    liveLbl = el("text", { x: CURVE.padL + 4, y: curveY(TSIRELSON) - 5, "font-size": "10", fill: "var(--fg-dim)" }, "your S");
   }
 
   function getAngles() {
@@ -437,6 +570,19 @@ export const CHSH_HTML = `<!DOCTYPE html>
       input.setAttribute("aria-valuetext", radStr + " (" + degStr + ")");
       if (isNearOptimal(k, v)) chipEl.classList.add("on");
       else chipEl.classList.remove("on");
+
+      // dial needle (math convention: 0 at 3 o'clock, positive counterclockwise)
+      var ndl = document.getElementById("ndl-" + k);
+      if (ndl) {
+        var dcx = 100, dcy = 95, dr = 70;
+        ndl.setAttribute("x2", (dcx + dr * Math.cos(v)).toFixed(1));
+        ndl.setAttribute("y2", (dcy - dr * Math.sin(v)).toFixed(1));
+        var nlbl = document.getElementById("lblndl-" + k);
+        if (nlbl) {
+          nlbl.setAttribute("x", (dcx + (dr + 13) * Math.cos(v) - 5).toFixed(1));
+          nlbl.setAttribute("y", (dcy - (dr + 13) * Math.sin(v) + 4).toFixed(1));
+        }
+      }
     });
 
     // S readout colour/label
@@ -485,6 +631,23 @@ export const CHSH_HTML = `<!DOCTYPE html>
       " − (" + sgn(r.E11, 3) + ") | " +
       "= " + r.S.toFixed(3);
     document.getElementById("s-calc").textContent = calc;
+
+    // live marker on the curve card
+    if (liveLine) {
+      var yS = curveY(Math.max(0, Math.min(3, r.S)));
+      liveLine.setAttribute("y1", yS);
+      liveLine.setAttribute("y2", yS);
+      liveLbl.setAttribute("y", yS - 5);
+      var inFamily = Math.abs(ang.a0) < 0.03 && Math.abs(ang.a1 - 2 * ang.b0) < 0.06 &&
+        Math.abs(ang.b1 + ang.b0) < 0.06 && ang.b0 >= -0.01 && ang.b0 <= PI / 2 + 0.01;
+      if (inFamily) {
+        liveDot.setAttribute("cx", curveX(Math.max(0, Math.min(PI / 2, ang.b0))).toFixed(1));
+        liveDot.setAttribute("cy", yS);
+        liveDot.setAttribute("visibility", "visible");
+      } else {
+        liveDot.setAttribute("visibility", "hidden");
+      }
+    }
   }
 
   function setAngle(k, v) {
@@ -525,6 +688,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
   });
 
   // initial render (sliders already carry the optimal defaults from markup)
+  buildCurve();
   render();
 
   // KaTeX render for inline math in the footer/hook
