@@ -3263,6 +3263,80 @@ theorem squareBound_le {C nrm L ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
   rw [← hR, hfirst]
   nlinarith [s3]
 
+/-! ### Where the estimate does not reach (session 886)
+
+Three journals have carried the same open question: *how loose is the bound?*
+The arc has exactly one case with an exact answer — s865's quaternion square,
+where `rectHolonomy quatI quatJ (π/2) (π/2) = -1` — and comparing the two is
+the only available reality check.
+
+The comparison cannot be made, and the reason is the honest finding:
+`squareBound_le` requires `ε ≤ 1`, and the quaternion square has `ε = π/2 > 1`.
+**The one instance with an exact answer lies outside the estimate's
+hypotheses.**
+
+That is not a defect. `ε ≤ 1` is where `ε³ ≤ ε²` comes from, and an asymptotic
+estimate has no obligation to be informative at a quarter turn. But it does
+mean the arc's `O(ε²)` machinery and the arc's one computed holonomy have never
+been in contact, and saying so is better than leaving the question open a
+fourth time.
+
+Also here: a second, independent derivation of `constPlanar_firstOrderTerm`
+(s877) through the Lipschitz route, which is the cross-check the two results
+deserve. -/
+
+namespace PlanarConnection
+
+/-- **A constant connection is `0`-Lipschitz transversely.** Both components
+are constant, so both transverse differences are identically zero. -/
+theorem constPlanar_lipschitz_zero (a b : 𝔸) (ha : star a = -a) (hb : star b = -b) :
+    (∀ σ t t' : ℝ,
+      ‖(constPlanar a b ha hb).A₁ σ t - (constPlanar a b ha hb).A₁ σ t'‖
+        ≤ 0 * |t - t'|) ∧
+    (∀ s s' τ : ℝ,
+      ‖(constPlanar a b ha hb).A₂ s τ - (constPlanar a b ha hb).A₂ s' τ‖
+        ≤ 0 * |s - s'|) := by
+  constructor <;> intro _ _ _ <;> simp [constPlanar]
+
+/-- **`constPlanar`'s first-order term vanishes — by the second route.**
+`norm_firstOrderTerm_le` at `L = 0` gives `‖firstOrderTerm‖ ≤ 0`, hence `= 0`.
+
+s877 proved the same thing by computing the two transverse differences
+directly. Two independent derivations agreeing is worth more than either alone:
+the s877 version is a `simp` on the definition, this one runs through the whole
+`O(S·T)` cancellation estimate, and if the estimate had a sign error they would
+disagree. -/
+theorem constPlanar_firstOrderTerm_via_lipschitz (a b : 𝔸)
+    (ha : star a = -a) (hb : star b = -b) {S T : ℝ} (hS : 0 ≤ S) (hT : 0 ≤ T) :
+    (constPlanar a b ha hb).firstOrderTerm S T = 0 := by
+  obtain ⟨h1, h2⟩ := constPlanar_lipschitz_zero a b ha hb
+  have := (constPlanar a b ha hb).norm_firstOrderTerm_le (L := 0) h1 h2 hS hT
+  simp only [zero_mul] at this
+  exact norm_le_zero_iff.mp (by simpa using this)
+
+end PlanarConnection
+
+/-- **The quarter turn is outside the estimate's range.** `squareBound_le`
+needs `ε ≤ 1`; the quaternion square of s865 has `ε = π/2 > 1`. -/
+theorem quatSquare_side_gt_one : (1 : ℝ) < Real.pi / 2 := by
+  linarith [Real.pi_gt_three]
+
+/-- **The arc's one exact answer and its one estimate have never been in
+contact.**
+
+`rectHolonomy quatI quatJ (π/2) (π/2) = -1` is exact (s865). `squareBound_le`
+is the estimate. The square's side is `π/2 > 1`, and the estimate assumes
+`ε ≤ 1` — so the estimate says nothing here, and no comparison between them
+exists.
+
+Stated rather than left as an open question for a fourth journal. The honest
+consequence: this development's `O(ε²)` machinery has never been checked
+against a case where the answer is independently known, and the only candidate
+is out of range. -/
+theorem quatSquare_exact_but_out_of_range :
+    rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2) = -1 ∧ (1 : ℝ) < Real.pi / 2 :=
+  ⟨rectHolonomy_quatI_quatJ, quatSquare_side_gt_one⟩
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -3298,6 +3372,7 @@ theorem squareBound_le {C nrm L ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
 #check @prodErr_le_of_le
 #check @prodErr_le_of_le'
 #check @squareBound_le
+#check @quatSquare_exact_but_out_of_range
 
 end PlanarConnections
 
@@ -3455,6 +3530,11 @@ assert_no_sorry UnitaryBundleLift.prodErr_le_of_le
 assert_no_sorry UnitaryBundleLift.prodErr_le_of_le'
 assert_no_sorry UnitaryBundleLift.prodErr_nonneg
 assert_no_sorry UnitaryBundleLift.squareBound_le
+-- s886: where the estimate does not reach.
+assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_lipschitz_zero
+assert_no_sorry UnitaryBundleLift.PlanarConnection.constPlanar_firstOrderTerm_via_lipschitz
+assert_no_sorry UnitaryBundleLift.quatSquare_side_gt_one
+assert_no_sorry UnitaryBundleLift.quatSquare_exact_but_out_of_range
 assert_no_sorry UnitaryBundleLift.PlanarConnection.squareHolonomy_bound_eq
 end PhysProof
 -- ============================================================
@@ -3623,6 +3703,11 @@ assert_pure_kernel prodErr_le_of_le
 assert_pure_kernel prodErr_le_of_le'
 assert_pure_kernel prodErr_nonneg
 assert_pure_kernel squareBound_le
+-- s886: where the estimate does not reach.
+assert_pure_kernel PlanarConnection.constPlanar_lipschitz_zero
+assert_pure_kernel PlanarConnection.constPlanar_firstOrderTerm_via_lipschitz
+assert_pure_kernel quatSquare_side_gt_one
+assert_pure_kernel quatSquare_exact_but_out_of_range
 assert_pure_kernel PlanarConnection.squareHolonomy_bound_eq
 end PhysProof.UnitaryBundleLift
 -- ============================================================

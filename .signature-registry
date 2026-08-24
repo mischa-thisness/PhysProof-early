@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-24T12:28:11.531708",
+  "generated": "2026-08-24T13:03:36.721873",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -42416,6 +42416,30 @@
       "kind": "theorem",
       "signature": "theorem prodErr_le_of_le {rA mA rB mB K\u2081 K\u2082 \u03b5 : \u211d} (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) (hrA0 : 0 \u2264 rA) (hrB0 : 0 \u2264 rB) (hmA0 : 0 \u2264 mA) (hmB0 : 0 \u2264 mB) (hK1 : 0 \u2264 K\u2081) (hK2 : 0 \u2264 K\u2082) (hrA : rA \u2264 K\u2081 * \u03b5 ^ 2) (hrB : rB \u2264 K\u2081 * \u03b5 ^ 2) (hmA : mA \u2264 K\u2082 * \u03b5) (hmB : mB \u2264 K\u2082 * \u03b5) : prodErr rA mA rB mB \u2264 (2 * K\u2081 + K\u2082 ^ 2 + 2 * K\u2081 * K\u2082 + K\u2081 ^ 2) * \u03b5 ^ 2",
       "hash": "487d694800f42a80"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::prodErr_le_of_le'": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3156,
+      "name": "prodErr_le_of_le'",
+      "kind": "theorem",
+      "signature": "theorem prodErr_le_of_le' {rA mA rB mB KA\u2081 KA\u2082 KB\u2081 KB\u2082 \u03b5 : \u211d} (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) (hrA0 : 0 \u2264 rA) (hrB0 : 0 \u2264 rB) (hmB0 : 0 \u2264 mB) (hKA1 : 0 \u2264 KA\u2081) (hKA2 : 0 \u2264 KA\u2082) (hKB1 : 0 \u2264 KB\u2081) (hKB2 : 0 \u2264 KB\u2082) (hrA : rA \u2264 KA\u2081 * \u03b5 ^ 2) (hrB : rB \u2264 KB\u2081 * \u03b5 ^ 2) (hmA : mA \u2264 KA\u2082 * \u03b5) (hmB : mB \u2264 KB\u2082 * \u03b5) (hmA0 : 0 \u2264 mA) : prodErr rA mA rB mB \u2264 prodErr KA\u2081 KA\u2082 KB\u2081 KB\u2082 * \u03b5 ^ 2",
+      "hash": "1099dd58d5d76a13"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::prodErr_nonneg": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3191,
+      "name": "prodErr_nonneg",
+      "kind": "theorem",
+      "signature": "theorem prodErr_nonneg {rA mA rB mB : \u211d} (hrA : 0 \u2264 rA) (hmA : 0 \u2264 mA) (hrB : 0 \u2264 rB) (hmB : 0 \u2264 mB) : 0 \u2264 prodErr rA mA rB mB",
+      "hash": "069daabf25256256"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::squareBound_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3210,
+      "name": "squareBound_le",
+      "kind": "theorem",
+      "signature": "theorem squareBound_le {C nrm L \u03b5 : \u211d} (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) (hC : 0 \u2264 C) (hnrm : 0 \u2264 nrm) (hL : 0 \u2264 L) : squareBound C nrm L \u03b5 \u2264 (2 * L + prodErr (prodErr (prodErr (C ^ 2 * nrm * Real.exp C) C (C ^ 2 * nrm * Real.exp C) C) (C + C) (C ^ 2 * nrm * Real.exp C) C) (C + C + C) (C ^ 2 * nrm * Real.exp C) C) * \u03b5 ^ 2",
+      "hash": "b40eef7af48831fb"
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",

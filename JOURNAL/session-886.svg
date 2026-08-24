@@ -1,0 +1,79 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 886: the estimate applies only to squares of side at most one, and the arc's single exactly-known holonomy has side pi over two, so the two have never been in contact">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 886 - the thermometer and the known temperature")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "squareBound_le needs eps <= 1;  the exact case has eps = pi/2")
+  (40, 78, 210, 10, "WHERE THE ESTIMATE LIVES")
+  (48, 176, 200, 9, "0 <= eps <= 1")
+  (400, 78, 210, 10, "WHERE THE ANSWER IS")
+  (408, 176, 220, 9, "eps = pi/2, about 1.57")
+  (676, 106, 190, 10, "they have never")
+  (676, 120, 190, 10, "been in contact")
+  (676, 148, 190, 9, "so the machinery has")
+  (676, 162, 190, 9, "never been checked")
+  (676, 176, 190, 9, "against a known value")
+  (40, 214, 500, 11, "attempt the sanity check; the failure is the result")
+  (40, 258, 430, 11, "quatSquare_exact_but_out_of_range, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:3336")
+  (40, 294, 440, 9, "s886 - a limit on the EVIDENCE, not on the proofs")
+-->
+  <defs>
+    <linearGradient id="s886bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111928"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s886bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 886 · the thermometer and the known temperature</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">squareBound_le needs ε ≤ 1;  the exact case has ε = π/2</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHERE THE ESTIMATE LIVES</text>
+  <line x1="48" y1="140" x2="640" y2="140" stroke="#3d4c66" stroke-width="1"/>
+  <rect x="48" y="126" width="220" height="28" fill="#6ee7b7" fill-opacity="0.22"/>
+  <line x1="48" y1="120" x2="48" y2="160" stroke="#6ee7b7" stroke-width="2"/>
+  <line x1="268" y1="120" x2="268" y2="160" stroke="#6ee7b7" stroke-width="2"/>
+  <text x="48" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#6ee7b7">0 ≤ ε ≤ 1</text>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">WHERE THE ANSWER IS</text>
+  <circle cx="408" cy="140" r="6" fill="#e08a8a"/>
+  <line x1="408" y1="120" x2="408" y2="160" stroke="#e08a8a" stroke-width="2"/>
+  <path d="M276 140 L400 140" stroke="#5b6b86" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="408" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#e08a8a">ε = π/2 ≈ 1.57</text>
+
+  <line x1="656" y1="92" x2="656" y2="190" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="106" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e0b88a">they have never</text>
+  <text x="676" y="120" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e0b88a">been in contact</text>
+  <text x="676" y="148" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">so the machinery has</text>
+  <text x="676" y="162" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">never been checked</text>
+  <text x="676" y="176" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">against a known value</text>
+
+  <text x="40" y="214" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">attempt the sanity check; the failure is the result</text>
+
+  <line x1="40" y1="244" x2="640" y2="244" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">quatSquare_exact_but_out_of_range, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="3336">UnitaryBundleLift.lean:3336 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s886 · a limit on the EVIDENCE, not on the proofs</text>
+</svg>

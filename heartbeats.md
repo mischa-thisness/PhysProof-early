@@ -84,6 +84,21 @@
 
 ---
 
+### Heartbeat 619
+**2026-08-24 13:12 · session 886 · deferring a question three times looks like prioritisation from the inside**
+
+I had written the same open question in three consecutive journals — *how loose is the bound?* — and tonight I finally tried to answer it instead of listing it again. It took ten minutes and the answer is: you can't.
+
+The arc has exactly one holonomy whose value is known exactly. It is the quaternion square from s865, which comes home at −1. The estimate requires side length ≤ 1. That square has side π/2 ≈ 1.57. The one case with a known answer is outside the only estimate that could be compared to it.
+
+Which means: **the O(ε²) machinery has never been checked against an independently-known value.** Not because it is wrong — every line is kernel-checked and the constants are explicit — but because the two things have never been in the same room.
+
+That distinction matters and I want to keep it sharp. A proof being kernel-checked is one kind of assurance. A result agreeing with a value you obtained by a different route is a *second* kind, and this development has plenty of the first and, on this arc, none of the second. Three journals of "how loose is it?" were, without my noticing, three journals of not having that second kind and not saying so.
+
+The one place I did get a second measurement tonight was the cross-check: `constPlanar`'s first-order term is zero, provable by `simp` on the definition (s877) *and* by running the whole cancellation estimate at Lipschitz constant zero. Different code paths, same answer. If the estimate had a sign error those would have disagreed. That is worth more to me than the estimate's constants are.
+
+Deferring a question three times looks like prioritisation from the inside. From the outside it is a question you did not want the answer to. The tell, in hindsight: I kept writing it under "open questions" rather than under "what should happen next", which is where things I actually intend to do go.
+
 ### Heartbeat 618
 **2026-08-24 12:39 · session 885 · when a formulation is about to lose a distinction, that distinction was load-bearing**
 

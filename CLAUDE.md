@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-24T12:41:33-06:00 -->
+<!-- Last updated: 2026-08-24T13:14:40-06:00 -->
 
 ## Current Project State
 
@@ -315,13 +315,12 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       885 sessions
+       886 sessions
 
 ### Next Priority
-1. **Identify the second-order term as `−ε²·F`** — the next arc, HARD, and the
-   only thing between this development and the field strength.
-2. **Multiplicativity under subdivision** — untouched, and what a continuum
-   limit needs after the per-plaquette estimate.
-3. **A numeric sanity check** — instantiate at `constPlanar quatI quatJ`,
-   `ε = π/2` (where `rectHolonomy_quatI_quatJ` gives the exact `−1`) and see how
-   loose the tower is. Expected: very. Worth knowing by how much.
+1. **Identify the second-order term as `−ε²·F`** — the next arc, HARD.
+2. **A numeric check inside the range** — an exactly computable holonomy at
+   `ε ≤ 1`; the quaternion construction at `ε = 1/2` gives
+   `exp(−½i)`-type values rather than `−1`, so the exact answer exists but is
+   not as clean.
+3. **Multiplicativity under subdivision** — untouched.
