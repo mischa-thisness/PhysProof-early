@@ -17693,7 +17693,27 @@ function renderFalsifiersView() {
 }
 
 // ---- F10: Lessons learned ------------------------------------------------
+// s873 (MORE-audit P6): /lessons reads the DURABLE store — the lessons-index
+// KV key built at sync from every session journal's "What worked" /
+// "Formalization insights" / "Proof patterns discovered" sections (5k+
+// entries, sessions 1 onward) — instead of only the rolling event window
+// that twice decayed this page into a ghost.
+var lessonsData = null;
+var _lessonsDataPromise = null;
+function loadLessonsData() {
+  if (lessonsData) return Promise.resolve(lessonsData);
+  if (_lessonsDataPromise) return _lessonsDataPromise;
+  _lessonsDataPromise = fetch('/api/lessons').then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d) {
+    if (d && d.entries && d.entries.length) lessonsData = d;
+    return lessonsData;
+  }).catch(function() { _lessonsDataPromise = null; return null; });
+  return _lessonsDataPromise;
+}
 function renderLessonsView() {
+  // ---- secondary section: the live cognitive stream (this week's window) --
   var events = (appData && appData.events) || [];
   var COGNITIVE_TYPES = { discovery:1, pivot:1, calibration:1, counterexample:1, pattern:1, insight:1 };
   var lessons = [];
@@ -17716,7 +17736,7 @@ function renderLessonsView() {
     dedup.push(l);
   });
   var byType = { discovery: 'var(--ev-discovery)', pivot: 'var(--ev-pivot)', calibration: 'var(--cyan)', counterexample: 'var(--ev-counterexample)', pattern: 'var(--ev-pattern)', insight: 'var(--purple)' };
-  function row(l) {
+  function liveRow(l) {
     return '<div style="display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);align-items:flex-start">'
       + '<span style="flex-shrink:0;font-size:9px;color:' + (byType[l.type] || 'var(--text3)') + ';text-transform:uppercase;letter-spacing:0.6px;min-width:80px">' + esc(l.type) + '</span>'
       + '<div style="flex:1;min-width:0">'
@@ -17728,20 +17748,113 @@ function renderLessonsView() {
       + '</div>'
       + '</div>';
   }
-  if (!dedup.length) {
-    _surfaceShell('Lessons Learned', 'Hard-won truths surfaced from the cognitive event stream.',
-      '<div class="state-empty"><div class="state-icon">\\u2205</div><div class="state-headline">No insights yet</div><div>This view extracts from <code>discovery</code> \\u00b7 <code>pivot</code> \\u00b7 <code>calibration</code> \\u00b7 <code>counterexample</code> events emitted via <code>emit.sh</code>. None bundled in the current event window.</div></div>');
+  var liveHtml = dedup.length
+    ? '<details style="margin-top:22px;border:1px solid var(--border);border-radius:8px;background:var(--bg1)">'
+      + '<summary style="cursor:pointer;padding:10px 16px;font-size:12px;color:var(--text-bright);font-weight:600">The live stream \\u00b7 ' + dedup.length + ' cognitive events in the current window'
+      + '<span style="display:block;font-weight:400;color:var(--text2);font-size:10px;margin-top:2px">discovery / pivot / calibration / counterexample / pattern / insight events \\u2014 the raw feed the archive above is distilled from</span></summary>'
+      + dedup.slice(0, 60).map(liveRow).join('')
+      + '</details>'
+    : '';
+  var lede = 'Every session journal ends by writing down what worked, what the formalization taught, and which proof patterns emerged. This page is that archive \\u2014 the project\\u2019s lab notebook, distilled at sync from the journals themselves.';
+  // ---- the durable archive -------------------------------------------------
+  var LD = lessonsData;
+  if (!LD) {
+    loadLessonsData().then(function(d) {
+      if (d && currentView === 'lessons') renderLessonsView();
+    });
+    _surfaceShell('Lessons Learned', lede,
+      '<div class="state-loading"><div class="state-headline">Loading the lessons index\\u2026</div><div style="font-size:11px;color:var(--text3)">5,000+ journal insights, sessions 1 onward.</div></div>' + liveHtml);
     return;
   }
-  var qFilter = (window._lessonsQ || '').toLowerCase();
-  var filtered = qFilter ? dedup.filter(function(l) { return (l.message + ' ' + l.target).toLowerCase().indexOf(qFilter) >= 0; }) : dedup;
-  var html =
-    '<input type="search" id="lessons-q" placeholder="Filter lessons\\u2026" value="' + esc(qFilter) + '" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:4px;font-family:inherit;font-size:11px;width:280px;margin-bottom:14px">'
-    + '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;overflow:hidden">'
-    + (filtered.length ? filtered.slice(0, 200).map(row).join('') : '<div class="state-empty">No matches.</div>')
+  var entries = LD.entries || [];
+  var HEAD_META = {
+    'What worked': { color: 'var(--green)', short: 'worked' },
+    'Formalization insights': { color: 'var(--blue)', short: 'insight' },
+    'Proof patterns discovered': { color: 'var(--purple)', short: 'pattern' }
+  };
+  var headFilter = window._lessonsHead || 'all';
+  var q = (window._lessonsQ || '').toLowerCase();
+  var headCounts = {};
+  entries.forEach(function(e) { headCounts[e.heading] = (headCounts[e.heading] || 0) + 1; });
+  var filtered = entries.filter(function(e) {
+    if (headFilter !== 'all' && e.heading !== headFilter) return false;
+    if (q && (e.description || '').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  // Group by session, newest first.
+  var bySession = {};
+  filtered.forEach(function(e) {
+    var s = e.session || 0;
+    (bySession[s] = bySession[s] || []).push(e);
+  });
+  var sessKeys = Object.keys(bySession).map(Number).sort(function(a, b) { return b - a; });
+  var win = q ? sessKeys.length : (window._lessonsWin || 40);
+  var shownKeys = sessKeys.slice(0, win);
+  // With a search active, cap total rows instead of sessions so the match
+  // list stays global but bounded.
+  var rowBudget = q ? 300 : Infinity;
+  function fmtDesc(d) {
+    var s = esc(d || '');
+    s = s.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong style="color:var(--text-bright)">$1</strong>');
+    s = s.replace(/\`([^\`]+)\`/g, '<code>$1</code>');
+    return s;
+  }
+  function entryRow(e) {
+    var hm = HEAD_META[e.heading] || { color: 'var(--text3)', short: e.heading };
+    return '<div style="display:flex;gap:10px;padding:8px 14px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent);align-items:flex-start">'
+      + '<span style="flex-shrink:0;font-size:8px;color:' + hm.color + ';border:1px solid ' + hm.color + ';padding:1px 6px;border-radius:8px;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px">' + esc(hm.short) + '</span>'
+      + '<div style="flex:1;min-width:0">'
+      + '<div style="font-size:12px;color:var(--text);line-height:1.55;overflow-wrap:anywhere">' + fmtDesc(e.description) + '</div>'
+      + ((e.sorry_refs && e.sorry_refs.length)
+        ? '<div style="margin-top:3px">' + e.sorry_refs.slice(0, 6).map(function(rf) {
+            return '<button type="button" class="lsn-ref" data-name="' + esc(rf) + '" style="background:var(--bg2);border:0;padding:1px 6px;margin-right:6px;border-radius:3px;color:var(--cyan);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer" title="Open in the Lean source viewer">' + esc(rf) + '</button>';
+          }).join('') + '</div>'
+        : '')
+      + '</div>'
+      + '</div>';
+  }
+  var groupsHtml = '';
+  var rowsUsed = 0;
+  shownKeys.forEach(function(s) {
+    if (rowsUsed >= rowBudget) return;
+    var group = bySession[s].slice(0, Math.max(1, rowBudget - rowsUsed));
+    rowsUsed += group.length;
+    groupsHtml += '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;overflow:hidden">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 14px;background:var(--bg2);border-bottom:1px solid var(--border)">'
+      + '<span style="font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text-bright)">s' + s + '</span>'
+      + '<span style="font-size:9px;color:var(--text3)">' + bySession[s].length + ' insight' + (bySession[s].length === 1 ? '' : 's') + ' \\u00b7 JOURNAL/session-' + s + '.md</span>'
+      + '</div>'
+      + group.map(entryRow).join('')
+      + '</div>';
+  });
+  var chipsHtml = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
+    + [['all', 'everything \\u00b7 ' + entries.length]].concat(Object.keys(HEAD_META).map(function(h) {
+      return [h, HEAD_META[h].short + ' \\u00b7 ' + (headCounts[h] || 0)];
+    })).map(function(pair) {
+      var on = headFilter === pair[0];
+      var color = pair[0] === 'all' ? 'var(--text2)' : HEAD_META[pair[0]].color;
+      return '<button type="button" class="lsn-head" data-h="' + esc(pair[0]) + '" aria-pressed="' + on + '" style="font-family:inherit;font-size:10px;padding:3px 10px;border-radius:11px;cursor:pointer;border:1px solid ' + (on ? color : 'var(--border)') + ';background:' + (on ? 'color-mix(in srgb,' + color + ' 12%,transparent)' : 'transparent') + ';color:' + (on ? color : 'var(--text3)') + '">' + pair[1] + '</button>';
+    }).join('')
+    + '</div>';
+  var statHtml = '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px;font-family:JetBrainsMono,monospace">'
+    + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + entries.length + '</strong> insights</span>'
+    + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + sessKeys.length + '</strong> sessions</span>'
+    + '<span style="font-size:10px;color:var(--text3)">index generated ' + esc(String(LD.generated || '').slice(0, 10)) + '</span>'
+    + '</div>';
+  var moreHtml = (!q && sessKeys.length > shownKeys.length)
+    ? '<button type="button" id="lsn-more" style="font-family:inherit;font-size:11px;padding:7px 16px;border-radius:5px;cursor:pointer;border:1px solid var(--border);background:var(--bg2);color:var(--text2);margin-top:4px;width:100%">show ' + Math.min(80, sessKeys.length - shownKeys.length) + ' earlier sessions (' + (sessKeys.length - shownKeys.length) + ' remaining)</button>'
+    : '';
+  var html = statHtml
+    + '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">'
+    + '<input type="search" id="lessons-q" placeholder="Search all ' + entries.length + ' insights\\u2026" value="' + esc(window._lessonsQ || '') + '" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:4px;font-family:inherit;font-size:11px;width:280px">'
+    + chipsHtml
     + '</div>'
-    + '<div style="font-size:10px;color:var(--text3);margin-top:14px">Showing ' + Math.min(filtered.length, 200) + ' of ' + dedup.length + ' (deduplicated). Source: live event stream filtered to cognitive types.</div>';
-  _surfaceShell('Lessons Learned', "Insights extracted from <code>discovery</code> / <code>pivot</code> / <code>calibration</code> / <code>counterexample</code> / <code>pattern</code> / <code>insight</code> events. The project's cognitive trace, reorganized.", html);
+    + (groupsHtml || '<div class="state-empty"><div class="state-headline">No matches.</div></div>')
+    + moreHtml
+    + (q && rowsUsed >= rowBudget ? '<div style="font-size:10px;color:var(--text3);margin-top:8px">Showing the first ' + rowBudget + ' matches \\u2014 narrow the search for the rest.</div>' : '')
+    + '<div style="font-size:10px;color:var(--text3);margin-top:14px">Source: the \\u201cWhat worked\\u201d / \\u201cFormalization insights\\u201d / \\u201cProof patterns discovered\\u201d sections of every session journal, extracted into the lessons index at sync. Names in <span style="color:var(--cyan)">cyan</span> resolve in the Lean source viewer.</div>'
+    + liveHtml;
+  _surfaceShell('Lessons Learned', lede, html);
   var qInput = document.getElementById('lessons-q');
   if (qInput) {
     qInput.addEventListener('input', function() {
@@ -17752,6 +17865,32 @@ function renderLessonsView() {
       if (nq) { nq.focus(); try { nq.setSelectionRange(pos, pos); } catch (_) {} }
     });
   }
+  document.querySelectorAll('.lsn-head').forEach(function(b) {
+    b.addEventListener('click', function() {
+      window._lessonsHead = b.getAttribute('data-h');
+      renderLessonsView();
+    });
+  });
+  var moreBtn = document.getElementById('lsn-more');
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function() {
+      window._lessonsWin = (window._lessonsWin || 40) + 80;
+      renderLessonsView();
+    });
+  }
+  document.querySelectorAll('.lsn-ref').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var nm = b.getAttribute('data-name') || '';
+      if (typeof PPLeanRefs === 'undefined' || typeof openLeanFile !== 'function') return;
+      function go() {
+        var hit = PPLeanRefs.resolveDecl ? PPLeanRefs.resolveDecl(nm) : null;
+        if (!hit && nm.indexOf('.') >= 0 && PPLeanRefs.resolveDecl) hit = PPLeanRefs.resolveDecl(nm.split('.').pop());
+        if (hit && hit.file) openLeanFile(hit.file, hit.line);
+      }
+      if (PPLeanRefs.isReady && PPLeanRefs.isReady()) { go(); }
+      else if (PPLeanRefs.load) { PPLeanRefs.load(function(ok) { if (ok) go(); }); }
+    });
+  });
 }
 
 // ---- F6: Honest-count time series ----------------------------------------

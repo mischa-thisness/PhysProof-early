@@ -133,8 +133,13 @@ const GHOST_FN = (route) => {
     if (!document.querySelector('.sorry-card')) bad.push('no sorry cards rendered');
     if (!/Permanent admissions/i.test(text)) bad.push('permanent-admissions section missing');
   } else if (route === '/lessons') {
-    const m = text.match(/Showing\s+(\d+)\s+of/i);
-    if (m && parseInt(m[1], 10) < 5) bad.push('only ' + m[1] + ' lesson(s) — rolling-window decay');
+    // P6: the page reads the lessons-index KV store (5k+ journal insights);
+    // the headline stat "<N> insights" is the durable-store vitality signal.
+    // The old "Showing N of" footer no longer exists — matching it alone
+    // would have let the probe pass vacuously against the new view.
+    const m = text.match(/(\d+)\s+insights/i);
+    const n = m ? parseInt(m[1], 10) : 0;
+    if (n < 1000) bad.push('lessons archive shows ' + n + ' insights — lessons-index not loaded (durable-store decay)');
   } else if (route === '/honest-history') {
     if (!document.querySelector('.honest-chart path')) bad.push('no trajectory path rendered');
     // The session-indexed proof-kind series is the page's content; the
@@ -681,10 +686,25 @@ const OVERLAP_FN = () => {
             : 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
         }
         if (localShell) {
+          // Only SPA-shell paths get the working-tree shell. Satellite and
+          // standalone routes (/chsh, /darwinism, /glossary, /awareness,
+          // /atlas, /story/*) are served by the Worker with their OWN chrome;
+          // answering those with the SPA shell made every chrome assertion on
+          // them measure nothing (the /chsh pp-sat-mast false-fail, s873, and
+          // the older "/atlas hdr=0" class). Those documents now pass through
+          // to the base URL, so in --local-shell the audit measures the
+          // working-tree shell for SPA routes and the DEPLOYED page for
+          // satellites — an honest split, but remember which one a finding is
+          // about. Keep the set in sync with SPA_ROUTES in dashboard/src/index.js.
+          const SPA_PATHS = new Set([
+            '/', '/index.html', '/live', '/sorrys', '/awareness/live',
+            '/falsifiers', '/lessons', '/honest-history', '/axiom-simulator', '/papers',
+          ]);
           await page.setRequestInterception(true);
           page.on('request', (req) => {
             try {
-              if (req.resourceType() === 'document' && req.url().indexOf(baseUrl) === 0) {
+              if (req.resourceType() === 'document' && req.url().indexOf(baseUrl) === 0
+                  && SPA_PATHS.has(new URL(req.url()).pathname)) {
                 return req.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: localHtml });
               }
             } catch (_) { /* fall through */ }
