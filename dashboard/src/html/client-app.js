@@ -17806,7 +17806,7 @@ function renderLessonsView() {
       + '<div style="flex:1;min-width:0">'
       + '<div style="font-size:12px;color:var(--text);line-height:1.55;overflow-wrap:anywhere">' + fmtDesc(e.description) + '</div>'
       + ((e.sorry_refs && e.sorry_refs.length)
-        ? '<div style="margin-top:3px">' + e.sorry_refs.slice(0, 6).map(function(rf) {
+        ? '<div style="margin-top:3px">' + e.sorry_refs.filter(function(rf, i) { return e.sorry_refs.indexOf(rf) === i; }).slice(0, 6).map(function(rf) {
             return '<button type="button" class="lsn-ref" data-name="' + esc(rf) + '" style="background:var(--bg2);border:0;padding:1px 6px;margin-right:6px;border-radius:3px;color:var(--cyan);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer" title="Open in the Lean source viewer">' + esc(rf) + '</button>';
           }).join('') + '</div>'
         : '')

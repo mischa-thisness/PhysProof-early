@@ -69,7 +69,11 @@ KNOWN_NON_SLUGS = {
 # Infra dirs (modules/, theorem-shorts/) carry no single concept term.
 KNOWN_PAPER_DIRS = {
     "awareness", "aware-sun", "bootstrap", "chiang-reply",
-    "common-model", "compression-intelligence", "gup", "in-verse-elephant",
+    "common-model", "compression-intelligence",
+    # einselection-coarse-grained (s859): glossary term
+    # einselection-pointer-states (landed with the QD/CAS arc).
+    "einselection-coarse-grained",
+    "gup", "in-verse-elephant",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",
@@ -80,7 +84,9 @@ KNOWN_PAPER_ASSETS = {
     "awareness-paper", "aware-sun-paper", "bootstrap-paper",
     "cardreader-essay", "chiang-reply-paper", "common-model-paper",
     "compression-intelligence-paper",
-    "cyclic-universe-paper", "field-essay", "gup-paper", "in-verse-paper",
+    "cyclic-universe-paper",
+    "einselection-coarse-grained-paper",
+    "field-essay", "gup-paper", "in-verse-paper",
     "language-of-thought-paper", "objectivity-geometry-paper",
     "proof-indigestion-paper", "riemann-paper",
     "signed-riesz-paper",
