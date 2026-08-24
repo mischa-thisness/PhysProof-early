@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T21:19:12.171317",
+  "generated": "2026-08-22T05:54:55.844654",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -31401,6 +31401,230 @@
       "signature": "@[simp] theorem CtxClosed_cons_iff (A : VExpr) (\u0393 : List VExpr) : CtxClosed (A :: \u0393) \u2194 A.Closed \u0393.length \u2227 CtxClosed \u0393",
       "hash": "2810f4e5254b6890"
     },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::impB": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 220,
+      "name": "impB",
+      "kind": "def",
+      "signature": "def impB : LiveV \u2192 LiveV \u2192 Bool | .cylindrical, .assertPK => true | .cylindrical, .linter => true | .cellular, .brainfuck => true | .infoMedium, .task => true | .infoMedium, .gapDetector => true | .infoMedium, .linter => true | .task, .linter => true | .gapDetector, .brainfuck => true | .gapDetector, .interpreter => true | .interpreter, .brainfuck => true | .discreteness, .wheelerBasic => true | .discreteness, .cellular => true | .discreteness, .assertPK => true | _, _ => false /",
+      "hash": "521d30525674a77d"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::imp": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 239,
+      "name": "imp",
+      "kind": "def",
+      "signature": "def imp (a b : LiveV) : Prop := impB a b = true instance : DecidableRel imp",
+      "hash": "c028ee1f1b0a2748"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::imp_irrefl": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 247,
+      "name": "imp_irrefl",
+      "kind": "theorem",
+      "signature": "theorem imp_irrefl : \u2200 v : LiveV, \u00ac imp v v := by decide",
+      "hash": "e6e5fd20cc929a3f"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::downList": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 264,
+      "name": "downList",
+      "kind": "def",
+      "signature": "def downList : LiveV \u2192 List LiveV | .cylindrical => [.cylindrical, .assertPK, .linter] | .infoMedium => [.infoMedium, .task, .linter, .gapDetector, .brainfuck, .interpreter] | .discreteness => [.discreteness, .wheelerBasic, .cellular, .brainfuck, .assertPK] | .assertPK => [.assertPK] | .linter => [.linter] | .cellular => [.cellular, .brainfuck] | .task => [.task, .linter] | .brainfuck => [.brainfuck] | .gapDetector => [.gapDetector, .brainfuck, .interpreter] | .interpreter => [.interpreter, .bra",
+      "hash": "4bdc057b3ea0c891"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::self_mem_downList": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 280,
+      "name": "self_mem_downList",
+      "kind": "theorem",
+      "signature": "theorem self_mem_downList : \u2200 m : LiveV, m \u2208 downList m := by decide /",
+      "hash": "d657bb14f020632e"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::downList_closed": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 284,
+      "name": "downList_closed",
+      "kind": "theorem",
+      "signature": "theorem downList_closed : \u2200 m a b : LiveV, a \u2208 downList m \u2192 imp a b \u2192 b \u2208 downList m",
+      "hash": "0678d096d44808b3"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::mem_downList_of_memDown": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 291,
+      "name": "mem_downList_of_memDown",
+      "kind": "theorem",
+      "signature": "theorem mem_downList_of_memDown {m v : LiveV} (h : MemDown imp m v) : v \u2208 downList m",
+      "hash": "eeb10d99efa8f027"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_of_mem_downList": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 303,
+      "name": "memDown_of_mem_downList",
+      "kind": "theorem",
+      "signature": "theorem memDown_of_mem_downList : \u2200 m v : LiveV, v \u2208 downList m \u2192 MemDown imp m v",
+      "hash": "f3e531ff038f46e7"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_iff_mem_downList": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 386,
+      "name": "memDown_iff_mem_downList",
+      "kind": "theorem",
+      "signature": "theorem memDown_iff_mem_downList (m v : LiveV) : MemDown imp m v \u2194 v \u2208 downList m",
+      "hash": "17b4b4539d553286"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::down_cylindrical": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 402,
+      "name": "down_cylindrical",
+      "kind": "theorem",
+      "signature": "theorem down_cylindrical : \u2200 v : LiveV, MemDown imp .cylindrical v \u2194 (v = .cylindrical \u2228 v = .assertPK \u2228 v = .linter)",
+      "hash": "dd44fcb2b35aa255"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::down_infoMedium": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 409,
+      "name": "down_infoMedium",
+      "kind": "theorem",
+      "signature": "theorem down_infoMedium : \u2200 v : LiveV, MemDown imp .infoMedium v \u2194 (v = .infoMedium \u2228 v = .task \u2228 v = .linter \u2228 v = .gapDetector \u2228 v = .brainfuck \u2228 v = .interpreter)",
+      "hash": "cf5e974c30b2050e"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::down_discreteness": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 417,
+      "name": "down_discreteness",
+      "kind": "theorem",
+      "signature": "theorem down_discreteness : \u2200 v : LiveV, MemDown imp .discreteness v \u2194 (v = .discreteness \u2228 v = .wheelerBasic \u2228 v = .cellular \u2228 v = .brainfuck \u2228 v = .assertPK)",
+      "hash": "cf3f339caa12f89b"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::liveCover": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 429,
+      "name": "liveCover",
+      "kind": "def",
+      "signature": "def liveCover : List LiveV := [.cylindrical, .infoMedium, .discreteness] /",
+      "hash": "04bbb3c8f5f1a73e"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_cylindrical_linter": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 432,
+      "name": "memDown_cylindrical_linter",
+      "kind": "theorem",
+      "signature": "theorem memDown_cylindrical_linter : MemDown imp .cylindrical .linter := memDown_of_imports imp (by decide) /",
+      "hash": "e6dcde3b1ad891dd"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_infoMedium_linter": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 436,
+      "name": "memDown_infoMedium_linter",
+      "kind": "theorem",
+      "signature": "theorem memDown_infoMedium_linter : MemDown imp .infoMedium .linter := memDown_of_imports imp (by decide) /",
+      "hash": "0a17c9f08cddc865"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_cylindrical_assertPK": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 440,
+      "name": "memDown_cylindrical_assertPK",
+      "kind": "theorem",
+      "signature": "theorem memDown_cylindrical_assertPK : MemDown imp .cylindrical .assertPK := memDown_of_imports imp (by decide) /",
+      "hash": "a853e0cd5d7894cb"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_discreteness_assertPK": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 444,
+      "name": "memDown_discreteness_assertPK",
+      "kind": "theorem",
+      "signature": "theorem memDown_discreteness_assertPK : MemDown imp .discreteness .assertPK := memDown_of_imports imp (by decide) /",
+      "hash": "fdef2c3cd5f29df1"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_infoMedium_brainfuck": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 448,
+      "name": "memDown_infoMedium_brainfuck",
+      "kind": "theorem",
+      "signature": "theorem memDown_infoMedium_brainfuck : MemDown imp .infoMedium .brainfuck := memDown_of_mem_downList _ _ (by decide) /",
+      "hash": "5e607857ea4de53e"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::memDown_discreteness_brainfuck": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 452,
+      "name": "memDown_discreteness_brainfuck",
+      "kind": "theorem",
+      "signature": "theorem memDown_discreteness_brainfuck : MemDown imp .discreteness .brainfuck",
+      "hash": "3c1e9ca22d692375"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::liveHollow_overlap_AB": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 459,
+      "name": "liveHollow_overlap_AB",
+      "kind": "theorem",
+      "signature": "theorem liveHollow_overlap_AB : Overlaps imp .cylindrical .infoMedium := \u27e8.linter, memDown_cylindrical_linter, memDown_infoMedium_linter\u27e9 /",
+      "hash": "7545f8c8b99469e7"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::liveHollow_overlap_AC": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 465,
+      "name": "liveHollow_overlap_AC",
+      "kind": "theorem",
+      "signature": "theorem liveHollow_overlap_AC : Overlaps imp .cylindrical .discreteness := \u27e8.assertPK, memDown_cylindrical_assertPK, memDown_discreteness_assertPK\u27e9 /",
+      "hash": "2d8e921a7a6c901e"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::liveHollow_overlap_BC": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 470,
+      "name": "liveHollow_overlap_BC",
+      "kind": "theorem",
+      "signature": "theorem liveHollow_overlap_BC : Overlaps imp .infoMedium .discreteness := \u27e8.brainfuck, memDown_infoMedium_brainfuck, memDown_discreteness_brainfuck\u27e9",
+      "hash": "b2f531717de7b728"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::liveHollow_triple_empty": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 489,
+      "name": "liveHollow_triple_empty",
+      "kind": "theorem",
+      "signature": "theorem liveHollow_triple_empty : \u00ac \u2203 v : LiveV, MemDown imp .cylindrical v \u2227 MemDown imp .infoMedium v \u2227 MemDown imp .discreteness v",
+      "hash": "c9551a40ccd247c1"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::no_common_ABC": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 496,
+      "name": "no_common_ABC",
+      "kind": "theorem",
+      "signature": "theorem no_common_ABC (v : LiveV) (hA : MemDown imp .cylindrical v) (hB : MemDown imp .infoMedium v) (hC : MemDown imp .discreteness v) : False",
+      "hash": "ff36f22595e742e5"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::gLive": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 509,
+      "name": "gLive",
+      "kind": "def",
+      "signature": "def gLive : OneCochain LiveV (Equiv.Perm ProofKind) := fun i j => if (i = .cylindrical \u2227 j = .infoMedium) \u2228 (i = .infoMedium \u2227 j = .cylindrical) then TriangleWitness.sigma else 1 set_option linter.unusedSimpArgs false in /",
+      "hash": "7964d752230a5f33"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::gLive_isOneCocycle": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 524,
+      "name": "gLive_isOneCocycle",
+      "kind": "theorem",
+      "signature": "theorem gLive_isOneCocycle : IsOneCocycle imp liveCover gLive := by intro i hi j hj k hk hov simp only [liveCover, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hi hj hk rcases hi with rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl <;> rcases hk with rfl | rfl | rfl <;> first | (obtain \u27e8v, h1, h2, h3\u27e9",
+      "hash": "e655f73572dd1491"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::gLive_not_isOneCoboundary": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 544,
+      "name": "gLive_not_isOneCoboundary",
+      "kind": "theorem",
+      "signature": "theorem gLive_not_isOneCoboundary : \u00ac IsOneCoboundary imp liveCover gLive := by rintro \u27e8h, hh\u27e9 have hab",
+      "hash": "e5263ed0be849732"
+    },
+    "PhysProof/Foundations/Metatheory/LiveImportHollow.lean::live_import_hollow_h1": {
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "line": 576,
+      "name": "live_import_hollow_h1",
+      "kind": "theorem",
+      "signature": "theorem live_import_hollow_h1 : H1Nontrivial imp liveCover (Equiv.Perm ProofKind)",
+      "hash": "d52c28be20ee9445"
+    },
     "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean::classifyPhenomenon": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
       "line": 174,
@@ -31459,7 +31683,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::Module": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 125,
+      "line": 129,
       "name": "Module",
       "kind": "def",
       "signature": "def Module : Type := String instance : DecidableEq Module",
@@ -31467,7 +31691,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::ModuleDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 136,
+      "line": 140,
       "name": "ModuleDAG",
       "kind": "structure",
       "signature": "structure ModuleDAG where /",
@@ -31475,7 +31699,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::ImportLE": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 147,
+      "line": 151,
       "name": "ImportLE",
       "kind": "def",
       "signature": "def ImportLE (G : ModuleDAG) (m\u2081 m\u2082 : Module) : Prop := Relation.ReflTransGen G.imports m\u2082 m\u2081 /",
@@ -31483,7 +31707,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::ClassifierRestriction": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 154,
+      "line": 158,
       "name": "ClassifierRestriction",
       "kind": "abbrev",
       "signature": "abbrev ClassifierRestriction := Module \u2192 List (String \u00d7 ProofKind)",
@@ -31491,7 +31715,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::memDown_iff_importLE": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 164,
+      "line": 168,
       "name": "memDown_iff_importLE",
       "kind": "theorem",
       "signature": "theorem memDown_iff_importLE (G : ModuleDAG) (m v : Module) : CechSet.MemDown G.imports m v \u2194 ImportLE G v m",
@@ -31499,7 +31723,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H0GlobalSections": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 191,
+      "line": 195,
       "name": "H0GlobalSections",
       "kind": "def",
       "signature": "def H0GlobalSections (G : ModuleDAG) (classify : ClassifierRestriction) : Prop := CechSet.IsGlobalSection G.imports G.modules classify \u2227 CechSet.GluingProperty G.imports G.modules (List (String \u00d7 ProofKind)) /",
@@ -31507,7 +31731,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H0_global_sections_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 206,
+      "line": 210,
       "name": "H0_global_sections_unconditional",
       "kind": "theorem",
       "signature": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : H0GlobalSections G classify",
@@ -31515,7 +31739,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H1CechBlocked": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 230,
+      "line": 239,
       "name": "H1CechBlocked",
       "kind": "def",
       "signature": "def H1CechBlocked (G : ModuleDAG) (classify : ClassifierRestriction) : Prop := CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind) \u2194 \u2203 m \u2208 G.modules, \u2203 t \u2208 classify m, t.2 = ProofKind.specified /",
@@ -31523,7 +31747,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2CechCornucopia": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 247,
+      "line": 256,
       "name": "H2CechCornucopia",
       "kind": "def",
       "signature": "def H2CechCornucopia (G : ModuleDAG) (classify : ClassifierRestriction) : Prop := CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind) \u2194 \u2203 m \u2208 G.modules, \u2203 t \u2208 classify m, t.2 = ProofKind.axiomDischarged",
@@ -31531,7 +31755,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::triangleDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 260,
+      "line": 269,
       "name": "triangleDAG",
       "kind": "def",
       "signature": "def triangleDAG : ModuleDAG where modules",
@@ -31539,7 +31763,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::emptyDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 267,
+      "line": 276,
       "name": "emptyDAG",
       "kind": "def",
       "signature": "def emptyDAG : ModuleDAG where modules",
@@ -31547,7 +31771,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::tetrahedronDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 279,
+      "line": 288,
       "name": "tetrahedronDAG",
       "kind": "def",
       "signature": "def tetrahedronDAG : ModuleDAG where modules",
@@ -31555,7 +31779,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H1_cech_blocked_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 300,
+      "line": 313,
       "name": "H1_cech_blocked_unconditional",
       "kind": "theorem",
       "signature": "theorem H1_cech_blocked_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H1CechBlocked G classify \u2227 CechSet.H1Nontrivial G.imports G.modules (Equiv.Perm ProofKind)",
@@ -31563,7 +31787,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2_cech_cornucopia_satisfiable": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 318,
+      "line": 331,
       "name": "H2_cech_cornucopia_satisfiable",
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_satisfiable : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify",
@@ -31571,7 +31795,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::H2_cech_cornucopia_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 354,
+      "line": 367,
       "name": "H2_cech_cornucopia_unconditional",
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_unconditional : \u2203 (G : ModuleDAG) (classify : ClassifierRestriction), H2CechCornucopia G classify \u2227 CechSet.H2Nontrivial G.imports G.modules (Equiv.Perm ProofKind)",
@@ -31579,7 +31803,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_specified_to_H1_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 408,
+      "line": 421,
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty)",
@@ -31587,7 +31811,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 448,
+      "line": 461,
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty)",
@@ -31595,7 +31819,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::SheafOfSorriesAgenda": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 480,
+      "line": 493,
       "name": "SheafOfSorriesAgenda",
       "kind": "structure",
       "signature": "structure SheafOfSorriesAgenda where /",
@@ -31603,7 +31827,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::registeredClaims": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 504,
+      "line": 517,
       "name": "registeredClaims",
       "kind": "def",
       "signature": "def registeredClaims : List String := [ \"H0GlobalSections\" , \"H1CechBlocked\" , \"H2CechCornucopia\" , \"correspondence_falsifier_specified_to_H1\" , \"correspondence_falsifier_axiom_discharged_to_H2\" ] example : registeredClaims.length = 5",
@@ -31611,7 +31835,7 @@
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::registeredUnconditionalCompanions": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 524,
+      "line": 537,
       "name": "registeredUnconditionalCompanions",
       "kind": "def",
       "signature": "def registeredUnconditionalCompanions : List String := [ \"H0_global_sections_unconditional\" , \"H1_cech_blocked_unconditional\" , \"H2_cech_cornucopia_unconditional\" , \"correspondence_falsifier_specified_to_H1_unconditional\" , \"correspondence_falsifier_axiom_discharged_to_H2_unconditional\" ] example : registeredUnconditionalCompanions.length = 5",
@@ -34208,6 +34432,222 @@
       "kind": "theorem",
       "signature": "theorem tao_divergence : (\u2200 i, IsMaxOn (twoGoals i) naturalRegime 1) \u2227 (\u2200 p : \u211d \u2192 \u211d, FaithfulProxy p twoGoals extendedRegime \u2192 \u00ac \u2203 x \u2208 extendedRegime, IsMaxOn p extendedRegime x)",
       "hash": "95ef643ace746970"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::RoadStage.name": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 202,
+      "name": "RoadStage.name",
+      "kind": "def",
+      "signature": "def RoadStage.name : RoadStage \u2192 String | .pvm_integration => \"pvm_integration\" | .pvm_bridge => \"pvm_bridge\" | .spectral_thm => \"spectral_thm\" | .stones_thm => \"stones_thm\" | .ovd => \"ovd\" | .wightman => \"wightman\" | .wick_rotation => \"wick_rotation\" | .os_recon => \"os_recon\" | .continuum => \"continuum\" | .lattice_limit => \"lattice_limit\" | .ym_mass_gap => \"ym_mass_gap\" /",
+      "hash": "e5a7774315580292"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::StageMeta": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 217,
+      "name": "StageMeta",
+      "kind": "structure",
+      "signature": "structure StageMeta where /",
+      "hash": "8d1d36d36b108bdc"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::RoadStage.info": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 245,
+      "name": "RoadStage.info",
+      "kind": "def",
+      "signature": "def RoadStage.info : RoadStage \u2192 StageMeta | .pvm_integration => \u27e8true, true, false\u27e9 | .pvm_bridge => \u27e8true, false, false\u27e9 | .spectral_thm => \u27e8true, false, false\u27e9 | .stones_thm => \u27e8true, true, false\u27e9 | .ovd => \u27e8true, true, false\u27e9 | .wightman => \u27e8true, false, false\u27e9 | .wick_rotation => \u27e8true, true, false\u27e9 | .os_recon => \u27e8false, true, true\u27e9 | .continuum => \u27e8true, false, false\u27e9 | .lattice_limit => \u27e8false, false, true\u27e9 | .ym_mass_gap => \u27e8true, true, false\u27e9 /",
+      "hash": "fc02f51501de6fcd"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::RoadStage.all": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 260,
+      "name": "RoadStage.all",
+      "kind": "def",
+      "signature": "def RoadStage.all : List RoadStage := [.pvm_integration, .pvm_bridge, .spectral_thm, .stones_thm, .ovd, .wightman, .wick_rotation, .os_recon, .continuum, .lattice_limit, .ym_mass_gap] /-! ## Part II: The honest-count classification -/ /",
+      "hash": "e7d0e1b3b8187a79"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::RoadStage.remaining": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 269,
+      "name": "RoadStage.remaining",
+      "kind": "def",
+      "signature": "def RoadStage.remaining (s : RoadStage) : Bool := s.info.axiomGrade || s.info.hasSorry || !s.info.done /",
+      "hash": "b03d6b4f06d5ad9c"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::remaining_def": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 273,
+      "name": "remaining_def",
+      "kind": "theorem",
+      "signature": "theorem remaining_def (s : RoadStage) : s.remaining = (s.info.axiomGrade || s.info.hasSorry || !s.info.done)",
+      "hash": "05d9de31c807f1fe"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::road_length": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 277,
+      "name": "road_length",
+      "kind": "theorem",
+      "signature": "theorem road_length : RoadStage.all.length = 11 := by decide /",
+      "hash": "77d443088fbe7028"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::road_all_complete": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 280,
+      "name": "road_all_complete",
+      "kind": "theorem",
+      "signature": "theorem road_all_complete (s : RoadStage) : s \u2208 RoadStage.all := by cases s <;> decide /",
+      "hash": "7f1de37238b30278"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::road_all_nodup": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 284,
+      "name": "road_all_nodup",
+      "kind": "theorem",
+      "signature": "theorem road_all_nodup : RoadStage.all.Nodup := by decide /",
+      "hash": "9c51f9266c3f6efa"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::road_remaining_count": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 289,
+      "name": "road_remaining_count",
+      "kind": "theorem",
+      "signature": "theorem road_remaining_count : (RoadStage.all.filter RoadStage.remaining).length = 7",
+      "hash": "dcb17bcce6362481"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::road_remaining_stages": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 295,
+      "name": "road_remaining_stages",
+      "kind": "theorem",
+      "signature": "theorem road_remaining_stages : RoadStage.all.filter RoadStage.remaining = [.pvm_integration, .stones_thm, .ovd, .wick_rotation, .os_recon, .lattice_limit, .ym_mass_gap]",
+      "hash": "e1344ece396730d2"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::stageNet": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 309,
+      "name": "stageNet",
+      "kind": "def",
+      "signature": "noncomputable def stageNet (r : RoadStage \u2192 \u211d) (s : RoadStage) : Net := .stage s.name (r s) /",
+      "hash": "975e0ffb69d8950b"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::stageNet_capacity": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 313,
+      "name": "stageNet_capacity",
+      "kind": "theorem",
+      "signature": "theorem stageNet_capacity (r : RoadStage \u2192 \u211d) (s : RoadStage) : (stageNet r s).capacity = r s",
+      "hash": "8e801c5e4639048c"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadDownstream": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 320,
+      "name": "liveRoadDownstream",
+      "kind": "def",
+      "signature": "noncomputable def liveRoadDownstream (r : RoadStage \u2192 \u211d) : Net := .series (stageNet r .pvm_bridge) (.series (stageNet r .spectral_thm) (.series (stageNet r .stones_thm) (.series (stageNet r .ovd) (.series (stageNet r .wightman) (.series (stageNet r .wick_rotation) (.series (stageNet r .os_recon) (.series (stageNet r .continuum) (.series (stageNet r .lattice_limit) (stageNet r .ym_mass_gap))))))))) /",
+      "hash": "f4a283ac3a5648f5"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadNet": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 334,
+      "name": "liveRoadNet",
+      "kind": "def",
+      "signature": "noncomputable def liveRoadNet (r : RoadStage \u2192 \u211d) : Net := .series (stageNet r .pvm_integration) (liveRoadDownstream r) /",
+      "hash": "0f1ebd0e4f02cd8c"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadNet_isChain": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 339,
+      "name": "liveRoadNet_isChain",
+      "kind": "theorem",
+      "signature": "theorem liveRoadNet_isChain (r : RoadStage \u2192 \u211d) : (liveRoadNet r).IsChain := by refine \u27e8trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial\u27e9 /",
+      "hash": "e6a158166b57cb92"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadDownstream_isChain": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 344,
+      "name": "liveRoadDownstream_isChain",
+      "kind": "theorem",
+      "signature": "theorem liveRoadDownstream_isChain (r : RoadStage \u2192 \u211d) : (liveRoadDownstream r).IsChain",
+      "hash": "0251370610a29d59"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadNet_stageCaps": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 351,
+      "name": "liveRoadNet_stageCaps",
+      "kind": "theorem",
+      "signature": "theorem liveRoadNet_stageCaps (r : RoadStage \u2192 \u211d) : (liveRoadNet r).stageCaps = RoadStage.all.map r",
+      "hash": "575a15384c690b5b"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadNet_capacity": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 356,
+      "name": "liveRoadNet_capacity",
+      "kind": "theorem",
+      "signature": "theorem liveRoadNet_capacity (r : RoadStage \u2192 \u211d) : (liveRoadNet r).capacity = min (r .pvm_integration) (min (r .pvm_bridge) (min (r .spectral_thm) (min (r .stones_thm) (min (r .ovd) (min (r .wightman) (min (r .wick_rotation) (min (r .os_recon) (min (r .continuum) (min (r .lattice_limit) (r .ym_mass_gap))))))))))",
+      "hash": "764aa680a8cba136"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoadDownstream_capacity": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 364,
+      "name": "liveRoadDownstream_capacity",
+      "kind": "theorem",
+      "signature": "theorem liveRoadDownstream_capacity (r : RoadStage \u2192 \u211d) : (liveRoadDownstream r).capacity = min (r .pvm_bridge) (min (r .spectral_thm) (min (r .stones_thm) (min (r .ovd) (min (r .wightman) (min (r .wick_rotation) (min (r .os_recon) (min (r .continuum) (min (r .lattice_limit) (r .ym_mass_gap)))))))))",
+      "hash": "dd03d91a1802b9c7"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoad_bottleneck": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 374,
+      "name": "liveRoad_bottleneck",
+      "kind": "theorem",
+      "signature": "theorem liveRoad_bottleneck (r : RoadStage \u2192 \u211d) : IsLeast {c : \u211d | c \u2208 (liveRoadNet r).stageCaps} (liveRoadNet r).capacity",
+      "hash": "e6cb5ae61e022ef6"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoad_capacity_le_stage": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 379,
+      "name": "liveRoad_capacity_le_stage",
+      "kind": "theorem",
+      "signature": "theorem liveRoad_capacity_le_stage (r : RoadStage \u2192 \u211d) (s : RoadStage) : (liveRoadNet r).capacity \u2264 r s",
+      "hash": "7e17fd946c99e177"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoad_capacity_attained": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 387,
+      "name": "liveRoad_capacity_attained",
+      "kind": "theorem",
+      "signature": "theorem liveRoad_capacity_attained (r : RoadStage \u2192 \u211d) : \u2203 s : RoadStage, (liveRoadNet r).capacity = r s",
+      "hash": "af05dfe02a9f3433"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoad_saturation": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 398,
+      "name": "liveRoad_saturation",
+      "kind": "theorem",
+      "signature": "theorem liveRoad_saturation (r : RoadStage \u2192 \u211d) (upstream : Net) : (Net.series upstream (liveRoadDownstream r)).capacity \u2264 (liveRoadDownstream r).capacity",
+      "hash": "1d608f8404cf8d53"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoad_nonbottleneck_speedup_useless": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 408,
+      "name": "liveRoad_nonbottleneck_speedup_useless",
+      "kind": "theorem",
+      "signature": "theorem liveRoad_nonbottleneck_speedup_useless (r : RoadStage \u2192 \u211d) (up' : Net) (hb : (liveRoadDownstream r).capacity \u2264 r .pvm_integration) (hc : r .pvm_integration \u2264 up'.capacity) : (Net.series up' (liveRoadDownstream r)).capacity = (liveRoadNet r).capacity",
+      "hash": "83b8164f9b4bf967"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::liveRoad_speedup_le_amdahl": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 420,
+      "name": "liveRoad_speedup_le_amdahl",
+      "kind": "theorem",
+      "signature": "theorem liveRoad_speedup_le_amdahl (r : RoadStage \u2192 \u211d) (up' : Net) (hpos : 0 < r .pvm_integration) (hle : r .pvm_integration \u2264 (liveRoadDownstream r).capacity) : (Net.series up' (liveRoadDownstream r)).capacity / (liveRoadNet r).capacity \u2264 (liveRoadDownstream r).capacity / r .pvm_integration",
+      "hash": "24b0abcf620453dc"
+    },
+    "PhysProof/Foundations/ProofEconomy/LiveRoad.lean::slowOSRecon": {
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "line": 452,
+      "name": "slowOSRecon",
+      "kind": "def",
+      "signature": "noncomputable def slowOSRecon : RoadStage \u2192 \u211d | .os_recon => 2 | .pvm_integration => 10 | .pvm_bridge => 10 | .spectral_thm => 10 | .stones_thm => 10 | .ovd => 10 | .wightman => 10 | .wick_rotation => 10 | .continuum => 10 | .lattice_limit => 10 | .ym_mass_gap => 10 /",
+      "hash": "ad68495ea0ebb093"
     },
     "PhysProof/Foundations/ProofEconomy/Pipeline.lean::Net.capacity": {
       "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
@@ -41824,6 +42264,110 @@
       "kind": "theorem",
       "signature": "theorem norm_star_transport_sub_first_order_le [NormedStarGroup \ud835\udd38] {T C : \u211d} (hT : 0 \u2264 T) (hCnn : 0 \u2264 C) {A g : \u211d \u2192 \ud835\udd38} (hAc : ContinuousOn A (Icc 0 T)) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hanti : \u2200 t, star (A t) = -A t) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016star (g T) - (1 + \u222b t in (0 : \u211d)..T, A t)\u2016 \u2264 C * (C * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp (C * T)) * T) * T",
       "hash": "a3f75c38825993f9"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_mul_sub_one_sub_add_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2685,
+      "name": "norm_mul_sub_one_sub_add_le",
+      "kind": "theorem",
+      "signature": "theorem norm_mul_sub_one_sub_add_le {x y X Y : \ud835\udd38} {rx ry mx my : \u211d} (hx : \u2016x - (1 + X)\u2016 \u2264 rx) (hy : \u2016y - (1 + Y)\u2016 \u2264 ry) (hX : \u2016X\u2016 \u2264 mx) (hY : \u2016Y\u2016 \u2264 my) : \u2016x * y - (1 + (X + Y))\u2016 \u2264 ry + rx + mx * my + mx * ry + rx * my + rx * ry",
+      "hash": "1237c8d85dfa4004"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::prodErr": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2728,
+      "name": "prodErr",
+      "kind": "def",
+      "signature": "def prodErr (rA mA rB mB : \u211d) : \u211d := rB + rA + mA * mB + mA * rB + rA * mB + rA * rB /",
+      "hash": "36422aff31b2b757"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_mul_sub_one_sub_add_le'": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2732,
+      "name": "norm_mul_sub_one_sub_add_le'",
+      "kind": "theorem",
+      "signature": "theorem norm_mul_sub_one_sub_add_le' {x y X Y : \ud835\udd38} {rx ry mx my : \u211d} (hx : \u2016x - (1 + X)\u2016 \u2264 rx) (hy : \u2016y - (1 + Y)\u2016 \u2264 ry) (hX : \u2016X\u2016 \u2264 mx) (hY : \u2016Y\u2016 \u2264 my) : \u2016x * y - (1 + (X + Y))\u2016 \u2264 prodErr rx mx ry my",
+      "hash": "d9d0a8fea49e025d"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_mul4_sub_one_sub_add_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2751,
+      "name": "norm_mul4_sub_one_sub_add_le",
+      "kind": "theorem",
+      "signature": "theorem norm_mul4_sub_one_sub_add_le {x y z w X Y Z W : \ud835\udd38} {rx ry rz rw mx my mz mw : \u211d} (hx : \u2016x - (1 + X)\u2016 \u2264 rx) (hy : \u2016y - (1 + Y)\u2016 \u2264 ry) (hz : \u2016z - (1 + Z)\u2016 \u2264 rz) (hw : \u2016w - (1 + W)\u2016 \u2264 rw) (hX : \u2016X\u2016 \u2264 mx) (hY : \u2016Y\u2016 \u2264 my) (hZ : \u2016Z\u2016 \u2264 mz) (hW : \u2016W\u2016 \u2264 mw) : \u2016x * y * z * w - (1 + (X + Y + Z + W))\u2016 \u2264 prodErr (prodErr (prodErr rx mx ry my) (mx + my) rz mz) (mx + my + mz) rw mw",
+      "hash": "870333ee2332b96e"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::bottom_intervalIntegrable": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2785,
+      "name": "bottom_intervalIntegrable",
+      "kind": "theorem",
+      "signature": "theorem bottom_intervalIntegrable (a b : \u211d) : IntervalIntegrable P.bottom MeasureTheory.volume a b",
+      "hash": "60aee58931fd97e1"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::top_intervalIntegrable": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2789,
+      "name": "top_intervalIntegrable",
+      "kind": "theorem",
+      "signature": "theorem top_intervalIntegrable (T a b : \u211d) : IntervalIntegrable (P.top T) MeasureTheory.volume a b",
+      "hash": "77adc815eccbf5e1"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::right_intervalIntegrable": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2793,
+      "name": "right_intervalIntegrable",
+      "kind": "theorem",
+      "signature": "theorem right_intervalIntegrable (S a b : \u211d) : IntervalIntegrable (P.right S) MeasureTheory.volume a b",
+      "hash": "e4880cc301191470"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::left_intervalIntegrable": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2797,
+      "name": "left_intervalIntegrable",
+      "kind": "theorem",
+      "signature": "theorem left_intervalIntegrable (a b : \u211d) : IntervalIntegrable P.left MeasureTheory.volume a b",
+      "hash": "09a2b7c5b21d03c1"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::edge_firstOrder_sum": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2820,
+      "name": "edge_firstOrder_sum",
+      "kind": "theorem",
+      "signature": "theorem edge_firstOrder_sum (S T : \u211d) : (\u222b \u03c4 in (0 : \u211d)..T, P.left \u03c4) + (\u222b \u03c3 in (0 : \u211d)..S, P.top T \u03c3) + (-\u222b \u03c4 in (0 : \u211d)..T, P.right S \u03c4) + (-\u222b \u03c3 in (0 : \u211d)..S, P.bottom \u03c3) = P.firstOrderTerm S T",
+      "hash": "48153e14c0c53f0d"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_rectangleHolonomy_sub_firstOrder_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2865,
+      "name": "norm_rectangleHolonomy_sub_firstOrder_le",
+      "kind": "theorem",
+      "signature": "theorem norm_rectangleHolonomy_sub_firstOrder_le [NormedStarGroup \ud835\udd38] {S T : \u211d} {gb gr gt gl : \u211d \u2192 \ud835\udd38} {r m : \u211d} (hlr : \u2016star (gl T) - (1 + \u222b \u03c4 in (0 : \u211d)..T, P.left \u03c4)\u2016 \u2264 r) (htr : \u2016star (gt S) - (1 + \u222b \u03c3 in (0 : \u211d)..S, P.top T \u03c3)\u2016 \u2264 r) (hrr : \u2016gr T - (1 + -\u222b \u03c4 in (0 : \u211d)..T, P.right S \u03c4)\u2016 \u2264 r) (hbr : \u2016gb S - (1 + -\u222b \u03c3 in (0 : \u211d)..S, P.bottom \u03c3)\u2016 \u2264 r) (hlm : \u2016\u222b \u03c4 in (0 : \u211d)..T, P.left \u03c4\u2016 \u2264 m) (htm : \u2016\u222b \u03c3 in (0 : \u211d)..S, P.top T \u03c3\u2016 \u2264 m) (hrm : \u2016-\u222b \u03c4 in (0 : \u211d)..T, P.right S \u03c4\u2016 \u2264 m) (hbm : \u2016-\u222b \u03c3 in ",
+      "hash": "340b3318f6982d45"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_rectangleHolonomy_sub_one_le'": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2891,
+      "name": "norm_rectangleHolonomy_sub_one_le'",
+      "kind": "theorem",
+      "signature": "theorem norm_rectangleHolonomy_sub_one_le' [NormedStarGroup \ud835\udd38] {L : \u211d} (hL\u2081 : \u2200 \u03c3 t t' : \u211d, \u2016P.A\u2081 \u03c3 t - P.A\u2081 \u03c3 t'\u2016 \u2264 L * |t - t'|) (hL\u2082 : \u2200 s s' \u03c4 : \u211d, \u2016P.A\u2082 s \u03c4 - P.A\u2082 s' \u03c4\u2016 \u2264 L * |s - s'|) {S T : \u211d} (hS : 0 \u2264 S) (hT : 0 \u2264 T) {gb gr gt gl : \u211d \u2192 \ud835\udd38} {r m : \u211d} (hlr : \u2016star (gl T) - (1 + \u222b \u03c4 in (0 : \u211d)..T, P.left \u03c4)\u2016 \u2264 r) (htr : \u2016star (gt S) - (1 + \u222b \u03c3 in (0 : \u211d)..S, P.top T \u03c3)\u2016 \u2264 r) (hrr : \u2016gr T - (1 + -\u222b \u03c4 in (0 : \u211d)..T, P.right S \u03c4)\u2016 \u2264 r) (hbr : \u2016gb S - (1 + -\u222b \u03c3 in (0 : \u211d)..S, P.bottom \u03c3)\u2016 \u2264 r)",
+      "hash": "c831aabbbd4547ff"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_edge_integral_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2940,
+      "name": "norm_edge_integral_le",
+      "kind": "theorem",
+      "signature": "theorem norm_edge_integral_le {\u03b5 : \u211d} (h\u03b5 : 0 \u2264 \u03b5) (f : \u211d \u2192 \ud835\udd38) (hf : \u2200 t, \u2016f t\u2016 \u2264 (P.bd : \u211d)) : \u2016\u222b t in (0 : \u211d)..\u03b5, f t\u2016 \u2264 (P.bd : \u211d) * \u03b5",
+      "hash": "f365f1f01faef6c5"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::norm_squareHolonomy_sub_one_le": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 2957,
+      "name": "norm_squareHolonomy_sub_one_le",
+      "kind": "theorem",
+      "signature": "theorem norm_squareHolonomy_sub_one_le [NormedStarGroup \ud835\udd38] {L \u03b5 : \u211d} (hL\u2081 : \u2200 \u03c3 t t' : \u211d, \u2016P.A\u2081 \u03c3 t - P.A\u2081 \u03c3 t'\u2016 \u2264 L * |t - t'|) (hL\u2082 : \u2200 s s' \u03c4 : \u211d, \u2016P.A\u2082 s \u03c4 - P.A\u2082 s' \u03c4\u2016 \u2264 L * |s - s'|) (h\u03b5 : 0 \u2264 \u03b5) {gb gr gt gl : \u211d \u2192 \ud835\udd38} (hlr : \u2016star (gl \u03b5) - (1 + \u222b \u03c4 in (0 : \u211d)..\u03b5, P.left \u03c4)\u2016 \u2264 (P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) (htr : \u2016star (gt \u03b5) - (1 + \u222b \u03c3 in (0 : \u211d)..\u03b5, P.top \u03b5 \u03c3)\u2016 \u2264 (P.bd : \u211d) * ((P.bd : \u211d) * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp ((P.bd : \u211d) * \u03b5)) * \u03b5) * \u03b5) (hr",
+      "hash": "29d5d692e384df59"
     },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",

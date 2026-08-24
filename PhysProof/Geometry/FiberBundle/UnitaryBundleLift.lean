@@ -2997,6 +2997,87 @@ theorem norm_squareHolonomy_sub_one_le [NormedStarGroup 𝔸] {L ε : ℝ}
 
 end PlanarConnection
 
+/-! ### Is the bound informative? (session 883)
+
+An `O(ε²)` bound that never gets small is not a statement about second order,
+it is a statement about nothing. `norm_squareHolonomy_sub_one_le`'s right-hand
+side is a `prodErr` tower over an exponential and it is not obvious by
+inspection that it vanishes with `ε`.
+
+It does, and this names it and proves it. `squareBound` is the theorem's
+right-hand side as a function of the side length; it is `0` at `ε = 0` and
+continuous, so it tends to `0` as the square shrinks.
+
+What this does *not* establish is the **rate** — that the bound is `Θ(ε²)`
+rather than merely `o(1)`. Every term visibly carries at least two factors of
+`ε`, so the rate is there to be extracted, and extracting it is a separate
+statement about `squareBound / ε²`. -/
+
+/-- **The square bound as a function of the side length.** `C` is the
+connection's coefficient bound, `nrm` is `‖(1 : 𝔸)‖`, `L` the transverse
+Lipschitz constant. Definitionally the right-hand side of
+`PlanarConnection.norm_squareHolonomy_sub_one_le`. -/
+noncomputable def squareBound (C nrm L ε : ℝ) : ℝ :=
+  (L * ε * ε + L * ε * ε)
+    + prodErr
+        (prodErr
+          (prodErr (C * (C * (nrm * Real.exp (C * ε)) * ε) * ε) (C * ε)
+            (C * (C * (nrm * Real.exp (C * ε)) * ε) * ε) (C * ε))
+          (C * ε + C * ε)
+          (C * (C * (nrm * Real.exp (C * ε)) * ε) * ε) (C * ε))
+        (C * ε + C * ε + C * ε)
+        (C * (C * (nrm * Real.exp (C * ε)) * ε) * ε) (C * ε)
+
+/-- **A degenerate square has bound zero.** Every term carries at least one
+factor of `ε`, so the whole tower collapses. -/
+@[simp] theorem squareBound_zero (C nrm L : ℝ) : squareBound C nrm L 0 = 0 := by
+  simp [squareBound, prodErr]
+
+/-- **The bound is continuous in the side length.** A polynomial in `ε` and
+`Real.exp (C · ε)`. -/
+theorem continuous_squareBound (C nrm L : ℝ) :
+    Continuous (squareBound C nrm L) := by
+  unfold squareBound prodErr
+  fun_prop
+
+/-- **The bound vanishes as the square shrinks.** Continuity plus the value at
+`0` — which is what makes `norm_squareHolonomy_sub_one_le` a statement about
+small squares rather than a true inequality that never bites.
+
+The *rate* is not established here: this says `o(1)`, and every term carries at
+least two factors of `ε` so `O(ε²)` is available, but that is a separate
+statement about `squareBound / ε²`. -/
+theorem tendsto_squareBound_zero (C nrm L : ℝ) :
+    Filter.Tendsto (squareBound C nrm L) (nhds 0) (nhds 0) := by
+  have h := (continuous_squareBound C nrm L).continuousAt (x := (0 : ℝ))
+  rwa [ContinuousAt, squareBound_zero] at h
+
+namespace PlanarConnection
+
+variable (P : PlanarConnection 𝔸)
+
+/-- **The theorem's right-hand side is `squareBound`.** By `rfl`; stated so the
+vanishing above transfers to `norm_squareHolonomy_sub_one_le` without anyone
+re-reading the tower. -/
+theorem squareHolonomy_bound_eq (L ε : ℝ) :
+    (L * ε * ε + L * ε * ε)
+      + prodErr
+          (prodErr
+            (prodErr
+              ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+              ((P.bd : ℝ) * ε)
+              ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+              ((P.bd : ℝ) * ε))
+            ((P.bd : ℝ) * ε + (P.bd : ℝ) * ε)
+            ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+            ((P.bd : ℝ) * ε))
+          ((P.bd : ℝ) * ε + (P.bd : ℝ) * ε + (P.bd : ℝ) * ε)
+          ((P.bd : ℝ) * ((P.bd : ℝ) * (‖(1 : 𝔸)‖ * Real.exp ((P.bd : ℝ) * ε)) * ε) * ε)
+          ((P.bd : ℝ) * ε)
+      = squareBound (P.bd : ℝ) ‖(1 : 𝔸)‖ L ε := rfl
+
+end PlanarConnection
+
 -- Type-check verification (Core Principle 6)
 #check @PlanarConnection
 #check @PlanarConnection.exists_rectangleHolonomy
@@ -3027,6 +3108,8 @@ end PlanarConnection
 #check @PlanarConnection.norm_rectangleHolonomy_sub_firstOrder_le
 #check @PlanarConnection.norm_rectangleHolonomy_sub_one_le'
 #check @PlanarConnection.norm_squareHolonomy_sub_one_le
+#check @squareBound
+#check @tendsto_squareBound_zero
 
 end PlanarConnections
 
@@ -3174,6 +3257,11 @@ assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_rectangleHolonomy_sub_on
 -- s882: the square, with constants from the connection alone.
 assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_edge_integral_le
 assert_no_sorry UnitaryBundleLift.PlanarConnection.norm_squareHolonomy_sub_one_le
+-- s883: is the bound informative?
+assert_no_sorry UnitaryBundleLift.squareBound_zero
+assert_no_sorry UnitaryBundleLift.continuous_squareBound
+assert_no_sorry UnitaryBundleLift.tendsto_squareBound_zero
+assert_no_sorry UnitaryBundleLift.PlanarConnection.squareHolonomy_bound_eq
 end PhysProof
 -- ============================================================
 
@@ -3330,5 +3418,11 @@ assert_pure_kernel PlanarConnection.norm_rectangleHolonomy_sub_one_le'
 -- s882: the square, with constants from the connection alone.
 assert_pure_kernel PlanarConnection.norm_edge_integral_le
 assert_pure_kernel PlanarConnection.norm_squareHolonomy_sub_one_le
+-- s883: is the bound informative?
+assert_pure_kernel squareBound
+assert_pure_kernel squareBound_zero
+assert_pure_kernel continuous_squareBound
+assert_pure_kernel tendsto_squareBound_zero
+assert_pure_kernel PlanarConnection.squareHolonomy_bound_eq
 end PhysProof.UnitaryBundleLift
 -- ============================================================

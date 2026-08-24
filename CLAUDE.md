@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-21T22:16:49-06:00 -->
+<!-- Last updated: 2026-08-24T10:32:36-06:00 -->
 
 ## Current Project State
 
@@ -315,13 +315,10 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       882 sessions
+       883 sessions
 
 ### Next Priority
-1. **Identify the second-order term** — the new arc, rated HARD.
-2. **Multiplicativity under subdivision** — the interior-edge cancellation that
-   would let many small squares compose into a large one, which is what a
-   continuum limit needs.
-3. **Instantiate at `constPlanar quatI quatJ`** with `ε = π/2` and compare the
-   bound against the exact answer `−1` (s865) — a numeric sanity check that the
-   budget is not absurdly loose.
+1. **The rate** — `squareBound C nrm L ε / ε²` is bounded as `ε → 0`. Every
+   term carries two factors of `ε`; the argument is division and a limit.
+2. **Identify the second-order term as `−ε²·F`** — the next arc, HARD.
+3. **Multiplicativity under subdivision** — untouched.

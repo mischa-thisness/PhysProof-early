@@ -1,0 +1,89 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Session 883: the O epsilon squared bound is named as a function of the side length and proved to vanish as the square shrinks, which is what makes it an estimate; the rate is available but not yet proved">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 22, 400, 16, "Session 883 - a bound that never gets small says nothing")
+  (735, 20, 50, 10, "PROVED")
+  (40, 47, 470, 10, "squareBound C nrm L 0 = 0, and it is continuous")
+  (40, 78, 200, 10, "ASSERTED TWICE IN PROSE")
+  (56, 108, 250, 10, "s881, s882: every term is O(eps sq)")
+  (56, 132, 250, 10, "true, and said in a journal")
+  (330, 130, 12, 14, "now")
+  (400, 78, 200, 10, "PROVED, IN PART")
+  (416, 108, 250, 10, "vanishes as eps goes to 0")
+  (416, 132, 250, 10, "the RATE is still prose")
+  (56, 190, 240, 9, "a three-deep prodErr tower over exp")
+  (416, 190, 240, 9, "o(1) proved, Theta(eps sq) available")
+  (676, 112, 190, 10, "prove the weakest")
+  (676, 126, 190, 10, "honest version and")
+  (676, 140, 190, 10, "NAME the gap")
+  (40, 220, 500, 11, "an estimate is only an estimate if it vanishes")
+  (40, 258, 430, 11, "tendsto_squareBound_zero, pure kernel")
+  (620, 258, 190, 10, "UnitaryBundleLift.lean:3050")
+  (40, 294, 440, 9, "s883 - the minimum sanity condition, checked")
+-->
+  <defs>
+    <linearGradient id="s883bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a2a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#s883bg)"/>
+
+  <text x="40" y="22" font-family="Georgia,serif" font-style="italic"
+        font-size="16" fill="#e7eefc">Session 883 · a bound that never gets small says nothing</text>
+  <rect x="726" y="9" width="72" height="16" rx="8" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="735" y="20" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.4" fill="#6ee7b7">PROVED</text>
+  <text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">squareBound C nrm L 0 = 0, and it is continuous</text>
+
+  <text x="40" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">ASSERTED TWICE IN PROSE</text>
+  <text x="56" y="108" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e0b88a">s881, s882: every term is O(ε²)</text>
+  <text x="56" y="132" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fa3c0">true, and said in a journal</text>
+  <line x1="56" y1="164" x2="296" y2="164" stroke="#3d4c66" stroke-width="1"/>
+  <path d="M56 158 L120 158 L184 160 L248 162 L296 163" fill="none"
+        stroke="#e0b88a" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="56" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">a three-deep prodErr tower over exp</text>
+
+  <text x="330" y="130" font-family="Georgia,serif" font-style="italic"
+        font-size="14" fill="#5b6b86">now</text>
+
+  <text x="400" y="78" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        letter-spacing="1.2" fill="#5b6b86">PROVED, IN PART</text>
+  <text x="416" y="108" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">vanishes as ε → 0</text>
+  <text x="416" y="132" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#e0b88a">the RATE is still prose</text>
+  <line x1="416" y1="164" x2="656" y2="164" stroke="#3d4c66" stroke-width="1"/>
+  <path d="M416 164 C 470 164, 530 150, 590 128 C 620 116, 640 106, 656 100"
+        fill="none" stroke="#6ee7b7" stroke-width="2.4"/>
+  <circle cx="416" cy="164" r="4" fill="#6ee7b7"/>
+  <text x="416" y="190" font-family="Helvetica,Arial,sans-serif" font-size="9"
+        fill="#8fa3c0">o(1) proved, Θ(ε²) available</text>
+
+  <line x1="662" y1="96" x2="662" y2="180" stroke="#22304a" stroke-width="1"/>
+  <text x="676" y="112" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">prove the weakest</text>
+  <text x="676" y="126" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#c9d8f0">honest version and</text>
+  <text x="676" y="140" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#6ee7b7">NAME the gap</text>
+
+  <text x="40" y="220" font-family="Georgia,serif" font-style="italic" font-size="11"
+        fill="#9fb4d4">an estimate is only an estimate if it vanishes</text>
+
+  <line x1="40" y1="240" x2="860" y2="240" stroke="#22304a" stroke-width="1"/>
+  <text x="40" y="258" font-family="Georgia,serif" font-size="11" fill="#c9d8f0">tendsto_squareBound_zero, pure kernel</text>
+  <text x="620" y="258" font-family="Helvetica,Arial,sans-serif" font-size="10"
+        fill="#8fb4ff" text-decoration="underline" style="cursor:pointer"
+        data-lean-file="PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean"
+        data-lean-line="3050">UnitaryBundleLift.lean:3050 ↗</text>
+
+  <text x="40" y="294" font-family="Georgia,serif" font-style="italic" font-size="9"
+        fill="#5b6b86">s883 · the minimum sanity condition, checked</text>
+</svg>

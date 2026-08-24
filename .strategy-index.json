@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21T22:15:50.526730",
+  "generated": "2026-08-24T10:13:34.571842",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -36926,6 +36926,92 @@
         "\u211d",
         "exact_mod_cast"
       ]
+    },
+    {
+      "description": "**Naming the right-hand side before reasoning about it** \u2014 `squareBound` plus one `rfl` lemma means the vanishing proof never mentions `prodErr` and the theorem never changes. Same move as s880's `pro",
+      "session": 883,
+      "heading": "What worked",
+      "sorry_refs": [
+        "squareBound",
+        "rfl",
+        "prodErr",
+        "prodErr"
+      ]
+    },
+    {
+      "description": "**`fun_prop` after `unfold`** \u2014 the bound is a composite of `Real.exp`, products and sums; the automation handles it once the definitions are transparent.",
+      "session": 883,
+      "heading": "What worked",
+      "sorry_refs": [
+        "fun_prop",
+        "unfold",
+        "Real.exp"
+      ]
+    },
+    {
+      "description": "**The `@[simp]` on `squareBound_zero`** \u2014 it is the kind of fact a later instantiation will want silently.",
+      "session": 883,
+      "heading": "What worked",
+      "sorry_refs": [
+        "@[simp]",
+        "squareBound_zero"
+      ]
+    },
+    {
+      "description": "**Checking a claim the previous two journals asserted** \u2014 s881 and s882 both said \"every term is `O(\u03b5\u00b2)` or smaller\" as an observation. It is true, and now one third of it is a theorem.",
+      "session": 883,
+      "heading": "What worked",
+      "sorry_refs": [
+        "O(\u03b5\u00b2)"
+      ]
+    },
+    {
+      "description": "**First attempt.** Twenty-first session.",
+      "session": 883,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**An estimate is only an estimate if it vanishes** \u2014 a bound that is true and never small is indistinguishable, in use, from having no bound. Proving the limit is the cheapest possible check that the ",
+      "session": 883,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Prove the weakest honest version and name the gap** \u2014 `o(1)` is what falls out of continuity; `\u0398(\u03b5\u00b2)` needs a quotient argument. Claiming the second in a journal while proving the first is the failu",
+      "session": 883,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "o(1)",
+        "\u0398(\u03b5\u00b2)"
+      ]
+    },
+    {
+      "description": "**A `rfl` bridge lets a definition be introduced without touching the theorem** \u2014 `squareHolonomy_bound_eq` means `norm_squareHolonomy_sub_one_le`'s statement is untouched and its right-hand side is n",
+      "session": 883,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rfl",
+        "squareHolonomy_bound_eq",
+        "norm_squareHolonomy_sub_one_le"
+      ]
+    },
+    {
+      "description": "**`fun_prop` handles `exp`-and-polynomial composites once definitions are",
+      "session": 883,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "fun_prop",
+        "exp"
+      ]
+    },
+    {
+      "description": "**A `rfl` bridge is the cheap way to introduce a name after the fact.** The",
+      "session": 883,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "rfl"
+      ]
     }
   ],
   "successful_strategies": [
@@ -40830,6 +40916,11 @@
       "type": "strategy",
       "context": "session_882",
       "description": "session 882: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_883",
+      "description": "session 883: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -46163,10 +46254,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5043,
+    "journal_insights": 5053,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 11,
+    "activity_events": 12,
     "effectiveness_scored": 348
   },
   "by_module": {
