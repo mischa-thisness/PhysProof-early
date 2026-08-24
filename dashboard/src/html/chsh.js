@@ -224,6 +224,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
     .gauge-ticks { font-size: 11px; }
     .plg strong { font-size: 11px; }
     code { font-size: 11px; }
+    .what-card code { font-size: 11px; }
   }
 
   /* mobile tightening */
