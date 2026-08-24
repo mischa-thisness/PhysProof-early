@@ -222,6 +222,8 @@ export const CHSH_HTML = `<!DOCTYPE html>
     .tchip { font-size: 11px; }
     .slider-row .chip { font-size: 11px; }
     .gauge-ticks { font-size: 11px; }
+    .plg strong { font-size: 11px; }
+    code { font-size: 11px; }
   }
 
   /* mobile tightening */

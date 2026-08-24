@@ -53,6 +53,8 @@ const CHROME_CSS = `<style>
 .pp-sat-word { font-weight: 700; color: var(--text-bright, #fff); letter-spacing: 0.01em; white-space: nowrap; }
 .pp-sat-word:hover { color: var(--amber, #e0a94f); }
 .pp-sat-sec { color: var(--text3, #777); text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; }
+/* compact-type floor: 11px minimum on phone/tablet (mobile-audit hard gate) */
+@media (max-width: 1023px) { .pp-sat-sec { font-size: 11px; } }
 .pp-sat-here { color: var(--text, #ddd); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pp-sat-sibs { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .pp-sat-sib { font-size: 11px; color: var(--text3, #777); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
