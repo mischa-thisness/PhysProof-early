@@ -1,0 +1,104 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 887: the scheduling deadlock and the new roads board">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 30, 430, 15, "Session 887 - the board that only takes repair tickets")
+  (30, 46, 400, 10, "process rethink: diagnosis measured, reform L2-half landed, D1-D6 filed")
+  (30, 80, 145, 11, "THE DEADLOCK (measured)")
+  (48, 111, 34, 8, "STMT")
+  (122, 111, 34, 8, "STMT")
+  (196, 111, 34, 8, "STMT")
+  (270, 111, 34, 8, "STMT")
+  (344, 111, 34, 8, "STMT")
+  (48, 144, 34, 8, "TYPE")
+  (122, 144, 34, 8, "TYPE")
+  (30, 165, 240, 9, "scheduler: regime=PROOF forever")
+  (30, 178, 220, 9, "ranked #1 declined 9 sessions")
+  (250, 191, 158, 9, "sweeps refuse registered escapes")
+  (450, 80, 194, 11, "ROADS (construction-shaped)")
+  (450, 108, 105, 9, "001 refuted-axioms")
+  (604, 108, 22, 8, "U1")
+  (450, 143, 105, 9, "002 eps^2-F identify")
+  (450, 178, 108, 9, "003 Wilson-Gibbs M1")
+  (30, 218, 610, 11, "the hardest theorems stopped being sorry-shaped - the scheduler now has a board for construction work")
+  (30, 256, 665, 11, "warrant-empty: 62 carriers - 13 done+genuine - blockers 27-88 sessions stale - attackable 7 to 2 under dormant D2")
+  (30, 294, 470, 9, "s887 - 2026-08-26 - reform batches 1-4 - prop-2026-08-26-001 - road-001/U1 landed")
+-->
+  <rect x="0" y="0" width="900" height="300" fill="#0d1117"/>
+  <!-- title band -->
+  <text x="30" y="30" font-size="15" font-style="italic" fill="#d8e1ec" font-family="Georgia, serif">Session 887 · the board that only takes repair tickets</text>
+  <text x="30" y="46" font-size="10" fill="#8b98a9" font-family="sans-serif">process rethink: diagnosis measured, reform L2-half landed, D1–D6 filed</text>
+
+  <!-- left panel: the deadlock -->
+  <text x="30" y="80" font-size="11" fill="#ff6b6b" font-family="sans-serif" font-weight="bold">THE DEADLOCK (measured)</text>
+  <!-- five statement-bug tickets, row 1 -->
+  <g stroke="#ff6b6b" fill="#2a1520" stroke-width="1.2">
+    <rect x="40" y="95" width="66" height="24" rx="3"/>
+    <rect x="114" y="95" width="66" height="24" rx="3"/>
+    <rect x="188" y="95" width="66" height="24" rx="3"/>
+    <rect x="262" y="95" width="66" height="24" rx="3"/>
+    <rect x="336" y="95" width="66" height="24" rx="3"/>
+  </g>
+  <g font-size="8" fill="#ff9b9b" font-family="monospace">
+    <text x="48" y="111">STMT</text><text x="122" y="111">STMT</text>
+    <text x="196" y="111">STMT</text><text x="270" y="111">STMT</text>
+    <text x="344" y="111">STMT</text>
+  </g>
+  <!-- two type-gap tickets, row 2 -->
+  <g stroke="#f0a848" fill="#2a2115" stroke-width="1.2">
+    <rect x="40" y="128" width="66" height="24" rx="3"/>
+    <rect x="114" y="128" width="66" height="24" rx="3"/>
+  </g>
+  <g font-size="8" fill="#f0c98e" font-family="monospace">
+    <text x="48" y="144">TYPE</text><text x="122" y="144">TYPE</text>
+  </g>
+  <!-- the loop back onto the tickets -->
+  <path d="M 205 158 C 380 158 400 100 402 96" fill="none" stroke="#8b98a9" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="30" y="165" font-size="9" fill="#8b98a9" font-family="sans-serif">scheduler: regime=PROOF forever</text>
+  <text x="30" y="178" font-size="9" fill="#8b98a9" font-family="sans-serif">ranked #1 declined 9 sessions</text>
+
+  <!-- interlock gate in the gutter -->
+  <line x1="432" y1="70" x2="432" y2="196" stroke="#4a9eff" stroke-width="2"/>
+  <line x1="438" y1="70" x2="438" y2="196" stroke="#4a9eff" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="250" y="191" font-size="9" fill="#4a9eff" font-family="sans-serif">sweeps refuse registered escapes</text>
+
+  <!-- right panel: roads -->
+  <text x="450" y="80" font-size="11" fill="#50fa7b" font-family="sans-serif" font-weight="bold">ROADS (construction-shaped)</text>
+  <!-- road 001: 6 units, first landed -->
+  <text x="450" y="108" font-size="9" fill="#c8d4e0" font-family="sans-serif">001 refuted-axioms</text>
+  <g stroke="#3a4656" fill="#161d27" stroke-width="1">
+    <rect x="636" y="96" width="30" height="16" rx="2"/><rect x="672" y="96" width="30" height="16" rx="2"/>
+    <rect x="708" y="96" width="30" height="16" rx="2"/><rect x="744" y="96" width="30" height="16" rx="2"/>
+    <rect x="780" y="96" width="30" height="16" rx="2"/>
+  </g>
+  <rect x="600" y="96" width="30" height="16" rx="2" fill="#123a22" stroke="#50fa7b" stroke-width="1.2"/>
+  <text x="604" y="108" font-size="8" fill="#50fa7b" font-family="monospace">U1</text>
+  <!-- road 002: 6 units, open -->
+  <text x="450" y="143" font-size="9" fill="#c8d4e0" font-family="sans-serif">002 −ε²·F identify</text>
+  <g stroke="#3a4656" fill="#161d27" stroke-width="1">
+    <rect x="600" y="131" width="30" height="16" rx="2"/><rect x="636" y="131" width="30" height="16" rx="2"/>
+    <rect x="672" y="131" width="30" height="16" rx="2"/><rect x="708" y="131" width="30" height="16" rx="2"/>
+    <rect x="744" y="131" width="30" height="16" rx="2"/><rect x="780" y="131" width="30" height="16" rx="2"/>
+  </g>
+  <!-- road 003: 5 units, open -->
+  <text x="450" y="178" font-size="9" fill="#c8d4e0" font-family="sans-serif">003 Wilson–Gibbs M1</text>
+  <g stroke="#3a4656" fill="#161d27" stroke-width="1">
+    <rect x="600" y="166" width="30" height="16" rx="2"/><rect x="636" y="166" width="30" height="16" rx="2"/>
+    <rect x="672" y="166" width="30" height="16" rx="2"/><rect x="708" y="166" width="30" height="16" rx="2"/>
+    <rect x="744" y="166" width="30" height="16" rx="2"/>
+  </g>
+
+  <!-- principle caption -->
+  <text x="30" y="218" font-size="11" fill="#a8b7c7" font-family="Georgia, serif" font-style="italic">the hardest theorems stopped being sorry-shaped — the scheduler now has a board for construction work</text>
+
+  <!-- metrics line -->
+  <line x1="30" y1="238" x2="870" y2="238" stroke="#232c38" stroke-width="1"/>
+  <text x="30" y="256" font-size="11" fill="#c8d4e0" font-family="monospace">warrant-empty: 62 carriers · 13 done+genuine · blockers 27–88 sessions stale · attackable 7→2 under dormant D2</text>
+
+  <!-- attribution -->
+  <text x="30" y="294" font-size="9" font-style="italic" fill="#5c6a7a" font-family="sans-serif">s887 · 2026-08-26 · reform batches 1–4 · prop-2026-08-26-001 · road-001/U1 landed</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#8b98a9"/>
+    </marker>
+  </defs>
+</svg>

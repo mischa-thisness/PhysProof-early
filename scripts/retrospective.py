@@ -50,8 +50,15 @@ def load_retro_db():
     if not db:
         db = {
             'sessions': [],
-            'target_accuracy': [],
-            'difficulty_accuracy': [],
+            # s887: the legacy top-level 'target_accuracy'/'difficulty_accuracy'
+            # arrays were initialized here and never appended anywhere — dead
+            # schema that read as "instrument broken for 100 sessions" to the
+            # s887 archaeology. Removed (zero consumers, grepped). The REAL
+            # data is the per-session records below — and their meaning stands
+            # corrected: both extractors work, so hit_rate 0.0 across 100
+            # sessions is the regime deadlock MEASURED (predictions = the
+            # declined sorry pool; proofs = arc theorems; zero overlap), not
+            # a name-matcher failure.
             'updated': None,
         }
     return db

@@ -1,0 +1,98 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 887 mobile: the scheduling deadlock and the new roads board">
+<!-- LAYOUT viewport=mobile canvas=460x820  (column ~360px, scale ~0.78: body>=14 => ~10.9px, fine>=11 => ~8.6px)
+  (24, 44, 300, 20, "Session 887")
+  (24, 70, 400, 14, "the board that only takes repair tickets")
+  (24, 116, 220, 16, "THE DEADLOCK (measured)")
+  (36, 165, 60, 12, "STMT")
+  (176, 165, 60, 12, "STMT")
+  (316, 165, 60, 12, "STMT")
+  (36, 213, 60, 12, "STMT")
+  (176, 213, 60, 12, "STMT")
+  (316, 213, 60, 12, "TYPE")
+  (36, 261, 60, 12, "TYPE")
+  (24, 300, 330, 14, "scheduler: regime=PROOF forever;")
+  (24, 320, 330, 14, "ranked #1 declined 9 sessions")
+  (24, 372, 380, 14, "interlock: sweeps refuse registered escapes")
+  (24, 424, 300, 16, "ROADS (construction-shaped)")
+  (24, 462, 240, 14, "001 refuted-axioms")
+  (30, 494, 30, 12, "U1")
+  (24, 540, 240, 14, "002 eps^2-F identify")
+  (24, 618, 250, 14, "003 Wilson-Gibbs M1")
+  (24, 700, 400, 14, "the hardest theorems stopped being")
+  (24, 720, 400, 14, "sorry-shaped; the scheduler now has")
+  (24, 740, 340, 14, "a board for construction work")
+  (24, 772, 420, 11, "warrant-empty: 62 carriers - 13 done+genuine")
+  (24, 790, 420, 11, "blockers 27-88 sessions stale - attackable 7 to 2")
+  (24, 808, 380, 11, "s887 - 2026-08-26 - prop-2026-08-26-001")
+-->
+  <rect x="0" y="0" width="460" height="820" fill="#0d1117"/>
+  <text x="24" y="44" font-size="20" font-style="italic" fill="#d8e1ec" font-family="Georgia, serif">Session 887</text>
+  <text x="24" y="70" font-size="14" fill="#8b98a9" font-family="sans-serif">the board that only takes repair tickets</text>
+
+  <!-- deadlock block -->
+  <text x="24" y="116" font-size="16" fill="#ff6b6b" font-family="sans-serif" font-weight="bold">THE DEADLOCK (measured)</text>
+  <g stroke="#ff6b6b" fill="#2a1520" stroke-width="1.5">
+    <rect x="24" y="140" width="128" height="38" rx="4"/>
+    <rect x="164" y="140" width="128" height="38" rx="4"/>
+    <rect x="304" y="140" width="128" height="38" rx="4"/>
+    <rect x="24" y="188" width="128" height="38" rx="4"/>
+    <rect x="164" y="188" width="128" height="38" rx="4"/>
+  </g>
+  <g stroke="#f0a848" fill="#2a2115" stroke-width="1.5">
+    <rect x="304" y="188" width="128" height="38" rx="4"/>
+    <rect x="24" y="236" width="128" height="38" rx="4"/>
+  </g>
+  <g font-size="12" font-family="monospace">
+    <text x="36" y="165" fill="#ff9b9b">STMT</text>
+    <text x="176" y="165" fill="#ff9b9b">STMT</text>
+    <text x="316" y="165" fill="#ff9b9b">STMT</text>
+    <text x="36" y="213" fill="#ff9b9b">STMT</text>
+    <text x="176" y="213" fill="#ff9b9b">STMT</text>
+    <text x="316" y="213" fill="#f0c98e">TYPE</text>
+    <text x="36" y="261" fill="#f0c98e">TYPE</text>
+  </g>
+  <text x="24" y="300" font-size="14" fill="#8b98a9" font-family="sans-serif">scheduler: regime=PROOF forever;</text>
+  <text x="24" y="320" font-size="14" fill="#8b98a9" font-family="sans-serif">ranked #1 declined 9 sessions</text>
+
+  <!-- interlock bar -->
+  <line x1="24" y1="348" x2="436" y2="348" stroke="#4a9eff" stroke-width="2"/>
+  <line x1="24" y1="354" x2="436" y2="354" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="24" y="372" font-size="14" fill="#4a9eff" font-family="sans-serif">interlock: sweeps refuse registered escapes</text>
+
+  <!-- roads block -->
+  <text x="24" y="424" font-size="16" fill="#50fa7b" font-family="sans-serif" font-weight="bold">ROADS (construction-shaped)</text>
+
+  <text x="24" y="462" font-size="14" fill="#c8d4e0" font-family="sans-serif">001 refuted-axioms</text>
+  <rect x="24" y="476" width="52" height="28" rx="3" fill="#123a22" stroke="#50fa7b" stroke-width="1.5"/>
+  <text x="30" y="494" font-size="12" fill="#50fa7b" font-family="monospace">U1</text>
+  <g stroke="#3a4656" fill="#161d27" stroke-width="1.2">
+    <rect x="86" y="476" width="52" height="28" rx="3"/><rect x="148" y="476" width="52" height="28" rx="3"/>
+    <rect x="210" y="476" width="52" height="28" rx="3"/><rect x="272" y="476" width="52" height="28" rx="3"/>
+    <rect x="334" y="476" width="52" height="28" rx="3"/>
+  </g>
+
+  <text x="24" y="540" font-size="14" fill="#c8d4e0" font-family="sans-serif">002 −ε²·F identify</text>
+  <g stroke="#3a4656" fill="#161d27" stroke-width="1.2">
+    <rect x="24" y="554" width="52" height="28" rx="3"/><rect x="86" y="554" width="52" height="28" rx="3"/>
+    <rect x="148" y="554" width="52" height="28" rx="3"/><rect x="210" y="554" width="52" height="28" rx="3"/>
+    <rect x="272" y="554" width="52" height="28" rx="3"/><rect x="334" y="554" width="52" height="28" rx="3"/>
+  </g>
+
+  <text x="24" y="618" font-size="14" fill="#c8d4e0" font-family="sans-serif">003 Wilson–Gibbs M1</text>
+  <g stroke="#3a4656" fill="#161d27" stroke-width="1.2">
+    <rect x="24" y="632" width="52" height="28" rx="3"/><rect x="86" y="632" width="52" height="28" rx="3"/>
+    <rect x="148" y="632" width="52" height="28" rx="3"/><rect x="210" y="632" width="52" height="28" rx="3"/>
+    <rect x="272" y="632" width="52" height="28" rx="3"/>
+  </g>
+
+  <!-- principle caption -->
+  <text x="24" y="700" font-size="14" font-style="italic" fill="#a8b7c7" font-family="Georgia, serif">the hardest theorems stopped being</text>
+  <text x="24" y="720" font-size="14" font-style="italic" fill="#a8b7c7" font-family="Georgia, serif">sorry-shaped; the scheduler now has</text>
+  <text x="24" y="740" font-size="14" font-style="italic" fill="#a8b7c7" font-family="Georgia, serif">a board for construction work</text>
+
+  <!-- metrics + attribution -->
+  <line x1="24" y1="754" x2="436" y2="754" stroke="#232c38" stroke-width="1"/>
+  <text x="24" y="772" font-size="11" fill="#c8d4e0" font-family="monospace">warrant-empty: 62 carriers · 13 done+genuine</text>
+  <text x="24" y="790" font-size="11" fill="#c8d4e0" font-family="monospace">blockers 27–88 sessions stale · attackable 7→2</text>
+  <text x="24" y="808" font-size="11" font-style="italic" fill="#5c6a7a" font-family="sans-serif">s887 · 2026-08-26 · prop-2026-08-26-001</text>
+</svg>
