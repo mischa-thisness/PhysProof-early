@@ -1208,6 +1208,10 @@ else
 	@python3 scripts/statement-audit-scaffold.py --target "$(TARGET)"
 endif
 .PHONY: warrant-empty warrant-empty-selftest statement-audit
+# roads (s887, reform R1): construction-shaped work objects with salvage units.
+roads: ; @python3 scripts/road.py list
+road-next: ; @python3 scripts/road.py next
+.PHONY: roads road-next
 
 # Aggregate: all four cheat detectors + classifier, for session-end auditing
 honesty:

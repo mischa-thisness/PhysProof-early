@@ -1171,6 +1171,25 @@ def s_blocker_reverify() -> str:
     return "\n".join(lines)
 
 
+def s_roads() -> str:
+    """Roads (s887, reform R1): construction-shaped work objects with salvage
+    units. REPORT-ONLY section — roads become the objective source only after
+    the D2 approval (PHYSPROOF_ROADS_RECLASSIFY). Until then this is the
+    visible artifact the decision is made against."""
+    try:
+        out = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / "road.py"), "--briefing"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=15, check=False
+        ).stdout.strip()
+    except Exception:
+        out = ""
+    if not out:
+        return "_(road.py unavailable)_"
+    return (out + "\n\n_Report-only until D2 (consolidated package) is approved; "
+            "`python3 scripts/road.py next` for the next salvage unit; "
+            "`road.py reverify <id>` before working a stale road._")
+
+
 def s_effort_audit() -> str:
     """Combined effort summary + per-target briefing from effort-check.py."""
     try:
@@ -2495,6 +2514,7 @@ def compose() -> str:
     brief_blocks.append(("Plausible plays (tactical menu — fallbacks if the objective is blocked)", s_plausible_plays()))
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
+    brief_blocks.append(("Roads (construction-shaped work — salvage units)", s_roads()))
     brief_blocks.append(("Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)", s_blocker_reverify()))
     brief_blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
     # Confidence frontier (session 439): bottom-N files by 8-axis confidence
