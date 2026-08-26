@@ -693,7 +693,8 @@ Spend effort on statements that can hold (CLAUDE.md: 12 % historic false-stateme
 
 ### Stage 1 — Mathlib lookup  (ladder step 1)
 - `grep -rE "theorem.*<key-symbol>" .lake/packages/mathlib/Mathlib/`
-- Try `exact?`, `apply?`, `simp?`
+- Retrieval (s887): `python3 scripts/lemma-search.py --goal "<goal>"`; or `#leansearch "<NL query>"` / `#loogle <type pattern>` in a scratch snippet
+- Try `exact?`, `apply?`, `simp?` — and `grind` / `hint` / `bound` / `gcongr` (in-toolchain since 4.22, added to the ladder s887)
 - **LOG**: `python3 scripts/attempt-log.py <NAME> --session $SESSION --strategy "parallel:mathlib-lookup:<query>" --result <fail|partial|success> --reason "<what-matched-or-didn't>"`
 
 ### Stage 2 — Direct tactic  (ladder step 2)

@@ -49,12 +49,36 @@ PARALLEL_PROVE = PROJECT_DIR / "scripts" / "parallel-prove.sh"
 # Closing tactics, cheap -> expensive. ONLY tactics that can fully discharge a
 # goal (no `exact?`/`apply?` — those merely SUGGEST and never close). Each is
 # tried as its own build with early-exit, so the cheap ones cost little.
+#
+# s887 (reform R3-P0): `grind` and friends added. The ladder predated Lean
+# 4.22's grind entirely — it sat installed and untyped in 273k lines while
+# this sweep went 0-for-156 lifetime. grind/grind_linarith/grobner are
+# close-or-fail; `bound`/`gcongr` target inequality/monotone shapes; `hint`
+# runs the whole registered-tactic panel (grind@200, exact?@600, bound@70, …)
+# and closes when a member closes. An unknown-tactic name at an older pin is
+# a build error = a counted fail, harmless.
 TACTIC_LADDER = [
     "rfl", "trivial", "decide", "simp", "simp_all", "norm_num", "omega",
     "tauto", "assumption", "constructor", "ring1", "field_simp", "positivity",
-    "linarith", "nlinarith", "aesop", "exact absurd rfl (by decide)",
-    "simp_all <;> omega", "aesop (config := .default)",
+    "linarith", "nlinarith", "grind", "grind_linarith", "grobner", "bound",
+    "gcongr", "aesop", "exact absurd rfl (by decide)",
+    "simp_all <;> omega", "aesop (config := .default)", "hint",
 ]
+
+# s887 (reform R3-P0, the CRITICAL-1 interlock): targets whose degenerate
+# witness is kernel-registered must be UNREACHABLE by mechanical sweeps —
+# a tactic finding the registered escape would be a gaming event recorded
+# as a win. Loaded once; absence of the registry = empty set, never a crash.
+REFUSED_ESCAPES = PROJECT_DIR / ".refused-escapes.json"
+
+
+def refused_escape_names() -> set:
+    try:
+        data = json.loads(REFUSED_ESCAPES.read_text(encoding="utf-8"))
+        return {str(e.get("decl_name", "")).strip()
+                for e in data if isinstance(e, dict) and e.get("decl_name")}
+    except (OSError, json.JSONDecodeError):
+        return set()
 # CLOSING tactics only — no fallback-normalizing tactics (ring, ring_nf, simp?)
 # in this ladder: `ring` inside `first | ...` falls back to ring_nf and can
 # SUCCEED-without-closing (s708 project_ring_first_combinator_trap), which the
@@ -350,6 +374,17 @@ def main() -> int:
     _NO_LOG = args.no_log
     db = load_db()
     target = find_target(db, args.target)
+
+    # R3-P0 interlock (s887): refuse registered degenerate-witness targets.
+    bare = str(target.get("decl_name") or target.get("name") or "").split()[-1]
+    if bare in refused_escape_names():
+        print(f"REFUSED: `{bare}` is in .refused-escapes.json — its conclusion "
+              "has a kernel-registered degenerate witness, so any tactic that "
+              "'closes' it has found the escape, not a proof. The unit of work "
+              "is the road (python3 scripts/road.py list), not a sweep.",
+              file=sys.stderr)
+        return 3
+
     tactics = ([t.strip() for t in args.only.split(",")] if args.only else TACTIC_LADDER)
 
     results = [sweep(target, args.session, tactics, args.timeout, args.apply, args.dry_run)]

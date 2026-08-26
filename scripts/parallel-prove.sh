@@ -348,7 +348,10 @@ PROMPT_1="$COMMON_CONTEXT
 YOUR STRATEGY: Mathlib search + automation. Log attempts as 'parallel:mathlib-lookup:<what>'.
 1. Read the target declaration and understand the goal
 2. Search Mathlib for related lemmas: grep for key type names in .lake/packages/mathlib/
-3. Try exact?, apply?, simp?, omega, norm_num, decide
+2b. RETRIEVAL (s887): python3 scripts/lemma-search.py --goal \"<goal>\" (Loogle+LeanSearch),
+    or #leansearch \"<natural language>\" / #loogle <pattern> in a scratch snippet
+3. Try exact?, apply?, simp?, omega, norm_num, decide — and grind, hint, bound, gcongr
+   (installed since Lean 4.22; the old ladder predates them)
 4. If a Mathlib lemma almost works, see what's missing
 5. Report what you found
 6. REQUIRED: log your attempt via attempt-log.py with strategy 'parallel:mathlib-lookup:<specific-search>'${HOT_CLAUSE_1}"

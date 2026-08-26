@@ -9,10 +9,10 @@ if it turns out to be needed.
 - **From:** scripts/koan-drift.py
 - **Reason:** orphan: no callers anywhere. Experimental philosophical-drift tracking from one session, never wired into lifecycle.
 
-## lemma-search.py
-- **Archived:** 2026-04-24 (session 309)
-- **From:** scripts/lemma-search.py
-- **Reason:** orphan: no callers. Self-contained lemma-discovery CLI, never invoked by any script/Makefile.
+## lemma-search.py — UN-ARCHIVED s887
+- **Archived:** 2026-04-24 (session 309) · **Restored:** 2026-08-26 (session 887, reform R3-P0)
+- **From/back to:** scripts/lemma-search.py
+- **Reason then:** orphan: no callers. **Reason now:** the archival described the wiring, not the value — the s887 toolchain audit found the project had NO premise search anywhere in the proof path while this working Loogle+LeanSearch CLI sat in the archive. Wired as attempt-ladder step 1 (docs/EFFORT-PROTOCOL.md Amendment s887) + `make lemma-search`.
 
 ## mathlib-watch.py
 - **Archived:** 2026-04-24 (session 309)

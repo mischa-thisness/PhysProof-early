@@ -1212,6 +1212,15 @@ endif
 roads: ; @python3 scripts/road.py list
 road-next: ; @python3 scripts/road.py next
 .PHONY: roads road-next
+# lemma-search (un-archived s887, reform R3-P0): Loogle + LeanSearch premise
+# discovery — attempt-ladder step 1. Usage: make lemma-search Q="natural language"
+lemma-search:
+ifndef Q
+	@echo "Usage: make lemma-search Q=\"natural-language query\"  (or scripts/lemma-search.py --loogle/--goal directly)"
+else
+	@python3 scripts/lemma-search.py --leansearch "$(Q)" --max 6
+endif
+.PHONY: lemma-search
 
 # Aggregate: all four cheat detectors + classifier, for session-end auditing
 honesty:

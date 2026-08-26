@@ -288,3 +288,28 @@ From the session 247 introspection:
 ## Amendments
 
 This protocol is a living document. When a session reveals a new premature-abandonment pattern or a new effort mechanism that works, append to this doc and update `scripts/effort-check.py` accordingly. Proposed amendments should cite the specific session journal entry that motivated them.
+
+### Amendment s887 — retrieval into step 1, `grind` into the sweep, the refused-escapes interlock
+
+Motivated by the s887 process-reform investigation (JOURNAL/session-887.md): the
+toolchain audit found `grind` (Lean 4.22+, present at our pin), `hint`, `aesop`,
+`exact?`, `plausible`, and the `#leansearch`/`#loogle` commands **installed and
+essentially unused** (0–1 uses each in 273k lines), while the brute sweep — which
+predates all of them — stood at 0-for-156 lifetime. Three changes:
+
+1. **Ladder step 1 (Mathlib lookup) now includes network retrieval.** Alongside
+   `exact?`/`apply?`/grep: `#leansearch "<natural language>"` and `#loogle <type
+   pattern>` in a scratch snippet, and `python3 scripts/lemma-search.py --goal
+   "<goal>"` (the Loogle+LeanSearch CLI, un-archived s887 — it was archived in
+   s309 as "orphan: no callers", which described the wiring, not the value).
+   Log as `mathlib-lookup:` — retrieval is that family, not a new one.
+2. **Step 5's sweep (`make brute`) now carries `grind` / `grind_linarith` /
+   `grobner` / `bound` / `gcongr` / `hint`** (25 tactics). Honest expected value
+   is *floor-raising, not wall-cracking*: the sweep went 0-for-156 with `aesop`
+   and `nlinarith` aboard, and the open pool's walls are statement-shaped, not
+   tactic-shaped. The yield is on ordinary lemma work and road leaf goals.
+3. **The interlock**: `brute-prove.py` REFUSES any target registered in
+   `.refused-escapes.json` — a tactic that "closes" a registered-gameable
+   statement has found the escape, not a proof, and recording it as a win would
+   be a gaming event. Those targets' unit of work is their road
+   (`python3 scripts/road.py list`), never a sweep.
