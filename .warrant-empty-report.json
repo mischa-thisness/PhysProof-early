@@ -1,0 +1,634 @@
+{
+  "generated": "2026-08-26T22:08:41Z",
+  "registry_size": 2,
+  "registry_axioms": [
+    "weighted_stepFun_L2_convergence",
+    "integralBounded_indicatorBdd_tendsto_axiom"
+  ],
+  "census_generated": "2026-08-17T03:23:38.891739+00:00",
+  "census_scanned": 17281,
+  "carrier_count": 62,
+  "actionable_count": 60,
+  "headline_contamination_count": 13,
+  "headline_contamination": [
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
+      "sorry_db_name": "theorem cauchySeq_stepApprox_measurable",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded",
+      "sorry_db_name": "def integralBounded",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
+      "sorry_db_name": "theorem integralBounded_adjoint",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
+      "sorry_db_name": "theorem integralBounded_comp",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.functionalCalculus_polynomial",
+      "sorry_db_name": "theorem functionalCalculus_polynomial",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.ib_indep",
+      "sorry_db_name": "theorem ib_indep",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.norm_integralBounded_le",
+      "sorry_db_name": "theorem norm_integralBounded_le",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.spectralGenerator_extends",
+      "sorry_db_name": "theorem spectralGenerator_extends",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.spectralGenerator_restriction",
+      "sorry_db_name": "theorem spectralGenerator_restriction",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "PhysProof.stones_theorem_forward",
+      "sorry_db_name": "theorem stones_theorem_forward",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
+      "sorry_db_name": "theorem integralBounded_indicatorBdd_in_domain",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
+      "sorry_db_name": "theorem stepApprox_convergence",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral",
+      "sorry_db_name": "theorem integralBounded_inner_diag_eq_integral",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    }
+  ],
+  "carriers": [
+    {
+      "decl": "PhysProof.PVMRepresents",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": true
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded.congr_simp",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_add",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_one",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded.congr_simp",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": true
+    },
+    {
+      "decl": "PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents",
+      "module": "PhysProof.Targets.RiemannHypothesis",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.SpectralMeasure.Represents",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.diagGapOperator_represents",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax",
+      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.borelFunctionalCalculus",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.cauchySeq_tfc",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.functionalCalculus_polynomial",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.ib_indep",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.integralUnbounded_eq_limUnder",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.norm_integralBounded_le",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.spectralGenerator_extends",
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.spectralGenerator_extends_unconditional",
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.spectralGenerator_restriction",
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.spectralGenerator_restriction_unconditional",
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.stones_theorem_forward",
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.stones_theorem_forward_unconditional",
+      "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "PhysProof.tendsto_tfc",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.congr_simp",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.match_2",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain_dense",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralLinearMap",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.ib_fun_indep",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.inner_tfc_eq",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_eq_of_stepApprox_eq",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_one_plus_z_resolvent",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    },
+    {
+      "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom",
+      "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+      "refuted_axioms": [
+        "integralBounded_indicatorBdd_tendsto_axiom",
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": false
+    }
+  ]
+}

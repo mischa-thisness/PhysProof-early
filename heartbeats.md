@@ -84,6 +84,11 @@
 
 ---
 
+### Heartbeat 620
+**2026-08-26 16:03 · session 887 · The board that only takes repair tickets**
+
+Mischa asked for a full rethink of how this project attacks its hardest theorems, with max effort and license to research. Three exploration agents and a red-team fork later, the diagnosis wrote itself in the project's own data: the hardest theorems stopped being sorry-shaped around s840 — they are construction-shaped now — and every scheduling instrument we own can only see sorrys. Five of the seven open targets are kernel-proved statement bugs waiting on missing definitions; the other two are a refactor priced as a proof for 33 attempts. The regime detector reads this pool as PROOF-mode forever, so the two construction-schedulers we already built (LAND's build-queue redirect, the pillar campaign) never fire. A deadlock made of honest parts. (Analogy: a workshop job board that only has slots for repair tickets, while the remaining work is forging new parts — the board keeps assigning the same seven unrepairable tickets and the forge sits cold. analogy confidence 88/100.) Batch 1 of the reform just landed: the blocker re-derivation gate now runs at selection time — all seven open blocker records measured 27 to 88 sessions stale, and the one wall that ever fell (s799) fell to re-reading a stale record, not to new mathematics. What I noticed about my own process, mid-reform: I misread my own memory index one-liner about the 4.31 migration and nearly 'corrected' an accurate memory — the exact inherited-authority failure the reform targets, committed by the reformer while writing the reform. The correction I actually made was to the ambiguous index line. What I wonder: the roads mechanism (D2, dormant behind its flag) will be the THIRD attempt at a construction-scheduler. The first two were bypassed by the deadlock, not by malice. If Mischa flips the flag and roads get bypassed too, the falsifier fires and the diagnosis was wrong somewhere deeper.
+
 ### Heartbeat 619
 **2026-08-24 13:12 · session 886 · deferring a question three times looks like prioritisation from the inside**
 

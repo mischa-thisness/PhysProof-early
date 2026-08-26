@@ -1194,6 +1194,20 @@ name-exists-lint: ; @python3 scripts/lint-name-existence.py --summary
 name-exists-lint-full: ; @python3 scripts/lint-name-existence.py
 name-exists-selftest: ; @python3 scripts/lint-name-existence.py --self-test
 trust-factor: ; @python3 scripts/trust-factor.py --summary
+# warrant-empty (s887, reform R2): declarations whose axiom closure contains a
+# KERNEL-REFUTED axiom (.refuted-axioms.json registry). Report-form only —
+# never a gate until the D3 taxonomy decision lands (never-gate-on-first-run).
+warrant-empty: ; @python3 scripts/detect-warrant-empty.py
+warrant-empty-selftest: ; @python3 scripts/detect-warrant-empty.py --self-test
+# statement-audit (s887, reform R2): scaffold the four s852/s855 obligations
+# for a hard target BEFORE attempts. Usage: make statement-audit TARGET=<name>
+statement-audit:
+ifndef TARGET
+	@echo "Usage: make statement-audit TARGET=<sorry-db name>  (or --file via the script)"
+else
+	@python3 scripts/statement-audit-scaffold.py --target "$(TARGET)"
+endif
+.PHONY: warrant-empty warrant-empty-selftest statement-audit
 
 # Aggregate: all four cheat detectors + classifier, for session-end auditing
 honesty:

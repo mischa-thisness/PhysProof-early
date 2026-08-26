@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "description": "Registry of project axioms that are KERNEL-REFUTED (False is derivable from the axiom as stated) yet still declared in the tree. Consumed by scripts/detect-warrant-empty.py (s887, process-reform R2): any declaration whose axiom closure contains a member is warrant-empty — its proof may do real work, but its warrant is void. Members are CURRENTLY-DECLARED axioms only; a refuted axiom that gets deleted leaves the registry (the s840 horizontalLift_ode_* pair predates it for exactly that reason). Adding a member requires a kernel-checked refutation theorem, named here. Removing a member requires the axiom's deletion or restatement, named here in `retired` with the session.",
+  "axioms": [
+    {
+      "name": "weighted_stepFun_L2_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "refuted_session": 800,
+      "refutation": "weighted_stepFun_L2_convergence_refuted (s800, Dirac PVM at theta=1/3 + indicator on its own dyadic approach path; left-endpoint dyadic Riemann sampling != Borel integration) + weighted_stepFun_L2_convergence_general_yields_false (s801: instantiating the general axiom at C and feeding it the s800 countermodel derives False in the live environment)",
+      "retirement_road": "prop-2026-08-08-005 (approved s801, unexecuted since; road #1 of the s887 process reform). The one symbol the OS road integrates already has the convergence as a THEOREM (s826)."
+    },
+    {
+      "name": "integralBounded_indicatorBdd_tendsto_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "refuted_session": 803,
+      "refutation": "s803 — the symbol blows up off the dyadic grid; carriers nest strictly inside weighted_stepFun_L2_convergence's because this axiom's own STATEMENT names integralBounded (s833: 'an axiom with no proof can still be contaminated')",
+      "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)"
+    }
+  ],
+  "retired": []
+}
