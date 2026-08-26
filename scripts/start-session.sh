@@ -235,6 +235,16 @@ PROP_OPEN=$(grep -cE '^\s+prop-.*\[.*OPEN' /tmp/proposal-queue-open.log 2>/dev/n
 PROP_OPEN=${PROP_OPEN:-0}
 echo "   Temporal + state captured; proposals open: ${PROP_OPEN}"
 
+# ── Step 0c+: Blocker re-derivation gate (s887, process-reform R4) ──
+# Runs at SELECTION time, not only close-out: blocker records are inherited
+# claims, and the one 32-attempt wall that fell (s796→s799) fell to
+# re-reading a 116-session-stale record. Writes .blocker-reverify-report.json
+# (pairs = proposal-touched names; unverified = records >= 20 sessions old).
+# Advisory; consumed by compose-briefing.py. See docs/EFFORT-PROTOCOL.md.
+python3 scripts/blocker-reverify-trigger.py --quiet > /tmp/blocker-reverify-open.log 2>&1 || true
+REVERIFY_STALE=$(python3 -c "import json;print(len(json.load(open('.blocker-reverify-report.json')).get('unverified',[])))" 2>/dev/null || echo 0)
+echo "   Blocker re-verify: ${REVERIFY_STALE:-0} UNVERIFIED record(s) (>=20 sessions old)"
+
 # ── Step 0b: Freshness watchdog (quick, pre-build) ──
 echo "-> [0/10] Freshness check..."
 FRESHNESS_OUT=$(python3 scripts/freshness-watchdog.py --repair 2>/dev/null | tail -15 || echo "(freshness check unavailable)")

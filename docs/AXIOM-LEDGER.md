@@ -90,21 +90,31 @@ the five `IsDefEq` Lean4Lean ports, E₈/G₂/Spin10 existence, the unbounded
 spectral theorem.
 
 **Highest leverage first.** From `.axiom-stratification.json`'s `trust_scores`,
-the number of the 368 graph nodes each axiom sits above:
+the number of the 399 graph nodes each axiom sits above (re-measured
+2026-08-26, s887 — the s787 table had gone stale: `spectral_theorem_axiom`
+was **retired at s726** and no longer exists in the tree; its position is
+inherited by the two remaining `SpectralTheorem.lean` axioms):
 
 | Axiom | Nodes | Charter layer |
 |---|---|---|
-| `spectral_theorem_axiom` + 4 siblings | **44 each** | Layer 1 |
-| `su_n_simply_connected_axiom` | 43 | Layer 6 |
-| `stones_theorem_bijection_nontrivial_axiom` | 41 | Layer 1 |
-| `compact_simple_classification` + `KillingFormNegativeDefinite` | 34 each | Layer 6 |
+| `su_n_simply_connected_axiom` | 49 | Layer 6 |
+| `constructSpectralPVM_domain_scalarMeasure_axiom` | 46 | Layer 1 |
+| `tendsto_product_tfc_axiom` | 46 | Layer 1 |
+| `stones_theorem_bijection_nontrivial_axiom` | 43 | Layer 1 |
+| `KillingFormNegativeDefinite.placeholder` — **the tree's only L5** | 40 | Layer 6 |
+| `compact_simple_classification` | 40 | Layer 6 |
+| `adjointFieldMap_exists_axiom` | 30 | Layer 2 |
+| `transferMatrix_spectral_square_root_exists` | 23 | Layer 12 |
 
 **Charter Layer 1 (spectral) + Layer 6 (Killing–Cartan) is the entire
-high-leverage core.** Roughly seven axioms gate ~44 nodes apiece, and
+high-leverage core.** Six axioms gate 40–49 nodes apiece, and
 Killing–Cartan alone gates every Yang-Mills headline result. Everything else is
-a long tail.
+a long tail. Note that the single L5 placeholder in the tree
+(`KillingFormNegativeDefinite.placeholder`, created s648 by *removing* a fake
+proof) is tied for fifth-highest leverage — §2's "check the ledgers before
+reading L5 as a regression" note undersold it.
 
-Encouraging context: **239 of 368 nodes (65%) already have an empty axiom
+Encouraging context: **251 of 399 nodes (62%) already have an empty axiom
 closure.** The axiom-free majority exists; what remains is concentrated.
 
 ### 2b. Quantitative physics — retire by empirical discharge

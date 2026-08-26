@@ -320,6 +320,11 @@ theorem yang_mills_continuum_limit
 
     Companion to conditional-form `yang_mills_continuum_limit`
     (session 247), proved session 248. -/
+-- degenerate-by-design: constant witness Δ' = 1, gap ≡ 1 — the predicate
+-- collapse is PROVED below (`continuumMassGap_iff_pos`, s860). Acknowledged
+-- s887 so detector treatment matches its refused siblings (`uv_stability`,
+-- `latticeGapSurvivesContinuumLimit_unconditional` — same rung-1 class, s856).
+-- The rung-3 repair (Wilson-action `gapAtSpacing`) is charter Layer 14 road work.
 theorem yang_mills_continuum_limit_unconditional
     (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] :
     ∃ (Δ' : ℝ), ContinuumMassGap Δ' := by

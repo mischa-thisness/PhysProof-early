@@ -19,7 +19,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-NUM_AGENTS=${1:-12}
+NUM_AGENTS=${1:-6}
 
 # ── Run normal session start first ──
 echo "+==========================================+"

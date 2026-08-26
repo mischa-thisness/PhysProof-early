@@ -201,7 +201,7 @@ scripts/start-session.sh
 
 ## Section ordering (attention economics)
 
-The briefing renders 58 `##` sections in five layers (one section,
+The briefing renders 59 `##` sections in five layers (one section,
 *Statement-level findings*, is conditional and only appears when
 `.statement-findings.json` reports a non-empty list). Numbering matches
 the order produced by `compose()` in `scripts/compose-briefing.py`. The

@@ -1127,6 +1127,50 @@ def s_top_targets() -> str:
     return section_or_generate("targets", ("next-target.py", "--top", "9")) or "_(no ready targets surfaced)_"
 
 
+def s_blocker_reverify() -> str:
+    """Re-derivation gate (s887, process-reform R4): open-sorry blocker records
+    that are UNVERIFIED — older than the age threshold, or naming things an
+    approved proposal touched. A stale blocker record is an inherited claim,
+    not a measurement; the s796→s799 precedent (a 116-session-stale record
+    concealed a closable 32-attempt wall) is why this renders BEFORE the
+    effort audit: re-derive from source before scheduling against a record."""
+    try:
+        rep = json.loads((PROJECT_DIR / ".blocker-reverify-report.json").read_text())
+    except Exception:
+        return "_(no .blocker-reverify-report.json — run scripts/blocker-reverify-trigger.py)_"
+    unverified = rep.get("unverified", []) or []
+    pairs = rep.get("pairs", []) or []
+    thr = rep.get("age_threshold", 20)
+    lines: List[str] = []
+    if not unverified and not pairs:
+        return f"✓ clean — every open blocker record is fresher than {thr} sessions and untouched by approved proposals"
+    if unverified:
+        lines.append(
+            f"**{len(unverified)} UNVERIFIED blocker record(s)** (newest attempt entry ≥ {thr} "
+            "sessions old). Treat each as an inherited claim: **re-derive from source** "
+            "(`collectAxioms` / `#print` / read the declaration) before trusting or "
+            "attempting. A re-derivation that changes the record counts as real work; "
+            "an attempt launched against a stale record repeats s655→s796."
+        )
+        for u in unverified:
+            age = u.get("age_sessions")
+            lines.append(f"- `{u.get('sorry')}` — last entry s{u.get('newest_entry_session')} "
+                         f"({age if age is not None else '?'} sessions ago)")
+    if pairs:
+        seen = set()
+        lines.append(f"\n**{len(pairs)} proposal-touched pair(s)** — blocker prose names something "
+                     "an approved proposal changed:")
+        for p in pairs[:8]:
+            key = (p.get("sorry"), p.get("proposal"))
+            if key in seen:
+                continue
+            seen.add(key)
+            lines.append(f"- `{p.get('sorry')}` ↔ {p.get('proposal')}")
+        if len(pairs) > 8:
+            lines.append(f"- … +{len(pairs) - 8} more in `.blocker-reverify-report.json`")
+    return "\n".join(lines)
+
+
 def s_effort_audit() -> str:
     """Combined effort summary + per-target briefing from effort-check.py."""
     try:
@@ -2451,6 +2495,7 @@ def compose() -> str:
     brief_blocks.append(("Plausible plays (tactical menu — fallbacks if the objective is blocked)", s_plausible_plays()))
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
+    brief_blocks.append(("Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)", s_blocker_reverify()))
     brief_blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
     # Confidence frontier (session 439): bottom-N files by 8-axis confidence
     # rating + dominant dragging axis + named intervention. Surfaces the

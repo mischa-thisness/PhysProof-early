@@ -22,10 +22,20 @@ whether or not anyone claims to have made it.
 WHAT COUNTS AS READ
 -------------------
 A `Read` tool_use whose `file_path` resolves to the mandated file AND that
-requested the whole file. A bounded read (`offset` / `limit`) is recorded as
-PARTIAL and does NOT satisfy the contract — reading 50 lines of a 33 KB
+either (a) requested the whole file, or (b) belongs to a set of bounded
+reads (`offset` / `limit`) whose line-ranges together COVER the whole file
+as it exists on disk. Bounded reads that do not tile the file are recorded
+as PARTIAL and do NOT satisfy the contract — reading 50 lines of a 33 KB
 architecture doc is not reading it, and letting it pass would rebuild the
 same comfortable fiction one layer down.
+
+The tiling clause exists because the Read tool refuses single whole-file
+reads above its token cap (~25k tokens): `docs/DASHBOARD-GUIDE.md` crossed
+that line in 2026-08, at which point the old rule ("bare read or nothing")
+became mechanically unsatisfiable-by-content for that file — a gate that
+cannot be passed honestly, the mirror image of the s852 gates-that-cannot-
+fail finding. Coverage is judged against the file's CURRENT line count;
+a set of tiles with any gap still reads as PARTIAL.
 
 Exit codes:
     0  every mandated file fully read
@@ -88,15 +98,63 @@ def _normalise(fp: str) -> Optional[str]:
         return None
 
 
+# The Read tool's documented default window when only `offset` is given
+# ("Reads up to 2000 lines by default"). Used to close the span of an
+# offset-only bounded read; conservative in the safe direction (a claimed
+# span the tool would actually have truncated shorter can only arise for
+# token-capped pages, which the tool reports — and coverage is re-checked
+# against the file's real line count, so over-crediting a *gap* is not
+# possible: gaps come from spans never requested, not from short pages).
+READ_DEFAULT_LIMIT = 2000
+
+
+def _span(inp: Dict) -> Tuple[int, int]:
+    """Line-range [start, end] a bounded Read requested (1-indexed)."""
+    off = inp.get("offset")
+    lim = inp.get("limit")
+    start = int(off) if off is not None else 1
+    length = int(lim) if lim is not None else READ_DEFAULT_LIMIT
+    if start < 1:
+        start = 1
+    if length < 1:
+        length = 1
+    return (start, start + length - 1)
+
+
+def _covers_whole_file(rel: str, spans) -> bool:
+    """True iff the union of spans covers [1, line_count(rel)] with no gap."""
+    p = PROJECT_ROOT / rel
+    if not p.is_file():
+        return False
+    try:
+        with open(p, "r", errors="replace") as fh:
+            nlines = sum(1 for _ in fh)
+    except OSError:
+        return False
+    if nlines == 0:
+        return True
+    reach = 0  # highest line covered so far by contiguous union from line 1
+    for start, end in sorted(spans):
+        if start > reach + 1:
+            return False  # gap before this span
+        reach = max(reach, end)
+        if reach >= nlines:
+            return True
+    return reach >= nlines
+
+
 def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
     """Return (fully_read, partially_read) repo-relative paths.
+
+    Fully read = a bare whole-file Read, OR bounded Reads whose spans tile
+    the entire file (see module docstring, "WHAT COUNTS AS READ").
 
     Transcript line shape (verified against live transcripts):
       {"type":"assistant","message":{"content":[
          {"type":"tool_use","name":"Read","input":{"file_path":...}}]}}
     """
     full: Set[str] = set()
-    partial: Set[str] = set()
+    bounded: Dict[str, list] = {}
     with open(path, "r", errors="replace") as fh:
         for line in fh:
             if '"Read"' not in line:
@@ -117,11 +175,19 @@ def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
                 if rel is None:
                     continue
                 if inp.get("offset") is not None or inp.get("limit") is not None:
-                    partial.add(rel)
+                    bounded.setdefault(rel, []).append(_span(inp))
                 else:
                     full.add(rel)
-    # A later full read supersedes an earlier partial one.
-    return full, (partial - full)
+    # Bounded reads that together tile the whole file count as full.
+    partial: Set[str] = set()
+    for rel, spans in bounded.items():
+        if rel in full:
+            continue
+        if _covers_whole_file(rel, spans):
+            full.add(rel)
+        else:
+            partial.add(rel)
+    return full, partial
 
 
 def verify(tier: str = "session",
@@ -168,7 +234,8 @@ def render(res: Dict) -> str:
         return "CONTRACT MET: " + head
     lines = ["CONTRACT NOT MET: " + head, ""]
     if res["partial"]:
-        lines.append("Partially read (offset/limit — does not satisfy the contract):")
+        lines.append("Partially read (bounded reads not tiling the whole file"
+                     " — does not satisfy the contract):")
         lines += [f"  - {f}" for f in res["partial"]]
         lines.append("")
     if res["unread"]:
@@ -178,14 +245,25 @@ def render(res: Dict) -> str:
 
 
 def _fixture(tmpdir: Path, name: str, reads) -> Path:
-    """Write a synthetic transcript. `reads` is a list of (path, partial)."""
+    """Write a synthetic transcript.
+
+    `reads` items: (path, partial: bool) — partial means offset=1, limit=10
+    (no mandated doc is that short, so it can never tile) — or an explicit
+    (path, offset, limit) triple for tiling cases.
+    """
     p = tmpdir / name
     with open(p, "w") as fh:
-        for rel, is_partial in reads:
-            inp = {"file_path": str(PROJECT_ROOT / rel)}
-            if is_partial:
-                inp["offset"] = 1
-                inp["limit"] = 50
+        for item in reads:
+            if len(item) == 3:
+                rel, off, lim = item
+                inp = {"file_path": str(PROJECT_ROOT / rel),
+                       "offset": off, "limit": lim}
+            else:
+                rel, is_partial = item
+                inp = {"file_path": str(PROJECT_ROOT / rel)}
+                if is_partial:
+                    inp["offset"] = 1
+                    inp["limit"] = 10
             fh.write(json.dumps({
                 "type": "assistant",
                 "message": {"content": [
@@ -211,6 +289,13 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
 
+        # Tiling fixtures need the real line count of one mandated file.
+        f0 = mandated[0]
+        with open(PROJECT_ROOT / f0, "r", errors="replace") as fh:
+            n0 = sum(1 for _ in fh)
+        k = max(2, n0 // 2)
+        rest_bare = [(f, False) for f in mandated[1:]]
+
         cases = [
             # (name, reads, expected_status, expected_exit, why)
             ("zero-read", [], "incomplete", 1,
@@ -218,11 +303,22 @@ def self_test() -> int:
             ("all-read", [(f, False) for f in mandated], "ok", 0,
              "every file fully read must pass"),
             ("all-partial", [(f, True) for f in mandated], "incomplete", 1,
-             "offset/limit reads must NOT satisfy the contract"),
+             "non-tiling bounded reads must NOT satisfy the contract"),
             ("one-short", [(f, False) for f in mandated[:-1]], "incomplete", 1,
              "39 of 40 must NOT pass"),
             ("irrelevant-reads", [("README.md", False)] * 3, "incomplete", 1,
              "reading unmandated files must NOT pass"),
+            # Both directions of the tiling clause. The first case FAILS under
+            # the pre-2026-08-26 code (bounded == partial, unconditionally) —
+            # it is the planted mutation that proves the clause load-bearing
+            # (pexp-861-01 standard). The second guards against over-crediting.
+            ("tiled-full",
+             [(f0, 1, k), (f0, k + 1, max(1, n0 - k))] + rest_bare, "ok", 0,
+             "bounded reads tiling the WHOLE file must pass"),
+            ("tiled-gap",
+             [(f0, 1, k - 1), (f0, k + 1, max(1, n0 - k))] + rest_bare,
+             "incomplete", 1,
+             "tiles with a one-line gap must NOT pass"),
         ]
         for name, reads, exp_status, exp_exit, why in cases:
             fx = _fixture(tmp, name + ".jsonl", reads)

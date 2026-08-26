@@ -313,7 +313,7 @@ superend:
 	@bash scripts/superend-session.sh "$(or $(MSG),session update)"
 
 parallel:
-	@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)
+	@bash scripts/start-parallel-session.sh $(or $(AGENTS),6)
 
 # Stages ONLY the named paths and prints the staged stat before committing.
 # (Audit 2026-06: the previous `git diff --name-only | xargs git add` sweep

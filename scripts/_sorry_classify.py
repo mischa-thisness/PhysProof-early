@@ -27,8 +27,28 @@ plausible-plays.py, compose-briefing.py:
   "the regime classifier doesn't distinguish 'tractable proof' from
   'open sorry awaiting reformulation'."
 
+- `orphaned` — the DB record has no live declaration (`status == 'orphaned'`,
+  or an `--allow-orphan` stub with an empty `file`). There is nothing to
+  attack; scheduling one is an instrument error (the s605/s646 masked-orphan
+  phantom, and the s887 `spectral_general_case_stage0` RED mis-fire). The
+  record is PRESERVED — orphaned-never-done is the deletion-driven
+  done-inflation guard (audit 2026-06-10) and orphan stubs can carry real
+  attempt/pricing data — it is simply routed out of the effort pool.
+  Added s887 (process-reform R7/A5).
+
 - `attackable` — everything else. Full existing treatment (effort ladder,
   attempt logging, RED verdict carries its usual meaning).
+
+Session 887 (process-reform, D2 — DORMANT until approved): when the env flag
+`PHYSPROOF_ROADS_RECLASSIFY=1` is set, a sorry whose `decl_name`/`name`
+appears in `.refused-escapes.json` (kernel-verified degenerate-witness
+registry) classifies as `statement_finding` regardless of its latest attempt
+reason — the registry IS the corroborating evidence, stronger than any tag.
+This is the scheduler half of reform R1 ("roads"); it changes what the loop
+schedules, so it ships default-OFF pending Mischa's D2 approval
+(AUTONOMY L3: loop-scheduling redesign). Flipping it empties the attackable
+pool of the five registered statement bugs and lets the regime reflect
+reality instead of the deadlock.
 
 Why this module exists. Before session 308 the four tools above were
 independently deciding what to do with each sorry. Effort audit was
@@ -39,7 +59,10 @@ shifts a one-file edit.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Set
+import json as _json
+import os as _os
+from pathlib import Path as _Path
+from typing import Any, Dict, Iterable, List, Optional, Set
 
 # Tag sets. Keep these lowercase-normalized when reading; write canonical form.
 PERMANENT_TAGS: Set[str] = {
@@ -83,6 +106,58 @@ def _normalize_tags(sorry: Dict[str, Any]) -> Set[str]:
 def is_permanent(sorry: Dict[str, Any]) -> bool:
     """True if any permanent-admission tag is present."""
     return bool(_normalize_tags(sorry) & PERMANENT_TAGS)
+
+
+def is_orphaned(sorry: Dict[str, Any]) -> bool:
+    """True if the record has no live declaration to attack (s887).
+
+    Covers both the scanner's vanished-file records (`status == 'orphaned'` —
+    preserved by design, never flipped to done) and `attempt-log.py
+    --allow-orphan` stubs (`kind == 'orphan'` with an empty `file`)."""
+    status = str(sorry.get("status", "")).strip().lower()
+    if status == "orphaned":
+        return True
+    kind = str(sorry.get("kind", "")).strip().lower()
+    return kind == "orphan" and not str(sorry.get("file", "") or "").strip()
+
+
+# ── D2-gated refused-escapes routing (s887, default OFF) ────────────────────
+_REFUSED_ESCAPES_PATH = _Path(__file__).resolve().parent.parent / ".refused-escapes.json"
+_refused_names_cache: Optional[Set[str]] = None
+
+
+def _refused_escape_names() -> Set[str]:
+    """decl_names in the kernel-verified degenerate-witness registry."""
+    global _refused_names_cache
+    if _refused_names_cache is None:
+        names: Set[str] = set()
+        try:
+            data = _json.loads(_REFUSED_ESCAPES_PATH.read_text(encoding="utf-8"))
+            for entry in data if isinstance(data, list) else []:
+                if isinstance(entry, dict):
+                    n = str(entry.get("decl_name", "") or "").strip()
+                    if n:
+                        names.add(n)
+        except Exception:
+            pass  # absent/unreadable registry = empty set, never a crash
+        _refused_names_cache = names
+    return _refused_names_cache
+
+
+def _roads_reclassify_enabled() -> bool:
+    """The D2 switch. OFF until Mischa approves the scheduler half of R1."""
+    return _os.environ.get("PHYSPROOF_ROADS_RECLASSIFY", "") == "1"
+
+
+def is_refused_escape(sorry: Dict[str, Any]) -> bool:
+    """True if this sorry's declaration is in `.refused-escapes.json`."""
+    names = _refused_escape_names()
+    if not names:
+        return False
+    for key in ("decl_name", "name"):
+        if str(sorry.get(key, "") or "").strip() in names:
+            return True
+    return False
 
 
 def is_fatigued_blocker(sorry: Dict[str, Any]) -> bool:
@@ -156,6 +231,11 @@ def is_statement_finding(sorry: Dict[str, Any]) -> bool:
         return False  # permanent wins
     if is_fatigued_blocker(sorry):
         return False  # fatigued wins (named referent already)
+    # D2-gated (s887): registry membership is corroborating evidence par
+    # excellence — the gameability is kernel-proved. Only under the flag,
+    # because it changes what the loop schedules (AUTONOMY L3 pending).
+    if _roads_reclassify_enabled() and is_refused_escape(sorry):
+        return True
     reason = _latest_fail_reason(sorry).lower()
     if not reason:
         return False
@@ -165,9 +245,12 @@ def is_statement_finding(sorry: Dict[str, Any]) -> bool:
 
 
 def classify(sorry: Dict[str, Any]) -> str:
-    """Return one of: 'permanent', 'fatigued_blocker', 'statement_finding', 'attackable'."""
+    """Return one of: 'permanent', 'orphaned', 'fatigued_blocker',
+    'statement_finding', 'attackable'."""
     if is_permanent(sorry):
         return "permanent"
+    if is_orphaned(sorry):
+        return "orphaned"
     if is_fatigued_blocker(sorry):
         return "fatigued_blocker"
     if is_statement_finding(sorry):
@@ -179,6 +262,7 @@ def partition(sorrys: Iterable[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
     """Bucket an iterable of sorry-db entries by class."""
     buckets: Dict[str, List[Dict[str, Any]]] = {
         "permanent": [],
+        "orphaned": [],
         "fatigued_blocker": [],
         "statement_finding": [],
         "attackable": [],
@@ -194,6 +278,8 @@ __all__ = [
     "STUCK_STATUSES",
     "STATEMENT_FINDING_PREFIXES",
     "is_permanent",
+    "is_orphaned",
+    "is_refused_escape",
     "is_fatigued_blocker",
     "is_statement_finding",
     "classify",
