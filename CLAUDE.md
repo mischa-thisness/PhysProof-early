@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-24T13:14:40-06:00 -->
+<!-- Last updated: 2026-08-26T16:29:38-06:00 -->
 
 ## Current Project State
 
@@ -315,12 +315,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       886 sessions
+       887 sessions
 
 ### Next Priority
-1. **Identify the second-order term as `−ε²·F`** — the next arc, HARD.
-2. **A numeric check inside the range** — an exactly computable holonomy at
-   `ε ≤ 1`; the quaternion construction at `ε = 1/2` gives
-   `exp(−½i)`-type values rather than `−1`, so the exact answer exists but is
-   not as clean.
-3. **Multiplicativity under subdivision** — untouched.
+1. **If Mischa approves any of D1–D6** (`META/reform-package-2026-08-26.md`,
+   `prop-2026-08-26-001`): execute in package order; D2's flag flip is one
+   line and the measured effect is pre-verified.
+2. **Regardless of the package**: road-001 U2 (the prop-2026-08-12-009
+   predicate swap — approved since s826, the mechanism that reaches the
+   hypothesis-type carriers) is the next salvage unit; `make road-next` names
+   it. Then road-002 U1 (the −ε²·F statement-audit module).
+3. **R7 remainder** as listed in the package; R3-P1 (goal-state harness)
+   when a session wants it.
+- …(truncated — see latest journal)

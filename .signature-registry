@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-24T13:03:36.721873",
+  "generated": "2026-08-26T16:28:39.589560",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -42441,6 +42441,38 @@
       "signature": "theorem squareBound_le {C nrm L \u03b5 : \u211d} (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) (hC : 0 \u2264 C) (hnrm : 0 \u2264 nrm) (hL : 0 \u2264 L) : squareBound C nrm L \u03b5 \u2264 (2 * L + prodErr (prodErr (prodErr (C ^ 2 * nrm * Real.exp C) C (C ^ 2 * nrm * Real.exp C) C) (C + C) (C ^ 2 * nrm * Real.exp C) C) (C + C + C) (C ^ 2 * nrm * Real.exp C) C) * \u03b5 ^ 2",
       "hash": "b40eef7af48831fb"
     },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::constPlanar_lipschitz_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3292,
+      "name": "constPlanar_lipschitz_zero",
+      "kind": "theorem",
+      "signature": "theorem constPlanar_lipschitz_zero (a b : \ud835\udd38) (ha : star a = -a) (hb : star b = -b) : (\u2200 \u03c3 t t' : \u211d, \u2016(constPlanar a b ha hb).A\u2081 \u03c3 t - (constPlanar a b ha hb).A\u2081 \u03c3 t'\u2016 \u2264 0 * |t - t'|) \u2227 (\u2200 s s' \u03c4 : \u211d, \u2016(constPlanar a b ha hb).A\u2082 s \u03c4 - (constPlanar a b ha hb).A\u2082 s' \u03c4\u2016 \u2264 0 * |s - s'|)",
+      "hash": "7b15890112b521c6"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::constPlanar_firstOrderTerm_via_lipschitz": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3309,
+      "name": "constPlanar_firstOrderTerm_via_lipschitz",
+      "kind": "theorem",
+      "signature": "theorem constPlanar_firstOrderTerm_via_lipschitz (a b : \ud835\udd38) (ha : star a = -a) (hb : star b = -b) {S T : \u211d} (hS : 0 \u2264 S) (hT : 0 \u2264 T) : (constPlanar a b ha hb).firstOrderTerm S T = 0",
+      "hash": "5d71fd3d9202f8a8"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::quatSquare_side_gt_one": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3321,
+      "name": "quatSquare_side_gt_one",
+      "kind": "theorem",
+      "signature": "theorem quatSquare_side_gt_one : (1 : \u211d) < Real.pi / 2 := by linarith [Real.pi_gt_three] /",
+      "hash": "ffe5760bf6d43dec"
+    },
+    "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::quatSquare_exact_but_out_of_range": {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "line": 3336,
+      "name": "quatSquare_exact_but_out_of_range",
+      "kind": "theorem",
+      "signature": "theorem quatSquare_exact_but_out_of_range : rectHolonomy quatI quatJ (Real.pi / 2) (Real.pi / 2) = -1 \u2227 (1 : \u211d) < Real.pi / 2",
+      "hash": "5c11a47ce6e9cad5"
+    },
     "PhysProof/Geometry/Riemannian/HodgeStar.lean::shuffleSign": {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
       "line": 169,
@@ -49027,7 +49059,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean::yang_mills_continuum_limit_unconditional": {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 323,
+      "line": 328,
       "name": "yang_mills_continuum_limit_unconditional",
       "kind": "theorem",
       "signature": "theorem yang_mills_continuum_limit_unconditional (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] : \u2203 (\u0394' : \u211d), ContinuumMassGap \u0394'",
@@ -49035,7 +49067,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean::continuumMassGap_iff_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 374,
+      "line": 379,
       "name": "continuumMassGap_iff_pos",
       "kind": "theorem",
       "signature": "theorem continuumMassGap_iff_pos (Delta : \u211d) : ContinuumMassGap Delta \u2194 0 < Delta",
@@ -49043,7 +49075,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean::continuumMassGap_of_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 384,
+      "line": 389,
       "name": "continuumMassGap_of_pos",
       "kind": "theorem",
       "signature": "theorem continuumMassGap_of_pos {Delta : \u211d} (hpos : 0 < Delta) : ContinuumMassGap Delta",

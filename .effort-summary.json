@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-24T19:13:21Z",
+  "generated_at": "2026-08-26T22:28:58Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -9,10 +9,10 @@
   },
   "counts": {
     "total_open": 8,
-    "total_attackable": 8,
+    "total_attackable": 7,
     "total_fatigued_blocker": 0,
     "total_permanent": 26,
-    "red": 1,
+    "red": 0,
     "yellow": 7,
     "green": 0,
     "zero_attempts": 0,
@@ -39,39 +39,6 @@
     "verification"
   ],
   "targets": [
-    {
-      "name": "spectral_general_case_stage0",
-      "file": "",
-      "line": 0,
-      "status": "orphaned",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 2,
-      "real_attempts": 1,
-      "distinct_families": 2,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 1,
-        "decomposition": 1
-      },
-      "sessions_touched": [
-        736
-      ],
-      "unmet": [
-        "attempts 2/5",
-        "strategy families 2/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
     {
       "name": "theorem horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -1023,6 +990,33 @@
         "legacy": 1
       },
       "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "spectral_general_case_stage0",
+      "file": "",
+      "line": 0,
+      "status": "orphaned",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "orphaned",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 2,
+      "real_attempts": 1,
+      "distinct_families": 2,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 1,
+        "decomposition": 1
+      },
+      "sessions_touched": [
+        736
+      ],
       "unmet": []
     },
     {
