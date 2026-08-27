@@ -102,6 +102,12 @@ export function buildAtlas(manifest, buffer, opts) {
   return {
     manifest, hash: manifest.hash, N, nDecl, nStar, nPlate, M, C, R, maxDepth,
     S, meta, str,
+    // The empirical layer (s888): four OPTIONAL PATL node sections (EMPR/EMPQ/EMPP/EMPX) plus
+    // manifest.validation. hasEmpirical is the ONE hiding predicate every surface that draws or
+    // narrates the layer reads (lens, legend group, margin row, note, guide copy, menu entry, Book
+    // ledger, stat line); a bin or manifest built before s888 turns the whole layer off, never half.
+    validation: (manifest.validation && typeof manifest.validation === 'object') ? manifest.validation : null,
+    hasEmpirical: !!(S.EMPR && S.EMPQ && S.EMPP && S.EMPX && manifest.validation && typeof manifest.validation === 'object'),
     name: (i) => str(S.NAME[i]),
     rev, srev, byName, moduleByName, regionBySlug,
     moduleName: (m) => str(S.MNAM[m]),

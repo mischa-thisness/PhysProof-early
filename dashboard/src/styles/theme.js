@@ -236,6 +236,17 @@ export const THEME_CSS = `
   --atlas-region-10: light-dark(#8a4c7a, #b56ea3);  /* mauve         — information */
   --atlas-region-11: light-dark(#5b6b9a, #8a9ad0);  /* periwinkle    — mind */
   --atlas-region-12: light-dark(#6d6d6d, #8c8c8c);  /* neutral grey  — scaffolding */
+  /* Proof Atlas — the empirical layer (s888). One sea-green hue stepping toward the stage:
+     bright = a tight test (DISCRIMINATING), dim = room to spare (NON_DISCRIMINATING); null =
+     could not have failed by construction (opaque grey-green — hollow is a permanent sorry).
+     No green: red/green collide under CVD and red is a STATUS colour. Verdict colours ride
+     the existing --purple / --red / --text3 tokens, always beside a mark and a word. */
+  --atlas-emp-1:     light-dark(#2f8f78, #7fe0c8);  /* discriminating — the test could have failed */
+  --atlas-emp-2:     light-dark(#3d8a7a, #62b8a5);  /* weak — 1 to 6 decades of room (= the continent hue) */
+  --atlas-emp-3:     light-dark(#4f7d72, #3a7a6c);  /* non-discriminating — more than 6 decades */
+  --atlas-emp-null:  light-dark(#6b7a76, #4a5c58);  /* by construction: self-banded / zero width / definitional */
+  --atlas-emp-datum: light-dark(#0e7490, #5ed3ea);  /* a cited datum record */
+  --atlas-emp-flood: light-dark(#8fd9c6, #b8fff0);  /* the evidence flood wavefront */
 
   /* === Proof Atlas — BLUEPRINT stage (?stage=blueprint) ===
      A second stage style beside the dark galaxy: cyanotype ground, pale
@@ -262,6 +273,14 @@ export const THEME_CSS = `
   --atlas-bp-bedrock:    rgba(232,241,248,0.85);  /* Mathlib stars / plates */
   --atlas-bp-panel:      rgba(9,34,60,0.90);      /* margin chrome ground */
   --atlas-bp-panel-2:    rgba(11,43,74,0.72);     /* margin chrome inner rows */
+  /* the empirical layer on the cyanotype (flat, like the rest of the blueprint family) */
+  --atlas-bp-emp-1:      #9FF0DC;   /* discriminating */
+  --atlas-bp-emp-2:      #62C9B0;   /* weak */
+  --atlas-bp-emp-3:      #3E8F7E;   /* non-discriminating */
+  --atlas-bp-emp-null:   #4A7A72;   /* by construction */
+  --atlas-bp-emp-datum:  #8FE3FF;   /* a cited datum record */
+  --atlas-bp-emp-flood:  #D6FFF4;   /* the evidence flood */
+  --atlas-bp-emp-purple: #C9B8FF;   /* proved outside a band */
 }
 
 /* Manual override selectors */

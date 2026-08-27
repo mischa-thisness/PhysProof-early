@@ -9,7 +9,7 @@
 // (DEF/STRUCTURE/OPAQUE), diamond (INSTANCE), 4-ray star (AXIOM), 6-ray star
 // (BEDROCK_STAR), crossed circle (VACUOUS), dashed ring (SORRY_TAINTED), disc +
 // outer ring (AXIOM_DISCHARGED), notch (CONDITIONAL_FORM), ember (SORRY_OPEN);
-// gaussian glow skirt (~3× radius); colour from the 64-entry LUT; mask →
+// gaussian glow skirt (~3× radius); colour from the 96-entry LUT; mask →
 // brightness + travelling pulse; premultiplied output for ONE, ONE_MINUS_SRC_ALPHA.
 // Pick mode: id+1 in RGB, no glow, +3 px slop.
 //
@@ -31,12 +31,13 @@ import { STATUS } from '../data/format.js';
 
 export const POINT_VS = GLSL_HEADER + GLSL_TEXEL + `
 uniform sampler2D u_pos; uniform usampler2D u_attr; uniform usampler2D u_aux; uniform sampler2D u_mask;
+uniform usampler2D u_aux2;   // empirical layer: (role, klass|bits, band position, honesty bits)
 uniform mat3 u_mat; uniform vec2 u_viewport; uniform float u_scale;
 uniform float u_t; uniform float u_session;
 uniform int u_hasSel; uniform int u_sel; uniform int u_hover;
 uniform float u_time; uniform float u_pulseT0; uniform int u_pulseOn; uniform float u_selDepth; uniform float u_motion;
 uniform float u_sizeMul; uniform float u_alphaMul; uniform float u_glowMul;
-uniform int u_lens; uniform vec3 u_lut[64];
+uniform int u_lens; uniform vec3 u_lut[96];
 uniform float u_sessionMin; uniform float u_sessionMax;
 uniform int u_pickMode; uniform int u_nDecl; uniform int u_isolate; uniform int u_isolateKind;
 uniform int u_stage; uniform float u_ringPx; uniform int u_ghost;
@@ -60,11 +61,14 @@ void main() {
   vec4 pos4 = texelFetch(u_pos, t, 0);
   uvec4 a = texelFetch(u_attr, t, 0);
   uvec4 x = texelFetch(u_aux, t, 0);
+  uvec4 e = texelFetch(u_aux2, t, 0);
   float m = texelFetch(u_mask, t, 0).r;
   int kind = int(a.r & 255u); int status = int(a.r >> 8u);
   int region = int(a.g & 255u); int trust = int(a.g >> 8u);
   float birth = float(a.b); float proved = float(a.a);
   float fanLog = float(x.r) / 16.0; int depth = int(x.g); int flags = int(x.b);
+  // empirical layer (all zero / pos 255 when the bin carries no EMP* sections)
+  int empRole = int(e.r); int empQ = int(e.g); int empPos = int(e.b); int empX = int(e.a);
   bool bedrock = i >= u_nDecl;
   bool born = bedrock || birth <= u_session;
   int statusAt = status;
@@ -214,7 +218,7 @@ void main() {
 export const POINT_FS = GLSL_HEADER + `
 in vec2 v_p; flat in float v_r; flat in float v_q; flat in int v_glyph; flat in vec4 v_col; flat in float v_glow; flat in int v_id; flat in float v_ring; flat in float v_ember;
 flat in float v_chan; flat in vec3 v_chanCol; flat in float v_chanA; flat in float v_ghost;
-uniform int u_pickMode; uniform float u_aa; uniform float u_time; uniform vec3 u_lut[64]; uniform float u_ringPx;
+uniform int u_pickMode; uniform float u_aa; uniform float u_time; uniform vec3 u_lut[96]; uniform float u_ringPx;
 out vec4 o;
 
 float sdStar(vec2 p, float r, float rays, float inner) {

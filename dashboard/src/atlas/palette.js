@@ -13,7 +13,7 @@
 // pairs — a cyanotype has no light mode — so the same probe resolves both.
 // The stage is a look, never a claim: identical data, identical geometry.
 //
-// LUT layout (64 × RGB, uniform vec3 u_lut[64]):
+// LUT layout (96 × RGB, uniform vec3 u_lut[96] — three declarations: gl/points.js VS + FS, gl/hulls.js):
 //   [0..17]  STATUS enum (format.js) — purity lens
 //   [18]     bedrock star hover tint (--trust-mathlib)
 //   [19]     pulse / highlight (--atlas-pure)
@@ -29,15 +29,43 @@
 //   [47]     hatching
 //   [48..60] region 0..12 — region lens + hulls
 //   [61]     age: oldest, [62] age: newest, [63] dim (unmasked)
+//   ---- the empirical layer (s888) — read only when atlas.hasEmpirical
+//   [64]     evidence flood (the outward wavefront from a selected measurement)
+//   [65]     measurement / datum record (light cyan)
+//   [66]     derived lock (bright sea-green)
+//   [67]     the project's own prediction proved OUTSIDE its band (--red; only with a proved negation)
+//   [68]     a claim proved outside a band: falsifier / negation (--purple)
+//   [69]     a planted mutant, rejected (--text3)
+//   [70]     an assumption some datum-bearing statement leans on (base hue)
+//   [71]     ink for the mark cut-outs' Canvas twins (= the stage ground)
+//   [72..75] discrimination ramp: DISCRIMINATING (bright) · WEAK · NON_DISCRIMINATING (dim) · by-construction (grey-green, opaque)
+//   [76..95] reserved (a STATUS re-layout for the s888 warrant-empty / inhabitation-only buckets)
 import { STATUS, KIND, TRUST } from './data/format.js';
 
-export const LUT_SIZE = 64;
+export const LUT_SIZE = 96;
 export const LUT = {
   STATUS0: 0, STAR_HOVER: 18, PULSE: 19, CARRIES0: 20, HULL: 25, EDGE: 26, RING: 27,
   FRONTIER: 28, RING_FAINT: 29, RING_WARN: 30, RING_BEDROCK: 31,
   KIND0: 32, RING_BROKEN: 45, LINE: 46, HATCH: 47,
   REGION0: 48, AGE_OLD: 61, AGE_NEW: 62, DIM: 63,
+  EMP_FLOOD: 64, EMP_DATUM: 65, EMP_LOCK: 66, EMP_OWN_MISS: 67, EMP_OUTSIDE: 68, EMP_MUTANT: 69,
+  EMP_COVERED: 70, EMP_INK: 71, EMP_KLASS0: 72,
 };
+// token per empirical slot, galaxy / blueprint (flat). Never red/amber for the ramp: those are
+// STATUS colours; the ramp is one hue stepping toward the stage, bright = tight.
+const EMP_TOKEN = {
+  EMP_FLOOD: ['--atlas-emp-flood', '--atlas-bp-emp-flood'],
+  EMP_DATUM: ['--atlas-emp-datum', '--atlas-bp-emp-datum'],
+  EMP_LOCK: ['--atlas-emp-1', '--atlas-bp-emp-1'],
+  EMP_OWN_MISS: ['--red', '--atlas-bp-red'],
+  EMP_OUTSIDE: ['--purple', '--atlas-bp-emp-purple'],
+  EMP_MUTANT: ['--text3', '--atlas-bp-line-3'],
+  EMP_COVERED: ['--atlas-emp-2', '--atlas-bp-emp-2'],
+  EMP_INK: ['--atlas-stage', '--atlas-bp-ground'],
+};
+const EMP_KLASS_TOKEN = [['--atlas-emp-1', '--atlas-bp-emp-1'], ['--atlas-emp-2', '--atlas-bp-emp-2'], ['--atlas-emp-3', '--atlas-bp-emp-3'], ['--atlas-emp-null', '--atlas-bp-emp-null']];
+const EMP_FALLBACK = { EMP_FLOOD: '#b8fff0', EMP_DATUM: '#5ed3ea', EMP_LOCK: '#7fe0c8', EMP_OWN_MISS: '#EA5C5B', EMP_OUTSIDE: '#a28de8', EMP_MUTANT: '#909090', EMP_COVERED: '#62b8a5', EMP_INK: '#0d0d0d' };
+const EMP_KLASS_FALLBACK = ['#7fe0c8', '#62b8a5', '#3a7a6c', '#4a5c58'];
 
 // status → token, per stage. Glyphs are decided in the shader from status.
 const STATUS_TOKEN = {
@@ -200,6 +228,12 @@ export function buildPalette(stage) {
   put(LUT.AGE_OLD, readToken(tok('--trust-kernel', '--atlas-bp-line-3'), '#5c5cb8'));
   put(LUT.AGE_NEW, readToken(tok('--atlas-pure', '--atlas-bp-pure'), '#ffe9b0'));
   put(LUT.DIM, bp ? [0.16, 0.28, 0.40] : [0.22, 0.22, 0.24]);
+  // the empirical layer's slots (always filled: the shader only reads them when a role is set)
+  const emp = {};
+  for (const [key, toks] of Object.entries(EMP_TOKEN)) { const c = readToken(tok(toks[0], toks[1]), EMP_FALLBACK[key]); emp[key] = c; put(LUT[key], c); }
+  const empKlass = [];
+  for (let k = 0; k < 4; k++) { const c = readToken(tok(EMP_KLASS_TOKEN[k][0], EMP_KLASS_TOKEN[k][1]), EMP_KLASS_FALLBACK[k]); empKlass.push(c); put(LUT.EMP_KLASS0 + k, c); }
+  const rgbCss = (c) => 'rgb(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ')';
   const css = {
     stage: readTokenCss(tok('--atlas-stage', '--atlas-bp-ground'), bp ? '#0B2B4A' : '#0d0d0d'),
     stageRgb: readToken(tok('--atlas-stage', '--atlas-bp-ground'), bp ? '#0B2B4A' : '#0d0d0d'),
@@ -217,8 +251,14 @@ export function buildPalette(stage) {
     line: readTokenCss(tok('--text2', '--atlas-bp-line'), '#9a9a9a'),
     frontier: 'rgb(' + Math.round(frontier[0] * 255) + ',' + Math.round(frontier[1] * 255) + ',' + Math.round(frontier[2] * 255) + ')',
     regionCss: region.map((c) => 'rgb(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ')'),
+    // the empirical layer, as CSS for the legend / inspect / Book twins (same tokens as the LUT)
+    emp: {
+      flood: rgbCss(emp.EMP_FLOOD), datum: rgbCss(emp.EMP_DATUM), lock: rgbCss(emp.EMP_LOCK), ownMiss: rgbCss(emp.EMP_OWN_MISS),
+      outside: rgbCss(emp.EMP_OUTSIDE), mutant: rgbCss(emp.EMP_MUTANT), covered: rgbCss(emp.EMP_COVERED), ink: rgbCss(emp.EMP_INK),
+      klass: empKlass.map(rgbCss),
+    },
   };
-  return { lut, status, carries, kind, region, css, stage: bp ? 'blueprint' : 'galaxy' };
+  return { lut, status, carries, kind, region, emp, empKlass, css, stage: bp ? 'blueprint' : 'galaxy' };
 }
 
 // Colour for a node under the purity lens, as CSS (legend / inspect chips).

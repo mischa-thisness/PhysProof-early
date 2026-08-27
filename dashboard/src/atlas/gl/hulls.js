@@ -21,7 +21,7 @@ import { createProgram, GLSL_HEADER, GLSL_TEXEL } from './program.js';
 
 const SPLAT_VS = GLSL_HEADER + GLSL_TEXEL + `
 uniform sampler2D u_pos; uniform usampler2D u_attr; uniform mat3 u_mat; uniform vec2 u_viewport;
-uniform float u_t; uniform float u_session; uniform float u_radius; uniform int u_nDecl; uniform vec3 u_lut[64];
+uniform float u_t; uniform float u_session; uniform float u_radius; uniform int u_nDecl; uniform vec3 u_lut[96];
 uniform int u_isolate; uniform int u_isolateKind;
 out vec2 v_uv; flat out vec3 v_col;
 void main() {
