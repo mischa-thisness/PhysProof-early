@@ -159,9 +159,9 @@
           "id": "U2-config-space",
           "what": "Finite-lattice configuration space as the finite product ∏_{e∈E} SU(N) with its product Haar probability measure (compact group, normalized).",
           "verify": "lake build; ProbabilityMeasure instance; the 2×2 SU(2) instance compiles",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "LANDED across three modules, all pure kernel, full build green (8705 jobs). (1) PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean — the brick U1's audit priced: U(n) compactness (entry bound from the diagonal of star U * U = 1, closedness, Tychonoff on entry balls, closed-subset-of-compact), SU(n) compactness (det = 1 level-set intersection), CompactSpace instances, AND the SU(n) IsTopologicalGroup instance (Mathlib's generic unitary instance does not apply to the specialUnitaryGroup submonoid). (2) PhysProof/Mathlib/MatrixMeasurableSpace.lean — upstream-candidate shim: Matrix m n C had NO MeasurableSpace at our pin; Borel + BorelSpace declared. (3) PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean — GaugeGroup N = SU(N); suHaar = haarMeasure at top-PositiveCompacts with suHaar_univ = 1 KERNEL-CHECKED (normalization by construction, not by field); ConfigSpace N E = E -> SU(N); configMeasure = Measure.pi with the probability instance DERIVED (abbrev per the audit's reducibility note); su2_lattice_anchor instantiates the 2x2-lattice SU(2) case (the computable non-degeneracy obligation). The repo's first constructed measure on a gauge configuration space — M1's base measure exists. Next: U3, the Gibbs density exp(-beta S_Wilson) with Z > 0 proved."
         },
         {
           "id": "U3-gibbs-measure",

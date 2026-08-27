@@ -157,6 +157,8 @@ import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 import PhysProof.Analysis.HilbertSchmidt
 import PhysProof.Analysis.Matrix.DeterminantDerivative
 import PhysProof.Analysis.Matrix.KroneckerMulVec
+import PhysProof.Analysis.Matrix.UnitaryGroupCompact
+import PhysProof.Mathlib.MatrixMeasurableSpace
 import PhysProof.Analysis.PerronFrobenius
 
 -- Analysis: Measure theory in-house build queue (charter Layer 3)
@@ -222,6 +224,7 @@ import PhysProof.Physics.QFT.Axioms.Reconstruction
 -- Physics: QFT Constructive Methods & Renormalization
 import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+import PhysProof.Physics.QFT.Constructive.WilsonConfiguration
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
