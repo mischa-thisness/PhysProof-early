@@ -1554,7 +1554,10 @@ def stage7b_empirical(A):
                 else:
                     e["roles"].add("falsifier")
                 row = row_by_meas.get((nc.get("measurement_file"), nc.get("measurement")))
-                if row is not None and row.get("pass") is False:
+                # OWN_MISS = the project's own prediction proved outside its band: the YAML row says
+                # pass:false AND this proved negation corroborates it. A planted mutant whose row also
+                # says pass:false is a rejected error, not an own miss — it keeps MUTANT alone.
+                if row is not None and row.get("pass") is False and dc.file != MUTATION_FILE:
                     e["q"] |= EMPQ_BITS["OWN_MISS"]
             if pos_claims:
                 e["x"] |= EMPX_BITS["ALSO_NEGATED"]
