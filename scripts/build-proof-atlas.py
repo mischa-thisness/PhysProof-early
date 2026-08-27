@@ -2560,7 +2560,7 @@ def label_rank(dc):
             + (1.0 if (d is not None and d >= 27) else 0))
 
 
-def build_callouts(A, decls_sorted, mods_sorted, pathways, inv_status, display, limit=8):
+def build_callouts(A, decls_sorted, mods_sorted, pathways, inv_status, display, limit=9):
     """Up to `limit` circled-letter detail callouts (A..H) for the drawing's landmarks.
 
     Candidates: every milestone-flagged module, plus the module each curated pathway
@@ -3208,7 +3208,7 @@ def check_invariants(A):
     ok(all(len(d) <= 90 for d in man.get("moduleDescs", [])), "module descs capped at 90 chars")
     ok(all(len(x) <= 120 for x in man.get("moduleRefs", [])), "module refs capped at 120 chars")
     cos = man.get("callouts", [])
-    ok(len(cos) <= 8, "at most 8 callouts")
+    ok(len(cos) <= 9, "at most 9 callouts")
     ok(len({c["letter"] for c in cos}) == len(cos), "callout letters unique")
     ok([c["letter"] for c in cos] == [chr(ord("A") + i) for i in range(len(cos))], "callout letters run A..")
     ok(all(len(c["statement"]) <= 160 for c in cos), "callout statements capped at 160 chars")

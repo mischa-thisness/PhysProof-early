@@ -1520,6 +1520,13 @@ var NAMED_PATHWAYS = [
     description: "COMPUTED, not curated: the dependency chain to the mass gap carrying the most remaining honest work (7 of these 11 rest on axioms or sorrys) — scripts/graph-capacity.py, s879.",
     color: "var(--amber)",
     steps: ["pvm_integration", "pvm_bridge", "spectral_thm", "stones_thm", "ovd", "wightman", "wick_rotation", "os_recon", "continuum", "lattice_limit", "ym_mass_gap"]
+  },
+  {
+    id: "empirical-anchor",
+    label: "The Empirical Anchor",
+    description: "How a measurement becomes a theorem: a cited datum, its declared band, the derived lock, the structures built from it, the capstone measured against itself.",
+    color: "var(--atlas-region-7)",
+    steps: ["measurement", "consistency", "falsifiability", "josephson_test", "bell_test", "fundamental_constants_test", "information_thermodynamic_triangle", "hawking_area_theorem", "awareness_capstone_empirical", "awareness_capstone", "awareness_test"]
   }
 ];
 

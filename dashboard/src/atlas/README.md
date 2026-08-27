@@ -107,7 +107,7 @@ The atlas annotates itself rather than answering questions on demand:
   source for node→shape (mirrors the VS glyph branch in gl/points.js); the
   inspect header and the hover tooltip read it, and under the Kind lens the
   legend swaps to a shapes-of-kinds group (shape and colour both say kind).
-* `ui/callouts.js` — circled letters A–H on landmark declarations plus the
+* `ui/callouts.js` — circled letters A–I on landmark declarations plus the
   bottom detail-plate strip, from `manifest.callouts` (optional). Callouts join
   by NAME through `atlas.byName`: indices do not survive a rebuild, names do.
 * `ui/book.js` — the Book (milestone B): the drawing's companion document in

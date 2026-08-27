@@ -704,6 +704,20 @@ if (hasData) {
     check('the validation chapter carries the ledger (per-file rows with tightest margins from the shard)', lg.ledgers === 1 && lg.rows > 0 && lg.tightest > 0, JSON.stringify({ ledgers: lg.ledgers, rows: lg.rows, tightest: lg.tightest }));
     check('the ledger lists every proved miss and rejected mutant, quoting the source', lg.fails === (vd.ownMiss || 0) + (vd.mutant || 0) && lg.quoted === lg.fails, JSON.stringify({ fails: lg.fails, expected: (vd.ownMiss || 0) + (vd.mutant || 0), quoted: lg.quoted }));
     check('the per-domain table has one row per domain, and the how-to-read carries its analogy confidence', lg.doms === Object.keys(V.domains || {}).length && lg.conf && lg.breaks, JSON.stringify({ doms: lg.doms, conf: lg.conf, breaks: lg.breaks }));
+    // the empirical-anchor route: present in the manifest, its stops resolved, ending in the awareness test file
+    const ea = (manifest.pathways || []).find((p) => p.id === 'empirical-anchor');
+    const eaStops = ea ? (ea.stops || ea.steps || []) : [];
+    const eaLast = ea && ea.steps && ea.steps.length ? ea.steps[ea.steps.length - 1] : '';
+    check('the empirical-anchor route ships in the manifest with its stops resolved', !!ea && eaStops.length >= 8 && /AwarenessTest\.lean$/.test(eaLast), JSON.stringify({ present: !!ea, stops: eaStops.length, last: eaLast }));
+    // a callout letter lands in the validation continent (a rank tie decided this before nine letters; SOFT)
+    const vplate = await page.evaluate(() => {
+      const a = window.__atlas, S = a.atlas.S;
+      const r = a.atlas.regionBySlug.get(a.atlas.validation.region);
+      const cs = (a.atlas.manifest.callouts || []);
+      const inV = cs.filter((c) => { const m = a.atlas.moduleByName.get(c.module); return m !== undefined && S.MREG[m] === r; }).map((c) => c.letter);
+      return { total: cs.length, inV };
+    });
+    check('at most nine callouts, one of them in the validation continent', vplate.total <= 9 && vplate.inV.length >= 1, JSON.stringify(vplate), vplate.total <= 9);
     await page.screenshot({ path: path.join(OUT, 'atlas-empirical-book.png') });
   } else {
     check('no validation block: no chapter carries a ledger', lg.ledgers === 0 && lg.fails === 0, JSON.stringify(lg));

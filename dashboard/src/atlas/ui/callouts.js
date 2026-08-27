@@ -16,7 +16,7 @@
 import { STATUS_PLAIN } from '../palette.js';
 import { humanise, shortDeclName } from '../labels.js';
 
-const LETTERS = 'ABCDEFGH';
+const LETTERS = 'ABCDEFGHI';   // nine since s888: the validation continent gets a plate
 
 // Resolve manifest.callouts against the live atlas. Returns [] when the field
 // is missing, malformed, or resolves to nothing.
@@ -30,7 +30,7 @@ export function resolveCallouts(atlas) {
     const idx = atlas.byName.get(c.name);
     if (idx === undefined || seen.has(idx)) continue;
     seen.add(idx);
-    const letter = (typeof c.letter === 'string' && /^[A-H]$/.test(c.letter)) ? c.letter : LETTERS[out.length];
+    const letter = (typeof c.letter === 'string' && /^[A-I]$/.test(c.letter)) ? c.letter : LETTERS[out.length];
     if (!letter) continue;
     out.push({
       letter,
